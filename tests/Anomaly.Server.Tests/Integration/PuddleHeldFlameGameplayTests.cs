@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV940 through a real server. A hot held item used on a floor puddle heats its liquid as it heats a cup's, by tg's
+/// DV959 through a real server. A hot held item used on a floor puddle heats its liquid as it heats a cup's, by tg's
 /// reagents_item_heatable (reagents_item_heatable.dm:14): each use moves the liquid 2% of the way to the item's heat
 /// (holder.dm:769). An unlit welder does nothing new. Spilled welding fuel is tg's own fuel pool, which a lit welder ignites.
 /// </summary>
@@ -83,7 +83,7 @@ public class PuddleHeldFlameGameplayTests
         {
             float expected = MathF.Round(before + (heat - before) * 0.02f);
             _output.WriteLine($"welder at {heat} K: puddle {before} K -> {Holder(puddle).chem_temp} K (tg's step: {expected} K)");
-            // Within a degree: DV936 keeps moving the liquid toward the room's air between the reading and the click.
+            // Within a degree: DV955 keeps moving the liquid toward the room's air between the reading and the click.
             Assert.InRange(Holder(puddle).chem_temp, expected - 1, expected + 1);
         }
         w.Run(Second);

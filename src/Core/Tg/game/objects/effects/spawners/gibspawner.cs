@@ -51,7 +51,7 @@ public partial class obj_effect_gibspawner : obj_effect
             for (int j = 1; j <= amount; j++)
             {
                 obj_effect_decal_cleanable_blood_gibs gib = (obj_effect_decal_cleanable_blood_gibs)Dm.@new((Type)gibType, loc, diseases, dna_to_add);
-                UrcRot.NoteGibShare(this, source_mob, gib); // DEVIATION(DV950): each gib holds its share of the body's blood.
+                UrcRot.NoteGibShare(this, source_mob, gib); // DEVIATION(DV969): each gib holds its share of the body's blood.
                 DmList directions = gibdirections[i] as DmList;
                 if (isturf(loc))
                 {

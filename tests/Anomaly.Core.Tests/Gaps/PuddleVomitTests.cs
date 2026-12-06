@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tests.Gaps;
 /// <summary>
 /// DV-5a in a toy room: what a vomit purges from the stomach (tg's purge_ratio share, moved into the vomit decal) joins the
 /// tile's floor puddle as liquid that reached the floor without tg's exposure, so nothing is removed as spent; gas reagents
-/// still leave as gas and hot water still boils. Off a solid floor the share stays in the decal, as in tg. DV946: what tg's
+/// still leave as gas and hot water still boils. Off a solid floor the share stays in the decal, as in tg. DV965: what tg's
 /// clearing of the rest of the stomach removes after the purge lands the same way, so the stomach's juice is conserved.
 /// </summary>
 public class PuddleVomitTests
@@ -61,7 +61,7 @@ public class PuddleVomitTests
         return total;
     }
 
-    /// <summary>What tg's stomach clear (turf.dm:712-719) moves out of the stomach (DV946) of <paramref name="reagent"/> holding <paramref name="left"/> after the purge.</summary>
+    /// <summary>What tg's stomach clear (turf.dm:712-719) moves out of the stomach (DV965) of <paramref name="reagent"/> holding <paramref name="left"/> after the purge.</summary>
     private static float Cleared(mob_living_carbon who, Type reagent, float left)
     {
         float food = Dm.num(Belly(who).food_reagents[reagent]);
@@ -145,7 +145,7 @@ public class PuddleVomitTests
             Vomit(bob);
             _output.WriteLine($"V3: nitrogen gas {before} -> {Gas(typeof(datum_gas_nitrogen))} mol; puddle juice {PuddleAt(Tile(X), Juice)}");
             Assert.Equal(0, OnFloors(typeof(datum_reagent_nitrogen)), 0.001f);
-            Assert.Equal(before + 10f / FloorPuddle.UnitsPerMole, Gas(typeof(datum_gas_nitrogen)), 0.001f); // 1 u purged, 9 u cleared (DV946)
+            Assert.Equal(before + 10f / FloorPuddle.UnitsPerMole, Gas(typeof(datum_gas_nitrogen)), 0.001f); // 1 u purged, 9 u cleared (DV965)
             Assert.Equal(2 + 10, PuddleAt(Tile(X), Juice), 0.01f);
         });
         r.AssertNoRuntimes();
@@ -162,7 +162,7 @@ public class PuddleVomitTests
             Vomit(bob);
             _output.WriteLine($"V4: vapor {before} -> {Gas(typeof(datum_gas_water_vapor))} mol");
             Assert.Equal(0, OnFloors(typeof(datum_reagent_water)), 0.001f);
-            Assert.Equal(before + (3f + 10) / FloorPuddle.UnitsPerMole, Gas(typeof(datum_gas_water_vapor)), 0.001f); // purged and cleared (DV946)
+            Assert.Equal(before + (3f + 10) / FloorPuddle.UnitsPerMole, Gas(typeof(datum_gas_water_vapor)), 0.001f); // purged and cleared (DV965)
         });
         r.AssertNoRuntimes();
     }
@@ -226,7 +226,7 @@ public class PuddleVomitTests
             Swallow(bob, typeof(datum_reagent_space_cleaner), 10);
             Vomit(bob);
             _output.WriteLine($"V8: puddle space cleaner {PuddleAt(Tile(X), typeof(datum_reagent_space_cleaner))}");
-            Assert.Equal(10, PuddleAt(Tile(X), typeof(datum_reagent_space_cleaner)), 0.01f); // 1 u purged, 9 u cleared (DV946); a splash would wash with it
+            Assert.Equal(10, PuddleAt(Tile(X), typeof(datum_reagent_space_cleaner)), 0.01f); // 1 u purged, 9 u cleared (DV965); a splash would wash with it
         });
         r.AssertNoRuntimes();
     }

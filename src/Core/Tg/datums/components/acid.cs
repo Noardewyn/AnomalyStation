@@ -175,7 +175,7 @@ public partial class datum_component_acid : datum_component
     // tg: code/datums/components/acid.dm:130
     public virtual void set_volume(object new_volume = null)
     {
-        // DEVIATION(DV969): a coat fed by its tile's puddle, pile or waste goo spends a decrease from them and reads their acid
+        // DEVIATION(DV988): a coat fed by its tile's puddle, pile or waste goo spends a decrease from them and reads their acid
         if (UrcAcid.Fed(this))
             new_volume = UrcAcid.Read(this, new_volume);
         acid_volume = clamp(new_volume, 0, max_volume);
@@ -199,7 +199,7 @@ public partial class datum_component_acid : datum_component
             qdel(this);
             return null;
         }
-        // DEVIATION(DV969): a fed coat reads its feed's acid first, so tg's per-target share is reckoned on it; an empty feed ends it
+        // DEVIATION(DV988): a fed coat reads its feed's acid first, so tg's per-target share is reckoned on it; an empty feed ends it
         if (UrcAcid.Fed(this))
         {
             set_volume(acid_volume);
@@ -209,7 +209,7 @@ public partial class datum_component_acid : datum_component
         process_effect?.InvokeAsync(seconds_per_tick);
         if (QDELING(this)) //The process effect deals damage, and on turfs diminishes the acid volume, potentially destroying the component. Let's not destroy it twice.
             return null;
-        // DEVIATION(DV969): a fed coat's acid is liquid in its feed and does not decay by itself
+        // DEVIATION(DV988): a fed coat's acid is liquid in its feed and does not decay by itself
         if (!UrcAcid.Fed(this))
             set_volume(Dm.num(acid_volume) - (ACID_DECAY_BASE + (ACID_DECAY_SCALING * round(sqrt(Dm.num(acid_volume))))) * Dm.num(seconds_per_tick));
         return null;
@@ -329,7 +329,7 @@ public partial class datum_component_acid : datum_component
     {
         if (!(exposing_reagent is datum_reagent_water))
             return NONE;
-        // DEVIATION(DV969): a fed coat's power already counts its feed's water (UrcAcid.Power), where this water lands
+        // DEVIATION(DV988): a fed coat's power already counts its feed's water (UrcAcid.Power), where this water lands
         if (UrcAcid.Fed(this))
             return NONE;
 

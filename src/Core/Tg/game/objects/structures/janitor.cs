@@ -368,7 +368,7 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)))
         {
             balloon_alert(user, Dm.text("dumped []", this));
-            // DEVIATION(DV935): over a custodial floor drain the load goes down the drain: no exposure and no puddle.
+            // DEVIATION(DV954): over a custodial floor drain the load goes down the drain: no exposure and no puddle.
             obj_structure_fluff_shower_drain_custodial drain = FloorPuddle.DrainUnder(this);
             if (drain != null)
                 to_chat(user, span_notice(I18n.T("You dumped the contents of []'s mop bucket down [].", this, drain)));
@@ -377,8 +377,8 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
             var holder = (datum_reagents)reagents;
             if (drain == null)
             {
-                var spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(loc)); // DEVIATION(DV953): what the tile effect spends
-                // DEVIATION(DV933): on a solid floor the liquid stays as a puddle; what tg's tile effect spent (gas-forming
+                var spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(loc)); // DEVIATION(DV972): what the tile effect spends
+                // DEVIATION(DV952): on a solid floor the liquid stays as a puddle; what tg's tile effect spent (gas-forming
                 // reagents included) is removed. What no floor nearby has room for stays in the bucket.
                 if (!await FloorPuddle.KeepOnFloor(loc, holder, user, spent: spent))
                     await holder.clear_reagents();

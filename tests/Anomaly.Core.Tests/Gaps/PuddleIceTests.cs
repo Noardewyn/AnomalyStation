@@ -11,7 +11,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV944 in a sealed toy room: a floor puddle frozen by tg's own ice recipe (recipes/others.dm:942-972) keeps its tile
+/// DV963 in a sealed toy room: a floor puddle frozen by tg's own ice recipe (recipes/others.dm:942-972) keeps its tile
 /// slippery on each of its ticks, ice at or below 0 C and wet above it, as tg's wet floor splits it (wet_floor.dm:129-138);
 /// ice does not dry; a puddle that is all ice cannot be drunk from.
 /// </summary>
@@ -96,7 +96,7 @@ public class PuddleIceTests
 
     /// <summary>
     /// A puddle of <paramref name="water"/> u at 250 K in a 250 K room, run until its water is gone. tg's ice recipe takes a few
-    /// seconds, and meanwhile some water dries (DV938) as vapor; <c>Dried</c> is that, in units.
+    /// seconds, and meanwhile some water dries (DV957) as vapor; <c>Dried</c> is that, in units.
     /// </summary>
     private (AudioRoom Room, obj_effect_decal_cleanable_mixed_spill Puddle, float Dried) Frozen(float water = 30)
     {
@@ -140,7 +140,7 @@ public class PuddleIceTests
         }
         r.In(() =>
         {
-            // The thawed water starts drying at once (DV938), so count what dried as well.
+            // The thawed water starts drying at once (DV957), so count what dried as well.
             float dried = (Vapor() - vapor) * FloorPuddle.UnitsPerMole;
             _output.WriteLine($"thawed in {seconds} s: {Water(p)} u water + {dried} u dried");
             Assert.Equal(0, Ice(p));

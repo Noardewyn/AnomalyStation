@@ -12,9 +12,9 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV941 in a sealed toy room at 293.15 K: water vapor that tg's reaction condenses on a solid floor lands as water in the
+/// DV960 in a sealed toy room at 293.15 K: water vapor that tg's reaction condenses on a solid floor lands as water in the
 /// tile's puddle (20 u a mole), only as much as the puddle has room for; the condensation's own wash spares the puddle; and a
-/// puddle's water does not dry (DV938) into air that would condense it straight back.
+/// puddle's water does not dry (DV957) into air that would condense it straight back.
 /// </summary>
 public class PuddleCondensationTests
 {

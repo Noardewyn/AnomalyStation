@@ -12,9 +12,9 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV955: tg's floor decals of a solid (ants, uranium goo, flour, salt, carbon dirt, confetti, glitter, industrial waste) hold
+/// DV974: tg's floor decals of a solid (ants, uranium goo, flour, salt, carbon dirt, confetti, glitter, industrial waste) hold
 /// exactly the units spilled, at any amount and with no cap, in a decal of exactly their type; what lands without tg's exposure
-/// and a puddle's reaction products go to the same decal; fire turns an ant pile into fire ants of the same amount. DV956: a
+/// and a puddle's reaction products go to the same decal; fire turns an ant pile into fire ants of the same amount. DV975: a
 /// running step tramples salt.trample_units of a salt pile.
 /// </summary>
 public class UrcSolidsTests

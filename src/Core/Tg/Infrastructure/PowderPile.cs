@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: spilled powders and solids land as a powder pile (DV964).
+// Anomaly Station code, not a translation of tg: spilled powders and solids land as a powder pile (DV983).
 using System.Collections.Frozen;
 using System.Linq;
 using Anomaly.Core.DmShim;
@@ -13,7 +13,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 /// <summary>
-/// DV964: which reagents are powder, and where a floor landing goes. What lands joins the tile's puddle when the tile then holds at
+/// DV983: which reagents are powder, and where a floor landing goes. What lands joins the tile's puddle when the tile then holds at
 /// least as much liquid as powder, and a powder pile there dissolves into it; otherwise all of it joins the tile's powder pile.
 /// </summary>
 public static class PowderPile
@@ -69,7 +69,7 @@ public static class PowderPile
     /// <summary>Flour and salt: solids with a decal of their own that count as powder where there is liquid.</summary>
     public static bool Dissolves(datum_reagent reagent) => reagent is datum_reagent_consumable_flour or datum_reagent_consumable_salt;
 
-    // DEVIATION(DV964): choose the cue before the floor's exposure can consume part of the source.
+    // DEVIATION(DV983): choose the cue before the floor's exposure can consume part of the source.
     public static bool IsDryPour(atom target, datum_reagents holder)
         => target is turf && holder.total_volume > 0
             && Dm.each_cast<datum_reagent>(holder.reagent_list).All(r => IsPowder(r) || Dissolves(r));
@@ -84,7 +84,7 @@ public static class PowderPile
     }
 
     /// <summary>
-    /// A liquid: no powder and no solid with a decal of its own. Fuel (its pool's, DV952) and tg's gas reagents never stay in a floor
+    /// A liquid: no powder and no solid with a decal of its own. Fuel (its pool's, DV971) and tg's gas reagents never stay in a floor
     /// holder, so they are not counted.
     /// </summary>
     public static bool IsLiquid(datum_reagent reagent)
@@ -124,7 +124,7 @@ public static class PowderPile
     }
 }
 
-// DEVIATION(DV964): the powder pile, the port's own cleanable with no tg counterpart: an ordinary reacting holder that takes heat from
+// DEVIATION(DV983): the powder pile, the port's own cleanable with no tg counterpart: an ordinary reacting holder that takes heat from
 // its tile's air, runs tg's recipes, boils and burns as a puddle does, but never spreads, dries or gets drunk. Cups scoop it and
 // cleaning washes it, as any cleanable. It draws tg's dust, flour and shaded ash at increasing volumes, tinted by its contents.
 [DmPath("/obj/effect/decal/cleanable/powder_pile")]
@@ -137,7 +137,7 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
         icon = Dm.resource("icons/obj/debris.dmi");
         icon_state = "concrete_dust";
         mouse_opacity = MOUSE_OPACITY_ICON;
-        // DEVIATION(DV964): the replicated pile gets tile bounds only when it covers the floor.
+        // DEVIATION(DV983): the replicated pile gets tile bounds only when it covers the floor.
         appearance_flags = Dm.bitand(appearance_flags, ~(int)Dm.TILE_BOUND);
     }
 
@@ -146,15 +146,15 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
         object dot = base.Initialize(mapload, __extra);
         if (Dm.eq(dot, INITIALIZE_HINT_QDEL))
             return dot;
-        // DEVIATION(DV932): the pile exposes its contents to the same scanner as a puddle.
+        // DEVIATION(DV951): the pile exposes its contents to the same scanner as a puddle.
         create_reagents(UrcTunables.PileFullUnits.Value, DRAWABLE | TRANSPARENT);
-        UrcOutside.Watch(this); // DEVIATION(DV971): it fades on a floor open to space or outdoors
-        // DEVIATION(DV940): a hot held item heats the pile as it heats a cup's (_cup.dm:46, reagents_item_heatable.dm:14).
+        UrcOutside.Watch(this); // DEVIATION(DV990): it fades on a floor open to space or outdoors
+        // DEVIATION(DV959): a hot held item heats the pile as it heats a cup's (_cup.dm:46, reagents_item_heatable.dm:14).
         Waiting.NoSleep(AddElement(typeof(datum_element_reagents_item_heatable)));
         RegisterSignal((datum)reagents, COMSIG_REAGENTS_HOLDER_UPDATED, nameof(on_pile_changed));
-        // DEVIATION(DV942): a damp pile's water boils off at 100 C, as a puddle's does.
+        // DEVIATION(DV961): a damp pile's water boils off at 100 C, as a puddle's does.
         RegisterSignal((datum)reagents, COMSIG_REAGENTS_TEMP_CHANGE, nameof(on_pile_temp_change));
-        // DEVIATION(DV951): a flame used on a pile that can burn lights it; the held-flame element above still heats it.
+        // DEVIATION(DV970): a flame used on a pile that can burn lights it; the held-flame element above still heats it.
         RegisterSignal(this, COMSIG_ATOM_ITEM_INTERACTION, nameof(on_flame_used));
         START_PROCESSING(SSobj, this);
         return dot;
@@ -169,7 +169,7 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
     /// <summary>Whether the pile covers its tile (<see cref="UrcTunables.PileFullUnits"/>): tools no longer reach past it.</summary>
     public bool Covers => ((datum_reagents)reagents).total_volume >= UrcTunables.PileFullUnits.Value;
 
-    // DEVIATION(DV964): let the held container pour before the cleanable's secondary interaction falls back to scooping.
+    // DEVIATION(DV983): let the held container pour before the cleanable's secondary interaction falls back to scooping.
     public override async DmTask<object> item_interaction_secondary(mob_living user = null, obj_item tool = null, DmList modifiers = null)
     {
         if (Covers && loc is turf floor && Dm.truthy(user?.combat_mode)
@@ -180,7 +180,7 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
         return await base.item_interaction_secondary(user, tool, modifiers);
     }
 
-    // DEVIATION(DV936): the pile shares heat with its tile's air as a puddle does, then its recipes run.
+    // DEVIATION(DV955): the pile shares heat with its tile's air as a puddle does, then its recipes run.
     public override object process(object seconds_per_tick = null, params object[] __extra)
     {
         if (loc is not turf_open floor)
@@ -249,7 +249,7 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
         return layers;
     }
 
-    // DEVIATION(DV951): fire heats the pile as it heats a puddle (DV931) and lights a pile that can burn.
+    // DEVIATION(DV970): fire heats the pile as it heats a puddle (DV950) and lights a pile that can burn.
     public override async DmTask<object> fire_act(object exposed_temperature = null, object exposed_volume = null)
     {
         if (GetComponent(typeof(datum_component_urc_burning)) != null)

@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: tg's own floor decals of a solid hold exactly the units spilled (DV955).
+// Anomaly Station code, not a translation of tg: tg's own floor decals of a solid hold exactly the units spilled (DV974).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 /// <summary>
-/// DV955: the solids tg leaves on a floor as their own decal (ants, uranium goo, flour, salt, carbon dirt, confetti, glitter,
+/// DV974: the solids tg leaves on a floor as their own decal (ants, uranium goo, flour, salt, carbon dirt, confetti, glitter,
 /// industrial waste) land in a decal of exactly their type, which holds every unit spilled, at any amount and with no cap. One
 /// decal per type a tile: plain ants never join a fire-ant pile, uranium never joins industrial-waste goo.
 /// </summary>
@@ -67,7 +67,7 @@ public static class UrcSolids
             decal.reagent_amount = 0;
         }
         var holder = (datum_reagents)decal.reagents;
-        UrcOutside.Watch(decal); // DEVIATION(DV971): a decal holding units fades on a floor open to space
+        UrcOutside.Watch(decal); // DEVIATION(DV990): a decal holding units fades on a floor open to space
         holder.maximum_volume = holder.total_volume + units + CHEMICAL_VOLUME_ROUNDING;
         await holder.add_reagent(reagentType, units, data as DmList, reagtemp: temperature ?? T20C);
         switch (decal)

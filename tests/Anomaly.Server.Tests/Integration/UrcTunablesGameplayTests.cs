@@ -13,7 +13,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV949 through a real server, in MetaStation's janitor closet: the console's <c>urc puddle.capacity 40</c> during a round
+/// DV968 through a real server, in MetaStation's janitor closet: the console's <c>urc puddle.capacity 40</c> during a round
 /// makes a player's 50 u splash fill one tile to 40 and spread the rest (no stock container holds 60 u), and <c>urc boil /datum/reagent/water 350</c> changes the water rule live (T11). Every
 /// change to the world is a console command or the player's own action, so the recorded round replays to the same hash.
 /// </summary>

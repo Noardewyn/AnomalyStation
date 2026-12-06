@@ -59,7 +59,7 @@ public partial class obj_effect_decal_cleanable_food_salt : obj_effect_decal_cle
                 return;
         }
 
-        // DEVIATION(DV956): a running step tramples salt.trample_units of the pile's salt; a pile holding no units keeps tg's passes
+        // DEVIATION(DV975): a running step tramples salt.trample_units of the pile's salt; a pile holding no units keeps tg's passes
         if (reagents is datum_reagents pile)
         {
             Waiting.NoSleep(pile.remove_reagent(typeof(datum_reagent_consumable_salt), UrcTunables.SaltTrampleUnits.Value));

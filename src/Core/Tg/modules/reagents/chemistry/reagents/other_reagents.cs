@@ -308,7 +308,7 @@ public partial class datum_reagent_fuel : datum_reagent
         if (!istype(exposed_turf, typeof(turf)) || isspaceturf(exposed_turf))
             return dot;
 
-        await UrcFuelPool.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV952): the pool keeps every unit its source gives up.
+        await UrcFuelPool.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV971): the pool keeps every unit its source gives up.
         return dot;
     }
 }
@@ -342,7 +342,7 @@ public partial class datum_reagent_nitrous_oxide : datum_reagent
         if (exposed_turf is turf_open open_turf)
         {
             open_turf.atmos_spawn_air(Dm.text("[]=[];[]", GAS_N2O, Dm.num(reac_volume) / 20, TURF_TEMPERATURE(holder != null ? holder.chem_temp : T20C)));
-            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV953): it is now gas
+            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV972): it is now gas
         }
         return dot;
     }
@@ -1403,7 +1403,7 @@ public partial class datum_reagent_oxygen : datum_reagent
         if (istype(exposed_turf, typeof(turf_open)))
         {
             exposed_turf.atmos_spawn_air(Dm.text("[]=[];[]", GAS_O2, Dm.num(reac_volume) / 20, TURF_TEMPERATURE(holder != null ? holder.chem_temp : T20C)));
-            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV953): it is now gas
+            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV972): it is now gas
         }
         return dot;
     }
@@ -1438,7 +1438,7 @@ public partial class datum_reagent_nitrogen : datum_reagent
         if (istype(exposed_turf, typeof(turf_open)))
         {
             exposed_turf.atmos_spawn_air(Dm.text("[]=[];[]", GAS_N2, Dm.num(reac_volume) / 20, TURF_TEMPERATURE(holder != null ? holder.chem_temp : T20C)));
-            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV953): it is now gas
+            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV972): it is now gas
         }
         return await base.expose_turf(exposed_turf, reac_volume);
     }
@@ -1473,7 +1473,7 @@ public partial class datum_reagent_carbon : datum_reagent
         if (isspaceturf(exposed_turf))
             return dot;
 
-        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount
+        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount
         return dot;
     }
 }
@@ -1619,7 +1619,7 @@ public partial class datum_reagent_uranium : datum_reagent
         if (isspaceturf(exposed_turf))
             return dot;
 
-        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount
+        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount
         return dot;
     }
 }
@@ -1713,7 +1713,7 @@ public partial class datum_reagent_space_cleaner : datum_reagent
             return dot;
 
         await exposed_turf.wash(clean_types, TRUE);
-        FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV953): used up in the wash
+        FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV972): used up in the wash
 
         foreach (mob_living_basic_slime exposed_slime in Dm.each<mob_living_basic_slime>(exposed_turf))
             await exposed_slime.adjust_tox_loss(rand(5, 10));
@@ -1837,7 +1837,7 @@ public partial class datum_reagent_carbondioxide : datum_reagent
         if (istype(exposed_turf, typeof(turf_open)))
         {
             exposed_turf.atmos_spawn_air(Dm.text("[]=[];[]", GAS_CO2, Dm.num(reac_volume) / 20, TURF_TEMPERATURE(holder != null ? holder.chem_temp : T20C)));
-            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV953): it is now gas
+            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV972): it is now gas
         }
         return await base.expose_turf(exposed_turf, reac_volume);
     }
@@ -1862,7 +1862,7 @@ public partial class datum_reagent_carpet : datum_reagent
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2022
     public override async DmTask<object> expose_turf(turf exposed_turf = null, object reac_volume = null)
     {
-        // DEVIATION(DV961): liquid carpet uses 1 u per tile; the rest stays liquid. Of several colours, the one with the most units lays it.
+        // DEVIATION(DV980): liquid carpet uses 1 u per tile; the rest stays liquid. Of several colours, the one with the most units lays it.
         if (holder == null || UrcCarpet.Leading(holder) == this)
             FloorPuddle.NoteSpent(this, await UrcCarpet.Lay(exposed_turf, this, Dm.num(reac_volume)));
         return await base.expose_turf(exposed_turf, reac_volume);
@@ -2327,7 +2327,7 @@ public partial class datum_reagent_glitter : datum_reagent
 
         if (!istype(exposed_turf, typeof(turf)))
             return dot;
-        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount
+        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount
         return dot;
     }
 
@@ -2391,7 +2391,7 @@ public partial class datum_reagent_confetti : datum_reagent
         object dot = await base.expose_turf(exposed_turf, reac_volume);
         if (!istype(exposed_turf, typeof(turf)))
             return dot;
-        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount
+        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount
         return dot;
     }
 }
@@ -2508,7 +2508,7 @@ public partial class datum_reagent_metalgen : datum_reagent
         if (isclosedturf(exposed_turf) || isopenturf(exposed_turf))
         {
             await metal_morph(exposed_turf);
-            // DEVIATION(DV953): used up when it transmuted the turf: it had a material and the turf is not blacklisted
+            // DEVIATION(DV972): used up when it transmuted the turf: it had a material and the turf is not blacklisted
             if (Dm.truthy(((DmList)data)["material"]) && !Dm.truthy(is_type_in_typecache(exposed_turf, GLOB.blacklisted_metalgen_types)))
                 FloorPuddle.NoteSpent(this, Dm.num(reac_volume));
         }
@@ -2756,7 +2756,7 @@ public partial class datum_reagent_ants : datum_reagent
         if (!istype(exposed_turf, typeof(turf))) // Is the turf valid
             return dot;
 
-        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount
+        await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount
         return dot;
     }
 }

@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV942, DV943 through a real server: the config file's BOIL_RULE lines replace the built-in boil table, so a lit welder's
+/// DV961, DV962 through a real server: the config file's BOIL_RULE lines replace the built-in boil table, so a lit welder's
 /// first use boils a water puddle the built-in 100 C would keep, and hydrogen, no longer listed, stays on the floor; a BOIL_VESSEL
 /// line makes a beaker boil and a drinking glass keep its water; a recorded
 /// round carries its table, and its replay boils by it and ends with the same hash.
@@ -133,7 +133,7 @@ public class BoilConfigTests
             }
         using (w.World.Enter())
         {
-            // Part of the steam condenses back on the floors (DV941), so the beaker's 30 u is the vapour gained plus those puddles.
+            // Part of the steam condenses back on the floors (DV960), so the beaker's 30 u is the vapour gained plus those puddles.
             float condensed = 0;
             for (int x = 8; x <= 14; x++)
                 for (int y = 7; y <= 13; y++)

@@ -510,9 +510,9 @@ public partial class datum_reagent_consumable_salt : datum_reagent_consumable
         object dot = await base.expose_turf(exposed_turf, reac_volume);
         if (!istype(exposed_turf, typeof(turf)))
             return dot;
-        // DEVIATION(DV964): where liquid is, it stays in the landing, to dissolve in the puddle or join the powder pile
+        // DEVIATION(DV983): where liquid is, it stays in the landing, to dissolve in the puddle or join the powder pile
         if (!PowderPile.StaysWet(this, exposed_turf))
-            await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount
+            await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount
         return dot;
     }
 
@@ -766,9 +766,9 @@ public partial class datum_reagent_consumable_flour : datum_reagent_consumable
         if (isspaceturf(exposed_turf))
             return dot;
 
-        // DEVIATION(DV964): where liquid is, it stays in the landing, to dissolve in the puddle or join the powder pile
+        // DEVIATION(DV983): where liquid is, it stays in the landing, to dissolve in the puddle or join the powder pile
         if (!PowderPile.StaysWet(this, exposed_turf))
-            await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount
+            await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume)); // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount
         return dot;
     }
 }

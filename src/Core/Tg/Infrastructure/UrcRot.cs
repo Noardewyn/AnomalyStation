@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: rot gives off miasma and organic slurry from what the rotting thing holds (DV950).
+// Anomaly Station code, not a translation of tg: rot gives off miasma and organic slurry from what the rotting thing holds (DV969).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -13,17 +13,17 @@ namespace Anomaly.Core.Tg;
 
 public partial class obj_effect_decal_cleanable_blood_gibs
 {
-    /// <summary>The units of its body's blood this gib still holds, its share noted by the spawner that made it; 0 from no body (DV950).</summary>
+    /// <summary>The units of its body's blood this gib still holds, its share noted by the spawner that made it; 0 from no body (DV969).</summary>
     public float dm_rot_stock;
 }
 
 public partial class mob_living
 {
-    /// <summary>Set by <c>gib</c>, the path that deletes the body, before it spawns the gibs: only then do they hold its blood (DV950).</summary>
+    /// <summary>Set by <c>gib</c>, the path that deletes the body, before it spawns the gibs: only then do they hold its blood (DV969).</summary>
     public bool dm_gibbing;
 }
 
-// DEVIATION(DV950): rot gives off miasma again, from the rotting thing's own stock, with organic slurry as the rest.
+// DEVIATION(DV969): rot gives off miasma again, from the rotting thing's own stock, with organic slurry as the rest.
 /// <summary>
 /// In tg at the snapshot rot makes no gas (and when it did, the gas came from nothing). Here a rotting body, a dried gib from a
 /// body and a moldy food item give up what they hold in bursts: part as miasma into their tile's air, at tg's
@@ -75,7 +75,7 @@ public static class UrcRot
         => source.loc is turf_open_floor floor && !isgroundlessturf(floor) && Dm.locate<obj_structure_table>(floor) == null;
 }
 
-// DEVIATION(DV950): the port's own component behind UrcRot, one per source; its timer goes with it.
+// DEVIATION(DV969): the port's own component behind UrcRot, one per source; its timer goes with it.
 [DmPath("/datum/component/urc_rot")]
 public partial class datum_component_urc_rot : datum_component
 {

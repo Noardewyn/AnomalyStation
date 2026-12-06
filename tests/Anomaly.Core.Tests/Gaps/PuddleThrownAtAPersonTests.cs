@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV931: a container thrown at a person. tg's impact splash exposes the person by touch, which adds a skin-penetrating
+/// DV950: a container thrown at a person. tg's impact splash exposes the person by touch, which adds a skin-penetrating
 /// reagent to them (reagents.dm:137-140); the spill kept on the floor under them is only what they did not soak up, so the
 /// person, the puddle and the container together hold what was thrown.
 /// </summary>

@@ -8,10 +8,10 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV934 through a real server: one player splashes two beakers onto the same floor tile and the liquids react in the puddle
+/// DV953 through a real server: one player splashes two beakers onto the same floor tile and the liquids react in the puddle
 /// with tg's own recipes. Vodka on orange juice makes a screwdriver a syringe draws back (drinks_alcoholic.dm:80); water on
 /// potassium explodes (pyrotechnics.dm:165); electrolysis' oxygen leaves the puddle as gas (others.dm:707), and so does its
-/// hydrogen (DV943).
+/// hydrogen (DV962).
 /// </summary>
 public class ReactingPuddleGameplayTests
 {
@@ -70,7 +70,7 @@ public class ReactingPuddleGameplayTests
         using var w = b.World;
         b.Beaker((typeof(datum_reagent_potassium), 20));
         b.Splash();
-        // DV964: potassium, a solid, lands as a powder pile; the water splashed on it dissolves it into a puddle, where it reacts
+        // DV983: potassium, a solid, lands as a powder pile; the water splashed on it dissolves it into a puddle, where it reacts
         using (w.World.Enter())
             Assert.Equal(20, Dm.num(((datum_reagents)PowderPile.On(b.Floor).reagents).get_reagent_amount(typeof(datum_reagent_potassium))), 4);
         float health;
@@ -111,7 +111,7 @@ public class ReactingPuddleGameplayTests
         {
             Assert.Equal(0, Units<datum_reagent_hydrogen>(puddle));
             Assert.Equal(0, Units<datum_reagent_oxygen>(puddle));
-            // DEVIATION(DV943): the hydrogen leaves as gas too, at 1/20 mol a unit as the oxygen does: twice the oxygen's moles.
+            // DEVIATION(DV962): the hydrogen leaves as gas too, at 1/20 mol a unit as the oxygen does: twice the oxygen's moles.
             float madeOxygen = GasAround<datum_gas_oxygen>(b.Floor) - oxygen, madeHydrogen = GasAround<datum_gas_hydrogen>(b.Floor) - hydrogen;
             Assert.True(madeOxygen > 0, "the oxygen left as gas");
             Assert.Equal(2 * madeOxygen, madeHydrogen, 0.01f);

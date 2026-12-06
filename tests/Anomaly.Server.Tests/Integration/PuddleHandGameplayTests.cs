@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV958 through a real server: with an empty hand and combat mode on, a left click on a floor puddle dips the hand in it
+/// DV977 through a real server: with an empty hand and combat mode on, a left click on a floor puddle dips the hand in it
 /// (1 u by touch); an Alt-click touches it and flicks a few units about, a quarter back onto the player and the rest onto the
 /// neighboring tiles, in place of tg's loot panel. In the closed pen every flicked unit that is not on the player stays.
 /// </summary>

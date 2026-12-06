@@ -15,7 +15,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// Water's round trip through tg's own machines on MetaStation (DV941, DV942): in the janitor closet, warmed to 310 K, a player
+/// Water's round trip through tg's own machines on MetaStation (DV960, DV961): in the janitor closet, warmed to 310 K, a player
 /// splashes water and boils it to vapor with a lit welder, switches on a portable scrubber that takes the vapor, pulls it onto
 /// a connector port and wrenches it down, which joins its tank through a pipe to a portable air pump already on the other
 /// port; then frees the pump, pulls it out of the closet into the corridor and pumps it into the area at its maximum pressure,

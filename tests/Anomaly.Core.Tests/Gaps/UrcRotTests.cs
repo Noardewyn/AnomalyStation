@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV950 in a sealed toy room at 293.15 K: a rotting body, a dried gib from a body and a moldy food item give up what they hold in
+/// DV969 in a sealed toy room at 293.15 K: a rotting body, a dried gib from a body and a moldy food item give up what they hold in
 /// burps, part as miasma into their tile's air and the rest as organic slurry, conserved; tg's rot blockers, stasis, cold air and
 /// a NO_REACT holder stop it. Where rot must have started, the test sets tg's rot start_delay to 0 as setup.
 /// </summary>

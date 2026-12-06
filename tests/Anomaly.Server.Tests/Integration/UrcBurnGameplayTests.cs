@@ -13,7 +13,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV951 through a real server, in MetaStation's janitor closet: a player splashes vodka on the floor and lights it with a welder,
+/// DV970 through a real server, in MetaStation's janitor closet: a player splashes vodka on the floor and lights it with a welder,
 /// sprays it out with an extinguisher, and lights a glass of vodka only once its water is boiled off.
 /// </summary>
 public class UrcBurnGameplayTests

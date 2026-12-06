@@ -11,7 +11,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV968: chlorine and fluorine have gases of their own. Their reagents boil into them (20 u a mole) on floors and from open
+/// DV987: chlorine and fluorine have gases of their own. Their reagents boil into them (20 u a mole) on floors and from open
 /// drinks, never from chemistry containers; breathed in or on bare skin the gas becomes the reagent in the body, taken from the
 /// air, and nothing is made or lost.
 /// </summary>

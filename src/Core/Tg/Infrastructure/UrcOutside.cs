@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: reagents fade off floors open to space or outdoors (DV971).
+// Anomaly Station code, not a translation of tg: reagents fade off floors open to space or outdoors (DV990).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 /// <summary>
-/// DV971: floor holders (puddles, powder piles, fuel pools, solids' decals, blood splatters) fade by a half-life where their floor
+/// DV990: floor holders (puddles, powder piles, fuel pools, solids' decals, blood splatters) fade by a half-life where their floor
 /// is open to space or outdoors. At or below <c>outside.vacuum_kpa</c> every reagent fades at <c>outside.fade_half_life</c> and
 /// vanishes with no gas. On an outdoor area's floor with air, only gas-capable reagents fade, at <c>outside.planet_half_life</c>,
 /// into the tile's air; the rest stay until cleaned, as tg. On a station area's floor at or below the threshold (spaced), gas-capable
@@ -124,7 +124,7 @@ public static class UrcOutside
             if (!toGas)
                 await holder.remove_reagent(reagent.type, gone);
             else if (reagent is datum_reagent_water_salt)
-                await FloorPuddle.SplitBrine(holder, gone, floor, temperature); // its water as vapor, half its units left as salt (DV966)
+                await FloorPuddle.SplitBrine(holder, gone, floor, temperature); // its water as vapor, half its units left as salt (DV985)
             else if (gasOf is var (gas, molesPerUnit))
             {
                 await holder.remove_reagent(reagent.type, gone);
@@ -135,7 +135,7 @@ public static class UrcOutside
             qdel(decal);
     }
 
-    /// <summary>The real-blood part and the look-only part each lose <paramref name="share"/>, as DV954's drying takes both; the backed units leave its holder.</summary>
+    /// <summary>The real-blood part and the look-only part each lose <paramref name="share"/>, as DV973's drying takes both; the backed units leave its holder.</summary>
     private static async DmTask FadeSplatter(obj_effect_decal_cleanable_blood splatter, float share)
     {
         float unbacked = min(splatter.dm_unbacked, splatter.bloodiness), backed = splatter.bloodiness - unbacked;
@@ -151,7 +151,7 @@ public static class UrcOutside
     }
 }
 
-/// <summary>DV971: the world's fade controller: the watched floor holders and the fade tick's timer, armed while any is watched.</summary>
+/// <summary>DV990: the world's fade controller: the watched floor holders and the fade tick's timer, armed while any is watched.</summary>
 [DmPath("/datum/urc_outside")]
 public partial class datum_urc_outside : datum
 {

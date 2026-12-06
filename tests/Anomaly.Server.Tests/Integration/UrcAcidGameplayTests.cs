@@ -11,7 +11,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV969 through a real server, on <see cref="FloorPuddleGameplayTests.Bench"/>: the Chemist splashes a beaker of sulfuric acid on
+/// DV988 through a real server, on <see cref="FloorPuddleGameplayTests.Bench"/>: the Chemist splashes a beaker of sulfuric acid on
 /// the floor (combat-mode right-click). The acid stays in a puddle that keeps tg's acid coat on the tile, which no longer fades
 /// by itself; scooped back with an empty beaker, the acid returns whole and the coat goes.
 /// </summary>

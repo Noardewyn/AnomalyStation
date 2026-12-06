@@ -17,7 +17,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV957 through a real server: a tool the floor puddle has no use for acts on what lies under it (the crowbar pries the floor, tiles and cable
+/// DV976 through a real server: a tool the floor puddle has no use for acts on what lies under it (the crowbar pries the floor, tiles and cable
 /// are laid, wirecutters cut the pointed-at cable), while the puddle's own uses and a modified click keep the puddle.
 /// </summary>
 public class PuddleToolPassThroughGameplayTests
@@ -374,7 +374,7 @@ public class PuddleToolPassThroughGameplayTests
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 
-    // T8: the floor pried from under the puddle, does a barefoot step still take DV939's touch?
+    // T8: the floor pried from under the puddle, does a barefoot step still take DV958's touch?
     [Fact]
     public void A_barefoot_step_after_the_floor_is_pried_still_touches_the_puddle()
     {
@@ -437,7 +437,7 @@ public class PuddleToolPassThroughGameplayTests
             Assert.Equal(120, Holder(pile).total_volume, 1);
     }
 
-    // DV964 (PF6 G3): a crowbar reaches through a 20 u sugar pile to pry the floor; the pile keeps its sugar.
+    // DV983 (PF6 G3): a crowbar reaches through a 20 u sugar pile to pry the floor; the pile keeps its sugar.
     [Fact]
     public void PF6_G3_a_crowbar_pries_the_floor_under_a_small_powder_pile()
     {
@@ -487,7 +487,7 @@ public class PuddleToolPassThroughGameplayTests
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 
-    // DV964 (PF6 G4): a 120 u pile covers its tile and keeps the crowbar's click; scooped down to 90 u, the crowbar reaches the floor again.
+    // DV983 (PF6 G4): a 120 u pile covers its tile and keeps the crowbar's click; scooped down to 90 u, the crowbar reaches the floor again.
     [Fact]
     public void PF6_G4_a_full_powder_pile_keeps_the_crowbar_until_it_is_scooped_below_full()
     {

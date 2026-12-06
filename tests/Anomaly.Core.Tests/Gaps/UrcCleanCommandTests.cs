@@ -13,7 +13,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV973: the dev command <c>clean</c> washes every tile of an area or a whole level with tg's mop wash (<c>CLEAN_SCRUB</c>, acid
+/// DV992: the dev command <c>clean</c> washes every tile of an area or a whole level with tg's mop wash (<c>CLEAN_SCRUB</c>, acid
 /// coats included) and deletes any URC puddle, powder pile or fuel pool left, <c>dev.clean_tiles_per_tick</c> tiles a tick
 /// through the scheduler, one clean at a time. The replies after the first go to the world log from the console.
 /// </summary>

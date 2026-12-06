@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV939 through a real server: stepping onto a floor puddle in shoes touches nothing; barefoot, or crawling in shoes, 1 u
+/// DV958 through a real server: stepping onto a floor puddle in shoes touches nothing; barefoot, or crawling in shoes, 1 u
 /// of the mix goes onto the skin through tg's touch exposure (trans_to with TOUCH). The steps are staged moves; what is
 /// tested is the puddle's answer to someone entering its tile.
 /// </summary>

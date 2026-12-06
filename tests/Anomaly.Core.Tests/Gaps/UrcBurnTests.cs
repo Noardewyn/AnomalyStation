@@ -12,10 +12,10 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV951: a floor puddle or an open drink that holds something that can burn is lit by fire or a flame and burns at tg's burner
+/// DV970: a floor puddle or an open drink that holds something that can burn is lit by fire or a flame and burns at tg's burner
 /// rate times burn.rate_multiplier, releasing its fuel's energy into its tile's air (times burn.energy_multiplier) with O2 used
 /// and CO2 and water vapor made. "A tick" is one burn step: the component's process, called by hand where a test reads the
-/// air before and after it, so no other SSobj step (DV936's conduction) falls between the two reads.
+/// air before and after it, so no other SSobj step (DV955's conduction) falls between the two reads.
 /// </summary>
 public class UrcBurnTests
 {

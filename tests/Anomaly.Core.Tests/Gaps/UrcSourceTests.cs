@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV952, DV953, DV950 in a sealed toy room of iron floor: a floor home (fuel pool, solid decal, real blood splatter) receives
+/// DV971, DV972, DV969 in a sealed toy room of iron floor: a floor home (fuel pool, solid decal, real blood splatter) receives
 /// only what its source gives up. A mop's tenfold wetting fills nothing and its stroke's share moves; a foam or chemical smoke
 /// fills homes from its carried load; fuel that lands without tg's exposure goes to the pool. A splatter of a blood that is not
 /// blood is look only. Gibs hold blood only when the body goes with them.
@@ -186,7 +186,7 @@ public class UrcSourceTests
         RunOut<obj_effect_particle_effect_fluid_foam>(r);
         r.In(() =>
         {
-            // tg's doses go on after the carried load is spent (DV948, FoamResidueTests.O4), so only the pools are bounded by it
+            // tg's doses go on after the carried load is spent (DV967, FoamResidueTests.O4), so only the pools are bounded by it
             _output.WriteLine($"R5: pools {Pooled():0.###} u, dosed {group.dm_dosed:0.###} u, sum {Pooled() + group.dm_dosed:0.###} u");
             Assert.True(group.dm_dosed > 0, "the dummy was dosed");
             Assert.True(Pooled() <= 50 * FOAM_REAGENT_SCALE + 0.01f, $"pools hold {Pooled()} u");
@@ -412,7 +412,7 @@ public class UrcSourceTests
         r.AssertNoRuntimes();
     }
 
-    // DV969: the acid stays in the puddle, which feeds the coat (its volume reads the puddle's acid, so it is not counted again).
+    // DV988: the acid stays in the puddle, which feeds the coat (its volume reads the puddle's acid, so it is not counted again).
     [Fact]
     public void R15_xeno_acid_stays_in_a_puddle_that_feeds_its_coat_and_its_splatter_is_only_a_look()
     {

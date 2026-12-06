@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV970: a reagent storm is an endless outside source. Each hit on a tile, a thing on it or an open container carries the storm's
+/// DV989: a reagent storm is an endless outside source. Each hit on a tile, a thing on it or an open container carries the storm's
 /// 5 u (WEATHER_REAGENT_VOLUME) times <c>weather.hit_scale</c>; the floor homes it fills take that much without draining the storm's
 /// holder; mobs keep tg's 5 u TOUCH exposure; a shower still draws from its own holder. "One storm tick" on a tile or mob is a direct
 /// call of tg's <c>weather_act_turf</c> or <c>weather_act_mob</c> on a storm made with tg's constructor.

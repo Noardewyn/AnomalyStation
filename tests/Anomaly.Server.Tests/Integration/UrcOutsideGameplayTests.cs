@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV971 through a real server, on the floor-puddle bench: the pen's air is removed (its windows keep it at 0 kPa) and the Chemist
+/// DV990 through a real server, on the floor-puddle bench: the pen's air is removed (its windows keep it at 0 kPa) and the Chemist
 /// wears an EVA suit, helmet and breath mask on an emergency oxygen tank. With <c>urc outside.fade_half_life 60</c> sent from the
 /// console, a splash of orange juice onto the pen's far tile halves in a minute and puts no gas in the air. With the pen in a
 /// station area (VF), a splash of water dries into the pen's air as vapor.

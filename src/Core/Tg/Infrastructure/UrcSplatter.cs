@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: a blood splatter holds units only of real blood (DV953).
+// Anomaly Station code, not a translation of tg: a blood splatter holds units only of real blood (DV972).
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -10,12 +10,12 @@ namespace Anomaly.Core.Tg;
 
 public partial class obj_effect_decal_cleanable_blood
 {
-    /// <summary>The look-only part of <c>bloodiness</c>: what reagents that are not blood but carry tg's blood element added (DV953).</summary>
+    /// <summary>The look-only part of <c>bloodiness</c>: what reagents that are not blood but carry tg's blood element added (DV972).</summary>
     public float dm_unbacked;
 }
 
 /// <summary>
-/// DV953: real blood (<see cref="datum_reagent_blood"/>) in a splatter is a floor home under the source rule
+/// DV972: real blood (<see cref="datum_reagent_blood"/>) in a splatter is a floor home under the source rule
 /// (<see cref="UrcSource.GiveUp"/>). Every other reagent with tg's blood element (synthetic oil, xeno acid, slime jelly and the
 /// rest) makes tg's splatter as look only, <see cref="obj_effect_decal_cleanable_blood.dm_unbacked"/>, and keeps its units in
 /// its own form.

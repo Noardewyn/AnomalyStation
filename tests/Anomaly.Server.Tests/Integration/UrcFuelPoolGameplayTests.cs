@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV952 through a real server, in MetaStation's janitor closet: a chemist splashes welding fuel on the floor, where tg's fuel
+/// DV971 through a real server, in MetaStation's janitor closet: a chemist splashes welding fuel on the floor, where tg's fuel
 /// pool keeps every unit, lights it with a welder, and sprays it out with an extinguisher, leaving the rest of the fuel.
 /// </summary>
 public class UrcFuelPoolGameplayTests

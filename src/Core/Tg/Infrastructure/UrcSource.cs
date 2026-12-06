@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: a floor home receives only the units its source gives up (DV952, DV953, DV955).
+// Anomaly Station code, not a translation of tg: a floor home receives only the units its source gives up (DV971, DV972, DV974).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -55,7 +55,7 @@ public static class UrcSource
             return take;
         }
         if (holder.dm_endless)
-            return units; // DEVIATION(DV970): a reagent storm gives each home what its hit carries and never runs dry
+            return units; // DEVIATION(DV989): a reagent storm gives each home what its hit carries and never runs dry
         return Dm.num(await holder.remove_reagent(reagent.type, min(units, Dm.num(reagent.volume))));
     }
 

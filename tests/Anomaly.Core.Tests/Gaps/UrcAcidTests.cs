@@ -12,9 +12,9 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV969: on a floor, acid stays as liquid in the puddle, a damp powder pile or the industrial-waste goo, and tg's coating on
+/// DV988: on a floor, acid stays as liquid in the puddle, a damp powder pile or the industrial-waste goo, and tg's coating on
 /// that tile reads its volume and power from them, spends from them what it uses, and does not decay by itself; a puddle with
-/// acid.coat_min_units of acid keeps its floor coated. Coats elsewhere are tg's. DV948: foam.residue_share scales a foam's
+/// acid.coat_min_units of acid keeps its floor coated. Coats elsewhere are tg's. DV967: foam.residue_share scales a foam's
 /// residue and floor budget. "Total" is the acid in every feed plus every unfed floor coat (a fed coat holding none of
 /// its own); what moved onto items and mobs counts as used.
 /// </summary>
@@ -244,7 +244,7 @@ public class UrcAcidTests
     }
 
     // tg's water rule (acid.dm:235-240) kept as a state of the puddle: power = acidpwr × (acid + water) ÷ acid. Water dries
-    // (DV938), so the exact factors are checked in the same tick as each splash and the coat against the feed a tick later.
+    // (DV957), so the exact factors are checked in the same tick as each splash and the coat against the feed a tick later.
     [Fact]
     public void A7_water_joins_the_puddle_and_raises_the_coats_power_by_tgs_rule()
     {
@@ -439,7 +439,7 @@ public class UrcAcidTests
     public void A11_a_runner_crossing_the_puddle_takes_tgs_feet_burns_from_it_and_never_below_ten_units()
     {
         var r = Splashed(8451, "A11", (Sulfuric, 20));
-        Tune(r, "puddle.touch_units", 0); // the barefoot touch (DV939) would take its own share of the mix
+        Tune(r, "puddle.touch_units", 0); // the barefoot touch (DV958) would take its own share of the mix
         r.Step(2 * Second);
         var runner = r.In(() =>
         {

@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: liquid carpet uses a unit a tile (DV961).
+// Anomaly Station code, not a translation of tg: liquid carpet uses a unit a tile (DV980).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV961): in tg any amount of liquid carpet carpets the tile it touches and all of it is used (other_reagents.dm:2022).
+// DEVIATION(DV980): in tg any amount of liquid carpet carpets the tile it touches and all of it is used (other_reagents.dm:2022).
 // Here a tile uses carpet.units_per_tile; a share under carpet.round_up_from on a bare tile vanishes without carpeting it;
 // the rest stays liquid and carpets the tiles it spreads to.
 public static class UrcCarpet

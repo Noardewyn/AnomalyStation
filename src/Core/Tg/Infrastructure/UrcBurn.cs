@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: floor puddles and open drinks that burn, releasing the energy of their fuel (DV951).
+// Anomaly Station code, not a translation of tg: floor puddles and open drinks that burn, releasing the energy of their fuel (DV970).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -20,7 +20,7 @@ public static class UrcBurn
     public const float MinimumOxygen = 0.5f;
 
     /// <summary>
-    /// DV951: whether <paramref name="holder"/> can burn. Each reagent's tg <c>burn</c> runs first, as tg's burner does
+    /// DV970: whether <paramref name="holder"/> can burn. Each reagent's tg <c>burn</c> runs first, as tg's burner does
     /// (chemistry/items.dm:274), and may set its <c>burning_temperature</c>. A reagent can burn when that is at least
     /// FIRE_MINIMUM_TEMPERATURE_TO_EXIST, it is not a soup, it has an energy class, and, for an alcohol, the holder's strength
     /// (the sum of max(0, boozepwr) times units, over all units) is at least <c>burn.alcohol_threshold</c>. Fills <paramref name="burning"/>
@@ -31,7 +31,7 @@ public static class UrcBurn
         burning.Clear();
         heat = 0;
         var reagents = Dm.each_cast<datum_reagent>(holder.reagent_list).ToArray();
-        // DEVIATION(DV963): firefighting foam dilutes a mix as more water than its units.
+        // DEVIATION(DV982): firefighting foam dilutes a mix as more water than its units.
         float foam = Dm.num(holder.get_reagent_amount(typeof(datum_reagent_firefighting_foam)));
         float strength = holder.total_volume > 0
             ? reagents.OfType<datum_reagent_consumable_ethanol>().Sum(r => Math.Max(0, r.boozepwr) * Dm.num(r.volume))
@@ -56,7 +56,7 @@ public static class UrcBurn
     public readonly record struct Yield(float Joules, float Oxygen, float CarbonDioxide, float WaterVapor);
 
     /// <summary>
-    /// DV951: the energy class table. Real-world lower heating values per unit (1 u = 0.901 mL, URC's 1/20 mol of water), times
+    /// DV970: the energy class table. Real-world lower heating values per unit (1 u = 0.901 mL, URC's 1/20 mol of water), times
     /// <c>burn.energy_multiplier</c>; liquid plasma burns as tg's own plasma fire and is not multiplied. The products are
     /// stoichiometry, the matter ledger, so they are fixed.
     /// </summary>
@@ -97,7 +97,7 @@ public static class UrcBurn
     }
 
     /// <summary>
-    /// DV951: <paramref name="units"/> of liquid at <paramref name="liquidTemperature"/> share their heat (tg's 200 J/K a unit)
+    /// DV970: <paramref name="units"/> of liquid at <paramref name="liquidTemperature"/> share their heat (tg's 200 J/K a unit)
     /// fully with <paramref name="air"/> before they burn, so the heat the liquid stored goes to the air.
     /// </summary>
     public static void ReleaseStoredHeat(datum_gas_mixture air, float units, float liquidTemperature)
@@ -108,14 +108,14 @@ public static class UrcBurn
     }
 
     /// <summary>
-    /// DV951: the volume of a hotspot at <paramref name="flame"/> whose active-mode sample (its share of <paramref name="air"/>
+    /// DV970: the volume of a hotspot at <paramref name="flame"/> whose active-mode sample (its share of <paramref name="air"/>
     /// set to its temperature, LINDA_fire.dm:193-198) injects exactly <paramref name="energy"/>, at most tg's 125 L.
     /// </summary>
     public static float FlameVolume(float energy, datum_gas_mixture air, float flame)
         => clamp(Dm.num(air.volume) * energy / (Dm.num(air.heat_capacity()) * (flame - air.temperature)), 0, HotspotVolume);
 
     /// <summary>
-    /// DV951: lights <paramref name="container"/>, a floor puddle or an open drink, when it can burn and is not burning. With a
+    /// DV970: lights <paramref name="container"/>, a floor puddle or an open drink, when it can burn and is not burning. With a
     /// <paramref name="tool"/>, only one whose <c>ignition_effect</c> gives a message lights it, and that message shows as tg's
     /// fireplace shows it (fireplace.dm:55-57). Returns whether it lit.
     /// </summary>
@@ -136,16 +136,16 @@ public static class UrcBurn
         return true;
     }
 
-    /// <summary>DV951: a cup that burns: a drink (<see cref="DrinkContainers.IsDrink"/>), open and not sealed.</summary>
+    /// <summary>DV970: a cup that burns: a drink (<see cref="DrinkContainers.IsDrink"/>), open and not sealed.</summary>
     public static bool IsOpenDrink(obj_item_reagent_containers_cup cup)
         => DrinkContainers.IsDrink(cup) && Dm.truthy(cup.is_open_container()) && !Dm.truthy(Dm.bitand(((datum_reagents)cup.reagents).flags, SEALED_CONTAINER));
 }
 
-// DEVIATION(DV951): a burning puddle, open drink or fuel pool burns its fuel by its energy (DV952 for the pool).
+// DEVIATION(DV970): a burning puddle, open drink or fuel pool burns its fuel by its energy (DV971 for the pool).
 /// <summary>
 /// A burning puddle or open drink. Each SSobj tick it burns tg's burner amount times burn.rate_multiplier, releases that fuel's
 /// energy into its tile's air with oxygen used and CO2 and water vapor made, and a puddle keeps a hotspot sized to carry that
-/// energy and lights the puddles beside it. Water or foam on a puddle's tile, or an extinguisher, puts it out. DV952: tg's fuel
+/// energy and lights the puddles beside it. Water or foam on a puddle's tile, or an extinguisher, puts it out. DV971: tg's fuel
 /// pool burns the same way, as a floor liquid; going out clears its burning flag, and an empty pool is deleted.
 /// </summary>
 [DmPath("/datum/component/urc_burning")]
@@ -155,7 +155,7 @@ public partial class datum_component_urc_burning : datum_component
 
     public override async DmTask<object> Initialize(params object[] __extra)
     {
-        // DV964: a powder pile burns as a puddle does.
+        // DV983: a powder pile burns as a puddle does.
         if (parent is not (obj_effect_decal_cleanable_mixed_spill or obj_effect_decal_cleanable_powder_pile or obj_effect_decal_cleanable_fuel_pool or obj_item_reagent_containers_cup))
             return COMPONENT_INCOMPATIBLE;
         START_PROCESSING(SSobj, this);
@@ -229,7 +229,7 @@ public partial class datum_component_urc_burning : datum_component
         float oxygenLeft = Dm.num(air.moles[typeof(datum_gas_oxygen)]) - UrcBurn.MinimumOxygen;
         if (oxygenUse > oxygenLeft)
             burns = burns.Select(b => b with { units = b.units * oxygenLeft / oxygenUse }).ToList();
-        // DV952: a fuel pool never takes heat from the air (no DV936), so it has no stored heat to give back; a puddle and a pile (DV964) do.
+        // DV971: a fuel pool never takes heat from the air (no DV955), so it has no stored heat to give back; a puddle and a pile (DV983) do.
         if (container is obj_effect_decal_cleanable_mixed_spill or obj_effect_decal_cleanable_powder_pile)
             UrcBurn.ReleaseStoredHeat(air, burns.Sum(b => b.units), holder.chem_temp);
         foreach (var (type, units, _) in burns)
@@ -260,8 +260,8 @@ public partial class datum_component_urc_burning : datum_component
     }
 
     /// <summary>
-    /// Lights the puddles, powder piles (DV964) and fuel pools beside a burning puddle, as tg's fuel pool lights its neighbours (fuel.dm:69-77); a
-    /// burning pool runs that tg proc itself, which DV952 extends to puddles.
+    /// Lights the puddles, powder piles (DV983) and fuel pools beside a burning puddle, as tg's fuel pool lights its neighbours (fuel.dm:69-77); a
+    /// burning pool runs that tg proc itself, which DV971 extends to puddles.
     /// </summary>
     public void ignite_others()
     {

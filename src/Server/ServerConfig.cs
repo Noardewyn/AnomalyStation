@@ -127,13 +127,13 @@ public sealed class ServerConfig
     public float SpreadScale { get; init; } = DefaultSpreadScale;
 
     /// <summary>
-    /// DV942, DV943: the config file's <c>BOIL_RULE</c> lines (<c>REAGENT_PATH GAS_ID MOL_PER_UNIT KELVIN|ANY [FLOOR]</c>), which
+    /// DV961, DV962: the config file's <c>BOIL_RULE</c> lines (<c>REAGENT_PATH GAS_ID MOL_PER_UNIT KELVIN|ANY [FLOOR]</c>), which
     /// replace the built-in rules of what boils off (<see cref="Anomaly.Core.Tg.BoilTable.DefaultRules"/>); null: none.
     /// </summary>
     public IReadOnlyList<Anomaly.Core.Tg.BoilRule> BoilRules { get; init; }
 
     /// <summary>
-    /// DV942: the config file's <c>BOIL_VESSEL</c> lines (a cup type path, its subtypes included), which replace the built-in cups
+    /// DV961: the config file's <c>BOIL_VESSEL</c> lines (a cup type path, its subtypes included), which replace the built-in cups
     /// that boil open (<see cref="Anomaly.Core.Tg.BoilTable.DefaultVessels"/>); null: none.
     /// </summary>
     public IReadOnlyList<Type> BoilVessels { get; init; }
@@ -602,7 +602,7 @@ public sealed class ServerConfig
         return true;
     }
 
-    // DV942, DV943: the config file's keys that may appear on many lines, each line one entry.
+    // DV961, DV962: the config file's keys that may appear on many lines, each line one entry.
     private static readonly string[] Repeatable = ["boil_rule", "boil_vessel"];
 
     // tg's LoadEntries: "#" comments, KEY value (the key case-insensitive, the value after the first space), a bare KEY a flag.

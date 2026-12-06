@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: the chlorine and fluorine gases of DV968, breathed in or taken through bare skin as their reagents.
+// Anomaly Station code, not a translation of tg: the chlorine and fluorine gases of DV987, breathed in or taken through bare skin as their reagents.
 using System.Collections.Immutable;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -11,7 +11,7 @@ using static Anomaly.Core.Tg.Defines;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV968): chlorine gas, which tg does not have. Its specific heat is the real Cl2's (about 34 J/mol K) scaled by tg's oxygen ratio (20 against 29).
+// DEVIATION(DV987): chlorine gas, which tg does not have. Its specific heat is the real Cl2's (about 34 J/mol K) scaled by tg's oxygen ratio (20 against 29).
 [DmPath("/datum/gas/chlorine")]
 public partial class datum_gas_chlorine : datum_gas
 {
@@ -23,13 +23,13 @@ public partial class datum_gas_chlorine : datum_gas
         rarity = 1;
         desc = "A pale yellow, choking gas. It burns the skin and the lungs.";
         primary_color = "#FFFB89";
-        // DEVIATION(DV968): the stock client has this amber overlay in atmospherics.dmi.
+        // DEVIATION(DV987): the stock client has this amber overlay in atmospherics.dmi.
         gas_overlay = "nitryl_old";
         moles_visible = MOLES_GAS_VISIBLE;
     }
 }
 
-// DEVIATION(DV968): fluorine gas, which tg does not have. Its specific heat is the real F2's (about 31 J/mol K) scaled as chlorine's.
+// DEVIATION(DV987): fluorine gas, which tg does not have. Its specific heat is the real F2's (about 31 J/mol K) scaled as chlorine's.
 [DmPath("/datum/gas/fluorine")]
 public partial class datum_gas_fluorine : datum_gas
 {
@@ -41,7 +41,7 @@ public partial class datum_gas_fluorine : datum_gas
         rarity = 1;
         desc = "A pale, violently reactive gas. Poisonous to breathe or touch.";
         primary_color = COLOR_GRAY;
-        // DEVIATION(DV968): the stock client has this pale overlay in atmospherics.dmi.
+        // DEVIATION(DV987): the stock client has this pale overlay in atmospherics.dmi.
         gas_overlay = "chem_gas_old";
         moles_visible = MOLES_GAS_VISIBLE;
     }
@@ -49,7 +49,7 @@ public partial class datum_gas_fluorine : datum_gas
 
 public partial class obj_item_organ_lungs
 {
-    // DEVIATION(DV968): breathed chlorine or fluorine becomes its reagent in the body, as tg's lungs turn freon and healium into theirs.
+    // DEVIATION(DV987): breathed chlorine or fluorine becomes its reagent in the body, as tg's lungs turn freon and healium into theirs.
     public virtual async DmTask urc_breathe_chlorine(mob_living_carbon breather = null, datum_gas_mixture breath = null, object pp = null, object old_pp = null) =>
         await urc_breathe_halogen(breather, breath, pp, typeof(datum_gas_chlorine), typeof(datum_reagent_chlorine));
 
@@ -74,7 +74,7 @@ public partial class obj_item_organ_lungs
 }
 
 /// <summary>
-/// DV968: chlorine and fluorine as gases. Their reagents boil into them (<see cref="BoilTable.DefaultRules"/>); breathed in
+/// DV987: chlorine and fluorine as gases. Their reagents boil into them (<see cref="BoilTable.DefaultRules"/>); breathed in
 /// (the lungs' <c>urc_breathe_*</c>) or on uncovered skin (<see cref="Contact"/>) the gas becomes the reagent in the body, at
 /// 1/20 mol a unit, which then acts as tg's does there.
 /// </summary>

@@ -12,8 +12,8 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV952: welding fuel and oil splashed on a floor keep every unit in tg's fuel pool, which spreads over capacity as a puddle
-/// does, and a lit pool burns by DV951's accounting: tg's ways of lighting it, its neighbours lit, water or an extinguisher
+/// DV971: welding fuel and oil splashed on a floor keep every unit in tg's fuel pool, which spreads over capacity as a puddle
+/// does, and a lit pool burns by DV970's accounting: tg's ways of lighting it, its neighbours lit, water or an extinguisher
 /// putting it out. "A tick" is one burn step: the burning component's process, called by hand where a test reads the air
 /// around it.
 /// </summary>

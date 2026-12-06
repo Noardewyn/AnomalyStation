@@ -123,7 +123,7 @@ internal static class GapsHarness
 
     /// <summary>
     /// Steps <paramref name="r"/> one tick at a time until the flour-paste reaction in the puddle on (x, y) has stopped, its flour or
-    /// its water used up (DV967: an ordinary reaction, over ticks, while the water also dries), at most 10 s. Returns the ticks taken;
+    /// its water used up (DV986: an ordinary reaction, over ticks, while the water also dries), at most 10 s. Returns the ticks taken;
     /// asserts it stopped.
     /// </summary>
     public static int UntilPasteMade(AudioRoom r, int x, int y)

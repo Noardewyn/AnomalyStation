@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV944 through a real server, in MetaStation's janitor closet at 250 K: a splash of water freezes by tg's ice recipe, the
+/// DV963 through a real server, in MetaStation's janitor closet at 250 K: a splash of water freezes by tg's ice recipe, the
 /// tile is ice and the player slips crossing it, and kneeling to drink from the frozen puddle finds it frozen solid.
 /// </summary>
 public class PuddleIceGameplayTests
@@ -111,7 +111,7 @@ public class PuddleIceGameplayTests
         using (world.World.Enter())
         {
             _output.WriteLine($"G2: {ice} -> {Amount(puddle, typeof(datum_reagent_consumable_ice))} u ice; chat: {string.Join(" | ", chat.Where(c => c.Contains("frozen", StringComparison.Ordinal)))}");
-            Assert.Equal(ice - obj_effect_decal_cleanable_mixed_spill.Touch, Amount(puddle, typeof(datum_reagent_consumable_ice)), 0.01f); // DV958: the hand touches the puddle first
+            Assert.Equal(ice - obj_effect_decal_cleanable_mixed_spill.Touch, Amount(puddle, typeof(datum_reagent_consumable_ice)), 0.01f); // DV977: the hand touches the puddle first
             Assert.Equal(runtimes, world.World.RuntimeErrorCount);
         }
         Assert.Contains(chat, line => line.Contains("frozen solid", StringComparison.Ordinal));

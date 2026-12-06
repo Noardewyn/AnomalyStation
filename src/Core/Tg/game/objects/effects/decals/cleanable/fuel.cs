@@ -32,14 +32,14 @@ public partial class obj_effect_decal_cleanable_fuel_pool : obj_effect_decal_cle
             if (pool == this)
                 continue;
             pool.burn_amount = Math.Max(Math.Min(pool.burn_amount + Dm.num(burn_stacks), 10), 1);
-            UrcFuelPool.Seed(pool, Dm.num(burn_stacks)); // DEVIATION(DV952): the old pool gains 5 u of fuel per burn stack.
+            UrcFuelPool.Seed(pool, Dm.num(burn_stacks)); // DEVIATION(DV971): the old pool gains 5 u of fuel per burn stack.
             return INITIALIZE_HINT_QDEL;
         }
 
         if (Dm.truthy(burn_stacks))
             burn_amount = Math.Max(Math.Min(Dm.num(burn_stacks), 10), 1);
-        create_reagents(UrcTunables.PuddleCapacity.Value); // DEVIATION(DV952): a pool holds its fuel as units.
-        UrcFuelPool.Seed(this, burn_amount); // DEVIATION(DV952): a pool made without fuel holds 5 u per burn_amount.
+        create_reagents(UrcTunables.PuddleCapacity.Value); // DEVIATION(DV971): a pool holds its fuel as units.
+        UrcFuelPool.Seed(this, burn_amount); // DEVIATION(DV971): a pool made without fuel holds 5 u per burn_amount.
 
         return INITIALIZE_HINT_LATELOAD;
     }
@@ -69,7 +69,7 @@ public partial class obj_effect_decal_cleanable_fuel_pool : obj_effect_decal_cle
         if (Dm.truthy(burning))
             return;
         burning = TRUE;
-        UrcFuelPool.Ignite(this); // DEVIATION(DV952): a pool burns by step 7's energy accounting; burn_process is no longer called.
+        UrcFuelPool.Ignite(this); // DEVIATION(DV971): a pool burns by step 7's energy accounting; burn_process is no longer called.
     }
 
     /**
@@ -103,7 +103,7 @@ public partial class obj_effect_decal_cleanable_fuel_pool : obj_effect_decal_cle
         foreach (obj_effect_decal_cleanable_fuel_pool oil in Dm.each<obj_effect_decal_cleanable_fuel_pool>(range(1, get_turf(this))))
             oil.ignite();
         foreach (obj_effect_decal_cleanable_mixed_spill puddle in Dm.each<obj_effect_decal_cleanable_mixed_spill>(range(1, get_turf(this))))
-            Waiting.Detach(UrcBurn.TryLight(puddle, null, null)); // DEVIATION(DV952): pools and burning puddles light each other.
+            Waiting.Detach(UrcBurn.TryLight(puddle, null, null)); // DEVIATION(DV971): pools and burning puddles light each other.
     }
 
     // tg: code/game/objects/effects/decals/cleanable/fuel.dm:81

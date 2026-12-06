@@ -14,7 +14,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// Every live tg reaction (DV934), started in a floor puddle, each in a freshly booted toy room of its own with one player in
+/// Every live tg reaction (DV953), started in a floor puddle, each in a freshly booted toy room of its own with one player in
 /// a corner to hear it. A reaction gets its required reagents and catalysts at ten times the recipe, at its required
 /// temperature, then half a second of ticks. The test checks nothing throws, no runtime is logged, and the puddle's holder
 /// stays consistent (its total is the sum of its reagents, none negative). Reactions that need a container of their own are

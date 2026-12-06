@@ -54,13 +54,13 @@ STATION_TRAITS
 ## the command line turns it off for one run).
 REAL_DATE
 
-## DV942, DV943: what boils off a floor puddle, or an open drink or vessel, into the tile's air. Each BOIL_RULE is
+## DV961, DV962: what boils off a floor puddle, or an open drink or vessel, into the tile's air. Each BOIL_RULE is
 ## REAGENT_PATH GAS_ID MOL_PER_UNIT KELVIN|ANY [FLOOR]: the reagent itself (not its subtypes) leaves at once as that gas at or above
 ## KELVIN (ANY: at any temperature); FLOOR: from a floor only, never from a container. tg's oxygen, nitrogen, carbon dioxide and
 ## nitrous oxide reagents and liquid plasma keep tg's rules and cannot be listed. Each BOIL_VESSEL is a cup type, its subtypes
 ## included, that boils while open; every other cup keeps its liquid however hot. Any line of a key replaces all of that key's
 ## built-in entries, which are these; a line that cannot be read is reported and skipped. Keep water's MOL_PER_UNIT at 0.05:
-## its steam condenses back (DV941) at 20 u a mole, so any other value makes or loses water on the round trip.
+## its steam condenses back (DV960) at 20 u a mole, so any other value makes or loses water on the round trip.
 #BOIL_RULE /datum/reagent/water water_vapor 0.05 373.15
 #BOIL_RULE /datum/reagent/hydrogen hydrogen 0.05 20.28 FLOOR
 #BOIL_RULE /datum/reagent/halon halon 0.05 215.4 FLOOR

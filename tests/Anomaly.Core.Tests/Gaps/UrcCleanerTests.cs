@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV972: a floor landing that carries more than 0 and less than 1 u of space cleaner (tg's wash amount) uses it up in the
+/// DV991: a floor landing that carries more than 0 and less than 1 u of space cleaner (tg's wash amount) uses it up in the
 /// cleaning; from 1 u on, tg's wash (exposed) or the puddle (unexposed) as before. The test is the landing's own cleaner, not
 /// the tile's. Every check but the foam's runs in one tick.
 /// </summary>
@@ -71,7 +71,7 @@ public class UrcCleanerTests
         return puddle;
     }
 
-    /// <summary>A dummy on (X, Y) with <paramref name="units"/> of space cleaner in the stomach vomits (tg's purge, then DV946's clear).</summary>
+    /// <summary>A dummy on (X, Y) with <paramref name="units"/> of space cleaner in the stomach vomits (tg's purge, then DV965's clear).</summary>
     private void Vomits(string row, ulong seed, float units, Action<float> check)
     {
         var r = Room(seed);

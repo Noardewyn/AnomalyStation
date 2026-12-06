@@ -8,7 +8,7 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV932 through a real server: a player right-clicks a floor puddle with an empty syringe (tg's draw, syringes.dm:96).
+/// DV951 through a real server: a player right-clicks a floor puddle with an empty syringe (tg's draw, syringes.dm:96).
 /// The sample has the puddle's proportions, and the puddle loses exactly what the syringe took.
 /// </summary>
 public class PuddleSyringeGameplayTests

@@ -12,10 +12,10 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV958: a bare hand on a floor puddle. Every empty-hand click touches it first (puddle.touch_units by tg's touch exposure);
+/// DV977: a bare hand on a floor puddle. Every empty-hand click touches it first (puddle.touch_units by tg's touch exposure);
 /// a left click with combat mode off then drinks; combat mode on or a right click only touches; an Alt-click flicks a few
 /// units about, a share back onto the user and the rest onto random neighboring tiles, people first, in place of tg's loot
-/// panel. Orange juice stands in for water where volumes are counted: a water puddle dries 1.5 s a unit (DV938).
+/// panel. Orange juice stands in for water where volumes are counted: a water puddle dries 1.5 s a unit (DV957).
 /// </summary>
 public class PuddleHandTests
 {

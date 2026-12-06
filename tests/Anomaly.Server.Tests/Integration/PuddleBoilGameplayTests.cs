@@ -13,9 +13,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV942 through a real server, in MetaStation's janitor closet: a lit welder held to a water puddle or a glass of water boils
-/// the water off as vapor once the liquid passes 100 C, and a beaker keeps its water however hot. With DV941 the steam comes
-/// back as water, so the closet loses none. DV943: hydrogen splashed on the floor leaves as hydrogen gas.
+/// DV961 through a real server, in MetaStation's janitor closet: a lit welder held to a water puddle or a glass of water boils
+/// the water off as vapor once the liquid passes 100 C, and a beaker keeps its water however hot. With DV960 the steam comes
+/// back as water, so the closet loses none. DV962: hydrogen splashed on the floor leaves as hydrogen gas.
 /// </summary>
 public class PuddleBoilGameplayTests
 {
@@ -190,7 +190,7 @@ public class PuddleBoilGameplayTests
         float vapour;
         using (c.World.World.Enter())
         {
-            // DV951 would light the neat vodka the boil leaves; this test is about the boil, so the vodka is kept from lighting
+            // DV970 would light the neat vodka the boil leaves; this test is about the boil, so the vodka is kept from lighting
             Assert.True(UrcTunables.Set(c.World.World, UrcTunables.BurnAlcoholThreshold, 100));
             glass = Dm.@new<obj_item_reagent_containers_cup_glass_drinkingglass>(Assert.IsAssignableFrom<turf_open_floor>(locate(148, 107, 1)));
             Waiting.NoSleep(Holder(glass).add_reagent(typeof(datum_reagent_water), 15));

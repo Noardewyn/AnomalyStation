@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.Builtins;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV933 through a real server on MetaStation: a player with a crowbar clicks the janitor closet's cart and waits out tg's
+/// DV952 through a real server on MetaStation: a player with a crowbar clicks the janitor closet's cart and waits out tg's
 /// five-second do_after (janitor.dm:251-263). The load is exposed to the tile once, as in tg; the juice and the sugar stay as a
 /// puddle and the oxygen becomes gas (other_reagents.dm:999).
 /// </summary>
@@ -23,7 +23,7 @@ public class CartCrowbarDumpGameplayTests
     private static void Add<T>(atom a, float units) where T : datum_reagent =>
         Waiting.NoSleep(Holder(a).add_reagent(typeof(T), units));
 
-    // DV935: the closet's custodial floor drain, one tile north of the cart.
+    // DV954: the closet's custodial floor drain, one tile north of the cart.
     [MetaServerFact]
     public void The_closet_cart_rolled_onto_the_floor_drain_empties_without_a_puddle_or_a_wet_floor()
     {

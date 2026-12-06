@@ -161,11 +161,11 @@ public partial class obj_item_reagent_containers : obj_item
             return FALSE;
         if (!Dm.truthy(holder?.total_volume))
             return FALSE;
-        // DEVIATION(DV931): a splash aimed at a floor puddle lands on its floor.
+        // DEVIATION(DV950): a splash aimed at a floor puddle lands on its floor.
         target = FloorPuddle.SplashTarget(target);
 
         string punctuation = ismob(target) ? "!" : ".";
-        // DEVIATION(DV964): test a covering pile's dry pour by the same rule as a floor pour.
+        // DEVIATION(DV983): test a covering pile's dry pour by the same rule as a floor pour.
         turf pile_floor = target is obj_effect_decal_cleanable_powder_pile { Covers: true, loc: turf floor } ? floor : null;
         float dry_pour = Dm.num(PowderPile.IsDryPour(pile_floor ?? target, holder));
 
@@ -197,9 +197,9 @@ public partial class obj_item_reagent_containers : obj_item
             return TRUE;
         }
 
-        var spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(target, TOUCH)); // DEVIATION(DV953): what the tile effect spends
+        var spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(target, TOUCH)); // DEVIATION(DV972): what the tile effect spends
         log_combat(user, target, "splashed", holder.get_reagent_log_string());
-        // DEVIATION(DV931): on a solid floor the liquid stays as a puddle (what tg's tile effect spent is removed); anywhere
+        // DEVIATION(DV950): on a solid floor the liquid stays as a puddle (what tg's tile effect spent is removed); anywhere
         // else the clear runs as in tg.
         if (!await FloorPuddle.KeepOnFloor(target, holder, user, spent: spent))
             await holder.clear_reagents();
@@ -304,9 +304,9 @@ public partial class obj_item_reagent_containers : obj_item
         datum_reagents holder = (datum_reagents)reagents;
         if (holder == null || !Dm.truthy(holder.total_volume) || (!Dm.truthy(is_open_container()) && !Dm.truthy(allow_closed_splash)) || Dm.truthy(Dm.bitand(holder.flags, NO_SPLASH)))
             return;
-        float dry_pour = Dm.num(PowderPile.IsDryPour(target, holder)); // DEVIATION(DV964): sample the contents before exposure.
-        Dictionary<Type, float> absorbed = null; // DEVIATION(DV931): what the splashed mob soaks up, which the floor does not also keep
-        Dictionary<Type, float> spent = null; // DEVIATION(DV953): what the tile effect turns into something else
+        float dry_pour = Dm.num(PowderPile.IsDryPour(target, holder)); // DEVIATION(DV983): sample the contents before exposure.
+        Dictionary<Type, float> absorbed = null; // DEVIATION(DV950): what the splashed mob soaks up, which the floor does not also keep
+        Dictionary<Type, float> spent = null; // DEVIATION(DV972): what the tile effect turns into something else
 
         if (ismob(target) && target.reagents != null)
         {
@@ -320,17 +320,17 @@ public partial class obj_item_reagent_containers : obj_item
                             span_userdanger(I18n.T("[] is splashed with something!", M)));
             if (splasher != null)
                 log_combat(splasher, M, "splashed", this, Dm.text("containing [] []", holder.get_reagent_log_string(), Dm.truthy(was_thrown) ? "(thrown)" : ""));
-            holder.dm_soaked = []; // DEVIATION(DV931): expose_mob notes there what soaks into the mob (FloorPuddle.NoteSoaked)
+            holder.dm_soaked = []; // DEVIATION(DV950): expose_mob notes there what soaks into the mob (FloorPuddle.NoteSoaked)
             try
             {
                 await holder.expose(target, TOUCH, splash_multiplier);
             }
             finally
             {
-                absorbed = holder.dm_soaked; // DEVIATION(DV931)
+                absorbed = holder.dm_soaked; // DEVIATION(DV950)
                 holder.dm_soaked = null;
             }
-            if (turf_splash_multiplier > 0) // DEVIATION(DV953): only this turf share can be spent, not what hit the mob
+            if (turf_splash_multiplier > 0) // DEVIATION(DV972): only this turf share can be spent, not what hit the mob
                 spent =await FloorPuddle.NotingSpent(holder, () => holder.expose(target_turf, TOUCH, turf_splash_multiplier)); // 1 - splash_multiplier because it's what didn't hit the target
         }
         else if (Dm.truthy(await bartender_check(target, splasher)) && Dm.truthy(was_thrown))
@@ -346,14 +346,14 @@ public partial class obj_item_reagent_containers : obj_item
                 message_admins(Dm.text("[] splashed (thrown) [] on [] in [].", ADMIN_LOOKUPFLW(splasher), english_list(((datum_reagents)reagents).reagent_list), target, ADMIN_VERBOSEJMP(target)));
             }
             visible_message(span_notice(I18n.T("[] spills its contents all over [].", this, target)));
-            spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(target, TOUCH)); // DEVIATION(DV953): a wall's coating is spent too
+            spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(target, TOUCH)); // DEVIATION(DV972): a wall's coating is spent too
             if (QDELETED(this))
                 return;
         }
 
         PowderPile.ShowPour(target, holder, Dm.truthy(dry_pour));
 
-        // DEVIATION(DV931): a thrown or smashed container's spill stays on the floor where it lands; anywhere else the clear
+        // DEVIATION(DV950): a thrown or smashed container's spill stays on the floor where it lands; anywhere else the clear
         // runs as in tg.
         if (!await FloorPuddle.KeepOnFloor(FloorPuddle.SpillFloor(this, target), holder, splasher, absorbed, spent))
             await holder.clear_reagents();

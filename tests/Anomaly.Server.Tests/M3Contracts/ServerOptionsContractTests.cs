@@ -27,7 +27,7 @@ public class ServerOptionsContractTests
         Assert.Equal(1f, CommandLog.Parse(text.Replace("spreadscale 0.5\n", ""), out error).ReplayConfig().SpreadScale);
     }
 
-    // DV942, DV943: BOIL_RULE and BOIL_VESSEL lines replace the built-in boil table; the shipped config lists the built-in entries
+    // DV961, DV962: BOIL_RULE and BOIL_VESSEL lines replace the built-in boil table; the shipped config lists the built-in entries
     [Fact]
     public void TheShippedConfigsBoilLinesAreTheBuiltInTable()
     {

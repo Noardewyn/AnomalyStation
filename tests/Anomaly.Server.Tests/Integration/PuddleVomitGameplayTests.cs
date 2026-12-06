@@ -31,7 +31,7 @@ public class datum_test_urc_vomit_probe : datum
 }
 
 /// <summary>
-/// DV945 and DV946 through a real server in MetaStation's janitor closet: a player drinks orange juice and then tg's organic slurry,
+/// DV964 and DV965 through a real server in MetaStation's janitor closet: a player drinks orange juice and then tg's organic slurry,
 /// throws up, and what each vomit purges from the stomach lands in the floor puddles under and in front of them.
 /// </summary>
 public class PuddleVomitGameplayTests(ITestOutputHelper output)
@@ -114,7 +114,7 @@ public class PuddleVomitGameplayTests(ITestOutputHelper output)
                 for (; checkedVomits < probe.Vomits.Count; checkedVomits++)
                 {
                     var (stomach, floorBefore, twoTiles) = probe.Vomits[checkedVomits];
-                    // DV946: the purge and the clear both land, so everything that left the stomach is on the floor
+                    // DV965: the purge and the clear both land, so everything that left the stomach is on the floor
                     float purged = stomach - (twoTiles ? AfterTile(AfterTile(stomach)) : AfterTile(stomach));
                     float landed = FloorJuice() - floorBefore;
                     output.WriteLine($"vomit {checkedVomits + 1}: stomach juice {stomach:0.###} u before, {(twoTiles ? "two tiles" : "one tile")}; purged {purged:0.###} u, landed {landed:0.###} u");

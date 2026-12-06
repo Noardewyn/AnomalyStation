@@ -301,10 +301,10 @@ public enum DevVerb : byte
     /// its affixes as the RPG loot event does. QUALITY is the +N or -N after the name.</summary>
     Fantasy,
 
-    /// <summary>DV949: <c>urc ...</c>, server URC settings and boiling points (<see cref="DevCommands.Urc"/>).</summary>
+    /// <summary>DV968: <c>urc ...</c>, server URC settings and boiling points (<see cref="DevCommands.Urc"/>).</summary>
     Urc,
 
-    /// <summary>DV973: <c>clean [RADIUS] | clean X Y Z [RADIUS] | clean all [Z] | clean stop</c>, the area cleaner
+    /// <summary>DV992: <c>clean [RADIUS] | clean X Y Z [RADIUS] | clean all [Z] | clean stop</c>, the area cleaner
     /// for testing (<see cref="DevCommands.Clean"/>).</summary>
     Clean,
 }
@@ -383,7 +383,7 @@ public static class DevCommandLine
     /// <summary>The hottest <c>air temp</c>.</summary>
     public const float MaxAirTemperature = 100000f;
 
-    /// <summary>DV973: the widest <c>clean</c> radius (MetaStation is 255 tiles a side) and the one used without a radius.</summary>
+    /// <summary>DV992: the widest <c>clean</c> radius (MetaStation is 255 tiles a side) and the one used without a radius.</summary>
     public const int MaxCleanRadius = 255, DefaultCleanRadius = 3;
 
     /// <summary>The widest <c>air</c> radius (the gas overlay's own).</summary>

@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV971 in a toy room of iron floor at 320 K (above water's condensation point, so no vapor condenses back): floor holders fade by
+/// DV990 in a toy room of iron floor at 320 K (above water's condensation point, so no vapor condenses back): floor holders fade by
 /// a half-life where their floor's air is at or below <c>outside.vacuum_kpa</c> (every reagent, vanishing with no gas) or on an
 /// outdoor area's floor with air (only gas-capable reagents, into the tile's air); nothing fades under reagent weather. Boiling
 /// makes gas only in the pressure's share of the threshold. A vacuum tile is one walled in on four sides with its air removed; a
@@ -167,7 +167,7 @@ public class UrcOutsideTests(ITestOutputHelper output)
         r.Step(10 * Second);
         float dried = before - r.In(() => Amount(p, typeof(datum_reagent_water)));
         float vapor = r.In(() => Moles(typeof(datum_gas_water_vapor)));
-        output.WriteLine($"F4: the fade tick removed {faded:0.000} u (expected {20 * (1 - MathF.Pow(0.5f, 10f / 60)):0.000}); DV938's drying then {dried:0.000} u in 10 s; vapor {vapor:0.0000} mol");
+        output.WriteLine($"F4: the fade tick removed {faded:0.000} u (expected {20 * (1 - MathF.Pow(0.5f, 10f / 60)):0.000}); DV957's drying then {dried:0.000} u in 10 s; vapor {vapor:0.0000} mol");
         Assert.Equal(20 * (1 - MathF.Pow(0.5f, 10f / 60)), faded, 0.05f);
         Assert.InRange(dried, 5, 8.5f);
         Assert.Equal(0, vapor, 0.0001f);
@@ -218,7 +218,7 @@ public class UrcOutsideTests(ITestOutputHelper output)
         var r = Room(8468);
         Outdoors(r);
         Tune(r, "outside.planet_half_life", 60);
-        Tune(r, "puddle.drying_seconds", 60); // DV938's slowest drying, so the fade shows
+        Tune(r, "puddle.drying_seconds", 60); // DV957's slowest drying, so the fade shows
         var p = Puddle(r, (typeof(datum_reagent_consumable_orangejuice), 10), (typeof(datum_reagent_water), 10));
         Run(r, 60);
         float juice = Juice(r, p), water = r.In(() => Amount(p, typeof(datum_reagent_water))), vapor = r.In(() => RoomMoles(typeof(datum_gas_water_vapor)));
@@ -350,7 +350,7 @@ public class UrcOutsideTests(ITestOutputHelper output)
 
     /// <summary>
     /// <see cref="Seal"/>s the tile at 0 kPa and moves it into a station area (a science lab): a spaced station floor (VF). The empty
-    /// air is set to <paramref name="kelvin"/>, which the next puddle takes; 320 K keeps its vapor from condensing back (DV941).
+    /// air is set to <paramref name="kelvin"/>, which the next puddle takes; 320 K keeps its vapor from condensing back (DV960).
     /// </summary>
     private static void Spaced(AudioRoom r, float kelvin = 320)
     {

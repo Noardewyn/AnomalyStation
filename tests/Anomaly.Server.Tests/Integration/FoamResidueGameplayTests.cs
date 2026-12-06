@@ -12,11 +12,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV948 through a real server on MetaStation. G1: in the central primary hallway a player primes a small foam grenade (1 u
+/// DV967 through a real server on MetaStation. G1: in the central primary hallway a player primes a small foam grenade (1 u
 /// fluorosurfactant, 40 u water), throws it 7 tiles down the hallway and steps 4 tiles back; the foam never reaches the player,
 /// and the water tg's reaction left, scaled, lands as puddles when it fades. G2: in the janitor closet, tg's cleaner grenade with
 /// the player standing in the foam; tg's foam reaction uses up the water, the player's doses come out of the space cleaner, and
-/// the little left, under tg's 1 u wash amount a tile, is used up in the cleaning as it lands (DV972): no cleaner puddles.
+/// the little left, under tg's 1 u wash amount a tile, is used up in the cleaning as it lands (DV991): no cleaner puddles.
 /// </summary>
 public class FoamResidueGameplayTests(ITestOutputHelper output)
 {
@@ -33,7 +33,7 @@ public class FoamResidueGameplayTests(ITestOutputHelper output)
 
     private static IEnumerable<turf> Closet() => Square(148, 106, 4);
 
-    /// <summary>Water in <paramref name="tiles"/>' puddles plus their water vapor in units (steam condenses and puddles dry, DV938, DV941).</summary>
+    /// <summary>Water in <paramref name="tiles"/>' puddles plus their water vapor in units (steam condenses and puddles dry, DV957, DV960).</summary>
     private static float WaterIn(IEnumerable<turf> tiles) => tiles.Sum(t =>
         (FloorPuddle.On(t) is { } p ? Dm.num(((datum_reagents)p.reagents).get_reagent_amount(Water)) : 0)
         + (t is turf_open { air: datum_gas_mixture air } ? FloorPuddle.UnitsPerMole * Dm.num(air.moles[typeof(datum_gas_water_vapor)]) : 0));
@@ -192,7 +192,7 @@ public class FoamResidueGameplayTests(ITestOutputHelper output)
             Assert.Equal(1, cleanerShare, 0.001f);
             Assert.Equal(0, landed, 0.5f);
             Assert.True(startCleaner - dosedCleaner > 0, "some space cleaner was left after the doses");
-            Assert.Equal(0, cleanerLanded); // DV972: under 1 u a tile it is used up in the cleaning
+            Assert.Equal(0, cleanerLanded); // DV991: under 1 u a tile it is used up in the cleaning
             Assert.Equal(runtimes, w.World.RuntimeErrorCount);
         }
     }

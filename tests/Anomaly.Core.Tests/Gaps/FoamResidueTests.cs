@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV948 in a sealed toy room of iron floor: a foam group's floor residue starts at tg's scaled load, loses every mob dose
+/// DV967 in a sealed toy room of iron floor: a foam group's floor residue starts at tg's scaled load, loses every mob dose
 /// (tg's dose, unchanged), and lands as puddles divided across the group's tiles as they end. Firefighting foam lands whole
 /// as liquid; off a solid floor nothing lands.
 /// </summary>
@@ -46,7 +46,7 @@ public class FoamResidueTests
     private static float Puddled(Type reagent) => Tiles().Select(FloorPuddle.On).Where(p => p != null)
         .Sum(p => Dm.num(((datum_reagents)p.reagents).get_reagent_amount(reagent)));
 
-    /// <summary>Water in every puddle plus the room's water vapor in units: landed water dries into the air (DV938).</summary>
+    /// <summary>Water in every puddle plus the room's water vapor in units: landed water dries into the air (DV957).</summary>
     private static float WaterLanded() => Puddled(typeof(datum_reagent_water))
         + FloorPuddle.UnitsPerMole * Tiles().Sum(t => t is turf_open { air: datum_gas_mixture air } ? Dm.num(air.moles[typeof(datum_gas_water_vapor)]) : 0);
 

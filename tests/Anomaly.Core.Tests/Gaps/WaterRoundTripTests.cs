@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// Water's round trip through tg's own machines (DV941, DV942): a puddle boiled to vapor in a warm sealed room A (310 K, above
+/// Water's round trip through tg's own machines (DV960, DV961): a puddle boiled to vapor in a warm sealed room A (310 K, above
 /// the condensation point), a portable scrubber that takes the vapor, its tank joined to an empty portable air pump through two
 /// connector ports and a pipe, and the pump carried to a cool sealed room B (293.15 K), where it pushes the vapor out and the
 /// vapor condenses into puddles. Total water (every puddle's and container's water in both rooms, plus 20 u for each mole of

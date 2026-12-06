@@ -12,10 +12,10 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV942 in a sealed toy room: plain water boils off a floor puddle, open drinkware and an open bucket, jerrycan or watering
+/// DV961 in a sealed toy room: plain water boils off a floor puddle, open drinkware and an open bucket, jerrycan or watering
 /// can at tg's WATER_BOILING_POINT, all of it at once, as water vapor in the tile's air (20 u a mole) at the liquid's
 /// temperature. Heating vessels, closed containers and water's subtypes keep their water. Unless a test says otherwise the
-/// room's air is 320 K, above the condensation point, so nothing condenses back during the check. DV943: the reagents of tg's
+/// room's air is 320 K, above the condensation point, so nothing condenses back during the check. DV962: the reagents of tg's
 /// other gases leave a floor as their gas, at or above a boiling point or at any temperature, and stay in any container.
 /// </summary>
 public class PuddleBoilTests
@@ -358,7 +358,7 @@ public class PuddleBoilTests
         r.AssertNoRuntimes();
     }
 
-    // DV941's Condense returns the moles the puddle actually took: a puddle with room for less than the holder's rounding step
+    // DV960's Condense returns the moles the puddle actually took: a puddle with room for less than the holder's rounding step
     // takes none, so none of the vapor may be removed. The puddle's room is set by its maximum volume.
     [Fact]
     public void A15_condensing_into_a_puddle_with_less_room_than_the_rounding_step_removes_only_what_it_took()
@@ -480,7 +480,7 @@ public class PuddleBoilTests
     public void B6_healium_leaves_a_puddle_at_any_temperature_even_on_a_tile_at_space_cold()
     {
         var r = Room(2.7f);
-        // DV971: the boil rule alone, not near-vacuum boiling: air this cold reads under outside.vacuum_kpa, so the threshold is 0.
+        // DV990: the boil rule alone, not near-vacuum boiling: air this cold reads under outside.vacuum_kpa, so the threshold is 0.
         Assert.True(UrcTunables.Set(r.World, UrcTunables.OutsideVacuumKpa, 0));
         r.In(() =>
         {

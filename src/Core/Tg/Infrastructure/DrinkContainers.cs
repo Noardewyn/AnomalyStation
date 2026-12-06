@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: which cups are drinks, which boil their liquid off (DV942), and which can burn (DV951).
+// Anomaly Station code, not a translation of tg: which cups are drinks, which boil their liquid off (DV961), and which can burn (DV970).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -18,7 +18,7 @@ public static class DrinkContainers
         => cup is obj_item_reagent_containers_cup_glass or obj_item_reagent_containers_cup_soda_cans;
 
     /// <summary>
-    /// Whether <paramref name="cup"/>, while open, boils off what its world's <see cref="BoilTable"/> lists (DV942): it is one
+    /// Whether <paramref name="cup"/>, while open, boils off what its world's <see cref="BoilTable"/> lists (DV961): it is one
     /// of the table's vessels or a subtype (by default the drinks and the open bucket, jerrycan and watering can,
     /// <see cref="BoilTable.DefaultVessels"/>). Every other cup is a heating vessel and keeps its liquid at any temperature.
     /// </summary>
@@ -28,12 +28,12 @@ public static class DrinkContainers
 
 public partial class obj_item_reagent_containers_cup
 {
-    /// <summary>DV942: a cup that boils open (<see cref="DrinkContainers.BoilsOpen"/>) listens to its own holder's temperature.</summary>
+    /// <summary>DV961: a cup that boils open (<see cref="DrinkContainers.BoilsOpen"/>) listens to its own holder's temperature.</summary>
     public void dm_watch_boil()
     {
         if (DrinkContainers.BoilsOpen(this) && reagents is datum_reagents holder)
             RegisterSignal(holder, COMSIG_REAGENTS_TEMP_CHANGE, nameof(on_boil_temp_change));
-        // DEVIATION(DV951): an open drink that can burn is lit by fire or a flame.
+        // DEVIATION(DV970): an open drink that can burn is lit by fire or a flame.
         if (DrinkContainers.IsDrink(this))
         {
             RegisterSignal(this, COMSIG_ATOM_FIRE_ACT, nameof(on_drink_fire));
@@ -49,7 +49,7 @@ public partial class obj_item_reagent_containers_cup
     public object on_drink_flame_used(atom source = null, mob_living user = null, obj_item tool = null, DmList modifiers = null)
         => Waiting.NoSleep(UrcBurn.TryLight(this, user, tool)) ? ITEM_INTERACT_SUCCESS : NONE;
 
-    // DEVIATION(DV942): open drinkware and vessels boil off as tg's plasma does (toxin_reagents.dm:130); capped or unopened ones stay shut.
+    // DEVIATION(DV961): open drinkware and vessels boil off as tg's plasma does (toxin_reagents.dm:130); capped or unopened ones stay shut.
     [SignalHandler]
     public void on_boil_temp_change(datum_reagents _holder = null, object old_temp = null)
     {

@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV949 in a sealed toy room: the URC values (<see cref="UrcTunables"/>) read their defaults in a new world, the dev command
+/// DV968 in a sealed toy room: the URC values (<see cref="UrcTunables"/>) read their defaults in a new world, the dev command
 /// <c>urc</c> lists, sets, refuses and resets them per world, each moved number changes what a puddle does, and a world at its
 /// defaults hashes as one that never read them. <c>urc boil</c> changes a boil rule's temperature live and resets it to the
 /// starting table, not the built-in one. The room's air is 320 K, above the condensation point.
@@ -101,7 +101,7 @@ public class UrcTunablesTests
         Assert.Contains("puddle.capacity = 100 u (default 100, 10 to 1000)", list);
         Assert.Equal("puddle.capacity = 100 u (default 100, 10 to 1000): units of liquid one floor tile holds", r.In(() => Urc("puddle.capacity")));
         Assert.Contains("cleanbot.units_per_scrub = 10 u (default 10, 0.1 to 100)", list);
-        Assert.Equal("cleanbot.units_per_scrub = 10 u (default 10, 0.1 to 100): maximum mixture washed away by one completed cleanbot scrub (DV979)", r.In(() => Urc("cleanbot.units_per_scrub")));
+        Assert.Equal("cleanbot.units_per_scrub = 10 u (default 10, 0.1 to 100): maximum mixture washed away by one completed cleanbot scrub (DV998)", r.In(() => Urc("cleanbot.units_per_scrub")));
         r.AssertNoRuntimes();
     }
 

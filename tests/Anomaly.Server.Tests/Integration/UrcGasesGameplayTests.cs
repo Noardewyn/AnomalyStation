@@ -11,7 +11,7 @@ using Pen = Anomaly.Server.Tests.Integration.FloorPuddleGameplayTests.Pen;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV968 through a real server, in the closed pen of <see cref="FloorPuddleGameplayTests.Bench"/>: the Chemist splashes a
+/// DV987 through a real server, in the closed pen of <see cref="FloorPuddleGameplayTests.Bench"/>: the Chemist splashes a
 /// beaker of chlorine on the floor beside them. It boils into chlorine gas at once; the Chemist breathes it and takes it
 /// through bare skin as the reagent, which burns them as tg's chlorine does. Every unit stays in the pen's air or the body.
 /// </summary>

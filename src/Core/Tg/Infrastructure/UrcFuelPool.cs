@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: tg's fuel pool keeps every unit of welding fuel or oil spilled on its turf (DV952).
+// Anomaly Station code, not a translation of tg: tg's fuel pool keeps every unit of welding fuel or oil spilled on its turf (DV971).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -10,10 +10,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 /// <summary>
-/// DV952: welding fuel and oil on a turf live in that turf's fuel pool, in the pool's own reagent holder, as units. Any amount
+/// DV971: welding fuel and oil on a turf live in that turf's fuel pool, in the pool's own reagent holder, as units. Any amount
 /// makes or adds to the pool; over <c>puddle.capacity</c> the excess spreads to the nearest tiles' pools, as a puddle spreads,
 /// and what no tile has room for stays in the origin pool. A pool made without fuel (a vent clog, a map) holds 5 u per tg
-/// burn_amount. A lit pool burns by DV951's accounting (<see cref="datum_component_urc_burning"/>).
+/// burn_amount. A lit pool burns by DV970's accounting (<see cref="datum_component_urc_burning"/>).
 /// </summary>
 public static class UrcFuelPool
 {
@@ -48,7 +48,7 @@ public static class UrcFuelPool
     /// <summary>Adds 5 u of welding fuel per burn stack to <paramref name="pool"/>, unless <see cref="Receive"/> is filling it.</summary>
     public static void Seed(obj_effect_decal_cleanable_fuel_pool pool, float burnStacks)
     {
-        UrcOutside.Watch(pool); // DEVIATION(DV971): every pool passes here as it initializes; it fades on a floor open to space
+        UrcOutside.Watch(pool); // DEVIATION(DV990): every pool passes here as it initializes; it fades on a floor open to space
         if (burnStacks <= 0 || FillState.Of(World.Current).Active)
             return;
         var holder = (datum_reagents)pool.reagents;
@@ -57,7 +57,7 @@ public static class UrcFuelPool
         Waiting.NoSleep(holder.add_reagent(typeof(datum_reagent_fuel), units));
     }
 
-    /// <summary>Lights <paramref name="pool"/> with DV951's burn and runs its first tick at once, as tg's burn_process makes its first hotspot at once.</summary>
+    /// <summary>Lights <paramref name="pool"/> with DV970's burn and runs its first tick at once, as tg's burn_process makes its first hotspot at once.</summary>
     public static void Ignite(obj_effect_decal_cleanable_fuel_pool pool)
         => (Waiting.NoSleep(pool.AddComponent(typeof(datum_component_urc_burning))) as datum_component_urc_burning)?.process();
 
@@ -127,6 +127,6 @@ public static class UrcFuelPool
 
 public partial class obj_effect_decal_cleanable_fuel_pool
 {
-    // DEVIATION(DV952): pools merge only through fuel.dm's own loop, which adds the new pool's fuel to the old one.
+    // DEVIATION(DV971): pools merge only through fuel.dm's own loop, which adds the new pool's fuel to the old one.
     public override object replace_decal(obj_effect_decal_cleanable other = null) => null;
 }

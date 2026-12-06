@@ -61,7 +61,7 @@ public sealed class PickShape
 
     public PickShapeKind Kind;
 
-    // DEVIATION(DV964): a full powder pile takes the underlying floor or fitting even through a transparent sprite pixel.
+    // DEVIATION(DV983): a full powder pile takes the underlying floor or fitting even through a transparent sprite pixel.
     public bool CoversFloor, BelowPowder;
 
     /// <summary>The entity's tile (what a hit reports as its cell).</summary>

@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: flour paste, made in a floor puddle, makes an item sticky for a while (DV967).
+// Anomaly Station code, not a translation of tg: flour paste, made in a floor puddle, makes an item sticky for a while (DV986).
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV967): the port's own reagent. A touch exposure of paste.units_per_item on an item coats it as tg's sticky tape
+// DEVIATION(DV986): the port's own reagent. A touch exposure of paste.units_per_item on an item coats it as tg's sticky tape
 // does (tape.dm:58-93) for paste.sticky_seconds; an item already taped is left alone, as tape leaves it.
 [DmPath("/datum/reagent/flour_paste")]
 public partial class datum_reagent_flour_paste : datum_reagent
@@ -46,7 +46,7 @@ public partial class datum_reagent_flour_paste : datum_reagent
     }
 }
 
-// DEVIATION(DV967): flour and water make flour paste, only in a floor puddle (tg's required_container, reactions.cs:97-105). An
+// DEVIATION(DV986): flour and water make flour paste, only in a floor puddle (tg's required_container, reactions.cs:97-105). An
 // ordinary reaction over ticks, as tg's saltwater: an instant one scales its yield by the reagents' purity (reactions.cs:318), and
 // flour's is 0.5, so units would be lost.
 [DmPath("/datum/chemical_reaction/flour_paste")]
@@ -66,7 +66,7 @@ public partial class datum_chemical_reaction_flour_paste : datum_chemical_reacti
     }
 }
 
-// DEVIATION(DV967): a flour-paste coat on an item. It gives the item tg's sticky-tape embed, name prefix and grenade flag, and
+// DEVIATION(DV986): a flour-paste coat on an item. It gives the item tg's sticky-tape embed, name prefix and grenade flag, and
 // remembers what they were; when its timer ends it puts them back, unless something else has changed the embed meanwhile.
 [DmPath("/datum/component/urc_paste_coat")]
 public partial class datum_component_urc_paste_coat : datum_component
@@ -109,7 +109,7 @@ public partial class datum_component_urc_paste_coat : datum_component
     public void wear_off()
     {
         var item = (obj_item)parent;
-        // DV967: tg's set_embed deletes the current embed without taking the item out of the limb, so a coat on an embedded
+        // DV986: tg's set_embed deletes the current embed without taking the item out of the limb, so a coat on an embedded
         // item lasts until a timer ends after it has come out
         if (coat_embed?.owner != null && item.embed_data == coat_embed)
         {

@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: the numbers URC itself invents, tunable during a round (DV949).
+// Anomaly Station code, not a translation of tg: the numbers URC itself invents, tunable during a round (DV968).
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
@@ -6,7 +6,7 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV949): every number URC invents is one entry here, per world, hashed off its default and set live by the dev command urc.
+// DEVIATION(DV968): every number URC invents is one entry here, per world, hashed off its default and set live by the dev command urc.
 /// <summary>
 /// The numbers URC itself invents, each with its default, range and unit. Code reads <see cref="Entry.Value"/>, the current
 /// world's value (the default outside a world), where it uses the number, so a change takes effect at the next use. A value
@@ -135,7 +135,7 @@ public static class UrcTunables
         PileStage2Units = Add("pile.stage2_units", 10, 0.1f, 1000, "u", "units from which a powder pile shows its patch sprite");
         PileStage3Units = Add("pile.stage3_units", 30, 0.1f, 1000, "u", "units from which it shows its larger heap");
         PileFullUnits = Add("pile.full_units", 100, 1, 10000, "u", "units from which a pile covers its tile: tools no longer reach past it");
-        CleanbotUnitsPerScrub = Add("cleanbot.units_per_scrub", 10, 0.1f, 100, "u", "maximum mixture washed away by one completed cleanbot scrub (DV979)");
+        CleanbotUnitsPerScrub = Add("cleanbot.units_per_scrub", 10, 0.1f, 100, "u", "maximum mixture washed away by one completed cleanbot scrub (DV998)");
         PasteStickySeconds = Add("paste.sticky_seconds", 60, 1, 3600, "s", "how long a flour-paste coat keeps an item sticky (tape lasts until removed)");
         PasteUnitsPerItem = Add("paste.units_per_item", 5, 0, 50, "u", "flour paste one item's coat needs and uses");
         AcidCoatMinUnits = Add("acid.coat_min_units", 1, 0.01f, 100, "u", "acid in a puddle from which it keeps its floor coated");
@@ -145,7 +145,7 @@ public static class UrcTunables
         OutsideVacuumKpa = Add("outside.vacuum_kpa", 10, 0, 101.325f, "kPa", "a floor's air at or below this counts as exposed to space");
         OutsidePlanetHalfLife = Add("outside.planet_half_life", 3600, 0, 86400, "s", "half-life of gas-capable reagents on an outdoor floor with air, which evaporate into it, slower than vacuum's fade; 0 = off");
         OutsideFadeTickSeconds = Add("outside.fade_tick_seconds", 10, 1, 60, "s", "how often fading is applied");
-        DevCleanTilesPerTick = Add("dev.clean_tiles_per_tick", 200, 10, 5000, "tiles", "tiles the dev command clean washes each tick (DV973)");
+        DevCleanTilesPerTick = Add("dev.clean_tiles_per_tick", 200, 10, 5000, "tiles", "tiles the dev command clean washes each tick (DV992)");
         OutsideSpacedHalfLife = Add("outside.spaced_half_life", 600, 0, 86400, "s", "half-life of gas-capable reagents on a station floor exposed to space, which leave into its air; 0 = off");
         HalogenBreathUnitsPerKpa = Add("halogen.breath_units_per_kpa", 1, 0, 20, "u/kPa", "chlorine or fluorine taken in per breath for each kPa of it in the air");
         HalogenSkinUnitsPerKpa = Add("halogen.skin_units_per_kpa", 0.25f, 0, 10, "u/kPa", "taken in through bare skin every 2 s for each kPa");

@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: tg's acid coating on a floor fed by the floor's own liquid (DV969).
+// Anomaly Station code, not a translation of tg: tg's acid coating on a floor fed by the floor's own liquid (DV988).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -10,11 +10,11 @@ namespace Anomaly.Core.Tg;
 
 public partial class datum_component_acid
 {
-    /// <summary>Whether this coat has read acid from its tile's feed (DV969); from then on an empty feed ends it.</summary>
+    /// <summary>Whether this coat has read acid from its tile's feed (DV988); from then on an empty feed ends it.</summary>
     public bool dm_fed;
 }
 
-// DEVIATION(DV969): on a floor, acid stays as liquid in the puddle, a damp powder pile or the industrial-waste goo, and tg's
+// DEVIATION(DV988): on a floor, acid stays as liquid in the puddle, a damp powder pile or the industrial-waste goo, and tg's
 // coating on that tile reads its volume and power from them and spends from them what it uses; it does not decay by itself.
 /// <summary>
 /// In tg a splashed acid becomes a coating on the turf that decays by 1 + √volume a second (acid.dm:136-145). Here the tile's

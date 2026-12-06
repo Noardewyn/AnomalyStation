@@ -121,7 +121,7 @@ public class AcidTests
         Type before = r.In(() => floor.GetType());
         r.In(() =>
         {
-            // a spill from a holder: the goo takes what the beaker gives up (DV952's source rule)
+            // a spill from a holder: the goo takes what the beaker gives up (DV971's source rule)
             var beaker = Dm.@new<obj_item_reagent_containers_cup_beaker>(floor);
             Waiting.NoSleep(((datum_reagents)beaker.reagents).add_reagent(typeof(datum_reagent_toxin_acid_industrial_waste), 20));
             Waiting.NoSleep(((datum_reagents)beaker.reagents).expose(floor, TOUCH));

@@ -24,7 +24,7 @@ public sealed partial class Replicator
 
     private sealed partial class SessionState
     {
-        // DEVIATION(DV957): the same spill can pass one viewer's tool while another viewer scoops it.
+        // DEVIATION(DV976): the same spill can pass one viewer's tool while another viewer scoops it.
         // Its ordinary appearance in this viewer's entity update carries BYOND's PASS_MOUSE flag.
         private readonly Dictionary<long, uint> _spillLooks = new();
 

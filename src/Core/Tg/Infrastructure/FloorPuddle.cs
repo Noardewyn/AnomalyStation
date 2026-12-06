@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: finite floor puddles (DV931).
+// Anomaly Station code, not a translation of tg: finite floor puddles (DV950).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -12,26 +12,26 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV931): in tg a splash exposes the tile and then clears the reagents (reagent_containers.dm:146-176), and nothing
+// DEVIATION(DV950): in tg a splash exposes the tile and then clears the reagents (reagent_containers.dm:146-176), and nothing
 // holds liquid on a floor. Here the liquids the puddle admits stay on a solid floor after that exposure, in one finite reagent
 // holder per tile (the puddle), so what was poured can be recovered. The exposure itself is tg's, once; the puddle never
-// applies a tile effect again, except liquid carpet, which carpets the tiles it spreads to (DV961). A reagent is cleared from
-// the landing only for the units tg's own tile effect actually turned into something else there (DV953).
+// applies a tile effect again, except liquid carpet, which carpets the tiles it spreads to (DV980). A reagent is cleared from
+// the landing only for the units tg's own tile effect actually turned into something else there (DV972).
 public partial class datum_reagents
 {
     /// <summary>
     /// While a thrown spill exposes the mob it hit, the units of each reagent tg's touch exposure put into the mob
-    /// (<see cref="FloorPuddle.NoteSoaked"/>); null at any other time (DV931).
+    /// (<see cref="FloorPuddle.NoteSoaked"/>); null at any other time (DV950).
     /// </summary>
     public Dictionary<Type, float> dm_soaked;
 
     /// <summary>
     /// While an exposure that a floor landing follows runs, the units of each reagent tg's tile effect turned into something
-    /// else (<see cref="FloorPuddle.NoteSpent"/>); null at any other time (DV953).
+    /// else (<see cref="FloorPuddle.NoteSpent"/>); null at any other time (DV972).
     /// </summary>
     public Dictionary<Type, float> dm_spent;
 
-    /// <summary>An endless outside source (a reagent storm's holder): a floor home it fills takes what the exposure carries and removes nothing (DV970).</summary>
+    /// <summary>An endless outside source (a reagent storm's holder): a floor home it fills takes what the exposure carries and removes nothing (DV989).</summary>
     public bool dm_endless;
 }
 
@@ -44,14 +44,14 @@ public static class FloorPuddle
     public const float UnitsPerMole = 20;
 
     /// <summary>
-    /// DV942: every rule of the world's <see cref="BoilTable"/> whose temperature <paramref name="holder"/> has reached leaves it at once, in
+    /// DV961: every rule of the world's <see cref="BoilTable"/> whose temperature <paramref name="holder"/> has reached leaves it at once, in
     /// the shape of tg's plasma boil (toxin_reagents.dm:130-140): its gas at the liquid's temperature joins the air of
     /// <paramref name="from"/>'s tile, then the reagent is deleted. A floor-only rule leaves only when <paramref name="onFloor"/>.
     /// With no open tile with air, nothing happens. <paramref name="thresholdsOnly"/> skips the rules that leave at any temperature.
     /// </summary>
     public static void Boil(datum_reagents holder, atom from, bool onFloor, bool thresholdsOnly = false)
     {
-        // DEVIATION(DV971): below outside.vacuum_kpa only the pressure's share of what boils becomes gas and the rest vanishes,
+        // DEVIATION(DV990): below outside.vacuum_kpa only the pressure's share of what boils becomes gas and the rest vanishes,
         // except on a spaced station floor, where all of it becomes gas.
         float gasShare = get_turf(from) is turf_open { air: datum_gas_mixture } here ? UrcOutside.GasShare(here) : 1;
         foreach (var (reagent, gas, molesPerUnit, boils, floorOnly) in BoilTable.Current.Rules)
@@ -65,16 +65,16 @@ public static class FloorPuddle
                 floor.atmos_spawn_air(Dm.text("[]=[];[]", gas, units * molesPerUnit * gasShare, TURF_TEMPERATURE(holder.chem_temp)));
             Waiting.NoSleep(holder.del_reagent(reagent));
         }
-        // DEVIATION(DV966): on a floor, saltwater boils by water's rule, leaving half its units as salt.
+        // DEVIATION(DV985): on a floor, saltwater boils by water's rule, leaving half its units as salt.
         if (onFloor && BoilTable.Current.Rules.FirstOrDefault(rule => rule.Reagent == typeof(datum_reagent_water)) is { } water
             && (water.Boils is { } waterBoils ? holder.chem_temp >= waterBoils : !thresholdsOnly) && get_turf(from) is turf_open { air: datum_gas_mixture } open)
             Waiting.NoSleep(SplitBrine(holder, Dm.num(holder.get_reagent_amount(typeof(datum_reagent_water_salt))), open, holder.chem_temp, gasShare));
     }
 
     /// <summary>
-    /// DV966: <paramref name="units"/> of <paramref name="holder"/>'s saltwater dry or boil off a floor as tg's recipe backwards
+    /// DV985: <paramref name="units"/> of <paramref name="holder"/>'s saltwater dry or boil off a floor as tg's recipe backwards
     /// (others.dm:910-912): half the units leave as water vapor at <paramref name="temperature"/> into <paramref name="floor"/>'s air,
-    /// half stay as salt. DV971: only <paramref name="gasShare"/> of that vapor reaches the air; the rest vanishes.
+    /// half stay as salt. DV990: only <paramref name="gasShare"/> of that vapor reaches the air; the rest vanishes.
     /// </summary>
     public static async DmTask SplitBrine(datum_reagents holder, float units, turf_open floor, float temperature, float gasShare = 1)
     {
@@ -88,7 +88,7 @@ public static class FloorPuddle
     }
 
     /// <summary>
-    /// DV936: <paramref name="holder"/>, a floor puddle's or pile's, takes tg's conduction step with <paramref name="floor"/>'s air
+    /// DV955: <paramref name="holder"/>, a floor puddle's or pile's, takes tg's conduction step with <paramref name="floor"/>'s air
     /// (temperature_share's formula, gas_mixture.dm:445): its temperature and its reagents' heat capacity (specific heat times volume,
     /// properties.dm:71), at tg's OPEN_HEAT_TRANSFER_COEFFICIENT, the air warming or cooling by what the holder loses or gains. Then its
     /// reactions run. temperature_share itself reads the archive LINDA takes as it processes a tile, which on a sleeping tile is stale
@@ -113,8 +113,8 @@ public static class FloorPuddle
 
     /// <summary>
     /// What leaves a floor holder (<paramref name="owner"/>, a puddle or pile on <paramref name="floor"/>) after a change: a product
-    /// that forms gas on a tile goes as that gas through its own expose_turf, as on a splash (DV934); a solid with its own decal goes to
-    /// it (DV955; flour and salt stay while the holder has liquid, DV964); what boils off a floor goes as its gas (DV943).
+    /// that forms gas on a tile goes as that gas through its own expose_turf, as on a splash (DV953); a solid with its own decal goes to
+    /// it (DV974; flour and salt stay while the holder has liquid, DV983); what boils off a floor goes as its gas (DV962).
     /// </summary>
     internal static async DmTask Settle(datum_reagents holder, turf floor, atom owner)
     {
@@ -128,7 +128,7 @@ public static class FloorPuddle
         Boil(holder, owner, onFloor: true);
     }
 
-    // DEVIATION(DV979): a cleanbot washes the same measured share out of puddles and powder piles.
+    // DEVIATION(DV998): a cleanbot washes the same measured share out of puddles and powder piles.
     internal static async DmTask<object> Scrub(mob_living_basic_bot_cleanbot bot, atom target)
     {
         if (QDELETED(target) || target.reagents is not datum_reagents holder)
@@ -147,7 +147,7 @@ public static class FloorPuddle
     }
 
     /// <summary>
-    /// DV941: lands water vapor that condenses on <paramref name="tile"/> as water in its floor puddle, made if there is none,
+    /// DV960: lands water vapor that condenses on <paramref name="tile"/> as water in its floor puddle, made if there is none,
     /// at the air's <paramref name="temperature"/>: as much of <paramref name="moles"/> as the puddle has room for. Returns the
     /// moles that condensed; off a solid floor, all of <paramref name="moles"/>, so the vapor goes as in tg.
     /// </summary>
@@ -164,13 +164,13 @@ public static class FloorPuddle
         return accepted / UnitsPerMole;
     }
 
-    /// <summary>DV941: whether vapor can condense on <paramref name="tile"/>: anywhere but a solid floor whose puddle is full.</summary>
+    /// <summary>DV960: whether vapor can condense on <paramref name="tile"/>: anywhere but a solid floor whose puddle is full.</summary>
     public static bool HasRoom(turf tile) => tile is not turf_open_floor floor || isgroundlessturf(floor) || Room(floor) > 0;
 
     /// <summary>The units the floor puddle on <paramref name="floor"/> can still take; a whole puddle's where there is none.</summary>
     private static float Room(turf floor) => On(floor)?.reagents is datum_reagents pool ? pool.maximum_volume - pool.total_volume : UrcTunables.PuddleCapacity.Value;
 
-    /// <summary>DV941: marks the floor puddle on <paramref name="tile"/>, if any, so that the wash condensing vapor performs there spares it; <see cref="EndSparing"/> clears it.</summary>
+    /// <summary>DV960: marks the floor puddle on <paramref name="tile"/>, if any, so that the wash condensing vapor performs there spares it; <see cref="EndSparing"/> clears it.</summary>
     public static obj_effect_decal_cleanable_mixed_spill SpareFromWash(turf tile)
     {
         var puddle = tile == null ? null : On(tile);
@@ -179,7 +179,7 @@ public static class FloorPuddle
         return puddle;
     }
 
-    /// <summary>DV941: clears the mark <see cref="SpareFromWash"/> set on <paramref name="puddle"/>, if any.</summary>
+    /// <summary>DV960: clears the mark <see cref="SpareFromWash"/> set on <paramref name="puddle"/>, if any.</summary>
     public static void EndSparing(obj_effect_decal_cleanable_mixed_spill puddle)
     {
         if (puddle != null)
@@ -194,7 +194,7 @@ public static class FloorPuddle
     public static obj_effect_decal_cleanable_mixed_spill On(turf floor)
         => Dm.each<obj_effect_decal_cleanable_mixed_spill>(floor.contents).FirstOrDefault(puddle => !QDELETED(puddle));
 
-    /// <summary>The working custodial floor drain (DV935) under <paramref name="thing"/>, or null.</summary>
+    /// <summary>The working custodial floor drain (DV954) under <paramref name="thing"/>, or null.</summary>
     public static obj_structure_fluff_shower_drain_custodial DrainUnder(atom thing)
         => thing.loc is turf floor
             ? Dm.each<obj_structure_fluff_shower_drain_custodial>(floor.contents).FirstOrDefault(drain => !QDELETED(drain) && Dm.truthy(drain.anchored))
@@ -222,7 +222,7 @@ public static class FloorPuddle
     /// <summary>
     /// Adds to <paramref name="reagent"/>'s holder's <see cref="datum_reagents.dm_spent"/>, when a landing is noting it, the
     /// <paramref name="units"/> tg's tile effect turned into something else (gas, a decal, a coating, a changed floor, a wash),
-    /// so that the landing keeps only the rest (DV953). A copy's exposure (smoke, a living foam) has no open ledger.
+    /// so that the landing keeps only the rest (DV972). A copy's exposure (smoke, a living foam) has no open ledger.
     /// </summary>
     public static void NoteSpent(datum_reagent reagent, float units)
     {
@@ -232,7 +232,7 @@ public static class FloorPuddle
 
     /// <summary>
     /// Runs <paramref name="source"/>'s exposure <paramref name="expose"/> with its spent ledger open and returns what it noted
-    /// (DV953), for the <see cref="KeepOnFloor"/> that follows.
+    /// (DV972), for the <see cref="KeepOnFloor"/> that follows.
     /// </summary>
     public static async DmTask<Dictionary<Type, float>> NotingSpent(datum_reagents source, Func<DmTask<object>> expose)
     {
@@ -252,7 +252,7 @@ public static class FloorPuddle
     public const float Gulp = 5;
 
     /// <summary>
-    /// DV937: <paramref name="drinker"/> kneels by <paramref name="puddle"/> for two seconds and swallows one gulp, with a
+    /// DV956: <paramref name="drinker"/> kneels by <paramref name="puddle"/> for two seconds and swallows one gulp, with a
     /// cup's checks (reagent_containers.dm:182 canconsume) and a cup's messages, transfer and sound (_cup.dm:114-170).
     /// </summary>
     public static async DmTask Drink(obj_effect_decal_cleanable_mixed_spill puddle, mob_living_carbon drinker)
@@ -263,7 +263,7 @@ public static class FloorPuddle
             to_chat(drinker, span_warning(I18n.T("[] is empty!", puddle)));
             return;
         }
-        // DEVIATION(DV944): a frozen puddle cannot be drunk.
+        // DEVIATION(DV963): a frozen puddle cannot be drunk.
         if (pool.total_volume - Dm.num(pool.get_reagent_amount(typeof(datum_reagent_consumable_ice))) <= CHEMICAL_VOLUME_ROUNDING)
         {
             to_chat(drinker, span_warning(I18n.T("[] is frozen solid.", puddle)));
@@ -290,7 +290,7 @@ public static class FloorPuddle
     }
 
     /// <summary>
-    /// DV958: <paramref name="user"/>'s Alt-click flick. A whole number of units between the flick tunables (no more than the
+    /// DV977: <paramref name="user"/>'s Alt-click flick. A whole number of units between the flick tunables (no more than the
     /// puddle holds) leaves it: <see cref="UrcTunables.PuddleFlickSelfShare"/> of them back onto the user by touch, the rest split
     /// evenly over up to <see cref="UrcTunables.PuddleFlickTiles"/> random neighboring tiles that air reaches from the puddle (open
     /// floor or space). On each tile a person other than the user takes the share by touch, as a splash at them would; else it
@@ -357,27 +357,27 @@ public static class FloorPuddle
     /// 100 units leaves as a proportional share of the mixture and spreads outward (see <see cref="Spread"/>). What no
     /// reachable tile has room for goes back into <paramref name="source"/>. Returns false when the target is not a solid
     /// floor, so the caller clears the container as in tg. <paramref name="spent"/> is the exposure's spent ledger
-    /// (<see cref="NotingSpent"/>); without one (the liquid reached the floor without tg's exposure, DV945) nothing is removed
+    /// (<see cref="NotingSpent"/>); without one (the liquid reached the floor without tg's exposure, DV964) nothing is removed
     /// as spent.
     /// </summary>
     public static async DmTask<bool> KeepOnFloor(atom target, datum_reagents source, mob user = null, Dictionary<Type, float> absorbed = null, Dictionary<Type, float> spent = null)
     {
-        // TURF-IDENTITY: the exposure may have replaced the floor (liquid carpet, DV961); tg's target names the new turf.
+        // TURF-IDENTITY: the exposure may have replaced the floor (liquid carpet, DV980); tg's target names the new turf.
         if (turf.dm_identity(target) is not turf_open_floor floor || isgroundlessturf(floor))
             return false;
         foreach (var (type, amount) in absorbed ?? [])
             await source.remove_reagent(type, amount);
-        // DEVIATION(DV943): what boils off a floor leaves as it lands, before it can join the puddle.
+        // DEVIATION(DV962): what boils off a floor leaves as it lands, before it can join the puddle.
         Boil(source, floor, onFloor: true);
-        // DEVIATION(DV953): only the units tg's tile effect turned into something else leave the landing.
+        // DEVIATION(DV972): only the units tg's tile effect turned into something else leave the landing.
         foreach (var (type, units) in spent ?? [])
             await source.remove_reagent(type, min(units, Dm.num(source.get_reagent_amount(type))));
-        // DEVIATION(DV972): space cleaner under tg's 1 u wash amount is used up in the cleaning
+        // DEVIATION(DV991): space cleaner under tg's 1 u wash amount is used up in the cleaning
         var cleaner = Dm.each<datum_reagent_space_cleaner>(source.reagent_list).ToArray();
         if (cleaner.Sum(r => Dm.num(r.volume)) is > 0 and < 1)
             foreach (var r in cleaner)
                 await source.remove_reagent(r.type, Dm.num(r.volume));
-        // DEVIATION(DV952): fuel never joins a puddle; what is still in the landing goes to the tile's pool.
+        // DEVIATION(DV971): fuel never joins a puddle; what is still in the landing goes to the tile's pool.
         foreach (var fuel in Dm.each<datum_reagent_fuel>(source.reagent_list).ToArray())
             await UrcFuelPool.Receive(floor, fuel, Dm.num(fuel.volume));
         var puddle = On(floor);
@@ -385,7 +385,7 @@ public static class FloorPuddle
         await ToSolidDecals(source, floor, dissolving: PowderPile.Liquid(source) + PowderPile.Liquid(here) > 0);
         if (source.total_volume <= 0)
             return true;
-        // DEVIATION(DV964): with at least as much liquid as powder on the tile, what lands joins the puddle and a pile there dissolves
+        // DEVIATION(DV983): with at least as much liquid as powder on the tile, what lands joins the puddle and a pile there dissolves
         // into it; with less, all of it joins the tile's powder pile, one damp pile, and the puddle stays as it is.
         var pile = PowderPile.On(floor);
         var heap = (datum_reagents)pile?.reagents;
@@ -396,16 +396,16 @@ public static class FloorPuddle
         }
         puddle ??= Dm.@new<obj_effect_decal_cleanable_mixed_spill>(floor);
         var pool = (datum_reagents)puddle.reagents;
-        // DEVIATION(DV953): a hundredth's headroom over the rounded totals, so no exact share is clipped on the way in.
+        // DEVIATION(DV972): a hundredth's headroom over the rounded totals, so no exact share is clipped on the way in.
         pool.maximum_volume = pool.total_volume + source.total_volume + (heap?.total_volume ?? 0) + CHEMICAL_VOLUME_ROUNDING;
         await source.trans_to(pool, source.total_volume, transferred_by: user);
         if (heap != null && !QDELETED(puddle))
             await puddle.dissolve(pile);
-        // DEVIATION(DV934): the pool reacts as the liquid arrives, and a reaction (an explosion) can end the puddle.
+        // DEVIATION(DV953): the pool reacts as the liquid arrives, and a reaction (an explosion) can end the puddle.
         if (QDELETED(puddle))
             return true;
         var reached = await Spread(puddle, source, user);
-        // DEVIATION(DV961): liquid carpet carpets each tile it spread to, and the landing tile when no exposure did. Laid after the
+        // DEVIATION(DV980): liquid carpet carpets each tile it spread to, and the landing tile when no exposure did. Laid after the
         // spread, which keeps the tiles it walks (laying a carpet replaces the turf).
         foreach (var wet in (spent == null ? reached.Prepend(puddle) : reached).Distinct().ToArray())
             await UrcCarpet.FromPuddle(wet);
@@ -418,19 +418,19 @@ public static class FloorPuddle
     }
 
     /// <summary>
-    /// DV955: every solid of <paramref name="source"/> with a decal of its own (<see cref="UrcSolids.DecalFor"/>) leaves it for
+    /// DV974: every solid of <paramref name="source"/> with a decal of its own (<see cref="UrcSolids.DecalFor"/>) leaves it for
     /// that decal on <paramref name="floor"/>, whole: what landed without tg's exposure (a vomit, a thrown spill's remainder, rot,
-    /// foam) and what a puddle's reaction made. With <paramref name="dissolving"/> (liquid is there), flour and salt stay (DV964).
+    /// foam) and what a puddle's reaction made. With <paramref name="dissolving"/> (liquid is there), flour and salt stay (DV983).
     /// </summary>
     internal static async DmTask ToSolidDecals(datum_reagents source, turf floor, bool dissolving)
     {
-        // DEVIATION(DV955): a solid with its own decal lands in that decal, never in the puddle. DV964: flour and salt in liquid stay.
+        // DEVIATION(DV974): a solid with its own decal lands in that decal, never in the puddle. DV983: flour and salt in liquid stay.
         foreach (var solid in Dm.each_cast<datum_reagent>(source.reagent_list).Where(r => UrcSolids.DecalFor(r) != null && !(dissolving && PowderPile.Dissolves(r))).ToArray())
             await UrcSolids.Receive(floor, solid, Dm.num(solid.volume));
     }
 
     /// <summary>
-    /// DV947: a gibbed body's bloodstream lands where the body was, as a splash: tg's tile exposure once, then a puddle
+    /// DV966: a gibbed body's bloodstream lands where the body was, as a splash: tg's tile exposure once, then a puddle
     /// (<see cref="KeepOnFloor"/>). Anywhere but a solid floor it stays in the body and goes with the mob, as in tg.
     /// </summary>
     public static async DmTask DropBloodstream(mob_living_carbon body, atom where)
@@ -482,7 +482,7 @@ public static class FloorPuddle
                     var puddle = On(tile) ?? Dm.@new<obj_effect_decal_cleanable_mixed_spill>(tile);
                     var into = (datum_reagents)puddle.reagents;
                     float room = min(share, into.maximum_volume - into.total_volume);
-                    // DEVIATION(DV953): a hundredth's headroom while the share moves, so its exact units are not clipped.
+                    // DEVIATION(DV972): a hundredth's headroom while the share moves, so its exact units are not clipped.
                     into.maximum_volume += CHEMICAL_VOLUME_ROUNDING;
                     float moved = Dm.num(await pool.trans_to(into, room, transferred_by: user));
                     into.maximum_volume = max(UrcTunables.PuddleCapacity.Value, into.total_volume);
@@ -521,7 +521,7 @@ public static class FloorPuddle
     }
 }
 
-// DEVIATION(DV931): the puddle, the port's own cleanable with no tg counterpart. It is washed away like any cleanable.
+// DEVIATION(DV950): the puddle, the port's own cleanable with no tg counterpart. It is washed away like any cleanable.
 [DmPath("/obj/effect/decal/cleanable/mixed_spill")]
 public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_cleanable
 {
@@ -539,16 +539,16 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         object dot = base.Initialize(mapload, __extra);
         if (Dm.eq(dot, INITIALIZE_HINT_QDEL))
             return dot;
-        // DEVIATION(DV932): DRAWABLE, so tg's syringe draws a sample from the puddle as from any container (syringes.dm:96).
-        // DEVIATION(DV934): an ordinary reacting holder, so liquids that meet on the floor react there with tg's recipes.
+        // DEVIATION(DV951): DRAWABLE, so tg's syringe draws a sample from the puddle as from any container (syringes.dm:96).
+        // DEVIATION(DV953): an ordinary reacting holder, so liquids that meet on the floor react there with tg's recipes.
         create_reagents(UrcTunables.PuddleCapacity.Value, DRAWABLE | TRANSPARENT);
-        UrcOutside.Watch(this); // DEVIATION(DV971): it fades on a floor open to space or outdoors
-        // DEVIATION(DV940): a hot held item heats the puddle's liquid as it heats a cup's (_cup.dm:46, reagents_item_heatable.dm:14).
+        UrcOutside.Watch(this); // DEVIATION(DV990): it fades on a floor open to space or outdoors
+        // DEVIATION(DV959): a hot held item heats the puddle's liquid as it heats a cup's (_cup.dm:46, reagents_item_heatable.dm:14).
         Waiting.NoSleep(AddElement(typeof(datum_element_reagents_item_heatable)));
         RegisterSignal((datum)reagents, COMSIG_REAGENTS_HOLDER_UPDATED, nameof(on_puddle_changed));
-        // DEVIATION(DV942): water boils off a puddle at 100 C, as tg's plasma boils off on its holder's temperature signal.
+        // DEVIATION(DV961): water boils off a puddle at 100 C, as tg's plasma boils off on its holder's temperature signal.
         RegisterSignal((datum)reagents, COMSIG_REAGENTS_TEMP_CHANGE, nameof(on_puddle_temp_change));
-        // DEVIATION(DV951): a flame used on a puddle that can burn lights it; the held-flame element above still heats it.
+        // DEVIATION(DV970): a flame used on a puddle that can burn lights it; the held-flame element above still heats it.
         RegisterSignal(this, COMSIG_ATOM_ITEM_INTERACTION, nameof(on_flame_used));
         START_PROCESSING(SSobj, this);
         if (loc is turf floor)
@@ -564,10 +564,10 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         return base.Destroy(force);
     }
 
-    /// <summary>How much of the mix a barefoot or crawling step onto a puddle takes (DV939), a fifth of a gulp: the default of <see cref="UrcTunables.PuddleTouchUnits"/>.</summary>
+    /// <summary>How much of the mix a barefoot or crawling step onto a puddle takes (DV958), a fifth of a gulp: the default of <see cref="UrcTunables.PuddleTouchUnits"/>.</summary>
     public const float Touch = 1;
 
-    // DEVIATION(DV939): a barefoot or crawling step onto a puddle gets some of the mix on the skin, through tg's own touch
+    // DEVIATION(DV958): a barefoot or crawling step onto a puddle gets some of the mix on the skin, through tg's own touch
     // exposure (trans_to with TOUCH: each reagent's expose_mob and its touch protection decide what that does). Anyone
     // standing in shoes is not touched. tg has no floor liquid to step in; this is how a salt pile (food.dm:44) reacts to
     // someone entering its tile.
@@ -582,7 +582,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         Waiting.Detach(touch_hand(walker));
     }
 
-    /// <summary>DV939, DV958: <paramref name="who"/> touches the puddle, a barefoot step or a bare hand: <see cref="UrcTunables.PuddleTouchUnits"/> of the mix by tg's touch exposure.</summary>
+    /// <summary>DV958, DV977: <paramref name="who"/> touches the puddle, a barefoot step or a bare hand: <see cref="UrcTunables.PuddleTouchUnits"/> of the mix by tg's touch exposure.</summary>
     public async DmTask touch_hand(mob_living_carbon who)
     {
         var pool = (datum_reagents)reagents;
@@ -591,7 +591,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
             await pool.trans_to(who, touch, transferred_by: who, methods: TOUCH);
     }
 
-    // DEVIATION(DV936): a floor puddle shares heat with the air on its tile, as two touching gas mixtures do in tg. Each SSobj
+    // DEVIATION(DV955): a floor puddle shares heat with the air on its tile, as two touching gas mixtures do in tg. Each SSobj
     // tick, on the puddle's own tick, it takes tg's conduction step (temperature_share's formula, gas_mixture.dm:445) between
     // the air's live state and the puddle: its temperature and its reagents' heat capacity (specific heat times volume,
     // properties.dm:71), at tg's OPEN_HEAT_TRANSFER_COEFFICIENT. temperature_share itself is not called: it reads the archive
@@ -603,36 +603,36 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         if (loc is not turf_open { air: datum_gas_mixture air } floor)
             return null;
         var pool = (datum_reagents)reagents;
-        // DEVIATION(DV942): a puddle made hot without a temperature signal boils here, before any of its water dries.
+        // DEVIATION(DV961): a puddle made hot without a temperature signal boils here, before any of its water dries.
         // The rules for any temperature are skipped: every holder change already boils them in update_puddle.
         FloorPuddle.Boil(pool, this, onFloor: true, thresholdsOnly: true);
-        // DEVIATION(DV966): saltwater dries with the water, after the plain water, each unit leaving half its units as salt.
+        // DEVIATION(DV985): saltwater dries with the water, after the plain water, each unit leaving half its units as salt.
         float water = Dm.num(pool.get_reagent_amount(typeof(datum_reagent_water))), brine = Dm.num(pool.get_reagent_amount(typeof(datum_reagent_water_salt)));
         if (water + brine > 0)
         {
             float dried = min(water + brine, Dm.num(seconds_per_tick ?? 2) / UrcTunables.PuddleDryingSeconds.Value);
             float vapor = min(water, dried) + max(0, dried - water) / 2;
-            // DEVIATION(DV941): water does not dry into air that would condense it straight back (reactions.dm:124: 0.25 mol at 303.15 K or below).
+            // DEVIATION(DV960): water does not dry into air that would condense it straight back (reactions.dm:124: 0.25 mol at 303.15 K or below).
             if (Dm.num(air.temperature) <= WATER_VAPOR_CONDENSATION_POINT && Dm.num(air.moles[typeof(datum_gas_water_vapor)]) + vapor / FloorPuddle.UnitsPerMole >= MOLES_GAS_VISIBLE)
                 dried = 0;
-            // DEVIATION(DV963): firefighting foam keeps up to its units over foam.solution_min_share of water from drying; the floor stays wet.
+            // DEVIATION(DV982): firefighting foam keeps up to its units over foam.solution_min_share of water from drying; the floor stays wet.
             float foam = Dm.num(pool.get_reagent_amount(typeof(datum_reagent_firefighting_foam)));
             if (foam > 0)
                 dried = min(dried, max(0, water + brine - foam / UrcTunables.FoamSolutionMinShare.Value));
             Waiting.Detach(evaporate(floor, dried, water, brine));
         }
-        // DEVIATION(DV944): a frozen puddle keeps its floor slippery as a water puddle keeps it wet (DV938): ice at or below 0 C, as tg's wet floor splits it (wet_floor.dm:129-138).
+        // DEVIATION(DV963): a frozen puddle keeps its floor slippery as a water puddle keeps it wet (DV957): ice at or below 0 C, as tg's wet floor splits it (wet_floor.dm:129-138).
         if (Dm.num(pool.get_reagent_amount(typeof(datum_reagent_consumable_ice))) > CHEMICAL_VOLUME_ROUNDING)
             Waiting.Detach(floor.MakeSlippery(Dm.num(floor.GetTemperature()) <= T0C ? TURF_WET_ICE : TURF_WET_WATER, min_wet_time: UrcTunables.PuddleWetFloorSeconds.Value * SECONDS, wet_time_to_add: 0));
-        // DEVIATION(DV959): lube, superlube or a cooking oil keeps its floor slippery with its own kind (food_reagents.dm:217 for
-        // the oils) while the puddle holds puddle.lube_min_units of it, as water keeps it wet (DV938); slipping uses none of it.
+        // DEVIATION(DV978): lube, superlube or a cooking oil keeps its floor slippery with its own kind (food_reagents.dm:217 for
+        // the oils) while the puddle holds puddle.lube_min_units of it, as water keeps it wet (DV957); slipping uses none of it.
         foreach (var slick in Dm.each_cast<datum_reagent>(pool.reagent_list))
         {
             float? kind = slick switch { datum_reagent_lube lube => lube.lube_kind, datum_reagent_consumable_nutriment_fat => TURF_WET_LUBE, _ => null };
             if (kind != null && Dm.num(slick.volume) >= UrcTunables.PuddleLubeMinUnits.Value)
                 Waiting.Detach(floor.MakeSlippery(kind, min_wet_time: UrcTunables.PuddleWetFloorSeconds.Value * SECONDS, wet_time_to_add: 0));
         }
-        // DEVIATION(DV969): acid.coat_min_units of acid keeps its floor coated with tg's acid coat, which the puddle then feeds; an
+        // DEVIATION(DV988): acid.coat_min_units of acid keeps its floor coated with tg's acid coat, which the puddle then feeds; an
         // UNACIDABLE floor gets none (tg's coat deletes itself there and the component's New crashes).
         if (UrcAcid.Units(pool) >= UrcTunables.AcidCoatMinUnits.Value && floor.GetComponent(typeof(datum_component_acid)) == null
             && !Dm.truthy(Dm.bitand(floor.resistance_flags, UNACIDABLE)))
@@ -659,13 +659,13 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         if (QDELETED(this))
             return;
         var pool = (datum_reagents)reagents;
-        // DEVIATION(DV934): a reaction product that forms gas on a tile leaves the puddle as that gas, through its own
-        // expose_turf, as it would have on a splash; DV955, DV943: solids go to their decals, what boils off a floor goes as its gas.
+        // DEVIATION(DV953): a reaction product that forms gas on a tile leaves the puddle as that gas, through its own
+        // expose_turf, as it would have on a splash; DV974, DV962: solids go to their decals, what boils off a floor goes as its gas.
         // update_timer stays set meanwhile, so these changes start no second pass.
         if (loc is turf floor)
         {
             await FloorPuddle.Settle(pool, floor, this);
-            // DEVIATION(DV960): each unit of drying agent turns up to drying.water_per_unit of the puddle's water into vapor in the
+            // DEVIATION(DV979): each unit of drying agent turns up to drying.water_per_unit of the puddle's water into vapor in the
             // tile's air, as evaporate does, and is used up.
             float rate = UrcTunables.DryingWaterPerUnit.Value;
             float take = min(Dm.num(pool.get_reagent_amount(typeof(datum_reagent_water))), Dm.num(pool.get_reagent_amount(typeof(datum_reagent_drying_agent))) * rate);
@@ -676,7 +676,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
                 await pool.remove_reagent(typeof(datum_reagent_drying_agent), take / rate);
                 open.atmos_spawn_air(Dm.text("[]=[];TEMP=[]", GAS_WATER_VAPOR, take / FloorPuddle.UnitsPerMole, temperature));
             }
-            // DEVIATION(DV964): a pile on the tile (a powder pile, a flour patch, a salt pile) dissolves into the puddle while the puddle
+            // DEVIATION(DV983): a pile on the tile (a powder pile, a flour patch, a salt pile) dissolves into the puddle while the puddle
             // has at least as much liquid as the powder of both; a puddle left with no liquid becomes piles: its solids go to their
             // decals and its powders to the tile's powder pile.
             if (PowderPile.Liquid(pool) > 0)
@@ -708,10 +708,10 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         update_appearance();
     }
 
-    // DEVIATION(DV937): drinking from a floor puddle. tg has no way to drink off the floor. With an empty active hand and combat
+    // DEVIATION(DV956): drinking from a floor puddle. tg has no way to drink off the floor. With an empty active hand and combat
     // mode off, a left click on a puddle kneels for two seconds and takes one gulp, shaped on a cup's self-drink
     // (_cup.dm:114-170): its canconsume checks and messages, one gulp_size of 5 u by INGEST, the swallow message, the drink sound.
-    // DEVIATION(DV958): every empty-hand click on a puddle touches it first; with combat mode on the hand only touches.
+    // DEVIATION(DV977): every empty-hand click on a puddle touches it first; with combat mode on the hand only touches.
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {
         object dot = await base.attack_hand(user, modifiers, __extra);
@@ -725,7 +725,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         return TRUE;
     }
 
-    // DEVIATION(DV958): a right click with an empty hand touches the puddle. tg's cleanable does nothing on it.
+    // DEVIATION(DV977): a right click with an empty hand touches the puddle. tg's cleanable does nothing on it.
     public override async DmTask<object> attack_hand_secondary(mob user = null, DmList modifiers = null)
     {
         object dot = await base.attack_hand_secondary(user, modifiers);
@@ -736,7 +736,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
-    // DEVIATION(DV958): an Alt-click with an empty hand touches the puddle and flicks some of it about; holding an item, it is
+    // DEVIATION(DV977): an Alt-click with an empty hand touches the puddle and flicks some of it about; holding an item, it is
     // refused. Either way tg's loot panel does not open from the puddle (it still opens from the floor beside it).
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
@@ -752,11 +752,11 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         return CLICK_ACTION_SUCCESS;
     }
 
-    // DEVIATION(DV931): fire does not burn a puddle away as it does a tg decal (decal.dm:36); like a reagent container's
+    // DEVIATION(DV950): fire does not burn a puddle away as it does a tg decal (decal.dm:36); like a reagent container's
     // reagents_exposed_on_fire (reagent_containers.dm:85) it heats the liquid, so a burning floor boils a plasma puddle.
     public override async DmTask<object> fire_act(object exposed_temperature = null, object exposed_volume = null)
     {
-        // DEVIATION(DV951): fire lights a puddle that can burn; a burning puddle is not heated by its own hotspot.
+        // DEVIATION(DV970): fire lights a puddle that can burn; a burning puddle is not heated by its own hotspot.
         if (GetComponent(typeof(datum_component_urc_burning)) != null)
             return null;
         await ((datum_reagents)reagents).expose_temperature(exposed_temperature);
@@ -768,16 +768,16 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
     public object on_flame_used(atom source = null, mob_living user = null, obj_item tool = null, DmList modifiers = null)
         => Waiting.NoSleep(UrcBurn.TryLight(this, user, tool)) ? ITEM_INTERACT_SUCCESS : NONE;
 
-    // DEVIATION(DV938): a water puddle keeps its floor wet while it lasts and dries away. Its water evaporates at the rate tg
+    // DEVIATION(DV957): a water puddle keeps its floor wet while it lasts and dries away. Its water evaporates at the rate tg
     // lets a splash keep a floor wet (1.5 s a unit), into the tile's air as water vapour (1/20 mol a unit, as tg's gas
     // reagents convert), so nothing is lost; while water is left the floor stays wet through tg's own MakeSlippery, and after
     // it the wet floor dries on tg's own timer. Other liquids do not evaporate.
-    // DV966: saltwater dries after the plain water, through FloorPuddle.SplitBrine.
+    // DV985: saltwater dries after the plain water, through FloorPuddle.SplitBrine.
     private async DmTask evaporate(turf_open floor, float dried, float water, float brine)
     {
         var pool = (datum_reagents)reagents;
         float temperature = pool.chem_temp, plain = min(water, dried);
-        // DEVIATION(DV971): in vacuum the dried water leaves no vapor, except on a spaced station floor
+        // DEVIATION(DV990): in vacuum the dried water leaves no vapor, except on a spaced station floor
         bool airborne = UrcOutside.Pressure(floor) > UrcTunables.OutsideVacuumKpa.Value || UrcOutside.IsSpacedStation(floor);
         if (plain > 0)
         {
@@ -791,7 +791,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
             await floor.MakeSlippery(TURF_WET_WATER, min_wet_time: UrcTunables.PuddleWetFloorSeconds.Value * SECONDS, wet_time_to_add: 0);
     }
 
-    /// <summary>DV964: all of <paramref name="heap"/> (a powder pile, a flour patch or a salt pile on this tile) joins the puddle; the heap is deleted.</summary>
+    /// <summary>DV983: all of <paramref name="heap"/> (a powder pile, a flour patch or a salt pile on this tile) joins the puddle; the heap is deleted.</summary>
     public async DmTask dissolve(obj_effect_decal_cleanable heap)
     {
         var pool = (datum_reagents)reagents;
@@ -801,10 +801,10 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         qdel(heap);
     }
 
-    /// <summary>DV941: set while condensing vapor washes this puddle's tile (<see cref="FloorPuddle.SpareFromWash"/>).</summary>
+    /// <summary>DV960: set while condensing vapor washes this puddle's tile (<see cref="FloorPuddle.SpareFromWash"/>).</summary>
     public bool condensing;
 
-    // DEVIATION(DV941): the wash condensing vapor performs on its tile (_open.dm:537) leaves the tile's puddle, which the water joins.
+    // DEVIATION(DV960): the wash condensing vapor performs on its tile (_open.dm:537) leaves the tile's puddle, which the water joins.
     public override async DmTask<object> wash(object clean_types = null, params object[] __extra)
         => condensing ? null : await base.wash(clean_types, __extra);
 
@@ -816,7 +816,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
     }
 }
 
-// DEVIATION(DV935): the custodial floor drain, the port's own fixture on tg's shower drain (its art and deconstruction): the one
+// DEVIATION(DV954): the custodial floor drain, the port's own fixture on tg's shower drain (its art and deconstruction): the one
 // deliberate sink for a janitorial cart's load.
 [DmPath("/obj/structure/fluff/shower_drain/custodial")]
 public partial class obj_structure_fluff_shower_drain_custodial : obj_structure_fluff_shower_drain

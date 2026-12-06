@@ -13,9 +13,9 @@ namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
 /// PF5 in a sealed toy room of 320 K air (above the condensation point, so dried water stays vapor): lube and cooking oil keep
-/// their puddle's floor slippery (DV959), drying agent turns puddle water into vapor (DV960), liquid carpet uses 1 u a tile
-/// (DV961), thermite melts one layer per full 30 u (DV962), and firefighting foam counts as more water against burning and
-/// keeps its water from drying (DV963).
+/// their puddle's floor slippery (DV978), drying agent turns puddle water into vapor (DV979), liquid carpet uses 1 u a tile
+/// (DV980), thermite melts one layer per full 30 u (DV981), and firefighting foam counts as more water against burning and
+/// keeps its water from drying (DV982).
 /// </summary>
 public class PuddleLiquidBehaviourTests
 {
@@ -92,7 +92,7 @@ public class PuddleLiquidBehaviourTests
     private static float Wet(int x = X, int y = Y)
         => Tile(x, y).GetComponent(typeof(datum_component_wet_floor)) is datum_component_wet_floor wet ? Dm.num(wet.highest_strength) : TURF_DRY;
 
-    // DV959
+    // DV978
 
     [Fact]
     public void L1_L2_a_lube_puddle_keeps_its_floor_lubed_and_the_floor_dries_by_tg_timer_once_it_goes()
@@ -149,7 +149,7 @@ public class PuddleLiquidBehaviourTests
         r.AssertNoRuntimes();
     }
 
-    // DV960
+    // DV979
 
     [Theory]
     [InlineData(20f, 13.30f, 0f, 0.335f)]
@@ -171,7 +171,7 @@ public class PuddleLiquidBehaviourTests
         r.AssertNoRuntimes();
     }
 
-    // DV961
+    // DV980
 
     [Theory]
     [InlineData(20f, true, 19f)]
@@ -244,7 +244,7 @@ public class PuddleLiquidBehaviourTests
         r.AssertNoRuntimes();
     }
 
-    // DV962
+    // DV981
 
     /// <summary>An iron floor on wood on plating at (<paramref name="x"/>, <paramref name="y"/>): three layers above the room's base.</summary>
     private static void Layered(int x, int y)
@@ -338,7 +338,7 @@ public class PuddleLiquidBehaviourTests
         r.AssertNoRuntimes();
     }
 
-    // DV963
+    // DV982
 
     /// <summary>A dummy holding a lit welder, standing at (2, 2).</summary>
     private static (mob_living_carbon_human Who, obj_item_weldingtool Welder) Welder(AudioRoom r)

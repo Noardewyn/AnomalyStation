@@ -89,7 +89,7 @@ public partial class obj_effect_decal_cleanable_ants : obj_effect_decal_cleanabl
     // tg: code/game/objects/effects/decals/cleanable/ants.dm:74
     public override async DmTask<object> fire_act(object exposed_temperature = null, object exposed_volume = null)
     {
-        // DEVIATION(DV955): fire turns the pile into fire ants of the same amount
+        // DEVIATION(DV974): fire turns the pile into fire ants of the same amount
         var pile = (datum_reagents)await lazy_init_reagents();
         if (pile != null && loc is turf tile)
         {

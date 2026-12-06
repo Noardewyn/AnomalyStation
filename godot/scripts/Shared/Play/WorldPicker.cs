@@ -75,7 +75,7 @@ public sealed class WorldPicker : IWorldPicker
     /// <inheritdoc />
     public PickHit Pick(in PickRay ray, long exclude, bool entitiesOnly = false) => Pick(OnOwnLevel(ray), exclude, 0, entitiesOnly, 0);
 
-    // DEVIATION(DV957): the server marks a residue's appearance for this viewer using their live held item and the pile's coverage.
+    // DEVIATION(DV976): the server marks a residue's appearance for this viewer using their live held item and the pile's coverage.
     // A transparent pixel already missed the residue in the first pick. A wet pixel passes a plain tool click down on the same tile.
     public PickHit SpillTarget(in PickHit surface, in PickRay ray, long exclude, ReplicaWorld replica,
         ClickButton button, ClickModifiers modifiers, bool throwing)
@@ -117,7 +117,7 @@ public sealed class WorldPicker : IWorldPicker
         PickHit hit = PickGeometry(ray, exclude, skip, entitiesOnly, depth);
         if (hit.Surface != PickSurface.Floor && LastShape is not { BelowPowder: true })
             return hit;
-        // DEVIATION(DV964): the whole tile is covered at the threshold, including holes in the flour icon.
+        // DEVIATION(DV983): the whole tile is covered at the threshold, including holes in the flour icon.
         foreach (PickShape shape in _shapes)
         {
             if (!shape.CoversFloor || (shape.TileX, shape.TileY, shape.TileZ) != (hit.X, hit.Y, hit.Z) || Skipped(shape, exclude, skip)) continue;

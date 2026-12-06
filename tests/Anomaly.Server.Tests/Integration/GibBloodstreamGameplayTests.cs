@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV947 through a real server in MetaStation's janitor closet: a player injects a monkey with an overdose of Gore and orange
+/// DV966 through a real server in MetaStation's janitor closet: a player injects a monkey with an overdose of Gore and orange
 /// juice; tg's overdose gibs it, its bloodstream lands as a puddle, and the player samples the juice from that puddle.
 /// </summary>
 public class GibBloodstreamGameplayTests(ITestOutputHelper output)
@@ -84,7 +84,7 @@ public class GibBloodstreamGameplayTests(ITestOutputHelper output)
             puddle = Puddles().Where(x => Amount(x, Juice) > 0).OrderByDescending(x => Amount(x, Juice)).First();
         }
 
-        // G2: the player samples it, a right click with an empty syringe (DV932)
+        // G2: the player samples it, a right click with an empty syringe (DV951)
         obj_item_reagent_containers_syringe sampler;
         using (w.World.Enter())
         {

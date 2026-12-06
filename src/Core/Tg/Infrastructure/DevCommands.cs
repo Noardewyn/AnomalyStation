@@ -466,13 +466,13 @@ public static class DevCommands
         return Inv($"a {(walk ? "walking" : "running")} footstep stride is now {tiles:0.##} tiles (a step every {tiles * 2:0.##})");
     }
 
-    // DEVIATION(DV951): urc preset real|tg sets the burning liquids' energy multiplier to real-world (1) or tg's gas-fire scale (10).
+    // DEVIATION(DV970): urc preset real|tg sets the burning liquids' energy multiplier to real-world (1) or tg's gas-fire scale (10).
     /// <summary>The presets <c>urc preset</c> knows: each sets <see cref="UrcTunables.BurnEnergyMultiplier"/>.</summary>
     private static readonly FrozenDictionary<string, float> UrcPresets =
         new Dictionary<string, float> { ["real"] = 1, ["tg"] = 10 }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// DV949: <c>urc</c> lists the URC values (<see cref="UrcTunables"/>); <c>urc NAME [VALUE]</c> shows or sets one;
+    /// DV968: <c>urc</c> lists the URC values (<see cref="UrcTunables"/>); <c>urc NAME [VALUE]</c> shows or sets one;
     /// <c>urc reset [NAME|boil]</c> puts them back; <c>urc boil [REAGENT_PATH KELVIN|ANY]</c> lists or sets a boil rule's
     /// temperature (<see cref="BoilTable.SetBoils"/>); <c>urc preset NAME</c> applies a named set of values.
     /// </summary>
@@ -538,9 +538,9 @@ public static class DevCommands
     /// <summary>The <c>urc</c> syntax.</summary>
     public const string UrcUsage = "usage: urc [NAME [VALUE]] | urc reset [NAME|boil] | urc boil [REAGENT_PATH KELVIN|ANY] | urc preset NAME";
 
-    // DEVIATION(DV973): clean, the area cleaner for testing
+    // DEVIATION(DV992): clean, the area cleaner for testing
     /// <summary>
-    /// DV973: <c>clean [RADIUS]</c> and <c>clean X Y Z [RADIUS]</c>: every tile within <paramref name="radius"/> of
+    /// DV992: <c>clean [RADIUS]</c> and <c>clean X Y Z [RADIUS]</c>: every tile within <paramref name="radius"/> of
     /// <paramref name="centre"/> (a square, tg's <c>RANGE_TURFS</c>, clipped to the map). See <see cref="CleanTiles"/>.
     /// </summary>
     public static string Clean(turf centre, int radius, mob requester = null)
@@ -550,11 +550,11 @@ public static class DevCommands
             Math.Min((int)Dm.num(Dm.world.maxy), cy + radius), (int)Dm.num(centre.z), requester);
     }
 
-    /// <summary>DV973: <c>clean all [Z]</c>: every tile of level <paramref name="z"/>.</summary>
+    /// <summary>DV992: <c>clean all [Z]</c>: every tile of level <paramref name="z"/>.</summary>
     public static string CleanAll(int z, mob requester = null)
         => CleanTiles(1, 1, (int)Dm.num(Dm.world.maxx), (int)Dm.num(Dm.world.maxy), z, requester);
 
-    /// <summary>DV973: <c>clean stop</c> ends the running clean (its current batch is done, as batches run whole within a tick).</summary>
+    /// <summary>DV992: <c>clean stop</c> ends the running clean (its current batch is done, as batches run whole within a tick).</summary>
     public static string CleanStop()
     {
         var state = CleanState.Of(World.Current);

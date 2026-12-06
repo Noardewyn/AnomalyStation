@@ -63,7 +63,7 @@ public partial class datum_component_thermite : datum_component
         else
         {
             this.amount = amount;
-            // DEVIATION(DV962): the units a layer takes are live URC tunables (tg: 50 and 30).
+            // DEVIATION(DV981): the units a layer takes are live URC tunables (tg: 50 and 30).
             if (Dm.truthy(resistlist[parent.type]))
                 burn_require = UrcTunables.ThermiteReinforcedUnits.Value;
             else
@@ -186,7 +186,7 @@ public partial class datum_component_thermite : datum_component
             parent_turf.add_hiddenprint(user);
         if (Dm.num(amount) >= Dm.num(burn_require))
         {
-            // DEVIATION(DV962): each full burn_require of thermite melts one more layer, up to thermite.max_layers
+            // DEVIATION(DV981): each full burn_require of thermite melts one more layer, up to thermite.max_layers
             float layers = min(floor(Dm.num(amount) / Dm.num(burn_require)), UrcTunables.ThermiteMaxLayers.Value);
             for (int layer = 0; layer < layers; layer++)
             {

@@ -680,7 +680,7 @@ public sealed partial class ServerHost
         _clients.Click(s.Client, CoveredFloorTarget(command.TargetKind, target), clickParams);
     }
 
-    // DEVIATION(DV964): a full pile keeps every click on its floor or an underlying fitting, even if it filled after the pick.
+    // DEVIATION(DV983): a full pile keeps every click on its floor or an underlying fitting, even if it filled after the pick.
     private static atom CoveredFloorTarget(TargetKind kind, atom target)
         => kind is TargetKind.Turf or TargetKind.Entity && PuddleClicks.CoveringPile(target) is { } pile ? pile : target;
 

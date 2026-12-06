@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: the boil table of DV942 and DV943, which a server may set from its config.
+// Anomaly Station code, not a translation of tg: the boil table of DV961 and DV962, which a server may set from its config.
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
@@ -67,7 +67,7 @@ public sealed record BoilRule(Type Reagent, string Gas, float MolesPerUnit, floa
 }
 
 /// <summary>
-/// DV942, DV943: what boils off, and which cups boil theirs off while open, in one world. A server sets both from its config
+/// DV961, DV962: what boils off, and which cups boil theirs off while open, in one world. A server sets both from its config
 /// (<c>BOIL_RULE</c>, <c>BOIL_VESSEL</c>); without a setting, and outside a world, they are <see cref="DefaultRules"/> and
 /// <see cref="DefaultVessels"/>.
 /// </summary>
@@ -77,7 +77,7 @@ public sealed class BoilTable
     public static readonly ImmutableArray<BoilRule> DefaultRules =
     [
         new(typeof(datum_reagent_water), GAS_WATER_VAPOR, 1 / FloorPuddle.UnitsPerMole, WATER_BOILING_POINT, false),
-        // DV943: the reagents of tg's other gases leave a floor as their gas. Hydrogen boils at 20.28 K and Halon 1301 at
+        // DV962: the reagents of tg's other gases leave a floor as their gas. Hydrogen boils at 20.28 K and Halon 1301 at
         // 215.4 K (-57.75 C), their real boiling points at one atmosphere; freon at tg's FREON_TERMINAL_TEMPERATURE.
         new(typeof(datum_reagent_hydrogen), GAS_HYDROGEN, 1 / FloorPuddle.UnitsPerMole, 20.28f, true),
         new(typeof(datum_reagent_halon), GAS_HALON, 1 / FloorPuddle.UnitsPerMole, 215.4f, true),
@@ -87,7 +87,7 @@ public sealed class BoilTable
         new(typeof(datum_reagent_pluoxium), GAS_PLUOXIUM, 1 / FloorPuddle.UnitsPerMole, null, true),
         new(typeof(datum_reagent_zauker), GAS_ZAUKER, 1 / FloorPuddle.UnitsPerMole, null, true),
         new(typeof(datum_reagent_nitrium_low_metabolization), GAS_NITRIUM, 1 / FloorPuddle.UnitsPerMole, null, true),
-        // DEVIATION(DV968): chlorine and fluorine boil at their real boiling points into the port's own gases, from floors and open drinks.
+        // DEVIATION(DV987): chlorine and fluorine boil at their real boiling points into the port's own gases, from floors and open drinks.
         new(typeof(datum_reagent_chlorine), UrcGases.GAS_URC_CHLORINE, 1 / FloorPuddle.UnitsPerMole, 239.11f, false),
         new(typeof(datum_reagent_fluorine), UrcGases.GAS_URC_FLUORINE, 1 / FloorPuddle.UnitsPerMole, 85.03f, false),
     ];
@@ -125,7 +125,7 @@ public sealed class BoilTable
     }
 
     /// <summary>
-    /// DV949: during a round, sets the temperature at which <paramref name="reagent"/>'s rule boils (null: at any temperature);
+    /// DV968: during a round, sets the temperature at which <paramref name="reagent"/>'s rule boils (null: at any temperature);
     /// false when it has no rule. A puddle or cup checks it at its next boil check.
     /// </summary>
     public bool SetBoils(Type reagent, float? kelvin)
@@ -139,10 +139,10 @@ public sealed class BoilTable
         return true;
     }
 
-    /// <summary>DV949: every rule back at its starting temperature.</summary>
+    /// <summary>DV968: every rule back at its starting temperature.</summary>
     public void ResetBoils() => Rules = StartingRules;
 
-    /// <summary>DV949: adds the temperatures changed since <see cref="Set"/> (UrcTunables' hash contributor); nothing at the starting ones.</summary>
+    /// <summary>DV968: adds the temperatures changed since <see cref="Set"/> (UrcTunables' hash contributor); nothing at the starting ones.</summary>
     internal void HashLive(ref StateHasher h)
     {
         for (int i = 0; i < Rules.Count; i++)

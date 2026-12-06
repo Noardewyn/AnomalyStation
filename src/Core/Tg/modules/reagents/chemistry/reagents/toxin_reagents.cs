@@ -257,7 +257,7 @@ public partial class datum_reagent_toxin_acid : datum_reagent_toxin
             return dot;
         reac_volume = Dm.round(Dm.num(reac_volume), 0.1f);
         await exposed_turf.acid_act(acidpwr, reac_volume);
-        // DEVIATION(DV953): its coating, unless the turf refused it (space, UNACIDABLE). DV969: on a floor that holds puddles the acid
+        // DEVIATION(DV972): its coating, unless the turf refused it (space, UNACIDABLE). DV988: on a floor that holds puddles the acid
         // stays liquid and feeds the coating, so nothing is spent.
         if (!UrcAcid.StaysLiquid(exposed_turf) && exposed_turf.GetComponent(typeof(datum_component_acid)) is datum_component_acid coating && !QDELETED(coating))
             FloorPuddle.NoteSpent(this, Dm.num(reac_volume));
@@ -364,7 +364,7 @@ public partial class datum_reagent_toxin_acid_industrial_waste : datum_reagent_t
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1698
     public override async DmTask<object> expose_turf(turf exposed_turf = null, object reac_volume = null)
     {
-        // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount; it starts dissolving at 10 u (UrcSolids.Receive).
+        // DEVIATION(DV974): the decal holds exactly what was spilled, at any amount; it starts dissolving at 10 u (UrcSolids.Receive).
         var goo = await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume));
         if (Dm.truthy(((datum_reagents)goo.reagents).has_reagent(type, WASTE_REACTION_THRESHOLD)))
             return null; // Otherwise there's too little waste to do anything.
@@ -412,7 +412,7 @@ public partial class datum_reagent_toxin_acid_industrial_waste : datum_reagent_t
         dropturf = pick(turfs) as turf;
 
         await expose_turf(dropturf, Dm.num(volume) / 2);
-        // DEVIATION(DV955): the spewed half already left the holder (UrcSource.GiveUp), so tg's halving (volume = round(volume / 2)) is dropped
+        // DEVIATION(DV974): the spewed half already left the holder (UrcSource.GiveUp), so tg's halving (volume = round(volume / 2)) is dropped
     }
 }
 
@@ -577,7 +577,7 @@ public partial class datum_reagent_toxin_plasma : datum_reagent_toxin
         if (temp >= LIQUID_PLASMA_BP)
         {
             exposed_turf.atmos_spawn_air(Dm.text("[]=[];[]", GAS_PLASMA, reac_volume, TURF_TEMPERATURE(temp)));
-            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV953): it is now gas
+            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV972): it is now gas
         }
         return await base.expose_turf(exposed_turf, reac_volume);
     }

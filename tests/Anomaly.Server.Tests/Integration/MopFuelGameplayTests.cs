@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV952 through a real server, in MetaStation's janitor closet: a janitor dunks a mop in a bucket of welding fuel and mops five
+/// DV971 through a real server, in MetaStation's janitor closet: a janitor dunks a mop in a bucket of welding fuel and mops five
 /// tiles. tg's tenfold wetting fills no pool; each stroke's fuel goes to that tile's pool, so pools, mop and bucket together
 /// still hold the bucket's fuel.
 /// </summary>

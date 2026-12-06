@@ -190,7 +190,7 @@ public class DevCommandTests
         Assert.False(DevCommandLine.TryParse("reboot now please", out _, out _));
     }
 
-    // DV973 K5: the area cleaner
+    // DV992 K5: the area cleaner
     [Theory]
     [InlineData("clean", null, null, null, null, 3)]
     [InlineData("clean 4", null, null, null, null, 4)]

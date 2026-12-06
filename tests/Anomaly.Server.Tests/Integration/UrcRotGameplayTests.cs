@@ -14,7 +14,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV950 through a real server in MetaStation's janitor closet: a player drags a dead monkey into the closet's locker (tg's way of
+/// DV969 through a real server in MetaStation's janitor closet: a player drags a dead monkey into the closet's locker (tg's way of
 /// stuffing a body into one) and closes it in; its rot sends miasma into the tile's air, which the player's gas analyzer names,
 /// while the slurry stays in the monkey's blood. Pulled out onto the floor, its slurry pools under it. As setup, the test sets the
 /// monkey's tg rot start_delay to 0, so rot begins at once instead of after tg's 6 minutes.

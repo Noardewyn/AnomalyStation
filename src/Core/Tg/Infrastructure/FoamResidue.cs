@@ -1,4 +1,4 @@
-// Anomaly Station code, not a translation of tg: what a foam did not dose into people lands as floor puddles (DV948).
+// Anomaly Station code, not a translation of tg: what a foam did not dose into people lands as floor puddles (DV967).
 using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -11,23 +11,23 @@ namespace Anomaly.Core.Tg;
 
 public partial class datum_fluid_group
 {
-    /// <summary>The units of the foam's load still to land as puddles: tg's scaled load less every mob dose, floored at zero (DV948).</summary>
+    /// <summary>The units of the foam's load still to land as puddles: tg's scaled load less every mob dose, floored at zero (DV967).</summary>
     public float dm_residue;
 
-    /// <summary>How many of the group's tiles have ended and landed their share (DV948).</summary>
+    /// <summary>How many of the group's tiles have ended and landed their share (DV967).</summary>
     public int dm_tiles_ended;
 
-    /// <summary>The units of every mob dose so far, tg's whole dose whatever the residue (DV948's record).</summary>
+    /// <summary>The units of every mob dose so far, tg's whole dose whatever the residue (DV967's record).</summary>
     public float dm_dosed;
 
     /// <summary>
     /// Per reagent, the units a foam or chemical smoke still carries for floor homes: its load, less a foam's doses and less
-    /// what homes took (<see cref="UrcSource.GiveUp"/>); null for a group that carries nothing (DV948, DV952).
+    /// what homes took (<see cref="UrcSource.GiveUp"/>); null for a group that carries nothing (DV967, DV971).
     /// </summary>
     public Dictionary<Type, float> dm_budget;
 }
 
-// DEVIATION(DV948): what a foam did not dose into people lands as floor puddles when it ends.
+// DEVIATION(DV967): what a foam did not dose into people lands as floor puddles when it ends.
 /// <summary>
 /// In tg a foam's reagents vanish with it (effects_foam.dm:63-69). Here each group keeps a floor residue, the load tg put in
 /// the foam less what it dosed into mobs, and each tile lands its share as a puddle when it ends; the landing never holds more
@@ -81,7 +81,7 @@ public static class FoamResidue
         group.dm_tiles_ended++;
         if (share <= 0 || tile.loc is not turf_open_floor floor || isgroundlessturf(floor))
             return;
-        // DEVIATION(DV953): a hundredth's headroom in both holders, so the exact share is not clipped.
+        // DEVIATION(DV972): a hundredth's headroom in both holders, so the exact share is not clipped.
         var landing = Dm.@new<datum_reagents>(share + CHEMICAL_VOLUME_ROUNDING, NO_REACT);
         await holder.trans_to(landing, min(share, holder.total_volume), copy_only: TRUE);
         // homes filled while the foam lived drew on the budget too: the landing is cut to what it has left, and spends it

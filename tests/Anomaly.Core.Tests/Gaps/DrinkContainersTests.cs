@@ -11,7 +11,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV942's definitions, restated from the DM paths: a drink is a cup under cup/glass or cup/soda_cans; a cup that boils open is
+/// DV961's definitions, restated from the DM paths: a drink is a cup under cup/glass or cup/soda_cans; a cup that boils open is
 /// a drink, a bucket, a jerrycan or a watering can; the janitor's mop bucket is no cup and keeps its water.
 /// </summary>
 public class DrinkContainersTests

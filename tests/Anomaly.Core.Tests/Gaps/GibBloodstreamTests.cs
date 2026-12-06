@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV947 in a sealed toy room at 293.15 K: a gibbed carbon's bloodstream lands on its tile as a splash does (tg's tile exposure
+/// DV966 in a sealed toy room at 293.15 K: a gibbed carbon's bloodstream lands on its tile as a splash does (tg's tile exposure
 /// once, then a floor puddle); inside a locker or over space it goes with the mob as in tg; basic mobs and dusting are unchanged.
 /// </summary>
 public class GibBloodstreamTests

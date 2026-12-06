@@ -14,7 +14,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV941 on MetaStation's janitor closet: water vapor let out of a canister condenses as water in floor puddles and none is
+/// DV960 on MetaStation's janitor closet: water vapor let out of a canister condenses as water in floor puddles and none is
 /// lost, and vapor condensing over a juice puddle adds water to it instead of washing it away.
 /// </summary>
 public class PuddleCondensationGameplayTests

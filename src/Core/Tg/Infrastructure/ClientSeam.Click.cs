@@ -31,7 +31,7 @@ public static partial class ClientSeam
             return;
         if (target == null || target.gc_destroyed != null)
             return; // BYOND sends no click for an object that is gone
-        // DEVIATION(DV957): a direct click on the residue itself with a passthrough tool acts on its turf.
+        // DEVIATION(DV976): a direct click on the residue itself with a passthrough tool acts on its turf.
         if (target is obj_effect_decal_cleanable_mixed_spill or obj_effect_decal_cleanable_powder_pile
             && PuddleClicks.PassesThrough(target, player.mob, Dm.params2list(@params)) && target.loc is turf floor)
             target = floor;

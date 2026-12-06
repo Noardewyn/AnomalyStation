@@ -81,8 +81,8 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
         typeof(obj_effect_decal_cleanable_glitter),
         typeof(obj_effect_decal_cleanable_greenglow),
         typeof(obj_effect_decal_cleanable_insectguts),
-        typeof(obj_effect_decal_cleanable_mixed_spill), // DEVIATION(DV979): the normal cleaning target search includes URC puddles.
-        typeof(obj_effect_decal_cleanable_powder_pile), // DEVIATION(DV979): the same search includes dry and damp URC powder piles.
+        typeof(obj_effect_decal_cleanable_mixed_spill), // DEVIATION(DV998): the normal cleaning target search includes URC puddles.
+        typeof(obj_effect_decal_cleanable_powder_pile), // DEVIATION(DV998): the same search includes dry and damp URC powder piles.
         typeof(obj_effect_decal_cleanable_molten_object),
         typeof(obj_effect_decal_cleanable_blood_oil),
         typeof(obj_effect_decal_cleanable_food),

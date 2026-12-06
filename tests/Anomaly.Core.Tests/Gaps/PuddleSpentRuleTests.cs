@@ -12,9 +12,9 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV953: a floor landing keeps every unit but those tg's own tile effect turned into something else on that exposure, counted
+/// DV972: a floor landing keeps every unit but those tg's own tile effect turned into something else on that exposure, counted
 /// per reagent and amount. Below tg's thresholds, where tg's effect does nothing, and for the share of a thrown spill that never
-/// reached the floor, the units stay in the puddle; puddle transfers keep sub-hundredth units. DV954: a blood splatter dries by
+/// reached the floor, the units stay in the puddle; puddle transfers keep sub-hundredth units. DV973: a blood splatter dries by
 /// blood.dry_units_per_second. Every check runs in one tick, so nothing dries into the air meanwhile.
 /// </summary>
 public class PuddleSpentRuleTests
@@ -86,7 +86,7 @@ public class PuddleSpentRuleTests
 
     /// <summary>
     /// Splashes <paramref name="units"/> of <paramref name="reagent"/> and checks that all of it went to its own decal
-    /// <typeparamref name="T"/> (DV955), none to the puddle.
+    /// <typeparamref name="T"/> (DV974), none to the puddle.
     /// </summary>
     private void PiledBelowThreshold<T>(string row, Type reagent, float units) where T : atom
     {
@@ -146,7 +146,7 @@ public class PuddleSpentRuleTests
             _output.WriteLine($"S5: puddle {water} u water + {cleaner} u space cleaner");
             Assert.False(QDELETED(puddle));
             Assert.Equal(10, water, 4);
-            Assert.Equal(0, cleaner); // DV972: under tg's 1 u wash amount the landing's cleaner is used up
+            Assert.Equal(0, cleaner); // DV991: under tg's 1 u wash amount the landing's cleaner is used up
         });
         r.AssertNoRuntimes();
     }
@@ -212,7 +212,7 @@ public class PuddleSpentRuleTests
             float pooled = On<obj_effect_decal_cleanable_fuel_pool>() is { } pool ? Dm.num(Holder(pool).get_reagent_amount(type.reagent_type)) : 0;
             _output.WriteLine($"S9 {bloodType.Name} ({type.reagent_type.Name}): splatter bloodiness {splatter?.bloodiness}, look only {splatter?.dm_unbacked}, puddle {puddled} u, fuel pool {pooled} u");
             Assert.Equal(50, Dm.num(splatter.bloodiness), 3);
-            Assert.Equal(50, splatter.dm_unbacked, 3); // DV953: look only
+            Assert.Equal(50, splatter.dm_unbacked, 3); // DV972: look only
             // its own form keeps the units: oil its fuel pool, slime jelly the puddle
             Assert.Equal(5, pooled + puddled, 4);
             Assert.Equal(type.reagent_type == typeof(datum_reagent_fuel_oil) ? 5 : 0, pooled, 4);
@@ -287,7 +287,7 @@ public class PuddleSpentRuleTests
             var beaker = Beaker(Floor(), (typeof(datum_reagent_consumable_flour), 10), (typeof(datum_reagent_water), 10));
             Waiting.NoSleep(beaker.splash_reagents(window, null, was_thrown: TRUE));
         });
-        // DV967: the flour and water react into flour paste over ticks while some of the water dries, so a little flour is left
+        // DV986: the flour and water react into flour paste over ticks while some of the water dries, so a little flour is left
         int ticks = UntilPasteMade(r, X, Y);
         r.In(() =>
         {

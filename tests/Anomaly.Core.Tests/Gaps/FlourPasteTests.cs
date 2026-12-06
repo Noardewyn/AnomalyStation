@@ -12,7 +12,7 @@ using static Anomaly.Core.Tests.Gaps.GapsHarness;
 namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
-/// DV967 in a toy room of 320 K air (dried water stays vapor): flour and water make flour paste only in a floor puddle, and paste
+/// DV986 in a toy room of 320 K air (dried water stays vapor): flour and water make flour paste only in a floor puddle, and paste
 /// splashed on an item makes it sticky as tg's sticky tape does (its embed, the "sticky" name, a grenade's flag) for
 /// paste.sticky_seconds, then puts the item back as it was.
 /// </summary>

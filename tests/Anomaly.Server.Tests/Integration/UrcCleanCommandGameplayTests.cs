@@ -14,7 +14,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV973 through a real server. G1: on the puddle bench, with dev commands on, the Chemist splashes orange juice and sugar on the
+/// DV992 through a real server. G1: on the puddle bench, with dev commands on, the Chemist splashes orange juice and sugar on the
 /// pen's two floor tiles and types <c>clean 2</c>: both are gone and the final reply counts them. G2: <c>clean all 1</c> from the
 /// server console on MetaStation runs in batches of <c>dev.clean_tiles_per_tick</c>; the server keeps ticking at its pace.
 /// </summary>

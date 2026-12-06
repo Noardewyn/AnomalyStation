@@ -12,10 +12,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV936 on MetaStation's janitor closet, which has real air: a floor puddle shares heat with its tile's air through tg's
+/// DV955 on MetaStation's janitor closet, which has real air: a floor puddle shares heat with its tile's air through tg's
 /// temperature_share. A hot room boils a plasma puddle. One exchange conserves the energy of the puddle and the air
 /// together. A fresh puddle (tg's 300 K liquid on 293 K air) warms its tile toward its own temperature and no further. These use orange juice, which
-/// does not evaporate (DV938), so that they measure the heat sharing alone.
+/// does not evaporate (DV957), so that they measure the heat sharing alone.
 /// </summary>
 public class PuddleAirHeatGameplayTests
 {
@@ -236,7 +236,7 @@ public class PuddleAirHeatGameplayTests
             locate(tile.x + d.Item1, tile.y + d.Item2, 1) is turf_open { air: datum_gas_mixture air }
                 ? $"({d.Item1},{d.Item2}) {Dm.num(air.moles[typeof(datum_gas_water_vapor)]):0.###}" : $"({d.Item1},{d.Item2}) -"));
 
-    // DV938 and DV941: a water puddle keeps its floor wet through tg's own wet-floor component while it lasts and dries into vapour,
+    // DV957 and DV960: a water puddle keeps its floor wet through tg's own wet-floor component while it lasts and dries into vapour,
     // but not into air that would condense it straight back; nothing is lost, and warm air dries what is left.
     [MetaServerFact]
     public void A_water_puddle_keeps_its_floor_wet_dries_until_the_air_is_full_and_loses_nothing()

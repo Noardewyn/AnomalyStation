@@ -111,13 +111,13 @@ public sealed class CommandLog
     public bool RoundLogs { get; init; }
 
     /// <summary>
-    /// DV942, DV943: the run's boil rules (<see cref="ServerConfig.BoilRules"/>), world input. The header lines <c>boilrule RULE</c>,
+    /// DV961, DV962: the run's boil rules (<see cref="ServerConfig.BoilRules"/>), world input. The header lines <c>boilrule RULE</c>,
     /// one a rule, are written only when set, so a run on the built-in table (and every log before it) is unchanged; a replay
     /// boils with the same rules.
     /// </summary>
     public IReadOnlyList<Anomaly.Core.Tg.BoilRule> BoilRules { get; init; }
 
-    /// <summary>DV942: the run's boiling vessels (<see cref="ServerConfig.BoilVessels"/>), as <see cref="BoilRules"/>: the header lines <c>boilvessel PATH</c>.</summary>
+    /// <summary>DV961: the run's boiling vessels (<see cref="ServerConfig.BoilVessels"/>), as <see cref="BoilRules"/>: the header lines <c>boilvessel PATH</c>.</summary>
     public IReadOnlyList<Type> BoilVessels { get; init; }
 
     /// <inheritdoc cref="ServerConfig.RunDelay"/>

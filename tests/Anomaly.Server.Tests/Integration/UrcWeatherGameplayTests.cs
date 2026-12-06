@@ -12,9 +12,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV970 through a real server on MetaStation's Lavaland level: a player outside sets an open beaker down and starts tg's blood
+/// DV989 through a real server on MetaStation's Lavaland level: a player outside sets an open beaker down and starts tg's blood
 /// rain with the dev command <c>weather blood Z</c> (tg's Run Weather). The storm's 5 u holder never drains, its hits leave
-/// splatters across the level (before DV970 the first splatter emptied the holder and nothing more landed), and the beaker fills
+/// splatters across the level (before DV989 the first splatter emptied the holder and nothing more landed), and the beaker fills
 /// by 5 u for each hit.
 /// </summary>
 public class UrcWeatherGameplayTests(ITestOutputHelper output)

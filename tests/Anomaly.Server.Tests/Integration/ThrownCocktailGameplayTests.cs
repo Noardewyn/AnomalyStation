@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// DV934 through ordinary throws on MetaStation: a full orange juice carton and then a full vodka bottle thrown at the same
+/// DV953 through ordinary throws on MetaStation: a full orange juice carton and then a full vodka bottle thrown at the same
 /// floor tile meet in its puddle and react there (tg's screwdriver, drinks_alcoholic.dm:80), and a gulp from the puddle tastes of it.
 /// </summary>
 public class ThrownCocktailGameplayTests

@@ -20,7 +20,15 @@ All settled by the contributor on 2026-12-05, after the owner approved the issue
   (1.5x on every other climbable, `climbable.dm:87`). Until D6 the 3D capsule still stops at tables, so a dwarf climbs them at 1.5x.
 - **Q6. Pacing.** The dwarven liver slows tg's drunk decay (`drunk.dm:69`, 4% + 0.01 every 2 s) to a quarter (1% + 0.0025), the one
   tuning knob, set by a core test that drinks one 50 u ale from sober and measures the minutes per tier (target about 15 minutes of
-  Tier 1 or higher per mug).
+  Tier 1 or higher per mug). At a quarter of the decay one mug of tg's ale (boozepwr 65) peaked near 98 and touched the coma, so the
+  contributor added a second knob on 2026-12-06: a stout liver gets 0.62 of the drunkenness tg's ethanol adds (`STOUT_DRUNK_GAIN`),
+  which the same test tunes so the mug peaks below 91, around 85 (measured 85.9, 15.9 minutes of Tier 1 or higher); three mugs back
+  to back still reach the coma. Stronger drinks (whiskey 75, absinthe 80, stone cold stout 100) then peaked past 91, so a third rule
+  followed: a drink stronger than ale counts as ale (65) for the gain, and its strength shows as an afterglow once it has left the
+  blood and stomach, and no other drink is left either: the decay halved for 20 s per point of the strongest boozepwr above 65 (in
+  full from 15 u of strong drink, shorter for less). Every single 50 u serving now peaks near
+  86, and the Tier 1+ minutes grow with strength (ale 15.9, whiskey 17.5, absinthe 18.4, moonshine 20.9, stout 21.7). After any coma,
+  no new one for 3 minutes, and one Bacchus' Blessing dose brings at most one coma.
 - **Q7. tg's drunk side effects.** A dwarven liver suppresses all of them except slurring (dizziness, confusion, vomiting, blur, toxin,
   `drunk.dm:186-222`). The drunk gun spread becomes a flat 8 degrees at Tier 3 and 0 below. The Ancestral Coma replaces the 91+ blackout.
 - **Q8. Heat threshold** 373.15 K (the issue's number; it is +33 K over the human's 340.15 K, not +60 K).
@@ -79,7 +87,7 @@ R = reuse tg or the port as is; H = a small hook in translated tg code (`DEVIATI
 | Brute 0.90, Burn 0.90 | R `MODIFY_PHYSIOLOGY(BRUTE/BURN, 0.9)` at gain and the inverse at loss; physiology applies after armour (`_bodyparts.dm:720-746`), as the issue asks. tg's species `damage_modifier` is NOT used: it adds to armour |
 | Shock 1.35 | R `siemens_coeff` 1.38 (Q10) |
 | Toxin 0.50, Oxygen 1.35 | R `MODIFY_PHYSIOLOGY(TOX, 0.5)`, `(OXY, 1.35)` |
-| Stamina 1.00 / 1.12 | R the `STAMINA` physiology, switched by the tier (D2); D1 starts it at 1.12 (sober) |
+| Stamina 1.00 / 1.12 | R the `STAMINA` physiology, set by the dwarven liver's tier (D2): its Tier 0 multiplies it by 1.12 (sober), Tier 1 and up leave it at 1.00; the species itself has no stamina multiplier, so a human with a dwarven liver gets the 1.12 sober and a dwarf with a human liver has 1.00 |
 | Subterranean Diet | R `TRAIT_STRONG_STOMACH`, and N a tongue subtype whose `disliked_foodtypes` leave out RAW and GROSS |
 | Beards for all | R tg's facial hair preference; the random character and the preview get tg's "Beard (Dwarf)" (`facial_hair.dm:21`) |
 | Character Setup | N description, lore and perks; the port's roundstart list (Q16) |
@@ -99,14 +107,14 @@ The **dwarven liver** `/obj/item/organ/liver/dwarf` (`mutantliver`): 200 HP (2x)
 | 101+ | 91+ | Ancestral Coma |
 
 - Spawn at drunk 20 (the issue's 28 u) at `post_equip_species_outfit`, with the pocket flask.
-- Decay slowed for `TRAIT_STOUT_LIVER` (Q6); tg already keeps raising the drunk value while ethanol metabolizes.
-- Tier 0: mood "dry throat" -3, tool speed x 1/0.9, stamina physiology 1.12.
-- Tiers 1-3: tg's drunk moodlet (+3 to +6) is kept as the mood. Heals per second out of combat on the liver's `on_life` at the issue's
+- Decay slowed for `TRAIT_STOUT_LIVER` (Q6); tg already keeps raising the drunk value while ethanol metabolizes, and for a stout liver ethanol adds 0.62 of tg's drunkenness (`STOUT_DRUNK_GAIN`, tuned with the decay so one 50 u ale from sober peaks near 86, in Tier 3 short of the coma, and gives about 16 minutes of Tier 1 or higher; three mugs back to back still reach the coma). A drink stronger than ale counts as ale (65) for the gain (`STOUT_GAIN_POWER`); its strength is an afterglow instead: the strongest boozepwr above 65 he has had (Bacchus' Blessing aside) counts, and once no drink with a positive boozepwr at all is left in his blood or stomach the decay is halved (`STOUT_AFTERGLOW_SLOWING`) for 20 s a point above 65 (`STOUT_AFTERGLOW_PER_POINT`), in full for 15 u or more of strong drink (`STOUT_AFTERGLOW_FULL_VOLUME`, the most seen at once) and proportionally shorter below, then the strength resets. A drink during the afterglow pauses it, and it resumes with what was left; only a drink stronger than ale in the pause can lengthen it, to the larger of the remainder and the length that drink alone gives (its own strength and the most of it seen at once), so a weaker drink never adds afterglow time and a drop adds only its own few seconds. It starts only after the drinking has finished (a weaker drink still in him, or tg's manly dorf at 50 in a dwarf's blood, keeps it waiting), so it never raises a peak.
+- Tier 0: mood "dry throat" -3, tool speed x 1/0.9, stamina physiology 1.12 (the liver's, not the species'; from Tier 1 the liver takes it off again, so stamina is 1.00).
+- Tiers 1-3: tg's drunk moodlet (+3 to +6) is kept as the mood. Heals per second out of combat (out of combat meaning outside the Belly Slosh pause below) on the liver's `on_life` at the issue's
   rates (0.10/0/0.25, 0.20/0.10/0.40, 0.35/0.15/0.60 brute/burn/stamina). "Belly Slosh": a brute or burn hit of 5+ pauses the brute and
   burn heal for 6 s.
 - Tier 2: tool speed x 1/1.15; `stamina_regen_time` x 0.8 (tg has no gradual stamina regen).
 - Tier 3: immune to the damage slowdown (soft crit's own stays); hunger x 2; the 8-degree spread (Q7).
-- Ancestral Coma (91+, or Bacchus' Blessing): 20 s asleep (tg's sleep snores), heals 1.25/0.30/2.50 per second, drunk value 60 on waking.
+- Ancestral Coma (91+, or Bacchus' Blessing): 20 s asleep (tg's sleep snores), heals 1.25/0.30/2.50 per second, drunk value lowered to 60 on waking (never raised: a coma ended by a full heal, a revival or a longer sleep leaves it as it is). Entered only when tg's sleep takes, so one immune to sleep stays drunk and decays. After any coma ends, however it ended, no new one for 3 minutes (`STOUT_COMA_COOLDOWN`; 91+ is then only Tier 3, with slurring and no blackout), and one Bacchus' Blessing dose brings at most one coma by its own trigger (any coma while it is in the blood spends it; the 91+ trigger is not limited by it). A dwarven liver put into a sleeper (a mid-coma transplant) brings no coma until the cooldown after he wakes.
 - Drink It Off: at Tier 1+, venom, hunter spider venom, carpotoxin, histamine, mindbreaker and amanitin purge at 2x.
 - Manly Dorf already heals a `TRAIT_DWARF` drinker (no change).
 

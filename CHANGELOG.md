@@ -12,6 +12,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
+- Dwarves run on ale: drink to reach tiers that heal and speed tools, start the shift tipsy with a pewter flask, and sleep off too much in a coma.
 
 ### Fixed
 

@@ -8970,9 +8970,9 @@ public partial class obj_machinery_puzzle_button_directional_west : obj_machiner
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80
-[DmPath("/obj/machinery/puzzle/button/meatderelict"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_puzzle_button_meatderelict : obj_machinery_puzzle_button
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80 (the var block of a hand-written class)
+[DmPath("/obj/machinery/puzzle/button/meatderelict")]
+public partial class obj_machinery_puzzle_button_meatderelict
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80
     public obj_machinery_puzzle_button_meatderelict()

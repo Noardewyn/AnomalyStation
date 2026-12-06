@@ -2557,9 +2557,9 @@ public partial class datum_bt_node_ai_behavior_relay_message
     public float length_of_message = 4; // tg: code/modules/mob/living/basic/space_fauna/hivebot/hivebot_behavior.dm:12
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11
-[DmPath("/datum/bt_node/ai_behavior/meteor_heart_deaggro"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_meteor_heart_deaggro : datum_bt_node_ai_behavior
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/meteor_heart_deaggro")]
+public partial class datum_bt_node_ai_behavior_meteor_heart_deaggro
 {
     public float deaggro_delay = 100; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11
     public object timerid; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:12

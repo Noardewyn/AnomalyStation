@@ -3281,12 +3281,12 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_syndi
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:66
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_camera_advanced_shuttle_docker_caravan : obj_machinery_computer_camera_advanced_shuttle_docker { }
+// tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:66 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan")]
+public partial class obj_machinery_computer_camera_advanced_shuttle_docker_caravan { }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:75
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/trade1"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/trade1"), DmGeneratedOnly]
 public partial class obj_machinery_computer_camera_advanced_shuttle_docker_caravan_trade1 : obj_machinery_computer_camera_advanced_shuttle_docker_caravan
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:75
@@ -3312,7 +3312,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:97
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/pirate"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/pirate"), DmGeneratedOnly]
 public partial class obj_machinery_computer_camera_advanced_shuttle_docker_caravan_pirate : obj_machinery_computer_camera_advanced_shuttle_docker_caravan
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:97
@@ -3339,7 +3339,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:121
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate1"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate1"), DmGeneratedOnly]
 public partial class obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate1 : obj_machinery_computer_camera_advanced_shuttle_docker_caravan
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:121
@@ -3366,7 +3366,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:145
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate2"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate2"), DmGeneratedOnly]
 public partial class obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate2 : obj_machinery_computer_camera_advanced_shuttle_docker_caravan
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:145
@@ -3393,7 +3393,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:169
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate3"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate3"), DmGeneratedOnly]
 public partial class obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate3 : obj_machinery_computer_camera_advanced_shuttle_docker_caravan
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:169
@@ -3419,9 +3419,9 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_carav
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:49
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership : obj_machinery_computer_camera_advanced_shuttle_docker
+// tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:49 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership")]
+public partial class obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:49
     public obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership()
@@ -4020,9 +4020,9 @@ public partial class obj_machinery_computer_teleporter
     public datum_weakref target_ref; // tg: code/game/machinery/computer/teleporter.dm:21
 }
 
-// tg: code/game/machinery/computer/terminal.dm:3
-[DmPath("/obj/machinery/computer/terminal"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_terminal : obj_machinery_computer
+// tg: code/game/machinery/computer/terminal.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/terminal")]
+public partial class obj_machinery_computer_terminal
 {
     public string upperinfo = "COPYRIGHT 2487 NANOSOFT-TM - DO NOT REDISTRIBUTE"; // tg: code/game/machinery/computer/terminal.dm:8
     public DmList content; // tg: code/game/machinery/computer/terminal.dm:10
@@ -4046,7 +4046,7 @@ public partial class obj_machinery_computer_terminal : obj_machinery_computer
 }
 
 // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:2
-[DmPath("/obj/machinery/computer/terminal/museum"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/museum"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_museum : obj_machinery_computer_terminal
 {
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:2
@@ -4062,7 +4062,7 @@ public partial class obj_machinery_computer_terminal_museum : obj_machinery_comp
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:131
-[DmPath("/obj/machinery/computer/terminal/nt_commsbuoy"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/nt_commsbuoy"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_nt_commsbuoy : obj_machinery_computer_terminal
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:131
@@ -4084,7 +4084,7 @@ public partial class obj_machinery_computer_terminal_nt_commsbuoy : obj_machiner
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:159
-[DmPath("/obj/machinery/computer/terminal/nt_commsbuoy/blackbox"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/nt_commsbuoy/blackbox"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_nt_commsbuoy_blackbox : obj_machinery_computer_terminal_nt_commsbuoy
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:159
@@ -4103,7 +4103,7 @@ public partial class obj_machinery_computer_terminal_nt_commsbuoy_blackbox : obj
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:201
-[DmPath("/obj/machinery/computer/terminal/nt_commsbuoy/relay"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/nt_commsbuoy/relay"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_nt_commsbuoy_relay : obj_machinery_computer_terminal_nt_commsbuoy
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:201
@@ -4122,11 +4122,11 @@ public partial class obj_machinery_computer_terminal_nt_commsbuoy_relay : obj_ma
 }
 
 // tg: (implied by a subtype's path)
-[DmPath("/obj/machinery/computer/terminal/dangerous_research"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/dangerous_research"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_dangerous_research : obj_machinery_computer_terminal { }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:39
-[DmPath("/obj/machinery/computer/terminal/dangerous_research/front_desk"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/dangerous_research/front_desk"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_dangerous_research_front_desk : obj_machinery_computer_terminal_dangerous_research
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:39
@@ -4144,7 +4144,7 @@ public partial class obj_machinery_computer_terminal_dangerous_research_front_de
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:49
-[DmPath("/obj/machinery/computer/terminal/dangerous_research/lab_recording"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/dangerous_research/lab_recording"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_dangerous_research_lab_recording : obj_machinery_computer_terminal_dangerous_research
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:49
@@ -4162,7 +4162,7 @@ public partial class obj_machinery_computer_terminal_dangerous_research_lab_reco
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:62
-[DmPath("/obj/machinery/computer/terminal/dangerous_research/greyham_report"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/dangerous_research/greyham_report"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_dangerous_research_greyham_report : obj_machinery_computer_terminal_dangerous_research
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:62
@@ -4180,7 +4180,7 @@ public partial class obj_machinery_computer_terminal_dangerous_research_greyham_
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:36
-[DmPath("/obj/machinery/computer/terminal/sulaco"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/sulaco"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_sulaco : obj_machinery_computer_terminal
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:36
@@ -4191,7 +4191,7 @@ public partial class obj_machinery_computer_terminal_sulaco : obj_machinery_comp
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:39
-[DmPath("/obj/machinery/computer/terminal/sulaco/overwatch"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/sulaco/overwatch"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_sulaco_overwatch : obj_machinery_computer_terminal_sulaco
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:39
@@ -4213,7 +4213,7 @@ public partial class obj_machinery_computer_terminal_sulaco_overwatch : obj_mach
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:47
-[DmPath("/obj/machinery/computer/terminal/sulaco/overwatch/main"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/sulaco/overwatch/main"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_sulaco_overwatch_main : obj_machinery_computer_terminal_sulaco_overwatch
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:47
@@ -4234,7 +4234,7 @@ public partial class obj_machinery_computer_terminal_sulaco_overwatch_main : obj
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:54
-[DmPath("/obj/machinery/computer/terminal/sulaco/helm"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/sulaco/helm"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_sulaco_helm : obj_machinery_computer_terminal_sulaco
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:54
@@ -4257,7 +4257,7 @@ public partial class obj_machinery_computer_terminal_sulaco_helm : obj_machinery
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:63
-[DmPath("/obj/machinery/computer/terminal/sulaco/map"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/sulaco/map"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_sulaco_map : obj_machinery_computer_terminal_sulaco
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:63
@@ -4279,7 +4279,7 @@ public partial class obj_machinery_computer_terminal_sulaco_map : obj_machinery_
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:706
-[DmPath("/obj/machinery/computer/terminal/hilbert"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/hilbert"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_hilbert : obj_machinery_computer_terminal
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:706
@@ -4297,7 +4297,7 @@ public partial class obj_machinery_computer_terminal_hilbert : obj_machinery_com
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:36
-[DmPath("/obj/machinery/computer/terminal/meatderelict"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/meatderelict"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_meatderelict : obj_machinery_computer_terminal
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:36
@@ -4315,11 +4315,11 @@ public partial class obj_machinery_computer_terminal_meatderelict : obj_machiner
 }
 
 // tg: (implied by a subtype's path)
-[DmPath("/obj/machinery/computer/terminal/derelict"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/derelict"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_derelict : obj_machinery_computer_terminal { }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:28
-[DmPath("/obj/machinery/computer/terminal/derelict/bridge"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/derelict/bridge"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_derelict_bridge : obj_machinery_computer_terminal_derelict
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:28
@@ -4338,7 +4338,7 @@ public partial class obj_machinery_computer_terminal_derelict_bridge : obj_machi
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:36
-[DmPath("/obj/machinery/computer/terminal/derelict/cargo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/derelict/cargo"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_derelict_cargo : obj_machinery_computer_terminal_derelict
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:36
@@ -4350,7 +4350,7 @@ public partial class obj_machinery_computer_terminal_derelict_cargo : obj_machin
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:42
-[DmPath("/obj/machinery/computer/terminal/derelict/security"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/terminal/derelict/security"), DmGeneratedOnly]
 public partial class obj_machinery_computer_terminal_derelict_security : obj_machinery_computer_terminal_derelict
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:42
@@ -5765,9 +5765,9 @@ public partial class obj_machinery_computer_shuttle_cyborg_mothership : obj_mach
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:40
-[DmPath("/obj/machinery/computer/shuttle/cyborg_mothership/bridge"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_shuttle_cyborg_mothership_bridge : obj_machinery_computer_shuttle_cyborg_mothership
+// tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:40 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/shuttle/cyborg_mothership/bridge")]
+public partial class obj_machinery_computer_shuttle_cyborg_mothership_bridge
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:40
     public obj_machinery_computer_shuttle_cyborg_mothership_bridge()

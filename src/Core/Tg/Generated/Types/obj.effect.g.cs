@@ -6177,9 +6177,9 @@ public partial class obj_effect_overloader_trap : obj_effect
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:61
-[DmPath("/obj/effect/puzzle_death_signal_holder"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_puzzle_death_signal_holder : obj_effect
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:61 (the var block of a hand-written class)
+[DmPath("/obj/effect/puzzle_death_signal_holder")]
+public partial class obj_effect_puzzle_death_signal_holder
 {
     public float delay = 25; // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:61
 

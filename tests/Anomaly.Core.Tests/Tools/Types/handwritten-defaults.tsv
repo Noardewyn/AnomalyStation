@@ -2637,6 +2637,8 @@
 /mob/living/basic/bot/mulebot	hackables	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:37	{"K":"str","N":0,"S":"obstacle detection circuits"}
 /mob/living/basic/bot/mulebot	possessed_message	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:38	{"K":"str","N":0,"S":"You are a MULEbot! Do your best to make sure that packages get to their destination!"}
 /mob/living/basic/bot/mulebot	ai_controller	override	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:39	{"K":"type","N":0,"S":"/datum/ai_controller/basic_controller/bot/mulebot"}
+/mob/living/basic/meteor_heart/opens_puzzle_door	id	decl	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51	{"K":"null","N":0}
+/mob/living/basic/meteor_heart/opens_puzzle_door	queue_size	decl	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:53	{"K":"num","N":2}
 /mob/living/basic/guardian	overlay	decl	code/modules/mob/living/basic/guardian/guardian.dm:53	{"K":"null","N":0}
 /mob/living/basic/guardian	theme	decl	code/modules/mob/living/basic/guardian/guardian.dm:67	{"K":"null","N":0}
 /mob/living/basic/guardian	name	override	code/modules/mob/living/basic/guardian/guardian.dm:6	{"K":"str","N":0,"S":"Guardian Spirit"}

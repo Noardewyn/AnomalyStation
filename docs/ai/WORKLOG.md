@@ -12,6 +12,20 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-06 — D367: the off-station campaign, OS3 (the space ruins' code, first half)
+
+- **Done**: the ten `spaceruin_code/` files of OS3, the lore terminal with its window, the meteor heart with its AI and spine
+  traps, the rest of the chasing spikes, the hollow window spawners, `r_wall/rust` (results in `offstation.md` section 4). A
+  sonnet agent translated, an opus review found no logic bugs; its three findings (two terminal themes, a password regex that
+  missed "X-ray", two line references) are fixed, and the heart and spine tests now go through the real signals.
+- **Worktree**: the campaign works in `D:/GameDev/AnomalyStation-os` (branch `offstation-port`), because main's checkout has
+  other sessions' uncommitted work; `godot/assets/tg` is a copy there, not a junction.
+- **Tests**: build clean, `Offstation` and `Tools.Types` tests pass, the quick run passes. Meta suites wait for the end of the
+  batch (with a visual check in game). The first quick run had 15 OutOfMemory failures: the heap cap sized from the free memory
+  (11 GB then) still ran 16 tests at once; `FittedTestFramework` now lowers xUnit's thread count to the cap (also on main).
+- **Next: OS4** in two parts: (1) the rest of `spaceruin_code/`, the old station, and the inert small subtypes on the ruin maps;
+  (2) the ruin defenders, the experimental cloner, the minebot. Heretic and cult pieces stay out (antagonists not ported).
+
 ## 2026-12-05 — D367: the off-station campaign, OS2 (the whiteship and its kin)
 
 - **Done**: `white_ship.dm`, `spaceship_navigation_beacon.dm`, `shuttle_remote.dm`, `special.dm` whole, `admin/fun_balloon.dm`

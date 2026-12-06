@@ -1567,9 +1567,9 @@ public partial class obj_machinery_door_password_voice : obj_machinery_door_pass
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:10
-[DmPath("/obj/machinery/door/password/voice/sfc"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_door_password_voice_sfc : obj_machinery_door_password_voice
+// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/machinery/door/password/voice/sfc")]
+public partial class obj_machinery_door_password_voice_sfc
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:10
     public obj_machinery_door_password_voice_sfc()

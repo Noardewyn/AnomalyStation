@@ -1411,3 +1411,14 @@ What the whiteship and the emergency catalogue's odd shuttles bring (`shuttle/mi
 - **The hammer and sickle** (`special.dm:395`, `icons/effects/96x96.dmi` `communist`): a 3x3-tile floor decal that turns slowly.
 - **The bardrone** (`special.dm`, the Bar shuttle's drone bartender): drawn as tg's drone sprite.
 
+## The space ruins' machines and creatures
+What the space ruins' code brings (`spaceruin_code/`, `space_fauna/meteor_heart/`), drawn as tg's 2D sprites until their models exist:
+- **The comms buoy's telecomms set** (`commsbuoy.dm`): the receiver dish, the processor, the broadcaster and the satellite dish
+  of the ruin's small relay.
+- **The meteor heart** (`meteor_heart.dm`, `icons/mob/simple/meteor_heart.dmi`): a huge organic mound, calm and aggravated, with
+  its thrusting spines (`spine_traps.dm`: idle, emerging, stabbing, sinking) and the chasing spikes.
+- **The meat derelict's fittings** (`meatderelict.dm`): the meat blockade, the overcharged SMES that throws lightning, the
+  lockdown panel and the danger-skinned puzzle door.
+- **The ruins' lore terminal** (`computer/terminal.dm`): a wall terminal that shows its stored messages.
+- **The eyesnatcher** (`garbagetruck.dm`): the handheld tool that pulls a victim's eyes.
+- **The caravan's experimental tools** (`caravanambush.dm`): the red wrench, screwdriver, wirecutters and crowbar.

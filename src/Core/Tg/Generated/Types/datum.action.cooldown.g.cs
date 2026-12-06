@@ -2999,9 +2999,9 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_web_reflector : 
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:3
-[DmPath("/datum/action/cooldown/mob_cooldown/chasing_spikes"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_chasing_spikes : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/chasing_spikes")]
+public partial class datum_action_cooldown_mob_cooldown_chasing_spikes
 {
     public DmList active_chasers; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:11
 
@@ -3018,9 +3018,9 @@ public partial class datum_action_cooldown_mob_cooldown_chasing_spikes : datum_a
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:3
-[DmPath("/datum/action/cooldown/mob_cooldown/spine_traps"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_spine_traps : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/spine_traps")]
+public partial class datum_action_cooldown_mob_cooldown_spine_traps
 {
     public float? range = 3; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:11
     public float? min_range = 2; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:13

@@ -1488,9 +1488,9 @@ public partial class obj_item_paper_fluff_ruins_film_studio_layoff : obj_item_pa
 [DmPath("/obj/item/paper/fluff/ruins/forgottenship"), DmGeneratedOnly]
 public partial class obj_item_paper_fluff_ruins_forgottenship : obj_item_paper_fluff_ruins { }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60
-[DmPath("/obj/item/paper/fluff/ruins/forgottenship/password"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_fluff_ruins_forgottenship_password : obj_item_paper_fluff_ruins_forgottenship
+// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/fluff/ruins/forgottenship/password")]
+public partial class obj_item_paper_fluff_ruins_forgottenship_password
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60
     public obj_item_paper_fluff_ruins_forgottenship_password()

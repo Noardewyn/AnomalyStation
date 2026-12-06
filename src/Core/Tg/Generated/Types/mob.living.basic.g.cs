@@ -5392,9 +5392,9 @@ public partial class mob_living_basic_mining_watcher_icewing : mob_living_basic_
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:8
-[DmPath("/mob/living/basic/meteor_heart"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_meteor_heart : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:8 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/meteor_heart")]
+public partial class mob_living_basic_meteor_heart
 {
     public datum_looping_sound_heartbeat soundloop; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:33
 
@@ -5433,13 +5433,9 @@ public partial class mob_living_basic_meteor_heart : mob_living_basic
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51
-[DmPath("/mob/living/basic/meteor_heart/opens_puzzle_door"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_meteor_heart_opens_puzzle_door : mob_living_basic_meteor_heart
-{
-    public Type id; // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51
-    public float queue_size = 2; // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:53
-}
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51 (the vars the hand-written class does not declare)
+[DmPath("/mob/living/basic/meteor_heart/opens_puzzle_door")]
+public partial class mob_living_basic_meteor_heart_opens_puzzle_door { }
 
 // tg: code/modules/mob/living/basic/slime/slime.dm:7 (the var block of a hand-written class)
 [DmPath("/mob/living/basic/slime")]

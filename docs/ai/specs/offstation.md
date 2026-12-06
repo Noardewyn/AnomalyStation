@@ -105,3 +105,16 @@ mass drivers; Lavaland's landmarks). Tests: `Offstation/WhiteshipAndBalloonTests
 Inert on the new maps, for later packages: the caravan and cyborg mothership dockers (`spaceruin_code/`, OS3-OS4), the hostile
 juggernaut, the scrawny tarantula, the abductor posters, the Cas card decks.
 
+**OS3, the space ruins' code, first half (2026-12-06).** `spaceruin_code/` `caravanambush.dm`, `cyborgmothership.dm`,
+`forgottenship.dm`, `meatderelict.dm`, `garbagetruck.dm` (the eyesnatcher), `anomalyresearch.dm` are whole; `commsbuoy.dm`,
+`listeningstation.dm`, `waystation.dm` and `dangerous_research.dm` are pure data, live through their generated vars. With them:
+`computer/terminal.dm` and its Terminal window (the messages drawn as pages on the theme's colours), `meteor_heart.dm`,
+`meteor_heart_ai.dm`, `spine_traps.dm` and the rest of `chasing_spikes.dm`, the 18 hollow window spawners
+(`effects/spawners/structure.dm`) and `r_wall/rust`. The caravan and mothership dockers join `GLOB.jam_on_wardec`; the Cybersun
+password (`GLOB.fscpassword`) is on the ship's pamphlet and opens its voice door (DV939: an empty word in a world without tg's
+strings). `opens_puzzle_door.id` is hand-declared as `object`, as `puzzle_pieces.cs` does. Tests:
+`Offstation/SpaceRuinsCodeTests` (19). Still inert on the space ruin
+maps: about 40 small subtypes of live types (ghost roles, spider structures, posters, cards, papers, the haunted trading post's
+traps) and the old station (OS4, first part); the ruin defenders (living floor, flesh, mad piano, Cybersun AI core), the
+experimental cloner and the minebot (OS4, second part); the heretic and cult pieces, which wait for those antagonists.
+

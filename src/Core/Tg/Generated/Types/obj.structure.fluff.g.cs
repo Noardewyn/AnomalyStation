@@ -102,9 +102,9 @@ public partial class obj_structure_fluff_empty_sleeper_syndicate : obj_structure
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:89
-[DmPath("/obj/structure/fluff/empty_sleeper/syndicate/captain"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_fluff_empty_sleeper_syndicate_captain : obj_structure_fluff_empty_sleeper_syndicate
+// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:89 (the var block of a hand-written class)
+[DmPath("/obj/structure/fluff/empty_sleeper/syndicate/captain")]
+public partial class obj_structure_fluff_empty_sleeper_syndicate_captain
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:89
     public obj_structure_fluff_empty_sleeper_syndicate_captain()

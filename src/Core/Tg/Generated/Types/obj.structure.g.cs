@@ -1466,9 +1466,9 @@ public partial class obj_structure_puzzle_blockade_oneway
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90
-[DmPath("/obj/structure/puzzle_blockade/meat"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_puzzle_blockade_meat : obj_structure_puzzle_blockade
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90 (the var block of a hand-written class)
+[DmPath("/obj/structure/puzzle_blockade/meat")]
+public partial class obj_structure_puzzle_blockade_meat
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90
     public obj_structure_puzzle_blockade_meat()

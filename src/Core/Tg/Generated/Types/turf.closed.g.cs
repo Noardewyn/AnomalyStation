@@ -914,9 +914,9 @@ public partial class turf_closed_wall_r_wall
     }
 }
 
-// tg: code/game/turfs/closed/wall/misc_walls.dm:63
-[DmPath("/turf/closed/wall/r_wall/rust"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_r_wall_rust : turf_closed_wall_r_wall
+// tg: code/game/turfs/closed/wall/misc_walls.dm:63 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/r_wall/rust")]
+public partial class turf_closed_wall_r_wall_rust
 {
     // tg: code/game/turfs/closed/wall/misc_walls.dm:63
     public turf_closed_wall_r_wall_rust()

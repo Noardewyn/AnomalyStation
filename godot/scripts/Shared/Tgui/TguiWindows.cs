@@ -334,6 +334,7 @@ public static class TguiInterfaces
         ["ViewVariables"] = ViewVariables.Render, // the admin's View Variables window
         ["ViewTags"] = ViewTags.Render, // the admin's View Tags window
         ["SentienceFunBalloon"] = SentienceFunBalloon.Render, // the admins' sentience fun balloon (a shuttle's balloon, an admin's spawn)
+        ["Terminal"] = Terminal.Render, // the space ruins' lore terminals
         ["StationTraitsPanel"] = StationTraitsPanel.Render, // gaps R2: the admins' Modify Station Traits
         ["PortableTurret"] = PortableTurret.Render, // syndicate package G4d
         ["TurretControl"] = TurretControl.Render, // syndicate package G4d

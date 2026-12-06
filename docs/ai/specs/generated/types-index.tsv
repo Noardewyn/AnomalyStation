@@ -628,7 +628,7 @@ proc	/	generate_lizard_side_shot	code/modules/client/preferences/species_feature
 proc	/	generate_map_list_from_directory	code/modules/awaymissions/zlevel.dm:104	directory	no	-	global
 proc	/	generate_number_strings	code/__HELPERS/names.dm:398		yes	full	global
 proc	/	generate_or_wait_for_human_dummy	code/modules/mob/living/carbon/human/dummy.dm:165	slotkey	yes	full	global
-proc	/	generate_password	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:4		no	-	global
+proc	/	generate_password	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:4		yes	full	global
 proc	/	generate_quirk_constant_data	code/datums/quirks/_quirk_constant_data.dm:4		no	-	global
 proc	/	generate_quirk_string_blacklist	code/controllers/subsystem/processing/quirks.dm:34		no	-	global
 proc	/	generate_random_name	code/__HELPERS/names.dm:9	gender,unique,language_weights	yes	full	global
@@ -2756,7 +2756,7 @@ proc	/datum/controller/global_vars	InitGlobalmafia_early_votes	code/modules/mafi
 proc	/datum/controller/global_vars	InitGlobalmafia_roles_by_name	code/modules/mafia/controller.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmafia_role_by_alignment	code/modules/mafia/controller.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalnecropolis_gate	code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:147		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalfscpassword	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalfscpassword	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhhStorageTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalhhMysteryRoomNumber	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:2		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobaluse_preloader	code/modules/mapping/preloader.dm:2		yes	full	proc root
@@ -6390,14 +6390,14 @@ proc	/datum/action/cooldown/mob_cooldown/lay_web/web_spikes	plant_web	code/modul
 type	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	/datum/action/cooldown/mob_cooldown/lay_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:177	inert	datum_action_cooldown_mob_cooldown_lay_web_web_reflector	0	0
 proc	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	obstructed_by_other_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:183		no	-	proc
 proc	/datum/action/cooldown/mob_cooldown/lay_web/web_reflector	plant_web	code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:186	target_turf,existing_web	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/chasing_spikes	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:3	inert	datum_action_cooldown_mob_cooldown_chasing_spikes	0	0
-proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	Activate	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:13	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	on_chaser_destroyed	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:21	chaser	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	Remove	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:26	removed_from	no	-	proc
-type	/datum/action/cooldown/mob_cooldown/spine_traps	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:3	inert	datum_action_cooldown_mob_cooldown_spine_traps	0	0
-proc	/datum/action/cooldown/mob_cooldown/spine_traps	Activate	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:17	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/spine_traps	is_valid_turf	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:36	target_turf	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/spine_traps	place_zone	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:40	target_turf	no	-	proc root
+type	/datum/action/cooldown/mob_cooldown/chasing_spikes	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:3	live	datum_action_cooldown_mob_cooldown_chasing_spikes	1	0
+proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	Activate	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:13	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	on_chaser_destroyed	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:21	chaser	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/chasing_spikes	Remove	code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:26	removed_from	yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/spine_traps	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:3	live	datum_action_cooldown_mob_cooldown_spine_traps	1	0
+proc	/datum/action/cooldown/mob_cooldown/spine_traps	Activate	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:17	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/spine_traps	is_valid_turf	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:36	target_turf	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/spine_traps	place_zone	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:40	target_turf	yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown/domain	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:6	live	datum_action_cooldown_mob_cooldown_domain	1	0
 proc	/datum/action/cooldown/mob_cooldown/domain	IsAvailable	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:23	feedback	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/domain	Activate	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:32	target	yes	full	proc
@@ -15703,10 +15703,10 @@ type	/datum/bt_node/ai_behavior/find_carp_rift_shortcut/nearby	/datum/bt_node/ai
 proc	/datum/bt_node/ai_behavior/find_carp_rift_shortcut/nearby	perform	code/modules/mob/living/basic/space_fauna/carp/carp_ai_rift_actions.dm:188	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/relay_message	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/space_fauna/hivebot/hivebot_behavior.dm:10	live	datum_bt_node_ai_behavior_relay_message	1	0
 proc	/datum/bt_node/ai_behavior/relay_message	perform	code/modules/mob/living/basic/space_fauna/hivebot/hivebot_behavior.dm:14	seconds_per_tick,controller	yes	full	proc
-type	/datum/bt_node/ai_behavior/meteor_heart_deaggro	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11	inert	datum_bt_node_ai_behavior_meteor_heart_deaggro	0	0
-proc	/datum/bt_node/ai_behavior/meteor_heart_deaggro	setup	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:14	controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/meteor_heart_deaggro	perform	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:18	seconds_per_tick,controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/meteor_heart_deaggro	finish_action	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:21	controller,succeeded	no	-	proc
+type	/datum/bt_node/ai_behavior/meteor_heart_deaggro	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11	live	datum_bt_node_ai_behavior_meteor_heart_deaggro	1	0
+proc	/datum/bt_node/ai_behavior/meteor_heart_deaggro	setup	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:14	controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/meteor_heart_deaggro	perform	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:18	seconds_per_tick,controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/meteor_heart_deaggro	finish_action	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:21	controller,succeeded	yes	full	proc
 type	/datum/bt_node/ai_behavior/setup_shop	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/trader/trader_ai.dm:19	inert	datum_bt_node_ai_behavior_setup_shop	0	0
 proc	/datum/bt_node/ai_behavior/setup_shop	perform	code/modules/mob/living/basic/trader/trader_ai.dm:19	seconds_per_tick,controller	no	-	proc
 proc	/datum/bt_node/ai_behavior/setup_shop	perform_async	code/modules/mob/living/basic/trader/trader_ai.dm:26	controller	no	-	proc
@@ -54533,14 +54533,14 @@ proc	/mob/living/basic/mining/watcher	update_overlays	code/modules/mob/living/ba
 proc	/mob/living/basic/mining/watcher	consume	code/modules/mob/living/basic/lavaland/watcher/watcher.dm:76	thing	yes	full	proc root
 type	/mob/living/basic/mining/watcher/magmawing	/mob/living/basic/mining/watcher	code/modules/mob/living/basic/lavaland/watcher/watcher.dm:82	live	mob_living_basic_mining_watcher_magmawing	0	0
 type	/mob/living/basic/mining/watcher/icewing	/mob/living/basic/mining/watcher	code/modules/mob/living/basic/lavaland/watcher/watcher.dm:100	live	mob_living_basic_mining_watcher_icewing	0	0
-type	/mob/living/basic/meteor_heart	/mob/living/basic	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:8	inert	mob_living_basic_meteor_heart	0	0
-proc	/mob/living/basic/meteor_heart	Initialize	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:35	mapload	no	-	proc
-proc	/mob/living/basic/meteor_heart	aggro	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:62		no	-	proc root
-proc	/mob/living/basic/meteor_heart	deaggro	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:72		no	-	proc root
-proc	/mob/living/basic/meteor_heart	used_ability	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:78	owner,ability	no	-	proc root
-proc	/mob/living/basic/meteor_heart	Destroy	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:84		no	-	proc
-type	/mob/living/basic/meteor_heart/opens_puzzle_door	/mob/living/basic/meteor_heart	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51	inert	mob_living_basic_meteor_heart_opens_puzzle_door	0	0
-proc	/mob/living/basic/meteor_heart/opens_puzzle_door	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:55	mapload	no	-	proc
+type	/mob/living/basic/meteor_heart	/mob/living/basic	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:8	live	mob_living_basic_meteor_heart	1	0
+proc	/mob/living/basic/meteor_heart	Initialize	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:35	mapload	yes	full	proc
+proc	/mob/living/basic/meteor_heart	aggro	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:62		yes	full	proc root
+proc	/mob/living/basic/meteor_heart	deaggro	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:72		yes	full	proc root
+proc	/mob/living/basic/meteor_heart	used_ability	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:78	owner,ability	yes	full	proc root
+proc	/mob/living/basic/meteor_heart	Destroy	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:84		yes	full	proc
+type	/mob/living/basic/meteor_heart/opens_puzzle_door	/mob/living/basic/meteor_heart	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:51	live	mob_living_basic_meteor_heart_opens_puzzle_door	1	0
+proc	/mob/living/basic/meteor_heart/opens_puzzle_door	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:55	mapload	yes	full	proc
 type	/mob/living/basic/slime	/mob/living/basic	code/modules/mob/living/basic/slime/slime.dm:7	live	mob_living_basic_slime	1	1
 proc	/mob/living/basic/slime	reproduce	code/modules/mob/living/basic/slime/actions.dm:106		yes	full	proc root
 proc	/mob/living/basic/slime	get_random_mutation	code/modules/mob/living/basic/slime/actions.dm:181		yes	full	proc root
@@ -60566,8 +60566,8 @@ type	/obj/item/paper/fluff/ruins/film_studio	/obj/item/paper/fluff/ruins	code/mo
 type	/obj/item/paper/fluff/ruins/film_studio/director_note	/obj/item/paper/fluff/ruins/film_studio	code/modules/mapfluff/ruins/spaceruin_code/film_studio.dm:11	live	obj_item_paper_fluff_ruins_film_studio_director_note	0	0
 type	/obj/item/paper/fluff/ruins/film_studio/layoff	/obj/item/paper/fluff/ruins/film_studio	code/modules/mapfluff/ruins/spaceruin_code/film_studio.dm:18	live	obj_item_paper_fluff_ruins_film_studio_layoff	0	0
 type	/obj/item/paper/fluff/ruins/forgottenship	/obj/item/paper/fluff/ruins	(implied by a subtype's path)	live	obj_item_paper_fluff_ruins_forgottenship	0	0
-type	/obj/item/paper/fluff/ruins/forgottenship/password	/obj/item/paper/fluff/ruins/forgottenship	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60	inert	obj_item_paper_fluff_ruins_forgottenship_password	0	0
-proc	/obj/item/paper/fluff/ruins/forgottenship/password	Initialize	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:62	mapload	no	-	proc
+type	/obj/item/paper/fluff/ruins/forgottenship/password	/obj/item/paper/fluff/ruins/forgottenship	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60	live	obj_item_paper_fluff_ruins_forgottenship_password	1	0
+proc	/obj/item/paper/fluff/ruins/forgottenship/password	Initialize	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:62	mapload	yes	full	proc
 type	/obj/item/paper/fluff/ruins/forgottenship/powerissues	/obj/item/paper/fluff/ruins/forgottenship	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:69	live	obj_item_paper_fluff_ruins_forgottenship_powerissues	0	0
 type	/obj/item/paper/fluff/ruins/forgottenship/missionobj	/obj/item/paper/fluff/ruins/forgottenship	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:73	live	obj_item_paper_fluff_ruins_forgottenship_missionobj	0	0
 type	/obj/item/paper/fluff/ruins/hauntedtradingpost	/obj/item/paper/fluff/ruins	(implied by a subtype's path)	live	obj_item_paper_fluff_ruins_hauntedtradingpost	0	0
@@ -81854,11 +81854,11 @@ proc	/obj/item/watcher_hatchling	Moved	code/modules/mapfluff/ruins/lavalandruin_
 proc	/obj/item/watcher_hatchling	remove_owner	code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:124		yes	full	proc root
 proc	/obj/item/watcher_hatchling	remove_orbiter	code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:130		yes	full	proc root
 proc	/obj/item/watcher_hatchling	watcher_return	code/modules/mapfluff/ruins/lavalandruin_code/watcher_grave.dm:135		yes	full	proc root
-type	/obj/item/eyesnatcher	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:2	inert	obj_item_eyesnatcher	0	0
-proc	/obj/item/eyesnatcher	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:17		no	-	proc
-proc	/obj/item/eyesnatcher	attack	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:21	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/eyesnatcher	examine	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:85	user	no	-	proc
-proc	/obj/item/eyesnatcher	eyeballs_exist	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:90	eyeballies,head,target	no	-	proc root
+type	/obj/item/eyesnatcher	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:2	live	obj_item_eyesnatcher	1	0
+proc	/obj/item/eyesnatcher	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:17		yes	full	proc
+proc	/obj/item/eyesnatcher	attack	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:21	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/eyesnatcher	examine	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:85	user	yes	full	proc
+proc	/obj/item/eyesnatcher	eyeballs_exist	code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:90	eyeballies,head,target	yes	full	proc root
 type	/obj/item/hilbertshotel	/obj/item	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:5	inert	obj_item_hilbertshotel	0	0
 proc	/obj/item/hilbertshotel	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:20	mapload	no	-	proc
 proc	/obj/item/hilbertshotel	prepare_rooms	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:25		no	-	proc root
@@ -84259,8 +84259,8 @@ proc	/obj/machinery/door/password	animation_effects	code/game/machinery/doors/pa
 proc	/obj/machinery/door/password	ask_for_pass	code/game/machinery/doors/passworddoor.dm:105	user	yes	full	proc root
 proc	/obj/machinery/door/password	ex_act	code/game/machinery/doors/passworddoor.dm:111	severity,target	yes	full	proc
 type	/obj/machinery/door/password/voice	/obj/machinery/door/password	code/game/machinery/doors/passworddoor.dm:26	live	obj_machinery_door_password_voice	0	0
-type	/obj/machinery/door/password/voice/sfc	/obj/machinery/door/password/voice	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:10	inert	obj_machinery_door_password_voice_sfc	0	0
-proc	/obj/machinery/door/password/voice/sfc	Initialize	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:12	mapload	no	-	proc
+type	/obj/machinery/door/password/voice/sfc	/obj/machinery/door/password/voice	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:10	live	obj_machinery_door_password_voice_sfc	1	0
+proc	/obj/machinery/door/password/voice/sfc	Initialize	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:12	mapload	yes	full	proc
 type	/obj/machinery/door/poddoor	/obj/machinery/door	code/game/machinery/doors/poddoor.dm:2	live	obj_machinery_door_poddoor	1	1
 proc	/obj/machinery/door/poddoor	Initialize	code/game/machinery/doors/poddoor.dm:30	mapload	yes	full	proc
 proc	/obj/machinery/door/poddoor	Destroy	code/game/machinery/doors/poddoor.dm:35		yes	full	proc
@@ -86053,17 +86053,17 @@ type	/obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter/fi
 type	/obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter/fighter_two	/obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:85	live	obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_fighter_fighter_two	0	0
 type	/obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter/fighter_three	/obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/fighter	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:91	live	obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_fighter_fighter_three	0	0
 type	/obj/machinery/computer/camera_advanced/shuttle_docker/syndicate/corvette	/obj/machinery/computer/camera_advanced/shuttle_docker/syndicate	code/modules/shuttle/mobile_port/variants/battlecruiser_starfury.dm:97	live	obj_machinery_computer_camera_advanced_shuttle_docker_syndicate_corvette	0	0
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:66	inert	obj_machinery_computer_camera_advanced_shuttle_docker_caravan	0	0
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	Initialize	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:66	mapload	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	Destroy	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:70		no	-	proc
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/trade1	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:75	inert	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_trade1	0	0
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/pirate	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:97	inert	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_pirate	0	0
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate1	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:121	inert	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate1	0	0
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate2	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:145	inert	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate2	0	0
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate3	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:169	inert	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate3	0	0
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:49	inert	obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership	0	0
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	Initialize	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:59	mapload	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	Destroy	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:63		no	-	proc
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:66	live	obj_machinery_computer_camera_advanced_shuttle_docker_caravan	1	0
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	Initialize	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:66	mapload	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	Destroy	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:70		yes	full	proc
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/trade1	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:75	live	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_trade1	0	0
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/pirate	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:97	live	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_pirate	0	0
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate1	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:121	live	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate1	0	0
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate2	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:145	live	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate2	0	0
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate3	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:169	live	obj_machinery_computer_camera_advanced_shuttle_docker_caravan_syndicate3	0	0
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:49	live	obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership	1	0
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	Initialize	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:59	mapload	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	Destroy	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:63		yes	full	proc
 type	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/shuttle/shuttle_consoles/white_ship.dm:20	live	obj_machinery_computer_camera_advanced_shuttle_docker_whiteship	1	0
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Initialize	code/modules/shuttle/shuttle_consoles/white_ship.dm:31	mapload	yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Destroy	code/modules/shuttle/shuttle_consoles/white_ship.dm:35		yes	full	proc
@@ -86297,28 +86297,28 @@ proc	/obj/machinery/computer/teleporter	get_targets	code/game/machinery/computer
 proc	/obj/machinery/computer/teleporter	lock_in_station	code/game/machinery/computer/teleporter.dm:194	target_station	yes	full	proc root
 proc	/obj/machinery/computer/teleporter	set_target	code/game/machinery/computer/teleporter.dm:204	user	yes	full	proc root
 proc	/obj/machinery/computer/teleporter	is_eligible	code/game/machinery/computer/teleporter.dm:229	AM	yes	full	proc root
-type	/obj/machinery/computer/terminal	/obj/machinery/computer	code/game/machinery/computer/terminal.dm:3	inert	obj_machinery_computer_terminal	0	0
-proc	/obj/machinery/computer/terminal	ui_interact	code/game/machinery/computer/terminal.dm:15	user,ui	no	-	proc
-proc	/obj/machinery/computer/terminal	ui_static_data	code/game/machinery/computer/terminal.dm:22	user	no	-	proc
-type	/obj/machinery/computer/terminal/museum	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:2	inert	obj_machinery_computer_terminal_museum	0	0
-type	/obj/machinery/computer/terminal/nt_commsbuoy	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:131	inert	obj_machinery_computer_terminal_nt_commsbuoy	0	0
-type	/obj/machinery/computer/terminal/nt_commsbuoy/blackbox	/obj/machinery/computer/terminal/nt_commsbuoy	code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:159	inert	obj_machinery_computer_terminal_nt_commsbuoy_blackbox	0	0
-type	/obj/machinery/computer/terminal/nt_commsbuoy/relay	/obj/machinery/computer/terminal/nt_commsbuoy	code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:201	inert	obj_machinery_computer_terminal_nt_commsbuoy_relay	0	0
-type	/obj/machinery/computer/terminal/dangerous_research	/obj/machinery/computer/terminal	(implied by a subtype's path)	inert	obj_machinery_computer_terminal_dangerous_research	0	0
-type	/obj/machinery/computer/terminal/dangerous_research/front_desk	/obj/machinery/computer/terminal/dangerous_research	code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:39	inert	obj_machinery_computer_terminal_dangerous_research_front_desk	0	0
-type	/obj/machinery/computer/terminal/dangerous_research/lab_recording	/obj/machinery/computer/terminal/dangerous_research	code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:49	inert	obj_machinery_computer_terminal_dangerous_research_lab_recording	0	0
-type	/obj/machinery/computer/terminal/dangerous_research/greyham_report	/obj/machinery/computer/terminal/dangerous_research	code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:62	inert	obj_machinery_computer_terminal_dangerous_research_greyham_report	0	0
-type	/obj/machinery/computer/terminal/sulaco	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:36	inert	obj_machinery_computer_terminal_sulaco	0	0
-type	/obj/machinery/computer/terminal/sulaco/overwatch	/obj/machinery/computer/terminal/sulaco	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:39	inert	obj_machinery_computer_terminal_sulaco_overwatch	0	0
-type	/obj/machinery/computer/terminal/sulaco/overwatch/main	/obj/machinery/computer/terminal/sulaco/overwatch	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:47	inert	obj_machinery_computer_terminal_sulaco_overwatch_main	0	0
-type	/obj/machinery/computer/terminal/sulaco/helm	/obj/machinery/computer/terminal/sulaco	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:54	inert	obj_machinery_computer_terminal_sulaco_helm	0	0
-type	/obj/machinery/computer/terminal/sulaco/map	/obj/machinery/computer/terminal/sulaco	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:63	inert	obj_machinery_computer_terminal_sulaco_map	0	0
-type	/obj/machinery/computer/terminal/hilbert	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:706	inert	obj_machinery_computer_terminal_hilbert	0	0
-type	/obj/machinery/computer/terminal/meatderelict	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:36	inert	obj_machinery_computer_terminal_meatderelict	0	0
-type	/obj/machinery/computer/terminal/derelict	/obj/machinery/computer/terminal	(implied by a subtype's path)	inert	obj_machinery_computer_terminal_derelict	0	0
-type	/obj/machinery/computer/terminal/derelict/bridge	/obj/machinery/computer/terminal/derelict	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:28	inert	obj_machinery_computer_terminal_derelict_bridge	0	0
-type	/obj/machinery/computer/terminal/derelict/cargo	/obj/machinery/computer/terminal/derelict	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:36	inert	obj_machinery_computer_terminal_derelict_cargo	0	0
-type	/obj/machinery/computer/terminal/derelict/security	/obj/machinery/computer/terminal/derelict	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:42	inert	obj_machinery_computer_terminal_derelict_security	0	0
+type	/obj/machinery/computer/terminal	/obj/machinery/computer	code/game/machinery/computer/terminal.dm:3	live	obj_machinery_computer_terminal	1	0
+proc	/obj/machinery/computer/terminal	ui_interact	code/game/machinery/computer/terminal.dm:15	user,ui	yes	full	proc
+proc	/obj/machinery/computer/terminal	ui_static_data	code/game/machinery/computer/terminal.dm:22	user	yes	full	proc
+type	/obj/machinery/computer/terminal/museum	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:2	live	obj_machinery_computer_terminal_museum	0	0
+type	/obj/machinery/computer/terminal/nt_commsbuoy	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:131	live	obj_machinery_computer_terminal_nt_commsbuoy	0	0
+type	/obj/machinery/computer/terminal/nt_commsbuoy/blackbox	/obj/machinery/computer/terminal/nt_commsbuoy	code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:159	live	obj_machinery_computer_terminal_nt_commsbuoy_blackbox	0	0
+type	/obj/machinery/computer/terminal/nt_commsbuoy/relay	/obj/machinery/computer/terminal/nt_commsbuoy	code/modules/mapfluff/ruins/spaceruin_code/commsbuoy.dm:201	live	obj_machinery_computer_terminal_nt_commsbuoy_relay	0	0
+type	/obj/machinery/computer/terminal/dangerous_research	/obj/machinery/computer/terminal	(implied by a subtype's path)	live	obj_machinery_computer_terminal_dangerous_research	0	0
+type	/obj/machinery/computer/terminal/dangerous_research/front_desk	/obj/machinery/computer/terminal/dangerous_research	code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:39	live	obj_machinery_computer_terminal_dangerous_research_front_desk	0	0
+type	/obj/machinery/computer/terminal/dangerous_research/lab_recording	/obj/machinery/computer/terminal/dangerous_research	code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:49	live	obj_machinery_computer_terminal_dangerous_research_lab_recording	0	0
+type	/obj/machinery/computer/terminal/dangerous_research/greyham_report	/obj/machinery/computer/terminal/dangerous_research	code/modules/mapfluff/ruins/spaceruin_code/dangerous_research.dm:62	live	obj_machinery_computer_terminal_dangerous_research_greyham_report	0	0
+type	/obj/machinery/computer/terminal/sulaco	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:36	live	obj_machinery_computer_terminal_sulaco	0	0
+type	/obj/machinery/computer/terminal/sulaco/overwatch	/obj/machinery/computer/terminal/sulaco	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:39	live	obj_machinery_computer_terminal_sulaco_overwatch	0	0
+type	/obj/machinery/computer/terminal/sulaco/overwatch/main	/obj/machinery/computer/terminal/sulaco/overwatch	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:47	live	obj_machinery_computer_terminal_sulaco_overwatch_main	0	0
+type	/obj/machinery/computer/terminal/sulaco/helm	/obj/machinery/computer/terminal/sulaco	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:54	live	obj_machinery_computer_terminal_sulaco_helm	0	0
+type	/obj/machinery/computer/terminal/sulaco/map	/obj/machinery/computer/terminal/sulaco	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:63	live	obj_machinery_computer_terminal_sulaco_map	0	0
+type	/obj/machinery/computer/terminal/hilbert	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:706	live	obj_machinery_computer_terminal_hilbert	0	0
+type	/obj/machinery/computer/terminal/meatderelict	/obj/machinery/computer/terminal	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:36	live	obj_machinery_computer_terminal_meatderelict	0	0
+type	/obj/machinery/computer/terminal/derelict	/obj/machinery/computer/terminal	(implied by a subtype's path)	live	obj_machinery_computer_terminal_derelict	0	0
+type	/obj/machinery/computer/terminal/derelict/bridge	/obj/machinery/computer/terminal/derelict	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:28	live	obj_machinery_computer_terminal_derelict_bridge	0	0
+type	/obj/machinery/computer/terminal/derelict/cargo	/obj/machinery/computer/terminal/derelict	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:36	live	obj_machinery_computer_terminal_derelict_cargo	0	0
+type	/obj/machinery/computer/terminal/derelict/security	/obj/machinery/computer/terminal/derelict	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:42	live	obj_machinery_computer_terminal_derelict_security	0	0
 type	/obj/machinery/computer/warrant	/obj/machinery/computer	code/game/machinery/computer/warrant.dm:2	live	obj_machinery_computer_warrant	1	1
 proc	/obj/machinery/computer/warrant	ui_interact	code/game/machinery/computer/warrant.dm:12	user,ui	yes	full	proc
 proc	/obj/machinery/computer/warrant	ui_data	code/game/machinery/computer/warrant.dm:20	user	yes	full	proc
@@ -86570,8 +86570,8 @@ type	/obj/machinery/computer/shuttle/caravan/syndicate1	/obj/machinery/computer/
 type	/obj/machinery/computer/shuttle/caravan/syndicate2	/obj/machinery/computer/shuttle/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:134	live	obj_machinery_computer_shuttle_caravan_syndicate2	0	0
 type	/obj/machinery/computer/shuttle/caravan/syndicate3	/obj/machinery/computer/shuttle/caravan	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:158	live	obj_machinery_computer_shuttle_caravan_syndicate3	0	0
 type	/obj/machinery/computer/shuttle/cyborg_mothership	/obj/machinery/computer/shuttle	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:32	live	obj_machinery_computer_shuttle_cyborg_mothership	0	0
-type	/obj/machinery/computer/shuttle/cyborg_mothership/bridge	/obj/machinery/computer/shuttle/cyborg_mothership	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:40	inert	obj_machinery_computer_shuttle_cyborg_mothership_bridge	0	0
-proc	/obj/machinery/computer/shuttle/cyborg_mothership/bridge	Initialize	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:44	mapload,C	no	-	proc
+type	/obj/machinery/computer/shuttle/cyborg_mothership/bridge	/obj/machinery/computer/shuttle/cyborg_mothership	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:40	live	obj_machinery_computer_shuttle_cyborg_mothership_bridge	1	0
+proc	/obj/machinery/computer/shuttle/cyborg_mothership/bridge	Initialize	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:44	mapload,C	yes	full	proc
 type	/obj/machinery/computer/shuttle/white_ship	/obj/machinery/computer/shuttle	code/modules/shuttle/shuttle_consoles/white_ship.dm:2	live	obj_machinery_computer_shuttle_white_ship	0	0
 type	/obj/machinery/computer/shuttle/white_ship/ruin	/obj/machinery/computer/shuttle/white_ship	code/modules/mapfluff/ruins/spaceruin_code/whiteshipruin_box.dm:7	live	obj_machinery_computer_shuttle_white_ship_ruin	0	0
 type	/obj/machinery/computer/shuttle/white_ship/bridge	/obj/machinery/computer/shuttle/white_ship	code/modules/shuttle/shuttle_consoles/white_ship.dm:11	live	obj_machinery_computer_shuttle_white_ship_bridge	1	0
@@ -91089,8 +91089,8 @@ type	/obj/machinery/puzzle/button/directional/north	/obj/machinery/puzzle/button
 type	/obj/machinery/puzzle/button/directional/south	/obj/machinery/puzzle/button/directional	code/game/objects/items/puzzle_pieces.dm:369	live	obj_machinery_puzzle_button_directional_south	0	0
 type	/obj/machinery/puzzle/button/directional/east	/obj/machinery/puzzle/button/directional	code/game/objects/items/puzzle_pieces.dm:369	live	obj_machinery_puzzle_button_directional_east	0	0
 type	/obj/machinery/puzzle/button/directional/west	/obj/machinery/puzzle/button/directional	code/game/objects/items/puzzle_pieces.dm:369	live	obj_machinery_puzzle_button_directional_west	0	0
-type	/obj/machinery/puzzle/button/meatderelict	/obj/machinery/puzzle/button	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80	inert	obj_machinery_puzzle_button_meatderelict	0	0
-proc	/obj/machinery/puzzle/button/meatderelict	on_puzzle_complete	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:84		no	-	proc
+type	/obj/machinery/puzzle/button/meatderelict	/obj/machinery/puzzle/button	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80	live	obj_machinery_puzzle_button_meatderelict	1	0
+proc	/obj/machinery/puzzle/button/meatderelict	on_puzzle_complete	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:84		yes	full	proc
 type	/obj/machinery/puzzle/keycardpad	/obj/machinery/puzzle	code/game/objects/items/puzzle_pieces.dm:372	live	obj_machinery_puzzle_keycardpad	1	0
 proc	/obj/machinery/puzzle/keycardpad	attackby	code/game/objects/items/puzzle_pieces.dm:377	attacking_item,user,modifiers,attack_modifiers	yes	full	proc
 type	/obj/machinery/puzzle/keycardpad/directional	/obj/machinery/puzzle/keycardpad	code/game/objects/items/puzzle_pieces.dm:392	live	obj_machinery_puzzle_keycardpad_directional	0	0
@@ -94867,15 +94867,15 @@ proc	/obj/effect/temp_visual/lesser_carp_rift/entrance	on_entered	code/modules/m
 type	/obj/effect/temp_visual/lesser_carp_rift/exit	/obj/effect/temp_visual/lesser_carp_rift	code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:149	live	obj_effect_temp_visual_lesser_carp_rift_exit	1	0
 type	/obj/effect/temp_visual/lesser_carp_rift_dissipating	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:153	live	obj_effect_temp_visual_lesser_carp_rift_dissipating	1	0
 proc	/obj/effect/temp_visual/lesser_carp_rift_dissipating	setup_animation	code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:157	new_alpha	yes	full	proc root
-type	/obj/effect/temp_visual/meteor_heart_death	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:90	inert	obj_effect_temp_visual_meteor_heart_death	0	0
-proc	/obj/effect/temp_visual/meteor_heart_death	Initialize	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:98	mapload	no	-	proc
-proc	/obj/effect/temp_visual/meteor_heart_death	Destroy	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:108		no	-	proc
-proc	/obj/effect/temp_visual/meteor_heart_death	gib	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:113		no	-	proc root
-type	/obj/effect/temp_visual/thrusting_spines	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:50	inert	obj_effect_temp_visual_thrusting_spines	0	0
-proc	/obj/effect/temp_visual/thrusting_spines	Initialize	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:67	mapload	no	-	proc
-proc	/obj/effect/temp_visual/thrusting_spines	ready	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:79		no	-	proc root
-proc	/obj/effect/temp_visual/thrusting_spines	retract	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:83		no	-	proc root
-proc	/obj/effect/temp_visual/thrusting_spines	on_entered	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:88	source,arrived	no	-	proc root
+type	/obj/effect/temp_visual/meteor_heart_death	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:90	live	obj_effect_temp_visual_meteor_heart_death	1	0
+proc	/obj/effect/temp_visual/meteor_heart_death	Initialize	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:98	mapload	yes	full	proc
+proc	/obj/effect/temp_visual/meteor_heart_death	Destroy	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:108		yes	full	proc
+proc	/obj/effect/temp_visual/meteor_heart_death	gib	code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:113		yes	full	proc root
+type	/obj/effect/temp_visual/thrusting_spines	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:50	live	obj_effect_temp_visual_thrusting_spines	1	0
+proc	/obj/effect/temp_visual/thrusting_spines	Initialize	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:67	mapload	yes	full	proc
+proc	/obj/effect/temp_visual/thrusting_spines	ready	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:79		yes	full	proc root
+proc	/obj/effect/temp_visual/thrusting_spines	retract	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:83		yes	full	proc root
+proc	/obj/effect/temp_visual/thrusting_spines	on_entered	code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:88	source,arrived	yes	full	proc root
 type	/obj/effect/temp_visual/paper_scatter	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:105	live	obj_effect_temp_visual_paper_scatter	0	0
 type	/obj/effect/temp_visual/paperwiz_dying	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:116	live	obj_effect_temp_visual_paperwiz_dying	1	0
 proc	/obj/effect/temp_visual/paperwiz_dying	Initialize	code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:126	mapload	yes	full	proc
@@ -95199,47 +95199,47 @@ proc	/obj/effect/spawner/structure	Initialize	code/game/objects/effects/spawners
 type	/obj/effect/spawner/structure/window	/obj/effect/spawner/structure	code/game/objects/effects/spawners/structure.dm:19	live	obj_effect_spawner_structure_window	1	1
 proc	/obj/effect/spawner/structure/window	Initialize	code/game/objects/effects/spawners/structure.dm:26	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window/hollow	/obj/effect/spawner/structure/window	code/game/objects/effects/spawners/structure.dm:33	live	obj_effect_spawner_structure_window_hollow	0	0
-type	/obj/effect/spawner/structure/window/hollow/end	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:38	inert	obj_effect_spawner_structure_window_hollow_end	0	0
-proc	/obj/effect/spawner/structure/window/hollow/end	Initialize	code/game/objects/effects/spawners/structure.dm:40	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/middle	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:53	inert	obj_effect_spawner_structure_window_hollow_middle	0	0
-proc	/obj/effect/spawner/structure/window/hollow/middle	Initialize	code/game/objects/effects/spawners/structure.dm:55	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/directional	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:64	inert	obj_effect_spawner_structure_window_hollow_directional	0	0
-proc	/obj/effect/spawner/structure/window/hollow/directional	Initialize	code/game/objects/effects/spawners/structure.dm:66	mapload	no	-	proc
+type	/obj/effect/spawner/structure/window/hollow/end	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:38	live	obj_effect_spawner_structure_window_hollow_end	1	0
+proc	/obj/effect/spawner/structure/window/hollow/end	Initialize	code/game/objects/effects/spawners/structure.dm:40	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/middle	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:53	live	obj_effect_spawner_structure_window_hollow_middle	1	0
+proc	/obj/effect/spawner/structure/window/hollow/middle	Initialize	code/game/objects/effects/spawners/structure.dm:55	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/directional	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:64	live	obj_effect_spawner_structure_window_hollow_directional	1	0
+proc	/obj/effect/spawner/structure/window/hollow/directional	Initialize	code/game/objects/effects/spawners/structure.dm:66	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window/hollow/reinforced	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:94	live	obj_effect_spawner_structure_window_hollow_reinforced	0	0
-type	/obj/effect/spawner/structure/window/hollow/reinforced/end	/obj/effect/spawner/structure/window/hollow/reinforced	code/game/objects/effects/spawners/structure.dm:99	inert	obj_effect_spawner_structure_window_hollow_reinforced_end	0	0
-proc	/obj/effect/spawner/structure/window/hollow/reinforced/end	Initialize	code/game/objects/effects/spawners/structure.dm:101	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/reinforced/middle	/obj/effect/spawner/structure/window/hollow/reinforced	code/game/objects/effects/spawners/structure.dm:114	inert	obj_effect_spawner_structure_window_hollow_reinforced_middle	0	0
-proc	/obj/effect/spawner/structure/window/hollow/reinforced/middle	Initialize	code/game/objects/effects/spawners/structure.dm:116	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/reinforced/directional	/obj/effect/spawner/structure/window/hollow/reinforced	code/game/objects/effects/spawners/structure.dm:125	inert	obj_effect_spawner_structure_window_hollow_reinforced_directional	0	0
-proc	/obj/effect/spawner/structure/window/hollow/reinforced/directional	Initialize	code/game/objects/effects/spawners/structure.dm:127	mapload	no	-	proc
+type	/obj/effect/spawner/structure/window/hollow/reinforced/end	/obj/effect/spawner/structure/window/hollow/reinforced	code/game/objects/effects/spawners/structure.dm:99	live	obj_effect_spawner_structure_window_hollow_reinforced_end	1	0
+proc	/obj/effect/spawner/structure/window/hollow/reinforced/end	Initialize	code/game/objects/effects/spawners/structure.dm:101	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/reinforced/middle	/obj/effect/spawner/structure/window/hollow/reinforced	code/game/objects/effects/spawners/structure.dm:114	live	obj_effect_spawner_structure_window_hollow_reinforced_middle	1	0
+proc	/obj/effect/spawner/structure/window/hollow/reinforced/middle	Initialize	code/game/objects/effects/spawners/structure.dm:116	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/reinforced/directional	/obj/effect/spawner/structure/window/hollow/reinforced	code/game/objects/effects/spawners/structure.dm:125	live	obj_effect_spawner_structure_window_hollow_reinforced_directional	1	0
+proc	/obj/effect/spawner/structure/window/hollow/reinforced/directional	Initialize	code/game/objects/effects/spawners/structure.dm:127	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window/hollow/reinforced/plasma	/obj/effect/spawner/structure/window/hollow/reinforced	code/game/objects/effects/spawners/structure.dm:381	live	obj_effect_spawner_structure_window_hollow_reinforced_plasma	0	0
-type	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/end	/obj/effect/spawner/structure/window/hollow/reinforced/plasma	code/game/objects/effects/spawners/structure.dm:386	inert	obj_effect_spawner_structure_window_hollow_reinforced_plasma_end	0	0
-proc	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/end	Initialize	code/game/objects/effects/spawners/structure.dm:388	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/middle	/obj/effect/spawner/structure/window/hollow/reinforced/plasma	code/game/objects/effects/spawners/structure.dm:401	inert	obj_effect_spawner_structure_window_hollow_reinforced_plasma_middle	0	0
-proc	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/middle	Initialize	code/game/objects/effects/spawners/structure.dm:403	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/directional	/obj/effect/spawner/structure/window/hollow/reinforced/plasma	code/game/objects/effects/spawners/structure.dm:412	inert	obj_effect_spawner_structure_window_hollow_reinforced_plasma_directional	0	0
-proc	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/directional	Initialize	code/game/objects/effects/spawners/structure.dm:414	mapload	no	-	proc
+type	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/end	/obj/effect/spawner/structure/window/hollow/reinforced/plasma	code/game/objects/effects/spawners/structure.dm:386	live	obj_effect_spawner_structure_window_hollow_reinforced_plasma_end	1	0
+proc	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/end	Initialize	code/game/objects/effects/spawners/structure.dm:388	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/middle	/obj/effect/spawner/structure/window/hollow/reinforced/plasma	code/game/objects/effects/spawners/structure.dm:401	live	obj_effect_spawner_structure_window_hollow_reinforced_plasma_middle	1	0
+proc	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/middle	Initialize	code/game/objects/effects/spawners/structure.dm:403	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/directional	/obj/effect/spawner/structure/window/hollow/reinforced/plasma	code/game/objects/effects/spawners/structure.dm:412	live	obj_effect_spawner_structure_window_hollow_reinforced_plasma_directional	1	0
+proc	/obj/effect/spawner/structure/window/hollow/reinforced/plasma/directional	Initialize	code/game/objects/effects/spawners/structure.dm:414	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window/hollow/titanium	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:181	live	obj_effect_spawner_structure_window_hollow_titanium	0	0
-type	/obj/effect/spawner/structure/window/hollow/titanium/end	/obj/effect/spawner/structure/window/hollow/titanium	code/game/objects/effects/spawners/structure.dm:186	inert	obj_effect_spawner_structure_window_hollow_titanium_end	0	0
-proc	/obj/effect/spawner/structure/window/hollow/titanium/end	Initialize	code/game/objects/effects/spawners/structure.dm:188	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/titanium/middle	/obj/effect/spawner/structure/window/hollow/titanium	code/game/objects/effects/spawners/structure.dm:201	inert	obj_effect_spawner_structure_window_hollow_titanium_middle	0	0
-proc	/obj/effect/spawner/structure/window/hollow/titanium/middle	Initialize	code/game/objects/effects/spawners/structure.dm:203	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/titanium/directional	/obj/effect/spawner/structure/window/hollow/titanium	code/game/objects/effects/spawners/structure.dm:212	inert	obj_effect_spawner_structure_window_hollow_titanium_directional	0	0
-proc	/obj/effect/spawner/structure/window/hollow/titanium/directional	Initialize	code/game/objects/effects/spawners/structure.dm:214	mapload	no	-	proc
+type	/obj/effect/spawner/structure/window/hollow/titanium/end	/obj/effect/spawner/structure/window/hollow/titanium	code/game/objects/effects/spawners/structure.dm:186	live	obj_effect_spawner_structure_window_hollow_titanium_end	1	0
+proc	/obj/effect/spawner/structure/window/hollow/titanium/end	Initialize	code/game/objects/effects/spawners/structure.dm:188	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/titanium/middle	/obj/effect/spawner/structure/window/hollow/titanium	code/game/objects/effects/spawners/structure.dm:201	live	obj_effect_spawner_structure_window_hollow_titanium_middle	1	0
+proc	/obj/effect/spawner/structure/window/hollow/titanium/middle	Initialize	code/game/objects/effects/spawners/structure.dm:203	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/titanium/directional	/obj/effect/spawner/structure/window/hollow/titanium	code/game/objects/effects/spawners/structure.dm:212	live	obj_effect_spawner_structure_window_hollow_titanium_directional	1	0
+proc	/obj/effect/spawner/structure/window/hollow/titanium/directional	Initialize	code/game/objects/effects/spawners/structure.dm:214	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window/hollow/survival_pod	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:258	live	obj_effect_spawner_structure_window_hollow_survival_pod	0	0
-type	/obj/effect/spawner/structure/window/hollow/survival_pod/end	/obj/effect/spawner/structure/window/hollow/survival_pod	code/game/objects/effects/spawners/structure.dm:263	inert	obj_effect_spawner_structure_window_hollow_survival_pod_end	0	0
-proc	/obj/effect/spawner/structure/window/hollow/survival_pod/end	Initialize	code/game/objects/effects/spawners/structure.dm:265	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/survival_pod/middle	/obj/effect/spawner/structure/window/hollow/survival_pod	code/game/objects/effects/spawners/structure.dm:278	inert	obj_effect_spawner_structure_window_hollow_survival_pod_middle	0	0
-proc	/obj/effect/spawner/structure/window/hollow/survival_pod/middle	Initialize	code/game/objects/effects/spawners/structure.dm:280	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/survival_pod/directional	/obj/effect/spawner/structure/window/hollow/survival_pod	code/game/objects/effects/spawners/structure.dm:289	inert	obj_effect_spawner_structure_window_hollow_survival_pod_directional	0	0
-proc	/obj/effect/spawner/structure/window/hollow/survival_pod/directional	Initialize	code/game/objects/effects/spawners/structure.dm:291	mapload	no	-	proc
+type	/obj/effect/spawner/structure/window/hollow/survival_pod/end	/obj/effect/spawner/structure/window/hollow/survival_pod	code/game/objects/effects/spawners/structure.dm:263	live	obj_effect_spawner_structure_window_hollow_survival_pod_end	1	0
+proc	/obj/effect/spawner/structure/window/hollow/survival_pod/end	Initialize	code/game/objects/effects/spawners/structure.dm:265	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/survival_pod/middle	/obj/effect/spawner/structure/window/hollow/survival_pod	code/game/objects/effects/spawners/structure.dm:278	live	obj_effect_spawner_structure_window_hollow_survival_pod_middle	1	0
+proc	/obj/effect/spawner/structure/window/hollow/survival_pod/middle	Initialize	code/game/objects/effects/spawners/structure.dm:280	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/survival_pod/directional	/obj/effect/spawner/structure/window/hollow/survival_pod	code/game/objects/effects/spawners/structure.dm:289	live	obj_effect_spawner_structure_window_hollow_survival_pod_directional	1	0
+proc	/obj/effect/spawner/structure/window/hollow/survival_pod/directional	Initialize	code/game/objects/effects/spawners/structure.dm:291	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window/hollow/plasma	/obj/effect/spawner/structure/window/hollow	code/game/objects/effects/spawners/structure.dm:320	live	obj_effect_spawner_structure_window_hollow_plasma	0	0
-type	/obj/effect/spawner/structure/window/hollow/plasma/end	/obj/effect/spawner/structure/window/hollow/plasma	code/game/objects/effects/spawners/structure.dm:325	inert	obj_effect_spawner_structure_window_hollow_plasma_end	0	0
-proc	/obj/effect/spawner/structure/window/hollow/plasma/end	Initialize	code/game/objects/effects/spawners/structure.dm:327	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/plasma/middle	/obj/effect/spawner/structure/window/hollow/plasma	code/game/objects/effects/spawners/structure.dm:340	inert	obj_effect_spawner_structure_window_hollow_plasma_middle	0	0
-proc	/obj/effect/spawner/structure/window/hollow/plasma/middle	Initialize	code/game/objects/effects/spawners/structure.dm:342	mapload	no	-	proc
-type	/obj/effect/spawner/structure/window/hollow/plasma/directional	/obj/effect/spawner/structure/window/hollow/plasma	code/game/objects/effects/spawners/structure.dm:351	inert	obj_effect_spawner_structure_window_hollow_plasma_directional	0	0
-proc	/obj/effect/spawner/structure/window/hollow/plasma/directional	Initialize	code/game/objects/effects/spawners/structure.dm:353	mapload	no	-	proc
+type	/obj/effect/spawner/structure/window/hollow/plasma/end	/obj/effect/spawner/structure/window/hollow/plasma	code/game/objects/effects/spawners/structure.dm:325	live	obj_effect_spawner_structure_window_hollow_plasma_end	1	0
+proc	/obj/effect/spawner/structure/window/hollow/plasma/end	Initialize	code/game/objects/effects/spawners/structure.dm:327	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/plasma/middle	/obj/effect/spawner/structure/window/hollow/plasma	code/game/objects/effects/spawners/structure.dm:340	live	obj_effect_spawner_structure_window_hollow_plasma_middle	1	0
+proc	/obj/effect/spawner/structure/window/hollow/plasma/middle	Initialize	code/game/objects/effects/spawners/structure.dm:342	mapload	yes	full	proc
+type	/obj/effect/spawner/structure/window/hollow/plasma/directional	/obj/effect/spawner/structure/window/hollow/plasma	code/game/objects/effects/spawners/structure.dm:351	live	obj_effect_spawner_structure_window_hollow_plasma_directional	1	0
+proc	/obj/effect/spawner/structure/window/hollow/plasma/directional	Initialize	code/game/objects/effects/spawners/structure.dm:353	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window/reinforced	/obj/effect/spawner/structure/window	code/game/objects/effects/spawners/structure.dm:89	live	obj_effect_spawner_structure_window_reinforced	0	1
 type	/obj/effect/spawner/structure/window/reinforced/tinted	/obj/effect/spawner/structure/window/reinforced	code/game/objects/effects/spawners/structure.dm:150	live	obj_effect_spawner_structure_window_reinforced_tinted	0	1
 type	/obj/effect/spawner/structure/window/reinforced/shuttle	/obj/effect/spawner/structure/window/reinforced	code/game/objects/effects/spawners/structure.dm:171	live	obj_effect_spawner_structure_window_reinforced_shuttle	0	0
@@ -95618,10 +95618,10 @@ type	/obj/effect/spawner/random/glass_debris	/obj/effect/spawner/random	code/mod
 type	/obj/effect/spawner/random/heretic_gateway	/obj/effect/spawner/random	code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:2	live	obj_effect_spawner_random_heretic_gateway	0	0
 type	/obj/effect/spawner/random/heretic_gateway_low	/obj/effect/spawner/random	code/modules/awaymissions/mission_code/heretic/heretic_gateway_spawners.dm:13	live	obj_effect_spawner_random_heretic_gateway_low	0	0
 type	/obj/effect/spawner/random/big_anomaly	/obj/effect/spawner/random	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:3	live	obj_effect_spawner_random_big_anomaly	0	0
-type	/obj/effect/spawner/random/environmentally_safe_anomaly	/obj/effect/spawner/random	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:14	inert	obj_effect_spawner_random_environmentally_safe_anomaly	0	0
-proc	/obj/effect/spawner/random/environmentally_safe_anomaly	make_item	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:26	spawn_loc,type_path_to_make	no	-	proc
-type	/obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless	/obj/effect/spawner/random/environmentally_safe_anomaly	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:33	inert	obj_effect_spawner_random_environmentally_safe_anomaly_bioscramblerless	0	0
-type	/obj/effect/spawner/random/environmentally_safe_anomaly/immobile	/obj/effect/spawner/random/environmentally_safe_anomaly	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:41	inert	obj_effect_spawner_random_environmentally_safe_anomaly_immobile	0	0
+type	/obj/effect/spawner/random/environmentally_safe_anomaly	/obj/effect/spawner/random	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:14	live	obj_effect_spawner_random_environmentally_safe_anomaly	1	0
+proc	/obj/effect/spawner/random/environmentally_safe_anomaly	make_item	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:26	spawn_loc,type_path_to_make	yes	full	proc
+type	/obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless	/obj/effect/spawner/random/environmentally_safe_anomaly	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:33	live	obj_effect_spawner_random_environmentally_safe_anomaly_bioscramblerless	0	0
+type	/obj/effect/spawner/random/environmentally_safe_anomaly/immobile	/obj/effect/spawner/random/environmentally_safe_anomaly	code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:41	live	obj_effect_spawner_random_environmentally_safe_anomaly_immobile	0	0
 type	/obj/effect/spawner/random/junk_shell	/obj/effect/spawner/random	code/modules/projectiles/ammunition/ballistic/junk.dm:14	live	obj_effect_spawner_random_junk_shell	0	0
 type	/obj/effect/spawner/random/gizmo	/obj/effect/spawner/random	code/modules/research/gizmo/gizmo_spawner.dm:2	live	obj_effect_spawner_random_gizmo	0	1
 type	/obj/effect/spawner/round_default_module	/obj/effect/spawner	code/game/objects/items/AI_modules/_AI_modules.dm:240	live	obj_effect_spawner_round_default_module	1	1
@@ -98832,10 +98832,10 @@ proc	/obj/effect/overloader_trap	Initialize	code/modules/mapfluff/ruins/spacerui
 proc	/obj/effect/overloader_trap	HasProximity	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:274	target	no	-	proc
 proc	/obj/effect/overloader_trap	trap_alerted	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:291		no	-	proc root
 proc	/obj/effect/overloader_trap	trap_effect	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:298		no	-	proc root
-type	/obj/effect/puzzle_death_signal_holder	/obj/effect	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:61	inert	obj_effect_puzzle_death_signal_holder	0	0
-proc	/obj/effect/puzzle_death_signal_holder	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:64	mapload,listened,id,queue_size	no	-	proc
-proc	/obj/effect/puzzle_death_signal_holder	on_death	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:71	source	no	-	proc root
-proc	/obj/effect/puzzle_death_signal_holder	send_sig	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:75		no	-	proc root
+type	/obj/effect/puzzle_death_signal_holder	/obj/effect	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:61	live	obj_effect_puzzle_death_signal_holder	1	0
+proc	/obj/effect/puzzle_death_signal_holder	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:64	mapload,listened,id,queue_size	yes	full	proc
+proc	/obj/effect/puzzle_death_signal_holder	on_death	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:71	source	yes	full	proc root
+proc	/obj/effect/puzzle_death_signal_holder	send_sig	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:75		yes	full	proc root
 type	/obj/effect/mapping_error	/obj/effect	code/modules/mapping/mapping_helpers.dm:112	live	obj_effect_mapping_error	0	0
 type	/obj/effect/meteor	/obj/effect	code/modules/meteors/meteor_types.dm:4	live	obj_effect_meteor	1	0
 proc	/obj/effect/meteor	Initialize	code/modules/meteors/meteor_types.dm:38	mapload,target	yes	full	proc
@@ -100078,8 +100078,8 @@ type	/obj/structure/fluff/empty_terrarium	/obj/structure/fluff	code/game/objects
 type	/obj/structure/fluff/empty_sleeper	/obj/structure/fluff	code/game/objects/structures/fluff.dm:45	live	obj_structure_fluff_empty_sleeper	0	0
 type	/obj/structure/fluff/empty_sleeper/nanotrasen	/obj/structure/fluff/empty_sleeper	code/game/objects/structures/fluff.dm:51	live	obj_structure_fluff_empty_sleeper_nanotrasen	0	0
 type	/obj/structure/fluff/empty_sleeper/syndicate	/obj/structure/fluff/empty_sleeper	code/game/objects/structures/fluff.dm:57	live	obj_structure_fluff_empty_sleeper_syndicate	0	0
-type	/obj/structure/fluff/empty_sleeper/syndicate/captain	/obj/structure/fluff/empty_sleeper/syndicate	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:89	inert	obj_structure_fluff_empty_sleeper_syndicate_captain	0	0
-proc	/obj/structure/fluff/empty_sleeper/syndicate/captain	Initialize	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:93	mapload	no	-	proc
+type	/obj/structure/fluff/empty_sleeper/syndicate/captain	/obj/structure/fluff/empty_sleeper/syndicate	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:89	live	obj_structure_fluff_empty_sleeper_syndicate_captain	1	0
+proc	/obj/structure/fluff/empty_sleeper/syndicate/captain	Initialize	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:93	mapload	yes	full	proc
 type	/obj/structure/fluff/empty_cryostasis_sleeper	/obj/structure/fluff	code/game/objects/structures/fluff.dm:63	live	obj_structure_fluff_empty_cryostasis_sleeper	0	0
 type	/obj/structure/fluff/drake_statue	/obj/structure/fluff	code/game/objects/structures/fluff.dm:72	live	obj_structure_fluff_drake_statue	0	0
 type	/obj/structure/fluff/drake_statue/falling	/obj/structure/fluff/drake_statue	code/game/objects/structures/fluff.dm:98	live	obj_structure_fluff_drake_statue_falling	0	0
@@ -102170,9 +102170,9 @@ proc	/obj/structure/puzzle_blockade/oneway	update_icon_state	code/game/objects/i
 proc	/obj/structure/puzzle_blockade/oneway	CanAllowThrough	code/game/objects/items/puzzle_pieces.dm:517	mover,border_dir	yes	full	proc
 proc	/obj/structure/puzzle_blockade/oneway	CanAStarPass	code/game/objects/items/puzzle_pieces.dm:520	border_dir,pass_info	yes	full	proc
 proc	/obj/structure/puzzle_blockade/oneway	try_signal	code/game/objects/items/puzzle_pieces.dm:523	source	yes	full	proc
-type	/obj/structure/puzzle_blockade/meat	/obj/structure/puzzle_blockade	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90	inert	obj_structure_puzzle_blockade_meat	0	0
-proc	/obj/structure/puzzle_blockade/meat	try_signal	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:96	source	no	-	proc
-proc	/obj/structure/puzzle_blockade/meat	open_up	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:100		no	-	proc root
+type	/obj/structure/puzzle_blockade/meat	/obj/structure/puzzle_blockade	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90	live	obj_structure_puzzle_blockade_meat	1	0
+proc	/obj/structure/puzzle_blockade/meat	try_signal	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:96	source	yes	full	proc
+proc	/obj/structure/puzzle_blockade/meat	open_up	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:100		yes	full	proc root
 type	/obj/structure/projected_forcefield	/obj/structure	code/game/objects/items/devices/forcefieldprojector.dm:98	live	obj_structure_projected_forcefield	1	0
 proc	/obj/structure/projected_forcefield	Initialize	code/game/objects/items/devices/forcefieldprojector.dm:121	mapload,origin	yes	full	proc
 proc	/obj/structure/projected_forcefield	Destroy	code/game/objects/items/devices/forcefieldprojector.dm:125		yes	full	proc
@@ -107932,12 +107932,12 @@ proc	/obj/mafia_game_board	attack_ghost	code/modules/mafia/map_pieces.dm:18	user
 type	/obj/loop_spawner	/obj	code/modules/manufactorio/machines/debug.dm:2	inert	obj_loop_spawner	0	0
 proc	/obj/loop_spawner	Initialize	code/modules/manufactorio/machines/debug.dm:12	mapload	no	-	proc
 proc	/obj/loop_spawner	process	code/modules/manufactorio/machines/debug.dm:17	seconds_per_tick	no	-	proc
-type	/obj/lightning_thrower	/obj	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:105	inert	obj_lightning_thrower	0	0
-proc	/obj/lightning_thrower	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:122	mapload	no	-	proc
-proc	/obj/lightning_thrower	Destroy	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:126		no	-	proc
-proc	/obj/lightning_thrower	process	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:132	seconds_per_tick	no	-	proc
-proc	/obj/lightning_thrower	clear_signals	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:149		no	-	proc root
-proc	/obj/lightning_thrower	shock_victim	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:154	source,victim	no	-	proc root
+type	/obj/lightning_thrower	/obj	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:105	live	obj_lightning_thrower	1	0
+proc	/obj/lightning_thrower	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:122	mapload	yes	full	proc
+proc	/obj/lightning_thrower	Destroy	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:126		yes	full	proc
+proc	/obj/lightning_thrower	process	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:132	seconds_per_tick	yes	full	proc
+proc	/obj/lightning_thrower	clear_signals	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:149		yes	full	proc root
+proc	/obj/lightning_thrower	shock_victim	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:154	source,victim	yes	full	proc root
 type	/obj/merge_conflict_marker	/obj	code/modules/mapping/merge_conflicts.dm:6	inert	obj_merge_conflict_marker	0	0
 proc	/obj/merge_conflict_marker	Initialize	code/modules/mapping/merge_conflicts.dm:13	mapload	no	-	proc
 type	/obj/modular_map_connector	/obj	code/modules/mapping/modular_map_loader/modular_map_loader.dm:72	live	obj_modular_map_connector	0	0
@@ -108355,8 +108355,8 @@ proc	/turf/closed/wall/r_wall	rcd_vals	code/game/turfs/closed/wall/reinf_walls.d
 proc	/turf/closed/wall/r_wall	rcd_act	code/game/turfs/closed/wall/reinf_walls.dm:228	user,the_rcd,rcd_data	yes	full	proc
 proc	/turf/closed/wall/r_wall	rust_turf	code/game/turfs/closed/wall/reinf_walls.dm:232	magic	stub	deferred	proc
 proc	/turf/closed/wall/r_wall	drill_act	code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:170	drill,user	yes	full	proc
-type	/turf/closed/wall/r_wall/rust	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/misc_walls.dm:63	inert	turf_closed_wall_r_wall_rust	0	0
-proc	/turf/closed/wall/r_wall/rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:65	mapload	no	-	proc
+type	/turf/closed/wall/r_wall/rust	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/misc_walls.dm:63	live	turf_closed_wall_r_wall_rust	1	0
+proc	/turf/closed/wall/r_wall/rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:65	mapload	yes	full	proc
 type	/turf/closed/wall/r_wall/heretic_rust	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/misc_walls.dm:72	inert	turf_closed_wall_r_wall_heretic_rust	0	0
 proc	/turf/closed/wall/r_wall/heretic_rust	Initialize	code/game/turfs/closed/wall/misc_walls.dm:72	mapload	no	-	proc
 type	/turf/closed/wall/r_wall/plastitanium	/turf/closed/wall/r_wall	code/game/turfs/closed/wall/reinf_walls.dm:239	live	turf_closed_wall_r_wall_plastitanium	0	0

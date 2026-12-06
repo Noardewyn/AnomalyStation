@@ -946,9 +946,9 @@ public partial class obj_loop_spawner : obj
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:105
-[DmPath("/obj/lightning_thrower"), DmGeneratedOnly, DmInert]
-public partial class obj_lightning_thrower : obj
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:105 (the var block of a hand-written class)
+[DmPath("/obj/lightning_thrower")]
+public partial class obj_lightning_thrower
 {
     public float throw_diagonals = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:112
     public float shock_flags = 257; // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:114

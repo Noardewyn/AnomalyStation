@@ -214,7 +214,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_greentext), "dropped"), // /obj/item/greentext (tg: code/modules/events/wizard/greentext.dm:61)
         (typeof(obj_item_greentext), "equipped"), // /obj/item/greentext (tg: code/modules/events/wizard/greentext.dm:50)
         (typeof(obj_item_upgradescroll), "pre_attack"), // /obj/item/upgradescroll (tg: code/modules/events/wizard/rpgloot.dm:37)
-        (typeof(obj_item_eyesnatcher), "attack"), // /obj/item/eyesnatcher (tg: code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:21)
         (typeof(obj_item_hilbertshotel), "attack"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37)
         (typeof(obj_item_hilbertshotel), "attack_self"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44)
         (typeof(obj_item_minebot_remote_control), "attack_self"), // /obj/item/minebot_remote_control (tg: code/modules/mob/living/basic/minebots/minebot_remote_control.dm:28)

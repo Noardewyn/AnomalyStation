@@ -3646,9 +3646,9 @@ public partial class obj_effect_temp_visual_lesser_carp_rift_dissipating
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:90
-[DmPath("/obj/effect/temp_visual/meteor_heart_death"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_meteor_heart_death : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:90 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/meteor_heart_death")]
+public partial class obj_effect_temp_visual_meteor_heart_death
 {
     public datum_looping_sound_heartbeat soundloop; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:96
 
@@ -3663,9 +3663,9 @@ public partial class obj_effect_temp_visual_meteor_heart_death : obj_effect_temp
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:50
-[DmPath("/obj/effect/temp_visual/thrusting_spines"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_thrusting_spines : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:50 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/thrusting_spines")]
+public partial class obj_effect_temp_visual_thrusting_spines
 {
     public float? active = 0; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:55
     public float impale_damage = 10; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:57

@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Space around the station is no longer empty: seven levels of space ruins and an empty one, and drifting off an edge carries you to the next.
 - The mining scanner pings near an unclaimed ore vent and lights up its minerals.
 - An abandoned white ship waits at a dock in space, with its navigation computer, beacons and remote, ready for a crew to take it.
+- Space ruins come alive: the meteor heart and its spines, the meat derelict's traps, the Cybersun ship's password vault, lore terminals.
 - The emergency shuttle catalogue is complete: the Scrapheap Challenge, the Arena with its deadly arena, and the pod and cramped shuttles.
 - Hydroponics harvests pay out one item at a time, each flying from the tray to your feet or into your plant bag; tray actions show a burst and a sound.
 - Chat shows tg's little pictures: the item before an examine line, a scanner, a bomb or a beeping assembly before its message.

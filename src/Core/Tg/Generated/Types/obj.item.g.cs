@@ -38589,9 +38589,9 @@ public partial class obj_item_watcher_hatchling
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:2
-[DmPath("/obj/item/eyesnatcher"), DmGeneratedOnly, DmInert]
-public partial class obj_item_eyesnatcher : obj_item
+// tg: code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/eyesnatcher")]
+public partial class obj_item_eyesnatcher
 {
     public float used = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:15
 

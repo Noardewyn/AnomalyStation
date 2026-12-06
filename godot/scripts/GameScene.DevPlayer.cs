@@ -106,18 +106,12 @@ public partial class GameScene
 
         if (ImGui.CollapsingHeader("Switches and commands", ImGuiTreeNodeFlags.DefaultOpen))
         {
-            Switch("Godmode (no damage)", "godmode", who);
-            ImGui.SameLine();
+            Switch("Godmode (no damage)", "godmode", who, first: true);
             Switch("Noclip (through walls)", "noclip", who);
-            ImGui.SameLine();
             Switch("Fly", "fly", who);
-            ImGui.SameLine();
             Switch("Invulnerable (no one can act on you)", "invuln", who);
-            ImGui.SameLine();
             Switch("See ghosts", "esp", who);
-            ImGui.SameLine();
             Switch("Invisible (like a ghost)", "invisimin", who);
-            ImGui.SameLine();
             Switch("Far camera (third person over the ceilings)", "farcam", who);
             if (ImGui.Button("All three")) OnConsoleSubmitted("god " + who);
 
@@ -356,8 +350,14 @@ public partial class GameScene
         _nextMobInfoAt = 0;
     }
 
-    private void Switch(string label, string verb, string who)
+    // Stays on the line of the switch before it while it fits the panel's width, else starts a new line.
+    private void Switch(string label, string verb, string who, bool first = false)
     {
+        ImGuiStylePtr style = ImGui.GetStyle();
+        float width = ImGui.GetFrameHeight() + style.ItemInnerSpacing.X + ImGui.CalcTextSize(label).X;
+        float right = ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X;
+        if (!first && ImGui.GetItemRectMax().X + style.ItemSpacing.X + width <= right)
+            ImGui.SameLine();
         bool on = _mobInfo.IsOn(verb);
         if (ImGui.Checkbox(label, ref on))
         {

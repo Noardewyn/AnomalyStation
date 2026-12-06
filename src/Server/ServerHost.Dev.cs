@@ -66,7 +66,10 @@ public sealed partial class ServerHost
         foreach (Session other in _sessions)
         {
             if (!other.InWorld || MobOf(other) is not mob m) continue;
-            text.Append("players\t#").Append(m.dm_id.ToString(CultureInfo.InvariantCulture)).Append('\t').Append(Clean(other.Key)).Append(m is mob_dead_observer ? " (ghost)" : "").Append('\n');
+            // the key and the in-game name: the dev menu shows the value as it is
+            string name = Dm.str(m.real_name);
+            text.Append("players\t#").Append(m.dm_id.ToString(CultureInfo.InvariantCulture)).Append('\t').Append(Clean(other.Key))
+                .Append(name.Length > 0 ? " / " + Clean(name) : "").Append(m is mob_dead_observer ? " (ghost)" : "").Append('\n');
         }
         // DV580: the server's auto-respawn, for the panel's switch (the world's, whoever the target is)
         text.Append("Respawn\tauto\t").Append(_autoRespawn ? "on" : "off").Append('\n');

@@ -15,6 +15,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
 - Floor spills mix and change phase. Scoop powders, watch cleanbots scrub spills, and detect chlorine and fluorine with an analyzer.
 - Dev Player tab: a per-player Far camera switch lets the third-person view rise over the walls and ceilings again.
+- Dev Player tab: the player list names each player's character, and the switches wrap to the panel's width.
 - Lavaland's geysers bubble in the caves: the plumbing pump draws their chemicals, and a mining scanner discovers them for points.
 - Space around the station is no longer empty: seven levels of space ruins and an empty one, and drifting off an edge carries you to the next.
 - The mining scanner pings near an unclaimed ore vent and lights up its minerals.

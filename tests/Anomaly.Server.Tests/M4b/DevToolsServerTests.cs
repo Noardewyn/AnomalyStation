@@ -105,7 +105,7 @@ public class DevToolsServerTests
             var info = Anomaly.Client.Shared.Dev.MobInfoModel.Parse(System.Net.WebUtility.HtmlDecode(answer.Html));
             Assert.Null(info.Error);
             Assert.Single(info.Players);
-            Assert.Equal("Alice", info.Players[0].Key);
+            Assert.Equal("Alice / " + info.Value("Mob", "name"), info.Players[0].Key); // the key and the in-game name
             Assert.Equal("conscious", info.Value("Mob", "stat"));
             Assert.Equal("30", info.Value("Damage", "brute"));
             Assert.StartsWith("brute 30", info.Value("Bodyparts", "chest"));

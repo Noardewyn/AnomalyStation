@@ -68,6 +68,12 @@ public sealed class ServerConfig
     /// <summary>Ticks between status lines in the log (scope 2i: every 10 s).</summary>
     public int StatusEveryTicks { get; init; } = 200;
 
+    /// <summary>
+    /// <c>--network-timeout S</c>, <c>NETWORK_TIMEOUT</c>: seconds of silence before the server drops a client (default 60). The one setting the
+    /// running server takes from an edited config file (<see cref="ConfigWatch"/>); the client gives up after <see cref="Limits.ClientDisconnectTimeoutMs"/>.
+    /// </summary>
+    public int NetworkTimeoutSeconds { get; init; } = Limits.DisconnectTimeoutMs / 1000;
+
     /// <summary><c>--hash-every N</c>: a state hash every N ticks (0, the default, is off: a hash costs a full GC and about 200 ms at 1.5k objects, scope risk 1).</summary>
     public int HashEvery { get; init; }
 
@@ -422,6 +428,7 @@ public sealed class ServerConfig
         + "  --server-name NAME    the name the launcher's server list shows (default Anomaly Station)\n"
         + "  --server-description TEXT  the text the launcher shows for the selected server\n"
         + "  --server-mode TEXT    the mode the launcher shows for the selected server (default: none shown)\n"
+        + "  --network-timeout S   seconds of silence before a client is dropped (default 60, 5 to 120); an edited config file applies it while running\n"
         + "  --status              answer the launcher's GET /status over TCP on the game's port number\n"
         + "  --client-build FILE   the JSON file naming the client build this server's players run (tools/make-client-manifest.sh)\n"
         + "  --hub-key FILE        the hub's public key (PEM): players join through the launcher's login only\n"
@@ -469,6 +476,7 @@ public sealed class ServerConfig
         ["status_every_ticks"] = ("status_every_ticks", Kind.Int),
         ["status_every"] = ("status_every_ticks", Kind.Int),
         ["hash_every"] = ("hash_every", Kind.Int),
+        ["network_timeout"] = ("network_timeout", Kind.Int),
         ["record_path"] = ("record_path", Kind.Text),
         ["record"] = ("record_path", Kind.Text),
         ["replay_path"] = ("replay_path", Kind.Text),
@@ -688,6 +696,8 @@ public sealed class ServerConfig
         }
         if (!Int(values, "status_every_ticks", 1, int.MaxValue, ref statusEvery, out error)) return null;
         if (!Int(values, "hash_every", 0, int.MaxValue, ref hashEvery, out error)) return null;
+        int networkTimeout = d.NetworkTimeoutSeconds;
+        if (!Int(values, "network_timeout", 5, Limits.ClientDisconnectTimeoutMs / 1000, ref networkTimeout, out error)) return null;
         if (!Int(values, "smoke_actors", 0, 1_000_000, ref smoke, out error)) return null;
         float scale = d.MoveSpeedScale;
         if (values.TryGetValue("move_speed_scale", out string scaleText)
@@ -819,6 +829,7 @@ public sealed class ServerConfig
             Realtime = realtime,
             MetricsFile = Text(values, "metrics_file"),
             StatusEveryTicks = statusEvery,
+            NetworkTimeoutSeconds = networkTimeout,
             HashEvery = hashEvery,
             RecordPath = record,
             ReplayPath = replay,

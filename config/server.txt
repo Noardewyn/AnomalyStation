@@ -132,6 +132,10 @@ CONSOLE 1
 ## Ticks between status lines (200 = 10 seconds).
 STATUS_EVERY_TICKS 200
 
+## Seconds of silence before a client is dropped (5 to 120; the client gives up at 120). A slow PC can stall while it builds a big
+## map. The running server applies an edit of this line within a few seconds, no restart needed (the log says "NETWORK_TIMEOUT is now").
+NETWORK_TIMEOUT 60
+
 ## A state hash every N ticks; 0 is off. A hash forces two full GCs and costs about 200 ms at 1.5k objects.
 HASH_EVERY 0
 

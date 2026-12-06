@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Slower PCs no longer drop with "The connection timed out" while a big map loads; hosts can tune NETWORK_TIMEOUT without a restart.
+
 ## [1.23.0-pre-alpha] - 2026-12-06
 
 ### Protocol

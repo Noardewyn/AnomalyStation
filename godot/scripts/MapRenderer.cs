@@ -1936,7 +1936,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Transform = onDesk ? DeskTransform(origin, yaw, parts[0].Mesh)
                     : lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
-                    record.IsDoor ? record.Door.Open : byState ? record.ClosetOpen : 0f),
+                    record.IsDoor ? record.Door.Open : byState || hinged ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader)
                 Custom = new Color(picture % 2048, picture / 2048, 0, shaded ? 2 : 1),
                 Mesh = mesh,

@@ -508,9 +508,10 @@ public partial class MapRenderer
             record.ClosetOpen = record.ClosetOpen < target ? Math.Min(target, record.ClosetOpen + step) : Math.Max(target, record.ClosetOpen - step);
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float degrees, Vector3 move, ModelFlick flick, Vector3 flickMove, Vector3 openScale) in record.Hinged)
                 record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
-            if (record.Model.Rule == ModelRule.Airlock)
+            if (record.Model.Rule == ModelRule.Airlock || record.Model.Parts.Values.Any(p => p.Slide != System.Numerics.Vector2.Zero))
             {
-                // A firelock's leaves slide by the open fraction in their colour, as a door's.
+                // A firelock's leaves slide by the open fraction in their colour, as a door's; so does an opening model's sliding part (the destructive scanner's tube),
+                // cut at the floor as a door's leaf is.
                 foreach (PropInstance instance in record.Instances)
                 {
                     Color c = instance.Color;

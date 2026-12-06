@@ -171,7 +171,7 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
     /// <summary>A pivoted part's slide while the model is open, in source metres (a drawer, a morgue tray), with or besides its swing.</summary>
     public System.Numerics.Vector3 Move { get; init; }
 
-    /// <summary>A pivoted part's scale while the model is open, about its pivot (<c>"openScale"</c>: a netpod's shutter rolled up, a scanner's tube let down); one: none.</summary>
+    /// <summary>A pivoted part's scale while the model is open, about its pivot (<c>"openScale"</c>: a netpod's shutter rolled up); one: none.</summary>
     public System.Numerics.Vector3 OpenScale { get; init; } = System.Numerics.Vector3.One;
 
     /// <summary>The part's texture drawn without its alpha (<c>"opaque"</c>: glTF's OPAQUE, as Blender shows it), from the file, not the live picture: faces whose

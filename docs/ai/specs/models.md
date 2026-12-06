@@ -277,6 +277,7 @@ Chemical tanks bind eight distinct `chemical_tanks.dmi` body states to their col
 `flatColors: true` makes untextured materials use their authored sRGB palette and face shading even when their material names do not include `Flat`. glTF primitives without `NORMAL` get generated flat face normals.
 
 A `single` or `dir4` model may use `open.states` / `open.overlays` and pivoted parts with `axis` / `degrees`, like wall cabinets. This lets SMES respond to `smes-o` while its charge/input/output parts remain selected independently from appearance overlays. Blinking parts continue to follow their hinge during movement.
+Such a model's part may also carry an airlock's `"slide"` (`[across, up]`, source metres at open fraction 1, over `open.seconds`): it is cut at the floor, the ceiling and the tile's edge as a door's leaf is, so the destructive scanner's tube (`tube_down` / `tube_up`) sinks into the floor without its picture squeezing or showing under the floor.
 
 A part may declare `light: { position: [x,y,z], color: "#rrggbb", range: 0.9, energy: 0.18 }`. Position and range use source metres and the model's fit. The small local light exists only while its part is selected, follows its pivot and entity movement, and uses the same blink timeline. Rebuild/despawn removes it. SMES has no active lights when its display overlays are absent; all variants and charge combinations share the same body and origin.
 

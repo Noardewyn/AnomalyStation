@@ -12834,11 +12834,11 @@
       "texture": "model",
       "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "tile", "height": 2.0},
-      "open": {"states": ["tube_on"], "seconds": 1.2},
+      "open": {"states": ["tube_on"], "closedState": "tube_open", "seconds": 1.2},
       "parts": {
         "model": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Scanner_Base"},
         "Scanner_Glass": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Scanner_Glass"},
-        "Telescoping_Tube": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Telescoping_Tube", "pivot": true, "openScale": [1.0, 0.06, 1.0]},
+        "Telescoping_Tube": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Telescoping_Tube", "slide": [0, -1.41]},
         "Scanning_Grille_0": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Scanning_Grille_0", "states": ["tube_on"]}
       }
     },

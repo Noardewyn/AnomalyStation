@@ -19,10 +19,6 @@
     "maintenance_open",
     "maintenance_close"
   ],
-  "destructive_scanner.002": [
-    "close",
-    "open"
-  ],
   "destructive_analyzer.002": [
     "open",
     "close",

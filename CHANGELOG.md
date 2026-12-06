@@ -32,6 +32,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The experimental destructive scanner has a new model whose tube slides down into the floor and back up as it scans.
 - Holding food or an open drink shows its Eat or Drink key in the hint strip.
 - Seated, the chair's wings and armrests no longer catch clicks meant for what is beside you (the theatre's piano); clicking the chair still gets up.
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.

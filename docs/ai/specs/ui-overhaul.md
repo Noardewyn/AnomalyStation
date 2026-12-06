@@ -549,7 +549,7 @@ Vitals:
   `stamina_full`, a blue bolt, after the first stamina update, so by the "visible" rule alone the chip stayed for
   the whole round (seen in the stress test's playtest). As a chip it is left out in the `stamina_full` state.
 - The stack is anchored at the bottom: the mood face's bottom is 8 above the top of the combat sprite in the
-  corner. S steps down as in slice D, only while the three pictures alone do not fit between the room under the
+  corner (since 2026-12-05 the top of the bottom-right group, tg's pull button over the resist button; section 12). S steps down as in slice D, only while the three pictures alone do not fit between the room under the
   ping chip and that floor; the doll is never made smaller to make room for chips. The reduced arrangement of
   slice D stays for extreme UI scales, without box and pill.
 - Chips as in slice D: above the doll when five fit under the ping chip, else in columns left of the doll (6 from
@@ -1368,72 +1368,86 @@ Known, for later:
 - A slow test, `BuckleGameplayTests.A_friend_is_buckled_to_a_chair_and_a_roller_bed_...`, fails at its line 178 at
   commit `77f593f` already (the builder's report; not looked into).
 
-## 10. Package 3: the belt hotbar
+## 10. Package 3: the bottom slots' keys (the designer's change after player feedback, 2026-12-04)
 
-### Design confirmed by the designer (2026-11-26)
+The slot keys' mode replaces the belt hotbar of 2026-11-26 (ten cells, 1 to 7 the belt's contents on the number keys), which players found too
+strong for antagonists: a wizard drew a belt wand instantly by number. The designer wants inventory access without the cursor
+that still takes some skill, as clicking does in SS13, the number keys on the slots tg shows along the bottom of the screen, and
+the belt shown in the inventory like the backpack.
 
-The designer's notes: "quick swap hotbar config items in storage to specific slots 1-9. or like zomboid where you can
-equip items to belt to be able to access quick. left and right of hotbar show hand slots, when you select item from
-hotbar or inventory it goes to active hand." The reference's section 3: only what is in the pockets, the belt, suit
-storage or the ID slot can be on a key; a press takes the item into the active hand and the same number puts it back.
-Chosen by the designer from mockups on 2026-11-26: ten cells (tg's toolbelt and medical belt hold seven items, so the
-wireframe's six belt keys would leave a full belt's seventh tool without a key), quick swap, and the worn slots under
-Tab only.
+### Two modes, a server option (the owner's review of the pull request, 2026-12-05)
 
-The bar (human HUD only; other HUDs keep tg's layout and have no bar):
-- Ten cells in one row between the hands, in three groups: 1 to 7 the worn belt's contents, 8 and 9 the left and the
-  right pocket, 0 the ID slot. Cells are 48 square with 4 between them and 12 between the groups; the hands' row
-  grows by the difference and keeps its rules (centred at the bottom, right of the chat window while it fits, the
-  hint strip 6 above the active hand's box).
-- A cell has the chips' fill and the inactive hand box's faint rim (as built in slice 3B; first written as "the chips' rim"), its key's cap in the top left corner (from the bindings, the swap cap's
-  look), the item's picture in the middle and a stack's count as tg draws it. No names in the cells.
-- A cell's states: empty (rim and a dim key cap only); holding an item; out (its item is in one of the player's
-  hands, taken from this cell: the picture stays at about a third of its opacity, so the player sees where it goes
-  back); refused (the rim blinks red for about a third of a second after a press that did nothing). With no belt
-  worn the seven belt cells are empty cells at half opacity; the row never changes width.
-- The pocket and ID cells are tg's own slot entries re-placed into the cells, so under Tab a click or a drag on
-  them is tg's (the ID taken out of the PDA and so on). A belt cell is ours: under Tab a click on it is the key's
-  press.
-- tg's belt, back and suit-storage slots, which stood in the gap since slice C, are drawn only under Tab, in a
-  short row just above the right end of the bar, clickable as now; where tg's bottom-right buttons reach over that place (a 5:4 screen at the largest UI scales) the row stands over the bar's left end, and it is left out where neither fits. Suit storage has no key.
-- The hint strip now leads with the held item's name ("Wrench", then use, drop and throw with their keys), from the
-  names the server sends for the items in the player's own hands. The hand boxes stay pictures only. Under Tab the
-  hint strip is not drawn (the pointer has tooltips there), which leaves its place to the worn slots' row.
-- A cell's item picture is drawn the way a hand box draws its item, centred in the cell.
+The owner asked for the change to be optional, for a playtest of both with players. The server chooses (`ServerConfig.InventoryKeys`,
+the key `inventory_keys` or `--inventory-keys`):
 
-Keys: 1 to 9 and 0 are the ten cells (number row and keypad). tg's action buttons move to Shift+1 to Shift+9, and the
-numbers drawn on them follow the bindings. Saved keys stay as they were (package 1's rule).
+- `belt_hotbar` (**the default**, the behaviour before this change): the number keys 1 to 9 and 0 are the belt hotbar's ten cells (1 to 7
+  the worn belt's contents, 8 and 9 the pockets, 0 the ID slot) with the five press rules and the quick swap (`BeltHotbar`); the bottom row is
+  the ten cells between the hands (DV780's together arrangement and the backpack, belt and suit storage slots at the row's ends,
+  `hud.storage_slots`, as before); the belt's inventory panel holds only its slots beyond the seven cells.
+- `slot_keys`: everything below in this section: tg's six bottom slots on 1 to 6, the scroll strip, the belt's full panel.
 
-What a press of cell N does. The server decides and does everything with tg's own procs (the belt's storage, the
-slot's equip rules, put in hands), so tg's checks, sounds and delays apply; cuffed, stunned or dead, nothing happens:
-1. The item of cell N is out, in either hand: it goes back into cell N.
-2. The active hand is empty and cell N holds an item: the item comes into the active hand.
-3. The active hand holds an item that is out from another cell M, and cell N holds an item: the held item goes
-   back to M and N's item comes into the active hand (quick swap). If it cannot go back, nothing happens.
-4. The active hand holds any item and cell N is empty (no item in it and none out from it): the item is stored in
-   cell N if tg lets it in (the belt's storage rules; a pocket's or the ID slot's equip rules).
-5. Anything else (an item not from the bar in hand and cell N holding an item; an empty hand and an empty cell): the
-   press is refused and the cell blinks.
+The server tells the client in the Hotbar message (protocol 106, flag bit 2: protocol.md section 110). Both key sets exist in the keybindings
+and are rebindable; they share their keys (a slot key and hotbar cell N on the same digit) and only the server's mode is live
+(`KeyBindings.SlotKeysLive`). An options file older than version 8 gives slot key N the keys of hotbar cell N (`PlayOptions.CopyHotbarKeys`).
+The layout changes of section 12 (the zone selector in the group, tg's pull button over the resist button, the taller storage column) are
+the same in both modes. Tests: `Integration/BeltHotbarGameplayTests` (the belt hotbar), `Integration/HotbarGameplayTests` (the slot keys),
+Core `UiOverhaul/BeltHotbarPressTests` and `BeltHotbarTests`, `M3Contracts/ServerOptionsContractTests`,
+`Protocol/ProtocolV100HotbarTests`.
 
-Which belt item is in which cell: when a belt is put on, its contents take cells 1 to 7 in tg's storage order. An
-item keeps its cell while it is in the belt or, taken from the bar, in the player's hands. An item put into the belt
-any other way takes the lowest free cell. An item that leaves both the belt and the hands (dropped, thrown, handed
-over, used up) frees its cell, and so does an out item put somewhere else. Items beyond seven (a bandolier) have no
-cell and are reached under Tab. Taking the belt off empties the seven cells. A pocket's or the ID slot's item taken
-from the bar is out from its cell in the same way until it is put back or leaves the hands.
+### Design
 
-The wire: the server sends the player the ten cells' state and the names of the items in their own hands; the client
-sends "press cell N", a number from 1 to 10 and nothing else. The server trusts only that number, checks the sender's
-own mob on every press and counts presses in the action rate limit.
+Keys (rebindable in Settings, Keybindings; human HUD only, another HUD's keys do nothing):
+- The number row and the keypad are tg's bottom-bar slots in tg's left-to-right order (`code/__DEFINES/hud.dm:219-226`):
+  **1 suit storage, 2 ID, 3 belt, 4 back, 5 left pocket, 6 right pocket**. 7, 8, 9 and 0 are free. Shift+1 to Shift+9 stay the
+  action slots (section 15). tg's own smart-equip keys stay (Shift+E, B, F, G, H).
+- A press acts as an SS13 click on that slot with the active hand, through tg's own code (the client sends tg's click on the
+  slot's screen object; the server's checks apply):
+  - an item in the active hand goes into that slot; into the belt or the back it goes into the worn storage (tg: a click on a
+    worn storage with an item inserts it). To put a drawn item back, press its slot's number with it in hand;
+  - with an empty hand on suit storage, the ID or a pocket, the slot's item comes into the active hand (tg's click on it);
+  - with an empty hand on a slot that holds a storage the server lists (the belt, the back, a box in a pocket, a wallet in the
+    ID slot, a storage in suit storage), the key is held for the scroll strip.
+- The scroll strip: held, the key shows one row of the bottom bar's own cells (tg's slot picture, the item in each) under the
+  crosshair, the storage's items in tg's order, with no panel round it; the highlighted cell has a drag's light rim and its item's name
+  stands in a small line under the row (at most nine cells, a window that follows the highlight); the first item is highlighted. It shows once the hold is longer than a tap,
+  or at once when the wheel turns. The mouse wheel moves the highlight, wrapping round. Releasing the key draws the highlighted
+  item into the active hand (the Tab inventory's click on a stored item: the inventory move of that item to the active hand).
+  A quick tap (released within 0.25 s with no scroll) takes nothing and opens the inventory overlay with that storage's panel
+  in view, as the open-belt and open-backpack keys do. Esc or the right button cancels. An empty storage shows "empty", a
+  locked one "Locked", and the release does nothing. Every draw needs its own hold and release (and a scroll to reach past the
+  first item): no key repeats a draw, and with the drawn item in hand the next press is tg's click, which stows it.
+- Old settings files (options version 8): the keys a file gave the belt hotbar's cells 1 to 6 go to the six slot keys in order, in the
+  default layout and in Classic TG's alike; the slots the file names lose their default keys first, so swapped cells keep their keys; a key
+  another action has stays its own; the keys of cells 7 to 0 are left free.
+- A hold ends on the release of the physical key that started it, whatever modifiers are held (a slot bound to Shift+3), and is
+  cancelled, nothing taken, when the window loses the focus. A slot bound to a lone modifier (Shift, Ctrl) acts on that key's release, as a
+  tap: it opens the container's panel, or clicks the slot; holding for the strip needs a key that is no modifier.
 
-### Slices
+The bottom bar (human HUD): tg's six slots as cells of 48 laid out as tg lays them round the hands: suit storage, ID, belt and
+back left of the two hand boxes, the left and the right pocket right of them; the two boxes side by side facing each other on
+the screen's middle. Each cell is tg's own slot entry re-placed (tg's slot picture, the item in it, tg's clicks, drags and
+tooltip) with its key cap from the live binding in the top left corner, dim on an empty slot. The cells are drawn under Tab too.
+DV780's option that put the backpack, belt and suit storage beside the hands is retired (they are always on the bar; an old
+file's line is read and ignored); its hands option now only sizes the other hand's box ("Active larger", upstream's sizes, or
+"Nearly even", DV780's together sizes).
 
-| Slice | What |
-|---|---|
-| 3A | The wire and the server's rules; the client keeps the cells' state and sends presses from keys 1 to 0; the action buttons on Shift+1 to 9; gameplay tests on a real server. Nothing new is drawn yet. |
-| 3B | The bar: cells, states, key caps, the blink, the worn slots' row under Tab, the item's name in the hint strip; layout tests; playtest and screenshots. |
+The inventory (I): the belt has a full panel in the storage column like the backpack, every item in tg's order; a move onto a
+belt cell wishes for that place in tg's contents, as any storage's. The back, suit storage and belt are shown in their cells round the sprite as
+before and also on the bar (asked for by the designer, 2026-12-05: "all the slots displayed around the sprite, then can have them
+duplicated in the bar"): one slot in two places, each a click, drag and drop target as tg's slot. The ID and the pockets, which the panel has
+no cells for, are on the bar only.
 
-Both are reviewed on their own; the package is one commit after the designer's sign-off (a wire change).
+The wire: no byte changes, but protocol version 106 (protocol.md section 110) marks the new meanings so an older client is refused: the
+Hotbar message carries only the held items' names (its cells always empty), HotbarPress is decoded and does nothing, and an inventory move
+into the worn belt wishes for a place in tg's contents.
+
+### As built (2026-12-04)
+
+`SlotKeys.cs` (the engine-free state machine and what it sends), `LiveHud` (the row and the cells), `HudLayer` (the cells from
+tg's slot entries, `SlotStripView`), `GameScene.Interaction` (the keys, the wheel, Esc and the right button), `PlayOptions`
+(the six actions, `UpgradeTo8`); the server's `BeltHotbar` and its press are removed, `CarriedStorages` takes a belt wish as a
+place in tg's contents. Tests: Core `UiOverhaul/BeltHotbarTests` (tg's slot clicks and draws on the server), Server
+`Client/Play/HotbarClientTests`, `Client/Play/HandsRowTests`, `Integration/HotbarGameplayTests`.
 
 ## 11. Chip pictures: fitted to their art (asked for by the designer, 2026-11-26)
 
@@ -1461,6 +1475,11 @@ Settled design, one rule for every chip (alerts and status chips alike):
 Built in its own worktree and branch beside package 3, and merged before slice 3B.
 
 ## 12. Package 4: the Tab inventory (design, confirmed so far)
+
+Changed 2026-12-04 (section 10, the designer's change after player feedback): the belt bar is gone; the belt has a full panel in the storage
+column like the backpack, and tg's six bottom slots (suit storage, ID, belt, back, the pockets) are the bottom bar's cells. The back, suit storage and belt stay
+round the sprite too (shown in both places, 2026-12-05), so "each thing shown once" no longer holds for them. Where this section
+names bar cells 1 to 7, 8, 9 and 0, read section 10.
 
 Confirmed by the designer from mockups on 2026-11-26. Not built; it starts after package 3. What exists today is in
 the survey of the same day (cursor mode on Tab, tg's toggleable slot panel in a native `InventoryPanel`, one
@@ -1579,6 +1598,37 @@ listed, since a held right click already opens the radial):
 - Both refresh when the held item changes (swap hands, pick up, drop) or combat mode toggles, not only on a new look.
 - The keys shown follow the player's bindings (F10), so a rebound key shows its new chip.
 
+### The zone selector in the bottom-right group (asked for by the designer, 2026-12-05)
+
+The zone selector and its four small buttons (the Tab row) stood over the hands' row and the group, under the
+storage column, so the column ended above them and the toolbelt's panel was squashed into a scroll when the backpack
+and the belt were both shown. Now:
+
+- tg's pull button stands over the resist button, in its column (always, not only under Tab), so the group is two
+  columns wide. tg draws the pull, resist and rest buttons only in rows 17 to 31 of their 32 (every HUD style but the
+  detective's, whose rows lie inside those), so the pull button is placed by its drawn rows: they stand right on the
+  resist button's, as the resist button's stand on the combat toggle (`LiveHud.DrawnPart`; its icon square overlaps the
+  resist button's empty top, and the pick is per opaque pixel). The full vitals stack stands the usual gap over the
+  pull button's drawn top (`LiveHud.CornerTop`): the same stack as before, 2 of the group's tg pixels lower than on
+  the resist button's square (at 1920x1080 and 100 % the stamina indicator's bottom at 954, was 951). What keeps clear
+  of the three buttons keeps clear of their drawn rows.
+- Under Tab the row stands in the group's first row: the zone selector a gap left of the rest and run/walk buttons'
+  column, on the group's bottom line (tg's combat toggle's), where tg's pull button stood; the 2 x 2 grid of quarter
+  buttons left of it as before (`LiveHud.CornerSquare`).
+- Where that would come within a gap of the bottom bar's right end (the right pocket) or the vitals, the row
+  stands where it stood before (over the hands' row, left of the vitals); the alert chips left of the vitals end
+  over the group's top as well as over the row.
+- The storage column reaches down to a gap over the rest and resist buttons or the bottom row's top line, whichever
+  is higher (the rest button's drawn rows). At 1920x1080 and 100 % it is 1237..1812 x 141..984 (was 1237..1696 x
+  141..984), at 1600x900 it is no longer cut above the zone selector.
+- Clicks are unchanged: the entries are tg's, only placed elsewhere.
+- Tests: `Client/Play/HudScaleTests.UnderTabTheZoneSelectorStandsInTheGroupClearOfTheBarTheButtonsAndTheVitals`
+  (1280x720, 1600x900, 1920x1080, every HUD scale and the bar, vitals, buttons and chips scales: never over the bar,
+  the hands in either arrangement, the buttons, the vitals or the chips' places; the pull button over the resist
+  button, drawn right on it, and clear of the vitals, chips, bar and hands; the full vitals on its drawn top, same shape,
+  2 group tg pixels lower than before; the row snug left of the rest button), `LiveHudTests` (the reference
+  place), `StorageColumnTests` (the column's new reference).
+
 ## 13. The chat window in first person (asked for by the designer, 2026-11-27)
 
 "we imght have to move the chat too to make the hotbar work, and maybe change it ui so its less intusive", then,
@@ -1603,6 +1653,8 @@ Settled design (client only; built as its own slice right after the bar, shown t
   panel opens on entering the round with its input shown).
 
 ## 14. The belt slot's own item on the bar (found by the designer, 2026-11-27)
+
+Superseded 2026-12-04 by section 10's bottom slots: the belt key is tg's click on the belt slot, whatever it holds.
 
 "ive noticed the PDA isnt in the hotbar?" Checked in tg: a job's PDA is worn ON the belt slot by default
 (`pda_slot = ITEM_SLOT_BELT`, `_job.dm`; 30 job outfits name it there; jobs with a tool belt carry the PDA in a
@@ -2178,10 +2230,12 @@ Supersedes the points above where they differ.
 - The vitals stack has four pictures again: the doll, tg's health indicator, mood face and stamina indicator, the
   stamina bolt in every state tg draws (`stamina_full` included). Stamina is no longer a chip.
 - tg's resist and rest buttons are drawn and clickable on the human HUD, a second row of the bottom-right group:
-  resist over the combat toggle, rest over the run/walk toggle. The vitals stand on that row. They sit over the
+  resist over the combat toggle, rest over the run/walk toggle. The vitals stand on that row (since 2026-12-05 on
+  tg's pull button, which stands over the resist button; section 12). They sit over the
   first row rather than left of it so the bar keeps its size at the default scale.
 - Under Tab: tg's zone selector, and left of it, touching, a 2 x 2 grid of quarter tiles: memories and crafting
-  at the bottom, language and the area creator over them. tg draws these four buttons in the bottom-right
+  at the bottom, language and the area creator over them. Since 2026-12-05 the row stands in the group's first row, left of the rest
+  and run/walk buttons, with tg's pull button over the resist button (section 12, "The zone selector in the bottom-right group"). tg draws these four buttons in the bottom-right
   quarter of their 32 x 32 icon in every HUD style (it packs four to a tile), so each icon square is placed with
   its quarter in the grid (`LiveHud.QuarterButton`, `LiveHud.DrawnPart`: what keeps clear of tg's entries keeps
   clear of the quarter only; the pick is per opaque pixel, so the overlapping transparent parts take no clicks).

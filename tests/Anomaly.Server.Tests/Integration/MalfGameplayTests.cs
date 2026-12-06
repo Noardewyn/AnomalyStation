@@ -35,6 +35,138 @@ public class MalfGameplayTests(ITestOutputHelper output)
             a();
     }
 
+    private static (RealHeadlessWorld.Player Player, mob_living_silicon_ai Ai) BuyFromHud(RealHeadlessWorld w, string module, Action<mob_living_silicon_ai> stage = null)
+    {
+        var player = w.Join("Mira");
+        w.Run(4 * Second);
+        var human = Assert.IsType<mob_living_carbon_human>(w.MobOf(player));
+        Do(w, () => Waiting.Detach(human.AIize(human.client)));
+        w.Run(4 * Second);
+        var ai = Assert.IsType<mob_living_silicon_ai>(w.MobOf(player));
+        Do(w, () => Waiting.Detach(ai.mind.add_antag_datum(typeof(datum_antagonist_malf_ai))));
+        w.Run(4 * Second);
+
+        Do(w, () => stage?.Invoke(ai));
+        ClickAction<datum_action_innate_choose_modules>(w, player, ai);
+        var picker = Assert.Single(player.Session.Replica.UiWindows.Values, v => v.Interface == "MalfunctionModulePicker");
+        Assert.True(player.Session.UiAct(picker.Window, "buy", UiValue.ObjectOf(("name", UiValue.Of(module)))));
+        w.Run(2 * Second);
+        return (player, ai);
+    }
+
+    private static void ClickAction<T>(RealHeadlessWorld w, RealHeadlessWorld.Player player, mob_living_silicon_ai ai) where T : datum_action
+    {
+        long button = In(w, () => Dm.each<atom_movable_screen_movable_action_button>(ai.client.screen)
+            .Single(b => b.linked_action is T).dm_id);
+        Assert.Contains(button, player.Session.Replica.Screen.Keys);
+        Assert.True(player.Session.Click(new ClickTarget(TargetKind.Screen, button, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        w.Run(2 * Second);
+    }
+
+    [MetaServerFact]
+    public void Malf_doomsday_broadcasts_the_detonation_and_reports_the_round_result()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 84, TimeoutSteps = 40000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        var (player, ai) = BuyFromHud(w, "Doomsday Device", role =>
+        {
+            role.malf_picker.processing_time = 130;
+            foreach (var apc in Dm.each<obj_machinery_power_apc>(SSmachines
+                .get_machines_by_type_and_subtypes(typeof(obj_machinery_power_apc))).Take(10))
+                role.hacked_apcs.Add(apc);
+        });
+        Assert.Equal(0f, In(w, () => ai.malf_picker.processing_time));
+
+        var crew = w.Join("Crew");
+        var crewMob = Assert.IsType<mob_living_carbon_human>(w.MobOf(crew));
+        var aiText = new List<string>();
+        var crewText = new List<string>();
+        player.Client.ServerTextReceived += text => aiText.Add(text.Html);
+        crew.Client.ServerTextReceived += text => crewText.Add(text.Html);
+        Do(w, () => Waiting.NoSleep(crewMob.forceMove(get_turf(ai))));
+        ClickAction<datum_action_innate_ai_nuke_station>(w, player, ai);
+        var confirm = Assert.Single(player.Session.Replica.UiWindows.Values, v => v.Interface == "AlertModal");
+        Assert.True(player.Session.UiAct(confirm.Window, "choose", UiValue.ObjectOf(("choice", UiValue.Of("confirm = TRUE;")))));
+        w.Run(45 * Second);
+        var device = In(w, () => ai.doomsday_device);
+        Assert.NotNull(device);
+        Assert.True(In(w, () => Dm.truthy(device.timing)));
+        Assert.True(In(w, () => Dm.@in(device, SSshuttle.hostile_environments)));
+
+        int secondsRemaining = (int)In(w, () => device.seconds_remaining());
+        Assert.InRange(secondsRemaining, 1, 450);
+        for (int i = 0; i < (secondsRemaining + 60) * Second; i++)
+        {
+            if (aiText.Any(line => line.Contains("Objective #", StringComparison.Ordinal)))
+                break;
+            w.Run(1);
+        }
+
+        const string detonation = "cleansed the station of life";
+        Assert.True(In(w, () => QDELETED(crewMob)));
+        Assert.Contains(crewText, line => line.Contains("blast wave", StringComparison.Ordinal));
+        Assert.Contains(aiText, line => line.Contains(detonation, StringComparison.Ordinal));
+        Assert.Contains(crewText, line => line.Contains(detonation, StringComparison.Ordinal));
+        Assert.Contains(aiText, line => line.Contains("The round has ended.", StringComparison.Ordinal));
+        Assert.Equal(GAME_STATE_FINISHED, In(w, () => Dm.num(SSticker.current_state)));
+        var objectiveReport = Assert.Single(aiText, line => line.Contains("Objective #", StringComparison.Ordinal));
+        Assert.Matches("Prevent your own deactivation[^<]*[.]? <span[^>]*>Success!", objectiveReport);
+    }
+
+    [MetaServerFact]
+    public void Enhanced_surveillance_relays_covered_crew_speech_privately_to_the_AI()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 84, TimeoutSteps = 40000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        var (player, ai) = BuyFromHud(w, "Disable Emergency Lights");
+        var crew = w.Join("Speaker");
+        var witness = w.Join("Witness");
+        var speaker = w.MobOf(crew);
+        var aiText = new List<string>();
+        var witnessText = new List<string>();
+        player.Client.ServerTextReceived += text => aiText.Add(text.Html);
+        witness.Client.ServerTextReceived += text => witnessText.Add(text.Html);
+        Do(w, () =>
+        {
+            turf tile = Dm.each<obj_machinery_camera>(SScameras.cameras).Select(c => get_turf(c))
+                .First(t => t != null && isfloorturf(t) && t.z == ai.z && get_dist(t, ai) > 12
+                    && SScameras.is_visible_by_cameras(t));
+            Waiting.NoSleep(speaker.forceMove(tile));
+            Waiting.NoSleep(w.MobOf(witness).forceMove(tile));
+            ai.eyeobj.setLoc(tile);
+        });
+        w.Run(4 * Second);
+        Assert.True(In(w, () => SScameras.is_visible_by_cameras(speaker)));
+        Assert.True(In(w, () => Dm.@in(ai.eyeobj, get_hearers_in_view(7, speaker))));
+
+        void Speak(string phrase)
+        {
+            crew.Session.Say(new SayOut(SayTypes.Open, SayChannels.Say, null, false));
+            w.Run(1);
+            crew.Session.Say(new SayOut(SayTypes.Entry, SayChannels.Say, phrase, false));
+            crew.Session.Say(new SayOut(SayTypes.Close, null, null, false));
+            w.Run(2 * Second);
+            Assert.Contains(witnessText, text => text.Contains(phrase, StringComparison.OrdinalIgnoreCase));
+        }
+
+        const string baseline = "baseline message near the remote camera";
+        const string upgraded = "upgraded camera hears this sentence";
+        const string relay = "Relayed Speech:";
+        Assert.False(In(w, () => Dm.truthy(ai.eyeobj.relay_speech)));
+        Speak(baseline);
+        Assert.DoesNotContain(aiText, text => text.Contains(baseline, StringComparison.OrdinalIgnoreCase));
+
+        var picker = Assert.Single(player.Session.Replica.UiWindows.Values, v => v.Interface == "MalfunctionModulePicker");
+        Assert.True(player.Session.UiAct(picker.Window, "buy", UiValue.ObjectOf(("name", UiValue.Of("Enhanced Surveillance")))));
+        w.Run(2 * Second);
+        Assert.True(In(w, () => Dm.truthy(ai.eyeobj.relay_speech)));
+        int runtimesBefore = w.World.RuntimeErrorCount;
+        Speak(upgraded);
+        Assert.Contains(aiText, text => text.Contains(relay, StringComparison.Ordinal) && text.Contains(upgraded, StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(witnessText, text => text.Contains(relay, StringComparison.Ordinal));
+        Assert.Equal(runtimesBefore, w.World.RuntimeErrorCount);
+    }
+
     [MetaServerFact]
     public void Mira_the_malf_AI_buys_a_module_and_hacks_an_APC()
     {

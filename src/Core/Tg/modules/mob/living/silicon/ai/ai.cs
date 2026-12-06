@@ -1129,7 +1129,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     }
 
     // tg: code/modules/mob/living/silicon/ai/ai.dm:829
-    public virtual async DmTask relay_speech(atom_movable speaker = null, datum_language message_language = null, object raw_message = null, object radio_freq = null, DmList spans = null, DmList message_mods = null)
+    public virtual async DmTask relay_speech(atom_movable speaker = null, object message_language = null, object raw_message = null, object radio_freq = null, DmList spans = null, DmList message_mods = null)
     {
         message_mods ??= Dm.list();
         object raw_translation = translate_language(speaker, message_language, raw_message, spans, message_mods);
@@ -1162,7 +1162,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         string rendered = Dm.text("<i><span class='game say'>[][]<span class='message'>[]</span></span></i>", start, span_name(Dm.text("[][] ([])</a> ", hrefpart, namepart, jobpart)), treated_message);
 
-        if (Dm.truthy(client?.prefs.read_preference(typeof(datum_preference_toggle_enable_runechat))) && (Dm.truthy(client.prefs.read_preference(typeof(datum_preference_toggle_enable_runechat_non_mobs))) || ismob(speaker)))
+        if (Dm.truthy(safe_read_pref(client, typeof(datum_preference_toggle_enable_runechat))) &&
+            (Dm.truthy(safe_read_pref(client, typeof(datum_preference_toggle_enable_runechat_non_mobs))) || ismob(speaker)))
             create_chat_message(speaker, message_language, raw_translation, spans);
         show_message(rendered, 2);
     }

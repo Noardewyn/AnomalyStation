@@ -192,8 +192,8 @@ public sealed class BeltHotbar
     public static void Press(client player, int cell)
     {
         if (player == null || !player.dm_connected || player.gc_destroyed != null || player.mob is not mob_living_carbon_human user || QDELETED(user)
-            || cell is < 1 or > CellCount)
-            return;
+            || cell is < 1 or > CellCount || !InventoryKeys.BeltHotbarIn(World.Current))
+            return; // only with the belt hotbar's mode (the slot keys' server ignores a press)
         World world = World.Current;
         object caller_usr = world.usr;
         try

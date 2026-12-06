@@ -4,7 +4,7 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>
-/// ui-overhaul.md section 12, slice 4B-2: the Tab inventory's right column: its panels from the server's Storages message (the belt's beyond the bar,
+/// ui-overhaul.md section 12, slice 4B-2: the Tab inventory's right column: its panels from the server's Storages message (the belt's in full,
 /// a locked storage's header, none for a hidden one), where they are drawn at the reference size, on every HUD screen and scale clear of the rest of
 /// the HUD, the scrolling, and the pick ids that are ours.
 /// </summary>
@@ -47,8 +47,8 @@ public class StorageColumnTests
         => new() { Entity = id, Place = place, Hand = hand, Name = name, Slots = slots, Used = used, Limit = limit, Locked = locked, Hidden = hidden, Items = (items ?? Array.Empty<StorageItem>()).ToList() };
 
     // the test's carried storages: a backpack of 21 slots holding 5, a box of 7 holding 3 in the left pocket, a cigarette packet whose contents tg
-    // hides in the right pocket, a locked box in the left hand; and a belt of `beltSlots` holding `beltItems`, the first seven on the bar
-    internal static (List<CarriedStorage> Storages, HotbarModel Bar) Carried(int beltSlots = 7, int beltItems = 3)
+    // hides in the right pocket, a locked box in the left hand; and a belt of `beltSlots` holding `beltItems`
+    internal static List<CarriedStorage> Carried(int beltSlots = 7, int beltItems = 3)
     {
         var storages = new List<CarriedStorage>
         {
@@ -58,12 +58,18 @@ public class StorageColumnTests
             Storage(400, StoragePlace.RightPocket, "packet of cigarettes", 6, 0, 6, hidden: true),
             Storage(500, StoragePlace.Hand, "lockbox", 4, 0, 8, locked: true, hand: 1),
         };
+        return storages;
+    }
+
+    // the same with the belt hotbar's bar (its mode): the belt's first seven items on its cells
+    internal static (List<CarriedStorage> Storages, HotbarModel Bar) CarriedWithBar(int beltSlots = 7, int beltItems = 3, bool slotKeys = false)
+    {
         var cells = new HotbarCell[HotbarMessage.CellCount];
         for (int c = 0; c < cells.Length; c++)
-            cells[c] = c < Math.Min(beltItems, HotbarMessage.BeltCells) ? new HotbarCell(HotbarCellState.Holding, new TableRef((uint)(201 + c), true), 201 + c) : HotbarCell.Empty;
+            cells[c] = !slotKeys && c < Math.Min(beltItems, HotbarMessage.BeltCells) ? new HotbarCell(HotbarCellState.Holding, new TableRef((uint)(201 + c), true), 201 + c) : HotbarCell.Empty;
         var bar = new HotbarModel();
-        bar.Apply(new HotbarMessage { Bar = true, BeltWorn = true, Cells = cells }, 0, 0, 0);
-        return (storages, bar);
+        bar.Apply(new HotbarMessage { Bar = true, BeltWorn = !slotKeys, SlotKeys = slotKeys, Cells = cells }, 0, 0, 0);
+        return (Carried(beltSlots, beltItems), bar);
     }
 
     private static StorageColumnLayout Reference(List<StoragePanel> panels, float scroll = 0f)
@@ -95,97 +101,92 @@ public class StorageColumnTests
     [Fact]
     public void AtTheReferenceSizeTheColumnAndItsPanelsAreWhereTheDesignPutsThem()
     {
-        // a backpack of 21 slots holding 5, a box of 7 holding 3 in a pocket, a locked box in a hand; a hidden cigarette packet and a belt of 7 (its
-        // three items on the bar) have no panel
-        (List<CarriedStorage> s, HotbarModel bar) = Carried(beltSlots: 7, beltItems: 3);
-        List<StoragePanel> panels = StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar));
+        // a backpack of 21 slots holding 5, a box of 7 holding 3 in a pocket, a locked box in a hand; a hidden cigarette packet has no panel; no belt
+        List<CarriedStorage> s = Carried(beltSlots: 7, beltItems: 3).Where(c => c.Place != StoragePlace.Belt).ToList();
+        List<StoragePanel> panels = StorageColumn.Panels(s);
         Assert.Equal(new long[] { 100, 300, 500 }, panels.Select(p => p.Storage));
         StorageColumnLayout l = Reference(panels);
-        // the column: from 64 % of 1920 (1229) and the gap of 8 to 8 left of the alert chips' column (they stand left of the vitals here, at 1704),
-        // from the chat column's top (141, under tg's action buttons) to 8 over the bottom row's top line (992; the Tab grid stands right of it)
-        Assert.Equal(R(1237, 141, 459, 843), l.Column);
+        // the column: from 64 % of 1920 (1229) and the gap of 8 to the vitals' gap left of the doll (1812, the doll at 1824; the chips stand above it), from
+        // the chat column's top (141, under tg's action buttons) to 8 over the bottom row's top line (992; the Tab row stands in the group's first row
+        // and tg's rest and resist buttons draw only their lower rows, from 989, ui-overhaul.md section 12)
+        Assert.Equal(R(1237, 141, 575, 843), l.Column);
         // the backpack: a backing as wide as the column, its header 4 inside it as tall as an item's picture in a cell (36) with the bag's picture at
-        // its left, under it 21 cells of the bar's 48 side by side, nine to a row
+        // its left, under it 21 cells of the bar's 48 side by side, eleven to a row
         StoragePanelRects bag = l.Panels[0];
-        Assert.Equal(R(1237, 141, 459, 192), bag.Backing);
-        Assert.Equal(R(1241, 145, 451, 36), bag.Header);
+        Assert.Equal(R(1237, 141, 575, 144), bag.Backing);
+        Assert.Equal(R(1241, 145, 567, 36), bag.Header);
         Assert.Equal(R(1241, 145, 36, 36), bag.Picture);
-        Assert.Equal(Row(1241, 185, 9).Concat(Row(1241, 233, 9)).Concat(Row(1241, 281, 3)), bag.Cells);
+        Assert.Equal(Row(1241, 185, 11).Concat(Row(1241, 233, 10)), bag.Cells);
         // 8 under it the pocket box's seven cells, then the locked box's header alone
-        Assert.Equal(R(1237, 341, 459, 96), l.Panels[1].Backing);
-        Assert.Equal(R(1241, 345, 451, 36), l.Panels[1].Header);
-        Assert.Equal(Row(1241, 385, 7), l.Panels[1].Cells);
-        Assert.Equal(R(1237, 445, 459, 44), l.Panels[2].Backing);
-        Assert.Equal(R(1241, 449, 451, 36), l.Panels[2].Header);
+        Assert.Equal(R(1237, 293, 575, 96), l.Panels[1].Backing);
+        Assert.Equal(R(1241, 297, 567, 36), l.Panels[1].Header);
+        Assert.Equal(Row(1241, 337, 7), l.Panels[1].Cells);
+        Assert.Equal(R(1237, 397, 575, 44), l.Panels[2].Backing);
+        Assert.Equal(R(1241, 401, 567, 36), l.Panels[2].Header);
         Assert.Empty(l.Panels[2].Cells);
-        Assert.Equal(348f, l.Content);
+        Assert.Equal(300f, l.Content);
         Assert.Equal(0f, l.MaxScroll);
         Assert.Equal(default, l.Thumb); // no scroll bar: they fit
-        // a belt of 9 holding 9 (seven on the bar) has a panel of its two slots beyond the bar, after the backpack
-        (s, bar) = Carried(beltSlots: 9, beltItems: 9);
-        panels = StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar));
+        // ui-overhaul.md section 10: a belt of 7 holding 3 has its full panel of seven cells after the backpack, as the backpack has
+        panels = StorageColumn.Panels(Carried(beltSlots: 7, beltItems: 3));
         Assert.Equal(new long[] { 100, 200, 300, 500 }, panels.Select(p => p.Storage));
         l = Reference(panels);
-        Assert.Equal(R(1237, 341, 459, 96), l.Panels[1].Backing);
-        Assert.Equal(Row(1241, 385, 2), l.Panels[1].Cells);
-        Assert.Equal(R(1237, 445, 459, 96), l.Panels[2].Backing);
-        Assert.Equal(R(1237, 549, 459, 44), l.Panels[3].Backing);
-        Assert.Equal(452f, l.Content);
+        Assert.Equal(R(1237, 293, 575, 96), l.Panels[1].Backing);
+        Assert.Equal(Row(1241, 337, 7), l.Panels[1].Cells);
+        Assert.Equal(R(1237, 397, 575, 96), l.Panels[2].Backing);
+        Assert.Equal(R(1237, 501, 575, 44), l.Panels[3].Backing);
+        Assert.Equal(404f, l.Content);
+        // a belt of 9 holding 9: nine cells, one row
+        l = Reference(StorageColumn.Panels(Carried(beltSlots: 9, beltItems: 9)));
+        Assert.Equal(Row(1241, 337, 9), l.Panels[1].Cells);
     }
 
     [Fact]
-    public void EachPanelShowsEverySlotItsItemsInTgsOrderItsRoomAndTheBeltOnlyBeyondTheBar()
+    public void EachPanelShowsEverySlotItsItemsInTgsOrderItsRoomAndTheBeltInFull()
     {
-        (List<CarriedStorage> s, HotbarModel bar) = Carried(beltSlots: 9, beltItems: 9);
-        long[] onBar = StorageColumn.BeltOnBar(bar);
-        Assert.Equal(new long[] { 201, 202, 203, 204, 205, 206, 207 }, onBar);
-        List<StoragePanel> panels = StorageColumn.Panels(s, onBar);
+        List<CarriedStorage> s = Carried(beltSlots: 9, beltItems: 9);
+        List<StoragePanel> panels = StorageColumn.Panels(s);
         StoragePanel bag = panels[0];
         Assert.Equal(("backpack", "13 / 21", false, 21), (bag.Title, bag.Room, bag.Locked, bag.Cells.Length));
         Assert.Equal(new long[] { 101, 102, 103, 104, 105 }, bag.Cells.Take(5).Select(c => c.Entity));
         Assert.All(bag.Cells.Skip(5), c => Assert.Equal(0, c.Entity)); // the empty slots, drop targets
         Assert.Equal(new[] { 1, 2, 3, 4, 5 }.Concat(Enumerable.Repeat(0, 16)), bag.Wishes);
-        // the belt: titled with its name, its room the whole belt's, the two items no bar cell shows; a wish into the belt names a bar cell (DV693,
-        // DV696), so its panel's cells, which are off the bar, wish for none
+        // the belt (ui-overhaul.md section 10): titled with its name, its room, every item in tg's order, each cell wishing for its place in tg's
+        // contents as any storage's
         StoragePanel belt = panels[1];
-        Assert.Equal(("toolbelt", "18 / 21", 2), (belt.Title, belt.Room, belt.Cells.Length));
-        Assert.Equal(new long[] { 208, 209 }, belt.Cells.Select(c => c.Entity));
-        Assert.Equal(new[] { 0, 0 }, belt.Wishes);
+        Assert.Equal(("toolbelt", "18 / 21", 9), (belt.Title, belt.Room, belt.Cells.Length));
+        Assert.Equal(Enumerable.Range(201, 9).Select(i => (long)i), belt.Cells.Select(c => c.Entity));
+        Assert.Equal(Enumerable.Range(1, 9), belt.Wishes);
         Assert.Equal(5, panels[2].Cells[0].Count); // a stack's amount comes with its item
         StoragePanel locked = panels[3];
         Assert.Equal(("lockbox", "Locked", true, 0), (locked.Title, locked.Room, locked.Locked, locked.Cells.Length));
         Assert.DoesNotContain(panels, p => p.Storage == 400); // the hidden packet
-        // a belt of 7 has no panel; a belt of 9 holding no more than the bar shows still has its two slots beyond it, empty
-        (s, bar) = Carried(beltSlots: 7, beltItems: 7);
-        Assert.DoesNotContain(StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar)), p => p.Place == StoragePlace.Belt);
-        (s, bar) = Carried(beltSlots: 9, beltItems: 4);
-        StoragePanel emptyBelt = StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar)).Single(p => p.Place == StoragePlace.Belt);
-        Assert.Equal(new long[] { 0, 0 }, emptyBelt.Cells.Select(c => c.Entity));
+        // a belt of 7 holding 7 shows all seven; a belt of 9 holding 4 its nine slots, the last five empty
+        Assert.Equal(7, StorageColumn.Panels(Carried(beltSlots: 7, beltItems: 7)).Single(p => p.Place == StoragePlace.Belt).Cells.Count(c => c.Entity != 0));
+        StoragePanel partBelt = StorageColumn.Panels(Carried(beltSlots: 9, beltItems: 4)).Single(p => p.Place == StoragePlace.Belt);
+        Assert.Equal(new long[] { 201, 202, 203, 204, 0, 0, 0, 0, 0 }, partBelt.Cells.Select(c => c.Entity));
         // tg's INFINITY of slots (sent as 65535) shows the most cells the message can fill
         var endless = new List<CarriedStorage> { Storage(1, StoragePlace.Back, "bag of holding", 65535, 2, 65535, new[] { Item(2) }) };
-        Assert.Equal(UiTokens.StorageMaxCells, StorageColumn.Panels(endless, null)[0].Cells.Length);
+        Assert.Equal(UiTokens.StorageMaxCells, StorageColumn.Panels(endless)[0].Cells.Length);
         // no message yet, or a mob that is no human: no panels
-        Assert.Empty(StorageColumn.Panels(StoragesMessage.None.Storages, null));
+        Assert.Empty(StorageColumn.Panels(StoragesMessage.None.Storages));
     }
 
     [Fact]
-    public void TheBarsBeltCellsHoldTheItemsTheHotbarMessageNames()
+    public void TheSlotKeysStripListsTheStorageInItsSlotWhichTheBeltsPanelShowsToo()
     {
-        // two screwdrivers of one picture (items 11 and 13): each cell is the item its message names, whatever the order in the belt; an item out of
-        // its cell in a hand is still the cell's; an empty cell holds none
-        var cells = new HotbarCell[HotbarMessage.CellCount];
-        Array.Fill(cells, HotbarCell.Empty);
-        cells[0] = new HotbarCell(HotbarCellState.Holding, new TableRef(5, true), 13);
-        cells[2] = new HotbarCell(HotbarCellState.Holding, new TableRef(5, true), 11);
-        cells[3] = new HotbarCell(HotbarCellState.Out, new TableRef(6, true), 14);
-        cells[4] = new HotbarCell(HotbarCellState.Holding, new TableRef(6, true), 12);
-        cells[7] = new HotbarCell(HotbarCellState.Holding, new TableRef(7, true), 40); // a pocket: not a belt cell
-        var bar = new HotbarModel();
-        bar.Apply(new HotbarMessage { Bar = true, BeltWorn = true, Cells = cells }, 0, 0, 0);
-        Assert.Equal(new long[] { 13, 0, 11, 14, 12, 0, 0 }, StorageColumn.BeltOnBar(bar));
-        bar.Apply(new HotbarMessage { Bar = true, BeltWorn = false, Cells = cells }, 0, 0, 0);
-        Assert.All(StorageColumn.BeltOnBar(bar), id => Assert.Equal(0, id)); // no belt worn
-        Assert.All(StorageColumn.BeltOnBar(null), id => Assert.Equal(0, id));
+        // ui-overhaul.md section 10: the belt key's strip and the belt's panel show the same items in the same order; the strip skips a storage whose
+        // contents tg hides (the cigarette packet in the right pocket) and lists none for a slot with no storage
+        List<CarriedStorage> s = Carried(beltSlots: 9, beltItems: 9);
+        CarriedStorage belt = SlotKeys.StorageOf(s, 3);
+        Assert.Equal(200, belt.Entity);
+        Assert.Equal(StorageColumn.Panels(s).Single(p => p.Place == StoragePlace.Belt).Cells.Select(c => c.Entity), SlotKeys.ItemsOf(belt).Select(i => i.Entity));
+        Assert.Equal(100, SlotKeys.StorageOf(s, 4).Entity); // the back key: the backpack
+        Assert.Equal(300, SlotKeys.StorageOf(s, 5).Entity); // the left pocket's box
+        Assert.Null(SlotKeys.StorageOf(s, 6)); // the hidden packet: tg's click instead
+        Assert.Null(SlotKeys.StorageOf(s, 1)); // nothing in suit storage
+        Assert.Null(SlotKeys.StorageOf(s, 2));
+        Assert.Null(SlotKeys.StorageOf(null, 3));
     }
 
     // many carried storages: enough to overflow the column at any size
@@ -199,7 +200,7 @@ public class StorageColumnTests
         };
         for (int h = 1; h <= 5; h++)
             storages.Add(Storage(400 + h, StoragePlace.Hand, "toolbox " + h, 21, 0, 28, hand: (byte)h));
-        return StorageColumn.Panels(storages, null);
+        return StorageColumn.Panels(storages);
     }
 
     [Theory]
@@ -211,7 +212,7 @@ public class StorageColumnTests
         LiveHudLayout vitals = LiveHud.Layout(metrics, human: true);
         float u = UiTokens.Unit(metrics);
         List<HudRect> chips = Enumerable.Range(0, LiveHud.MaxChips + 1).SelectMany(n => LiveHud.AlertStack(metrics, n, vitals)).Distinct().ToList();
-        (List<CarriedStorage> carried, HotbarModel bar) = Carried(9, 9);
+        List<CarriedStorage> carried = Carried(9, 9);
         foreach (int actionRows in new[] { 0, 1, 2 })
         {
             List<HudRect> tg = TgDrawn(metrics, vitals, actionRows);
@@ -226,12 +227,12 @@ public class StorageColumnTests
             if (vitals.Vitals)
                 others.AddRange(new[] { vitals.Health, vitals.Mood });
             others.AddRange(tab.Cells ?? Array.Empty<HudRect>());
-            others.AddRange(Enumerable.Range(1, HotbarMessage.CellCount).Select(c => LiveHud.BarCell(hands, c)));
+            others.AddRange(Enumerable.Range(1, LiveHud.BarCells).Select(c => LiveHud.BarCell(hands, c)));
             others.AddRange(chips);
             others.AddRange(tg);
             foreach (HudRect other in others)
                 Assert.False(Overlaps(column, other), $"{at} over {other}");
-            foreach (List<StoragePanel> panels in new[] { StorageColumn.Panels(carried, StorageColumn.BeltOnBar(bar)), Many() })
+            foreach (List<StoragePanel> panels in new[] { StorageColumn.Panels(carried), Many() })
             {
                 foreach (float scroll in new[] { 0f, 100f, float.MaxValue })
                 {
@@ -270,9 +271,9 @@ public class StorageColumnTests
         // eight panels are taller than the column (843): the content's height, the overflow, a scroll bar at the column's right edge
         Assert.True(top.Content > top.Column.Height, $"{top.Content}");
         Assert.Equal(top.Content - top.Column.Height, top.MaxScroll);
-        Assert.Equal(R(1692, 141, 4, 843), top.Track);
+        Assert.Equal(R(1808, 141, 4, 843), top.Track);
         Assert.Equal(top.Column.Top, top.Thumb.Top);
-        Assert.Equal(1237 + 459 - 4 - 4f, top.Panels[0].Backing.Right); // the panels narrower by the bar and a gap
+        Assert.Equal(1237 + 575 - 4 - 4f, top.Panels[0].Backing.Right); // the panels narrower by the bar and a gap
         // one step of the wheel is one row of cells (48: cells stand side by side), clamped at both ends
         Assert.Equal(48f, StorageColumn.Scrolled(0f, 1, 1f, top.MaxScroll));
         Assert.Equal(96f, StorageColumn.Scrolled(48f, 1, 1f, top.MaxScroll));
@@ -303,8 +304,8 @@ public class StorageColumnTests
     {
         // every width and height from 0 to 60 with storages listed, at 100 % and at 300 %: no throw; the layout's panels are all the panels or none
         // (what the HUD's view draws, HudLayer.UpdateColumn, follows the layout's), nothing is picked without them, the thumb never taller than its track
-        (List<CarriedStorage> s, HotbarModel bar) = Carried(9, 9);
-        foreach (List<StoragePanel> panels in new[] { StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar)), Many() })
+        List<CarriedStorage> s = Carried(9, 9);
+        foreach (List<StoragePanel> panels in new[] { StorageColumn.Panels(s), Many() })
         {
             foreach ((float cell, float unit) in new[] { (48f, 1f), (144f, 3f) })
             {
@@ -335,8 +336,6 @@ public class StorageColumnTests
     public void ThePanelsPickIdsAreOursAndNamePanelAndCell()
     {
         var ids = new HashSet<long> { TabInventory.SpriteId };
-        for (int c = 1; c <= HotbarMessage.BeltCells; c++)
-            ids.Add(LiveHud.BeltCellId(c));
         // slice 4C-2: every entry of the message has ids, the other container's (the last) too
         for (int p = 0; p < Limits.MaxStorageEntries; p++)
         {
@@ -406,9 +405,10 @@ public class StorageColumnTests
         TabInventoryLayout tab = TabInventory.Layout(metrics, hands, vitals, TgDrawn(metrics, vitals, 1));
         HudRect column = tab.Column;
         Assert.True(column.Width > 0f && column.Height > 0f, $"{width}x{height} at {scale}: no column");
-        (List<CarriedStorage> carried, HotbarModel bar) = Carried(9, 9);
-        List<StoragePanel> own = StorageColumn.Panels(carried, StorageColumn.BeltOnBar(bar));
-        List<StoragePanel> withOther = new(own) { StorageColumn.Panels(new List<CarriedStorage> { Storage(900, StoragePlace.Other, "crate", 14, 2, 28, new[] { Item(901), Item(902) }) }, null)[0] };
+        // the carried storages with a belt panel of two cells, as this layout was pinned with before the belt's panel showed the whole belt
+        List<CarriedStorage> carried = Carried(2, 2);
+        List<StoragePanel> own = StorageColumn.Panels(carried);
+        List<StoragePanel> withOther = new(own) { StorageColumn.Panels(new List<CarriedStorage> { Storage(900, StoragePlace.Other, "crate", 14, 2, 28, new[] { Item(901), Item(902) }) })[0] };
         foreach ((string what, List<StoragePanel> panels) in new[] { ("none", new List<StoragePanel>()), ("carried", own), ("pinned", withOther), ("many", Many()) })
         {
             foreach (int nearby in new[] { 0, 3, 20, 64 })

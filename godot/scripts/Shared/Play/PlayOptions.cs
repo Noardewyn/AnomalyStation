@@ -157,7 +157,8 @@ public enum PlayAction : byte
 
     /// <summary>
     /// ui-overhaul.md section 10 (DV693, protocol version 100's HotbarPress): the ten hotbar cells [1 to 9 and 0, the number row and the keypad]: 1 to 7
-    /// the belt, 8 and 9 the pockets, 0 (Hotbar10) the ID slot. A press is sent to the server, which decides what it does (tg has no such keys).
+    /// the belt, 8 and 9 the pockets, 0 (Hotbar10) the ID slot. A press is sent to the server, which decides what it does (tg has no such keys). Live
+    /// only with the belt hotbar's server (<see cref="KeyBindings.SlotKeysLive"/>); they share their keys with the slot keys.
     /// </summary>
     Hotbar1,
     Hotbar2,
@@ -171,8 +172,21 @@ public enum PlayAction : byte
     Hotbar10,
 
     /// <summary>
+    /// ui-overhaul.md section 10 (DV693): the bottom bar's slot keys, in tg's order left to right (__DEFINES/hud.dm ui_sstore1 to ui_storage2) [1 to 6,
+    /// the number row and the keypad]: suit storage, the ID, the belt, the back, the left and the right pocket. A press is tg's click on that slot
+    /// with the active hand; with an empty hand a slot that holds a storage is held for the scroll strip (<see cref="SlotKeys"/>) (tg has no such keys).
+    /// Live only with the slot keys' server (<see cref="KeyBindings.SlotKeysLive"/>).
+    /// </summary>
+    SlotSuitStorage,
+    SlotId,
+    SlotBelt,
+    SlotBack,
+    SlotLeftPocket,
+    SlotRightPocket,
+
+    /// <summary>
     /// Shift and the number keys click the shown item action buttons at the top left, in reading order [Shift+1 to Shift+9; the plain number keys
-    /// are the hotbar's, ui-overhaul.md section 10] (tg has no such keys).
+    /// are the hotbar's or the bottom slots', ui-overhaul.md section 10] (tg has no such keys).
     /// </summary>
     ActionButton1,
     ActionButton2,
@@ -252,7 +266,7 @@ public enum PlayAction : byte
     /// <summary>Slice 4E (SS14's OpenBackpack) [unbound; V before section 15]: the inventory, as its own key opens it, with the backpack's panel in view; closes it when open.</summary>
     OpenBackpack,
 
-    /// <summary>Slice 4E (SS14's OpenBelt) [unbound; Shift+V before section 15]: the inventory with the belt's panel in view (the bar alone when the belt has none); closes it when open.</summary>
+    /// <summary>Slice 4E (SS14's OpenBelt) [unbound; Shift+V before section 15]: the inventory with the belt's panel in view; closes it when open.</summary>
     OpenBelt,
 
     /// <summary>Slice 4E (SS14's FocusWhisperChatWindow) [Comma]: the chat input on Whisper, or the say window with tg's <c>#</c> typed.</summary>
@@ -380,6 +394,8 @@ public sealed class KeyBindings
         b.Set(PlayAction.MoveDownLevel, "Ctrl");
         for (int n = 1; n <= 10; n++)
             b.Set((PlayAction)((int)PlayAction.Hotbar1 + n - 1), "Key" + n % 10, "Kp" + n % 10); // section 10: the hotbar on 1 to 9 and 0
+        for (int n = 1; n <= SlotKeys.Count; n++)
+            b.Set(SlotKeys.ActionOf(n), "Key" + n, "Kp" + n); // section 10: the bottom slots on 1 to 6 (the hotbar's keys too: one mode is live)
         for (int n = 1; n <= 9; n++)
             b.Set((PlayAction)((int)PlayAction.ActionButton1 + n - 1), "Shift_Key" + n); // section 10: tg's action buttons on Shift+1 to Shift+9
         b.Set(PlayAction.Console, "Quoteleft");
@@ -409,7 +425,7 @@ public sealed class KeyBindings
     /// <summary>
     /// DEVIATION(DV720): the Classic TG preset: the keys from before the SS14-style defaults (U rests, C switches walk and run, R throws, E quick
     /// equips, V examines, H pulls, the digits click the action buttons), each taken from the newer action that has it now. Those actions (the
-    /// world interact key, the hotbar's 1 to 9, the language, navigate and actions menus) are left for the player to bind; the rest keep the default.
+    /// world interact key, the hotbar's 1 to 9, the bottom slots' 1 to 6, the language, navigate and actions menus) are left for the player to bind; the rest keep the default.
     /// </summary>
     public static KeyBindings ClassicTg()
     {
@@ -448,9 +464,46 @@ public sealed class KeyBindings
 
     /// <summary>
     /// Slice 4B-2: whether two actions may hold the same key, since they act in different places: <see cref="PlayAction.Pull"/> (tg's Ctrl-click on
-    /// the world and the HUD) and <see cref="PlayAction.QuickTransfer"/> (on an item of the Tab inventory only). Every other key serves one action.
+    /// the world and the HUD) and <see cref="PlayAction.QuickTransfer"/> (on an item of the Tab inventory only); ui-overhaul.md section 10: a hotbar key and a
+    /// slot key, of which only the server's mode is live (<see cref="SlotKeysLive"/>). Every other key serves one action.
     /// </summary>
-    public static bool SharesKeys(PlayAction a, PlayAction b) => (a, b) is (PlayAction.Pull, PlayAction.QuickTransfer) or (PlayAction.QuickTransfer, PlayAction.Pull);
+    public static bool SharesKeys(PlayAction a, PlayAction b) => (a, b) is (PlayAction.Pull, PlayAction.QuickTransfer) or (PlayAction.QuickTransfer, PlayAction.Pull)
+        || IsHotbarKey(a) && SlotKeys.CellOf(b) > 0 || SlotKeys.CellOf(a) > 0 && IsHotbarKey(b);
+
+    // one of the belt hotbar's ten keys
+    private static bool IsHotbarKey(PlayAction action) => action is >= PlayAction.Hotbar1 and <= PlayAction.Hotbar10;
+
+    /// <summary>
+    /// ui-overhaul.md section 10: the server runs the slot keys (the Hotbar message's flag, <see cref="HotbarModel.SlotKeys"/>): a press finds the slot keys'
+    /// actions, never the hotbar's; without it (the belt hotbar's server, the default) the other way round (<see cref="MatchPress"/>, <see cref="LiveActionOf"/>).
+    /// Set by the game each frame; not saved.
+    /// </summary>
+    public bool SlotKeysLive { get; set; }
+
+    // an action a press may find now: not the other mode's inventory keys
+    private bool Live(PlayAction action) => SlotKeysLive ? !IsHotbarKey(action) : SlotKeys.CellOf(action) == 0;
+
+    /// <summary>The first live action (<see cref="SlotKeysLive"/>) <paramref name="key"/> is bound to, or null.</summary>
+    public PlayAction? LiveActionOf(string key)
+    {
+        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        {
+            if (Live(action) && _keys[action].Contains(key))
+                return action;
+        }
+        return null;
+    }
+
+    /// <summary>Whether <paramref name="key"/> is free for <paramref name="action"/>: no action holds it but those that share keys with it (<see cref="SharesKeys"/>).</summary>
+    public bool FreeFor(PlayAction action, string key)
+    {
+        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        {
+            if (other != action && !SharesKeys(action, other) && _keys[other].Contains(key))
+                return false;
+        }
+        return true;
+    }
 
     /// <summary>Sets the keys of <paramref name="action"/> and takes each of them from any other action that had it (a key serves one action).</summary>
     public void Claim(PlayAction action, params string[] keys)
@@ -513,13 +566,13 @@ public sealed class KeyBindings
         {
             foreach ((bool s, bool c) in tries)
             {
-                if (ActionOf(NameOf(key, s, c, alt: true)) is PlayAction action)
+                if (LiveActionOf(NameOf(key, s, c, alt: true)) is PlayAction action)
                     return (action, s && key != "Shift", c && key != "Ctrl");
             }
         }
         foreach ((bool s, bool c) in tries)
         {
-            if (ActionOf(NameOf(key, s, c)) is PlayAction action)
+            if (LiveActionOf(NameOf(key, s, c)) is PlayAction action)
                 return (action, s && key != "Shift", c && key != "Ctrl");
         }
         return (null, false, false);
@@ -678,6 +731,12 @@ public sealed class KeyBindings
         PlayAction.Hotbar8 => "Hotbar 8 (left pocket)",
         PlayAction.Hotbar9 => "Hotbar 9 (right pocket)",
         PlayAction.Hotbar10 => "Hotbar 0 (ID slot)",
+        PlayAction.SlotSuitStorage => "Slot: suit storage",
+        PlayAction.SlotId => "Slot: ID",
+        PlayAction.SlotBelt => "Slot: belt (hold and scroll to draw)",
+        PlayAction.SlotBack => "Slot: back (hold and scroll to draw)",
+        PlayAction.SlotLeftPocket => "Slot: left pocket",
+        PlayAction.SlotRightPocket => "Slot: right pocket",
         >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9 => "Action button " + (action - PlayAction.ActionButton1 + 1),
         PlayAction.ChatWindow => "Chat window",
         PlayAction.Console => "Dev console",
@@ -843,6 +902,7 @@ public sealed class PlayOptions
         TipScale = Part(TipScalePercent),
         PromptLines = Hints == HintMode.All ? KeyChips.MaxAllLines : KeyChips.MaxPromptLines, // DV760
         StatsScale = Part(StatsScalePercent),
+        BeltHotbar = !Bindings.SlotKeysLive, // ui-overhaul.md section 10: the server's mode, as the game set it this frame
     };
 
     private static float Part(int percent) => Math.Clamp(percent, MinPartScale, MaxPartScale) / 100f;
@@ -1253,13 +1313,13 @@ public sealed class PlayOptions
     public const float MaxFov = 110f;
 
     /// <summary>
-    /// The options file's version (<c>options_version</c>): 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
+    /// The options file's version (<c>options_version</c>): 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
-    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>).
+    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>).
     /// </summary>
-    public const int FileVersion = 7;
+    public const int FileVersion = 8;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1267,6 +1327,26 @@ public sealed class PlayOptions
     private bool _versionSeen;
 
     private bool IsOnly(PlayAction action, string key) => Bindings.KeysOf(action) is [var only] && only == key;
+
+    // ui-overhaul.md section 10 (the slot keys beside the belt hotbar): in each layout the file has (the default one, and Classic TG's once chosen)
+    // the N-th slot key takes the keys hotbar cell N (1 to 6) has after the older upgrades (CopyHotbarKeys), so a player's own number keys serve
+    // whichever mode the server runs.
+    private void UpgradeTo8()
+    {
+        CopyHotbarKeys(_defaultKeys);
+        if (_classicKeys != null)
+            CopyHotbarKeys(_classicKeys);
+    }
+
+    /// <summary>
+    /// ui-overhaul.md section 10: the slot keys of <paramref name="bindings"/>, tg's bottom bar from the left (suit storage, ID, belt, back, left and
+    /// right pocket), take the keys of hotbar cells 1 to 6 (the two share keys, <see cref="KeyBindings.SharesKeys"/>); cells 7 to 10 have no slot.
+    /// </summary>
+    public static void CopyHotbarKeys(KeyBindings bindings)
+    {
+        for (int n = 1; n <= SlotKeys.Count; n++)
+            bindings.Claim(SlotKeys.ActionOf(n), bindings.KeysOf((PlayAction)((int)PlayAction.Hotbar1 + n - 1)).ToArray());
+    }
 
     // A file older than FileVersion: the defaults it kept from then are today's.
     private void Upgrade()
@@ -1301,6 +1381,8 @@ public sealed class PlayOptions
             UpgradeTo6();
         if (ReadVersion < 7)
             UpgradeTo7();
+        if (ReadVersion < 8)
+            UpgradeTo8();
         ReadVersion = FileVersion;
     }
 
@@ -1321,7 +1403,8 @@ public sealed class PlayOptions
 
     // Slice 4E: quick equip moves from E to R (E is world interact) when the file kept the old default and R is free; and a file from before
     // ui-overhaul.md section 10 that still has the action buttons on the plain digits gets them on Shift and the digits, and the number row back
-    // for the hotbar (its digits were taken from the hotbar by those lines, so the belt cells had only the keypad).
+    // for the hotbar (its digits were taken from the hotbar by those lines, so the belt cells had only the keypad; UpgradeTo8 gives the slot keys
+    // the same).
     private void UpgradeTo6()
     {
         if (IsOnly(PlayAction.QuickEquip, "E") && Bindings.ActionOf("R") == null)
@@ -1343,7 +1426,7 @@ public sealed class PlayOptions
             var keys = new List<string>(Bindings.KeysOf(cell));
             foreach (string key in new[] { "Kp" + n % 10, "Key" + n % 10 })
             {
-                if (Bindings.ActionOf(key) == null)
+                if (Bindings.FreeFor(cell, key) && !keys.Contains(key))
                     keys.Insert(0, key);
             }
             Bindings.Set(cell, keys.ToArray());

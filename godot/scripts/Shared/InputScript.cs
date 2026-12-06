@@ -66,7 +66,7 @@ public static class InputScript
         "SEMICOLON", "BRACKETLEFT", "APOSTROPHE", "F11", // ui-overhaul.md section 5: the radio, OOC and me keys and fullscreen
         // the map editor's own keys (docs/ai/specs/map-editor.md 5.16), by the engine's names of them
         "KEY1", "KEY2", "KEY3", "KEY4", "EQUAL", "MINUS", "PERIOD", "COMMA", "PAGEUP", "PAGEDOWN", "HOME", "KPADD", "KPSUBTRACT", "G",
-        "KEY5", "KEY6", "KEY7", "KEY8", "KEY9", "KEY0", // ui-overhaul.md section 10: the hotbar's other number keys
+        "KEY5", "KEY6", "KEY7", "KEY8", "KEY9", "KEY0", // ui-overhaul.md section 10: the slot keys and the other number keys
         "I", // DV694: the inventory key
         "K", // ui-overhaul.md section 15: the actions menu
         "MOUSELEFT", "MOUSERIGHT", "MOUSEMIDDLE" }; // a mouse button pressed (+) and let go (-) at the crosshair, with view steps between (ui-overhaul.md section 17)

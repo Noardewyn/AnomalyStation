@@ -172,7 +172,7 @@ public partial class mob_eye_camera_ai : mob_eye_camera
     {
         object dot = await base.Hear(speaker, message_language, raw_message, radio_freq, radio_freq_name, radio_freq_color, spans, message_mods, message_range);
         if (Dm.truthy(relay_speech) && speaker != null && ai != null && !Dm.truthy(radio_freq) && speaker != ai && SScameras.is_visible_by_cameras(speaker))
-            await ai.relay_speech(speaker, message_language as datum_language, raw_message, radio_freq, spans, message_mods ?? Dm.list());
+            await ai.relay_speech(speaker, message_language, raw_message, radio_freq, spans, message_mods ?? Dm.list());
         return dot;
     }
 }

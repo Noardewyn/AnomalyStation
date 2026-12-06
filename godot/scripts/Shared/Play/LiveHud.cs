@@ -35,14 +35,14 @@ public enum LiveHudRole : byte
     RightHand,
 
     /// <summary>
-    /// tg's pocket or ID slot (an inventory box outside the toggled inventory with tg's <c>ITEM_SLOT_LPOCKET</c>, <c>ITEM_SLOT_RPOCKET</c> or
-    /// <c>ITEM_SLOT_ID</c>): drawn as hotbar cell 8, 9 or 10 (<see cref="LiveHud.BarCellOfSlot"/>), still tg's slot for clicks and drags (package 3).
+    /// One of tg's bottom-bar slots (an inventory box outside the toggled inventory with tg's <c>ITEM_SLOT_SUITSTORE</c>, <c>ITEM_SLOT_ID</c>,
+    /// <c>ITEM_SLOT_BELT</c>, <c>ITEM_SLOT_BACK</c>, <c>ITEM_SLOT_LPOCKET</c> or <c>ITEM_SLOT_RPOCKET</c>): drawn as the bar's cell 1 to 6
+    /// (<see cref="LiveHud.BarCellOfSlot"/>), still tg's slot for clicks and drags (ui-overhaul.md section 10).
     /// </summary>
     BarSlot,
 
     /// <summary>
-    /// Any other of tg's inventory slots (an inventory box with a slot id: the belt, the back, suit storage, and the worn slots of tg's toggled
-    /// inventory): under Tab only, in the character panel's cell for its slot (<see cref="TabInventory.CellOf"/>; slice 4A).
+    /// Any other of tg's inventory slots (an inventory box with a slot id: the worn slots of tg's toggled inventory): under Tab only, in the character panel's cell for its slot (<see cref="TabInventory.CellOf"/>; slice 4A).
     /// </summary>
     WornSlot,
 
@@ -143,26 +143,28 @@ public readonly record struct LiveHudLayout(HudRect Doll, int DollScale, bool Vi
 }
 
 /// <summary>Where the hands and the hotbar go, screen pixels (<see cref="LiveHud.Hands"/>).</summary>
-/// <param name="Left">The left hand's box, left of the bar.</param>
+/// <param name="Left">The left hand's box, in the middle of the bar.</param>
 /// <param name="Right">The right hand's box, right of it.</param>
-/// <param name="Hotbar">The bar of ten cells (package 3: <see cref="LiveHud.BarCell"/>).</param>
+/// <param name="Hotbar">The bar of the six slot cells, from the first cell left of the hands to the last right of them (<see cref="LiveHud.BarCell"/>).</param>
 /// <param name="Unit">Screen pixels per reference pixel in the row (<see cref="UiTokens.Unit"/>, less when the row is made smaller to fit).</param>
 /// <param name="Hint">Slice D: the held-item hint strip over the row (<see cref="LiveHud.HintBy"/>); empty where it is left out.</param>
 /// <param name="HintShare">The share of its natural size the hint strip is drawn at.</param>
 /// <param name="HintName">Package 3: the width the held item's name has in the strip, screen pixels at its natural size (cut to fit the row); 0: no name.</param>
-/// <param name="SplitAt">DV780: with the hands together, the bar's cells left of the boxes (the rest stand right of them); 0: the bar is whole.</param>
-/// <param name="SplitShift">DV780: how far the cells right of the boxes stand past their places in a whole bar, screen pixels.</param>
-/// <param name="StorageEnds">DV780: the row shows tg's worn backpack, belt and suit storage slots at its ends (<see cref="LiveHud.RowStorageCell"/>).</param>
+/// <param name="SplitAt">The bar's cells left of the boxes (<see cref="LiveHud.BarLeftCells"/>; the rest stand right of them); 0: the bar is whole.</param>
+/// <param name="SplitShift">How far the cells right of the boxes stand past their places in a whole bar, screen pixels.</param>
+/// <param name="Together">DV780: the hands option is together (the other box only a little smaller, the swap cap at its bottom corner).</param>
+/// <param name="StorageEnds">DV780, the belt hotbar's mode: the row shows tg's worn backpack, belt and suit storage slots at its ends (<see cref="LiveHud.RowStorageCell"/>).</param>
+/// <param name="Belt">The belt hotbar's row (<see cref="HudMetrics.BeltHotbar"/>): its ten cells between the hands, else the six slots round them.</param>
 public readonly record struct HandsLayout(HudRect Left, HudRect Right, HudRect Hotbar, float Unit, HudRect Hint = default, float HintShare = 0f, float HintName = 0f,
-    int SplitAt = 0, float SplitShift = 0f, bool StorageEnds = false);
+    int SplitAt = 0, float SplitShift = 0f, bool Together = false, bool StorageEnds = false, bool Belt = false);
 
-/// <summary>What a hotbar cell shows at a given time (<see cref="LiveHud.CellLook"/>; package 3).</summary>
-/// <param name="Alpha">The whole cell's opacity (tg's slot picture, the rim, the cap and the item's picture): less for a belt cell with no belt worn.</param>
-/// <param name="Picture">The item's picture (none for an empty cell).</param>
-/// <param name="PictureAlpha">The picture's opacity within the cell: less while the item is out in a hand.</param>
-/// <param name="Cap">The key cap's label: the first key bound to the cell (null: unbound, no cap).</param>
-/// <param name="CapAlpha">The cap's opacity within the cell: dim on an empty cell.</param>
-/// <param name="Rim">The colour of a rim over tg's slot picture (<c>0xRRGGBBAA</c>): red while a refused press blinks; 0, no rim, otherwise.</param>
+/// <summary>What a cell (the bottom bar's, a storage panel's) shows at a given time (<see cref="LiveHud.SlotLook"/>).</summary>
+/// <param name="Alpha">The whole cell's opacity (tg's slot picture, the rim, the cap and the item's picture).</param>
+/// <param name="Picture">The item's picture where the cell draws one of its own (a storage panel's cell; none for a slot, whose items are its entry's).</param>
+/// <param name="PictureAlpha">The picture's opacity within the cell.</param>
+/// <param name="Cap">The key cap's label: the first key bound to the slot (null: unbound, no cap).</param>
+/// <param name="CapAlpha">The cap's opacity within the cell: dim on an empty slot.</param>
+/// <param name="Rim">The colour of a rim over tg's slot picture (<c>0xRRGGBBAA</c>): red while a refused move blinks; 0, no rim, otherwise.</param>
 public readonly record struct HotbarCellLook(float Alpha, TableRef Picture, float PictureAlpha, string Cap, float CapAlpha, uint Rim);
 
 /// <summary>The live HUD's reading of tg's screen entries and its layout (ui-overhaul.md section 6, wireframes Mockup 1).</summary>
@@ -172,19 +174,20 @@ public static class LiveHud
     /// What <paramref name="entry"/> is, by its hand index, slot id, icon state and group, never by where it is drawn (only tg's own alert places
     /// say an entry is an alert): an entry of a storage's native window or an action button is always <see cref="LiveHudRole.Tg"/>. The hands and
     /// the slots are re-placed only on the human HUD (<see cref="Placed"/>); a slot (of the bottom row or of tg's toggled inventory) is a cell of
-    /// the bar or a worn slot by its slot id.
+    /// the bar or a worn slot by its slot id (<see cref="BarCellOfSlot"/>: with the belt hotbar, <paramref name="belt"/>, only the pockets and the ID slot
+    /// are bar cells).
     /// </summary>
-    public static LiveHudRole RoleOf(ReplicaWorld replica, ScreenEntry entry)
+    public static LiveHudRole RoleOf(ReplicaWorld replica, ScreenEntry entry, bool belt = false)
     {
         if (entry.Group == HudGroup.Storage || entry.ActionTarget > 0)
             return LiveHudRole.Tg;
         // slice 4A: tg's toggled inventory holds only its worn slots, the character panel's; anything else there is never re-placed
         if (entry.Group == HudGroup.ToggleableInventory)
-            return entry.SlotId != 0 && entry.HandIndex == 0 && BarCellOfSlot(entry.SlotId) == 0 ? LiveHudRole.WornSlot : LiveHudRole.Tg;
+            return entry.SlotId != 0 && entry.HandIndex == 0 && BarCellOfSlot(entry.SlotId, belt) == 0 ? LiveHudRole.WornSlot : LiveHudRole.Tg;
         if (entry.HandIndex is 1 or 2) // hands beyond the second keep tg's place
             return entry.HandIndex == 1 ? LiveHudRole.LeftHand : LiveHudRole.RightHand;
         if (entry.SlotId != 0 && entry.HandIndex == 0)
-            return BarCellOfSlot(entry.SlotId) > 0 ? LiveHudRole.BarSlot : LiveHudRole.WornSlot;
+            return BarCellOfSlot(entry.SlotId, belt) > 0 ? LiveHudRole.BarSlot : LiveHudRole.WornSlot;
         // tg's own place for an alert (ui_alert1 to ui_alert5), whatever its picture: an alert from another icon file (the tracker, the blood
         // worm's) is not left behind in tg's column
         bool placed = ScreenLoc.TryParse(entry.ScreenLoc, out ScreenLocSpec at);
@@ -299,10 +302,11 @@ public static class LiveHud
     /// <summary>
     /// The 32 x 32 icon square, on the human HUD, of an entry drawn in the role <paramref name="placed"/> in the bottom-right group (null for any other
     /// role), on the screen <paramref name="metrics"/> with the vitals <paramref name="vitals"/> (<see cref="Layout"/>). One row at tg's own places on
-    /// <see cref="CornerMetrics"/>: tg's combat toggle in the corner (<c>ui_zonesel</c>), tg's run/walk toggle left of it (<c>ui_movi</c>) and tg's
-    /// pull button left of that (<c>ui_acti</c>); a second row over it, never wider, so the bar keeps its size: tg's resist button over the
-    /// combat toggle, the rest button over the run/walk toggle (<see cref="CornerTop"/>; the vitals stand on it). Under Tab only, over the hands'
-    /// row and that row, ending a gap left of the vitals' widest picture: tg's zone selector, and left of it, touching, the memories, crafting,
+    /// <see cref="CornerMetrics"/>: tg's combat toggle in the corner (<c>ui_zonesel</c>) and tg's run/walk toggle left of it (<c>ui_movi</c>); a second row over
+    /// it, never wider, so the bar keeps its size: tg's resist button over the combat toggle, the rest button over the run/walk toggle; and tg's pull
+    /// button over the resist button (ui-overhaul.md section 12; <see cref="CornerTop"/>, the vitals stand on it). Under Tab only, on the
+    /// group's bottom line ending a gap left of the rest and run/walk buttons where that keeps a gap from the bottom bar's right end and the
+    /// vitals, else over the hands' row and that row, ending a gap left of the vitals' widest picture: tg's zone selector, and left of it, touching, the memories, crafting,
     /// language buttons and the area creator as a 2 x 2 grid of quarter tiles (<see cref="QuarterButton"/>), as tall as the zone selector.
     /// </summary>
     public static HudRect? CornerSquare(LiveHudRole placed, in HudMetrics metrics, in LiveHudLayout vitals)
@@ -311,7 +315,7 @@ public static class LiveHud
         {
             LiveHudRole.CombatToggle => ZoneselLoc,
             LiveHudRole.MoveIntent => MoviLoc,
-            LiveHudRole.Pull => ActiLoc,
+            LiveHudRole.Pull => ZoneselLoc,
             LiveHudRole.Resist => ZoneselLoc,
             LiveHudRole.Rest => MoviLoc,
             _ => null,
@@ -319,7 +323,16 @@ public static class LiveHud
         if (first is ScreenLocSpec spec)
         {
             HudRect at = ScreenLoc.Place(spec, CornerMetrics(metrics), 32, 32, 0, 0, out _);
-            return placed is LiveHudRole.Resist or LiveHudRole.Rest ? at with { Top = at.Top - at.Height } : at;
+            // the second row over the first; tg's pull button over the resist button (ui-overhaul.md section 12), the group two columns wide:
+            // its drawn rows (LowButton) right on the resist button's, as the resist button's stand on the combat toggle
+            HudRect over = placed is LiveHudRole.Resist or LiveHudRole.Rest or LiveHudRole.Pull ? at with { Top = at.Top - at.Height } : at;
+            if (placed != LiveHudRole.Pull)
+                return over;
+            // never a float's hair over the resist button's drawn top, so the two only touch
+            float resistTop = DrawnPart(LiveHudRole.Resist, over).Top, top = over.Top - over.Height * (32 - LowButtonTop) / 32f;
+            while (DrawnPart(LiveHudRole.Pull, over with { Top = top }).Bottom > resistTop)
+                top = MathF.BitDecrement(top);
+            return over with { Top = top };
         }
         int index = placed switch
         {
@@ -335,8 +348,18 @@ public static class LiveHud
         HudMetrics corner = CornerMetrics(metrics);
         // whole pixels and an even side, so the squares and their quarters only touch
         float k = GroupUnit(metrics), gap = MathF.Round(UiTokens.VitalsMargin * k), side = 2f * MathF.Max(1f, MathF.Round(corner.Tile / 2f)), half = side / 2f;
-        float rowTop = CornerTop(metrics), handsTop = Row(metrics, true, true, HandsArrangement.Split, false).Right.Top;
-        float bottom = MathF.Floor(Math.Min(rowTop, handsTop) - gap), right = MathF.Floor(vitals.Doll.Left - gap);
+        // a gap left of the rest and run/walk buttons' column, on the group's bottom line (the zone selector and the quarters as wide as two tiles), where
+        // that keeps a gap from the bottom row's right end (the right pocket, or the belt hotbar's right hand) and the vitals; else over the hands' row and
+        // the group, left of the vitals
+        HandsLayout bar = Row(metrics, true, true, HandsArrangement.Split);
+        float bottom = MathF.Floor(ScreenLoc.Place(ZoneselLoc, corner, 32, 32, 0, 0, out _).Bottom);
+        float right = MathF.Floor(ScreenLoc.Place(MoviLoc, corner, 32, 32, 0, 0, out _).Left - gap);
+        var low = new HudRect(right - 2f * side, bottom - side, 2f * side, side);
+        if (low.Left < Math.Max(bar.Hotbar.Right, bar.Right.Right) + gap || Over(low with { Left = low.Left - gap, Top = low.Top - gap, Width = low.Width + 2f * gap, Height = low.Height + 2f * gap }, vitals.Stack))
+        {
+            bottom = MathF.Floor(Math.Min(CornerTop(metrics), bar.Right.Top) - gap);
+            right = MathF.Floor(vitals.Doll.Left - gap);
+        }
         var zone = new HudRect(right - side, bottom - side, side, side);
         if (index == 0)
             return zone;
@@ -347,23 +370,26 @@ public static class LiveHud
         return new HudRect(quarterLeft - half, quarterTop - half, side, side);
     }
 
+    // the first of the rows tg draws its pull, resist and rest buttons in (rows 17 to 31 of their 32 in every HUD style but the detective's, whose
+    // rows 18 to 30 lie inside them): the top of their icon is empty
+    private const int LowButtonTop = 17;
+
     /// <summary>Whether tg draws an entry of <paramref name="placed"/> in its icon's bottom-right quarter only (the memories, crafting and language buttons, the area creator).</summary>
     public static bool QuarterButton(LiveHudRole placed) => placed is LiveHudRole.Memories or LiveHudRole.Crafting or LiveHudRole.Language or LiveHudRole.AreaCreator;
 
     /// <summary>
     /// The part of an entry's icon square <paramref name="square"/> that tg draws in: its bottom-right quarter for a <see cref="QuarterButton"/>,
-    /// the whole square for any other role. What keeps clear of the HUD's entries keeps clear of this.
+    /// its rows from <see cref="LowButtonTop"/> down for tg's pull, resist and rest buttons, the whole square for any other role. What keeps clear of the
+    /// HUD's entries keeps clear of this.
     /// </summary>
     public static HudRect DrawnPart(LiveHudRole placed, HudRect square) => QuarterButton(placed)
         ? new HudRect(square.Left + square.Width / 2f, square.Top + square.Height / 2f, square.Width / 2f, square.Height / 2f)
-        : square;
+        : placed is LiveHudRole.Pull or LiveHudRole.Resist or LiveHudRole.Rest
+            ? square with { Top = square.Top + square.Height * LowButtonTop / 32f, Height = square.Height * (32 - LowButtonTop) / 32f }
+            : square;
 
-    /// <summary>The top of the bottom-right group's second row (the resist and rest buttons), screen pixels: the full vitals stand on it.</summary>
-    public static float CornerTop(in HudMetrics metrics)
-    {
-        HudRect combat = ScreenLoc.Place(ZoneselLoc, CornerMetrics(metrics), 32, 32, 0, 0, out _);
-        return combat.Top - combat.Height;
-    }
+    /// <summary>The top of the bottom-right group (the drawn top of tg's pull button over the resist button), screen pixels: the full vitals stand on it.</summary>
+    public static float CornerTop(in HudMetrics metrics) => DrawnPart(LiveHudRole.Pull, CornerSquare(LiveHudRole.Pull, metrics, default).Value).Top;
 
     /// <summary>The role of tg's button whose click the key <paramref name="action"/> sends (slice E: crafting, the language menu, navigate); null for any other action.</summary>
     public static LiveHudRole? ButtonOf(PlayAction action) => action switch
@@ -473,9 +499,9 @@ public static class LiveHud
     // ---- section 16: tg's own slot pictures on the bottom row and in the character panel ----
 
     /// <summary>
-    /// tg's blank slot state that the bar's belt cells, which have no slot entry of tg's, take from the player's HUD style: <c>template_small</c>, the
-    /// picture tg's belt, pocket and ID slots show while they hold an item (human.dm icon_full), the same size as the pocket and ID cells' art beside
-    /// them; every human HUD style has it.
+    /// tg's blank slot state that a bar cell whose slot entry the HUD lacks takes from the player's HUD style: <c>template_small</c>, the picture tg's
+    /// belt, pocket and ID slots show while they hold an item (human.dm icon_full), the same size as the other cells' art beside it; every human HUD
+    /// style has it.
     /// </summary>
     public const string BlankSlotState = "template_small";
 
@@ -495,8 +521,8 @@ public static class LiveHud
     }
 
     /// <summary>
-    /// The picture of the bar's belt cells: <see cref="BlankSlotState"/> of the icon file the first of <paramref name="styled"/> (the player's own slot
-    /// entries: the pockets and the ID slot, then the hands) is drawn from, so another HUD style is followed; null when none of them has one.
+    /// The picture of a bar cell without its slot entry: <see cref="BlankSlotState"/> of the icon file the first of <paramref name="styled"/> (the
+    /// player's own slot entries: the bar's slots, then the hands) is drawn from, so another HUD style is followed; null when none of them has one.
     /// </summary>
     public static (string Icon, string State)? BlankSlotArt(ReplicaWorld replica, IEnumerable<ScreenEntry> styled)
     {
@@ -537,7 +563,7 @@ public static class LiveHud
     /// <summary>
     /// The tint (<c>0xRRGGBBAA</c>) tg's slot picture of <paramref name="slot"/> is drawn with: the entry's own colour and alpha as the server sends them
     /// (tg dims a slot that cannot be used now to alpha 128, human.dm update_locked_slots), times the cell's own opacity <paramref name="cellAlpha"/>
-    /// (a belt cell with no belt worn). A missing entry is drawn white at the cell's opacity. A colour matrix is not followed.
+    /// . A missing entry is drawn white at the cell's opacity. A colour matrix is not followed.
     /// </summary>
     public static uint SlotTint(ReplicaWorld replica, ScreenEntry? slot, float cellAlpha = 1f)
     {
@@ -621,7 +647,7 @@ public static class LiveHud
         float height = Math.Min(MathF.Round(UiTokens.SwapCapHeight * k), box.Height - 2 * inset), w = Math.Min(MathF.Ceiling(width), box.Width - 2 * inset);
         if (height <= 0f || w <= 0f)
             return default;
-        if (hands.SplitAt > 0) // DEVIATION(DV780): with the hands together, the bottom corner facing the other hand (tg's L or R letter is at the top corner there)
+        if (hands.Together) // DEVIATION(DV780): with the hands together, the bottom corner facing the other hand (tg's L or R letter is at the top corner there)
             return new HudRect(leftActive ? box.Left + inset : box.Right - inset - w, box.Bottom - inset - height, w, height);
         return new HudRect(leftActive ? box.Right - inset - w : box.Left + inset, box.Top + inset, w, height);
     }
@@ -648,19 +674,19 @@ public static class LiveHud
     }
 
     /// <summary>
-    /// The hands' row at the bottom centre: the hotbar, the left hand's box left of it and the right hand's right of it, each
-    /// <see cref="UiTokens.HandActive"/> when it is the active hand (tg's overlay on it: <paramref name="leftActive"/>, <paramref name="rightActive"/>;
-    /// neither when a third or fourth hand is active) and <see cref="UiTokens.HandInactive"/> otherwise, all on one bottom line, at the bottom row's
-    /// unit (<see cref="BandUnit"/>). The bar is always centred on the screen; the row is made smaller, never moved, where it would reach the
-    /// bottom-right group. It does not move for the chat window: a window over it covers it as a window covers tg's HUD (D282). The bar and the
-    /// boxes keep their places when the active hand changes.
+    /// The hands' row at the bottom centre, as tg lays its bottom bar out round the hands (__DEFINES/hud.dm:219-226; ui-overhaul.md section 10): the
+    /// two hand boxes side by side on the screen's middle, facing each other a hand gap apart, the bar's first <see cref="BarLeftCells"/> slot cells
+    /// (suit storage, the ID, the belt, the back) left of them and the last two (the left and the right pocket) right of them, a hand gap from the
+    /// boxes' places at the active size. A box is <see cref="UiTokens.HandActive"/> when it is the active hand (tg's overlay on it:
+    /// <paramref name="leftActive"/>, <paramref name="rightActive"/>; neither when a third or fourth hand is active) and <see cref="UiTokens.HandInactive"/>
+    /// otherwise (DV780: with <paramref name="arrangement"/> <see cref="HandsArrangement.Together"/> only <see cref="TogetherEmphasis"/> of that step
+    /// smaller); each keeps the place of one at the active size, so a swap moves neither the cells nor the boxes' facing edges. All on one bottom line,
+    /// at the bottom row's unit (<see cref="BandUnit"/>); the row is made smaller, never moved, where it would reach the bottom-right group. It does
+    /// not move for the chat window: a window over it covers it as a window covers tg's HUD (D282).
     /// Slice D: with the human HUD's vitals <paramref name="column"/> (<see cref="Layout"/>) the held-item hint strip's place over the row for a
-    /// strip of natural width <paramref name="hint"/> (<see cref="HintBy"/>), which never moves the row. Package 3: the bar's ten cells make the
-    /// row's middle (<see cref="UiTokens.HotbarWidth"/>), whatever they hold; the held item's name (natural width <paramref name="name"/>) leads the
-    /// strip, cut to the room the row's width leaves it (<see cref="HintNameWidth"/>); under Tab (<paramref name="tab"/>) there is no strip.
-    /// DV780: <paramref name="arrangement"/> <see cref="HandsArrangement.Together"/> puts both boxes side by side in the middle with the bar split round
-    /// them, and <paramref name="storageEnds"/> adds tg's worn backpack, belt and suit storage slots at the row's ends; either keeps the row within
-    /// the split row's reach on both sides (smaller rather than wider), so nothing around it moves.
+    /// strip of natural width <paramref name="hint"/> (<see cref="HintBy"/>), which never moves the row; the held item's name (natural width
+    /// <paramref name="name"/>) leads the strip, cut to the room the row's width leaves it (<see cref="HintNameWidth"/>); under Tab
+    /// (<paramref name="tab"/>) there is no strip.
     /// </summary>
     public static HandsLayout Hands(in HudMetrics metrics, bool leftActive, bool rightActive, LiveHudLayout column = default, float hint = 0f,
         float name = 0f, bool tab = false, HandsArrangement arrangement = HandsArrangement.Split, bool storageEnds = false)
@@ -675,59 +701,26 @@ public static class LiveHud
         return row with { Hint = strip, HintShare = share, HintName = strip.Width > 0f ? named : 0f };
     }
 
-    // the hands' row's width with both boxes at the active size, as the split row has it (DV780: the together row's too): the hint strip is never wider
-    private static float RowWidth(in HandsLayout row)
-        => MathF.Round(UiTokens.HotbarWidth * row.Unit) + 2 * (MathF.Round(UiTokens.HandGap * row.Unit) + MathF.Round(UiTokens.HandActive * row.Unit));
+    // the room the hint strip may take over the hands' row, centred on its middle: twice the row's longer side (the four cells left of the hands); with
+    // the belt hotbar the split row's width with both boxes at the active size (the together row's too)
+    private static float RowWidth(in HandsLayout row) => !row.Belt ? 2f * (RowMiddle(row) - row.Hotbar.Left)
+        : MathF.Round(UiTokens.HotbarWidth * row.Unit) + 2 * (MathF.Round(UiTokens.HandGap * row.Unit) + MathF.Round(UiTokens.HandActive * row.Unit));
 
-    // the middle of the hands' row, which a swap never moves: the bar's; DV780: with the hands together, the middle between the two boxes
+    // the middle of the hands' row, which a swap never moves: the middle between the two boxes (the belt hotbar's split row: the bar's middle)
     private static float RowMiddle(in HandsLayout row)
-        => row.SplitAt > 0 ? (row.Left.Right + row.Right.Left) / 2f : row.Hotbar.Left + row.Hotbar.Width / 2f;
+        => !row.Belt || row.SplitAt > 0 ? (row.Left.Right + row.Right.Left) / 2f : row.Hotbar.Left + row.Hotbar.Width / 2f;
 
-    /// <summary>DV780: with the hands together, the bar's cells left of the boxes (the belt's first five); the rest stand right of them, read left to right.</summary>
-    public const int TogetherCellsLeft = 5;
+    /// <summary>The bar's slot cells: suit storage, the ID, the belt and the back left of the hands, the two pockets right of them (tg's order).</summary>
+    public const int BarCells = SlotKeys.Count;
+
+    /// <summary>The bar's cells left of the hand boxes (tg's suit storage, ID, belt and back); the rest stand right of them.</summary>
+    public const int BarLeftCells = 4;
 
     /// <summary>
     /// DV780: the share of upstream's step from the other hand's box size (<see cref="UiTokens.HandInactive"/>) to the active one's
-    /// (<see cref="UiTokens.HandActive"/>) the together row keeps: the active box is as large as upstream's, the other a little smaller.
+    /// (<see cref="UiTokens.HandActive"/>) the together arrangement keeps: the active box is as large as upstream's, the other a little smaller.
     /// </summary>
     public const float TogetherEmphasis = 0.4f;
-
-    // tg's slot ids (__DEFINES/inventory.dm ITEM_SLOT_BELT, ITEM_SLOT_BACK, ITEM_SLOT_SUITSTORE)
-    private const uint BeltSlot = 1u << 9, BackSlot = 1u << 10, SuitStorageSlot = 1u << 14;
-
-    /// <summary>
-    /// DV780: the worn slots the row shows at its ends, the bar's cell size, a group gap apart: tg's backpack and belt slots at the left end (the belt
-    /// nearer the bar's belt cells), its suit storage at the right end. The pockets and the ID are the bar's own cells already.
-    /// </summary>
-    public static readonly uint[] StorageLeft = { BackSlot, BeltSlot }, StorageRight = { SuitStorageSlot };
-
-    /// <summary>
-    /// DV780: where the row shows tg's worn slot <paramref name="slotId"/> (<see cref="StorageLeft"/>, <see cref="StorageRight"/>): beyond the bar's
-    /// ends with the hands together, beyond the boxes' places at the active size with them split; empty for another slot or without the storage ends.
-    /// </summary>
-    public static HudRect RowStorageCell(in HandsLayout hands, uint slotId)
-    {
-        if (!hands.StorageEnds)
-            return default;
-        float k = hands.Unit, side = BarCell(hands, 1).Width, gap = MathF.Round(UiTokens.HotbarGroupGap * k);
-        float reach = hands.SplitAt > 0 ? 0f : MathF.Round(UiTokens.HandGap * k) + MathF.Round(UiTokens.HandActive * k);
-        int left = Array.IndexOf(StorageLeft, slotId), right = Array.IndexOf(StorageRight, slotId);
-        if (left < 0 && right < 0)
-            return default;
-        float x = left >= 0 ? hands.Hotbar.Left - reach - (StorageLeft.Length - left) * (side + gap) : hands.Hotbar.Right + reach + gap + right * (side + gap);
-        return new HudRect(x, hands.Hotbar.Bottom - side, side, side);
-    }
-
-    // DV780: how far one side of the row reaches from its middle, reference pixels: the split row's half, or the together row's boxes and cells on
-    // that side, with the storage slots beyond them
-    private static float SideReach(bool together, bool storageEnds, bool left)
-    {
-        const float pair = UiTokens.HandActive + UiTokens.HandGap / 2f + UiTokens.HandGap, cell = UiTokens.HotbarSlot + UiTokens.HotbarGroupGap;
-        float reach = !together ? RowHalf
-            : left ? pair + CellOffset(TogetherCellsLeft) + UiTokens.HotbarSlot
-            : pair + CellOffset(HotbarMessage.CellCount) + UiTokens.HotbarSlot - CellOffset(TogetherCellsLeft + 1);
-        return reach + (storageEnds ? (left ? StorageLeft.Length : StorageRight.Length) * cell : 0f);
-    }
 
     /// <summary>
     /// Package 3: the width the held item's name (natural width <paramref name="name"/>, measured at the strip's compact text size) has at the head of
@@ -770,7 +763,7 @@ public static class LiveHud
     }
 
     /// <summary>
-    /// A key cap's label as drawn (a hotbar cell's, the swap-hands cap's, an action button's): the whole <paramref name="label"/> at the largest
+    /// A key cap's label as drawn (a bar cell's, the swap-hands cap's, an action button's): the whole <paramref name="label"/> at the largest
     /// font size from <paramref name="size"/> down to <see cref="UiTokens.CapLeastShare"/> of it at which it fits the cap's inner width
     /// <paramref name="inner"/> (<paramref name="measure"/>: a text's width at a size); at that least size and still too wide, cut with an
     /// ellipsis to fit.
@@ -789,19 +782,24 @@ public static class LiveHud
     /// <summary>
     /// The icon square the maptexts of an entry drawn in <paramref name="placed"/> stand on, which they scale with: a hand box's picture square, a
     /// worn slot's in the character panel (<paramref name="panel"/>, its cell number <paramref name="cell"/>: the square its picture fills, as a bar
-    /// cell's item, <see cref="HandPicture"/>); null for an entry at its own place (its screen_loc's square at the HUD's pixel scale) or a worn slot
-    /// without a cell. A bar slot's texts are not its entry's: the cell draws its item's (<see cref="CellLook"/>).
+    /// cell's item, <see cref="HandPicture"/>), a bar slot's in its cell; null for an entry at its own place (its screen_loc's square at the HUD's
+    /// pixel scale) or a worn slot without a cell.
     /// </summary>
     public static HudRect? MaptextSquare(LiveHudRole placed, in HandsLayout hands, in TabInventoryLayout panel = default, int cell = -1) => placed switch
     {
         LiveHudRole.LeftHand => HandPicture(hands.Left, hands.Unit),
         LiveHudRole.RightHand => HandPicture(hands.Right, hands.Unit),
         LiveHudRole.WornSlot when panel.CellAt(cell).Width > 0f => HandPicture(panel.CellAt(cell), panel.CellUnit),
+        LiveHudRole.BarSlot when !hands.Belt && cell is >= 1 and <= BarCells => HandPicture(BarCell(hands, cell), hands.Unit), // the belt hotbar's cells draw their own texts
         _ => null,
     };
 
-    // half the hands' row with both boxes at the active size, and its height with the room under it, reference pixels
-    private const float RowHalf = UiTokens.HotbarWidth / 2f + UiTokens.HandGap + UiTokens.HandActive, RowHeight = UiTokens.HotbarMargin + UiTokens.HandActive;
+    // the room the bottom row keeps on each side of the screen's middle when it decides whether to shrink: the half of the row before ui-overhaul.md
+    // section 10 (ten cells of 48 with a gap of 16 between two groups, a hand gap and an active box: 336), so the row shrinks at the same sizes as
+    // before and the corner group, the chat and the bottom-left worn tab (DV789) keep their room; tg's six slots and the hands reach 288 to the left
+    // and 192 to the right of it, within that; and the row's height with the room under it, reference pixels
+    private const float RowHalf = (10 * UiTokens.HotbarSlot + UiTokens.HotbarGroupGap) / 2f + UiTokens.HandGap + UiTokens.HandActive,
+        RowHeight = UiTokens.HotbarMargin + UiTokens.HandActive;
 
     /// <summary>
     /// Screen pixels per reference pixel of the bottom row (the hands' row and the bottom-right group, <see cref="CornerMetrics"/>): the HUD's unit
@@ -819,14 +817,84 @@ public static class LiveHud
     private static float BandShrink(in HudMetrics metrics)
     {
         float bar = UiTokens.BarUnit(metrics), group = UiTokens.CornerUnit(metrics);
-        // the room the group and a gap take from the right edge, reference pixels: tg's pull button's place (ui_acti) is the group's left end
+        // the room the group and a gap take from the right edge, reference pixels: to tg's pull button's own place (ui_acti), kept for the Tab row's
+        // zone selector (the pull button stands over the resist button)
         float reach = metrics.Width - ScreenLoc.Place(ActiLoc, CornerAt(metrics, 1f), 32, 32, 0, 0, out _).Left + UiTokens.DollPanelGap;
         float fit = Math.Min(metrics.Width / (2f * (RowHalf * bar + reach * group)), metrics.Height * 0.2f / (RowHeight * bar));
         return Math.Clamp(fit, 0.1f, 1f);
     }
 
-    // The row centred at the bottom at the bottom row's unit.
-    private static HandsLayout Row(in HudMetrics metrics, bool leftActive, bool rightActive, HandsArrangement arrangement, bool storageEnds)
+    // The row at the bottom at the bottom row's unit: the belt hotbar's (BeltRow) or the slot keys' (SlotRow).
+    private static HandsLayout Row(in HudMetrics metrics, bool leftActive, bool rightActive, HandsArrangement arrangement, bool storageEnds = false)
+        => metrics.BeltHotbar ? BeltRow(metrics, leftActive, rightActive, arrangement, storageEnds) : SlotRow(metrics, leftActive, rightActive, arrangement);
+
+    // The slot keys' row: the hand boxes facing each other on the screen's middle, the slot cells round them.
+    private static HandsLayout SlotRow(in HudMetrics metrics, bool leftActive, bool rightActive, HandsArrangement arrangement)
+    {
+        float k = BandUnit(metrics);
+        float bottom = MathF.Round(metrics.Height - UiTokens.HotbarMargin * k);
+        float slot = MathF.Round(UiTokens.HotbarSlot * k);
+        float active = MathF.Round(UiTokens.HandActive * k), handGap = MathF.Round(UiTokens.HandGap * k);
+        // DEVIATION(DV780): together, the other hand's box is smaller by only TogetherEmphasis of upstream's step
+        float other = arrangement == HandsArrangement.Together
+            ? MathF.Round((UiTokens.HandActive - (UiTokens.HandActive - UiTokens.HandInactive) * TogetherEmphasis) * k)
+            : MathF.Round(UiTokens.HandInactive * k);
+        float near = leftActive ? active : other, far = rightActive ? active : other;
+        float facing = MathF.Round(metrics.Width / 2f - handGap / 2f), pairLeft = facing - active, pairRight = facing + handGap + active;
+        float barLeft = pairLeft - handGap - MathF.Round((CellOffset(BarLeftCells) + UiTokens.HotbarSlot) * k);
+        float shift = pairRight + handGap - (barLeft + MathF.Round(CellOffset(BarLeftCells + 1) * k));
+        float barRight = barLeft + MathF.Round((CellOffset(BarCells) + UiTokens.HotbarSlot) * k) + shift;
+        return new HandsLayout(new HudRect(facing - near, bottom - near, near, near), new HudRect(facing + handGap, bottom - far, far, far),
+            new HudRect(barLeft, bottom - slot, barRight - barLeft, slot), k, SplitAt: BarLeftCells, SplitShift: shift, Together: arrangement == HandsArrangement.Together);
+    }
+
+
+    // ---- the belt hotbar's row (its mode, ui-overhaul.md section 10: the ten cells between the hands) ----
+
+    /// <summary>DV780: with the hands together, the belt hotbar's cells left of the boxes (the belt's first five); the rest stand right of them.</summary>
+    public const int TogetherCellsLeft = 5;
+
+    // tg's slot ids (__DEFINES/inventory.dm ITEM_SLOT_BELT, ITEM_SLOT_BACK, ITEM_SLOT_SUITSTORE)
+    private const uint BeltSlot = 1u << 9, BackSlot = 1u << 10, SuitStorageSlot = 1u << 14;
+
+    /// <summary>
+    /// DV780, the belt hotbar's mode: the worn slots the row shows at its ends, the bar's cell size, a group gap apart: tg's backpack and belt slots
+    /// at the left end (the belt nearer the bar's belt cells), its suit storage at the right end. The pockets and the ID are the bar's own cells.
+    /// </summary>
+    public static readonly uint[] StorageLeft = { BackSlot, BeltSlot }, StorageRight = { SuitStorageSlot };
+
+    /// <summary>
+    /// DV780: where the belt hotbar's row shows tg's worn slot <paramref name="slotId"/> (<see cref="StorageLeft"/>, <see cref="StorageRight"/>): beyond
+    /// the bar's ends with the hands together, beyond the boxes' places at the active size with them split; empty for another slot or without the
+    /// storage ends.
+    /// </summary>
+    public static HudRect RowStorageCell(in HandsLayout hands, uint slotId)
+    {
+        if (!hands.StorageEnds || !hands.Belt)
+            return default;
+        float k = hands.Unit, side = BarCell(hands, 1).Width, gap = MathF.Round(UiTokens.HotbarGroupGap * k);
+        float reach = hands.SplitAt > 0 ? 0f : MathF.Round(UiTokens.HandGap * k) + MathF.Round(UiTokens.HandActive * k);
+        int left = Array.IndexOf(StorageLeft, slotId), right = Array.IndexOf(StorageRight, slotId);
+        if (left < 0 && right < 0)
+            return default;
+        float x = left >= 0 ? hands.Hotbar.Left - reach - (StorageLeft.Length - left) * (side + gap) : hands.Hotbar.Right + reach + gap + right * (side + gap);
+        return new HudRect(x, hands.Hotbar.Bottom - side, side, side);
+    }
+
+    // DV780: how far one side of the belt hotbar's row reaches from its middle, reference pixels: the split row's half, or the together row's boxes
+    // and cells on that side, with the storage slots beyond them
+    private static float SideReach(bool together, bool storageEnds, bool left)
+    {
+        const float pair = UiTokens.HandActive + UiTokens.HandGap / 2f + UiTokens.HandGap, cell = UiTokens.HotbarSlot + UiTokens.HotbarGroupGap;
+        float reach = !together ? RowHalf
+            : left ? pair + BeltCellOffset(TogetherCellsLeft) + UiTokens.HotbarSlot
+            : pair + BeltCellOffset(HotbarMessage.CellCount) + UiTokens.HotbarSlot - BeltCellOffset(TogetherCellsLeft + 1);
+        return reach + (storageEnds ? (left ? StorageLeft.Length : StorageRight.Length) * cell : 0f);
+    }
+
+    // The belt hotbar's row centred at the bottom at the bottom row's unit: the bar between the hand boxes (DV780: with the hands together both boxes
+    // in the middle, the bar split round them; with the storage ends tg's backpack, belt and suit storage beyond them).
+    private static HandsLayout BeltRow(in HudMetrics metrics, bool leftActive, bool rightActive, HandsArrangement arrangement, bool storageEnds)
     {
         bool together = arrangement == HandsArrangement.Together;
         float k = BandUnit(metrics);
@@ -845,68 +913,33 @@ public static class LiveHud
             other = MathF.Round((UiTokens.HandActive - (UiTokens.HandActive - UiTokens.HandInactive) * TogetherEmphasis) * k);
             float near = leftActive ? active : other, far = rightActive ? active : other;
             float facing = MathF.Round(metrics.Width / 2f - handGap / 2f), pairLeft = facing - active, pairRight = facing + handGap + active;
-            float barLeft = pairLeft - handGap - MathF.Round((CellOffset(TogetherCellsLeft) + UiTokens.HotbarSlot) * k);
-            float shift = pairRight + handGap - (barLeft + MathF.Round(CellOffset(TogetherCellsLeft + 1) * k));
-            float barRight = barLeft + MathF.Round((CellOffset(HotbarMessage.CellCount) + UiTokens.HotbarSlot) * k) + shift;
+            float barLeft = pairLeft - handGap - MathF.Round((BeltCellOffset(TogetherCellsLeft) + UiTokens.HotbarSlot) * k);
+            float shift = pairRight + handGap - (barLeft + MathF.Round(BeltCellOffset(TogetherCellsLeft + 1) * k));
+            float barRight = barLeft + MathF.Round((BeltCellOffset(HotbarMessage.CellCount) + UiTokens.HotbarSlot) * k) + shift;
             return new HandsLayout(new HudRect(facing - near, bottom - near, near, near), new HudRect(facing + handGap, bottom - far, far, far),
-                new HudRect(barLeft, bottom - slot, barRight - barLeft, slot), k, SplitAt: TogetherCellsLeft, SplitShift: shift, StorageEnds: storageEnds);
+                new HudRect(barLeft, bottom - slot, barRight - barLeft, slot), k, SplitAt: TogetherCellsLeft, SplitShift: shift, Together: true,
+                StorageEnds: storageEnds, Belt: true);
         }
         var hotbar = new HudRect(MathF.Round((metrics.Width - width) / 2f), bottom - slot, width, slot);
         float leftSide = leftActive ? active : other, rightSide = rightActive ? active : other;
         var leftBox = new HudRect(hotbar.Left - handGap - leftSide, bottom - leftSide, leftSide, leftSide);
         var rightBox = new HudRect(hotbar.Right + handGap, bottom - rightSide, rightSide, rightSide);
-        return new HandsLayout(leftBox, rightBox, hotbar, k, StorageEnds: storageEnds);
+        return new HandsLayout(leftBox, rightBox, hotbar, k, StorageEnds: storageEnds, Belt: true);
     }
 
-    // Two rectangles share some area (an empty one shares none).
-    private static bool Over(HudRect a, HudRect b)
-        => a.Width > 0 && a.Height > 0 && b.Width > 0 && b.Height > 0 && a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
-
-    // ---- package 3: the belt hotbar (ui-overhaul.md section 10) ----
-
-    // tg's slot ids of the pockets and the ID slot (__DEFINES/inventory.dm ITEM_SLOT_LPOCKET, ITEM_SLOT_RPOCKET, ITEM_SLOT_ID)
-    private const uint LeftPocketSlot = 1u << 15, RightPocketSlot = 1u << 16, IdSlot = 1u << 8;
-
-    /// <summary>The bar's cell (8 the left pocket, 9 the right one, 10 the ID slot) tg's slot <paramref name="slotId"/> is drawn as; 0 for any other slot.</summary>
-    public static int BarCellOfSlot(uint slotId) => slotId switch
+    // where the belt hotbar's cell `cell` (1 to 10) starts in its bar, reference pixels from its left: the belt's seven, then the pockets' two and the
+    // ID slot's one as one group, the cells a slot gap apart within a group and a group gap apart between the groups
+    private static float BeltCellOffset(int cell)
     {
-        LeftPocketSlot => HotbarMessage.BeltCells + 1,
-        RightPocketSlot => HotbarMessage.BeltCells + 2,
-        IdSlot => HotbarMessage.CellCount,
-        _ => 0,
-    };
-
-    // where cell `cell` (1 to 10) starts in the bar, reference pixels from its left: the belt's seven, then the pockets' two and the ID slot's one
-    // as one group, the cells a slot gap apart within a group and a group gap apart between the groups
-    private static float CellOffset(int cell)
-    {
-        int index = cell - 1;
-        float offset = index * (UiTokens.HotbarSlot + UiTokens.HotbarSlotGap);
+        float offset = (cell - 1) * (UiTokens.HotbarSlot + UiTokens.HotbarSlotGap);
         if (cell > HotbarMessage.BeltCells)
             offset += UiTokens.HotbarGroupGap - UiTokens.HotbarSlotGap;
         return offset;
     }
 
     /// <summary>
-    /// Package 3: where the bar's cell <paramref name="cell"/> (1 to 7 the belt, 8 and 9 the pockets, 10 the ID slot) is: a square of
-    /// <see cref="UiTokens.HotbarSlot"/> on the bar's bottom line, <see cref="UiTokens.HotbarSlotGap"/> from its neighbour in its group (the belt's;
-    /// the pockets' and the ID slot's) and <see cref="UiTokens.HotbarGroupGap"/> between the two groups, the last one ending at the bar's right end. Both edges are rounded on their own, so
-    /// the cells stand at whole pixels and never over each other.
-    /// </summary>
-    public static HudRect BarCell(in HandsLayout hands, int cell)
-    {
-        float k = hands.Unit, offset = CellOffset(cell);
-        // from the bar's left edge, a whole pixel, as its width is rounded: the last cell ends exactly at its right end (DV780: the cells right of the
-        // together row's boxes moved past them)
-        float shift = hands.SplitAt > 0 && cell > hands.SplitAt ? hands.SplitShift : 0f;
-        float left = hands.Hotbar.Left + MathF.Round(offset * k) + shift, right = hands.Hotbar.Left + MathF.Round((offset + UiTokens.HotbarSlot) * k) + shift;
-        float side = Math.Min(right - left, hands.Hotbar.Height); // no taller than the bar (its height was rounded on its own): kept at its right edge
-        return new HudRect(right - side, hands.Hotbar.Bottom - side, side, side);
-    }
-
-    /// <summary>
-    /// Package 3: the screen entry id the HUD pick reports for the belt's cell <paramref name="cell"/> (1 to 7), which is ours, not a tg entry: below
-    /// zero, where no screen entry of the server's is (<see cref="BeltCellOf"/>).
+    /// The belt hotbar's mode: the screen entry id the HUD pick reports for the belt's cell <paramref name="cell"/> (1 to 7), which is ours, not a tg
+    /// entry: below zero, where no screen entry of the server's is (<see cref="BeltCellOf"/>).
     /// </summary>
     public static long BeltCellId(int cell) => -cell;
 
@@ -915,60 +948,24 @@ public static class LiveHud
         => target.Kind == TargetKind.Screen && target.Id is <= -1 and >= -HotbarMessage.BeltCells ? (int)-target.Id : 0;
 
     /// <summary>
-    /// Whether a HUD pick's <paramref name="target"/> is one of ours, not a screen entry of the server's (a belt cell, slice 4A's own sprite): its id
-    /// is below zero. The server is never told of one.
-    /// </summary>
-    public static bool IsOurs(in ClickTarget target) => target.Kind == TargetKind.Screen && target.Id < 0;
-
-    /// <summary>
-    /// What the HUD pick gets for the belt's cells on the bar (<paramref name="hands"/>): each whole cell under its <see cref="BeltCellId"/>, so a
-    /// click on it under Tab is that cell's press (<see cref="PlaySession.Click(in ClickTarget, ClickButton, ClickModifiers, ShotAim?)"/>); none while the interface is
-    /// hidden (<paramref name="hidden"/>: the cells are not drawn, so not clickable).
+    /// What the HUD pick gets for the belt hotbar's belt cells on the bar (<paramref name="hands"/>): each whole cell under its <see cref="BeltCellId"/>,
+    /// so a click on it under Tab is that cell's press (<see cref="PlaySession.Click(in ClickTarget, ClickButton, ClickModifiers, ShotAim?)"/>); none
+    /// while the interface is hidden (<paramref name="hidden"/>: the cells are not drawn, so not clickable) or on the slot keys' row.
     /// </summary>
     public static void BeltDrawn(in HandsLayout hands, List<HudDrawn> into, bool hidden = false)
     {
-        if (hidden)
+        if (hidden || !hands.Belt)
             return;
         for (int cell = 1; cell <= HotbarMessage.BeltCells; cell++)
             into.Add(new HudDrawn(BeltCellId(cell), BarCell(hands, cell), null, 0, 0));
     }
 
     /// <summary>
-    /// What the HUD pick gets for tg's pocket or ID slot <paramref name="entryId"/> drawn as the bar's cell <paramref name="cell"/> (8 to 10): the whole
-    /// cell under the slot's id, and over it the cell's picture square (<see cref="HandPicture"/>) with the slot's items (<paramref name="children"/>,
-    /// its vis_contents), so a click on the item's pixels is the item's and anywhere else on the cell tg's slot's, as on a hand box.
-    /// </summary>
-    public static void BarSlotDrawn(in HandsLayout hands, long entryId, int cell, IReadOnlyList<HudChildDrawn> children, List<HudDrawn> into)
-        => SlotCellDrawn(BarCell(hands, cell), hands.Unit, entryId, children, into);
-
-    /// <summary>
-    /// What the HUD pick gets for tg's slot <paramref name="entryId"/> drawn in the cell <paramref name="rect"/> (a bar cell, or slice 4A's character
-    /// panel's at <paramref name="unit"/>): the whole cell under the slot's id, and over it the cell's picture square with the slot's items
-    /// (<paramref name="children"/>), so a click on an item's pixels is the item's and anywhere else on the cell tg's slot's.
-    /// </summary>
-    public static void SlotCellDrawn(HudRect rect, float unit, long entryId, IReadOnlyList<HudChildDrawn> children, List<HudDrawn> into)
-    {
-        into.Add(new HudDrawn(entryId, rect, null, 0, 0));
-        into.Add(new HudDrawn(entryId, HandPicture(rect, unit), null, 0, 0, children));
-    }
-
-    /// <summary>
-    /// A key cap (a hotbar cell's, a tg action button's), <paramref name="width"/> screen pixels wide at most (its label's measure), in the top left corner of <paramref name="cell"/>
-    /// at <paramref name="unit"/> screen pixels per reference pixel: the swap-hands cap's size, inset and look, wholly inside it; its label as <see cref="CapLabel"/> fits it.
-    /// </summary>
-    public static HudRect CellCap(HudRect cell, float unit, float width)
-    {
-        float inset = Math.Max(1f, MathF.Round(UiTokens.SwapCapInset * unit));
-        float height = Math.Min(MathF.Round(UiTokens.SwapCapHeight * unit), cell.Height - 2 * inset), w = Math.Min(MathF.Ceiling(width), cell.Width - 2 * inset);
-        return height <= 0f || w <= 0f ? default : new HudRect(cell.Left + inset, cell.Top + inset, w, height);
-    }
-
-    /// <summary>
-    /// Package 3: what cell <paramref name="cell"/> (1 to 10) of the bar <paramref name="bar"/> shows at <paramref name="now"/> (the clock of
-    /// <see cref="HotbarModel.Apply"/>), its key cap from <paramref name="bindings"/>, over tg's slot picture of the cell. Empty: a dim cap only; holding: the item's picture;
-    /// out (its item in one of the player's hands): the picture at <see cref="UiTokens.HotbarOutAlpha"/>; refused: a red rim for
-    /// <see cref="UiTokens.HotbarRefusedSeconds"/> from <see cref="HotbarModel.RefusedAt"/>. With no belt worn the belt's cells are empty cells at
-    /// <see cref="UiTokens.HotbarNoBeltAlpha"/>.
+    /// The belt hotbar's mode: what cell <paramref name="cell"/> (1 to 10) of the bar <paramref name="bar"/> shows at <paramref name="now"/> (the clock of
+    /// <see cref="HotbarModel.Apply"/>), its key cap from <paramref name="bindings"/>, over tg's slot picture of the cell. Empty: a dim cap only;
+    /// holding: the item's picture; out (its item in one of the player's hands): the picture at <see cref="UiTokens.HotbarOutAlpha"/>; refused: a red
+    /// rim for <see cref="UiTokens.HotbarRefusedSeconds"/> from <see cref="HotbarModel.RefusedAt"/>. With no belt worn the belt's cells are empty cells
+    /// at <see cref="UiTokens.HotbarNoBeltAlpha"/>.
     /// </summary>
     public static HotbarCellLook CellLook(HotbarModel bar, int cell, KeyBindings bindings, double now)
     {
@@ -985,6 +982,90 @@ public static class LiveHud
             _ => new HotbarCellLook(alpha, TableRef.None, 0f, cap, UiTokens.HotbarEmptyCapAlpha, rim),
         };
     }
+
+    // Two rectangles share some area (an empty one shares none).
+    private static bool Over(HudRect a, HudRect b)
+        => a.Width > 0 && a.Height > 0 && b.Width > 0 && b.Height > 0 && a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
+
+    // ---- the bottom bar's slots (ui-overhaul.md section 10, DV693) ----
+
+    /// <summary>
+    /// The bar's cell tg's slot <paramref name="slotId"/> is drawn as, 0 for any other slot: 1 suit storage, 2 the ID, 3 the belt, 4 the back, 5 the left
+    /// pocket, 6 the right one; with the belt hotbar (<paramref name="belt"/>) 8 the left pocket, 9 the right one, 10 the ID slot.
+    /// </summary>
+    public static int BarCellOfSlot(uint slotId, bool belt = false) => !belt ? SlotKeys.CellOfSlot(slotId) : slotId switch
+    {
+        LeftPocketSlot => HotbarMessage.BeltCells + 1,
+        RightPocketSlot => HotbarMessage.BeltCells + 2,
+        IdSlot => HotbarMessage.CellCount,
+        _ => 0,
+    };
+
+    // tg's slot ids of the pockets and the ID slot (__DEFINES/inventory.dm ITEM_SLOT_LPOCKET, ITEM_SLOT_RPOCKET, ITEM_SLOT_ID)
+    private const uint LeftPocketSlot = 1u << 15, RightPocketSlot = 1u << 16, IdSlot = 1u << 8;
+
+    // where cell `cell` (1 to 6) starts in the bar, reference pixels from its left before the cells right of the hands are moved past them: the
+    // cells a slot gap apart
+    private static float CellOffset(int cell) => (cell - 1) * (UiTokens.HotbarSlot + UiTokens.HotbarSlotGap);
+
+    /// <summary>
+    /// Where the bar's cell <paramref name="cell"/> (1 to <see cref="BarCells"/>) is: a square of <see cref="UiTokens.HotbarSlot"/> on the bar's
+    /// bottom line, <see cref="UiTokens.HotbarSlotGap"/> from its neighbour on its side of the hands, the cells right of the hands moved past them by
+    /// <see cref="HandsLayout.SplitShift"/>, the last one ending at the bar's right end. Both edges are rounded on their own, so the cells stand at whole
+    /// pixels and never over each other.
+    /// </summary>
+    public static HudRect BarCell(in HandsLayout hands, int cell)
+    {
+        float k = hands.Unit, offset = hands.Belt ? BeltCellOffset(cell) : CellOffset(cell); // the belt hotbar's ten cells, or the six slots
+        float shift = hands.SplitAt > 0 && cell > hands.SplitAt ? hands.SplitShift : 0f;
+        float left = hands.Hotbar.Left + MathF.Round(offset * k) + shift, right = hands.Hotbar.Left + MathF.Round((offset + UiTokens.HotbarSlot) * k) + shift;
+        float side = Math.Min(right - left, hands.Hotbar.Height); // no taller than the bar (its height was rounded on its own): kept at its right edge
+        return new HudRect(right - side, hands.Hotbar.Bottom - side, side, side);
+    }
+
+    /// <summary>
+    /// Whether a HUD pick's <paramref name="target"/> is one of ours, not a screen entry of the server's (slice 4A's own sprite, the storage panels'
+    /// cells): its id is below zero. The server is never told of one.
+    /// </summary>
+    public static bool IsOurs(in ClickTarget target) => target.Kind == TargetKind.Screen && target.Id < 0;
+
+    /// <summary>
+    /// What the HUD pick gets for tg's slot <paramref name="entryId"/> drawn as the bar's cell <paramref name="cell"/> (1 to 6): the whole cell under the
+    /// slot's id, and over it the cell's picture square (<see cref="HandPicture"/>) with the slot's items (<paramref name="children"/>, its
+    /// vis_contents), so a click on the item's pixels is the item's and anywhere else on the cell tg's slot's, as on a hand box.
+    /// </summary>
+    public static void BarSlotDrawn(in HandsLayout hands, long entryId, int cell, IReadOnlyList<HudChildDrawn> children, List<HudDrawn> into)
+        => SlotCellDrawn(BarCell(hands, cell), hands.Unit, entryId, children, into);
+
+    /// <summary>
+    /// What the HUD pick gets for tg's slot <paramref name="entryId"/> drawn in the cell <paramref name="rect"/> (a bar cell, or slice 4A's character
+    /// panel's at <paramref name="unit"/>): the whole cell under the slot's id, and over it the cell's picture square with the slot's items
+    /// (<paramref name="children"/>), so a click on an item's pixels is the item's and anywhere else on the cell tg's slot's.
+    /// </summary>
+    public static void SlotCellDrawn(HudRect rect, float unit, long entryId, IReadOnlyList<HudChildDrawn> children, List<HudDrawn> into)
+    {
+        into.Add(new HudDrawn(entryId, rect, null, 0, 0));
+        into.Add(new HudDrawn(entryId, HandPicture(rect, unit), null, 0, 0, children));
+    }
+
+    /// <summary>
+    /// A key cap (a bar cell's, a tg action button's), <paramref name="width"/> screen pixels wide at most (its label's measure), in the top left corner of <paramref name="cell"/>
+    /// at <paramref name="unit"/> screen pixels per reference pixel: the swap-hands cap's size, inset and look, wholly inside it; its label as <see cref="CapLabel"/> fits it.
+    /// </summary>
+    public static HudRect CellCap(HudRect cell, float unit, float width)
+    {
+        float inset = Math.Max(1f, MathF.Round(UiTokens.SwapCapInset * unit));
+        float height = Math.Min(MathF.Round(UiTokens.SwapCapHeight * unit), cell.Height - 2 * inset), w = Math.Min(MathF.Ceiling(width), cell.Width - 2 * inset);
+        return height <= 0f || w <= 0f ? default : new HudRect(cell.Left + inset, cell.Top + inset, w, height);
+    }
+
+    /// <summary>
+    /// What bar cell <paramref name="cell"/> (1 to 6) draws over tg's slot picture and the slot's own items: its key cap, the first key bound to that
+    /// slot's key action in <paramref name="bindings"/> (no cap while it is unbound), dim while the slot is empty (<paramref name="empty"/>), and the rim
+    /// <paramref name="rim"/> (a refused move's blink, a drag's mark; 0 for none).
+    /// </summary>
+    public static HotbarCellLook SlotLook(int cell, KeyBindings bindings, bool empty, uint rim = 0u)
+        => new(1f, TableRef.None, 1f, KeyChips.KeyOf(bindings, SlotKeys.ActionOf(cell)), empty ? UiTokens.HotbarEmptyCapAlpha : 1f, rim);
 
     /// <summary>The square inside a hand box that the held item's 32 x 32 icon square fills.</summary>
     public static HudRect HandPicture(HudRect box, float unit)
@@ -1063,7 +1144,8 @@ public static class LiveHud
     /// (<see cref="Axis"/>) placed so that the widest, the doll's square, touches the screen's right edge (tg's pictures carry their own transparent
     /// margin), the others centred on it at whole pixels, <see cref="UiTokens.VitalsMargin"/> apart, top to bottom the doll at
     /// its whole-pixel scale S and tg's health indicator and mood face at S - 1 (at least 1), anchored at the bottom: the mood face's bottom
-    /// <see cref="UiTokens.VitalsMargin"/> over the top of tg's combat toggle in the corner (<c>ui_zonesel</c>). It keeps under the version tag and the
+    /// <see cref="UiTokens.VitalsMargin"/> over the top of the bottom-right group (<see cref="CornerTop"/>: tg's pull button over the resist button over
+    /// the combat toggle, ui-overhaul.md section 12). It keeps under the version tag and the
     /// ping and FPS chip (<see cref="UiTokens.CardTopRoom"/>): S steps down while it does not fit, never for the chips; null when even S = 1 does not.
     /// It depends on the screen and the scale alone.
     /// </summary>
@@ -1286,7 +1368,7 @@ public static class LiveHud
         // above the bottom-right group (its Tab row stands over its first row and the hands' row, left of the vitals); with the reduced arrangement
         // above tg's rows of buttons at their places as before
         float buttons = layout.Vitals
-            ? CornerSquare(LiveHudRole.ZoneSelector, metrics, layout).Value.Top
+            ? Math.Min(CornerSquare(LiveHudRole.ZoneSelector, metrics, layout).Value.Top, CornerTop(metrics)) // the Tab row, or the group where the row stands in it
             : ScreenLoc.Place(BottomRow, metrics, 32, 32, 0, 0, out _).Top;
         float floor = Math.Min(buttons, handsRow) - stackGap;
         HudRect sleep = ScreenLoc.Place(SleepLoc, metrics, 32, 32, 0, 0, out _);

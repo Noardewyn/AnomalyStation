@@ -11,10 +11,18 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
+- The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
 
 ### Fixed
 
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
+- Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
+
+### Changed
+
+- Server option `inventory_keys=slot_keys`: 1 to 6 are tg's bottom slots (hold a storage's key and scroll to draw) instead of the belt hotbar.
+- In the inventory the zone selector moves down into the bottom-right buttons, so the storage column is taller.
+- The pull button moves above the resist button, in line with the other bottom-right buttons.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

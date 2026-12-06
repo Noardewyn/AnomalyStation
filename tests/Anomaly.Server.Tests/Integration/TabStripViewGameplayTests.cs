@@ -83,18 +83,16 @@ public class TabStripViewGameplayTests(ITestOutputHelper output)
         var openings = new StripOpenings();
         StripModel strip = null;
         List<StoragePanel> panels = null;
-        long[] onBar = null;
         List<StorageItem> nearby = null;
         void Refresh()
         {
             windows.Sync(replica.UiWindows, 1920, 1080, 1);
             strip = StripView.ModelOf(StripView.Current(windows.Open));
-            onBar = StorageColumn.BeltOnBar(session.Hotbar);
-            panels = StorageColumn.Panels(session.Storages.Storages, onBar);
+            panels = StorageColumn.Panels(session.Storages.Storages);
             nearby = NearbyItems.Of(replica);
         }
         bool NewWindow() => openings.TakeNew(windows.Open.Where(x => x.Interface == StripView.Interface).Select(x => x.Index), humanHud: true);
-        InvPlace Pick(long screenId) => InventoryRules.Resolve(Screen(screenId), replica.Screen, panels, 0, onBar, true, nearby, strip);
+        InvPlace Pick(long screenId) => InventoryRules.Resolve(Screen(screenId), replica.Screen, panels, true, nearby, strip);
         InvPlace Slot(string key) => Pick(StripView.SlotId(StripView.IndexOf(key)));
         long HandEntry(int index) => replica.Screen.Values.Single(e => e.HandIndex == index).Id;
         // GameScene.SendInventory: tg's act on the strip window shown, or its close

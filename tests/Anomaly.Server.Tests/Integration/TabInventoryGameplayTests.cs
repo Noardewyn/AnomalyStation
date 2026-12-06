@@ -13,9 +13,9 @@ namespace Anomaly.Server.Tests.Integration;
 /// <summary>
 /// ui-overhaul.md section 12, slice 4B-2: the Tab inventory's client rules against a real server and a headless client. Alice wears a backpack (a
 /// screwdriver, a wrench, a pair of gloves) and a toolbelt (a crowbar); her client builds the right column's panels from the server's Storages message
-/// and the bar's belt cells from its Hotbar message (StorageColumn), names the places a drag starts and ends on as the HUD pick would
+/// (StorageColumn; ui-overhaul.md section 10: the belt's panel shows all its items), names the places a drag starts and ends on as the HUD pick would
 /// (InventoryRules.Resolve over her screen entries and the panels' ids), and sends what InventoryRules.Drop says for a drag from a panel's cell to a
-/// hand box, to a belt cell, to the gloves slot and to the floor: each one move, which tg does.
+/// hand box, to the belt's panel, to the gloves slot and to the floor: each one move, which tg does.
 /// </summary>
 public class TabInventoryGameplayTests
 {
@@ -56,18 +56,10 @@ public class TabInventoryGameplayTests
         int runtimes = w.World.RuntimeErrorCount;
         PlaySession session = alice.Session;
 
-        // what the client's HUD would have this frame: the panels, the belt cells' items, the screen entries the pick resolves against
+        // what the client's HUD would have this frame: the panels and the screen entries the pick resolves against
         List<StoragePanel> panels = null;
-        long[] onBar = null;
-        long beltId = 0;
-        void Refresh()
-        {
-            CarriedStorage worn = session.Storages.At(StoragePlace.Belt);
-            beltId = worn?.Entity ?? 0;
-            onBar = StorageColumn.BeltOnBar(session.Hotbar);
-            panels = StorageColumn.Panels(session.Storages.Storages, onBar);
-        }
-        InvPlace Pick(ClickTarget target) => InventoryRules.Resolve(target, session.Replica.Screen, panels, beltId, onBar);
+        void Refresh() => panels = StorageColumn.Panels(session.Storages.Storages);
+        InvPlace Pick(ClickTarget target) => InventoryRules.Resolve(target, session.Replica.Screen, panels);
         var screen = (long Id) => new ClickTarget(TargetKind.Screen, Id, 0, 0, 0, 16, 16);
         int CellOf(obj_item item)
         {
@@ -96,12 +88,14 @@ public class TabInventoryGameplayTests
         Assert.True(In(w, () => body.get_item_for_held_index(otherHand) == wrench));
         Assert.DoesNotContain(panels[0].Cells, c => c.Entity == wrench.dm_id);
 
-        // a panel cell onto an empty belt cell of the bar (the crowbar holds cell 1): into the belt
-        Assert.Equal(InvKind.Belt, Pick(screen(LiveHud.BeltCellId(4))).Kind);
-        Drag(screwdriver, screen(LiveHud.BeltCellId(4)));
+        // a panel cell onto an empty cell of the belt's panel (the crowbar holds its first): into the belt, which its panel then shows
+        Refresh();
+        int beltPanel = panels.FindIndex(p => p.Storage == belt.dm_id);
+        Assert.Equal((InvKind.Cell, belt.dm_id), (Pick(screen(StorageColumn.CellId(beltPanel, 3))).Kind, Pick(screen(StorageColumn.CellId(beltPanel, 3))).Storage));
+        Drag(screwdriver, screen(StorageColumn.CellId(beltPanel, 3)));
         Assert.True(In(w, () => screwdriver.loc == belt));
         Assert.Contains(screwdriver.dm_id, session.Storages.At(StoragePlace.Belt).Items.Select(i => i.Entity));
-        Assert.Contains(screwdriver.dm_id, onBar); // and the bar shows it
+        Assert.Contains(screwdriver.dm_id, panels[beltPanel].Cells.Select(c => c.Entity));
 
         // a panel cell onto the gloves slot's cell: tg's worn slot entry, which exists while tg's inventory is expanded (the client presses tg's toggle
         // for the Tab inventory, InventoryExpander)
@@ -127,7 +121,7 @@ public class TabInventoryGameplayTests
     }
 
     [Fact]
-    public void Of_two_identical_crowbars_in_the_belt_a_drag_of_the_second_cell_moves_the_one_that_cell_holds()
+    public void Of_two_identical_crowbars_in_the_belts_panel_a_drag_of_the_second_cell_moves_the_one_that_cell_holds()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7402, TimeoutSteps = 9000 });
         RealHeadlessWorld.Player alice = w.Join("Alice");
@@ -153,20 +147,20 @@ public class TabInventoryGameplayTests
         w.Run(Second);
         int runtimes = w.World.RuntimeErrorCount;
         PlaySession session = alice.Session;
-        // the Hotbar message names each belt cell's item: two crowbars of one picture, told apart by their entities, as the server's bar holds them
-        long[] onBar = StorageColumn.BeltOnBar(session.Hotbar);
-        Assert.Equal(session.Hotbar.Cells[0].Appearance, session.Hotbar.Cells[1].Appearance);
-        Assert.Equal(In(w, () => BeltHotbar.Peek(body).ItemOf(1).dm_id), onBar[0]);
-        Assert.Equal(In(w, () => BeltHotbar.Peek(body).ItemOf(2).dm_id), onBar[1]);
-        Assert.NotEqual(onBar[0], onBar[1]);
-        long first = onBar[0], second = onBar[1];
-        // a drag of cell 2 onto the backpack's header, as the client's rule sends it
-        List<StoragePanel> panels = StorageColumn.Panels(session.Storages.Storages, onBar);
+        // ui-overhaul.md section 10: the belt's panel names each cell's item: two crowbars of one picture, told apart by their entities, in tg's order
+        List<StoragePanel> panels = StorageColumn.Panels(session.Storages.Storages);
+        int beltPanel = panels.FindIndex(p => p.Storage == belt.dm_id);
+        List<long> inBelt = In(w, () => Dm.each<obj_item>(belt.atom_storage.real_location.contents).Select(i => i.dm_id).ToList());
+        Assert.Equal(inBelt, panels[beltPanel].Cells.Where(c => c.Entity != 0).Select(c => c.Entity));
+        Assert.Equal(panels[beltPanel].Cells[0].Appearance, panels[beltPanel].Cells[1].Appearance);
+        long first = inBelt[0], second = inBelt[1];
+        Assert.NotEqual(first, second);
+        // a drag of the second cell onto the backpack's header, as the client's rule sends it
         var screen = (long Id) => new ClickTarget(TargetKind.Screen, Id, 0, 0, 0, 16, 16);
-        InvPlace from = InventoryRules.Resolve(screen(LiveHud.BeltCellId(2)), session.Replica.Screen, panels, belt.dm_id, onBar);
-        Assert.Equal((InvKind.Belt, second), (from.Kind, from.Item));
+        InvPlace from = InventoryRules.Resolve(screen(StorageColumn.CellId(beltPanel, 1)), session.Replica.Screen, panels);
+        Assert.Equal((InvKind.Cell, second), (from.Kind, from.Item));
         int bag = panels.FindIndex(p => p.Storage == backpack.dm_id);
-        InvPlace over = InventoryRules.Resolve(screen(StorageColumn.PanelId(bag)), session.Replica.Screen, panels, belt.dm_id, onBar);
+        InvPlace over = InventoryRules.Resolve(screen(StorageColumn.PanelId(bag)), session.Replica.Screen, panels);
         InvSend send = InventoryRules.Drop(from, over, 1);
         Assert.Equal(InvSend.Move(second, InventoryTarget.Storage, backpack.dm_id, 0), send);
         Assert.True(session.InventoryMove(send.Item, send.To, send.Storage, send.Index));
@@ -179,9 +173,9 @@ public class TabInventoryGameplayTests
     }
 
     [Fact]
-    public void A_drop_onto_a_bar_cell_gives_the_item_that_cell_and_the_number_keys_then_take_the_right_items()
+    public void A_drop_onto_a_belt_panel_cell_puts_the_item_at_that_place_and_the_belt_keys_strip_follows_tgs_order()
     {
-        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7403, TimeoutSteps = 9000 });
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7403, TimeoutSteps = 9000 }, HotbarGameplayTests.SlotKeysConfig); // the slot keys' server
         RealHeadlessWorld.Player alice = w.Join("Alice");
         var body = (mob_living_carbon_human)w.MobOf(alice);
         obj_item backpack = null, belt = null, screwdriver = null;
@@ -206,43 +200,37 @@ public class TabInventoryGameplayTests
         w.Run(Second);
         int runtimes = w.World.RuntimeErrorCount;
         PlaySession session = alice.Session;
-        long[] Cells() => StorageColumn.BeltOnBar(session.Hotbar);
-        Assert.Equal(tools.Select(t => t.dm_id).Concat(new long[] { 0, 0 }), Cells());
+        List<long> Belt() => In(w, () => Dm.each<obj_item>(belt.atom_storage.real_location.contents).Select(i => i.dm_id).ToList());
+        Assert.Equal(tools.Select(t => t.dm_id), Belt());
         var screen = (long Id) => new ClickTarget(TargetKind.Screen, Id, 0, 0, 0, 16, 16);
+        int Panel(long storage) => StorageColumn.Panels(session.Storages.Storages).FindIndex(p => p.Storage == storage);
         void Drag(ClickTarget from, ClickTarget over)
         {
-            long[] bar = Cells();
-            List<StoragePanel> panels = StorageColumn.Panels(session.Storages.Storages, bar);
-            InvSend send = InventoryRules.Drop(InventoryRules.Resolve(from, session.Replica.Screen, panels, belt.dm_id, bar),
-                InventoryRules.Resolve(over, session.Replica.Screen, panels, belt.dm_id, bar), 1);
+            List<StoragePanel> panels = StorageColumn.Panels(session.Storages.Storages);
+            InvSend send = InventoryRules.Drop(InventoryRules.Resolve(from, session.Replica.Screen, panels),
+                InventoryRules.Resolve(over, session.Replica.Screen, panels), 1);
             Assert.Equal(InvSendKind.Move, send.Kind);
             Assert.True(session.InventoryMove(send.Item, send.To, send.Storage, send.Index));
             w.Run(Second);
         }
 
-        // the backpack's screwdriver onto the empty bar cell 6: it is in the belt, in cell 6
-        int bag = StorageColumn.Panels(session.Storages.Storages, Cells()).FindIndex(p => p.Storage == backpack.dm_id);
-        Drag(screen(StorageColumn.CellId(bag, 0)), screen(LiveHud.BeltCellId(6)));
+        // the backpack's screwdriver onto the belt's first cell (the crowbar's): it goes into the belt at that place in tg's contents
+        Drag(screen(StorageColumn.CellId(Panel(backpack.dm_id), 0)), screen(StorageColumn.CellId(Panel(belt.dm_id), 0)));
         Assert.True(In(w, () => screwdriver.loc == belt));
-        Assert.Equal(screwdriver.dm_id, Cells()[5]);
-        // cell 1 (the crowbar) onto cell 5 (the welder): the two swap on the bar
-        Drag(screen(LiveHud.BeltCellId(1)), screen(LiveHud.BeltCellId(5)));
-        Assert.Equal(new[] { tools[4].dm_id, tools[1].dm_id, tools[2].dm_id, tools[3].dm_id, tools[0].dm_id, screwdriver.dm_id, 0 }, Cells());
-        // the number keys take the items their cells now hold
+        Assert.Equal(new[] { screwdriver.dm_id }.Concat(tools.Select(t => t.dm_id)), Belt());
+        // the belt's panel shows the new order, which the belt key's strip follows: two steps of the wheel and the release take the third, the wrench
+        Assert.Equal(Belt(), session.Storages.At(StoragePlace.Belt).Items.Select(i => i.Entity));
         int active = In(w, () => (int)Dm.num(body.active_hand_index));
-        session.HotbarPress(6);
+        var keys = new SlotKeys();
+        CarriedStorage Listed() => SlotKeys.StorageOf(session.Storages.Storages, 3);
+        keys.Press(3, held: 0, Listed(), now: 0.0);
+        keys.Scroll(1, Listed());
+        keys.Scroll(1, Listed());
+        SlotKeyAct act = keys.Release(3, Listed(), now: 0.1);
+        Assert.Equal(new SlotKeyAct(SlotKeyActKind.Draw, 3, tools[1].dm_id), act);
+        Assert.True(SlotKeys.Send(session, act, SlotKeys.SlotEntry(session.Replica, 3), active));
         w.Run(Second);
-        Assert.True(In(w, () => body.get_item_for_held_index(active) == screwdriver));
-        session.HotbarPress(6); // back into its cell
-        w.Run(Second);
-        session.HotbarPress(5);
-        w.Run(Second);
-        Assert.True(In(w, () => body.get_item_for_held_index(active) == tools[0]));
-        session.HotbarPress(5);
-        w.Run(Second);
-        session.HotbarPress(1);
-        w.Run(Second);
-        Assert.True(In(w, () => body.get_item_for_held_index(active) == tools[4]));
+        Assert.True(In(w, () => body.get_item_for_held_index(active) == tools[1]));
         Assert.Equal(0L, session.Storages.RefusedItem);
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }

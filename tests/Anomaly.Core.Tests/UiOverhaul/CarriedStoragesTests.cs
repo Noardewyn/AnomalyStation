@@ -798,7 +798,54 @@ public class CarriedStoragesTests
         g.R.AssertNoRuntimes();
     }
 
-    // ---- the hotbar and the moves agree ----
+    // ---- with the slot keys' mode the worn belt is a storage like any other (ui-overhaul.md section 10) ----
+
+    [Fact]
+    public void AWishedCellOrdersTheWornBeltAsAnyStorageAndAnEighthPlaceIsAWishToo()
+    {
+        var g = Build(9736);
+        g.R.In(() => InventoryKeys.Of(g.R.World).Mode = InventoryKeyMode.SlotKeys);
+        obj_item a = Make<obj_item_screwdriver>(g), b = Make<obj_item_wrench>(g), c = Make<obj_item_crowbar>(g);
+        Store(g, g.Belt, a);
+        Store(g, g.Belt, b);
+        g.R.In(() => Waiting.NoSleep(g.Alice.put_in_hand(c, Active(g.Alice))));
+        List<obj_item> Order() => g.R.In(() => Dm.each<obj_item>(g.Belt.atom_storage.real_location.contents).ToList());
+        Move(g, c, MoveTarget.Storage, g.Belt, index: 1); // a place in tg's contents, not a bar cell: before the first
+        Assert.Equal(new[] { c, a, b }, Order());
+        Move(g, a, MoveTarget.Hand, index: Active(g.Alice));
+        Assert.True(g.R.In(() => Dm.truthy(g.Alice.is_holding(a))));
+        Move(g, a, MoveTarget.Storage, g.Belt, index: 9); // past the seven bar cells the wish is still taken: last
+        Assert.Equal(new[] { c, b, a }, Order());
+        Assert.Equal(0, Refusals(g));
+        g.R.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void BlockedHandsRefuseATakeOutFromTheBeltAndAMoveCannotRaceAnotherMoveOfTheSameItem()
+    {
+        var g = Build(9737);
+        g.R.In(() => InventoryKeys.Of(g.R.World).Mode = InventoryKeyMode.SlotKeys);
+        // blocked hands: the trait takes MOBILITY_PICKUP away (init_signals.dm:176-179) and a stored item's click checks them (click.dm:126)
+        obj_item tool = Make<obj_item_screwdriver>(g);
+        Store(g, g.Belt, tool);
+        g.R.In(() => ADD_TRAIT(g.Alice, TRAIT_HANDS_BLOCKED, "test"));
+        g.R.Step(2);
+        Move(g, tool, MoveTarget.Hand, index: Active(g.Alice));
+        Assert.True(g.R.In(() => tool.loc == g.Belt));
+        Assert.Equal(1, Refusals(g));
+        g.R.In(() => REMOVE_TRAIT(g.Alice, TRAIT_HANDS_BLOCKED, "test"));
+        // gauntlets in the active hand going on with tg's 3 s delay; a second move of them meanwhile, into the backpack (which takes them), is refused
+        obj_item gauntlets = Make<obj_item_clothing_gloves_cargo_gauntlet>(g);
+        g.R.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(g.Alice.put_in_hand(gauntlets, Active(g.Alice))))));
+        Move(g, gauntlets, MoveTarget.Slot, index: ITEM_SLOT_GLOVES, ticks: 2);
+        Move(g, gauntlets, MoveTarget.Storage, g.Backpack, ticks: 2);
+        Assert.Equal(2, Refusals(g));
+        g.R.Step(4 * Second);
+        Assert.True(g.R.In(() => g.Alice.gloves == gauntlets));
+        g.R.AssertNoRuntimes();
+    }
+
+    // ---- with the belt hotbar's mode (the default) the hotbar and the moves agree ----
 
     private static void TrackHotbar(Rig g) => g.R.World.AddPhase("hotbar tracking", _ => BeltHotbar.Track(g.Alice));
 

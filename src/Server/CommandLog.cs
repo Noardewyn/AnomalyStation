@@ -82,6 +82,9 @@ public sealed class CommandLog
     /// <inheritdoc cref="ServerConfig.SpreadScale"/>
     public float SpreadScale { get; init; } = Anomaly.Core.Tg.ShotSpread.TgScale;
 
+    /// <summary><see cref="ServerConfig.InventoryKeys"/> (DV693). The header line <c>inventorykeys slot_keys</c>; none for the belt hotbar, as every log before it ran.</summary>
+    public Anomaly.Core.Tg.InventoryKeyMode InventoryKeys { get; init; }
+
     /// <summary>
     /// <see cref="ServerConfig.MoveFeel"/> (DV263). The header line <c>movefeel ACCEL DECEL BACK STRAFE</c>; a log without it (written before
     /// the movement feel, 2026-11-03) had none, so it replays as it was recorded.
@@ -164,6 +167,7 @@ public sealed class CommandLog
         MoveSpeedScale = config.MoveSpeedScale,
         WallHeight = config.WallHeight,
         SpreadScale = config.SpreadScale,
+        InventoryKeys = config.InventoryKeys,
         MoveFeel = config.MoveFeel,
         RunDelay = config.RunDelay,
         WalkDelay = config.WalkDelay,
@@ -184,6 +188,7 @@ public sealed class CommandLog
         MoveSpeedScale = MoveSpeedScale,
         WallHeight = WallHeight,
         SpreadScale = SpreadScale,
+        InventoryKeys = InventoryKeys,
         MoveFeel = MoveFeel,
         RunDelay = RunDelay,
         WalkDelay = WalkDelay,
@@ -219,6 +224,8 @@ public sealed class CommandLog
             _writer.WriteLine(Inv($"wallheight {WallHeight:R}"));
         if (SpreadScale != Anomaly.Core.Tg.ShotSpread.TgScale)
             _writer.WriteLine(Inv($"spreadscale {SpreadScale:R}"));
+        if (InventoryKeys == Anomaly.Core.Tg.InventoryKeyMode.SlotKeys)
+            _writer.WriteLine("inventorykeys slot_keys");
         if (MoveFeel != default)
             _writer.WriteLine(Inv($"movefeel {MoveFeel.AccelTicks} {MoveFeel.DecelTicks} {MoveFeel.BackSlow:R} {MoveFeel.StrafeSlow:R}"));
         if (Map != null)
@@ -267,7 +274,7 @@ public sealed class CommandLog
         var copy = new CommandLog
         {
             Seed = Seed, Empty = Empty, RoomWidth = RoomWidth, RoomHeight = RoomHeight, SmokeActors = SmokeActors,
-            RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, SpreadScale = SpreadScale, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
+            RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, SpreadScale = SpreadScale, InventoryKeys = InventoryKeys, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
             Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs,
         };
         copy._commands.AddRange(_commands);
@@ -296,6 +303,7 @@ public sealed class CommandLog
         int protocol = ProtocolVersion.Current, format = 0;
         var layout = Anomaly.Core.Tg.TestRoomLayout.Rooms;
         float speedScale = 1f, wallHeight = Anomaly.Core.Tg.LevelHeight.DefaultMetres, spreadScale = Anomaly.Core.Tg.ShotSpread.TgScale;
+        var inventoryKeys = Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar;
         Anomaly.Core.Motion.MoveFeel feel = default;
         string map = null;
         double realtime = 0d;
@@ -336,6 +344,10 @@ public sealed class CommandLog
                     case "wallheight":
                         wallHeight = float.Parse(f[1], NumberStyles.Float, CultureInfo.InvariantCulture);
                         if (!Anomaly.Core.Tg.LevelHeight.IsValid(wallHeight)) throw new FormatException("a wall height outside 2 to 4 m");
+                        break;
+                    case "inventorykeys":
+                        inventoryKeys = f[1] == "slot_keys" ? Anomaly.Core.Tg.InventoryKeyMode.SlotKeys : f[1] == "belt_hotbar" ? Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar
+                            : throw new FormatException("an inventory key mode other than belt_hotbar or slot_keys");
                         break;
                     case "spreadscale":
                         spreadScale = float.Parse(f[1], NumberStyles.Float, CultureInfo.InvariantCulture);
@@ -381,7 +393,7 @@ public sealed class CommandLog
         var log = new CommandLog
         {
             Seed = seed, Empty = empty, RoomWidth = width, RoomHeight = height, SmokeActors = smoke, RoomLayout = layout, RoomSpace = space,
-            MoveSpeedScale = speedScale, WallHeight = wallHeight, SpreadScale = spreadScale, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
+            MoveSpeedScale = speedScale, WallHeight = wallHeight, SpreadScale = spreadScale, InventoryKeys = inventoryKeys, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
             Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs,
         };
         log._commands.AddRange(commands);

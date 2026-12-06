@@ -294,7 +294,7 @@ public class TabStripViewTests
                             Assert.True(Inside(l.Panel, tab.Column), $"{width}x{height}@{scale}: {l.Panel} in {tab.Column}");
                             Assert.False(Overlaps(l.Panel, l.Storages));
                             // the storages column placed there stays clear of the panel too
-                            List<StoragePanel> panels = StorageColumn.Panels(StorageColumnTests.Carried(7, 3).Storages, null);
+                            List<StoragePanel> panels = StorageColumn.Panels(StorageColumnTests.Carried(7, 3));
                             var column = new List<HudDrawn>();
                             StorageColumn.Drawn(StorageColumn.Layout(l.Storages, LiveHud.BarCell(hands, 1).Width, hands.Unit, panels, 0f, 2), column);
                             Assert.All(column, d => Assert.False(Overlaps(d.Rect, l.Panel), $"{width}x{height}@{scale}: {d.Rect} over {l.Panel}"));
@@ -315,7 +315,6 @@ public class TabStripViewTests
                             Assert.False(StorageColumn.Decode(d.EntryId, out _, out _));
                             Assert.False(StorageColumn.DecodeStrip(d.EntryId, out _));
                             Assert.NotEqual(TabInventory.SpriteId, d.EntryId);
-                            Assert.Equal(0, LiveHud.BeltCellOf(new ClickTarget(TargetKind.Screen, d.EntryId, 0, 0, 0, 16, 16)));
                         }
                         foreach (HudRect c in l.Cells.Where(c => c.Width > 0))
                             Assert.True(Whole(c));

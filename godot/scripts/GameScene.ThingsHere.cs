@@ -155,7 +155,7 @@ public partial class GameScene
             CloseThingsHere("clicked");
     }
 
-    // The keys 1 to 9 click the numbered cells while the grid is open (they do not reach the hotbar, nor do they while its item wheel is open).
+    // The keys 1 to 9 click the numbered cells while the grid is open (they do not reach the slot keys, nor do they while its item wheel is open).
     private bool OnThingsHereKey(InputEventKey key)
     {
         if (!_things.IsOpen)

@@ -200,7 +200,21 @@ public static class FrameProbe
             return;
         FrameMs.Add((float)_lastFrameMs);
         FrameDraws.Add((int)Performance.GetMonitor(Performance.Monitor.RenderTotalDrawCallsInFrame));
+        // the renderer's own CPU and GPU time of the frame (Godot's frame time view) and its primitives, for render cost comparisons
+        Rid viewport = ((SceneTree)Engine.GetMainLoop()).Root.GetViewportRid();
+        if (!_measuring)
+        {
+            RenderingServer.ViewportSetMeasureRenderTime(viewport, true);
+            _measuring = true;
+        }
+        FrameGpuMs.Add((float)RenderingServer.ViewportGetMeasuredRenderTimeGpu(viewport));
+        FrameRenderCpuMs.Add((float)(RenderingServer.ViewportGetMeasuredRenderTimeCpu(viewport) + RenderingServer.GetFrameSetupTimeCpu()));
+        FramePrimitives.Add((long)Performance.GetMonitor(Performance.Monitor.RenderTotalPrimitivesInFrame));
     }
+
+    private static bool _measuring;
+    private static readonly List<float> FrameGpuMs = new(), FrameRenderCpuMs = new();
+    private static readonly List<long> FramePrimitives = new();
 
     /// <summary>The world was shown (the loading screen gone): the summary counts the frames from here.</summary>
     public static void Restart()
@@ -210,6 +224,9 @@ public static class FrameProbe
         GD.Print($"[frameprobe] the world is shown after {_frame} frames of loading; the summary counts from here");
         FrameMs.Clear();
         FrameDraws.Clear();
+        FrameGpuMs.Clear();
+        FrameRenderCpuMs.Clear();
+        FramePrimitives.Clear();
         RunSections.Clear();
         _frame = 0;
     }
@@ -225,6 +242,12 @@ public static class FrameProbe
         float first = FrameMs.Take(60).Max(); // the frames right after the join (or the loading screen), which the rest leaves out
         var ms = FrameMs.GetRange(60, FrameMs.Count - 60);
         var draws = FrameDraws.GetRange(60, FrameDraws.Count - 60);
+        static T Median<T>(List<T> all)
+        {
+            var rest = all.GetRange(60, all.Count - 60);
+            rest.Sort();
+            return rest[rest.Count / 2];
+        }
         double seconds = 0;
         foreach (float f in ms)
             seconds += f / 1000.0;
@@ -237,7 +260,7 @@ public static class FrameProbe
         string sections = string.Join(" ", RunSections.Where(kv => !kv.Key.Contains(' ')).OrderByDescending(kv => kv.Value).Take(14)
             .Select(kv => string.Create(c, $"{kv.Key}={kv.Value / ms.Count:0.00}")));
         return string.Create(c,
-            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} first60_max_ms={first:0.0} | per frame: {sections}");
+            $"frames={ms.Count} seconds={seconds:0.0} avg_fps={ms.Count / seconds:0.0} p50_ms={At(0.5):0.0} p95_ms={At(0.95):0.0} p99_ms={At(0.99):0.0} max_ms={ms[^1]:0.0} over33={Over(33)} over50={Over(50)} over100={Over(100)} draws_p50={draws[draws.Count / 2]} draws_max={draws[^1]} gpu_p50_ms={Median(FrameGpuMs):0.00} render_cpu_p50_ms={Median(FrameRenderCpuMs):0.00} primitives_p50={Median(FramePrimitives)} first60_max_ms={first:0.0} | per frame: {sections}");
     }
 
     /// <summary>

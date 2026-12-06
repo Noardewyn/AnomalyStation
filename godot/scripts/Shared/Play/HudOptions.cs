@@ -2,13 +2,16 @@ using System.Text;
 
 namespace Anomaly.Client.Shared;
 
-/// <summary>Where the two hand boxes stand on the hands' row (<see cref="LiveHud.Hands"/>).</summary>
+/// <summary>
+/// How the two hand boxes are sized on the hands' row (<see cref="LiveHud.Hands"/>), which stand side by side in its middle with the bottom slots round
+/// them either way (ui-overhaul.md section 10). The file's words (<c>hud.hands=split</c>, <c>together</c>) are kept from when they placed the boxes.
+/// </summary>
 public enum HandsArrangement : byte
 {
-    /// <summary>The left hand's box left of the bar and the right hand's right of it (upstream's).</summary>
+    /// <summary>The other hand's box upstream's size, clearly smaller than the active one.</summary>
     Split,
 
-    /// <summary>DEVIATION(DV780): both boxes side by side in the middle, the bar split round them.</summary>
+    /// <summary>DEVIATION(DV780): the other hand's box only a little smaller (<see cref="LiveHud.TogetherEmphasis"/>), the swap cap at its bottom corner.</summary>
     Together,
 }
 
@@ -28,10 +31,10 @@ public enum ContainerView : byte
 /// </summary>
 public sealed class HudOptions
 {
-    /// <summary>DV780: where the hand boxes stand (<c>hud.hands</c>), split by default.</summary>
+    /// <summary>DV780: how the hand boxes are sized (<c>hud.hands</c>), split by default.</summary>
     public HandsArrangement Hands { get; set; } = HandsArrangement.Split;
 
-    /// <summary>DV780: tg's worn backpack, belt and suit storage slots at the hands' row's ends (<c>hud.storage_slots</c>), off by default.</summary>
+    /// <summary>DV780: tg's worn backpack, belt and suit storage slots at the hands' row's ends (<c>hud.storage_slots</c>), off by default; with the belt hotbar only (the slot keys' bar has them).</summary>
     public bool StorageSlots { get; set; }
 
     /// <summary>DV789: tg's inventory button at the bottom left, opening the worn clothing slots above it (<c>hud.worn_tab</c>), off by default.</summary>

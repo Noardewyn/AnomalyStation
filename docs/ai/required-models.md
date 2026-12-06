@@ -14,11 +14,6 @@ the client draws meanwhile.
   `fancy_table`, and the rest the table types name as `base_icon_state`). The metal table's model (`furniture/metal_table`) turned
   on its side would serve the metal tables. Not needed: every kind is drawn by its own table's single-table model tipped onto its side (the catalog's `"tip"`, the owner, 2026-11-17).
 
-- **The shower's falling water** (gaps H1, `structures/shower.dm:203`, tg's `water` overlay of `icons/obj/watercloset.dmi`, four
-  animated frames): a stream of water from the wall shower's head (`station_props/bathroom/wall_shower.glb`, its head at 1.94 m) to the
-  floor, drawn while the shower runs. Meanwhile the client draws two planes crossing under the head with tg's first water frame
-  (`shower_water.glb`, made by `tools/models/make_shower_water.py`), not animated and not tinted by the shower's reagents.
-
 - **Curtains** (gaps ST2, `structures/curtains.dm`, `icons/obj/watercloset.dmi` and the
   subtypes' icons): the shower curtain (`bathroom-open`, `bathroom-closed`, see-through when shut and tinted by its `color`), the bounty, cloth
   and fancy curtains (`bounty-*`, `cloth-*`, `cur_fancy-*`) drawn and open, opaque when shut; the theatre's mechanical curtains are the

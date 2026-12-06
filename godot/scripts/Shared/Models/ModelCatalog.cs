@@ -237,12 +237,13 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
 
     /// <summary>
     /// The shader a part is drawn by instead of the prop shader (<c>"shader"</c>): <c>crystal</c>, a see-through gem that bends the room behind it, shimmers and
-    /// glows by itself (the supermatter, whose sprite tg draws on its emissive plane); <c>field</c>, a see-through energy box (its causality field); <c>nozzle</c>, a blue self-lit energy core that stays blue (a propulsion engine's). Null: the prop shader.
+    /// glows by itself (the supermatter, whose sprite tg draws on its emissive plane); <c>field</c>, a see-through energy box (its causality field); <c>nozzle</c>, a blue self-lit energy core that stays blue (a propulsion engine's); <c>water</c>, running water (falling drops on upright faces, splash rings
+    /// on level ones: a shower's spray and the floor under it, a tap's stream and the basin); <c>swirl</c>, water spinning down a drain (a toilet's flush). Null: the prop shader.
     /// </summary>
     public string Shader { get; init; }
 
     /// <summary>The <see cref="Shader"/> names: a crystal, a field.</summary>
-    public const string CrystalShader = "crystal", FieldShader = "field", NozzleShader = "nozzle";
+    public const string CrystalShader = "crystal", FieldShader = "field", NozzleShader = "nozzle", WaterShader = "water", SwirlShader = "swirl";
 
     /// <summary>The most frames a <see cref="Pulse"/> has (the shaders' arrays).</summary>
     public const int MaxPulse = 8;
@@ -751,7 +752,8 @@ public sealed class ModelCatalog
     }
 
     private static string ShaderName(string name)
-        => name is ModelPart.CrystalShader or ModelPart.FieldShader or ModelPart.NozzleShader ? name : throw new InvalidDataException($"no model shader '{name}' (crystal, field or nozzle)");
+        => name is ModelPart.CrystalShader or ModelPart.FieldShader or ModelPart.NozzleShader or ModelPart.WaterShader or ModelPart.SwirlShader ? name
+            : throw new InvalidDataException($"no model shader '{name}' (crystal, field, nozzle, water or swirl)");
 
     private static ModelPulse[] Pulses(JsonElement frames)
     {

@@ -83,6 +83,11 @@ material's glTF base colour (a field's alpha its opacity). `"pulse": [[seconds, 
 icon state the part plays, looped by the shader's clock: tg's delays, the frames' strength (a crystal's glow, a field's alpha) and an optional colour factor (linear)
 on the part's own colour; `"halo": "#rrggbb"` a crystal's silhouette colour (sRGB). The supermatter's entries play `sm-emissive`'s, `sm-glow`'s and `causality_field`'s
 frames this way.
+`water` (`prop_water.gdshader`) draws running water in pixels, blended and lit by the light grid, with no texture: its upright faces show columns
+of drops falling down them that fade in under their top and bounce at their bottom (a shower's spray, a tap's stream), its level faces splash rings
+opening where drops land, fading at their rim (the floor under a shower, a filling basin); `swirl` spins a level face down a drain (a toilet's
+flush). Both take the piece's bounds as uniforms. The surfaces the bathroom models do not carry (the shower's floor splash, the basin's water)
+are in `station_props/bathroom/water_effects.glb` (`tools/models/make_water_effects.py`).
 
 ### Textures
 

@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- New 3D shower, toilet and washbasin: water falls and splashes, swirls down the flush, runs from the tap and fills the basin; 3D chain-link fences.
 - Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.

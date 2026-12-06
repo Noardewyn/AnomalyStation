@@ -161,15 +161,15 @@ public partial class obj_structure_sink : obj_structure
         string part = washing_face ? I18n.T("face") : I18n.T("hands");
         living.visible_message(span_notice(I18n.T("[] starts washing [] []...", living, living.p_their(), part)),
             span_notice(I18n.T("You start washing your []...", part)));
-        busy = TRUE;
+        set_running_water(TRUE);
 
         if (!Dm.truthy(await do_after(living, 4 * SECONDS, target: this)))
         {
-            busy = FALSE;
+            set_running_water(FALSE);
             return dot;
         }
 
-        busy = FALSE;
+        set_running_water(FALSE);
         await ((datum_reagents)reagents).expose(living, TOUCH, 5f / max(((datum_reagents)reagents).total_volume, 5f));
         await ((datum_reagents)reagents).remove_all(5);
         START_PROCESSING(SSobj, this);
@@ -188,6 +188,22 @@ public partial class obj_structure_sink : obj_structure
 
         living.visible_message(span_notice(I18n.T("[] washes [] [] using [].", living, living.p_their(), part, this)),
             span_notice(I18n.T("You wash your [] using [].", part, this)));
+        return dot;
+    }
+
+    // DEVIATION(DV1000): tg's sink shows nothing while someone washes at it (busy); the port draws its running water as an overlay the
+    // washbasin's model shows (the tap's stream, the basin filling), so busy is set through here.
+    private void set_running_water(float value)
+    {
+        busy = value;
+        update_appearance(UPDATE_OVERLAYS);
+    }
+
+    public override async DmTask<object> update_overlays(params object[] __extra)
+    {
+        DmList dot = await base.update_overlays(__extra) as DmList;
+        if (Dm.truthy(busy))
+            Dm.append(ref dot, "sink-water");
         return dot;
     }
 
@@ -287,13 +303,13 @@ public partial class obj_structure_sink : obj_structure
                 return ITEM_INTERACT_FAILURE;
             }
 
-            busy = TRUE;
+            set_running_water(TRUE);
             if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
             {
-                busy = FALSE;
+                set_running_water(FALSE);
                 return ITEM_INTERACT_FAILURE;
             }
-            busy = FALSE;
+            set_running_water(FALSE);
             await tool.wash(CLEAN_WASH);
             await ((datum_reagents)reagents).expose(tool, TOUCH, 5f / max(((datum_reagents)reagents).total_volume, 5f));
             await ((datum_reagents)reagents).remove_all(5);

@@ -199,13 +199,14 @@ public sealed class FixtureModelTests
     }
 
     [Theory]
-    [InlineData("sink", "/obj/structure/sink", 1f)]
+    [InlineData("sink", "/obj/structure/sink", .999f)]
     [InlineData("sink_alt", "/obj/structure/sink/kitchen", 1f)]
-    [InlineData("shower", "/obj/machinery/shower", 1.98f)]
+    [InlineData("shower", "/obj/machinery/shower", 1.983f)]
     public void PlumbingFitsBelowTheWallAndItsRearFittingsStayInTheRoom(string state, string type, float top)
     {
         ModelEntry entry = Catalog.Find("icons/obj/watercloset.dmi", state)!;
-        Vector3[] mesh = Build(entry, entry.Parts["model"]).Positions;
+        // the fixture's own parts, its water (drawn by the water shader) left out
+        Vector3[] mesh = entry.Parts.Values.Where(p => p.Shader == null).SelectMany(p => Build(entry, p).Positions).ToArray();
         var source = FakeMap.DefaultTypes();
         foreach (string direction in new[] { "north", "south", "east", "west" })
         {

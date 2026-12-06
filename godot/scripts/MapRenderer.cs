@@ -799,9 +799,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         ModelEntry variant = _models.Catalog.FindVisualVariant(_replica.ResolveResource(entry.Icon), record.SeenState, ModelOverlayStates(record, entry), state);
         if (variant == null)
             return false;
+        bool shown = record.VisualOverlays.ContainsValue(state);
         record.VisualOverlays[visualId] = state;
-        if (variant != record.Model)
-            Rebuild(record); // a second visual of the same state (pressed again while it shows) is drawn by the model already there
+        // a second visual of the same state (pressed again while it shows) is drawn by the model already there; a part of this model drawn with the
+        // visual's state (a toilet's flush) needs the model built again
+        if (variant != record.Model || !shown)
+            Rebuild(record);
         return true;
     }
 

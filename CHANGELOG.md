@@ -70,6 +70,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
 - Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
 - Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
+- Third person: the camera sits 0.4 m off the shoulder by default instead of 0.6 m.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

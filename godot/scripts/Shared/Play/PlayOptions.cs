@@ -837,7 +837,7 @@ public sealed class PlayOptions
     /// The third-person camera's look point offset from where it would be, metres along the view's yaw: X to the right (the shoulder,
     /// at every pitch), Y up, Z forward. The debug panel's Camera sliders set it and the next round keeps it.
     /// </summary>
-    public (float X, float Y, float Z) OrbitOffset { get; set; } = (0.6f, -0.1f, 0f);
+    public (float X, float Y, float Z) OrbitOffset { get; set; } = (0.4f, -0.1f, 0f);
 
     /// <summary>The third-person mouse wheel's nearest and farthest camera distance, metres.</summary>
     public float OrbitMinDistance { get; set; } = 2.6f;

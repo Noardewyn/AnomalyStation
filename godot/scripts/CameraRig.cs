@@ -80,7 +80,7 @@ public partial class CameraRig : Node3D
     /// The look point's offset, metres along the view's yaw: X to the right (over the mob's right shoulder, so the mob does not cover the
     /// crosshair; whole down to about 45 degrees, then easing to the mob's middle looking straight down, as the lead does), Y up, Z forward.
     /// </summary>
-    public Vector3 OrbitOffset { get; set; } = new(0.6f, -0.1f, 0f);
+    public Vector3 OrbitOffset { get; set; } = new(0.4f, -0.1f, 0f);
 
     /// <summary>Wheel notches in or out of the third-person view (fractional from a trackpad's two-finger scroll).</summary>
     public void Zoom(float notches) => OrbitDistance = Mathf.Clamp(OrbitDistance * Mathf.Pow(1.12f, notches), OrbitMinDistance, Mathf.Max(OrbitMinDistance, OrbitMaxDistance));

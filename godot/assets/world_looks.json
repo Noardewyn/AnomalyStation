@@ -47,7 +47,7 @@
     "scale": 0.29
   },
   "/obj/item/food": {
-    "scale": 0.6
+    "scale": 0.75
   },
   "/obj/item/food/grown/apple": {
     "scale": 0.4
@@ -89,9 +89,6 @@
   },
   "/obj/item/reagent_containers/cup/beaker/large": {
     "scale": 0.6
-  },
-  "/obj/item/reagent_containers/cup/jerrycan/eznutriment": {
-    "scale": 0.7
   },
   "/obj/item/seeds": {
     "scale": 0.6

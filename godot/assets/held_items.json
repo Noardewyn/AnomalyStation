@@ -187,6 +187,11 @@
     "roll": -41,
     "z": -0.01
   },
+  "icons/obj/devices/scanner.dmi:hydro": {
+    "scale": 1.21,
+    "y": 0.029,
+    "flip_x": 1
+  },
   "icons/obj/devices/tool.dmi:multitool": {
     "z": -0.086
   },
@@ -220,6 +225,10 @@
     "y": 0.277,
     "z": -0.057,
     "flip_y": 1
+  },
+  "icons/obj/medical/syringe.dmi:syringe_0": {
+    "y": 0.088,
+    "attack": "stab"
   },
   "icons/obj/mining.dmi:spade": {
     "pitch": -15,
@@ -260,12 +269,23 @@
     "x": -0.11,
     "y": 0.308
   },
+  "icons/obj/service/hydroponics/equipment.dmi:pestspray": {
+    "scale": 1.12,
+    "y": 0.029,
+    "flip_x": 1
+  },
   "icons/obj/service/hydroponics/equipment.dmi:scythe0": {
     "yaw": -9,
     "pitch": 9,
     "roll": 26,
     "scale": 1.6,
     "x": -0.1
+  },
+  "icons/obj/service/hydroponics/equipment.dmi:secateurs": {
+    "roll": 163,
+    "scale": 1.11,
+    "x": -0.118,
+    "y": 0.264
   },
   "icons/obj/service/hydroponics/equipment.dmi:watering_can": {
     "pitch": 15,

@@ -140,7 +140,9 @@ public class MetaChecksTests : IClassFixture<MetaWorldFixture>
         || path == "/obj/docking_port/stationary/random" // the escape pods' landing spot moves to Lavaland at the map load (pods.dm:89)
         || path == "/obj/item/raw_anomaly_core/random" // a random raw core in its place (raw_anomaly.dm:84)
         // landmarks that put their tile on a list and delete themselves (landmarks.dm:368, :379, :389)
-        || path is "/obj/effect/landmark/generic_maintenance_landmark" or "/obj/effect/landmark/blobstart" or "/obj/effect/landmark/secequipment";
+        || path is "/obj/effect/landmark/generic_maintenance_landmark" or "/obj/effect/landmark/blobstart" or "/obj/effect/landmark/secequipment"
+        // the navigate destinations name their spot on GLOB.navigate_destinations and delete themselves (landmarks.dm:630)
+        || path.StartsWith("/obj/effect/landmark/navigate_destination", StringComparison.Ordinal);
 
     /// <summary>
     /// Null when the cell's movables are what tg's map file gives after the init, else what is wrong. The map's members that no

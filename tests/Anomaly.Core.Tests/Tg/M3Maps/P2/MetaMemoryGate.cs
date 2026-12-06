@@ -5,7 +5,8 @@ namespace Anomaly.Core.Tests.Tg.M3Maps.P2;
 
 /// <summary>
 /// The Meta boots of the run wait for room in the memory. A booted Meta holds about 2 GB and the Core tests keep theirs (a class fixture's
-/// for the class, a test's until the test ends) with no dispose to count, so the gate watches the machine's free physical memory: a boot
+/// for the class, a test's until the test ends) with no dispose to count, so the gate watches the free memory, the machine's or what is
+/// left under the process's heap cap (TestHostLimits), whichever is less: a boot
 /// starts only while at least <see cref="Headroom"/> stays free (a full collection first, to drop the worlds of finished tests), and at
 /// most <see cref="Boots"/> boot at once. Without it xUnit's parallel classes overflowed the memory and every test, the small ones too,
 /// ran many times slower in the swap. A boot that waits longer than ten minutes goes ahead anyway.
@@ -13,7 +14,8 @@ namespace Anomaly.Core.Tests.Tg.M3Maps.P2;
 internal static class MetaMemoryGate
 {
     private const long Headroom = 4L * 1024 * 1024 * 1024;
-    private const int Boots = 4;
+    // At most four at once, and no more than the heap cap holds at 5 GB a boot (a twelve-level Meta and the worlds the tests keep), at least one.
+    private static readonly int Boots = (int)Math.Clamp(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / (5L * 1024 * 1024 * 1024), 1, 4);
     private static readonly SemaphoreSlim Booting = new(Boots, Boots);
 
     public static T Boot<T>(Func<T> boot)
@@ -22,11 +24,11 @@ internal static class MetaMemoryGate
         try
         {
             var deadline = DateTime.UtcNow.AddMinutes(10);
-            while (FreePhysicalBytes() is long free && free < Headroom && DateTime.UtcNow < deadline)
+            while (FreeBytes() is long free && free < Headroom && DateTime.UtcNow < deadline)
             {
                 GC.Collect();
                 GC.WaitForPendingFinalizers();
-                if (FreePhysicalBytes() >= Headroom)
+                if (FreeBytes() >= Headroom)
                     break;
                 Thread.Sleep(2000);
             }
@@ -38,7 +40,15 @@ internal static class MetaMemoryGate
         }
     }
 
-    // The machine's available physical memory, or null where it cannot be read (the gate then only limits the boots at once).
+    // The room left under the GC heap cap (the cap is the GC's available memory when one is set), or the machine's free memory if less.
+    private static long FreeBytes()
+    {
+        var info = GC.GetGCMemoryInfo();
+        long underCap = info.TotalAvailableMemoryBytes - info.TotalCommittedBytes;
+        return FreePhysicalBytes() is long physical ? Math.Min(physical, underCap) : underCap;
+    }
+
+    // The machine's available physical memory, or null where it cannot be read.
     private static long? FreePhysicalBytes()
     {
         if (OperatingSystem.IsWindows())

@@ -1150,6 +1150,32 @@
       }
     },
     {
+      "id": "frame_table_wood",
+      "icons": [ "icons/obj/structures.dmi" ],
+      "states": [ "wood_frame" ],
+      "rule": "single",
+      "texture": "model",
+      "image": "icons/obj/smooth_structures/wood_table.dmi",
+      "source": { "width": 0.9, "height": 0.75 },
+      "fit": { "width": "tile", "height": "table" },
+      "parts": {
+        "model": { "file": "furniture/table_kits/framed_glass_table_single_4legs.glb", "node": "framed_glass_table_single_4legs", "material": "Original_rglass_table_Frame" }
+      }
+    },
+    {
+      "id": "frame_table_alien",
+      "icons": [ "icons/obj/structures.dmi" ],
+      "states": [ "alien_frame" ],
+      "rule": "single",
+      "texture": "model",
+      "image": "icons/obj/smooth_structures/alien_table.dmi",
+      "source": { "width": 0.9, "height": 0.75 },
+      "fit": { "width": "tile", "height": "table" },
+      "parts": {
+        "model": { "file": "furniture/table_kits/framed_glass_table_single_4legs.glb", "node": "framed_glass_table_single_4legs", "material": "Original_rglass_table_Frame" }
+      }
+    },
+    {
       "id": "table_rplasmaglass_table",
       "icons": [ "icons/obj/smooth_structures/rplasmaglass_table.dmi" ],
       "rule": "smooth4",

@@ -41,6 +41,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Table frames are 3D: wooden and alien frames got models, and a frame thrown out of a broken table no longer turns flat.
 - Map editor: selecting a thing no longer floods the log with errors from the Transform box.
 - Third person: the camera keeps its side offset when looking down and no longer creeps in when you walk into a wall.
 - Map editor: selecting a thing no longer floods the log with errors from the Transform box.

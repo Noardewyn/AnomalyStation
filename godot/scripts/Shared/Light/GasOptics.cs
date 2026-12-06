@@ -61,6 +61,8 @@ public static class GasOptics
         ["zauker"] = new(0.4f, 1.0f),
         ["antinoblium"] = new(0.3f, 1.2f),
         ["miasma"] = new(0.2f, 2.0f),          // dark: it eats the light
+        ["nitryl_old"] = new(0.65f, 0.65f),    // chlorine
+        ["chem_gas_old"] = new(0.8f, 0.3f),    // fluorine
     };
 
     /// <summary>A gas's strength per metre at its overlay level: the haze's density of that overlay alone.</summary>

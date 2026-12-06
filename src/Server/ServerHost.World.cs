@@ -352,6 +352,8 @@ public sealed partial class ServerHost
                 // version 89: click.dm ClickOn's first refusals, before the click reaches what was clicked
                 s.HandsBlocked = own != null && (Dm.truthy(INCAPACITATED_IGNORING(own, INCAPABLE_RESTRAINTS | INCAPABLE_STASIS)) || HAS_TRAIT(own, TRAIT_HANDS_BLOCKED));
                 s.MeleeCooldownMs = MeleeCooldownMs(own); // version 95
+                s.ToolPassesSpills = PuddleClicks.ToolPasses(own);
+                s.FullPileUnits = UrcTunables.PileFullUnits.Value;
                 List<string> now = (own as mob_living)?.get_access() is DmList list
                     ? Dm.each(list).Select(a => Dm.str(a)).Where(a => !string.IsNullOrEmpty(a) && Encoding.UTF8.GetByteCount(a) <= Limits.MaxAccessBytes).Distinct().Take(Limits.MaxAccessEntries).ToList()
                     : new List<string>();
@@ -675,8 +677,12 @@ public sealed partial class ServerHost
                 Waiting.Detach(CeilingSystem.Of(World).Interact(builder, ceilingCell));
             return;
         }
-        _clients.Click(s.Client, target, clickParams);
+        _clients.Click(s.Client, CoveredFloorTarget(command.TargetKind, target), clickParams);
     }
+
+    // DEVIATION(DV983): a full pile keeps every click on its floor or an underlying fitting, even if it filled after the pick.
+    private static atom CoveredFloorTarget(TargetKind kind, atom target)
+        => kind is TargetKind.Turf or TargetKind.Entity && PuddleClicks.CoveringPile(target) is { } pile ? pile : target;
 
     // DEVIATION(DV696): a click or a hover named as a screen target on an item the sender's own carried storages show now (CarriedStorages.ShowsItem:
     // in one of its listed storages or, slice 4C-1, in the other container it has open by tg's state, no reach asked, not locked, not hidden, not
@@ -963,6 +969,7 @@ public sealed partial class ServerHost
             else
                 RememberFrozenLook(s, command);
         }
+        target = CoveredFloorTarget(command.TargetKind, target);
         NoteReach(s, target, command.TargetKind);
         _clients.Hover(s.Client, target, command.TargetKind == TargetKind.Screen);
         s.HoversApplied++;

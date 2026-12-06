@@ -73,7 +73,26 @@ public sealed class WorldPicker : IWorldPicker
     public bool SeeIntoWalls { get; set; }
 
     /// <inheritdoc />
-    public PickHit Pick(in PickRay ray, long exclude, bool entitiesOnly = false) => Pick(OnOwnLevel(ray), exclude, entitiesOnly, 0);
+    public PickHit Pick(in PickRay ray, long exclude, bool entitiesOnly = false) => Pick(OnOwnLevel(ray), exclude, 0, entitiesOnly, 0);
+
+    // DEVIATION(DV976): the server marks a residue's appearance for this viewer using their live held item and the pile's coverage.
+    // A transparent pixel already missed the residue in the first pick. A wet pixel passes a plain tool click down on the same tile.
+    public PickHit SpillTarget(in PickHit surface, in PickRay ray, long exclude, ReplicaWorld replica,
+        ClickButton button, ClickModifiers modifiers, bool throwing)
+    {
+        if (modifiers != ClickModifiers.None || button == ClickButton.Middle || throwing || surface.Kind != TargetKind.Entity
+            || replica == null || !replica.TryGet(surface.Id, out ReplicaEntity entity)
+            || entity.TypePath is not ("/obj/effect/decal/cleanable/mixed_spill" or "/obj/effect/decal/cleanable/powder_pile")
+            || !replica.TryGetAppearance(entity.State.Appearance, out AppearanceEntry look)
+            || (look.AppearanceFlags & (ushort)Anomaly.Core.DmShim.Dm.PASS_MOUSE) == 0)
+            return surface;
+        PickHit under = Pick(OnOwnLevel(ray with { MaxMetres = surface.Distance + PickGrid.Tile }), exclude, surface.Id, false, 0);
+        if (under.Kind is TargetKind.Entity or TargetKind.Turf && (under.X, under.Y, under.Z) == (surface.X, surface.Y, surface.Z))
+            return under;
+        LastShape = null;
+        return new PickHit(PickSurface.Floor, TargetKind.Turf, 0, surface.X, surface.Y, surface.Z, surface.Distance,
+            surface.HitEast, surface.HitNorth, 0, PickGrid.PixelIn(surface.HitEast, surface.X), PickGrid.PixelIn(surface.HitNorth, surface.Y));
+    }
 
     // D325: a ray whose eye is over its level's ceiling (the third-person camera, the free one) starts in the linked level the eye is in, so the walls and floors
     // there are seen: from the level of the own mob it passed under them and hit the top of the lowest wall of a stack (the owner, 2026-11-10)
@@ -93,7 +112,23 @@ public sealed class WorldPicker : IWorldPicker
         return ray;
     }
 
-    private PickHit Pick(in PickRay ray, long exclude, bool entitiesOnly, int depth)
+    private PickHit Pick(in PickRay ray, long exclude, long skip, bool entitiesOnly, int depth)
+    {
+        PickHit hit = PickGeometry(ray, exclude, skip, entitiesOnly, depth);
+        if (hit.Surface != PickSurface.Floor && LastShape is not { BelowPowder: true })
+            return hit;
+        // DEVIATION(DV983): the whole tile is covered at the threshold, including holes in the flour icon.
+        foreach (PickShape shape in _shapes)
+        {
+            if (!shape.CoversFloor || (shape.TileX, shape.TileY, shape.TileZ) != (hit.X, hit.Y, hit.Z) || Skipped(shape, exclude, skip)) continue;
+            LastShape = shape;
+            return hit with { Surface = shape.Surface, Kind = TargetKind.Entity, Id = shape.EntityId,
+                IconX = PickGrid.PixelIn(hit.HitEast, hit.X), IconY = PickGrid.PixelIn(hit.HitNorth, hit.Y), Picture = null };
+        }
+        return hit;
+    }
+
+    private PickHit PickGeometry(in PickRay ray, long exclude, long skip, bool entitiesOnly, int depth)
     {
         double wall = _world.WallHeight;
         double max = ray.MaxMetres;
@@ -227,7 +262,7 @@ public sealed class WorldPicker : IWorldPicker
         int bestPx = 0, bestPy = 0;
         foreach (PickShape shape in _shapes)
         {
-            if (shape.EntityId == exclude || shape.TileZ != z)
+            if (Skipped(shape, exclude, skip) || shape.TileZ != z)
                 continue;
             if (shape.TryHit(ray, bestT, out double t, out double e, out double n, out double u, out byte ix, out byte iy, out int px, out int py) && t <= bestT)
             {
@@ -252,12 +287,12 @@ public sealed class WorldPicker : IWorldPicker
             int topPx = 0, topPy = 0;
             foreach (PickShape shape in _shapes)
             {
-                if (!(shape.OnTop || best.Yields && !shape.Yields && shape.Surface != PickSurface.Piece && shape.EntityId != best.EntityId) || shape.EntityId == exclude || !SameTile(shape, best))
+                if (!(shape.OnTop || best.Yields && !shape.Yields && shape.Surface != PickSurface.Piece && shape.EntityId != best.EntityId) || Skipped(shape, exclude, skip) || !SameTile(shape, best))
                     continue;
                 if (shape.TryHit(ray, topT, out double t, out double e, out double n, out double u, out byte ix, out byte iy, out int px, out int py) && t <= topT)
                     (top, topT, topE, topN, topU, topIx, topIy, topPx, topPy) = (shape, t, e, n, u, ix, iy, px, py);
             }
-            if (top != null && !OtherTileBefore(ray, best, topT, exclude, z))
+            if (top != null && !OtherTileBefore(ray, best, topT, exclude, skip, z))
                 (best, bestT, bestE, bestN, bestU, bestIx, bestIy, bestPx, bestPy) = (top, topT, topE, topN, topU, topIx, topIy, topPx, topPy);
         }
         if (best != null)
@@ -274,12 +309,12 @@ public sealed class WorldPicker : IWorldPicker
             if (fx >= 1 && fy >= 1 && fx <= _world.Width && fy <= _world.Height && !_world.IsWallCell(fx, fy, z))
             {
                 if (limitSurface == PickSurface.Floor && z > 1 && _world.OpenBelow(fx, fy, z))
-                    return Pick(ray with { Z = z - 1, OriginUp = ray.OriginUp + _world.LevelHeight }, exclude, entitiesOnly, depth + 1);
+                    return Pick(ray with { Z = z - 1, OriginUp = ray.OriginUp + _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                 // (a ceiling tool wants the empty ceiling itself, not what is above it: on a lower level the pick went on up to the next level's turf)
                 if (limitSurface == PickSurface.Ceiling && !PickEmptyCeilings && z < _world.Levels && !_world.HasCeiling(fx, fy, z) && _world.LevelAbove(fx, fy, z))
                 {
                     if (_world.OpenBelow(fx, fy, z + 1))
-                        return Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, entitiesOnly, depth + 1);
+                        return Pick(ray with { Z = z + 1, OriginUp = ray.OriginUp - _world.LevelHeight }, exclude, skip, entitiesOnly, depth + 1);
                     if (!entitiesOnly)
                         return new PickHit(_world.IsWallCell(fx, fy, z + 1) ? PickSurface.Wall : PickSurface.Floor, TargetKind.Turf, 0, fx, fy, z + 1, tLimit, e, n, 0,
                             PickGrid.PixelIn(e, fx), PickGrid.PixelIn(n, fy));
@@ -336,14 +371,16 @@ public sealed class WorldPicker : IWorldPicker
         }
     }
 
+    private static bool Skipped(PickShape shape, long exclude, long skip) => shape.EntityId == exclude || skip != 0 && shape.EntityId == skip;
+
     private static bool SameTile(PickShape a, PickShape b) => a.TileX == b.TileX && a.TileY == b.TileY && a.TileZ == b.TileZ;
 
     // True when a shape of another tile than tile's is hit before t.
-    private bool OtherTileBefore(in PickRay ray, PickShape tile, double t, long exclude, int z)
+    private bool OtherTileBefore(in PickRay ray, PickShape tile, double t, long exclude, long skip, int z)
     {
         foreach (PickShape shape in _shapes)
         {
-            if (shape.EntityId == exclude || shape.TileZ != z || SameTile(shape, tile))
+            if (Skipped(shape, exclude, skip) || shape.TileZ != z || SameTile(shape, tile))
                 continue;
             if (shape.TryHit(ray, t, out double hit, out _, out _, out _, out _, out _) && hit < t)
                 return true;

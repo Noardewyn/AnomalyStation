@@ -361,6 +361,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             ClientSeam.SetHost(world, this);
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
             ShotSpread.Of(world).Set(_config.SpreadScale); // DV96: the share of tg's spread aimed shots keep
+            BoilTable.Of(world).Set(_config.BoilRules, _config.BoilVessels); // DV961, DV962: what boils off, before any cup initializes
             InventoryKeys.Of(world).Mode = _config.InventoryKeys; // DV693: the belt hotbar or the slot keys (ui-overhaul.md section 10)
             if (!_replay)
                 PresentationSinks.Of(world).Messages = new ChatRouter(this);

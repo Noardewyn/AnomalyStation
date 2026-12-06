@@ -64,6 +64,8 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
             total_dry_time = drying_time;
             START_PROCESSING(SSblood_drying, this);
         }
+        if (!Dm.truthy(dried) && this is not obj_effect_decal_cleanable_blood_gibs)
+            UrcOutside.Watch(this); // DEVIATION(DV990): a splatter's real-blood units fade on a floor open to space
 
         Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), loc_connections));
 
@@ -160,15 +162,17 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
         foreach (object dna_sample in Dm.each(blood_DNA))
         {
             datum_blood_type blood_type = blood_DNA[dna_sample] as datum_blood_type;
-            Dm.append(ref reagents_to_add, blood_type.reagent_type);
+            if (UrcSplatter.IsReal(blood_type.reagent_type)) // DEVIATION(DV972): only real blood has units here; other bloods are look only
+                Dm.append(ref reagents_to_add, blood_type.reagent_type);
         }
 
-        create_reagents(round(bloodiness * BLOOD_TO_UNITS_MULTIPLIER, CHEMICAL_VOLUME_ROUNDING));
+        float backed = bloodiness - dm_unbacked; // DEVIATION(DV972): units only from the part real blood backs
+        create_reagents(round(backed * BLOOD_TO_UNITS_MULTIPLIER, CHEMICAL_VOLUME_ROUNDING));
         float num_reagents = Dm.length(reagents_to_add);
         foreach (object reagent_type in Dm.each(reagents_to_add))
         {
             await ((datum_reagents)reagents).add_reagent(reagent_type: reagent_type,
-                                amount: round(Dm.div(bloodiness * BLOOD_TO_UNITS_MULTIPLIER, num_reagents), CHEMICAL_VOLUME_ROUNDING),
+                                amount: round(Dm.div(backed * BLOOD_TO_UNITS_MULTIPLIER, num_reagents), CHEMICAL_VOLUME_ROUNDING),
                                 data: ispath(reagent_type, typeof(datum_reagent_blood)) ? Dm.list(Dm.kv(BLOOD_DATA_DNA, pick(blood_DNA))) : null);
         }
         return reagents;
@@ -190,6 +194,7 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
         obj_effect_decal_cleanable_blood blood_merger = (obj_effect_decal_cleanable_blood)merger;
         await blood_merger.add_blood_DNA(GET_ATOM_BLOOD_DNA(this));
         await blood_merger.adjust_bloodiness(bloodiness);
+        blood_merger.dm_unbacked = min(blood_merger.bloodiness, blood_merger.dm_unbacked + dm_unbacked); // DEVIATION(DV972): the look-only part merges with it
     }
 
     // tg: code/game/objects/effects/decals/cleanable/blood.dm:156
@@ -198,12 +203,15 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
         if (Dm.truthy(dried) || !Dm.truthy(can_dry))
             return PROCESS_KILL;
 
-        if (Dm.truthy(decay_bloodiness))
-            Waiting.NoSleep(adjust_bloodiness(-bloodiness / drying_time * Dm.num(seconds_per_tick) * 1 * SECONDS, ignore_timer: TRUE));
-
-        drying_time -= Dm.num(seconds_per_tick) * 1 * SECONDS;
-        if (drying_time <= 0)
-            Waiting.NoSleep(dry());
+        // DEVIATION(DV973): the splatter dries by blood.dry_units_per_second, from its bloodiness and its made reagents alike,
+        // instead of all at once when tg's drying_time runs out; adjust_bloodiness dries it at 0 as in tg.
+        // DEVIATION(DV972): the real-blood part and the look-only part each fade by that rate, and only the first leaves a holder.
+        float step = UrcTunables.BloodDryUnitsPerSecond.Value * Dm.num(seconds_per_tick) / BLOOD_TO_UNITS_MULTIPLIER;
+        float unbacked = min(dm_unbacked, bloodiness), backed = min(step, bloodiness - unbacked), look = min(step, unbacked);
+        if (reagents is datum_reagents holder && backed > 0)
+            Waiting.NoSleep(holder.remove_all(backed * BLOOD_TO_UNITS_MULTIPLIER));
+        dm_unbacked = unbacked - look;
+        Waiting.NoSleep(adjust_bloodiness(-(backed + look), ignore_timer: TRUE));
         return null;
     }
 
@@ -983,6 +991,7 @@ public partial class obj_effect_decal_cleanable_blood_gibs : obj_effect_decal_cl
         if (!Dm.truthy(dot))
             return dot;
         await AddComponent(typeof(datum_component_rot), 0, 5 * MINUTES, 0.7f); // gaps VI1
+        await UrcRot.StartGib(this); // DEVIATION(DV969): a dried gib gives up its share of the body's blood.
         update_appearance(UPDATE_OVERLAYS);
         return dot;
     }

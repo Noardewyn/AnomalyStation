@@ -386,6 +386,16 @@ public static class KeyChips
     /// </summary>
     public static string ServerName(ContextHintsMessage answer) => string.IsNullOrEmpty(answer?.Name) ? null : answer.Name;
 
+    /// <summary>The turf name shown with the crosshair, qualified by the type on the replicated map.</summary>
+    public static string TurfName(string path, string name)
+    {
+        path ??= string.Empty;
+        name ??= path.StartsWith("/turf/closed", StringComparison.Ordinal) ? "wall"
+            : path.StartsWith("/turf/open/space", StringComparison.Ordinal) ? "space" : "floor";
+        int slash = path.StartsWith("/turf/", StringComparison.Ordinal) ? path.IndexOf('/', 6) : -1;
+        return slash < 0 ? name : $"{name} ({path.Substring(slash + 1).Replace('_', ' ')})";
+    }
+
     /// <summary>The prompt block's height in reference pixels: the name line and <paramref name="lines"/> prompt lines.</summary>
     public static float PromptHeight(int lines) => UiTokens.PromptNameLine + Math.Clamp(lines, 0, MaxAllLines) * UiTokens.PromptLine;
 

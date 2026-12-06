@@ -35,6 +35,8 @@
   -->
   <ItemGroup>
     <Compile Include="..\..\godot\scripts\Shared\**\*.cs" LinkBase="ClientShared" />
+    <Compile Include="..\..\godot\scripts\Render\ReplicaTables.cs" LinkBase="ClientRender" />
+    <Compile Include="..\..\tools\Anomaly.Tools.Icons\Dmi.cs;..\..\tools\Anomaly.Tools.Icons\DmiJson.cs" LinkBase="Icons" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

@@ -296,6 +296,8 @@ public sealed class Session
 
     // Version 95: the own mob's melee click cooldown in milliseconds (ServerHost.MeleeCooldownMs), read with the access.
     internal int MeleeCooldownMs = OwnBlock.DefaultMeleeCooldownMs;
+    internal bool ToolPassesSpills;
+    internal float FullPileUnits;
 
     // The host's clock when each pending action arrived (Stopwatch ticks), aligned with PendingActions: a click's age when its
     // Delta is sent is the server's part of click_ms (ServerHost.ClickLatency).

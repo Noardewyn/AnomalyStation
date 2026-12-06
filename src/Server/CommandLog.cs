@@ -25,6 +25,8 @@ namespace Anomaly.Server;
 /// speedscale 1
 /// wallheight 3 (when not 2)
 /// spreadscale 0.5 (when not 1, tg's: a log without it was written before the setting)
+/// boilrule REAGENT_PATH GAS_ID MOL_PER_UNIT KELVIN|ANY [FLOOR] (one a rule, when the config set them)
+/// boilvessel PATH (one a cup type, when the config set them)
 /// c APPLY_TICK SESSION SEQ KIND EXTRA TEXT
 /// lib TEXT
 /// end TICK
@@ -108,6 +110,16 @@ public sealed class CommandLog
     /// <summary>Whether tg's speech logging flags were enabled in the recorded world.</summary>
     public bool RoundLogs { get; init; }
 
+    /// <summary>
+    /// DV961, DV962: the run's boil rules (<see cref="ServerConfig.BoilRules"/>), world input. The header lines <c>boilrule RULE</c>,
+    /// one a rule, are written only when set, so a run on the built-in table (and every log before it) is unchanged; a replay
+    /// boils with the same rules.
+    /// </summary>
+    public IReadOnlyList<Anomaly.Core.Tg.BoilRule> BoilRules { get; init; }
+
+    /// <summary>DV961: the run's boiling vessels (<see cref="ServerConfig.BoilVessels"/>), as <see cref="BoilRules"/>: the header lines <c>boilvessel PATH</c>.</summary>
+    public IReadOnlyList<Type> BoilVessels { get; init; }
+
     /// <inheritdoc cref="ServerConfig.RunDelay"/>
     public float RunDelay { get; init; } = ServerConfig.DefaultRunDelay;
 
@@ -173,6 +185,8 @@ public sealed class CommandLog
         WalkDelay = config.WalkDelay,
         Map = config.Map,
         RoundLogs = config.RoundLogsEnabled,
+        BoilRules = config.BoilRules,
+        BoilVessels = config.BoilVessels,
     };
 
     /// <summary>The config a replay of this log runs with (fast-forward, no network, no console).</summary>
@@ -195,6 +209,8 @@ public sealed class CommandLog
         Map = Map,
         RealtimeStart = RealtimeStart,
         ReplayRoundLogs = RoundLogs,
+        BoilRules = BoilRules,
+        BoilVessels = BoilVessels,
         MapsFolder = basis?.MapsFolder ?? ServerConfig.DefaultMapsFolder,
         Ticks = EndTick,
         Console = false,
@@ -234,6 +250,10 @@ public sealed class CommandLog
             _writer.WriteLine(Inv($"realtime {RealtimeStart:R}"));
         if (RoundLogs)
             _writer.WriteLine("roundlogs 1");
+        foreach (Anomaly.Core.Tg.BoilRule rule in BoilRules ?? [])
+            _writer.WriteLine("boilrule " + rule);
+        foreach (Type vessel in BoilVessels ?? [])
+            _writer.WriteLine("boilvessel " + Anomaly.Core.DmShim.DmTypes.PathOf(vessel));
         foreach (QueuedCommand c in _commands)
             _writer.WriteLine(Line(c));
         foreach (string answer in _archive)
@@ -276,6 +296,7 @@ public sealed class CommandLog
             Seed = Seed, Empty = Empty, RoomWidth = RoomWidth, RoomHeight = RoomHeight, SmokeActors = SmokeActors,
             RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, SpreadScale = SpreadScale, InventoryKeys = InventoryKeys, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
             Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs,
+            BoilRules = BoilRules, BoilVessels = BoilVessels,
         };
         copy._commands.AddRange(_commands);
         copy._archive.AddRange(_archive);
@@ -312,6 +333,8 @@ public sealed class CommandLog
         ulong? hash = null;
         ulong sounds = 0;
         string round = null;
+        var rules = new List<Anomaly.Core.Tg.BoilRule>();
+        var vessels = new List<Type>();
         var commands = new List<QueuedCommand>();
         var archive = new List<string>();
         string[] lines = (text ?? "").Split('\n');
@@ -372,6 +395,12 @@ public sealed class CommandLog
                     case "sounds": sounds = ulong.Parse(f[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture); break;
                     case "round": round = f[1]; break;
                     case "lib": archive.Add(UnescapeText(line.Substring(4))); break;
+                    case "boilrule":
+                        rules.Add(Anomaly.Core.Tg.BoilRule.Parse(line.Substring("boilrule ".Length), out string ruleError) ?? throw new FormatException(ruleError));
+                        break;
+                    case "boilvessel":
+                        vessels.Add(Anomaly.Core.Tg.BoilTable.ParseVessel(f[1], out string vesselError) ?? throw new FormatException(vesselError));
+                        break;
                     case "hash": hash = ulong.Parse(f[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture); break;
                     case "c":
                         if (f.Length != 7) { error = where + ": a command has 6 fields"; return null; }
@@ -395,6 +424,7 @@ public sealed class CommandLog
             Seed = seed, Empty = empty, RoomWidth = width, RoomHeight = height, SmokeActors = smoke, RoomLayout = layout, RoomSpace = space,
             MoveSpeedScale = speedScale, WallHeight = wallHeight, SpreadScale = spreadScale, InventoryKeys = inventoryKeys, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
             Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs,
+            BoilRules = rules.Count > 0 ? rules : null, BoilVessels = vessels.Count > 0 ? vessels : null,
         };
         log._commands.AddRange(commands);
         log._archive.AddRange(archive);

@@ -89,6 +89,33 @@ public class CommandLogTests
     }
 
     [Fact]
+    public void Boiling_speech_flags_and_library_answers_round_trip_together()
+    {
+        const string ruleText = "/datum/reagent/water water_vapor 0.05 373.15";
+        const string answer = "{\"books\":[]}";
+        var rule = BoilRule.Parse(ruleText, out string error);
+        Assert.Null(error);
+        var live = new ServerConfig
+        {
+            LogsFolder = "round-output",
+            BoilRules = [rule],
+            BoilVessels = [typeof(obj_item_reagent_containers_cup_glass)],
+        };
+        var log = CommandLog.For(live);
+        log.AddArchiveAnswer(answer);
+        string text = log.ToText();
+        Assert.DoesNotContain(live.LogsFolder, text);
+        var back = CommandLog.Parse(text, out error);
+        Assert.Null(error);
+        Assert.Equal(answer, Assert.Single(back.ArchiveAnswers));
+        var replay = back.ReplayConfig(live);
+        Assert.Null(replay.LogsFolder);
+        Assert.Contains(ServerHost.TgLoggingText, ServerHost.TgConfigText(replay));
+        Assert.Equal(ruleText, Assert.Single(replay.BoilRules).ToString());
+        Assert.Equal(typeof(obj_item_reagent_containers_cup_glass), Assert.Single(replay.BoilVessels));
+    }
+
+    [Fact]
     public void TheSoundLengthDigestRoundTripsAndAReplayWithAnotherTableIsRefused()
     {
         var log = CommandLog.For(new ServerConfig { Seed = 7 });

@@ -3062,8 +3062,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     // 2026-10-14: they could not be aimed at, clicked or deleted).
                     if (_textures != null && _tables != null && _textures.TryGet(_tables, Look(record), p.Dir, 0, out ComposedRaster flat, out _))
                     {
-                        SpriteRect rect = SpriteRect.OfFlat(flat.Image.Width, flat.Image.Height, flat.OriginX, flat.OriginY).Times(p.Scale);
-                        into.Add(PickShape.FlatPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, cx + p.OffsetX, cy + p.OffsetY, p.Height + 0.004, rect, flat.Image, flat.OriginX, flat.OriginY));
+                        _replica.TryGetAppearance(record.Entity?.State.Appearance ?? p.Appearance, out AppearanceEntry floorLook);
+                        into.Add(PickShape.FloorDecal(p, cx, cy, flat, record.Entity?.TypePath, floorLook));
                     }
                     break;
                 default:

@@ -647,9 +647,6 @@ models.
 - **Maintenance oddities** (gaps ST5, `structures/maintenance.dm`, `icons/obj/structures.dmi` states `moisture_trap`, `steam_vent`,
   `steam_vent_off`; `icons/obj/antags/cult/structures.dmi` states `altar`, `altar_off` with the `altar_pants1` to `_3` overlays): the
   moisture trap, the floor steam vent and the pants altar with its pants taking shape. Meanwhile tg's sprites.
-- **Fences** (gaps ST5, `structures/fence.dm`, `icons/obj/fence.dmi` states `straight`, `straight_cut2`, `straight_cut3`, `end`,
-  `corner`, `post`, `door_closed`, `door_opened`): a chain link fence section, cut open in two sizes, and its door. Meanwhile tg's
-  sprites.
 - **Gun lockers** (gaps ST5, `structures/guncase.dm`, `icons/obj/storage/closet.dmi` states `shotguncase`, `ecase`, `wt550case`
   with their `_open` and `_door` overlays and the gun overlays `shotgun`, `ecase`, `wt550`): a tall locker with its guns standing in
   a row. Meanwhile tg's sprites.

@@ -7801,6 +7801,131 @@
       }
     },
     {
+      // tg's chain-link fence (fence.dm, fence.dmi): a tile wide, authored along x with its wire on z = 0. tg's sprite of a south-facing
+      // straight, end, post or corner piece runs north to south, so these are turned a quarter (-90); a corner's diagonal dirs take the
+      // same model (dir8), its two arms where tg's sprite and the maps put them. Cutting it changes the straight piece's state.
+      "id": "fence_straight",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight.glb"
+      }
+    },
+    {
+      "id": "fence_straight_cut1",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight_cut1" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight_cut1.glb"
+      }
+    },
+    {
+      "id": "fence_straight_cut2",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight_cut2" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight_cut2.glb"
+      }
+    },
+    {
+      "id": "fence_straight_cut3",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight_cut3" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight_cut3.glb"
+      }
+    },
+    {
+      "id": "fence_end",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "end" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_end.glb"
+      }
+    },
+    {
+      "id": "fence_post",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "post" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_post.glb"
+      }
+    },
+    {
+      "id": "fence_corner",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "corner" ],
+      "rule": "dir8",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_corner.glb",
+        "corner": "structures/fence/fence_corner.glb"
+      }
+    },
+    {
+      // The fence's gate (fence.dm /door): tg's sprite runs east to west facing south, unturned. Open (door_opened) the gate swings back a quarter
+      // about its hinge, 0.51 m east of the middle, as the model's "Gate open" clip: its leaves are built about the middle, so they turn there and
+      // move by the hinge's offset.
+      "id": "fence_door",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "door_closed", "door_opened" ],
+      "rule": "single",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "open": { "states": [ "door_opened" ], "seconds": 0.4 },
+      "parts": {
+        "model": { "file": "structures/fence/fence_door_closed.glb", "node": "Diamond wire.009" },
+        "Diamond wire.010": { "file": "structures/fence/fence_door_closed.glb", "node": "Diamond wire.010" },
+        "Rail.018": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.018" },
+        "Rail.019": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.019" },
+        "Rail.020": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.020" },
+        "Rail.021": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.021" },
+        "Upright.003": { "file": "structures/fence/fence_door_closed.glb", "node": "Upright.003" },
+        "Upright.004": { "file": "structures/fence/fence_door_closed.glb", "node": "Upright.004" },
+        "gate Diamond wire.011": { "file": "structures/fence/fence_door_closed.glb", "node": "Diamond wire.011", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.022": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.022", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.023": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.023", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.024": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.024", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.025": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.025", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.026": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.026", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.027": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.027", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] }
+      }
+    },
+    {
       // tg's railings (railings.dm; structures/transport): on the tile's edge their dir names, a corner of two edges for a diagonal dir (rule dir8); the corner post
       // (railing_corner) and the end caps (railing_end, railing_end_flip, the cap at the other end) by their dir. A tile wide, a metre high.
       "id": "railing",

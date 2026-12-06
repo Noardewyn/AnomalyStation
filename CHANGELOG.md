@@ -15,6 +15,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
+- Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
 
 ### Changed
 

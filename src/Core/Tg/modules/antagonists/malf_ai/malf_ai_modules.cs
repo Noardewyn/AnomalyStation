@@ -404,7 +404,7 @@ public partial class obj_machinery_doomsday_device : obj_machinery
     public virtual async DmTask trigger_doomsday()
     {
         await callback_on_everyone_on_z(SSmapping.levels_by_trait(ZTRAIT_STATION) as DmList, Dm.@new<datum_callback>(GLOBAL_PROC, nameof(bring_doomsday)), this);
-        to_chat(World.Current, span_bold(I18n.T("The AI cleansed the station of life with []!", this)));
+        to_chat(Dm.world, span_bold(I18n.T("The AI cleansed the station of life with []!", this)));
         SSticker.force_ending = FORCE_END_ROUND;
     }
 }

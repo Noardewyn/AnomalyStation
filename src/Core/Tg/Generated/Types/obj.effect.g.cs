@@ -6135,9 +6135,9 @@ public partial class obj_effect_gluttony
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:222
-[DmPath("/obj/effect/overloader_trap"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_overloader_trap : obj_effect
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:222 (the var block of a hand-written class)
+[DmPath("/obj/effect/overloader_trap")]
+public partial class obj_effect_overloader_trap
 {
     public datum_proximity_monitor proximity_monitor; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:234
     public float trigger_range = 1; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:236

@@ -240,6 +240,9 @@ internal sealed class TgToyRoom
         // M6 slice 1: a blood decal starts drying on SSblood_drying (blood.dm:43), which tg's MC always creates.
         if (SSblood_drying == null)
             Dm.@new<datum_controller_subsystem_processing_blood_drying>();
+        // A cult pylon's healing aura processes on SSaura (aura_healing.dm:75), which tg's MC always creates.
+        if (SSaura == null)
+            Dm.@new<datum_controller_subsystem_processing_aura>();
         // M7 slice G1: a solar panel, tracker or control computer registers for COMSIG_SUN_MOVED on SSsun (solar.dm:38), which tg's MC always creates.
         if (SSsun == null)
             Dm.@new<datum_controller_subsystem_sun>();

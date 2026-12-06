@@ -118,3 +118,15 @@ maps: about 40 small subtypes of live types (ghost roles, spider structures, pos
 traps) and the old station (OS4, first part); the ruin defenders (living floor, flesh, mad piano, Cybersun AI core), the
 experimental cloner and the minebot (OS4, second part); the heretic and cult pieces, which wait for those antagonists.
 
+**OS4, first part: the rest of the space ruins' code and the old station (2026-12-06).** The rest of `spaceruin_code/` is
+whole (twenty pure-data files, live through their generated vars), with `oldstation/oldstation_fluff.dm`, `oldstation_mod.dm`
+(the MOD installer) and `oldstation_rnd.dm` (the R&D server on its shared `techweb/oldstation`); `TheDerelict.dm`'s vault
+controller, vault airlock and captain's log tape, `hauntedtradingpost.dm`'s AI shield, Cybersun SMES, invisible tripwire,
+self-destruct button and overloader trap, and `meateor.dm`'s corpse and flesh pod are finished. Made live for the ruin maps: the
+space and unused ghost roles, the spider structures and the viper (with `bonus_damage` and `defensive_mode`), the element
+injector and broken machine helpers, the contraband posters' `examine_more`, the institute note, cybernetics pamphlet and
+secret recipe, the cult robes, whetstone, pylon and emergency shield, the indestructible grille, the CTF table, the material
+airlock, the meat floor, sandy dirt and plasma lava. The CAS card decks stay inert (D343). Tests:
+`Offstation/SpaceRuinsCodeTests2` (29), one of them checking that every type the space ruin maps place is live but the excluded
+ones: the heretic and cult antagonist pieces, the ruin defenders, the experimental cloner, the minebot, the CAS decks.
+

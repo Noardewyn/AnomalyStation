@@ -2758,7 +2758,7 @@ proc	/datum/controller/global_vars	InitGlobalmafia_role_by_alignment	code/module
 proc	/datum/controller/global_vars	InitGlobalnecropolis_gate	code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:147		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfscpassword	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhhStorageTurf	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalhhMysteryRoomNumber	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalhhMysteryRoomNumber	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaluse_preloader	code/modules/mapping/preloader.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobal_preloader_attributes	code/modules/mapping/preloader.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobal_preloader_path	code/modules/mapping/preloader.dm:4		yes	full	proc root
@@ -5903,12 +5903,12 @@ proc	/datum/action/cooldown/mob_cooldown/create_legion_turrets	create	code/datum
 type	/datum/action/cooldown/mob_cooldown/dash	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/dash.dm:2	live	datum_action_cooldown_mob_cooldown_dash	1	0
 proc	/datum/action/cooldown/mob_cooldown/dash	Activate	code/datums/actions/mobs/dash.dm:10	target_atom	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/dash	dash_to	code/datums/actions/mobs/dash.dm:17	dash_target	yes	full	proc root
-type	/datum/action/cooldown/mob_cooldown/defensive_mode	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/defensive_mode.dm:3	inert	datum_action_cooldown_mob_cooldown_defensive_mode	0	0
-proc	/datum/action/cooldown/mob_cooldown/defensive_mode	Remove	code/datums/actions/mobs/defensive_mode.dm:14	remove_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/defensive_mode	Activate	code/datums/actions/mobs/defensive_mode.dm:21	target_atom	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/defensive_mode	activate_defence	code/datums/actions/mobs/defensive_mode.dm:28	owner_mob	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/defensive_mode	offence	code/datums/actions/mobs/defensive_mode.dm:36	owner_mob	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/defensive_mode	defence	code/datums/actions/mobs/defensive_mode.dm:45	owner_mob	no	-	proc root
+type	/datum/action/cooldown/mob_cooldown/defensive_mode	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/defensive_mode.dm:3	live	datum_action_cooldown_mob_cooldown_defensive_mode	1	0
+proc	/datum/action/cooldown/mob_cooldown/defensive_mode	Remove	code/datums/actions/mobs/defensive_mode.dm:14	remove_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/defensive_mode	Activate	code/datums/actions/mobs/defensive_mode.dm:21	target_atom	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/defensive_mode	activate_defence	code/datums/actions/mobs/defensive_mode.dm:28	owner_mob	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/defensive_mode	offence	code/datums/actions/mobs/defensive_mode.dm:36	owner_mob	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/defensive_mode	defence	code/datums/actions/mobs/defensive_mode.dm:45	owner_mob	yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown/fire_breath	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/fire_breath.dm:2	live	datum_action_cooldown_mob_cooldown_fire_breath	1	0
 proc	/datum/action/cooldown/mob_cooldown/fire_breath	Activate	code/datums/actions/mobs/fire_breath.dm:22	target_atom	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/fire_breath	attack_sequence	code/datums/actions/mobs/fire_breath.dm:30	target	yes	full	proc root
@@ -11540,10 +11540,10 @@ type	/datum/outfit/hotelstaff	/datum/outfit	code/modules/mob_spawn/ghost_roles/u
 type	/datum/outfit/hotelstaff/security	/datum/outfit/hotelstaff	code/modules/mob_spawn/ghost_roles/unused_roles.dm:78	live	datum_outfit_hotelstaff_security	0	0
 type	/datum/outfit/cryobartender	/datum/outfit	code/modules/mob_spawn/ghost_roles/unused_roles.dm:135	live	datum_outfit_cryobartender	0	0
 type	/datum/outfit/snowsyndie	/datum/outfit	code/modules/mob_spawn/ghost_roles/unused_roles.dm:257	live	datum_outfit_snowsyndie	0	0
-type	/datum/outfit/syndicatespace	/datum/outfit	code/modules/mob_spawn/ghost_roles/unused_roles.dm:305	inert	datum_outfit_syndicatespace	0	0
-proc	/datum/outfit/syndicatespace	post_equip	code/modules/mob_spawn/ghost_roles/unused_roles.dm:316	syndie_scum	no	-	proc
-type	/datum/outfit/syndicatespace/syndicrew	/datum/outfit/syndicatespace	code/modules/mob_spawn/ghost_roles/unused_roles.dm:320	inert	datum_outfit_syndicatespace_syndicrew	0	0
-type	/datum/outfit/syndicatespace/syndicaptain	/datum/outfit/syndicatespace	code/modules/mob_spawn/ghost_roles/unused_roles.dm:327	inert	datum_outfit_syndicatespace_syndicaptain	0	0
+type	/datum/outfit/syndicatespace	/datum/outfit	code/modules/mob_spawn/ghost_roles/unused_roles.dm:305	live	datum_outfit_syndicatespace	1	0
+proc	/datum/outfit/syndicatespace	post_equip	code/modules/mob_spawn/ghost_roles/unused_roles.dm:316	syndie_scum	yes	full	proc
+type	/datum/outfit/syndicatespace/syndicrew	/datum/outfit/syndicatespace	code/modules/mob_spawn/ghost_roles/unused_roles.dm:320	live	datum_outfit_syndicatespace_syndicrew	0	0
+type	/datum/outfit/syndicatespace/syndicaptain	/datum/outfit/syndicatespace	code/modules/mob_spawn/ghost_roles/unused_roles.dm:327	live	datum_outfit_syndicatespace_syndicaptain	0	0
 type	/datum/outfit/shuttle_nukie	/datum/outfit	code/modules/shuttle/shuttle_events/humans.dm:104	live	datum_outfit_shuttle_nukie	0	0
 type	/datum/outfit/butler	/datum/outfit	code/modules/spells/spell_types/summon/servant.dm:100	live	datum_outfit_butler	0	0
 type	/datum/pod_style	/datum	code/datums/pod_style.dm:5	live	datum_pod_style	0	0
@@ -23810,10 +23810,10 @@ proc	/datum/element/bombable_turf	detonate	code/datums/elements/bombable_turf.dm
 proc	/datum/element/bombable_turf	turf_changed	code/datums/elements/bombable_turf.dm:33	source	yes	full	proc root
 proc	/datum/element/bombable_turf	on_update_overlays	code/datums/elements/bombable_turf.dm:38	source,overlays	yes	full	proc root
 proc	/datum/element/bombable_turf	on_examined	code/datums/elements/bombable_turf.dm:43	source,user,examine_list	yes	full	proc root
-type	/datum/element/bonus_damage	/datum/element	code/datums/elements/bonus_damage.dm:6	inert	datum_element_bonus_damage	0	0
-proc	/datum/element/bonus_damage	Attach	code/datums/elements/bonus_damage.dm:10	target,damage_percentage,brute_damage_amount	no	-	proc
-proc	/datum/element/bonus_damage	Detach	code/datums/elements/bonus_damage.dm:19	source	no	-	proc
-proc	/datum/element/bonus_damage	attack_target	code/datums/elements/bonus_damage.dm:24	attacker,target,success	no	-	proc root
+type	/datum/element/bonus_damage	/datum/element	code/datums/elements/bonus_damage.dm:6	live	datum_element_bonus_damage	1	0
+proc	/datum/element/bonus_damage	Attach	code/datums/elements/bonus_damage.dm:10	target,damage_percentage,brute_damage_amount	yes	full	proc
+proc	/datum/element/bonus_damage	Detach	code/datums/elements/bonus_damage.dm:19	source	yes	full	proc
+proc	/datum/element/bonus_damage	attack_target	code/datums/elements/bonus_damage.dm:24	attacker,target,success	yes	full	proc root
 type	/datum/element/bsa_blocker	/datum/element	code/datums/elements/bsa_blocker.dm:3	live	datum_element_bsa_blocker	1	0
 proc	/datum/element/bsa_blocker	Attach	code/datums/elements/bsa_blocker.dm:3	target	yes	full	proc
 proc	/datum/element/bsa_blocker	block_bsa	code/datums/elements/bsa_blocker.dm:9		yes	full	proc root
@@ -55718,8 +55718,8 @@ proc	/mob/living/basic/spider/giant/tarantula	Initialize	code/modules/mob/living
 proc	/mob/living/basic/spider/giant/tarantula	Destroy	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:375		no	-	proc
 proc	/mob/living/basic/spider/giant/tarantula	ranged_secondary_attack	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:380	atom_target,modifiers	no	-	proc
 type	/mob/living/basic/spider/giant/tarantula/scrawny	/mob/living/basic/spider/giant/tarantula	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:525	inert	mob_living_basic_spider_giant_tarantula_scrawny	0	0
-type	/mob/living/basic/spider/giant/viper	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:390	inert	mob_living_basic_spider_giant_viper	0	0
-proc	/mob/living/basic/spider/giant/viper	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:410	mapload	no	-	proc
+type	/mob/living/basic/spider/giant/viper	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:390	live	mob_living_basic_spider_giant_viper	1	0
+proc	/mob/living/basic/spider/giant/viper	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:410	mapload	yes	full	proc
 type	/mob/living/basic/spider/giant/viper/wizard	/mob/living/basic/spider/giant/viper	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:555	inert	mob_living_basic_spider_giant_viper_wizard	0	0
 proc	/mob/living/basic/spider/giant/viper/wizard	Initialize	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:573	mapload	no	-	proc
 type	/mob/living/basic/spider/giant/midwife	/mob/living/basic/spider/giant	code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:423	inert	mob_living_basic_spider_giant_midwife	0	0
@@ -57372,8 +57372,8 @@ proc	/obj/item/clothing/head/changeling	attack_hand	code/modules/antagonists/cha
 proc	/obj/item/clothing/head/changeling	attack_paw	code/modules/antagonists/changeling/powers/transform.dm:73	user,modifiers	yes	full	proc
 type	/obj/item/clothing/head/hooded	/obj/item/clothing/head	code/modules/clothing/suits/toggles.dm:73	live	obj_item_clothing_head_hooded	0	0
 type	/obj/item/clothing/head/hooded/cult_hoodie	/obj/item/clothing/head/hooded	code/modules/antagonists/cult/cult_armor.dm:34	live	obj_item_clothing_head_hooded_cult_hoodie	0	0
-type	/obj/item/clothing/head/hooded/cult_hoodie/alt	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/cult/cult_armor.dm:66	inert	obj_item_clothing_head_hooded_cult_hoodie_alt	0	0
-proc	/obj/item/clothing/head/hooded/cult_hoodie/alt	Initialize	code/modules/antagonists/cult/cult_armor.dm:71	mapload	no	-	proc
+type	/obj/item/clothing/head/hooded/cult_hoodie/alt	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/cult/cult_armor.dm:66	live	obj_item_clothing_head_hooded_cult_hoodie_alt	1	0
+proc	/obj/item/clothing/head/hooded/cult_hoodie/alt	Initialize	code/modules/antagonists/cult/cult_armor.dm:71	mapload	yes	full	proc
 type	/obj/item/clothing/head/hooded/cult_hoodie/hardened	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/cult/cult_armor.dm:173	inert	obj_item_clothing_head_hooded_cult_hoodie_hardened	0	0
 proc	/obj/item/clothing/head/hooded/cult_hoodie/hardened	Initialize	code/modules/antagonists/cult/cult_armor.dm:186	mapload	no	-	proc
 type	/obj/item/clothing/head/hooded/cult_hoodie/cult_shield	/obj/item/clothing/head/hooded/cult_hoodie	code/modules/antagonists/cult/cult_armor.dm:242	live	obj_item_clothing_head_hooded_cult_hoodie_cult_shield	0	0
@@ -58438,8 +58438,8 @@ proc	/obj/item/clothing/suit/hooded/ablative	on_hood_down	code/modules/clothing/
 type	/obj/item/clothing/suit/hooded/ian_costume	/obj/item/clothing/suit/hooded	code/modules/clothing/suits/costume.dm:368	live	obj_item_clothing_suit_hooded_ian_costume	1	0
 proc	/obj/item/clothing/suit/hooded/ian_costume	machine_wash	code/game/machinery/washing_machine.dm:298	washer	yes	full	proc
 type	/obj/item/clothing/suit/hooded/cultrobes	/obj/item/clothing/suit/hooded	code/modules/antagonists/cult/cult_armor.dm:7	live	obj_item_clothing_suit_hooded_cultrobes	0	0
-type	/obj/item/clothing/suit/hooded/cultrobes/alt	/obj/item/clothing/suit/hooded/cultrobes	code/modules/antagonists/cult/cult_armor.dm:55	inert	obj_item_clothing_suit_hooded_cultrobes_alt	0	0
-proc	/obj/item/clothing/suit/hooded/cultrobes/alt	Initialize	code/modules/antagonists/cult/cult_armor.dm:61	mapload	no	-	proc
+type	/obj/item/clothing/suit/hooded/cultrobes/alt	/obj/item/clothing/suit/hooded/cultrobes	code/modules/antagonists/cult/cult_armor.dm:55	live	obj_item_clothing_suit_hooded_cultrobes_alt	1	0
+proc	/obj/item/clothing/suit/hooded/cultrobes/alt	Initialize	code/modules/antagonists/cult/cult_armor.dm:61	mapload	yes	full	proc
 type	/obj/item/clothing/suit/hooded/cultrobes/alt/ghost	/obj/item/clothing/suit/hooded/cultrobes/alt	code/modules/antagonists/cult/cult_armor.dm:77	inert	obj_item_clothing_suit_hooded_cultrobes_alt_ghost	0	0
 proc	/obj/item/clothing/suit/hooded/cultrobes/alt/ghost	Initialize	code/modules/antagonists/cult/cult_armor.dm:79	mapload	no	-	proc
 type	/obj/item/clothing/suit/hooded/cultrobes/hardened	/obj/item/clothing/suit/hooded/cultrobes	code/modules/antagonists/cult/cult_armor.dm:89	inert	obj_item_clothing_suit_hooded_cultrobes_hardened	0	0
@@ -60766,8 +60766,8 @@ type	/obj/item/paper/crumpled/ruins/bigderelict1/manifest	/obj/item/paper/crumpl
 type	/obj/item/paper/crumpled/ruins/bigderelict1/coward	/obj/item/paper/crumpled/ruins/bigderelict1	code/modules/mapfluff/ruins/spaceruin_code/bigderelict1.dm:7	live	obj_item_paper_crumpled_ruins_bigderelict1_coward	0	0
 type	/obj/item/paper/crumpled/ruins/derelict_sulaco	/obj/item/paper/crumpled/ruins	(implied by a subtype's path)	live	obj_item_paper_crumpled_ruins_derelict_sulaco	0	0
 type	/obj/item/paper/crumpled/ruins/derelict_sulaco/captain	/obj/item/paper/crumpled/ruins/derelict_sulaco	code/modules/mapfluff/ruins/spaceruin_code/derelict_sulaco.dm:4	live	obj_item_paper_crumpled_ruins_derelict_sulaco_captain	0	0
-type	/obj/item/paper/crumpled/ruins/note_institute	/obj/item/paper/crumpled/ruins	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:651	inert	obj_item_paper_crumpled_ruins_note_institute	0	0
-proc	/obj/item/paper/crumpled/ruins/note_institute	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:653	mapload	no	-	proc
+type	/obj/item/paper/crumpled/ruins/note_institute	/obj/item/paper/crumpled/ruins	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:651	live	obj_item_paper_crumpled_ruins_note_institute	1	0
+proc	/obj/item/paper/crumpled/ruins/note_institute	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:653	mapload	yes	full	proc
 type	/obj/item/paper/crumpled/ruins/postdocs_memo	/obj/item/paper/crumpled/ruins	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:664	live	obj_item_paper_crumpled_ruins_postdocs_memo	0	0
 type	/obj/item/paper/crumpled/ruins/hotel_note	/obj/item/paper/crumpled/ruins	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:672	live	obj_item_paper_crumpled_ruins_hotel_note	0	0
 type	/obj/item/paper/crumpled/ruins/originalcontent	/obj/item/paper/crumpled/ruins	code/modules/mapfluff/ruins/spaceruin_code/originalcontent.dm:4	live	obj_item_paper_crumpled_ruins_originalcontent	0	0
@@ -60777,12 +60777,12 @@ type	/obj/item/paper/pamphlet	/obj/item/paper	code/modules/awaymissions/pamphlet
 type	/obj/item/paper/pamphlet/radstorm	/obj/item/paper/pamphlet	code/modules/awaymissions/pamphlet.dm:7	live	obj_item_paper_pamphlet_radstorm	0	0
 type	/obj/item/paper/pamphlet/violent_video_games	/obj/item/paper/pamphlet	code/modules/awaymissions/pamphlet.dm:14	live	obj_item_paper_pamphlet_violent_video_games	0	0
 type	/obj/item/paper/pamphlet/gateway	/obj/item/paper/pamphlet	code/modules/awaymissions/pamphlet.dm:19	live	obj_item_paper_pamphlet_gateway	0	1
-type	/obj/item/paper/pamphlet/cybernetics	/obj/item/paper/pamphlet	code/modules/awaymissions/pamphlet.dm:51	inert	obj_item_paper_pamphlet_cybernetics	0	0
-proc	/obj/item/paper/pamphlet/cybernetics	Initialize	code/modules/awaymissions/pamphlet.dm:58	mapload	no	-	proc
-proc	/obj/item/paper/pamphlet/cybernetics	update_desc	code/modules/awaymissions/pamphlet.dm:63	updates	no	-	proc
-proc	/obj/item/paper/pamphlet/cybernetics	Destroy	code/modules/awaymissions/pamphlet.dm:67		no	-	proc
-proc	/obj/item/paper/pamphlet/cybernetics	Exited	code/modules/awaymissions/pamphlet.dm:71	gone,direction	no	-	proc
-proc	/obj/item/paper/pamphlet/cybernetics	attack_self	code/modules/awaymissions/pamphlet.dm:77	user,modifiers	no	-	proc
+type	/obj/item/paper/pamphlet/cybernetics	/obj/item/paper/pamphlet	code/modules/awaymissions/pamphlet.dm:51	live	obj_item_paper_pamphlet_cybernetics	1	0
+proc	/obj/item/paper/pamphlet/cybernetics	Initialize	code/modules/awaymissions/pamphlet.dm:58	mapload	yes	full	proc
+proc	/obj/item/paper/pamphlet/cybernetics	update_desc	code/modules/awaymissions/pamphlet.dm:63	updates	yes	full	proc
+proc	/obj/item/paper/pamphlet/cybernetics	Destroy	code/modules/awaymissions/pamphlet.dm:67		yes	full	proc
+proc	/obj/item/paper/pamphlet/cybernetics	Exited	code/modules/awaymissions/pamphlet.dm:71	gone,direction	yes	full	proc
+proc	/obj/item/paper/pamphlet/cybernetics	attack_self	code/modules/awaymissions/pamphlet.dm:77	user,modifiers	yes	full	proc
 type	/obj/item/paper/pamphlet/centcom	/obj/item/paper/pamphlet	(implied by a subtype's path)	live	obj_item_paper_pamphlet_centcom	0	0
 type	/obj/item/paper/pamphlet/centcom/visitor_info	/obj/item/paper/pamphlet/centcom	code/modules/awaymissions/mission_code/centcomAway.dm:40	live	obj_item_paper_pamphlet_centcom_visitor_info	0	0
 type	/obj/item/paper/pamphlet/ruin	/obj/item/paper/pamphlet	(implied by a subtype's path)	live	obj_item_paper_pamphlet_ruin	0	0
@@ -60814,10 +60814,10 @@ proc	/obj/item/paper/employment_contract	Initialize	code/modules/paperwork/contr
 type	/obj/item/paper/construction	/obj/item/paper	code/modules/paperwork/paper.dm:913	live	obj_item_paper_construction	1	0
 proc	/obj/item/paper/construction	Initialize	code/modules/paperwork/paper.dm:916	mapload	yes	full	proc
 type	/obj/item/paper/natural	/obj/item/paper	code/modules/paperwork/paper.dm:923	live	obj_item_paper_natural	0	0
-type	/obj/item/paper/secretrecipe	/obj/item/paper	code/modules/reagents/chemistry/recipes/special.dm:231	inert	obj_item_paper_secretrecipe	0	0
-proc	/obj/item/paper/secretrecipe	Initialize	code/modules/reagents/chemistry/recipes/special.dm:235	mapload	no	-	proc
-proc	/obj/item/paper/secretrecipe	ui_static_data	code/modules/reagents/chemistry/recipes/special.dm:243	user	no	-	proc
-proc	/obj/item/paper/secretrecipe	UpdateInfo	code/modules/reagents/chemistry/recipes/special.dm:255		no	-	proc root
+type	/obj/item/paper/secretrecipe	/obj/item/paper	code/modules/reagents/chemistry/recipes/special.dm:231	live	obj_item_paper_secretrecipe	1	0
+proc	/obj/item/paper/secretrecipe	Initialize	code/modules/reagents/chemistry/recipes/special.dm:235	mapload	yes	full	proc
+proc	/obj/item/paper/secretrecipe	ui_static_data	code/modules/reagents/chemistry/recipes/special.dm:243	user	yes	full	proc
+proc	/obj/item/paper/secretrecipe	UpdateInfo	code/modules/reagents/chemistry/recipes/special.dm:255		yes	full	proc root
 type	/obj/item/paper/secretrecipe/gorgium	/obj/item/paper/secretrecipe	code/modules/reagents/chemistry/recipes/special.dm:298	inert	obj_item_paper_secretrecipe_gorgium	0	0
 proc	/obj/item/paper/secretrecipe/gorgium	Initialize	code/modules/reagents/chemistry/recipes/special.dm:301	mapload	no	-	proc
 type	/obj/item/paper/secretrecipe/metalgen	/obj/item/paper/secretrecipe	code/modules/reagents/chemistry/recipes/special.dm:308	inert	obj_item_paper_secretrecipe_metalgen	0	0
@@ -76191,8 +76191,8 @@ type	/obj/item/sharpener	/obj/item	code/game/objects/items/sharpener.dm:10	live	
 proc	/obj/item/sharpener	item_interaction	code/game/objects/items/sharpener.dm:26	user,tool,modifiers	yes	full	proc
 proc	/obj/item/sharpener	update_name	code/game/objects/items/sharpener.dm:67		yes	full	proc
 type	/obj/item/sharpener/super	/obj/item/sharpener	code/game/objects/items/sharpener.dm:80	live	obj_item_sharpener_super	0	0
-type	/obj/item/sharpener/cult	/obj/item/sharpener	code/modules/antagonists/cult/cult_items.dm:568	inert	obj_item_sharpener_cult	0	0
-proc	/obj/item/sharpener/cult	update_icon_state	code/modules/antagonists/cult/cult_items.dm:577		no	-	proc
+type	/obj/item/sharpener/cult	/obj/item/sharpener	code/modules/antagonists/cult/cult_items.dm:568	live	obj_item_sharpener_cult	1	0
+proc	/obj/item/sharpener/cult	update_icon_state	code/modules/antagonists/cult/cult_items.dm:577		yes	full	proc
 type	/obj/item/target	/obj/item	code/game/objects/items/shooting_range.dm:2	live	obj_item_target	1	1
 proc	/obj/item/target	welder_act	code/game/objects/items/shooting_range.dm:12	user,tool	yes	full	proc
 proc	/obj/item/target	update_overlays	code/game/objects/items/shooting_range.dm:19		yes	full	proc
@@ -77048,8 +77048,8 @@ type	/obj/item/tape/dyed	/obj/item/tape	code/game/objects/items/devices/tapereco
 type	/obj/item/tape/frozen	/obj/item/tape	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:2	inert	obj_item_tape_frozen	0	0
 proc	/obj/item/tape/frozen	Initialize	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:45	mapload	no	-	proc
 type	/obj/item/tape/comms_wall	/obj/item/tape	code/modules/mapfluff/ruins/icemoonruin_code/commsagent.dm:50	live	obj_item_tape_comms_wall	0	0
-type	/obj/item/tape/captains_log	/obj/item/tape	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:189	inert	obj_item_tape_captains_log	0	0
-proc	/obj/item/tape/captains_log	Initialize	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:316	mapload	no	-	proc
+type	/obj/item/tape/captains_log	/obj/item/tape	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:189	live	obj_item_tape_captains_log	1	0
+proc	/obj/item/tape/captains_log	Initialize	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:316	mapload	yes	full	proc
 type	/obj/item/batterer	/obj/item	code/game/objects/items/devices/traitordevices.dm:19	live	obj_item_batterer	1	0
 proc	/obj/item/batterer	attack_self	code/game/objects/items/devices/traitordevices.dm:36	user,flag,emp	yes	full	proc
 type	/obj/item/healthanalyzer	/obj/item	code/game/objects/items/devices/scanners/health_analyzer.dm:7	base	obj_item_healthanalyzer	1	1
@@ -84112,8 +84112,8 @@ type	/obj/machinery/door/airlock/external/glass/ruin	/obj/machinery/door/airlock
 type	/obj/machinery/door/airlock/centcom	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2362	live	obj_machinery_door_airlock_centcom	0	0
 type	/obj/machinery/door/airlock/grunge	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2371	live	obj_machinery_door_airlock_grunge	0	1
 type	/obj/machinery/door/airlock/vault	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2380	live	obj_machinery_door_airlock_vault	0	1
-type	/obj/machinery/door/airlock/vault/derelict	/obj/machinery/door/airlock/vault	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:164	inert	obj_machinery_door_airlock_vault_derelict	0	0
-proc	/obj/machinery/door/airlock/vault/derelict	screwdriver_act	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:172	user,tool	no	-	proc
+type	/obj/machinery/door/airlock/vault/derelict	/obj/machinery/door/airlock/vault	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:164	live	obj_machinery_door_airlock_vault_derelict	1	0
+proc	/obj/machinery/door/airlock/vault/derelict	screwdriver_act	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:172	user,tool	yes	full	proc
 type	/obj/machinery/door/airlock/hatch	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2393	live	obj_machinery_door_airlock_hatch	0	1
 type	/obj/machinery/door/airlock/maintenance_hatch	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2401	live	obj_machinery_door_airlock_maintenance_hatch	0	1
 type	/obj/machinery/door/airlock/highsecurity	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2411	live	obj_machinery_door_airlock_highsecurity	0	1
@@ -84139,10 +84139,10 @@ type	/obj/machinery/door/airlock/cult/unruned/friendly	/obj/machinery/door/airlo
 type	/obj/machinery/door/airlock/cult/unruned/glass	/obj/machinery/door/airlock/cult/unruned	code/game/machinery/doors/airlock.dm:2542	live	obj_machinery_door_airlock_cult_unruned_glass	0	0
 type	/obj/machinery/door/airlock/cult/unruned/glass/friendly	/obj/machinery/door/airlock/cult/unruned/glass	code/game/machinery/doors/airlock.dm:2546	live	obj_machinery_door_airlock_cult_unruned_glass_friendly	0	0
 type	/obj/machinery/door/airlock/cult/weak	/obj/machinery/door/airlock/cult	code/game/machinery/doors/airlock.dm:2549	live	obj_machinery_door_airlock_cult_weak	0	0
-type	/obj/machinery/door/airlock/material	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2558	inert	obj_machinery_door_airlock_material	0	0
-proc	/obj/machinery/door/airlock/material	close	code/game/machinery/doors/airlock.dm:2563	forced,force_crush	no	-	proc
-proc	/obj/machinery/door/airlock/material	prepare_deconstruction_assembly	code/game/machinery/doors/airlock.dm:2572	assembly	no	-	proc
-type	/obj/machinery/door/airlock/material/glass	/obj/machinery/door/airlock/material	code/game/machinery/doors/airlock.dm:2577	inert	obj_machinery_door_airlock_material_glass	0	0
+type	/obj/machinery/door/airlock/material	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2558	live	obj_machinery_door_airlock_material	1	0
+proc	/obj/machinery/door/airlock/material	close	code/game/machinery/doors/airlock.dm:2563	forced,force_crush	yes	full	proc
+proc	/obj/machinery/door/airlock/material	prepare_deconstruction_assembly	code/game/machinery/doors/airlock.dm:2572	assembly	yes	full	proc
+type	/obj/machinery/door/airlock/material/glass	/obj/machinery/door/airlock/material	code/game/machinery/doors/airlock.dm:2577	live	obj_machinery_door_airlock_material_glass	0	0
 type	/obj/machinery/door/airlock/multi_tile	/obj/machinery/door/airlock	code/game/machinery/doors/airlock.dm:2583	live	obj_machinery_door_airlock_multi_tile	1	0
 proc	/obj/machinery/door/airlock/multi_tile	setDir	code/game/machinery/doors/airlock.dm:2590	newdir	yes	full	proc
 proc	/obj/machinery/door/airlock/multi_tile	narsie_act	code/game/machinery/doors/airlock.dm:2609		yes	full	proc
@@ -84932,8 +84932,8 @@ proc	/obj/machinery/power/smes	emp_act	code/modules/power/smes.dm:519	severity	y
 proc	/obj/machinery/power/smes	can_terminal_dismantle	code/modules/power/terminal.dm:44		yes	full	proc
 type	/obj/machinery/power/smes/magical	/obj/machinery/power/smes	code/modules/power/smes.dm:553	live	obj_machinery_power_smes_magical	1	0
 proc	/obj/machinery/power/smes/magical	adjust_charge	code/modules/power/smes.dm:556	charge_adjust	yes	full	proc
-type	/obj/machinery/power/smes/magical/cybersun	/obj/machinery/power/smes/magical	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:128	inert	obj_machinery_power_smes_magical_cybersun	0	0
-proc	/obj/machinery/power/smes/magical/cybersun	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:133	mapload	no	-	proc
+type	/obj/machinery/power/smes/magical/cybersun	/obj/machinery/power/smes/magical	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:128	live	obj_machinery_power_smes_magical_cybersun	1	0
+proc	/obj/machinery/power/smes/magical/cybersun	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:133	mapload	yes	full	proc
 type	/obj/machinery/power/smes/super	/obj/machinery/power/smes	code/modules/power/smes.dm:535	live	obj_machinery_power_smes_super	0	1
 type	/obj/machinery/power/smes/super/full	/obj/machinery/power/smes/super	code/modules/power/smes.dm:540	live	obj_machinery_power_smes_super_full	0	1
 type	/obj/machinery/power/smes/full	/obj/machinery/power/smes	code/modules/power/smes.dm:543	live	obj_machinery_power_smes_full	0	1
@@ -86777,19 +86777,19 @@ proc	/obj/machinery/computer/libraryconsole/bookmanagement	attempt_print	code/mo
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_bible	code/modules/library/lib_machines.dm:642		yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_poster	code/modules/library/lib_machines.dm:651	poster_name	yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_book	code/modules/library/lib_machines.dm:657	id	yes	full	proc root
-type	/obj/machinery/computer/vaultcontroller	/obj/machinery/computer	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:46	inert	obj_machinery_computer_vaultcontroller	0	0
-proc	/obj/machinery/computer/vaultcontroller	process	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:68		no	-	proc
-proc	/obj/machinery/computer/vaultcontroller	update_cable	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:76		no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	find_airlocks	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:81		no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	attempt_siphon	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:92		no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	cycle_close	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:99	A	no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	cycle_open	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:106	A	no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	lock_vault	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:112		no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	unlock_vault	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:121		no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	activate_lock	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:130		no	-	proc root
-proc	/obj/machinery/computer/vaultcontroller	ui_interact	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:140	user,ui	no	-	proc
-proc	/obj/machinery/computer/vaultcontroller	ui_act	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:147	action,params,ui,state	no	-	proc
-proc	/obj/machinery/computer/vaultcontroller	ui_data	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:155		no	-	proc
+type	/obj/machinery/computer/vaultcontroller	/obj/machinery/computer	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:46	live	obj_machinery_computer_vaultcontroller	1	0
+proc	/obj/machinery/computer/vaultcontroller	process	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:68		yes	full	proc
+proc	/obj/machinery/computer/vaultcontroller	update_cable	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:76		yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	find_airlocks	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:81		yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	attempt_siphon	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:92		yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	cycle_close	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:99	A	yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	cycle_open	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:106	A	yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	lock_vault	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:112		yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	unlock_vault	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:121		yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	activate_lock	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:130		yes	full	proc root
+proc	/obj/machinery/computer/vaultcontroller	ui_interact	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:140	user,ui	yes	full	proc
+proc	/obj/machinery/computer/vaultcontroller	ui_act	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:147	action,params,ui,state	yes	full	proc
+proc	/obj/machinery/computer/vaultcontroller	ui_data	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:155		yes	full	proc
 type	/obj/machinery/computer/monitor	/obj/machinery/computer	code/modules/power/monitor.dm:4	live	obj_machinery_computer_monitor	1	1
 proc	/obj/machinery/computer/monitor	examine	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:63	user	yes	full	proc
 proc	/obj/machinery/computer/monitor	Initialize	code/modules/power/monitor.dm:20	mapload	yes	full	proc
@@ -87005,15 +87005,15 @@ type	/obj/machinery/button/door/atmos_test_room_mainvent_1	/obj/machinery/button
 type	/obj/machinery/button/door/atmos_test_room_mainvent_2	/obj/machinery/button/door	code/game/machinery/buttons.dm:434	live	obj_machinery_button_door_atmos_test_room_mainvent_2	0	0
 type	/obj/machinery/button/door/incinerator_vent_syndicatelava_main	/obj/machinery/button/door	code/game/machinery/buttons.dm:439	live	obj_machinery_button_door_incinerator_vent_syndicatelava_main	0	0
 type	/obj/machinery/button/door/incinerator_vent_syndicatelava_aux	/obj/machinery/button/door	code/game/machinery/buttons.dm:444	live	obj_machinery_button_door_incinerator_vent_syndicatelava_aux	0	0
-type	/obj/machinery/button/door/invisible_tripwire	/obj/machinery/button/door	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:141	inert	obj_machinery_button_door_invisible_tripwire	0	0
-proc	/obj/machinery/button/door/invisible_tripwire	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:161	mapload	no	-	proc
-proc	/obj/machinery/button/door/invisible_tripwire	find_and_mount_on_atom	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:173	mark_for_late_init,late_init	no	-	proc
-proc	/obj/machinery/button/door/invisible_tripwire	post_machine_initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:176		no	-	proc
-proc	/obj/machinery/button/door/invisible_tripwire	MatchedLinks	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:182	id,partners	no	-	proc
-proc	/obj/machinery/button/door/invisible_tripwire	on_entered	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:188	source,victim	no	-	proc root
-proc	/obj/machinery/button/door/invisible_tripwire	tripwire_triggered	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:200	victim	no	-	proc root
-type	/obj/machinery/button/door/selfdestructs	/obj/machinery/button/door	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210	inert	obj_machinery_button_door_selfdestructs	0	0
-proc	/obj/machinery/button/door/selfdestructs	attempt_press	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:213	user	no	-	proc
+type	/obj/machinery/button/door/invisible_tripwire	/obj/machinery/button/door	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:141	live	obj_machinery_button_door_invisible_tripwire	1	0
+proc	/obj/machinery/button/door/invisible_tripwire	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:161	mapload	yes	full	proc
+proc	/obj/machinery/button/door/invisible_tripwire	find_and_mount_on_atom	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:173	mark_for_late_init,late_init	yes	full	proc
+proc	/obj/machinery/button/door/invisible_tripwire	post_machine_initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:176		yes	full	proc
+proc	/obj/machinery/button/door/invisible_tripwire	MatchedLinks	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:182	id,partners	yes	full	proc
+proc	/obj/machinery/button/door/invisible_tripwire	on_entered	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:188	source,victim	yes	full	proc root
+proc	/obj/machinery/button/door/invisible_tripwire	tripwire_triggered	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:200	victim	yes	full	proc root
+type	/obj/machinery/button/door/selfdestructs	/obj/machinery/button/door	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210	live	obj_machinery_button_door_selfdestructs	1	0
+proc	/obj/machinery/button/door/selfdestructs	attempt_press	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:213	user	yes	full	proc
 type	/obj/machinery/button/massdriver	/obj/machinery/button	code/game/machinery/buttons.dm:449	live	obj_machinery_button_massdriver	0	0
 type	/obj/machinery/button/massdriver/indestructible	/obj/machinery/button/massdriver	code/game/machinery/buttons.dm:456	live	obj_machinery_button_massdriver_indestructible	0	0
 type	/obj/machinery/button/ignition	/obj/machinery/button	code/game/machinery/buttons.dm:459	live	obj_machinery_button_ignition	0	1
@@ -92829,20 +92829,20 @@ proc	/obj/machinery/skill_station	remove_skillchip	code/modules/library/skill_le
 proc	/obj/machinery/skill_station	toggle_chip_active	code/modules/library/skill_learning/skill_station.dm:175	to_be_toggled	yes	full	proc root
 proc	/obj/machinery/skill_station	ui_data	code/modules/library/skill_learning/skill_station.dm:197	user	yes	full	proc
 proc	/obj/machinery/skill_station	ui_act	code/modules/library/skill_learning/skill_station.dm:255	action,params,ui,state	yes	full	proc
-type	/obj/machinery/mod_installer	/obj/machinery	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2	inert	obj_machinery_mod_installer	0	0
-proc	/obj/machinery/mod_installer	Initialize	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:22	mapload	no	-	proc
-proc	/obj/machinery/mod_installer	Destroy	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:28		no	-	proc
-proc	/obj/machinery/mod_installer	set_busy	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:32	status,working_icon	no	-	proc root
-proc	/obj/machinery/mod_installer	play_install_sound	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:37		no	-	proc root
-proc	/obj/machinery/mod_installer	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:40		no	-	proc
-proc	/obj/machinery/mod_installer	update_overlays	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:44		no	-	proc
-proc	/obj/machinery/mod_installer	start_process	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:51		no	-	proc root
-proc	/obj/machinery/mod_installer	complete_process	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:62		no	-	proc root
-proc	/obj/machinery/mod_installer	finish_completion	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:79		no	-	proc root
-proc	/obj/machinery/mod_installer	open_machine	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:83	drop,density_to_set	no	-	proc
-proc	/obj/machinery/mod_installer	close_machine	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:89	target,density_to_set	no	-	proc
-proc	/obj/machinery/mod_installer	relaymove	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:96	user,direction	no	-	proc
-proc	/obj/machinery/mod_installer	interact	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:109	user	no	-	proc
+type	/obj/machinery/mod_installer	/obj/machinery	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2	live	obj_machinery_mod_installer	1	0
+proc	/obj/machinery/mod_installer	Initialize	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:22	mapload	yes	full	proc
+proc	/obj/machinery/mod_installer	Destroy	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:28		yes	full	proc
+proc	/obj/machinery/mod_installer	set_busy	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:32	status,working_icon	yes	full	proc root
+proc	/obj/machinery/mod_installer	play_install_sound	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:37		yes	full	proc root
+proc	/obj/machinery/mod_installer	update_icon_state	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:40		yes	full	proc
+proc	/obj/machinery/mod_installer	update_overlays	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:44		yes	full	proc
+proc	/obj/machinery/mod_installer	start_process	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:51		yes	full	proc root
+proc	/obj/machinery/mod_installer	complete_process	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:62		yes	full	proc root
+proc	/obj/machinery/mod_installer	finish_completion	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:79		yes	full	proc root
+proc	/obj/machinery/mod_installer	open_machine	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:83	drop,density_to_set	yes	full	proc
+proc	/obj/machinery/mod_installer	close_machine	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:89	target,density_to_set	yes	full	proc
+proc	/obj/machinery/mod_installer	relaymove	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:96	user,direction	yes	full	proc
+proc	/obj/machinery/mod_installer	interact	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:109	user	yes	full	proc
 type	/obj/machinery/rnd	/obj/machinery	code/modules/research/rdmachines.dm:6	live	obj_machinery_rnd	1	1
 proc	/obj/machinery/rnd	Initialize	code/modules/research/rdmachines.dm:22	mapload	yes	full	proc
 proc	/obj/machinery/rnd	post_machine_initialize	code/modules/research/rdmachines.dm:27		yes	full	proc
@@ -92877,11 +92877,11 @@ proc	/obj/machinery/rnd/server	fix_emp	code/modules/research/server.dm:85		yes	f
 proc	/obj/machinery/rnd/server	toggle_disable	code/modules/research/server.dm:90	user	yes	full	proc root
 proc	/obj/machinery/rnd/server	get_status_text	code/modules/research/server.dm:96		yes	full	proc root
 proc	/obj/machinery/rnd/server	multitool_act	code/modules/research/server.dm:110	user,tool	yes	full	proc
-type	/obj/machinery/rnd/server/oldstation	/obj/machinery/rnd/server	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2	inert	obj_machinery_rnd_server_oldstation	0	0
-proc	/obj/machinery/rnd/server/oldstation	Initialize	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:6	mapload	no	-	proc
-proc	/obj/machinery/rnd/server/oldstation	add_context	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:12	source,context,held_item,user	no	-	proc
-proc	/obj/machinery/rnd/server/oldstation	examine	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:19	user	no	-	proc
-proc	/obj/machinery/rnd/server/oldstation	item_interaction	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:27	user,tool,modifiers	no	-	proc
+type	/obj/machinery/rnd/server/oldstation	/obj/machinery/rnd/server	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2	live	obj_machinery_rnd_server_oldstation	1	0
+proc	/obj/machinery/rnd/server/oldstation	Initialize	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:6	mapload	yes	full	proc
+proc	/obj/machinery/rnd/server/oldstation	add_context	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:12	source,context,held_item,user	yes	full	proc
+proc	/obj/machinery/rnd/server/oldstation	examine	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:19	user	yes	full	proc
+proc	/obj/machinery/rnd/server/oldstation	item_interaction	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:27	user,tool,modifiers	yes	full	proc
 type	/obj/machinery/rnd/server/master	/obj/machinery/rnd/server	code/modules/research/server.dm:119	live	obj_machinery_rnd_server_master	1	1
 proc	/obj/machinery/rnd/server/master	ninjadrain_act	code/modules/mod/modules/modules_ninja.dm:346	ninja,hacking_module	stub	deferred	proc
 proc	/obj/machinery/rnd/server/master	ninjadrain_charge	code/modules/mod/modules/modules_ninja.dm:358	ninja,hacking_module	stub	deferred	proc
@@ -97758,14 +97758,14 @@ type	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate	/obj/effect/mob_s
 proc	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate	special	code/modules/mob_spawn/ghost_roles/mining_roles.dm:294	new_spawn,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate	code/modules/mob_spawn/ghost_roles/mining_roles.dm:299	live	obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/icemoon	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms	code/modules/mob_spawn/ghost_roles/mining_roles.dm:346	live	obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_icemoon	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/space	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms	code/modules/mob_spawn/ghost_roles/space_roles.dm:87	inert	obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_space	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/space	Initialize	code/modules/mob_spawn/ghost_roles/space_roles.dm:91	mapload	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/oldstation	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/space_roles.dm:4	inert	obj_effect_mob_spawn_ghost_role_human_oldstation	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/oldstation	create	code/modules/mob_spawn/ghost_roles/space_roles.dm:19	mob_possessor,newname,apply_prefs	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/oldstation	Destroy	code/modules/mob_spawn/ghost_roles/space_roles.dm:31		no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/oldstation/sec	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:37	inert	obj_effect_mob_spawn_ghost_role_human_oldstation_sec	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/oldstation/eng	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:51	inert	obj_effect_mob_spawn_ghost_role_human_oldstation_eng	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/oldstation/sci	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:72	inert	obj_effect_mob_spawn_ghost_role_human_oldstation_sci	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/space	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms	code/modules/mob_spawn/ghost_roles/space_roles.dm:87	live	obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_space	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/space	Initialize	code/modules/mob_spawn/ghost_roles/space_roles.dm:91	mapload	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/oldstation	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/space_roles.dm:4	live	obj_effect_mob_spawn_ghost_role_human_oldstation	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/oldstation	create	code/modules/mob_spawn/ghost_roles/space_roles.dm:19	mob_possessor,newname,apply_prefs	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/oldstation	Destroy	code/modules/mob_spawn/ghost_roles/space_roles.dm:31		yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/oldstation/sec	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:37	live	obj_effect_mob_spawn_ghost_role_human_oldstation_sec	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/oldstation/eng	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:51	live	obj_effect_mob_spawn_ghost_role_human_oldstation_eng	0	0
+type	/obj/effect/mob_spawn/ghost_role/human/oldstation/sci	/obj/effect/mob_spawn/ghost_role/human/oldstation	code/modules/mob_spawn/ghost_roles/space_roles.dm:72	live	obj_effect_mob_spawn_ghost_role_human_oldstation_sci	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/syndicate	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:91	live	obj_effect_mob_spawn_ghost_role_human_syndicate	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	/obj/effect/mob_spawn/ghost_role/human/syndicate	code/modules/mob_spawn/ghost_roles/space_roles.dm:100	inert	obj_effect_mob_spawn_ghost_role_human_syndicate_battlecruiser	0	0
 proc	/obj/effect/mob_spawn/ghost_role/human/syndicate/battlecruiser	allow_spawn	code/modules/mob_spawn/ghost_roles/space_roles.dm:115	user,silent	no	-	proc
@@ -97792,10 +97792,10 @@ type	/obj/effect/mob_spawn/ghost_role/human/doctor	/obj/effect/mob_spawn/ghost_r
 type	/obj/effect/mob_spawn/ghost_role/human/doctor/alive	/obj/effect/mob_spawn/ghost_role/human/doctor	code/modules/mob_spawn/ghost_roles/unused_roles.dm:210	inert	obj_effect_mob_spawn_ghost_role_human_doctor_alive	0	0
 proc	/obj/effect/mob_spawn/ghost_role/human/doctor/alive	equip	code/modules/mob_spawn/ghost_roles/unused_roles.dm:210	doctor	no	-	proc
 type	/obj/effect/mob_spawn/ghost_role/human/snow_operative	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:244	live	obj_effect_mob_spawn_ghost_role_human_snow_operative	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:270	inert	obj_effect_mob_spawn_ghost_role_human_syndicatespace	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:282	new_spawn,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/syndicatespace/captain	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	code/modules/mob_spawn/ghost_roles/unused_roles.dm:291	inert	obj_effect_mob_spawn_ghost_role_human_syndicatespace_captain	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/syndicatespace/captain	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:300		no	-	proc
+type	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/unused_roles.dm:270	live	obj_effect_mob_spawn_ghost_role_human_syndicatespace	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	special	code/modules/mob_spawn/ghost_roles/unused_roles.dm:282	new_spawn,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/syndicatespace/captain	/obj/effect/mob_spawn/ghost_role/human/syndicatespace	code/modules/mob_spawn/ghost_roles/unused_roles.dm:291	live	obj_effect_mob_spawn_ghost_role_human_syndicatespace_captain	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/syndicatespace/captain	Destroy	code/modules/mob_spawn/ghost_roles/unused_roles.dm:300		yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/drone	/obj/effect/mob_spawn/ghost_role	code/modules/mob/living/basic/drone/drones_as_items.dm:8	live	obj_effect_mob_spawn_ghost_role_drone	1	0
 proc	/obj/effect/mob_spawn/ghost_role/drone	Initialize	code/modules/mob/living/basic/drone/drones_as_items.dm:25	mapload	yes	full	proc
 proc	/obj/effect/mob_spawn/ghost_role/drone	allow_spawn	code/modules/mob/living/basic/drone/drones_as_items.dm:38	user,silent	yes	full	proc
@@ -97854,8 +97854,8 @@ type	/obj/effect/mob_spawn/corpse/human/roroco_packing	/obj/effect/mob_spawn/cor
 type	/obj/effect/mob_spawn/corpse/human/roroco_processing	/obj/effect/mob_spawn/corpse/human	code/modules/mapfluff/ruins/icemoonruin_code/roroco.dm:81	live	obj_effect_mob_spawn_corpse_human_roroco_processing	0	0
 type	/obj/effect/mob_spawn/corpse/human/laborer	/obj/effect/mob_spawn/corpse/human	code/modules/mapfluff/ruins/spaceruin_code/crashedship.dm:28	live	obj_effect_mob_spawn_corpse_human_laborer	0	0
 type	/obj/effect/mob_spawn/corpse/human/tigercultist	/obj/effect/mob_spawn/corpse/human	code/modules/mob_spawn/corpses/mob_corpses.dm:111	live	obj_effect_mob_spawn_corpse_human_tigercultist	0	0
-type	/obj/effect/mob_spawn/corpse/human/tigercultist/perforated	/obj/effect/mob_spawn/corpse/human/tigercultist	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:14	inert	obj_effect_mob_spawn_corpse_human_tigercultist_perforated	0	0
-proc	/obj/effect/mob_spawn/corpse/human/tigercultist/perforated	special	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:14	spawned_human,mob_possessor,apply_prefs	no	-	proc
+type	/obj/effect/mob_spawn/corpse/human/tigercultist/perforated	/obj/effect/mob_spawn/corpse/human/tigercultist	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:14	live	obj_effect_mob_spawn_corpse_human_tigercultist_perforated	1	0
+proc	/obj/effect/mob_spawn/corpse/human/tigercultist/perforated	special	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:14	spawned_human,mob_possessor,apply_prefs	yes	full	proc
 type	/obj/effect/mob_spawn/corpse/human/waystation	/obj/effect/mob_spawn/corpse/human	(implied by a subtype's path)	live	obj_effect_mob_spawn_corpse_human_waystation	0	0
 type	/obj/effect/mob_spawn/corpse/human/waystation/cargo_technician	/obj/effect/mob_spawn/corpse/human/waystation	code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:78	live	obj_effect_mob_spawn_corpse_human_waystation_cargo_technician	0	0
 type	/obj/effect/mob_spawn/corpse/human/waystation/quartermaster	/obj/effect/mob_spawn/corpse/human/waystation	code/modules/mapfluff/ruins/spaceruin_code/waystation.dm:82	live	obj_effect_mob_spawn_corpse_human_waystation_quartermaster	0	0
@@ -98733,10 +98733,10 @@ type	/obj/effect/mapping_helpers/atom_injector/component_injector	/obj/effect/ma
 proc	/obj/effect/mapping_helpers/atom_injector/component_injector	check_validity	code/modules/mapping/mapping_helpers.dm:785		no	-	proc
 proc	/obj/effect/mapping_helpers/atom_injector/component_injector	inject	code/modules/mapping/mapping_helpers.dm:790	target	no	-	proc
 proc	/obj/effect/mapping_helpers/atom_injector/component_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:795		no	-	proc
-type	/obj/effect/mapping_helpers/atom_injector/element_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:801	inert	obj_effect_mapping_helpers_atom_injector_element_injector	0	0
-proc	/obj/effect/mapping_helpers/atom_injector/element_injector	check_validity	code/modules/mapping/mapping_helpers.dm:808		no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/element_injector	inject	code/modules/mapping/mapping_helpers.dm:813	target	no	-	proc
-proc	/obj/effect/mapping_helpers/atom_injector/element_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:818		no	-	proc
+type	/obj/effect/mapping_helpers/atom_injector/element_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:801	live	obj_effect_mapping_helpers_atom_injector_element_injector	1	0
+proc	/obj/effect/mapping_helpers/atom_injector/element_injector	check_validity	code/modules/mapping/mapping_helpers.dm:808		yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/element_injector	inject	code/modules/mapping/mapping_helpers.dm:813	target	yes	full	proc
+proc	/obj/effect/mapping_helpers/atom_injector/element_injector	generate_stack_trace	code/modules/mapping/mapping_helpers.dm:818		yes	full	proc
 type	/obj/effect/mapping_helpers/atom_injector/trait_injector	/obj/effect/mapping_helpers/atom_injector	code/modules/mapping/mapping_helpers.dm:824	inert	obj_effect_mapping_helpers_atom_injector_trait_injector	0	0
 proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	check_validity	code/modules/mapping/mapping_helpers.dm:829		no	-	proc
 proc	/obj/effect/mapping_helpers/atom_injector/trait_injector	inject	code/modules/mapping/mapping_helpers.dm:838	target	no	-	proc
@@ -98776,10 +98776,10 @@ type	/obj/effect/mapping_helpers/broken_floor	/obj/effect/mapping_helpers	code/m
 proc	/obj/effect/mapping_helpers/broken_floor	LateInitialize	code/modules/mapping/mapping_helpers.dm:1279		yes	full	proc
 type	/obj/effect/mapping_helpers/burnt_floor	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1285	live	obj_effect_mapping_helpers_burnt_floor	1	1
 proc	/obj/effect/mapping_helpers/burnt_floor	LateInitialize	code/modules/mapping/mapping_helpers.dm:1291		yes	full	proc
-type	/obj/effect/mapping_helpers/broken_machine	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1298	inert	obj_effect_mapping_helpers_broken_machine	0	0
-proc	/obj/effect/mapping_helpers/broken_machine	Initialize	code/modules/mapping/mapping_helpers.dm:1302	mapload	no	-	proc
-proc	/obj/effect/mapping_helpers/broken_machine	LateInitialize	code/modules/mapping/mapping_helpers.dm:1317		no	-	proc
-proc	/obj/effect/mapping_helpers/broken_machine	payload	code/modules/mapping/mapping_helpers.dm:1327	target	no	-	proc root
+type	/obj/effect/mapping_helpers/broken_machine	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1298	live	obj_effect_mapping_helpers_broken_machine	1	0
+proc	/obj/effect/mapping_helpers/broken_machine	Initialize	code/modules/mapping/mapping_helpers.dm:1302	mapload	yes	full	proc
+proc	/obj/effect/mapping_helpers/broken_machine	LateInitialize	code/modules/mapping/mapping_helpers.dm:1317		yes	full	proc
+proc	/obj/effect/mapping_helpers/broken_machine	payload	code/modules/mapping/mapping_helpers.dm:1327	target	yes	full	proc root
 type	/obj/effect/mapping_helpers/damaged_window	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1335	live	obj_effect_mapping_helpers_damaged_window	1	0
 proc	/obj/effect/mapping_helpers/damaged_window	Initialize	code/modules/mapping/mapping_helpers.dm:1343	mapload	yes	full	proc
 proc	/obj/effect/mapping_helpers/damaged_window	LateInitialize	code/modules/mapping/mapping_helpers.dm:1350		yes	full	proc
@@ -98827,11 +98827,11 @@ type	/obj/effect/mapping_helpers/blessing/invisible	/obj/effect/mapping_helpers/
 type	/obj/effect/smooths_with_walls	/obj/effect	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:117	live	obj_effect_smooths_with_walls	0	0
 type	/obj/effect/gluttony	/obj/effect	code/modules/mapfluff/ruins/objects_and_mobs/sin_ruins.dm:4	live	obj_effect_gluttony	1	0
 proc	/obj/effect/gluttony	CanAllowThrough	code/modules/mapfluff/ruins/objects_and_mobs/sin_ruins.dm:12	mover,border_dir	yes	full	proc
-type	/obj/effect/overloader_trap	/obj/effect	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:222	inert	obj_effect_overloader_trap	0	0
-proc	/obj/effect/overloader_trap	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:265	mapload	no	-	proc
-proc	/obj/effect/overloader_trap	HasProximity	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:274	target	no	-	proc
-proc	/obj/effect/overloader_trap	trap_alerted	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:291		no	-	proc root
-proc	/obj/effect/overloader_trap	trap_effect	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:298		no	-	proc root
+type	/obj/effect/overloader_trap	/obj/effect	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:222	live	obj_effect_overloader_trap	1	0
+proc	/obj/effect/overloader_trap	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:265	mapload	yes	full	proc
+proc	/obj/effect/overloader_trap	HasProximity	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:274	target	yes	full	proc
+proc	/obj/effect/overloader_trap	trap_alerted	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:291		yes	full	proc root
+proc	/obj/effect/overloader_trap	trap_effect	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:298		yes	full	proc root
 type	/obj/effect/puzzle_death_signal_holder	/obj/effect	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:61	live	obj_effect_puzzle_death_signal_holder	1	0
 proc	/obj/effect/puzzle_death_signal_holder	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:64	mapload,listened,id,queue_size	yes	full	proc
 proc	/obj/effect/puzzle_death_signal_holder	on_death	code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:71	source	yes	full	proc root
@@ -100025,10 +100025,10 @@ proc	/obj/structure/emergency_shield/regenerating	Initialize	code/game/machinery
 proc	/obj/structure/emergency_shield/regenerating	Destroy	code/game/machinery/shieldgen.dm:63		yes	full	proc
 proc	/obj/structure/emergency_shield/regenerating	take_damage	code/game/machinery/shieldgen.dm:67	damage,damage_type,damage_flag,sound_effect,attack_dir	yes	full	proc
 proc	/obj/structure/emergency_shield/regenerating	process	code/game/machinery/shieldgen.dm:73	seconds_per_tick	yes	full	proc
-type	/obj/structure/emergency_shield/cult	/obj/structure/emergency_shield	code/game/machinery/shieldgen.dm:80	inert	obj_structure_emergency_shield_cult	0	0
-proc	/obj/structure/emergency_shield/cult	Initialize	code/game/machinery/shieldgen.dm:85	mapload	no	-	proc
-type	/obj/structure/emergency_shield/cult/narsie	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:90	inert	obj_structure_emergency_shield_cult_narsie	0	0
-type	/obj/structure/emergency_shield/cult/weak	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:95	inert	obj_structure_emergency_shield_cult_weak	0	0
+type	/obj/structure/emergency_shield/cult	/obj/structure/emergency_shield	code/game/machinery/shieldgen.dm:80	live	obj_structure_emergency_shield_cult	1	0
+proc	/obj/structure/emergency_shield/cult	Initialize	code/game/machinery/shieldgen.dm:85	mapload	yes	full	proc
+type	/obj/structure/emergency_shield/cult/narsie	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:90	live	obj_structure_emergency_shield_cult_narsie	0	0
+type	/obj/structure/emergency_shield/cult/weak	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:95	live	obj_structure_emergency_shield_cult_weak	0	0
 type	/obj/structure/emergency_shield/cult/barrier	/obj/structure/emergency_shield/cult	code/game/machinery/shieldgen.dm:103	inert	obj_structure_emergency_shield_cult_barrier	0	0
 proc	/obj/structure/emergency_shield/cult/barrier	attack_hand	code/game/machinery/shieldgen.dm:108	user,modifiers	no	-	proc
 proc	/obj/structure/emergency_shield/cult/barrier	attack_animal	code/game/machinery/shieldgen.dm:111	user,modifiers	no	-	proc
@@ -100560,13 +100560,13 @@ type	/obj/structure/sign/poster/contraband/moffuchis_pizza/directional/north	/ob
 type	/obj/structure/sign/poster/contraband/moffuchis_pizza/directional/south	/obj/structure/sign/poster/contraband/moffuchis_pizza/directional	code/game/objects/effects/posters/contraband.dm:387	live	obj_structure_sign_poster_contraband_moffuchis_pizza_directional_south	0	0
 type	/obj/structure/sign/poster/contraband/moffuchis_pizza/directional/east	/obj/structure/sign/poster/contraband/moffuchis_pizza/directional	code/game/objects/effects/posters/contraband.dm:387	live	obj_structure_sign_poster_contraband_moffuchis_pizza_directional_east	0	0
 type	/obj/structure/sign/poster/contraband/moffuchis_pizza/directional/west	/obj/structure/sign/poster/contraband/moffuchis_pizza/directional	code/game/objects/effects/posters/contraband.dm:387	live	obj_structure_sign_poster_contraband_moffuchis_pizza_directional_west	0	0
-type	/obj/structure/sign/poster/contraband/donk_co	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:390	inert	obj_structure_sign_poster_contraband_donk_co	0	0
-proc	/obj/structure/sign/poster/contraband/donk_co	examine_more	code/game/objects/effects/posters/contraband.dm:394	user	no	-	proc
-type	/obj/structure/sign/poster/contraband/donk_co/directional	/obj/structure/sign/poster/contraband/donk_co	code/game/objects/effects/posters/contraband.dm:402	inert	obj_structure_sign_poster_contraband_donk_co_directional	0	0
-type	/obj/structure/sign/poster/contraband/donk_co/directional/north	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	inert	obj_structure_sign_poster_contraband_donk_co_directional_north	0	0
-type	/obj/structure/sign/poster/contraband/donk_co/directional/south	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	inert	obj_structure_sign_poster_contraband_donk_co_directional_south	0	0
-type	/obj/structure/sign/poster/contraband/donk_co/directional/east	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	inert	obj_structure_sign_poster_contraband_donk_co_directional_east	0	0
-type	/obj/structure/sign/poster/contraband/donk_co/directional/west	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	inert	obj_structure_sign_poster_contraband_donk_co_directional_west	0	0
+type	/obj/structure/sign/poster/contraband/donk_co	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:390	live	obj_structure_sign_poster_contraband_donk_co	1	0
+proc	/obj/structure/sign/poster/contraband/donk_co	examine_more	code/game/objects/effects/posters/contraband.dm:394	user	yes	full	proc
+type	/obj/structure/sign/poster/contraband/donk_co/directional	/obj/structure/sign/poster/contraband/donk_co	code/game/objects/effects/posters/contraband.dm:402	live	obj_structure_sign_poster_contraband_donk_co_directional	0	0
+type	/obj/structure/sign/poster/contraband/donk_co/directional/north	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	live	obj_structure_sign_poster_contraband_donk_co_directional_north	0	0
+type	/obj/structure/sign/poster/contraband/donk_co/directional/south	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	live	obj_structure_sign_poster_contraband_donk_co_directional_south	0	0
+type	/obj/structure/sign/poster/contraband/donk_co/directional/east	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	live	obj_structure_sign_poster_contraband_donk_co_directional_east	0	0
+type	/obj/structure/sign/poster/contraband/donk_co/directional/west	/obj/structure/sign/poster/contraband/donk_co/directional	code/game/objects/effects/posters/contraband.dm:402	live	obj_structure_sign_poster_contraband_donk_co_directional_west	0	0
 type	/obj/structure/sign/poster/contraband/cybersun_six_hundred	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:405	live	obj_structure_sign_poster_contraband_cybersun_six_hundred	0	0
 type	/obj/structure/sign/poster/contraband/cybersun_six_hundred/directional	/obj/structure/sign/poster/contraband/cybersun_six_hundred	code/game/objects/effects/posters/contraband.dm:409	live	obj_structure_sign_poster_contraband_cybersun_six_hundred_directional	0	0
 type	/obj/structure/sign/poster/contraband/cybersun_six_hundred/directional/north	/obj/structure/sign/poster/contraband/cybersun_six_hundred/directional	code/game/objects/effects/posters/contraband.dm:409	live	obj_structure_sign_poster_contraband_cybersun_six_hundred_directional_north	0	0
@@ -100659,13 +100659,13 @@ type	/obj/structure/sign/poster/contraband/triumphal_arch/directional/north	/obj
 type	/obj/structure/sign/poster/contraband/triumphal_arch/directional/south	/obj/structure/sign/poster/contraband/triumphal_arch/directional	code/game/objects/effects/posters/contraband.dm:524	live	obj_structure_sign_poster_contraband_triumphal_arch_directional_south	0	0
 type	/obj/structure/sign/poster/contraband/triumphal_arch/directional/east	/obj/structure/sign/poster/contraband/triumphal_arch/directional	code/game/objects/effects/posters/contraband.dm:524	live	obj_structure_sign_poster_contraband_triumphal_arch_directional_east	0	0
 type	/obj/structure/sign/poster/contraband/triumphal_arch/directional/west	/obj/structure/sign/poster/contraband/triumphal_arch/directional	code/game/objects/effects/posters/contraband.dm:524	live	obj_structure_sign_poster_contraband_triumphal_arch_directional_west	0	0
-type	/obj/structure/sign/poster/contraband/mothic_rations	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:527	inert	obj_structure_sign_poster_contraband_mothic_rations	0	0
-proc	/obj/structure/sign/poster/contraband/mothic_rations	examine_more	code/game/objects/effects/posters/contraband.dm:531	user	no	-	proc
-type	/obj/structure/sign/poster/contraband/mothic_rations/directional	/obj/structure/sign/poster/contraband/mothic_rations	code/game/objects/effects/posters/contraband.dm:545	inert	obj_structure_sign_poster_contraband_mothic_rations_directional	0	0
-type	/obj/structure/sign/poster/contraband/mothic_rations/directional/north	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	inert	obj_structure_sign_poster_contraband_mothic_rations_directional_north	0	0
-type	/obj/structure/sign/poster/contraband/mothic_rations/directional/south	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	inert	obj_structure_sign_poster_contraband_mothic_rations_directional_south	0	0
-type	/obj/structure/sign/poster/contraband/mothic_rations/directional/east	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	inert	obj_structure_sign_poster_contraband_mothic_rations_directional_east	0	0
-type	/obj/structure/sign/poster/contraband/mothic_rations/directional/west	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	inert	obj_structure_sign_poster_contraband_mothic_rations_directional_west	0	0
+type	/obj/structure/sign/poster/contraband/mothic_rations	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:527	live	obj_structure_sign_poster_contraband_mothic_rations	1	0
+proc	/obj/structure/sign/poster/contraband/mothic_rations	examine_more	code/game/objects/effects/posters/contraband.dm:531	user	yes	full	proc
+type	/obj/structure/sign/poster/contraband/mothic_rations/directional	/obj/structure/sign/poster/contraband/mothic_rations	code/game/objects/effects/posters/contraband.dm:545	live	obj_structure_sign_poster_contraband_mothic_rations_directional	0	0
+type	/obj/structure/sign/poster/contraband/mothic_rations/directional/north	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	live	obj_structure_sign_poster_contraband_mothic_rations_directional_north	0	0
+type	/obj/structure/sign/poster/contraband/mothic_rations/directional/south	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	live	obj_structure_sign_poster_contraband_mothic_rations_directional_south	0	0
+type	/obj/structure/sign/poster/contraband/mothic_rations/directional/east	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	live	obj_structure_sign_poster_contraband_mothic_rations_directional_east	0	0
+type	/obj/structure/sign/poster/contraband/mothic_rations/directional/west	/obj/structure/sign/poster/contraband/mothic_rations/directional	code/game/objects/effects/posters/contraband.dm:545	live	obj_structure_sign_poster_contraband_mothic_rations_directional_west	0	0
 type	/obj/structure/sign/poster/contraband/wildcat	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:548	live	obj_structure_sign_poster_contraband_wildcat	0	0
 type	/obj/structure/sign/poster/contraband/wildcat/directional	/obj/structure/sign/poster/contraband/wildcat	code/game/objects/effects/posters/contraband.dm:552	live	obj_structure_sign_poster_contraband_wildcat_directional	0	0
 type	/obj/structure/sign/poster/contraband/wildcat/directional/north	/obj/structure/sign/poster/contraband/wildcat/directional	code/game/objects/effects/posters/contraband.dm:552	live	obj_structure_sign_poster_contraband_wildcat_directional_north	0	0
@@ -100703,13 +100703,13 @@ type	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional/north	/
 type	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional/south	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional	code/game/objects/effects/posters/contraband.dm:596	live	obj_structure_sign_poster_contraband_tipper_cream_soda_directional_south	0	0
 type	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional/east	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional	code/game/objects/effects/posters/contraband.dm:596	live	obj_structure_sign_poster_contraband_tipper_cream_soda_directional_east	0	0
 type	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional/west	/obj/structure/sign/poster/contraband/tipper_cream_soda/directional	code/game/objects/effects/posters/contraband.dm:596	live	obj_structure_sign_poster_contraband_tipper_cream_soda_directional_west	0	0
-type	/obj/structure/sign/poster/contraband/tea_over_tizira	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:599	inert	obj_structure_sign_poster_contraband_tea_over_tizira	0	0
-proc	/obj/structure/sign/poster/contraband/tea_over_tizira	examine_more	code/game/objects/effects/posters/contraband.dm:603	user	no	-	proc
-type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	/obj/structure/sign/poster/contraband/tea_over_tizira	code/game/objects/effects/posters/contraband.dm:613	inert	obj_structure_sign_poster_contraband_tea_over_tizira_directional	0	0
-type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/north	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	inert	obj_structure_sign_poster_contraband_tea_over_tizira_directional_north	0	0
-type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/south	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	inert	obj_structure_sign_poster_contraband_tea_over_tizira_directional_south	0	0
-type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/east	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	inert	obj_structure_sign_poster_contraband_tea_over_tizira_directional_east	0	0
-type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/west	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	inert	obj_structure_sign_poster_contraband_tea_over_tizira_directional_west	0	0
+type	/obj/structure/sign/poster/contraband/tea_over_tizira	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:599	live	obj_structure_sign_poster_contraband_tea_over_tizira	1	0
+proc	/obj/structure/sign/poster/contraband/tea_over_tizira	examine_more	code/game/objects/effects/posters/contraband.dm:603	user	yes	full	proc
+type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	/obj/structure/sign/poster/contraband/tea_over_tizira	code/game/objects/effects/posters/contraband.dm:613	live	obj_structure_sign_poster_contraband_tea_over_tizira_directional	0	0
+type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/north	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	live	obj_structure_sign_poster_contraband_tea_over_tizira_directional_north	0	0
+type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/south	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	live	obj_structure_sign_poster_contraband_tea_over_tizira_directional_south	0	0
+type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/east	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	live	obj_structure_sign_poster_contraband_tea_over_tizira_directional_east	0	0
+type	/obj/structure/sign/poster/contraband/tea_over_tizira/directional/west	/obj/structure/sign/poster/contraband/tea_over_tizira/directional	code/game/objects/effects/posters/contraband.dm:613	live	obj_structure_sign_poster_contraband_tea_over_tizira_directional_west	0	0
 type	/obj/structure/sign/poster/contraband/syndiemoth	/obj/structure/sign/poster/contraband	code/game/objects/effects/posters/contraband.dm:616	live	obj_structure_sign_poster_contraband_syndiemoth	0	0
 type	/obj/structure/sign/poster/contraband/syndiemoth/directional	/obj/structure/sign/poster/contraband/syndiemoth	code/game/objects/effects/posters/contraband.dm:620	live	obj_structure_sign_poster_contraband_syndiemoth_directional	0	0
 type	/obj/structure/sign/poster/contraband/syndiemoth/directional/north	/obj/structure/sign/poster/contraband/syndiemoth/directional	code/game/objects/effects/posters/contraband.dm:620	live	obj_structure_sign_poster_contraband_syndiemoth_directional_north	0	0
@@ -102026,16 +102026,16 @@ type	/obj/structure/spider/stickyweb/sealed	/obj/structure/spider/stickyweb	code
 proc	/obj/structure/spider/stickyweb/sealed	Initialize	code/game/objects/effects/spiderwebs.dm:169	mapload	yes	full	proc
 type	/obj/structure/spider/stickyweb/sealed/reflector	/obj/structure/spider/stickyweb/sealed	code/game/objects/effects/spiderwebs.dm:175	live	obj_structure_spider_stickyweb_sealed_reflector	0	0
 type	/obj/structure/spider/stickyweb/sealed/tough	/obj/structure/spider/stickyweb/sealed	code/game/objects/effects/spiderwebs.dm:189	live	obj_structure_spider_stickyweb_sealed_tough	0	0
-type	/obj/structure/spider/passage	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:203	inert	obj_structure_spider_passage	0	0
-proc	/obj/structure/spider/passage	Initialize	code/game/objects/effects/spiderwebs.dm:218	mapload	no	-	proc
-type	/obj/structure/spider/cocoon	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:226	inert	obj_structure_spider_cocoon	0	0
-proc	/obj/structure/spider/cocoon	Initialize	code/game/objects/effects/spiderwebs.dm:231	mapload	no	-	proc
-proc	/obj/structure/spider/cocoon	container_resist_act	code/game/objects/effects/spiderwebs.dm:235	user	no	-	proc
-proc	/obj/structure/spider/cocoon	Destroy	code/game/objects/effects/spiderwebs.dm:245		no	-	proc
-type	/obj/structure/spider/spikes	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:254	inert	obj_structure_spider_spikes	0	0
-proc	/obj/structure/spider/spikes	Initialize	code/game/objects/effects/spiderwebs.dm:266	mapload	no	-	proc
-type	/obj/structure/spider/effigy	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:274	inert	obj_structure_spider_effigy	0	0
-proc	/obj/structure/spider/effigy	Initialize	code/game/objects/effects/spiderwebs.dm:281	mapload	no	-	proc
+type	/obj/structure/spider/passage	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:203	live	obj_structure_spider_passage	1	0
+proc	/obj/structure/spider/passage	Initialize	code/game/objects/effects/spiderwebs.dm:218	mapload	yes	full	proc
+type	/obj/structure/spider/cocoon	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:226	live	obj_structure_spider_cocoon	1	0
+proc	/obj/structure/spider/cocoon	Initialize	code/game/objects/effects/spiderwebs.dm:231	mapload	yes	full	proc
+proc	/obj/structure/spider/cocoon	container_resist_act	code/game/objects/effects/spiderwebs.dm:235	user	yes	full	proc
+proc	/obj/structure/spider/cocoon	Destroy	code/game/objects/effects/spiderwebs.dm:245		yes	full	proc
+type	/obj/structure/spider/spikes	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:254	live	obj_structure_spider_spikes	1	0
+proc	/obj/structure/spider/spikes	Initialize	code/game/objects/effects/spiderwebs.dm:266	mapload	yes	full	proc
+type	/obj/structure/spider/effigy	/obj/structure/spider	code/game/objects/effects/spiderwebs.dm:274	live	obj_structure_spider_effigy	1	0
+proc	/obj/structure/spider/effigy	Initialize	code/game/objects/effects/spiderwebs.dm:281	mapload	yes	full	proc
 type	/obj/structure/spider/eggcluster	/obj/structure/spider	code/modules/mob_spawn/ghost_roles/spider_roles.dm:2	inert	obj_structure_spider_eggcluster	0	0
 proc	/obj/structure/spider/eggcluster	Initialize	code/modules/mob_spawn/ghost_roles/spider_roles.dm:9	mapload	no	-	proc
 proc	/obj/structure/spider/eggcluster	Destroy	code/modules/mob_spawn/ghost_roles/spider_roles.dm:14		no	-	proc
@@ -102669,12 +102669,12 @@ proc	/obj/structure/destructible/cult/item_dispenser/forge	setup_options	code/mo
 proc	/obj/structure/destructible/cult/item_dispenser/forge	extra_options	code/modules/antagonists/cult/cult_structure_forge.dm:38		no	-	proc
 proc	/obj/structure/destructible/cult/item_dispenser/forge	succcess_message	code/modules/antagonists/cult/cult_structure_forge.dm:49	user,spawned_item	no	-	proc
 type	/obj/structure/destructible/cult/item_dispenser/forge/engine	/obj/structure/destructible/cult/item_dispenser/forge	code/modules/antagonists/cult/cult_structure_forge.dm:53	inert	obj_structure_destructible_cult_item_dispenser_forge_engine	0	0
-type	/obj/structure/destructible/cult/pylon	/obj/structure/destructible/cult	code/modules/antagonists/cult/cult_structure_pylon.dm:3	inert	obj_structure_destructible_cult_pylon	0	0
-proc	/obj/structure/destructible/cult/pylon	Initialize	code/modules/antagonists/cult/cult_structure_pylon.dm:16	mapload	no	-	proc
-proc	/obj/structure/destructible/cult/pylon	Destroy	code/modules/antagonists/cult/cult_structure_pylon.dm:34		no	-	proc
-proc	/obj/structure/destructible/cult/pylon	process	code/modules/antagonists/cult/cult_structure_pylon.dm:38		no	-	proc
-proc	/obj/structure/destructible/cult/pylon	conceal	code/modules/antagonists/cult/cult_structure_pylon.dm:77		no	-	proc
-proc	/obj/structure/destructible/cult/pylon	reveal	code/modules/antagonists/cult/cult_structure_pylon.dm:81		no	-	proc
+type	/obj/structure/destructible/cult/pylon	/obj/structure/destructible/cult	code/modules/antagonists/cult/cult_structure_pylon.dm:3	live	obj_structure_destructible_cult_pylon	1	0
+proc	/obj/structure/destructible/cult/pylon	Initialize	code/modules/antagonists/cult/cult_structure_pylon.dm:16	mapload	yes	full	proc
+proc	/obj/structure/destructible/cult/pylon	Destroy	code/modules/antagonists/cult/cult_structure_pylon.dm:34		yes	full	proc
+proc	/obj/structure/destructible/cult/pylon	process	code/modules/antagonists/cult/cult_structure_pylon.dm:38		yes	full	proc
+proc	/obj/structure/destructible/cult/pylon	conceal	code/modules/antagonists/cult/cult_structure_pylon.dm:77		yes	full	proc
+proc	/obj/structure/destructible/cult/pylon	reveal	code/modules/antagonists/cult/cult_structure_pylon.dm:81		yes	full	proc
 type	/obj/structure/destructible/eldritch_crucible	/obj/structure/destructible	code/modules/antagonists/heretic/structures/mawed_crucible.dm:3	inert	obj_structure_destructible_eldritch_crucible	0	0
 proc	/obj/structure/destructible/eldritch_crucible	Initialize	code/modules/antagonists/heretic/structures/mawed_crucible.dm:22	mapload	no	-	proc
 proc	/obj/structure/destructible/eldritch_crucible	process	code/modules/antagonists/heretic/structures/mawed_crucible.dm:27	seconds_per_tick	no	-	proc
@@ -103401,8 +103401,8 @@ proc	/obj/structure/grille	hypotheticalShuttleMove	code/modules/shuttle/mobile_p
 proc	/obj/structure/grille	beforeShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:360	newT,rotation,move_mode,moving_dock	yes	full	proc
 type	/obj/structure/grille/broken	/obj/structure/grille	code/game/objects/structures/grille.dm:421	live	obj_structure_grille_broken	1	1
 proc	/obj/structure/grille/broken	Initialize	code/game/objects/structures/grille.dm:426	mapload	yes	full	proc
-type	/obj/structure/grille/indestructible	/obj/structure/grille	code/modules/awaymissions/mission_code/murderdome.dm:10	inert	obj_structure_grille_indestructible	0	0
-proc	/obj/structure/grille/indestructible	Initialize	code/modules/awaymissions/mission_code/murderdome.dm:15	mapload	no	-	proc
+type	/obj/structure/grille/indestructible	/obj/structure/grille	code/modules/awaymissions/mission_code/murderdome.dm:10	live	obj_structure_grille_indestructible	1	0
+proc	/obj/structure/grille/indestructible	Initialize	code/modules/awaymissions/mission_code/murderdome.dm:15	mapload	yes	full	proc
 type	/obj/structure/grille/tram	/obj/structure/grille	code/modules/transport/tram/tram_structures.dm:12	live	obj_structure_grille_tram	1	0
 proc	/obj/structure/grille/tram	Initialize	code/modules/transport/tram/tram_structures.dm:12	mapload	yes	full	proc
 type	/obj/structure/guillotine	/obj/structure	code/game/objects/structures/guillotine.dm:32	live	obj_structure_guillotine	1	0
@@ -103478,8 +103478,8 @@ type	/obj/structure/holosign/barrier/cyborg/hacked	/obj/structure/holosign/barri
 proc	/obj/structure/holosign/barrier/cyborg/hacked	cooldown	code/game/objects/structures/holosign.dm:302		yes	full	proc root
 proc	/obj/structure/holosign/barrier/cyborg/hacked	attack_hand	code/game/objects/structures/holosign.dm:305	user,modifiers	yes	full	proc
 proc	/obj/structure/holosign/barrier/cyborg/hacked	Bumped	code/game/objects/structures/holosign.dm:316	AM	yes	full	proc
-type	/obj/structure/holosign/barrier/cyborg/cybersun_ai_shield	/obj/structure/holosign/barrier/cyborg	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:119	inert	obj_structure_holosign_barrier_cyborg_cybersun_ai_shield	0	0
-proc	/obj/structure/holosign/barrier/cyborg/cybersun_ai_shield	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:121	mapload	no	-	proc
+type	/obj/structure/holosign/barrier/cyborg/cybersun_ai_shield	/obj/structure/holosign/barrier/cyborg	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:119	live	obj_structure_holosign_barrier_cyborg_cybersun_ai_shield	1	0
+proc	/obj/structure/holosign/barrier/cyborg/cybersun_ai_shield	Initialize	code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:121	mapload	yes	full	proc
 type	/obj/structure/holosign/barrier/medical	/obj/structure/holosign/barrier	code/game/objects/structures/holosign.dm:255	live	obj_structure_holosign_barrier_medical	1	0
 proc	/obj/structure/holosign/barrier/medical	CanAllowThrough	code/game/objects/structures/holosign.dm:263	mover,border_dir	yes	full	proc
 proc	/obj/structure/holosign/barrier/medical	Bumped	code/game/objects/structures/holosign.dm:274	AM	yes	full	proc
@@ -104333,8 +104333,8 @@ type	/obj/structure/table/reinforced/rglass	/obj/structure/table/reinforced	code
 type	/obj/structure/table/reinforced/plasmarglass	/obj/structure/table/reinforced	code/game/objects/structures/tables_racks.dm:866	live	obj_structure_table_reinforced_plasmarglass	0	0
 type	/obj/structure/table/reinforced/titaniumglass	/obj/structure/table/reinforced	code/game/objects/structures/tables_racks.dm:875	live	obj_structure_table_reinforced_titaniumglass	0	0
 type	/obj/structure/table/reinforced/plastitaniumglass	/obj/structure/table/reinforced	code/game/objects/structures/tables_racks.dm:885	live	obj_structure_table_reinforced_plastitaniumglass	0	1
-type	/obj/structure/table/reinforced/ctf	/obj/structure/table/reinforced	code/modules/capture_the_flag/ctf_game.dm:469	inert	obj_structure_table_reinforced_ctf	0	0
-proc	/obj/structure/table/reinforced/ctf	Initialize	code/modules/capture_the_flag/ctf_game.dm:471	mapload	no	-	proc
+type	/obj/structure/table/reinforced/ctf	/obj/structure/table/reinforced	code/modules/capture_the_flag/ctf_game.dm:469	live	obj_structure_table_reinforced_ctf	1	0
+proc	/obj/structure/table/reinforced/ctf	Initialize	code/modules/capture_the_flag/ctf_game.dm:471	mapload	yes	full	proc
 type	/obj/structure/table/bronze	/obj/structure/table	code/game/objects/structures/tables_racks.dm:841	live	obj_structure_table_bronze	1	0
 proc	/obj/structure/table/bronze	after_smash	code/game/objects/structures/tables_racks.dm:852	smashed_onto	yes	full	proc
 type	/obj/structure/table/optable	/obj/structure/table	code/game/objects/structures/tables_racks.dm:899	live	obj_structure_table_optable	1	1
@@ -105687,11 +105687,11 @@ type	/obj/structure/stone_tile/burnt	/obj/structure/stone_tile	code/modules/mapf
 type	/obj/structure/meateor_fluff	/obj/structure	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:43	live	obj_structure_meateor_fluff	1	0
 proc	/obj/structure/meateor_fluff	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:46	mapload	yes	full	proc
 proc	/obj/structure/meateor_fluff	play_attack_sound	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:50	damage_amount,damage_type,damage_flag	yes	full	proc
-type	/obj/structure/meateor_fluff/flesh_pod	/obj/structure/meateor_fluff	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:62	inert	obj_structure_meateor_fluff_flesh_pod	0	0
-proc	/obj/structure/meateor_fluff/flesh_pod	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:95	mapload	no	-	proc
-proc	/obj/structure/meateor_fluff/flesh_pod	item_interaction	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:99	user,tool,modifiers	no	-	proc
-proc	/obj/structure/meateor_fluff/flesh_pod	cut_open	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:107	user	no	-	proc root
-proc	/obj/structure/meateor_fluff/flesh_pod	atom_destruction	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:113	damage_flag	no	-	proc
+type	/obj/structure/meateor_fluff/flesh_pod	/obj/structure/meateor_fluff	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:62	live	obj_structure_meateor_fluff_flesh_pod	1	0
+proc	/obj/structure/meateor_fluff/flesh_pod	Initialize	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:95	mapload	yes	full	proc
+proc	/obj/structure/meateor_fluff/flesh_pod	item_interaction	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:99	user,tool,modifiers	yes	full	proc
+proc	/obj/structure/meateor_fluff/flesh_pod	cut_open	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:107	user	yes	full	proc root
+proc	/obj/structure/meateor_fluff/flesh_pod	atom_destruction	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:113	damage_flag	yes	full	proc
 type	/obj/structure/meateor_fluff/flesh_pod_open	/obj/structure/meateor_fluff	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:121	live	obj_structure_meateor_fluff_flesh_pod_open	1	0
 proc	/obj/structure/meateor_fluff/flesh_pod_open	atom_destruction	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:126	damage_flag	yes	full	proc
 type	/obj/structure/meateor_fluff/abandoned_headcrab_egg	/obj/structure/meateor_fluff	code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:132	live	obj_structure_meateor_fluff_abandoned_headcrab_egg	1	0
@@ -108731,12 +108731,12 @@ type	/turf/open/floor/plating/lavaland_atmos	/turf/open/floor/plating	code/game/
 type	/turf/open/floor/plating/elevatorshaft	/turf/open/floor/plating	code/game/turfs/open/floor/plating/misc_plating.dm:105	live	turf_open_floor_plating_elevatorshaft	0	0
 type	/turf/open/floor/plating/moon	/turf/open/floor/plating	code/modules/awaymissions/mission_code/moonoutpost19.dm:11	live	turf_open_floor_plating_moon	0	0
 type	/turf/open/floor/plating/co2_pressurized	/turf/open/floor/plating	code/modules/mapfluff/ruins/spaceruin_code/atmos_asteroid.dm:19	live	turf_open_floor_plating_co2_pressurized	0	0
-type	/turf/open/floor/material	/turf/open/floor	code/game/turfs/open/floor.dm:374	inert	turf_open_floor_material	0	0
-proc	/turf/open/floor/material	has_tile	code/game/turfs/open/floor.dm:379		no	-	proc
-proc	/turf/open/floor/material	spawn_tile	code/game/turfs/open/floor.dm:382		no	-	proc
-type	/turf/open/floor/material/meat	/turf/open/floor/material	code/game/turfs/open/floor/misc_floor.dm:351	inert	turf_open_floor_material_meat	0	0
-proc	/turf/open/floor/material/meat	Initialize	code/game/turfs/open/floor/misc_floor.dm:356	mapload	no	-	proc
-type	/turf/open/floor/material/meat/airless	/turf/open/floor/material/meat	code/game/turfs/open/floor/misc_floor.dm:361	inert	turf_open_floor_material_meat_airless	0	0
+type	/turf/open/floor/material	/turf/open/floor	code/game/turfs/open/floor.dm:374	live	turf_open_floor_material	1	0
+proc	/turf/open/floor/material	has_tile	code/game/turfs/open/floor.dm:379		yes	full	proc
+proc	/turf/open/floor/material	spawn_tile	code/game/turfs/open/floor.dm:382		yes	full	proc
+type	/turf/open/floor/material/meat	/turf/open/floor/material	code/game/turfs/open/floor/misc_floor.dm:351	live	turf_open_floor_material_meat	1	0
+proc	/turf/open/floor/material/meat	Initialize	code/game/turfs/open/floor/misc_floor.dm:356	mapload	yes	full	proc
+type	/turf/open/floor/material/meat/airless	/turf/open/floor/material/meat	code/game/turfs/open/floor/misc_floor.dm:361	live	turf_open_floor_material_meat_airless	0	0
 type	/turf/open/floor/catwalk_floor	/turf/open/floor	code/game/turfs/open/floor/catwalk_plating.dm:9	live	turf_open_floor_catwalk_floor	1	1
 proc	/turf/open/floor/catwalk_floor	Initialize	code/game/turfs/open/floor/catwalk_plating.dm:23	mapload	yes	full	proc
 proc	/turf/open/floor/catwalk_floor	examine	code/game/turfs/open/floor/catwalk_plating.dm:28	user	yes	full	proc
@@ -109644,9 +109644,9 @@ proc	/turf/open/misc/beach/coast	Initialize	code/game/turfs/open/sand.dm:74	mapl
 proc	/turf/open/misc/beach/coast	break_tile	code/game/turfs/open/sand.dm:78		yes	full	proc
 type	/turf/open/misc/beach/coast/corner	/turf/open/misc/beach/coast	code/game/turfs/open/sand.dm:83	live	turf_open_misc_beach_coast_corner	1	0
 proc	/turf/open/misc/beach/coast/corner	break_tile	code/game/turfs/open/sand.dm:86		yes	full	proc
-type	/turf/open/misc/sandy_dirt	/turf/open/misc	code/game/turfs/open/sand.dm:91	inert	turf_open_misc_sandy_dirt	0	0
-proc	/turf/open/misc/sandy_dirt	break_tile	code/game/turfs/open/sand.dm:106		no	-	proc
-proc	/turf/open/misc/sandy_dirt	broken_states	code/game/turfs/open/sand.dm:110		no	-	proc
+type	/turf/open/misc/sandy_dirt	/turf/open/misc	code/game/turfs/open/sand.dm:91	live	turf_open_misc_sandy_dirt	1	0
+proc	/turf/open/misc/sandy_dirt	break_tile	code/game/turfs/open/sand.dm:106		yes	full	proc
+proc	/turf/open/misc/sandy_dirt	broken_states	code/game/turfs/open/sand.dm:110		yes	full	proc
 type	/turf/open/misc/ironsand	/turf/open/misc	code/game/turfs/open/sand.dm:114	inert	turf_open_misc_ironsand	0	0
 proc	/turf/open/misc/ironsand	Initialize	code/game/turfs/open/sand.dm:124	mapload	no	-	proc
 type	/turf/open/misc/snow	/turf/open/misc	code/game/turfs/open/snow.dm:2	inert	turf_open_misc_snow	0	0
@@ -109688,13 +109688,13 @@ proc	/turf/open/lava	can_burn_stuff	code/game/turfs/open/lava.dm:283	burn_target
 proc	/turf/open/lava	do_burn	code/game/turfs/open/lava.dm:323	burn_target,seconds_per_tick	yes	full	proc root
 proc	/turf/open/lava	drop_contents_into_lava	code/game/turfs/open/lava.dm:358		yes	full	proc root
 proc	/turf/open/lava	can_cross_safely	code/game/turfs/open/lava.dm:366	crossing	yes	full	proc
-type	/turf/open/lava/plasma	/turf/open/lava	code/game/turfs/open/lava.dm:449	inert	turf_open_lava_plasma	0	0
-proc	/turf/open/lava/plasma	Initialize	code/game/turfs/open/lava.dm:463	mapload	no	-	proc
-proc	/turf/open/lava/plasma	do_burn	code/game/turfs/open/lava.dm:467	burn_target,seconds_per_tick	no	-	proc
-type	/turf/open/lava/plasma/ice_moon	/turf/open/lava/plasma	code/game/turfs/open/asteroid.dm:428	inert	turf_open_lava_plasma_ice_moon	0	0
-type	/turf/open/lava/plasma/mafia	/turf/open/lava/plasma	code/game/turfs/open/lava.dm:535	inert	turf_open_lava_plasma_mafia	0	0
-type	/turf/open/lava/plasma/station	/turf/open/lava/plasma	code/game/turfs/open/lava.dm:548	inert	turf_open_lava_plasma_station	0	0
-type	/turf/open/lava/plasma/virtual_domain	/turf/open/lava/plasma	code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:22	inert	turf_open_lava_plasma_virtual_domain	0	0
+type	/turf/open/lava/plasma	/turf/open/lava	code/game/turfs/open/lava.dm:449	live	turf_open_lava_plasma	1	0
+proc	/turf/open/lava/plasma	Initialize	code/game/turfs/open/lava.dm:463	mapload	yes	full	proc
+proc	/turf/open/lava/plasma	do_burn	code/game/turfs/open/lava.dm:467	burn_target,seconds_per_tick	yes	full	proc
+type	/turf/open/lava/plasma/ice_moon	/turf/open/lava/plasma	code/game/turfs/open/asteroid.dm:428	live	turf_open_lava_plasma_ice_moon	0	0
+type	/turf/open/lava/plasma/mafia	/turf/open/lava/plasma	code/game/turfs/open/lava.dm:535	live	turf_open_lava_plasma_mafia	0	0
+type	/turf/open/lava/plasma/station	/turf/open/lava/plasma	code/game/turfs/open/lava.dm:548	live	turf_open_lava_plasma_station	0	0
+type	/turf/open/lava/plasma/virtual_domain	/turf/open/lava/plasma	code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:22	live	turf_open_lava_plasma_virtual_domain	0	0
 type	/turf/open/lava/airless	/turf/open/lava	code/game/turfs/open/lava.dm:370	live	turf_open_lava_airless	0	0
 type	/turf/open/lava/smooth	/turf/open/lava	code/game/turfs/open/lava.dm:373	live	turf_open_lava_smooth	1	0
 proc	/turf/open/lava/smooth	bitmask_smooth	code/game/turfs/open/lava.dm:391		yes	full	proc

@@ -13334,9 +13334,9 @@ public partial class mob_living_basic_spider_giant_tarantula_scrawny : mob_livin
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:390
-[DmPath("/mob/living/basic/spider/giant/viper"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_viper : mob_living_basic_spider_giant
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:390 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/viper")]
+public partial class mob_living_basic_spider_giant_viper
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:390
     public mob_living_basic_spider_giant_viper()

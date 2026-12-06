@@ -9789,9 +9789,9 @@ public partial class datum_outfit_snowsyndie : datum_outfit
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:305
-[DmPath("/datum/outfit/syndicatespace"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_syndicatespace : datum_outfit
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:305 (the var block of a hand-written class)
+[DmPath("/datum/outfit/syndicatespace")]
+public partial class datum_outfit_syndicatespace
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:305
     public datum_outfit_syndicatespace()
@@ -9815,7 +9815,7 @@ public partial class datum_outfit_syndicatespace : datum_outfit
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:320
-[DmPath("/datum/outfit/syndicatespace/syndicrew"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/syndicatespace/syndicrew"), DmGeneratedOnly]
 public partial class datum_outfit_syndicatespace_syndicrew : datum_outfit_syndicatespace
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:320
@@ -9830,7 +9830,7 @@ public partial class datum_outfit_syndicatespace_syndicrew : datum_outfit_syndic
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:327
-[DmPath("/datum/outfit/syndicatespace/syndicaptain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/syndicatespace/syndicaptain"), DmGeneratedOnly]
 public partial class datum_outfit_syndicatespace_syndicaptain : datum_outfit_syndicatespace
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:327

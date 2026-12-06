@@ -14942,9 +14942,9 @@ public partial class obj_item_sharpener_super : obj_item_sharpener
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_items.dm:568
-[DmPath("/obj/item/sharpener/cult"), DmGeneratedOnly, DmInert]
-public partial class obj_item_sharpener_cult : obj_item_sharpener
+// tg: code/modules/antagonists/cult/cult_items.dm:568 (the var block of a hand-written class)
+[DmPath("/obj/item/sharpener/cult")]
+public partial class obj_item_sharpener_cult
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:568
     public obj_item_sharpener_cult()
@@ -20368,9 +20368,9 @@ public partial class obj_item_tape_comms_wall : obj_item_tape
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:189
-[DmPath("/obj/item/tape/captains_log"), DmGeneratedOnly, DmInert]
-public partial class obj_item_tape_captains_log : obj_item_tape
+// tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:189 (the var block of a hand-written class)
+[DmPath("/obj/item/tape/captains_log")]
+public partial class obj_item_tape_captains_log
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:189
     public obj_item_tape_captains_log()

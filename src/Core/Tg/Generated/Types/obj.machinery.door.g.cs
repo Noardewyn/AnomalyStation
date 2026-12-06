@@ -1019,9 +1019,9 @@ public partial class obj_machinery_door_airlock_vault : obj_machinery_door_airlo
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:164
-[DmPath("/obj/machinery/door/airlock/vault/derelict"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_door_airlock_vault_derelict : obj_machinery_door_airlock_vault
+// tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:164 (the var block of a hand-written class)
+[DmPath("/obj/machinery/door/airlock/vault/derelict")]
+public partial class obj_machinery_door_airlock_vault_derelict
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:164
     public obj_machinery_door_airlock_vault_derelict()
@@ -1273,9 +1273,9 @@ public partial class obj_machinery_door_airlock_cult_weak : obj_machinery_door_a
     }
 }
 
-// tg: code/game/machinery/doors/airlock.dm:2558
-[DmPath("/obj/machinery/door/airlock/material"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_door_airlock_material : obj_machinery_door_airlock
+// tg: code/game/machinery/doors/airlock.dm:2558 (the var block of a hand-written class)
+[DmPath("/obj/machinery/door/airlock/material")]
+public partial class obj_machinery_door_airlock_material
 {
     // tg: code/game/machinery/doors/airlock.dm:2558
     public obj_machinery_door_airlock_material()
@@ -1288,7 +1288,7 @@ public partial class obj_machinery_door_airlock_material : obj_machinery_door_ai
 }
 
 // tg: code/game/machinery/doors/airlock.dm:2577
-[DmPath("/obj/machinery/door/airlock/material/glass"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/door/airlock/material/glass"), DmGeneratedOnly]
 public partial class obj_machinery_door_airlock_material_glass : obj_machinery_door_airlock_material
 {
     // tg: code/game/machinery/doors/airlock.dm:2577

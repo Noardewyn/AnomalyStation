@@ -416,9 +416,9 @@ public partial class datum_action_cooldown_mob_cooldown_dash
     }
 }
 
-// tg: code/datums/actions/mobs/defensive_mode.dm:3
-[DmPath("/datum/action/cooldown/mob_cooldown/defensive_mode"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_defensive_mode : datum_action_cooldown_mob_cooldown
+// tg: code/datums/actions/mobs/defensive_mode.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/defensive_mode")]
+public partial class datum_action_cooldown_mob_cooldown_defensive_mode
 {
     public float defense_active = 0; // tg: code/datums/actions/mobs/defensive_mode.dm:10
     public Type modifier_type = typeof(datum_movespeed_modifier_viper_defensive); // tg: code/datums/actions/mobs/defensive_mode.dm:12

@@ -2930,3 +2930,32 @@ public partial class obj_machinery_door_airlock
         return dot;
     }
 }
+
+// Material Airlocks
+// tg: code/game/machinery/doors/airlock.dm:2558
+public partial class obj_machinery_door_airlock_material : obj_machinery_door_airlock
+{
+    // tg: code/game/machinery/doors/airlock.dm:2564
+    public override async DmTask<object> close(float? forced = null, params object[] __extra)
+    {
+        object dot = await base.close(forced, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        foreach (datum_material mat in Dm.each<datum_material>(custom_materials))
+        {
+            if (Dm.num(mat.alpha) < 255)
+            {
+                await set_opacity(FALSE);
+                break;
+            }
+        }
+        return dot;
+    }
+
+    // tg: code/game/machinery/doors/airlock.dm:2572
+    public override async DmTask prepare_deconstruction_assembly(obj_structure_door_assembly assembly = null)
+    {
+        await assembly.set_custom_materials(custom_materials);
+        await base.prepare_deconstruction_assembly(assembly);
+    }
+}

@@ -1056,9 +1056,9 @@ public partial class obj_machinery_power_smes_magical
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:128
-[DmPath("/obj/machinery/power/smes/magical/cybersun"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_power_smes_magical_cybersun : obj_machinery_power_smes_magical
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:128 (the var block of a hand-written class)
+[DmPath("/obj/machinery/power/smes/magical/cybersun")]
+public partial class obj_machinery_power_smes_magical_cybersun
 {
     public float donk_ai_slave = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:131
 

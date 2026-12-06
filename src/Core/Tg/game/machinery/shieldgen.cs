@@ -780,3 +780,15 @@ public partial class obj_machinery_shieldwall : obj_machinery
         return dot;
     }
 }
+
+// tg: code/game/machinery/shieldgen.dm:80
+public partial class obj_structure_emergency_shield_cult : obj_structure_emergency_shield
+{
+    // tg: code/game/machinery/shieldgen.dm:86
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_empprotection), EMP_PROTECT_SELF | EMP_NO_EXAMINE));
+        return dot;
+    }
+}

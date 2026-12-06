@@ -876,9 +876,9 @@ public partial class obj_machinery_button_door_incinerator_vent_syndicatelava_au
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:141
-[DmPath("/obj/machinery/button/door/invisible_tripwire"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_button_door_invisible_tripwire : obj_machinery_button_door
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:141 (the var block of a hand-written class)
+[DmPath("/obj/machinery/button/door/invisible_tripwire")]
+public partial class obj_machinery_button_door_invisible_tripwire
 {
     public float donk_ai_slave = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:147
     public float multiuse = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:149
@@ -899,9 +899,9 @@ public partial class obj_machinery_button_door_invisible_tripwire : obj_machiner
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210
-[DmPath("/obj/machinery/button/door/selfdestructs"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_button_door_selfdestructs : obj_machinery_button_door
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210 (the var block of a hand-written class)
+[DmPath("/obj/machinery/button/door/selfdestructs")]
+public partial class obj_machinery_button_door_selfdestructs
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210
     public obj_machinery_button_door_selfdestructs()
@@ -12850,31 +12850,13 @@ public partial class obj_machinery_skill_station
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2
-[DmPath("/obj/machinery/mod_installer"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_mod_installer : obj_machinery
+// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/obj/machinery/mod_installer")]
+public partial class obj_machinery_mod_installer
 {
     public float? busy = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:15
     public object busy_icon_state; // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:16
-    public Type mod_unit = typeof(obj_item_mod_control_pre_equipped_prototype); // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:18
     public float message_cooldown = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:20
-
-    // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2
-    public obj_machinery_mod_installer()
-    {
-        name = "modular outerwear device installator";
-        desc = "An ancient machine that mounts a MOD unit onto the occupant.";
-        icon = Dm.resource("icons/obj/machines/mod_installer.dmi");
-        icon_state = "mod_installer";
-        base_icon_state = "mod_installer";
-        layer = 3.3f;
-        use_power = 1;
-        anchored = 1;
-        density = 1;
-        obj_flags = 512;
-        idle_power_usage = 50;
-        active_power_usage = 300;
-    }
 }
 
 // tg: code/modules/research/rdmachines.dm:6 (the var block of a hand-written class)
@@ -12923,9 +12905,9 @@ public partial class obj_machinery_rnd_server
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2
-[DmPath("/obj/machinery/rnd/server/oldstation"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_rnd_server_oldstation : obj_machinery_rnd_server
+// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/rnd/server/oldstation")]
+public partial class obj_machinery_rnd_server_oldstation
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2
     public obj_machinery_rnd_server_oldstation()

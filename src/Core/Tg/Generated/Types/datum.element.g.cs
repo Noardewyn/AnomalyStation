@@ -371,9 +371,9 @@ public partial class datum_element_body_temp_sensitive
 [DmPath("/datum/element/bombable_turf")]
 public partial class datum_element_bombable_turf { }
 
-// tg: code/datums/elements/bonus_damage.dm:6
-[DmPath("/datum/element/bonus_damage"), DmGeneratedOnly, DmInert]
-public partial class datum_element_bonus_damage : datum_element
+// tg: code/datums/elements/bonus_damage.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/element/bonus_damage")]
+public partial class datum_element_bonus_damage
 {
     public object damage_percentage; // tg: code/datums/elements/bonus_damage.dm:6
     public object brute_damage_amount; // tg: code/datums/elements/bonus_damage.dm:8

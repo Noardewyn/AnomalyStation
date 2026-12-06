@@ -23,8 +23,10 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
 - **Tests**: build clean, `Offstation` and `Tools.Types` tests pass, the quick run passes. Meta suites wait for the end of the
   batch (with a visual check in game). The first quick run had 15 OutOfMemory failures: the heap cap sized from the free memory
   (11 GB then) still ran 16 tests at once; `FittedTestFramework` now lowers xUnit's thread count to the cap (also on main).
-- **Next: OS4** in two parts: (1) the rest of `spaceruin_code/`, the old station, and the inert small subtypes on the ruin maps;
-  (2) the ruin defenders, the experimental cloner, the minebot. Heretic and cult pieces stay out (antagonists not ported).
+- **OS4 first part** (same day): the rest of `spaceruin_code/`, the old station, the inert small subtypes on the ruin maps
+  (results in `offstation.md`); CAS decks stay inert (D343).
+- **Next: OS4 second part**: the ruin defenders, the experimental cloner, the minebot. Heretic and cult pieces stay out
+  (antagonists not ported). Then OS5 (custom shuttles), OS6 (CentCom), then the batch's Meta suites and the visual check.
 
 ## 2026-12-05 — D367: the off-station campaign, OS2 (the whiteship and its kin)
 

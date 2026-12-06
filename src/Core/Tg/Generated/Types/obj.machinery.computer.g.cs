@@ -6601,9 +6601,9 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:46
-[DmPath("/obj/machinery/computer/vaultcontroller"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_vaultcontroller : obj_machinery_computer
+// tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:46 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/vaultcontroller")]
+public partial class obj_machinery_computer_vaultcontroller
 {
     public string door_id = "derelictvault"; // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:55
     public obj_structure_cable attached_cable; // tg: code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:56

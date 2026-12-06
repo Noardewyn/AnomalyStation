@@ -81,6 +81,9 @@ internal sealed class MobRoom
                 Dm.@new<datum_controller_subsystem_processing>();
             if (SSpriority_effects == null)
                 Dm.@new<datum_controller_subsystem_processing_priority_effects>();
+            // A cult pylon's healing aura processes on SSaura (aura_healing.dm:75), which tg's MC always creates.
+            if (SSaura == null)
+                Dm.@new<datum_controller_subsystem_processing_aura>();
             TgToyRoom.InitializeSecurityLevel(); // gaps E2b: the dark matt-eor raises the alert at creation
             // M2 F1: a GAGS item's Initialize names its icons through SSgreyscale (atom_greyscale.dm:26), and an outfit takes its
             // items from SSwardrobe (outfit.dm:162); tg's MC always creates both, and the Master counts an SS_NO_INIT one initialized.

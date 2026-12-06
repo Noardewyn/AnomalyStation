@@ -4485,6 +4485,19 @@
 /obj/machinery/hydroponics	circuit	override	code/modules/hydroponics/hydroponics.dm:10	{"K":"type","N":0,"S":"/obj/item/circuitboard/machine/hydroponics"}
 /obj/machinery/hydroponics	interaction_flags_click	override	code/modules/hydroponics/hydroponics.dm:11	{"K":"num","N":32}
 /obj/machinery/hydroponics	use_power	override	code/modules/hydroponics/hydroponics.dm:12	{"K":"num","N":0}
+/obj/machinery/mod_installer	mod_unit	decl	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:18	{"K":"type","N":0,"S":"/obj/item/mod/control/pre_equipped/prototype"}
+/obj/machinery/mod_installer	name	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2	{"K":"str","N":0,"S":"modular outerwear device installator"}
+/obj/machinery/mod_installer	desc	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:3	{"K":"str","N":0,"S":"An ancient machine that mounts a MOD unit onto the occupant."}
+/obj/machinery/mod_installer	icon	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:4	{"K":"res","N":0,"S":"icons/obj/machines/mod_installer.dmi"}
+/obj/machinery/mod_installer	icon_state	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:5	{"K":"str","N":0,"S":"mod_installer"}
+/obj/machinery/mod_installer	base_icon_state	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:6	{"K":"str","N":0,"S":"mod_installer"}
+/obj/machinery/mod_installer	layer	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:7	{"K":"num","N":3.3}
+/obj/machinery/mod_installer	use_power	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:8	{"K":"num","N":1}
+/obj/machinery/mod_installer	anchored	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:9	{"K":"num","N":1}
+/obj/machinery/mod_installer	density	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:10	{"K":"num","N":1}
+/obj/machinery/mod_installer	obj_flags	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:11	{"K":"num","N":512}
+/obj/machinery/mod_installer	idle_power_usage	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:12	{"K":"num","N":50}
+/obj/machinery/mod_installer	active_power_usage	override	code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:13	{"K":"num","N":300}
 /obj/machinery/plumbing/pill_press	packaging_type	decl	code/modules/plumbing/plumbers/pill_press.dm:21	{"K":"null","N":0}
 /obj/machinery/plumbing/pill_press	name	override	code/modules/plumbing/plumbers/pill_press.dm:6	{"K":"str","N":0,"S":"chemical press"}
 /obj/machinery/plumbing/pill_press	desc	override	code/modules/plumbing/plumbers/pill_press.dm:7	{"K":"str","N":0,"S":"A press that makes pills, patches and bottles."}

@@ -5,6 +5,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
@@ -715,66 +716,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // M6 slice 7b (D156): the displacement filters reach the client (protocol version 25)
     public virtual object apply_height_filter(image appearance = null)
     {
-        cut_torso_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut1");
-        cut_legs_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut2");
-        lenghten_torso_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut3");
-        lenghten_legs_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut4");
-        lenghten_arms_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut5");
-
-        appearance.remove_filter(Dm.list(
-            "Cut_Torso",
-            "Cut_Legs",
-            "Lenghten_Legs",
-            "Lenghten_Torso",
-            "Lenghten_Arms",
-            "Gnome_Cut_Torso",
-            "Gnome_Cut_Legs",
-            "Monkey_Torso",
-            "Monkey_Legs",
-            "Monkey_Gnome_Cut_Torso",
-            "Monkey_Gnome_Cut_Legs"));
-
-        object sw__1 = mob_height;
-        // Don't set this one directly, use TRAIT_DWARF
-        if (Dm.eq(sw__1, MONKEY_HEIGHT_DWARF))
-            appearance.add_filters(Dm.list(
-                Dm.list(Dm.kv("name", "Monkey_Gnome_Cut_Torso"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 3))),
-                Dm.list(Dm.kv("name", "Monkey_Gnome_Cut_Legs"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 4)))));
-        else if (Dm.eq(sw__1, MONKEY_HEIGHT_MEDIUM))
-            appearance.add_filters(Dm.list(
-                Dm.list(Dm.kv("name", "Monkey_Torso"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 2))),
-                Dm.list(Dm.kv("name", "Monkey_Legs"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 4)))));
-        else if (Dm.eq(sw__1, HUMAN_HEIGHT_DWARF)) // tall monkeys and dwarves use the same value
-        {
-            if (ismonkey(this))
-                appearance.add_filters(Dm.list(
-                Dm.list(Dm.kv("name", "Monkey_Torso"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 1))),
-                Dm.list(Dm.kv("name", "Monkey_Legs"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 1)))));
-            else
-                appearance.add_filters(Dm.list(
-                Dm.list(Dm.kv("name", "Gnome_Cut_Torso"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 2))),
-                Dm.list(Dm.kv("name", "Gnome_Cut_Legs"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 3)))));
-        }
-        // Don't set this one directly, use TRAIT_DWARF
-        else if (Dm.eq(sw__1, HUMAN_HEIGHT_SHORTEST))
-            appearance.add_filters(Dm.list(
-                Dm.list(Dm.kv("name", "Cut_Torso"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 1))),
-                Dm.list(Dm.kv("name", "Cut_Legs"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 1)))));
-        else if (Dm.eq(sw__1, HUMAN_HEIGHT_SHORT))
-            appearance.add_filter("Cut_Legs", 1, displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 1) as DmList);
-        else if (Dm.eq(sw__1, HUMAN_HEIGHT_TALL))
-            appearance.add_filter("Lenghten_Legs", 1, displacement_map_filter(lenghten_legs_mask, x: 0, y: 0, size: 1) as DmList);
-        else if (Dm.eq(sw__1, HUMAN_HEIGHT_TALLER))
-            appearance.add_filters(Dm.list(
-                Dm.list(Dm.kv("name", "Lenghten_Torso"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(lenghten_torso_mask, x: 0, y: 0, size: 1))),
-                Dm.list(Dm.kv("name", "Lenghten_Legs"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(lenghten_legs_mask, x: 0, y: 0, size: 1)))));
-        else if (Dm.eq(sw__1, HUMAN_HEIGHT_TALLEST))
-        {
-            appearance.add_filters(Dm.list(
-                Dm.list(Dm.kv("name", "Lenghten_Torso"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(lenghten_torso_mask, x: 0, y: 0, size: 1))),
-                Dm.list(Dm.kv("name", "Lenghten_Arms"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(lenghten_arms_mask, x: 0, y: 0, size: 1))),
-                Dm.list(Dm.kv("name", "Lenghten_Legs"), Dm.kv("priority", 1), Dm.kv("params", displacement_map_filter(lenghten_legs_mask, x: 0, y: 0, size: 1)))));
-        }
+        appearance.remove_filter(height_filter_names());
+        if (height_filters() is DmList filters)
+            appearance.add_filters(filters);
 
         // Kinda gross but because many humans overlays do not use KEEP_TOGETHER we need to manually propogate the filter
         // Otherwise overlays, such as worn overlays on icons, won't have the filter "applied", and the effect kinda breaks
@@ -785,6 +729,84 @@ public partial class mob_living_carbon_human : mob_living_carbon
         }
 
         return appearance;
+    }
+
+    // tg's apply_height_filter applied to the mob itself, as preferences_setup.dm:129 does to the preview mannequin (the port's takes an
+    // image): a human is KEEP_TOGETHER (human_defines.dm:7), so the one filter covers every overlay and none is propagated.
+    public virtual void apply_height_filter_to_self()
+    {
+        remove_filter(height_filter_names());
+        if (height_filters() is DmList filters)
+            add_filters(filters);
+    }
+
+    // The filter names apply_height_filter removes before it adds this height's (human_update_icons.dm:819-831).
+    private static DmList height_filter_names() => Dm.list(
+        "Cut_Torso",
+        "Cut_Legs",
+        "Lenghten_Legs",
+        "Lenghten_Torso",
+        "Lenghten_Arms",
+        "Gnome_Cut_Torso",
+        "Gnome_Cut_Legs",
+        "Monkey_Torso",
+        "Monkey_Legs",
+        "Monkey_Gnome_Cut_Torso",
+        "Monkey_Gnome_Cut_Legs");
+
+    // The switch of apply_height_filter (human_update_icons.dm:833-900): this height's filters as add_filters takes them, or null.
+    private DmList height_filters()
+    {
+        cut_torso_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut1");
+        cut_legs_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut2");
+        lenghten_torso_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut3");
+        lenghten_legs_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut4");
+        lenghten_arms_mask ??= Dm.icon("icons/effects/cut.dmi", "Cut5");
+        static DmList Filter(string name, object @params) => Dm.list(Dm.kv("name", name), Dm.kv("priority", 1), Dm.kv("params", @params));
+
+        object sw__1 = mob_height;
+        // Don't set this one directly, use TRAIT_DWARF
+        if (Dm.eq(sw__1, MONKEY_HEIGHT_DWARF))
+            return Dm.list(
+                Filter("Monkey_Gnome_Cut_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 3)),
+                Filter("Monkey_Gnome_Cut_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 4)));
+        if (Dm.eq(sw__1, MONKEY_HEIGHT_MEDIUM))
+            return Dm.list(
+                Filter("Monkey_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 2)),
+                Filter("Monkey_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 4)));
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_DWARF_DWARFISM)) // DEVIATION(DV931): a dwarf with tg's dwarfism: the Gnome cut twice over
+            return Dm.list(
+                Filter("Gnome_Cut_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 4)),
+                Filter("Gnome_Cut_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 6)));
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_DWARF)) // tall monkeys and dwarves use the same value
+        {
+            if (ismonkey(this))
+                return Dm.list(
+                    Filter("Monkey_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 1)),
+                    Filter("Monkey_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 1)));
+            return Dm.list(
+                Filter("Gnome_Cut_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 2)),
+                Filter("Gnome_Cut_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 3)));
+        }
+        // Don't set this one directly, use TRAIT_DWARF
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_SHORTEST))
+            return Dm.list(
+                Filter("Cut_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 1)),
+                Filter("Cut_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 1)));
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_SHORT))
+            return Dm.list(Filter("Cut_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 1)));
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_TALL))
+            return Dm.list(Filter("Lenghten_Legs", displacement_map_filter(lenghten_legs_mask, x: 0, y: 0, size: 1)));
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_TALLER))
+            return Dm.list(
+                Filter("Lenghten_Torso", displacement_map_filter(lenghten_torso_mask, x: 0, y: 0, size: 1)),
+                Filter("Lenghten_Legs", displacement_map_filter(lenghten_legs_mask, x: 0, y: 0, size: 1)));
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_TALLEST))
+            return Dm.list(
+                Filter("Lenghten_Torso", displacement_map_filter(lenghten_torso_mask, x: 0, y: 0, size: 1)),
+                Filter("Lenghten_Arms", displacement_map_filter(lenghten_arms_mask, x: 0, y: 0, size: 1)),
+                Filter("Lenghten_Legs", displacement_map_filter(lenghten_legs_mask, x: 0, y: 0, size: 1)));
+        return null;
     }
 
     // tg: code/modules/mob/living/carbon/human/human_update_icons.dm:807-811  var/static/icon/cut_torso_mask ... lenghten_arms_mask

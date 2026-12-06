@@ -764,12 +764,12 @@ public sealed class PlaySession
 
     /// <summary>
     /// Version 100 also (DV693, ui-overhaul.md section 10): a press of hotbar cell <paramref name="cell"/> (1 to 10), sent as it is; the server decides
-    /// what it does (nothing is predicted). False, and nothing sent, for a cell out of range.
+    /// what it does (nothing is predicted). False, and nothing sent, for a cell out of range or with the slot keys' server (version 106).
     /// </summary>
     public bool HotbarPress(int cell)
     {
-        if (cell is < 1 or > HotbarMessage.CellCount)
-            return false;
+        if (cell is < 1 or > HotbarMessage.CellCount || Hotbar.SlotKeys)
+            return false; // version 106: a server running the slot keys has no cells to press
         Send(new ActionMessage(Prediction.NewestSeq, ActionKind.HotbarPress, 0, ClickButton.None, ClickModifiers.None, null) { HotbarCell = cell });
         return true;
     }

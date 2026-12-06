@@ -690,7 +690,7 @@ public partial class obj_machinery_holopad : obj_machinery
             foreach (mob_living_silicon_ai master in Dm.each<mob_living_silicon_ai>(masters.Copy()))
             {
                 if (Dm.truthy(masters[master]) && speaker != master)
-                    await master.relay_speech(speaker, message_language as datum_language, raw_message, radio_freq, spans, message_mods);
+                    await master.relay_speech(speaker, message_language, raw_message, radio_freq, spans, message_mods);
             }
         }
 

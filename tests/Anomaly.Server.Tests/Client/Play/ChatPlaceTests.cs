@@ -61,7 +61,7 @@ public class ChatPlaceTests
         {
             HandsLayout hands = LiveHud.Hands(metrics, leftActive, rightActive, column, hint * UiTokens.Unit(metrics), tab: tab);
             var drawn = new List<HudRect> { hands.Left, hands.Right, hands.Hotbar, hands.Hint };
-            drawn.AddRange(Enumerable.Range(1, HotbarMessage.CellCount).Select(c => LiveHud.BarCell(hands, c)));
+            drawn.AddRange(Enumerable.Range(1, LiveHud.BarCells).Select(c => LiveHud.BarCell(hands, c)));
             foreach (HudRect part in drawn.Where(p => p.Width > 0))
                 Assert.False(Over(window, part), $"{window} is clear of {part}");
         }
@@ -307,8 +307,10 @@ public class ChatPlaceTests
         HandsLayout row = LiveHud.Hands(metrics, true, true);
         HudRect strip = LiveHud.HintSpan(metrics, row);
         float gap = MathF.Round(UiTokens.ChatRowGap * UiTokens.Unit(metrics));
-        Assert.True(right > row.Left.Left, "the lines' block reaches over the row at 1920x1080");
-        Assert.True(bottom <= strip.Top - gap && bottom <= row.Left.Top - gap, $"the lines end at {bottom}, {gap} above the strip at {strip.Top}");
+        // ui-overhaul.md section 10: the row starts at its first slot cell (672 at 100 %), which the lines' block reaches over from 200 % on
+        bool over = right > row.Hotbar.Left;
+        Assert.True(over || scale < 2f, "the lines' block reaches over the row at 1920x1080");
+        Assert.True(!over || bottom <= strip.Top - gap && bottom <= row.Hotbar.Top - gap, $"the lines end at {bottom}, {gap} above the strip at {strip.Top}");
         // where they already stood clear they stay where they were; else they end just the gap above the strip
         Assert.Equal(Math.Min(before, strip.Top - gap), bottom);
         if (scale >= 2f)

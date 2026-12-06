@@ -31,7 +31,7 @@ public static class WornBlock
     /// The tab, a cell of the bar's size with its bottom left at tg's own place, and the block above it, left-aligned with it, while
     /// <paramref name="open"/> (empty, with no cell, while closed): tg's clothing slots in cells of the bar's size a storage gap apart, at the bottom
     /// row's unit (<see cref="LiveHud.BandUnit"/>), so the bar's scale sizes them with the hands. The block's cells are smaller where they would
-    /// reach upstream's hands' row (which every arrangement stays within) or the top-left action row.
+    /// reach the hands' row (its first slot cell or the left hand) or the top-left action row.
     /// </summary>
     public static (HudRect Tab, HudRect Block, float Cell, float Gap, float Unit) Places(in HudMetrics metrics, bool open)
     {
@@ -42,7 +42,8 @@ public static class WornBlock
         if (!open)
             return (tab, default, 0f, gap, u);
         float a = UiTokens.ActionsUnit(metrics), actionsBottom = MathF.Round(UiTokens.ScreenMargin * a) + MathF.Round(UiTokens.HotbarSlot * a);
-        float rowLeft = LiveHud.Hands(metrics, true, true).Left.Left;
+        HandsLayout row = LiveHud.Hands(metrics, true, true);
+        float rowLeft = Math.Min(row.Left.Left, row.Hotbar.Left); // ui-overhaul.md section 10: the bar's first slot cell stands left of the hands
         float side = MathF.Floor(Math.Min(Math.Min(cell, (rowLeft - panelGap - tab.Left - (Columns - 1) * gap) / Columns),
             (tab.Top - 2 * panelGap - actionsBottom - (Rows - 1) * gap) / Rows));
         (float width, float height) = (Columns * side + (Columns - 1) * gap, Rows * side + (Rows - 1) * gap);

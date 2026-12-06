@@ -239,7 +239,11 @@ public static class ProtocolVersion
     /// into one icon, as tg does) travels whole.
     /// Version 105 (chat.md section 7.3; docs/ai/specs/protocol.md section 109; MessagesV105.cs): the PlayerInfo message (id 38), tg's chat panel
     /// "player/set": the own job title, the character's name and the saved characters' names, for the client's text highlights.
-    public const ushort Current = 105;
+    /// Version 106 (ui-overhaul.md section 10, DV693; docs/ai/specs/protocol.md section 110): the server's inventory key mode, the Hotbar message's flag
+    /// bit 2 (<see cref="HotbarMessage.SlotKeys"/>). With the belt hotbar everything is as in version 105; with the slot keys the Hotbar message carries
+    /// only the held items' names, <see cref="ActionKind.HotbarPress"/> does nothing, and an <see cref="ActionKind.InventoryMove"/> into the worn
+    /// belt wishes for a place in tg's contents as into any storage.
+    public const ushort Current = 106;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

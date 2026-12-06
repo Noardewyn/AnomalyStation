@@ -36,13 +36,14 @@ public readonly record struct TabInventoryLayout(HudRect Chat, HudRect Sprite, i
 /// <summary>The Tab inventory's layout and rules (ui-overhaul.md section 12, slice 4A).</summary>
 public static class TabInventory
 {
-    /// <summary>The screen entry id the HUD pick reports for the own sprite, which is ours, not a tg entry: below zero, as the bar's belt cells are.</summary>
+    /// <summary>The screen entry id the HUD pick reports for the own sprite, which is ours, not a tg entry: below zero, as the storage panels' cells are.</summary>
     public const long SpriteId = -100;
 
     /// <summary>
     /// tg's worn slots in the panel (__DEFINES/inventory.dm), in the order of <see cref="TabInventoryLayout.Cells"/>: above the sprite a row of the
     /// ears, the head and the eyes, under it the mask, under that the neck; left of the sprite, top to bottom, the suit, the uniform and the gloves;
-    /// right of it the back, suit storage and the belt; under it the shoes. The pockets and the ID slot are the bar's cells 8, 9 and 0.
+    /// right of it the back, suit storage and the belt; under it the shoes. Those three are also the bottom bar's cells (ui-overhaul.md section 10:
+    /// tg's six bottom slots, shown in both places; the pockets and the ID slot only on the bar); the strip view places a target's by this arrangement.
     /// </summary>
     private static readonly uint[] SlotOrder =
     {

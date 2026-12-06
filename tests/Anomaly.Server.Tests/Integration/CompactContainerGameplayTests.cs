@@ -98,7 +98,7 @@ public class CompactContainerGameplayTests
         StorageColumn.Drawn(layout, drawn);
         long CellUnder(HudRect cell) => drawn.Last(d => d.Rect.Left <= cell.Left + cell.Width / 2f && cell.Left + cell.Width / 2f < d.Rect.Right
             && d.Rect.Top <= cell.Top + cell.Height / 2f && cell.Top + cell.Height / 2f < d.Rect.Bottom).EntryId;
-        InvPlace PlaceOf(long id) => InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, id, 0, 0, 0, 16, 16), session.Replica.Screen, panels, 0, beltItems);
+        InvPlace PlaceOf(long id) => InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, id, 0, 0, 0, 16, 16), session.Replica.Screen, panels, belt: 0, beltItems: beltItems);
 
         // the wrench dragged from the active hand onto the panel's second cell: into the backpack
         long handBox = session.Replica.Screen.Values.Single(e => e.HandIndex == active).Id;

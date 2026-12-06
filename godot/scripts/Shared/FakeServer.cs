@@ -66,6 +66,12 @@ public sealed class FakeServerOptions
     /// </summary>
     public bool Inventory { get; init; }
 
+    /// <summary>
+    /// ui-overhaul.md section 10, beside <see cref="Inventory"/>: the fake runs the slot keys, as a real server with <c>inventory_keys=slot_keys</c>: its Hotbar
+    /// message says so and carries only the held items' names, and a hotbar press does nothing. Off: the belt hotbar's cells and presses.
+    /// </summary>
+    public bool SlotKeys { get; init; }
+
     /// <summary>M4a (P7, beside <see cref="Inventory"/>): ticks a thrown item takes per tile (1: a tile every tick, 20 a second; a larger number makes the flight slow enough to see, for the shots).</summary>
     public int ThrowTicksPerTile { get; init; } = 1;
 
@@ -563,7 +569,7 @@ public sealed partial class FakeServer
                 case ActionKind.Hover when InventoryOn:
                     InventoryHover(a);
                     break;
-                case ActionKind.HotbarPress when InventoryOn:
+                case ActionKind.HotbarPress when InventoryOn && !_options.SlotKeys:
                     HotbarPress(a.HotbarCell); // DV693 (FakeServer.Hotbar.cs)
                     break;
             }

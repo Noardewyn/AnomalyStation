@@ -362,6 +362,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
             ShotSpread.Of(world).Set(_config.SpreadScale); // DV96: the share of tg's spread aimed shots keep
             BoilTable.Of(world).Set(_config.BoilRules, _config.BoilVessels); // DV942, DV943: what boils off, before any cup initializes
+            InventoryKeys.Of(world).Mode = _config.InventoryKeys; // DV693: the belt hotbar or the slot keys (ui-overhaul.md section 10)
             if (!_replay)
                 PresentationSinks.Of(world).Messages = new ChatRouter(this);
             _sounds?.Attach(world); // version 13: tg's SEND_SOUND for the sessions (a replay has no transport, so no feed)
@@ -482,6 +483,9 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     /// <summary>The roundstart species tgstation ships (game_options.txt:365-390, D349).</summary>
     private static readonly string[] TgRoundstartRaces = ["human", "felinid", "lizard", "moth", "plasmaman", "ethereal", "cerulean"];
 
+    /// <summary>The roundstart species of the port's own, after tg's: the dwarf (DV931).</summary>
+    private static readonly string[] PortRoundstartRaces = [DwarfDefines.SPECIES_DWARF];
+
     /// <summary>
     /// D349: <c>ROUNDSTART_RACES</c> of tg's roundstart species that are live, or with <see cref="ServerConfig.AllSpeciesRoundstart"/> of
     /// every live species that has a description. An inert species (its tg code not translated, D112) is never offered: its body would
@@ -500,7 +504,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             if (t.GetMethod(nameof(datum_species.get_species_description))?.DeclaringType != typeof(datum_species))
                 described.Add(id);
         }
-        IEnumerable<string> ids = config.AllSpeciesRoundstart ? described.Order(StringComparer.Ordinal) : TgRoundstartRaces.Where(live.Contains);
+        IEnumerable<string> ids = config.AllSpeciesRoundstart ? described.Order(StringComparer.Ordinal) : TgRoundstartRaces.Concat(PortRoundstartRaces).Where(live.Contains);
         return string.Concat(ids.Select(id => "ROUNDSTART_RACES " + id + "\n"));
     }
 

@@ -88,9 +88,13 @@ public class CompactContainerTests
         (HudRect plain, bool room) = At(1920, 1080, defaultScale, 1.25f, defaultCrosshair, 0);
         Assert.True(room);
         Assert.True(At(1920, 1080, defaultScale, 1.25f, 4f, 0).Bounds.Top > plain.Top, "a larger crosshair pushes the view's top down");
-        Assert.True(At(1920, 1080, 2f, 1.25f, defaultCrosshair, LiveHud.MaxChips).Bounds.Right < At(1920, 1080, 2f, 1.25f, defaultCrosshair, 0).Bounds.Right,
-            "the chips beside it take room from its right");
-        (List<CarriedStorage> storages, HotbarModel hotbar) = StorageColumnTests.Carried();
+        // the chips beside it take room from its right: at the scales where they stand left of the vitals and reach down beside the view (with the
+        // vitals on tg's pull button, ui-overhaul.md section 12, the first such 1920x1080 scale is above 200 %)
+        float[] beside = Enumerable.Range(100, 201).Select(p => p / 100f)
+            .Where(s => At(1920, 1080, s, 1.25f, defaultCrosshair, LiveHud.MaxChips).Bounds.Right < At(1920, 1080, s, 1.25f, defaultCrosshair, 0).Bounds.Right).ToArray();
+        Assert.NotEmpty(beside);
+        Assert.All(beside, s => Assert.False(LiveHud.AlertsAbove(new HudMetrics(1920, 1080, s) { BarScale = 1.25f }, LiveHud.Layout(new HudMetrics(1920, 1080, s) { BarScale = 1.25f }, human: true)), s + ": chips over the vitals took room"));
+        (List<CarriedStorage> storages, HotbarModel hotbar) = StorageColumnTests.CarriedWithBar();
         foreach ((int w, int h, float scale, float bar) in new[] { (1024, 600, 3f, 2f), (1280, 720, 3f, 2f) })
         {
             bool fits = At(w, h, scale, bar, 4f, 0).Room;
@@ -116,7 +120,7 @@ public class CompactContainerTests
         HudDrawn hit = drawn.Last(d => d.Rect.Left <= aimed.Left + aimed.Width / 2f && aimed.Left + aimed.Width / 2f < d.Rect.Right
             && d.Rect.Top <= aimed.Top + aimed.Height / 2f && aimed.Top + aimed.Height / 2f < d.Rect.Bottom);
         Assert.Equal(StorageColumn.CellId(0, 4), hit.EntryId);
-        InvPlace over = InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, hit.EntryId, 0, 0, 0, 16, 16), new Dictionary<long, ScreenEntry>(), panels, 0, new long[HotbarMessage.BeltCells]);
+        InvPlace over = InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, hit.EntryId, 0, 0, 0, 16, 16), new Dictionary<long, ScreenEntry>(), panels, belt: 0, beltItems: new long[HotbarMessage.BeltCells]);
         Assert.Equal(new InvPlace(InvKind.Cell, 0, 4, 900, 0), over);
         Assert.Equal(InvSend.Move(11, InventoryTarget.Storage, 900, 0), InventoryRules.Drop(new InvPlace(InvKind.Hand, 11, 1), over, 1));
     }
@@ -148,21 +152,25 @@ public class CompactContainerTests
     [Fact]
     public void AStorageWithoutAPanelOpensTheInventoryInstead()
     {
-        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.Carried(beltSlots: 7);
+        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.CarriedWithBar(beltSlots: 7);
         Assert.False(CompactContainer.HasPanel(storages, bar, 200));
         Assert.False(CompactContainer.Opens(ContainerView.Compact, 200, inventoryShown: false, humanHud: true, room: true, storages, bar));
         foreach (long opened in new long[] { 100, 300 })
             Assert.True(CompactContainer.Opens(ContainerView.Compact, opened, inventoryShown: false, humanHud: true, room: true, storages, bar));
         Assert.False(CompactContainer.HasPanel(storages, bar, 400)); // its contents hidden by tg
-        (storages, bar) = StorageColumnTests.Carried(beltSlots: 10);
+        (storages, bar) = StorageColumnTests.CarriedWithBar(beltSlots: 10);
         Assert.True(CompactContainer.HasPanel(storages, bar, 200));
+        // ui-overhaul.md section 10: with the slot keys' server the belt has its full panel, so even a belt of seven opens in the view
+        (storages, bar) = StorageColumnTests.CarriedWithBar(beltSlots: 7, slotKeys: true);
+        Assert.True(CompactContainer.HasPanel(storages, bar, 200));
+        Assert.True(CompactContainer.Opens(ContainerView.Compact, 200, inventoryShown: false, humanHud: true, room: true, storages, bar));
     }
 
     // tg's storage window showing a listed storage names that storage, so the compact view opens on it (InventoryRules.ListedWindow's own rule)
     [Fact]
     public void TheListedStorageIsTheOneTgsWindowShows()
     {
-        (List<CarriedStorage> storages, _) = StorageColumnTests.Carried();
+        List<CarriedStorage> storages = StorageColumnTests.Carried();
         Assert.Equal(100, InventoryRules.ListedStorage(new long[] { 103 }, storages, 0));
         // a window holding nothing: the storage last acted on, when it is listed and empty
         var empty = new List<CarriedStorage> { StorageColumnTests.Storage(300, StoragePlace.LeftPocket, "box", 7, 0, 14) };

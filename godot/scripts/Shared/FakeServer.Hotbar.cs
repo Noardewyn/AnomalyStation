@@ -238,6 +238,14 @@ public sealed partial class FakeServer
     // Delta, the message right after it, as the real server's).
     private void BuildHotbar()
     {
+        if (_options.SlotKeys)
+        {
+            // the slot keys' server: the held items' names only (protocol.md section 110)
+            var named = new HotbarMessage { Bar = true, SlotKeys = true, LeftHand = _hands[0]?.Name, RightHand = _hands[1]?.Name };
+            if (!named.Equals(_hotbarSent))
+                _outbox.Add(Codec.Encode(_hotbarSent = named));
+            return;
+        }
         HotbarReconcile();
         var cells = new HotbarCell[HotbarMessage.CellCount];
         for (int i = 0; i < cells.Length; i++)

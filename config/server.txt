@@ -95,6 +95,10 @@ ROOM_LAYOUT rooms
 ## body is narrower than a tile, so tg's spread misses far more than in 2D; the default halves it.
 #SPREAD_SCALE 0.5
 
+## The number keys (every player's): belt_hotbar, the belt hotbar's ten cells (1 to 7 the belt's items, 8 and 9 the pockets, 0 the ID),
+## or slot_keys, tg's six bottom slots on 1 to 6 (hold a belt's or backpack's key and scroll to draw from it).
+#INVENTORY_KEYS belt_hotbar
+
 ## Locomotion (M2). The scale of every capsule's speed (D106, a D74 row): 1 is tg's tiles per second (running is 13.3 m/s at
 ## 2 m per tile); 0.5, the default, is the owner's (DV70: running 6.7 m/s). The dev command speedscale changes it at run time.
 MOVE_SPEED_SCALE 0.5

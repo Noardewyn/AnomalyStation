@@ -54,7 +54,8 @@ Unzip it anywhere and keep its folders together.
 The defaults, Space Station 14's where it has the same function; F10 rebinds them. A settings file saved before keeps its
 own keys, except some old defaults: quick equip left on E moves to R (E is interact) when R is free, action buttons left on the
 plain digits move to Shift and the digits, which go back to the belt bar, the scoreboard left on K moves to Caps Lock (K is the
-actions menu), and V and Shift+V left on opening the backpack and the belt are unbound.
+actions menu), V and Shift+V left on opening the backpack and the belt are unbound, and the bottom slots' keys take the belt bar's keys
+for 1 to 6.
 
 | Input | Action |
 |---|---|
@@ -66,6 +67,8 @@ actions menu), and V and Shift+V left on opening the backpack and the belt are u
 | E / Alt+E or Alt+left click / Alt+Z | use what is under the crosshair with an empty hand, even while holding something (a mob only out of combat mode) / alt-click it / alt-click the held item |
 | Shift+B / Shift+E / Shift+G / Shift+H / Shift+F | quick equip into or out of the backpack / belt / left pocket / right pocket / suit storage |
 | 1 to 9, 0 / Shift+1 to 9 | the belt bar (1 to 7 the belt, 8 and 9 the pockets, 0 the ID slot) / the action slots at the top left |
+| 1 to 6 / Shift+1 to 9 | on a server with the slot keys (`inventory_keys=slot_keys`) instead of the belt bar: the bottom slots, as tg lays them out: 1 suit storage, 2 ID, 3 belt, 4 back, 5 left pocket, 6 right pocket / the action slots at the top left |
+| 1 to 6 with an item in hand / with an empty hand (the slot keys) | put it into that slot (into the belt or backpack worn there) / take the slot's item; on a belt, backpack or other storage, hold the key: the mouse wheel picks from its items under the crosshair and letting go takes that one, a quick tap opens the inventory there, Esc or right click cancels |
 | K | the actions menu: click an action to use it, drag it onto a slot to put it on Shift and that digit, right click a slot to empty it |
 | I | the inventory |
 | Ctrl+right click | move what you pull one step toward the tile under the crosshair (empty hand only) |

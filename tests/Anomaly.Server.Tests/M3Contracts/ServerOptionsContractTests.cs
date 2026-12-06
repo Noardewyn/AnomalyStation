@@ -89,6 +89,25 @@ public class ServerOptionsContractTests
         Assert.Null(CommandLog.Parse(plain, out _).ReplayConfig().BoilRules);
     }
 
+    // ui-overhaul.md section 10, DV693: the inventory key mode, the belt hotbar by default; the command log replays a round with its own
+    [Fact]
+    public void TheInventoryKeysAreTheBeltHotbarByDefaultAndAReplayKeepsTheMode()
+    {
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, Parse(new[] { "--ticks", "1" }, null, out _).InventoryKeys);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, Parse(new[] { "--ticks", "1", "--inventory-keys", "slot_keys" }, null, out _).InventoryKeys);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, Parse(new[] { "--ticks", "1" }, "INVENTORY_KEYS slot_keys\n", out _).InventoryKeys);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, Parse(new[] { "--ticks", "1", "--inventory-keys", "belt_hotbar" }, "INVENTORY_KEYS slot_keys\n", out _).InventoryKeys);
+        Assert.Null(Parse(new[] { "--ticks", "1", "--inventory-keys", "hotbar" }, null, out string error));
+        Assert.Contains("--inventory-keys", error);
+
+        string text = CommandLog.For(new ServerConfig { InventoryKeys = Anomaly.Core.Tg.InventoryKeyMode.SlotKeys }).ToText();
+        Assert.Contains("inventorykeys slot_keys\n", text);
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.SlotKeys, CommandLog.Parse(text, out error).ReplayConfig().InventoryKeys);
+        // a log of the belt hotbar, or from before the setting, has no line and replays the belt hotbar
+        Assert.DoesNotContain("inventorykeys", CommandLog.For(new ServerConfig()).ToText());
+        Assert.Equal(Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar, CommandLog.Parse(text.Replace("inventorykeys slot_keys\n", ""), out error).ReplayConfig().InventoryKeys);
+    }
+
     [Fact]
     public void TheMapOptionNamesAMapJson()
     {

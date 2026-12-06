@@ -22,6 +22,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Hydroponics harvests pay out one item at a time, each flying from the tray to your feet or into your plant bag; tray actions show a burst and a sound.
 
 ### Changed
+- Z eats and drinks held food with the Classic TG keys too; the switch stays in Settings, Controls.
 - Every Alt-click now says what it does (Flip, Zip, Remove tank, Open / Close) on the wheel and in the hints; one that only refuses is not shown.
 - MetaStation_Tall: wall fixtures in the bar, theatre and lounge (cameras, signs, intercoms, an air alarm, an APC) moved along their walls.
 - F5 switches between first person and the third person, which is always the free look; the plain third person is gone.

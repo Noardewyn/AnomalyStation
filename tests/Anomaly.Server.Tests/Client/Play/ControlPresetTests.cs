@@ -154,7 +154,7 @@ public class ControlPresetTests
         Assert.Single(errors);
     }
 
-    // DV723, DV724: the SS14-style preset's fill-ins come with it, and go with Classic TG; a player's own change on top is kept
+    // DV724: interact to sit comes with the SS14-style preset and goes with Classic TG; DV723: use in hand stays on with both; a player's own change is kept
     [Fact]
     public void TheFillInsFollowThePresetAndThePlayersOwnChangeIsKept()
     {
@@ -164,17 +164,17 @@ public class ControlPresetTests
         Assert.DoesNotContain("\nuse_in_hand=", options.ToText());
         Assert.DoesNotContain("interact_to_sit", options.ToText());
         options.LoadControlPreset(ControlPreset.ClassicTg);
-        Assert.False(options.UseInHandOnSelf);
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, options.UseInHandOnSelf);
         Assert.False(options.InteractToSit);
         options.InteractToSit = true; // the player's own choice on top of Classic TG
         var errors = new List<string>();
         PlayOptions read = PlayOptions.Parse(options.ToText(), errors);
         Assert.Empty(errors);
         Assert.Equal(ControlPreset.ClassicTg, read.ControlPreset);
-        Assert.False(read.UseInHandOnSelf);
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf); // not set by hand: on with Classic TG too
         Assert.True(read.InteractToSit);
         read.LoadControlPreset(ControlPreset.Default);
-        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf); // not set by hand: it follows the preset
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf);
         Assert.True(read.InteractToSit); // set by hand (true): it stays as the player set it
         Assert.False(PlayOptions.Parse("use_in_hand=item\n", errors).UseInHandOnSelf);
         Assert.Empty(errors);
@@ -198,16 +198,17 @@ public class ControlPresetTests
         Assert.False(read.FreeCursorHold); // independent of the preset
     }
 
-    // DV723, DV724: the fill-ins are on with the SS14-style preset, which a new player has, and off with Classic TG
+    // DV724: interact to sit is on with the SS14-style preset, which a new player has, and off with Classic TG; DV723: use in hand is on with both
     [Fact]
-    public void TheFillInsAreOnForSs14StyleAndANewPlayerAndOffForClassicTg()
+    public void TheFillInsAreOnForSs14StyleAndANewPlayerAndUseInHandAlsoForClassicTg()
     {
         Assert.True(PlayOptions.FillInsOf(ControlPreset.Default));
         Assert.False(PlayOptions.FillInsOf(ControlPreset.ClassicTg));
         var player = new PlayOptions();
         Assert.True(player.UseInHandOnSelf && player.InteractToSit);
         player.LoadControlPreset(ControlPreset.ClassicTg);
-        Assert.False(player.UseInHandOnSelf || player.InteractToSit);
+        Assert.True(player.UseInHandOnSelf);
+        Assert.False(player.InteractToSit);
     }
 
     // DV720: each preset keeps the player's own keys; switching never throws them away

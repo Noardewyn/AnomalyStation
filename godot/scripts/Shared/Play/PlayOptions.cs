@@ -1125,12 +1125,12 @@ public sealed class PlayOptions
         set => (_useInHand, _useInHandByHand) = (value, true);
     }
 
-    // DV723, DV724: the switches' values, and whether the player set them by hand (then a preset no longer sets them, and the file keeps them)
+    // DV723, DV724: the switches' values, and whether the player set them by hand (then the file keeps them, and a preset no longer sets interact to sit)
     private bool _useInHand = Ss14FillInsByDefault, _interactToSit = Ss14FillInsByDefault, _useInHandByHand, _interactToSitByHand;
 
     /// <summary>
-    /// DV723, DV724: whether the SS14-style preset's fill-ins (use in hand that eats and drinks, interact to sit) are on with that preset, and so for
-    /// a player who never chose one. They act where tg's own click would do nothing, except on a drink (a glass, a drink bottle, a can), where Z
+    /// DV723, DV724: whether the fill-ins (use in hand that eats and drinks, interact to sit) are on for a player who never set them: use in hand
+    /// with either preset, interact to sit with the SS14-style one only. They act where tg's own click would do nothing, except on a drink (a glass, a drink bottle, a can), where Z
     /// drinks instead of tg's transfer-amount cycle (still a click on the drink in its hand box), and they skip no check; false turns them off by default, and the
     /// switches stay for players to turn on.
     /// </summary>
@@ -1154,16 +1154,14 @@ public sealed class PlayOptions
 
     /// <summary>
     /// DV720: switches to a preset's own layout, as the player left it (its stock keys the first time it is chosen), keeping the other preset's
-    /// layout for switching back; only "Default keys" puts a preset's stock keys back. The fill-ins (DV723, DV724) take the preset's values unless the
-    /// player set them by hand.
+    /// layout for switching back; only "Default keys" puts a preset's stock keys back. Interact to sit (DV724) takes the preset's value unless the
+    /// player set it by hand; use in hand (DV723) stays on with either preset until the player turns it off.
     /// </summary>
     public void LoadControlPreset(ControlPreset preset)
     {
         ControlPreset = preset;
         if (preset == ControlPreset.ClassicTg)
             _classicKeys ??= KeyBindings.ClassicTg();
-        if (!_useInHandByHand)
-            _useInHand = FillInsOf(preset);
         if (!_interactToSitByHand)
             _interactToSit = FillInsOf(preset);
     }

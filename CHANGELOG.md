@@ -9,51 +9,35 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
-- Dev Player tab: a per-player Far camera switch lets the third-person view rise over the walls and ceilings again.
 - Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
 - Floor spills mix and change phase. Scoop powders, watch cleanbots scrub spills, and detect chlorine and fluorine with an analyzer.
+- Dev Player tab: a per-player Far camera switch lets the third-person view rise over the walls and ceilings again.
 - Lavaland's geysers bubble in the caves: the plumbing pump draws their chemicals, and a mining scanner discovers them for points.
 - Space around the station is no longer empty: seven levels of space ruins and an empty one, and drifting off an edge carries you to the next.
 - The mining scanner pings near an unclaimed ore vent and lights up its minerals.
 - An abandoned white ship waits at a dock in space, with its navigation computer, beacons and remote, ready for a crew to take it.
-- Space ruins come alive: the meteor heart and its spines, the meat derelict's traps, the Cybersun ship's password vault, lore terminals.
-- The old station's MOD installer and R&D server work, and the haunted trading post sets its tripwires, overloader traps and self-destruct.
-- Space ruins are defended: living floors, flesh limbs, the mad piano and the Cybersun AI core; the experimental cloner and minebots work.
-- Build your own shuttle: lay rods in space, floor it, mark it out with shuttle blueprints, add a console and engines, and fly it.
 - The emergency shuttle catalogue is complete: the Scrapheap Challenge, the Arena with its deadly arena, and the pod and cramped shuttles.
 - Hydroponics harvests pay out one item at a time, each flying from the tray to your feet or into your plant bag; tray actions show a burst and a sound.
 - Chat shows tg's little pictures: the item before an examine line, a scanner, a bomb or a beeping assembly before its message.
 - Chat text takes tg's sizes, fonts, glows and animations: huge danger lines, the clown's Comic Sans, a glowing Mansus, a pulsing hypnophrase.
 - Speech emphasis works as in tg: |italic|, +bold+, _underline_ and ^small^ in what you say.
-
-### Changed
-- Z eats and drinks held food with the Classic TG keys too; the switch stays in Settings, Controls.
-- Every Alt-click now says what it does (Flip, Zip, Remove tank, Open / Close) on the wheel and in the hints; one that only refuses is not shown.
-- MetaStation_Tall: wall fixtures in the bar, theatre and lounge (cameras, signs, intercoms, an air alarm, an APC) moved along their walls.
-- F5 switches between first person and the third person, which is always the free look; the plain third person is gone.
-- Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
-- Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
-
-- Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
+- Space ruins come alive: the meteor heart and its spines, the meat derelict's traps, the Cybersun ship's password vault, lore terminals.
+- The old station's MOD installer and R&D server work, and the haunted trading post sets its tripwires, overloader traps and self-destruct.
+- Space ruins are defended: living floors, flesh limbs, the mad piano and the Cybersun AI core; the experimental cloner and minebots work.
+- Build your own shuttle: lay rods in space, floor it, mark it out with shuttle blueprints, add a console and engines, and fly it.
 
 ### Fixed
 
+- Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
+- Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
 - Table frames are 3D: wooden and alien frames got models, and a frame thrown out of a broken table no longer turns flat.
 - Map editor: selecting a thing no longer floods the log with errors from the Transform box.
 - Third person: the side offset holds until you look nearly straight down; the camera no longer creeps in at a wall you walk into.
 - The inventory always shows your whole character: a sprite set high in its icon, like a monkey's, no longer loses its head and hair.
 - The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
 - The thing behind an open window is no longer outlined or named in a tooltip while the mouse is over the window.
-- Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
-- Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
-
-### Changed
-
-- Server option `inventory_keys=slot_keys`: 1 to 6 are tg's bottom slots (hold a storage's key and scroll to draw) instead of the belt hotbar.
-- In the inventory the zone selector moves down into the bottom-right buttons, so the storage column is taller.
-- The pull button moves above the resist button, in line with the other bottom-right buttons.
 - A thrown thing that something teleports mid-flight no longer keeps flying its old path from the new spot.
 - The space ruins' own shuttles load at the round's start, and the DJ station ruin loads its rooms.
 - Deployable items that unfold into a machine or a structure no longer fail to set up.
@@ -68,6 +52,19 @@ client's top-right corner, in its window title and in the first line of the serv
 - Hydroponics trays: auto-grow lights the basin walls gold and orange as in SS13 with a dimmer yellow glow; soil shows in the basin; lights on both sides.
 - Particle effects stay inside their area as in SS13; tray pollen is sparser and drifts up slowly from across the basin instead of streaming up like fire.
 - Wall-mounted things such as air alarms sit centred in the "Things here" grid and the Nearby panel instead of hanging below their cell.
+
+### Changed
+
+- Server option `inventory_keys=slot_keys`: 1 to 6 are tg's bottom slots (hold a storage's key and scroll to draw) instead of the belt hotbar.
+- In the inventory the zone selector moves down into the bottom-right buttons, so the storage column is taller.
+- The pull button moves above the resist button, in line with the other bottom-right buttons.
+- Z eats and drinks held food with the Classic TG keys too; the switch stays in Settings, Controls.
+- Every Alt-click now says what it does (Flip, Zip, Remove tank, Open / Close) on the wheel and in the hints; one that only refuses is not shown.
+- MetaStation_Tall: wall fixtures in the bar, theatre and lounge (cameras, signs, intercoms, an air alarm, an APC) moved along their walls.
+- F5 switches between first person and the third person, which is always the free look; the plain third person is gone.
+- Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
+- Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
+- Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

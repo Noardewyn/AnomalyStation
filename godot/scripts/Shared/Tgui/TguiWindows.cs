@@ -336,6 +336,8 @@ public static class TguiInterfaces
         ["SentienceFunBalloon"] = SentienceFunBalloon.Render, // the admins' sentience fun balloon (a shuttle's balloon, an admin's spawn)
         ["Terminal"] = Terminal.Render, // the space ruins' lore terminals
         ["VaultController"] = VaultController.Render, // the derelict vault's controller
+        ["ExperimentalCloner"] = ExperimentalCloner.Render, // the experimental cloner's control console
+        ["MineBot"] = MineBot.Render, // the minebot's settings
         ["StationTraitsPanel"] = StationTraitsPanel.Render, // gaps R2: the admins' Modify Station Traits
         ["PortableTurret"] = PortableTurret.Render, // syndicate package G4d
         ["TurretControl"] = TurretControl.Render, // syndicate package G4d

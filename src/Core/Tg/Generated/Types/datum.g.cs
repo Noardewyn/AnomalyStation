@@ -11979,9 +11979,9 @@ public partial class datum_pet_command_idle
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:243
-[DmPath("/datum/pet_command/idle/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_idle_minebot : datum_pet_command_idle { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:243 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/idle/minebot")]
+public partial class datum_pet_command_idle_minebot { }
 
 // tg: code/datums/components/pet_commands/pet_commands_basic.dm:25 (the var block of a hand-written class)
 [DmPath("/datum/pet_command/free")]
@@ -12004,9 +12004,9 @@ public partial class datum_pet_command_free
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:172
-[DmPath("/datum/pet_command/free/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_free_minebot : datum_pet_command_free { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:172 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/free/minebot")]
+public partial class datum_pet_command_free_minebot { }
 
 // tg: code/datums/components/pet_commands/pet_commands_basic.dm:43 (the var block of a hand-written class)
 [DmPath("/datum/pet_command/follow")]
@@ -12301,9 +12301,9 @@ public partial class datum_pet_command_attack_star_gazer : datum_pet_command_att
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:232
-[DmPath("/datum/pet_command/attack/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_attack_minebot : datum_pet_command_attack
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:232 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/attack/minebot")]
+public partial class datum_pet_command_attack_minebot
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:232
     public datum_pet_command_attack_minebot()
@@ -12608,9 +12608,9 @@ public partial class datum_pet_command_protect_owner
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:249
-[DmPath("/datum/pet_command/protect_owner/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_protect_owner_minebot : datum_pet_command_protect_owner { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:249 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/protect_owner/minebot")]
+public partial class datum_pet_command_protect_owner_minebot { }
 
 // tg: code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:194
 [DmPath("/datum/pet_command/protect_owner/glockroach"), DmGeneratedOnly]
@@ -12797,9 +12797,9 @@ public partial class datum_pet_command_mine_walls
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:177
-[DmPath("/datum/pet_command/automate_mining"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_automate_mining : datum_pet_command
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:177 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/automate_mining")]
+public partial class datum_pet_command_automate_mining
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:177
     public datum_pet_command_automate_mining()
@@ -12818,9 +12818,9 @@ public partial class datum_pet_command_automate_mining : datum_pet_command
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:194
-[DmPath("/datum/pet_command/minebot_ability"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_minebot_ability : datum_pet_command
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:194 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/minebot_ability")]
+public partial class datum_pet_command_minebot_ability
 {
     public object ability_key; // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:198
 
@@ -12833,9 +12833,9 @@ public partial class datum_pet_command_minebot_ability : datum_pet_command
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:208
-[DmPath("/datum/pet_command/minebot_ability/light"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_minebot_ability_light : datum_pet_command_minebot_ability
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:208 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/minebot_ability/light")]
+public partial class datum_pet_command_minebot_ability_light
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:208
     public datum_pet_command_minebot_ability_light()
@@ -12854,9 +12854,9 @@ public partial class datum_pet_command_minebot_ability_light : datum_pet_command
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:218
-[DmPath("/datum/pet_command/minebot_ability/dump"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_minebot_ability_dump : datum_pet_command_minebot_ability
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:218 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/minebot_ability/dump")]
+public partial class datum_pet_command_minebot_ability_dump
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:218
     public datum_pet_command_minebot_ability_dump()
@@ -25916,16 +25916,16 @@ public partial class datum_infuser_entry_plants
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7
-[DmPath("/datum/experimental_cloner_fuckup"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup : datum
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup")]
+public partial class datum_experimental_cloner_fuckup
 {
     public object weight; // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23
-[DmPath("/datum/experimental_cloner_fuckup/felinise"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_felinise : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/felinise")]
+public partial class datum_experimental_cloner_fuckup_felinise
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23
     public datum_experimental_cloner_fuckup_felinise()
@@ -25934,9 +25934,9 @@ public partial class datum_experimental_cloner_fuckup_felinise : datum_experimen
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42
-[DmPath("/datum/experimental_cloner_fuckup/bald"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_bald : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/bald")]
+public partial class datum_experimental_cloner_fuckup_bald
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42
     public datum_experimental_cloner_fuckup_bald()
@@ -25945,9 +25945,9 @@ public partial class datum_experimental_cloner_fuckup_bald : datum_experimental_
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59
-[DmPath("/datum/experimental_cloner_fuckup/brain_trauma"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_brain_trauma : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/brain_trauma")]
+public partial class datum_experimental_cloner_fuckup_brain_trauma
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59
     public datum_experimental_cloner_fuckup_brain_trauma()
@@ -25956,9 +25956,9 @@ public partial class datum_experimental_cloner_fuckup_brain_trauma : datum_exper
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69
-[DmPath("/datum/experimental_cloner_fuckup/scramble"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_scramble : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/scramble")]
+public partial class datum_experimental_cloner_fuckup_scramble
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69
     public datum_experimental_cloner_fuckup_scramble()
@@ -25967,9 +25967,9 @@ public partial class datum_experimental_cloner_fuckup_scramble : datum_experimen
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82
-[DmPath("/datum/experimental_cloner_fuckup/mutate"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_mutate : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/mutate")]
+public partial class datum_experimental_cloner_fuckup_mutate
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82
     public datum_experimental_cloner_fuckup_mutate()
@@ -25978,9 +25978,9 @@ public partial class datum_experimental_cloner_fuckup_mutate : datum_experimenta
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95
-[DmPath("/datum/experimental_cloner_fuckup/lively_flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_lively_flesh : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/lively_flesh")]
+public partial class datum_experimental_cloner_fuckup_lively_flesh
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95
     public datum_experimental_cloner_fuckup_lively_flesh()
@@ -25989,9 +25989,9 @@ public partial class datum_experimental_cloner_fuckup_lively_flesh : datum_exper
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120
-[DmPath("/datum/experimental_cloner_fuckup/fly_mishap"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_fly_mishap : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/fly_mishap")]
+public partial class datum_experimental_cloner_fuckup_fly_mishap
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120
     public datum_experimental_cloner_fuckup_fly_mishap()
@@ -26000,9 +26000,9 @@ public partial class datum_experimental_cloner_fuckup_fly_mishap : datum_experim
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127
-[DmPath("/datum/experimental_cloner_fuckup/monkey"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_monkey : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/monkey")]
+public partial class datum_experimental_cloner_fuckup_monkey
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127
     public datum_experimental_cloner_fuckup_monkey()
@@ -26011,9 +26011,9 @@ public partial class datum_experimental_cloner_fuckup_monkey : datum_experimenta
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137
-[DmPath("/datum/experimental_cloner_fuckup/skeletised"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_skeletised : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/skeletised")]
+public partial class datum_experimental_cloner_fuckup_skeletised
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137
     public datum_experimental_cloner_fuckup_skeletised()
@@ -26023,7 +26023,7 @@ public partial class datum_experimental_cloner_fuckup_skeletised : datum_experim
 }
 
 // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:149
-[DmPath("/datum/experimental_cloner_fuckup/psykerize"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/experimental_cloner_fuckup/psykerize"), DmGeneratedOnly]
 public partial class datum_experimental_cloner_fuckup_psykerize : datum_experimental_cloner_fuckup
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:149
@@ -26033,9 +26033,9 @@ public partial class datum_experimental_cloner_fuckup_psykerize : datum_experime
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156
-[DmPath("/datum/experimental_cloner_fuckup/total_failure"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_total_failure : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/total_failure")]
+public partial class datum_experimental_cloner_fuckup_total_failure
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156
     public datum_experimental_cloner_fuckup_total_failure()
@@ -26044,9 +26044,9 @@ public partial class datum_experimental_cloner_fuckup_total_failure : datum_expe
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4
-[DmPath("/datum/experimental_cloning_record"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloning_record : datum
+// tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloning_record")]
+public partial class datum_experimental_cloning_record
 {
     public object name; // tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4
     public datum_dna dna; // tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:6

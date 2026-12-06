@@ -5432,13 +5432,13 @@ public partial class obj_machinery_computer_records_security_laptop_syndie : obj
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:3
-[DmPath("/obj/machinery/computer/experimental_cloner"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_experimental_cloner : obj_machinery_computer
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/experimental_cloner")]
+public partial class obj_machinery_computer_experimental_cloner
 {
     public datum_experimental_cloning_record stored_record; // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:12
-    public Type input; // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:14
-    public Type output; // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:16
+    public obj_machinery_experimental_cloner_scanner input; // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:14
+    public obj_machinery_experimental_cloner output; // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:16
     public float find_connections = 0; // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:18
 
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:3

@@ -9351,9 +9351,9 @@ public partial class mob_living_basic_raptor_baby_blue : mob_living_basic_raptor
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot.dm:2
-[DmPath("/mob/living/basic/mining_drone"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_mining_drone : mob_living_basic
+// tg: code/modules/mob/living/basic/minebots/minebot.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/mining_drone")]
+public partial class mob_living_basic_mining_drone
 {
     public obj_item_gun_energy_recharge_kinetic_accelerator_minebot stored_gun; // tg: code/modules/mob/living/basic/minebots/minebot.dm:37
     public mutable_appearance neutral_overlay; // tg: code/modules/mob/living/basic/minebots/minebot.dm:39
@@ -9590,9 +9590,9 @@ public partial class mob_living_basic_parrot_poly_ghost
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:12
-[DmPath("/mob/living/basic/fleshblob"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_fleshblob : mob_living_basic
+// tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:12 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/fleshblob")]
+public partial class mob_living_basic_fleshblob
 {
     // tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:12
     public mob_living_basic_fleshblob()
@@ -9627,9 +9627,9 @@ public partial class mob_living_basic_fleshblob : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:7
-[DmPath("/mob/living/basic/cybersun_ai_core"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_cybersun_ai_core : mob_living_basic
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:7 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/cybersun_ai_core")]
+public partial class mob_living_basic_cybersun_ai_core
 {
     public datum_action_cooldown_mob_cooldown lightning_strike; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:30
     public object donk_laser; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:32
@@ -9773,9 +9773,9 @@ public partial class mob_living_basic_paper_wizard_copy
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/flesh.dm:18
-[DmPath("/mob/living/basic/living_limb_flesh"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_living_limb_flesh : mob_living_basic
+// tg: code/modules/mob/living/basic/ruin_defender/flesh.dm:18 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/living_limb_flesh")]
+public partial class mob_living_basic_living_limb_flesh
 {
     public obj_item_bodypart current_bodypart; // tg: code/modules/mob/living/basic/ruin_defender/flesh.dm:37
 
@@ -9809,9 +9809,9 @@ public partial class mob_living_basic_living_limb_flesh : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:10
-[DmPath("/mob/living/basic/living_floor"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_living_floor : mob_living_basic
+// tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:10 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/living_floor")]
+public partial class mob_living_basic_living_floor
 {
     public string icon_aggro = "floor-hostile"; // tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:39
     public string desc_aggro = "This flooring is alive and filled with teeth, better not step on that. Being covered in plating, it is immune to damage. Seems vulnerable to prying though."; // tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:40
@@ -9857,7 +9857,7 @@ public partial class mob_living_basic_living_floor : mob_living_basic
 }
 
 // tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:83
-[DmPath("/mob/living/basic/living_floor/white"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/living_floor/white"), DmGeneratedOnly]
 public partial class mob_living_basic_living_floor_white : mob_living_basic_living_floor
 {
     // tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:83
@@ -9869,9 +9869,9 @@ public partial class mob_living_basic_living_floor_white : mob_living_basic_livi
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/mad_piano.dm:5
-[DmPath("/mob/living/basic/mad_piano"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_mad_piano : mob_living_basic
+// tg: code/modules/mob/living/basic/ruin_defender/mad_piano.dm:5 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/mad_piano")]
+public partial class mob_living_basic_mad_piano
 {
     public string name_aggro = "mad piano"; // tg: code/modules/mob/living/basic/ruin_defender/mad_piano.dm:27
     public string icon_aggro = "aggressive"; // tg: code/modules/mob/living/basic/ruin_defender/mad_piano.dm:28

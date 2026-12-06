@@ -957,9 +957,9 @@ public partial class obj_item_bodypart_leg_left_golem : obj_item_bodypart_leg_le
     }
 }
 
-// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:734
-[DmPath("/obj/item/bodypart/leg/left/flesh"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_leg_left_flesh : obj_item_bodypart_leg_left
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:734 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/leg/left/flesh")]
+public partial class obj_item_bodypart_leg_left_flesh
 {
     // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:734
     public obj_item_bodypart_leg_left_flesh()
@@ -1459,9 +1459,9 @@ public partial class obj_item_bodypart_leg_right_golem : obj_item_bodypart_leg_r
     }
 }
 
-// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:746
-[DmPath("/obj/item/bodypart/leg/right/flesh"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_leg_right_flesh : obj_item_bodypart_leg_right
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:746 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/leg/right/flesh")]
+public partial class obj_item_bodypart_leg_right_flesh
 {
     // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:746
     public obj_item_bodypart_leg_right_flesh()
@@ -2561,9 +2561,9 @@ public partial class obj_item_bodypart_arm_left_golem
     }
 }
 
-// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:710
-[DmPath("/obj/item/bodypart/arm/left/flesh"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_arm_left_flesh : obj_item_bodypart_arm_left
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:710 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/arm/left/flesh")]
+public partial class obj_item_bodypart_arm_left_flesh
 {
     // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:710
     public obj_item_bodypart_arm_left_flesh()
@@ -3152,9 +3152,9 @@ public partial class obj_item_bodypart_arm_right_golem
     }
 }
 
-// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:722
-[DmPath("/obj/item/bodypart/arm/right/flesh"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_arm_right_flesh : obj_item_bodypart_arm_right
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:722 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/arm/right/flesh")]
+public partial class obj_item_bodypart_arm_right_flesh
 {
     // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:722
     public obj_item_bodypart_arm_right_flesh()

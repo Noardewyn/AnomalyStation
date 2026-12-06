@@ -1422,3 +1422,8 @@ What the space ruins' code brings (`spaceruin_code/`, `space_fauna/meteor_heart/
 - **The ruins' lore terminal** (`computer/terminal.dm`): a wall terminal that shows its stored messages.
 - **The eyesnatcher** (`garbagetruck.dm`): the handheld tool that pulls a victim's eyes.
 - **The caravan's experimental tools** (`caravanambush.dm`): the red wrench, screwdriver, wirecutters and crowbar.
+- **The ruin defenders** (`basic/ruin_defender/`): the living floor tile (hidden and attacking), the flesh limbs (arms, legs) and
+  the mass of flesh, the mad piano (calm and aggressive), the Cybersun AI core with its wreck, and its lightning telegraphs.
+- **The experimental cloner** (`machinery/experimental_cloner/`): the cloning pod, the scanner and the console.
+- **The minebot** (`basic/minebots/`): the drone with its colour overlays, its rocket, landmine and shield overlays, the remote
+  control and the upgrade chips.

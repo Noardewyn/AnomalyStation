@@ -229,6 +229,10 @@ internal sealed partial class Generator
         "/obj/machinery/portable_atmospherics/canister:internal_cell",
         // A reagent blob strain's reagent is its typepath until the strain's New makes the reagent (_reagent.dm:6, the blob B1).
         "/datum/blobstrain/reagent:reagent",
+        // The experimental cloner console's scanner and pod are the machines it is linked to; the names are typepaths elsewhere in tg
+        // (the processor recipes' input and output).
+        "/obj/machinery/computer/experimental_cloner:input",
+        "/obj/machinery/computer/experimental_cloner:output",
     };
 
     /// <summary>Typed vars that hold typepaths read from a list (rules 3.2, "typepaths read from a list": <c>Type</c>), which the V3

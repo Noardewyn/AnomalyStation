@@ -3495,9 +3495,9 @@ public partial class obj_effect_temp_visual_emerging_ground_spike_tendril_chaser
     public obj_effect_temp_visual_effect_trail_tendril_chaser spawner; // tg: code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:289
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:131
-[DmPath("/obj/effect/temp_visual/rising_rocket"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_rising_rocket : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:131 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/rising_rocket")]
+public partial class obj_effect_temp_visual_rising_rocket
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:131
     public obj_effect_temp_visual_rising_rocket()
@@ -3510,9 +3510,9 @@ public partial class obj_effect_temp_visual_rising_rocket : obj_effect_temp_visu
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:143
-[DmPath("/obj/effect/temp_visual/falling_rocket"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_falling_rocket : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:143 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/falling_rocket")]
+public partial class obj_effect_temp_visual_falling_rocket
 {
     public float explosion_radius = 2; // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:150
     public float explosion_damage = 100; // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:152
@@ -3546,9 +3546,9 @@ public partial class obj_effect_temp_visual_minebot_target : obj_effect_temp_vis
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91
-[DmPath("/obj/effect/temp_visual/cybersun_ai_core_death"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_cybersun_ai_core_death : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/cybersun_ai_core_death")]
+public partial class obj_effect_temp_visual_cybersun_ai_core_death
 {
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91
     public obj_effect_temp_visual_cybersun_ai_core_death()
@@ -3559,9 +3559,9 @@ public partial class obj_effect_temp_visual_cybersun_ai_core_death : obj_effect_
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:143
-[DmPath("/obj/effect/temp_visual/lightning_strike"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_lightning_strike : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:143 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/lightning_strike")]
+public partial class obj_effect_temp_visual_lightning_strike
 {
     public float zap_damage = 26; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:149
     public DmList damage_blacklist_typecache; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:151
@@ -3584,9 +3584,9 @@ public partial class obj_effect_temp_visual_lightning_strike : obj_effect_temp_v
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173
-[DmPath("/obj/effect/temp_visual/lightning_strike_zap"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_lightning_strike_zap : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/lightning_strike_zap")]
+public partial class obj_effect_temp_visual_lightning_strike_zap
 {
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173
     public obj_effect_temp_visual_lightning_strike_zap()

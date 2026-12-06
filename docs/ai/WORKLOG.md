@@ -25,8 +25,13 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   (11 GB then) still ran 16 tests at once; `FittedTestFramework` now lowers xUnit's thread count to the cap (also on main).
 - **OS4 first part** (same day): the rest of `spaceruin_code/`, the old station, the inert small subtypes on the ruin maps
   (results in `offstation.md`); CAS decks stay inert (D343).
-- **Next: OS4 second part**: the ruin defenders, the experimental cloner, the minebot. Heretic and cult pieces stay out
-  (antagonists not ported). Then OS5 (custom shuttles), OS6 (CentCom), then the batch's Meta suites and the visual check.
+- **OS4 second part** (same day): the ruin defenders, the experimental cloner, the minebot, with their windows (results in
+  `offstation.md`). The opus review found a `1 to rand()` loop bound re-rolled each pass, an ooze nutrition call widened past
+  the gelatinous ooze, a bare `return` that lost `.`, a human-only cast in the minebot's `attack_hand` and two empty test
+  asserts: all fixed. Open: a minebot already wandering did not switch to mining when told after its tree started (the test
+  sets the command first); not traced, maybe the behaviour-tree engine's blackboard aborts.
+- **Next**: OS5 (custom shuttles), OS6 (CentCom), then the batch's Meta suites and the visual check. Heretic and cult pieces
+  stay out (antagonists not ported).
 
 ## 2026-12-05 — D367: the off-station campaign, OS2 (the whiteship and its kin)
 

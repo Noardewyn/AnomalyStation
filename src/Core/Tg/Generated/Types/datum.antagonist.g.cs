@@ -1200,9 +1200,9 @@ public partial class datum_antagonist_ert_medical_technician : datum_antagonist_
     }
 }
 
-// tg: code/modules/antagonists/evil_clone/evil_clone.dm:3
-[DmPath("/datum/antagonist/evil_clone"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_evil_clone : datum_antagonist
+// tg: code/modules/antagonists/evil_clone/evil_clone.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/evil_clone")]
+public partial class datum_antagonist_evil_clone
 {
     // tg: code/modules/antagonists/evil_clone/evil_clone.dm:3
     public datum_antagonist_evil_clone()

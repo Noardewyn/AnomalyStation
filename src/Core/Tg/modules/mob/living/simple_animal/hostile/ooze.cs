@@ -229,7 +229,7 @@ public partial class datum_action_consume : datum_action
         object dot = await base.Trigger(clicker, trigger_flags, __extra);
         if (!Dm.truthy(dot))
             return dot;
-        var ooze = owner as mob_living_simple_animal_hostile_ooze_gelatinous;
+        var ooze = owner as mob_living; // tg's typed var is the gelatinous ooze, but the fleshblob uses this action too
         if (vored_mob != null) //one happy meal at a time, buddy
         {
             stop_consuming();
@@ -287,11 +287,11 @@ public partial class datum_action_consume : datum_action
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:265
     public override object process(object seconds_per_tick = null, params object[] __extra)
     {
-        var ooze = owner as mob_living_simple_animal_hostile_ooze_gelatinous;
+        var ooze = owner as mob_living;
         Waiting.NoSleep(vored_mob.adjust_brute_loss(5));
         Waiting.NoSleep(ooze.heal_ordered_damage(Dm.num(ooze.maxHealth) * 0.03f, Dm.list(BRUTE, BURN, OXY))); ///Heal 6% of these specific damage types each process
-        if (ooze != null)
-            ooze.adjust_ooze_nutrition(3);
+        if (ooze is mob_living_simple_animal_hostile_ooze_gelatinous gelatinous_ooze)
+            gelatinous_ooze.adjust_ooze_nutrition(3);
 
         ///Dump 'em if they're dead.
         if (Dm.num(vored_mob.stat) == DEAD)

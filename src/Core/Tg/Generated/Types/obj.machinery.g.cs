@@ -7224,9 +7224,9 @@ public partial class obj_machinery_airlock_controller_incinerator_syndicatelava 
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:6
-[DmPath("/obj/machinery/experimental_cloner"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_experimental_cloner : obj_machinery
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/machinery/experimental_cloner")]
+public partial class obj_machinery_experimental_cloner
 {
     public float evil_chance = 2; // tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:16
     public float running = 0; // tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:18
@@ -7251,9 +7251,9 @@ public partial class obj_machinery_experimental_cloner : obj_machinery
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:3
-[DmPath("/obj/machinery/experimental_cloner_scanner"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_experimental_cloner_scanner : obj_machinery
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/experimental_cloner_scanner")]
+public partial class obj_machinery_experimental_cloner_scanner
 {
     public float locked = 0; // tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:16
     public float scanning = 0; // tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:18

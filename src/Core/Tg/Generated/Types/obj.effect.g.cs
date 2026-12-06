@@ -2601,9 +2601,9 @@ public partial class obj_effect_mine_shrapnel_capspawn
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:169
-[DmPath("/obj/effect/mine/minebot"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mine_minebot : obj_effect_mine
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:169 (the var block of a hand-written class)
+[DmPath("/obj/effect/mine/minebot")]
+public partial class obj_effect_mine_minebot
 {
     public DmList ignore_list; // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:171
     public float damage_to_apply = 50; // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:173

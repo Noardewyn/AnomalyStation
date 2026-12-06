@@ -40838,9 +40838,9 @@ public partial class obj_item_raptor_dex
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_remote_control.dm:3
-[DmPath("/obj/item/minebot_remote_control"), DmGeneratedOnly, DmInert]
-public partial class obj_item_minebot_remote_control : obj_item
+// tg: code/modules/mob/living/basic/minebots/minebot_remote_control.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/minebot_remote_control")]
+public partial class obj_item_minebot_remote_control
 {
     public float primed = 0; // tg: code/modules/mob/living/basic/minebots/minebot_remote_control.dm:9
     public datum_weakref last_user; // tg: code/modules/mob/living/basic/minebots/minebot_remote_control.dm:11
@@ -40857,9 +40857,9 @@ public partial class obj_item_minebot_remote_control : obj_item
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:2
-[DmPath("/obj/item/mine_bot_upgrade"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mine_bot_upgrade : obj_item
+// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/mine_bot_upgrade")]
+public partial class obj_item_mine_bot_upgrade
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:2
     public obj_item_mine_bot_upgrade()
@@ -40872,9 +40872,9 @@ public partial class obj_item_mine_bot_upgrade : obj_item
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:26
-[DmPath("/obj/item/mine_bot_upgrade/health"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mine_bot_upgrade_health : obj_item_mine_bot_upgrade
+// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:26 (the var block of a hand-written class)
+[DmPath("/obj/item/mine_bot_upgrade/health")]
+public partial class obj_item_mine_bot_upgrade_health
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:26
     public obj_item_mine_bot_upgrade_health()
@@ -40883,9 +40883,9 @@ public partial class obj_item_mine_bot_upgrade_health : obj_item_mine_bot_upgrad
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:64
-[DmPath("/obj/item/mine_bot_upgrade/regnerative_shield"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mine_bot_upgrade_regnerative_shield : obj_item_mine_bot_upgrade
+// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:64 (the var block of a hand-written class)
+[DmPath("/obj/item/mine_bot_upgrade/regnerative_shield")]
+public partial class obj_item_mine_bot_upgrade_regnerative_shield
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:64
     public obj_item_mine_bot_upgrade_regnerative_shield()
@@ -40926,9 +40926,9 @@ public partial class obj_item_slimepotion_sentience
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:40
-[DmPath("/obj/item/slimepotion/sentience/mining"), DmGeneratedOnly, DmInert]
-public partial class obj_item_slimepotion_sentience_mining : obj_item_slimepotion_sentience
+// tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:40 (the var block of a hand-written class)
+[DmPath("/obj/item/slimepotion/sentience/mining")]
+public partial class obj_item_slimepotion_sentience_mining
 {
     public float base_health_add = 5; // tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:46
     public float base_damage_add = 1; // tg: code/modules/mob/living/basic/minebots/minebot_upgrades.dm:48

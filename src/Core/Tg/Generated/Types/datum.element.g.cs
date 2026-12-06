@@ -1413,9 +1413,9 @@ public partial class datum_element_light_eaten
 [DmPath("/datum/element/light_eater")]
 public partial class datum_element_light_eater { }
 
-// tg: code/datums/elements/living_limb_initialiser.dm:4
-[DmPath("/datum/element/living_limb_initialiser"), DmGeneratedOnly, DmInert]
-public partial class datum_element_living_limb_initialiser : datum_element { }
+// tg: code/datums/elements/living_limb_initialiser.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/living_limb_initialiser")]
+public partial class datum_element_living_limb_initialiser { }
 
 // tg: code/datums/elements/loomable.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/loomable")]

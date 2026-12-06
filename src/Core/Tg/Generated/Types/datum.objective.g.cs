@@ -760,9 +760,9 @@ public partial class datum_objective_eldergod : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/evil_clone/evil_clone.dm:37
-[DmPath("/datum/objective/accept_no_substitutes"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_accept_no_substitutes : datum_objective
+// tg: code/modules/antagonists/evil_clone/evil_clone.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/objective/accept_no_substitutes")]
+public partial class datum_objective_accept_no_substitutes
 {
     public object target_name; // tg: code/modules/antagonists/evil_clone/evil_clone.dm:41
 

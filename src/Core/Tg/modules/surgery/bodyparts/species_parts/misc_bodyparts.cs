@@ -307,3 +307,81 @@ public partial class obj_item_bodypart_head_dullahan : obj_item_bodypart_head
         return dot;
     }
 }
+
+///flesh
+
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:710
+public partial class obj_item_bodypart_arm_left_flesh : obj_item_bodypart_arm_left
+{
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:713
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_IGNORED_BY_LIVING_FLESH, BODYPART_TRAIT);
+        Waiting.NoSleep(AddElement(typeof(datum_element_living_limb_initialiser)));
+        return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:718
+    public override object get_butcher_drops()
+    {
+        return Dm.list(Dm.kv(typeof(obj_item_food_meat_slab_synthmeat), 1));
+    }
+}
+
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:722
+public partial class obj_item_bodypart_arm_right_flesh : obj_item_bodypart_arm_right
+{
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:725
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_IGNORED_BY_LIVING_FLESH, BODYPART_TRAIT);
+        Waiting.NoSleep(AddElement(typeof(datum_element_living_limb_initialiser)));
+        return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:730
+    public override object get_butcher_drops()
+    {
+        return Dm.list(Dm.kv(typeof(obj_item_food_meat_slab_synthmeat), 1));
+    }
+}
+
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:734
+public partial class obj_item_bodypart_leg_left_flesh : obj_item_bodypart_leg_left
+{
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:737
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_IGNORED_BY_LIVING_FLESH, BODYPART_TRAIT);
+        Waiting.NoSleep(AddElement(typeof(datum_element_living_limb_initialiser)));
+        return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:742
+    public override object get_butcher_drops()
+    {
+        return Dm.list(Dm.kv(typeof(obj_item_food_meat_slab_synthmeat), 1));
+    }
+}
+
+// tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:746
+public partial class obj_item_bodypart_leg_right_flesh : obj_item_bodypart_leg_right
+{
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:749
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_IGNORED_BY_LIVING_FLESH, BODYPART_TRAIT);
+        Waiting.NoSleep(AddElement(typeof(datum_element_living_limb_initialiser)));
+        return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:754
+    public override object get_butcher_drops()
+    {
+        return Dm.list(Dm.kv(typeof(obj_item_food_meat_slab_synthmeat), 1));
+    }
+}

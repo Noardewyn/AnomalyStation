@@ -2434,7 +2434,7 @@ proc	/datum/controller/global_vars	InitGlobalcrewmonitor	code/game/machinery/com
 proc	/datum/controller/global_vars	InitGlobalorder_console_products	code/game/machinery/computer/orders/order_computer/order_computer.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltracked_implants	code/game/machinery/computer/prisoner/management.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalinfuser_entries	code/game/machinery/dna_infuser/infuser_entry.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalexperimental_cloner_fuckup_chance	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalexperimental_cloner_fuckup_chance	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmap_incident_displays	code/game/machinery/incident_display.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalweather_towers	code/game/machinery/mining_weather_monitor.dm:43		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalnews_network	code/game/machinery/newscaster/newscaster_data.dm:1		yes	full	proc root
@@ -6331,23 +6331,23 @@ type	/datum/action/cooldown/mob_cooldown/watcher_overwatch	/datum/action/cooldow
 proc	/datum/action/cooldown/mob_cooldown/watcher_overwatch	New	code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:24	Target,original	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/watcher_overwatch	PreActivate	code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:28	target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/watcher_overwatch	Activate	code/modules/mob/living/basic/lavaland/watcher/watcher_overwatch.dm:43	target	yes	full	proc
-type	/datum/action/cooldown/mob_cooldown/minedrone	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/minebots/minebot_abilities.dm:3	inert	datum_action_cooldown_mob_cooldown_minedrone	0	0
-proc	/datum/action/cooldown/mob_cooldown/minedrone	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:12		no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/minedrone	on_initial_sight	code/modules/mob/living/basic/minebots/minebot_abilities.dm:54	source	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/minedrone/toggle_light	/datum/action/cooldown/mob_cooldown/minedrone	code/modules/mob/living/basic/minebots/minebot_abilities.dm:9	inert	datum_action_cooldown_mob_cooldown_minedrone_toggle_light	0	0
-type	/datum/action/cooldown/mob_cooldown/minedrone/dump_ore	/datum/action/cooldown/mob_cooldown/minedrone	code/modules/mob/living/basic/minebots/minebot_abilities.dm:17	inert	datum_action_cooldown_mob_cooldown_minedrone_dump_ore	0	0
-proc	/datum/action/cooldown/mob_cooldown/minedrone/dump_ore	IsAvailable	code/modules/mob/living/basic/minebots/minebot_abilities.dm:20	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/minedrone/dump_ore	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:28		no	-	proc
-type	/datum/action/cooldown/mob_cooldown/minedrone/toggle_meson_vision	/datum/action/cooldown/mob_cooldown/minedrone	code/modules/mob/living/basic/minebots/minebot_abilities.dm:33	inert	datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_vision	0	0
-proc	/datum/action/cooldown/mob_cooldown/minedrone/toggle_meson_vision	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:36		no	-	proc
-type	/datum/action/cooldown/mob_cooldown/missile_launcher	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/minebots/minebot_abilities.dm:59	inert	datum_action_cooldown_mob_cooldown_missile_launcher	0	0
-proc	/datum/action/cooldown/mob_cooldown/missile_launcher	IsAvailable	code/modules/mob/living/basic/minebots/minebot_abilities.dm:70	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/missile_launcher	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:80	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/missile_launcher	launch_missile	code/modules/mob/living/basic/minebots/minebot_abilities.dm:89	target_turf	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/missile_launcher	drop_missile	code/modules/mob/living/basic/minebots/minebot_abilities.dm:94	target_turf	no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/drop_landmine	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/minebots/minebot_abilities.dm:100	inert	datum_action_cooldown_mob_cooldown_drop_landmine	0	0
-proc	/datum/action/cooldown/mob_cooldown/drop_landmine	IsAvailable	code/modules/mob/living/basic/minebots/minebot_abilities.dm:110	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/drop_landmine	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:120	target	no	-	proc
+type	/datum/action/cooldown/mob_cooldown/minedrone	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/minebots/minebot_abilities.dm:3	live	datum_action_cooldown_mob_cooldown_minedrone	1	0
+proc	/datum/action/cooldown/mob_cooldown/minedrone	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:12		yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/minedrone	on_initial_sight	code/modules/mob/living/basic/minebots/minebot_abilities.dm:54	source	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/minedrone/toggle_light	/datum/action/cooldown/mob_cooldown/minedrone	code/modules/mob/living/basic/minebots/minebot_abilities.dm:9	live	datum_action_cooldown_mob_cooldown_minedrone_toggle_light	0	0
+type	/datum/action/cooldown/mob_cooldown/minedrone/dump_ore	/datum/action/cooldown/mob_cooldown/minedrone	code/modules/mob/living/basic/minebots/minebot_abilities.dm:17	live	datum_action_cooldown_mob_cooldown_minedrone_dump_ore	1	0
+proc	/datum/action/cooldown/mob_cooldown/minedrone/dump_ore	IsAvailable	code/modules/mob/living/basic/minebots/minebot_abilities.dm:20	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/minedrone/dump_ore	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:28		yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/minedrone/toggle_meson_vision	/datum/action/cooldown/mob_cooldown/minedrone	code/modules/mob/living/basic/minebots/minebot_abilities.dm:33	live	datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_vision	1	0
+proc	/datum/action/cooldown/mob_cooldown/minedrone/toggle_meson_vision	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:36		yes	full	proc
+type	/datum/action/cooldown/mob_cooldown/missile_launcher	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/minebots/minebot_abilities.dm:59	live	datum_action_cooldown_mob_cooldown_missile_launcher	1	0
+proc	/datum/action/cooldown/mob_cooldown/missile_launcher	IsAvailable	code/modules/mob/living/basic/minebots/minebot_abilities.dm:70	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/missile_launcher	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:80	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/missile_launcher	launch_missile	code/modules/mob/living/basic/minebots/minebot_abilities.dm:89	target_turf	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/missile_launcher	drop_missile	code/modules/mob/living/basic/minebots/minebot_abilities.dm:94	target_turf	yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/drop_landmine	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/minebots/minebot_abilities.dm:100	live	datum_action_cooldown_mob_cooldown_drop_landmine	1	0
+proc	/datum/action/cooldown/mob_cooldown/drop_landmine	IsAvailable	code/modules/mob/living/basic/minebots/minebot_abilities.dm:110	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/drop_landmine	Activate	code/modules/mob/living/basic/minebots/minebot_abilities.dm:120	target	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/lights	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/pets/orbie/orbie_abilities.dm:2	live	datum_action_cooldown_mob_cooldown_lights	1	0
 proc	/datum/action/cooldown/mob_cooldown/lights	Activate	code/modules/mob/living/basic/pets/orbie/orbie_abilities.dm:9		yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/capture_photo	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/pets/orbie/orbie_abilities.dm:15	live	datum_action_cooldown_mob_cooldown_capture_photo	1	0
@@ -6584,9 +6584,9 @@ proc	/datum/action/cooldown/spell/pointed/projectile/star_blast	set_click_abilit
 proc	/datum/action/cooldown/spell/pointed/projectile/star_blast	pull_victims	code/modules/antagonists/heretic/magic/star_blast.dm:56		no	-	proc root
 proc	/datum/action/cooldown/spell/pointed/projectile/star_blast	after_cast	code/modules/antagonists/heretic/magic/star_blast.dm:76	cast_on	no	-	proc
 type	/datum/action/cooldown/spell/pointed/projectile/flesh_restraints	/datum/action/cooldown/spell/pointed/projectile	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:3	live	datum_action_cooldown_spell_pointed_projectile_flesh_restraints	0	0
-type	/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage	/datum/action/cooldown/spell/pointed/projectile	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:184	inert	datum_action_cooldown_spell_pointed_projectile_cybersun_barrage	0	0
-proc	/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage	cast	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:198	target,cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage	fire_projectile	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:208	target	no	-	proc
+type	/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage	/datum/action/cooldown/spell/pointed/projectile	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:184	live	datum_action_cooldown_spell_pointed_projectile_cybersun_barrage	1	0
+proc	/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage	cast	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:198	target,cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage	fire_projectile	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:208	target	yes	full	proc
 type	/datum/action/cooldown/spell/pointed/projectile/fireball	/datum/action/cooldown/spell/pointed/projectile	code/modules/spells/spell_types/pointed/fireball.dm:2	inert	datum_action_cooldown_spell_pointed_projectile_fireball	0	0
 proc	/datum/action/cooldown/spell/pointed/projectile/fireball	ready_projectile	code/modules/spells/spell_types/pointed/fireball.dm:20	to_fire,target,user,iteration	no	-	proc
 type	/datum/action/cooldown/spell/pointed/projectile/fireball/lesser	/datum/action/cooldown/spell/pointed/projectile/fireball	code/modules/mob/living/basic/ruin_defender/wizard/wizard_spells.dm:5	inert	datum_action_cooldown_spell_pointed_projectile_fireball_lesser	0	0
@@ -6676,8 +6676,8 @@ type	/datum/action/cooldown/spell/pointed/scan	/datum/action/cooldown/spell/poin
 proc	/datum/action/cooldown/spell/pointed/scan	is_valid_target	code/modules/mining/lavaland/mining_loot/eye_of_god.dm:56	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/scan	cast	code/modules/mining/lavaland/mining_loot/eye_of_god.dm:67	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/scan	send_cooldown_end_message	code/modules/mining/lavaland/mining_loot/eye_of_god.dm:95		yes	full	proc root
-type	/datum/action/cooldown/spell/pointed/lightning_strike	/datum/action/cooldown/spell/pointed	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:123	inert	datum_action_cooldown_spell_pointed_lightning_strike	0	0
-proc	/datum/action/cooldown/spell/pointed/lightning_strike	cast	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:136	target	no	-	proc
+type	/datum/action/cooldown/spell/pointed/lightning_strike	/datum/action/cooldown/spell/pointed	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:123	live	datum_action_cooldown_spell_pointed_lightning_strike	1	0
+proc	/datum/action/cooldown/spell/pointed/lightning_strike	cast	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:136	target	yes	full	proc
 type	/datum/action/cooldown/spell/pointed/death_glare	/datum/action/cooldown/spell/pointed	code/modules/mob/living/basic/space_fauna/eyeball/eyeball_ability.dm:2	live	datum_action_cooldown_spell_pointed_death_glare	1	0
 proc	/datum/action/cooldown/spell/pointed/death_glare	is_valid_target	code/modules/mob/living/basic/space_fauna/eyeball/eyeball_ability.dm:8	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/pointed/death_glare	cast	code/modules/mob/living/basic/space_fauna/eyeball/eyeball_ability.dm:27	cast_on	yes	full	proc
@@ -15005,8 +15005,8 @@ type	/datum/bt_node/ai_behavior/basic_ranged_attack/mobroach	/datum/bt_node/ai_b
 type	/datum/bt_node/ai_behavior/befriend_target	/datum/bt_node/ai_behavior	code/datums/ai/basic_mobs/basic_ai_behaviors/befriend_target.dm:2	live	datum_bt_node_ai_behavior_befriend_target	1	0
 proc	/datum/bt_node/ai_behavior/befriend_target	perform	code/datums/ai/basic_mobs/basic_ai_behaviors/befriend_target.dm:7	seconds_per_tick,controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/befriend_target	finish_action	code/datums/ai/basic_mobs/basic_ai_behaviors/befriend_target.dm:20	controller,succeeded	yes	full	proc
-type	/datum/bt_node/ai_behavior/befriend_target/check_ally	/datum/bt_node/ai_behavior/befriend_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:135	inert	datum_bt_node_ai_behavior_befriend_target_check_ally	0	0
-proc	/datum/bt_node/ai_behavior/befriend_target/check_ally	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:135	seconds_per_tick,controller	no	-	proc
+type	/datum/bt_node/ai_behavior/befriend_target/check_ally	/datum/bt_node/ai_behavior/befriend_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:135	live	datum_bt_node_ai_behavior_befriend_target_check_ally	1	0
+proc	/datum/bt_node/ai_behavior/befriend_target/check_ally	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:135	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/call_reinforcements	/datum/bt_node/ai_behavior	code/datums/ai/basic_mobs/basic_ai_behaviors/call_reinforcements.dm:5	live	datum_bt_node_ai_behavior_call_reinforcements	1	0
 proc	/datum/bt_node/ai_behavior/call_reinforcements	perform	code/datums/ai/basic_mobs/basic_ai_behaviors/call_reinforcements.dm:9	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/call_reinforcements/mining	/datum/bt_node/ai_behavior/call_reinforcements	code/datums/ai/basic_mobs/basic_ai_behaviors/call_reinforcements.dm:36	live	datum_bt_node_ai_behavior_call_reinforcements_mining	1	0
@@ -15364,8 +15364,8 @@ proc	/datum/bt_node/ai_behavior/find_mineral_wall	perform	code/datums/ai/generic
 proc	/datum/bt_node/ai_behavior/find_mineral_wall	check_if_mineable	code/datums/ai/generic_behaviors/mine_walls.dm:17	controller,target_wall	yes	full	proc root
 type	/datum/bt_node/ai_behavior/find_mineral_wall/mook	/datum/bt_node/ai_behavior/find_mineral_wall	code/modules/mob/living/basic/lavaland/mook/mook_bt.dm:17	live	datum_bt_node_ai_behavior_find_mineral_wall_mook	1	0
 proc	/datum/bt_node/ai_behavior/find_mineral_wall/mook	check_if_mineable	code/modules/mob/living/basic/lavaland/mook/mook_bt.dm:17	controller,target_wall	yes	full	proc
-type	/datum/bt_node/ai_behavior/find_mineral_wall/minebot	/datum/bt_node/ai_behavior/find_mineral_wall	code/modules/mob/living/basic/minebots/minebot_ai.dm:33	inert	datum_bt_node_ai_behavior_find_mineral_wall_minebot	0	0
-proc	/datum/bt_node/ai_behavior/find_mineral_wall/minebot	check_if_mineable	code/modules/mob/living/basic/minebots/minebot_ai.dm:33	controller,target_wall	no	-	proc
+type	/datum/bt_node/ai_behavior/find_mineral_wall/minebot	/datum/bt_node/ai_behavior/find_mineral_wall	code/modules/mob/living/basic/minebots/minebot_ai.dm:33	live	datum_bt_node_ai_behavior_find_mineral_wall_minebot	1	0
+proc	/datum/bt_node/ai_behavior/find_mineral_wall/minebot	check_if_mineable	code/modules/mob/living/basic/minebots/minebot_ai.dm:33	controller,target_wall	yes	full	proc
 type	/datum/bt_node/ai_behavior/mine_wall	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/mine_walls.dm:35	live	datum_bt_node_ai_behavior_mine_wall	1	0
 proc	/datum/bt_node/ai_behavior/mine_wall	perform	code/datums/ai/generic_behaviors/mine_walls.dm:37	seconds_per_tick,controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/mine_wall	finish_action	code/datums/ai/generic_behaviors/mine_walls.dm:51	controller,succeeded	yes	full	proc
@@ -15603,19 +15603,19 @@ proc	/datum/bt_node/ai_behavior/calculate_wander_destination	perform	code/module
 proc	/datum/bt_node/ai_behavior/calculate_wander_destination	_get_furthest_turf	code/modules/mob/living/basic/lavaland/mook/mook_bt.dm:64	source,angle,anchor	yes	full	proc root
 type	/datum/bt_node/ai_behavior/find_deposit_position	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/lavaland/mook/mook_bt.dm:77	live	datum_bt_node_ai_behavior_find_deposit_position	1	0
 proc	/datum/bt_node/ai_behavior/find_deposit_position	perform	code/modules/mob/living/basic/lavaland/mook/mook_bt.dm:81	seconds_per_tick,controller	yes	full	proc
-type	/datum/bt_node/ai_behavior/minebot_mine_turf	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/minebots/minebot_ai.dm:43	inert	datum_bt_node_ai_behavior_minebot_mine_turf	0	0
-proc	/datum/bt_node/ai_behavior/minebot_mine_turf	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:46	seconds_per_tick,controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/minebot_mine_turf	check_obstacles_in_path	code/modules/mob/living/basic/minebots/minebot_ai.dm:58	controller,target	no	-	proc root
-proc	/datum/bt_node/ai_behavior/minebot_mine_turf	finish_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:67	controller,succeeded	no	-	proc
-type	/datum/bt_node/ai_behavior/send_sos_message	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/minebots/minebot_ai.dm:73	inert	datum_bt_node_ai_behavior_send_sos_message	0	0
-proc	/datum/bt_node/ai_behavior/send_sos_message	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:76	seconds_per_tick,controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/send_sos_message	finish_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:89	controller,succeeded	no	-	proc
-type	/datum/bt_node/ai_behavior/repair_drone	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/minebots/minebot_ai.dm:96	inert	datum_bt_node_ai_behavior_repair_drone	0	0
-proc	/datum/bt_node/ai_behavior/repair_drone	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:99	seconds_per_tick,controller	no	-	proc
+type	/datum/bt_node/ai_behavior/minebot_mine_turf	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/minebots/minebot_ai.dm:43	live	datum_bt_node_ai_behavior_minebot_mine_turf	1	0
+proc	/datum/bt_node/ai_behavior/minebot_mine_turf	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:46	seconds_per_tick,controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/minebot_mine_turf	check_obstacles_in_path	code/modules/mob/living/basic/minebots/minebot_ai.dm:58	controller,target	yes	full	proc root
+proc	/datum/bt_node/ai_behavior/minebot_mine_turf	finish_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:67	controller,succeeded	yes	full	proc
+type	/datum/bt_node/ai_behavior/send_sos_message	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/minebots/minebot_ai.dm:73	live	datum_bt_node_ai_behavior_send_sos_message	1	0
+proc	/datum/bt_node/ai_behavior/send_sos_message	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:76	seconds_per_tick,controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/send_sos_message	finish_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:89	controller,succeeded	yes	full	proc
+type	/datum/bt_node/ai_behavior/repair_drone	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/minebots/minebot_ai.dm:96	live	datum_bt_node_ai_behavior_repair_drone	1	0
+proc	/datum/bt_node/ai_behavior/repair_drone	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:99	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/collect_ore	/datum/bt_node/ai_behavior	(implied by a subtype's path)	live	datum_bt_node_ai_behavior_collect_ore	0	0
-type	/datum/bt_node/ai_behavior/collect_ore/minebot	/datum/bt_node/ai_behavior/collect_ore	code/modules/mob/living/basic/minebots/minebot_ai.dm:116	inert	datum_bt_node_ai_behavior_collect_ore_minebot	0	0
-proc	/datum/bt_node/ai_behavior/collect_ore/minebot	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:118	seconds_per_tick,controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/collect_ore/minebot	finish_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:128	controller,succeeded	no	-	proc
+type	/datum/bt_node/ai_behavior/collect_ore/minebot	/datum/bt_node/ai_behavior/collect_ore	code/modules/mob/living/basic/minebots/minebot_ai.dm:116	live	datum_bt_node_ai_behavior_collect_ore_minebot	1	0
+proc	/datum/bt_node/ai_behavior/collect_ore/minebot	perform	code/modules/mob/living/basic/minebots/minebot_ai.dm:118	seconds_per_tick,controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/collect_ore/minebot	finish_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:128	controller,succeeded	yes	full	proc
 type	/datum/bt_node/ai_behavior/play_with_mouse	/datum/bt_node/ai_behavior	code/modules/mob/living/basic/pets/cat/cat_bt.dm:12	live	datum_bt_node_ai_behavior_play_with_mouse	1	0
 proc	/datum/bt_node/ai_behavior/play_with_mouse	setup	code/modules/mob/living/basic/pets/cat/cat_bt.dm:18	controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/play_with_mouse	perform	code/modules/mob/living/basic/pets/cat/cat_bt.dm:22	seconds_per_tick,controller	yes	full	proc
@@ -16922,10 +16922,10 @@ type	/datum/targeting_strategy/crit_patient	/datum/targeting_strategy	code/modul
 proc	/datum/targeting_strategy/crit_patient	is_valid_target	code/modules/mob/living/basic/bots/medbot/medbot_ai.dm:154	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/ore_vent_unclaimed	/datum/targeting_strategy	code/modules/mob/living/basic/lavaland/node_drone/node_drone.dm:142	live	datum_targeting_strategy_ore_vent_unclaimed	1	0
 proc	/datum/targeting_strategy/ore_vent_unclaimed	is_valid_target	code/modules/mob/living/basic/lavaland/node_drone/node_drone.dm:142	living_mob,target,vision_range,controller	yes	full	proc
-type	/datum/targeting_strategy/rock_stoner	/datum/targeting_strategy	code/modules/mob/living/basic/minebots/minebot_ai.dm:149	inert	datum_targeting_strategy_rock_stoner	0	0
-proc	/datum/targeting_strategy/rock_stoner	is_valid_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:149	living_mob,target,vision_range,controller	no	-	proc
-type	/datum/targeting_strategy/unconscious_human	/datum/targeting_strategy	code/modules/mob/living/basic/minebots/minebot_ai.dm:160	inert	datum_targeting_strategy_unconscious_human	0	0
-proc	/datum/targeting_strategy/unconscious_human	is_valid_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:160	living_mob,target,vision_range,controller	no	-	proc
+type	/datum/targeting_strategy/rock_stoner	/datum/targeting_strategy	code/modules/mob/living/basic/minebots/minebot_ai.dm:149	live	datum_targeting_strategy_rock_stoner	1	0
+proc	/datum/targeting_strategy/rock_stoner	is_valid_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:149	living_mob,target,vision_range,controller	yes	full	proc
+type	/datum/targeting_strategy/unconscious_human	/datum/targeting_strategy	code/modules/mob/living/basic/minebots/minebot_ai.dm:160	live	datum_targeting_strategy_unconscious_human	1	0
+proc	/datum/targeting_strategy/unconscious_human	is_valid_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:160	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/playmate	/datum/targeting_strategy	code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:38	live	datum_targeting_strategy_playmate	1	0
 proc	/datum/targeting_strategy/playmate	is_valid_target	code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:38	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/parrot_hoard_location	/datum/targeting_strategy	code/modules/mob/living/basic/pets/parrot/parrot_ai/parrot_hoarding.dm:4	live	datum_targeting_strategy_parrot_hoard_location	1	0
@@ -19651,14 +19651,14 @@ proc	/datum/component/reflection	nuke_reflection	code/datums/components/reflecti
 proc	/datum/component/reflection	on_movable_exited	code/datums/components/reflection.dm:160	source,gone	yes	full	proc root
 proc	/datum/component/reflection	copy_appearance_to_reflection	code/datums/components/reflection.dm:170	reflection,target	yes	full	proc root
 proc	/datum/component/reflection	update_reflection	code/datums/components/reflection.dm:210	source	yes	full	proc root
-type	/datum/component/regenerative_shield	/datum/component	code/datums/components/regenerative_shield.dm:6	inert	datum_component_regenerative_shield	0	0
-proc	/datum/component/regenerative_shield	Initialize	code/datums/components/regenerative_shield.dm:14	number_of_hits,damage_threshold,regeneration_time,shield_overlays	no	-	proc
-proc	/datum/component/regenerative_shield	RegisterWithParent	code/datums/components/regenerative_shield.dm:30		no	-	proc
-proc	/datum/component/regenerative_shield	UnregisterFromParent	code/datums/components/regenerative_shield.dm:35		no	-	proc
-proc	/datum/component/regenerative_shield	block_attack	code/datums/components/regenerative_shield.dm:44	source,hitby,damage,attack_text,attack_type,armour_penetration,damage_type,attack_flag	no	-	proc root
-proc	/datum/component/regenerative_shield	disable_shield	code/datums/components/regenerative_shield.dm:69		no	-	proc root
-proc	/datum/component/regenerative_shield	enable_shield	code/datums/components/regenerative_shield.dm:76		no	-	proc root
-proc	/datum/component/regenerative_shield	apply_filter_effects	code/datums/components/regenerative_shield.dm:83	new_effect	no	-	proc root
+type	/datum/component/regenerative_shield	/datum/component	code/datums/components/regenerative_shield.dm:6	live	datum_component_regenerative_shield	1	0
+proc	/datum/component/regenerative_shield	Initialize	code/datums/components/regenerative_shield.dm:14	number_of_hits,damage_threshold,regeneration_time,shield_overlays	yes	full	proc
+proc	/datum/component/regenerative_shield	RegisterWithParent	code/datums/components/regenerative_shield.dm:30		yes	full	proc
+proc	/datum/component/regenerative_shield	UnregisterFromParent	code/datums/components/regenerative_shield.dm:35		yes	full	proc
+proc	/datum/component/regenerative_shield	block_attack	code/datums/components/regenerative_shield.dm:44	source,hitby,damage,attack_text,attack_type,armour_penetration,damage_type,attack_flag	yes	full	proc root
+proc	/datum/component/regenerative_shield	disable_shield	code/datums/components/regenerative_shield.dm:69		yes	full	proc root
+proc	/datum/component/regenerative_shield	enable_shield	code/datums/components/regenerative_shield.dm:76		yes	full	proc root
+proc	/datum/component/regenerative_shield	apply_filter_effects	code/datums/components/regenerative_shield.dm:83	new_effect	yes	full	proc root
 type	/datum/component/regenerator	/datum/component	code/datums/components/regenerator.dm:11	live	datum_component_regenerator	1	0
 proc	/datum/component/regenerator	Initialize	code/datums/components/regenerator.dm:31	regeneration_delay,brute_per_second,burn_per_second,tox_per_second,oxy_per_second,heals_wounds,ignore_damage_types,outline_colour,regen_check	yes	full	proc
 proc	/datum/component/regenerator	RegisterWithParent	code/datums/components/regenerator.dm:55		yes	full	proc
@@ -23169,13 +23169,13 @@ proc	/datum/pet_command/fetch	execute_action	code/datums/components/pet_commands
 type	/datum/pet_command/idle	/datum/pet_command	code/datums/components/pet_commands/pet_commands_basic.dm:8	live	datum_pet_command_idle	1	0
 proc	/datum/pet_command/idle	execute_action	code/datums/components/pet_commands/pet_commands_basic.dm:14	controller	yes	full	proc
 proc	/datum/pet_command/idle	retrieve_command_text	code/datums/components/pet_commands/pet_commands_basic.dm:17	living_pet,target	yes	full	proc
-type	/datum/pet_command/idle/minebot	/datum/pet_command/idle	code/modules/mob/living/basic/minebots/minebot_ai.dm:243	inert	datum_pet_command_idle_minebot	0	0
-proc	/datum/pet_command/idle/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:243	controller	no	-	proc
+type	/datum/pet_command/idle/minebot	/datum/pet_command/idle	code/modules/mob/living/basic/minebots/minebot_ai.dm:243	live	datum_pet_command_idle_minebot	1	0
+proc	/datum/pet_command/idle/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:243	controller	yes	full	proc
 type	/datum/pet_command/free	/datum/pet_command	code/datums/components/pet_commands/pet_commands_basic.dm:25	live	datum_pet_command_free	1	0
 proc	/datum/pet_command/free	execute_action	code/datums/components/pet_commands/pet_commands_basic.dm:31	controller	yes	full	proc
 proc	/datum/pet_command/free	retrieve_command_text	code/datums/components/pet_commands/pet_commands_basic.dm:35	living_pet,target	yes	full	proc
-type	/datum/pet_command/free/minebot	/datum/pet_command/free	code/modules/mob/living/basic/minebots/minebot_ai.dm:172	inert	datum_pet_command_free_minebot	0	0
-proc	/datum/pet_command/free/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:172	controller	no	-	proc
+type	/datum/pet_command/free/minebot	/datum/pet_command/free	code/modules/mob/living/basic/minebots/minebot_ai.dm:172	live	datum_pet_command_free_minebot	1	0
+proc	/datum/pet_command/free/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:172	controller	yes	full	proc
 type	/datum/pet_command/follow	/datum/pet_command	code/datums/components/pet_commands/pet_commands_basic.dm:43	live	datum_pet_command_follow	1	0
 proc	/datum/pet_command/follow	set_command_active	code/datums/components/pet_commands/pet_commands_basic.dm:53	parent,commander	yes	full	proc
 proc	/datum/pet_command/follow	retrieve_command_text	code/datums/components/pet_commands/pet_commands_basic.dm:57	living_pet,target	yes	full	proc
@@ -23215,8 +23215,8 @@ type	/datum/pet_command/attack/swirl	/datum/pet_command/attack	code/modules/mob/
 proc	/datum/pet_command/attack/swirl	try_activate_command	code/modules/mob/living/basic/farm_animals/bee/bee_ai_behavior.dm:41	commander,radial_command	yes	full	proc
 proc	/datum/pet_command/attack/swirl	execute_action	code/modules/mob/living/basic/farm_animals/bee/bee_ai_behavior.dm:52	controller	yes	full	proc
 type	/datum/pet_command/attack/star_gazer	/datum/pet_command/attack	code/modules/mob/living/basic/heretic/star_gazer.dm:408	live	datum_pet_command_attack_star_gazer	0	0
-type	/datum/pet_command/attack/minebot	/datum/pet_command/attack	code/modules/mob/living/basic/minebots/minebot_ai.dm:232	inert	datum_pet_command_attack_minebot	0	0
-proc	/datum/pet_command/attack/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:234	controller	no	-	proc
+type	/datum/pet_command/attack/minebot	/datum/pet_command/attack	code/modules/mob/living/basic/minebots/minebot_ai.dm:232	live	datum_pet_command_attack_minebot	1	0
+proc	/datum/pet_command/attack/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:234	controller	yes	full	proc
 type	/datum/pet_command/attack/dog	/datum/pet_command/attack	code/modules/mob/living/basic/pets/dog/_dog.dm:12	live	datum_pet_command_attack_dog	1	0
 proc	/datum/pet_command/attack/dog	set_command_active	code/modules/mob/living/basic/pets/dog/_dog.dm:14	parent,commander	yes	full	proc
 type	/datum/pet_command/attack/slime	/datum/pet_command/attack	code/modules/mob/living/basic/slime/ai/pet_command.dm:2	live	datum_pet_command_attack_slime	1	0
@@ -23255,9 +23255,9 @@ proc	/datum/pet_command/protect_owner	execute_action	code/datums/components/pet_
 proc	/datum/pet_command/protect_owner	set_command_active	code/datums/components/pet_commands/pet_commands_basic.dm:265	parent,victim	yes	full	proc
 proc	/datum/pet_command/protect_owner	valid_callout_target	code/datums/components/pet_commands/pet_commands_basic.dm:269	speaker,callout,target	yes	full	proc
 proc	/datum/pet_command/protect_owner	set_attacking_target	code/datums/components/pet_commands/pet_commands_basic.dm:272	source,attacker	yes	full	proc root
-type	/datum/pet_command/protect_owner/minebot	/datum/pet_command/protect_owner	code/modules/mob/living/basic/minebots/minebot_ai.dm:249	inert	datum_pet_command_protect_owner_minebot	0	0
-proc	/datum/pet_command/protect_owner/minebot	set_command_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:249	parent,target	no	-	proc
-proc	/datum/pet_command/protect_owner/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:256	controller	no	-	proc
+type	/datum/pet_command/protect_owner/minebot	/datum/pet_command/protect_owner	code/modules/mob/living/basic/minebots/minebot_ai.dm:249	live	datum_pet_command_protect_owner_minebot	1	0
+proc	/datum/pet_command/protect_owner/minebot	set_command_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:249	parent,target	yes	full	proc
+proc	/datum/pet_command/protect_owner/minebot	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:256	controller	yes	full	proc
 type	/datum/pet_command/protect_owner/glockroach	/datum/pet_command/protect_owner	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:194	live	datum_pet_command_protect_owner_glockroach	0	0
 type	/datum/pet_command/fish	/datum/pet_command	code/datums/components/pet_commands/pet_commands_basic.dm:295	live	datum_pet_command_fish	1	0
 proc	/datum/pet_command/fish	execute_action	code/datums/components/pet_commands/pet_commands_basic.dm:301	controller	yes	full	proc
@@ -23287,17 +23287,17 @@ type	/datum/pet_command/mine_walls	/datum/pet_command	code/modules/mob/living/ba
 proc	/datum/pet_command/mine_walls	try_activate_command	code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers_ai.dm:36	commander,radial_command	yes	full	proc
 proc	/datum/pet_command/mine_walls	execute_action	code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers_ai.dm:46	controller	yes	full	proc
 proc	/datum/pet_command/mine_walls	retrieve_command_text	code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers_ai.dm:49	living_pet,target	yes	full	proc
-type	/datum/pet_command/automate_mining	/datum/pet_command	code/modules/mob/living/basic/minebots/minebot_ai.dm:177	inert	datum_pet_command_automate_mining	0	0
-proc	/datum/pet_command/automate_mining	valid_callout_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:183	speaker,callout,target	no	-	proc
-proc	/datum/pet_command/automate_mining	retrieve_command_text	code/modules/mob/living/basic/minebots/minebot_ai.dm:186	living_pet,target	no	-	proc
-proc	/datum/pet_command/automate_mining	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:189	controller	no	-	proc
-type	/datum/pet_command/minebot_ability	/datum/pet_command	code/modules/mob/living/basic/minebots/minebot_ai.dm:194	inert	datum_pet_command_minebot_ability	0	0
-proc	/datum/pet_command/minebot_ability	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:200	controller	no	-	proc
-type	/datum/pet_command/minebot_ability/light	/datum/pet_command/minebot_ability	code/modules/mob/living/basic/minebots/minebot_ai.dm:208	inert	datum_pet_command_minebot_ability_light	0	0
-proc	/datum/pet_command/minebot_ability/light	retrieve_command_text	code/modules/mob/living/basic/minebots/minebot_ai.dm:214	living_pet,target	no	-	proc
-type	/datum/pet_command/minebot_ability/dump	/datum/pet_command/minebot_ability	code/modules/mob/living/basic/minebots/minebot_ai.dm:218	inert	datum_pet_command_minebot_ability_dump	0	0
-proc	/datum/pet_command/minebot_ability/dump	retrieve_command_text	code/modules/mob/living/basic/minebots/minebot_ai.dm:224	living_pet,target	no	-	proc
-proc	/datum/pet_command/minebot_ability/dump	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:227	controller	no	-	proc
+type	/datum/pet_command/automate_mining	/datum/pet_command	code/modules/mob/living/basic/minebots/minebot_ai.dm:177	live	datum_pet_command_automate_mining	1	0
+proc	/datum/pet_command/automate_mining	valid_callout_target	code/modules/mob/living/basic/minebots/minebot_ai.dm:183	speaker,callout,target	yes	full	proc
+proc	/datum/pet_command/automate_mining	retrieve_command_text	code/modules/mob/living/basic/minebots/minebot_ai.dm:186	living_pet,target	yes	full	proc
+proc	/datum/pet_command/automate_mining	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:189	controller	yes	full	proc
+type	/datum/pet_command/minebot_ability	/datum/pet_command	code/modules/mob/living/basic/minebots/minebot_ai.dm:194	live	datum_pet_command_minebot_ability	1	0
+proc	/datum/pet_command/minebot_ability	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:200	controller	yes	full	proc
+type	/datum/pet_command/minebot_ability/light	/datum/pet_command/minebot_ability	code/modules/mob/living/basic/minebots/minebot_ai.dm:208	live	datum_pet_command_minebot_ability_light	1	0
+proc	/datum/pet_command/minebot_ability/light	retrieve_command_text	code/modules/mob/living/basic/minebots/minebot_ai.dm:214	living_pet,target	yes	full	proc
+type	/datum/pet_command/minebot_ability/dump	/datum/pet_command/minebot_ability	code/modules/mob/living/basic/minebots/minebot_ai.dm:218	live	datum_pet_command_minebot_ability_dump	1	0
+proc	/datum/pet_command/minebot_ability/dump	retrieve_command_text	code/modules/mob/living/basic/minebots/minebot_ai.dm:224	living_pet,target	yes	full	proc
+proc	/datum/pet_command/minebot_ability/dump	execute_action	code/modules/mob/living/basic/minebots/minebot_ai.dm:227	controller	yes	full	proc
 type	/datum/pet_command/perform_trick_sequence	/datum/pet_command	code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:141	live	datum_pet_command_perform_trick_sequence	1	0
 proc	/datum/pet_command/perform_trick_sequence	find_command_in_text	code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:144	spoken_text,check_verbosity	yes	full	proc
 proc	/datum/pet_command/perform_trick_sequence	execute_action	code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:156	controller	yes	full	proc
@@ -24325,10 +24325,10 @@ proc	/datum/element/light_eater	on_hit_reaction	code/datums/elements/light_eater
 proc	/datum/element/light_eater	on_projectile_hit	code/datums/elements/light_eater.dm:176	source,firer,target,angle	yes	full	proc root
 proc	/datum/element/light_eater	on_projectile_self_hit	code/datums/elements/light_eater.dm:191	source,firer,target,angle,hit_limb	yes	full	proc root
 proc	/datum/element/light_eater	on_expose_atom	code/datums/elements/light_eater.dm:204	source,target,reac_volume,methods	yes	full	proc root
-type	/datum/element/living_limb_initialiser	/datum/element	code/datums/elements/living_limb_initialiser.dm:4	inert	datum_element_living_limb_initialiser	0	0
-proc	/datum/element/living_limb_initialiser	Attach	code/datums/elements/living_limb_initialiser.dm:4	target	no	-	proc
-proc	/datum/element/living_limb_initialiser	Detach	code/datums/elements/living_limb_initialiser.dm:10	target	no	-	proc
-proc	/datum/element/living_limb_initialiser	try_animate_limb	code/datums/elements/living_limb_initialiser.dm:15	part	no	-	proc root
+type	/datum/element/living_limb_initialiser	/datum/element	code/datums/elements/living_limb_initialiser.dm:4	live	datum_element_living_limb_initialiser	1	0
+proc	/datum/element/living_limb_initialiser	Attach	code/datums/elements/living_limb_initialiser.dm:4	target	yes	full	proc
+proc	/datum/element/living_limb_initialiser	Detach	code/datums/elements/living_limb_initialiser.dm:10	target	yes	full	proc
+proc	/datum/element/living_limb_initialiser	try_animate_limb	code/datums/elements/living_limb_initialiser.dm:15	part	yes	full	proc root
 type	/datum/element/loomable	/datum/element	code/datums/elements/loomable.dm:3	live	datum_element_loomable	1	0
 proc	/datum/element/loomable	Attach	code/datums/elements/loomable.dm:18	target,resulting_atom,required_amount,loom_type,process_completion_verb,target_needs_anchoring,loom_time	yes	full	proc
 proc	/datum/element/loomable	Detach	code/datums/elements/loomable.dm:40	source	yes	full	proc
@@ -28863,10 +28863,10 @@ type	/datum/antagonist/ert/militia	/datum/antagonist/ert	code/modules/antagonist
 type	/datum/antagonist/ert/militia/general	/datum/antagonist/ert/militia	code/modules/antagonists/ert/ert.dm:307	inert	datum_antagonist_ert_militia_general	0	0
 type	/datum/antagonist/ert/medical_commander	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:312	inert	datum_antagonist_ert_medical_commander	0	0
 type	/datum/antagonist/ert/medical_technician	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:318	inert	datum_antagonist_ert_medical_technician	0	0
-type	/datum/antagonist/evil_clone	/datum/antagonist	code/modules/antagonists/evil_clone/evil_clone.dm:3	inert	datum_antagonist_evil_clone	0	0
-proc	/datum/antagonist/evil_clone	on_gain	code/modules/antagonists/evil_clone/evil_clone.dm:12		no	-	proc
-proc	/datum/antagonist/evil_clone	greet	code/modules/antagonists/evil_clone/evil_clone.dm:18		no	-	proc
-proc	/datum/antagonist/evil_clone	forge_objectives	code/modules/antagonists/evil_clone/evil_clone.dm:29		no	-	proc
+type	/datum/antagonist/evil_clone	/datum/antagonist	code/modules/antagonists/evil_clone/evil_clone.dm:3	live	datum_antagonist_evil_clone	1	0
+proc	/datum/antagonist/evil_clone	on_gain	code/modules/antagonists/evil_clone/evil_clone.dm:12		yes	full	proc
+proc	/datum/antagonist/evil_clone	greet	code/modules/antagonists/evil_clone/evil_clone.dm:18		yes	full	proc
+proc	/datum/antagonist/evil_clone	forge_objectives	code/modules/antagonists/evil_clone/evil_clone.dm:29		yes	full	proc
 type	/datum/antagonist/fugitive	/datum/antagonist	code/modules/antagonists/fugitive/fugitive.dm:3	inert	datum_antagonist_fugitive	0	0
 proc	/datum/antagonist/fugitive	get_preview_icon	code/modules/antagonists/fugitive/fugitive.dm:17		no	-	proc
 proc	/datum/antagonist/fugitive	make_background_fugitive_icon	code/modules/antagonists/fugitive/fugitive.dm:30	fugitive_fit	no	-	proc root
@@ -31833,10 +31833,10 @@ type	/datum/objective/eldergod	/datum/objective	code/modules/antagonists/cult/cu
 proc	/datum/objective/eldergod	New	code/modules/antagonists/cult/cult_objectives.dm:90		no	-	proc
 proc	/datum/objective/eldergod	update_explanation_text	code/modules/antagonists/cult/cult_objectives.dm:100		no	-	proc
 proc	/datum/objective/eldergod	check_completion	code/modules/antagonists/cult/cult_objectives.dm:103		no	-	proc
-type	/datum/objective/accept_no_substitutes	/datum/objective	code/modules/antagonists/evil_clone/evil_clone.dm:37	inert	datum_objective_accept_no_substitutes	0	0
-proc	/datum/objective/accept_no_substitutes	set_target_name	code/modules/antagonists/evil_clone/evil_clone.dm:44	new_name	no	-	proc root
-proc	/datum/objective/accept_no_substitutes	check_completion	code/modules/antagonists/evil_clone/evil_clone.dm:48		no	-	proc
-proc	/datum/objective/accept_no_substitutes	admin_edit	code/modules/antagonists/evil_clone/evil_clone.dm:64	admin	no	-	proc
+type	/datum/objective/accept_no_substitutes	/datum/objective	code/modules/antagonists/evil_clone/evil_clone.dm:37	live	datum_objective_accept_no_substitutes	1	0
+proc	/datum/objective/accept_no_substitutes	set_target_name	code/modules/antagonists/evil_clone/evil_clone.dm:44	new_name	yes	full	proc root
+proc	/datum/objective/accept_no_substitutes	check_completion	code/modules/antagonists/evil_clone/evil_clone.dm:48		yes	full	proc
+proc	/datum/objective/accept_no_substitutes	admin_edit	code/modules/antagonists/evil_clone/evil_clone.dm:64	admin	yes	full	proc
 type	/datum/objective/pick_path	/datum/objective	code/modules/antagonists/heretic/heretic_antag.dm:1101	live	datum_objective_pick_path	0	0
 type	/datum/objective/minor_sacrifice	/datum/objective	code/modules/antagonists/heretic/heretic_antag.dm:1106	inert	datum_objective_minor_sacrifice	0	0
 proc	/datum/objective/minor_sacrifice	New	code/modules/antagonists/heretic/heretic_antag.dm:1108	text	no	-	proc
@@ -32494,38 +32494,38 @@ type	/datum/infuser_entry/felinid	/datum/infuser_entry	code/game/machinery/dna_i
 type	/datum/infuser_entry/penguin	/datum/infuser_entry	code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:115	live	datum_infuser_entry_penguin	0	0
 type	/datum/infuser_entry/plants	/datum/infuser_entry	code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:132	live	datum_infuser_entry_plants	1	0
 proc	/datum/infuser_entry/plants	get_output_organs	code/game/machinery/dna_infuser/infuser_entries/infuser_tier_zero_entries.dm:160	target,infused_from	yes	full	proc
-type	/datum/experimental_cloner_fuckup	/datum	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7	inert	datum_experimental_cloner_fuckup	0	0
-proc	/datum/experimental_cloner_fuckup	is_valid	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:10	species_type	no	-	proc root
-proc	/datum/experimental_cloner_fuckup	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:14	victim	no	-	proc root
-proc	/datum/experimental_cloner_fuckup	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:18	victim	no	-	proc root
-type	/datum/experimental_cloner_fuckup/felinise	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23	inert	datum_experimental_cloner_fuckup_felinise	0	0
-proc	/datum/experimental_cloner_fuckup/felinise	is_valid	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:25	species_type	no	-	proc
-proc	/datum/experimental_cloner_fuckup/felinise	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:28	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/bald	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42	inert	datum_experimental_cloner_fuckup_bald	0	0
-proc	/datum/experimental_cloner_fuckup/bald	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:44	victim	no	-	proc
-proc	/datum/experimental_cloner_fuckup/bald	is_valid	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:48	species_type	no	-	proc
-type	/datum/experimental_cloner_fuckup/brain_trauma	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59	inert	datum_experimental_cloner_fuckup_brain_trauma	0	0
-proc	/datum/experimental_cloner_fuckup/brain_trauma	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:61	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/scramble	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69	inert	datum_experimental_cloner_fuckup_scramble	0	0
-proc	/datum/experimental_cloner_fuckup/scramble	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:71	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/mutate	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82	inert	datum_experimental_cloner_fuckup_mutate	0	0
-proc	/datum/experimental_cloner_fuckup/mutate	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:84	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/lively_flesh	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95	inert	datum_experimental_cloner_fuckup_lively_flesh	0	0
-proc	/datum/experimental_cloner_fuckup/lively_flesh	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:97	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/fly_mishap	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120	inert	datum_experimental_cloner_fuckup_fly_mishap	0	0
-proc	/datum/experimental_cloner_fuckup/fly_mishap	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:122	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/monkey	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127	inert	datum_experimental_cloner_fuckup_monkey	0	0
-proc	/datum/experimental_cloner_fuckup/monkey	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:129	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/skeletised	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137	inert	datum_experimental_cloner_fuckup_skeletised	0	0
-proc	/datum/experimental_cloner_fuckup/skeletised	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:139	victim	no	-	proc
-type	/datum/experimental_cloner_fuckup/psykerize	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:149	inert	datum_experimental_cloner_fuckup_psykerize	0	0
-type	/datum/experimental_cloner_fuckup/total_failure	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156	inert	datum_experimental_cloner_fuckup_total_failure	0	0
-proc	/datum/experimental_cloner_fuckup/total_failure	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:151	victim	no	-	proc
-proc	/datum/experimental_cloner_fuckup/total_failure	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:158	victim	no	-	proc
-type	/datum/experimental_cloning_record	/datum	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4	inert	datum_experimental_cloning_record	0	0
-proc	/datum/experimental_cloning_record	create_profile	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:25	subject	no	-	proc root
-proc	/datum/experimental_cloning_record	create_copy	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:46		no	-	proc root
-proc	/datum/experimental_cloning_record	apply_profile	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:61	subject	no	-	proc root
+type	/datum/experimental_cloner_fuckup	/datum	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7	live	datum_experimental_cloner_fuckup	1	0
+proc	/datum/experimental_cloner_fuckup	is_valid	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:10	species_type	yes	full	proc root
+proc	/datum/experimental_cloner_fuckup	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:14	victim	yes	full	proc root
+proc	/datum/experimental_cloner_fuckup	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:18	victim	yes	full	proc root
+type	/datum/experimental_cloner_fuckup/felinise	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23	live	datum_experimental_cloner_fuckup_felinise	1	0
+proc	/datum/experimental_cloner_fuckup/felinise	is_valid	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:25	species_type	yes	full	proc
+proc	/datum/experimental_cloner_fuckup/felinise	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:28	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/bald	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42	live	datum_experimental_cloner_fuckup_bald	1	0
+proc	/datum/experimental_cloner_fuckup/bald	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:44	victim	yes	full	proc
+proc	/datum/experimental_cloner_fuckup/bald	is_valid	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:48	species_type	yes	full	proc
+type	/datum/experimental_cloner_fuckup/brain_trauma	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59	live	datum_experimental_cloner_fuckup_brain_trauma	1	0
+proc	/datum/experimental_cloner_fuckup/brain_trauma	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:61	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/scramble	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69	live	datum_experimental_cloner_fuckup_scramble	1	0
+proc	/datum/experimental_cloner_fuckup/scramble	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:71	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/mutate	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82	live	datum_experimental_cloner_fuckup_mutate	1	0
+proc	/datum/experimental_cloner_fuckup/mutate	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:84	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/lively_flesh	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95	live	datum_experimental_cloner_fuckup_lively_flesh	1	0
+proc	/datum/experimental_cloner_fuckup/lively_flesh	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:97	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/fly_mishap	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120	live	datum_experimental_cloner_fuckup_fly_mishap	1	0
+proc	/datum/experimental_cloner_fuckup/fly_mishap	apply_to_mob	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:122	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/monkey	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127	live	datum_experimental_cloner_fuckup_monkey	1	0
+proc	/datum/experimental_cloner_fuckup/monkey	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:129	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/skeletised	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137	live	datum_experimental_cloner_fuckup_skeletised	1	0
+proc	/datum/experimental_cloner_fuckup/skeletised	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:139	victim	yes	full	proc
+type	/datum/experimental_cloner_fuckup/psykerize	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:149	live	datum_experimental_cloner_fuckup_psykerize	0	0
+type	/datum/experimental_cloner_fuckup/total_failure	/datum/experimental_cloner_fuckup	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156	live	datum_experimental_cloner_fuckup_total_failure	1	0
+proc	/datum/experimental_cloner_fuckup/total_failure	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:151	victim	yes	full	proc
+proc	/datum/experimental_cloner_fuckup/total_failure	post_emerged	code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:158	victim	yes	full	proc
+type	/datum/experimental_cloning_record	/datum	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4	live	datum_experimental_cloning_record	1	0
+proc	/datum/experimental_cloning_record	create_profile	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:25	subject	yes	full	proc root
+proc	/datum/experimental_cloning_record	create_copy	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:46		yes	full	proc root
+proc	/datum/experimental_cloning_record	apply_profile	code/game/machinery/experimental_cloner/experimental_cloning_record.dm:61	subject	yes	full	proc root
 type	/datum/feed_comment	/datum	code/game/machinery/newscaster/newscaster_data.dm:9	live	datum_feed_comment	0	0
 type	/datum/feed_message	/datum	code/game/machinery/newscaster/newscaster_data.dm:17	live	datum_feed_message	1	0
 proc	/datum/feed_message	return_author	code/game/machinery/newscaster/newscaster_data.dm:49	censor	yes	full	proc root
@@ -55149,29 +55149,29 @@ type	/mob/living/basic/raptor/baby/white	/mob/living/basic/raptor/baby	code/modu
 type	/mob/living/basic/raptor/baby/black	/mob/living/basic/raptor/baby	code/modules/mob/living/basic/lavaland/raptor/_raptor.dm:563	live	mob_living_basic_raptor_baby_black	0	0
 type	/mob/living/basic/raptor/baby/yellow	/mob/living/basic/raptor/baby	code/modules/mob/living/basic/lavaland/raptor/_raptor.dm:567	live	mob_living_basic_raptor_baby_yellow	0	0
 type	/mob/living/basic/raptor/baby/blue	/mob/living/basic/raptor/baby	code/modules/mob/living/basic/lavaland/raptor/_raptor.dm:571	live	mob_living_basic_raptor_baby_blue	0	0
-type	/mob/living/basic/mining_drone	/mob/living/basic	code/modules/mob/living/basic/minebots/minebot.dm:2	inert	mob_living_basic_mining_drone	0	0
-proc	/mob/living/basic/mining_drone	Initialize	code/modules/mob/living/basic/minebots/minebot.dm:64	mapload	no	-	proc
-proc	/mob/living/basic/mining_drone	set_combat_mode	code/modules/mob/living/basic/minebots/minebot.dm:93	new_mode,silent,force	no	-	proc
-proc	/mob/living/basic/mining_drone	examine	code/modules/mob/living/basic/minebots/minebot.dm:98	user	no	-	proc
-proc	/mob/living/basic/mining_drone	welder_act	code/modules/mob/living/basic/minebots/minebot.dm:117	user,welder	no	-	proc
-proc	/mob/living/basic/mining_drone	item_interaction	code/modules/mob/living/basic/minebots/minebot.dm:131	user,tool,modifiers	no	-	proc
-proc	/mob/living/basic/mining_drone	crowbar_act	code/modules/mob/living/basic/minebots/minebot.dm:138	user,tool	no	-	proc
-proc	/mob/living/basic/mining_drone	attack_hand	code/modules/mob/living/basic/minebots/minebot.dm:142	user,modifiers	no	-	proc
-proc	/mob/living/basic/mining_drone	ui_interact	code/modules/mob/living/basic/minebots/minebot.dm:151	user,ui	no	-	proc
-proc	/mob/living/basic/mining_drone	ui_data	code/modules/mob/living/basic/minebots/minebot.dm:157	user	no	-	proc
-proc	/mob/living/basic/mining_drone	ui_static_data	code/modules/mob/living/basic/minebots/minebot.dm:175	user	no	-	proc
-proc	/mob/living/basic/mining_drone	ui_act	code/modules/mob/living/basic/minebots/minebot.dm:186	action,params,ui	no	-	proc
-proc	/mob/living/basic/mining_drone	change_color	code/modules/mob/living/basic/minebots/minebot.dm:211	new_color	no	-	proc root
-proc	/mob/living/basic/mining_drone	click_alt	code/modules/mob/living/basic/minebots/minebot.dm:218	user	no	-	proc
-proc	/mob/living/basic/mining_drone	RangedAttack	code/modules/mob/living/basic/minebots/minebot.dm:225	target,modifiers	no	-	proc
-proc	/mob/living/basic/mining_drone	UnarmedAttack	code/modules/mob/living/basic/minebots/minebot.dm:230	attack_target,proximity_flag,modifiers	no	-	proc
-proc	/mob/living/basic/mining_drone	drop_ore	code/modules/mob/living/basic/minebots/minebot.dm:240		no	-	proc root
-proc	/mob/living/basic/mining_drone	death	code/modules/mob/living/basic/minebots/minebot.dm:245	gibbed	no	-	proc
-proc	/mob/living/basic/mining_drone	Destroy	code/modules/mob/living/basic/minebots/minebot.dm:256		no	-	proc
-proc	/mob/living/basic/mining_drone	early_melee_attack	code/modules/mob/living/basic/minebots/minebot.dm:260	target,modifiers,ignore_cooldown	no	-	proc
-proc	/mob/living/basic/mining_drone	repair_node_drone	code/modules/mob/living/basic/minebots/minebot.dm:270	my_target	no	-	proc root
-proc	/mob/living/basic/mining_drone	update_overlays	code/modules/mob/living/basic/minebots/minebot.dm:276		no	-	proc
-proc	/mob/living/basic/mining_drone	assign_access	code/modules/mob/living/basic/minebots/minebot.dm:283		no	-	proc root
+type	/mob/living/basic/mining_drone	/mob/living/basic	code/modules/mob/living/basic/minebots/minebot.dm:2	live	mob_living_basic_mining_drone	1	0
+proc	/mob/living/basic/mining_drone	Initialize	code/modules/mob/living/basic/minebots/minebot.dm:64	mapload	yes	full	proc
+proc	/mob/living/basic/mining_drone	set_combat_mode	code/modules/mob/living/basic/minebots/minebot.dm:93	new_mode,silent,force	yes	full	proc
+proc	/mob/living/basic/mining_drone	examine	code/modules/mob/living/basic/minebots/minebot.dm:98	user	yes	full	proc
+proc	/mob/living/basic/mining_drone	welder_act	code/modules/mob/living/basic/minebots/minebot.dm:117	user,welder	yes	full	proc
+proc	/mob/living/basic/mining_drone	item_interaction	code/modules/mob/living/basic/minebots/minebot.dm:131	user,tool,modifiers	yes	full	proc
+proc	/mob/living/basic/mining_drone	crowbar_act	code/modules/mob/living/basic/minebots/minebot.dm:138	user,tool	yes	full	proc
+proc	/mob/living/basic/mining_drone	attack_hand	code/modules/mob/living/basic/minebots/minebot.dm:142	user,modifiers	yes	full	proc
+proc	/mob/living/basic/mining_drone	ui_interact	code/modules/mob/living/basic/minebots/minebot.dm:151	user,ui	yes	full	proc
+proc	/mob/living/basic/mining_drone	ui_data	code/modules/mob/living/basic/minebots/minebot.dm:157	user	yes	full	proc
+proc	/mob/living/basic/mining_drone	ui_static_data	code/modules/mob/living/basic/minebots/minebot.dm:175	user	yes	full	proc
+proc	/mob/living/basic/mining_drone	ui_act	code/modules/mob/living/basic/minebots/minebot.dm:186	action,params,ui	yes	full	proc
+proc	/mob/living/basic/mining_drone	change_color	code/modules/mob/living/basic/minebots/minebot.dm:211	new_color	yes	full	proc root
+proc	/mob/living/basic/mining_drone	click_alt	code/modules/mob/living/basic/minebots/minebot.dm:218	user	yes	full	proc
+proc	/mob/living/basic/mining_drone	RangedAttack	code/modules/mob/living/basic/minebots/minebot.dm:225	target,modifiers	yes	full	proc
+proc	/mob/living/basic/mining_drone	UnarmedAttack	code/modules/mob/living/basic/minebots/minebot.dm:230	attack_target,proximity_flag,modifiers	yes	full	proc
+proc	/mob/living/basic/mining_drone	drop_ore	code/modules/mob/living/basic/minebots/minebot.dm:240		yes	full	proc root
+proc	/mob/living/basic/mining_drone	death	code/modules/mob/living/basic/minebots/minebot.dm:245	gibbed	yes	full	proc
+proc	/mob/living/basic/mining_drone	Destroy	code/modules/mob/living/basic/minebots/minebot.dm:256		yes	full	proc
+proc	/mob/living/basic/mining_drone	early_melee_attack	code/modules/mob/living/basic/minebots/minebot.dm:260	target,modifiers,ignore_cooldown	yes	full	proc
+proc	/mob/living/basic/mining_drone	repair_node_drone	code/modules/mob/living/basic/minebots/minebot.dm:270	my_target	yes	full	proc root
+proc	/mob/living/basic/mining_drone	update_overlays	code/modules/mob/living/basic/minebots/minebot.dm:276		yes	full	proc
+proc	/mob/living/basic/mining_drone	assign_access	code/modules/mob/living/basic/minebots/minebot.dm:283		yes	full	proc root
 type	/mob/living/basic/sloth	/mob/living/basic	code/modules/mob/living/basic/pets/sloth.dm:4	live	mob_living_basic_sloth	1	1
 proc	/mob/living/basic/sloth	Initialize	code/modules/mob/living/basic/pets/sloth.dm:50	mapload	yes	full	proc
 proc	/mob/living/basic/sloth	Destroy	code/modules/mob/living/basic/pets/sloth.dm:65		yes	full	proc
@@ -55234,16 +55234,16 @@ type	/mob/living/basic/parrot/poly/ghost	/mob/living/basic/parrot/poly	code/modu
 proc	/mob/living/basic/parrot/poly/ghost	Initialize	code/modules/mob/living/basic/pets/parrot/poly.dm:202	mapload	yes	full	proc
 proc	/mob/living/basic/parrot/poly/ghost	perch_on_human	code/modules/mob/living/basic/pets/parrot/poly.dm:210	target	yes	full	proc
 proc	/mob/living/basic/parrot/poly/ghost	on_moved	code/modules/mob/living/basic/pets/parrot/poly.dm:220	movable,old_loc	yes	full	proc root
-type	/mob/living/basic/fleshblob	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:12	inert	mob_living_basic_fleshblob	0	0
-proc	/mob/living/basic/fleshblob	Initialize	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:35	mapload,limb	no	-	proc
-proc	/mob/living/basic/fleshblob	container_resist_act	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:46	user	no	-	proc
-proc	/mob/living/basic/fleshblob	melee_attack	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:55	target,modifiers,ignore_cooldown	no	-	proc
-type	/mob/living/basic/cybersun_ai_core	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:7	inert	mob_living_basic_cybersun_ai_core	0	0
-proc	/mob/living/basic/cybersun_ai_core	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:38	mapload	no	-	proc
-proc	/mob/living/basic/cybersun_ai_core	update_overlays	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:54		no	-	proc
-proc	/mob/living/basic/cybersun_ai_core	LateInitialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:76		no	-	proc
-proc	/mob/living/basic/cybersun_ai_core	MatchedLinks	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:80	id,partners	no	-	proc
-proc	/mob/living/basic/cybersun_ai_core	death	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:86	gibbed	no	-	proc
+type	/mob/living/basic/fleshblob	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:12	live	mob_living_basic_fleshblob	1	0
+proc	/mob/living/basic/fleshblob	Initialize	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:35	mapload,limb	yes	full	proc
+proc	/mob/living/basic/fleshblob	container_resist_act	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:46	user	yes	full	proc
+proc	/mob/living/basic/fleshblob	melee_attack	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:55	target,modifiers,ignore_cooldown	yes	full	proc
+type	/mob/living/basic/cybersun_ai_core	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:7	live	mob_living_basic_cybersun_ai_core	1	0
+proc	/mob/living/basic/cybersun_ai_core	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:38	mapload	yes	full	proc
+proc	/mob/living/basic/cybersun_ai_core	update_overlays	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:54		yes	full	proc
+proc	/mob/living/basic/cybersun_ai_core	LateInitialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:76		yes	full	proc
+proc	/mob/living/basic/cybersun_ai_core	MatchedLinks	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:80	id,partners	yes	full	proc
+proc	/mob/living/basic/cybersun_ai_core	death	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:86	gibbed	yes	full	proc
 type	/mob/living/basic/dark_wizard	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/dark_wizard.dm:3	live	mob_living_basic_dark_wizard	1	0
 proc	/mob/living/basic/dark_wizard	get_save_vars	code/modules/mob/living/basic/ruin_defender/dark_wizard.dm:27		yes	full	proc
 proc	/mob/living/basic/dark_wizard	Initialize	code/modules/mob/living/basic/ruin_defender/dark_wizard.dm:30	mapload	yes	full	proc
@@ -55259,35 +55259,35 @@ proc	/mob/living/basic/paper_wizard/copy	grant_abilities	code/modules/mob/living
 proc	/mob/living/basic/paper_wizard/copy	grant_loot	code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:83		yes	full	proc
 proc	/mob/living/basic/paper_wizard/copy	on_attacked	code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:87	source,attacker,attack_flags	yes	full	proc root
 proc	/mob/living/basic/paper_wizard/copy	examine	code/modules/mob/living/basic/space_fauna/paper_wizard/paper_wizard.dm:95	user	yes	full	proc
-type	/mob/living/basic/living_limb_flesh	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/flesh.dm:18	inert	mob_living_basic_living_limb_flesh	0	0
-proc	/mob/living/basic/living_limb_flesh	Initialize	code/modules/mob/living/basic/ruin_defender/flesh.dm:39	mapload,limb	no	-	proc
-proc	/mob/living/basic/living_limb_flesh	apply_target_randomisation	code/modules/mob/living/basic/ruin_defender/flesh.dm:46		no	-	proc
-proc	/mob/living/basic/living_limb_flesh	Destroy	code/modules/mob/living/basic/ruin_defender/flesh.dm:49	force	no	-	proc
-proc	/mob/living/basic/living_limb_flesh	Life	code/modules/mob/living/basic/ruin_defender/flesh.dm:57	seconds_per_tick	no	-	proc
-proc	/mob/living/basic/living_limb_flesh	melee_attack	code/modules/mob/living/basic/ruin_defender/flesh.dm:106	target,modifiers,ignore_cooldown	no	-	proc
-proc	/mob/living/basic/living_limb_flesh	owner_shocked	code/modules/mob/living/basic/ruin_defender/flesh.dm:154	source,shock_damage,shock_source,siemens_coeff,flags	no	-	proc root
-proc	/mob/living/basic/living_limb_flesh	owner_died	code/modules/mob/living/basic/ruin_defender/flesh.dm:164	source,gibbed	no	-	proc root
-proc	/mob/living/basic/living_limb_flesh	detach_self	code/modules/mob/living/basic/ruin_defender/flesh.dm:170		no	-	proc root
-proc	/mob/living/basic/living_limb_flesh	on_limb_lost	code/modules/mob/living/basic/ruin_defender/flesh.dm:176	source,old_owner,special,dismembered	no	-	proc root
-proc	/mob/living/basic/living_limb_flesh	register_to_limb	code/modules/mob/living/basic/ruin_defender/flesh.dm:181	part	no	-	proc root
-proc	/mob/living/basic/living_limb_flesh	unregister_from_limb	code/modules/mob/living/basic/ruin_defender/flesh.dm:189	removing_owner	no	-	proc root
-proc	/mob/living/basic/living_limb_flesh	wake_up	code/modules/mob/living/basic/ruin_defender/flesh.dm:196	limb	no	-	proc root
-type	/mob/living/basic/living_floor	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/living_floor.dm:10	inert	mob_living_basic_living_floor	0	0
-proc	/mob/living/basic/living_floor	Initialize	code/modules/mob/living/basic/ruin_defender/living_floor.dm:42	mapload	no	-	proc
-proc	/mob/living/basic/living_floor	look_aggro	code/modules/mob/living/basic/ruin_defender/living_floor.dm:48	source,victim	no	-	proc root
-proc	/mob/living/basic/living_floor	look_deaggro	code/modules/mob/living/basic/ruin_defender/living_floor.dm:59	source,victim	no	-	proc root
-proc	/mob/living/basic/living_floor	med_hud_set_health	code/modules/mob/living/basic/ruin_defender/living_floor.dm:66		no	-	proc
-proc	/mob/living/basic/living_floor	med_hud_set_status	code/modules/mob/living/basic/ruin_defender/living_floor.dm:69		no	-	proc
-proc	/mob/living/basic/living_floor	crowbar_act	code/modules/mob/living/basic/ruin_defender/living_floor.dm:72	user,tool	no	-	proc
-type	/mob/living/basic/living_floor/white	/mob/living/basic/living_floor	code/modules/mob/living/basic/ruin_defender/living_floor.dm:83	inert	mob_living_basic_living_floor_white	0	0
-type	/mob/living/basic/mad_piano	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:5	inert	mob_living_basic_mad_piano	0	0
-proc	/mob/living/basic/mad_piano	Initialize	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:38	mapload	no	-	proc
-proc	/mob/living/basic/mad_piano	process	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:50	seconds_per_tick	no	-	proc
-proc	/mob/living/basic/mad_piano	aggro_tantrum	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:55	source,victim	no	-	proc root
-proc	/mob/living/basic/mad_piano	calm_down	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:68	source	no	-	proc root
-proc	/mob/living/basic/mad_piano	med_hud_set_health	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:78		no	-	proc
-proc	/mob/living/basic/mad_piano	med_hud_set_status	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:81		no	-	proc
-proc	/mob/living/basic/mad_piano	Destroy	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:84		no	-	proc
+type	/mob/living/basic/living_limb_flesh	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/flesh.dm:18	live	mob_living_basic_living_limb_flesh	1	0
+proc	/mob/living/basic/living_limb_flesh	Initialize	code/modules/mob/living/basic/ruin_defender/flesh.dm:39	mapload,limb	yes	full	proc
+proc	/mob/living/basic/living_limb_flesh	apply_target_randomisation	code/modules/mob/living/basic/ruin_defender/flesh.dm:46		yes	full	proc
+proc	/mob/living/basic/living_limb_flesh	Destroy	code/modules/mob/living/basic/ruin_defender/flesh.dm:49	force	yes	full	proc
+proc	/mob/living/basic/living_limb_flesh	Life	code/modules/mob/living/basic/ruin_defender/flesh.dm:57	seconds_per_tick	yes	full	proc
+proc	/mob/living/basic/living_limb_flesh	melee_attack	code/modules/mob/living/basic/ruin_defender/flesh.dm:106	target,modifiers,ignore_cooldown	yes	full	proc
+proc	/mob/living/basic/living_limb_flesh	owner_shocked	code/modules/mob/living/basic/ruin_defender/flesh.dm:154	source,shock_damage,shock_source,siemens_coeff,flags	yes	full	proc root
+proc	/mob/living/basic/living_limb_flesh	owner_died	code/modules/mob/living/basic/ruin_defender/flesh.dm:164	source,gibbed	yes	full	proc root
+proc	/mob/living/basic/living_limb_flesh	detach_self	code/modules/mob/living/basic/ruin_defender/flesh.dm:170		yes	full	proc root
+proc	/mob/living/basic/living_limb_flesh	on_limb_lost	code/modules/mob/living/basic/ruin_defender/flesh.dm:176	source,old_owner,special,dismembered	yes	full	proc root
+proc	/mob/living/basic/living_limb_flesh	register_to_limb	code/modules/mob/living/basic/ruin_defender/flesh.dm:181	part	yes	full	proc root
+proc	/mob/living/basic/living_limb_flesh	unregister_from_limb	code/modules/mob/living/basic/ruin_defender/flesh.dm:189	removing_owner	yes	full	proc root
+proc	/mob/living/basic/living_limb_flesh	wake_up	code/modules/mob/living/basic/ruin_defender/flesh.dm:196	limb	yes	full	proc root
+type	/mob/living/basic/living_floor	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/living_floor.dm:10	live	mob_living_basic_living_floor	1	0
+proc	/mob/living/basic/living_floor	Initialize	code/modules/mob/living/basic/ruin_defender/living_floor.dm:42	mapload	yes	full	proc
+proc	/mob/living/basic/living_floor	look_aggro	code/modules/mob/living/basic/ruin_defender/living_floor.dm:48	source,victim	yes	full	proc root
+proc	/mob/living/basic/living_floor	look_deaggro	code/modules/mob/living/basic/ruin_defender/living_floor.dm:59	source,victim	yes	full	proc root
+proc	/mob/living/basic/living_floor	med_hud_set_health	code/modules/mob/living/basic/ruin_defender/living_floor.dm:66		yes	full	proc
+proc	/mob/living/basic/living_floor	med_hud_set_status	code/modules/mob/living/basic/ruin_defender/living_floor.dm:69		yes	full	proc
+proc	/mob/living/basic/living_floor	crowbar_act	code/modules/mob/living/basic/ruin_defender/living_floor.dm:72	user,tool	yes	full	proc
+type	/mob/living/basic/living_floor/white	/mob/living/basic/living_floor	code/modules/mob/living/basic/ruin_defender/living_floor.dm:83	live	mob_living_basic_living_floor_white	0	0
+type	/mob/living/basic/mad_piano	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:5	live	mob_living_basic_mad_piano	1	0
+proc	/mob/living/basic/mad_piano	Initialize	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:38	mapload	yes	full	proc
+proc	/mob/living/basic/mad_piano	process	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:50	seconds_per_tick	yes	full	proc
+proc	/mob/living/basic/mad_piano	aggro_tantrum	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:55	source,victim	yes	full	proc root
+proc	/mob/living/basic/mad_piano	calm_down	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:68	source	yes	full	proc root
+proc	/mob/living/basic/mad_piano	med_hud_set_health	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:78		yes	full	proc
+proc	/mob/living/basic/mad_piano	med_hud_set_status	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:81		yes	full	proc
+proc	/mob/living/basic/mad_piano	Destroy	code/modules/mob/living/basic/ruin_defender/mad_piano.dm:84		yes	full	proc
 type	/mob/living/basic/stickman	/mob/living/basic	code/modules/mob/living/basic/ruin_defender/stickman.dm:2	live	mob_living_basic_stickman	1	0
 proc	/mob/living/basic/stickman	Initialize	code/modules/mob/living/basic/ruin_defender/stickman.dm:30	mapload	yes	full	proc
 type	/mob/living/basic/stickman/lesser	/mob/living/basic/stickman	code/modules/mob/living/basic/ruin_defender/stickman.dm:27	live	mob_living_basic_stickman_lesser	0	0
@@ -67046,9 +67046,9 @@ type	/obj/item/bodypart/leg/left/skeleton/nonfunctional	/obj/item/bodypart/leg/l
 proc	/obj/item/bodypart/leg/left/skeleton/nonfunctional	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:452	mapload	yes	full	proc
 type	/obj/item/bodypart/leg/left/mushroom	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:495	live	obj_item_bodypart_leg_left_mushroom	0	0
 type	/obj/item/bodypart/leg/left/golem	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:675	live	obj_item_bodypart_leg_left_golem	0	0
-type	/obj/item/bodypart/leg/left/flesh	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:734	inert	obj_item_bodypart_leg_left_flesh	0	0
-proc	/obj/item/bodypart/leg/left/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:737	mapload	no	-	proc
-proc	/obj/item/bodypart/leg/left/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:742		no	-	proc
+type	/obj/item/bodypart/leg/left/flesh	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:734	live	obj_item_bodypart_leg_left_flesh	1	0
+proc	/obj/item/bodypart/leg/left/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:737	mapload	yes	full	proc
+proc	/obj/item/bodypart/leg/left/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:742		yes	full	proc
 type	/obj/item/bodypart/leg/left/monkey	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/species_parts/monkey_parts.dm:101	live	obj_item_bodypart_leg_left_monkey	0	0
 type	/obj/item/bodypart/leg/left/moth	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/species_parts/moth_bodyparts.dm:54	live	obj_item_bodypart_leg_left_moth	0	0
 type	/obj/item/bodypart/leg/left/plasmaman	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/species_parts/plasmaman_bodyparts.dm:53	live	obj_item_bodypart_leg_left_plasmaman	0	0
@@ -67085,9 +67085,9 @@ type	/obj/item/bodypart/leg/right/skeleton/nonfunctional	/obj/item/bodypart/leg/
 proc	/obj/item/bodypart/leg/right/skeleton/nonfunctional	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:461	mapload	yes	full	proc
 type	/obj/item/bodypart/leg/right/mushroom	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:503	live	obj_item_bodypart_leg_right_mushroom	0	0
 type	/obj/item/bodypart/leg/right/golem	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:692	live	obj_item_bodypart_leg_right_golem	0	0
-type	/obj/item/bodypart/leg/right/flesh	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:746	inert	obj_item_bodypart_leg_right_flesh	0	0
-proc	/obj/item/bodypart/leg/right/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:749	mapload	no	-	proc
-proc	/obj/item/bodypart/leg/right/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:754		no	-	proc
+type	/obj/item/bodypart/leg/right/flesh	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:746	live	obj_item_bodypart_leg_right_flesh	1	0
+proc	/obj/item/bodypart/leg/right/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:749	mapload	yes	full	proc
+proc	/obj/item/bodypart/leg/right/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:754		yes	full	proc
 type	/obj/item/bodypart/leg/right/monkey	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/species_parts/monkey_parts.dm:118	live	obj_item_bodypart_leg_right_monkey	0	0
 type	/obj/item/bodypart/leg/right/moth	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/species_parts/moth_bodyparts.dm:61	live	obj_item_bodypart_leg_right_moth	0	0
 type	/obj/item/bodypart/leg/right/plasmaman	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/species_parts/plasmaman_bodyparts.dm:64	live	obj_item_bodypart_leg_right_plasmaman	0	0
@@ -67197,9 +67197,9 @@ type	/obj/item/bodypart/arm/left/golem	/obj/item/bodypart/arm/left	code/modules/
 proc	/obj/item/bodypart/arm/left/golem	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:618	mapload	yes	full	proc
 proc	/obj/item/bodypart/arm/left/golem	clear_ownership	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:627	old_owner	yes	full	proc
 proc	/obj/item/bodypart/arm/left/golem	apply_ownership	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:632	new_owner	yes	full	proc
-type	/obj/item/bodypart/arm/left/flesh	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:710	inert	obj_item_bodypart_arm_left_flesh	0	0
-proc	/obj/item/bodypart/arm/left/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:713	mapload	no	-	proc
-proc	/obj/item/bodypart/arm/left/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:718		no	-	proc
+type	/obj/item/bodypart/arm/left/flesh	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:710	live	obj_item_bodypart_arm_left_flesh	1	0
+proc	/obj/item/bodypart/arm/left/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:713	mapload	yes	full	proc
+proc	/obj/item/bodypart/arm/left/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:718		yes	full	proc
 type	/obj/item/bodypart/arm/left/monkey	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/species_parts/monkey_parts.dm:65	live	obj_item_bodypart_arm_left_monkey	0	0
 type	/obj/item/bodypart/arm/left/moth	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/species_parts/moth_bodyparts.dm:26	live	obj_item_bodypart_arm_left_moth	0	0
 type	/obj/item/bodypart/arm/left/plasmaman	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/species_parts/plasmaman_bodyparts.dm:31	live	obj_item_bodypart_arm_left_plasmaman	0	0
@@ -67239,9 +67239,9 @@ type	/obj/item/bodypart/arm/right/golem	/obj/item/bodypart/arm/right	code/module
 proc	/obj/item/bodypart/arm/right/golem	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:655	mapload	yes	full	proc
 proc	/obj/item/bodypart/arm/right/golem	clear_ownership	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:664	old_owner	yes	full	proc
 proc	/obj/item/bodypart/arm/right/golem	apply_ownership	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:669	new_owner	yes	full	proc
-type	/obj/item/bodypart/arm/right/flesh	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:722	inert	obj_item_bodypart_arm_right_flesh	0	0
-proc	/obj/item/bodypart/arm/right/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:725	mapload	no	-	proc
-proc	/obj/item/bodypart/arm/right/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:730		no	-	proc
+type	/obj/item/bodypart/arm/right/flesh	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:722	live	obj_item_bodypart_arm_right_flesh	1	0
+proc	/obj/item/bodypart/arm/right/flesh	Initialize	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:725	mapload	yes	full	proc
+proc	/obj/item/bodypart/arm/right/flesh	get_butcher_drops	code/modules/surgery/bodyparts/species_parts/misc_bodyparts.dm:730		yes	full	proc
 type	/obj/item/bodypart/arm/right/monkey	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/species_parts/monkey_parts.dm:83	live	obj_item_bodypart_arm_right_monkey	0	0
 type	/obj/item/bodypart/arm/right/moth	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/species_parts/moth_bodyparts.dm:40	live	obj_item_bodypart_arm_right_moth	0	0
 type	/obj/item/bodypart/arm/right/plasmaman	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/species_parts/plasmaman_bodyparts.dm:42	live	obj_item_bodypart_arm_right_plasmaman	0	0
@@ -82299,20 +82299,20 @@ proc	/obj/item/raptor_dex	ui_interact	code/modules/mob/living/basic/lavaland/rap
 proc	/obj/item/raptor_dex	ui_data	code/modules/mob/living/basic/lavaland/raptor/raptor_dex.dm:20	user	yes	full	proc
 proc	/obj/item/raptor_dex	interact_with_atom	code/modules/mob/living/basic/lavaland/raptor/raptor_dex.dm:23	attacked_atom,user	yes	full	proc
 proc	/obj/item/raptor_dex	add_item_context	code/modules/mob/living/basic/lavaland/raptor/raptor_dex.dm:72	source,context,target,user	yes	full	proc
-type	/obj/item/minebot_remote_control	/obj/item	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:3	inert	obj_item_minebot_remote_control	0	0
-proc	/obj/item/minebot_remote_control	Moved	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:15	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-proc	/obj/item/minebot_remote_control	clear_priming	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:19		no	-	proc root
-proc	/obj/item/minebot_remote_control	attack_self	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:28	user	no	-	proc
-proc	/obj/item/minebot_remote_control	prime_bomb	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:40	user	no	-	proc root
-proc	/obj/item/minebot_remote_control	interact_with_atom	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:46	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/minebot_remote_control	ranged_interact_with_atom	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:51	interacting_with,user,modifiers	no	-	proc
-type	/obj/item/mine_bot_upgrade	/obj/item	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:2	inert	obj_item_mine_bot_upgrade	0	0
-proc	/obj/item/mine_bot_upgrade	interact_with_atom	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:8	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/mine_bot_upgrade	upgrade_bot	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:14	minebot,user	no	-	proc root
-type	/obj/item/mine_bot_upgrade/health	/obj/item/mine_bot_upgrade	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:26	inert	obj_item_mine_bot_upgrade_health	0	0
-proc	/obj/item/mine_bot_upgrade/health	upgrade_bot	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:28	minebot,user	no	-	proc
-type	/obj/item/mine_bot_upgrade/regnerative_shield	/obj/item/mine_bot_upgrade	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:64	inert	obj_item_mine_bot_upgrade_regnerative_shield	0	0
-proc	/obj/item/mine_bot_upgrade/regnerative_shield	upgrade_bot	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:67	minebot,user	no	-	proc
+type	/obj/item/minebot_remote_control	/obj/item	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:3	live	obj_item_minebot_remote_control	1	0
+proc	/obj/item/minebot_remote_control	Moved	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:15	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+proc	/obj/item/minebot_remote_control	clear_priming	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:19		yes	full	proc root
+proc	/obj/item/minebot_remote_control	attack_self	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:28	user	yes	full	proc
+proc	/obj/item/minebot_remote_control	prime_bomb	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:40	user	yes	full	proc root
+proc	/obj/item/minebot_remote_control	interact_with_atom	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:46	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/minebot_remote_control	ranged_interact_with_atom	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:51	interacting_with,user,modifiers	yes	full	proc
+type	/obj/item/mine_bot_upgrade	/obj/item	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:2	live	obj_item_mine_bot_upgrade	1	0
+proc	/obj/item/mine_bot_upgrade	interact_with_atom	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:8	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/mine_bot_upgrade	upgrade_bot	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:14	minebot,user	yes	full	proc root
+type	/obj/item/mine_bot_upgrade/health	/obj/item/mine_bot_upgrade	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:26	live	obj_item_mine_bot_upgrade_health	1	0
+proc	/obj/item/mine_bot_upgrade/health	upgrade_bot	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:28	minebot,user	yes	full	proc
+type	/obj/item/mine_bot_upgrade/regnerative_shield	/obj/item/mine_bot_upgrade	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:64	live	obj_item_mine_bot_upgrade_regnerative_shield	1	0
+proc	/obj/item/mine_bot_upgrade/regnerative_shield	upgrade_bot	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:67	minebot,user	yes	full	proc
 type	/obj/item/slimepotion	/obj/item	code/modules/research/xenobiology/xenobiology.dm:683	live	obj_item_slimepotion	1	0
 proc	/obj/item/slimepotion	interact_with_atom	code/modules/research/xenobiology/xenobiology.dm:688	interacting_with,user,modifiers	yes	full	proc
 type	/obj/item/slimepotion/sentience	/obj/item/slimepotion	code/modules/research/xenobiology/xenobiology.dm:736	live	obj_item_slimepotion_sentience	1	0
@@ -82323,8 +82323,8 @@ proc	/obj/item/slimepotion/sentience	click_alt	code/modules/research/xenobiology
 proc	/obj/item/slimepotion/sentience	interact_with_atom	code/modules/research/xenobiology/xenobiology.dm:761	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/slimepotion/sentience	on_poll_concluded	code/modules/research/xenobiology/xenobiology.dm:795	user,dumb_mob,ghost	yes	full	proc root
 proc	/obj/item/slimepotion/sentience	after_success	code/modules/research/xenobiology/xenobiology.dm:814	user,smart_mob	yes	full	proc root
-type	/obj/item/slimepotion/sentience/mining	/obj/item/slimepotion/sentience	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:40	inert	obj_item_slimepotion_sentience_mining	0	0
-proc	/obj/item/slimepotion/sentience/mining	after_success	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:54	user,basic_mob	no	-	proc
+type	/obj/item/slimepotion/sentience/mining	/obj/item/slimepotion/sentience	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:40	live	obj_item_slimepotion_sentience_mining	1	0
+proc	/obj/item/slimepotion/sentience/mining	after_success	code/modules/mob/living/basic/minebots/minebot_upgrades.dm:54	user,basic_mob	yes	full	proc
 type	/obj/item/slimepotion/sentience/nuclear	/obj/item/slimepotion/sentience	code/modules/research/xenobiology/xenobiology.dm:818	live	obj_item_slimepotion_sentience_nuclear	1	0
 proc	/obj/item/slimepotion/sentience/nuclear	after_success	code/modules/research/xenobiology/xenobiology.dm:821	user,smart_mob	yes	full	proc
 type	/obj/item/slimepotion/sentience/nuclear/dangerous_horse	/obj/item/slimepotion/sentience/nuclear	code/modules/research/xenobiology/xenobiology.dm:829	live	obj_item_slimepotion_sentience_nuclear_dangerous_horse	0	0
@@ -86505,20 +86505,20 @@ proc	/obj/machinery/computer/records/security	can_hack	code/modules/mod/modules/
 type	/obj/machinery/computer/records/security/syndie	/obj/machinery/computer/records/security	code/game/machinery/computer/records/security.dm:21	live	obj_machinery_computer_records_security_syndie	0	0
 type	/obj/machinery/computer/records/security/laptop	/obj/machinery/computer/records/security	code/game/machinery/computer/records/security.dm:26	live	obj_machinery_computer_records_security_laptop	0	0
 type	/obj/machinery/computer/records/security/laptop/syndie	/obj/machinery/computer/records/security/laptop	code/game/machinery/computer/records/security.dm:35	live	obj_machinery_computer_records_security_laptop_syndie	0	0
-type	/obj/machinery/computer/experimental_cloner	/obj/machinery/computer	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:3	inert	obj_machinery_computer_experimental_cloner	0	0
-proc	/obj/machinery/computer/experimental_cloner	Initialize	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:20	mapload,circuit	no	-	proc
-proc	/obj/machinery/computer/experimental_cloner	Destroy	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:24	force	no	-	proc
-proc	/obj/machinery/computer/experimental_cloner	post_machine_initialize	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:28		no	-	proc
-proc	/obj/machinery/computer/experimental_cloner	connect_nearby_machines	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:34		no	-	proc root
-proc	/obj/machinery/computer/experimental_cloner	multitool_act	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:44	user,multi_tool	no	-	proc
-proc	/obj/machinery/computer/experimental_cloner	ui_interact	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:62	user,ui	no	-	proc
-proc	/obj/machinery/computer/experimental_cloner	link_scanner	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:70	scanner	no	-	proc root
-proc	/obj/machinery/computer/experimental_cloner	on_scan_complete	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:76	scanner,record	no	-	proc root
-proc	/obj/machinery/computer/experimental_cloner	unlink_scanner	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:81		no	-	proc root
-proc	/obj/machinery/computer/experimental_cloner	link_pod	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:89	pod	no	-	proc root
-proc	/obj/machinery/computer/experimental_cloner	unlink_pod	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:94		no	-	proc root
-proc	/obj/machinery/computer/experimental_cloner	ui_data	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:101	user	no	-	proc
-proc	/obj/machinery/computer/experimental_cloner	ui_act	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:121	action,params,ui,state	no	-	proc
+type	/obj/machinery/computer/experimental_cloner	/obj/machinery/computer	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:3	live	obj_machinery_computer_experimental_cloner	1	0
+proc	/obj/machinery/computer/experimental_cloner	Initialize	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:20	mapload,circuit	yes	full	proc
+proc	/obj/machinery/computer/experimental_cloner	Destroy	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:24	force	yes	full	proc
+proc	/obj/machinery/computer/experimental_cloner	post_machine_initialize	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:28		yes	full	proc
+proc	/obj/machinery/computer/experimental_cloner	connect_nearby_machines	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:34		yes	full	proc root
+proc	/obj/machinery/computer/experimental_cloner	multitool_act	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:44	user,multi_tool	yes	full	proc
+proc	/obj/machinery/computer/experimental_cloner	ui_interact	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:62	user,ui	yes	full	proc
+proc	/obj/machinery/computer/experimental_cloner	link_scanner	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:70	scanner	yes	full	proc root
+proc	/obj/machinery/computer/experimental_cloner	on_scan_complete	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:76	scanner,record	yes	full	proc root
+proc	/obj/machinery/computer/experimental_cloner	unlink_scanner	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:81		yes	full	proc root
+proc	/obj/machinery/computer/experimental_cloner	link_pod	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:89	pod	yes	full	proc root
+proc	/obj/machinery/computer/experimental_cloner	unlink_pod	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:94		yes	full	proc root
+proc	/obj/machinery/computer/experimental_cloner	ui_data	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:101	user	yes	full	proc
+proc	/obj/machinery/computer/experimental_cloner	ui_act	code/game/machinery/experimental_cloner/experimental_cloner_computer.dm:121	action,params,ui,state	yes	full	proc
 type	/obj/machinery/computer/sat_control	/obj/machinery/computer	code/game/machinery/satellite/satellite_control.dm:2	live	obj_machinery_computer_sat_control	1	0
 proc	/obj/machinery/computer/sat_control	ui_interact	code/game/machinery/satellite/satellite_control.dm:8	user,ui	yes	full	proc
 proc	/obj/machinery/computer/sat_control	ui_act	code/game/machinery/satellite/satellite_control.dm:15	action,params,ui,state	yes	full	proc
@@ -90734,39 +90734,39 @@ proc	/obj/machinery/airlock_controller	update_icon_state	code/game/machinery/emb
 type	/obj/machinery/airlock_controller/incinerator_ordmix	/obj/machinery/airlock_controller	code/game/machinery/embedded_controller/airlock_controller.dm:282	live	obj_machinery_airlock_controller_incinerator_ordmix	0	1
 type	/obj/machinery/airlock_controller/incinerator_atmos	/obj/machinery/airlock_controller	code/game/machinery/embedded_controller/airlock_controller.dm:291	live	obj_machinery_airlock_controller_incinerator_atmos	0	1
 type	/obj/machinery/airlock_controller/incinerator_syndicatelava	/obj/machinery/airlock_controller	code/game/machinery/embedded_controller/airlock_controller.dm:300	live	obj_machinery_airlock_controller_incinerator_syndicatelava	0	0
-type	/obj/machinery/experimental_cloner	/obj/machinery	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:6	inert	obj_machinery_experimental_cloner	0	0
-proc	/obj/machinery/experimental_cloner	Initialize	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:30	mapload	no	-	proc
-proc	/obj/machinery/experimental_cloner	Destroy	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:34	force	no	-	proc
-proc	/obj/machinery/experimental_cloner	power_change	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:39		no	-	proc
-proc	/obj/machinery/experimental_cloner	examine	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:44	user	no	-	proc
-proc	/obj/machinery/experimental_cloner	update_icon_state	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:49		no	-	proc
-proc	/obj/machinery/experimental_cloner	on_deconstruction	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:53	disassembled	no	-	proc
-proc	/obj/machinery/experimental_cloner	welder_act	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:57	user,tool	no	-	proc
-proc	/obj/machinery/experimental_cloner	multitool_act	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:70	user,tool	no	-	proc
-proc	/obj/machinery/experimental_cloner	start_cloning	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:76	to_create	no	-	proc root
-proc	/obj/machinery/experimental_cloner	fail_growing	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:87		no	-	proc root
-proc	/obj/machinery/experimental_cloner	on_finished	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:94		no	-	proc root
-proc	/obj/machinery/experimental_cloner	finish_cloning	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:102		no	-	proc root
-proc	/obj/machinery/experimental_cloner	get_cloning_mistake	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:149		no	-	proc root
-proc	/obj/machinery/experimental_cloner	create_result_mob	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:165		no	-	proc root
-proc	/obj/machinery/experimental_cloner	on_clone_failed	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:177	clone	no	-	proc root
-type	/obj/machinery/experimental_cloner_scanner	/obj/machinery	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:3	inert	obj_machinery_experimental_cloner_scanner	0	0
-proc	/obj/machinery/experimental_cloner_scanner	Initialize	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:30	mapload	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	Destroy	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:34	force	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	start_scan	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:39		no	-	proc root
-proc	/obj/machinery/experimental_cloner_scanner	complete_scan	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:53		no	-	proc root
-proc	/obj/machinery/experimental_cloner_scanner	fail_scan	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:64		no	-	proc root
-proc	/obj/machinery/experimental_cloner_scanner	on_scan_stopped	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:69		no	-	proc root
-proc	/obj/machinery/experimental_cloner_scanner	power_change	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:78		no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	open_machine	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:83	drop,density_to_set	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	update_icon_state	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:88		no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	container_resist_act	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:103	user	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	relaymove	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:124	user,direction	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	interact	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:133	user	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	mouse_drop_receive	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136	target,user,params	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	toggle_open	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:142	user	no	-	proc root
-proc	/obj/machinery/experimental_cloner_scanner	welder_act	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:153	user,tool	no	-	proc
-proc	/obj/machinery/experimental_cloner_scanner	multitool_act	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:166	user,tool	no	-	proc
+type	/obj/machinery/experimental_cloner	/obj/machinery	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:6	live	obj_machinery_experimental_cloner	1	0
+proc	/obj/machinery/experimental_cloner	Initialize	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:30	mapload	yes	full	proc
+proc	/obj/machinery/experimental_cloner	Destroy	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:34	force	yes	full	proc
+proc	/obj/machinery/experimental_cloner	power_change	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:39		yes	full	proc
+proc	/obj/machinery/experimental_cloner	examine	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:44	user	yes	full	proc
+proc	/obj/machinery/experimental_cloner	update_icon_state	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:49		yes	full	proc
+proc	/obj/machinery/experimental_cloner	on_deconstruction	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:53	disassembled	yes	full	proc
+proc	/obj/machinery/experimental_cloner	welder_act	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:57	user,tool	yes	full	proc
+proc	/obj/machinery/experimental_cloner	multitool_act	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:70	user,tool	yes	full	proc
+proc	/obj/machinery/experimental_cloner	start_cloning	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:76	to_create	yes	full	proc root
+proc	/obj/machinery/experimental_cloner	fail_growing	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:87		yes	full	proc root
+proc	/obj/machinery/experimental_cloner	on_finished	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:94		yes	full	proc root
+proc	/obj/machinery/experimental_cloner	finish_cloning	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:102		yes	full	proc root
+proc	/obj/machinery/experimental_cloner	get_cloning_mistake	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:149		yes	full	proc root
+proc	/obj/machinery/experimental_cloner	create_result_mob	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:165		yes	full	proc root
+proc	/obj/machinery/experimental_cloner	on_clone_failed	code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:177	clone	yes	full	proc root
+type	/obj/machinery/experimental_cloner_scanner	/obj/machinery	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:3	live	obj_machinery_experimental_cloner_scanner	1	0
+proc	/obj/machinery/experimental_cloner_scanner	Initialize	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:30	mapload	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	Destroy	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:34	force	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	start_scan	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:39		yes	full	proc root
+proc	/obj/machinery/experimental_cloner_scanner	complete_scan	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:53		yes	full	proc root
+proc	/obj/machinery/experimental_cloner_scanner	fail_scan	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:64		yes	full	proc root
+proc	/obj/machinery/experimental_cloner_scanner	on_scan_stopped	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:69		yes	full	proc root
+proc	/obj/machinery/experimental_cloner_scanner	power_change	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:78		yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	open_machine	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:83	drop,density_to_set	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	update_icon_state	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:88		yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	container_resist_act	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:103	user	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	relaymove	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:124	user,direction	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	interact	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:133	user	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	mouse_drop_receive	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136	target,user,params	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	toggle_open	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:142	user	yes	full	proc root
+proc	/obj/machinery/experimental_cloner_scanner	welder_act	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:153	user,tool	yes	full	proc
+proc	/obj/machinery/experimental_cloner_scanner	multitool_act	code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:166	user,tool	yes	full	proc
 type	/obj/machinery/newscaster	/obj/machinery	code/game/machinery/newscaster/newscaster_machine.dm:4	live	obj_machinery_newscaster	1	1
 proc	/obj/machinery/newscaster	Initialize	code/game/machinery/newscaster/newscaster_machine.dm:75	mapload	yes	full	proc
 proc	/obj/machinery/newscaster	Destroy	code/game/machinery/newscaster/newscaster_machine.dm:83		yes	full	proc
@@ -94843,20 +94843,20 @@ proc	/obj/effect/temp_visual/emerging_ground_spike/tendril/chaser	Initialize	cod
 proc	/obj/effect/temp_visual/emerging_ground_spike/tendril/chaser	on_spawner_destroy	code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:296	source	yes	full	proc root
 proc	/obj/effect/temp_visual/emerging_ground_spike/tendril/chaser	Destroy	code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:300		yes	full	proc
 proc	/obj/effect/temp_visual/emerging_ground_spike/tendril/chaser	harm_mob	code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:304	victim	yes	full	proc
-type	/obj/effect/temp_visual/rising_rocket	/obj/effect/temp_visual	code/modules/mob/living/basic/minebots/minebot_abilities.dm:131	inert	obj_effect_temp_visual_rising_rocket	0	0
-proc	/obj/effect/temp_visual/rising_rocket	Initialize	code/modules/mob/living/basic/minebots/minebot_abilities.dm:137	mapload	no	-	proc
-type	/obj/effect/temp_visual/falling_rocket	/obj/effect/temp_visual	code/modules/mob/living/basic/minebots/minebot_abilities.dm:143	inert	obj_effect_temp_visual_falling_rocket	0	0
-proc	/obj/effect/temp_visual/falling_rocket	Initialize	code/modules/mob/living/basic/minebots/minebot_abilities.dm:154	mapload	no	-	proc
-proc	/obj/effect/temp_visual/falling_rocket	create_explosion	code/modules/mob/living/basic/minebots/minebot_abilities.dm:160		no	-	proc root
+type	/obj/effect/temp_visual/rising_rocket	/obj/effect/temp_visual	code/modules/mob/living/basic/minebots/minebot_abilities.dm:131	live	obj_effect_temp_visual_rising_rocket	1	0
+proc	/obj/effect/temp_visual/rising_rocket	Initialize	code/modules/mob/living/basic/minebots/minebot_abilities.dm:137	mapload	yes	full	proc
+type	/obj/effect/temp_visual/falling_rocket	/obj/effect/temp_visual	code/modules/mob/living/basic/minebots/minebot_abilities.dm:143	live	obj_effect_temp_visual_falling_rocket	1	0
+proc	/obj/effect/temp_visual/falling_rocket	Initialize	code/modules/mob/living/basic/minebots/minebot_abilities.dm:154	mapload	yes	full	proc
+proc	/obj/effect/temp_visual/falling_rocket	create_explosion	code/modules/mob/living/basic/minebots/minebot_abilities.dm:160		yes	full	proc root
 type	/obj/effect/temp_visual/minebot_target	/obj/effect/temp_visual	code/modules/mob/living/basic/minebots/minebot_remote_control.dm:66	live	obj_effect_temp_visual_minebot_target	0	0
-type	/obj/effect/temp_visual/cybersun_ai_core_death	/obj/effect/temp_visual	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91	inert	obj_effect_temp_visual_cybersun_ai_core_death	0	0
-proc	/obj/effect/temp_visual/cybersun_ai_core_death	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:95	mapload	no	-	proc
-proc	/obj/effect/temp_visual/cybersun_ai_core_death	gib	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:103		no	-	proc root
-type	/obj/effect/temp_visual/lightning_strike	/obj/effect/temp_visual	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:143	inert	obj_effect_temp_visual_lightning_strike	0	0
-proc	/obj/effect/temp_visual/lightning_strike	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:156	mapload	no	-	proc
-proc	/obj/effect/temp_visual/lightning_strike	zap	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:161		no	-	proc root
-type	/obj/effect/temp_visual/lightning_strike_zap	/obj/effect/temp_visual	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173	inert	obj_effect_temp_visual_lightning_strike_zap	0	0
-proc	/obj/effect/temp_visual/lightning_strike_zap	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:179	mapload	no	-	proc
+type	/obj/effect/temp_visual/cybersun_ai_core_death	/obj/effect/temp_visual	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91	live	obj_effect_temp_visual_cybersun_ai_core_death	1	0
+proc	/obj/effect/temp_visual/cybersun_ai_core_death	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:95	mapload	yes	full	proc
+proc	/obj/effect/temp_visual/cybersun_ai_core_death	gib	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:103		yes	full	proc root
+type	/obj/effect/temp_visual/lightning_strike	/obj/effect/temp_visual	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:143	live	obj_effect_temp_visual_lightning_strike	1	0
+proc	/obj/effect/temp_visual/lightning_strike	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:156	mapload	yes	full	proc
+proc	/obj/effect/temp_visual/lightning_strike	zap	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:161		yes	full	proc root
+type	/obj/effect/temp_visual/lightning_strike_zap	/obj/effect/temp_visual	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173	live	obj_effect_temp_visual_lightning_strike_zap	1	0
+proc	/obj/effect/temp_visual/lightning_strike_zap	Initialize	code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:179	mapload	yes	full	proc
 type	/obj/effect/temp_visual/lesser_carp_rift	/obj/effect/temp_visual	code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:91	live	obj_effect_temp_visual_lesser_carp_rift	1	0
 proc	/obj/effect/temp_visual/lesser_carp_rift	Initialize	code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:97	mapload	yes	full	proc
 proc	/obj/effect/temp_visual/lesser_carp_rift	animate_out	code/modules/mob/living/basic/space_fauna/carp/carp_abilities.dm:101		yes	full	proc root
@@ -96124,9 +96124,9 @@ proc	/obj/effect/mine/shrapnel	triggermine	code/game/objects/effects/mines.dm:24
 type	/obj/effect/mine/shrapnel/sting	/obj/effect/mine/shrapnel	code/game/objects/effects/mines.dm:247	live	obj_effect_mine_shrapnel_sting	0	0
 type	/obj/effect/mine/shrapnel/capspawn	/obj/effect/mine/shrapnel	code/game/objects/effects/mines.dm:251	live	obj_effect_mine_shrapnel_capspawn	1	0
 proc	/obj/effect/mine/shrapnel/capspawn	now_armed	code/game/objects/effects/mines.dm:261		yes	full	proc
-type	/obj/effect/mine/minebot	/obj/effect/mine	code/modules/mob/living/basic/minebots/minebot_abilities.dm:169	inert	obj_effect_mine_minebot	0	0
-proc	/obj/effect/mine/minebot	mineEffect	code/modules/mob/living/basic/minebots/minebot_abilities.dm:175	victim	no	-	proc
-proc	/obj/effect/mine/minebot	can_trigger	code/modules/mob/living/basic/minebots/minebot_abilities.dm:182	on_who	no	-	proc
+type	/obj/effect/mine/minebot	/obj/effect/mine	code/modules/mob/living/basic/minebots/minebot_abilities.dm:169	live	obj_effect_mine_minebot	1	0
+proc	/obj/effect/mine/minebot	mineEffect	code/modules/mob/living/basic/minebots/minebot_abilities.dm:175	victim	yes	full	proc
+proc	/obj/effect/mine/minebot	can_trigger	code/modules/mob/living/basic/minebots/minebot_abilities.dm:182	on_who	yes	full	proc
 type	/obj/effect/mining_mob_respawner	/obj/effect	code/game/objects/effects/mining_mob_respawner.dm:3	live	obj_effect_mining_mob_respawner	1	0
 proc	/obj/effect/mining_mob_respawner	Initialize	code/game/objects/effects/mining_mob_respawner.dm:37	mapload	yes	full	proc
 proc	/obj/effect/mining_mob_respawner	setup	code/game/objects/effects/mining_mob_respawner.dm:55	valid_mobs,initial_spawn	yes	full	proc root

@@ -2711,9 +2711,9 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_overwatch
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:3
-[DmPath("/datum/action/cooldown/mob_cooldown/minedrone"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_minedrone : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/minedrone")]
+public partial class datum_action_cooldown_mob_cooldown_minedrone
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:3
     public datum_action_cooldown_mob_cooldown_minedrone()
@@ -2726,7 +2726,7 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone : datum_action
 }
 
 // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:9
-[DmPath("/datum/action/cooldown/mob_cooldown/minedrone/toggle_light"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/mob_cooldown/minedrone/toggle_light"), DmGeneratedOnly]
 public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_light : datum_action_cooldown_mob_cooldown_minedrone
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:9
@@ -2737,9 +2737,9 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_light :
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:17
-[DmPath("/datum/action/cooldown/mob_cooldown/minedrone/dump_ore"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_minedrone_dump_ore : datum_action_cooldown_mob_cooldown_minedrone
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:17 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/minedrone/dump_ore")]
+public partial class datum_action_cooldown_mob_cooldown_minedrone_dump_ore
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:17
     public datum_action_cooldown_mob_cooldown_minedrone_dump_ore()
@@ -2749,9 +2749,9 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_dump_ore : dat
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:33
-[DmPath("/datum/action/cooldown/mob_cooldown/minedrone/toggle_meson_vision"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_vision : datum_action_cooldown_mob_cooldown_minedrone
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:33 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/minedrone/toggle_meson_vision")]
+public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_vision
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:33
     public datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_vision()
@@ -2761,9 +2761,9 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_v
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:59
-[DmPath("/datum/action/cooldown/mob_cooldown/missile_launcher"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_missile_launcher : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:59 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/missile_launcher")]
+public partial class datum_action_cooldown_mob_cooldown_missile_launcher
 {
     public float wind_up_timer = 10; // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:68
 
@@ -2781,9 +2781,9 @@ public partial class datum_action_cooldown_mob_cooldown_missile_launcher : datum
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:100
-[DmPath("/datum/action/cooldown/mob_cooldown/drop_landmine"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_drop_landmine : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:100 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/drop_landmine")]
+public partial class datum_action_cooldown_mob_cooldown_drop_landmine
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:100
     public datum_action_cooldown_mob_cooldown_drop_landmine()
@@ -4320,9 +4320,9 @@ public partial class datum_action_cooldown_spell_pointed_projectile_flesh_restra
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:184
-[DmPath("/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_projectile_cybersun_barrage : datum_action_cooldown_spell_pointed_projectile
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:184 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/projectile/cybersun_barrage")]
+public partial class datum_action_cooldown_spell_pointed_projectile_cybersun_barrage
 {
     public float barrage_delay = 8; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:195
     public turf lockon_zone; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:196
@@ -4886,9 +4886,9 @@ public partial class datum_action_cooldown_spell_pointed_scan
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:123
-[DmPath("/datum/action/cooldown/spell/pointed/lightning_strike"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_pointed_lightning_strike : datum_action_cooldown_spell_pointed
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:123 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/pointed/lightning_strike")]
+public partial class datum_action_cooldown_spell_pointed_lightning_strike
 {
     public float lightning_delay = 10; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:134
 

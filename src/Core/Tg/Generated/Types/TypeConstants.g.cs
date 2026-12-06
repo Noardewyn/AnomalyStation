@@ -32783,6 +32783,9 @@ public static partial class TypeOrder
 45071	sOffice of bitrunners, houses their equipment.
 45626	sWeeeeee
 45971	n
+#desc_aggro
+21363	sThis flooring is alive and filled with teeth, better not step on that. Being covered in plating, it is immune to damage. Seems vulnerable to prying though.
+21365	sThis instrument is aggressive! Better stay away from its big chomping teeth!
 #description
 241	n
 242	sView the weight of each hallucination subtype in the random weighted list.
@@ -103394,6 +103397,8 @@ public static partial class TypeOrder
 #north_offset
 1553	f0
 1554	f2
+#number_of_hits
+6313	f15
 #nutriment_factor
 12657	f1
 12658	f15

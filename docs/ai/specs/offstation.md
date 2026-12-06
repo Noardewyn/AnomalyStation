@@ -121,12 +121,24 @@ experimental cloner and the minebot (OS4, second part); the heretic and cult pie
 **OS4, first part: the rest of the space ruins' code and the old station (2026-12-06).** The rest of `spaceruin_code/` is
 whole (twenty pure-data files, live through their generated vars), with `oldstation/oldstation_fluff.dm`, `oldstation_mod.dm`
 (the MOD installer) and `oldstation_rnd.dm` (the R&D server on its shared `techweb/oldstation`); `TheDerelict.dm`'s vault
-controller, vault airlock and captain's log tape, `hauntedtradingpost.dm`'s AI shield, Cybersun SMES, invisible tripwire,
+controller (with its VaultController window), vault airlock and captain's log tape, `hauntedtradingpost.dm`'s AI shield, Cybersun SMES, invisible tripwire,
 self-destruct button and overloader trap, and `meateor.dm`'s corpse and flesh pod are finished. Made live for the ruin maps: the
 space and unused ghost roles, the spider structures and the viper (with `bonus_damage` and `defensive_mode`), the element
 injector and broken machine helpers, the contraband posters' `examine_more`, the institute note, cybernetics pamphlet and
 secret recipe, the cult robes, whetstone, pylon and emergency shield, the indestructible grille, the CTF table, the material
 airlock, the meat floor, sandy dirt and plasma lava. The CAS card decks stay inert (D343). Tests:
 `Offstation/SpaceRuinsCodeTests2` (29), one of them checking that every type the space ruin maps place is live but the excluded
-ones: the heretic and cult antagonist pieces, the ruin defenders, the experimental cloner, the minebot, the CAS decks.
+ones: the heretic and cult antagonist pieces and the CAS decks (the ruin defenders, the cloner and the minebot until
+the second part).
+
+**OS4, second part: the ruin defenders, the experimental cloner and the minebot (2026-12-06).** The ruin defenders
+(`basic/ruin_defender/`: the living floor, the flesh limbs and the mass of flesh, the mad piano, the Cybersun AI core with its
+spells, lightning and shield queue), `machinery/experimental_cloner/` (the console with its ExperimentalCloner window, the pod,
+the scanner, the records and the cloning mistakes) and `basic/minebots/` (the minebot with its MineBot window, abilities, AI,
+remote control and upgrade chips) are whole, with their behaviour trees. Brought along: the evil clone antagonist,
+`regenerative_shield`, `living_limb_initialiser` and the four flesh limb types. The minebot's window draws its picture from the
+icon and state (DV496). Fixed tg bugs: the flesh limb's `owner_shocked` read its zone after the detach cleared it; the pod's
+`get_cloning_mistake` deleted a typepath instead of the new mistake. The ooze's consume action, which the mass of flesh
+shares, reads its owner as any living mob, as tg's typed var does. Kept: the `psykerize` mistake does nothing (tg defines its `post_emerged` twice). The
+minebot's access read is guarded, as the maid's, for worlds without `SSid_access`. Tests: `Offstation/RuinDefendersTests` (24).
 

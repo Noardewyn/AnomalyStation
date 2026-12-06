@@ -3295,9 +3295,9 @@ public partial class datum_component_reflection
     public DmList check_reflect_signals; // tg: code/datums/components/reflection.dm:32
 }
 
-// tg: code/datums/components/regenerative_shield.dm:6
-[DmPath("/datum/component/regenerative_shield"), DmGeneratedOnly, DmInert]
-public partial class datum_component_regenerative_shield : datum_component
+// tg: code/datums/components/regenerative_shield.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/component/regenerative_shield")]
+public partial class datum_component_regenerative_shield
 {
     public float number_of_hits = 15; // tg: code/datums/components/regenerative_shield.dm:6
     public object damage_threshold; // tg: code/datums/components/regenerative_shield.dm:8

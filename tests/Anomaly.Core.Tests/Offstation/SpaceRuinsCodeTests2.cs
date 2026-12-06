@@ -695,8 +695,7 @@ public class SpaceRuinsCodeTests2
 
     /// <summary>
     /// Every type the converted space ruin maps place is live, but the ones left inert on purpose: the heretic and cult antagonist
-    /// pieces, the ruin defender mobs, the experimental cloner and the minebot, and the Cards Against Spess decks (their card
-    /// texts are not shipped).
+    /// pieces and the Cards Against Spess decks (their card texts are not shipped).
     /// </summary>
     [Fact]
     public void Every_type_the_space_ruin_maps_place_is_live_but_the_ones_left_inert_on_purpose()
@@ -723,8 +722,7 @@ public class SpaceRuinsCodeTests2
             }
         }
         Assert.True(placed.Count > 300, "too few types placed: " + placed.Count);
-        string[] left_inert = { "heretic", "eldritch", "/obj/effect/rune", "juggernaut", "living_floor", "living_limb_flesh", "mad_piano", "cybersun_ai_core",
-            "experimental_cloner", "mining_drone", "/obj/item/toy/cards/deck/cas" };
+        string[] left_inert = { "heretic", "eldritch", "/obj/effect/rune", "juggernaut", "/obj/item/toy/cards/deck/cas" };
         var missing = new List<string>();
         var inert = new List<string>();
         foreach (string path in placed)

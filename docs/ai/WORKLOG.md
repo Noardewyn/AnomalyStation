@@ -12,6 +12,21 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-06 — D367: the off-station campaign, the batch's Meta runs and three Server Meta tests fixed
+
+- **Meta**: the Core Meta suites pass. The Server Meta run was stopped part way (the owner asked); of the tests it reached,
+  three failed, all three fixed here. Two of them failed the same way on main before this batch (checked at `c67763f1`).
+- **Monkeys**: CentCom, the ruins and the whiteship bring their own monkey cubes and a monkey recycler; the test counts the
+  station's alone.
+- **M5 breach**: the axe-broken window's two shards are counted anywhere in the world: the drain's wind blows them out
+  through the hole within the second the test waits.
+- **M4b breach**: the fire alarm's siren is a sound token: one play, then updates. The engineer, without godmode, is knocked
+  out by the vacuum; `set_stat`'s `TRAIT_DEAF` has the token mute the siren for him, so no full-vacuum play ever comes. The test
+  takes either the silent vacuum update or that mute.
+- **Open**: the rest of the Server Meta suite is not run; the holodeck spawns did not render in the visual check (not this
+  batch); a runtime "addtimer called with a callback assigned to a qdeleted object" from `electrocute_act` via the Cybersun
+  core's lightning; the cloner, minebot and shuttle blueprint windows were not opened in game.
+
 ## 2026-12-06 — D367: the off-station campaign, OS3 (the space ruins' code, first half)
 
 - **Done**: the ten `spaceruin_code/` files of OS3, the lore terminal with its window, the meteor heart with its AI and spine

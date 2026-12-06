@@ -296,7 +296,12 @@ public class M4bScenarioTests
         double sirenNear = TgVolume(30, Distance(At(w, me).X, At(w, me).Y, DoorX, DoorY));
         Assert.All(sirenP, e => Assert.True(e.Muffle > 0, "a siren heard in the thin air is muffled"));
         Assert.All(sirenP, e => Assert.InRange(e.Volume, HalfUnits(sirenNear * (1 - e.Muffle / 255.0)) - 1, HalfUnits(sirenNear * (1 - e.Muffle / 255.0)) + 1));
-        Assert.Contains(sirenP, e => e.Muffle == 255 && e.Volume == 0);
+        // the siren is a sound token (sound_token.dm): one play, then updates on its channel. The vacuum silences it, no volume and
+        // full muffle; once the vacuum knocks the engineer out, set_stat's TRAIT_DEAF has the token mute it for him (sound_token.dm:156)
+        List<SoundEvent> sirenChannel = earP.Heard.Where(h => h.Tick >= breached && h.E.Channel == sirenP[0].Channel).Select(h => h.E).ToList();
+        Log("engineer", sirenChannel.Skip(1));
+        bool deaf = In(w, () => HAS_TRAIT(me, Defines.TRAIT_DEAF));
+        Assert.Contains(sirenChannel, e => e.Muffle == 255 && (deaf ? e.Kind == SoundKind.Update && e.Mute : e.Volume == 0));
 
         // ---- 3. The engineer suffocates and the low pressure hurts him; his HUD shows it.
         float oxy = In(w, () => Dm.num(me.get_oxy_loss())), brute = In(w, () => Dm.num(me.get_brute_loss()));

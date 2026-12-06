@@ -9,9 +9,9 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/game/turfs/baseturf_skipover.dm:3
-[DmPath("/turf/baseturf_skipover"), DmGeneratedOnly, DmInert]
-public partial class turf_baseturf_skipover : turf
+// tg: code/game/turfs/baseturf_skipover.dm:3 (the var block of a hand-written class)
+[DmPath("/turf/baseturf_skipover")]
+public partial class turf_baseturf_skipover
 {
     // tg: code/game/turfs/baseturf_skipover.dm:3
     public turf_baseturf_skipover()
@@ -21,9 +21,9 @@ public partial class turf_baseturf_skipover : turf
     }
 }
 
-// tg: code/game/turfs/baseturf_skipover.dm:12
-[DmPath("/turf/baseturf_skipover/shuttle"), DmGeneratedOnly, DmInert]
-public partial class turf_baseturf_skipover_shuttle : turf_baseturf_skipover
+// tg: code/game/turfs/baseturf_skipover.dm:12 (the var block of a hand-written class)
+[DmPath("/turf/baseturf_skipover/shuttle")]
+public partial class turf_baseturf_skipover_shuttle
 {
     // tg: code/game/turfs/baseturf_skipover.dm:12
     public turf_baseturf_skipover_shuttle()
@@ -33,9 +33,9 @@ public partial class turf_baseturf_skipover_shuttle : turf_baseturf_skipover
     }
 }
 
-// tg: code/game/turfs/baseturf_skipover.dm:16
-[DmPath("/turf/baseturf_skipover/trapdoor"), DmGeneratedOnly, DmInert]
-public partial class turf_baseturf_skipover_trapdoor : turf_baseturf_skipover
+// tg: code/game/turfs/baseturf_skipover.dm:16 (the var block of a hand-written class)
+[DmPath("/turf/baseturf_skipover/trapdoor")]
+public partial class turf_baseturf_skipover_trapdoor
 {
     // tg: code/game/turfs/baseturf_skipover.dm:16
     public turf_baseturf_skipover_trapdoor()

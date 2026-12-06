@@ -3481,9 +3481,9 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_white
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:44
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/custom"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custom : obj_machinery_computer_camera_advanced_shuttle_docker
+// tg: code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:44 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/custom")]
+public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custom
 {
     // tg: code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:44
     public obj_machinery_computer_camera_advanced_shuttle_docker_custom()
@@ -6040,9 +6040,9 @@ public partial class obj_machinery_computer_shuttle_ferry_request : obj_machiner
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:2
-[DmPath("/obj/machinery/computer/shuttle/custom_shuttle"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_shuttle_custom_shuttle : obj_machinery_computer_shuttle
+// tg: code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/shuttle/custom_shuttle")]
+public partial class obj_machinery_computer_shuttle_custom_shuttle
 {
     // tg: code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:2
     public obj_machinery_computer_shuttle_custom_shuttle()

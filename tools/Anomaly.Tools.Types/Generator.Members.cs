@@ -233,6 +233,9 @@ internal sealed partial class Generator
         // (the processor recipes' input and output).
         "/obj/machinery/computer/experimental_cloner:input",
         "/obj/machinery/computer/experimental_cloner:output",
+        // A custom shuttle's default area is the area its blueprints made for it (custom.dm:12); the name is a typepath elsewhere in tg
+        // (the ruin templates' default area).
+        "/obj/docking_port/mobile/custom:default_area",
     };
 
     /// <summary>Typed vars that hold typepaths read from a list (rules 3.2, "typepaths read from a list": <c>Type</c>), which the V3

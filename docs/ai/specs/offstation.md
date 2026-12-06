@@ -142,3 +142,11 @@ icon and state (DV496). Fixed tg bugs: the flesh limb's `owner_shocked` read its
 shares, reads its owner as any living mob, as tg's typed var does. Kept: the `psykerize` mistake does nothing (tg defines its `post_emerged` twice). The
 minebot's access read is guarded, as the maid's, for worlds without `SSid_access`. Tests: `Offstation/RuinDefendersTests` (24).
 
+**OS5: custom shuttles (2026-12-06).** `mobile_port/variants/custom/` is whole: the shuttle blueprints (the crude ones and the
+cyborg database) with their ShuttleBlueprints window and frame visualizer, the custom docking port and the custom shuttle and
+docker consoles with their boards; with them `__HELPERS/shuttle.dm` (the shuttle frames), the shuttle construction lattice and
+turf elements, `connect_inventory`, and the skipover baseturfs. Rods laid in space make the construction lattice, and a floor
+built in a shuttle area gets the shuttle skipover (the two calls `_open.cs` had left out). ChangeTurf moves the frame and
+shuttle bookkeeping kept by turf to the new turf, since a replaced turf is a new object in the port. Tests:
+`Offstation/CustomShuttleTests` (15), `Client/Tgui/ShuttleBlueprintsWindowTests` (3).
+

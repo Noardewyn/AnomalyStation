@@ -407,9 +407,9 @@ public partial class datum_achievement_report : datum
     public object award_location; // tg: code/__HELPERS/roundend.dm:762
 }
 
-// tg: code/__HELPERS/shuttle.dm:5
-[DmPath("/datum/shuttle_frame"), DmGeneratedOnly, DmInert]
-public partial class datum_shuttle_frame : datum
+// tg: code/__HELPERS/shuttle.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_frame")]
+public partial class datum_shuttle_frame
 {
     public DmList turfs; // tg: code/__HELPERS/shuttle.dm:5
     public DmList possibly_valid_changing_turfs; // tg: code/__HELPERS/shuttle.dm:8
@@ -20115,9 +20115,9 @@ public partial class datum_proximity_monitor_advanced_demoraliser
     public datum_demoralise_moods moods; // tg: code/modules/antagonists/traitor/components/demoraliser.dm:9
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:10
-[DmPath("/datum/proximity_monitor/advanced/shuttle_construction_visualizer"), DmGeneratedOnly, DmInert]
-public partial class datum_proximity_monitor_advanced_shuttle_construction_visualizer : datum_proximity_monitor_advanced
+// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/proximity_monitor/advanced/shuttle_construction_visualizer")]
+public partial class datum_proximity_monitor_advanced_shuttle_construction_visualizer
 {
     public mob user; // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:11
     public DmList image_holders; // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:12

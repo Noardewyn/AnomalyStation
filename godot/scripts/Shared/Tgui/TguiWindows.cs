@@ -338,6 +338,7 @@ public static class TguiInterfaces
         ["VaultController"] = VaultController.Render, // the derelict vault's controller
         ["ExperimentalCloner"] = ExperimentalCloner.Render, // the experimental cloner's control console
         ["MineBot"] = MineBot.Render, // the minebot's settings
+        ["ShuttleBlueprints"] = ShuttleBlueprints.Render, // the custom shuttles' blueprints
         ["StationTraitsPanel"] = StationTraitsPanel.Render, // gaps R2: the admins' Modify Station Traits
         ["PortableTurret"] = PortableTurret.Render, // syndicate package G4d
         ["TurretControl"] = TurretControl.Render, // syndicate package G4d

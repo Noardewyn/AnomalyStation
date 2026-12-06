@@ -5587,16 +5587,16 @@ public partial class obj_item_circuitboard_computer_exodrone_console : obj_item_
     }
 }
 
-// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:725
-[DmPath("/obj/item/circuitboard/computer/shuttle"), DmGeneratedOnly, DmInert]
-public partial class obj_item_circuitboard_computer_shuttle : obj_item_circuitboard_computer
+// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:725 (the var block of a hand-written class)
+[DmPath("/obj/item/circuitboard/computer/shuttle")]
+public partial class obj_item_circuitboard_computer_shuttle
 {
     public object shuttle_id; // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:725
 }
 
-// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:738
-[DmPath("/obj/item/circuitboard/computer/shuttle/flight_control"), DmGeneratedOnly, DmInert]
-public partial class obj_item_circuitboard_computer_shuttle_flight_control : obj_item_circuitboard_computer_shuttle
+// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:738 (the var block of a hand-written class)
+[DmPath("/obj/item/circuitboard/computer/shuttle/flight_control")]
+public partial class obj_item_circuitboard_computer_shuttle_flight_control
 {
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:738
     public obj_item_circuitboard_computer_shuttle_flight_control()
@@ -5606,9 +5606,9 @@ public partial class obj_item_circuitboard_computer_shuttle_flight_control : obj
     }
 }
 
-// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:742
-[DmPath("/obj/item/circuitboard/computer/shuttle/docker"), DmGeneratedOnly, DmInert]
-public partial class obj_item_circuitboard_computer_shuttle_docker : obj_item_circuitboard_computer_shuttle
+// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:742 (the var block of a hand-written class)
+[DmPath("/obj/item/circuitboard/computer/shuttle/docker")]
+public partial class obj_item_circuitboard_computer_shuttle_docker
 {
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:742
     public obj_item_circuitboard_computer_shuttle_docker()

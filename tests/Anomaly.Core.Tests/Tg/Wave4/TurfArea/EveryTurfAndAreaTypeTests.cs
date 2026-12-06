@@ -27,7 +27,13 @@ public class EveryTurfAndAreaTypeTests
 
     // GAP(M3 P1 -> lead): generated-only types skipped until translated (DV25; types-converter.md 8).
     private static IEnumerable<Type> TranslatedTypes(Type root) =>
-        Dm.each_cast<Type>(typesof(root)).Where(t => t.Assembly == typeof(atom).Assembly && !t.IsDefined(typeof(DmGeneratedOnlyAttribute), inherit: false));
+        Dm.each_cast<Type>(typesof(root)).Where(t => t.Assembly == typeof(atom).Assembly && !t.IsDefined(typeof(DmGeneratedOnlyAttribute), inherit: false)
+            && !NeverMadeBare(t));
+
+    // Types tg crashes on by design when one is made on its own: the baseturf skipovers (tg's create_and_destroy skips them too,
+    // unit_test.dm:304) and the supply pod loading bay's base, which has no loading_id (centcom.dm).
+    private static bool NeverMadeBare(Type t) =>
+        typeof(turf_baseturf_skipover).IsAssignableFrom(t) || t == typeof(area_centcom_central_command_areas_supplypod_loading);
 
     public static IEnumerable<object[]> TurfTypeNames() => TranslatedTypes(typeof(turf)).Select(t => new object[] { t.Name });
 

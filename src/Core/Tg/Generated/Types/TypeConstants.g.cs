@@ -35554,6 +35554,12 @@ public static partial class TypeOrder
 19655	sBluespace technology using unstable or unbalanced procedures, prone to damaging the fabric of bluespace. Outlawed by galactic conventions.
 #detonate_in
 34558	f6000
+#dheight
+32830	f0
+32833	f1
+43979	f0
+44022	f1
+44027	f14
 #difficulty
 2790	f0
 2791	f2
@@ -38933,6 +38939,20 @@ public static partial class TypeOrder
 37795	f140
 43844	f12
 43845	f2
+#dwidth
+32830	f3
+32833	f1
+43979	f0
+43986	f11
+44001	f11
+44002	f3
+44003	f3
+44010	f2
+44014	f7
+44015	f2
+44021	f1
+44022	f12
+44027	f18
 #efficiency
 27076	f1
 27077	f0.7

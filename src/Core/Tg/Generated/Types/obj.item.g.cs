@@ -45047,9 +45047,9 @@ public partial class obj_item_folded_navigation_gigabeacon
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:123
-[DmPath("/obj/item/shuttle_blueprints"), DmGeneratedOnly, DmInert]
-public partial class obj_item_shuttle_blueprints : obj_item
+// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:123 (the var block of a hand-written class)
+[DmPath("/obj/item/shuttle_blueprints")]
+public partial class obj_item_shuttle_blueprints
 {
     public string base_desc = "A blank sheet of synthetic engineering-grade paper."; // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:134
     public string linked_desc = "A sheet of synthetic engineering-grade paper with shuttle schematics printed on it."; // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:135
@@ -45081,9 +45081,9 @@ public partial class obj_item_shuttle_blueprints : obj_item
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:702
-[DmPath("/obj/item/shuttle_blueprints/crude"), DmGeneratedOnly, DmInert]
-public partial class obj_item_shuttle_blueprints_crude : obj_item_shuttle_blueprints
+// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:702 (the var block of a hand-written class)
+[DmPath("/obj/item/shuttle_blueprints/crude")]
+public partial class obj_item_shuttle_blueprints_crude
 {
     // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:702
     public obj_item_shuttle_blueprints_crude()
@@ -45104,9 +45104,9 @@ public partial class obj_item_shuttle_blueprints_crude : obj_item_shuttle_bluepr
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:711
-[DmPath("/obj/item/shuttle_blueprints/borg"), DmGeneratedOnly, DmInert]
-public partial class obj_item_shuttle_blueprints_borg : obj_item_shuttle_blueprints
+// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:711 (the var block of a hand-written class)
+[DmPath("/obj/item/shuttle_blueprints/borg")]
+public partial class obj_item_shuttle_blueprints_borg
 {
     public DmList shuttles; // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:721
 

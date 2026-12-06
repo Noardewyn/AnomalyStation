@@ -210,14 +210,14 @@ proc	/	apply_dynamic_human_appearance	code/__HELPERS/dynamic_human_icon_gen.dm:5
 proc	/	apply_icon_mask	code/__HELPERS/icons.dm:638	base_icon,mask_to_use,replacement	yes	full	global
 proc	/	apply_matrix_to_color	code/__HELPERS/colors.dm:184	color,matrix,colorspace	yes	full	global
 proc	/	apply_message_emphasis	code/game/say.dm:287	input	yes	full	global
-proc	/	apply_text_macros	code/__HELPERS/text.dm:797	string	no	-	global
+proc	/	apply_text_macros	code/__HELPERS/text.dm:797	string	yes	full	global
 proc	/	apply_wibbly_filters	code/__HELPERS/filters.dm:341	in_atom,length	yes	full	global
 proc	/	armor_to_protection_class	code/datums/armor/_armor.dm:200	armor_value	yes	full	global
 proc	/	armor_to_protection_name	code/datums/armor/_armor.dm:212	armor_type	yes	full	global
 proc	/	assert_sorted	code/__HELPERS/_lists.dm:1213	list,name,cmp	yes	full	global
 proc	/	assertion_message	code/__DEFINES/assert.dm:9	file,line,condition,message	yes	full	global
 proc	/	assign_random_name	code/__HELPERS/names.dm:307	len,prefix,postfix	yes	full	global
-proc	/	assign_shuttle_construction_turf_to_frame	code/__HELPERS/shuttle.dm:181	new_turf	no	-	global
+proc	/	assign_shuttle_construction_turf_to_frame	code/__HELPERS/shuttle.dm:181	new_turf	yes	full	global
 proc	/	assoc_to_keys	code/__HELPERS/_lists.dm:978	input	yes	full	global
 proc	/	assoc_to_keys_features	code/__HELPERS/_lists.dm:985	input	yes	full	global
 proc	/	assoc_to_values	code/__HELPERS/_lists.dm:995	key_list	yes	full	global
@@ -300,7 +300,7 @@ proc	/	circuit_signal_response	code/modules/wiremod/components/admin/signal_hand
 proc	/	cleanup_expired_reta_grant	code/modules/reta/reta_system.dm:262	target_dept,origin_dept	yes	full	global
 proc	/	cleanup_ghosts	code/game/objects/effects/anomalies/anomalies_ectoplasm.dm:204	delete_list	yes	full	global
 proc	/	cleanup_overmind_blobs	code/modules/antagonists/blob/overmind.dm:8	dead_overmind	yes	full	global
-proc	/	clear_empty_shuttle_turfs	code/__HELPERS/shuttle.dm:502	shuttle	no	-	global
+proc	/	clear_empty_shuttle_turfs	code/__HELPERS/shuttle.dm:502	shuttle	yes	full	global
 proc	/	clear_human_dummy	code/modules/mob/living/carbon/human/dummy.dm:211	slotkey	yes	full	global
 proc	/	clear_reagents_to_vomit_pool	code/game/turfs/turf.dm:698	owner,vomit,purge_ratio	yes	full	global
 proc	/	clear_status_display_biohazard	code/game/machinery/status_display.dm:1242		yes	full	global
@@ -403,7 +403,7 @@ proc	/	considered_escaped	code/game/gamemodes/objective.dm:72	escapee	yes	full	g
 proc	/	considered_exiled	code/__HELPERS/game.dm:61	player_mind	yes	full	global
 proc	/	construct_block	code/datums/dna/dna.dm:666	value,values,blocksize	yes	full	global
 proc	/	construct_phobia_regex	code/_globalvars/phobias.dm:589	name	yes	full	global
-proc	/	convert_areas_to_shuttle_areas	code/__HELPERS/shuttle.dm:353	turfs,in_areas,out_areas,underlying_areas,area_type	no	-	global
+proc	/	convert_areas_to_shuttle_areas	code/__HELPERS/shuttle.dm:353	turfs,in_areas,out_areas,underlying_areas,area_type	yes	full	global
 proc	/	convert_integer_to_words	code/__HELPERS/text.dm:940	number,capitalise	yes	full	global
 proc	/	convert_list_to_filter	code/__HELPERS/filters.dm:371	list_filter	yes	full	global
 proc	/	convert_notes_sql	code/modules/admin/sql_message_system.dm:722	ckey	no	-	global
@@ -440,7 +440,7 @@ proc	/	create_random_mob	code/__HELPERS/mobs.dm:327	spawn_location,mob_class	yes
 proc	/	create_random_puzzgrid	code/datums/components/puzzgrid.dm:206		no	-	global
 proc	/	create_separatist_nation	code/modules/antagonists/separatist/nation_creation.dm:15	department,announcement,dangerous,message_admins	no	-	global
 proc	/	create_sequence	code/datums/dna/dna.dm:233	mutation,active,difficulty	yes	full	global
-proc	/	create_shuttle	code/__HELPERS/shuttle.dm:372	user,origin,turfs,areas,shuttle_dir,port_dir,area_type,docking_port_type,dock_at,name,id,replace,custom,force	no	-	global
+proc	/	create_shuttle	code/__HELPERS/shuttle.dm:372	user,origin,turfs,areas,shuttle_dir,port_dir,area_type,docking_port_type,dock_at,name,id,replace,custom,force	yes	full	global
 proc	/	create_strippable_list	code/datums/elements/strippable.dm:522	types	yes	full	global
 proc	/	create_uplink_sales	code/modules/uplink/uplink_items.dm:3	num,category,limited_stock,sale_items	yes	full	global
 proc	/	credits_to_spacecash	code/game/objects/items/stacks/cash.dm:61	amount	yes	full	global
@@ -448,7 +448,7 @@ proc	/	cult_ending_helper	code/modules/power/singularity/narsie.dm:314	ending_ty
 proc	/	cure_curse_of_babel	code/modules/spells/spell_types/tower_of_babel.dm:60	to_cure	yes	full	global
 proc	/	curse_of_babel	code/modules/spells/spell_types/tower_of_babel.dm:45	to_curse	no	-	global
 proc	/	curse_of_madness	code/modules/spells/spell_types/madness_curse.dm:3	user,message	no	-	global
-proc	/	custom_shuttle_room_check	code/__HELPERS/shuttle.dm:258	shuttle,neighboring_areas,check_turf	no	-	global
+proc	/	custom_shuttle_room_check	code/__HELPERS/shuttle.dm:258	shuttle,neighboring_areas,check_turf	yes	full	global
 proc	/	cut_relative_direction	code/__HELPERS/screen_objs.dm:101	fragment	yes	full	global
 proc	/	dance_rotate	code/__HELPERS/mobs.dm:354	AM,callperrotate,set_original_dir	yes	full	global
 proc	/	day_of_month	code/__HELPERS/time.dm:64	year,month,day	yes	full	global
@@ -527,7 +527,7 @@ proc	/	ending_helper	code/modules/power/singularity/narsie.dm:307		yes	full	glob
 proc	/	endswith	code/__HELPERS/text.dm:1234	input_text,ending	yes	full	global
 proc	/	energy_to_power	code/__HELPERS/maths.dm:185	joules,scheduler	yes	full	global
 proc	/	english_list	code/__HELPERS/_lists.dm:243	input,nothing_text,and_text,comma_text,final_comma_text	yes	full	global
-proc	/	expand_shuttle	code/__HELPERS/shuttle.dm:443	user,shuttle,turfs,areas	no	-	global
+proc	/	expand_shuttle	code/__HELPERS/shuttle.dm:443	user,shuttle,turfs,areas	yes	full	global
 proc	/	expand_three_digit_color	code/__HELPERS/colors.dm:8	color	no	-	global
 proc	/	expand_weights	code/__HELPERS/_lists.dm:603	list_to_pick	yes	full	global
 proc	/	explosion	code/controllers/subsystem/explosions.dm:213	origin,devastation_range,heavy_impact_range,light_impact_range,flame_range,flash_range,adminlog,ignorecap,silent,smoke,protect_epicenter,explosion_cause,explosion_direction,explosion_arc	yes	full	global
@@ -1412,9 +1412,9 @@ proc	/	show_radial_menu_persistent	code/_onclick/hud/screen_objects/radial_persi
 proc	/	shuffle	code/__HELPERS/_lists.dm:688	inserted_list	yes	full	global
 proc	/	shuffle_inplace	code/__HELPERS/_lists.dm:699	inserted_list	yes	full	global
 proc	/	shutdown_logging	code/__HELPERS/logging/_logging.dm:156		yes	full	global
-proc	/	shuttle_area_check	code/__HELPERS/shuttle.dm:323	turfs,areas,z	no	-	global
-proc	/	shuttle_build_check	code/__HELPERS/shuttle.dm:277	origin,turfs,areas	no	-	global
-proc	/	shuttle_expand_check	code/__HELPERS/shuttle.dm:296	origin,shuttle,turfs,areas	no	-	global
+proc	/	shuttle_area_check	code/__HELPERS/shuttle.dm:323	turfs,areas,z	yes	full	global
+proc	/	shuttle_build_check	code/__HELPERS/shuttle.dm:277	origin,turfs,areas	yes	full	global
+proc	/	shuttle_expand_check	code/__HELPERS/shuttle.dm:296	origin,shuttle,turfs,areas	yes	full	global
 proc	/	siunit	code/__HELPERS/text.dm:1078	value,unit,maxdecimals	yes	full	global
 proc	/	siunit_isolated	code/__HELPERS/maths.dm:133	value,unit,maxdecimals	yes	full	global
 proc	/	siunit_pressure	code/__HELPERS/text.dm:1089	value_in_kpa,maxdecimals	yes	full	global
@@ -1493,7 +1493,7 @@ proc	/	t_ray_scan	code/game/objects/items/devices/scanners/t_scanner.dm:50	viewe
 proc	/	techweb_point_display_generic	code/controllers/subsystem/networks/research.dm:200	point_list	yes	full	global
 proc	/	tele_play_specials	code/datums/helper_datums/teleport.dm:121	teleatom,location,effect,sound	yes	full	global
 proc	/	tesla_zap	code/modules/power/tesla/energy_ball.dm:204	source,zap_range,power,cutoff,zap_flags,shocked_targets	yes	full	global
-proc	/	test_whiteship_sizes	code/__HELPERS/shuttle.dm:207		no	-	global
+proc	/	test_whiteship_sizes	code/__HELPERS/shuttle.dm:207		yes	full	global
 proc	/	text2charlist	code/__HELPERS/text.dm:673	text	yes	full	global
 proc	/	text2dir	code/__HELPERS/type2type.dm:42	direction	yes	full	global
 proc	/	text_in_list	code/__HELPERS/text.dm:310	haystack,needle_list,start,end	yes	full	global
@@ -1917,7 +1917,7 @@ proc	/datum/controller/global_vars	InitGlobalcommand_name	code/__HELPERS/names.d
 proc	/datum/controller/global_vars	InitGlobalcan_pass_info_vars	code/__HELPERS/paths/path.dm:357		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalachievements_unlocked	code/__HELPERS/roundend.dm:7		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsee_through_maps	code/__HELPERS/see_through_maps.dm:25		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalshuttle_frames_by_turf	code/__HELPERS/shuttle.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalshuttle_frames_by_turf	code/__HELPERS/shuttle.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsortInstance	code/__HELPERS/sorts/sort_instance.dm:12		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstring_assoc_lists	code/__HELPERS/string_assoc_lists.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstring_assoc_nested_lists	code/__HELPERS/string_assoc_nested_lists.dm:1		no	-	proc root
@@ -8245,21 +8245,21 @@ proc	/datum/action/vehicle/ridden/scooter/skateboard/ollie	Trigger	code/modules/
 type	/datum/action/vehicle/ridden/scooter/skateboard/kickflip	/datum/action/vehicle/ridden/scooter/skateboard	code/modules/vehicles/vehicle_actions.dm:397	live	datum_action_vehicle_ridden_scooter_skateboard_kickflip	1	0
 proc	/datum/action/vehicle/ridden/scooter/skateboard/kickflip	Trigger	code/modules/vehicles/vehicle_actions.dm:402	clicker,trigger_flags	yes	full	proc
 type	/datum/achievement_report	/datum	code/__HELPERS/roundend.dm:756	live	datum_achievement_report	0	0
-type	/datum/shuttle_frame	/datum	code/__HELPERS/shuttle.dm:5	inert	datum_shuttle_frame	0	0
-proc	/datum/shuttle_frame	New	code/__HELPERS/shuttle.dm:22	initial_turfs	no	-	proc
-proc	/datum/shuttle_frame	start_tracking_turf_for_shuttles	code/__HELPERS/shuttle.dm:26	to_track,dir	no	-	proc root
-proc	/datum/shuttle_frame	stop_tracking_turf_for_shuttles	code/__HELPERS/shuttle.dm:37	to_stop_tracking	no	-	proc root
-proc	/datum/shuttle_frame	shuttle_leave_react	code/__HELPERS/shuttle.dm:47	source	no	-	proc root
-proc	/datum/shuttle_frame	shuttle_arrive_react	code/__HELPERS/shuttle.dm:57	source	no	-	proc root
-proc	/datum/shuttle_frame	start_tracking_shuttle	code/__HELPERS/shuttle.dm:64	shuttle	no	-	proc root
-proc	/datum/shuttle_frame	stop_tracking_shuttle	code/__HELPERS/shuttle.dm:67	shuttle	no	-	proc root
-proc	/datum/shuttle_frame	add_turf	code/__HELPERS/shuttle.dm:70	new_turf	no	-	proc root
-proc	/datum/shuttle_frame	shuttle_cover_react	code/__HELPERS/shuttle.dm:88	source	no	-	proc root
-proc	/datum/shuttle_frame	shuttle_uncover_react	code/__HELPERS/shuttle.dm:91	source	no	-	proc root
-proc	/datum/shuttle_frame	add_turfs	code/__HELPERS/shuttle.dm:94	turfs	no	-	proc root
-proc	/datum/shuttle_frame	remove_turf	code/__HELPERS/shuttle.dm:98	removed_turf	no	-	proc root
-proc	/datum/shuttle_frame	remove_turfs	code/__HELPERS/shuttle.dm:120	turfs	no	-	proc root
-proc	/datum/shuttle_frame	auto_propagate_turf_removal	code/__HELPERS/shuttle.dm:124		no	-	proc root
+type	/datum/shuttle_frame	/datum	code/__HELPERS/shuttle.dm:5	live	datum_shuttle_frame	1	0
+proc	/datum/shuttle_frame	New	code/__HELPERS/shuttle.dm:22	initial_turfs	yes	full	proc
+proc	/datum/shuttle_frame	start_tracking_turf_for_shuttles	code/__HELPERS/shuttle.dm:26	to_track,dir	yes	full	proc root
+proc	/datum/shuttle_frame	stop_tracking_turf_for_shuttles	code/__HELPERS/shuttle.dm:37	to_stop_tracking	yes	full	proc root
+proc	/datum/shuttle_frame	shuttle_leave_react	code/__HELPERS/shuttle.dm:47	source	yes	full	proc root
+proc	/datum/shuttle_frame	shuttle_arrive_react	code/__HELPERS/shuttle.dm:57	source	yes	full	proc root
+proc	/datum/shuttle_frame	start_tracking_shuttle	code/__HELPERS/shuttle.dm:64	shuttle	yes	full	proc root
+proc	/datum/shuttle_frame	stop_tracking_shuttle	code/__HELPERS/shuttle.dm:67	shuttle	yes	full	proc root
+proc	/datum/shuttle_frame	add_turf	code/__HELPERS/shuttle.dm:70	new_turf	yes	full	proc root
+proc	/datum/shuttle_frame	shuttle_cover_react	code/__HELPERS/shuttle.dm:88	source	yes	full	proc root
+proc	/datum/shuttle_frame	shuttle_uncover_react	code/__HELPERS/shuttle.dm:91	source	yes	full	proc root
+proc	/datum/shuttle_frame	add_turfs	code/__HELPERS/shuttle.dm:94	turfs	yes	full	proc root
+proc	/datum/shuttle_frame	remove_turf	code/__HELPERS/shuttle.dm:98	removed_turf	yes	full	proc root
+proc	/datum/shuttle_frame	remove_turfs	code/__HELPERS/shuttle.dm:120	turfs	yes	full	proc root
+proc	/datum/shuttle_frame	auto_propagate_turf_removal	code/__HELPERS/shuttle.dm:124		yes	full	proc root
 type	/datum/disease	/datum	code/datums/diseases/_disease.dm:3	base	datum_disease	1	0
 proc	/datum/disease	admin_details	code/__HELPERS/logging/virus.dm:6		yes	full	proc root
 proc	/datum/disease	Destroy	code/datums/diseases/_disease.dm:62		yes	full	proc
@@ -18153,15 +18153,15 @@ proc	/datum/component/connect_containers	handle_tracked_qdel	code/datums/compone
 proc	/datum/component/connect_containers	update_signals	code/datums/components/connect_containers.dm:48	listener	yes	full	proc root
 proc	/datum/component/connect_containers	unregister_signals	code/datums/components/connect_containers.dm:57	location	yes	full	proc root
 proc	/datum/component/connect_containers	on_moved	code/datums/components/connect_containers.dm:65	listener,old_loc	yes	full	proc root
-type	/datum/component/connect_inventory	/datum/component	code/datums/components/connect_inventory.dm:3	inert	datum_component_connect_inventory	0	0
-proc	/datum/component/connect_inventory	Initialize	code/datums/components/connect_inventory.dm:11	tracked,connections,allowed_slots	no	-	proc
-proc	/datum/component/connect_inventory	RegisterWithParent	code/datums/components/connect_inventory.dm:19		no	-	proc
-proc	/datum/component/connect_inventory	UnregisterFromParent	code/datums/components/connect_inventory.dm:24		no	-	proc
-proc	/datum/component/connect_inventory	handle_tracked_qdel	code/datums/components/connect_inventory.dm:28		no	-	proc root
-proc	/datum/component/connect_inventory	update_signals	code/datums/components/connect_inventory.dm:32		no	-	proc root
-proc	/datum/component/connect_inventory	unregister_signals	code/datums/components/connect_inventory.dm:42		no	-	proc root
-proc	/datum/component/connect_inventory	on_equipped_item	code/datums/components/connect_inventory.dm:47	source,equipped,slot	no	-	proc root
-proc	/datum/component/connect_inventory	on_unequipped_item	code/datums/components/connect_inventory.dm:56	unequipped	no	-	proc root
+type	/datum/component/connect_inventory	/datum/component	code/datums/components/connect_inventory.dm:3	live	datum_component_connect_inventory	1	0
+proc	/datum/component/connect_inventory	Initialize	code/datums/components/connect_inventory.dm:11	tracked,connections,allowed_slots	yes	full	proc
+proc	/datum/component/connect_inventory	RegisterWithParent	code/datums/components/connect_inventory.dm:19		yes	full	proc
+proc	/datum/component/connect_inventory	UnregisterFromParent	code/datums/components/connect_inventory.dm:24		yes	full	proc
+proc	/datum/component/connect_inventory	handle_tracked_qdel	code/datums/components/connect_inventory.dm:28		yes	full	proc root
+proc	/datum/component/connect_inventory	update_signals	code/datums/components/connect_inventory.dm:32		yes	full	proc root
+proc	/datum/component/connect_inventory	unregister_signals	code/datums/components/connect_inventory.dm:42		yes	full	proc root
+proc	/datum/component/connect_inventory	on_equipped_item	code/datums/components/connect_inventory.dm:47	source,equipped,slot	yes	full	proc root
+proc	/datum/component/connect_inventory	on_unequipped_item	code/datums/components/connect_inventory.dm:56	unequipped	yes	full	proc root
 type	/datum/component/connect_loc_behalf	/datum/component	code/datums/components/connect_loc_behalf.dm:6	live	datum_component_connect_loc_behalf	1	0
 proc	/datum/component/connect_loc_behalf	Initialize	code/datums/components/connect_loc_behalf.dm:15	tracked,connections	yes	full	proc
 proc	/datum/component/connect_loc_behalf	RegisterWithParent	code/datums/components/connect_loc_behalf.dm:22		yes	full	proc
@@ -24632,22 +24632,22 @@ proc	/datum/element/shiny_bait	Attach	code/datums/elements/shiny_bait.dm:4	targe
 proc	/datum/element/shiny_bait	Detach	code/datums/elements/shiny_bait.dm:15	source	yes	full	proc
 proc	/datum/element/shiny_bait	on_fishing_rod_slotted	code/datums/elements/shiny_bait.dm:26	source,rod,slot	yes	full	proc root
 proc	/datum/element/shiny_bait	on_fishing_rod_unslotted	code/datums/elements/shiny_bait.dm:31	source,rod,slot	yes	full	proc root
-type	/datum/element/shuttle_construction_lattice	/datum/element	code/datums/elements/shuttle_construction_lattice.dm:3	inert	datum_element_shuttle_construction_lattice	0	0
-proc	/datum/element/shuttle_construction_lattice	Attach	code/datums/elements/shuttle_construction_lattice.dm:6	target	no	-	proc
-proc	/datum/element/shuttle_construction_lattice	Detach	code/datums/elements/shuttle_construction_lattice.dm:20	source	no	-	proc
-proc	/datum/element/shuttle_construction_lattice	on_examined	code/datums/elements/shuttle_construction_lattice.dm:29	source,user,examine_list	no	-	proc root
-proc	/datum/element/shuttle_construction_lattice	on_moved	code/datums/elements/shuttle_construction_lattice.dm:33	source,old_loc	no	-	proc root
-proc	/datum/element/shuttle_construction_lattice	on_replacing_with_catwalk	code/datums/elements/shuttle_construction_lattice.dm:46	source,callbacks	no	-	proc root
-proc	/datum/element/shuttle_construction_lattice	register_catwalk	code/datums/elements/shuttle_construction_lattice.dm:50	new_catwalk	no	-	proc root
-proc	/datum/element/shuttle_construction_lattice	on_turf_added_to_shuttle	code/datums/elements/shuttle_construction_lattice.dm:53	source	no	-	proc root
-type	/datum/element/shuttle_construction_turf	/datum/element	code/datums/elements/shuttle_construction_turf.dm:3	inert	datum_element_shuttle_construction_turf	0	0
-proc	/datum/element/shuttle_construction_turf	Attach	code/datums/elements/shuttle_construction_turf.dm:5	target	no	-	proc
-proc	/datum/element/shuttle_construction_turf	Detach	code/datums/elements/shuttle_construction_turf.dm:16	source	no	-	proc
-proc	/datum/element/shuttle_construction_turf	pre_turf_changed	code/datums/elements/shuttle_construction_turf.dm:24	source,path,new_baseturfs,flags,post_change_callbacks	no	-	proc root
-proc	/datum/element/shuttle_construction_turf	pre_lattice_replacement	code/datums/elements/shuttle_construction_turf.dm:32	source,post_successful_replacement_callbacks	no	-	proc root
-proc	/datum/element/shuttle_construction_turf	post_turf_changed	code/datums/elements/shuttle_construction_turf.dm:36	trait_sources,new_turf	no	-	proc root
-proc	/datum/element/shuttle_construction_turf	register_lattice	code/datums/elements/shuttle_construction_turf.dm:49	new_lattice	no	-	proc root
-proc	/datum/element/shuttle_construction_turf	on_turf_added_to_shuttle	code/datums/elements/shuttle_construction_turf.dm:52	source	no	-	proc root
+type	/datum/element/shuttle_construction_lattice	/datum/element	code/datums/elements/shuttle_construction_lattice.dm:3	live	datum_element_shuttle_construction_lattice	1	0
+proc	/datum/element/shuttle_construction_lattice	Attach	code/datums/elements/shuttle_construction_lattice.dm:6	target	yes	full	proc
+proc	/datum/element/shuttle_construction_lattice	Detach	code/datums/elements/shuttle_construction_lattice.dm:20	source	yes	full	proc
+proc	/datum/element/shuttle_construction_lattice	on_examined	code/datums/elements/shuttle_construction_lattice.dm:29	source,user,examine_list	yes	full	proc root
+proc	/datum/element/shuttle_construction_lattice	on_moved	code/datums/elements/shuttle_construction_lattice.dm:33	source,old_loc	yes	full	proc root
+proc	/datum/element/shuttle_construction_lattice	on_replacing_with_catwalk	code/datums/elements/shuttle_construction_lattice.dm:46	source,callbacks	yes	full	proc root
+proc	/datum/element/shuttle_construction_lattice	register_catwalk	code/datums/elements/shuttle_construction_lattice.dm:50	new_catwalk	yes	full	proc root
+proc	/datum/element/shuttle_construction_lattice	on_turf_added_to_shuttle	code/datums/elements/shuttle_construction_lattice.dm:53	source	yes	full	proc root
+type	/datum/element/shuttle_construction_turf	/datum/element	code/datums/elements/shuttle_construction_turf.dm:3	live	datum_element_shuttle_construction_turf	1	0
+proc	/datum/element/shuttle_construction_turf	Attach	code/datums/elements/shuttle_construction_turf.dm:5	target	yes	full	proc
+proc	/datum/element/shuttle_construction_turf	Detach	code/datums/elements/shuttle_construction_turf.dm:16	source	yes	full	proc
+proc	/datum/element/shuttle_construction_turf	pre_turf_changed	code/datums/elements/shuttle_construction_turf.dm:24	source,path,new_baseturfs,flags,post_change_callbacks	yes	full	proc root
+proc	/datum/element/shuttle_construction_turf	pre_lattice_replacement	code/datums/elements/shuttle_construction_turf.dm:32	source,post_successful_replacement_callbacks	yes	full	proc root
+proc	/datum/element/shuttle_construction_turf	post_turf_changed	code/datums/elements/shuttle_construction_turf.dm:36	trait_sources,new_turf	yes	full	proc root
+proc	/datum/element/shuttle_construction_turf	register_lattice	code/datums/elements/shuttle_construction_turf.dm:49	new_lattice	yes	full	proc root
+proc	/datum/element/shuttle_construction_turf	on_turf_added_to_shuttle	code/datums/elements/shuttle_construction_turf.dm:52	source	yes	full	proc root
 type	/datum/element/sideway_movement	/datum/element	code/datums/elements/sideway_movement.dm:4	live	datum_element_sideway_movement	1	0
 proc	/datum/element/sideway_movement	Attach	code/datums/elements/sideway_movement.dm:4	target	yes	full	proc
 proc	/datum/element/sideway_movement	on_client_move	code/datums/elements/sideway_movement.dm:11	source,direction,old_dir	yes	full	proc root
@@ -28493,19 +28493,19 @@ proc	/datum/proximity_monitor/advanced/demoraliser	field_turf_crossed	code/modul
 proc	/datum/proximity_monitor/advanced/demoraliser	on_examine	code/modules/antagonists/traitor/components/demoraliser.dm:28	source,examiner	yes	full	proc root
 proc	/datum/proximity_monitor/advanced/demoraliser	on_seen	code/modules/antagonists/traitor/components/demoraliser.dm:41	viewer	yes	full	proc root
 proc	/datum/proximity_monitor/advanced/demoraliser	should_demoralise	code/modules/antagonists/traitor/components/demoraliser.dm:73	viewer	yes	full	proc root
-type	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	/datum/proximity_monitor/advanced	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:10	inert	datum_proximity_monitor_advanced_shuttle_construction_visualizer	0	0
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	New	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:15	_host,range,_ignore_if_not_on_turf	no	-	proc
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	Destroy	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:19		no	-	proc
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	set_user	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:24	new_user	no	-	proc root
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	register_client	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:46	client	no	-	proc root
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	unregister_client	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:55		no	-	proc root
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_user_login	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:60	source	no	-	proc root
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_view_set	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:64	source,new_view	no	-	proc root
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_set_eye	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:69	source,old_eye,new_eye	no	-	proc root
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	setup_field_turf	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:73	target	no	-	proc
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	cleanup_field_turf	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:86	target	no	-	proc
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_turf_updated	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:96	source	no	-	proc root
-proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	evaluate_turf_overlay	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:100	holder,target	no	-	proc root
+type	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	/datum/proximity_monitor/advanced	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:10	live	datum_proximity_monitor_advanced_shuttle_construction_visualizer	1	0
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	New	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:15	_host,range,_ignore_if_not_on_turf	yes	full	proc
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	Destroy	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:19		yes	full	proc
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	set_user	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:24	new_user	yes	full	proc root
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	register_client	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:46	client	yes	full	proc root
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	unregister_client	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:55		yes	full	proc root
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_user_login	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:60	source	yes	full	proc root
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_view_set	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:64	source,new_view	yes	full	proc root
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_set_eye	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:69	source,old_eye,new_eye	yes	full	proc root
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	setup_field_turf	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:73	target	yes	full	proc
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	cleanup_field_turf	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:86	target	yes	full	proc
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	on_turf_updated	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:96	source	yes	full	proc root
+proc	/datum/proximity_monitor/advanced/shuttle_construction_visualizer	evaluate_turf_overlay	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:100	holder,target	yes	full	proc root
 type	/datum/proximity_monitor/influence_monitor	/datum/proximity_monitor	code/modules/antagonists/heretic/influences.dm:286	inert	datum_proximity_monitor_influence_monitor	0	0
 proc	/datum/proximity_monitor/influence_monitor	on_entered	code/modules/antagonists/heretic/influences.dm:288	source,arrived,old_loc	no	-	proc
 type	/datum/proximity_monitor/watcher_gaze	/datum/proximity_monitor	code/modules/mob/living/basic/lavaland/watcher/watcher_gaze.dm:179	live	datum_proximity_monitor_watcher_gaze	1	0
@@ -72182,10 +72182,10 @@ type	/obj/item/circuitboard/computer/mining_shuttle/common	/obj/item/circuitboar
 type	/obj/item/circuitboard/computer/emergency_pod	/obj/item/circuitboard/computer	code/game/objects/items/circuitboards/computer_circuitboards.dm:712	live	obj_item_circuitboard_computer_emergency_pod	0	0
 type	/obj/item/circuitboard/computer/exoscanner_console	/obj/item/circuitboard/computer	code/game/objects/items/circuitboards/computer_circuitboards.dm:717	live	obj_item_circuitboard_computer_exoscanner_console	0	0
 type	/obj/item/circuitboard/computer/exodrone_console	/obj/item/circuitboard/computer	code/game/objects/items/circuitboards/computer_circuitboards.dm:721	live	obj_item_circuitboard_computer_exodrone_console	0	0
-type	/obj/item/circuitboard/computer/shuttle	/obj/item/circuitboard/computer	code/game/objects/items/circuitboards/computer_circuitboards.dm:725	inert	obj_item_circuitboard_computer_shuttle	0	0
-proc	/obj/item/circuitboard/computer/shuttle	configure_machine	code/game/objects/items/circuitboards/computer_circuitboards.dm:727	machine	no	-	proc
-type	/obj/item/circuitboard/computer/shuttle/flight_control	/obj/item/circuitboard/computer/shuttle	code/game/objects/items/circuitboards/computer_circuitboards.dm:738	inert	obj_item_circuitboard_computer_shuttle_flight_control	0	0
-type	/obj/item/circuitboard/computer/shuttle/docker	/obj/item/circuitboard/computer/shuttle	code/game/objects/items/circuitboards/computer_circuitboards.dm:742	inert	obj_item_circuitboard_computer_shuttle_docker	0	0
+type	/obj/item/circuitboard/computer/shuttle	/obj/item/circuitboard/computer	code/game/objects/items/circuitboards/computer_circuitboards.dm:725	live	obj_item_circuitboard_computer_shuttle	1	0
+proc	/obj/item/circuitboard/computer/shuttle	configure_machine	code/game/objects/items/circuitboards/computer_circuitboards.dm:727	machine	yes	full	proc
+type	/obj/item/circuitboard/computer/shuttle/flight_control	/obj/item/circuitboard/computer/shuttle	code/game/objects/items/circuitboards/computer_circuitboards.dm:738	live	obj_item_circuitboard_computer_shuttle_flight_control	1	0
+type	/obj/item/circuitboard/computer/shuttle/docker	/obj/item/circuitboard/computer/shuttle	code/game/objects/items/circuitboards/computer_circuitboards.dm:742	live	obj_item_circuitboard_computer_shuttle_docker	1	0
 type	/obj/item/circuitboard/computer/quantum_console	/obj/item/circuitboard/computer	code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1970	live	obj_item_circuitboard_computer_quantum_console	0	0
 type	/obj/item/circuitboard/computer/overwatch	/obj/item/circuitboard/computer	code/modules/antagonists/nukeop/equipment/overwatch_tools.dm:30	live	obj_item_circuitboard_computer_overwatch	0	0
 type	/obj/item/circuitboard/computer/syndicate_shuttle_docker	/obj/item/circuitboard/computer	code/modules/antagonists/nukeop/equipment/overwatch_tools.dm:35	live	obj_item_circuitboard_computer_syndicate_shuttle_docker	0	0
@@ -83489,41 +83489,41 @@ proc	/obj/item/shuttle_remote	transit_shuttle	code/modules/shuttle/misc/shuttle_
 type	/obj/item/folded_navigation_gigabeacon	/obj/item	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:97	live	obj_item_folded_navigation_gigabeacon	1	0
 proc	/obj/item/folded_navigation_gigabeacon	Initialize	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:103	mapload	yes	full	proc
 proc	/obj/item/folded_navigation_gigabeacon	examine	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:107		yes	full	proc
-type	/obj/item/shuttle_blueprints	/obj/item	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:123	inert	obj_item_shuttle_blueprints	0	0
-proc	/obj/item/shuttle_blueprints	Initialize	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:148	mapload	no	-	proc
-proc	/obj/item/shuttle_blueprints	Destroy	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:153	force	no	-	proc
-proc	/obj/item/shuttle_blueprints	equipped	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:157	user,slot,initial	no	-	proc
-proc	/obj/item/shuttle_blueprints	dropped	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:163	user,silent	no	-	proc
-proc	/obj/item/shuttle_blueprints	christen_check	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:168	source,attacked,user	no	-	proc root
-proc	/obj/item/shuttle_blueprints	christen	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:197	user,shuttle,attacked,hand	no	-	proc root
-proc	/obj/item/shuttle_blueprints	start_visualizing	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:294	user	no	-	proc root
-proc	/obj/item/shuttle_blueprints	stop_visualizing	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:300	user	no	-	proc root
-proc	/obj/item/shuttle_blueprints	ui_interact	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:306	user,ui	no	-	proc
-proc	/obj/item/shuttle_blueprints	ui_close	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:313	user	no	-	proc
-proc	/obj/item/shuttle_blueprints	on_user_enter_area	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:317	source,new_area	no	-	proc root
-proc	/obj/item/shuttle_blueprints	ui_state	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:322	user	no	-	proc
-proc	/obj/item/shuttle_blueprints	ui_static_data	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:325	user	no	-	proc
-proc	/obj/item/shuttle_blueprints	ui_data	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:339	user	no	-	proc
-proc	/obj/item/shuttle_blueprints	link_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:381	shuttle,is_master	no	-	proc root
-proc	/obj/item/shuttle_blueprints	on_shuttle_deleted	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:388		no	-	proc root
-proc	/obj/item/shuttle_blueprints	unlink	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:392	removing	no	-	proc root
-proc	/obj/item/shuttle_blueprints	update_name	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:399	updates	no	-	proc
-proc	/obj/item/shuttle_blueprints	get_linked_name	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:407	shuttle	no	-	proc root
-proc	/obj/item/shuttle_blueprints	update_desc	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:410	updates	no	-	proc
-proc	/obj/item/shuttle_blueprints	update_icon_state	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:414		no	-	proc
-proc	/obj/item/shuttle_blueprints	vv_edit_var	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:418	vname,vval	no	-	proc
-proc	/obj/item/shuttle_blueprints	examine	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:429	user	no	-	proc
-proc	/obj/item/shuttle_blueprints	get_shuttle_tip	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:433		no	-	proc root
-proc	/obj/item/shuttle_blueprints	interact_with_atom	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:446	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/shuttle_blueprints	ui_act	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:482	action,params,ui,state	no	-	proc
-type	/obj/item/shuttle_blueprints/crude	/obj/item/shuttle_blueprints	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:702	inert	obj_item_shuttle_blueprints_crude	0	0
-type	/obj/item/shuttle_blueprints/borg	/obj/item/shuttle_blueprints	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:711	inert	obj_item_shuttle_blueprints_borg	0	0
-proc	/obj/item/shuttle_blueprints/borg	get_shuttle_tip	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:723		no	-	proc
-proc	/obj/item/shuttle_blueprints/borg	unlink	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:740	removing	no	-	proc
-proc	/obj/item/shuttle_blueprints/borg	ui_data	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:745	user	no	-	proc
-proc	/obj/item/shuttle_blueprints/borg	ui_act	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:764	action,params,ui,state	no	-	proc
-proc	/obj/item/shuttle_blueprints/borg	link_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:781	shuttle,is_master	no	-	proc
-proc	/obj/item/shuttle_blueprints/borg	get_linked_name	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:785	shuttle	no	-	proc
+type	/obj/item/shuttle_blueprints	/obj/item	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:123	live	obj_item_shuttle_blueprints	1	0
+proc	/obj/item/shuttle_blueprints	Initialize	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:148	mapload	yes	full	proc
+proc	/obj/item/shuttle_blueprints	Destroy	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:153	force	yes	full	proc
+proc	/obj/item/shuttle_blueprints	equipped	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:157	user,slot,initial	yes	full	proc
+proc	/obj/item/shuttle_blueprints	dropped	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:163	user,silent	yes	full	proc
+proc	/obj/item/shuttle_blueprints	christen_check	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:168	source,attacked,user	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	christen	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:197	user,shuttle,attacked,hand	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	start_visualizing	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:294	user	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	stop_visualizing	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:300	user	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	ui_interact	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:306	user,ui	yes	full	proc
+proc	/obj/item/shuttle_blueprints	ui_close	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:313	user	yes	full	proc
+proc	/obj/item/shuttle_blueprints	on_user_enter_area	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:317	source,new_area	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	ui_state	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:322	user	yes	full	proc
+proc	/obj/item/shuttle_blueprints	ui_static_data	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:325	user	yes	full	proc
+proc	/obj/item/shuttle_blueprints	ui_data	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:339	user	yes	full	proc
+proc	/obj/item/shuttle_blueprints	link_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:381	shuttle,is_master	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	on_shuttle_deleted	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:388		yes	full	proc root
+proc	/obj/item/shuttle_blueprints	unlink	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:392	removing	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	update_name	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:399	updates	yes	full	proc
+proc	/obj/item/shuttle_blueprints	get_linked_name	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:407	shuttle	yes	full	proc root
+proc	/obj/item/shuttle_blueprints	update_desc	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:410	updates	yes	full	proc
+proc	/obj/item/shuttle_blueprints	update_icon_state	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:414		yes	full	proc
+proc	/obj/item/shuttle_blueprints	vv_edit_var	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:418	vname,vval	yes	full	proc
+proc	/obj/item/shuttle_blueprints	examine	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:429	user	yes	full	proc
+proc	/obj/item/shuttle_blueprints	get_shuttle_tip	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:433		yes	full	proc root
+proc	/obj/item/shuttle_blueprints	interact_with_atom	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:446	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/shuttle_blueprints	ui_act	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:482	action,params,ui,state	yes	full	proc
+type	/obj/item/shuttle_blueprints/crude	/obj/item/shuttle_blueprints	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:702	live	obj_item_shuttle_blueprints_crude	1	0
+type	/obj/item/shuttle_blueprints/borg	/obj/item/shuttle_blueprints	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:711	live	obj_item_shuttle_blueprints_borg	1	0
+proc	/obj/item/shuttle_blueprints/borg	get_shuttle_tip	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:723		yes	full	proc
+proc	/obj/item/shuttle_blueprints/borg	unlink	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:740	removing	yes	full	proc
+proc	/obj/item/shuttle_blueprints/borg	ui_data	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:745	user	yes	full	proc
+proc	/obj/item/shuttle_blueprints/borg	ui_act	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:764	action,params,ui,state	yes	full	proc
+proc	/obj/item/shuttle_blueprints/borg	link_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:781	shuttle,is_master	yes	full	proc
+proc	/obj/item/shuttle_blueprints/borg	get_linked_name	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:785	shuttle	yes	full	proc
 type	/obj/item/spellpacket	/obj/item	(implied by a subtype's path)	live	obj_item_spellpacket	0	0
 type	/obj/item/spellpacket/lightningbolt	/obj/item/spellpacket	code/modules/spells/spell_types/conjure_item/lighting_packet.dm:19	inert	obj_item_spellpacket_lightningbolt	0	0
 proc	/obj/item/spellpacket/lightningbolt	throw_impact	code/modules/spells/spell_types/conjure_item/lighting_packet.dm:25	hit_atom,throwingdatum	no	-	proc
@@ -86068,18 +86068,18 @@ type	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	/obj/machi
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Initialize	code/modules/shuttle/shuttle_consoles/white_ship.dm:31	mapload	yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Destroy	code/modules/shuttle/shuttle_consoles/white_ship.dm:35		yes	full	proc
 type	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship/ruin	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	code/modules/mapfluff/ruins/spaceruin_code/whiteshipruin_box.dm:11	live	obj_machinery_computer_camera_advanced_shuttle_docker_whiteship_ruin	0	0
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:44	inert	obj_machinery_computer_camera_advanced_shuttle_docker_custom	0	0
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_construction	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:51	user	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_loc_added_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:56	source,port	no	-	proc root
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	Initialize	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:64	mapload	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	Destroy	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:68		no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	connect_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:72	mapload,port,dock	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_shuttle_expanded	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:91	source,turfs	no	-	proc root
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	recalculate_eye_view	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:138	shuttle	no	-	proc root
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	placeLandingSpot	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:146		no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	checkLandingTurf	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:155	T,overlappers	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	attack_hand	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:166	user	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	linkShuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:172	new_id	no	-	proc root
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:44	live	obj_machinery_computer_camera_advanced_shuttle_docker_custom	1	0
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_construction	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:51	user	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_loc_added_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:56	source,port	yes	full	proc root
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	Initialize	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:64	mapload	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	Destroy	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:68		yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	connect_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:72	mapload,port,dock	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_shuttle_expanded	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:91	source,turfs	yes	full	proc root
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	recalculate_eye_view	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:138	shuttle	yes	full	proc root
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	placeLandingSpot	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:146		yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	checkLandingTurf	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:155	T,overlappers	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	attack_hand	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:166	user	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	linkShuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:172	new_id	yes	full	proc root
 type	/obj/machinery/computer/camera_advanced/xenobio	/obj/machinery/computer/camera_advanced	code/modules/research/xenobiology/xenobio_camera.dm:29	live	obj_machinery_computer_camera_advanced_xenobio	1	1
 proc	/obj/machinery/computer/camera_advanced/xenobio	Initialize	code/modules/research/xenobiology/xenobio_camera.dm:51	mapload	yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/xenobio	post_machine_initialize	code/modules/research/xenobiology/xenobio_camera.dm:64		yes	full	proc
@@ -86593,11 +86593,11 @@ proc	/obj/machinery/computer/shuttle/ferry	emag_act	code/modules/shuttle/mobile_
 proc	/obj/machinery/computer/shuttle/ferry	attack_ai	code/modules/shuttle/mobile_port/variants/ferry.dm:17		yes	full	proc
 proc	/obj/machinery/computer/shuttle/ferry	attack_robot	code/modules/shuttle/mobile_port/variants/ferry.dm:20		yes	full	proc
 type	/obj/machinery/computer/shuttle/ferry/request	/obj/machinery/computer/shuttle/ferry	code/modules/shuttle/mobile_port/variants/ferry.dm:24	live	obj_machinery_computer_shuttle_ferry_request	0	0
-type	/obj/machinery/computer/shuttle/custom_shuttle	/obj/machinery/computer/shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:2	inert	obj_machinery_computer_shuttle_custom_shuttle	0	0
-proc	/obj/machinery/computer/shuttle/custom_shuttle	on_construction	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:9	user	no	-	proc
-proc	/obj/machinery/computer/shuttle/custom_shuttle	on_loc_added_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:14	source,port	no	-	proc root
-proc	/obj/machinery/computer/shuttle/custom_shuttle	connect_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:22	mapload,port,dock	no	-	proc
-proc	/obj/machinery/computer/shuttle/custom_shuttle	linkShuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:35	new_id	no	-	proc root
+type	/obj/machinery/computer/shuttle/custom_shuttle	/obj/machinery/computer/shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:2	live	obj_machinery_computer_shuttle_custom_shuttle	1	0
+proc	/obj/machinery/computer/shuttle/custom_shuttle	on_construction	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:9	user	yes	full	proc
+proc	/obj/machinery/computer/shuttle/custom_shuttle	on_loc_added_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:14	source,port	yes	full	proc root
+proc	/obj/machinery/computer/shuttle/custom_shuttle	connect_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:22	mapload,port,dock	yes	full	proc
+proc	/obj/machinery/computer/shuttle/custom_shuttle	linkShuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:35	new_id	yes	full	proc root
 type	/obj/machinery/computer/shuttle/pod	/obj/machinery/computer/shuttle	code/modules/shuttle/mobile_port/variants/emergency/pods.dm:23	live	obj_machinery_computer_shuttle_pod	1	0
 proc	/obj/machinery/computer/shuttle/pod	Initialize	code/modules/shuttle/mobile_port/variants/emergency/pods.dm:34	mapload	yes	full	proc
 proc	/obj/machinery/computer/shuttle/pod	emag_act	code/modules/shuttle/mobile_port/variants/emergency/pods.dm:38	user,emag_card	yes	full	proc
@@ -95000,7 +95000,7 @@ proc	/obj/effect/client_image_holder/hallucination/xeno	Initialize	code/modules/
 proc	/obj/effect/client_image_holder/hallucination/xeno	throw_impact	code/modules/hallucination/xeno_attack.dm:80	hit_atom,throwingdatum	yes	full	proc
 proc	/obj/effect/client_image_holder/hallucination/xeno	set_leaping	code/modules/hallucination/xeno_attack.dm:94		yes	full	proc root
 proc	/obj/effect/client_image_holder/hallucination/xeno	set_unleaping	code/modules/hallucination/xeno_attack.dm:102		yes	full	proc root
-type	/obj/effect/client_image_holder/shuttle_construction_visualization	/obj/effect/client_image_holder	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:2	live	obj_effect_client_image_holder_shuttle_construction_visualization	0	0
+type	/obj/effect/client_image_holder/shuttle_construction_visualization	/obj/effect/client_image_holder	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:2	live	obj_effect_client_image_holder_shuttle_construction_visualization	1	0
 type	/obj/effect/abstract	/obj/effect	code/game/objects/effects/effects.dm:47	base	obj_effect_abstract	1	0
 proc	/obj/effect/abstract	singularity_pull	code/game/objects/effects/effects.dm:49	singularity,current_size	yes	full	proc
 proc	/obj/effect/abstract	singularity_act	code/game/objects/effects/effects.dm:52		yes	full	proc
@@ -107869,11 +107869,11 @@ proc	/obj/docking_port/mobile/supply	sell	code/modules/shuttle/mobile_port/varia
 proc	/obj/docking_port/mobile/supply	create_mail	code/modules/shuttle/mobile_port/variants/supply.dm:344		yes	full	proc root
 proc	/obj/docking_port/mobile/supply	get_order_count	code/modules/shuttle/mobile_port/variants/supply.dm:360	ordering	yes	full	proc root
 proc	/obj/docking_port/mobile/supply	refill_air	code/modules/shuttle/mobile_port/variants/supply.dm:376		yes	full	proc root
-type	/obj/docking_port/mobile/custom	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/custom/custom.dm:2	inert	obj_docking_port_mobile_custom	0	0
-proc	/obj/docking_port/mobile/custom	Initialize	code/modules/shuttle/mobile_port/variants/custom/custom.dm:10	mapload,areas	no	-	proc
-proc	/obj/docking_port/mobile/custom	Destroy	code/modules/shuttle/mobile_port/variants/custom/custom.dm:14	force	no	-	proc
-proc	/obj/docking_port/mobile/custom	canMove	code/modules/shuttle/mobile_port/variants/custom/custom.dm:18		no	-	proc
-proc	/obj/docking_port/mobile/custom	get_engine_coeff	code/modules/shuttle/mobile_port/variants/custom/custom.dm:21	mod	no	-	proc
+type	/obj/docking_port/mobile/custom	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/custom/custom.dm:2	live	obj_docking_port_mobile_custom	1	0
+proc	/obj/docking_port/mobile/custom	Initialize	code/modules/shuttle/mobile_port/variants/custom/custom.dm:10	mapload,areas	yes	full	proc
+proc	/obj/docking_port/mobile/custom	Destroy	code/modules/shuttle/mobile_port/variants/custom/custom.dm:14	force	yes	full	proc
+proc	/obj/docking_port/mobile/custom	canMove	code/modules/shuttle/mobile_port/variants/custom/custom.dm:18		yes	full	proc
+proc	/obj/docking_port/mobile/custom	get_engine_coeff	code/modules/shuttle/mobile_port/variants/custom/custom.dm:21	mod	yes	full	proc
 type	/obj/docking_port/mobile/monastery	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/emergency/emergency_types.dm:24	live	obj_docking_port_mobile_monastery	1	0
 proc	/obj/docking_port/mobile/monastery	on_emergency_dock	code/modules/shuttle/mobile_port/variants/emergency/emergency_types.dm:28		yes	full	proc
 type	/obj/docking_port/stationary	/obj/docking_port	code/modules/shuttle/stationary_port/stationary_port.dm:3	base	obj_docking_port_stationary	1	1
@@ -108614,8 +108614,8 @@ proc	/turf/open	MakeSlippery	code/game/turfs/open/_open.dm:610	wet_setting,min_w
 proc	/turf/open	MakeDry	code/game/turfs/open/_open.dm:613	wet_setting,immediate,amount	yes	full	proc root
 proc	/turf/open	get_dumping_location	code/game/turfs/open/_open.dm:616		yes	full	proc
 proc	/turf/open	ClearWet	code/game/turfs/open/_open.dm:619		yes	full	proc root
-proc	/turf/open	build_with_rods	code/game/turfs/open/_open.dm:625	used_rods,user	yes	partial	proc root
-proc	/turf/open	build_with_floor_tiles	code/game/turfs/open/_open.dm:652	used_tiles,user	yes	partial	proc root
+proc	/turf/open	build_with_rods	code/game/turfs/open/_open.dm:625	used_rods,user	yes	full	proc root
+proc	/turf/open	build_with_floor_tiles	code/game/turfs/open/_open.dm:652	used_tiles,user	yes	full	proc root
 proc	/turf/open	has_valid_support	code/game/turfs/open/_open.dm:670		yes	full	proc root
 proc	/turf/open	build_with_transport_tiles	code/game/turfs/open/_open.dm:678	used_tiles,user	yes	full	proc root
 proc	/turf/open	apply_main_material_effects	code/game/turfs/open/_open.dm:690	main_material,amount,multiplier	yes	full	proc
@@ -109822,10 +109822,10 @@ proc	/turf/open/mirage	Initialize	code/modules/mapfluff/ruins/objects_and_mobs/m
 type	/turf/open/ai_visible	/turf/open	code/modules/mob/living/silicon/ai/multicam.dm:87	live	turf_open_ai_visible	1	0
 proc	/turf/open/ai_visible	Initialize	code/modules/mob/living/silicon/ai/multicam.dm:94	mapload	yes	full	proc
 proc	/turf/open/ai_visible	multiz_offset_increase	code/modules/mob/living/silicon/ai/multicam.dm:98	source	yes	full	proc root
-type	/turf/baseturf_skipover	/turf	code/game/turfs/baseturf_skipover.dm:3	inert	turf_baseturf_skipover	0	0
-proc	/turf/baseturf_skipover	Initialize	code/game/turfs/baseturf_skipover.dm:6	mapload	no	-	proc
-type	/turf/baseturf_skipover/shuttle	/turf/baseturf_skipover	code/game/turfs/baseturf_skipover.dm:12	inert	turf_baseturf_skipover_shuttle	0	0
-type	/turf/baseturf_skipover/trapdoor	/turf/baseturf_skipover	code/game/turfs/baseturf_skipover.dm:16	inert	turf_baseturf_skipover_trapdoor	0	0
+type	/turf/baseturf_skipover	/turf	code/game/turfs/baseturf_skipover.dm:3	live	turf_baseturf_skipover	1	0
+proc	/turf/baseturf_skipover	Initialize	code/game/turfs/baseturf_skipover.dm:6	mapload	yes	full	proc
+type	/turf/baseturf_skipover/shuttle	/turf/baseturf_skipover	code/game/turfs/baseturf_skipover.dm:12	live	turf_baseturf_skipover_shuttle	1	0
+type	/turf/baseturf_skipover/trapdoor	/turf/baseturf_skipover	code/game/turfs/baseturf_skipover.dm:16	live	turf_baseturf_skipover_trapdoor	1	0
 type	/turf/baseturf_bottom	/turf	code/game/turfs/baseturf_skipover.dm:20	base	turf_baseturf_bottom	1	0
 type	/turf/cordon	/turf	code/modules/awaymissions/cordon.dm:3	base	turf_cordon	1	0
 proc	/turf/cordon	AfterChange	code/modules/awaymissions/cordon.dm:19		yes	full	proc

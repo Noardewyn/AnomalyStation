@@ -1013,9 +1013,9 @@ public partial class obj_effect_client_image_holder_hallucination_xeno
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:2
-[DmPath("/obj/effect/client_image_holder/shuttle_construction_visualization"), DmGeneratedOnly]
-public partial class obj_effect_client_image_holder_shuttle_construction_visualization : obj_effect_client_image_holder
+// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/effect/client_image_holder/shuttle_construction_visualization")]
+public partial class obj_effect_client_image_holder_shuttle_construction_visualization
 {
     // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:2
     public obj_effect_client_image_holder_shuttle_construction_visualization()

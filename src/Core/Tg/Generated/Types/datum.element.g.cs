@@ -2066,9 +2066,9 @@ public partial class datum_element_series
 [DmPath("/datum/element/shiny_bait")]
 public partial class datum_element_shiny_bait { }
 
-// tg: code/datums/elements/shuttle_construction_lattice.dm:3
-[DmPath("/datum/element/shuttle_construction_lattice"), DmGeneratedOnly, DmInert]
-public partial class datum_element_shuttle_construction_lattice : datum_element
+// tg: code/datums/elements/shuttle_construction_lattice.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/shuttle_construction_lattice")]
+public partial class datum_element_shuttle_construction_lattice
 {
     public DmList lattices_by_turf; // tg: code/datums/elements/shuttle_construction_lattice.dm:4
 
@@ -2086,9 +2086,9 @@ public partial class datum_element_shuttle_construction_lattice : datum_element
     }
 }
 
-// tg: code/datums/elements/shuttle_construction_turf.dm:3
-[DmPath("/datum/element/shuttle_construction_turf"), DmGeneratedOnly, DmInert]
-public partial class datum_element_shuttle_construction_turf : datum_element
+// tg: code/datums/elements/shuttle_construction_turf.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/shuttle_construction_turf")]
+public partial class datum_element_shuttle_construction_turf
 {
     // tg: code/datums/elements/shuttle_construction_turf.dm:3
     public datum_element_shuttle_construction_turf()

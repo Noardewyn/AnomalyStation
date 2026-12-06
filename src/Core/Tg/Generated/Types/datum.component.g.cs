@@ -831,9 +831,9 @@ public partial class datum_component_connect_containers
     }
 }
 
-// tg: code/datums/components/connect_inventory.dm:3
-[DmPath("/datum/component/connect_inventory"), DmGeneratedOnly, DmInert]
-public partial class datum_component_connect_inventory : datum_component
+// tg: code/datums/components/connect_inventory.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/connect_inventory")]
+public partial class datum_component_connect_inventory
 {
     public DmList connections; // tg: code/datums/components/connect_inventory.dm:5
     public mob_living tracked; // tg: code/datums/components/connect_inventory.dm:7

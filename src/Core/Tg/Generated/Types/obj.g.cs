@@ -452,12 +452,12 @@ public partial class obj_docking_port_mobile_supply
     }
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:2
-[DmPath("/obj/docking_port/mobile/custom"), DmGeneratedOnly, DmInert]
-public partial class obj_docking_port_mobile_custom : obj_docking_port_mobile
+// tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/docking_port/mobile/custom")]
+public partial class obj_docking_port_mobile_custom
 {
     public datum_weakref master_blueprint; // tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:5
-    public Type default_area; // tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:6
+    public area default_area; // tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:6
     public datum_weakref control_console; // tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:7
     public datum_weakref navigation_console; // tg: code/modules/shuttle/mobile_port/variants/custom/custom.dm:8
 

@@ -30,8 +30,13 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   the gelatinous ooze, a bare `return` that lost `.`, a human-only cast in the minebot's `attack_hand` and two empty test
   asserts: all fixed. Open: a minebot already wandering did not switch to mining when told after its tree started (the test
   sets the command first); not traced, maybe the behaviour-tree engine's blackboard aborts.
-- **Next**: OS5 (custom shuttles), OS6 (CentCom), then the batch's Meta suites and the visual check. Heretic and cult pieces
-  stay out (antagonists not ported).
+- **OS5** (same day): custom shuttles (results in `offstation.md`). The opus review found a custom area's `previous_areas`
+  left keyed by the replaced turf (now rekeyed in ChangeTurf, with a test) and the ShuttleBlueprints dropdowns picking a
+  shuttle or area by its name, so two "Unnamed Shuttle"s were one (names that repeat now get a number); also DV938, signal
+  handler marks, I18n on the christening, a shared static in the window tests. Open: `remove_turf` tracks a turf it does not
+  listen to, so a second change of it before it rejoins a frame leaves a stale key (tg does the same; rare).
+- **Next**: OS6 (CentCom), then one quick run over OS5 and OS6, the batch's Meta suites and the visual check. Heretic and cult
+  pieces stay out (antagonists not ported).
 
 ## 2026-12-05 — D367: the off-station campaign, OS2 (the whiteship and its kin)
 

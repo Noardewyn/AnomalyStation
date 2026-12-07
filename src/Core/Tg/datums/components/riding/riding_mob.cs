@@ -835,6 +835,64 @@ public partial class datum_component_riding_creature_goldgrub : datum_component_
     }
 }
 
+// tg: code/datums/components/riding/riding_mob.dm:663
+public partial class datum_component_riding_creature_leaper : datum_component_riding_creature
+{
+    // tg: code/datums/components/riding/riding_mob.dm:667
+    public override DmList get_rider_offsets_and_layers(object pass_index = null, mob offsetter = null)
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 46f)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 51f)),
+            Dm.kv(TEXT_EAST, Dm.list(-6f, 46f)),
+            Dm.kv(TEXT_WEST, Dm.list(6f, 46f)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:675
+    public override DmList get_parent_offsets_and_layers()
+    {
+        // Unlike creature_parent_offsets(), the leaper stays above its rider when facing east or west.
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 0f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_EAST, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_WEST, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:682
+    [DmParams("riding_mob", "force", "ride_check_flags")]
+    public override async DmTask<object> Initialize(params object[] __extra)
+    {
+        object dot = await base.Initialize(__extra);
+        RegisterSignal(Dm.arg(__extra, 0) as mob_living, COMSIG_MOVABLE_POINTED, nameof(attack_pointed));
+        return dot;
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:686
+    [SignalHandler]
+    public virtual void attack_pointed(mob_living rider = null, atom pointed = null, obj_effect_temp_visual_point point = null)
+    {
+        if (!isclosedturf(pointed))
+            return;
+        var basic_parent = (mob_living_basic)parent;
+        if (!Dm.truthy(Waiting.NoSleep(pointed.IsReachableBy(basic_parent))))
+            return;
+        Waiting.NoSleep(basic_parent.melee_attack(pointed));
+    }
+}
+
+// tg's unbuckle cleanup sits on /datum/component/riding/leaper, a sibling of the creature component the leaper uses.
+// tg: code/datums/components/riding/riding_mob.dm:695
+public partial class datum_component_riding_leaper : datum_component_riding
+{
+    // tg: code/datums/components/riding/riding_mob.dm:695
+    public override void handle_unbuckle(mob_living rider = null)
+    {
+        base.handle_unbuckle(rider);
+        UnregisterSignal(rider, COMSIG_MOVABLE_POINTED);
+    }
+}
+
 // tg: code/datums/components/riding/riding_mob.dm:700
 public partial class datum_component_riding_creature_raptor : datum_component_riding_creature
 {

@@ -592,8 +592,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/jobs/job_types/_job.dm:538
     public override async DmTask apply_prefs_job(client player_client = null, datum_job job = null)
     {
-        // GLOB.current_anonymous_theme: the anonymous names (an admin's secret, admin tooling), never set
-        bool fully_randomize = Dm.truthy(player_client.prefs.should_be_random_hardcore(job, player_client.mob.mind)) || Dm.truthy(is_banned_from(player_client.ckey, "Appearance"));
+        bool fully_randomize = GLOB.current_anonymous_theme != null || Dm.truthy(player_client.prefs.should_be_random_hardcore(job, player_client.mob.mind)) || Dm.truthy(is_banned_from(player_client.ckey, "Appearance"));
         if (player_client == null)
             return; // Disconnected while checking for the appearance ban.
 
@@ -634,6 +633,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 set_species(typeof(datum_species_human));
                 ((datum_species)dna.species).roundstart_changed = TRUE;
             }
+            if (GLOB.current_anonymous_theme != null)
+                await fully_replace_character_name(null, GLOB.current_anonymous_theme.anonymous_name(this), log_new_name: TRUE);
         }
         else
         {
@@ -719,8 +720,9 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         if (mmi != null)
         {
             object organic_name;
-            // GLOB.current_anonymous_theme: the anonymous names (an admin's secret, admin tooling), never set, as in the human's
-            if (Dm.eq(player_client.prefs.read_preference(typeof(datum_preference_choiced_random_name)), RANDOM_ENABLED) || Dm.truthy(config.Get(typeof(datum_config_entry_flag_force_random_names))) || Dm.truthy(is_banned_from(player_client.ckey, "Appearance")))
+            if (GLOB.current_anonymous_theme != null)
+                organic_name = GLOB.current_anonymous_theme.anonymous_name(this);
+            else if (Dm.eq(player_client.prefs.read_preference(typeof(datum_preference_choiced_random_name)), RANDOM_ENABLED) || Dm.truthy(config.Get(typeof(datum_config_entry_flag_force_random_names))) || Dm.truthy(is_banned_from(player_client.ckey, "Appearance")))
             {
                 if (player_client == null)
                     return; // Disconnected while checking the appearance ban.
@@ -741,7 +743,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             mmi.set_name(organic_name);
         }
         // If this checks fails, then the name will have been handled during initialization.
-        if (!Dm.eq(player_client.prefs.read_preference(typeof(datum_preference_name_cyborg)), DEFAULT_CYBORG_NAME)) // !GLOB.current_anonymous_theme: never set
+        if (GLOB.current_anonymous_theme == null && !Dm.eq(player_client.prefs.read_preference(typeof(datum_preference_name_cyborg)), DEFAULT_CYBORG_NAME))
             await apply_pref_name(typeof(datum_preference_name_cyborg), player_client);
     }
 }
@@ -752,7 +754,11 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     // tg: code/modules/jobs/job_types/_job.dm:600
     public override async DmTask apply_prefs_job(client player_client = null, datum_job job = null)
     {
-        // GLOB.current_anonymous_theme: the anonymous names (an admin's secret, admin tooling), never set, as in the human's
+        if (GLOB.current_anonymous_theme != null)
+        {
+            await fully_replace_character_name(real_name, GLOB.current_anonymous_theme.anonymous_ai_name(TRUE));
+            return;
+        }
         await apply_pref_name(typeof(datum_preference_name_ai), player_client); // This proc already checks if the player is appearance banned.
         await set_core_display_icon(null, player_client);
         apply_pref_emote_display(player_client);

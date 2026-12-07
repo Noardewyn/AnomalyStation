@@ -33,6 +33,9 @@ public partial class Radial : Control
     private FontVariation _bold;
     private static readonly Dictionary<UiTheme, Palette> Palettes = new();
 
+    /// <summary>The player's bindings, so a click entry shows the key that does it (<see cref="RadialWheel.ChordOf(in RadialEntry, KeyBindings)"/>); null: tg's words.</summary>
+    public Func<KeyBindings> BindingsOf { get; set; }
+
     /// <summary>The target's name, shown in the centre disc.</summary>
     public string Title { get; set; } = string.Empty;
 
@@ -64,8 +67,8 @@ public partial class Radial : Control
 
     private Vector2? _openedAt;
 
-    // the last layout and what it was made from: the entries (a new list on every change), the screen, the size option and where it opened
-    private (IReadOnlyList<RadialEntry> Entries, Vector2 Screen, float Size, Vector2? OpenedAt) _fitFor;
+    // The layout follows the entries, screen and size option, and the pointer or docked view it opened on.
+    private (IReadOnlyList<RadialEntry> Entries, Vector2 Screen, float Size, Vector2? OpenedAt, Vector2? ViewMiddle) _fitFor;
     private WheelFit _fit;
 
     // ui-overhaul.md 18: the wheel at the largest size not above the option's at which every label box fits (RadialWheel.Fit), made again only
@@ -74,11 +77,13 @@ public partial class Radial : Control
     {
         Vector2 screen = GetViewportRect().Size;
         IReadOnlyList<RadialEntry> entries = _model?.Entries ?? (IReadOnlyList<RadialEntry>)System.Array.Empty<RadialEntry>();
-        var key = (entries, screen, WheelSize, _openedAt);
-        if (_fit.Labels != null && ReferenceEquals(_fitFor.Entries, entries) && _fitFor.Screen == screen && _fitFor.Size == WheelSize && _fitFor.OpenedAt == _openedAt)
+        Vector2? viewMiddle = _openedAt == null ? HudLayer.ViewMiddle : null;
+        var key = (entries, screen, WheelSize, _openedAt, viewMiddle);
+        if (_fit.Labels != null && ReferenceEquals(_fitFor.Entries, entries) && _fitFor.Screen == screen && _fitFor.Size == WheelSize && _fitFor.OpenedAt == _openedAt && _fitFor.ViewMiddle == viewMiddle)
             return _fit;
         _fitFor = key;
-        _fit = RadialWheel.Fit(WheelSizes.For(screen.X, screen.Y, WheelSize), screen.X, screen.Y, _openedAt is Vector2 at ? (at.X, at.Y) : null, s => BoxWidths(s).Boxes);
+        _fit = RadialWheel.Fit(WheelSizes.For(screen.X, screen.Y, WheelSize), screen.X, screen.Y, _openedAt is Vector2 at ? (at.X, at.Y) : null, s => BoxWidths(s).Boxes,
+            viewMiddle is Vector2 middle ? (middle.X, middle.Y) : null);
         return _fit;
     }
 
@@ -92,7 +97,7 @@ public partial class Radial : Control
         var labels = new float[entries.Count];
         for (int i = 0; i < entries.Count; i++)
         {
-            string chord = RadialWheel.ChordOf(entries[i]);
+            string chord = RadialWheel.ChordOf(entries[i], BindingsOf?.Invoke());
             labels[i] = font.GetStringSize(entries[i].Label ?? string.Empty, HorizontalAlignment.Left, -1, labelSize).X;
             float chordWidth = chord.Length > 0 ? font.GetStringSize(chord, HorizontalAlignment.Left, -1, chordSize).X + s.ChordGap : 0f;
             boxes[i] = labels[i] + chordWidth + 2f * s.PadX;
@@ -221,7 +226,7 @@ public partial class Radial : Control
             _box.BgColor = lit ? t.Accent : t.Background with { A = 0.82f * op };
             _box.BorderColor = lit ? Colors.White : t.Border with { A = 0.9f * op };
             DrawStyleBox(_box, new Rect2(l.Left, l.Top, l.Width, l.Height));
-            string chord = RadialWheel.ChordOf(entry);
+            string chord = RadialWheel.ChordOf(entry, BindingsOf?.Invoke());
             Color labelInk = lit ? t.Ink : t.Text, chordInk = lit ? t.Ink with { A = 0.75f } : t.Dim;
             if (!l.Wrapped)
             {
@@ -276,7 +281,7 @@ public partial class Radial : Control
             List<string> lines = RadialWheel.Wrap(entry.Label, inner - 22f * s.Scale, text => _bold.GetStringSize(text, HorizontalAlignment.Left, -1, aimedSize).X);
             for (int k = 0; k < lines.Count; k++)
                 Centred(_bold, lines[k], c + new Vector2(0f, (-2f + (k - (lines.Count - 1) / 2f) * 19f) * s.Scale), aimedSize, t.Text);
-            string chord = RadialWheel.ChordOf(entry);
+            string chord = RadialWheel.ChordOf(entry, BindingsOf?.Invoke());
             if (chord.Length > 0)
             {
                 bool tg = entry.Kind == RadialKind.Hint;
@@ -353,7 +358,7 @@ public partial class Radial : Control
     // Version 15: tg's radial, its own pictures at twice tg's pixels (times the HUD scale) on a ring around the crosshair.
     private void DrawServer()
     {
-        Vector2 centre = GetViewportRect().Size / 2f;
+        Vector2 centre = HudLayer.ViewCentre(GetViewport()); // DV786
         Font font = ThemeDB.FallbackFont;
         float scale = 2f * Mathf.Max(0.5f, UiScale);
         IReadOnlyList<RadialEntry> entries = _model.Entries;

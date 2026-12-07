@@ -266,9 +266,10 @@ public partial class atom : datum
     // tg: code/game/atom/atom_defense.dm:163
     public virtual object check_projectile_armor(object def_zone = null, obj_projectile impacting_projectile = null, object is_silent = null)
     {
-        if (Dm.truthy(uses_integrity))
-            return clamp(PENETRATE_ARMOUR(Dm.num(get_armor_rating(impacting_projectile.armor_flag)), impacting_projectile.armour_penetration), 0, 100);
-        return 0;
+        // The DM macro skips the rating lookup at full penetration. Unrated magic uses NONE.
+        if (!Dm.truthy(uses_integrity) || impacting_projectile.armour_penetration >= 100)
+            return 0;
+        return clamp(PENETRATE_ARMOUR(Dm.num(get_armor_rating(impacting_projectile.armor_flag)), impacting_projectile.armour_penetration), 0, 100);
     }
 }
 

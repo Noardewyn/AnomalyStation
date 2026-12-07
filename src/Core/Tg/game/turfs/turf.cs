@@ -1073,8 +1073,19 @@ public partial class turf : atom
     // tg: code/game/turfs/turf.dm:666
     public virtual object photograph(float? limit = null)
     {
-        Dm.NotTranslated("code/game/turfs/turf.dm:666", "photograph: image overlays of photographs are not in the core version (ROADMAP section 4)");
-        return null;
+        limit ??= 20;
+        var picture = image();
+        Dm.combine(ref picture.overlays, appearance);
+        foreach (var visible in Dm.each<atom>(contents))
+        {
+            if (Dm.truthy(visible.invisibility))
+                continue;
+            Dm.combine(ref picture.overlays, visible.appearance);
+            if (!Dm.truthy(limit))
+                return picture;
+            limit--;
+        }
+        return picture;
     }
 
     // tg: code/game/turfs/turf.dm:680

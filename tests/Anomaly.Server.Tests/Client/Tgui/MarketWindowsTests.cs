@@ -95,6 +95,43 @@ public class MarketWindowsTests
         + "{\"name\":\"Tomato\",\"desc\":\"A tomato.\",\"cat\":\"Veggies\",\"ref\":\"[0x2]\",\"cost\":7,\"icon\":\"icons/obj/service/hydroponics/harvest.dmi\",\"icon_state\":\"tomato\",\"max\":50},"
         + "{\"name\":\"Milk\",\"desc\":\"Milk.\",\"cat\":\"Milk & Eggs\",\"ref\":\"[0x3]\",\"cost\":20,\"icon\":\"icons/obj/food/containers.dmi\",\"icon_state\":\"milk\",\"max\":20}]}";
 
+    // The Godot renderer grows a vertical Stack (Fill) only inside a box that grows too: the window's own Fragment does, a Fragment of the interface's
+    // own does not. The produce consoles' list is a scrolled box with no height of its own, so with a Fragment between the window and the Stack it was
+    // given none (the bitrunning, mining and cook consoles drew their tabs and a blank list).
+    [Fact]
+    public void TheProduceConsolesGrowingStackIsADirectChildOfTheWindow()
+    {
+        foreach (string json in new[] { ProduceJson, ProduceJson.Replace("\"off_cooldown\":1", "\"off_cooldown\":0") })
+        {
+            var (tree, _, _) = Render(ProduceConsole.Render, "ProduceConsole", json, new TguiLocalState());
+            Assert.Equal(UiKind.Fragment, tree.Kind);
+            UiNode main = Assert.Single(tree.Children, n => n.Key == "main");
+            Assert.True(main.Fill && main.Vertical);
+            Assert.DoesNotContain(tree.Children, n => n.Kind == UiKind.Fragment);
+        }
+    }
+
+    // tg's ProduceConsole puts the search Input inside the Tabs and lets its table's name cells wrap. The renderer wraps a Tabs row marked Wrap (the box
+    // goes under the tabs when the row is too narrow) and wraps a table cell marked Wrap, so a four-tab console (mining equipment, at 500 px) and a long
+    // name ("Networked extraction beacon assembly kit") no longer make the window's content wider than its frame.
+    [Fact]
+    public void TheProduceConsolesSearchSitsInItsTabsAndTheNamesWrap()
+    {
+        var local = new TguiLocalState();
+        var (tree, _, _) = Render(ProduceConsole.Render, "ProduceConsole", ProduceJson, local);
+        UiNode tabs = ByKey(tree, "categories");
+        Assert.True(tabs.Wrap && !tabs.Vertical);
+        Assert.Equal(new[] { UiKind.Tab, UiKind.Tab, UiKind.Tab, UiKind.StackItem }, tabs.Children.Select(n => n.Kind));
+        Assert.Equal(UiKind.Input, ByKey(tabs, "searchItem").Children.Single().Kind);
+        Assert.Null(Find(tree, "tabsRow"));
+        Assert.True(ByKey(ByKey(tree, "item:[0x1]"), "name").Wrap);
+
+        ByKey(tree, "checkout").OnClick();
+        var (checkout, _, _) = Render(ProduceConsole.Render, "ProduceConsole", ProduceJson, local);
+        UiNode row = checkout.Walk().First(n => n.Kind == UiKind.TableRow && n.Key != "head");
+        Assert.True(ByKey(row, "name").Wrap && ByKey(row, "desc").Wrap);
+    }
+
     [Fact]
     public void TheProduceConsoleShopsSearchesAndChecksOut()
     {

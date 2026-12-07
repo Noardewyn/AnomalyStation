@@ -15,7 +15,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// DV989 through a real server on MetaStation's Lavaland level: a player outside sets an open beaker down and starts tg's blood
 /// rain with the dev command <c>weather blood Z</c> (tg's Run Weather). The storm's 5 u holder never drains, its hits leave
 /// splatters across the level (before DV989 the first splatter emptied the holder and nothing more landed), and the beaker fills
-/// by 5 u for each hit.
+/// by 5 u for each hit. Each hit lands on one of the level's ~60,000 turfs at random, so one turf can stay dry for a whole storm;
+/// eight more open beakers stand on the clear basalt around the player's.
 /// </summary>
 public class UrcWeatherGameplayTests(ITestOutputHelper output)
 {
@@ -69,10 +70,16 @@ public class UrcWeatherGameplayTests(ITestOutputHelper output)
         w.Run(Second);
         p.Session.Keybinding(KeybindingCode.DropItem); // the beaker set down, open, on the basalt
         w.Run(Second / 2);
+        var beakers = new List<obj_item_reagent_containers_cup_beaker> { beaker };
         using (w.World.Enter())
         {
             Assert.Same(me.loc, beaker.loc);
             Assert.True(Dm.truthy(beaker.is_open_container()));
+            var here = (turf)beaker.loc;
+            for (int i = -1; i <= 1; i++)
+                for (int j = -1; j <= 1; j++)
+                    if (i != 0 || j != 0)
+                        beakers.Add(Dm.@new<obj_item_reagent_containers_cup_beaker>((turf)locate(here.x + i, here.y + j, here.z)));
         }
         p.Session.DevCommand($"weather blood {z}");
         w.Run(Second);
@@ -86,7 +93,7 @@ public class UrcWeatherGameplayTests(ITestOutputHelper output)
         }
         var held = new List<float>();
         var fills = new List<float>();
-        float last = 0;
+        var last = new float[beakers.Count];
         int main = 0, splatters = 0;
         for (int tick = 0; tick < 240 * Second && (fills.Count < 2 || main < 30 * Second); tick++)
         {
@@ -96,10 +103,13 @@ public class UrcWeatherGameplayTests(ITestOutputHelper output)
                 if (Dm.num(storm.stage) != MAIN_STAGE)
                     continue;
                 main++;
-                float now = ((datum_reagents)beaker.reagents).total_volume;
-                if (now != last)
-                    fills.Add(now - last);
-                last = now;
+                for (int b = 0; b < beakers.Count; b++)
+                {
+                    float now = ((datum_reagents)beakers[b].reagents).total_volume;
+                    if (now != last[b])
+                        fills.Add(now - last[b]);
+                    last[b] = now;
+                }
                 if (main % Second == 0)
                     held.Add(((datum_reagents)storm.weather_reagent_holder.reagents).total_volume);
             }
@@ -108,13 +118,13 @@ public class UrcWeatherGameplayTests(ITestOutputHelper output)
         {
             splatters = Splatters(z);
             output.WriteLine($"{main / Second} s of rain: holder {string.Join(", ", held.Distinct().Select(v => v.ToString("0.00")))}; "
-                + $"{splatters} splatters with units on the level; beaker {last:0.00} u from {fills.Count} hits ({string.Join(", ", fills.Select(v => v.ToString("+0.00")))})");
+                + $"{splatters} splatters with units on the level; beakers {last.Sum():0.00} u from {fills.Count} hits ({string.Join(", ", fills.Select(v => v.ToString("+0.00")))})");
             Assert.True(main > 0, "the rain reached its main stage");
             Assert.All(held, v => Assert.Equal(5, v, 0.001f));
             Assert.True(splatters >= 10, "the rain kept landing after its first splatter");
             Assert.NotEmpty(fills);
             Assert.All(fills, v => Assert.Equal(5, v, 0.01f));
-            Assert.Equal(5 * fills.Count, last, 0.01f);
+            Assert.Equal(5 * fills.Count, last.Sum(), 0.01f);
             Assert.Equal(runtimes, w.World.RuntimeErrorCount);
         }
     }

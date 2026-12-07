@@ -171,9 +171,9 @@ public partial class datum_round_event_control_wizard_deprevolt : datum_round_ev
     }
 }
 
-// tg: code/modules/events/wizard/embeddies.dm:2
-[DmPath("/datum/round_event_control/wizard/embedpocalypse"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_control_wizard_embedpocalypse : datum_round_event_control_wizard
+// tg: code/modules/events/wizard/embeddies.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/round_event_control/wizard/embedpocalypse")]
+public partial class datum_round_event_control_wizard_embedpocalypse
 {
     // tg: code/modules/events/wizard/embeddies.dm:2
     public datum_round_event_control_wizard_embedpocalypse()
@@ -190,7 +190,7 @@ public partial class datum_round_event_control_wizard_embedpocalypse : datum_rou
 }
 
 // tg: code/modules/events/wizard/embeddies.dm:25
-[DmPath("/datum/round_event_control/wizard/embedpocalypse/sticky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/round_event_control/wizard/embedpocalypse/sticky"), DmGeneratedOnly]
 public partial class datum_round_event_control_wizard_embedpocalypse_sticky : datum_round_event_control_wizard_embedpocalypse
 {
     // tg: code/modules/events/wizard/embeddies.dm:25
@@ -273,9 +273,9 @@ public partial class datum_round_event_control_wizard_greentext : datum_round_ev
     }
 }
 
-// tg: code/modules/events/wizard/identity_spoof.dm:2
-[DmPath("/datum/round_event_control/wizard/identity_spoof"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_control_wizard_identity_spoof : datum_round_event_control_wizard
+// tg: code/modules/events/wizard/identity_spoof.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/round_event_control/wizard/identity_spoof")]
+public partial class datum_round_event_control_wizard_identity_spoof
 {
     // tg: code/modules/events/wizard/identity_spoof.dm:2
     public datum_round_event_control_wizard_identity_spoof()
@@ -471,9 +471,9 @@ public partial class datum_round_event_control_wizard_object_rain_fish : datum_r
     }
 }
 
-// tg: code/modules/events/wizard/petsplosion.dm:24
-[DmPath("/datum/round_event_control/wizard/petsplosion"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_control_wizard_petsplosion : datum_round_event_control_wizard
+// tg: code/modules/events/wizard/petsplosion.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/round_event_control/wizard/petsplosion")]
+public partial class datum_round_event_control_wizard_petsplosion
 {
     public float mobs_to_dupe = 0; // tg: code/modules/events/wizard/petsplosion.dm:33
 
@@ -593,9 +593,9 @@ public partial class datum_round_event_control_wizard_shuffleminds : datum_round
     }
 }
 
-// tg: code/modules/events/wizard/summons.dm:2
-[DmPath("/datum/round_event_control/wizard/summonguns"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_control_wizard_summonguns : datum_round_event_control_wizard
+// tg: code/modules/events/wizard/summons.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/round_event_control/wizard/summonguns")]
+public partial class datum_round_event_control_wizard_summonguns
 {
     // tg: code/modules/events/wizard/summons.dm:2
     public datum_round_event_control_wizard_summonguns()
@@ -609,9 +609,9 @@ public partial class datum_round_event_control_wizard_summonguns : datum_round_e
     }
 }
 
-// tg: code/modules/events/wizard/summons.dm:18
-[DmPath("/datum/round_event_control/wizard/summonmagic"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_control_wizard_summonmagic : datum_round_event_control_wizard
+// tg: code/modules/events/wizard/summons.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/round_event_control/wizard/summonmagic")]
+public partial class datum_round_event_control_wizard_summonmagic
 {
     // tg: code/modules/events/wizard/summons.dm:18
     public datum_round_event_control_wizard_summonmagic()

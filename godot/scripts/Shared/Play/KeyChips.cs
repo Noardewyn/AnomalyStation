@@ -73,6 +73,8 @@ public static class KeyChips
         "Equal" => "=",
         "Escape" => "Esc",
         "Capslock" => "Caps Lock",
+        "Pageup" => "Page Up",
+        "Pagedown" => "Page Down",
         _ when key.Length == 4 && key.StartsWith("Key", StringComparison.Ordinal) && char.IsAsciiDigit(key[3]) => key[3..],
         _ when key.Length == 3 && key.StartsWith("Kp", StringComparison.Ordinal) && char.IsAsciiDigit(key[2]) => key[2..],
         _ => key,
@@ -122,6 +124,14 @@ public static class KeyChips
         ContextHintAction.StopPulling => PlayAction.StopPulling,
         _ => null, // the radial's drags and extras are no key press
     };
+
+    /// <summary>
+    /// What the wheel shows beside a click entry: the player's key for the action that click is (<see cref="ActionOf"/>: the primary and secondary click,
+    /// examine, pull, the alt click), empty when that action has no key; <paramref name="tgChord"/>, tg's words for the chord, for a click no action is
+    /// pressed with (Alt+right click, Ctrl+Shift-click, which work with any click).
+    /// </summary>
+    public static string ChordLabel(KeyBindings bindings, ClickButton button, ClickModifiers modifiers, string tgChord)
+        => bindings != null && ActionOf(new ContextHint(button, modifiers, string.Empty)) is PlayAction action ? ChipOf(bindings, action) ?? string.Empty : tgChord;
 
     private static string ChipOf(KeyBindings bindings, PlayAction action) => action switch
     {

@@ -170,6 +170,8 @@ public abstract class TgUnitTest
             // M3 I1b: an atmospherics machine's Initialize starts processing on SSair (atmosmachinery.dm:102), which tg's MC
             // always creates.
             Dm.@new<datum_controller_subsystem_air>();
+            // A spellbook's Initialize (prepare_spells) asks SSdynamic for the round's tier (summons.dm:22), which tg's MC always creates.
+            Dm.@new<datum_controller_subsystem_dynamic>();
             // M4b slice 2: a firelock's Destroy has its merge group queue a refresh (addtimer, _merger.dm:80), and tg's MC
             // always creates SStimer (its timers never fire here: the harness runs no MC).
             Dm.@new<datum_controller_subsystem_timer>();

@@ -46,10 +46,11 @@ public class FoamResidueGameplayTests(ITestOutputHelper output)
     /// The player primes the grenade in hand with the use-in-hand key, then <paramref name="release"/> lets it go (a drop by
     /// default); the group, its start residue and the start shares of water and space cleaner are read from the first foam, and
     /// the run ends when the last foam is gone (cap 60 s). Returns them with the puddle count in <paramref name="region"/> at that
-    /// moment and the most foam tiles seen at once.
+    /// moment and the most foam tiles seen at once. <paramref name="eachTick"/>, if given, runs in the world after each tick once
+    /// the group is known.
     /// </summary>
     private static (datum_fluid_group Group, float Start, float Water, float Cleaner, int Puddles, int MostFoam) Pop(
-        RealHeadlessWorld w, RealHeadlessWorld.Player p, IEnumerable<turf> region, Action release = null)
+        RealHeadlessWorld w, RealHeadlessWorld.Player p, IEnumerable<turf> region, Action release = null, Action<datum_fluid_group> eachTick = null)
     {
         w.Run(Second);
         p.Session.Keybinding(KeybindingCode.ActivateInhand); // prime
@@ -73,6 +74,8 @@ public class FoamResidueGameplayTests(ITestOutputHelper output)
                     var holder = (datum_reagents)foams[0].reagents;
                     (group, start, water, cleaner) = (foams[0].group, foams[0].group.dm_residue, Share(holder, Water), Share(holder, Cleaner));
                 }
+                if (group != null)
+                    eachTick?.Invoke(group);
                 if (group != null && foams.Count == 0)
                 {
                     puddles = Puddles(region);
@@ -167,18 +170,34 @@ public class FoamResidueGameplayTests(ITestOutputHelper output)
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 816, TimeoutSteps = 60000 },
             MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
         var p = w.Join("Janitor");
+        var me = (mob_living_carbon_human)w.MobOf(p);
         float before;
         int runtimes;
+        turf away;
         using (w.World.Enter())
         {
-            var me = (mob_living_carbon_human)w.MobOf(p);
+            // an open floor in the medbay lobby, far from the closet
+            away = Square(94, 104, 3).First(t => t is turf_open && !Dm.truthy(t.density) && !Dm.each_cast<atom>(t.contents).Any(a => Dm.truthy(a.density)));
             Waiting.NoSleep(me.forceMove(locate(149, 107, 1)));
+            // the foam's dose total counts every mob it doses, and the closet keeps the janitor's lizard (Wags-His-Tail on
+            // MetaStation): every other living mob waits outside, so the player's dose is the only one
+            foreach (mob_living other in Closet().SelectMany(t => Dm.each<mob_living>(t)).Where(m => m != me).ToList())
+            {
+                output.WriteLine($"moved out of the closet: {DmTypes.PathOf(other.GetType())}");
+                Waiting.NoSleep(other.forceMove(away));
+            }
             Waiting.NoSleep(me.drop_all_held_items());
             Waiting.NoSleep(me.put_in_active_hand(Dm.@new<obj_item_grenade_chem_grenade_cleaner>(me.loc)));
             before = WaterIn(Closet());
             runtimes = w.World.RuntimeErrorCount;
         }
-        var (group, start, waterShare, cleanerShare, puddles, _) = Pop(w, p, Closet());
+        // tg's foam doses a mob in a tile by a share of the tile's holder each tick for the tile's whole life, so the dose total is
+        // set by how long the mob stays: the player takes one bounded dose and steps out of the foam
+        var (group, start, waterShare, cleanerShare, puddles, _) = Pop(w, p, Closet(), eachTick: g =>
+        {
+            if (g.dm_dosed > 0 && me.loc != away)
+                Waiting.NoSleep(me.forceMove(away));
+        });
         w.Run(Second);
         using (w.World.Enter())
         {

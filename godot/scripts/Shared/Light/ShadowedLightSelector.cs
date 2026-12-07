@@ -11,6 +11,10 @@ public readonly record struct ShadowCandidate(long Key, int X, int Y, float Rang
 /// </summary>
 public static class ShadowedLightSelector
 {
+    // DEVIATION(DV221): the spell's overlapping power-30 links share tg's normalized corner light.
+    // Adding an omni for each link would wash out the field and take shadows from the station lamps.
+    public static bool UsesCornerLightOnly(string typePath) => typePath == "/obj/effect/cross_action/spacetime_dist";
+
     /// <summary>
     /// D288: which lights take the shadows first (the owner, 2026-10-29), lower first: 0 the effects (tg's fire, sparks, flashes and
     /// projectiles: what lights an explosion), 1 the lights on bodies (what a mob carries or wears), 2 the lamps and the machines.

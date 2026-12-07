@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Partial: the web, the sticky web and the geneticists' web with the webbing mutation, the sealed web wall of the nurse
-// spider, the web passage, the cocoon, the caltrop spikes and the effigy. The egg clusters are not in this tg snapshot's file. Left out:
-// `stickyweb/very_sticky` (only the deathmatch map lattice_battles places it). The var blocks are generated (D111).
+// spider, the web passage, the cocoon, the caltrop spikes, the effigy and the very sticky web. The egg clusters are not in this tg snapshot's file.
+// The var blocks are generated (D111).
 
 // tg: code/game/objects/effects/spiderwebs.dm:3
 public partial class obj_structure_spider : obj_structure
@@ -295,4 +295,27 @@ public sealed partial class TgState
     // tg: code/game/objects/effects/spiderwebs.dm:59  var/static/list/loc_connections = list(COMSIG_ATOM_ENTERED = PROC_REF(on_entered))
     internal DmList obj_structure_spider_stickyweb__Initialize__loc_connections = Dm.list(
         Dm.kv(COMSIG_ATOM_ENTERED, nameof(obj_structure_spider_stickyweb.on_entered)));
+}
+
+// tg: code/game/objects/effects/spiderwebs.dm:137
+public partial class obj_structure_spider_stickyweb_very_sticky : obj_structure_spider_stickyweb
+{
+    // tg: code/game/objects/effects/spiderwebs.dm:142
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        add_filter(SPIDER_WEB_TINT, 10, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#ffffaaff"), Dm.kv("size", 0.1f)));
+        return dot;
+    }
+
+    // tg: code/game/objects/effects/spiderwebs.dm:146
+    public override async DmTask<object> update_overlays(params object[] __extra)
+    {
+        object dot = await base.update_overlays(__extra);
+        var web_overlay = (mutable_appearance)mutable_appearance(icon: "icons/effects/web.dmi", icon_state: "sticky_overlay", layer: Dm.num(layer) + 1);
+        web_overlay.pixel_w -= pixel_x;
+        web_overlay.pixel_z -= pixel_y;
+        Dm.append(ref dot, web_overlay);
+        return dot;
+    }
 }

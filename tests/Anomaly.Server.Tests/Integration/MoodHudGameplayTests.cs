@@ -1,3 +1,4 @@
+using Anomaly.Client.Shared;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
@@ -15,6 +16,59 @@ namespace Anomaly.Server.Tests.Integration;
 /// </summary>
 public class MoodHudGameplayTests
 {
+    [Fact]
+    public void WalkingOffAReassignedTileRefreshesRoomBeautyOnTheMoodFace()
+    {
+        using var world = new RealHeadlessWorld();
+        var player = world.Join("RoomReader");
+        var human = Assert.IsAssignableFrom<mob_living_carbon_human>(world.MobOf(player));
+        area initial;
+        long face;
+        using (world.World.Enter())
+        {
+            var origin = Assert.IsAssignableFrom<turf>(human.loc);
+            initial = Assert.IsAssignableFrom<area>(get_area(origin));
+            var north = Assert.IsAssignableFrom<turf_open>(Builtins.get_step(origin, Dm.NORTH));
+            Assert.Same(initial, get_area(north));
+
+            var reassigned = Dm.@new<area>();
+            reassigned.default_gravity = initial.default_gravity; // a bare area has no gravity: the player would float and never walk off the tile
+            origin.change_area(initial, reassigned);
+            Assert.Same(reassigned, get_area(human));
+            face = ((atom_movable_screen_mood)human.hud_used.screen_objects[Defines.HUD_MOB_MOOD]).dm_id;
+        }
+
+        player.Keys = MoveKeys.Forward;
+        player.Yaw = 0;
+        for (int tick = 0; tick < 20; tick++)
+        {
+            world.Run(1);
+            using (world.World.Enter())
+                if (ReferenceEquals(initial, get_area(human)))
+                    break;
+        }
+        player.Keys = default;
+        world.Run(4);
+
+        using (world.World.Enter())
+        {
+            Assert.Same(initial, get_area(human));
+            initial.beauty_threshold = initial.areasize + 1; // the test room is bigger than tg's 150-tile beauty limit, which leaves its beauty at 0
+            initial.totalbeauty = initial.areasize * (Defines.BEAUTY_LEVEL_GREAT + 10);
+            initial.update_beauty();
+            Assert.IsType<datum_mood_event_greatroom>(human.mob_mood.get_mood_event("area_beauty"));
+        }
+
+        var chat = new List<string>();
+        player.Client.ServerTextReceived += line => chat.Add(line.Html);
+        Assert.True(player.Session.Replica.Screen.ContainsKey(face));
+        Assert.True(player.Session.Click(new ClickTarget(TargetKind.Screen, face, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        world.Run(20);
+
+        Assert.Contains(chat, line => line.Contains("My current mental status:") && line.Contains("This room is beautiful!"));
+        Assert.Equal(0, world.World.RuntimeErrorCount);
+    }
+
     private static (string State, uint Rgba, string Loc) FaceOf(Bot bot, long id)
     {
         Assert.True(bot.Replica.Screen.TryGetValue(id, out ScreenEntry entry), "the mood face reached the client");

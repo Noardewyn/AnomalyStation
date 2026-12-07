@@ -209,8 +209,9 @@ public static class TguiRender
             row.AddChild(Container(node.Children.Skip(1), env, false, 2));
             return row;
         }
-        // tg's Box is a block whose buttons are inline: two or more plain (not fluid) buttons flow in a row, wrapping at its width
-        Control content = node.Children.Count > 1 && node.Children.All(c => c is { Kind: UiKind.Button, Fluid: false })
+        // tg's Box is a block whose buttons are inline: two or more plain (not fluid) buttons, or non-fluid image buttons with no text (Techweb's design
+        // icons), flow in a row, wrapping at its width
+        Control content = UiNode.FlowsInline(node.Children)
             ? Flow(node.Children, env)
             : Container(node.Children, env, false);
         if (node.Background == null)
@@ -652,6 +653,15 @@ public static class TguiRender
 
     private static Control Tabs(UiNode node, TguiRenderEnv env)
     {
+        if (node.Wrap && !node.Vertical) // a row of tabs and a box (the order consoles' search) too narrow for them all puts the rest on the next line
+        {
+            var flow = new HFlowContainer();
+            flow.AddThemeConstantOverride("h_separation", 1);
+            flow.AddThemeConstantOverride("v_separation", 1);
+            foreach (UiNode tab in node.Children)
+                flow.AddChild(Build(tab, env, true));
+            return flow;
+        }
         BoxContainer box = node.Vertical ? new VBoxContainer() : new HBoxContainer();
         box.AddThemeConstantOverride("separation", 1);
         foreach (UiNode tab in node.Children)
@@ -1129,7 +1139,16 @@ public static class TguiRender
         var cell = new MarginContainer();
         SetMargins(cell, 2, 2, 2, 2);
         if (node.Children.Count == 0)
-            cell.AddChild(Text(node.Text ?? "", node.Color, node.Bold, FontSize, node.TextAlign));
+        {
+            Label text = Text(node.Text ?? "", node.Color, node.Bold, FontSize, node.TextAlign);
+            if (node.Wrap) // an HTML table cell's text wraps at its column's width: a long name does not widen the whole window
+            {
+                text.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+                text.CustomMinimumSize = new Vector2(120, 0);
+                text.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+            }
+            cell.AddChild(text);
+        }
         else
         {
             BoxContainer content = Container(node.Children, env, true);

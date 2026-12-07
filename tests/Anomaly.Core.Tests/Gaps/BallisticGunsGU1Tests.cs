@@ -139,8 +139,8 @@ public class BallisticGunsGU1Tests
         }
         Assert.False(InertSeam.IsInertType(typeof(datum_element_envenomable_casing)));
         Assert.False(InertSeam.IsInertType(typeof(datum_embedding_rebar_healium)));
-        // left for antagonists (D333): the enchanted rifle, the harpoon gun, the cycler shotgun, the Ansem/SC
-        Assert.True(InertSeam.IsInertType(typeof(obj_item_gun_ballistic_rifle_enchanted)));
+        // the enchanted rifle came with the wizard's Lesser Summon Guns; left for antagonists (D333): the harpoon gun, the cycler shotgun, the Ansem/SC
+        Assert.False(InertSeam.IsInertType(typeof(obj_item_gun_ballistic_rifle_enchanted)));
         Assert.True(InertSeam.IsInertType(typeof(obj_item_gun_ballistic_shotgun_automatic_dual_tube)));
         Assert.True(failures.Count == 0, string.Join("\n", failures));
 

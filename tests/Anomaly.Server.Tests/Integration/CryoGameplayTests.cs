@@ -317,13 +317,17 @@ public class CryoGameplayTests(ITestOutputHelper output)
         Do(w, () => Waiting.NoSleep(bobMob.forceMove(locate(81, 110, 1))));
         Do(w, () => bobMob.next_click = -1);
         Assert.True(bob.Session.Click(On(cell), ClickButton.Left, ClickModifiers.Alt));
-        w.Run(5);
-        Assert.Same(In(w, () => cell.loc), In(w, () => aliceMob.loc));
+        // The tick Bob's alt-click takes effect on depends on where the subsystems' fires fall (it has been seen 11 ticks
+        // after the click), so wait for its result rather than a fixed 5 ticks, up to a second.
+        for (int t = 0; t < Second && In(w, () => aliceMob.loc == cell); t++)
+            w.Run(1);
+        Assert.True(In(w, () => ReferenceEquals(aliceMob.loc, cell.loc)), "Bob's alt-click opens the cell and lets the patient out within a second");
         w.Run(Second);
         Do(w, () => bobMob.next_click = -1);
         Assert.True(bob.Session.Click(On(cell), ClickButton.Left, ClickModifiers.Alt));
-        w.Run(5);
-        Assert.Same(cell, In(w, () => aliceMob.loc));
+        for (int t = 0; t < Second && In(w, () => aliceMob.loc != cell); t++)
+            w.Run(1);
+        Assert.True(In(w, () => ReferenceEquals(aliceMob.loc, cell)), "Bob's second alt-click shuts the cell on the patient within a second");
 
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
     }

@@ -7,10 +7,48 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Graphite Ember now uses its own HUD artwork for hands, slots and buttons.
+- Added the Wizard: a host can queue it from the Dynamic panel; illustrated spellbook, apprentices, magical events and the Grand Ritual.
+- Added a Docked HUD option (Settings, Interface, HUD layout): a side bar with resizable map, Status and chat panes, status shortcuts and belt cells.
+- The Docked HUD group has its own Open containers choice (inventory or compact panel); the compact panel stays the default there.
+
+### Fixed
+
+- The bitrunning, mining and kitchen order consoles show their list of goods under the tabs and fit their window.
+- The R&D console: a node's design icons sit side by side in a wrapping row, as in tg, instead of one per line.
+- A cyborg that joins late while the arrivals shuttle is away now gets its laws when the shuttle docks, instead of staying without any.
+- Four Hands keeps the two extra hand slots aligned with the primary hands.
+- The Wizard's spellbook follows /tg/: refunds only at the lair, the four approved loadouts, the locked Challenges page and tg's info window.
+- Buying a maxed Summon Simians or Untie Shoes again no longer adds a second gorilla form, an extra summon or a repeated notice.
+- Crew taught a Wizard perk by Mass Wizard Teaching now see its icon on their HUD.
+- Fixed a server crash when weather replication encountered stale map cells.
+- Room beauty follows the current area when a floor tile is reassigned under a player.
+- Settings text, chat hints, radial wheel labels and the console's `ui` help now name the keys you have bound, not the defaults.
+- Clicking the HUD's Run/Walk button now switches walk and run.
+- Graphite Ember's hand boxes now face the right way, with the L and R letters on their outer corners.
+- The Docked bar's inner edge shows a line in cursor mode, its resize grip is wider, and its tooltip says when the panes are locked.
+- With the compact panel chosen, opening a worn toolbelt shows its slots in the panel instead of opening the full inventory.
+- Point can be bound to Shift with the middle button in Settings, and the SS14 faithful controls bind it there by default.
+
 ### Changed
 
 - In-game bug reports can go to a Discord forum channel, one post per report titled by the report.
 - Bug reports also carry the CPU, memory, graphics driver, FPS and where the camera was looking.
+- The Classic TG key preset is now /tg/station's own default keys.
+- Classic TG keys: Shift+click examines, Ctrl+click pulls, Ctrl+1 and Ctrl+2 are the pockets.
+- Classic TG keys: PageUp and PageDown change level, F11 is fullscreen, F12 hides the HUD.
+- A third key preset, SS14 faithful, uses SS14's own keys.
+- SS14 faithful keys: WASD, Shift+F/G/H pockets, 1 to 9 use the abilities on the row showing, Shift+1 and Shift+2 turn the row.
+- F1 opens the admin ticket (in Classic TG too, as in /tg/).
+- SS14 faithful: U opens the Character entry and F10 the escape menu.
+- New setting "Hold to switch walk and run": hold the walk key to switch, let go to switch back, as /tg/'s C does.
+- "Hold to switch walk and run" is on in Classic TG and SS14 faithful.
+- Each row of the Keybinds page has two small buttons: restore that action's keys of the control preset, and unbind it.
+- The Classic TG keys start with "Use in hand: eat, drink, open" off again; the switch stays in Settings, Controls.
+- SS14 faithful controls no longer bind Quick transfer, so Ctrl+click is only the pull there, as in SS14.
+- The Controls keys page lists only the inventory keys of the mode the server runs (Hotbar or Slot keys); a switch there lists both.
 
 ## [1.23.1-pre-alpha] - 2026-12-06
 

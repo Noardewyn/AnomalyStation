@@ -288,17 +288,17 @@ public class SingularityTests
     [Fact]
     public void AnInertBasicMobDeletedLeavesNoRuntime()
     {
-        // a basic mob of no port yet (a blob minion, antagonists) is inert: it never ran /atom/Initialize, whose
+        // a basic mob of no port yet (a blood worm, antagonists) is inert: it never ran /atom/Initialize, whose
         // `ai_controller = new ai_controller(src)` (atoms_initializing_EXPENSIVE.dm:155) Destroy's QDEL_NULL expects
         var r = Room(6608);
-        var spider = r.In(() => Dm.@new<mob_living_basic_blob_minion>(At(10, 10)));
+        var worm = r.In(() => Dm.@new<mob_living_basic_blood_worm>(At(10, 10)));
         r.Step(2);
         r.In(() =>
         {
-            Assert.True(InertSeam.IsInert(spider));
-            qdel(spider);
-            Assert.True(QDELETED(spider));
-            Assert.Null(spider.ai_controller);
+            Assert.True(InertSeam.IsInert(worm));
+            qdel(worm);
+            Assert.True(QDELETED(worm));
+            Assert.Null(worm.ai_controller);
         });
         r.Step(Second);
         r.AssertNoRuntimes();

@@ -25,14 +25,41 @@ public partial class mob_living_basic_construct : mob_living_basic
         if (Dm.truthy(remains))
             Waiting.NoSleep(AddElement(typeof(datum_element_death_drops), remains));
         if (Dm.truthy(smashes_walls))
-            Dm.Deferred("code/modules/mob/living/basic/cult/constructs/_construct.dm:66", "Initialize: AddElement(/datum/element/wall_tearer), the wall tearing of a player construct (with the cult)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_wall_tearer), FALSE));
         if (Dm.truthy(can_repair))
             Dm.Deferred("code/modules/mob/living/basic/cult/constructs/_construct.dm:67", "Initialize: the healing_touch component and the structure_repair element of artificers (with the cult)");
         add_traits(Dm.list(TRAIT_HEALS_FROM_CULT_PYLONS, TRAIT_SPACEWALK), INNATE_TRAIT);
-        // grant_actions_by_list(construct_spells) and the button positions: the proteon has no spells; the other constructs (and their spells) are inert, with the cult
+        if (this is not mob_living_basic_construct_juggernaut_mystic && construct_spells.len > 0)
+            Dm.Deferred("code/modules/mob/living/basic/cult/constructs/_construct.dm:87", "Initialize: grant_actions_by_list(construct_spells) for the artificer, juggernaut, wraith, harvester and proteon lines, whose lists hold cult actions not yet ported (with the cult)");
+        else
+        {
+            grant_actions_by_list(construct_spells);
+            int spell_count = 1;
+            foreach (var spell in Dm.each<datum_action>(actions))
+            {
+                if (!Dm.truthy(construct_spells.Find(spell.type)))
+                    continue;
+                float pos = 2 + spell_count * 31;
+                if (construct_spells.len >= 4)
+                    pos -= 31 * (construct_spells.len - 4);
+                spell.default_button_position = Dm.text("6:[],4:-2", pos);
+                spell_count++;
+                Waiting.NoSleep(update_action_buttons());
+            }
+        }
 
         if (Dm.truthy(icon_state))
             add_overlay(Dm.text("glow_[]_[]", icon_state, theme));
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/basic/cult/constructs/_construct.dm:104
+    public override async DmTask<object> Login()
+    {
+        object dot = await base.Login();
+        if (!Dm.truthy(dot) || client == null)
+            return FALSE;
+        to_chat(this, span_bold(playstyle_string));
         return dot;
     }
 
@@ -68,4 +95,8 @@ public partial class mob_living_basic_construct : mob_living_basic
 
         return dot;
     }
+
+    // tg: code/modules/mob/living/basic/cult/constructs/_construct.dm:138
+    public override DmTask<object> electrocute_act(object shock_damage = null, object source = null, float? siemens_coeff = null, float? flags = null, params object[] __extra)
+        => DmTask<object>.FromResult(FALSE);
 }

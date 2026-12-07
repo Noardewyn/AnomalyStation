@@ -5444,9 +5444,9 @@ public partial class atom_movable_screen_perk : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/perks.dm:7
-[DmPath("/atom/movable/screen/perk/more"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_perk_more : atom_movable_screen_perk
+// tg: code/_onclick/hud/screen_objects/perks.dm:7 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/perk/more")]
+public partial class atom_movable_screen_perk_more
 {
     public float compact = 0; // tg: code/_onclick/hud/screen_objects/perks.dm:10
 
@@ -5831,9 +5831,9 @@ public partial class atom_movable_screen_combattoggle_robot : atom_movable_scree
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/screen_objects.dm:416
-[DmPath("/atom/movable/screen/floor_changer"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_floor_changer : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:416 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/floor_changer")]
+public partial class atom_movable_screen_floor_changer
 {
     public float vertical = 0; // tg: code/_onclick/hud/screen_objects/screen_objects.dm:421
 
@@ -5849,7 +5849,7 @@ public partial class atom_movable_screen_floor_changer : atom_movable_screen
 }
 
 // tg: code/_onclick/hud/screen_objects/screen_objects.dm:457
-[DmPath("/atom/movable/screen/floor_changer/vertical"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/floor_changer/vertical"), DmGeneratedOnly]
 public partial class atom_movable_screen_floor_changer_vertical : atom_movable_screen_floor_changer
 {
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:457

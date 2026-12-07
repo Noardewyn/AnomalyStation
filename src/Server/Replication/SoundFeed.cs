@@ -26,7 +26,7 @@ namespace Anomaly.Server.Replication;
 /// <param name="X">The source tile (when <paramref name="Positional"/>).</param>
 public readonly record struct FeedSound(SoundKind Kind, int Channel, string Path, float Volume = 0, byte Muffle = 0, byte Occlusion = 0,
     byte Environment = 0, bool Repeat = false, bool Mute = false, bool Positional = false, int X = 0, int Y = 0, int Z = 0,
-    float Frequency = 0, float Offset = 0, bool Wait = false)
+    float Frequency = 0, float Offset = 0, bool Wait = false, long HeartbeatOwner = 0)
 {
     /// <summary>Whether the budget keeps it whatever the tick's load: a stop, an update or a mute keeps the client's channels right.</summary>
     public bool Protected => Kind != SoundKind.Play || Mute;
@@ -39,6 +39,7 @@ public readonly record struct FeedSound(SoundKind Kind, int Channel, string Path
 public sealed class SoundView
 {
     internal readonly List<FeedSound> Pending = new();
+    internal long HeartbeatOwner;
     internal readonly Dictionary<string, uint> Paths = new(StringComparer.Ordinal);
 
     // The occlusion search (a Dijkstra over the station graph from the listener's tile, grown on demand): the settled costs by
@@ -191,7 +192,7 @@ public sealed class SoundFeed : ISoundSink
         string path = PathOf(s.file);
         SoundKind kind = (status & StatusUpdate) != 0 ? SoundKind.Update : path == null ? SoundKind.Stop : SoundKind.Play;
         if (kind == SoundKind.Stop)
-            return new FeedSound(SoundKind.Stop, channel, null);
+            return new FeedSound(SoundKind.Stop, channel, null, HeartbeatOwner: s.port_heartbeat_owner);
         if (kind == SoundKind.Update && channel == 0)
             return null; // BYOND updates the sound of a channel; channel 0 names none
         if (kind == SoundKind.Play && System.Text.Encoding.UTF8.GetByteCount(path) > Limits.MaxSoundPathBytes)
@@ -233,7 +234,7 @@ public sealed class SoundFeed : ISoundSink
         float frequency = float.IsFinite(s.frequency) && MathF.Abs(s.frequency) <= Limits.MaxSoundFrequency ? s.frequency : 0f;
         float start = float.IsFinite(s.offset) && s.offset > 0 && s.offset <= Limits.MaxSoundOffset ? s.offset : 0f;
         return new FeedSound(kind, channel, kind == SoundKind.Play ? path : null, volume, muffle, occlusion, environment,
-            s.repeat != 0, (status & StatusMute) != 0, positional, x, y, z, frequency, start, kind == SoundKind.Play && s.wait != 0); // version 78: sound.wait
+            s.repeat != 0, (status & StatusMute) != 0, positional, x, y, z, frequency, start, kind == SoundKind.Play && s.wait != 0, s.port_heartbeat_owner);
     }
 
     private static float? NumberOf(object value) => value switch
@@ -466,6 +467,15 @@ public sealed class SoundFeed : ISoundSink
             if (!keep[i]) continue;
             FeedSound s = pending[i];
             uint index = 0;
+            // DV1010: track only events that survived the send budget, in the order the listener receives them.
+            if (s.Channel == Defines.CHANNEL_HEARTBEAT && s.Kind != SoundKind.Update)
+            {
+                if (s.Kind == SoundKind.Stop && s.HeartbeatOwner != 0 && s.HeartbeatOwner != view.HeartbeatOwner)
+                    continue;
+                view.HeartbeatOwner = s.Kind == SoundKind.Play ? s.HeartbeatOwner : 0;
+            }
+            else if (s.Channel == 0 && s.Kind == SoundKind.Stop)
+                view.HeartbeatOwner = 0;
             if (s.Kind == SoundKind.Play && s.Path != null && !view.Paths.TryGetValue(s.Path, out index))
             {
                 if (message.NewPaths.Count == 0) message.FirstPath = (uint)view.Paths.Count + 1;

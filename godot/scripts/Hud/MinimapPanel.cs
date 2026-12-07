@@ -25,6 +25,7 @@ public partial class MinimapPanel : Control
     private static readonly Color Background = new(0.05f, 0.06f, 0.08f, 0.8f);
     private static readonly Color Border = new(0.35f, 0.4f, 0.5f, 0.9f);
     private static readonly Color Edge = new(0.35f, 0.4f, 0.5f, 0.25f);
+
     private static readonly Color Arrow = new(1f, 0.85f, 0.2f);
     private static readonly Color PlayerDot = new(0.25f, 0.9f, 0.35f);
     private static readonly Color MobDot = new(1f, 0.3f, 0.25f);
@@ -49,6 +50,12 @@ public partial class MinimapPanel : Control
     private float _heading = float.NaN; // radians clockwise from north
     private Vector2? _hover;
     private MinimapMobsMessage _mobs; // the dev trackers, or null
+
+    /// <summary>DV782: the place the docked layout gives the minimap (screen pixels; null: its own window place, which it keeps).</summary>
+    public Rect2? Docked { get; set; }
+
+
+    private Vector2? _undocked;
 
     public void Bind(PlayOptions options, WindowChrome chrome, Action saved)
     {
@@ -76,13 +83,29 @@ public partial class MinimapPanel : Control
     public void Follow(IWorldFeed feed, bool hasOwn, int z, float x, float y, float yaw, MinimapMobsMessage mobs)
     {
         (MinimapLayout Layout, ImageTexture Texture) level = default;
-        Visible = _options.Minimap && hasOwn && TryLevel(feed, z, out level);
+        Visible = _options.Minimap && hasOwn && (Docked == null || Docked.Value.Size.X > 0f) && TryLevel(feed, z, out level);
         if (!Visible)
             return;
         // the size of Settings > View at 1080 lines, scaled so it keeps its share of the screen at every resolution (as the chat window)
         Vector2 size = Vector2.One * (Side * _options.MinimapSizePercent / 100f), scale = Vector2.One * (GetViewportRect().Size.Y / 1080f);
+        if (Docked is Rect2 dock)
+        {
+            // DV782: exactly the docked layout's place, at the floating map's scale, so the size setting (the floating map's) changes nothing here;
+            // DV790: a place cut shorter than square (the tabbed pane on a short screen) shows the band of the map round the player, never squashed.
+            // It goes back to its own place when undocked
+            _undocked ??= Position;
+            (float width, float height) = HudFrame.DockedMapCanvas(new HudRect(dock.Position.X, dock.Position.Y, dock.Size.X, dock.Size.Y), scale.Y);
+            size = new Vector2(width, height);
+            if (Position != dock.Position)
+                Position = dock.Position;
+        }
+        else if (_undocked is Vector2 back)
+            (Position, _undocked) = (back, null);
         if (Size != size)
+        {
             Size = size; // over the window frame's own share of a resized screen: the scale does it
+            QueueRedraw();
+        }
         if (Scale != scale)
             Scale = scale;
         var mob = new Vector2(x, y);
@@ -112,7 +135,7 @@ public partial class MinimapPanel : Control
     // A world tile's centre on the panel: the view's centre in the middle, north up
     private Vector2 ToPanel(float x, float y) => Size / 2 + new Vector2(x - _centre.X, _centre.Y - y) * PixelsPerTile;
 
-    private bool OnEdge(Vector2 at) => at.X < EdgeBand || at.Y < EdgeBand || at.X > Size.X - EdgeBand || at.Y > Size.Y - EdgeBand;
+    private bool OnEdge(Vector2 at) => Docked == null && (at.X < EdgeBand || at.Y < EdgeBand || at.X > Size.X - EdgeBand || at.Y > Size.Y - EdgeBand);
 
     public override void _GuiInput(InputEvent e)
     {

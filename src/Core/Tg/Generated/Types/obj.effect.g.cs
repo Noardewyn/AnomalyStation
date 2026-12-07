@@ -1382,9 +1382,9 @@ public partial class obj_effect_abstract_voidball : obj_effect_abstract
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:301
-[DmPath("/obj/effect/abstract/local_food_rain"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_local_food_rain : obj_effect_abstract
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:301 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/local_food_rain")]
+public partial class obj_effect_abstract_local_food_rain
 {
     public float max_foods_per_second = 1; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:301
     public float? range = 3; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:302
@@ -1691,9 +1691,9 @@ public partial class obj_effect_dummy_phased_mob_mirror_walk : obj_effect_dummy_
     }
 }
 
-// tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:213
-[DmPath("/obj/effect/dummy/phased_mob/spell_jaunt"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_dummy_phased_mob_spell_jaunt : obj_effect_dummy_phased_mob
+// tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:213 (the var block of a hand-written class)
+[DmPath("/obj/effect/dummy/phased_mob/spell_jaunt")]
+public partial class obj_effect_dummy_phased_mob_spell_jaunt
 {
     public float reappearing = 0; // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:215
 
@@ -1705,7 +1705,7 @@ public partial class obj_effect_dummy_phased_mob_spell_jaunt : obj_effect_dummy_
 }
 
 // tg: code/modules/antagonists/heretic/magic/space_crawl.dm:148
-[DmPath("/obj/effect/dummy/phased_mob/spell_jaunt/space"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/dummy/phased_mob/spell_jaunt/space"), DmGeneratedOnly]
 public partial class obj_effect_dummy_phased_mob_spell_jaunt_space : obj_effect_dummy_phased_mob_spell_jaunt
 {
     // tg: code/modules/antagonists/heretic/magic/space_crawl.dm:148
@@ -1717,7 +1717,7 @@ public partial class obj_effect_dummy_phased_mob_spell_jaunt_space : obj_effect_
 }
 
 // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:230
-[DmPath("/obj/effect/dummy/phased_mob/spell_jaunt/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/dummy/phased_mob/spell_jaunt/red"), DmGeneratedOnly]
 public partial class obj_effect_dummy_phased_mob_spell_jaunt_red : obj_effect_dummy_phased_mob_spell_jaunt
 {
     // tg: code/modules/spells/spell_types/jaunt/ethereal_jaunt.dm:230
@@ -3980,9 +3980,9 @@ public partial class obj_effect_particle_effect_fluid_smoke_chem_smoke_machine :
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:273
-[DmPath("/obj/effect/particle_effect/fluid/smoke/colourful"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_particle_effect_fluid_smoke_colourful : obj_effect_particle_effect_fluid_smoke { }
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:273 (the var block of a hand-written class)
+[DmPath("/obj/effect/particle_effect/fluid/smoke/colourful")]
+public partial class obj_effect_particle_effect_fluid_smoke_colourful { }
 
 // tg: code/game/objects/effects/effect_system/effects_explosion.dm:30 (the var block of a hand-written class)
 [DmPath("/obj/effect/explosion")]
@@ -4819,9 +4819,9 @@ public partial class obj_effect_cosmic_diamond : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/influences.dm:77
-[DmPath("/obj/effect/visible_heretic_influence"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_visible_heretic_influence : obj_effect
+// tg: code/modules/antagonists/heretic/influences.dm:77 (the var block of a hand-written class)
+[DmPath("/obj/effect/visible_heretic_influence")]
+public partial class obj_effect_visible_heretic_influence
 {
     // tg: code/modules/antagonists/heretic/influences.dm:77
     public obj_effect_visible_heretic_influence()
@@ -4836,9 +4836,9 @@ public partial class obj_effect_visible_heretic_influence : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/heretic/influences.dm:163
-[DmPath("/obj/effect/heretic_influence"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_heretic_influence : obj_effect
+// tg: code/modules/antagonists/heretic/influences.dm:163 (the var block of a hand-written class)
+[DmPath("/obj/effect/heretic_influence")]
+public partial class obj_effect_heretic_influence
 {
     public float being_drained = 0; // tg: code/modules/antagonists/heretic/influences.dm:170
     public string real_icon_state = "reality_smash"; // tg: code/modules/antagonists/heretic/influences.dm:172
@@ -5095,9 +5095,9 @@ public partial class obj_effect_rend : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:161
-[DmPath("/obj/effect/wizard_magnetism"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_wizard_magnetism : obj_effect
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:161 (the var block of a hand-written class)
+[DmPath("/obj/effect/wizard_magnetism")]
+public partial class obj_effect_wizard_magnetism
 {
     public datum_weakref owner; // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:165
 
@@ -5110,9 +5110,9 @@ public partial class obj_effect_wizard_magnetism : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:14
-[DmPath("/obj/effect/grand_rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_grand_rune : obj_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:14 (the var block of a hand-written class)
+[DmPath("/obj/effect/grand_rune")]
+public partial class obj_effect_grand_rune
 {
     public float? potency = 0; // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:27
     public float invoke_time = 70; // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:29
@@ -5148,18 +5148,18 @@ public partial class obj_effect_grand_rune : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:281
-[DmPath("/obj/effect/grand_rune/finale"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_grand_rune_finale : obj_effect_grand_rune
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:281 (the var block of a hand-written class)
+[DmPath("/obj/effect/grand_rune/finale")]
+public partial class obj_effect_grand_rune_finale
 {
     public datum_grand_finale finale_effect; // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:281
     public float chosen_effect = 0; // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:283
     public float dire_warnings_given = 0; // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:285
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:378
-[DmPath("/obj/effect/grand_rune/finale/cheesy"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_grand_rune_finale_cheesy : obj_effect_grand_rune_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:378 (the var block of a hand-written class)
+[DmPath("/obj/effect/grand_rune/finale/cheesy")]
+public partial class obj_effect_grand_rune_finale_cheesy
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:378
     public obj_effect_grand_rune_finale_cheesy()
@@ -5178,9 +5178,9 @@ public partial class obj_effect_grand_rune_finale_cheesy : obj_effect_grand_rune
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:136
-[DmPath("/obj/effect/spectre_of_resurrection"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spectre_of_resurrection : obj_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:136 (the var block of a hand-written class)
+[DmPath("/obj/effect/spectre_of_resurrection")]
+public partial class obj_effect_spectre_of_resurrection
 {
     public Type corpse; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:148
     public datum_mind dead_mind; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:150
@@ -5202,9 +5202,9 @@ public partial class obj_effect_spectre_of_resurrection : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:224
-[DmPath("/obj/effect/spectre_of_resurrection/human"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spectre_of_resurrection_human : obj_effect_spectre_of_resurrection
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:224 (the var block of a hand-written class)
+[DmPath("/obj/effect/spectre_of_resurrection/human")]
+public partial class obj_effect_spectre_of_resurrection_human
 {
     public datum_human_appearance_profile human_appearance; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:224
 }
@@ -5731,9 +5731,9 @@ public partial class obj_effect_immovablerod
     }
 }
 
-// tg: code/modules/spells/spell_types/self/rod_form.dm:62
-[DmPath("/obj/effect/immovablerod/wizard"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_immovablerod_wizard : obj_effect_immovablerod
+// tg: code/modules/spells/spell_types/self/rod_form.dm:62 (the var block of a hand-written class)
+[DmPath("/obj/effect/immovablerod/wizard")]
+public partial class obj_effect_immovablerod_wizard
 {
     public datum_weakref our_wizard; // tg: code/modules/spells/spell_types/self/rod_form.dm:66
     public float max_distance = 13; // tg: code/modules/spells/spell_types/self/rod_form.dm:68
@@ -6877,9 +6877,9 @@ public partial class obj_effect_hierophant
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:45
-[DmPath("/obj/effect/wizard_tentacle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_wizard_tentacle : obj_effect
+// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:45 (the var block of a hand-written class)
+[DmPath("/obj/effect/wizard_tentacle")]
+public partial class obj_effect_wizard_tentacle
 {
     public float grab_time = 200; // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:52
     public Type status_applied = typeof(datum_status_effect_incapacitating_immobilized_wizard_tentacle); // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:54
@@ -6897,7 +6897,7 @@ public partial class obj_effect_wizard_tentacle : obj_effect
 }
 
 // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:90
-[DmPath("/obj/effect/wizard_tentacle/suicide"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/wizard_tentacle/suicide"), DmGeneratedOnly]
 public partial class obj_effect_wizard_tentacle_suicide : obj_effect_wizard_tentacle
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:90
@@ -6924,9 +6924,9 @@ public partial class obj_effect_nettingportal
     }
 }
 
-// tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:92
-[DmPath("/obj/effect/cross_action"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_cross_action : obj_effect
+// tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:92 (the var block of a hand-written class)
+[DmPath("/obj/effect/cross_action")]
+public partial class obj_effect_cross_action
 {
     // tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:92
     public obj_effect_cross_action()
@@ -6937,9 +6937,9 @@ public partial class obj_effect_cross_action : obj_effect
     }
 }
 
-// tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:97
-[DmPath("/obj/effect/cross_action/spacetime_dist"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_cross_action_spacetime_dist : obj_effect_cross_action
+// tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:97 (the var block of a hand-written class)
+[DmPath("/obj/effect/cross_action/spacetime_dist")]
+public partial class obj_effect_cross_action_spacetime_dist
 {
     public float antimagic_flags = 1; // tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:101
     public obj_effect_cross_action_spacetime_dist linked_dist; // tg: code/modules/spells/spell_types/self/spacetime_distortion.dm:102

@@ -132,9 +132,12 @@ public class AlertConsolesGameplayTests(ITestOutputHelper output)
             return window;
         }
 
-        // Meta's consoles: 6 station alert, 3 atmospheric alert (station only), 1 power flow control
-        var stationConsoles = In(w, () => Dm.each_cast<obj_machinery_computer_station_alert>(SSmachines.get_machines_by_type(typeof(obj_machinery_computer_station_alert))).ToList());
-        var atmosConsoles = In(w, () => Dm.each_cast<obj_machinery_computer_atmos_alert>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_computer_atmos_alert))).ToList());
+        // Meta's consoles: 6 station alert, 3 atmospheric alert (station only), 1 power flow control. Space ruins the round draws can
+        // carry their own (the derelict Sulaco a station alert console, the forgotten ship and the Russian derelict an atmospheric
+        // one): those levels are left out.
+        bool OffRuins(obj_machinery c) => !Dm.truthy(SSmapping.level_trait(c.z, ZTRAIT_SPACE_RUINS));
+        var stationConsoles = In(w, () => Dm.each_cast<obj_machinery_computer_station_alert>(SSmachines.get_machines_by_type(typeof(obj_machinery_computer_station_alert))).Where(OffRuins).ToList());
+        var atmosConsoles = In(w, () => Dm.each_cast<obj_machinery_computer_atmos_alert>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_computer_atmos_alert))).Where(OffRuins).ToList());
         var apcConsoles = In(w, () => Dm.each_cast<obj_machinery_computer_apc_control>(SSmachines.get_machines_by_type(typeof(obj_machinery_computer_apc_control))).ToList());
         output.WriteLine("station alert consoles: " + string.Join(", ", stationConsoles.Select(c => In(w, () => $"{Dm.str(c.name)} at {c.x},{c.y},{c.z}"))));
         // Meta's six station consoles, the shuttle's and CentCom's (D299) (a local alert console: its own level's alarms)

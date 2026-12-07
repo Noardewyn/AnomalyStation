@@ -1,4 +1,5 @@
 using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
@@ -49,6 +50,67 @@ public class WeatherGameplayTests(ITestOutputHelper output)
         Assert.Equal(Defines.END_STAGE, (int)Enter(w, () => storm.stage));
         Assert.Empty(p.Client.Weather.Layers);
         output.WriteLine($"runtimes: {w.World.RuntimeErrorCount}");
+        Assert.Equal(0, w.World.RuntimeErrorCount);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Weather_ignores_stale_area_cells_before_sending_the_mask(bool keepValidCell)
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 83, TimeoutSteps = 2000 },
+            MapJoinTests.MapConfig("p2load", MapJoinTests.FixtureMaps()), strict: false);
+        RealHeadlessWorld.Player p = w.Join("Stormchaser");
+        w.Run(20);
+
+        var position = Enter(w, () =>
+        {
+            var playerCell = (turf)get_turf(w.MobOf(p));
+            int x = (int)playerCell.x, y = (int)playerCell.y, z = (int)playerCell.z;
+            var room = Dm.@new<area_station_service_bar>();
+            var excluded = Dm.@new<area_station_service_bar>();
+            set_turf_to_area(playerCell, room);
+
+            int otherX = x == 1 ? 2 : x - 1;
+            turf old = Builtins.locate(otherX, y, z);
+            set_turf_to_area(old, excluded);
+            Type newType = old is turf_open_floor_iron ? typeof(turf_open_floor_plating) : typeof(turf_open_floor_iron);
+            var replacement = Assert.IsAssignableFrom<turf>(Waiting.NoSleep(old.ChangeTurf(newType)));
+            Assert.NotSame(old, replacement);
+            Assert.Equal(0f, old.x);
+            Assert.Same(excluded, replacement.loc);
+
+            turf wrongLevel = Builtins.locate(x, y, z == 1 ? 2 : 1);
+            Assert.NotNull(wrongLevel);
+            set_turf_to_area(wrongLevel, room);
+            Assert.Same(room, wrongLevel.loc);
+
+            // Freeze a contaminated list at the sender boundary, independent of deferred area cleanup timing.
+            DmList entries = Dm.list(old, replacement, wrongLevel);
+            if (keepValidCell)
+                entries.Add(playerCell);
+            room.turfs_by_zlevel[z] = entries;
+            Assert.Same(old, entries[1]);
+            datum_weather storm = SSweather.run_weather(typeof(datum_weather_rad_storm), z, Dm.list(
+                Dm.kv(Defines.WEATHER_FORCED_AREAS, Dm.list(room)),
+                Dm.kv(Defines.WEATHER_FORCED_TELEGRAPH, 20f),
+                Dm.kv(Defines.WEATHER_FORCED_DURATION, 40f),
+                Dm.kv(Defines.WEATHER_FORCED_END, 20f)));
+            Assert.Contains(room, Dm.each<area>(storm.impacted_areas));
+            return (x, y, z);
+        });
+
+        w.Run(10);
+        WeatherMessage weather = p.Client.Weather;
+        Assert.NotNull(weather);
+        Assert.Equal(position.z, weather.Z);
+        WeatherLayer layer = Assert.Single(weather.Layers);
+        Assert.Equal((keepValidCell ? position.x : 1, keepValidCell ? position.y : 1, 1, 1),
+            (layer.MinX, layer.MinY, layer.Width, layer.Height));
+        Assert.Equal(keepValidCell, Assert.Single(layer.ExpandCells()));
+
+        w.Run(180);
+        Assert.Empty(p.Client.Weather.Layers);
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
 

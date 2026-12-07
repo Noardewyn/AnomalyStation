@@ -21,6 +21,12 @@ public partial class CommandsWindow : PanelContainer
     private TabContainer _tabs;
     private Button _toggle;
 
+    /// <summary>DV785: the docked layout's strip, where the toggle stands (null: beside the action buttons, as upstream).</summary>
+    public Func<Rect2?> DockedIn { get; set; }
+
+    /// <summary>DV790: the docked strip's text size, so the toggle there matches the Settings button beside it.</summary>
+    public Func<int> DockedFont { get; set; }
+
     /// <summary>Binds the window to the world's verbs; <paramref name="run"/> sends a verb's path; the toggle button goes on <paramref name="layer"/>.</summary>
     private Func<float> _rowRight;
 
@@ -49,8 +55,24 @@ public partial class CommandsWindow : PanelContainer
 
     public override void _Process(double delta)
     {
-        if (_toggle.Visible) // beside the action buttons, not over them (the owner, 2026-11-14: the AI's second button was covered)
+        Rect2? dockedIn = _toggle.Visible ? DockedIn?.Invoke() : null;
+        if (_toggle.Flat != dockedIn.HasValue) // DV790: docked, flat and at the strip's text size as Settings; else upstream's button
+        {
+            _toggle.Flat = dockedIn.HasValue;
+            if (!dockedIn.HasValue)
+                _toggle.RemoveThemeFontSizeOverride("font_size");
+        }
+        if (dockedIn is Rect2 info) // DV785: at the right end of the docked strip, as tall as it
+        {
+            _toggle.AddThemeFontSizeOverride("font_size", DockedFont?.Invoke() ?? 14);
+            HudRect at = HudFrame.CommandsPlace(new HudRect(info.Position.X, info.Position.Y, info.Size.X, info.Size.Y), _toggle.GetCombinedMinimumSize().X, info.Size.Y);
+            (_toggle.Position, _toggle.Size) = (new Vector2(at.Left, at.Top), new Vector2(at.Width, at.Height));
+        }
+        else if (_toggle.Visible) // beside the action buttons, not over them (the owner, 2026-11-14: the AI's second button was covered)
+        {
+            _toggle.Size = _toggle.GetCombinedMinimumSize();
             _toggle.Position = new Vector2(Mathf.Max(16f, (_rowRight?.Invoke() ?? 0f) + 8f), 8);
+        }
         if (_replica == null || ReferenceEquals(_replica.Verbs, _shown))
             return;
         _shown = _replica.Verbs;

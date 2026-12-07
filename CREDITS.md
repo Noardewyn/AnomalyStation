@@ -11,10 +11,17 @@ says whose work it uses and under which license.
 - **Art and media** in this repository (3D models, textures, interface images, screenshots): licensed under
   [CC BY-SA 3.0](LICENSE-ASSETS); see that file for exactly which folders it covers.
 
+## Graphite Ember HUD
+
+Tomahawk101 drew the Graphite Ember atlas. The state layout and animation timing follow the /tg/station contributors'
+[Midnight HUD](https://github.com/tgstation/tgstation/blob/1d99bd7f/icons/hud/screen_midnight.dmi) at snapshot `1d99bd7f`.
+The atlas is covered by [CC BY-SA 3.0](LICENSE-ASSETS).
+
 ## /tg/station
 
 Most of the game's logic is translated from [/tg/station](https://github.com/tgstation/tgstation) (snapshot
 `1d99bd7f`), copyright the tgstation contributors. Each translated file names its tg source.
+The Wizard spellbook displays the same tgstation action icons as the granted HUD buttons.
 
 - **Code:** GNU AGPL v3 (tg code after 2014-12-31; earlier code GNU GPL v3). Parts of tgui are under MIT, as marked
   in tg. Translated code stays under the AGPL.

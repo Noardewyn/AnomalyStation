@@ -445,9 +445,9 @@ public partial class obj_item_clothing_under_rank_civilian_clown
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:93
-[DmPath("/obj/item/clothing/under/rank/civilian/clown/magic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_under_rank_civilian_clown_magic : obj_item_clothing_under_rank_civilian_clown
+// tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:93 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/under/rank/civilian/clown/magic")]
+public partial class obj_item_clothing_under_rank_civilian_clown_magic
 {
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:93
     public obj_item_clothing_under_rank_civilian_clown_magic()
@@ -2878,9 +2878,9 @@ public partial class obj_item_clothing_under_plasmaman_clown
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:102
-[DmPath("/obj/item/clothing/under/plasmaman/clown/magic"), DmGeneratedOnly]
-public partial class obj_item_clothing_under_plasmaman_clown_magic : obj_item_clothing_under_plasmaman_clown
+// tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:102 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/under/plasmaman/clown/magic")]
+public partial class obj_item_clothing_under_plasmaman_clown_magic
 {
     // tg: code/modules/antagonists/wizard/equipment/enchanted_clown_suit.dm:102
     public obj_item_clothing_under_plasmaman_clown_magic()

@@ -125,7 +125,14 @@ public class SpaceRuinsCodeTests
     public void The_lightning_thrower_shocks_the_tiles_around_it_and_clears_them()
     {
         var (r, _, bob) = Room(9405);
-        var thrower = r.In(() => Dm.@new<obj_lightning_thrower>(locate(5, 4, 1)));
+        // The test drives process() itself, so the thrower comes off SSprocessing: a fire of its own in the last half second of
+        // the step below would shock the diagonals after the clear timer, depending on SSprocessing's random first-fire offset.
+        var thrower = r.In(() =>
+        {
+            var made = Dm.@new<obj_lightning_thrower>(locate(5, 4, 1));
+            STOP_PROCESSING(SSprocessing, made);
+            return made;
+        });
         r.In(() => thrower.process(2));
         // cardinals first: all four neighbours are open floor, and Bob stands on one of them
         Assert.Equal(4f, Dm.num(Dm.length(thrower.signal_turfs)));

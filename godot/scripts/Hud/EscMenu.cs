@@ -141,6 +141,24 @@ public partial class EscMenu : Control
         Act?.Invoke("opened", null);
     }
 
+    /// <summary>The menu's "Create Admin Ticket" by key: the same act, only while the server says the player may (the entry is greyed out otherwise). Returns whether it was sent.</summary>
+    public bool CreateTicket()
+    {
+        if (!(_data.Get("canAdminHelp")?.Truthy ?? false))
+            return false;
+        Act?.Invoke("create_ticket", null);
+        return true;
+    }
+
+    /// <summary>The menu's "Character" entry by key: the same act, once the server's init has come (the entry is greyed out before). Returns whether it was sent.</summary>
+    public bool OpenCharacter()
+    {
+        if (Field("stationName") == null)
+            return false;
+        Act?.Invoke("character", null);
+        return true;
+    }
+
     public void Close()
     {
         if (!Visible)

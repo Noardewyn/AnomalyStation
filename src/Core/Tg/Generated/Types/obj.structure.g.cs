@@ -732,9 +732,9 @@ public partial class obj_structure_spider_stickyweb_genetic
     }
 }
 
-// tg: code/game/objects/effects/spiderwebs.dm:137
-[DmPath("/obj/structure/spider/stickyweb/very_sticky"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_stickyweb_very_sticky : obj_structure_spider_stickyweb
+// tg: code/game/objects/effects/spiderwebs.dm:137 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/stickyweb/very_sticky")]
+public partial class obj_structure_spider_stickyweb_very_sticky
 {
     // tg: code/game/objects/effects/spiderwebs.dm:137
     public obj_structure_spider_stickyweb_very_sticky()
@@ -16600,9 +16600,9 @@ public partial class obj_structure_guardian_beacon : obj_structure
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:74
-[DmPath("/obj/structure/leaper_bubble"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_leaper_bubble : obj_structure
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:74 (the var block of a hand-written class)
+[DmPath("/obj/structure/leaper_bubble")]
+public partial class obj_structure_leaper_bubble
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:74
     public obj_structure_leaper_bubble()

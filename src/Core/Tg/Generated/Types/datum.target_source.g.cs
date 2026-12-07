@@ -457,6 +457,6 @@ public partial class datum_target_source_firebot_targets { }
 [DmPath("/datum/target_source/honkbot_slippery")]
 public partial class datum_target_source_honkbot_slippery { }
 
-// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic_ai.dm:63
-[DmPath("/datum/target_source/animatable_objects"), DmGeneratedOnly, DmInert]
-public partial class datum_target_source_animatable_objects : datum_target_source { }
+// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic_ai.dm:63 (the var block of a hand-written class)
+[DmPath("/datum/target_source/animatable_objects")]
+public partial class datum_target_source_animatable_objects { }

@@ -50,6 +50,7 @@ internal sealed class MobRoom
             SSstation.announcer = Dm.@new<datum_centcom_announcer_default>();
             Dm.@new<datum_controller_subsystem_radio>(); // M9 slice D: a headset registers its frequencies (radio.dm:168)
             Dm.@new<datum_controller_subsystem_cameras>(); // M10 slice D: a security camera registers itself (camera.dm:124), tg's MC always creates it
+            Dm.@new<datum_controller_subsystem_dynamic>(); // a spellbook's Initialize (prepare_spells) asks SSdynamic for the round's tier (summons.dm:22), tg's MC always creates it
             Waiting.NoSleep(Dm.@new<datum_controller_subsystem_verbs>().Initialize()); // silicons SI4: a human and an AI are given their verbs (human.dm:2, ai.dm:79), tg's MC always creates it
             Dm.@new<datum_controller_subsystem_pai>(); // silicons SI6: a pAI card joins SSpai's card list (card.dm:32), tg's MC always creates it
             Waiting.NoSleep(Dm.@new<datum_controller_subsystem_skills>().Initialize()); // gaps SL1: a mind's skills read the skill singletons (GetSkillRef), tg's MC always creates it

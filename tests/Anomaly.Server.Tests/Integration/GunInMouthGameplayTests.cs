@@ -246,13 +246,10 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
     }
 
     /// <summary>
-    /// Fix round 2: tg's staff of healing overrides handle_suicide with a bare <c>return</c> (staff.dm:171), which the port has not translated (the
-    /// staff is an inert generated type, D112; not-translated.md section 47). It cannot reach the base handle_suicide:
-    /// - no player holds it: put_in_hands refuses it (DV27: its own tg pickup and dropped are untranslated), so a dev give leaves it on the floor
-    ///   and a click on it there does not pick it up;
-    /// - and were it held, fire_gun stops before the handle_suicide branch, at can_trigger_gun's DV27 guard for an inert gun, returning NONE as tg's
-    ///   fire_gun returns its override's null: no "ready to pull the trigger", no fire_cd, no wait. tg's caller then goes on the same way
-    ///   (interact_with_atom returns that value, chambered_attack_block being FALSE).
+    /// tg's staff of healing overrides handle_suicide with a bare <c>return</c> (staff.dm:171) so that no one clicks on themselves for self-healing.
+    /// A player holding it with the mouth selected and a target in reach takes fire_gun's handle_suicide branch to that override, which returns null:
+    /// no "ready to pull the trigger", no fire_cd, no wait. tg's caller then goes on the same way (interact_with_atom returns that value,
+    /// chambered_attack_block being FALSE).
     /// </summary>
     [Fact]
     public void The_staff_of_healing_never_reaches_the_gun_in_the_mouth()
@@ -271,24 +268,18 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         });
         string given = In(w, () => DevCommands.Give(aliceMob, "/obj/item/gun/magic/staff/healing"));
         w.Run(Second);
-        Assert.Contains("on the floor", given);
-        Assert.Null(In(w, () => aliceMob.get_active_held_item()));
-        var staff = In(w, () => Dm.each(get_turf(aliceMob).contents).OfType<obj_item_gun_magic_staff_healing>().Single());
-        Assert.True(InertSeam.IsInert(staff));
-        // a click on it with the empty hand does not pick it up
-        Assert.True(alice.Session.Click(new ClickTarget(TargetKind.Entity, staff.dm_id, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
-        w.Run(Second);
-        Assert.Null(In(w, () => aliceMob.get_active_held_item()));
+        Assert.Contains("in hand", given);
+        var staff = Assert.IsType<obj_item_gun_magic_staff_healing>(In(w, () => aliceMob.get_active_held_item()));
+        Assert.False(InertSeam.IsInert(staff));
 
         // fire_gun itself, as a click with the mouth selected would call it from the next tile (flag TRUE) and on oneself
         In(w, () => aliceMob.zone_selected = BODY_ZONE_PRECISE_MOUTH);
         foreach (mob_living_carbon_human target in new[] { bobMob, aliceMob })
         {
             Assert.True(In(w, () => Dm.truthy(Waiting.NoSleep(aliceMob.Adjacent(target)))));
-            Assert.Equal(NONE, In(w, () => Waiting.NoSleep(staff.fire_gun(target, aliceMob, TRUE, ""))));
+            Assert.Null(In(w, () => Waiting.NoSleep(staff.fire_gun(target, aliceMob, TRUE, ""))));
             Assert.Equal(0f, In(w, () => staff.fire_cd));
         }
-        Assert.Contains("inert guard: /obj/item/gun/magic/staff/healing can_trigger_gun", In(w, () => DmWorldState.Of(w.World).DeferredSites));
         w.Run(13 * Second);
         Assert.DoesNotContain(texts, t => t.Contains("ready to pull the trigger", StringComparison.Ordinal) || t.Contains("pulls the trigger", StringComparison.Ordinal));
     }

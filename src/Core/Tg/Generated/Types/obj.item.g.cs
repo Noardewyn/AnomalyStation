@@ -10727,9 +10727,9 @@ public partial class obj_item_forensics_spoofer
     }
 }
 
-// tg: code/game/objects/items/frog_statue.dm:7
-[DmPath("/obj/item/frog_statue"), DmGeneratedOnly, DmInert]
-public partial class obj_item_frog_statue : obj_item
+// tg: code/game/objects/items/frog_statue.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/item/frog_statue")]
+public partial class obj_item_frog_statue
 {
     public mob_living contained_frog; // tg: code/game/objects/items/frog_statue.dm:13
     public float summon_cooldown = 0; // tg: code/game/objects/items/frog_statue.dm:15
@@ -10745,9 +10745,9 @@ public partial class obj_item_frog_statue : obj_item
     }
 }
 
-// tg: code/game/objects/items/frog_statue.dm:114
-[DmPath("/obj/item/frog_contract"), DmGeneratedOnly, DmInert]
-public partial class obj_item_frog_contract : obj_item
+// tg: code/game/objects/items/frog_statue.dm:114 (the var block of a hand-written class)
+[DmPath("/obj/item/frog_contract")]
+public partial class obj_item_frog_contract
 {
     // tg: code/game/objects/items/frog_statue.dm:114
     public obj_item_frog_contract()
@@ -14863,9 +14863,9 @@ public partial class obj_item_rolling_table_dock
     }
 }
 
-// tg: code/game/objects/items/scrolls.dm:2
-[DmPath("/obj/item/teleportation_scroll"), DmGeneratedOnly, DmInert]
-public partial class obj_item_teleportation_scroll : obj_item
+// tg: code/game/objects/items/scrolls.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/teleportation_scroll")]
+public partial class obj_item_teleportation_scroll
 {
     public float uses = 4; // tg: code/game/objects/items/scrolls.dm:15
 
@@ -14894,7 +14894,7 @@ public partial class obj_item_teleportation_scroll : obj_item
 }
 
 // tg: code/game/objects/items/scrolls.dm:38
-[DmPath("/obj/item/teleportation_scroll/apprentice"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/teleportation_scroll/apprentice"), DmGeneratedOnly]
 public partial class obj_item_teleportation_scroll_apprentice : obj_item_teleportation_scroll
 {
     // tg: code/game/objects/items/scrolls.dm:38
@@ -29412,9 +29412,9 @@ public partial class obj_item_antag_spawner
     }
 }
 
-// tg: code/modules/antagonists/_common/antag_spawner.dm:18
-[DmPath("/obj/item/antag_spawner/contract"), DmGeneratedOnly, DmInert]
-public partial class obj_item_antag_spawner_contract : obj_item_antag_spawner
+// tg: code/modules/antagonists/_common/antag_spawner.dm:18 (the var block of a hand-written class)
+[DmPath("/obj/item/antag_spawner/contract")]
+public partial class obj_item_antag_spawner_contract
 {
     public float polling = 0; // tg: code/modules/antagonists/_common/antag_spawner.dm:22
 
@@ -29544,9 +29544,9 @@ public partial class obj_item_antag_spawner_nuke_ops_ed209_nukie
     }
 }
 
-// tg: code/modules/antagonists/_common/antag_spawner.dm:257
-[DmPath("/obj/item/antag_spawner/slaughter_demon"), DmGeneratedOnly, DmInert]
-public partial class obj_item_antag_spawner_slaughter_demon : obj_item_antag_spawner
+// tg: code/modules/antagonists/_common/antag_spawner.dm:257 (the var block of a hand-written class)
+[DmPath("/obj/item/antag_spawner/slaughter_demon")]
+public partial class obj_item_antag_spawner_slaughter_demon
 {
     public string shatter_msg = "<span class='notice'>You shatter the bottle, no turning back now!</span>"; // tg: code/modules/antagonists/_common/antag_spawner.dm:262
     public string veil_msg = "<span class='warning'>You sense a dark presence lurking just beyond the veil...</span>"; // tg: code/modules/antagonists/_common/antag_spawner.dm:263
@@ -29563,7 +29563,7 @@ public partial class obj_item_antag_spawner_slaughter_demon : obj_item_antag_spa
 }
 
 // tg: code/modules/antagonists/_common/antag_spawner.dm:293
-[DmPath("/obj/item/antag_spawner/slaughter_demon/laughter"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/antag_spawner/slaughter_demon/laughter"), DmGeneratedOnly]
 public partial class obj_item_antag_spawner_slaughter_demon_laughter : obj_item_antag_spawner_slaughter_demon
 {
     // tg: code/modules/antagonists/_common/antag_spawner.dm:293
@@ -31439,9 +31439,9 @@ public partial class obj_item_veilrender_honkrender_honkhulkrender : obj_item_ve
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:166
-[DmPath("/obj/item/scrying"), DmGeneratedOnly, DmInert]
-public partial class obj_item_scrying : obj_item
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:166 (the var block of a hand-written class)
+[DmPath("/obj/item/scrying")]
+public partial class obj_item_scrying
 {
     public mob current_owner; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:177
 
@@ -31461,9 +31461,9 @@ public partial class obj_item_scrying : obj_item
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:211
-[DmPath("/obj/item/necromantic_stone"), DmGeneratedOnly, DmInert]
-public partial class obj_item_necromantic_stone : obj_item
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:211 (the var block of a hand-written class)
+[DmPath("/obj/item/necromantic_stone")]
+public partial class obj_item_necromantic_stone
 {
     public DmList spooky_scaries; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:219
     public float unlimited = 0; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:221
@@ -31493,7 +31493,7 @@ public partial class obj_item_necromantic_stone : obj_item
 }
 
 // tg: code/modules/antagonists/wizard/equipment/artefact.dm:230
-[DmPath("/obj/item/necromantic_stone/unlimited"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/necromantic_stone/unlimited"), DmGeneratedOnly]
 public partial class obj_item_necromantic_stone_unlimited : obj_item_necromantic_stone
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:230
@@ -31503,9 +31503,9 @@ public partial class obj_item_necromantic_stone_unlimited : obj_item_necromantic
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:321
-[DmPath("/obj/item/warp_whistle"), DmGeneratedOnly, DmInert]
-public partial class obj_item_warp_whistle : obj_item
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:321 (the var block of a hand-written class)
+[DmPath("/obj/item/warp_whistle")]
+public partial class obj_item_warp_whistle
 {
     public mob_living whistler; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:327
 
@@ -31519,9 +31519,9 @@ public partial class obj_item_warp_whistle : obj_item
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:399
-[DmPath("/obj/item/runic_vendor_scepter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_runic_vendor_scepter : obj_item
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:399 (the var block of a hand-written class)
+[DmPath("/obj/item/runic_vendor_scepter")]
+public partial class obj_item_runic_vendor_scepter
 {
     public float max_summon_range = 7; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:416
     public float summoning_time = 10; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:418
@@ -31736,9 +31736,9 @@ public partial class obj_item_ectoplasm_revenant : obj_item_ectoplasm
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:4
-[DmPath("/obj/item/teleport_rod"), DmGeneratedOnly, DmInert]
-public partial class obj_item_teleport_rod : obj_item
+// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/teleport_rod")]
+public partial class obj_item_teleport_rod
 {
     public float apply_debuffs = 1; // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:21
     public float max_tp_range = 8; // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:23
@@ -31764,7 +31764,7 @@ public partial class obj_item_teleport_rod : obj_item
 }
 
 // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:31
-[DmPath("/obj/item/teleport_rod/admin"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/teleport_rod/admin"), DmGeneratedOnly]
 public partial class obj_item_teleport_rod_admin : obj_item_teleport_rod
 {
     // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:31
@@ -31777,9 +31777,9 @@ public partial class obj_item_teleport_rod_admin : obj_item_teleport_rod
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/wizard_hammer.dm:3
-[DmPath("/obj/item/singularityhammer"), DmGeneratedOnly, DmInert]
-public partial class obj_item_singularityhammer : obj_item
+// tg: code/modules/antagonists/wizard/equipment/wizard_hammer.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/singularityhammer")]
+public partial class obj_item_singularityhammer
 {
     public float charged = 1; // tg: code/modules/antagonists/wizard/equipment/wizard_hammer.dm:23
 
@@ -31808,9 +31808,9 @@ public partial class obj_item_singularityhammer : obj_item
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/wizard_hammer.dm:78
-[DmPath("/obj/item/mjollnir"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mjollnir : obj_item
+// tg: code/modules/antagonists/wizard/equipment/wizard_hammer.dm:78 (the var block of a hand-written class)
+[DmPath("/obj/item/mjollnir")]
+public partial class obj_item_mjollnir
 {
     // tg: code/modules/antagonists/wizard/equipment/wizard_hammer.dm:78
     public obj_item_mjollnir()
@@ -31834,9 +31834,8 @@ public partial class obj_item_mjollnir : obj_item
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/wizard_spellbook.dm:2
-[DmPath("/obj/item/spellbook"), DmGeneratedOnly, DmInert]
-public partial class obj_item_spellbook : obj_item
+// tg: code/modules/antagonists/wizard/equipment/wizard_spellbook.dm:2 (the var block of a hand-written class)
+public partial class obj_item_spellbook
 {
     public float uses = 10; // tg: code/modules/antagonists/wizard/equipment/wizard_spellbook.dm:12
     public float semi_random_bonus = 2; // tg: code/modules/antagonists/wizard/equipment/wizard_spellbook.dm:14
@@ -34561,9 +34560,9 @@ public partial class obj_item_surprise_egg
     }
 }
 
-// tg: code/modules/events/wizard/greentext.dm:26
-[DmPath("/obj/item/greentext"), DmGeneratedOnly, DmInert]
-public partial class obj_item_greentext : obj_item
+// tg: code/modules/events/wizard/greentext.dm:26 (the var block of a hand-written class)
+[DmPath("/obj/item/greentext")]
+public partial class obj_item_greentext
 {
     public mob_living holder; // tg: code/modules/events/wizard/greentext.dm:33
     public DmList color_altered_mobs; // tg: code/modules/events/wizard/greentext.dm:35
@@ -34583,7 +34582,7 @@ public partial class obj_item_greentext : obj_item
 }
 
 // tg: code/modules/events/wizard/greentext.dm:42
-[DmPath("/obj/item/greentext/quiet"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/greentext/quiet"), DmGeneratedOnly]
 public partial class obj_item_greentext_quiet : obj_item_greentext
 {
     // tg: code/modules/events/wizard/greentext.dm:42
@@ -34593,9 +34592,9 @@ public partial class obj_item_greentext_quiet : obj_item_greentext
     }
 }
 
-// tg: code/modules/events/wizard/rpgloot.dm:15
-[DmPath("/obj/item/upgradescroll"), DmGeneratedOnly, DmInert]
-public partial class obj_item_upgradescroll : obj_item
+// tg: code/modules/events/wizard/rpgloot.dm:15 (the var block of a hand-written class)
+[DmPath("/obj/item/upgradescroll")]
+public partial class obj_item_upgradescroll
 {
     public float upgrade_amount = 1; // tg: code/modules/events/wizard/rpgloot.dm:22
     public float can_backfire = 1; // tg: code/modules/events/wizard/rpgloot.dm:23
@@ -34614,7 +34613,7 @@ public partial class obj_item_upgradescroll : obj_item
 }
 
 // tg: code/modules/events/wizard/rpgloot.dm:49
-[DmPath("/obj/item/upgradescroll/unlimited"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/upgradescroll/unlimited"), DmGeneratedOnly]
 public partial class obj_item_upgradescroll_unlimited : obj_item_upgradescroll
 {
     // tg: code/modules/events/wizard/rpgloot.dm:49
@@ -45137,9 +45136,9 @@ public partial class obj_item_shuttle_blueprints_borg
 [DmPath("/obj/item/spellpacket"), DmGeneratedOnly]
 public partial class obj_item_spellpacket : obj_item { }
 
-// tg: code/modules/spells/spell_types/conjure_item/lighting_packet.dm:19
-[DmPath("/obj/item/spellpacket/lightningbolt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_spellpacket_lightningbolt : obj_item_spellpacket
+// tg: code/modules/spells/spell_types/conjure_item/lighting_packet.dm:19 (the var block of a hand-written class)
+[DmPath("/obj/item/spellpacket/lightningbolt")]
+public partial class obj_item_spellpacket_lightningbolt
 {
     // tg: code/modules/spells/spell_types/conjure_item/lighting_packet.dm:19
     public obj_item_spellpacket_lightningbolt()
@@ -45152,9 +45151,9 @@ public partial class obj_item_spellpacket_lightningbolt : obj_item_spellpacket
     }
 }
 
-// tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:372
-[DmPath("/obj/item/bloodcrawl"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bloodcrawl : obj_item
+// tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:372 (the var block of a hand-written class)
+[DmPath("/obj/item/bloodcrawl")]
+public partial class obj_item_bloodcrawl
 {
     // tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:372
     public obj_item_bloodcrawl()

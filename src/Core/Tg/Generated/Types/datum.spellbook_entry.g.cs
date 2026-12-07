@@ -9,9 +9,9 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:12
-[DmPath("/datum/spellbook_entry"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry : datum
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry")]
+public partial class datum_spellbook_entry
 {
     public object name; // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:12
     public object desc; // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:14
@@ -27,9 +27,9 @@ public partial class datum_spellbook_entry : datum
     public DmList no_coexistence_typecache; // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:34
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:207
-[DmPath("/datum/spellbook_entry/item"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_item : datum_spellbook_entry
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:207 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/item")]
+public partial class datum_spellbook_entry_item
 {
     public Type item_path; // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:210
 
@@ -42,7 +42,7 @@ public partial class datum_spellbook_entry_item : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:32
-[DmPath("/datum/spellbook_entry/item/staffanimation"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/staffanimation"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_staffanimation : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:32
@@ -55,9 +55,9 @@ public partial class datum_spellbook_entry_item_staffanimation : datum_spellbook
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:38
-[DmPath("/datum/spellbook_entry/item/soulstones"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_item_soulstones : datum_spellbook_entry_item
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/item/soulstones")]
+public partial class datum_spellbook_entry_item_soulstones
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:38
     public datum_spellbook_entry_item_soulstones()
@@ -70,7 +70,7 @@ public partial class datum_spellbook_entry_item_soulstones : datum_spellbook_ent
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:57
-[DmPath("/datum/spellbook_entry/item/necrostone"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/necrostone"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_necrostone : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:57
@@ -84,7 +84,7 @@ public partial class datum_spellbook_entry_item_necrostone : datum_spellbook_ent
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:63
-[DmPath("/datum/spellbook_entry/item/contract"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/contract"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_contract : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:63
@@ -98,7 +98,7 @@ public partial class datum_spellbook_entry_item_contract : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:69
-[DmPath("/datum/spellbook_entry/item/guardian"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/guardian"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_guardian : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:69
@@ -112,7 +112,7 @@ public partial class datum_spellbook_entry_item_guardian : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:76
-[DmPath("/datum/spellbook_entry/item/bloodbottle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/bloodbottle"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_bloodbottle : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:76
@@ -127,7 +127,7 @@ public partial class datum_spellbook_entry_item_bloodbottle : datum_spellbook_en
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:86
-[DmPath("/datum/spellbook_entry/item/hugbottle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/hugbottle"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_hugbottle : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:86
@@ -143,7 +143,7 @@ public partial class datum_spellbook_entry_item_hugbottle : datum_spellbook_entr
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:100
-[DmPath("/datum/spellbook_entry/item/vendormancer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/vendormancer"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_vendormancer : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:100
@@ -157,7 +157,7 @@ public partial class datum_spellbook_entry_item_vendormancer : datum_spellbook_e
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:99
-[DmPath("/datum/spellbook_entry/item/staffhealing"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/staffhealing"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_staffhealing : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:99
@@ -172,7 +172,7 @@ public partial class datum_spellbook_entry_item_staffhealing : datum_spellbook_e
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:106
-[DmPath("/datum/spellbook_entry/item/lockerstaff"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/lockerstaff"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_lockerstaff : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:106
@@ -186,7 +186,7 @@ public partial class datum_spellbook_entry_item_lockerstaff : datum_spellbook_en
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:112
-[DmPath("/datum/spellbook_entry/item/scryingorb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/scryingorb"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_scryingorb : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:112
@@ -199,9 +199,9 @@ public partial class datum_spellbook_entry_item_scryingorb : datum_spellbook_ent
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:118
-[DmPath("/datum/spellbook_entry/item/wands"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_item_wands : datum_spellbook_entry_item
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:118 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/item/wands")]
+public partial class datum_spellbook_entry_item_wands
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:118
     public datum_spellbook_entry_item_wands()
@@ -214,7 +214,7 @@ public partial class datum_spellbook_entry_item_wands : datum_spellbook_entry_it
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:143
-[DmPath("/datum/spellbook_entry/item/wands/discount"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/wands/discount"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_wands_discount : datum_spellbook_entry_item_wands
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:143
@@ -228,9 +228,9 @@ public partial class datum_spellbook_entry_item_wands_discount : datum_spellbook
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:152
-[DmPath("/datum/spellbook_entry/item/armor"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_item_armor : datum_spellbook_entry_item
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:152 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/item/armor")]
+public partial class datum_spellbook_entry_item_armor
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:152
     public datum_spellbook_entry_item_armor()
@@ -243,7 +243,7 @@ public partial class datum_spellbook_entry_item_armor : datum_spellbook_entry_it
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:42
-[DmPath("/datum/spellbook_entry/item/warpwhistle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/warpwhistle"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_warpwhistle : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:42
@@ -258,7 +258,7 @@ public partial class datum_spellbook_entry_item_warpwhistle : datum_spellbook_en
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:49
-[DmPath("/datum/spellbook_entry/item/staffdoor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/staffdoor"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_staffdoor : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:49
@@ -273,7 +273,7 @@ public partial class datum_spellbook_entry_item_staffdoor : datum_spellbook_entr
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:56
-[DmPath("/datum/spellbook_entry/item/teleport_rod"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/teleport_rod"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_teleport_rod : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:56
@@ -288,7 +288,7 @@ public partial class datum_spellbook_entry_item_teleport_rod : datum_spellbook_e
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:118
-[DmPath("/datum/spellbook_entry/item/staffchaos"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/staffchaos"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_staffchaos : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:118
@@ -302,7 +302,7 @@ public partial class datum_spellbook_entry_item_staffchaos : datum_spellbook_ent
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:124
-[DmPath("/datum/spellbook_entry/item/staffchange"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/staffchange"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_staffchange : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:124
@@ -316,7 +316,7 @@ public partial class datum_spellbook_entry_item_staffchange : datum_spellbook_en
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:130
-[DmPath("/datum/spellbook_entry/item/mjolnir"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/mjolnir"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_mjolnir : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:130
@@ -330,7 +330,7 @@ public partial class datum_spellbook_entry_item_mjolnir : datum_spellbook_entry_
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:136
-[DmPath("/datum/spellbook_entry/item/singularity_hammer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/singularity_hammer"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_singularity_hammer : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:136
@@ -344,7 +344,7 @@ public partial class datum_spellbook_entry_item_singularity_hammer : datum_spell
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:142
-[DmPath("/datum/spellbook_entry/item/spellblade"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/spellblade"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_spellblade : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:142
@@ -358,7 +358,7 @@ public partial class datum_spellbook_entry_item_spellblade : datum_spellbook_ent
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:148
-[DmPath("/datum/spellbook_entry/item/highfrequencyblade"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/highfrequencyblade"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_highfrequencyblade : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:148
@@ -373,7 +373,7 @@ public partial class datum_spellbook_entry_item_highfrequencyblade : datum_spell
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:155
-[DmPath("/datum/spellbook_entry/item/frog_contract"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/frog_contract"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_frog_contract : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:155
@@ -387,7 +387,7 @@ public partial class datum_spellbook_entry_item_frog_contract : datum_spellbook_
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:161
-[DmPath("/datum/spellbook_entry/item/staffshrink"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/item/staffshrink"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_item_staffshrink : datum_spellbook_entry_item
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:161
@@ -400,8 +400,8 @@ public partial class datum_spellbook_entry_item_staffshrink : datum_spellbook_en
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:243
-[DmPath("/datum/spellbook_entry/summon"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:243 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/summon")]
 public partial class datum_spellbook_entry_summon : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:243
@@ -414,8 +414,8 @@ public partial class datum_spellbook_entry_summon : datum_spellbook_entry
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:6
-[DmPath("/datum/spellbook_entry/summon/ghosts"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/summon/ghosts")]
 public partial class datum_spellbook_entry_summon_ghosts : datum_spellbook_entry_summon
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:6
@@ -427,8 +427,8 @@ public partial class datum_spellbook_entry_summon_ghosts : datum_spellbook_entry
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:18
-[DmPath("/datum/spellbook_entry/summon/guns"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/summon/guns")]
 public partial class datum_spellbook_entry_summon_guns : datum_spellbook_entry_summon
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:18
@@ -439,8 +439,8 @@ public partial class datum_spellbook_entry_summon_guns : datum_spellbook_entry_s
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:32
-[DmPath("/datum/spellbook_entry/summon/magic"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:32 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/summon/magic")]
 public partial class datum_spellbook_entry_summon_magic : datum_spellbook_entry_summon
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:32
@@ -451,8 +451,8 @@ public partial class datum_spellbook_entry_summon_magic : datum_spellbook_entry_
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:46
-[DmPath("/datum/spellbook_entry/summon/events"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:46 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/summon/events")]
 public partial class datum_spellbook_entry_summon_events : datum_spellbook_entry_summon
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:46
@@ -465,8 +465,8 @@ public partial class datum_spellbook_entry_summon_events : datum_spellbook_entry
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:63
-[DmPath("/datum/spellbook_entry/summon/curse_of_madness"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:63 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/summon/curse_of_madness")]
 public partial class datum_spellbook_entry_summon_curse_of_madness : datum_spellbook_entry_summon
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:63
@@ -478,8 +478,8 @@ public partial class datum_spellbook_entry_summon_curse_of_madness : datum_spell
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:78
-[DmPath("/datum/spellbook_entry/summon/specific_spell"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:78 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/summon/specific_spell")]
 public partial class datum_spellbook_entry_summon_specific_spell : datum_spellbook_entry_summon
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/summons.dm:78
@@ -492,9 +492,9 @@ public partial class datum_spellbook_entry_summon_specific_spell : datum_spellbo
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:258
-[DmPath("/datum/spellbook_entry/challenge"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_challenge : datum_spellbook_entry
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:258 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/challenge")]
+public partial class datum_spellbook_entry_challenge
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/_entry.dm:258
     public datum_spellbook_entry_challenge()
@@ -507,7 +507,7 @@ public partial class datum_spellbook_entry_challenge : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/challenges.dm:5
-[DmPath("/datum/spellbook_entry/challenge/multiverse"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/challenge/multiverse"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_challenge_multiverse : datum_spellbook_entry_challenge
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/challenges.dm:5
@@ -519,7 +519,7 @@ public partial class datum_spellbook_entry_challenge_multiverse : datum_spellboo
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/challenges.dm:9
-[DmPath("/datum/spellbook_entry/challenge/antiwizard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/challenge/antiwizard"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_challenge_antiwizard : datum_spellbook_entry_challenge
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/challenges.dm:9
@@ -531,7 +531,7 @@ public partial class datum_spellbook_entry_challenge_antiwizard : datum_spellboo
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:4
-[DmPath("/datum/spellbook_entry/summonitem"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/summonitem"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_summonitem : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:4
@@ -546,7 +546,7 @@ public partial class datum_spellbook_entry_summonitem : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:11
-[DmPath("/datum/spellbook_entry/charge"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/charge"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_charge : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:11
@@ -561,7 +561,7 @@ public partial class datum_spellbook_entry_charge : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:18
-[DmPath("/datum/spellbook_entry/shapeshift"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/shapeshift"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_shapeshift : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:18
@@ -576,7 +576,7 @@ public partial class datum_spellbook_entry_shapeshift : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:25
-[DmPath("/datum/spellbook_entry/tap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/tap"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_tap : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/assistance.dm:25
@@ -591,7 +591,7 @@ public partial class datum_spellbook_entry_tap : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:4
-[DmPath("/datum/spellbook_entry/magicm"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/magicm"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_magicm : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:4
@@ -605,7 +605,7 @@ public partial class datum_spellbook_entry_magicm : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:10
-[DmPath("/datum/spellbook_entry/disabletech"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/disabletech"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_disabletech : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:10
@@ -620,7 +620,7 @@ public partial class datum_spellbook_entry_disabletech : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:17
-[DmPath("/datum/spellbook_entry/repulse"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/repulse"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_repulse : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:17
@@ -634,7 +634,7 @@ public partial class datum_spellbook_entry_repulse : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:23
-[DmPath("/datum/spellbook_entry/lightning_packet"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/lightning_packet"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_lightning_packet : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:23
@@ -648,7 +648,7 @@ public partial class datum_spellbook_entry_lightning_packet : datum_spellbook_en
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:30
-[DmPath("/datum/spellbook_entry/timestop"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/timestop"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_timestop : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:30
@@ -662,7 +662,7 @@ public partial class datum_spellbook_entry_timestop : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:37
-[DmPath("/datum/spellbook_entry/smoke"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/smoke"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_smoke : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:37
@@ -677,7 +677,7 @@ public partial class datum_spellbook_entry_smoke : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:44
-[DmPath("/datum/spellbook_entry/forcewall"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/forcewall"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_forcewall : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:44
@@ -692,7 +692,7 @@ public partial class datum_spellbook_entry_forcewall : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:51
-[DmPath("/datum/spellbook_entry/lichdom"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/lichdom"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_lichdom : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:51
@@ -713,7 +713,7 @@ public partial class datum_spellbook_entry_lichdom : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:61
-[DmPath("/datum/spellbook_entry/chuunibyou"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/chuunibyou"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_chuunibyou : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:61
@@ -727,7 +727,7 @@ public partial class datum_spellbook_entry_chuunibyou : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:67
-[DmPath("/datum/spellbook_entry/spacetime_dist"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/spacetime_dist"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_spacetime_dist : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:67
@@ -742,7 +742,7 @@ public partial class datum_spellbook_entry_spacetime_dist : datum_spellbook_entr
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:75
-[DmPath("/datum/spellbook_entry/the_traps"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/the_traps"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_the_traps : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:75
@@ -757,7 +757,7 @@ public partial class datum_spellbook_entry_the_traps : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:82
-[DmPath("/datum/spellbook_entry/bees"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/bees"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_bees : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:82
@@ -771,7 +771,7 @@ public partial class datum_spellbook_entry_bees : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:89
-[DmPath("/datum/spellbook_entry/duffelbag"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/duffelbag"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_duffelbag : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/defensive.dm:89
@@ -786,7 +786,7 @@ public partial class datum_spellbook_entry_duffelbag : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:4
-[DmPath("/datum/spellbook_entry/mindswap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/mindswap"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_mindswap : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:4
@@ -800,7 +800,7 @@ public partial class datum_spellbook_entry_mindswap : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:10
-[DmPath("/datum/spellbook_entry/knock"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/knock"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_knock : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:10
@@ -815,7 +815,7 @@ public partial class datum_spellbook_entry_knock : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:17
-[DmPath("/datum/spellbook_entry/blink"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/blink"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_blink : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:17
@@ -829,7 +829,7 @@ public partial class datum_spellbook_entry_blink : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:23
-[DmPath("/datum/spellbook_entry/teleport"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/teleport"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_teleport : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:23
@@ -843,7 +843,7 @@ public partial class datum_spellbook_entry_teleport : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:29
-[DmPath("/datum/spellbook_entry/jaunt"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/jaunt"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_jaunt : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:29
@@ -857,7 +857,7 @@ public partial class datum_spellbook_entry_jaunt : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:35
-[DmPath("/datum/spellbook_entry/swap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/swap"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_swap : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:35
@@ -872,7 +872,7 @@ public partial class datum_spellbook_entry_swap : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:63
-[DmPath("/datum/spellbook_entry/ghostliness"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/ghostliness"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_ghostliness : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/mobility.dm:63
@@ -893,7 +893,7 @@ public partial class datum_spellbook_entry_ghostliness : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:4
-[DmPath("/datum/spellbook_entry/fireball"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/fireball"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_fireball : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:4
@@ -907,7 +907,7 @@ public partial class datum_spellbook_entry_fireball : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:10
-[DmPath("/datum/spellbook_entry/spell_cards"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/spell_cards"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_spell_cards : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:10
@@ -921,7 +921,7 @@ public partial class datum_spellbook_entry_spell_cards : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:16
-[DmPath("/datum/spellbook_entry/rod_form"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/rod_form"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_rod_form : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:16
@@ -935,7 +935,7 @@ public partial class datum_spellbook_entry_rod_form : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:22
-[DmPath("/datum/spellbook_entry/disintegrate"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/disintegrate"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_disintegrate : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:22
@@ -949,7 +949,7 @@ public partial class datum_spellbook_entry_disintegrate : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:28
-[DmPath("/datum/spellbook_entry/summon_simians"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/summon_simians"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_summon_simians : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:28
@@ -963,7 +963,7 @@ public partial class datum_spellbook_entry_summon_simians : datum_spellbook_entr
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:36
-[DmPath("/datum/spellbook_entry/blind"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/blind"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_blind : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:36
@@ -978,7 +978,7 @@ public partial class datum_spellbook_entry_blind : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:43
-[DmPath("/datum/spellbook_entry/tie_shoes"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/tie_shoes"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_tie_shoes : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:43
@@ -993,7 +993,7 @@ public partial class datum_spellbook_entry_tie_shoes : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:50
-[DmPath("/datum/spellbook_entry/mutate"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/mutate"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_mutate : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:50
@@ -1007,7 +1007,7 @@ public partial class datum_spellbook_entry_mutate : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:56
-[DmPath("/datum/spellbook_entry/fleshtostone"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/fleshtostone"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_fleshtostone : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:56
@@ -1021,7 +1021,7 @@ public partial class datum_spellbook_entry_fleshtostone : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:62
-[DmPath("/datum/spellbook_entry/teslablast"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/teslablast"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_teslablast : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:62
@@ -1035,7 +1035,7 @@ public partial class datum_spellbook_entry_teslablast : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:68
-[DmPath("/datum/spellbook_entry/lightningbolt"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/lightningbolt"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_lightningbolt : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:68
@@ -1050,7 +1050,7 @@ public partial class datum_spellbook_entry_lightningbolt : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:75
-[DmPath("/datum/spellbook_entry/infinite_guns"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/infinite_guns"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_infinite_guns : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:75
@@ -1072,7 +1072,7 @@ public partial class datum_spellbook_entry_infinite_guns : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:83
-[DmPath("/datum/spellbook_entry/arcane_barrage"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/arcane_barrage"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_arcane_barrage : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:83
@@ -1094,7 +1094,7 @@ public partial class datum_spellbook_entry_arcane_barrage : datum_spellbook_entr
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:91
-[DmPath("/datum/spellbook_entry/barnyard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/barnyard"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_barnyard : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:91
@@ -1108,7 +1108,7 @@ public partial class datum_spellbook_entry_barnyard : datum_spellbook_entry
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:97
-[DmPath("/datum/spellbook_entry/splattercasting"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/splattercasting"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_splattercasting : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:97
@@ -1129,7 +1129,7 @@ public partial class datum_spellbook_entry_splattercasting : datum_spellbook_ent
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:105
-[DmPath("/datum/spellbook_entry/sanguine_strike"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/sanguine_strike"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_sanguine_strike : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:105
@@ -1143,7 +1143,7 @@ public partial class datum_spellbook_entry_sanguine_strike : datum_spellbook_ent
 }
 
 // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:111
-[DmPath("/datum/spellbook_entry/scream_for_me"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/spellbook_entry/scream_for_me"), DmGeneratedOnly]
 public partial class datum_spellbook_entry_scream_for_me : datum_spellbook_entry
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/offensive.dm:111
@@ -1157,9 +1157,9 @@ public partial class datum_spellbook_entry_scream_for_me : datum_spellbook_entry
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:4
-[DmPath("/datum/spellbook_entry/perks"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks : datum_spellbook_entry
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks")]
+public partial class datum_spellbook_entry_perks
 {
     public object hud_icon; // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:9
 
@@ -1173,9 +1173,9 @@ public partial class datum_spellbook_entry_perks : datum_spellbook_entry
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:35
-[DmPath("/datum/spellbook_entry/perks/fourhands"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_fourhands : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:35 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/fourhands")]
+public partial class datum_spellbook_entry_perks_fourhands
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:35
     public datum_spellbook_entry_perks_fourhands()
@@ -1186,9 +1186,9 @@ public partial class datum_spellbook_entry_perks_fourhands : datum_spellbook_ent
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:44
-[DmPath("/datum/spellbook_entry/perks/wormborn"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_wormborn : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/wormborn")]
+public partial class datum_spellbook_entry_perks_wormborn
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:44
     public datum_spellbook_entry_perks_wormborn()
@@ -1206,9 +1206,9 @@ public partial class datum_spellbook_entry_perks_wormborn : datum_spellbook_entr
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:55
-[DmPath("/datum/spellbook_entry/perks/dejavu"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_dejavu : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:55 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/dejavu")]
+public partial class datum_spellbook_entry_perks_dejavu
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:55
     public datum_spellbook_entry_perks_dejavu()
@@ -1219,9 +1219,9 @@ public partial class datum_spellbook_entry_perks_dejavu : datum_spellbook_entry_
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:72
-[DmPath("/datum/spellbook_entry/perks/spell_lottery"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_spell_lottery : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/spell_lottery")]
+public partial class datum_spellbook_entry_perks_spell_lottery
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:72
     public datum_spellbook_entry_perks_spell_lottery()
@@ -1232,9 +1232,9 @@ public partial class datum_spellbook_entry_perks_spell_lottery : datum_spellbook
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:81
-[DmPath("/datum/spellbook_entry/perks/gamble"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_gamble : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:81 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/gamble")]
+public partial class datum_spellbook_entry_perks_gamble
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:81
     public datum_spellbook_entry_perks_gamble()
@@ -1245,9 +1245,9 @@ public partial class datum_spellbook_entry_perks_gamble : datum_spellbook_entry_
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:107
-[DmPath("/datum/spellbook_entry/perks/heart_eater"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_heart_eater : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:107 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/heart_eater")]
+public partial class datum_spellbook_entry_perks_heart_eater
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:107
     public datum_spellbook_entry_perks_heart_eater()
@@ -1258,9 +1258,9 @@ public partial class datum_spellbook_entry_perks_heart_eater : datum_spellbook_e
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:119
-[DmPath("/datum/spellbook_entry/perks/slime_friends"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_slime_friends : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:119 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/slime_friends")]
+public partial class datum_spellbook_entry_perks_slime_friends
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:119
     public datum_spellbook_entry_perks_slime_friends()
@@ -1271,9 +1271,9 @@ public partial class datum_spellbook_entry_perks_slime_friends : datum_spellbook
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:129
-[DmPath("/datum/spellbook_entry/perks/transparence"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_transparence : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:129 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/transparence")]
+public partial class datum_spellbook_entry_perks_transparence
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:129
     public datum_spellbook_entry_perks_transparence()
@@ -1284,9 +1284,9 @@ public partial class datum_spellbook_entry_perks_transparence : datum_spellbook_
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:150
-[DmPath("/datum/spellbook_entry/perks/magnetism"), DmGeneratedOnly, DmInert]
-public partial class datum_spellbook_entry_perks_magnetism : datum_spellbook_entry_perks
+// tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:150 (the var block of a hand-written class)
+[DmPath("/datum/spellbook_entry/perks/magnetism")]
+public partial class datum_spellbook_entry_perks_magnetism
 {
     // tg: code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:150
     public datum_spellbook_entry_perks_magnetism()

@@ -13,7 +13,16 @@ namespace Anomaly.Client.Shared;
 /// <param name="OriginX">Where the entry's own 32 x 32 icon square starts in the picture, pixels from the left.</param>
 /// <param name="OriginY">Pixels from the bottom.</param>
 /// <param name="Children">Protocol version 12: the entry's clickable vis_contents children (<see cref="ScreenEntry.VisChildren"/>), bottom to top; null for none.</param>
-public readonly record struct HudDrawn(long EntryId, HudRect Rect, Raster Image, int OriginX, int OriginY, IReadOnlyList<HudChildDrawn> Children = null);
+/// <param name="SplitX">DEVIATION(DV793): the floor changer drawn as its wide piece for the server's vertical object: the screen x of the middle of the drawn art.
+/// A click on the right of it is that object's up point and one on the left its down point (<see cref="UpPoint"/>, <see cref="DownPoint"/>); null for any other entry.</param>
+public readonly record struct HudDrawn(long EntryId, HudRect Rect, Raster Image, int OriginX, int OriginY, IReadOnlyList<HudChildDrawn> Children = null, float? SplitX = null)
+{
+    /// <summary>tg's vertical floor changer reads <c>ICON_Y</c>, and above its middle is up: the icon point of an up click.</summary>
+    public static (byte X, byte Y) UpPoint => (16, 24);
+
+    /// <summary>The icon point of a down click on the vertical floor changer.</summary>
+    public static (byte X, byte Y) DownPoint => (16, 8);
+}
 
 /// <summary>
 /// Protocol version 12: one clickable vis_contents child of a drawn entry (<see cref="ScreenChild"/>), its picture composed alone.
@@ -94,6 +103,11 @@ public sealed class HudPicker : IHudPicker
             }
             if (!opaque)
                 continue;
+            if (d.SplitX is float middle)
+            {
+                (byte splitX, byte splitY) = x >= middle ? HudDrawn.UpPoint : HudDrawn.DownPoint;
+                return new PickHit(PickSurface.Screen, TargetKind.Screen, d.EntryId, 0, 0, 0, 0, x, y, 0, splitX, splitY);
+            }
             return new PickHit(PickSurface.Screen, TargetKind.Screen, d.EntryId, 0, 0, 0, 0, x, y, 0, (byte)Math.Clamp(ix, 1, 32), (byte)Math.Clamp(iy, 1, 32));
         }
         return PickHit.None;

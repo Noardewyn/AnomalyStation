@@ -65,7 +65,8 @@ public class PuddleHeldFlameGameplayTests
         w.Run(Second);
         using (w.World.Enter())
         {
-            Assert.Equal(before, Holder(puddle).chem_temp);
+            // No heat from the unlit welder. DV955 may take one of its two-second steps toward the room's cooler air inside this second (0.94 K).
+            Assert.InRange(Holder(puddle).chem_temp, before - 1, before);
             Assert.Equal(20, Holder(puddle).total_volume, 1);
         }
         Assert.DoesNotContain(balloons, t => t.Contains("heated"));

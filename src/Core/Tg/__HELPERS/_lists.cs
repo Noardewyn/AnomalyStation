@@ -442,7 +442,8 @@ public static partial class GlobalProcs
         object highest_matched_type = null;
         foreach (object type in Dm.each(list_to_check))
         {
-            if (!istype(type_to_check, type as Type))
+            // BYOND's istype takes an instance as Type and tests against its type (can_buy, _entry.dm:79, passes a list of perks).
+            if (!istype(type_to_check, type as Type ?? (type as datum)?.GetType()))
                 continue;
             if (!Dm.truthy(zebra))
                 return TRUE;

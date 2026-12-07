@@ -595,9 +595,9 @@ public partial class datum_action_innate_exit_hivemind
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_comms.dm:4
-[DmPath("/datum/action/innate/cult"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult : datum_action_innate
+// tg: code/modules/antagonists/cult/cult_comms.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult")]
+public partial class datum_action_innate_cult
 {
     // tg: code/modules/antagonists/cult/cult_comms.dm:4
     public datum_action_innate_cult()
@@ -950,9 +950,9 @@ public partial class datum_action_innate_cult_halberd : datum_action_innate_cult
     }
 }
 
-// tg: code/modules/antagonists/cult/rune_spawn_action.dm:3
-[DmPath("/datum/action/innate/cult/create_rune"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_cult_create_rune : datum_action_innate_cult
+// tg: code/modules/antagonists/cult/rune_spawn_action.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/cult/create_rune"), DmInert]
+public partial class datum_action_innate_cult_create_rune
 {
     public Type rune_type; // tg: code/modules/antagonists/cult/rune_spawn_action.dm:8
     public float cooldown = 0; // tg: code/modules/antagonists/cult/rune_spawn_action.dm:9

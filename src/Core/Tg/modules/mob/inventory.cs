@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Translated whole for M4a (P2) but the procs that stay for their milestones (change_number_of_hands M10, the wizard's extra
-// hands; gather_belongings, M9) and the stack merge of put_in_hands (stacks, M5); get_all_gear came with the gaps package G1's loot
+// Translated whole for M4a (P2) but gather_belongings (M9) and the stack merge of put_in_hands (stacks, M5); get_all_gear came with the gaps package G1's loot
 // panel, unequip_everything with the chapel's soulstone and the memento mori's dusting, drop_everything and get_all_cells with
 // the crossbreeds.
 
@@ -1052,7 +1051,16 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/inventory.dm:671
     public virtual async DmTask change_number_of_hands(object amt = null)
     {
-        Dm.NotTranslated("code/modules/mob/inventory.dm:671", "change_number_of_hands: extra hands (the wizard's perk and the deathmatch modifier, M10+)");
+        var count = (int)Dm.num(amt);
+        if (count < held_items.len)
+            for (var i = held_items.len; i >= count; i--)
+                if (held_items[i] is obj_item item)
+                    await dropItemToGround(item);
+        held_items.len = count;
+        if (hud_used == null)
+            return;
+        await hud_used.build_hand_slots(update_hud: TRUE);
+        (hud_used.screen_objects[HUD_MOB_HEALTHDOLL] as atom_movable_screen_healthdoll)?.update_body_zones();
     }
 }
 

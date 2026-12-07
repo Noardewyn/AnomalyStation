@@ -218,7 +218,11 @@ public class PuddleThrowAndFireGameplayTests
                 }
             }
         }
-        world.Run(Second);
+        // The puddle takes the fire's heat and boils on its own tick on SSobj (FloorPuddle.process, every 2 s), which falls
+        // where SSobj's random first-fire offset puts it: wait for the boil, up to the second this waited plus one such tick.
+        bool Boiled() { using (world.World.Enter()) return QDELETED(puddle) || Dm.num(Holder(puddle).get_reagent_amount(typeof(datum_reagent_toxin_plasma))) == 0; }
+        for (int t = 0; t < 3 * Second && !Boiled(); t++)
+            world.Run(1);
         using (world.World.Enter())
         {
             float left = QDELETED(puddle) ? 0 : Dm.num(Holder(puddle).get_reagent_amount(typeof(datum_reagent_toxin_plasma)));

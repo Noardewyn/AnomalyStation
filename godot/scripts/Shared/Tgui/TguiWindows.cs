@@ -316,6 +316,9 @@ public static class TguiInterfaces
         ["Limbgrower"] = Limbgrower.Render, // gaps MD3
         ["PlantAnalyzer"] = PlantAnalyzer.Render, // gaps package P2
         ["AntagInfoGeneric"] = AntagInfoGeneric.Render, // syndicate package A1
+        ["AntagInfoWizard"] = AntagInfoWizard.Render,
+        ["Spellbook"] = WizardSpellbook.Render,
+        ["ApprenticeContract"] = ApprenticeContract.Render,
         ["LaunchpadRemote"] = LaunchpadRemote.Render, // syndicate campaign G2 (D316)
         ["RadioactiveMicrolaser"] = RadioactiveMicrolaser.Render, // syndicate campaign G2 (D316)
         ["AntagInfoTraitor"] = AntagInfoTraitor.Render, // syndicate package A2

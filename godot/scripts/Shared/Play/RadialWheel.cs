@@ -166,6 +166,19 @@ public static class RadialWheel
     /// <summary>The chord shown with an entry: a hint's (tg's click), and Examine's Shift-left click; none for the other fixed entries.</summary>
     public static string ChordOf(in RadialEntry entry) => entry.Kind == RadialKind.Examine ? (entry with { Kind = RadialKind.Hint }).Chord : entry.Chord;
 
+    /// <summary>
+    /// <see cref="ChordOf(in RadialEntry)"/> with the player's own key where the click is one of the bound actions (<see cref="KeyChips.ChordLabel"/>):
+    /// Examine and Pull show V and H when those are their keys, not tg's Shift-LMB and Ctrl-LMB, which then do nothing. Null <paramref name="bindings"/>: tg's words.
+    /// </summary>
+    public static string ChordOf(in RadialEntry entry, KeyBindings bindings)
+    {
+        string tg = ChordOf(entry);
+        if (bindings == null || tg.Length == 0)
+            return tg;
+        RadialEntry hint = entry.Kind == RadialKind.Examine ? entry with { Kind = RadialKind.Hint } : entry;
+        return KeyChips.ChordLabel(bindings, hint.Button, hint.Modifiers, tg);
+    }
+
     /// <summary>The side of the ring entry <paramref name="index"/> of <paramref name="count"/>'s label stands on (<see cref="WheelLabel.Side"/>).</summary>
     public static int SideOf(int index, int count)
     {
@@ -318,17 +331,18 @@ public static class RadialWheel
     /// ui-overhaul.md 18: the wheel laid out at the largest size not above <paramref name="start"/> (<see cref="WheelSizes.For"/>, the option's
     /// size and the cap) at which it is <see cref="Valid"/>, stepping down by <see cref="FitStep"/> of it to the option's 50 % floor; the floor's
     /// layout when even that does not fit (only a tiny screen). A wheel opened at a point (<paramref name="openedAt"/>, the inventory's) is centred
-    /// by <see cref="CentreNear"/> at each size, else at the screen's middle (the crosshair). <paramref name="widthsAt"/> measures the entries' label
-    /// boxes at a size (the font follows it).
+    /// by <see cref="CentreNear"/> at each size. A world wheel stays at the crosshair, at <paramref name="viewCentre"/> for a docked view or the screen's
+    /// middle. <paramref name="widthsAt"/> measures the entries' label boxes at a size (the font follows it).
     /// </summary>
-    public static WheelFit Fit(WheelSizes start, float screenWidth, float screenHeight, (float X, float Y)? openedAt, Func<WheelSizes, IReadOnlyList<float>> widthsAt)
+    public static WheelFit Fit(WheelSizes start, float screenWidth, float screenHeight, (float X, float Y)? openedAt, Func<WheelSizes, IReadOnlyList<float>> widthsAt,
+        (float X, float Y)? viewCentre = null)
     {
         float floor = Math.Min(start.Scale, WheelSizes.For(screenWidth, screenHeight, 0.5f).Scale);
         for (int step = 0; ; step++)
         {
             var s = new WheelSizes(Math.Max(floor, start.Scale * (1f - FitStep * step)));
             IReadOnlyList<float> widths = widthsAt(s) ?? Array.Empty<float>();
-            (float cx, float cy) = openedAt is { } at ? CentreNear(at.X, at.Y, screenWidth, screenHeight, s, widths) : (screenWidth / 2f, screenHeight / 2f);
+            (float cx, float cy) = openedAt is { } at ? CentreNear(at.X, at.Y, screenWidth, screenHeight, s, widths) : viewCentre ?? (screenWidth / 2f, screenHeight / 2f);
             var fit = new WheelFit(s, cx, cy, Place(cx, cy, widths, s, screenWidth, screenHeight));
             if (s.Scale <= floor || Valid(fit.Labels, cx, cy, s, screenWidth, screenHeight))
                 return fit;

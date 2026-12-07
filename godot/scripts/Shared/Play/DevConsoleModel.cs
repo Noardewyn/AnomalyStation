@@ -174,12 +174,20 @@ public sealed class DevConsoleModel
         }
         HelpStart = _log.Count - 1;
         foreach ((string plain, string markup) in words.Length > 1 ? ConsoleCatalog.HelpFor(words[1]) : ConsoleCatalog.Help())
-            Add(plain, markup);
+            Add(plain.Replace(UiKeyToken, UiKeyLabel()), markup.Replace(UiKeyToken, UiKeyLabel()));
         return true;
     }
 
     /// <summary>The scene's interface switch for <c>ui hide|show|toggle</c>: the mode in, the answer for the log out.</summary>
     public Func<string, string> Interface { get; set; }
+
+    /// <summary>The label of the hide-interface key as the player has it bound, for the help's "its key" (the catalog's <see cref="UiKeyToken"/>); null: unbound.</summary>
+    public Func<string> UiKey { get; set; }
+
+    /// <summary>What the help text of <c>ui</c> carries in place of the key's name.</summary>
+    public const string UiKeyToken = "[UiKey]";
+
+    private string UiKeyLabel() => UiKey?.Invoke() ?? "unbound";
 
     /// <summary>Records a command that was sent at local time <paramref name="nowSeconds"/> (history, the echo in the log, the analyzer window).</summary>
     public void OnSent(string command, double nowSeconds)

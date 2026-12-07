@@ -6076,9 +6076,8 @@ public partial class datum_outfit_cult_cutout : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:291
-[DmPath("/datum/outfit/wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_wizard : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:291 (the var block of a hand-written class)
+public partial class datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:291
     public datum_outfit_wizard()
@@ -6122,7 +6121,7 @@ public partial class datum_outfit_wizard_bookless : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:322
-[DmPath("/datum/outfit/wizard/apprentice"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/apprentice"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_apprentice : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:322
@@ -6143,7 +6142,7 @@ public partial class datum_outfit_wizard_apprentice : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:330
-[DmPath("/datum/outfit/wizard/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/red"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_red : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:330
@@ -6156,7 +6155,7 @@ public partial class datum_outfit_wizard_red : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:336
-[DmPath("/datum/outfit/wizard/weeb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/weeb"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_weeb : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:336
@@ -6170,7 +6169,7 @@ public partial class datum_outfit_wizard_weeb : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:343
-[DmPath("/datum/outfit/wizard/academy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/academy"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_academy : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:343

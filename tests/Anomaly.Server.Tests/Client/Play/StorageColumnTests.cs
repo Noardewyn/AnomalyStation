@@ -141,6 +141,45 @@ public class StorageColumnTests
         Assert.Equal(Row(1241, 337, 9), l.Panels[1].Cells);
     }
 
+    // DV809: the belt the compact view has open is a panel of all its slots: the bar's seven cells first, in the bar's order, each wishing for its cell,
+    // then the items no cell shows
+    [Fact]
+    public void TheOpenBeltOfTheBeltHotbarShowsAllItsSlotsTheBarsCellsFirst()
+    {
+        (List<CarriedStorage> storages, HotbarModel bar) = CarriedWithBar(beltSlots: 7, beltItems: 3);
+        StoragePanel belt = StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 200).Single(p => p.Place == StoragePlace.Belt);
+        Assert.Equal(new long[] { 201, 202, 203, 0, 0, 0, 0 }, belt.Cells.Select(c => c.Entity));
+        Assert.Equal(Enumerable.Range(1, 7), belt.Wishes); // dropped on an empty cell, an item goes to that bar cell
+        Assert.Equal("toolbelt", belt.Title);
+
+        // a belt of 10 holding 9: the seven on the bar, the other two after them wishing for no cell, a free slot last
+        (storages, bar) = CarriedWithBar(beltSlots: 10, beltItems: 9);
+        belt = StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 200).Single(p => p.Place == StoragePlace.Belt);
+        Assert.Equal(new long[] { 201, 202, 203, 204, 205, 206, 207, 208, 209, 0 }, belt.Cells.Select(c => c.Entity));
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 6, 7, 0, 0, 0 }, belt.Wishes);
+
+        // any other storage is as before, and a belt not open keeps only its slots past the bar
+        Assert.DoesNotContain(StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 100), p => p.Place == StoragePlace.Belt && p.Cells.Length == 10);
+        Assert.Equal(3, StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar)).Single(p => p.Place == StoragePlace.Belt).Cells.Length);
+    }
+
+    // a belt of fewer than seven slots: with another cell's item out in a hand, the bar's reconcile can put an item in cell 6, past the belt's slots;
+    // the open belt's panel must still show it
+    [Fact]
+    public void TheOpenBeltOfFewerThanSevenSlotsShowsAnItemTheBarKeptInACellPastItsSlots()
+    {
+        var cells = new HotbarCell[HotbarMessage.CellCount];
+        for (int c = 0; c < cells.Length; c++)
+            cells[c] = c is 0 or 5 ? new HotbarCell(HotbarCellState.Holding, new TableRef((uint)(201 + c), true), 201 + c) : HotbarCell.Empty; // cell 2's item is in a hand
+        var bar = new HotbarModel();
+        bar.Apply(new HotbarMessage { Bar = true, BeltWorn = true, Cells = cells }, 0, 0, 0);
+        var storages = new List<CarriedStorage> { Storage(200, StoragePlace.Belt, "security belt", 5, 4, 21, new[] { Item(201, look: 201), Item(206, look: 206) }) };
+        StoragePanel belt = StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), open: 200).Single();
+        Assert.Contains(206, belt.Cells.Select(c => c.Entity));
+        Assert.Equal(new long[] { 201, 0, 0, 0, 0, 206 }, belt.Cells.Select(c => c.Entity));
+        Assert.Equal(new[] { 1, 2, 3, 4, 5, 0 }, belt.Wishes); // the extra item wishes for no cell
+    }
+
     [Fact]
     public void EachPanelShowsEverySlotItsItemsInTgsOrderItsRoomAndTheBeltInFull()
     {

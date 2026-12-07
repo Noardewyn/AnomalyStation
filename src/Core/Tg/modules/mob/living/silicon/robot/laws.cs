@@ -116,4 +116,24 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         base.announce_law_change(announce);
         _addtimer(Dm.@new<datum_callback>(this, nameof(logevent), "Law update processed."), 0, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/modules/mob/living/silicon/robot/laws.dm", line: 65); //Post_Lawchange gets spammed by some law boards, so let's wait it out
     }
+
+    // DEVIATION(DV1015): port-only, set when the cyborg's one link attempt at creation (Initialize) finds no rack and it was created off a station level, and cleared by any link, any unlink and any AI sync
+    public bool dm_unlinked_at_creation;
+
+    // DEVIATION(DV1015): the port's own proc, no tg counterpart. A cyborg that was created off the station (late-joining in an arrivals shuttle that is away)
+    // could not link to a rack at creation, since the rack only links silicons on a station level, and tg tries once. tg leaves it lawless for the round;
+    // here, if that was its only attempt and it has not been linked, unlinked or synced since, it links and is shown its laws on its first move onto a station level.
+    // A cyborg freed by its rack, one that lost its AI, and any other lawless one are untouched.
+    private async DmTask link_to_rack_on_station_arrival(turf new_turf = null)
+    {
+        if (!dm_unlinked_at_creation || QDELETED(this) || new_turf == null || !Dm.truthy(is_station_level(new_turf.z)))
+            return;
+        if (Dm.truthy(lawupdate) || connected_ai != null || get_law_rack() != null || (laws != null && Dm.truthy(length(laws.get_law_list(include_zeroth: TRUE, render_html: FALSE)))))
+        {
+            dm_unlinked_at_creation = false;
+            return;
+        }
+        if (await link_to_first_rack() != null)
+            await show_laws(this);
+    }
 }

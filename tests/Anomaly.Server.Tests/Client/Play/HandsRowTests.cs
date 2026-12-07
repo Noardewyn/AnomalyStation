@@ -160,4 +160,33 @@ public class HandsRowTests
         PlayOptions.Parse("hud.hands=both\nhud.storage_slots=yes\n", errors);
         Assert.Equal(2, errors.Count);
     }
+
+    // DV782, DV791: the docked layout's row stands in the room the bar leaves, its hands side by side on the room's middle, whichever the server's mode
+    // and with the belt cells shown or hidden
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(false, false)]
+    public void TheDockedRowStandsInTheRoomBesideTheBarInBothServerModes(bool beltHotbar, bool cellsShown)
+    {
+        foreach ((int width, int height) in Screens)
+        foreach (float scale in HudScales)
+        {
+            var metrics = new HudMetrics(width, height, scale) { BeltHotbar = beltHotbar };
+            var room = new HudRect(0f, 0f, width - 420f * Math.Min(1f, width / 1920f), height);
+            HandsLayout row = LiveHud.Hands(metrics, true, false, arrangement: HandsArrangement.Together, storageEnds: beltHotbar, within: room, beltCells: cellsShown);
+            string at = $"{width}x{height} at {scale}, belt hotbar {beltHotbar}, cells {cellsShown}";
+            Assert.Equal(!cellsShown, row.Condensed);
+            Assert.False(Over(row.Left, row.Right), at);
+            Assert.InRange((row.Left.Right + row.Right.Left) / 2f - room.Width / 2f, -1f, 1f);
+            List<HudRect> pieces = Pieces(row).Where(r => r.Width > 0f).ToList();
+            Assert.All(pieces, r => Assert.True(r.Left >= room.Left && r.Right <= room.Right && r.Bottom <= height, $"{at}: {r} outside {room}"));
+            for (int i = 0; i < pieces.Count; i++)
+            for (int j = i + 1; j < pieces.Count; j++)
+                Assert.False(Over(pieces[i], pieces[j]), $"{at}: {pieces[i]} over {pieces[j]}");
+            // hidden, the row draws no bar cell of the first six; shown, it draws them (the belt hotbar's condensed cells are drawn by their own slots)
+            Assert.Equal(cellsShown, pieces.Count > 2);
+        }
+    }
 }

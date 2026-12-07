@@ -9,66 +9,157 @@ namespace Anomaly.Client.Shared;
 /// <summary>
 /// The nine slots of the actions menu, Shift+1 to Shift+9: which of tg's action buttons each holds (0: empty). A button the player gets that was never
 /// seen before takes the first empty slot by itself; a button that goes away leaves its slot empty; a drop onto a slot swaps (the action that was there
-/// goes to the dropped one's old slot, or out of the row when the dropped one came from the list).
+/// goes to the dropped one's old slot, or out of the row when the dropped one came from the list). DEVIATION(DV792): the slots are pages of nine, up to
+/// <see cref="Pages"/>; the slot numbers name the page showing (<see cref="Page"/>). A new button takes the first empty slot of the page showing, else
+/// of the lowest page with room; the PDA's light (<see cref="Reserved"/>) takes slot 1 of page 1 when that is free, and the others then start at slot 2.
 /// </summary>
 public sealed class ActionSlots
 {
-    /// <summary>How many slots there are.</summary>
+    /// <summary>How many slots a page has.</summary>
     public const int Count = 9;
 
-    private readonly long[] _slots = new long[Count];
+    /// <summary>DV792: how many pages there are at most (one digit, as Space Station 14's action bar).</summary>
+    public const int Pages = 9;
+
+    private readonly long[] _slots = new long[Count * Pages];
     private readonly HashSet<long> _known = new();
 
-    /// <summary>The button in slot <paramref name="slot"/> (1 to 9), 0 for an empty slot or one out of range.</summary>
-    public long ButtonIn(int slot) => slot is >= 1 and <= Count ? _slots[slot - 1] : 0;
+    /// <summary>DV792: the page showing, 1 to <see cref="PageLimit"/>.</summary>
+    public int Page { get; private set; } = 1;
 
-    /// <summary>The slot (1 to 9) holding <paramref name="button"/>, 0 for none.</summary>
-    public int SlotOf(long button) => button == 0 ? 0 : Array.IndexOf(_slots, button) + 1;
+    private int _pageLimit = 1;
+
+    /// <summary>DV792: how many pages are in use: <see cref="Pages"/> in the docked layout, 1 (upstream's nine slots) otherwise; the page showing stays within it.</summary>
+    public int PageLimit
+    {
+        get => _pageLimit;
+        set => (_pageLimit, Page) = (Math.Clamp(value, 1, Pages), Math.Min(Page, Math.Clamp(value, 1, Pages)));
+    }
+
+    /// <summary>DV792: how many times a new action landed on a page not showing (the pager's number flashes once on each).</summary>
+    public int LandedAway { get; private set; }
+
+    /// <summary>DV792: the button that takes slot 1 of page 1 when it first comes (the PDA's light); 0: none.</summary>
+    public long Reserved { get; set; }
+
+    public static int KeyPageStep(PlayAction action, bool keyboardTaken) => (action, keyboardTaken) switch
+    {
+        (PlayAction.PreviousAbilityPage, false) => -1,
+        (PlayAction.NextAbilityPage, false) => 1,
+        _ => 0,
+    };
+
+    private int Index(int page, int slot) => (page - 1) * Count + slot - 1;
+
+    /// <summary>The button in slot <paramref name="slot"/> (1 to 9) of the page showing, 0 for an empty slot or one out of range.</summary>
+    public long ButtonIn(int slot) => ButtonOn(Page, slot);
+
+    // DEVIATION(DV792): the nine visible positions follow the page. The existing SS14 direct shortcuts retain their saved bindings.
+    public long ButtonForBinding(int position, bool allowDirect) => position <= Count ? ButtonIn(position)
+        : allowDirect ? ButtonAtPosition(position) : 0;
+
+    public long ButtonAtPosition(int position)
+        => position >= 1 && position <= Count * PageLimit ? _slots[position - 1] : 0;
+
+    /// <summary>DV792: the button in slot <paramref name="slot"/> of page <paramref name="page"/>, 0 for an empty slot or one out of range.</summary>
+    public long ButtonOn(int page, int slot) => slot is >= 1 and <= Count && page is >= 1 and <= Pages ? _slots[Index(page, slot)] : 0;
+
+    /// <summary>The slot (1 to 9) of the page showing that holds <paramref name="button"/>, 0 for none.</summary>
+    public int SlotOf(long button) => button == 0 ? 0 : PageOf(button) == Page ? Array.IndexOf(_slots, button) % Count + 1 : 0;
+
+    /// <summary>DV792: the page holding <paramref name="button"/>, 0 for none.</summary>
+    public int PageOf(long button)
+    {
+        int i = button == 0 ? -1 : Array.IndexOf(_slots, button);
+        return i < 0 ? 0 : i / Count + 1;
+    }
+
+    /// <summary>DV792: the last page that holds an action (1 when none does).</summary>
+    public int LastUsedPage
+    {
+        get
+        {
+            int last = Array.FindLastIndex(_slots, b => b != 0);
+            return last < 0 ? 1 : last / Count + 1;
+        }
+    }
+
+    /// <summary>DV792: whether the page control shows: a page but the first holds an action or shows, or an action is being dragged.</summary>
+    public bool PagerShown(bool dragging) => PageLimit > 1 && (LastUsedPage > 1 || Page > 1 || dragging);
+
+    /// <summary>
+    /// DV792: the next page (<paramref name="by"/> 1) or the previous (-1): past the last page in use one empty page shows, for arranging, and then
+    /// page 1 again; back from page 1, that empty page.
+    /// </summary>
+    public void Step(int by)
+    {
+        int end = Math.Min(PageLimit, LastUsedPage + 1);
+        Page = by > 0 ? (Page >= end ? 1 : Page + 1) : (Page <= 1 ? end : Page - 1);
+    }
 
     /// <summary>
     /// The buttons the player has now (<paramref name="buttons"/>, in tg's order): a slot whose button is gone is emptied, and a button not seen before
-    /// takes the first empty slot (none when the nine are full; it is still in the menu's list).
+    /// takes the first empty slot (none when every page is full; it is still in the menu's list).
     /// </summary>
     public void Sync(IEnumerable<long> buttons)
     {
         var now = new List<long>(buttons ?? Array.Empty<long>());
         var present = new HashSet<long>(now);
-        for (int i = 0; i < Count; i++)
+        for (int i = 0; i < _slots.Length; i++)
         {
             if (_slots[i] != 0 && !present.Contains(_slots[i]))
                 _slots[i] = 0;
         }
         _known.IntersectWith(present);
+        if (Reserved != 0 && present.Contains(Reserved) && _slots[0] == 0 && _known.Add(Reserved))
+            _slots[0] = Reserved;
         foreach (long button in now)
         {
-            if (button == 0 || !_known.Add(button) || SlotOf(button) != 0)
+            if (button == 0 || !_known.Add(button) || PageOf(button) != 0)
                 continue;
-            int free = Array.IndexOf(_slots, 0L);
-            if (free >= 0)
-                _slots[free] = button;
+            int free = FreeSlot(Page);
+            for (int page = 1; free < 0 && page <= PageLimit; page++)
+                free = FreeSlot(page);
+            if (free < 0)
+                continue;
+            _slots[free] = button;
+            if (free / Count + 1 != Page)
+                LandedAway++;
         }
     }
 
+    // the first empty slot of `page`, -1 for none; with the PDA's light present, slot 1 of page 1 is kept for it
+    private int FreeSlot(int page)
+    {
+        for (int slot = 1; slot <= Count; slot++)
+        {
+            int i = Index(page, slot);
+            if (_slots[i] == 0 && !(i == 0 && Reserved != 0 && _known.Contains(Reserved)))
+                return i;
+        }
+        return -1;
+    }
+
     /// <summary>
-    /// <paramref name="button"/> dropped onto slot <paramref name="slot"/>: it goes there; the button that was there goes to its old slot (a swap), or
-    /// out of the row when it came from the list. Nothing for a button the player does not have or a slot out of range.
+    /// <paramref name="button"/> dropped onto slot <paramref name="slot"/> of the page showing: it goes there; the button that was there goes to its old
+    /// slot (a swap, on whichever page it was), or out of the row when it came from the list. Nothing for a button the player does not have or a slot out of range.
     /// </summary>
     public void Assign(long button, int slot)
     {
         if (slot is < 1 or > Count || !_known.Contains(button))
             return;
-        int from = SlotOf(button);
-        long there = _slots[slot - 1];
-        _slots[slot - 1] = button;
-        if (from != 0 && from != slot)
-            _slots[from - 1] = there;
+        int from = Array.IndexOf(_slots, button), to = Index(Page, slot);
+        long there = _slots[to];
+        _slots[to] = button;
+        if (from >= 0 && from != to)
+            _slots[from] = there;
     }
 
-    /// <summary>Empties slot <paramref name="slot"/> (a right click on it); its action stays in the list.</summary>
+    /// <summary>Empties slot <paramref name="slot"/> of the page showing (a right click on it); its action stays in the list.</summary>
     public void Clear(int slot)
     {
         if (slot is >= 1 and <= Count)
-            _slots[slot - 1] = 0;
+            _slots[Index(Page, slot)] = 0;
     }
 
     /// <summary>

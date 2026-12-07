@@ -1,4 +1,5 @@
 using System.Text;
+using Anomaly.Core.DmShim;
 
 namespace Anomaly.Tools.Types;
 
@@ -90,8 +91,7 @@ internal sealed partial class Generator
                 n.Stubs.Add((n.Info.Procs.Last(p => p.Name == row.Proc), row.Milestone, row.Kind + "\t" + row.Why + "\t" + row.Section));
         }
 
-        // Types-converter.md 4.2: live when in the live base, or when the parent is live and every tg proc of the type is
-        // declared (a live-partial stub counts). Otherwise inert.
+        // Types-converter.md 4.2: a live parent is required outside the frozen base, including for explicit live gaps.
         foreach (Node n in _preorder)
         {
             if (!n.HasClass || _liveBase.Contains(n.Path)) { n.Inert = false; continue; }
@@ -100,7 +100,7 @@ internal sealed partial class Generator
             // (wiremod's /regex/format_component) are live by section 4.2 like any other.
             bool parentLive = n.Parent == null || _liveBase.Contains(n.Parent.Path) || (n.Parent.HasClass && !n.Parent.Inert)
                 || n.Parent.Path == ShimBuiltinMissedByTheFreeze;
-            n.Inert = undeclared || !parentLive;
+            n.Inert = !parentLive || undeclared;
         }
         foreach (Node n in _preorder.Where(n => n.IsHandWritten && n.Inert))
             Report.Add($"hand-written but inert: {n.Path}: " + string.Join(", ", _procStates[n].Where(x => !Translation.Counts(x.State) && x.Row == null).Select(x => x.Proc.Name).Distinct().Take(12)));

@@ -169,8 +169,11 @@ internal sealed partial class Generator
         }
 
         bool dmPath = n.Mode == Mode.Generated || n.Hand?.DmPath == null;
-        if (n.Mode == Mode.Hand && fields.Count == 0 && init.Count == 0 && !n.Inert && !dmPath) return null;
-        if (n.Mode == Mode.HandProcs && fields.Count == 0 && ctor.Count == 0 && init.Count == 0 && !n.Inert && !dmPath) return null;
+        string baseName = n.Parent?.ClassName;
+        // A hand-written proc-only partial can be added to a type whose base comes from the converter.
+        bool emitsBase = baseName != null && n.Hand?.Base == null;
+        if (n.Mode == Mode.Hand && fields.Count == 0 && init.Count == 0 && !n.Inert && !dmPath && !emitsBase) return null;
+        if (n.Mode == Mode.HandProcs && fields.Count == 0 && ctor.Count == 0 && init.Count == 0 && !n.Inert && !dmPath && !emitsBase) return null;
 
         var sb = new StringBuilder();
         string what = n.Mode switch
@@ -185,8 +188,7 @@ internal sealed partial class Generator
         if (n.Mode == Mode.Generated) attrs.Add("DmGeneratedOnly");
         if (n.Inert) attrs.Add("DmInert");
         if (attrs.Count > 0) sb.Append('[').Append(string.Join(", ", attrs)).Append("]\n");
-        string baseName = n.Parent?.ClassName;
-        string decl = $"public partial class {n.ClassName}" + (baseName != null && n.Mode == Mode.Generated ? " : " + baseName : "");
+        string decl = $"public partial class {n.ClassName}" + (emitsBase ? " : " + baseName : "");
         if (fields.Count == 0 && ctor.Count == 0 && init.Count == 0 && stubs.Count == 0)
             return sb.Append(decl).Append(" { }\n").ToString();
         sb.Append(decl).Append("\n{\n");

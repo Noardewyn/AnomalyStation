@@ -200,7 +200,16 @@ public partial class App : Node
         set => _versionTag.Visible = value;
     }
 
-    /// <summary>Sizes the version tag (11, outline 4, at a fixed text scale) once.</summary>
+    /// <summary>DV782: the width the version tag fits in (the docked Status pane's Info band), screen pixels, its font made smaller to fit; 0: its own size.</summary>
+    public float VersionTagWidth { get; set; }
+
+    private float _versionTagWidth = -1;
+
+    /// <summary>DV785: how far in from the screen's top right corner the version tag stands (the docked Status pane's Info band's place), screen pixels.</summary>
+    public Vector2 VersionTagInset { get; set; }
+
+    private Vector2 _versionTagInset = new(-1, -1);
+
     private void UpdateVersionTag()
     {
         if (_versionTag == null)
@@ -208,14 +217,23 @@ public partial class App : Node
         _versionTag.Modulate = new Color(1, 1, 1, Hud.StatsCorner.TextAlpha);
         // one size on every screen and at every HUD scale: the HUD's text size at 125 % on a 1080-line screen
         const float scale = 2f * 1.25f;
-        if (Math.Abs(scale - _versionTagScale) < 0.001f)
+        if (Math.Abs(scale - _versionTagScale) < 0.001f && VersionTagWidth == _versionTagWidth && VersionTagInset == _versionTagInset)
             return;
-        _versionTagScale = scale;
+        (_versionTagScale, _versionTagWidth, _versionTagInset) = (scale, VersionTagWidth, VersionTagInset);
         int Px(float px) => Math.Max(1, (int)Math.Round(px * scale));
-        _versionTag.AddThemeFontSizeOverride("font_size", Px(11));
+        // DV785: one line, drawn smaller where the docked Status pane's Info band is narrower than it
+        int size = Px(11);
+        if (VersionTagWidth > 0f)
+            size = HudFrame.FitFont(size, _versionTag.GetThemeFont("font").GetStringSize(_versionTag.Text, HorizontalAlignment.Left, -1, size).X, VersionTagWidth);
+        _versionTag.AddThemeFontSizeOverride("font_size", size);
         _versionTag.AddThemeConstantOverride("outline_size", Px(4));
         _versionTag.Size = Vector2.Zero; // shrink to the new text before the anchors place it
         _versionTag.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.TopRight, Control.LayoutPresetMode.Minsize, Px(4));
+        if (VersionTagInset != Vector2.Zero)
+        {
+            (_versionTag.OffsetLeft, _versionTag.OffsetRight) = (_versionTag.OffsetLeft - VersionTagInset.X, _versionTag.OffsetRight - VersionTagInset.X);
+            (_versionTag.OffsetTop, _versionTag.OffsetBottom) = (_versionTag.OffsetTop + VersionTagInset.Y, _versionTag.OffsetBottom + VersionTagInset.Y);
+        }
     }
 
     public override void _Ready()

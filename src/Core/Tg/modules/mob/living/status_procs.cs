@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M2 P1 (the living core): the file is translated except the quirks and personalities (their datums and SSquirks,
-// SSpersonalities: M9), which keep Dm.NotTranslated with their milestone.
+// The quirk helpers retain their individual translation markers.
 
 // tg: code/modules/mob/living/status_procs.dm:9
 public partial class mob_living : mob
@@ -725,21 +724,23 @@ public partial class mob_living : mob
     }
 
     // tg: code/modules/mob/living/status_procs.dm:541
-    public virtual async DmTask add_personality(object personality_type = null)
+    public virtual DmTask add_personality(object personality_type = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:541", "add_personality: the personalities");
+        ((datum_personality)SSpersonalities.personalities_by_type[personality_type]).apply_to_mob(this);
+        return DmTask.CompletedTask;
     }
 
     // tg: code/modules/mob/living/status_procs.dm:546
     public virtual async DmTask add_personalities(DmList new_personalities = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:546", "add_personalities: the personalities");
+        foreach (var personality_type in Dm.each(new_personalities))
+            await add_personality(personality_type);
     }
 
     // tg: code/modules/mob/living/status_procs.dm:551
     public virtual void remove_personality(object personality_type = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:551", "remove_personality: the personalities");
+        ((datum_personality)SSpersonalities.personalities_by_type[personality_type]).remove_from_mob(this);
     }
 
     /// Helper to clear all personalities from a mob
@@ -753,8 +754,13 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/status_procs.dm:561
     public virtual object get_parsonality_string()
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:561", "get_parsonality_string: the personalities");
-        return default;
+        var result = Dm.list();
+        foreach (var personality_type in Dm.each(personalities))
+        {
+            var personality = (datum_personality)SSpersonalities.personalities_by_type[personality_type];
+            result.Add(span_tooltip(Dm.str(personality.desc), Dm.str(personality.name)));
+        }
+        return english_list(result);
     }
 
     // tg: code/modules/mob/living/status_procs.dm:568

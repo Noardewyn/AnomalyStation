@@ -73,13 +73,10 @@ function fakes() {
   const d = {
     posts: new Map(), threads: [], members: { team: ['R1'], player: ['R9'] }, said: [], reacted: new Set(),
   };
-  const g = { issues: [], comments: [], nextNumber: 1, uploads: [], ghFails: false };
-  d.cdn = new Map(); // attachment name -> its bytes
+  const g = { issues: [], comments: [], nextNumber: 1 };
   const json = (body, status = 200) => ({ ok: status < 300, status, json: async () => body, text: async () => JSON.stringify(body) });
   global.fetch = async (url, options = {}) => {
     let m;
-    if ((m = url.match(/^https:\/\/cdn\.discordapp\.com\/a\/(.+)$/)))
-      return { ok: true, status: 200, arrayBuffer: async () => d.cdn.get(m[1]) };
     const path = url.replace('https://discord.com/api/v10', '');
     const method = options.method || 'GET';
     if (path === '/users/@me')
@@ -132,25 +129,9 @@ function fakes() {
     },
   };
   const post = (id, author, content, extra = {}) => ({ id, author: { username: author.id, ...author }, content, type: 0, attachments: [], ...extra });
-  const fsm = require('fs');
-  const pathm = require('path');
-  const gh = async (args, dir) => {
-    assert.deepStrictEqual(args.slice(0, 2).concat(args.slice(3, 5)), ['issue', 'comment', '--repo', 'o/r']);
-    if (g.ghFails)
-      throw new Error('gh issue comment: HTTP 403');
-    let body = fsm.readFileSync(args[args.indexOf('--body-file') + 1], 'utf8');
-    args.forEach((a, i) => {
-      if (args[i - 1] !== '--attach')
-        return;
-      assert.ok(fsm.existsSync(pathm.join(dir, a)));
-      g.uploads.push(a.slice(2));
-      body = body.split('(' + a + ')').join('(https://uploaded/' + a.slice(2) + ')');
-    });
-    g.comments.push(body);
-  };
   const warnings = [];
   g.warnings = warnings;
-  return { d, g, github, post, run: () => bugs.run({ github, context: { repo: { owner: 'o', repo: 'r' } }, core: { info() {}, warning: w => warnings.push(w) }, gh }) };
+  return { d, g, github, post, run: () => bugs.run({ github, context: { repo: { owner: 'o', repo: 'r' } }, core: { info() {}, warning: w => warnings.push(w) } }) };
 }
 
 // Ids as Discord makes them now: the milliseconds since 2015 in the top bits, n counting on from there.
@@ -224,77 +205,20 @@ test('run: a post older than a day is filed without a word, its replies still ta
   assert.strictEqual(readMarker(g.issues[0].body, 'synced'), '150');
 });
 
-const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
-const EXE = Buffer.from('MZ\x90\x00 this program cannot be run in DOS mode', 'latin1');
-
-test('only files whose first bytes match their kind are uploaded', () => {
-  assert.strictEqual(bugs.fileKind('shot.PNG', PNG), 'image');
-  assert.strictEqual(bugs.fileKind('shot.png', EXE), null);
-  assert.strictEqual(bugs.fileKind('tool.exe', EXE), null);
-  assert.strictEqual(bugs.fileKind('noext', PNG), null);
-  assert.strictEqual(bugs.fileKind('a.jpg', Buffer.from([0xff, 0xd8, 0xff, 0xe0])), 'image');
-  assert.strictEqual(bugs.fileKind('a.webp', Buffer.from('RIFF\x10\x00\x00\x00WEBPVP8 ', 'latin1')), 'image');
-  assert.strictEqual(bugs.fileKind('a.mp4', Buffer.from('\x00\x00\x00\x18ftypmp42', 'latin1')), 'video');
-  assert.strictEqual(bugs.fileKind('client.log', Buffer.from('line one\nline two\n')), 'text');
-  assert.strictEqual(bugs.fileKind('client.log', EXE.subarray(0, 4)), null);
-  assert.strictEqual(bugs.localName('7', 0, '../My shot (1).png'), '7-0-.._My_shot__1_.png');
-  const files = [{ name: 'a [b].png', kind: 'image', file: 'f1.png' }, { name: 'v.mp4', kind: 'video', file: 'f2.mp4' }, { name: 'c.log', kind: 'text', text: 'boom' }];
-  assert.strictEqual(bugs.filesMarkdown(files, true), '![a b.png](./f1.png)\n\n![](./f2.mp4)\n\n**c.log**\n\n```text\nboom\n```');
-  assert.strictEqual(bugs.filesMarkdown(files.slice(0, 1), false), 'a b.png (in Discord)');
-});
-
-test('run: attachments are uploaded with the comment, earlier issues get theirs later, a failed upload names them', async () => {
+test('run: attachments stay in Discord, the issue and the replies comment name them', async () => {
   Object.assign(process.env, { DISCORD_BOT_TOKEN: 'x', DISCORD_BUG_CHANNEL_ID: 'F', DISCORD_BUG_AFTER: '', DISCORD_COMMAND_ROLE_IDS: 'R1' });
   const { d, g, post, run } = fakes();
-  const file = (name, size = 12) => ({ filename: name, size, url: 'https://cdn.discordapp.com/a/' + name });
-  d.cdn.set('old.png', PNG).set('shot.png', PNG).set('fake.png', EXE).set('tool.exe', EXE).set('reply.png', PNG).set('client.log', Buffer.from('NullReferenceException at Foo'));
-  // an issue filed by an earlier version, without the files marker
-  g.issues.push({ number: 1, title: 'Old', body: '<!-- discord-post: 100 -->\n<!-- discord-synced: 100 -->\n<!-- discord-state: open -->\n', labels: [{ name: 'from-discord' }], state: 'open', html_url: 'U' });
-  g.nextNumber = 2;
-  d.posts.set('100', [post('100', { id: 'player' }, 'An old report with a picture', { attachments: [file('old.png')] })]);
-  d.threads.push({ id: '100', parent_id: 'F', name: 'Old', last_message_id: '100' });
+  const file = name => ({ filename: name, size: 12, url: 'https://cdn.discordapp.com/a/' + name });
   const P = fresh(0);
-  d.posts.set(P, [post(P, { id: 'player' }, 'The door is stuck', { attachments: [file('shot.png'), file('fake.png'), file('tool.exe'), file('huge.png', 30e6), file('client.log')] })]);
+  d.posts.set(P, [post(P, { id: 'player' }, 'The door is stuck', { attachments: [file('shot.png')] })]);
   d.threads.push({ id: P, parent_id: 'F', name: 'Door', last_message_id: P });
-  await run();
-  const issue = g.issues[1];
-  assert.strictEqual(readMarker(issue.body, 'files'), 'given');
-  const attached = g.comments.find(c => c.includes(`https://uploaded/${P}-0-shot.png`));
-  assert.ok(attached.startsWith('Attachments of the Discord post:') && attached.includes('NullReferenceException at Foo'));
-  assert.deepStrictEqual(g.uploads.sort(), [`${P}-0-shot.png`, '100-0-old.png'].sort());
-  assert.ok(g.comments.some(c => c.includes('![old.png](https://uploaded/100-0-old.png)')));
-  assert.strictEqual(readMarker(g.issues[0].body, 'files'), 'given');
-
+  await run(); // a download would reach the fake fetch and throw
+  assert.ok(g.issues[0].body.includes('Attachments (in Discord): shot.png'));
   const R = fresh(20);
   d.posts.get(P).push(post(R, { id: 'player' }, '', { attachments: [file('reply.png')] }));
-  d.threads[1].last_message_id = R;
+  d.threads[0].last_message_id = R;
   await run();
-  assert.ok(g.comments.some(c => c.startsWith('New replies') && c.includes(`![reply.png](https://uploaded/${R}-0-reply.png)`)));
-  await run(); // nothing uploaded twice
-  assert.strictEqual(g.uploads.length, 3);
-
-  g.ghFails = true;
-  const S = fresh(30);
-  d.posts.get(P).push(post(S, { id: 'player' }, '', { attachments: [file('reply.png')] }));
-  d.threads[1].last_message_id = S;
-  await run();
-  assert.ok(g.comments.at(-1).startsWith('New replies') && g.comments.at(-1).includes('reply.png (in Discord)'));
-  assert.ok(g.warnings.some(w => w.includes('HTTP 403')));
-
-  // a post's attachments that cannot be uploaded wait: no comment, no marker, and they come once the upload works
-  const Q = fresh(40);
-  d.cdn.set('later.png', PNG);
-  d.posts.set(Q, [post(Q, { id: 'player' }, 'Lights flicker', { attachments: [file('later.png')] })]);
-  d.threads.push({ id: Q, parent_id: 'F', name: 'Lights', last_message_id: Q });
-  const comments = g.comments.length;
-  await run();
-  const later = g.issues.find(i => i.title === 'Lights');
-  assert.strictEqual(readMarker(later.body, 'files'), null);
-  assert.strictEqual(g.comments.length, comments);
-  g.ghFails = false;
-  await run();
-  assert.strictEqual(readMarker(later.body, 'files'), 'given');
-  assert.ok(g.comments.at(-1).includes(`![later.png](https://uploaded/${Q}-0-later.png)`));
+  assert.ok(g.comments.at(-1).includes('(attachments in Discord: reply.png)'));
 });
 
 test('the bot\'s messages: !status a line each, icons by state and priority', () => {

@@ -87,8 +87,10 @@ public class OrdnanceGameplayTests(ITestOutputHelper output)
             var ttv = Dm.@new<obj_item_transfer_valve>(range);
             var one = Dm.@new<obj_item_tank_internals_plasma>(ttv);
             var two = Dm.@new<obj_item_tank_internals_oxygen>(ttv);
-            Fill(Waiting.NoSleep(one.return_air()) as datum_gas_mixture, typeof(datum_gas_plasma), 120, 1500);
-            Fill(Waiting.NoSleep(two.return_air()) as datum_gas_mixture, typeof(datum_gas_oxygen), 240, T20C);
+            // Each tank below tg's TANK_LEAK_PRESSURE, so neither bursts on its own tank tick before the signal; merged, they pass
+            // TANK_FRAGMENT_PRESSURE before the plasma even burns.
+            Fill(Waiting.NoSleep(one.return_air()) as datum_gas_mixture, typeof(datum_gas_plasma), 15, 1500);
+            Fill(Waiting.NoSleep(two.return_air()) as datum_gas_mixture, typeof(datum_gas_oxygen), 80, T20C);
             ttv.tank_one = one;
             ttv.tank_two = two;
             ttv.update_appearance();

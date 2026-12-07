@@ -17,7 +17,7 @@ public enum PortLevel
     /// <summary>Inert, or one of tg's interaction entry points (<see cref="PortIndex.KeyProcs"/>) is not fully translated.</summary>
     Red,
 
-    /// <summary>Live, but some of its own procs are stubs, skeletons, partial or deferred.</summary>
+    /// <summary>Live with some incomplete procs, including an explicitly active partial implementation.</summary>
     Yellow,
 
     /// <summary>Every proc of its own is fully translated.</summary>
@@ -103,15 +103,15 @@ public sealed class PortIndex
             int baseGaps = 0;
             for (; t != null; t = Parent(t))
                 baseGaps += t.Procs.Count(p => !p.Ported);
-            report = new PortReport(path, row.State, LevelOf(row.State, own), own, baseGaps);
+            report = new PortReport(path, row.State, LevelOf(row, own), own, baseGaps);
         }
         _reports[path] = report;
         return report;
     }
 
-    private static PortLevel LevelOf(string state, List<PortProc> own)
+    private static PortLevel LevelOf(TypeRow row, List<PortProc> own)
     {
-        if (state is "inert" or "none" || own.Any(p => !p.Ported && KeyProcs.Contains(p.Name)))
+        if (row.State is "inert" or "none" || own.Any(p => !p.Ported && KeyProcs.Contains(p.Name)))
             return PortLevel.Red;
         return own.All(p => p.Ported) ? PortLevel.Green : PortLevel.Yellow;
     }

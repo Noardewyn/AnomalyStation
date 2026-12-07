@@ -11,33 +11,38 @@ public sealed record GuidebookLoaded(GuidebookData Data, GuidebookSearch Search,
 /// <summary>What a download did since the last frame.</summary>
 public enum WikiDownloadStep { Idle, Running, Cancelled, Failed, Finished }
 
-/// <summary>What the "/tg/station wiki" panel shows: its line, its button, the progress bar and a note (an error in the accent colour).</summary>
-public sealed record WikiPanelView(string Text, string Button, bool ButtonEnabled, bool ShowBar, float Fill, string Note, bool NoteIsError);
+/// <summary>
+/// What the "/tg/station wiki" panel, or a page not downloaded yet, shows: its line (empty: none), its button (drawn in the accent colour when
+/// <paramref name="Highlight"/>), the progress bar and a note (an error in the accent colour).
+/// </summary>
+public sealed record WikiPanelView(string Text, string Button, bool ButtonEnabled, bool ShowBar, float Fill, string Note, bool NoteIsError, bool Highlight = false);
 
 /// <summary>
 /// The guidebook window's steps that need no engine (docs/ai/specs/guidebook.md, "Downloading"), which GuidebookWindow runs and the gameplay
 /// test drives: what a load builds (the downloaded wiki from the cache folder, the game's own pages after it, the search index; off the main
-/// thread), the "/tg/station wiki" panel's words and button, and the download the panel starts, cancels and finishes (after which the window
-/// loads again). The window only polls it each frame and draws what it says.
+/// thread), the "/tg/station wiki" panel's words and button, which download the contents, and a page's own Download, which downloads that page;
+/// one download at a time, started, cancelled and finished here (after which the window loads again). The window only polls it each frame and
+/// draws what it says.
 /// </summary>
 public sealed class GuidebookWiki
 {
     /// <summary>The guidebook's cache folder: the downloaded wiki is <c>wiki/</c> in it.</summary>
     public const string CacheFolder = "user://guidebook";
 
-    public const string IdleText = "The wiki's pages are downloaded from wiki.tgstation13.org when you ask. Downloading sends your IP address to that site.";
-    public const string DownloadButton = "Download the wiki", AgainButton = "Download again", CancelButton = "Cancel";
+    public const string DownloadButton = "Get guides from the wiki", AgainButton = "Update the list", CancelButton = "Cancel";
+    public const string PageButton = "Download this guide";
+    public const string PageText = "This guide is on the /tg/station wiki and has not been downloaded yet. Once downloaded, it stays on your computer.";
 
     private readonly Func<byte[], WikiPicture> _picture;
     private readonly Func<WikiClient> _client;
     private readonly IReadOnlyList<string> _titles;
-    private Task<WikiDownloadResult> _download;
+    private Task<string> _download;
     private CancellationTokenSource _cancel;
 
     /// <param name="root">The cache folder as a path on disk.</param>
     /// <param name="picture">A downloaded picture to the file to keep (the window's Godot Image code).</param>
     /// <param name="client">Makes the client a download uses; null: the network.</param>
-    /// <param name="titles">The pages to download; null: <see cref="GuidebookWikiPages.Titles"/>.</param>
+    /// <param name="titles">The pages the contents list; null: <see cref="GuidebookWikiPages.Titles"/>.</param>
     public GuidebookWiki(string root, Func<byte[], WikiPicture> picture, Func<WikiClient> client = null, IReadOnlyList<string> titles = null)
     {
         Root = root;
@@ -105,16 +110,25 @@ public sealed class GuidebookWiki
     // ---- downloading
 
     public bool Downloading => _download != null;
+    /// <summary>The page being downloaded; null while the contents are, or nothing is.</summary>
+    public string DownloadingPage { get; private set; }
     /// <summary>The download's progress (the last one's once it is over).</summary>
     public WikiDownloadProgress Progress { get; private set; }
-    /// <summary>What the panel says about the last download (cancelled, failed); null when there is nothing to say.</summary>
+    /// <summary>What the panel says about the last download of the contents (cancelled, failed); null when there is nothing to say.</summary>
     public string Note { get; private set; }
     public bool NoteIsError { get; private set; }
-    /// <summary>The last download that finished.</summary>
-    public WikiDownloadResult LastResult { get; private set; }
+    /// <summary>What a page says about its last download (cancelled, failed), and which page; null when there is nothing to say.</summary>
+    public (string Title, string Text, bool IsError)? PageNote { get; private set; }
+    /// <summary>What the last download that finished did, for the log.</summary>
+    public string LastResult { get; private set; }
 
-    /// <summary>The panel's Download: starts a download off the calling thread; false while one runs or the pages are being read (a download would replace them under the reader).</summary>
-    public bool StartDownload(string today)
+    /// <summary>The panel's button: downloads the contents off the calling thread; false while a download runs or the pages are being read.</summary>
+    public bool StartDownload(string today) => Start(null, today);
+
+    /// <summary>A page's Download: downloads that page off the calling thread; false while a download runs or the pages are being read.</summary>
+    public bool StartPageDownload(string title) => Start(title, null);
+
+    private bool Start(string page, string today)
     {
         if (Downloading || Loading != null)
             return false;
@@ -128,61 +142,90 @@ public sealed class GuidebookWiki
         _download = Task.Run(async () =>
         {
             using (client)
-                return await downloader.RunAsync(root, today, cancel).ConfigureAwait(false);
+            {
+                if (page == null)
+                {
+                    GuidebookIndex index = await downloader.RunIndexAsync(root, today, cancel).ConfigureAwait(false);
+                    return $"listed {index.Pages.Count} pages ({index.Skipped.Count} not on the wiki)";
+                }
+                WikiPageResult result = await downloader.RunPageAsync(root, page, cancel).ConfigureAwait(false);
+                return $"downloaded \"{page}\" with {result.Pictures} pictures ({result.SkippedPictures} left out)";
+            }
         });
-        (Note, NoteIsError) = (null, false);
+        DownloadingPage = page;
+        if (page == null)
+            (Note, NoteIsError) = (null, false);
+        else
+            PageNote = null;
         return true;
     }
 
-    /// <summary>The panel's Cancel, and leaving the game: the download stops and the earlier one stays.</summary>
+    /// <summary>Cancel, and leaving the game: the download stops and the files written before stay.</summary>
     public void Cancel() => _cancel?.Cancel();
 
-    /// <summary>Called each frame: what the download did. <see cref="WikiDownloadStep.Finished"/> means the new pages are written and the window loads again.</summary>
+    /// <summary>Called each frame: what the download did. <see cref="WikiDownloadStep.Finished"/> means its files are written and the window loads again.</summary>
     public WikiDownloadStep StepDownload()
     {
         if (_download == null)
             return WikiDownloadStep.Idle;
         if (!_download.IsCompleted)
             return WikiDownloadStep.Running;
-        Task<WikiDownloadResult> done = _download;
+        Task<string> done = _download;
+        string page = DownloadingPage;
         _download = null;
+        DownloadingPage = null;
         _cancel.Dispose();
         _cancel = null;
-        if (done.IsCanceled || done.Exception?.GetBaseException() is OperationCanceledException)
+        (string text, bool error, WikiDownloadStep step) = done.IsCanceled || done.Exception?.GetBaseException() is OperationCanceledException
+            ? ("The download was cancelled; nothing was changed.", false, WikiDownloadStep.Cancelled)
+            : done.IsFaulted
+                ? ("The download failed: " + (done.Exception?.GetBaseException().Message ?? "unknown error"), true, WikiDownloadStep.Failed)
+                : (null, false, WikiDownloadStep.Finished);
+        if (step == WikiDownloadStep.Finished)
         {
-            (Note, NoteIsError) = ("The download was cancelled; nothing was changed.", false);
-            return WikiDownloadStep.Cancelled;
+            LastResult = done.Result;
+            if (page == null)
+                WikiError = null;
         }
-        if (done.IsFaulted)
-        {
-            (Note, NoteIsError) = ("The download failed: " + (done.Exception?.GetBaseException().Message ?? "unknown error"), true);
-            return WikiDownloadStep.Failed;
-        }
-        LastResult = done.Result;
-        (Note, NoteIsError, WikiError) = (null, false, null);
-        return WikiDownloadStep.Finished;
+        else if (page == null)
+            (Note, NoteIsError) = (text, error);
+        else
+            PageNote = (page, text, error);
+        return step;
     }
 
-    // ---- the panel
+    // ---- the panel and a page not downloaded yet
 
     /// <summary>What the panel shows now, given the guidebook loaded (null while the first load runs).</summary>
     public WikiPanelView Panel(GuidebookData data)
     {
-        if (Downloading)
+        if (Downloading && DownloadingPage == null)
         {
             (string text, float fill) = Progress.Describe();
             return new WikiPanelView(text, CancelButton, true, true, fill, null, false);
         }
-        int pages = data?.Index.Pages.Count(p => !GuidebookGenerated.IsGenerated(p)) ?? 0;
-        string line = pages > 0
-            ? $"{pages} pages downloaded from wiki.tgstation13.org on {data.Index.Scraped}, under {data.Index.Licence}. Downloading again sends your IP address to that site."
-            : IdleText;
+        var wiki = data?.Index.Pages.Select((p, i) => (p, i)).Where(x => !GuidebookGenerated.IsGenerated(x.p)).ToList() ?? new();
+        int downloaded = wiki.Count(x => !data.Pages[x.i].NotDownloaded);
+        string line = wiki.Count > 0 ? $"{wiki.Count} guides from wiki.tgstation13.org, listed on {data.Index.Scraped}; {downloaded} downloaded." : "";
         string note = Note;
         if (note == null && WikiError != null)
-            note = "The downloaded wiki could not be read (" + WikiError + "). Download it again.";
+            note = "The downloaded wiki could not be read (" + WikiError + "). Get the guides again.";
         List<string> skipped = data?.Index.Skipped;
-        if (note == null && pages > 0 && skipped?.Count > 0)
-            note = $"{skipped.Count} pages could not be downloaded: " + string.Join("; ", skipped.Take(5)) + (skipped.Count > 5 ? "…" : "");
-        return new WikiPanelView(line, pages > 0 ? AgainButton : DownloadButton, Loading == null, false, 0, note, NoteIsError || (Note == null && WikiError != null));
+        if (note == null && wiki.Count > 0 && skipped?.Count > 0)
+            note = $"{skipped.Count} {(skipped.Count == 1 ? "guide is" : "guides are")} not on the wiki: " + string.Join("; ", skipped.Take(5)) + (skipped.Count > 5 ? "…" : "");
+        return new WikiPanelView(line, wiki.Count > 0 ? AgainButton : DownloadButton, Loading == null && !Downloading, false, 0, note,
+            NoteIsError || (Note == null && WikiError != null), Highlight: wiki.Count == 0);
+    }
+
+    /// <summary>What a page the contents list but that is not downloaded yet shows above its text: a line, Download (Cancel while it downloads) and its progress.</summary>
+    public WikiPanelView PageView(string title)
+    {
+        if (DownloadingPage == title)
+        {
+            (string text, float fill) = Progress.Describe();
+            return new WikiPanelView(text, CancelButton, true, true, fill, null, false);
+        }
+        (string Title, string Text, bool IsError)? note = PageNote is { } n && n.Title == title ? n : null;
+        return new WikiPanelView(PageText, PageButton, !Downloading && Loading == null, false, 0, note?.Text, note?.IsError ?? false, Highlight: true);
     }
 }

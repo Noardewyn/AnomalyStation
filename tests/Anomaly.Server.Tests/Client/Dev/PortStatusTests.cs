@@ -63,7 +63,13 @@ public class PortStatusTests
         _out.WriteLine($"{index.TypeCount} types in {watch.ElapsedMilliseconds} ms");
         Assert.True(index.TypeCount > 40000);
 
-        Assert.Equal(PortLevel.Red, index.Of("/obj/item/spellbook").Level); // inert at the index's commit, the wizard's (the vending machines were the example until S2, the holopad until silicons SI4, the Ripley until its AI and MMI pilots)
+        foreach (string wizardType in new[] { "/obj/item/spellbook", "/datum/antagonist/wizard" })
+        {
+            PortReport wizard = index.Of(wizardType);
+            Assert.Equal("live", wizard.State);
+            Assert.Equal(PortLevel.Green, wizard.Level); // every proc of the Wizard and its book is translated
+            Assert.DoesNotContain(wizard.Own, proc => proc.Status == "not translated");
+        }
         // the extinguisher cabinet was the example until gaps ST5 translated its attack_tk, the linen bin until the world's screentips, the
         // bedsheet until the items' screentips
         PortReport photo = index.Of("/obj/item/photo");

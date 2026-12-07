@@ -1,0 +1,346 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/derelict6.dmm tg 1d99bd7f
+size 25 21 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+12,21: /obj/structure/lattice | /obj/structure/broken_flooring/singular/directional/north | /turf/template_noop | /area/space/nearstation
+13,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+12,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,20: /obj/structure/broken_flooring/side/directional/north | /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav
+14,20: /obj/structure/broken_flooring/corner/directional/south | /turf/template_noop | /area/ruin/space/has_grav
+16,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,20: /obj/structure/broken_flooring/pile/directional/south | /turf/template_noop | /area/space/nearstation
+7,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,19: /obj/structure/lattice | /obj/structure/broken_flooring/plating/directional/north{name = "broken plating"} | /turf/template_noop | /area/ruin/space/has_grav
+12,19: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+13,19: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+14,19: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,19: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+16,19: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+17,19: /obj/structure/broken_flooring/plating/directional/east{name = "broken plating"} | /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav
+18,19: /obj/item/stack/sheet/iron | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,18: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+9,18: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+10,18: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+11,18: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+12,18: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+13,18: /obj/structure/broken_flooring/pile/directional/east | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+14,18: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,18: /turf/closed/wall | /area/ruin/space/has_grav
+16,18: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+17,18: /obj/item/stack/rods | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+18,18: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+19,18: /obj/structure/lattice | /obj/structure/broken_flooring/plating/directional/east{name = "broken plating"} | /turf/template_noop | /area/ruin/space/has_grav
+20,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,17: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,17: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,17: /obj/structure/lattice | /obj/structure/broken_flooring/plating/directional/north{name = "broken plating"} | /turf/template_noop | /area/ruin/space/has_grav
+6,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,17: /obj/item/stack/rods | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+9,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+10,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+11,17: /turf/closed/wall | /area/ruin/space/has_grav
+12,17: /obj/machinery/light/broken/directional/west | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+13,17: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+14,17: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,17: /turf/closed/wall | /area/ruin/space/has_grav
+16,17: /obj/structure/closet/emcloset | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+17,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+18,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+19,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+20,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+21,17: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+22,17: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,16: /obj/structure/broken_flooring/singular/directional/south | /turf/template_noop | /area/space/nearstation
+4,16: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+5,16: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,16: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,16: /turf/closed/wall | /area/ruin/space/has_grav
+8,16: /turf/closed/wall | /area/ruin/space/has_grav
+9,16: /turf/closed/wall | /area/ruin/space/has_grav
+10,16: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+11,16: /turf/closed/wall | /area/ruin/space/has_grav
+12,16: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+13,16: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+14,16: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,16: /turf/closed/wall | /area/ruin/space/has_grav
+16,16: /turf/closed/wall | /area/ruin/space/has_grav
+17,16: /turf/closed/wall | /area/ruin/space/has_grav
+18,16: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+19,16: /turf/closed/wall | /area/ruin/space/has_grav
+20,16: /turf/closed/wall | /area/ruin/space/has_grav
+21,16: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+22,16: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+3,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,15: /obj/item/stack/sheet/iron | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+5,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+6,15: /obj/item/stack/rods | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+7,15: /obj/item/stack/sheet/iron | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+8,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+9,15: /obj/effect/decal/remains/human | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+10,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+11,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+12,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+13,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+14,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+17,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+18,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+19,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+20,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+21,15: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+22,15: /obj/item/stack/sheet/iron | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+23,15: /obj/structure/broken_flooring/singular/directional/east | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,14: /obj/structure/lattice | /obj/structure/broken_flooring/corner/directional/north | /turf/template_noop | /area/ruin/space/has_grav
+4,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+5,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+6,14: /obj/structure/broken_flooring/singular/directional/east | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+7,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+8,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+9,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+10,14: /obj/item/stack/sheet/iron | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+11,14: /mob/living/basic/ghost | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+12,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+13,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+14,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+17,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+18,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+19,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+20,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+21,14: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+22,14: /obj/item/stack/rods | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+23,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,13: /obj/structure/lattice | /obj/structure/broken_flooring/corner/directional/west | /turf/template_noop | /area/ruin/space/has_grav
+4,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+5,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+6,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+7,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+8,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+9,13: /obj/machinery/light/broken/directional/south | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+10,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+11,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+12,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+13,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+14,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+17,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+18,13: /obj/machinery/light/broken/directional/south | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+19,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+20,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+21,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+22,13: /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+23,13: /obj/structure/lattice | /obj/structure/broken_flooring/side/directional/east | /turf/template_noop | /area/ruin/space/has_grav
+24,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,13: /obj/structure/broken_flooring/singular/directional/east | /turf/template_noop | /area/space/nearstation
+4,12: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+5,12: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,12: /turf/closed/wall | /area/ruin/space/has_grav
+7,12: /obj/structure/door_assembly/door_assembly_mhatch{name = "broken airlock"} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,12: /turf/closed/wall | /area/ruin/space/has_grav
+9,12: /turf/closed/wall | /area/ruin/space/has_grav
+10,12: /turf/closed/wall | /area/ruin/space/has_grav
+11,12: /turf/closed/wall | /area/ruin/space/has_grav
+12,12: /turf/closed/wall | /area/ruin/space/has_grav
+13,12: /turf/closed/wall | /area/ruin/space/has_grav
+14,12: /turf/closed/wall | /area/ruin/space/has_grav
+15,12: /obj/machinery/door/airlock/public/glass | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,12: /obj/structure/door_assembly/door_assembly_public{name = "broken airlock"} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+17,12: /turf/closed/wall | /area/ruin/space/has_grav
+18,12: /turf/closed/wall | /area/ruin/space/has_grav
+19,12: /turf/closed/wall | /area/ruin/space/has_grav
+20,12: /turf/closed/wall | /area/ruin/space/has_grav
+21,12: /turf/closed/wall | /area/ruin/space/has_grav
+22,12: /turf/closed/wall | /area/ruin/space/has_grav
+23,12: /turf/closed/wall | /area/ruin/space/has_grav
+4,11: /obj/structure/broken_flooring/plating/directional/south{name = "broken plating"} | /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav
+5,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,11: /turf/closed/wall | /area/ruin/space/has_grav
+7,11: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,11: /turf/closed/wall | /area/ruin/space/has_grav
+9,11: /obj/structure/table | /obj/machinery/microwave | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+10,11: /obj/structure/table | /obj/item/storage/box/drinkingglasses | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+11,11: /obj/structure/closet/secure_closet/freezer/fridge/open | /obj/machinery/light/broken/directional/north | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+12,11: /obj/structure/closet/secure_closet/freezer/kitchen | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+13,11: /turf/closed/wall | /area/ruin/space/has_grav
+14,11: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,11: /obj/item/plate | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,11: /obj/item/chair | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+17,11: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+18,11: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+19,11: /obj/machinery/light/broken/directional/north | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+20,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+21,11: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+22,11: /turf/closed/wall | /area/ruin/space/has_grav
+23,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,10: /turf/closed/wall | /area/ruin/space/has_grav
+7,10: /obj/item/stack/tile/iron/base | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,10: /turf/closed/wall | /area/ruin/space/has_grav
+9,10: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+10,10: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+11,10: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+12,10: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+13,10: /obj/structure/table_frame | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+14,10: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,10: /obj/item/kitchen/fork | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,10: /obj/structure/lattice | /obj/structure/broken_flooring/plating/directional/west{name = "broken plating"} | /turf/template_noop | /area/ruin/space/has_grav
+17,10: /obj/structure/table/wood | /obj/item/shard | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+18,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+19,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+20,10: /obj/structure/table/wood | /obj/item/plate | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+21,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+22,10: /turf/closed/wall | /area/ruin/space/has_grav
+23,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,9: /obj/structure/broken_flooring/pile/directional/east | /turf/template_noop | /area/space/nearstation
+3,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,9: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,9: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,9: /turf/closed/wall | /area/ruin/space/has_grav
+9,9: /obj/structure/table | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+10,9: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+11,9: /mob/living/basic/ghost | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+12,9: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+13,9: /obj/structure/table | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+14,9: /obj/item/chair/stool/bar | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+16,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,9: /obj/item/stack/tile/iron/base | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+18,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+19,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,9: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+21,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+22,9: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+3,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,8: /turf/closed/wall | /area/ruin/space/has_grav
+9,8: /obj/structure/table | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+10,8: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+11,8: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+12,8: /obj/item/food/donkpocket | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+13,8: /obj/structure/table | /obj/item/shard | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+14,8: /obj/structure/chair/stool/bar/directional/west | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,8: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+17,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+18,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+19,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+20,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+21,8: /obj/structure/lattice | /obj/item/stack/sheet/iron | /turf/template_noop | /area/space/nearstation
+22,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,7: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,7: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,7: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,7: /turf/closed/wall | /area/ruin/space/has_grav
+9,7: /obj/machinery/light/broken/directional/west | /obj/structure/table_frame | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+10,7: /obj/item/stack/sheet/iron | /obj/item/clothing/head/utility/chefhat | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+11,7: /obj/item/plate | /obj/effect/decal/remains/human | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+12,7: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+13,7: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+14,7: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,7: /obj/item/kitchen/fork | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+16,7: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+17,7: /obj/structure/table_frame/wood | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+18,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,7: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+20,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,6: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,6: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+9,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+10,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+11,6: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+12,6: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+13,6: /obj/structure/table_frame | /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+14,6: /obj/item/chair/stool/bar | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,6: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+16,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,6: /obj/item/chair | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+18,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+19,6: /obj/structure/lattice | /obj/item/shard | /turf/template_noop | /area/space/nearstation
+20,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,6: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+3,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,5: /obj/item/stack/sheet/iron | /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+9,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+10,5: /obj/item/stack/tile/iron/base | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+11,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+12,5: /turf/open/floor/iron/cafeteria/airless | /area/ruin/space/has_grav
+13,5: /turf/closed/wall | /area/ruin/space/has_grav
+14,5: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav
+15,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+16,5: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+17,5: /obj/structure/broken_flooring/plating/directional/west{name = "broken plating"} | /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav
+18,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,4: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+6,4: /obj/item/stack/tile/iron/base | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,4: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,4: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+9,4: /obj/structure/girder | /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+10,4: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+11,4: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+12,4: /turf/closed/wall | /area/ruin/space/has_grav
+13,4: /turf/closed/wall | /area/ruin/space/has_grav
+14,4: /turf/closed/wall | /area/ruin/space/has_grav
+15,4: /turf/closed/wall | /area/ruin/space/has_grav
+16,4: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+17,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,3: /obj/structure/broken_flooring/plating/directional/south{name = "broken plating"} | /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav
+6,3: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+7,3: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+8,3: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+9,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+12,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,3: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+3,2: /obj/structure/broken_flooring/pile/directional/west | /turf/template_noop | /area/space/nearstation
+6,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+12,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,2: /obj/structure/broken_flooring/pile/directional/north | /turf/template_noop | /area/space/nearstation
+11,1: /obj/structure/lattice | /obj/structure/broken_flooring/singular/directional/north | /turf/template_noop | /area/space/nearstation
+12,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation

@@ -1,0 +1,1383 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/anomaly_research.dmm tg 1d99bd7f
+size 52 36 1
+chunk 32
+default /turf/closed/mineral/snowmountain/cavern | /area/misc/anomaly_research
+
+[chunk 1 1 1]
+1,32: /turf/template_noop | /area/space
+14,32: /turf/closed/wall | /area/misc/anomaly_research
+15,32: /obj/structure/table/reinforced | /obj/item/storage/toolbox/mechanical | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/iron/white | /area/misc/anomaly_research
+16,32: /obj/machinery/autolathe | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+17,32: /obj/machinery/light/warm/no_nightlight/directional/north | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,32: /obj/structure/rack | /obj/item/stack/sheet/mineral/plasma/five | /obj/item/stack/sheet/iron/twenty | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+19,32: /turf/closed/wall | /area/misc/anomaly_research
+20,32: /turf/closed/wall | /area/misc/anomaly_research
+21,32: /turf/closed/wall | /area/misc/anomaly_research
+22,32: /turf/closed/wall | /area/misc/anomaly_research
+23,32: /turf/closed/wall | /area/misc/anomaly_research
+24,32: /obj/structure/table/reinforced | /obj/machinery/chem_mass_spec | /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+25,32: /obj/structure/table/reinforced | /obj/machinery/reagentgrinder | /obj/item/book/manual/wiki/chemistry{pixel_x = -4; pixel_y = 4} | /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+26,32: /obj/structure/table/glass | /obj/item/paperwork/research | /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+27,32: /obj/structure/table/glass | /obj/item/paper_bin | /obj/item/pen | /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+28,32: /obj/effect/spawner/random/trash/bin | /obj/effect/turf_decal/siding/white | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+29,32: /turf/closed/wall | /area/misc/anomaly_research
+30,32: /turf/closed/wall | /area/misc/anomaly_research
+31,32: /turf/closed/wall | /area/misc/anomaly_research
+32,32: /turf/closed/wall | /area/misc/anomaly_research
+1,31: /turf/template_noop | /area/space
+13,31: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,31: /turf/closed/wall | /area/misc/anomaly_research
+15,31: /obj/structure/table/reinforced | /obj/item/stack/sheet/glass/fifty | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+16,31: /obj/structure/chair/office{dir = 8} | /obj/effect/turf_decal/tile/purple/half/contrasted | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+17,31: /obj/effect/turf_decal/tile/purple/half/contrasted | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,31: /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+19,31: /obj/machinery/door/airlock/research/glass{name = "Pharmacy"} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+20,31: /obj/effect/turf_decal/siding/purple{dir = 9} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+21,31: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/machinery/light/warm/no_nightlight/directional/north | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+22,31: /obj/effect/turf_decal/siding/purple{dir = 5} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+23,31: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/misc/anomaly_research
+24,31: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+25,31: /obj/item/paper/fluff/ruins/anomaly_research/stabilizer | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+26,31: /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+27,31: /obj/structure/chair/office{dir = 1} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+28,31: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+29,31: /obj/machinery/door/airlock/maintenance{name = "Mining Station Maintenance"} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+30,31: /obj/effect/spawner/random/trash/botanical_waste | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+31,31: /obj/machinery/light/small/empty/directional/north | /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /obj/item/reagent_containers/cup/bottle/wittel | /obj/effect/spawner/random/trash/grime | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+32,31: /obj/structure/reagent_dispensers/plumbed | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/plating | /area/misc/anomaly_research
+6,30: /obj/structure/flora/tree/pine/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+7,30: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+8,30: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+9,30: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,30: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,30: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,30: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,30: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,30: /turf/closed/wall | /area/misc/anomaly_research
+15,30: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/misc/anomaly_research
+16,30: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/misc/anomaly_research
+17,30: /obj/effect/spawner/structure/window | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/misc/anomaly_research
+18,30: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/misc/anomaly_research
+19,30: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/misc/anomaly_research
+20,30: /obj/effect/turf_decal/siding/purple{dir = 8} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+21,30: /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /obj/effect/turf_decal/trimline/purple | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+22,30: /obj/effect/turf_decal/siding/purple{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+23,30: /obj/machinery/duct | /obj/machinery/door/airlock/research/glass{name = "Pharmacy"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+24,30: /obj/structure/sink/kitchen/directional/west | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+25,30: /obj/structure/table/reinforced | /obj/item/reagent_containers/cup/beaker | /obj/item/reagent_containers/cup/beaker{pixel_x = 5} | /obj/item/reagent_containers/cup/beaker{pixel_x = -5; pixel_y = 6} | /obj/effect/turf_decal/siding/white | /obj/effect/turf_decal/siding/white{dir = 1} | /obj/effect/turf_decal/siding/white{dir = 8} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+26,30: /obj/structure/table/reinforced | /obj/item/reagent_containers/cup/beaker/meta | /obj/item/anomaly_releaser | /obj/effect/turf_decal/siding/white | /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+27,30: /obj/structure/table/reinforced | /obj/item/reagent_containers/syringe/bluespace | /obj/item/clothing/glasses/science | /obj/effect/turf_decal/siding/white | /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+28,30: /obj/structure/table/reinforced | /obj/structure/chem_separator | /obj/machinery/light/warm/no_nightlight/directional/east | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /obj/effect/turf_decal/siding/white | /obj/effect/turf_decal/siding/white{dir = 1} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+29,30: /obj/machinery/duct | /obj/structure/sign/warning/chem_diamond | /turf/closed/wall | /area/misc/anomaly_research
+30,30: /obj/machinery/duct | /obj/structure/rack | /obj/item/reagent_containers/cup/bottle/ethanol{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/bottle/chlorine{pixel_x = 1} | /obj/item/reagent_containers/cup/bottle/carbon{pixel_x = 7; pixel_y = 3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+31,30: /obj/machinery/duct | /obj/structure/rack | /obj/item/reagent_containers/cup/bottle/nitrogen{pixel_x = 7; pixel_y = 3} | /obj/item/reagent_containers/cup/bottle/oxygen{pixel_x = 1} | /obj/item/reagent_containers/cup/bottle/mercury{pixel_x = -5; pixel_y = 3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+32,30: /obj/machinery/duct | /obj/structure/rack | /obj/item/reagent_containers/cup/bottle/iron{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/bottle/multiver{pixel_x = 1} | /obj/item/reagent_containers/cup/bottle/acidic_buffer{pixel_x = 7; pixel_y = 3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+6,29: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+7,29: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+8,29: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,29: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,29: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+11,29: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+12,29: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+13,29: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+14,29: /turf/closed/wall | /area/misc/anomaly_research
+15,29: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+16,29: /obj/structure/table/reinforced | /obj/item/storage/box/gloves | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+17,29: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,29: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+19,29: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+20,29: /obj/effect/turf_decal/siding/purple{dir = 10} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+21,29: /obj/effect/turf_decal/siding/purple | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+22,29: /obj/effect/turf_decal/siding/purple{dir = 6} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+23,29: /obj/effect/spawner/structure/window | /obj/machinery/duct | /turf/open/floor/plating | /area/misc/anomaly_research
+24,29: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+25,29: /obj/effect/turf_decal/tile/yellow/half | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+26,29: /obj/effect/turf_decal/tile/yellow/half | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+27,29: /obj/effect/turf_decal/tile/yellow/half | /turf/open/floor/iron/white | /area/misc/anomaly_research
+28,29: /obj/machinery/chem_heater/withbuffer | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted | /turf/open/floor/iron/white | /area/misc/anomaly_research
+29,29: /obj/machinery/duct | /turf/closed/wall | /area/misc/anomaly_research
+30,29: /turf/closed/wall | /area/misc/anomaly_research
+31,29: /turf/closed/wall | /area/misc/anomaly_research
+32,29: /turf/closed/wall | /area/misc/anomaly_research
+6,28: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+7,28: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,28: /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,28: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,28: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+11,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_dark | /area/misc/anomaly_research
+12,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_dark | /area/misc/anomaly_research
+13,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_dark | /area/misc/anomaly_research
+14,28: /obj/machinery/door/airlock/research | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+15,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+16,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+17,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+19,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+20,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+21,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+22,28: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+23,28: /obj/effect/spawner/structure/window | /obj/machinery/duct | /turf/open/floor/plating | /area/misc/anomaly_research
+24,28: /obj/effect/spawner/structure/window | /obj/machinery/duct | /turf/open/floor/plating | /area/misc/anomaly_research
+25,28: /obj/effect/spawner/structure/window | /obj/machinery/duct | /turf/open/floor/plating | /area/misc/anomaly_research
+26,28: /obj/effect/spawner/structure/window | /obj/machinery/duct | /turf/open/floor/plating | /area/misc/anomaly_research
+27,28: /obj/effect/spawner/structure/window | /obj/machinery/duct | /turf/open/floor/plating | /area/misc/anomaly_research
+28,28: /obj/effect/spawner/structure/window | /obj/machinery/duct | /turf/open/floor/plating | /area/misc/anomaly_research
+29,28: /obj/machinery/duct | /turf/closed/wall | /area/misc/anomaly_research
+30,28: /obj/machinery/research/anomaly_refinery | /obj/effect/turf_decal/stripes/white/line | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+31,28: /obj/structure/table/reinforced | /obj/effect/turf_decal/stripes/white/line | /obj/item/bag_of_holding_inert | /obj/item/storage/box/gloves | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+32,28: /obj/structure/table/reinforced | /obj/item/anomaly_neutralizer | /obj/effect/turf_decal/stripes/white/line | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+6,27: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,27: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,27: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,27: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,27: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+11,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_dark | /area/misc/anomaly_research
+12,27: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+13,27: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+14,27: /turf/closed/wall | /area/misc/anomaly_research
+15,27: /turf/closed/wall | /area/misc/anomaly_research
+16,27: /obj/structure/sign/warning/test_chamber | /turf/closed/wall | /area/misc/anomaly_research
+17,27: /obj/machinery/door/airlock/research/glass | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,27: /obj/structure/sign/warning/no_smoking | /turf/closed/wall | /area/misc/anomaly_research
+19,27: /turf/closed/wall | /area/misc/anomaly_research
+20,27: /turf/closed/wall | /area/misc/anomaly_research
+21,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+22,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+23,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+24,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+25,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+26,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+27,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+28,27: /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+29,27: /obj/machinery/light/broken/directional/north | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+30,27: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+31,27: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+32,27: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+6,26: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,26: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,26: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,26: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,26: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+11,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_dark | /area/misc/anomaly_research
+12,26: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+13,26: /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,26: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+15,26: /turf/closed/wall | /area/misc/anomaly_research
+16,26: /obj/effect/turf_decal/tile/purple/fourcorners | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+17,26: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,26: /obj/machinery/light/warm/no_nightlight/directional/north | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+19,26: /obj/effect/turf_decal/tile/purple/fourcorners | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+20,26: /turf/closed/wall | /area/misc/anomaly_research
+21,26: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+22,26: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+23,26: /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+24,26: /obj/effect/turf_decal/siding/purple{dir = 9} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+25,26: /obj/structure/chair/office | /obj/effect/turf_decal/siding/purple{dir = 1} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+26,26: /obj/effect/turf_decal/siding/purple{dir = 5} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+27,26: /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+28,26: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+29,26: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+30,26: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+31,26: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+32,26: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+1,25: /turf/template_noop | /area/space
+6,25: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,25: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,25: /turf/closed/wall | /area/misc/anomaly_research
+9,25: /turf/closed/wall | /area/misc/anomaly_research
+10,25: /turf/closed/wall | /area/misc/anomaly_research
+11,25: /obj/machinery/door/airlock/wood/glass | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+12,25: /turf/closed/wall | /area/misc/anomaly_research
+13,25: /turf/closed/wall | /area/misc/anomaly_research
+14,25: /turf/closed/wall | /area/misc/anomaly_research
+15,25: /turf/closed/wall | /area/misc/anomaly_research
+16,25: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+17,25: /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,25: /turf/open/floor/iron/white | /area/misc/anomaly_research
+19,25: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+20,25: /turf/closed/wall | /area/misc/anomaly_research
+21,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+22,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+24,25: /obj/structure/table/reinforced | /obj/item/paper_bin | /obj/item/pen | /obj/effect/turf_decal/siding/purple{dir = 10} | /obj/item/flashlight/lamp | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+25,25: /obj/structure/table/reinforced | /obj/item/taperecorder{pixel_x = 6; pixel_y = 10} | /obj/effect/turf_decal/siding/purple | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+26,25: /obj/structure/table/reinforced | /obj/item/analyzer/ranged | /obj/effect/turf_decal/siding/purple{dir = 6} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+27,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+28,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+29,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+30,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+31,25: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+32,25: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+1,24: /turf/template_noop | /area/space
+6,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,24: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+9,24: /obj/structure/table/wood | /obj/effect/spawner/random/food_or_drink/donkpockets | /obj/effect/spawner/random/food_or_drink/donkpockets{pixel_y = 8} | /obj/effect/spawner/random/food_or_drink/donkpockets{pixel_x = -9; pixel_y = 3} | /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+10,24: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/wood | /area/misc/anomaly_research
+11,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/misc/anomaly_research
+12,24: /obj/structure/table/wood | /turf/open/floor/wood | /area/misc/anomaly_research
+13,24: /obj/item/kirbyplants/random/fullysynthetic{pixel_x = -8; pixel_y = 21} | /turf/open/floor/wood | /area/misc/anomaly_research
+14,24: /obj/structure/fireplace{pixel_x = -32} | /obj/item/kirbyplants/random/fullysynthetic{pixel_x = 10; pixel_y = 19} | /turf/open/floor/wood | /area/misc/anomaly_research
+15,24: /turf/closed/wall | /area/misc/anomaly_research
+16,24: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/table | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+17,24: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/table | /obj/item/stock_parts/micro_laser/ultra | /obj/item/stock_parts/servo/pico | /turf/open/floor/iron/white | /area/misc/anomaly_research
+18,24: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/table | /turf/open/floor/iron/white | /area/misc/anomaly_research
+19,24: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+20,24: /turf/closed/wall | /area/misc/anomaly_research
+21,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+23,24: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+24,24: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+25,24: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+26,24: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+27,24: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+28,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+29,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,24: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+32,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+1,23: /turf/template_noop | /area/space
+6,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,23: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+9,23: /obj/structure/table/wood | /obj/machinery/microwave | /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+10,23: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/misc/anomaly_research
+11,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/misc/anomaly_research
+12,23: /obj/structure/table/wood | /turf/open/floor/wood | /area/misc/anomaly_research
+13,23: /obj/structure/chair/comfy/brown{dir = 8} | /turf/open/floor/wood | /area/misc/anomaly_research
+14,23: /obj/machinery/light/warm/no_nightlight/directional/east | /turf/open/floor/wood | /area/misc/anomaly_research
+15,23: /turf/closed/wall | /area/misc/anomaly_research
+16,23: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/effect/visible_heretic_influence | /turf/open/floor/engine | /area/misc/anomaly_research
+17,23: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/item/anomaly_neutralizer | /turf/open/floor/engine | /area/misc/anomaly_research
+18,23: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/engine | /area/misc/anomaly_research
+19,23: /obj/effect/turf_decal/stripes/line{dir = 5} | /turf/open/floor/engine | /area/misc/anomaly_research
+20,23: /turf/closed/wall | /area/misc/anomaly_research
+21,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+23,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+24,23: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+25,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+26,23: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+27,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+28,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+29,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,23: /turf/closed/wall | /area/misc/anomaly_research
+32,23: /turf/closed/wall | /area/misc/anomaly_research
+1,22: /turf/template_noop | /area/space
+6,22: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,22: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,22: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+9,22: /obj/structure/reagent_dispensers/water_cooler | /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+10,22: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/misc/anomaly_research
+11,22: /turf/open/floor/wood | /area/misc/anomaly_research
+12,22: /obj/structure/table/wood | /obj/item/paper/fluff/ruins/anomaly_research/intro | /turf/open/floor/wood | /area/misc/anomaly_research
+13,22: /obj/structure/table/wood | /turf/open/floor/wood | /area/misc/anomaly_research
+14,22: /turf/open/floor/wood | /area/misc/anomaly_research
+15,22: /turf/closed/wall | /area/misc/anomaly_research
+16,22: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/misc/anomaly_research
+17,22: /obj/machinery/rnd/experimentor | /turf/open/floor/engine | /area/misc/anomaly_research
+18,22: /turf/open/floor/engine | /area/misc/anomaly_research
+19,22: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/item/anomaly_releaser | /turf/open/floor/engine | /area/misc/anomaly_research
+20,22: /turf/closed/wall | /area/misc/anomaly_research
+21,22: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,22: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,22: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+24,22: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+25,22: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+26,22: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+27,22: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+28,22: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+29,22: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,22: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,21: /turf/template_noop | /area/space
+2,21: /turf/template_noop | /area/space
+6,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,21: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+9,21: /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+10,21: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/misc/anomaly_research
+11,21: /obj/effect/turf_decal/siding/wood | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/wood | /area/misc/anomaly_research
+12,21: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood | /area/misc/anomaly_research
+13,21: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood | /area/misc/anomaly_research
+14,21: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood | /area/misc/anomaly_research
+15,21: /turf/closed/wall | /area/misc/anomaly_research
+16,21: /obj/effect/turf_decal/stripes/line{dir = 10} | /turf/open/floor/engine | /area/misc/anomaly_research
+17,21: /obj/effect/turf_decal/stripes/line | /obj/machinery/light/small/directional/south | /turf/open/floor/engine | /area/misc/anomaly_research
+18,21: /obj/effect/turf_decal/stripes/line | /turf/open/floor/engine | /area/misc/anomaly_research
+19,21: /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/engine | /area/misc/anomaly_research
+20,21: /turf/closed/wall | /area/misc/anomaly_research
+21,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,21: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,21: /turf/open/floor/engine | /area/misc/anomaly_research
+24,21: /turf/open/floor/engine | /area/misc/anomaly_research
+25,21: /turf/open/floor/engine | /area/misc/anomaly_research
+26,21: /turf/open/floor/engine | /area/misc/anomaly_research
+27,21: /turf/open/floor/engine | /area/misc/anomaly_research
+28,21: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+29,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+32,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,20: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+2,20: /turf/template_noop | /area/space
+6,20: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,20: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,20: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+9,20: /obj/item/kirbyplants/random | /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+10,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+11,20: /obj/machinery/light/warm/no_nightlight/directional/south | /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+12,20: /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+13,20: /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+14,20: /obj/machinery/jukebox | /turf/open/floor/iron/dark/textured | /area/misc/anomaly_research
+15,20: /turf/closed/wall | /area/misc/anomaly_research
+16,20: /turf/closed/wall | /area/misc/anomaly_research
+17,20: /turf/closed/wall | /area/misc/anomaly_research
+18,20: /turf/closed/wall | /area/misc/anomaly_research
+19,20: /turf/closed/wall | /area/misc/anomaly_research
+20,20: /turf/closed/wall | /area/misc/anomaly_research
+21,20: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,20: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,20: /turf/open/floor/engine | /area/misc/anomaly_research
+24,20: /turf/open/floor/engine | /area/misc/anomaly_research
+25,20: /turf/open/floor/engine | /area/misc/anomaly_research
+26,20: /turf/open/floor/engine | /area/misc/anomaly_research
+27,20: /turf/open/floor/engine | /area/misc/anomaly_research
+28,20: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+29,20: /obj/structure/lattice | /obj/item/anomaly_releaser | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,20: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,20: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+32,20: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,19: /turf/template_noop | /area/space
+6,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,19: /turf/closed/wall | /area/misc/anomaly_research
+9,19: /turf/closed/wall | /area/misc/anomaly_research
+10,19: /obj/machinery/door/airlock/vault | /obj/effect/mapping_helpers/airlock/access/all/science/rd | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+11,19: /turf/closed/wall | /area/misc/anomaly_research
+12,19: /turf/closed/wall | /area/misc/anomaly_research
+13,19: /turf/closed/wall | /area/misc/anomaly_research
+14,19: /turf/closed/wall | /area/misc/anomaly_research
+15,19: /turf/closed/wall | /area/misc/anomaly_research
+16,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+20,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,19: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,19: /turf/open/floor/engine | /area/misc/anomaly_research
+24,19: /turf/open/floor/engine | /area/misc/anomaly_research
+25,19: /obj/effect/spawner/random/big_anomaly | /turf/open/floor/engine | /area/misc/anomaly_research
+26,19: /turf/open/floor/engine | /area/misc/anomaly_research
+27,19: /turf/open/floor/engine | /area/misc/anomaly_research
+28,19: /obj/machinery/door/airlock/vault | /turf/open/floor/engine | /area/misc/anomaly_research
+29,19: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,19: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,19: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+32,19: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,18: /turf/template_noop | /area/space
+5,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+6,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,18: /turf/closed/wall | /area/misc/anomaly_research
+9,18: /obj/machinery/light/small/directional/north | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+10,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+11,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+12,18: /obj/machinery/door/airlock/maintenance{name = "Mining Station Maintenance"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+13,18: /obj/effect/spawner/random/trash/grime | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/misc/anomaly_research
+14,18: /obj/machinery/power/port_gen/pacman/pre_loaded | /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+15,18: /turf/closed/wall | /area/misc/anomaly_research
+16,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+20,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,18: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,18: /turf/open/floor/engine | /area/misc/anomaly_research
+24,18: /turf/open/floor/engine | /area/misc/anomaly_research
+25,18: /turf/open/floor/engine | /area/misc/anomaly_research
+26,18: /turf/open/floor/engine | /area/misc/anomaly_research
+27,18: /turf/open/floor/engine | /area/misc/anomaly_research
+28,18: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+29,18: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,18: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,18: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+32,18: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,17: /turf/template_noop | /area/space
+6,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,17: /turf/closed/wall | /area/misc/anomaly_research
+9,17: /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+10,17: /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+11,17: /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+12,17: /turf/closed/wall | /area/misc/anomaly_research
+13,17: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/misc/anomaly_research
+14,17: /obj/structure/rack | /obj/item/clothing/head/collectable/welding | /obj/item/weldingtool/largetank | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+15,17: /turf/closed/wall | /area/misc/anomaly_research
+16,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,17: /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+20,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,17: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,17: /turf/open/floor/engine | /area/misc/anomaly_research
+24,17: /turf/open/floor/engine | /area/misc/anomaly_research
+25,17: /turf/open/floor/engine | /area/misc/anomaly_research
+26,17: /turf/open/floor/engine | /area/misc/anomaly_research
+27,17: /turf/open/floor/engine | /area/misc/anomaly_research
+28,17: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+29,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+32,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+6,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,16: /turf/closed/wall | /area/misc/anomaly_research
+9,16: /turf/closed/wall | /area/misc/anomaly_research
+10,16: /obj/machinery/door/airlock/external | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+11,16: /obj/structure/sign/warning/cold_temp | /turf/closed/wall | /area/misc/anomaly_research
+12,16: /turf/closed/wall | /area/misc/anomaly_research
+13,16: /obj/item/stack/cable_coil | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/misc/anomaly_research
+14,16: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer4{dir = 8} | /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/plating | /area/misc/anomaly_research
+15,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/closed/wall | /area/misc/anomaly_research
+16,16: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+20,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,16: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+23,16: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+24,16: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+25,16: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+26,16: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+27,16: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+28,16: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+29,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+32,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+5,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+6,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,15: /turf/closed/wall | /area/misc/anomaly_research
+9,15: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,15: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,15: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,15: /turf/closed/wall | /area/misc/anomaly_research
+13,15: /obj/item/storage/box/lights/mixed | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+14,15: /obj/machinery/light/small/empty/directional/east | /obj/effect/spawner/random/trash/garbage | /obj/effect/spawner/random/trash/mopbucket | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+15,15: /turf/closed/wall | /area/misc/anomaly_research
+16,15: /obj/machinery/atmospherics/components/unary/passive_vent/layer2{dir = 1} | /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+20,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+23,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+24,15: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+25,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+26,15: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+27,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+28,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+29,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+5,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+6,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,14: /turf/closed/wall | /area/misc/anomaly_research
+9,14: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,14: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,14: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,14: /turf/closed/wall | /area/misc/anomaly_research
+13,14: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/moisture_trap | /turf/open/floor/plating | /area/misc/anomaly_research
+14,14: /obj/effect/spawner/random/trash/box | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/misc/anomaly_research
+15,14: /turf/closed/wall | /area/misc/anomaly_research
+16,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+20,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+23,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+24,14: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+25,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+26,14: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+27,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+28,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+29,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+31,14: /obj/structure/flora/grass/brown/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+5,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+6,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,13: /turf/closed/wall | /area/misc/anomaly_research
+9,13: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,13: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,13: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,13: /turf/closed/wall | /area/misc/anomaly_research
+13,13: /turf/closed/wall | /area/misc/anomaly_research
+14,13: /turf/closed/wall | /area/misc/anomaly_research
+15,13: /turf/closed/wall | /area/misc/anomaly_research
+16,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+20,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+22,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+23,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+24,13: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+25,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+26,13: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+27,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+28,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+29,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,13: /obj/structure/flora/grass/brown/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+31,13: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+5,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+6,12: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+7,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,12: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 8} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,12: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,12: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 4} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,12: /turf/closed/wall | /area/misc/anomaly_research
+15,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+16,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+30,12: /obj/structure/fence{dir = 4} | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+31,12: /obj/structure/fence/door | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+1,11: /turf/template_noop | /area/space
+5,11: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+6,11: /obj/structure/flora/tree/pine/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+7,11: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+8,11: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,11: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 8} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,11: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,11: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 4} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,11: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,11: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,11: /turf/closed/wall | /area/misc/anomaly_research
+15,11: /turf/closed/wall | /area/misc/anomaly_research
+16,11: /turf/closed/wall | /area/misc/anomaly_research
+17,11: /turf/closed/wall | /area/misc/anomaly_research
+18,11: /turf/closed/wall | /area/misc/anomaly_research
+19,11: /turf/closed/wall/r_wall | /area/misc/anomaly_research
+27,11: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+28,11: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+30,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+31,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+32,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+1,10: /turf/template_noop | /area/space
+5,10: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+6,10: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+7,10: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,10: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,10: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 8} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,10: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,10: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,10: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 1} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,10: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 1} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,10: /turf/closed/wall | /area/misc/anomaly_research
+15,10: /obj/structure/tank_dispenser/oxygen{pixel_x = -1; pixel_y = 2} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+16,10: /obj/machinery/suit_storage_unit | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+17,10: /obj/structure/rack | /obj/item/clothing/shoes/winterboots | /obj/item/clothing/suit/hooded/wintercoat/science | /obj/machinery/light/warm/no_nightlight/directional/north | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+18,10: /obj/machinery/recharge_station | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+19,10: /turf/closed/wall/r_wall | /area/misc/anomaly_research
+20,10: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+21,10: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+22,10: /obj/structure/fluff/fokoff_sign | /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+23,10: /turf/template_noop | /area/space
+24,10: /turf/template_noop | /area/space
+25,10: /turf/template_noop | /area/space
+26,10: /turf/template_noop | /area/space
+27,10: /turf/template_noop | /area/space
+28,10: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+32,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+1,9: /turf/template_noop | /area/space
+5,9: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+6,9: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,9: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,9: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,9: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 8} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,9: /obj/structure/lattice/catwalk | /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,9: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,9: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,9: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,9: /obj/machinery/door/airlock/external | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+15,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+16,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+17,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+18,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+19,9: /obj/machinery/door/airlock/external | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+20,9: /turf/template_noop | /area/space
+21,9: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+22,9: /turf/template_noop | /area/space
+23,9: /turf/template_noop | /area/space
+24,9: /turf/template_noop | /area/space
+25,9: /turf/template_noop | /area/space
+26,9: /turf/template_noop | /area/space
+27,9: /turf/template_noop | /area/space
+28,9: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+29,9: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+32,9: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,8: /turf/template_noop | /area/space
+5,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+6,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,8: /obj/structure/lattice/catwalk | /obj/structure/railing{dir = 10} | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,8: /obj/structure/lattice/catwalk | /obj/structure/railing | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,8: /obj/structure/lattice/catwalk | /obj/structure/railing | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,8: /obj/structure/lattice/catwalk | /obj/structure/railing | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,8: /obj/structure/lattice/catwalk | /obj/structure/railing | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,8: /obj/structure/sign/warning/cold_temp | /turf/closed/wall | /area/misc/anomaly_research
+15,8: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/structure/window/plasma/spawner/directional/south | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+16,8: /obj/effect/turf_decal/stripes/line | /obj/structure/window/plasma/spawner/directional/south | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+17,8: /obj/effect/turf_decal/stripes/line | /obj/structure/window/plasma/spawner/directional/south | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+18,8: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/structure/window/plasma/spawner/directional/south | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+19,8: /turf/closed/wall/r_wall | /area/misc/anomaly_research
+20,8: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+21,8: /turf/template_noop | /area/space
+22,8: /turf/template_noop | /area/space
+23,8: /turf/template_noop | /area/space
+24,8: /turf/template_noop | /area/space
+25,8: /turf/template_noop | /area/space
+26,8: /turf/template_noop | /area/space
+27,8: /turf/template_noop | /area/space
+28,8: /turf/template_noop | /area/space
+29,8: /turf/open/misc/asteroid/snow/airless | /area/misc/anomaly_research
+32,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,7: /turf/template_noop | /area/space
+6,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+7,7: /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,7: /turf/closed/wall | /area/misc/anomaly_research
+15,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+16,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+19,7: /turf/closed/wall/r_wall | /area/misc/anomaly_research
+21,7: /turf/template_noop | /area/space
+22,7: /turf/template_noop | /area/space
+23,7: /turf/template_noop | /area/space
+24,7: /turf/template_noop | /area/space
+25,7: /turf/template_noop | /area/space
+26,7: /turf/template_noop | /area/space
+27,7: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+28,7: /turf/template_noop | /area/space
+29,7: /turf/template_noop | /area/space
+32,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+1,6: /turf/template_noop | /area/space
+7,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+8,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+9,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+10,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+11,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+15,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+16,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+17,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+18,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,6: /turf/template_noop | /area/space
+22,6: /turf/template_noop | /area/space
+23,6: /turf/template_noop | /area/space
+24,6: /turf/template_noop | /area/space
+25,6: /turf/template_noop | /area/space
+26,6: /turf/template_noop | /area/space
+27,6: /turf/template_noop | /area/space
+28,6: /turf/template_noop | /area/space
+29,6: /turf/template_noop | /area/space
+1,5: /turf/template_noop | /area/space
+2,5: /turf/template_noop | /area/space
+11,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+12,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+13,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+14,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+15,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+21,5: /turf/template_noop | /area/space
+22,5: /turf/template_noop | /area/space
+23,5: /turf/template_noop | /area/space
+24,5: /turf/template_noop | /area/space
+25,5: /turf/template_noop | /area/space
+26,5: /turf/template_noop | /area/space
+27,5: /turf/template_noop | /area/space
+28,5: /turf/template_noop | /area/space
+29,5: /turf/template_noop | /area/space
+30,5: /turf/template_noop | /area/space
+1,4: /turf/template_noop | /area/space
+2,4: /turf/template_noop | /area/space
+3,4: /turf/template_noop | /area/space
+20,4: /turf/template_noop | /area/space
+21,4: /turf/template_noop | /area/space
+22,4: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+23,4: /turf/template_noop | /area/space
+24,4: /turf/template_noop | /area/space
+25,4: /turf/template_noop | /area/space
+26,4: /turf/template_noop | /area/space
+27,4: /turf/template_noop | /area/space
+28,4: /turf/template_noop | /area/space
+29,4: /turf/template_noop | /area/space
+30,4: /turf/template_noop | /area/space
+31,4: /turf/template_noop | /area/space
+1,3: /turf/template_noop | /area/space
+2,3: /turf/template_noop | /area/space
+3,3: /turf/template_noop | /area/space
+4,3: /turf/template_noop | /area/space
+19,3: /turf/template_noop | /area/space
+20,3: /turf/template_noop | /area/space
+21,3: /turf/template_noop | /area/space
+22,3: /turf/template_noop | /area/space
+23,3: /turf/template_noop | /area/space
+24,3: /turf/template_noop | /area/space
+25,3: /turf/template_noop | /area/space
+26,3: /turf/template_noop | /area/space
+27,3: /turf/template_noop | /area/space
+28,3: /turf/template_noop | /area/space
+29,3: /turf/template_noop | /area/space
+30,3: /turf/template_noop | /area/space
+31,3: /turf/template_noop | /area/space
+32,3: /turf/template_noop | /area/space
+1,2: /turf/template_noop | /area/space
+2,2: /turf/template_noop | /area/space
+3,2: /turf/template_noop | /area/space
+4,2: /turf/template_noop | /area/space
+5,2: /turf/template_noop | /area/space
+17,2: /turf/template_noop | /area/space
+18,2: /turf/template_noop | /area/space
+19,2: /turf/template_noop | /area/space
+20,2: /turf/template_noop | /area/space
+21,2: /turf/template_noop | /area/space
+22,2: /turf/template_noop | /area/space
+23,2: /turf/template_noop | /area/space
+24,2: /turf/template_noop | /area/space
+25,2: /turf/template_noop | /area/space
+26,2: /turf/template_noop | /area/space
+27,2: /turf/template_noop | /area/space
+28,2: /turf/template_noop | /area/space
+29,2: /turf/template_noop | /area/space
+30,2: /turf/template_noop | /area/space
+31,2: /turf/template_noop | /area/space
+32,2: /turf/template_noop | /area/space
+1,1: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+2,1: /turf/template_noop | /area/space
+3,1: /turf/template_noop | /area/space
+4,1: /turf/template_noop | /area/space
+5,1: /turf/template_noop | /area/space
+6,1: /turf/template_noop | /area/space
+10,1: /turf/template_noop | /area/space
+11,1: /turf/template_noop | /area/space
+12,1: /turf/template_noop | /area/space
+13,1: /turf/template_noop | /area/space
+14,1: /turf/template_noop | /area/space
+15,1: /turf/template_noop | /area/space
+16,1: /turf/template_noop | /area/space
+17,1: /turf/template_noop | /area/space
+18,1: /turf/template_noop | /area/space
+19,1: /turf/template_noop | /area/space
+20,1: /turf/template_noop | /area/space
+21,1: /turf/template_noop | /area/space
+22,1: /turf/template_noop | /area/space
+23,1: /turf/template_noop | /area/space
+24,1: /turf/template_noop | /area/space
+25,1: /turf/template_noop | /area/space
+26,1: /turf/template_noop | /area/space
+27,1: /turf/template_noop | /area/space
+28,1: /turf/template_noop | /area/space
+29,1: /turf/template_noop | /area/space
+30,1: /turf/template_noop | /area/space
+31,1: /turf/template_noop | /area/space
+32,1: /turf/template_noop | /area/space
+
+[chunk 33 1 1]
+33,32: /turf/closed/wall | /area/misc/anomaly_research
+34,32: /turf/closed/wall | /area/misc/anomaly_research
+35,32: /turf/closed/wall | /area/misc/anomaly_research
+36,32: /turf/closed/wall | /area/misc/anomaly_research
+37,32: /turf/closed/wall | /area/misc/anomaly_research
+38,32: /turf/closed/wall | /area/misc/anomaly_research
+52,32: /turf/template_noop | /area/space
+33,31: /turf/closed/wall | /area/misc/anomaly_research
+34,31: /obj/machinery/shower/directional/east | /obj/effect/spawner/random/trash/soap | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+35,31: /obj/machinery/duct | /obj/machinery/light/small/directional/north | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+36,31: /obj/structure/sink/directional | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+37,31: /obj/structure/toilet{pixel_y = 8} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+38,31: /turf/closed/wall | /area/misc/anomaly_research
+39,31: /turf/closed/wall | /area/misc/anomaly_research
+40,31: /turf/closed/wall | /area/misc/anomaly_research
+41,31: /turf/closed/wall | /area/misc/anomaly_research
+42,31: /turf/closed/wall | /area/misc/anomaly_research
+43,31: /turf/closed/wall | /area/misc/anomaly_research
+44,31: /turf/closed/wall | /area/misc/anomaly_research
+45,31: /turf/closed/wall | /area/misc/anomaly_research
+46,31: /turf/closed/wall | /area/misc/anomaly_research
+47,31: /turf/closed/wall | /area/misc/anomaly_research
+48,31: /turf/closed/wall | /area/misc/anomaly_research
+52,31: /turf/template_noop | /area/space
+33,30: /obj/machinery/duct | /turf/closed/wall | /area/misc/anomaly_research
+34,30: /obj/machinery/duct | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+35,30: /obj/machinery/duct | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+36,30: /obj/machinery/duct | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+37,30: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+38,30: /obj/machinery/door/airlock{name = "Unisex Restrooms"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/misc/anomaly_research
+39,30: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+40,30: /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /obj/machinery/recharge_station | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+41,30: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /obj/structure/table/reinforced | /obj/item/anomaly_neutralizer | /obj/item/anomaly_neutralizer | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+42,30: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /obj/structure/table/reinforced | /obj/item/raw_anomaly_core/random{pixel_x = -7} | /obj/machinery/light/small/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,30: /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /obj/structure/table/reinforced | /obj/item/assembly/signaler{pixel_x = 6; pixel_y = 5} | /obj/item/assembly/signaler{pixel_x = -8; pixel_y = 5} | /obj/item/assembly/signaler{pixel_x = -2; pixel_y = 5} | /obj/item/assembly/signaler{pixel_x = 6; pixel_y = 5} | /obj/item/assembly/signaler{pixel_x = -3; pixel_y = 2} | /obj/item/assembly/signaler{pixel_y = 8} | /obj/item/analyzer | /turf/open/floor/iron/white | /area/misc/anomaly_research
+44,30: /turf/closed/wall | /area/misc/anomaly_research
+45,30: /obj/structure/table/wood | /obj/item/toy/plush/slimeplushie | /turf/open/floor/wood | /area/misc/anomaly_research
+46,30: /obj/structure/dresser | /turf/open/floor/wood | /area/misc/anomaly_research
+47,30: /obj/effect/spawner/random/structure/closet_private | /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood | /area/misc/anomaly_research
+48,30: /turf/closed/wall | /area/misc/anomaly_research
+33,29: /turf/closed/wall | /area/misc/anomaly_research
+34,29: /turf/closed/wall | /area/misc/anomaly_research
+35,29: /turf/closed/wall | /area/misc/anomaly_research
+36,29: /turf/closed/wall | /area/misc/anomaly_research
+37,29: /turf/closed/wall | /area/misc/anomaly_research
+38,29: /turf/closed/wall | /area/misc/anomaly_research
+39,29: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+40,29: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+41,29: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+42,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+44,29: /obj/machinery/door/airlock/wood | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/misc/anomaly_research
+45,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/wood | /area/misc/anomaly_research
+46,29: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/wood | /area/misc/anomaly_research
+47,29: /obj/machinery/light/small/directional/east | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/wood | /area/misc/anomaly_research
+48,29: /turf/closed/wall | /area/misc/anomaly_research
+33,28: /obj/effect/turf_decal/stripes/white/line | /obj/structure/tank_dispenser | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+34,28: /obj/effect/turf_decal/stripes/white/line | /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 4} | /obj/machinery/light/broken/directional/north | /obj/effect/turf_decal/box | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+35,28: /obj/effect/turf_decal/stripes/white/line{dir = 9} | /obj/machinery/atmospherics/components/binary/tank_compressor{dir = 8} | /obj/effect/turf_decal/delivery | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+36,28: /obj/machinery/light/broken/directional/north | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+37,28: /obj/item/kirbyplants/random | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+38,28: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/misc/anomaly_research
+39,28: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/machinery/computer/rdconsole/unlocked{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+40,28: /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /obj/structure/chair/office | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+41,28: /obj/effect/turf_decal/tile/purple/half/contrasted | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+42,28: /obj/effect/turf_decal/tile/purple/half/contrasted | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,28: /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /obj/item/kirbyplants/random | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+44,28: /turf/closed/wall | /area/misc/anomaly_research
+45,28: /turf/open/floor/wood | /area/misc/anomaly_research
+46,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood | /area/misc/anomaly_research
+47,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood | /area/misc/anomaly_research
+48,28: /turf/closed/wall | /area/misc/anomaly_research
+33,27: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+34,27: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+35,27: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+36,27: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+37,27: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+38,27: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/misc/anomaly_research
+39,27: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/structure/table/wood | /obj/item/disk/computer/ordnance | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+40,27: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/structure/table/wood | /obj/item/paper_bin | /obj/item/pen | /obj/item/taperecorder{pixel_x = 6; pixel_y = 10} | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+41,27: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/structure/table/wood | /obj/item/paperwork/research | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+42,27: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+43,27: /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /obj/structure/table/wood | /obj/item/anomaly_releaser | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+44,27: /turf/closed/wall | /area/misc/anomaly_research
+45,27: /obj/structure/bed/dogbed | /obj/effect/spawner/random/clothing | /turf/open/floor/wood | /area/misc/anomaly_research
+46,27: /turf/open/floor/wood | /area/misc/anomaly_research
+47,27: /obj/structure/bed/double | /obj/item/bedsheet/rd/double | /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood | /area/misc/anomaly_research
+48,27: /turf/closed/wall | /area/misc/anomaly_research
+33,26: /obj/effect/turf_decal/siding/purple{dir = 9} | /obj/machinery/monkey_recycler | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+34,26: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+35,26: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/structure/chair/office | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+36,26: /obj/effect/turf_decal/siding/purple{dir = 5} | /obj/structure/table/reinforced | /obj/item/anomaly_neutralizer | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+37,26: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+38,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/misc/anomaly_research
+39,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/misc/anomaly_research
+40,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/misc/anomaly_research
+41,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/misc/anomaly_research
+42,26: /obj/machinery/door/airlock/research | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,26: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/misc/anomaly_research
+44,26: /turf/closed/wall | /area/misc/anomaly_research
+45,26: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+46,26: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+47,26: /obj/effect/spawner/structure/window/plasma | /turf/open/floor/plating | /area/misc/anomaly_research
+48,26: /turf/closed/wall | /area/misc/anomaly_research
+52,26: /turf/template_noop | /area/space
+33,25: /obj/effect/turf_decal/siding/purple{dir = 10} | /obj/structure/table/reinforced | /obj/item/storage/box/monkeycubes | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+34,25: /obj/effect/turf_decal/siding/purple | /obj/structure/table/reinforced | /obj/item/melee/baton/security/cattleprod | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+35,25: /obj/effect/turf_decal/siding/purple | /obj/structure/table/reinforced | /obj/item/anomaly_releaser | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+36,25: /obj/effect/turf_decal/siding/purple{dir = 6} | /obj/structure/table/reinforced | /obj/item/reactive_armor_shell | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/misc/anomaly_research
+37,25: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+38,25: /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+39,25: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+40,25: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+41,25: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+42,25: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,25: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+44,25: /turf/closed/wall | /area/misc/anomaly_research
+45,25: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+46,25: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,25: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,25: /turf/template_noop | /area/space
+33,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+34,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+35,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+36,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+37,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+38,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+39,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+40,24: /obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+41,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+42,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron/white | /area/misc/anomaly_research
+44,24: /turf/closed/wall | /area/misc/anomaly_research
+45,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+46,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,24: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,24: /turf/template_noop | /area/space
+33,23: /turf/closed/wall | /area/misc/anomaly_research
+34,23: /turf/closed/wall | /area/misc/anomaly_research
+35,23: /turf/closed/wall | /area/misc/anomaly_research
+36,23: /turf/closed/wall | /area/misc/anomaly_research
+37,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+38,23: /obj/effect/turf_decal/trimline/purple/corner | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+39,23: /obj/effect/turf_decal/trimline/purple/line | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+40,23: /obj/effect/turf_decal/trimline/purple/line | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+41,23: /obj/effect/turf_decal/trimline/purple/line | /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+42,23: /obj/effect/turf_decal/trimline/purple/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/misc/anomaly_research
+44,23: /turf/closed/wall | /area/misc/anomaly_research
+45,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+46,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,23: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,23: /turf/template_noop | /area/space
+36,22: /turf/closed/wall | /area/misc/anomaly_research
+37,22: /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+38,22: /obj/effect/turf_decal/trimline/purple/line{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+39,22: /obj/structure/window/spawner/directional/north | /obj/structure/window/spawner/directional/west | /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/misc/anomaly_research
+40,22: /obj/structure/window/spawner/directional/north | /obj/structure/flora/bush/flowers_br/style_random | /obj/machinery/light/broken/directional/south | /turf/open/floor/grass | /area/misc/anomaly_research
+41,22: /obj/structure/window/spawner/directional/north | /obj/structure/window/spawner/directional/east | /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass | /area/misc/anomaly_research
+42,22: /obj/effect/turf_decal/trimline/purple/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/misc/anomaly_research
+43,22: /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/misc/anomaly_research
+44,22: /turf/closed/wall | /area/misc/anomaly_research
+45,22: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,22: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,22: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,22: /turf/template_noop | /area/space
+33,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+36,21: /turf/closed/wall | /area/misc/anomaly_research
+37,21: /turf/closed/wall | /area/misc/anomaly_research
+38,21: /obj/machinery/door/airlock/research | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+39,21: /turf/closed/wall | /area/misc/anomaly_research
+40,21: /turf/closed/wall | /area/misc/anomaly_research
+41,21: /turf/closed/wall | /area/misc/anomaly_research
+42,21: /obj/machinery/door/airlock/research | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+43,21: /turf/closed/wall | /area/misc/anomaly_research
+44,21: /turf/closed/wall | /area/misc/anomaly_research
+45,21: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,21: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,21: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+33,20: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,20: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+35,20: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+36,20: /obj/structure/sign/warning/cold_temp | /turf/closed/wall | /area/misc/anomaly_research
+37,20: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+38,20: /obj/effect/turf_decal/arrows/red | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+39,20: /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/structure/closet/radiation | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+40,20: /turf/closed/wall | /area/misc/anomaly_research
+41,20: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+42,20: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+43,20: /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+44,20: /turf/closed/wall | /area/misc/anomaly_research
+45,20: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,20: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,20: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,20: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,20: /turf/template_noop | /area/space
+33,19: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,19: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+35,19: /obj/structure/lattice/catwalk | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+36,19: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /obj/machinery/door/airlock/vault | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+37,19: /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/turf_decal/arrows/red{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+38,19: /obj/item/paper/fluff/ruins/anomaly_research/mega_anomally | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+39,19: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/closet/bombcloset | /obj/machinery/light/small/directional/east | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+40,19: /turf/closed/wall | /area/misc/anomaly_research
+41,19: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+42,19: /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+43,19: /obj/structure/rack | /obj/item/clothing/shoes/winterboots | /obj/item/clothing/suit/hooded/wintercoat/science | /obj/item/flashlight | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+44,19: /turf/closed/wall | /area/misc/anomaly_research
+45,19: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,19: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,19: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,19: /turf/template_noop | /area/space
+33,18: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,18: /obj/structure/lattice | /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+36,18: /obj/structure/sign/warning/test_chamber | /turf/closed/wall | /area/misc/anomaly_research
+37,18: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/structure/tank_holder/extinguisher | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+38,18: /obj/effect/turf_decal/stripes/line | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+39,18: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/structure/closet/l3closet | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+40,18: /turf/closed/wall | /area/misc/anomaly_research
+41,18: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/rack | /obj/item/shovel/spade | /obj/item/pickaxe | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+42,18: /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+43,18: /obj/structure/rack | /obj/item/clothing/shoes/winterboots | /obj/item/clothing/suit/hooded/wintercoat/science | /obj/item/flashlight | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+44,18: /turf/closed/wall | /area/misc/anomaly_research
+45,18: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,18: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,18: /turf/template_noop | /area/space
+36,17: /turf/closed/wall | /area/misc/anomaly_research
+37,17: /turf/closed/wall | /area/misc/anomaly_research
+38,17: /turf/closed/wall | /area/misc/anomaly_research
+39,17: /turf/closed/wall | /area/misc/anomaly_research
+40,17: /turf/closed/wall | /area/misc/anomaly_research
+41,17: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/tank_holder/oxygen/yellow | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+42,17: /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+43,17: /obj/structure/rack | /obj/item/clothing/shoes/winterboots | /obj/item/clothing/suit/hooded/wintercoat/science | /obj/item/flashlight | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+44,17: /turf/closed/wall | /area/misc/anomaly_research
+45,17: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,17: /obj/structure/flora/grass/green/style_random | /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,17: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,17: /turf/template_noop | /area/space
+37,16: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,16: /obj/structure/flora/grass/green/style_random | /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,16: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,16: /turf/closed/wall | /area/misc/anomaly_research
+41,16: /obj/effect/turf_decal/stripes/line{dir = 10} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+42,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+43,16: /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+44,16: /turf/closed/wall | /area/misc/anomaly_research
+45,16: /obj/structure/flora/grass/green/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,16: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,16: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,16: /turf/template_noop | /area/space
+35,15: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,15: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,15: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,15: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,15: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,15: /turf/closed/wall | /area/misc/anomaly_research
+41,15: /obj/structure/sign/warning/gas_mask | /turf/closed/wall | /area/misc/anomaly_research
+42,15: /obj/machinery/door/airlock/wood/glass | /turf/open/floor/iron/smooth | /area/misc/anomaly_research
+43,15: /obj/structure/sign/warning/cold_temp | /turf/closed/wall | /area/misc/anomaly_research
+44,15: /turf/closed/wall | /area/misc/anomaly_research
+45,15: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,15: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+49,15: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,15: /turf/template_noop | /area/space
+34,14: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+35,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,14: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,14: /obj/structure/flora/grass/green/style_random | /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,14: /obj/structure/flora/tree/stump | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,14: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+48,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+49,14: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+33,13: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+34,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+35,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,13: /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,13: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,13: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,13: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,13: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,13: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,13: /obj/structure/flora/grass/green/style_random | /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,13: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+48,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+49,13: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+33,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+34,12: /obj/structure/flora/tree/pine/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+35,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,12: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,12: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,12: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,12: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,12: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,12: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,12: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,12: /obj/structure/flora/tree/pine/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+48,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+49,12: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+33,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+34,11: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+35,11: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,11: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,11: /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,11: /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,11: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,11: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,11: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+48,11: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+49,11: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+33,10: /obj/structure/flora/grass/brown/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+34,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+35,10: /obj/structure/statue/snow/snowman | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,10: /obj/structure/flora/tree/pine/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,10: /obj/structure/flora/tree/pine/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,10: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,10: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,10: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,10: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,10: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+48,10: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+49,10: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+33,9: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+34,9: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+35,9: /obj/item/shovel/spade | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,9: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,9: /obj/structure/flora/grass/green/style_random | /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,9: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,9: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,9: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,9: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,9: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,9: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,9: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,9: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,9: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,9: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,9: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+33,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,8: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+35,8: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,8: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,8: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,8: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,8: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,8: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,8: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,8: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,8: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,8: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,8: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,8: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+47,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,8: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,8: /turf/template_noop | /area/space
+33,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+35,7: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+36,7: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+37,7: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+38,7: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,7: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,7: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,7: /obj/structure/flora/grass/green/style_random | /obj/machinery/light/floor | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,7: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,7: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,7: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+45,7: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+46,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+48,7: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+52,7: /turf/template_noop | /area/space
+33,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+35,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+36,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+37,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+38,6: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+39,6: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+40,6: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+41,6: /obj/structure/flora/tree/pine/style_random | /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+42,6: /obj/structure/flora/grass/green/style_random | /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+43,6: /turf/open/misc/asteroid/snow/icemoon | /area/misc/anomaly_research
+44,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+45,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+46,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,6: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+51,6: /turf/template_noop | /area/space
+52,6: /turf/template_noop | /area/space
+33,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+34,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+35,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+36,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+37,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+38,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+39,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+40,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+41,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+42,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+43,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+44,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+45,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+46,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+47,5: /turf/open/lava/plasma/ice_moon | /area/misc/anomaly_research
+51,5: /turf/template_noop | /area/space
+52,5: /turf/template_noop | /area/space
+50,4: /turf/template_noop | /area/space
+51,4: /turf/template_noop | /area/space
+52,4: /turf/template_noop | /area/space
+33,3: /turf/template_noop | /area/space
+49,3: /turf/template_noop | /area/space
+50,3: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+51,3: /turf/template_noop | /area/space
+52,3: /turf/template_noop | /area/space
+33,2: /turf/template_noop | /area/space
+34,2: /turf/template_noop | /area/space
+35,2: /turf/template_noop | /area/space
+49,2: /turf/template_noop | /area/space
+50,2: /turf/template_noop | /area/space
+51,2: /turf/template_noop | /area/space
+52,2: /turf/template_noop | /area/space
+33,1: /turf/template_noop | /area/space
+34,1: /turf/template_noop | /area/space
+35,1: /turf/template_noop | /area/space
+36,1: /turf/template_noop | /area/space
+37,1: /turf/template_noop | /area/space
+38,1: /turf/template_noop | /area/space
+44,1: /turf/template_noop | /area/space
+45,1: /turf/template_noop | /area/space
+46,1: /turf/template_noop | /area/space
+47,1: /turf/template_noop | /area/space
+48,1: /turf/template_noop | /area/space
+49,1: /turf/template_noop | /area/space
+50,1: /turf/template_noop | /area/space
+51,1: /turf/template_noop | /area/space
+52,1: /turf/template_noop | /area/space
+
+[chunk 1 33 1]
+1,36: /turf/template_noop | /area/space
+2,36: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+3,36: /turf/template_noop | /area/space
+4,36: /turf/template_noop | /area/space
+5,36: /turf/template_noop | /area/space
+6,36: /turf/template_noop | /area/space
+7,36: /turf/template_noop | /area/space
+8,36: /turf/template_noop | /area/space
+11,36: /turf/template_noop | /area/space
+12,36: /turf/template_noop | /area/space
+13,36: /turf/template_noop | /area/space
+14,36: /turf/template_noop | /area/space
+15,36: /turf/template_noop | /area/space
+16,36: /turf/template_noop | /area/space
+17,36: /turf/template_noop | /area/space
+18,36: /turf/template_noop | /area/space
+19,36: /turf/template_noop | /area/space
+20,36: /turf/template_noop | /area/space
+21,36: /turf/template_noop | /area/space
+22,36: /turf/template_noop | /area/space
+23,36: /turf/template_noop | /area/space
+24,36: /turf/template_noop | /area/space
+25,36: /turf/template_noop | /area/space
+26,36: /turf/template_noop | /area/space
+27,36: /turf/template_noop | /area/space
+28,36: /turf/template_noop | /area/space
+29,36: /turf/template_noop | /area/space
+30,36: /turf/template_noop | /area/space
+31,36: /turf/template_noop | /area/space
+1,35: /turf/template_noop | /area/space
+2,35: /turf/template_noop | /area/space
+3,35: /turf/template_noop | /area/space
+4,35: /turf/template_noop | /area/space
+5,35: /turf/template_noop | /area/space
+23,35: /turf/template_noop | /area/space
+24,35: /turf/template_noop | /area/space
+25,35: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+26,35: /turf/template_noop | /area/space
+27,35: /turf/template_noop | /area/space
+28,35: /turf/template_noop | /area/space
+1,34: /turf/template_noop | /area/space
+2,34: /turf/template_noop | /area/space
+1,33: /turf/template_noop | /area/space
+14,33: /turf/closed/wall | /area/misc/anomaly_research
+15,33: /turf/closed/wall | /area/misc/anomaly_research
+16,33: /turf/closed/wall | /area/misc/anomaly_research
+17,33: /turf/closed/wall | /area/misc/anomaly_research
+18,33: /turf/closed/wall | /area/misc/anomaly_research
+19,33: /turf/closed/wall | /area/misc/anomaly_research
+23,33: /turf/closed/wall | /area/misc/anomaly_research
+24,33: /turf/closed/wall | /area/misc/anomaly_research
+25,33: /turf/closed/wall | /area/misc/anomaly_research
+26,33: /turf/closed/wall | /area/misc/anomaly_research
+27,33: /turf/closed/wall | /area/misc/anomaly_research
+28,33: /turf/closed/wall | /area/misc/anomaly_research
+29,33: /turf/closed/wall | /area/misc/anomaly_research
+
+[chunk 33 33 1]
+33,36: /turf/template_noop | /area/space
+34,36: /turf/template_noop | /area/space
+35,36: /turf/template_noop | /area/space
+36,36: /turf/template_noop | /area/space
+37,36: /turf/template_noop | /area/space
+38,36: /turf/template_noop | /area/space
+39,36: /turf/template_noop | /area/space
+40,36: /turf/template_noop | /area/space
+41,36: /turf/template_noop | /area/space
+42,36: /turf/template_noop | /area/space
+43,36: /turf/template_noop | /area/space
+44,36: /turf/template_noop | /area/space
+45,36: /turf/template_noop | /area/space
+46,36: /turf/template_noop | /area/space
+47,36: /turf/template_noop | /area/space
+48,36: /turf/template_noop | /area/space
+49,36: /turf/template_noop | /area/space
+50,36: /turf/template_noop | /area/space
+51,36: /turf/template_noop | /area/space
+52,36: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+36,35: /turf/template_noop | /area/space
+37,35: /turf/template_noop | /area/space
+38,35: /turf/template_noop | /area/space
+39,35: /turf/template_noop | /area/space
+40,35: /turf/template_noop | /area/space
+41,35: /turf/template_noop | /area/space
+42,35: /turf/template_noop | /area/space
+43,35: /turf/template_noop | /area/space
+48,35: /turf/template_noop | /area/space
+49,35: /turf/template_noop | /area/space
+50,35: /turf/template_noop | /area/space
+51,35: /turf/template_noop | /area/space
+52,35: /turf/template_noop | /area/space
+40,34: /turf/template_noop | /area/space
+41,34: /obj/effect/spawner/random/environmentally_safe_anomaly/immobile | /turf/template_noop | /area/space/nearstation
+50,34: /turf/template_noop | /area/space
+51,34: /turf/template_noop | /area/space
+52,34: /turf/template_noop | /area/space
+51,33: /turf/template_noop | /area/space
+52,33: /turf/template_noop | /area/space

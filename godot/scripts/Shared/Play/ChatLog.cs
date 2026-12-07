@@ -46,6 +46,9 @@ public sealed class ChatEntry
 
     public IReadOnlyList<ChatSpan> Spans { get; set; }
 
+    /// <summary>The line's alignment, rules and table cells (<see cref="HtmlText.ToPlain(string, List{ChatLink}, List{ChatSpan}, List{HtmlBlock})"/>), or null for plain lines.</summary>
+    public IReadOnlyList<HtmlBlock> Blocks { get; set; }
+
     /// <summary>D184: tg's boxed message's box (<see cref="ChatBox.Of"/>), or null.</summary>
     public ChatBox? Box { get; init; }
 
@@ -194,7 +197,8 @@ public sealed class ChatLog
         }
         var links = new List<ChatLink>();
         var spans = new List<ChatSpan>();
-        string plain = HtmlText.ToPlain(html, links, spans);
+        var blocks = new List<HtmlBlock>();
+        string plain = HtmlText.ToPlain(html, links, spans, blocks);
         var message = new ChatEntry
         {
             Type = string.IsNullOrEmpty(type) ? TypeOf(html) : type,
@@ -202,6 +206,7 @@ public sealed class ChatLog
             Plain = plain,
             Links = links.Count > 0 ? links : null,
             Spans = spans.Count > 0 ? spans : null,
+            Blocks = blocks.Any(b => b.Table >= 0 || b.Rule || b.Align != HtmlAlign.Left) ? blocks : null,
             Box = ChatBox.Of(html, type),
             CreatedAt = now,
         };
@@ -221,6 +226,7 @@ public sealed class ChatLog
         entry.Plain = plain;
         entry.Spans = spans is { Count: > 0 } ? spans : null;
         entry.Links = links is { Count: > 0 } ? links : null;
+        entry.Blocks = null; // the translation's text has none of the original's places
         MarkDirty(_visible.IndexOf(entry));
     }
 

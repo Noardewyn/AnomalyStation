@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign X2 (D316): the whole file but the stat line (stat panels, rules 13), the taskbar flash (window_flash, the
-// client window) and the chat border's icon (icon2html, the chat icons gap). The var block is generated.
+// The syndicate campaign X2 (D316): the whole file but the stat line (stat panels, rules 13) and the taskbar flash (window_flash, the
+// client window). The var block is generated.
 
 // tg: code/controllers/subsystem/polling.dm:1 SUBSYSTEM_DEF(polling)
 public partial class datum_controller_subsystem_polling : datum_controller_subsystem
@@ -210,8 +210,12 @@ public partial class datum_controller_subsystem_polling : datum_controller_subsy
                 string surrounding_icon = null;
                 if (Dm.truthy(chat_text_border_icon))
                 {
-                    // the border's picture: icon2html(image, candidate_mob, extra_classes = "bigicon"), the chat icons gap (not-translated 76)
-                    Dm.Deferred("code/controllers/subsystem/polling.dm:182", "poll_candidates: the chat border's icon2html picture (the chat icons)");
+                    object surrounding_image;
+                    if (!ispath(chat_text_border_icon))
+                        surrounding_image = chat_text_border_icon;
+                    else
+                        surrounding_image = image(chat_text_border_icon);
+                    surrounding_icon = icon2html(surrounding_image, candidate_mob, extra_classes: "bigicon");
                 }
                 string final_message = boxed_message(Dm.text("<span style='text-align:center;display:block'>[] <span style='font-size:1.2em'>[]</span> []\n[]      []      []</span>", surrounding_icon, span_ooc(Dm.str(question)), surrounding_icon, act_jump, act_signup, act_never));
                 to_chat(candidate_mob, final_message);

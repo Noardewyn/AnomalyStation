@@ -142,6 +142,21 @@ public sealed class GuidebookBuilder
     public (GuidebookIndex Index, List<GuidebookPage> Pages) BuildPages(IReadOnlyDictionary<string, ImageRef> images, string downloaded,
         System.Threading.CancellationToken cancel = default)
     {
+        GuidebookIndex index = BuildIndex(downloaded);
+        var pages = new List<GuidebookPage>();
+        foreach (WikiPage wiki in _pages)
+        {
+            cancel.ThrowIfCancellationRequested();
+            pages.Add(BuildPage(wiki, images));
+        }
+        FixAnchors(index, pages, cancel);
+        return (index, pages);
+    }
+
+    /// <summary>The contents: every page's title, file name, group, address and last edit (the pages need no text for it), and the redirects.</summary>
+    /// <param name="downloaded">The day the contents were downloaded, yyyy-MM-dd.</param>
+    public GuidebookIndex BuildIndex(string downloaded)
+    {
         var index = new GuidebookIndex
         {
             Source = Source,
@@ -149,12 +164,11 @@ public sealed class GuidebookBuilder
             LicenceUrl = LicenceUrl,
             Scraped = downloaded,
             Groups = Groups.ToList(),
+            Redirects = new Dictionary<string, string>(_redirects, StringComparer.Ordinal),
         };
-        var pages = new List<GuidebookPage>();
         var files = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (WikiPage wiki in _pages)
         {
-            cancel.ThrowIfCancellationRequested();
             string stem = SafeName(wiki.Title), file = stem;
             for (int n = 2; !files.Add(file); n++)
             {
@@ -169,27 +183,31 @@ public sealed class GuidebookBuilder
                 Url = wiki.Url,
                 Modified = wiki.Modified,
             });
-            var conv = new PageConverter(wiki.Title, Resolve, name => images.TryGetValue(name, out ImageRef r) ? r : null);
-            var page = new GuidebookPage { Title = wiki.Title, Foot = Foot(wiki), Sections = conv.Convert(wiki.Html) };
-            if (page.Sections.Count == 0)
-                page.Sections.Add(new GuidebookSection());
-            if (_aliasesOf.TryGetValue(wiki.Title, out var aliases))
-            {
-                var anchors = new Anchors(page.Sections.Select(x => x.Anchor));
-                var sectionOf = new Dictionary<string, GuidebookSection>(StringComparer.Ordinal);
-                foreach (GuidebookSection section in page.Sections)
-                    sectionOf.TryAdd(section.Anchor, section);
-                foreach ((string alias, string anchor) in aliases)
-                {
-                    // the section the alias names by its anchor (as Anchors finds it), else the page's first section
-                    string real = string.IsNullOrEmpty(anchor) ? null : anchors.Real(anchor);
-                    (real != null ? sectionOf[real] : page.Sections[0]).Aliases.Add(alias);
-                }
-            }
-            pages.Add(page);
         }
-        FixAnchors(index, pages, cancel);
-        return (index, pages);
+        return index;
+    }
+
+    /// <summary>One page converted: its sections with links and pictures resolved, the redirects to it as aliases, and its attribution.</summary>
+    public GuidebookPage BuildPage(WikiPage wiki, IReadOnlyDictionary<string, ImageRef> images)
+    {
+        var conv = new PageConverter(wiki.Title, Resolve, name => images.TryGetValue(name, out ImageRef r) ? r : null);
+        var page = new GuidebookPage { Title = wiki.Title, Foot = Foot(wiki), Sections = conv.Convert(wiki.Html) };
+        if (page.Sections.Count == 0)
+            page.Sections.Add(new GuidebookSection());
+        if (_aliasesOf.TryGetValue(wiki.Title, out var aliases))
+        {
+            var anchors = new Anchors(page.Sections.Select(x => x.Anchor));
+            var sectionOf = new Dictionary<string, GuidebookSection>(StringComparer.Ordinal);
+            foreach (GuidebookSection section in page.Sections)
+                sectionOf.TryAdd(section.Anchor, section);
+            foreach ((string alias, string anchor) in aliases)
+            {
+                // the section the alias names by its anchor (as Anchors finds it), else the page's first section
+                string real = string.IsNullOrEmpty(anchor) ? null : anchors.Real(anchor);
+                (real != null ? sectionOf[real] : page.Sections[0]).Aliases.Add(alias);
+            }
+        }
+        return page;
     }
 
     private static readonly Regex LinkTag = new(@"\[url=(gb:[^\]]*)\]", RegexOptions.Compiled);

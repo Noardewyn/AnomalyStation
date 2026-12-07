@@ -1,0 +1,392 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/atmosasteroidruin.dmm tg 1d99bd7f
+size 23 23 1
+chunk 32
+default /turf/closed/mineral | /area/ruin/space/has_grav/atmosasteroid
+
+[chunk 1 1 1]
+1,23: /turf/template_noop | /area/template_noop
+2,23: /turf/template_noop | /area/template_noop
+3,23: /turf/template_noop | /area/template_noop
+4,23: /turf/template_noop | /area/template_noop
+5,23: /turf/template_noop | /area/template_noop
+6,23: /turf/template_noop | /area/template_noop
+7,23: /turf/template_noop | /area/template_noop
+8,23: /turf/template_noop | /area/template_noop
+16,23: /turf/template_noop | /area/template_noop
+17,23: /turf/template_noop | /area/template_noop
+18,23: /turf/template_noop | /area/template_noop
+19,23: /turf/template_noop | /area/template_noop
+20,23: /turf/template_noop | /area/template_noop
+21,23: /turf/template_noop | /area/template_noop
+22,23: /turf/template_noop | /area/template_noop
+23,23: /turf/template_noop | /area/template_noop
+1,22: /turf/template_noop | /area/template_noop
+2,22: /turf/template_noop | /area/template_noop
+3,22: /turf/template_noop | /area/template_noop
+4,22: /turf/template_noop | /area/template_noop
+5,22: /turf/template_noop | /area/template_noop
+6,22: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+7,22: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+19,22: /turf/template_noop | /area/template_noop
+20,22: /turf/template_noop | /area/template_noop
+21,22: /turf/template_noop | /area/template_noop
+22,22: /turf/template_noop | /area/template_noop
+23,22: /turf/template_noop | /area/template_noop
+1,21: /turf/template_noop | /area/template_noop
+2,21: /turf/template_noop | /area/template_noop
+3,21: /turf/template_noop | /area/template_noop
+4,21: /turf/template_noop | /area/template_noop
+5,21: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+6,21: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+7,21: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+21,21: /turf/template_noop | /area/template_noop
+22,21: /turf/template_noop | /area/template_noop
+23,21: /turf/template_noop | /area/template_noop
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/template_noop | /area/template_noop
+3,20: /turf/template_noop | /area/template_noop
+4,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+5,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+6,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+20,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+21,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+22,20: /turf/template_noop | /area/template_noop
+23,20: /turf/template_noop | /area/template_noop
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/template_noop | /area/template_noop
+3,19: /turf/template_noop | /area/template_noop
+4,19: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+5,19: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+11,19: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+12,19: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+13,19: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+14,19: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+19,19: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+20,19: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+21,19: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+22,19: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+23,19: /turf/template_noop | /area/template_noop
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/template_noop | /area/template_noop
+3,18: /turf/template_noop | /area/template_noop
+4,18: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+9,18: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+10,18: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+11,18: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+12,18: /obj/machinery/atmospherics/components/unary/thermomachine | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+13,18: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+14,18: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+15,18: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+16,18: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+17,18: /obj/structure/girder/reinforced | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+19,18: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+20,18: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+21,18: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+23,18: /turf/template_noop | /area/template_noop
+1,17: /turf/template_noop | /area/template_noop
+2,17: /turf/template_noop | /area/template_noop
+3,17: /turf/template_noop | /area/template_noop
+8,17: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+9,17: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+10,17: /obj/machinery/power/turbine/turbine_outlet | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+11,17: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+12,17: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+13,17: /obj/machinery/power/turbine/inlet_compressor | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+14,17: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+15,17: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+16,17: /obj/structure/girder/reinforced | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+17,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+20,17: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+21,17: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+1,16: /turf/template_noop | /area/template_noop
+2,16: /turf/template_noop | /area/template_noop
+3,16: /turf/template_noop | /area/template_noop
+7,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+8,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+9,16: /obj/machinery/power/turbine/core_rotor | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+10,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+11,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+12,16: /obj/item/pickaxe | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+13,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+14,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+15,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+16,16: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+17,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,15: /turf/template_noop | /area/template_noop
+2,15: /turf/template_noop | /area/template_noop
+8,15: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+9,15: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+10,15: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /obj/machinery/light/small/directional/south | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+11,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+12,15: /obj/machinery/light/small/directional/south | /obj/item/clothing/glasses/meson/engine | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+13,15: /obj/item/construction/rcd | /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+14,15: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+15,15: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+16,15: /turf/open/misc/asteroid | /area/ruin/space/has_grav/atmosasteroid
+17,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,14: /turf/template_noop | /area/template_noop
+2,14: /turf/template_noop | /area/template_noop
+4,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+6,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+7,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+8,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+9,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+10,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+11,14: /obj/machinery/door/airlock/external/glass/ruin{locked = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /turf/open/floor/iron | /area/ruin/space/has_grav/atmosasteroid
+12,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+13,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+14,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+15,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+16,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+17,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+18,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+19,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+20,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+21,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,13: /turf/template_noop | /area/template_noop
+2,13: /turf/template_noop | /area/template_noop
+4,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,13: /obj/machinery/atmospherics/components/unary/vent_scrubber | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/atmosasteroid
+6,13: /obj/machinery/atmospherics/components/unary/vent_scrubber | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/atmosasteroid
+7,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+8,13: /obj/effect/turf_decal/tile/yellow/anticorner{dir = 1} | /obj/structure/closet/firecloset/full | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,13: /obj/machinery/power/apc/auto_name/directional/north | /obj/structure/cable | /obj/machinery/power/terminal{dir = 1} | /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,13: /obj/machinery/power/port_gen/pacman/pre_loaded{anchored = 1} | /obj/structure/cable | /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /obj/machinery/light/directional/north | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+12,13: /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+13,13: /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+14,13: /obj/machinery/airalarm/directional/north | /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,13: /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,13: /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,13: /obj/machinery/atmospherics/pipe/layer_manifold/purple/visible{dir = 4} | /obj/effect/turf_decal/tile/yellow/anticorner{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,13: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/purple | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+19,13: /obj/machinery/atmospherics/components/unary/vent_pump/siphon{dir = 8} | /turf/open/floor/engine/plasma | /area/ruin/space/has_grav/atmosasteroid
+20,13: /obj/machinery/atmospherics/miner/plasma | /turf/open/floor/engine/plasma | /area/ruin/space/has_grav/atmosasteroid
+21,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,12: /turf/template_noop | /area/template_noop
+2,12: /turf/template_noop | /area/template_noop
+4,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/machinery/light/small/directional/west | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/atmosasteroid
+6,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/atmosasteroid
+7,12: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+8,12: /obj/machinery/atmospherics/components/binary/volume_pump{dir = 4} | /obj/effect/turf_decal/tile/yellow/half{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,12: /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,12: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/stripes/corner | /turf/open/floor/iron/dark/corner/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+12,12: /obj/effect/turf_decal/stripes/line | /obj/structure/tank_holder/extinguisher/advanced{anchored = 1} | /turf/open/floor/iron/dark/side/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+13,12: /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/iron/dark/corner/co2_pressurized{dir = 8} | /area/ruin/space/has_grav/atmosasteroid
+14,12: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,12: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,12: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,12: /obj/effect/turf_decal/tile/yellow/half{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,12: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+19,12: /turf/open/floor/engine/plasma | /area/ruin/space/has_grav/atmosasteroid
+20,12: /obj/machinery/light/small/directional/east | /turf/open/floor/engine/plasma | /area/ruin/space/has_grav/atmosasteroid
+21,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,11: /turf/template_noop | /area/template_noop
+4,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,11: /obj/machinery/atmospherics/components/unary/vent_scrubber{dir = 1} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/atmosasteroid
+6,11: /obj/machinery/atmospherics/components/unary/vent_pump{dir = 4} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/atmosasteroid
+7,11: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+8,11: /obj/machinery/atmospherics/components/trinary/mixer/flipped{dir = 4} | /obj/effect/turf_decal/tile/yellow/half{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,11: /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,11: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/structure/reagent_dispensers/foamtank | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/delivery/white | /turf/open/floor/iron/dark/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+12,11: /turf/closed/wall | /area/ruin/space/has_grav/atmosasteroid
+13,11: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/machinery/suit_storage_unit | /turf/open/floor/iron/dark/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+14,11: /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,11: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,11: /obj/item/tank/internals/emergency_oxygen/double | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,11: /obj/item/analyzer/ranged | /obj/effect/turf_decal/tile/yellow/half{dir = 4} | /obj/machinery/light/broken/directional/east | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+19,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+20,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+21,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,10: /turf/template_noop | /area/template_noop
+4,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+6,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+7,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+8,10: /obj/machinery/airalarm/directional/west | /obj/effect/turf_decal/tile/yellow/half{dir = 8} | /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,10: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,10: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/structure/reagent_dispensers/fueltank/large | /obj/effect/turf_decal/delivery/red | /obj/machinery/light/directional/east | /turf/open/floor/iron/dark/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+12,10: /turf/closed/wall | /area/ruin/space/has_grav/atmosasteroid
+13,10: /obj/effect/turf_decal/box | /obj/machinery/light/directional/west | /obj/machinery/electrolyzer | /turf/open/floor/iron/dark/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+14,10: /obj/item/clothing/mask/gas/atmos | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,10: /obj/effect/decal/cleanable/blood/gibs/core{pixel_x = -12; pixel_y = 15} | /obj/effect/decal/cleanable/blood/gibs | /obj/effect/decal/cleanable/blood/gibs/up{pixel_y = 10} | /obj/effect/decal/cleanable/blood/gibs/down{pixel_y = -6} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,10: /obj/effect/decal/cleanable/blood/gibs{pixel_y = 8; pixel_x = -6} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,10: /obj/effect/turf_decal/tile/yellow/half{dir = 4} | /obj/machinery/atmospherics/pipe/layer_manifold/green/visible{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,10: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/green | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+19,10: /obj/machinery/atmospherics/components/unary/vent_pump/siphon{dir = 8} | /turf/open/floor/engine/n2o | /area/ruin/space/has_grav/atmosasteroid
+20,10: /obj/machinery/atmospherics/miner/n2o | /turf/open/floor/engine/n2o | /area/ruin/space/has_grav/atmosasteroid
+21,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+2,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+3,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+4,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,9: /obj/machinery/suit_storage_unit/standard_unit | /obj/effect/turf_decal/tile/yellow/anticorner{dir = 1} | /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+6,9: /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+7,9: /obj/effect/turf_decal/tile/yellow/half{dir = 1} | /obj/machinery/light/directional/north | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+8,9: /obj/effect/turf_decal/tile/yellow{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,9: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,9: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/structure/reagent_dispensers/watertank | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/delivery/white | /turf/open/floor/iron/dark/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+12,9: /turf/closed/wall | /area/ruin/space/has_grav/atmosasteroid
+13,9: /obj/structure/rack | /obj/item/rpd_upgrade{pixel_x = -4; pixel_y = 3} | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/item/rpd_upgrade/unwrench{pixel_x = 5} | /obj/item/paper/crumpled{default_raw_text = "Ever since I set up those miners, they've all been making a strange clunking noise, especially the Carbon Dioxide miner. I swear, it's just been getting louder and louder these past couple hours. I just hope I set it up right."} | /obj/machinery/door/window/left/directional/east | /obj/structure/window/spawner/directional/north | /obj/structure/window/spawner/directional/south | /obj/item/storage/toolbox/mechanical | /obj/item/gps/spaceruin | /turf/open/floor/iron/dark/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+14,9: /obj/item/pipe_dispenser | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,9: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,9: /obj/effect/turf_decal/tile/yellow/half{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,9: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+19,9: /turf/open/floor/engine/n2o | /area/ruin/space/has_grav/atmosasteroid
+20,9: /obj/machinery/light/small/directional/east | /turf/open/floor/engine/n2o | /area/ruin/space/has_grav/atmosasteroid
+21,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,8: /obj/machinery/door/airlock/external/glass/ruin | /obj/effect/turf_decal/stripes/full | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/atmosasteroid
+2,8: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/atmosasteroid
+3,8: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/atmosasteroid
+4,8: /obj/machinery/door/airlock/atmos/glass | /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/atmosasteroid
+5,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/tile/yellow/half{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+6,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+7,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+8,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/dark/corner/co2_pressurized{dir = 4} | /area/ruin/space/has_grav/atmosasteroid
+12,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/extinguisher_cabinet/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/dark/side/co2_pressurized{dir = 1} | /area/ruin/space/has_grav/atmosasteroid
+13,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/dark/corner/co2_pressurized{dir = 1} | /area/ruin/space/has_grav/atmosasteroid
+14,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible/layer4 | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,8: /obj/item/shard/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/tile/yellow/half{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+19,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+20,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+21,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+1,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+2,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+3,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+4,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,7: /obj/effect/turf_decal/tile/yellow/half{dir = 8} | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+6,7: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+7,7: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+8,7: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,7: /obj/machinery/atmospherics/pipe/bridge_pipe/general/visible/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+12,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+13,7: /obj/machinery/atmospherics/components/trinary/mixer/airmix/inverse{dir = 4} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+14,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,7: /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,7: /obj/item/stack/rods | /obj/machinery/atmospherics/pipe/layer_manifold/dark/visible{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/tile/yellow/half{dir = 4} | /mob/living/basic/mining/hivelord | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,7: /obj/structure/grille/broken | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+19,7: /obj/machinery/atmospherics/components/unary/vent_pump/siphon{dir = 8} | /turf/open/floor/engine/co2/equalized_with_regular_air | /area/ruin/space/has_grav/atmosasteroid
+20,7: /obj/machinery/atmospherics/miner/carbon_dioxide | /turf/open/floor/engine/co2/equalized_with_regular_air | /area/ruin/space/has_grav/atmosasteroid
+21,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+23,7: /turf/template_noop | /area/template_noop
+1,6: /turf/template_noop | /area/template_noop
+4,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,6: /obj/effect/turf_decal/tile/yellow/anticorner{dir = 8} | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+6,6: /obj/effect/turf_decal/tile/yellow/half | /obj/structure/extinguisher_cabinet/directional/south | /obj/machinery/light/directional/south | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+7,6: /obj/effect/turf_decal/tile/yellow/half | /obj/machinery/atmospherics/components/unary/portables_connector/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+8,6: /obj/effect/turf_decal/tile/yellow/half | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+9,6: /obj/machinery/atmospherics/pipe/layer_manifold/yellow/visible | /obj/effect/turf_decal/tile/yellow/half | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+10,6: /obj/effect/turf_decal/tile/yellow/half | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+11,6: /obj/effect/turf_decal/tile/yellow/half | /obj/machinery/atmospherics/components/unary/portables_connector/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+12,6: /obj/effect/turf_decal/tile/yellow/half | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+13,6: /obj/machinery/atmospherics/pipe/layer_manifold/yellow/visible | /obj/effect/turf_decal/tile/yellow/half | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+14,6: /obj/effect/turf_decal/tile/yellow/half | /obj/machinery/light/directional/south | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+15,6: /obj/effect/turf_decal/tile/yellow/half | /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+16,6: /obj/machinery/atmospherics/components/unary/thermomachine | /obj/effect/turf_decal/tile/yellow/half | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+17,6: /obj/item/shard/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan/visible | /obj/effect/turf_decal/tile/yellow/anticorner | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+18,6: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+19,6: /turf/open/floor/engine/co2/equalized_with_regular_air | /area/ruin/space/has_grav/atmosasteroid
+20,6: /obj/machinery/light/small/broken/directional/east | /turf/open/floor/engine/co2/equalized_with_regular_air | /area/ruin/space/has_grav/atmosasteroid
+21,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+23,6: /turf/template_noop | /area/template_noop
+1,5: /turf/template_noop | /area/template_noop
+2,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+4,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,5: /obj/effect/turf_decal/tile/yellow/full | /obj/machinery/portable_atmospherics/scrubber/huge/movable | /turf/open/floor/iron/co2_pressurized | /area/ruin/space/has_grav/atmosasteroid
+6,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+7,5: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+8,5: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+9,5: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+10,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+11,5: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+12,5: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+13,5: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/visible | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+14,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+15,5: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+16,5: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+17,5: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/smart/manifold4w/cyan | /turf/open/floor/plating | /area/ruin/space/has_grav/atmosasteroid
+18,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+19,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+20,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+21,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+23,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+4,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+5,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+6,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+7,4: /obj/machinery/atmospherics/components/unary/outlet_injector{dir = 1} | /turf/open/floor/engine/o2 | /area/ruin/space/has_grav/atmosasteroid
+8,4: /turf/open/floor/engine/o2 | /area/ruin/space/has_grav/atmosasteroid
+9,4: /obj/machinery/atmospherics/components/unary/vent_pump/siphon{dir = 1} | /turf/open/floor/engine/o2 | /area/ruin/space/has_grav/atmosasteroid
+10,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+11,4: /obj/machinery/atmospherics/components/unary/outlet_injector{dir = 1} | /turf/open/floor/engine/n2 | /area/ruin/space/has_grav/atmosasteroid
+12,4: /turf/open/floor/engine/n2 | /area/ruin/space/has_grav/atmosasteroid
+13,4: /obj/machinery/atmospherics/components/unary/vent_pump/siphon{dir = 1} | /turf/open/floor/engine/n2 | /area/ruin/space/has_grav/atmosasteroid
+14,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+15,4: /obj/machinery/atmospherics/components/unary/outlet_injector{dir = 1} | /turf/open/floor/engine/air | /area/ruin/space/has_grav/atmosasteroid
+16,4: /turf/open/floor/engine/air | /area/ruin/space/has_grav/atmosasteroid
+17,4: /obj/machinery/atmospherics/components/unary/vent_pump/siphon{dir = 1} | /turf/open/floor/engine/air | /area/ruin/space/has_grav/atmosasteroid
+18,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+23,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+6,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+7,3: /turf/open/floor/engine/o2 | /area/ruin/space/has_grav/atmosasteroid
+8,3: /obj/machinery/atmospherics/miner/oxygen | /obj/machinery/light/small/directional/south | /turf/open/floor/engine/o2 | /area/ruin/space/has_grav/atmosasteroid
+9,3: /turf/open/floor/engine/o2 | /area/ruin/space/has_grav/atmosasteroid
+10,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+11,3: /turf/open/floor/engine/n2 | /area/ruin/space/has_grav/atmosasteroid
+12,3: /obj/machinery/atmospherics/miner/nitrogen | /obj/machinery/light/small/directional/south | /turf/open/floor/engine/n2 | /area/ruin/space/has_grav/atmosasteroid
+13,3: /turf/open/floor/engine/n2 | /area/ruin/space/has_grav/atmosasteroid
+14,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+15,3: /turf/open/floor/engine/air | /area/ruin/space/has_grav/atmosasteroid
+16,3: /obj/machinery/light/small/directional/south | /turf/open/floor/engine/air | /area/ruin/space/has_grav/atmosasteroid
+17,3: /turf/open/floor/engine/air | /area/ruin/space/has_grav/atmosasteroid
+18,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+22,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+23,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+6,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+7,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+8,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+9,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+10,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+11,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+12,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+13,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+14,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+15,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+16,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+17,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+18,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/atmosasteroid
+21,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+22,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+23,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+20,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+21,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/atmosasteroid
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop

@@ -71,7 +71,8 @@ public static class Program
         {
             TextWriter metrics = config.MetricsFile != null ? new StreamWriter(config.MetricsFile) : null;
             TextWriter record = config.RecordPath != null ? new StreamWriter(config.RecordPath) : null;
-            IServerTransport transport = replay == null ? new LiteNetServerTransport() : null;
+            LiteNetServerTransport transport = replay == null ? new LiteNetServerTransport(disconnectTimeoutMs: config.NetworkTimeoutSeconds * 1000) : null;
+            using ConfigWatch watch = transport == null ? null : new ConfigWatch(args, config, transport, Console.Out, TimeSpan.FromSeconds(5));
             // M1 P4's replicator (R3, D99); a replay and the empty world replicate nothing (NoReplicator). M10 slice C: with interest management.
             IReplicator replicator = replay == null && !config.Empty
                 ? new Replicator(new ReplicatorOptions { Interest = config.NoInterest ? null : new InterestOptions() })

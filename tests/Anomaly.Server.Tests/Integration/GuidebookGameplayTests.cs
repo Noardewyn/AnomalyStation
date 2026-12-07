@@ -10,11 +10,12 @@ namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
 /// The guidebook (docs/ai/specs/guidebook.md) opened by a player in a round on a real server, through the code GuidebookWindow runs
-/// (<see cref="GuidebookWiki"/>: its load, its "/tg/station wiki" panel, its download and the reload after it), with the made-up wiki of
-/// <see cref="WikiFixture"/> in place of the network. Alice joins and gets tg's escape menu from the server, the window the Esc menu's
+/// (<see cref="GuidebookWiki"/>: its load, its "/tg/station wiki" panel, a page's own Download and the reload after each), with the made-up
+/// wiki of <see cref="WikiFixture"/> in place of the network. Alice joins and gets tg's escape menu from the server, the window the Esc menu's
 /// Guidebook row sits under; opened, the guidebook has the game's own pages (her controls, the maps, the settings) and the panel offers
-/// "Download the wiki" with its IP-address notice; the download shows its progress in the panel, then the guidebook loads again with the
-/// wiki's pages in its contents, the panel offers "Download again", the search finds a page's section and a link between pages opens it.
+/// "Get guides from the wiki", highlighted; it downloads the list only, and the guidebook loads again with the wiki's pages in its contents,
+/// none of them downloaded; a page opened offers "Download this guide", shows its progress, and once loaded again its text is read and
+/// searched and a link from it opens another page, which offers its own Download.
 /// Not driven here, because they are Godot scene code: the Esc menu's Guidebook row calling the window's Open (EscMenu.cs, GameScene.cs),
 /// GameScene keeping the game's keys and the pointer while the window is open (GuidebookOpen in GameScene.cs, GameScene.Interaction.cs,
 /// GameScene.SpeechToText.cs), drawing the panel and the pages (GuidebookWindow), and the pictures' Godot decoding (GuidebookWindow.ToPicture;
@@ -51,7 +52,7 @@ public class GuidebookGameplayTests
             w.Run(4 * Second); // tg's initialize_escape_menu waits 3 s
             Assert.NotNull(alice.Session.Replica.UiWindows.GetValueOrDefault(Limits.EscapeMenuUiWindow));
 
-            // Esc > Guidebook: the game's own pages, the first open, and the panel offering the download
+            // Esc > Guidebook: the game's own pages, the first open, and the panel offering the list of guides
             var wiki = new GuidebookWiki(root, WikiFixture.Picture, () => new WikiClient(new WikiFixture { Delay = TimeSpan.FromMilliseconds(15) }, TimeSpan.Zero), WikiFixture.Titles);
             KeyBindings keys = KeyBindings.Defaults();
             GuidebookLoaded before = await Opened(wiki, keys);
@@ -62,49 +63,68 @@ public class GuidebookGameplayTests
             var nav = new GuidebookNavigator(before.Data);
             Assert.True(nav.Open(0));
             WikiPanelView panel = wiki.Panel(before.Data);
-            Assert.Equal((GuidebookWiki.DownloadButton, true, false), (panel.Button, panel.ButtonEnabled, panel.ShowBar));
-            Assert.Contains("sends your IP address", panel.Text);
+            Assert.Equal((GuidebookWiki.DownloadButton, true, false, true, ""), (panel.Button, panel.ButtonEnabled, panel.ShowBar, panel.Highlight, panel.Text));
             Assert.Empty(before.Search.Search("theft"));
 
-            // Download the wiki: the panel shows the progress each frame and offers Cancel, the round goes on meanwhile
+            // Get guides from the wiki: the list only, its progress in the panel with Cancel, the round going on meanwhile
             Assert.True(wiki.StartDownload("2026-12-04"));
             Assert.False(wiki.StartDownload("2026-12-04")); // one at a time
-            var lines = new List<string>();
+            Assert.False(wiki.StartPageDownload("Space Law"));
             WikiDownloadStep step;
             while ((step = wiki.StepDownload()) == WikiDownloadStep.Running)
             {
                 panel = wiki.Panel(before.Data);
                 Assert.Equal((GuidebookWiki.CancelButton, true), (panel.Button, panel.ShowBar));
-                if (lines.Count == 0 || lines[^1] != panel.Text)
-                    lines.Add(panel.Text);
                 w.Run(1);
                 await Task.Delay(5);
             }
             Assert.Equal(WikiDownloadStep.Finished, step);
-            Assert.Contains(lines, l => l.StartsWith("Downloading ", StringComparison.Ordinal) && l.EndsWith($" of {WikiFixture.Titles.Length} pages", StringComparison.Ordinal));
-            Assert.Equal(4, wiki.LastResult.Pages);
 
-            // loaded again (the window does it on Finished): the wiki's pages before the game's own, and the panel offers to download again
-            GuidebookLoaded after = await Opened(wiki, keys);
-            GuidebookData data = after.Data;
+            // loaded again (the window does it on Finished): the wiki's pages listed before the game's own, none downloaded yet
+            GuidebookLoaded listed = await Opened(wiki, keys);
+            GuidebookData data = listed.Data;
             Assert.Equal(GuidebookGenerated.Group, data.Index.Groups[^1]);
             Assert.Contains(data.Index.Pages, p => p.Title == "Space Law" && p.Group == "Guides");
             panel = wiki.Panel(data);
-            Assert.Equal(GuidebookWiki.AgainButton, panel.Button);
-            Assert.StartsWith("4 pages downloaded from wiki.tgstation13.org on 2026-12-04, under CC BY-NC-SA 4.0.", panel.Text);
-            Assert.StartsWith("3 pages could not be downloaded: ", panel.Note); // the missing, the too large and the broken page
-            Assert.False(panel.NoteIsError);
+            Assert.Equal((GuidebookWiki.AgainButton, false), (panel.Button, panel.Highlight));
+            Assert.Equal("6 guides from wiki.tgstation13.org, listed on 2026-12-04; 0 downloaded.", panel.Text);
+            Assert.Equal("1 guide is not on the wiki: Gone page: not on the wiki", panel.Note);
+            int law = data.Index.Pages.FindIndex(p => p.Title == "Space Law");
+            Assert.True(data.Pages[law].NotDownloaded);
+            Assert.Empty(listed.Search.Search("theft"));
 
-            // the search finds a section of a downloaded page; a link between pages opens it, Back returns
+            // the page opened offers its Download; pressed, it shows the page's progress and Cancel, and the panel waits
+            WikiPanelView page = wiki.PageView("Space Law");
+            Assert.Equal((GuidebookWiki.PageButton, true, true, GuidebookWiki.PageText), (page.Button, page.ButtonEnabled, page.Highlight, page.Text));
+            Assert.True(wiki.StartPageDownload("Space Law"));
+            var lines = new List<string>();
+            while ((step = wiki.StepDownload()) == WikiDownloadStep.Running)
+            {
+                page = wiki.PageView("Space Law");
+                Assert.Equal((GuidebookWiki.CancelButton, true), (page.Button, page.ShowBar));
+                Assert.False(wiki.Panel(data).ButtonEnabled);
+                Assert.False(wiki.PageView("Chemist").ButtonEnabled); // one download at a time
+                if (lines.Count == 0 || lines[^1] != page.Text)
+                    lines.Add(page.Text);
+                w.Run(1);
+                await Task.Delay(5);
+            }
+            Assert.Equal(WikiDownloadStep.Finished, step);
+            Assert.Contains(lines, l => l.StartsWith("Downloading ", StringComparison.Ordinal) && l.EndsWith(" pictures", StringComparison.Ordinal));
+
+            // loaded again: the page's text, searched; a link from it opens another listed page, which offers its own Download
+            GuidebookLoaded after = await Opened(wiki, keys);
+            data = after.Data;
+            Assert.StartsWith("6 guides from wiki.tgstation13.org, listed on 2026-12-04; 1 downloaded.", wiki.Panel(data).Text);
             GuidebookHit theft = after.Search.Search("theft")[0];
             Assert.Equal(("Space Law", "Major Crimes"), (data.Pages[theft.Page].Title, data.Pages[theft.Page].Sections[theft.Section].Heading));
             nav = new GuidebookNavigator(data);
-            Assert.True(nav.Open(data.Index.Pages.FindIndex(p => p.Title == "Chemist")));
-            Assert.True(nav.Follow("gb:Space Law#Major_Crimes"));
-            Assert.Equal(("Space Law", "Major Crimes"), (data.Pages[nav.Page].Title, data.Pages[nav.Page].Sections[nav.Section].Heading));
+            Assert.True(nav.Open(data.Index.Pages.FindIndex(p => p.Title == "Space Law")));
+            Assert.True(nav.Follow("gb:Chemist"));
+            Assert.True(data.Pages[nav.Page].NotDownloaded);
             Assert.False(nav.Follow("https://evil.example/"));
             Assert.True(nav.Back());
-            Assert.Equal("Chemist", data.Pages[nav.Page].Title);
+            Assert.Equal("Space Law", data.Pages[nav.Page].Title);
             Assert.Equal("Controls", data.Pages[after.Search.Search("controls")[0].Page].Title); // the game's own pages are still searched
         }
         finally
@@ -131,6 +151,7 @@ public class GuidebookGameplayTests
             Assert.Equal(WikiDownloadStep.Cancelled, step);
             WikiPanelView panel = wiki.Panel(before.Data);
             Assert.Equal((GuidebookWiki.DownloadButton, "The download was cancelled; nothing was changed.", false), (panel.Button, panel.Note, panel.NoteIsError));
+            Assert.Null(wiki.PageNote); // the panel's download, not a page's
             Assert.False(GuidebookData.Exists(wiki.Folder));
         }
         finally

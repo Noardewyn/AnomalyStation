@@ -299,9 +299,9 @@ public partial class turf_open_lava
     }
 }
 
-// tg: code/game/turfs/open/lava.dm:449
-[DmPath("/turf/open/lava/plasma"), DmGeneratedOnly, DmInert]
-public partial class turf_open_lava_plasma : turf_open_lava
+// tg: code/game/turfs/open/lava.dm:449 (the var block of a hand-written class)
+[DmPath("/turf/open/lava/plasma")]
+public partial class turf_open_lava_plasma
 {
     // tg: code/game/turfs/open/lava.dm:449
     public turf_open_lava_plasma()
@@ -322,7 +322,7 @@ public partial class turf_open_lava_plasma : turf_open_lava
 }
 
 // tg: code/game/turfs/open/asteroid.dm:428
-[DmPath("/turf/open/lava/plasma/ice_moon"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/lava/plasma/ice_moon"), DmGeneratedOnly]
 public partial class turf_open_lava_plasma_ice_moon : turf_open_lava_plasma
 {
     // tg: code/game/turfs/open/asteroid.dm:428
@@ -335,7 +335,7 @@ public partial class turf_open_lava_plasma_ice_moon : turf_open_lava_plasma
 }
 
 // tg: code/game/turfs/open/lava.dm:535
-[DmPath("/turf/open/lava/plasma/mafia"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/lava/plasma/mafia"), DmGeneratedOnly]
 public partial class turf_open_lava_plasma_mafia : turf_open_lava_plasma
 {
     // tg: code/game/turfs/open/lava.dm:535
@@ -349,7 +349,7 @@ public partial class turf_open_lava_plasma_mafia : turf_open_lava_plasma
 }
 
 // tg: code/game/turfs/open/lava.dm:548
-[DmPath("/turf/open/lava/plasma/station"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/lava/plasma/station"), DmGeneratedOnly]
 public partial class turf_open_lava_plasma_station : turf_open_lava_plasma
 {
     // tg: code/game/turfs/open/lava.dm:548
@@ -363,7 +363,7 @@ public partial class turf_open_lava_plasma_station : turf_open_lava_plasma
 }
 
 // tg: code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:22
-[DmPath("/turf/open/lava/plasma/virtual_domain"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/lava/plasma/virtual_domain"), DmGeneratedOnly]
 public partial class turf_open_lava_plasma_virtual_domain : turf_open_lava_plasma
 {
     // tg: code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:22

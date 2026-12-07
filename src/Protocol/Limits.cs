@@ -46,8 +46,14 @@ public static class Limits
     /// <summary>Connection requests waiting for an answer at once; more are refused with <see cref="DisconnectReason.ServerFull"/>.</summary>
     public const int MaxPendingConnectionRequests = 64;
 
-    /// <summary>Silence after which either side drops the connection (LiteNetLib's default of 5 s dropped players on short network hiccups).</summary>
-    public const int DisconnectTimeoutMs = 15000;
+    /// <summary>
+    /// The server's default silence before it drops a client (its <c>NETWORK_TIMEOUT</c>, changeable while it runs). LiteNetLib's 5 s dropped
+    /// players on network hiccups, and 15 s dropped slower PCs that stall while they build a big map.
+    /// </summary>
+    public const int DisconnectTimeoutMs = 60000;
+
+    /// <summary>The client's silence before it gives the server up: above the server's default, so a server raising its timeout keeps its clients.</summary>
+    public const int ClientDisconnectTimeoutMs = 120000;
 
     /// <summary>The default of the server's <c>max_players</c> (150 bots and the clients of the M1 soak fit).</summary>
     public const int DefaultMaxPlayers = 200;

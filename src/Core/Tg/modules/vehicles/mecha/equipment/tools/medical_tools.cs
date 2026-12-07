@@ -75,7 +75,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper : obj_item_mec
         mob_living_carbon target = atomtarget as mob_living_carbon;
         if (!patient_insertion_check(target, source))
             return null;
-        to_chat(source, span_notice(I18n.T("You start putting [] into []...", target, this)));
+        to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("You start putting [] into []...", target, this))));
         chassis.visible_message(span_warning(I18n.T("[] starts putting [] into the [].", chassis, target, this)));
         if (!Dm.truthy(await do_after(source, get_equip_cooldown(atomtarget), target, extra_checks: Dm.@new<datum_callback>(this, nameof(patient_insertion_check), target, source))))
             return null;
@@ -85,7 +85,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper : obj_item_mec
         await target.forceMove(this);
         patient = target;
         START_PROCESSING(SSobj, this);
-        to_chat(source, span_notice(I18n.T("[] successfully loaded into []. Life support functions engaged.", target, this)));
+        to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("[] successfully loaded into []. Life support functions engaged.", target, this))));
         chassis.visible_message(span_warning(I18n.T("[] loads [] into [].", chassis, target, this)));
         log_message(Dm.text("[] loaded. Life support functions engaged.", target), LOG_MECHA);
         return await base.action(source, atomtarget, modifiers);
@@ -96,17 +96,17 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper : obj_item_mec
     {
         if (target.buckled != null)
         {
-            to_chat(user, span_warning(I18n.T("[] will not fit into the sleeper because [] buckled to []!", target, target.p_theyre(), target.buckled)));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T("[] will not fit into the sleeper because [] buckled to []!", target, target.p_theyre(), target.buckled))));
             return false;
         }
         if (Dm.truthy(target.has_buckled_mobs()))
         {
-            to_chat(user, span_warning(I18n.T("[] will not fit into the sleeper because of the creatures attached to it!", target)));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T("[] will not fit into the sleeper because of the creatures attached to it!", target))));
             return false;
         }
         if (patient != null)
         {
-            to_chat(user, span_warning(I18n.T("The sleeper is already occupied!")));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T("The sleeper is already occupied!"))));
             return false;
         }
         return true;
@@ -118,7 +118,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper : obj_item_mec
         if (patient == null)
             return;
         await patient.forceMove(get_turf(this));
-        to_chat(chassis.occupants, span_notice(I18n.T("[] ejected. Life support functions disabled.", patient)));
+        to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("[] ejected. Life support functions disabled.", patient))));
         log_message(Dm.text("[] ejected. Life support functions disabled.", patient), LOG_MECHA);
         STOP_PROCESSING(SSobj, this);
         patient = null;
@@ -129,7 +129,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper : obj_item_mec
     {
         if (patient != null)
         {
-            to_chat(chassis.occupants, span_warning(I18n.T("Unable to detach [] - equipment occupied!", this)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T("Unable to detach [] - equipment occupied!", this))));
             return;
         }
         STOP_PROCESSING(SSobj, this);
@@ -194,7 +194,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper : obj_item_mec
         if (!chassis.has_charge(energy_drain))
         {
             log_message("Deactivated.", LOG_MECHA);
-            to_chat(chassis.occupants, span_warning(I18n.T("[] deactivated - no power.", this)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_warning(I18n.T("[] deactivated - no power.", this))));
             STOP_PROCESSING(SSobj, this);
             return;
         }
@@ -203,7 +203,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper : obj_item_mec
             return;
         if (ex_patient.loc != this)
         {
-            to_chat(chassis.occupants, span_notice(I18n.T("[] no longer detected. Life support functions diabled.", patient)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("[] no longer detected. Life support functions diabled.", patient))));
             log_message(Dm.text("[] no longer detected - Life support functions disabled.", patient), LOG_MECHA);
             STOP_PROCESSING(SSobj, this);
             patient = null;
@@ -270,7 +270,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_sleeper_medical : obj_
         float to_inject = Math.Min(Dm.num(reagent_to_inject.volume), inject_amount);
         if (Dm.truthy(to_inject) && Dm.num((patient.reagents as datum_reagents).get_reagent_amount(reagent_to_inject.type)) + to_inject <= inject_amount * 2)
         {
-            to_chat(chassis.occupants, span_notice(I18n.T("Injecting [] with [] units of [].", patient, to_inject, reagent_to_inject.name)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("Injecting [] with [] units of [].", patient, to_inject, reagent_to_inject.name))));
             log_message(Dm.text("Injecting [] with [] units of [].", patient, to_inject, reagent_to_inject.name), LOG_MECHA);
             foreach (mob driver in Dm.each_cast<mob>(chassis.return_drivers()))
                 log_combat(driver, patient, "injected", Dm.text("[] ([] - [] units)", name, reagent_to_inject, to_inject));
@@ -377,7 +377,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_syringe_gun : 
         message += " added to production";
         START_PROCESSING(SSobj, this);
         to_chat(usr, message);
-        to_chat(usr, span_notice(I18n.T("Reagent processing started.")));
+        to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_notice(I18n.T("Reagent processing started."))));
         log_message("Reagent processing started.", LOG_MECHA);
     }
 
@@ -399,12 +399,12 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_syringe_gun : 
         //we're in syringe mode so lets do syringe stuff
         if (!Dm.truthy(LAZYLEN(syringes)))
         {
-            to_chat(source, "<span class='alert'>" + I18n.T("No syringes loaded.") + "</span>");
+            to_chat(source, icon2html(this, source) + "<span class='alert'>" + I18n.T("No syringes loaded.") + "</span>");
             return null;
         }
         if (Dm.num((reagents as datum_reagents).total_volume) <= 0)
         {
-            to_chat(source, "<span class='alert'>" + I18n.T("No available reagents to load syringe with.") + "</span>");
+            to_chat(source, icon2html(this, source) + "<span class='alert'>" + I18n.T("No available reagents to load syringe with.") + "</span>");
             return null;
         }
         if (HAS_TRAIT(source, TRAIT_PACIFISM))
@@ -423,19 +423,19 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_syringe_gun : 
     {
         if (Dm.num(LAZYLEN(syringes)) >= max_syringes)
         {
-            to_chat(user, span_warning(I18n.T("[]'s syringe chamber is full!", this)));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T("[]'s syringe chamber is full!", this))));
             return FALSE;
         }
         if (!Dm.truthy(await chassis.Adjacent(S)))
         {
-            to_chat(user, span_warning(I18n.T("Unable to load syringe!")));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T("Unable to load syringe!"))));
             return FALSE;
         }
         datum_reagents held = S.reagents as datum_reagents;
         await held.trans_to(this, Dm.num(held.total_volume), transferred_by: user);
         await S.forceMove(this);
         LAZYADD(ref syringes, S);
-        to_chat(user, span_notice(I18n.T("Syringe loaded.")));
+        to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("Syringe loaded."))));
         return TRUE;
     }
 
@@ -444,21 +444,21 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_syringe_gun : 
     {
         if (Dm.num(get_dist(this, A)) >= 4)
         {
-            to_chat(user, span_notice(I18n.T("The object is too far away!")));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("The object is too far away!"))));
             return DmTask<object>.FromResult(FALSE);
         }
         if (A.reagents == null || ismob(A))
         {
-            to_chat(user, span_warning(I18n.T("No reagent info gained from [].", A)));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_warning(I18n.T("No reagent info gained from [].", A))));
             return DmTask<object>.FromResult(FALSE);
         }
-        to_chat(user, span_notice(I18n.T("Analyzing reagents...")));
+        to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("Analyzing reagents..."))));
         foreach (datum_reagent R in Dm.each<datum_reagent>((A.reagents as datum_reagents).reagent_list))
         {
             if (Dm.truthy(Dm.bitand(R.chemical_flags, REAGENT_CAN_BE_SYNTHESIZED)) && add_known_reagent(R.type, R.name))
-                to_chat(user, span_notice(I18n.T("Reagent analyzed, identified as [] and added to database.", R.name)));
+                to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("Reagent analyzed, identified as [] and added to database.", R.name))));
         }
-        to_chat(user, span_notice(I18n.T("Analysis complete.")));
+        to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("Analysis complete."))));
         return DmTask<object>.FromResult(TRUE);
     }
 
@@ -481,7 +481,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_medical_syringe_gun : 
         datum_reagents held = reagents as datum_reagents;
         if (!Dm.truthy(LAZYLEN(processed_reagents)) || Dm.num(held.total_volume) >= Dm.num(held.maximum_volume) || !chassis.has_charge(energy_drain))
         {
-            to_chat(chassis.occupants, span_alert(I18n.T("Reagent processing stopped.")));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_alert(I18n.T("Reagent processing stopped."))));
             log_message("Reagent processing stopped.", LOG_MECHA);
             return PROCESS_KILL;
         }

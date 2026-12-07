@@ -36,6 +36,10 @@ public class NewscasterGameplayTests
         });
         Assert.True(In(w, () => GLOB.allCasters.len) > 50, "Meta's newscasters are live");
         w.Run(10);
+        // tg's newscaster window leaves out a story whose number equals the channel's (Newscaster.jsx:560); Station Announcements
+        // is channel 1, so the round's first story would not show. That story is the Station Earnings Report of SSeconomy's
+        // first fire, which comes at the Master's random first-fire offset: wait for it, so the announcement is not the first.
+        MarketGameplayTests.WaitForFirstPayday(w);
 
         In(w, () => { priority_announce("The coffee machine is fixed.", "Good news"); return 0; });
         w.Run(10);

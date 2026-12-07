@@ -466,6 +466,206 @@ public static class DevCommands
         return Inv($"a {(walk ? "walking" : "running")} footstep stride is now {tiles:0.##} tiles (a step every {tiles * 2:0.##})");
     }
 
+    // DEVIATION(DV970): urc preset real|tg sets the burning liquids' energy multiplier to real-world (1) or tg's gas-fire scale (10).
+    /// <summary>The presets <c>urc preset</c> knows: each sets <see cref="UrcTunables.BurnEnergyMultiplier"/>.</summary>
+    private static readonly FrozenDictionary<string, float> UrcPresets =
+        new Dictionary<string, float> { ["real"] = 1, ["tg"] = 10 }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// DV968: <c>urc</c> lists the URC values (<see cref="UrcTunables"/>); <c>urc NAME [VALUE]</c> shows or sets one;
+    /// <c>urc reset [NAME|boil]</c> puts them back; <c>urc boil [REAGENT_PATH KELVIN|ANY]</c> lists or sets a boil rule's
+    /// temperature (<see cref="BoilTable.SetBoils"/>); <c>urc preset NAME</c> applies a named set of values.
+    /// </summary>
+    public static string Urc(params string[] words)
+    {
+        World world = World.Current;
+        UrcTunables.Install(world);
+        var boil = BoilTable.Of(world);
+        switch (words)
+        {
+            case []:
+                return Inv($"{UrcTunables.All.Count} URC values:\n") + string.Join("\n", UrcTunables.All);
+            case ["reset"]:
+                UrcTunables.Reset(world);
+                boil.ResetBoils();
+                return "every URC value is back at its default, and every boiling point at its starting one";
+            case ["reset", var what] when what.Equals("boil", StringComparison.OrdinalIgnoreCase):
+                boil.ResetBoils();
+                return "every boiling point is back at its starting one";
+            case ["reset", var name]:
+            {
+                if (UrcTunables.Find(name) is not { } entry)
+                    return NoUrcValue(name);
+                UrcTunables.Reset(world, entry);
+                return entry.ToString();
+            }
+            case ["preset", var name]:
+            {
+                if (!UrcPresets.TryGetValue(name, out float multiplier))
+                    return Inv($"no URC preset '{name}'; the presets: {string.Join(", ", UrcPresets.Keys.OrderBy(key => key, StringComparer.Ordinal))}");
+                UrcTunables.Set(world, UrcTunables.BurnEnergyMultiplier, multiplier);
+                return UrcTunables.BurnEnergyMultiplier.ToString();
+            }
+            case ["boil"]:
+                return string.Join("\n", boil.Rules.Zip(boil.StartingRules, (now, start) => Inv($"{DmTypes.PathOf(now.Reagent)}: {Kelvin(now.Boils)} (starting {Kelvin(start.Boils)})")));
+            case ["boil", var path, var value]:
+            {
+                Type reagent = DmTypes.FromPath(path);
+                if (!BoilRule.TryKelvin(value, out float? kelvin))
+                    return Inv($"'{value}' is neither a temperature in kelvin nor ANY");
+                if (reagent == null || !boil.SetBoils(reagent, kelvin))
+                    return Inv($"no boil rule for '{path}' (urc boil lists them)");
+                return Inv($"{path} now boils {(kelvin is { } k ? $"at {k:0.##} K" : "at any temperature")}");
+            }
+            case [var name]:
+                return UrcTunables.Find(name)?.ToString() ?? NoUrcValue(name);
+            case [var name, var text]:
+            {
+                if (UrcTunables.Find(name) is not { } entry)
+                    return NoUrcValue(name);
+                if (!float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) || !UrcTunables.Set(world, entry, value))
+                    return Inv($"{entry.Name} takes {entry.Min:0.###} to {entry.Max:0.###} {entry.Unit}; '{text}' refused");
+                return entry.ToString();
+            }
+            default:
+                return UrcUsage;
+        }
+
+        static string Kelvin(float? kelvin) => kelvin is { } k ? Inv($"{k:0.##} K") : "any temperature";
+        static string NoUrcValue(string name) => $"no URC value '{name}' (urc lists them)";
+    }
+
+    /// <summary>The <c>urc</c> syntax.</summary>
+    public const string UrcUsage = "usage: urc [NAME [VALUE]] | urc reset [NAME|boil] | urc boil [REAGENT_PATH KELVIN|ANY] | urc preset NAME";
+
+    // DEVIATION(DV992): clean, the area cleaner for testing
+    /// <summary>
+    /// DV992: <c>clean [RADIUS]</c> and <c>clean X Y Z [RADIUS]</c>: every tile within <paramref name="radius"/> of
+    /// <paramref name="centre"/> (a square, tg's <c>RANGE_TURFS</c>, clipped to the map). See <see cref="CleanTiles"/>.
+    /// </summary>
+    public static string Clean(turf centre, int radius, mob requester = null)
+    {
+        int cx = (int)Dm.num(centre.x), cy = (int)Dm.num(centre.y);
+        return CleanTiles(Math.Max(1, cx - radius), Math.Max(1, cy - radius), Math.Min((int)Dm.num(Dm.world.maxx), cx + radius),
+            Math.Min((int)Dm.num(Dm.world.maxy), cy + radius), (int)Dm.num(centre.z), requester);
+    }
+
+    /// <summary>DV992: <c>clean all [Z]</c>: every tile of level <paramref name="z"/>.</summary>
+    public static string CleanAll(int z, mob requester = null)
+        => CleanTiles(1, 1, (int)Dm.num(Dm.world.maxx), (int)Dm.num(Dm.world.maxy), z, requester);
+
+    /// <summary>DV992: <c>clean stop</c> ends the running clean (its current batch is done, as batches run whole within a tick).</summary>
+    public static string CleanStop()
+    {
+        var state = CleanState.Of(World.Current);
+        if (state.Running is not { } run)
+            return "no clean is running";
+        run.Stopped = true;
+        state.Running = null;
+        return "clean stopped: " + run.Summary();
+    }
+
+    /// <summary>
+    /// Starts the batched clean of the tiles x0..x1 by y0..y1 on level z, row by row (x, then y), and returns the first reply.
+    /// Each tile gets tg's mop wash (<c>turf.wash(CLEAN_SCRUB)</c>, acid coats included), then any URC puddle, powder pile or
+    /// fuel pool still on it is deleted. <see cref="UrcTunables.DevCleanTilesPerTick"/> tiles a tick, through the scheduler
+    /// (a detached run that yields with tg's <c>stoplag</c>), one clean per world. Later replies go to the requester's chat,
+    /// or to the world log from the console.
+    /// </summary>
+    private static string CleanTiles(int x0, int y0, int x1, int y1, int z, mob requester)
+    {
+        var state = CleanState.Of(World.Current);
+        if (state.Running is { } running)
+            return Inv($"a clean is running: {running.Done} of {running.Total} tiles; clean stop ends it");
+        int width = Math.Max(0, x1 - x0 + 1), total = width * Math.Max(0, y1 - y0 + 1);
+        int batch = (int)UrcTunables.DevCleanTilesPerTick.Value;
+        var run = new CleanRun(x0, y0, z, width, total, requester);
+        state.Running = run;
+        Waiting.Detach(CleanBatches(state, run));
+        float seconds = MathF.Ceiling(total / (float)batch) * Dm.num(Dm.world.tick_lag) / 10;
+        return Inv($"cleaning {total} tiles in about {seconds:0.#} s ({batch} a tick)");
+    }
+
+    private static async DmTask CleanBatches(CleanState state, CleanRun run)
+    {
+        float nextProgress = Dm.num(Dm.world.time) + 5 * SECONDS;
+        // the first batch waits a tick too, so the start reply always comes before any later line
+        while (run.Done < run.Total)
+        {
+            await stoplag();
+            if (run.Stopped)
+                return;
+            int end = Math.Min(run.Total, run.Done + (int)UrcTunables.DevCleanTilesPerTick.Value);
+            for (; run.Done < end; run.Done++)
+            {
+                // looked up afresh: a tile changed meanwhile is cleaned as it is now
+                if (locate(run.X0 + run.Done % run.Width, run.Y0 + run.Done / run.Width, run.Z) is turf tile)
+                    await run.Clean(tile);
+            }
+            if (run.Total > 5000 && run.Done < run.Total && Dm.num(Dm.world.time) >= nextProgress)
+            {
+                run.Tell(Inv($"cleaned {run.Done} of {run.Total} tiles"));
+                nextProgress += 5 * SECONDS;
+            }
+        }
+        if (state.Running == run)
+            state.Running = null;
+        run.Tell(Inv($"cleaned {run.Summary()}"));
+    }
+
+    /// <summary>The running clean of one world (<see cref="Clean"/>).</summary>
+    private sealed class CleanState
+    {
+        internal CleanRun Running;
+
+        internal static CleanState Of(World world) => world.GetExtension(static _ => new CleanState());
+    }
+
+    private sealed class CleanRun(int x0, int y0, int z, int width, int total, mob requester)
+    {
+        internal readonly int X0 = x0, Y0 = y0, Z = z, Width = width, Total = total;
+        internal int Done;
+        internal bool Stopped;
+        private int _puddles, _piles, _pools, _decals, _splatters, _coats;
+        private float _puddleUnits, _pileUnits, _poolUnits;
+
+        /// <summary>Counts what <paramref name="tile"/> holds, washes it, deletes what the wash spared, and counts what went.</summary>
+        internal async DmTask Clean(turf tile)
+        {
+            var mess = Dm.each<obj_effect_decal_cleanable>(tile.contents).ToArray();
+            var units = mess.Select(c => c.reagents is datum_reagents r ? r.total_volume : 0).ToArray();
+            object coat = tile.GetComponent(typeof(datum_component_acid));
+            await tile.wash(CLEAN_SCRUB);
+            foreach (var spared in mess.Where(c => !QDELETED(c) && c is obj_effect_decal_cleanable_mixed_spill or obj_effect_decal_cleanable_powder_pile or obj_effect_decal_cleanable_fuel_pool))
+                qdel(spared);
+            if (coat != null && QDELETED(coat))
+                _coats++;
+            for (int i = 0; i < mess.Length; i++)
+            {
+                if (!QDELETED(mess[i]))
+                    continue;
+                switch (mess[i])
+                {
+                    case obj_effect_decal_cleanable_mixed_spill: _puddles++; _puddleUnits += units[i]; break;
+                    case obj_effect_decal_cleanable_powder_pile: _piles++; _pileUnits += units[i]; break;
+                    case obj_effect_decal_cleanable_fuel_pool: _pools++; _poolUnits += units[i]; break;
+                    case obj_effect_decal_cleanable_blood: _splatters++; break;
+                    default: _decals++; break;
+                }
+            }
+        }
+
+        internal string Summary() => Inv($"{Done} tiles: {_puddles} puddles ({_puddleUnits:0.##} u), {_piles} piles ({_pileUnits:0.##} u), {_pools} fuel pools ({_poolUnits:0.##} u), {_decals} decals, {_splatters} splatters, {_coats} acid coats");
+
+        internal void Tell(string line)
+        {
+            if (requester == null)
+                Dm.output_to(Dm.world.log, line);
+            else if (!QDELETED(requester))
+                to_chat(requester, line);
+        }
+    }
+
     /// <summary><c>speed WHO F</c>: one capsule's speed times F over the world's scale (<see cref="LocomotionSeam.SetOwnSpeed"/>).</summary>
     public static string Speed(mob_living target, float multiplier)
         => LocomotionSeam.SetOwnSpeed(target, multiplier)
@@ -977,6 +1177,25 @@ public static class DevCommands
         target.alpha = InvisiminAlpha;
         QDEL_NULL(ref target.orbiters);
         return Inv($"{Label(target)}: invisimin on (only ghosts and esp see you)");
+    }
+
+    /// <summary>The far third-person camera's trait (no tg trait: the port's own; the client reads it as <c>SightFlags.FarCamera</c>).</summary>
+    public const string TRAIT_DEV_FAR_CAMERA = "anomaly_dev_far_camera";
+
+    /// <summary>
+    /// <c>farcam</c>: the mob's third-person camera is not kept inside the room; it rises over the walls and ceilings and the levels above
+    /// are not drawn, as the camera was before it stopped at ceilings. Again: off.
+    /// </summary>
+    public static string FarCamera(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA))
+        {
+            REMOVE_TRAIT(target, TRAIT_DEV_FAR_CAMERA, ADMIN_TRAIT);
+            return Inv($"{Label(target)}: far camera off (the third person stays inside the room)");
+        }
+        ADD_TRAIT(target, TRAIT_DEV_FAR_CAMERA, ADMIN_TRAIT);
+        return Inv($"{Label(target)}: far camera on (the third person rises over the ceilings)");
     }
 
     /// <summary>The dev invulnerability's trait (no tg trait: the port's own).</summary>
@@ -1762,6 +1981,7 @@ public static class DevCommands
         Row("Dev", "esp", () => HAS_TRAIT(target, TRAIT_ADMIN_ESP) ? "on" : "off");
         Row("Dev", "invuln", () => HAS_TRAIT(target, TRAIT_DEV_INVULNERABLE) ? "on" : "off");
         Row("Dev", "invisimin", () => HAS_TRAIT(target, TRAIT_INVISIMIN) ? "on" : "off");
+        Row("Dev", "farcam", () => HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA) ? "on" : "off");
 
         Row("Damage", "brute", () => N(target.get_brute_loss()));
         Row("Damage", "burn", () => N(target.get_fire_loss()));

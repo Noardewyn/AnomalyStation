@@ -100,7 +100,7 @@ public partial class mob_living_basic_pet_dog_corgi : mob_living_basic_pet_dog
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (access_card != null)
-            Dm.append(ref dot, Dm.text("There appears to be \\a [] pinned to [].", access_card, p_them()));
+            Dm.append(ref dot, Dm.text("There appears to be [] \\a [] pinned to [].", icon2html(access_card, user), access_card, p_them()));
         return dot;
     }
 

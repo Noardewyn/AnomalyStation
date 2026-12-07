@@ -12,10 +12,19 @@ public static class MarkdownViewer
     {
         UiValue data = c.Data;
         c.WindowTheme = "paper";
-        // tg: MarkdownViewer.tsx:16  <Window theme="paper" title={data.title} width={420} height={500}>; marked's rendered html is drawn as
-        // its source text (the kit has no html node; a book's own content here is plain).
+        // tg: MarkdownViewer.tsx:16  <Window theme="paper" title={data.title} width={420} height={500}>
+        //      <Window.Content scrollable backgroundColor={'#FFFFFF'}><MarkdownRenderer content={data.content} />
+        // marked's html is drawn as the paper's page (its markdown subset, PaperSheet.MarkdownToHtml), so a book's <h3>, <p> and <li> break lines;
+        // the paper theme's text is black (unstyled kit text would take the chat's light blue)
         return c.Window(420, 500, data.Str("title"),
-            new UiNode(UiKind.Section) { Fill = true, Scrollable = true }.With(
-                new UiNode(UiKind.Box) { Text = data.Str("content") }));
+            new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Background = "#FFFFFF" }.With(Page(data.Str("content"))));
     }
+
+    /// <summary>tg's MarkdownRenderer: the content's markdown and html as a white page.</summary>
+    public static UiNode Page(string content) => new UiNode(UiKind.PaperPage)
+    {
+        Key = "page",
+        TextValue = "<span style='color:#000000'>" + PaperSheet.MarkdownToHtml(content ?? "") + "</span>",
+        Background = "#FFFFFF",
+    };
 }

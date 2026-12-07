@@ -294,7 +294,6 @@
 /datum/controller/subsystem/pathfinder	render_path_arrow	M10+	deferred	the path debugger's arrows (admin tooling)
 /datum/controller/subsystem/pathfinder	render_path_images	M10+	deferred	the path debugger's arrows (admin tooling)
 /datum/controller/subsystem/pathfinder	render_path_images_full	M10+	deferred	the path debugger's arrows (admin tooling)
-/mob/living/basic/mimic/copy	animate_atom_living	M10+	deferred	the staff of animation (magic projectiles)
 
 ## Gaps J3 (D298): smoking and the service tools
 /obj/item/photo	get_save_vars	M10+	deferred	map saving (admin tooling)
@@ -463,7 +462,6 @@
 /datum/fish_source/vending	generate_wiki_contents	M10+	not_translated	the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)
 /datum/fish_source/surgery	generate_wiki_contents	M10+	not_translated	the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)
 ## Species SP2a (D349): the moth and the plasmaman
-/obj/item/clothing/under/plasmaman/clown/magic	Initialize	D349	deferred	the wizard's enchanted clown suit adds the clown pockets spell (a wizard item, antagonist code not ported)
 ## Species SP3a (D349)
 ## Species SP3b (D349)
 # No rows: every proc of the abductor, dullahan, vampire, spirit/ghost and nightmare species is translated. Left out whole (their types stay inert): the abductor baton recall (summonitem/abductor, abductor gear), the nightmare antagonist's terrorize spell and the shadow cloak (heretic).

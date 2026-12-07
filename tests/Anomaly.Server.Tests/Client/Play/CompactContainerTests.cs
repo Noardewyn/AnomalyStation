@@ -147,17 +147,48 @@ public class CompactContainerTests
         Assert.False(CompactContainer.Shown(0, inventoryOpen: false));
     }
 
-    // a worn belt of seven slots or fewer has no panel (the bar is its cells): opened by tg with Compact on, it goes to the inventory as without the
-    // option, never to a view that would show nothing; a longer belt, the backpack and a box have one and open in the view
+    // DV809: the Docked layout has its own "Open containers" choice, the compact panel by default, whatever the Upstream group's says; the game reads
+    // HudOptions.ContainersShown when it opens one
     [Fact]
-    public void AStorageWithoutAPanelOpensTheInventoryInstead()
+    public void TheDockedLayoutOpensABagInTheCompactPanelByDefaultWhateverTheUpstreamOptionSays()
+    {
+        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.CarriedWithBar();
+        var upstream = new HudOptions { Containers = ContainerView.Inventory };
+        var docked = new HudOptions { Layout = HudLayoutKind.Docked, Containers = ContainerView.Inventory };
+        Assert.False(CompactContainer.Opens(upstream.ContainersShown, 100, inventoryShown: false, humanHud: true, room: true, storages, bar));
+        Assert.True(CompactContainer.Opens(docked.ContainersShown, 100, inventoryShown: false, humanHud: true, room: true, storages, bar));
+        Assert.False(CompactContainer.Opens(docked.ContainersShown, 100, inventoryShown: true, humanHud: true, room: true, storages, bar)); // the inventory open
+        Assert.False(CompactContainer.Opens(docked.ContainersShown, 100, inventoryShown: false, humanHud: true, room: false, storages, bar)); // no room: the inventory
+    }
+
+    [Fact]
+    public void TheDockedLayoutsOwnChoiceOfTheInventoryOpensTheInventoryAndSurvivesTheFile()
+    {
+        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.CarriedWithBar();
+        var docked = new HudOptions { Layout = HudLayoutKind.Docked, Containers = ContainerView.Compact, DockContainers = ContainerView.Inventory };
+        Assert.False(CompactContainer.Opens(docked.ContainersShown, 100, inventoryShown: false, humanHud: true, room: true, storages, bar));
+        Assert.True(CompactContainer.Opens(new HudOptions { Containers = ContainerView.Compact }.ContainersShown, 100, inventoryShown: false, humanHud: true, room: true, storages, bar));
+
+        var errors = new List<string>();
+        PlayOptions read = PlayOptions.Parse("hud.layout=docked\nhud.dock_containers=inventory\n", errors);
+        Assert.Empty(errors);
+        Assert.Equal(ContainerView.Inventory, read.Hud.ContainersShown);
+        Assert.Contains("hud.dock_containers=inventory", read.ToText());
+        Assert.DoesNotContain("dock_containers", PlayOptions.Parse("hud.layout=docked\n").ToText()); // the compact panel writes no line
+    }
+
+    // a worn belt opened with Compact on shows all its slots in the view, though with the belt hotbar the inventory lists only those past the bar's
+    // seven cells (the bar is the rest); a storage whose contents tg hides has no panel and opens the inventory as without the option
+    [Fact]
+    public void AStorageWithoutAPanelOpensTheInventoryInsteadAndABeltOpensInFull()
     {
         (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.CarriedWithBar(beltSlots: 7);
-        Assert.False(CompactContainer.HasPanel(storages, bar, 200));
-        Assert.False(CompactContainer.Opens(ContainerView.Compact, 200, inventoryShown: false, humanHud: true, room: true, storages, bar));
-        foreach (long opened in new long[] { 100, 300 })
+        Assert.True(CompactContainer.HasPanel(storages, bar, 200));
+        Assert.DoesNotContain(StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar)), p => p.Storage == 200); // the inventory's column still leaves it to the bar
+        foreach (long opened in new long[] { 100, 200, 300 })
             Assert.True(CompactContainer.Opens(ContainerView.Compact, opened, inventoryShown: false, humanHud: true, room: true, storages, bar));
         Assert.False(CompactContainer.HasPanel(storages, bar, 400)); // its contents hidden by tg
+        Assert.False(CompactContainer.Opens(ContainerView.Compact, 400, inventoryShown: false, humanHud: true, room: true, storages, bar));
         (storages, bar) = StorageColumnTests.CarriedWithBar(beltSlots: 10);
         Assert.True(CompactContainer.HasPanel(storages, bar, 200));
         // ui-overhaul.md section 10: with the slot keys' server the belt has its full panel, so even a belt of seven opens in the view

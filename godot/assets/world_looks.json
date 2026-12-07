@@ -2,6 +2,9 @@
   "/mob/eye/blob": {
     "mode": "floor"
   },
+  "/obj/effect/cross_action/spacetime_dist": {
+    "mode": "floor"
+  },
   "/obj/effect/decal/cleanable/ash": {
     "mode": "billboard",
     "scale": 0.9,
@@ -9,6 +12,9 @@
   },
   "/obj/item/ammo_box/magazine/napad": {
     "scale": 0.72
+  },
+  "/obj/item/aquarium_kit": {
+    "scale": 0.6
   },
   "/obj/item/bodypart/arm/left": {
     "scale": 1.2
@@ -40,6 +46,39 @@
   "/obj/item/card/id/advanced/debug": {
     "scale": 0.7
   },
+  "/obj/item/crowbar": {
+    "scale": 0.8
+  },
+  "/obj/item/dice/d6": {
+    "scale": 0.29
+  },
+  "/obj/item/food": {
+    "scale": 0.75
+  },
+  "/obj/item/food/grown/apple": {
+    "scale": 0.4
+  },
+  "/obj/item/food/grown/flower/poppy/lily": {
+    "scale": 0.7
+  },
+  "/obj/item/food/grown/pumpkin": {
+    "scale": 0.8
+  },
+  "/obj/item/food/grown/sugarcane": {
+    "scale": 0.4
+  },
+  "/obj/item/food/grown/wheat": {
+    "scale": 0.7
+  },
+  "/obj/item/grown/corncob": {
+    "scale": 0.7
+  },
+  "/obj/item/hand_labeler": {
+    "scale": 0.7
+  },
+  "/obj/item/kitchen/rollingpin": {
+    "scale": 0.6
+  },
   "/obj/item/modular_computer/pda/crew/assistant": {
     "scale": 0.7
   },
@@ -56,6 +95,27 @@
   },
   "/obj/item/reagent_containers/cup/beaker/large": {
     "scale": 0.6
+  },
+  "/obj/item/seeds": {
+    "scale": 0.6
+  },
+  "/obj/item/seeds/sugarcane": {
+    "scale": 0.6
+  },
+  "/obj/item/stack/package_wrap": {
+    "scale": 0.7
+  },
+  "/obj/item/storage/bag/plants": {
+    "scale": 0.7
+  },
+  "/obj/item/storage/dice": {
+    "scale": 0.6
+  },
+  "/obj/item/wirecutters": {
+    "scale": 0.7
+  },
+  "/obj/item/wrench": {
+    "scale": 0.69
   },
   "/obj/machinery/reagentgrinder": {
     "scale": 0.41,
@@ -106,5 +166,8 @@
   },
   "/obj/structure/geyser/protozine": {
     "y": -0.34
+  },
+  "/obj/structure/moisture_trap": {
+    "mode": "floor"
   }
 }

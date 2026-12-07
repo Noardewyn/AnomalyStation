@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // step onto the pressure plate clicks and the mine goes off when that foot steps off (a border thing passing over sets it off at
 // once), damage sets it off too; then sparks and the mine's effect: tg's explosions (the light, incendiary and blinding kinds), the
 // stun, the kick (the victim's client is dropped), the gases, the honk and bwoink, the shrapnel rings (the AP mine's lit red).
-// The landmine deployment device drops an AP mine in a puff of smoke after three seconds. The mine's icon in its chat line
-// (icon2html) is left out: the 3D client's chat is text. The var blocks are generated (D111).
+// The landmine deployment device drops an AP mine in a puff of smoke after three seconds. The var blocks are generated (D111).
 
 // tg: code/game/objects/effects/mines.dm:1
 public partial class obj_effect_mine : obj_effect
@@ -123,8 +122,7 @@ public partial class obj_effect_mine : obj_effect
                 return; //it didn't actually touch the mine, don't blow
         }
 
-        // tg: "[icon2html(src, viewers(src))] *click*": the mine's picture in the chat line is left out (the 3D client's chat is text)
-        visible_message(span_danger(I18n.T("*click*")));
+        visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("*click*"))));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 60, TRUE);
         if (Dm.truthy(gonna_blow))
         {
@@ -146,8 +144,7 @@ public partial class obj_effect_mine : obj_effect
         {
             if (Dm.eq(gone.dir, REVERSE_DIR(Dm.num(direction)))) //see if a north facing border atom (ie window) travels south (and other directions as needed)
             {
-                // tg: "[icon2html(src, viewers(src))] *click*" (the chat icon left out)
-                visible_message(span_danger(I18n.T("*click*")));
+                visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("*click*"))));
                 playsound(this, Dm.resource("sound/machines/click.ogg"), 60, TRUE);
                 triggermine(); //it "passed" over the mine briefly, triggering it in the process
             }
@@ -177,11 +174,10 @@ public partial class obj_effect_mine : obj_effect
     {
         if (Dm.truthy(triggered)) //too busy detonating to detonate again
             return;
-        // tg's icon2html(src, viewers(src)) before the mine's name: the chat icon is left out (the 3D client's chat is text)
         if (triggerer != null)
-            visible_message(span_danger(I18n.T("[] sets off []!", triggerer, this)));
+            visible_message(span_danger(I18n.T("[] sets off [] []!", triggerer, icon2html(this, viewers(this)), this)));
         else
-            visible_message(span_danger(I18n.T("[] detonates!", this)));
+            visible_message(span_danger(I18n.T("[] [] detonates!", icon2html(this, viewers(this)), this)));
 
         do_sparks(3, TRUE, this);
         Waiting.NoSleep(mineEffect(triggerer as mob));

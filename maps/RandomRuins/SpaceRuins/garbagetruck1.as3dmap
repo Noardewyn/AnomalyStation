@@ -1,0 +1,208 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/garbagetruck1.dmm tg 1d99bd7f
+size 12 20 1
+chunk 32
+default /turf/closed/wall/r_wall | /area/ruin/space/has_grav/garbagetruck/foodwaste
+
+[chunk 1 1 1]
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/template_noop | /area/template_noop
+3,20: /obj/structure/lattice | /obj/structure/grille/broken | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,20: /obj/structure/lattice | /obj/structure/grille | /obj/effect/spawner/random/entertainment/plushie | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,20: /obj/structure/lattice | /obj/structure/grille | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,20: /obj/structure/lattice | /obj/structure/grille/broken | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,20: /obj/structure/lattice | /obj/structure/grille/broken | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,20: /obj/structure/lattice | /obj/structure/grille | /obj/effect/spawner/random/entertainment/plushie | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,20: /obj/structure/lattice | /obj/structure/grille/broken | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,20: /obj/structure/lattice | /obj/structure/grille | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,20: /turf/template_noop | /area/template_noop
+12,20: /turf/template_noop | /area/template_noop
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+3,19: /obj/structure/grille | /obj/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,19: /obj/structure/window/reinforced/shuttle | /obj/structure/grille | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,19: /obj/structure/window/reinforced/shuttle | /obj/structure/grille | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,19: /obj/structure/window/reinforced/shuttle | /obj/structure/grille | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,19: /obj/structure/grille | /obj/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,19: /obj/structure/grille | /obj/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,19: /obj/structure/grille | /obj/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,19: /obj/structure/grille | /obj/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,19: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,19: /turf/template_noop | /area/template_noop
+1,18: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+2,18: /obj/structure/window/reinforced/shuttle | /obj/structure/grille | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+3,18: /obj/structure/table/reinforced | /obj/item/storage/box/gloves{pixel_x = 10; pixel_y = 8} | /obj/item/storage/box/masks{pixel_x = -6; pixel_y = 8} | /obj/machinery/recharger{pixel_y = -10} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,18: /obj/machinery/computer/terminal{content = list("Property of Spinward-Upsilon Sanitation Department. Authorised employees only."); desc = "A garbage truck's dusty old control console."; name = "dashboard"; upperinfo = "Controls locked."} | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,18: /obj/structure/table/reinforced | /obj/item/gps/spaceruin{pixel_x = 6; pixel_y = 2} | /obj/item/storage/backpack/industrial{pixel_x = -8; pixel_y = 4} | /obj/item/clothing/suit/hazardvest{pixel_x = -8; pixel_y = -6} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,18: /obj/structure/grille | /obj/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,18: /obj/structure/table/reinforced | /obj/item/storage/bag/trash{pixel_x = -12; pixel_y = 0} | /obj/item/storage/bag/trash | /obj/item/storage/bag/trash{pixel_x = -6; pixel_y = 0} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,18: /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,18: /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,18: /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,18: /obj/machinery/door/airlock/external/glass | /obj/structure/fans/tiny | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,18: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+1,17: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+2,17: /obj/structure/window/reinforced/shuttle | /obj/structure/grille | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+3,17: /obj/structure/table/reinforced | /obj/machinery/cell_charger | /obj/item/stock_parts/power_store/cell/lead | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,17: /obj/structure/chair/comfy/shuttle | /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,17: /obj/structure/table/reinforced | /obj/item/gas_filter | /obj/item/gas_filter | /obj/item/clothing/mask/gas | /obj/item/clothing/head/utility/hardhat/orange{pixel_y = 8} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,17: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,17: /obj/structure/table/reinforced | /obj/item/analyzer{pixel_y = 6} | /obj/item/geiger_counter{pixel_x = -8; pixel_y = -2} | /obj/item/flashlight{pixel_x = 4} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,17: /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,17: /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,17: /obj/machinery/power/terminal | /obj/structure/tank_dispenser/oxygen | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,17: /obj/structure/grille | /obj/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,17: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+1,16: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+2,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+3,16: /obj/item/storage/box/mousetraps | /obj/structure/table/reinforced | /obj/item/melee/flyswatter | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,16: /obj/machinery/light/warm | /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,16: /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,16: /obj/structure/cable | /obj/machinery/airalarm/directional/north | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,16: /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,16: /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,16: /obj/item/clothing/head/cone{pixel_x = 8; pixel_y = 8} | /obj/machinery/light/warm | /obj/machinery/power/apc{locked = 0; pixel_y = -25; start_charge = 0} | /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,16: /obj/machinery/power/smes | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,16: /obj/structure/lattice/catwalk | /obj/item/crowbar/large/emergency | /turf/template_noop | /area/ruin/space/has_grav/garbagetruck/foodwaste
+1,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+2,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+3,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,15: /obj/machinery/door/airlock/shuttle | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,15: /obj/machinery/door/airlock/shuttle | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/garbagetruck/foodwaste
+1,14: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/space/nearstation
+6,14: /obj/machinery/door/poddoor/shutters/preopen | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,14: /obj/machinery/door/poddoor/shutters/preopen | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,14: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/space/nearstation
+1,13: /turf/template_noop | /area/template_noop
+3,13: /obj/effect/spawner/random/structure/closet_empty/crate | /obj/item/knife/plastic{pixel_x = 12} | /obj/item/food/badrecipe/moldy/bacteria{pixel_x = -6} | /obj/item/food/meat/slab/pig | /obj/item/food/deadmouse | /obj/item/food/salami{pixel_x = 1; pixel_y = 2} | /obj/item/food/salami{pixel_x = 1; pixel_y = 3} | /obj/item/food/salami{pixel_x = 1; pixel_y = 6} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,13: /obj/item/trash/tray | /obj/item/food/grown/mushroom/plumphelmet | /obj/structure/closet/crate/trashcart | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,13: /obj/item/kitchen/fork/plastic{pixel_x = -8} | /obj/item/kitchen/spoon/plastic{pixel_x = -2; pixel_y = -2} | /obj/item/paper/crumpled{pixel_x = 7; pixel_y = -4} | /obj/effect/decal/cleanable/glass | /obj/effect/spawner/random/food_or_drink/condiment | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,13: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,13: /obj/item/trash/boritos/green | /obj/effect/decal/cleanable/plastic | /obj/item/storage/bag/trash | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,13: /obj/item/food/egg/rotten{pixel_x = -6; pixel_y = -8} | /obj/item/food/egg/rotten{pixel_x = -10; pixel_y = -8} | /obj/item/food/egg/rotten{pixel_x = -14; pixel_y = -8} | /obj/item/food/meat/slab/rawcrab{pixel_x = 2; pixel_y = -8} | /obj/item/food/meat/slab/rawcrab{pixel_x = 2; pixel_y = -8} | /obj/item/food/meat/slab/rawcrab{pixel_x = 3; pixel_y = -6} | /obj/item/food/meat/slab/rawcrab{pixel_x = 2; pixel_y = -2} | /obj/item/food/meat/slab/rawcrab{pixel_x = 2} | /obj/item/storage/fancy/pickles_jar{pixel_x = -8; pixel_y = 6} | /obj/structure/closet/secure_closet/freezer/empty | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,13: /obj/item/book/bible | /obj/structure/closet/crate/cardboard | /obj/item/mail/junkmail{pixel_x = -10; pixel_y = 2} | /obj/item/mail/junkmail{pixel_x = 6; pixel_y = 1} | /obj/item/mail/junkmail | /obj/effect/decal/cleanable/insectguts | /mob/living/basic/mouse/rat | /mob/living/basic/mouse/rat | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,13: /obj/item/trash/tray | /obj/item/food/breadslice/moldy/bacteria{pixel_x = -8; pixel_y = -8} | /obj/item/food/tofu/prison{pixel_x = -8; pixel_y = 4} | /obj/item/food/tofu/prison{pixel_x = -8; pixel_y = -2} | /obj/effect/decal/cleanable/ants | /obj/structure/closet/crate/preopen | /obj/item/food/meat/slab/human/mutant/zombie{pixel_x = 8; pixel_y = 4} | /obj/item/mail/junkmail | /obj/item/trash/raisins | /obj/item/trash/candy{pixel_x = 10; pixel_y = -6} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,13: /turf/template_noop | /area/template_noop
+1,12: /turf/template_noop | /area/template_noop
+3,12: /obj/item/food/badrecipe | /obj/item/pen/charcoal{desc = "It's just a wooden stick with some compressed ash on the end. At least it can write."; name = "charcoal stick"} | /obj/effect/decal/cleanable/blood/splatter/oil | /obj/structure/closet/crate/trashcart | /obj/item/food/grown/ash_flora/shavings | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,12: /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,12: /obj/effect/decal/cleanable/food/egg_smudge | /obj/item/food/pizzaslice/moldy | /mob/living/basic/mouse/brown | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,12: /obj/effect/spawner/random/trash | /mob/living/basic/mouse | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,12: /obj/item/food/badrecipe/moldy/bacteria | /obj/item/food/deadmouse/moldy | /obj/structure/broken_flooring/pile | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,12: /obj/item/storage/bag/trash/filled{pixel_x = -8} | /obj/effect/decal/cleanable/garbage{pixel_x = 2; pixel_y = 5} | /obj/effect/decal/cleanable/food/egg_smudge{pixel_x = -2; pixel_y = -8} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,12: /obj/item/trash/popcorn/caramel{pixel_y = -6} | /obj/effect/mob_spawn/cockroach | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,12: /obj/effect/spawner/random/structure/closet_empty/crate | /obj/item/trash/candy{pixel_x = 6; pixel_y = 6} | /obj/item/trash/can/food/desert_snails{pixel_x = -4; pixel_y = 2} | /obj/item/trash/can/food/envirochow{pixel_x = -8; pixel_y = -2} | /obj/effect/decal/cleanable/food/flour | /obj/item/thermometer/pen{pixel_x = 8} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,12: /turf/template_noop | /area/template_noop
+1,11: /turf/template_noop | /area/template_noop
+3,11: /obj/effect/spawner/random/structure/closet_empty/crate | /obj/item/kitchen/fork/plastic{pixel_x = -8} | /obj/item/kitchen/fork/plastic{pixel_x = 8; pixel_y = 0} | /obj/item/kitchen/fork/plastic | /obj/item/storage/box/papersack/meat | /obj/effect/spawner/random/food_or_drink/condiment | /obj/item/popsicle_stick | /obj/item/popsicle_stick{pixel_x = -4; pixel_y = 1} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,11: /obj/effect/spawner/random/structure/closet_empty/crate | /obj/item/plate/small{pixel_x = -6} | /obj/item/food/meat/slab/human/mutant/zombie{pixel_x = 4; pixel_y = 6} | /obj/item/food/meat/slab/human/mutant/zombie{pixel_x = 5} | /obj/item/food/meat/slab/human/mutant/zombie{pixel_x = 2; pixel_y = -5} | /obj/item/food/meat/slab/human{pixel_x = 1; pixel_y = 3} | /obj/effect/decal/cleanable/ants | /obj/effect/decal/cleanable/food/tomato_smudge | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,11: /obj/item/food/breadslice/moldy/bacteria{pixel_y = -10} | /obj/structure/reagent_dispensers/servingdish{anchored = 0} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,11: /obj/effect/decal/cleanable/garbage | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,11: /obj/item/trash/semki/healthy | /mob/living/basic/mouse | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,11: /obj/effect/spawner/random/trash/bacteria | /mob/living/basic/mouse/brown | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,11: /obj/item/trash/candy | /obj/item/reagent_containers/cup/glass/colocup | /obj/item/reagent_containers/cup/glass/colocup | /obj/item/reagent_containers/cup/glass/colocup | /obj/item/reagent_containers/cup/glass/colocup | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,11: /obj/effect/spawner/random/structure/closet_empty/crate | /obj/item/kitchen/spoon/soup_ladle{pixel_x = -5; pixel_y = 7} | /obj/item/food/badrecipe/moldy{pixel_x = 3; pixel_y = 0} | /obj/item/food/badrecipe/moldy{pixel_x = 3; pixel_y = 3} | /obj/item/food/badrecipe/moldy{pixel_y = 3} | /obj/item/food/badrecipe/moldy | /obj/item/food/grown/mushroom/odious_puffball{pixel_y = 3} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,11: /turf/template_noop | /area/template_noop
+1,10: /turf/template_noop | /area/template_noop
+3,10: /obj/item/trash/peanuts{pixel_x = -4; pixel_y = -8} | /obj/structure/closet/crate/freezer | /obj/item/trash/pistachios{pixel_x = 8; pixel_y = -4} | /obj/item/trash/pistachios | /obj/item/c_tube | /obj/item/food/uncooked_rice{pixel_y = -4} | /obj/item/trash/peanuts{pixel_x = -2; pixel_y = 6} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,10: /obj/item/food/badrecipe/moldy/bacteria | /obj/item/storage/bag/trash/filled | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,10: /obj/item/trash/chips{pixel_x = -8} | /obj/item/broken_bottle{pixel_x = 8; pixel_y = 2} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,10: /obj/item/shard | /obj/item/food/pizzaslice/moldy/bacteria | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,10: /obj/item/food/cheese/wheel | /obj/item/food/cheese/wheel | /obj/item/food/cheese/wheel | /obj/item/food/cheese/wheel | /obj/item/food/cheese/wheel | /obj/item/food/cheese/firm_cheese | /obj/item/food/cheese/firm_cheese | /obj/item/food/cheese/firm_cheese | /obj/item/food/cheese/firm_cheese | /obj/item/food/cheese/firm_cheese | /obj/item/thermometer | /obj/structure/closet/secure_closet/freezer/empty | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,10: /obj/structure/closet/cardboard | /obj/item/restraints/handcuffs/cable/zipties/used | /obj/item/food/cornchips/blue | /obj/item/food/cornchips/blue | /obj/item/food/cornchips/green | /obj/item/food/cornchips/green | /obj/item/food/cornchips/purple | /obj/item/food/cornchips/purple | /obj/item/food/cornchips/red | /obj/item/food/cornchips/red | /obj/item/food/cornchips/random | /obj/item/food/cornchips/random | /obj/item/food/cornchips/blue{desc = "Limited edition flavour. Only for sale within the space commonwealth."; name = "\improper Space Salt and Vinegar Boritos corn chips"; tastes = list("salt" = 1, "vinegar" = 3)} | /obj/item/food/cornchips/blue{desc = "Limited edition flavour. Only for sale within the space commonwealth."; name = "\improper Space Salt and Vinegar Boritos corn chips"; tastes = list("salt" = 1, "vinegar" = 3)} | /obj/item/food/cornchips/random | /obj/item/food/cornchips/random | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,10: /obj/item/match | /obj/item/trash/popcorn | /obj/item/trash/spacers_sidekick | /obj/item/food/pizzaslice/moldy/bacteria | /obj/effect/decal/cleanable/plastic | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,10: /turf/template_noop | /area/template_noop
+1,9: /turf/template_noop | /area/template_noop
+3,9: /obj/structure/closet/crate/freezer | /obj/item/food/hard_taco_shell/empty{pixel_x = 4; pixel_y = 4} | /obj/item/food/hard_taco_shell/empty{pixel_x = 3; pixel_y = 3} | /obj/item/food/hard_taco_shell/empty{pixel_x = 2; pixel_y = 2} | /obj/item/food/hard_taco_shell/empty{pixel_x = 1; pixel_y = 1} | /obj/item/storage/box/donkpockets{pixel_x = -5; pixel_y = -5} | /obj/effect/spawner/random/food_or_drink/donkpockets_single | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,9: /obj/item/plate/large | /obj/item/plate/large | /obj/item/storage/box/drinkingglasses{pixel_x = 10; pixel_y = 2} | /obj/structure/closet/crate/preopen | /obj/item/reagent_containers/cup/glass/coffee_cup{pixel_x = 4; pixel_y = -3} | /mob/living/basic/mouse/brown | /mob/living/basic/mouse/brown | /mob/living/basic/mouse/brown | /mob/living/basic/mouse | /mob/living/basic/mouse | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,9: /obj/item/kitchen/fork{pixel_x = -10; pixel_y = 0} | /obj/effect/decal/cleanable/ants | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,9: /obj/item/food/badrecipe/moldy/bacteria | /obj/item/food/bait/worm | /obj/effect/decal/cleanable/food/tomato_smudge | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,9: /obj/item/broken_bottle | /obj/item/grown/bananapeel | /obj/effect/spawner/random/trash/garbage | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,9: /obj/item/shard | /obj/item/trash/boritos | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,9: /obj/item/kirbyplants/fern | /obj/item/food/deadmouse | /obj/effect/spawner/random/entertainment/money_small | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,9: /obj/item/food/sustenance_bar/cheese{pixel_x = -6; pixel_y = -8} | /obj/structure/closet/crate/large | /obj/item/food/sustenance_bar/cheese{pixel_x = -6; pixel_y = -4} | /obj/item/food/sustenance_bar/neapolitan{maptext_x = 0; maptext_y = 0; pixel_x = -6} | /obj/item/food/sustenance_bar/neapolitan{pixel_x = -6; pixel_y = 4} | /obj/item/food/sustenance_bar/mint{pixel_x = -6; pixel_y = 8} | /obj/item/food/sustenance_bar/mint{pixel_x = -6; pixel_y = 12} | /obj/item/food/sustenance_bar{pixel_x = 6; pixel_y = -10} | /obj/item/food/sustenance_bar{pixel_x = 6; pixel_y = -6} | /obj/item/food/sustenance_bar{pixel_x = 6; pixel_y = -2} | /obj/item/food/sustenance_bar{pixel_x = 6; pixel_y = 2} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,9: /turf/template_noop | /area/template_noop
+1,8: /turf/template_noop | /area/template_noop
+3,8: /obj/structure/closet/cardboard | /obj/item/toy/plush/snakeplushie | /obj/item/clothing/glasses/eyepatch | /obj/item/cigarette/cigar/havana | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,8: /obj/item/food/badrecipe/moldy/bacteria | /obj/item/food/deadmouse | /obj/item/grown/bananapeel | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,8: /obj/item/reagent_containers/cup/glass/waterbottle/empty | /obj/effect/decal/cleanable/wrapping | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,8: /obj/effect/spawner/random/trash/bacteria | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,8: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,8: /obj/item/trash/can | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,8: /obj/item/mop | /obj/item/food/deadmouse/moldy | /obj/item/pushbroom | /obj/effect/decal/cleanable/insectguts | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,8: /obj/effect/spawner/random/trash/bucket | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,8: /turf/template_noop | /area/template_noop
+1,7: /turf/template_noop | /area/template_noop
+3,7: /obj/structure/closet/crate/critter | /obj/item/dog_bone{pixel_y = -6} | /obj/effect/mob_spawn/cockroach | /obj/effect/mob_spawn/cockroach | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,7: /obj/item/trash/can/food/envirochow{pixel_x = 2} | /obj/item/trash/can/food/envirochow{pixel_x = -8; pixel_y = -6} | /obj/item/trash/can/food/envirochow{pixel_y = -12} | /obj/effect/decal/cleanable/insectguts | /obj/effect/mob_spawn/cockroach | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,7: /obj/structure/broken_flooring/singular | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,7: /obj/item/food/badrecipe/moldy/bacteria{pixel_y = -10} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,7: /obj/structure/closet/crate/cardboard | /obj/item/stack/tile/bamboo/tatami{amount = 40} | /obj/item/stack/medical/wrap/sticky_tape{pixel_y = -2} | /obj/effect/decal/cleanable/plastic | /obj/effect/decal/cleanable/blood/splatter/oil | /obj/effect/decal/cleanable/glass | /obj/effect/spawner/random/engineering/material_cheap | /obj/item/crowbar/hammer{desc = "It's a heavy claw hammer. The handle is covered in bite marks of varying sizes."; name = "old hammer"} | /obj/item/food/deadmouse | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,7: /obj/effect/decal/cleanable/ants | /mob/living/basic/mouse/white | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,7: /obj/item/trash/shrimp_chips | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,7: /obj/item/food/deadmouse/moldy | /obj/item/reagent_containers/spray/pestspray{pixel_x = 6; pixel_y = 8} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,7: /obj/structure/plasticflaps/opaque | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,7: /turf/template_noop | /area/template_noop
+1,6: /turf/template_noop | /area/template_noop
+3,6: /obj/structure/reagent_dispensers/water_cooler | /obj/item/food/badrecipe/moldy/bacteria{pixel_x = 2; pixel_y = -8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,6: /obj/item/poster/random_contraband | /obj/item/tank/internals/emergency_oxygen/empty | /obj/effect/decal/cleanable/garbage{pixel_x = -8; pixel_y = -8} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,6: /obj/item/food/canned/beans{desc = "Probably still good."; name = "rust-covered tin of beans"} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,6: /obj/effect/spawner/random/trash/bacteria | /obj/item/trash/can | /obj/item/trash/can{pixel_x = 8; pixel_y = 1} | /obj/item/trash/can{pixel_x = 5; pixel_y = -2} | /obj/item/food/badrecipe/moldy/bacteria{pixel_x = 12; pixel_y = -8} | /obj/effect/decal/cleanable/fuel_pool{desc = "A sticky patch of dried cola. It smells very sweet."; name = "puddle of cola"} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,6: /obj/item/trash/can{pixel_x = -8; pixel_y = -2; pixel_z = 0} | /obj/item/reagent_containers/cup/soda_cans/random{pixel_x = -8; pixel_y = 6} | /obj/structure/closet/crate/cardboard | /obj/item/vending_refill/cola | /obj/item/vending_refill/boozeomat | /obj/item/trash/can{pixel_x = 8; pixel_y = 0} | /obj/item/trash/can{pixel_x = 2; pixel_y = -4} | /obj/item/reagent_containers/cup/soda_cans/random{pixel_x = -2; pixel_y = -2} | /obj/item/reagent_containers/cup/soda_cans/random{pixel_x = 8; pixel_y = -2} | /obj/effect/decal/cleanable/fuel_pool{desc = "A sticky patch of dried cola. It smells very sweet."; name = "puddle of cola"} | /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,6: /obj/item/trash/can{pixel_x = -8; pixel_y = -2} | /obj/item/trash/can{pixel_y = -8} | /obj/effect/decal/cleanable/fuel_pool{desc = "A sticky patch of dried cola. It smells very sweet."; name = "puddle of cola"} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,6: /obj/structure/fermenting_barrel | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,6: /obj/item/food/badrecipe/moldy/bacteria | /obj/effect/decal/cleanable/food/egg_smudge | /mob/living/basic/mouse | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,6: /obj/structure/plasticflaps/opaque | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,6: /turf/template_noop | /area/template_noop
+1,5: /turf/template_noop | /area/template_noop
+3,5: /obj/effect/spawner/random/structure/closet_empty/crate | /obj/item/vending_refill/dinnerware | /obj/item/vending_refill/snack | /obj/item/circuitboard/machine/coffeemaker | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,5: /obj/structure/closet/crate/cardboard | /obj/item/knife/kitchen | /obj/item/storage/box/mousetraps | /obj/structure/broken_flooring/pile | /obj/item/food/grown/carrotlike/parsnip | /obj/item/food/grown/carrotlike/parsnip | /obj/item/food/cheese/wedge | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,5: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,5: /obj/structure/closet/crate/trashcart | /obj/item/plate_shard | /obj/item/popsicle_stick | /obj/item/popsicle_stick | /obj/item/food/egg/rotten | /obj/effect/decal/cleanable/plastic | /obj/item/storage/bag/tray/cafeteria | /obj/item/storage/bag/tray/cafeteria | /obj/item/storage/bag/tray/cafeteria | /obj/item/knife/butcher{name = "antique cleaver"; desc = "A huge knife for chopping up and slicing meat. Years of service has scarred its metal and worn grooves into the handle, but its blade is well-maintained and very sharp."} | /obj/effect/mob_spawn/cockroach | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,5: /obj/machinery/reagentgrinder{anchored = 0} | /obj/item/food/badrecipe{pixel_x = -4; pixel_y = -6} | /obj/effect/decal/cleanable/fuel_pool{desc = "A sticky patch of dried cola. It smells very sweet."; name = "puddle of cola"} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,5: /obj/item/trash/can | /obj/item/storage/bag/trash | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,5: /obj/item/trash/can/food/peaches | /obj/item/trash/boritos/red | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,5: /obj/item/trash/cnds | /obj/item/food/breadslice/moldy/bacteria | /obj/effect/decal/cleanable/wrapping | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+11,5: /obj/structure/plasticflaps/opaque | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+3,4: /obj/item/food/butter{pixel_x = 10; pixel_y = 4} | /obj/item/food/butter{pixel_x = 2; pixel_y = 4} | /obj/structure/closet/crate/freezer | /obj/item/food/butter{pixel_x = -6; pixel_y = 4} | /obj/item/reagent_containers/condiment/flour{pixel_x = -6; pixel_y = -6} | /obj/item/reagent_containers/condiment/flour{pixel_x = 6; pixel_y = -6} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,4: /obj/item/trash/can/food/larvae | /obj/item/food/bait/worm | /obj/effect/decal/cleanable/garbage | /obj/effect/decal/cleanable/ants | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,4: /obj/effect/spawner/random/trash/food_packaging | /obj/item/shard | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,4: /obj/item/clothing/mask/surgical | /obj/effect/spawner/random/trash/botanical_waste | /obj/structure/closet/crate/trashcart/filled | /obj/item/seeds/onion/red{pixel_x = 6; pixel_y = 4} | /obj/item/seeds/onion{pixel_x = 2; pixel_y = 2} | /obj/item/food/grown/mushroom/odious_puffball{pixel_x = -8; pixel_y = 2} | /obj/effect/spawner/random/food_or_drink/seed | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,4: /obj/item/surprise_egg | /obj/structure/closet/crate/trashcart | /obj/item/trash/raisins | /obj/effect/decal/cleanable/food/egg_smudge | /obj/item/book/manual/chef_recipes | /obj/item/trash/semki/healthy | /mob/living/basic/mouse/rat | /obj/item/clothing/shoes/galoshes | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,4: /obj/effect/spawner/random/trash/garbage | /obj/item/broken_bottle | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,4: /obj/item/trash/can/food/peaches/maint | /obj/item/food/breadslice/moldy/bacteria | /obj/effect/decal/cleanable/food/egg_smudge | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,4: /obj/structure/closet/cardboard | /obj/item/pen/blue | /obj/item/ph_paper | /obj/item/petri_dish | /obj/item/healthanalyzer/simple/disease | /obj/item/biopsy_tool | /obj/effect/spawner/random/medical/surgery_tool | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+3,3: /obj/structure/closet/crate/cardboard/mothic | /obj/item/trash/can/food/pine_nuts | /obj/item/broken_bottle | /obj/item/broken_bottle | /obj/effect/decal/cleanable/wrapping | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,3: /obj/item/trash/semki/healthy | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,3: /obj/item/food/badrecipe/moldy/bacteria | /obj/item/storage/bag/trash/filled | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,3: /obj/structure/closet/crate/trashcart/filled | /obj/effect/decal/cleanable/insectguts | /obj/item/pinata | /obj/item/food/cornchips/green | /obj/effect/spawner/random/food_or_drink/condiment | /mob/living/basic/mouse | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,3: /obj/structure/closet/crate/trashcart/filled | /obj/item/food/cracker | /obj/item/food/canned/beans{desc = "Probably still good."; name = "rust-covered tin of beans"} | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,3: /obj/item/trash/shrimp_chips | /obj/item/trash/sosjerky | /mob/living/basic/mouse/rat | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,3: /obj/structure/broken_flooring/singular | /obj/effect/spawner/random/trash/food_packaging | /obj/effect/spawner/random/trash/food_packaging | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,3: /obj/item/trash/energybar | /obj/item/trash/energybar | /obj/item/trash/energybar | /obj/item/trash/energybar | /obj/item/food/candy/bronx | /obj/item/food/candy/bronx | /obj/effect/spawner/random/structure/closet_empty/crate | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+3,2: /obj/structure/kitchenspike_frame | /obj/item/paper/crumpled | /obj/item/restraints/handcuffs/cable/zipties/used | /obj/effect/decal/cleanable/blood/gibs/old | /obj/structure/sign/warning/directional/south | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+4,2: /obj/effect/decal/cleanable/garbage | /obj/item/crowbar/hammer{desc = "It's a heavy iron hammer with a wooden handle. A triangle has been chiselled into it."; name = "heirloom hammer"} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+5,2: /obj/item/restraints/handcuffs/cable/zipties/used | /obj/effect/spawner/random/decoration/flower | /obj/item/reagent_containers/cup/glass/bottle/wine/unlabeled | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+6,2: /obj/structure/closet/crate/trashcart/filled | /obj/item/food/badrecipe/moldy/bacteria | /obj/item/food/deadmouse | /obj/item/sticker/syndicate/larva | /mob/living/basic/mouse/rat | /mob/living/basic/mouse/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+7,2: /obj/structure/closet/crate/trashcart/filled | /obj/item/reagent_containers/cup/glass/bottle/juice/orangejuice{desc = "Best before '32"; pixel_x = -6} | /obj/effect/decal/cleanable/insectguts | /obj/item/food/grown/mushroom/odious_puffball{pixel_x = 8; pixel_y = 4} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+8,2: /obj/structure/reagent_dispensers/cooking_oil{anchored = 0} | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+9,2: /obj/effect/decal/cleanable/dirt/dust | /obj/item/food/deadmouse | /mob/living/basic/mouse/rat | /obj/item/organ/heart/rat | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+10,2: /obj/item/petri_dish/random | /obj/item/petri_dish/random | /obj/item/petri_dish | /obj/item/petri_dish | /obj/item/petri_dish | /obj/item/organ/tongue/rat | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass | /obj/item/organ/stomach/rat | /obj/item/fish/ratfish | /obj/structure/closet/crate/freezer | /obj/effect/spawner/random/medical/surgery_tool | /obj/structure/sign/warning/directional/south | /turf/open/floor/plating/dumpsterair | /area/ruin/space/has_grav/garbagetruck/foodwaste
+12,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop

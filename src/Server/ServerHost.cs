@@ -361,6 +361,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             ClientSeam.SetHost(world, this);
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
             ShotSpread.Of(world).Set(_config.SpreadScale); // DV96: the share of tg's spread aimed shots keep
+            BoilTable.Of(world).Set(_config.BoilRules, _config.BoilVessels); // DV961, DV962: what boils off, before any cup initializes
             InventoryKeys.Of(world).Mode = _config.InventoryKeys; // DV693: the belt hotbar or the slot keys (ui-overhaul.md section 10)
             if (!_replay)
                 PresentationSinks.Of(world).Messages = new ChatRouter(this);
@@ -513,6 +514,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + "ALLOW_AI\nALLOW_AI_MULTICAM\n" // silicons SI4: the AI job and its multicamera mode (game_options.txt:171, :174)
             + "ALLOW_RANDOM_EVENTS\n" // the owner (2026-11-14): tg's random events, on as tgstation ships them (game_options.txt:155)
             + "EMERGENCY_SHUTTLE_AUTOCALL_THRESHOLD 0.2\nALLOW_VOTE_RESTART\n" // the owner (2026-11-08): tg's crew-death shuttle call at its suggested 20% (game_options.txt:480) and players' restart votes (config.txt:117)
+            + "EMOJIS\n" // :emoji: words become tg's emoji pictures in OOC, dead chat and PDA messages, as tgstation ships it (game_options.txt:20)
             + "COMMENDATION_PERCENT_POLL 0.05\n" // gaps R5: the end-of-round commendations' poll, as tgstation ships it (game_options.txt:24)
             + RoundstartRaces(config)
             + (config.StationTraits ? "" : "FORBID_STATION_TRAITS\n") // gaps R2: tg's station traits only when the config turns them on (game_options.txt:158)

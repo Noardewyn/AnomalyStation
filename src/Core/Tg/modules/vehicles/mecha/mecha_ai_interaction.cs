@@ -43,8 +43,7 @@ public partial class obj_vehicle_sealed_mecha
 
         if (data_tracker != null || Dm.truthy(ai.can_dominate_mechs))
         {
-            // tg: "[icon2html(src, user)] [name] Exosuit Status Report": the chat icon is left out (the 3D client's chat is text)
-            output.Add(span_notice(I18n.T("[] Exosuit Status Report\n", name)));
+            output.Add(span_notice(Dm.text("[] []", icon2html(this, user), I18n.T("[] Exosuit Status Report\n", name))));
             output.Add(data_tracker != null ? await data_tracker.get_mecha_info() : null);
         }
 

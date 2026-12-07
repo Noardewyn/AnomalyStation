@@ -129,9 +129,9 @@ public partial class datum_reagent_toxin_acid_industrial_waste
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:58
-[DmPath("/datum/reagent/toxin/leaper_venom"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_toxin_leaper_venom : datum_reagent_toxin
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/reagent/toxin/leaper_venom")]
+public partial class datum_reagent_toxin_leaper_venom
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:58
     public datum_reagent_toxin_leaper_venom()

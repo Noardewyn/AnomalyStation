@@ -339,6 +339,66 @@ public class MoodsMS1Tests
         }
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ForcedAreaEntryKeepsOneBeautySubscription(bool reassignOccupiedTurf)
+    {
+        var (r, _, bob) = Room(10231);
+        r.In(() =>
+        {
+            var initial = (area)get_area(bob);
+            var reassigned = Dm.@new<area>();
+            var middle = (turf)locate(5, 4, 1);
+            var origin = (turf)bob.loc;
+            var changedTile = reassignOccupiedTurf ? origin : middle;
+            changedTile.change_area(initial, reassigned);
+            Assert.Same(reassigned, get_area(changedTile));
+            Waiting.NoSleep(bob.forceMove(middle));
+            Assert.Same(middle, bob.loc);
+            var originalAreaTile = reassignOccupiedTurf ? middle : origin;
+            Waiting.NoSleep(bob.forceMove(originalAreaTile));
+            Assert.Same(initial, get_area(bob));
+
+            initial.totalbeauty = initial.areasize * (BEAUTY_LEVEL_GREAT + 10);
+            initial.update_beauty();
+            Assert.IsType<datum_mood_event_greatroom>(bob.mob_mood.mood_events["area_beauty"]);
+
+            var other = Dm.@new<area>();
+            var otherTile = (turf)locate(6, 4, 1);
+            otherTile.change_area(initial, other);
+            // The next move reports an exit from the reassigned area, not from the subscribed area.
+            ((turf)bob.loc).change_area(initial, reassigned);
+            Waiting.NoSleep(bob.forceMove(otherTile));
+            Assert.Same(other, get_area(bob));
+            Assert.Null(initial._listen_lookup?[COMSIG_AREA_BEAUTY_UPDATED]);
+            var current = bob.mob_mood.mood_events["area_beauty"];
+            initial.totalbeauty = initial.areasize * (BEAUTY_LEVEL_DECENT + 10);
+            initial.update_beauty();
+            Assert.Same(current, bob.mob_mood.mood_events["area_beauty"]);
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void DeletingAMoodDatumReleasesItsBeautySubscriptionAfterAReassignment()
+    {
+        var (r, _, bob) = Room(10232);
+        r.In(() =>
+        {
+            var initial = (area)get_area(bob);
+            var mood = bob.mob_mood;
+            Assert.Same(mood, initial._listen_lookup?[COMSIG_AREA_BEAUTY_UPDATED]);
+
+            ((turf)bob.loc).change_area(initial, Dm.@new<area>());
+            qdel(mood);
+            Assert.Null(initial._listen_lookup?[COMSIG_AREA_BEAUTY_UPDATED]);
+            initial.totalbeauty = initial.areasize * (BEAUTY_LEVEL_GREAT + 10);
+            initial.update_beauty();
+        });
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void ABeautifulRoomGivesAMoodletAndADirtyOneTakesItAway()
     {

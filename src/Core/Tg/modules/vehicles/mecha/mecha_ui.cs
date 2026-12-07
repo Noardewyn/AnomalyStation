@@ -268,11 +268,11 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 mob_living_carbon user = usr as mob_living_carbon;
                 if (user == null || user.dna == null)
                 {
-                    to_chat(usr, span_notice(I18n.T("You can't create a DNA lock with no DNA!.")));
+                    to_chat(usr, Dm.text("[][]", icon2html(this, occupants), span_notice(I18n.T("You can't create a DNA lock with no DNA!."))));
                     return null;
                 }
                 dna_lock = user.dna.unique_enzymes;
-                to_chat(user, span_notice(I18n.T("You feel a prick as the needle takes your DNA sample.")));
+                to_chat(user, Dm.text("[][]", icon2html(this, occupants), span_notice(I18n.T("You feel a prick as the needle takes your DNA sample."))));
                 break;
             }
             case "reset_dna":

@@ -26,6 +26,10 @@ public static class HudChrome
     /// <summary>The opaque backing behind the strip view's target.</summary>
     public static uint CharacterBack => Themed(UiTokens.CharacterBack, c => c.PanelBackground);
 
+    /// <summary>DV784: the docked bar's backing and edge in the interface theme.</summary>
+    public static uint DockBack => Themed(HudFrame.PanelBack, c => c.PanelBackground);
+    public static uint DockEdge => Themed(HudFrame.PanelEdge, c => c.Accent);
+
     // the theme's colour for the role (#rrggbb) at the token's alpha; the token itself with Classic
     private static uint Themed(uint classic, Func<InterfaceColors, string> role)
         => InterfaceThemes.Colors is InterfaceColors c

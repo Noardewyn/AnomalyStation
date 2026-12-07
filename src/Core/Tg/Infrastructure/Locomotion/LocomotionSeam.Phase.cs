@@ -165,7 +165,8 @@ public static partial class LocomotionSeam
                     direct = (byte)Dm.num(player.dm_capsule_direct);
                 if (weightless && !QDELETED(mob))
                 {
-                    c.GateAgainTick = world.Tick + MoveDelayTicks(Dm.num(mob.cached_multiplicative_slowdown));
+                    // tg's client/Move waits its move delay only after a step it let; a refused one is tried again the next tick
+                    c.GateAgainTick = world.Tick + (canMove ? MoveDelayTicks(Dm.num(mob.cached_multiplicative_slowdown)) : 1);
                     c.GateAnswer = canMove;
                     c.GateDir = direct != wishDir ? direct : MotionDir.None;
                 }

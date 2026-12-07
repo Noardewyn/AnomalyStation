@@ -1,0 +1,315 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_zeta.dmm tg 1d99bd7f
+size 21 21 1
+chunk 32
+default /turf/open/floor/plating/abductor | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,21: /turf/template_noop | /area/template_noop
+2,21: /turf/template_noop | /area/template_noop
+3,21: /turf/template_noop | /area/template_noop
+4,21: /turf/template_noop | /area/template_noop
+5,21: /turf/template_noop | /area/template_noop
+6,21: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+7,21: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,21: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+9,21: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,21: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,21: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,21: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,21: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,21: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+15,21: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,21: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+17,21: /turf/template_noop | /area/template_noop
+18,21: /turf/template_noop | /area/template_noop
+19,21: /turf/template_noop | /area/template_noop
+20,21: /turf/template_noop | /area/template_noop
+21,21: /turf/template_noop | /area/template_noop
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/template_noop | /area/template_noop
+3,20: /turf/template_noop | /area/template_noop
+4,20: /turf/template_noop | /area/template_noop
+5,20: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,20: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+7,20: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,20: /obj/structure/table/abductor | /obj/item/abductor/mind_device{desc = "Just holding this makes your head ache."} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+9,20: /obj/structure/table/abductor | /obj/item/anomaly_neutralizer{pixel_x = -15} | /obj/item/food/soylentgreen | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,20: /obj/machinery/abductor/console | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,20: /obj/machinery/computer/emergency_shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,20: /obj/machinery/abductor/console | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,20: /obj/structure/table/abductor | /obj/machinery/recharger | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,20: /obj/structure/table/abductor | /obj/item/gun/energy/alien | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,20: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,20: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+17,20: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+18,20: /turf/template_noop | /area/template_noop
+19,20: /turf/template_noop | /area/template_noop
+20,20: /turf/template_noop | /area/template_noop
+21,20: /turf/template_noop | /area/template_noop
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/template_noop | /area/template_noop
+3,19: /turf/template_noop | /area/template_noop
+4,19: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+5,19: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,19: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,19: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,19: /obj/structure/chair/office{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+9,19: /obj/machinery/light/floor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,19: /obj/structure/chair/office{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,19: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,19: /obj/structure/chair/office{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,19: /obj/machinery/light/floor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,19: /obj/structure/chair/office{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,19: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,19: /obj/structure/table/abductor | /obj/machinery/recharger | /obj/item/melee/baton/abductor{desc = "Even aliens can see the use of a good old-fashioned beating stick."} | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+17,19: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+18,19: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+19,19: /turf/template_noop | /area/template_noop
+20,19: /turf/template_noop | /area/template_noop
+21,19: /turf/template_noop | /area/template_noop
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/template_noop | /area/template_noop
+3,18: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+4,18: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+5,18: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,18: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+15,18: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,18: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+17,18: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+18,18: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+19,18: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+20,18: /turf/template_noop | /area/template_noop
+21,18: /turf/template_noop | /area/template_noop
+1,17: /turf/template_noop | /area/template_noop
+2,17: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+3,17: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+4,17: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+6,17: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,17: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,17: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,17: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,17: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,17: /obj/machinery/light/directional/west | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+17,17: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+18,17: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+19,17: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+20,17: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+21,17: /turf/template_noop | /area/template_noop
+1,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+2,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+3,16: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+6,16: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+9,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+10,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+11,16: /obj/machinery/door/airlock/abductor{name = "Command Center"} | /obj/effect/mapping_helpers/airlock/access/all/command/general | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+13,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+14,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+15,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,16: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+17,16: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+18,16: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+19,16: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+20,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+21,16: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,15: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,15: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/machinery/light/directional/east | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,15: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,15: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,15: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,15: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,15: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+17,15: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+18,15: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+19,15: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+20,15: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+21,15: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,14: /obj/machinery/door/airlock/abductor{name = "Transport Ship Zeta"} | /obj/docking_port/mobile/emergency{name = "Zeta emergency shuttle"} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,14: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,14: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+17,14: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+18,14: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+19,14: /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+20,14: /obj/structure/table/abductor | /obj/item/storage/box/alienhandcuffs | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+21,14: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,13: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+4,13: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+5,13: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,13: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,13: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,13: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+17,13: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+18,13: /obj/machinery/door/airlock/abductor{name = "Holding Facility"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/plating/abductor | /area/shuttle/escape/brig
+19,13: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,13: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+21,13: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,12: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+2,12: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+4,12: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+5,12: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,12: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+9,12: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,12: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/machinery/light/directional/south | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,12: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,12: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,12: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,12: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+21,12: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+1,11: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+4,11: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+5,11: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+6,11: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+9,11: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+10,11: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+11,11: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,11: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+13,11: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+18,11: /obj/machinery/light/floor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,11: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+21,11: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+1,10: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+2,10: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+4,10: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+5,10: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+9,10: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,10: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,10: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,10: /obj/structure/chair/comfy/shuttle | /obj/machinery/light/directional/north | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,10: /obj/structure/chair/comfy/shuttle | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,10: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+21,10: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+1,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+4,9: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+5,9: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,9: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+17,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+18,9: /obj/machinery/door/airlock/abductor{name = "Repair Bay"} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+19,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+21,9: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,8: /obj/machinery/door/airlock/abductor{name = "Transport Ship Zeta"} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,8: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,8: /obj/machinery/abductor/experiment | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,8: /obj/structure/chair/office | /turf/open/floor/plating/abductor | /area/shuttle/escape
+21,8: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,7: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,7: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/machinery/light/directional/east | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,7: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,7: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,7: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,7: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+19,7: /obj/structure/table/abductor | /obj/item/screwdriver/abductor{pixel_y = -5} | /obj/item/weldingtool/abductor{pixel_y = 3} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,7: /obj/structure/table/abductor | /obj/item/crowbar/abductor{pixel_x = -13} | /obj/item/multitool/abductor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+21,7: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+2,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+3,6: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+6,6: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+9,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,6: /obj/machinery/door/airlock/abductor{name = "Experimentation Lab"} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+15,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,6: /obj/structure/table/abductor | /obj/item/stock_parts/subspace/crystal{pixel_x = -8} | /obj/item/stock_parts/subspace/amplifier{pixel_x = -10; pixel_y = 6} | /obj/item/stock_parts/power_store/cell/infinite/abductor{pixel_x = 5} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+18,6: /obj/structure/chair/office{dir = 4} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+19,6: /obj/structure/table/abductor | /obj/item/abductor/gizmo | /obj/item/wirecutters/abductor{pixel_y = 13} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+20,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+21,6: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+1,5: /turf/template_noop | /area/template_noop
+2,5: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+3,5: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+4,5: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+6,5: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,5: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,5: /obj/machinery/stasis/survival_pod | /obj/machinery/vitals_reader/directional/west | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,5: /obj/machinery/harvester | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,5: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,5: /obj/machinery/light/directional/west | /turf/open/floor/plating/abductor | /area/shuttle/escape
+18,5: /obj/machinery/abductor/pad{desc = "A funky looking disc, built into the floor."} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+19,5: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+20,5: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+21,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+3,4: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+4,4: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+5,4: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,4: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,4: /obj/machinery/stasis/survival_pod | /obj/machinery/vitals_reader/directional/west | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,4: /obj/machinery/light/floor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,4: /obj/machinery/shower/directional/west{name = "emergency shower"} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,4: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+17,4: /obj/structure/closet/abductor | /obj/item/stack/sheet/mineral/abductor{amount = 50} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+18,4: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+19,4: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+20,4: /turf/template_noop | /area/template_noop
+21,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/template_noop | /area/template_noop
+4,3: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+5,3: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,3: /obj/item/kirbyplants/photosynthetic | /turf/open/floor/plating/abductor | /area/shuttle/escape
+7,3: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,3: /obj/structure/closet/abductor | /obj/item/clothing/under/misc/pj/blue | /obj/item/clothing/shoes/sneakers/white | /obj/item/clothing/shoes/jackboots | /obj/item/clothing/glasses/eyepatch | /turf/open/floor/plating/abductor | /area/shuttle/escape
+9,3: /obj/machinery/light/floor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,3: /obj/machinery/light/floor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,3: /obj/item/lazarus_injector | /obj/structure/table/abductor | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,3: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,3: /obj/machinery/recharge_station | /turf/open/floor/plating/abductor | /area/shuttle/escape
+17,3: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+18,3: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+19,3: /turf/template_noop | /area/template_noop
+20,3: /turf/template_noop | /area/template_noop
+21,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /turf/template_noop | /area/template_noop
+5,2: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+6,2: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+7,2: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,2: /obj/machinery/abductor/gland_dispenser{desc = "A tank filled with grotesque bits of flesh."} | /turf/open/floor/plating/abductor | /area/shuttle/escape
+9,2: /obj/structure/table/optable/abductor | /obj/item/surgical_drapes | /obj/machinery/vitals_reader/directional/south | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,2: /obj/structure/table/abductor | /obj/item/scalpel/alien | /obj/item/cautery/alien | /obj/item/retractor/alien | /obj/item/hemostat/alien | /obj/item/circular_saw/alien | /obj/item/surgicaldrill/alien | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,2: /obj/structure/table/abductor | /obj/item/organ/heart/gland/access{pixel_x = 10} | /obj/item/organ/heart/gland/egg | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,2: /obj/machinery/fat_sucker | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,2: /obj/structure/bed/abductor | /obj/machinery/iv_drip | /turf/open/floor/plating/abductor | /area/shuttle/escape
+15,2: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,2: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+17,2: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+20,2: /turf/template_noop | /area/template_noop
+21,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /turf/template_noop | /area/template_noop
+6,1: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+7,1: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+8,1: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+9,1: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+10,1: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+11,1: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+12,1: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+13,1: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating/abductor | /area/shuttle/escape
+14,1: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+15,1: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+16,1: /turf/closed/wall/mineral/abductor | /area/shuttle/escape
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop

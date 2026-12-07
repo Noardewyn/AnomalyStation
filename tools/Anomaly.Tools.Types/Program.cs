@@ -3,7 +3,7 @@ using System.Diagnostics;
 namespace Anomaly.Tools.Types;
 
 // The command line (docs/ai/specs/types-converter.md, section 1):
-//   --tg <tg> --opendream <od> --out <repo> [--scratch <dir>] [--no-cache]   write every output
+//   --tg <tg> --opendream <od> --out <repo> [--scratch <dir>] [--write-to <dir>] [--no-cache]   write every output
 //   ... --check                                                              compare, write nothing (exit 1 on a difference)
 //   ... --model-only                                                         compile tg and cache the model only
 //   --out <repo> --summary                                                   the tracker's totals from types-index.tsv (no clone)
@@ -13,7 +13,7 @@ internal static class Program
     {
         if (args.Length == 0 || args[0] is "-h" or "--help")
         {
-            Console.WriteLine("usage: Anomaly.Tools.Types --tg <tg> --opendream <od> --out <repo> [--check | --summary | --model-only] [--scratch <dir>] [--no-cache]");
+            Console.WriteLine("usage: Anomaly.Tools.Types --tg <tg> --opendream <od> --out <repo> [--check | --summary | --model-only] [--scratch <dir>] [--write-to <dir>] [--no-cache]");
             return args.Length == 0 ? 2 : 0;
         }
         // Two spellings: "generate|check|model|summary --tg ..." and the contract's "--tg ... --out ... [--check] [--summary]"
@@ -64,7 +64,8 @@ internal static class Program
                     string report = Path.Combine(Scratch(options), "types-report.txt");
                     File.WriteAllText(report, string.Join("\n", outputs.Report) + "\n");
                     Console.WriteLine($"report: {outputs.Report.Count} lines in {report}");
-                    return command == "check" ? outputs.Check(repo, Console.Out) : outputs.Write(repo, Console.Out);
+                    string writeTo = Path.GetFullPath(options.GetValueOrDefault("write-to") ?? repo);
+                    return command == "check" ? outputs.Check(repo, Console.Out) : outputs.Write(writeTo, Console.Out);
                 }
                 default:
                     Console.Error.WriteLine($"unknown command: {command}");

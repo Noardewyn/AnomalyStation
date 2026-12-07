@@ -66,12 +66,13 @@ internal sealed class AppearanceTables
     /// entity with such an appearance has none). <paramref name="keepDir"/> keeps the appearance's own <c>dir</c>: false for
     /// an entity (its <see cref="NetField.Dir"/> travels on its own), true for a screen object.
     /// </summary>
-    public uint InternTop(IDmAppearance source, bool keepDir)
+    public uint InternTop(IDmAppearance source, bool keepDir, ushort extraFlags = 0)
     {
         if (source == null) return 0;
         AppearanceEntry e = _scratch[0];
         Reset(e);
         Fill(e, source, 0, keepDir);
+        e.AppearanceFlags |= extraFlags;
         if (e.Icon.IsNone && e.Maptext.IsNone && e.OverlayCount == 0 && e.UnderlayCount == 0) return 0;
         return Find(e);
     }

@@ -2044,9 +2044,9 @@ public partial class obj_effect_decal_necropolis_gate_decal : obj_effect_decal
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:393
-[DmPath("/obj/effect/decal/hammerandsickle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_decal_hammerandsickle : obj_effect_decal
+// tg: code/modules/shuttle/misc/special.dm:393 (the var block of a hand-written class)
+[DmPath("/obj/effect/decal/hammerandsickle")]
+public partial class obj_effect_decal_hammerandsickle
 {
     // tg: code/modules/shuttle/misc/special.dm:393
     public obj_effect_decal_hammerandsickle()

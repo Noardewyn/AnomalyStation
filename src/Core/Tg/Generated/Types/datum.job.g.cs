@@ -1615,9 +1615,8 @@ public partial class datum_job_space_ninja : datum_job
     }
 }
 
-// tg: code/modules/jobs/job_types/antagonists/space_wizard.dm:2
-[DmPath("/datum/job/space_wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_job_space_wizard : datum_job
+// tg: code/modules/jobs/job_types/antagonists/space_wizard.dm:2 (the var block of a hand-written class)
+public partial class datum_job_space_wizard
 {
     // tg: code/modules/jobs/job_types/antagonists/space_wizard.dm:2
     public datum_job_space_wizard()

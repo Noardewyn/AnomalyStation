@@ -242,9 +242,9 @@ public partial class area_centcom_central_command_areas_supplypod_pod_storage : 
     }
 }
 
-// tg: code/game/area/areas/centcom.dm:87
-[DmPath("/area/centcom/central_command_areas/supplypod/loading"), DmGeneratedOnly, DmInert]
-public partial class area_centcom_central_command_areas_supplypod_loading : area_centcom_central_command_areas_supplypod
+// tg: code/game/area/areas/centcom.dm:87 (the var block of a hand-written class)
+[DmPath("/area/centcom/central_command_areas/supplypod/loading")]
+public partial class area_centcom_central_command_areas_supplypod_loading
 {
     public string loading_id = ""; // tg: code/game/area/areas/centcom.dm:89
 
@@ -257,7 +257,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading : area
 }
 
 // tg: code/game/area/areas/centcom.dm:100
-[DmPath("/area/centcom/central_command_areas/supplypod/loading/one"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/central_command_areas/supplypod/loading/one"), DmGeneratedOnly]
 public partial class area_centcom_central_command_areas_supplypod_loading_one : area_centcom_central_command_areas_supplypod_loading
 {
     // tg: code/game/area/areas/centcom.dm:100
@@ -269,7 +269,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_one : 
 }
 
 // tg: code/game/area/areas/centcom.dm:104
-[DmPath("/area/centcom/central_command_areas/supplypod/loading/two"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/central_command_areas/supplypod/loading/two"), DmGeneratedOnly]
 public partial class area_centcom_central_command_areas_supplypod_loading_two : area_centcom_central_command_areas_supplypod_loading
 {
     // tg: code/game/area/areas/centcom.dm:104
@@ -281,7 +281,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_two : 
 }
 
 // tg: code/game/area/areas/centcom.dm:108
-[DmPath("/area/centcom/central_command_areas/supplypod/loading/three"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/central_command_areas/supplypod/loading/three"), DmGeneratedOnly]
 public partial class area_centcom_central_command_areas_supplypod_loading_three : area_centcom_central_command_areas_supplypod_loading
 {
     // tg: code/game/area/areas/centcom.dm:108
@@ -293,7 +293,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_three 
 }
 
 // tg: code/game/area/areas/centcom.dm:112
-[DmPath("/area/centcom/central_command_areas/supplypod/loading/four"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/central_command_areas/supplypod/loading/four"), DmGeneratedOnly]
 public partial class area_centcom_central_command_areas_supplypod_loading_four : area_centcom_central_command_areas_supplypod_loading
 {
     // tg: code/game/area/areas/centcom.dm:112
@@ -305,7 +305,7 @@ public partial class area_centcom_central_command_areas_supplypod_loading_four :
 }
 
 // tg: code/game/area/areas/centcom.dm:116
-[DmPath("/area/centcom/central_command_areas/supplypod/loading/ert"), DmGeneratedOnly, DmInert]
+[DmPath("/area/centcom/central_command_areas/supplypod/loading/ert"), DmGeneratedOnly]
 public partial class area_centcom_central_command_areas_supplypod_loading_ert : area_centcom_central_command_areas_supplypod_loading
 {
     // tg: code/game/area/areas/centcom.dm:116

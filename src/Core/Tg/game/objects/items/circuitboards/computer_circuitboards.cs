@@ -360,3 +360,34 @@ public partial class obj_item_circuitboard_computer_libraryconsole : obj_item_ci
         return TRUE;
     }
 }
+
+// The shuttle consoles' boards that link the console they build to a shuttle (the custom shuttle's flight control and navigation
+// computer).
+// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:725
+public partial class obj_item_circuitboard_computer_shuttle : obj_item_circuitboard_computer
+{
+    // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:727
+    public override void configure_machine(obj_machinery machine = null)
+    {
+        object shuttle = Dm.truthy(shuttle_id) ? SSshuttle.getShuttle(shuttle_id) : SSshuttle.get_containing_shuttle(machine);
+        if (!Dm.truthy(shuttle))
+        {
+            bool on_shuttle_frame = HAS_TRAIT(get_turf(machine), TRAIT_SHUTTLE_CONSTRUCTION_TURF);
+            Waiting.NoSleep(machine.say(on_shuttle_frame ? I18n.T("Console will automatically link on shuttle completion.") : I18n.T("No shuttle available for linking.")));
+        }
+        else if (!(shuttle is obj_docking_port_mobile_custom))
+            Waiting.NoSleep(machine.say(I18n.T("Cannot link to this kind of shuttle!")));
+        else
+            Waiting.NoSleep(machine.connect_to_shuttle(TRUE, (obj_docking_port_mobile)shuttle));
+    }
+}
+
+// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:737
+public partial class obj_item_circuitboard_computer_shuttle_flight_control : obj_item_circuitboard_computer_shuttle
+{
+}
+
+// tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:741
+public partial class obj_item_circuitboard_computer_shuttle_docker : obj_item_circuitboard_computer_shuttle
+{
+}

@@ -49,7 +49,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         await gear.take_damage(damage_to_deal);
         if (Dm.num(gear.get_integrity()) <= 1)
         {
-            to_chat(occupants, span_danger(I18n.T("[] is critically damaged!", gear)));
+            to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_danger(I18n.T("[] is critically damaged!", gear))));
             playsound(this, gear.destroy_sound, 50);
         }
     }
@@ -70,7 +70,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             Waiting.Detach(spark_system.start());
         try_deal_internal_damage(damage_taken);
         if (Dm.num(damage_taken) >= 5 || prob(33))
-            to_chat(occupants, span_userdanger(I18n.T("Taking damage!")));
+            to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_userdanger(I18n.T("Taking damage!"))));
         log_message(Dm.text("Took [] points of damage. Damage type: []", damage_taken, damage_type), LOG_MECHA);
 
         return damage_taken;

@@ -449,6 +449,13 @@ public partial class mob_living_basic_mimic_copy : mob_living_basic_mimic
         icon_living = icon_state;
         copy_overlays(original, cut_old: TRUE);
     }
+
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:304
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        await change_owner(owner);
+        return null;
+    }
 }
 
 // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:372

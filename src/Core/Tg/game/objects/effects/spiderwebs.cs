@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps P3, D327, with the webbing mutation): the web, the sticky web and the geneticists' web (spiderwebs.dm:1-136); the sealed
-// web wall (spiderwebs.dm:155-171, gaps E3, D327: the nurse spider's). The other webs, the passage, cocoons, spikes, the effigy and the egg
-// clusters come with the spiders. The var blocks are generated (D111).
+// Partial: the web, the sticky web and the geneticists' web with the webbing mutation, the sealed web wall of the nurse
+// spider, the web passage, the cocoon, the caltrop spikes, the effigy and the very sticky web. The egg clusters are not in this tg snapshot's file.
+// The var blocks are generated (D111).
 
 // tg: code/game/objects/effects/spiderwebs.dm:3
 public partial class obj_structure_spider : obj_structure
@@ -209,9 +209,113 @@ public partial class obj_structure_spider_stickyweb_sealed : obj_structure_spide
     }
 }
 
+/// Web 'door', blocks atmos but not movement
+// tg: code/game/objects/effects/spiderwebs.dm:203
+public partial class obj_structure_spider_passage : obj_structure_spider
+{
+    // tg: code/game/objects/effects/spiderwebs.dm:217
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        pixel_x = -9;
+        pixel_y = -9;
+        air_update_turf(TRUE, TRUE);
+        add_filter(SPIDER_WEB_TINT, 10, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#ffffffff"), Dm.kv("alpha", 0.8f), Dm.kv("size", 0.1f)));
+        return dot;
+    }
+}
+
+// tg: code/game/objects/effects/spiderwebs.dm:226
+public partial class obj_structure_spider_cocoon : obj_structure_spider
+{
+    // tg: code/game/objects/effects/spiderwebs.dm:231
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        icon_state = Dm.str(pick("cocoon1", "cocoon2", "cocoon3"));
+        return base.Initialize(mapload, __extra);
+    }
+
+    // tg: code/game/objects/effects/spiderwebs.dm:235
+    public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
+    {
+        float breakout_time = 600;
+        user.change_next_special_move(CLICK_CD_BREAKOUT);
+        to_chat(user, span_notice(I18n.T("You struggle against the tight bonds... (This will take about [].)", DisplayTimeText(breakout_time))));
+        visible_message(span_notice(I18n.T("You see something struggling and writhing in \\the []!", this)));
+        if (Dm.truthy(await do_after(user, breakout_time, target: this)))
+        {
+            if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this)
+                return null;
+            qdel(this);
+        }
+        return null;
+    }
+
+    // tg: code/game/objects/effects/spiderwebs.dm:243
+    public override object Destroy(float? force = null)
+    {
+        turf T = get_turf(this);
+        visible_message(span_warning(I18n.T("\\The [] splits open.", this)));
+        foreach (atom_movable A in Dm.each<atom_movable>(contents.Copy()))
+            Waiting.NoSleep(A.forceMove(T));
+        return base.Destroy(force);
+    }
+}
+
+/// Web caltrops
+// tg: code/game/objects/effects/spiderwebs.dm:254
+public partial class obj_structure_spider_spikes : obj_structure_spider
+{
+    // tg: code/game/objects/effects/spiderwebs.dm:265
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        pixel_x = -9;
+        pixel_y = -9;
+        add_filter(SPIDER_WEB_TINT, 10, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#ac0000ff"), Dm.kv("size", 0.1f)));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_caltrop), Dm.named("min_damage", 20), Dm.named("max_damage", 30), Dm.named("flags", CALTROP_NOSTUN | CALTROP_BYPASS_SHOES)));
+        return dot;
+    }
+}
+
+// tg: code/game/objects/effects/spiderwebs.dm:274
+public partial class obj_structure_spider_effigy : obj_structure_spider
+{
+    // tg: code/game/objects/effects/spiderwebs.dm:281
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        fade_into_nothing(1 * MINUTES);
+        return dot;
+    }
+}
+
 public sealed partial class TgState
 {
     // tg: code/game/objects/effects/spiderwebs.dm:59  var/static/list/loc_connections = list(COMSIG_ATOM_ENTERED = PROC_REF(on_entered))
     internal DmList obj_structure_spider_stickyweb__Initialize__loc_connections = Dm.list(
         Dm.kv(COMSIG_ATOM_ENTERED, nameof(obj_structure_spider_stickyweb.on_entered)));
+}
+
+// tg: code/game/objects/effects/spiderwebs.dm:137
+public partial class obj_structure_spider_stickyweb_very_sticky : obj_structure_spider_stickyweb
+{
+    // tg: code/game/objects/effects/spiderwebs.dm:142
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        add_filter(SPIDER_WEB_TINT, 10, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#ffffaaff"), Dm.kv("size", 0.1f)));
+        return dot;
+    }
+
+    // tg: code/game/objects/effects/spiderwebs.dm:146
+    public override async DmTask<object> update_overlays(params object[] __extra)
+    {
+        object dot = await base.update_overlays(__extra);
+        var web_overlay = (mutable_appearance)mutable_appearance(icon: "icons/effects/web.dmi", icon_state: "sticky_overlay", layer: Dm.num(layer) + 1);
+        web_overlay.pixel_w -= pixel_x;
+        web_overlay.pixel_z -= pixel_y;
+        Dm.append(ref dot, web_overlay);
+        return dot;
+    }
 }

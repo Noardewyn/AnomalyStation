@@ -416,9 +416,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         await ui_interact(remote_user);
         remote_user.log_message(Dm.text("remotely accessed [].", this), LOG_GAME);
         await say(I18n.T("Remote access detected.[]", Dm.truthy(locked) ? I18n.T(" Interface unlocked.") : ""));
-        // [icon2html(src, remote_control_user)] before the text: the APC's picture in the chat line
-        Dm.Deferred("code/modules/power/apc/apc_main.dm:446", "connect_remote_access: icon2html(src, remote_control_user), the APC's icon in the chat line (chat icons, M10+)");
-        to_chat(remote_control_user, span_danger(I18n.T("Connected to [].", this)));
+        to_chat(remote_control_user, span_danger(Dm.text("[] []", icon2html(this, remote_control_user), I18n.T("Connected to [].", this))));
         if (Dm.truthy(locked))
         {
             playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 25, FALSE);
@@ -441,9 +439,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if (remote_control_user == null)
             return;
         locked = TRUE;
-        // [icon2html(src, remote_control_user)] before the text: the APC's picture in the chat line
-        Dm.Deferred("code/modules/power/apc/apc_main.dm:463", "disconnect_remote_access: icon2html(src, remote_control_user), the APC's icon in the chat line (chat icons, M10+)");
-        to_chat(remote_control_user, span_danger(I18n.T("Disconnected from [].", this)));
+        to_chat(remote_control_user, span_danger(Dm.text("[] []", icon2html(this, remote_control_user), I18n.T("Disconnected from [].", this))));
         if (!Dm.truthy(mute))
         {
             await say(I18n.T("Remote access canceled. Interface locked."));

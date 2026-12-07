@@ -1,0 +1,60 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_cramped.dmm tg 1d99bd7f
+size 5 14 1
+chunk 32
+default /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+
+[chunk 1 1 1]
+2,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+3,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+4,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,13: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/iron/dark | /area/shuttle/escape
+2,13: /turf/open/floor/iron/dark | /area/shuttle/escape
+3,13: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,13: /obj/machinery/computer/emergency_shuttle{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape
+2,12: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/table/reinforced | /obj/item/storage/medkit/regular | /obj/item/book/manual/random | /obj/structure/extinguisher_cabinet/directional/west | /turf/open/floor/iron/dark | /area/shuttle/escape
+3,12: /obj/machinery/door/window/left/directional/south | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,12: /obj/structure/table/reinforced | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/gps{gpstag = "STV5"} | /turf/open/floor/iron/dark | /area/shuttle/escape
+5,12: /obj/machinery/status_display/evac | /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+1,11: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/docking_port/mobile/emergency{name = "Secure Transport Vessel 5"} | /turf/open/floor/plating | /area/shuttle/escape
+2,11: /turf/open/floor/plating | /area/shuttle/escape
+3,11: /turf/open/floor/plating | /area/shuttle/escape
+4,11: /obj/structure/closet/emcloset | /obj/machinery/light/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+2,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+3,10: /turf/open/floor/plating | /area/shuttle/escape
+4,10: /obj/structure/closet/crate | /obj/effect/spawner/random/maintenance/eight | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/shuttle/escape
+1,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+3,9: /turf/open/floor/plating | /area/shuttle/escape
+4,9: /obj/structure/closet/crate | /obj/effect/spawner/random/maintenance/eight | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/shuttle/escape
+5,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,8: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,8: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+3,8: /turf/open/floor/plating | /area/shuttle/escape
+4,8: /obj/structure/closet/crate | /obj/effect/spawner/random/maintenance/eight | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/shuttle/escape
+5,8: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,7: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+3,7: /turf/open/floor/plating | /area/shuttle/escape
+4,7: /obj/structure/closet/crate/secure/loot | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/shuttle/escape
+5,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,6: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+3,6: /turf/open/floor/plating | /area/shuttle/escape
+4,6: /obj/structure/closet/crate/secure/loot | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/shuttle/escape
+1,5: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+2,5: /turf/open/floor/plating | /area/shuttle/escape
+3,5: /turf/open/floor/plating | /area/shuttle/escape
+4,5: /obj/structure/closet/crate/secure/weapon | /obj/effect/spawner/random/contraband/armory | /obj/effect/turf_decal/bot | /obj/machinery/light/directional/east | /turf/open/floor/iron | /area/shuttle/escape
+2,4: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/extinguisher_cabinet/directional/west | /turf/open/floor/plating | /area/shuttle/escape
+3,4: /turf/open/floor/plating | /area/shuttle/escape
+4,4: /obj/structure/closet/crate/secure/weapon | /obj/effect/spawner/random/contraband/armory | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/shuttle/escape
+1,3: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+2,3: /turf/open/floor/plating | /area/shuttle/escape
+3,3: /turf/open/floor/plating | /area/shuttle/escape
+4,3: /obj/structure/closet/emcloset | /turf/open/floor/plating | /area/shuttle/escape
+2,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+3,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+2,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+3,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape

@@ -164,5 +164,7 @@ public class HintsCompleteGameplayTests
         });
         Assert.Null(HeldUse(() => Dm.@new<obj_item_storage_medkit_surgery>(body.loc)));
         Assert.NotNull(HeldUse(() => Dm.@new<obj_item_storage_box>(body.loc)));
+        // DV723: the use in hand eats held food, so the strip names it
+        Assert.Equal("Eat", HeldUse(() => Dm.@new<obj_item_food_grown_potato>(body.loc)));
     }
 }

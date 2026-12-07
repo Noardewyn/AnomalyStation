@@ -9,6 +9,48 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
+// tg: code/modules/projectiles/guns/ballistic/rifle.dm:449
+public partial class obj_item_gun_ballistic_rifle_enchanted : obj_item_gun_ballistic_rifle
+{
+    // tg: code/modules/projectiles/guns/ballistic/rifle.dm:462
+    public override async DmTask<object> dropped(mob user = null, float? silent = null, params object[] __extra)
+    {
+        var result = await base.dropped(user, silent, __extra);
+        guns_left = 0;
+        magazine = null;
+        chambered = null;
+        return result;
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/rifle.dm:468
+    public virtual async DmTask discard_gun(mob_living user = null) =>
+        await user.throw_item(pick(oview(7, get_turf(user))) as atom);
+
+    // tg: code/modules/projectiles/guns/ballistic/rifle.dm:471
+    public override DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra) =>
+        DmTask<object>.FromResult(null);
+
+    // tg: code/modules/projectiles/guns/ballistic/rifle.dm:474
+    public override async DmTask<object> process_fire(atom target = null, mob_living user = null, float? message = null,
+        object @params = null, string zone_override = null, float? bonus_spread = null)
+    {
+        var result = await base.process_fire(target, user, message, @params, zone_override, bonus_spread);
+        if (!Dm.truthy(result))
+            return result;
+        if (Dm.truthy(guns_left))
+        {
+            var gun = (obj_item_gun_ballistic_rifle_enchanted)Dm.@new(GetType());
+            gun.guns_left = guns_left - 1;
+            await discard_gun(user);
+            user.swap_hand();
+            await user.put_in_hands(gun);
+        }
+        else
+            await user.dropItemToGround(this, TRUE);
+        return result;
+    }
+}
+
 // PARTIAL (syndicate G4b, D316): the bolt rifle base and the rebar crossbows (the syndicate one of the uplink, the engineers'
 // handcrafted and stressed ones come with it); N2a: the anti-materiel sniper rifle (the operatives' one too); gaps GU1 (D333): the
 // Sakhno and its surplus, Zhihao and Donk kinds (jamming, the sawn-off Obrez), the pipe guns and pipe pistols, the SKS, the ballistic

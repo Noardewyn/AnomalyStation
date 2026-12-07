@@ -1,4 +1,5 @@
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.World;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
@@ -60,6 +61,9 @@ public sealed class PickShape
 
     public PickShapeKind Kind;
 
+    // DEVIATION(DV983): a full powder pile takes the underlying floor or fitting even through a transparent sprite pixel.
+    public bool CoversFloor, BelowPowder;
+
     /// <summary>The entity's tile (what a hit reports as its cell).</summary>
     public int TileX, TileY, TileZ;
 
@@ -111,6 +115,19 @@ public sealed class PickShape
     /// <summary>A standing picture.</summary>
     public static PickShape StandingPicture(long id, PickSurface surface, int tileX, int tileY, int z, double east, double north, double up, SpriteRect rect, Raster image, int originX, int originY)
         => new() { EntityId = id, Surface = surface, Kind = PickShapeKind.Standing, TileX = tileX, TileY = tileY, TileZ = z, East = east, North = north, Up = up, Rect = rect, Image = image, OriginX = originX, OriginY = originY };
+
+    public static PickShape FloorDecal(in Placed p, double centreEast, double centreNorth, ComposedRaster flat, string typePath, AppearanceEntry appearance)
+    {
+        SpriteRect rect = SpriteRect.OfFlat(flat.Image.Width, flat.Image.Height, flat.OriginX, flat.OriginY).Times(p.Scale);
+        var shape = FlatPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, centreEast + p.OffsetX, centreNorth + p.OffsetY,
+            p.Height + 0.004, rect, flat.Image, flat.OriginX, flat.OriginY);
+        if (appearance != null)
+        {
+            shape.CoversFloor = typePath == "/obj/effect/decal/cleanable/powder_pile" && (appearance.AppearanceFlags & (ushort)Anomaly.Core.DmShim.Dm.TILE_BOUND) != 0;
+            shape.BelowPowder = Anomaly.Core.Tg.PuddleClicks.BelowPile(FloorLayers.TruePlane(appearance.Plane), appearance.Layer);
+        }
+        return shape;
+    }
 
     /// <summary>A picture lying flat at height <paramref name="up"/>.</summary>
     public static PickShape FlatPicture(long id, PickSurface surface, int tileX, int tileY, int z, double east, double north, double up, SpriteRect rect, Raster image, int originX, int originY)

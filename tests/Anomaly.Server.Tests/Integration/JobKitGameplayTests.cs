@@ -183,7 +183,7 @@ public class JobKitGameplayTests(ITestOutputHelper output)
         w.Run(Second);
         TguiWindow bookWindow = Window(WindowsOf(carl), carl.Session.Replica, "MarkdownViewer");
         Assert.NotNull(bookWindow);
-        Assert.Contains(bookWindow.Content.Walk(), n => n.Text == "A page.");
+        Assert.Contains(bookWindow.Content.Walk(), n => n.TextValue?.Contains("A page.", StringComparison.Ordinal) == true);
 
         output.WriteLine(w.Err.ToString());
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);

@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7 slice T3 (D164): the whole file (its suicide_act: gaps DV2). The var block is generated. Leaves:
-// the barometer reads SSweather (gaps E2a); the chat icons (icon2html) are the 3D client's
-// chat (M9); the anomaly's analyzer_act is the anomaly slice's (its type is the supermatter slice's). The window is tg's
+// the barometer reads SSweather (gaps E2a); the anomaly's analyzer_act is the anomaly slice's (its type is the supermatter slice's). The window is tg's
 // GasAnalyzer interface (godot/scripts/Shared/Tgui/Interfaces/GasAnalyzer.cs) with the atmos handbook of __HELPERS/atmospherics.cs.
 
 // tg: code/game/objects/items/devices/scanners/gas_analyzer.dm:1
@@ -297,16 +296,14 @@ public static partial class GlobalProcs
         if (!Dm.truthy(mixture))
             return FALSE;
 
-        // tg: :218  var/icon = target (icon2html's argument)
+        object icon = target;
         DmList message = Dm.list();
         if (!Dm.truthy(silent) && isliving(user))
         {
             playsound(user, SFX_INDUSTRIAL_SCAN, 20, TRUE, -2, TRUE, FALSE);
-            // [icon2html(icon, viewers(user))] and [icon2html(icon, user)] before the target: the target's picture in the chat line
-            Dm.Deferred("code/game/objects/items/devices/scanners/gas_analyzer.dm:222", "atmos_scan: icon2html(icon, ...), the target's icon in the chat line (chat icons, M10+)");
-            user.visible_message(span_notice(I18n.T("[] uses the analyzer on [].", user, target)), span_notice(I18n.T("You use the analyzer on [].", target)));
+            user.visible_message(span_notice(I18n.T("[] uses the analyzer on [] [].", user, icon2html(icon, viewers(user)), target)), span_notice(I18n.T("You use the analyzer on [] [].", icon2html(icon, user), target)));
         }
-        Dm.append(message, span_boldnotice(I18n.T("Results of analysis of [].", target)));
+        Dm.append(message, span_boldnotice(I18n.T("Results of analysis of [] [].", icon2html(icon, user), target)));
 
         DmList airs = islist(mixture) ? (DmList)mixture : Dm.list(mixture);
         foreach (datum_gas_mixture air in Dm.each_cast<datum_gas_mixture>(airs))

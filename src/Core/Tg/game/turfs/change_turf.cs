@@ -217,6 +217,19 @@ public partial class turf : atom
         // TURF-IDENTITY (M5x slice 1): SSexplosions' turf lists (a turf an explosion queued that an ex_act replaces before its
         // flames and throws are processed: a floor scraped to space keeps its hotspot and its throw details' turn).
         dm_replace_explosion_turf(new_turf);
+        // TURF-IDENTITY: the global index of the shuttle frames' turfs (the frames' own lists follow through their signals, below)
+        dm_replace_turf_in(GLOB.shuttle_frames_by_turf, new_turf);
+        // TURF-IDENTITY: a blueprint-made area keeps each turf's previous area keyed by turf (custom_area.dm:19), which a shuttle
+        // built there reads for its underlying areas
+        if (new_turf.loc is area custom && GLOB.custom_areas != null && Dm.truthy(GLOB.custom_areas[custom])
+            && custom.GetComponent(typeof(datum_component_custom_area)) is datum_component_custom_area custom_component)
+            dm_replace_turf_in(custom_component.previous_areas, new_turf);
+        // TURF-IDENTITY: a shuttle's underlying areas, the area each of its turfs returns to when it leaves the shuttle, are keyed by turf
+        if (new_turf.loc is area_shuttle && SSshuttle != null)
+        {
+            foreach (obj_docking_port_mobile port in Dm.each<obj_docking_port_mobile>(SSshuttle.mobile_docking_ports))
+                dm_replace_turf_in(port.underlying_areas_by_turf, new_turf);
+        }
         // TURF-IDENTITY (M5 slice 1): the datums that listen to src keep src as the key of their _signal_procs (an
         // atmos_sensitive grille registers its own check_atmos_process on its turf, atmos_sensitive.dm:13); in tg that key is
         // the new turf, which got src's listeners above, so their keys become the new turf, in place (else the new turf's
@@ -471,6 +484,26 @@ public partial class turf : atom
             dm_replace_turf_in(turf_traits.trait_sources, new_turf);
         else if (listener is datum_element_footstep_override footsteps)
             dm_replace_turf_in(footsteps.occupied_turfs, new_turf);
+        // The shuttle construction's lists, keyed by the turfs their owners listen to: the lattice element's lattices, a shuttle
+        // frame's turfs and tracking lists, the frame visualizer's image holders and field.
+        else if (listener is datum_element_shuttle_construction_lattice lattices)
+            dm_replace_turf_in(lattices.lattices_by_turf, new_turf);
+        else if (listener is datum_shuttle_frame frame)
+        {
+            dm_replace_turf_in(frame.turfs, new_turf);
+            dm_replace_turf_in(frame.possibly_valid_changing_turfs, new_turf);
+            dm_replace_turf_in(frame.deferred_update_turfs, new_turf);
+            dm_replace_turf_in(frame.shuttle_tracking_turfs, new_turf);
+            dm_replace_turf_in(frame.shuttle_covered_turfs, new_turf);
+            foreach (object tracked_shuttle in Dm.each(frame.adjacent_shuttles))
+                dm_replace_turf_in(frame.adjacent_shuttles[tracked_shuttle] as DmList, new_turf);
+        }
+        else if (listener is datum_proximity_monitor_advanced_shuttle_construction_visualizer visualizer)
+        {
+            dm_replace_turf_in(visualizer.image_holders, new_turf);
+            dm_replace_turf_in(visualizer.field_turfs, new_turf);
+            dm_replace_turf_in(visualizer.edge_turfs, new_turf);
+        }
     }
 
     private void dm_replace_turf_in(DmList listed, turf new_turf)

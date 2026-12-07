@@ -1200,9 +1200,9 @@ public partial class datum_antagonist_ert_medical_technician : datum_antagonist_
     }
 }
 
-// tg: code/modules/antagonists/evil_clone/evil_clone.dm:3
-[DmPath("/datum/antagonist/evil_clone"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_evil_clone : datum_antagonist
+// tg: code/modules/antagonists/evil_clone/evil_clone.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/evil_clone")]
+public partial class datum_antagonist_evil_clone
 {
     // tg: code/modules/antagonists/evil_clone/evil_clone.dm:3
     public datum_antagonist_evil_clone()
@@ -1264,9 +1264,9 @@ public partial class datum_antagonist_fugitive_hunter : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/greentext/greentext.dm:2
-[DmPath("/datum/antagonist/greentext"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_greentext : datum_antagonist
+// tg: code/modules/antagonists/greentext/greentext.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/greentext")]
+public partial class datum_antagonist_greentext
 {
     // tg: code/modules/antagonists/greentext/greentext.dm:2
     public datum_antagonist_greentext()
@@ -1280,9 +1280,9 @@ public partial class datum_antagonist_greentext : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/heretic/heretic_antag.dm:18
-[DmPath("/datum/antagonist/heretic"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_heretic : datum_antagonist
+// tg: code/modules/antagonists/heretic/heretic_antag.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/heretic"), DmInert]
+public partial class datum_antagonist_heretic
 {
     public DmList heretic_shops; // tg: code/modules/antagonists/heretic/heretic_antag.dm:35
     public DmList researched_knowledge; // tg: code/modules/antagonists/heretic/heretic_antag.dm:46
@@ -1761,9 +1761,9 @@ public partial class datum_antagonist_sentient_creature
     }
 }
 
-// tg: code/modules/antagonists/separatist/separatist.dm:82
-[DmPath("/datum/antagonist/separatist"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_separatist : datum_antagonist
+// tg: code/modules/antagonists/separatist/separatist.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/separatist")]
+public partial class datum_antagonist_separatist
 {
     public datum_team_nation nation; // tg: code/modules/antagonists/separatist/separatist.dm:88
     public object ui_color; // tg: code/modules/antagonists/separatist/separatist.dm:90
@@ -1944,8 +1944,8 @@ public partial class datum_antagonist_spy : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/survivalist/survivalist.dm:2
-[DmPath("/datum/antagonist/survivalist"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/survivalist/survivalist.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/survivalist")]
 public partial class datum_antagonist_survivalist : datum_antagonist
 {
     public string greet_message = ""; // tg: code/modules/antagonists/survivalist/survivalist.dm:7
@@ -1961,8 +1961,8 @@ public partial class datum_antagonist_survivalist : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/survivalist/survivalist.dm:27
-[DmPath("/datum/antagonist/survivalist/guns"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/survivalist/survivalist.dm:27 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/survivalist/guns")]
 public partial class datum_antagonist_survivalist_guns : datum_antagonist_survivalist
 {
     // tg: code/modules/antagonists/survivalist/survivalist.dm:27
@@ -1973,8 +1973,8 @@ public partial class datum_antagonist_survivalist_guns : datum_antagonist_surviv
     }
 }
 
-// tg: code/modules/antagonists/survivalist/survivalist.dm:37
-[DmPath("/datum/antagonist/survivalist/magic"), DmGeneratedOnly, DmInert]
+// tg: code/modules/antagonists/survivalist/survivalist.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/survivalist/magic")]
 public partial class datum_antagonist_survivalist_magic : datum_antagonist_survivalist
 {
     // tg: code/modules/antagonists/survivalist/survivalist.dm:37
@@ -2199,9 +2199,9 @@ public partial class datum_antagonist_imp : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/wizard/slaughter_antag.dm:2
-[DmPath("/datum/antagonist/slaughter"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_slaughter : datum_antagonist
+// tg: code/modules/antagonists/wizard/slaughter_antag.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/slaughter"), DmInert]
+public partial class datum_antagonist_slaughter
 {
     public string fluff = "You're a Demon of Wrath, often dragged into reality by wizards to terrorize their enemies."; // tg: code/modules/antagonists/wizard/slaughter_antag.dm:10
     public string objective_verb = "Kill"; // tg: code/modules/antagonists/wizard/slaughter_antag.dm:11
@@ -2235,9 +2235,8 @@ public partial class datum_antagonist_slaughter_laughter : datum_antagonist_slau
     }
 }
 
-// tg: code/modules/antagonists/wizard/wizard.dm:5
-[DmPath("/datum/antagonist/wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_wizard : datum_antagonist
+// tg: code/modules/antagonists/wizard/wizard.dm:5 (the var block of a hand-written class)
+public partial class datum_antagonist_wizard
 {
     public float give_objectives = 1; // tg: code/modules/antagonists/wizard/wizard.dm:19
     public float strip = 1; // tg: code/modules/antagonists/wizard/wizard.dm:20
@@ -2276,9 +2275,9 @@ public partial class datum_antagonist_wizard : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/wizard/wizard.dm:266
-[DmPath("/datum/antagonist/wizard/apprentice"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_wizard_apprentice : datum_antagonist_wizard
+// tg: code/modules/antagonists/wizard/wizard.dm:266 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/wizard/apprentice")]
+public partial class datum_antagonist_wizard_apprentice
 {
     public datum_mind master; // tg: code/modules/antagonists/wizard/wizard.dm:270
     public string school = "destruction"; // tg: code/modules/antagonists/wizard/wizard.dm:271
@@ -2295,9 +2294,9 @@ public partial class datum_antagonist_wizard_apprentice : datum_antagonist_wizar
     }
 }
 
-// tg: code/modules/antagonists/wizard/wizard.dm:346
-[DmPath("/datum/antagonist/wizard/apprentice/imposter"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_wizard_apprentice_imposter : datum_antagonist_wizard_apprentice
+// tg: code/modules/antagonists/wizard/wizard.dm:346 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/wizard/apprentice/imposter")]
+public partial class datum_antagonist_wizard_apprentice_imposter
 {
     // tg: code/modules/antagonists/wizard/wizard.dm:346
     public datum_antagonist_wizard_apprentice_imposter()
@@ -2309,9 +2308,9 @@ public partial class datum_antagonist_wizard_apprentice_imposter : datum_antagon
     }
 }
 
-// tg: code/modules/antagonists/wizard/wizard.dm:383
-[DmPath("/datum/antagonist/wizard/academy"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_wizard_academy : datum_antagonist_wizard
+// tg: code/modules/antagonists/wizard/wizard.dm:383 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/wizard/academy"), DmInert]
+public partial class datum_antagonist_wizard_academy
 {
     // tg: code/modules/antagonists/wizard/wizard.dm:383
     public datum_antagonist_wizard_academy()
@@ -2324,9 +2323,9 @@ public partial class datum_antagonist_wizard_academy : datum_antagonist_wizard
     }
 }
 
-// tg: code/modules/antagonists/wizard/wizard.dm:33
-[DmPath("/datum/antagonist/wizard_minion"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_wizard_minion : datum_antagonist
+// tg: code/modules/antagonists/wizard/wizard.dm:33 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/wizard_minion"), DmInert]
+public partial class datum_antagonist_wizard_minion
 {
     public datum_team_wizard wiz_team; // tg: code/modules/antagonists/wizard/wizard.dm:39
 

@@ -164,6 +164,26 @@ public class AudioServerTests
     }
 
     [Fact]
+    public void PhantomCureStopsOnlyItsOwnHeartbeat()
+    {
+        var feed = new SoundFeed(_ => null, null);
+        var view = new SoundView();
+        var phantom = new FeedSound(SoundKind.Play, CHANNEL_HEARTBEAT, "sound/effects/health/slowbeat.ogg", Repeat: true, HeartbeatOwner: 31);
+        var cure = new FeedSound(SoundKind.Stop, CHANNEL_HEARTBEAT, null, HeartbeatOwner: 31);
+        feed.Record(view, phantom);
+        feed.Build(view, out _);
+        feed.Record(view, new FeedSound(SoundKind.Update, CHANNEL_HEARTBEAT, null, Volume: 30));
+        feed.Record(view, cure);
+        Assert.Equal(new[] { SoundKind.Update, SoundKind.Stop }, Assert.Single(feed.Build(view, out _)).Events.Select(e => e.Kind));
+
+        // Cardiac slowbeat can use the very same resource on the very same channel.
+        feed.Record(view, phantom);
+        feed.Record(view, phantom with { HeartbeatOwner = 0 });
+        feed.Record(view, cure);
+        Assert.Equal(new[] { SoundKind.Play, SoundKind.Play }, Assert.Single(feed.Build(view, out _)).Events.Select(e => e.Kind));
+    }
+
+    [Fact]
     public void TheBudgetDropsTheQuietestPlaysAndKeepsStopsUpdatesAndMutes()
     {
         var feed = new SoundFeed(_ => null, null);

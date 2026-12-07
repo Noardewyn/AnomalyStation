@@ -206,6 +206,9 @@ every replacement, `ChangeTurf`'s `CHANGETURF_SKIP` and the map generators' bare
   `GLOB.station_turfs` needs nothing: tg's own `Destroy` and `Initialize` of walls and floors take the old turf out and put the new
   one in. Also M5 slice 4: `ScrapeAway` reaches `ChangeTurf` through its overrides (`dm_change_turf_virtual`; it called the body
   directly before, so `/turf/open`'s `CHANGETURF_INHERIT_AIR`, the floor's direction and space's nearstation area were skipped).
+  Custom shuttles: `GLOB.shuttle_frames_by_turf` and every mobile port's `underlying_areas_by_turf` (`dm_replace_turf_in`), a
+  blueprint-made area's `custom_area.previous_areas`, and the shuttle frames' and the frame visualizer's turf lists, which listen
+  to their turfs.
 
 ---
 

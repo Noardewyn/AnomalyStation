@@ -58,8 +58,8 @@ public class CreateAndDestroyTests
         || typeof(obj_structure_ethereal_crystal).IsAssignableFrom(t)
         // the infected assistants' corpses dress in the assistant's outfit, whose ID trim reads SSid_access (outfit.dm:213), which the harness
         // world does not initialize (the other job corpses are generated-only and skipped). Gaps E3; the bitrunner's and the cyber
-        // police's corpses (the bitrunning domains) dress in outfits with an ID trim too
-        || new[] { typeof(obj_effect_mob_spawn_corpse_human_assistant_beesease_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_brainrot_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_spanishflu_infection), typeof(obj_effect_mob_spawn_corpse_human_bitrunner), typeof(obj_effect_mob_spawn_corpse_human_cyber_police) }.Contains(t)
+        // police's corpses (the bitrunning domains) and CentCom's intern dress in outfits with an ID trim too
+        || new[] { typeof(obj_effect_mob_spawn_corpse_human_assistant_beesease_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_brainrot_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_spanishflu_infection), typeof(obj_effect_mob_spawn_corpse_human_bitrunner), typeof(obj_effect_mob_spawn_corpse_human_cyber_police), typeof(obj_effect_mob_spawn_corpse_human_intern) }.Contains(t)
         // the improvised chem heater's RefreshParts reads its subsystem's wait (spaceheater.dm:537); the toy room's Master lists no SSmachines (E9)
         || typeof(obj_machinery_space_heater_improvised_chem_heater).IsAssignableFrom(t)
         // the manufacturing crafter's Initialize starts processing on SSmanufacturing (crafter.dm:25); the toy room's Master does not list it (E16)

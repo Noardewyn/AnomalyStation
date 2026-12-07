@@ -1,0 +1,193 @@
+anomaly-map 1
+source _maps/shuttles/ruin/ruin_caravan_victim.dmm tg 1d99bd7f
+size 21 11 1
+chunk 32
+default /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/caravan/freighter1
+
+[chunk 1 1 1]
+1,11: /turf/template_noop | /area/template_noop
+2,11: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/caravan/freighter1
+7,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+11,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+12,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+13,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+16,11: /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/mapping_helpers/airlock/locked | /obj/machinery/door/airlock/external/ruin{id_tag = "caravantrade1_bolt"} | /obj/docking_port/mobile{callTime = 250; dir = 2; shuttle_id = "caravantrade1"; movement_force = list("KNOCKDOWN" = 0, "THROW" = 0); name = "Small Freighter"; port_direction = 8; preferred_direction = 4} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+17,11: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/caravan/freighter1
+18,11: /turf/template_noop | /area/template_noop
+19,11: /turf/template_noop | /area/template_noop
+20,11: /turf/template_noop | /area/template_noop
+21,11: /turf/template_noop | /area/template_noop
+1,10: /obj/machinery/power/shuttle_engine/propulsion/burst/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+2,10: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,10: /obj/effect/turf_decal/bot | /obj/machinery/space_heater | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,10: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+5,10: /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/airlock/engineering{name = "Engine Room"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+6,10: /obj/machinery/firealarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+7,10: /obj/machinery/light/small/directional/south | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+8,10: /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+9,10: /obj/machinery/door/airlock{name = "Crew Cabins"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+10,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/yellow{dir = 4} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+11,10: /obj/machinery/light/small/directional/south | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+12,10: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 10} | /obj/effect/decal/cleanable/blood | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+13,10: /obj/structure/closet/secure_closet/freezer{locked = 0; name = "fridge"} | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = -3; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/bottle/beer | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = 3; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle{pixel_x = -3; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle | /obj/item/reagent_containers/cup/glass/waterbottle{pixel_x = 3; pixel_y = -3} | /obj/item/food/pizzaslice/margherita{pixel_x = -3; pixel_y = 3} | /obj/item/food/pizzaslice/margherita | /obj/item/food/chocolatebar | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 4} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+14,10: /obj/structure/table | /obj/machinery/microwave{pixel_y = 5} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+16,10: /obj/machinery/light/small/directional/west | /obj/structure/sign/warning/vacuum/directional/east | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+19,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+20,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+21,10: /turf/template_noop | /area/template_noop
+1,9: /obj/machinery/power/shuttle_engine/propulsion/burst{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+2,9: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,9: /obj/machinery/power/port_gen/pacman{anchored = 1} | /obj/item/wrench | /obj/machinery/power/terminal | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,9: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+6,9: /obj/machinery/door/airlock{id_tag = "caravantrade1_cabin2"; name = "Cabin 2"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+8,9: /obj/machinery/door/airlock{id_tag = "caravantrade1_cabin1"; name = "Cabin 1"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+12,9: /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/effect/mob_spawn/corpse/human/cargo_tech | /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+13,9: /obj/structure/chair/stool/directional/west | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+14,9: /obj/structure/table | /obj/item/storage/box/donkpockets{pixel_x = 6; pixel_y = 6} | /obj/item/plate{pixel_x = -5; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+16,9: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/mapping_helpers/airlock/locked | /obj/machinery/door/airlock/external/ruin{id_tag = "caravantrade1_bolt"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+18,9: /obj/machinery/light/small/directional/west | /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /obj/item/storage/medkit/regular | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+19,9: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced | /obj/item/paper_bin{pixel_x = 6; pixel_y = 6} | /obj/item/pen{pixel_x = 6; pixel_y = 6} | /obj/item/folder/yellow{pixel_x = -6} | /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+20,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+21,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+1,8: /obj/machinery/power/shuttle_engine/propulsion/burst{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+2,8: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,8: /obj/machinery/power/smes | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,8: /obj/machinery/light/small/directional/east | /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+6,8: /obj/machinery/light/small/directional/south | /obj/structure/bed{dir = 4} | /obj/item/bedsheet{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /obj/machinery/button/door/directional/west{id = "caravantrade1_cabin2"; name = "Cabin Bolt Control"; normaldoorcontrol = 1; specialfunctions = 4} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+8,8: /obj/machinery/light/small/directional/south | /obj/structure/bed | /obj/item/bedsheet | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /obj/machinery/button/door/directional/west{id = "caravantrade1_cabin1"; name = "Cabin Bolt Control"; normaldoorcontrol = 1; specialfunctions = 4} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+10,8: /obj/structure/toilet{dir = 4} | /obj/structure/sink/directional/south | /obj/machinery/light/small/directional/south | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+11,8: /obj/machinery/door/airlock{name = "Restroom"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+12,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+13,8: /obj/machinery/light/small/directional/east | /obj/machinery/firealarm/directional/east | /obj/effect/decal/cleanable/blood | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /mob/living/basic/trooper/syndicate/ranged/smg/space | /obj/effect/turf_decal/tile/yellow{dir = 4} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+16,8: /obj/machinery/atmospherics/components/unary/vent_pump/on | /obj/machinery/button/door/directional/west{id = "caravantrade1_bolt"; name = "External Bolt Control"; normaldoorcontrol = 1; pixel_y = 8; specialfunctions = 4} | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+18,8: /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood | /obj/machinery/atmospherics/components/unary/vent_pump/on | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+19,8: /obj/effect/decal/cleanable/blood | /mob/living/basic/trooper/syndicate/melee/sword/space/stormtrooper | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+20,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/trade1{dir = 8} | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+21,8: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+1,7: /obj/machinery/power/shuttle_engine/propulsion/burst{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+2,7: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,7: /obj/structure/closet/crate | /obj/item/stack/sheet/iron/twenty | /obj/item/stack/sheet/glass{amount = 10} | /obj/item/stack/rods/ten | /obj/item/storage/box/lights/bulbs | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,7: /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+8,7: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/caravan/freighter1
+12,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+13,7: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+14,7: /obj/machinery/door/airlock{name = "Crew Quarters"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+15,7: /obj/machinery/light/small/directional/north | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+16,7: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 4} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+17,7: /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/airlock/command{name = "Bridge"} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+18,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 9} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+19,7: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/mob_spawn/corpse/human/cargo_tech | /obj/effect/decal/cleanable/blood | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+20,7: /obj/effect/decal/cleanable/dirt | /obj/machinery/computer/shuttle/caravan/trade1{dir = 8} | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+21,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+1,6: /obj/machinery/power/shuttle_engine/propulsion/burst/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+2,6: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,6: /obj/effect/turf_decal/bot | /obj/machinery/atmospherics/components/tank/air{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,6: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/machinery/meter | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+5,6: /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/airlock/engineering{name = "Engine Room"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+6,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 10} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+7,6: /obj/structure/rack | /obj/item/storage/belt/utility | /obj/structure/extinguisher_cabinet/directional/north | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+8,6: /obj/machinery/light/directional/north | /obj/structure/table | /obj/item/stack/package_wrap | /obj/item/crowbar | /obj/item/flashlight{pixel_x = 1; pixel_y = 5} | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+9,6: /obj/structure/table | /obj/machinery/cell_charger | /obj/machinery/firealarm/directional/north | /obj/item/stack/cable_coil{pixel_x = 12; pixel_y = 4} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+10,6: /obj/structure/table | /obj/item/storage/toolbox/mechanical | /obj/item/multitool | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+12,6: /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/door_assembly/door_assembly_min{anchored = 1; density = 0; name = "broken airlock"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+15,6: /obj/machinery/suit_storage_unit/standard_unit | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+16,6: /obj/structure/rack | /obj/item/tank/internals/oxygen | /obj/item/radio | /obj/item/clothing/mask/gas | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+18,6: /obj/machinery/light/small/directional/west | /obj/machinery/firealarm/directional/west | /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /obj/item/storage/toolbox/emergency | /obj/item/wrench | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+19,6: /obj/structure/table/reinforced | /obj/machinery/button/door{id = "caravantrade1_bridge"; name = "Ship Blast Door Control"} | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark{initial_gas_mix = "TEMP=2.7"} | /area/shuttle/ruin/caravan/freighter1
+20,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+21,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+1,5: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/caravan/freighter1
+6,5: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+7,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+8,5: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+9,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /mob/living/basic/trooper/syndicate/ranged/smg/space | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+10,5: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+11,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+12,5: /obj/item/stack/sheet/mineral/titanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+13,5: /obj/effect/turf_decal/bot_white | /obj/structure/closet/emcloset | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+16,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+19,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+20,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor{id = "caravantrade1_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/freighter1
+21,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+2,4: /obj/machinery/power/shuttle_engine/propulsion/burst/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,4: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,4: /obj/effect/turf_decal/box/white/corners{dir = 1} | /obj/structure/closet/crate | /obj/item/stack/sheet/mineral/uranium{amount = 10} | /obj/item/stack/sheet/mineral/uranium{amount = 10} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+5,4: /obj/effect/turf_decal/box/white/corners{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/item/stack/sheet/mineral/gold{amount = 25} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+6,4: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+7,4: /obj/effect/turf_decal/box/white/corners{dir = 1} | /obj/structure/closet/crate | /obj/item/stack/sheet/rglass{amount = 20} | /obj/item/stack/sheet/rglass{amount = 20} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+8,4: /obj/effect/turf_decal/box/white/corners{dir = 4} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+9,4: /obj/item/stack/sheet/iron/fifty | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+10,4: /obj/effect/turf_decal/box/white/corners{dir = 1} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+11,4: /obj/effect/turf_decal/box/white/corners{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+12,4: /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+13,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+14,4: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+15,4: /turf/template_noop | /area/template_noop
+16,4: /turf/template_noop | /area/template_noop
+17,4: /turf/template_noop | /area/template_noop
+18,4: /turf/template_noop | /area/template_noop
+19,4: /turf/template_noop | /area/template_noop
+20,4: /turf/template_noop | /area/template_noop
+21,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /obj/machinery/power/shuttle_engine/propulsion/burst{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,3: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,3: /obj/structure/closet/crate | /obj/item/stack/sheet/mineral/silver{amount = 25} | /obj/item/stack/sheet/mineral/silver{amount = 25} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+5,3: /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+6,3: /mob/living/basic/trooper/syndicate/ranged/smg/space | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+7,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+8,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+9,3: /obj/structure/closet/crate | /obj/item/stack/sheet/mineral/titanium{amount = 20} | /obj/item/stack/sheet/mineral/titanium{amount = 20} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+10,3: /obj/structure/closet/crate/preopen | /obj/item/stack/sheet/iron/fifty | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+11,3: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+12,3: /obj/structure/lattice | /obj/structure/broken_flooring/singular/directional/south | /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+13,3: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+14,3: /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+15,3: /turf/template_noop | /area/template_noop
+16,3: /turf/template_noop | /area/template_noop
+17,3: /turf/template_noop | /area/template_noop
+18,3: /turf/template_noop | /area/template_noop
+19,3: /turf/template_noop | /area/template_noop
+20,3: /turf/template_noop | /area/template_noop
+21,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /obj/machinery/power/shuttle_engine/propulsion/burst/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+3,2: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+4,2: /obj/effect/turf_decal/box/white/corners{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+5,2: /obj/machinery/light/small/directional/south | /obj/effect/turf_decal/box/white/corners | /obj/structure/closet/crate | /obj/item/stack/sheet/mineral/diamond{amount = 5} | /obj/machinery/button/door/directional/south{id = "caravantrade1_cargo"; name = "Cargo Blast Door Control"} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+6,2: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+7,2: /obj/effect/turf_decal/box/white/corners{dir = 8} | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+8,2: /obj/effect/turf_decal/box/white/corners | /obj/structure/closet/crate | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/sheet/glass/fifty | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/shuttle/ruin/caravan/freighter1
+9,2: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+10,2: /obj/effect/turf_decal/box/white/corners{dir = 8} | /obj/structure/closet/crate | /obj/item/stack/sheet/plasteel/twenty | /obj/item/stack/sheet/plasteel/twenty | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/shuttle/ruin/caravan/freighter1
+11,2: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+12,2: /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+13,2: /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+14,2: /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/template_noop | /area/template_noop
+17,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+20,2: /turf/template_noop | /area/template_noop
+21,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/caravan/freighter1
+6,1: /obj/machinery/door/poddoor{id = "caravantrade1_cargo"; name = "Cargo Blast Door"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+7,1: /obj/machinery/door/poddoor{id = "caravantrade1_cargo"; name = "Cargo Blast Door"} | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+8,1: /obj/machinery/door/poddoor{id = "caravantrade1_cargo"; name = "Cargo Blast Door"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+9,1: /obj/machinery/door/poddoor{id = "caravantrade1_cargo"; name = "Cargo Blast Door"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+10,1: /obj/machinery/door/poddoor{id = "caravantrade1_cargo"; name = "Cargo Blast Door"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+11,1: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/freighter1
+12,1: /obj/structure/lattice | /obj/item/stack/sheet/mineral/titanium | /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+13,1: /turf/template_noop | /area/shuttle/ruin/caravan/freighter1
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop

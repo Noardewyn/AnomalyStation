@@ -217,8 +217,7 @@ public partial class obj_item_mod_module_drill : obj_item_mod_module
 
         gibtonite_warning_cd = world.time + 3 * SECONDS; // COOLDOWN_START(src, gibtonite_warning_cd, 3 SECONDS)
         playsound(bumper, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
-        // [icon2html(src, bumper)]: the drill's picture in the chat line; the 3D client's chat is text (chat icons, M10+)
-        to_chat(bumper, span_warning(I18n.T("Unstable gibtonite ore deposit detected!")));
+        to_chat(bumper, span_warning(Dm.text("[] []", icon2html(this, bumper), I18n.T("Unstable gibtonite ore deposit detected!"))));
     }
 
     // tg: code/modules/mod/modules/modules_supply.dm:215

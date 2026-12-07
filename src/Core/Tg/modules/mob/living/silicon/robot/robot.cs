@@ -89,7 +89,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             else
             {
                 lawupdate = FALSE;
-                Waiting.NoSleep(link_to_first_rack());
+                dm_unlinked_at_creation = Waiting.NoSleep(link_to_first_rack()) == null && get_turf(this) is turf created_at && !Dm.truthy(is_station_level(created_at.z)); // DEVIATION(DV1015): only a cyborg created off a station level
             }
         }
 
@@ -290,9 +290,9 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     public virtual async DmTask setup_default_name()
     {
         object new_name;
-        // GLOB.current_anonymous_theme (only robotic renames will allow for anything other than the anonymous one): the anonymous
-        // names (an admin's secret, admin tooling), never set, as in the human's apply_prefs_job
-        if (Dm.truthy(custom_name))
+        if (GLOB.current_anonymous_theme != null)
+            new_name = GLOB.current_anonymous_theme.anonymous_ai_name(FALSE);
+        else if (Dm.truthy(custom_name))
             new_name = custom_name;
         else
             new_name = get_standard_name();
@@ -309,8 +309,9 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         if (pref_source == null)
             pref_source = client;
         object changed_name = "";
-        // GLOB.current_anonymous_theme: the anonymous names (admin tooling), never set (see setup_default_name)
-        if (Dm.truthy(custom_name))
+        if (GLOB.current_anonymous_theme != null)
+            changed_name = GLOB.current_anonymous_theme.anonymous_ai_name(FALSE);
+        else if (Dm.truthy(custom_name))
             changed_name = custom_name;
         else if (pref_source != null && !Dm.eq(pref_source.prefs.read_preference(typeof(datum_preference_name_cyborg)), DEFAULT_CYBORG_NAME))
         {
@@ -524,6 +525,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         if (Dm.truthy(same_z_layer) || QDELING(this))
         {
             await base.on_changed_z_level(old_turf, new_turf, same_z_layer, notify_contents);
+            await link_to_rack_on_station_arrival(new_turf); // DEVIATION(DV1015)
             return;
         }
 
@@ -535,6 +537,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         }
 
         await base.on_changed_z_level(old_turf, new_turf, same_z_layer, notify_contents);
+        await link_to_rack_on_station_arrival(new_turf); // DEVIATION(DV1015)
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot.dm:381
@@ -1284,6 +1287,8 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return;
         mob_living_silicon_ai old_ai = connected_ai;
         connected_ai = new_ai as mob_living_silicon_ai;
+        if (connected_ai != null)
+            dm_unlinked_at_creation = false; // DEVIATION(DV1015)
         if (old_ai != null)
         {
             Dm.remove(ref old_ai.connected_robots, this);

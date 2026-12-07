@@ -85,12 +85,12 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
             obj clamptarget = target as obj;
             if (Dm.truthy(clamptarget.anchored))
             {
-                to_chat(source, span_warning(I18n.T("[] is firmly secured!", target)));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("[] is firmly secured!", target))));
                 return null;
             }
             if (Dm.num(workmech.cargo_hold.contents.Count) >= Dm.num(workmech.cargo_hold.cargo_capacity))
             {
-                to_chat(source, span_warning(I18n.T("Not enough room in cargo compartment!")));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("Not enough room in cargo compartment!"))));
                 return null;
             }
             playsound(chassis, clampsound, 50, FALSE, -6);
@@ -105,7 +105,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
             await clamptarget.forceMove(workmech.cargo_hold);
             if (chassis.ore_box == null && istype(clamptarget, typeof(obj_structure_ore_box)))
                 chassis.ore_box = clamptarget as obj_structure_ore_box;
-            to_chat(source, span_notice(I18n.T("[] successfully loaded.", target)));
+            to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("[] successfully loaded.", target))));
             log_message(Dm.text("Loaded []. Cargo compartment capacity: []", clamptarget, workmech.cargo_hold.cargo_capacity - workmech.cargo_hold.contents.len), LOG_MECHA);
             return await base.action(source, target, modifiers);
         }
@@ -125,7 +125,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_hydraulic_clamp : obj_
                     span_userdanger(I18n.T("[] tosses you like a piece of paper!", chassis)));
             else
             {
-                to_chat(source, span_notice(I18n.T("You push [] out of the way.", target)));
+                to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("You push [] out of the way.", target))));
                 chassis.visible_message(span_notice(I18n.T("[] pushes [] out of the way.", chassis, target)),
                     span_notice(I18n.T("[] pushes you aside.", chassis)));
             }

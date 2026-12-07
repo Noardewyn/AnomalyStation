@@ -54,6 +54,31 @@ public class GasVisualsServerTests
     }
 
     [Fact]
+    public void ChlorineAndFluorineReachBothJoiningAndConnectedClientsAboveTheOverlayThreshold()
+    {
+        V2Run run = V2Run.Quiet(size: 14, cellSweep: 100000);
+        run.Step();
+        SessionView early = run.Connect("Early", run.In(() => Dm.@new<mob>(run.Turf(2, 2))));
+        run.Step();
+        SetAir(run, 6, 6, "chlorine=5;fluorine=1;TEMP=293.15");
+        run.Step();
+        SessionView late = run.Connect("Late", run.In(() => Dm.@new<mob>(run.Turf(3, 3))));
+        run.Step();
+        foreach (SessionView client in new[] { early, late })
+        {
+            var overlays = client.Replica.GasAt(6, 6, 1).ToDictionary(g => client.Replica.GasKinds[g.Kind - 1], g => g.Level);
+            Assert.Equal(2, overlays.Count);
+            Assert.Equal(20, overlays["nitryl_old"]);
+            Assert.Equal(4, overlays["chem_gas_old"]);
+        }
+
+        SetAir(run, 6, 6, "chlorine=0.25;fluorine=0.125;TEMP=293.15");
+        run.Step();
+        Assert.Empty(early.Replica.GasAt(6, 6, 1));
+        Assert.Empty(late.Replica.GasAt(6, 6, 1));
+    }
+
+    [Fact]
     public void ADevGasProbeIsAnsweredWithTheAirAroundIt()
     {
         using TestServer server = TestServer.Start(TestServer.DefaultConfig(devCommands: true));

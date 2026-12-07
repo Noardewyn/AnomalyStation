@@ -267,8 +267,12 @@ public partial class atom_movable : atom
             object dialect_icon_type = (dialect?.display_icon_type(this, message_mods) is var or__2 && Dm.truthy(or__2) ? or__2 : DISPLAY_LANGUAGE_ICON_NONE);
             if (!Dm.eq(dialect_icon_type, DISPLAY_LANGUAGE_ICON_NONE))
             {
-                // tg: :178-181  the language's icon in a subtle tooltip: the chat asset spritesheet is not ported (the chat icons gap, not-translated.md section 76)
-                Dm.Deferred("code/game/say.dm:178", "compose_message: the language's icon in the chat line (the chat spritesheet, section 76)");
+                // tg: :178-181  sheet.icon_tag("language-[state][-partial]"): the chat sheet's picture of the language (asset_cache/assets/chat.dm:6),
+                // a partial one with the "unknown" icon over it, drawn from the client's icons (DV937)
+                DmShim.icon picture = Dm.icon(dialect.icon, dialect.icon_state);
+                if (Dm.eq(dialect_icon_type, DISPLAY_LANGUAGE_ICON_PARTIAL))
+                    picture.Blend(Dm.icon("icons/ui/chat/language.dmi", "unknown"), ICON_OVERLAY);
+                languageicon = span_tooltip_subtle(Dm.str(dialect.name), icon2html(picture, this)) + " ";
             }
         }
 
@@ -473,12 +477,12 @@ public static partial class GlobalProcs
         {
             DmList escaped_emphasis_characters = Dm.list();
             foreach (object @char in Dm.each(GLOB.emphasis_types))
-                Dm.append(ref escaped_emphasis_characters, Dm.text("\\[]", @char));
+                Dm.append(ref escaped_emphasis_characters, Dm.text("\\\\[]", @char)); // the template keeps DM's escapes: a backslash, then the character
 
             // group 1 will be the emphasis character (like |, +, _, ^) including any escape backslashes
             // group 2 will be all characters enclosed by the emphasis characters
             // note the closing emphasis character is not grouped in either, but is still matched
-            apply_message_emphasis__emphasis_regex = Dm.regex(Dm.text("(\\\\?(?:[]))(.+?)\\1", jointext(escaped_emphasis_characters, "|")), "g");
+            apply_message_emphasis__emphasis_regex = Dm.regex(Dm.text("(\\\\\\\\?(?:[]))(.+?)\\\\1", jointext(escaped_emphasis_characters, "|")), "g"); // the template keeps DM's escapes, as tg's source writes them
         }
 
         return apply_message_emphasis__emphasis_regex.Replace_char(input, "/proc/" + nameof(GlobalProcs.__replace_message_emphasis));

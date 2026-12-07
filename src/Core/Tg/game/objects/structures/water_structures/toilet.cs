@@ -285,7 +285,8 @@ public partial class obj_structure_toilet : obj_structure
 
         begin_reclamation();
         playsound(this, Dm.resource("sound/machines/toilet_flush.ogg"), Dm.truthy(cover_open) ? 40 : 20, TRUE);
-        if (Dm.truthy(cover_open) && Dm.truthy(Dm.bitand(dir, SOUTH)))
+        // DEVIATION(DV1001): the flush shows at every facing, not only a south-facing toilet's (tg's sprite shows the bowl only from the south).
+        if (Dm.truthy(cover_open))
         {
             update_appearance(UPDATE_OVERLAYS);
             flick_overlay_view(mutable_appearance(icon, Dm.text("[]-water-flick", base_icon_state)), 3 * SECONDS);
@@ -526,7 +527,7 @@ public partial class obj_structure_toilet : obj_structure
     public virtual void end_flushing()
     {
         flushing = FALSE;
-        if (Dm.truthy(cover_open) && Dm.truthy(Dm.bitand(dir, SOUTH)))
+        if (Dm.truthy(cover_open)) // DEVIATION(DV1001)
             update_appearance(UPDATE_OVERLAYS);
         QDEL_LAZYLIST(ref fishes);
     }

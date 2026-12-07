@@ -29,7 +29,10 @@ public sealed partial class Replicator
                 return VisionState.Normal;
             DmList colors = who.lighting_color_cutoffs;
             float Channel(int i) => colors != null && colors.len >= i ? Clamp100(Dm.num(colors[i])) : 0f;
-            return new VisionState((int)who.sight & ((1 << 24) - 1), Clamp100(who.lighting_cutoff ?? 0f), Channel(1), Channel(2), Channel(3));
+            int sight = (int)who.sight & ((1 << 24) - 1) & ~SightFlags.FarCamera;
+            if (who is mob_living living && GlobalProcs.HAS_TRAIT(living, DevCommands.TRAIT_DEV_FAR_CAMERA))
+                sight |= SightFlags.FarCamera; // the dev switch rides on the sight's unused top bit
+            return new VisionState(sight, Clamp100(who.lighting_cutoff ?? 0f), Channel(1), Channel(2), Channel(3));
         }
 
         private static float Clamp100(float v) => float.IsNaN(v) ? 0f : v < 0f ? 0f : v > 100f ? 100f : v;

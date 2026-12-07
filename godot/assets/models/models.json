@@ -1150,6 +1150,32 @@
       }
     },
     {
+      "id": "frame_table_wood",
+      "icons": [ "icons/obj/structures.dmi" ],
+      "states": [ "wood_frame" ],
+      "rule": "single",
+      "texture": "model",
+      "image": "icons/obj/smooth_structures/wood_table.dmi",
+      "source": { "width": 0.9, "height": 0.75 },
+      "fit": { "width": "tile", "height": "table" },
+      "parts": {
+        "model": { "file": "furniture/table_kits/framed_glass_table_single_4legs.glb", "node": "framed_glass_table_single_4legs", "material": "Original_rglass_table_Frame" }
+      }
+    },
+    {
+      "id": "frame_table_alien",
+      "icons": [ "icons/obj/structures.dmi" ],
+      "states": [ "alien_frame" ],
+      "rule": "single",
+      "texture": "model",
+      "image": "icons/obj/smooth_structures/alien_table.dmi",
+      "source": { "width": 0.9, "height": 0.75 },
+      "fit": { "width": "tile", "height": "table" },
+      "parts": {
+        "model": { "file": "furniture/table_kits/framed_glass_table_single_4legs.glb", "node": "framed_glass_table_single_4legs", "material": "Original_rglass_table_Frame" }
+      }
+    },
+    {
       "id": "table_rplasmaglass_table",
       "icons": [ "icons/obj/smooth_structures/rplasmaglass_table.dmi" ],
       "rule": "smooth4",
@@ -3859,13 +3885,24 @@
       "id": "washbasin",
       "icons": [ "icons/obj/watercloset.dmi" ],
       "states": [ "sink" ],
-      "rule": "dir4",
+      "rule": "single",
       "texture": "model",
       "source": { "width": 1.0, "height": 1.0 },
       "fit": { "width": "uniform", "height": 1.0 },
-      "offset": [ 0, 0, 0.2 ],
+      "offset": [ -0, 0, 0.107 ],
+      // DV1000: while someone washes (the sink's "sink-water" overlay) the tap runs and the basin fills; it drains after.
+      "open": { "overlays": [ "sink-water" ], "seconds": 2.5 },
       "parts": {
-        "model": "station_props/bathroom/washbasin.glb"
+        "model": { "file": "station_props/bathroom/washbasin.glb", "node": "Faceted vitreous basin" },
+        "pipe": { "file": "station_props/bathroom/washbasin.glb", "node": "Bent waste pipe" },
+        "drain": { "file": "station_props/bathroom/washbasin.glb", "node": "Drain flange" },
+        "spout": { "file": "station_props/bathroom/washbasin.glb", "node": "Single-piece bent spout" },
+        "tap_left": { "file": "station_props/bathroom/washbasin.glb", "node": "Tap handle" },
+        "tap_right": { "file": "station_props/bathroom/washbasin.glb", "node": "Tap handle.001" },
+        "rosette_left": { "file": "station_props/bathroom/washbasin.glb", "node": "Wall mount rosette" },
+        "rosette_right": { "file": "station_props/bathroom/washbasin.glb", "node": "Wall mount rosette.001" },
+        "stream": { "file": "station_props/bathroom/washbasin.glb", "node": "Water flow", "shader": "water", "overlays": [ "sink-water" ] },
+        "basin_water": { "file": "station_props/bathroom/water_effects.glb", "node": "Basin water", "shader": "water", "pivot": true, "openScale": [ 7.2, 1.0, 6.2 ], "move": [ 0, 0.032, 0 ] }
       }
     },
     {
@@ -3882,8 +3919,8 @@
       }
     },
     {
-      // Gaps H1: the running shower's falling water, tg's "water" overlay (shower.dm:203), on two crossing planes under the head
-      // (tools/models/make_shower_water.py), drawn while the shower has that overlay.
+      // The running shower's falling water, tg's "water" overlay (shower.dm:203), and the splash rings on the floor under it
+      // (tools/models/make_water_effects.py), drawn while the shower has that overlay.
       "id": "wall_shower",
       "icons": [ "icons/obj/watercloset.dmi" ],
       "states": [ "shower" ],
@@ -3891,16 +3928,17 @@
       "texture": "model",
       "source": { "width": 1.0, "height": 1.0 },
       "fit": { "width": "uniform", "height": 1.0 },
-      "offset": [ 0, 0, 0.125 ],
+      "offset": [ 0, 0, 0.123 ],
       "parts": {
         "model": "station_props/bathroom/wall_shower.glb",
-        "water": { "file": "station_props/bathroom/shower_water.glb", "overlays": [ "water" ] }
+        "water": { "file": "station_props/bathroom/shower_water.glb", "shader": "water", "color": "#b8e4ff", "overlays": [ "water" ] },
+        "splash": { "file": "station_props/bathroom/water_effects.glb", "node": "Shower floor splash", "shader": "water", "overlays": [ "water" ] }
       }
     },
     {
       // Gaps H1: tg's toilet[lid][cistern] states (toilet.dm:226): the seat lid swings up on its hinge (the node's origin) while the lid is
       // open (toilet1x), the cistern's lid is off while the cistern is open (toiletx1), the bowl's water shows while tg draws it (toilet-water:
-      // the lid up and not flushing, update_overlays).
+      // the lid up and not flushing, update_overlays); while it flushes (tg's toilet-water-flick) the bowl's water swirls down.
       "id": "toilet",
       "scale": 0.754,
       "icons": [ "icons/obj/watercloset.dmi" ],
@@ -3914,7 +3952,8 @@
         "model": { "file": "station_props/bathroom/toilet.glb", "node": "toilet_Porcelain_Body" },
         "cistern": { "file": "station_props/bathroom/toilet.glb", "node": "toilet_Cistern_Lid", "states": [ "toilet00", "toilet10" ] },
         "lid": { "file": "station_props/bathroom/toilet.glb", "node": "toilet_Seat_Lid.001", "pivot": true, "axis": [ -1.0, 0.0, 0.0 ], "degrees": 100.0 },
-        "water": { "file": "station_props/bathroom/toilet.glb", "node": "toilet_Bowl_Water", "overlays": [ "toilet-water" ] }
+        "water": { "file": "station_props/bathroom/toilet.glb", "node": "toilet_Bowl_Water", "overlays": [ "toilet-water" ] },
+        "flush": { "file": "station_props/bathroom/toilet.glb", "node": "toilet_Bowl_Water", "shader": "swirl", "color": "#9fd0ec", "overlays": [ "toilet-water-flick" ] }
       }
     },
     {
@@ -7759,6 +7798,131 @@
       "parts": {
         "model": "structures/transport/conveyor_straight_flipped_reverse.glb",
         "corner": "structures/transport/conveyor_corner_flipped_reverse.glb"
+      }
+    },
+    {
+      // tg's chain-link fence (fence.dm, fence.dmi): a tile wide, authored along x with its wire on z = 0. tg's sprite of a south-facing
+      // straight, end, post or corner piece runs north to south, so these are turned a quarter (-90); a corner's diagonal dirs take the
+      // same model (dir8), its two arms where tg's sprite and the maps put them. Cutting it changes the straight piece's state.
+      "id": "fence_straight",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight.glb"
+      }
+    },
+    {
+      "id": "fence_straight_cut1",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight_cut1" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight_cut1.glb"
+      }
+    },
+    {
+      "id": "fence_straight_cut2",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight_cut2" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight_cut2.glb"
+      }
+    },
+    {
+      "id": "fence_straight_cut3",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "straight_cut3" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_straight_cut3.glb"
+      }
+    },
+    {
+      "id": "fence_end",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "end" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_end.glb"
+      }
+    },
+    {
+      "id": "fence_post",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "post" ],
+      "rule": "dir4",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_post.glb"
+      }
+    },
+    {
+      "id": "fence_corner",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "corner" ],
+      "rule": "dir8",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "turn": -90,
+      "parts": {
+        "model": "structures/fence/fence_corner.glb",
+        "corner": "structures/fence/fence_corner.glb"
+      }
+    },
+    {
+      // The fence's gate (fence.dm /door): tg's sprite runs east to west facing south, unturned. Open (door_opened) the gate swings back a quarter
+      // about its hinge, 0.51 m east of the middle, as the model's "Gate open" clip: its leaves are built about the middle, so they turn there and
+      // move by the hinge's offset.
+      "id": "fence_door",
+      "icons": [ "icons/obj/fence.dmi" ],
+      "states": [ "door_closed", "door_opened" ],
+      "rule": "single",
+      "texture": "model",
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "uniform", "height": 2.0 },
+      "open": { "states": [ "door_opened" ], "seconds": 0.4 },
+      "parts": {
+        "model": { "file": "structures/fence/fence_door_closed.glb", "node": "Diamond wire.009" },
+        "Diamond wire.010": { "file": "structures/fence/fence_door_closed.glb", "node": "Diamond wire.010" },
+        "Rail.018": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.018" },
+        "Rail.019": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.019" },
+        "Rail.020": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.020" },
+        "Rail.021": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.021" },
+        "Upright.003": { "file": "structures/fence/fence_door_closed.glb", "node": "Upright.003" },
+        "Upright.004": { "file": "structures/fence/fence_door_closed.glb", "node": "Upright.004" },
+        "gate Diamond wire.011": { "file": "structures/fence/fence_door_closed.glb", "node": "Diamond wire.011", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.022": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.022", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.023": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.023", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.024": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.024", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.025": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.025", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.026": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.026", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] },
+        "gate Rail.027": { "file": "structures/fence/fence_door_closed.glb", "node": "Rail.027", "pivot": true, "axis": [ 0, 1, 0 ], "degrees": -90, "move": [ 0.51, 0, -0.51 ] }
       }
     },
     {
@@ -12670,11 +12834,11 @@
       "texture": "model",
       "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "tile", "height": 2.0},
-      "open": {"states": ["tube_on"], "seconds": 1.2},
+      "open": {"states": ["tube_on"], "closedState": "tube_open", "seconds": 1.2},
       "parts": {
         "model": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Scanner_Base"},
         "Scanner_Glass": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Scanner_Glass"},
-        "Telescoping_Tube": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Telescoping_Tube", "pivot": true, "openScale": [1.0, 0.06, 1.0]},
+        "Telescoping_Tube": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Telescoping_Tube", "slide": [0, -1.41]},
         "Scanning_Grille_0": {"file": "machines/science_wave/destructive_scanner.glb", "node": "Scanning_Grille_0", "states": ["tube_on"]}
       }
     },

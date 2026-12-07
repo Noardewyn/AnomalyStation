@@ -519,13 +519,13 @@ public partial class datum_targeting_strategy_crit_patient { }
 [DmPath("/datum/targeting_strategy/ore_vent_unclaimed")]
 public partial class datum_targeting_strategy_ore_vent_unclaimed { }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:149
-[DmPath("/datum/targeting_strategy/rock_stoner"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_rock_stoner : datum_targeting_strategy { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/rock_stoner")]
+public partial class datum_targeting_strategy_rock_stoner { }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:160
-[DmPath("/datum/targeting_strategy/unconscious_human"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_unconscious_human : datum_targeting_strategy { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:160 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/unconscious_human")]
+public partial class datum_targeting_strategy_unconscious_human { }
 
 // tg: code/modules/mob/living/basic/pets/orbie/orbie_ai.dm:38 (the var block of a hand-written class)
 [DmPath("/datum/targeting_strategy/playmate")]

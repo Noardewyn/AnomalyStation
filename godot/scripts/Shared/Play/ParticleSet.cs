@@ -51,6 +51,10 @@ public sealed class ParticleSet
     public (double X, double Y, double Z) Bound2 { get; private init; } = (1000, 1000, 1000);
     public (double X, double Y) Grow { get; private init; }
 
+    /// <summary>BYOND's <c>width</c> and <c>height</c>: the particles' image, pixels around the atom's centre (100 by default); nothing past it is drawn.</summary>
+    public double Width { get; private init; } = 100;
+    public double Height { get; private init; } = 100;
+
     /// <summary>The vars the server sent as generators (version 102), by their BYOND names.</summary>
     public IReadOnlyDictionary<string, GeneratorSpec> Generators { get; private init; } = new Dictionary<string, GeneratorSpec>();
 
@@ -94,6 +98,8 @@ public sealed class ParticleSet
                 Bound2 = Bound(root, "bound2", 1000),
                 Scale = (sx, sy),
                 Grow = (gx, gy),
+                Width = Number(root, "width", 100),
+                Height = Number(root, "height", 100),
                 Generators = generators,
             };
         }
@@ -466,11 +472,14 @@ public sealed class ParticleSim
             _carry = Math.Min(_carry, 1);
     }
 
-    // BYOND: a particle past bound1 or bound2 (pixels from its atom) ends
+    // BYOND: a particle past bound1 or bound2 (pixels from its atom) ends, and one out of the width x height image around the atom is not drawn.
+    // shortcut: one out of the image ends too, so it no longer counts toward count and cannot drift back in; keep it hidden instead if a set needs that.
     private bool InBounds(in Particle p)
     {
         const double m = ParticleSet.PixelMetres;
         double x = (p.X - p.OriginX) / m, y = (p.Y - p.OriginY) / m, z = (p.Z - p.OriginZ) / m;
+        if (Math.Abs(x) > _set.Width / 2 || Math.Abs(y) > _set.Height / 2)
+            return false;
         (double lx, double ly, double lz) = _set.Bound1;
         (double hx, double hy, double hz) = _set.Bound2;
         return x >= Math.Min(lx, hx) && x <= Math.Max(lx, hx) && y >= Math.Min(ly, hy) && y <= Math.Max(ly, hy) && z >= Math.Min(lz, hz) && z <= Math.Max(lz, hz);

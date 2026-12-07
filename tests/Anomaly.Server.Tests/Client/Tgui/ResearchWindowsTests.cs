@@ -57,7 +57,7 @@ public class ResearchWindowsTests
     }
 
     // two nodes (an available one and a researched one), one design, compressed as the console sends them
-    private const string TechwebJson = "{\"stored_research\":1,\"locked\":0,\"sec_protocols\":1,\"web_org\":\"Nanotrasen\","
+    internal const string TechwebJson = "{\"stored_research\":1,\"locked\":0,\"sec_protocols\":1,\"web_org\":\"Nanotrasen\","
         + "\"points\":{\"General Research\":3000},\"points_last_tick\":{\"General Research\":52},"
         + "\"point_types_abbreviations\":{\"General Research\":\"Gen. Res.\"},\"queue_nodes\":[],\"experiments\":[],"
         + "\"researched_designs\":{},\"t_disk\":null,\"d_disk\":null,"

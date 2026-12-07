@@ -51,6 +51,9 @@ public readonly record struct PrivateInputs(int Session, long ClientId, long Own
     /// <summary>Version 89: tg's ClickOn refuses the own mob's clicks now (<see cref="OwnBlock.HandsBlocked"/>).</summary>
     public bool HandsBlocked { get; init; }
 
+    internal bool ToolPassesSpills { get; init; }
+    internal float FullPileUnits { get; init; }
+
     /// <summary>Version 95: the own mob's melee click cooldown, milliseconds (<see cref="OwnBlock.MeleeCooldownMs"/>).</summary>
     public int MeleeCooldownMs { get; init; } = OwnBlock.DefaultMeleeCooldownMs;
 

@@ -23,7 +23,11 @@ public partial class OptionsPanel : PanelContainer
     private PlayAction? _capturing;
     private readonly ModifierTap _modifierCapture = new(); // ui-overhaul.md section 5: a Shift or Ctrl binds itself only when it was alone
     private readonly Dictionary<PlayAction, Button> _bindButtons = new();
+    private readonly Dictionary<PlayAction, Control> _bindRows = new();
+    private bool _bothKeyModes; // the keys page also lists the inventory keys of the mode the server is not running
     private Label _hint;
+    // the rows whose explanation names a key: rewritten when the bindings change (RefreshKeyTips)
+    private (Control Eat, Control Sit, Control Walk, Control Preset, Control Cursor, Control ActionRow) _keyTipRows;
     private Label _ttsStatus;
     private Label _sttStatus;
     private Button _ttsDelete;
@@ -108,27 +112,39 @@ public partial class OptionsPanel : PanelContainer
         var preset = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         preset.AddItem("SS14-style (default)");
         preset.AddItem("Classic TG");
+        preset.AddItem("SS14 faithful"); // DV871
         preset.Selected = (int)options.ControlPreset;
         // DV723, DV724: the SS14-style preset's fill-ins; a preset sets them, the player may change them after
-        CheckButton eat = Tip(Check("Use in hand: eat, drink, open", options.UseInHandOnSelf, v => options.UseInHandOnSelf = v),
-            "The use-in-hand key (Z) on held food or a drink (a glass, a bottle, a can) eats or drinks, bite after bite, as clicking yourself with it does; a beaker or another chemistry container keeps its own use in hand, the transfer amount (drink from one by clicking yourself with it); on a held medkit, toolbox, backpack or box it opens it. Items whose own use in hand does something (a bag empties, an empty box folds) keep it. Alt+Z puts a held cigarette, cigar, pipe or vape in your mouth. On with SS14-style, off with Classic TG.");
-        CheckButton sit = Tip(Check("Interact to sit", options.InteractToSit, v => options.InteractToSit = v),
-            "The interact key (E), or a click with your hand empty, on a free chair, stool or bed sits you in it, as Buckle in the right-click wheel does (a click in combat mode does not); E or a click on the seat you sit in gets you up. Things with their own empty-hand use keep it. On with SS14-style, off with Classic TG.");
+        CheckButton eat = Tip(Check("Use in hand: eat, drink, open", options.UseInHandOnSelf, v => options.UseInHandOnSelf = v), SettingsHints.UseInHand(options.Bindings));
+        CheckButton sit = Tip(Check("Interact to sit", options.InteractToSit, v => options.InteractToSit = v), SettingsHints.InteractToSit(options.Bindings));
+        _keyTipRows.Eat = eat;
+        _keyTipRows.Sit = sit;
+        CheckButton walkHold = Tip(Check("Hold to switch walk and run", options.WalkHold, v => options.WalkHold = v), SettingsHints.WalkHold(options.Bindings));
+        _keyTipRows.Walk = walkHold;
         preset.ItemSelected += index => Apply(() =>
         {
             options.LoadControlPreset((ControlPreset)index);
             eat.SetPressedNoSignal(options.UseInHandOnSelf);
             sit.SetPressedNoSignal(options.InteractToSit);
+            walkHold.SetPressedNoSignal(options.WalkHold);
             RefreshBindings();
         });
-        controls.AddChild(Tip(Row("Control preset", preset),
-            "Switches between two key sets, each keeping your own changes: SS14-style is the game's default keys, Classic TG the keys from before 1.17 (V examines, R throws, H pulls, U rests, the digits use the action buttons). 'Default keys' puts back the stock keys of the set in use only. The two switches below follow the set unless you change them yourself."));
+        controls.AddChild(_keyTipRows.Preset = Tip(Row("Control preset", preset), SettingsHints.Presets()));
+        controls.AddChild(walkHold);
         controls.AddChild(eat);
         controls.AddChild(sit);
-        controls.AddChild(Tip(Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v), // DV721
-            "The cursor-mode key (Tab) frees the mouse only while you hold it, instead of switching on and off. Works with either preset."));
+        controls.AddChild(_keyTipRows.Cursor = Tip(Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v), SettingsHints.FreeCursor(options.Bindings))); // DV721
 
         controls.AddChild(Heading("Keys: click an action, then press a key or a mouse button"));
+        // the belt hotbar's ten keys and the slot keys' six are one function in two server modes; the page lists the mode in use (the Hotbar keys with
+        // the belt hotbar, the Slot keys with the slot keys), and this lists both
+        var bothModes = new CheckButton { Text = I18n.T("Also list the other inventory key mode"), TooltipText = I18n.T("The server runs either the belt hotbar (Hotbar 1 to 0) or the slot keys (Slot: ...); only the keys of the one running are listed. Turn this on to see and change the other's too.") };
+        bothModes.Toggled += pressed =>
+        {
+            _bothKeyModes = pressed;
+            ShowBindingRows();
+        };
+        controls.AddChild(bothModes);
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
             if (action == PlayAction.BlobBlobbernaut) // DV918: the blob keys, a group of their own
@@ -140,6 +156,10 @@ public partial class OptionsPanel : PanelContainer
             button.Pressed += () => BeginCapture(captured);
             row.AddChild(button);
             _bindButtons[action] = button;
+            _bindRows[action] = row;
+            // two small buttons: back to the preset's own keys for this action, and no key at all
+            row.AddChild(SmallButton("↺", "Restore this action's keys of the control preset", () => RestoreKeys(captured)));
+            row.AddChild(SmallButton("✕", "Unbind: no key does this action", () => UnbindKeys(captured)));
             controls.AddChild(row);
         }
         _hint = new Label { Text = string.Empty };
@@ -395,7 +415,10 @@ public partial class OptionsPanel : PanelContainer
         // ui-overhaul.md section 5: a capture's modifier no longer down (its release went elsewhere, the window lost the focus) is dropped, so the next tap binds
         _modifierCapture.Frame(0, _modifierCapture.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held));
         if (Visible)
+        {
             RefreshAutoWords(); // chat.md 7.3: the server's player info may come while the window is open
+            ShowBindingRows(); // the server's inventory key mode may change while it is open
+        }
         if (!Visible || _ttsStatus == null)
             return;
         _ttsStatus.Text = SpeechDownloads.Status(SpeechModel.Tts);
@@ -483,6 +506,33 @@ public partial class OptionsPanel : PanelContainer
         GetViewport().SetInputAsHandled();
     }
 
+    private static Button SmallButton(string text, string tip, Action pressed)
+    {
+        var button = new Button { Text = text, TooltipText = tip, CustomMinimumSize = new Vector2(32, 0), FocusMode = FocusModeEnum.None };
+        button.Pressed += pressed;
+        return button;
+    }
+
+    private void RestoreKeys(PlayAction action)
+    {
+        if (_capturing != null)
+            EndCapture("Cancelled.");
+        List<PlayAction> losers = _options.Bindings.RestoreStock(action, KeyBindings.Preset(_options.ControlPreset));
+        _hint.Text = losers.Count == 0 ? $"'{KeyBindings.TitleOf(action)}' is back on its keys." : $"'{KeyBindings.TitleOf(action)}' is back on its keys; unbound: {string.Join(", ", losers.Select(KeyBindings.TitleOf))}.";
+        RefreshBindings();
+        Changed?.Invoke();
+    }
+
+    private void UnbindKeys(PlayAction action)
+    {
+        if (_capturing != null)
+            EndCapture("Cancelled.");
+        _options.Bindings.Unbind(action);
+        _hint.Text = $"'{KeyBindings.TitleOf(action)}' is unbound.";
+        RefreshBindings();
+        Changed?.Invoke();
+    }
+
     private void BeginCapture(PlayAction action)
     {
         _capturing = action;
@@ -498,10 +548,40 @@ public partial class OptionsPanel : PanelContainer
         RefreshBindings();
     }
 
+    private void ShowBindingRows()
+    {
+        foreach ((PlayAction action, Control row) in _bindRows)
+        {
+            bool listed = _options.Bindings.Listed(action, _bothKeyModes);
+            if (row.Visible != listed)
+                row.Visible = listed;
+        }
+    }
+
     private void RefreshBindings()
     {
         foreach (var pair in _bindButtons)
             pair.Value.Text = KeysText(pair.Key);
+        RefreshKeyTips();
+    }
+
+    // DV795: the action row's explanation names its keys (SettingsHints.ActionRowKeys)
+    private static string ActionRowTip(KeyBindings bindings)
+        => I18n.T("The row of action slots at the top left ([]) shows its empty slots too, not only the ones holding an action. Drag an action from the actions menu onto any slot.",
+            SettingsHints.ActionRowKeys(bindings));
+
+    // the explanations that name a key follow the bindings (a preset or a rebind changes them)
+    private void RefreshKeyTips()
+    {
+        if (_keyTipRows.Eat == null)
+            return;
+        SetTip(_keyTipRows.Eat, SettingsHints.UseInHand(_options.Bindings));
+        SetTip(_keyTipRows.Sit, SettingsHints.InteractToSit(_options.Bindings));
+        SetTip(_keyTipRows.Walk, SettingsHints.WalkHold(_options.Bindings));
+        SetTip(_keyTipRows.Preset, SettingsHints.Presets());
+        SetTip(_keyTipRows.Cursor, SettingsHints.FreeCursor(_options.Bindings));
+        if (_keyTipRows.ActionRow != null)
+            SetTip(_keyTipRows.ActionRow, ActionRowTip(_options.Bindings));
     }
 
     private string KeysText(PlayAction action)
@@ -529,13 +609,18 @@ public partial class OptionsPanel : PanelContainer
     // a short label's explanation as hover text on the whole row and the control in it
     private static T Tip<T>(T row, string text) where T : Control
     {
+        SetTip(row, text);
+        return row;
+    }
+
+    private static void SetTip(Control row, string text)
+    {
         row.TooltipText = text;
         foreach (Node child in row.GetChildren())
         {
             if (child is Control control && control is not Label)
                 control.TooltipText = text;
         }
-        return row;
     }
 
     // a switch, which reads as on or off on the dark panel (the theme's empty check box hardly shows there)

@@ -44,38 +44,42 @@ search palette).
 
 ## Downloading (opt-in)
 
-- **Never at startup.** Downloading sends the player's IP address to a third party, so the game contacts the wiki
-  only when the player presses "Download the wiki" (or "Download again") in the guidebook. Until then the guidebook
-  has only the game's own pages. The download is kept and used from then on; it is fetched again only when the
-  player asks. The Esc menu's Guidebook button stays as it is.
-- **The panel** (in the guidebook's style, under the contents): with no download, "/tg/station wiki", a line saying
-  the pages are downloaded from wiki.tgstation13.org when asked and that this sends your IP address to that site, and
-  "Download the wiki"; while downloading, a progress bar with "Downloading 120 of 324 pages" (then "... pictures")
-  and Cancel; errors in the panel itself ("The download failed: ..."); once downloaded, how many pages, the day, the
-  licence and "Download again", and the pages that could not be downloaded, if any. The pages then appear in the
-  contents and the search.
-- **Polite to the wiki.** The MediaWiki API only (`api.php`): `action=query` with `prop=revisions|redirects` for the
-  pages' last edits and redirects (50 titles a request), `action=parse` (`prop=text|categories`) for each page, and
-  `action=query&prop=imageinfo` with `iiurlwidth=1024&iiurlheight=1024` for the pictures' thumbnails (50 a
-  request), then the thumbnails themselves. A generic User-Agent, `AnomalyStation-Guidebook/1.0`, with nothing about
-  the player or the project's people. At most 2 requests in flight and their starts at least 250 ms apart (at most 4
-  a second). An HTTP 429 or 503 stops the whole download ("the wiki asked to slow down"). A full download is about
-  4,700 requests (324 pages, about 4,300 pictures). One measured run on 2026-12-04 (a playtest of the client, not kept
-  in the repository) took 26 minutes and wrote 324 pages and 3,989 pictures, 83 MB.
+- **Never at startup, and only what is read.** The game contacts the wiki only when the player asks, in two steps.
+  "Get guides from the wiki" (drawn in the theme's accent so it is seen) downloads the list of guides only: their
+  titles, groups, last edits and redirects. The pages then appear in the contents and the search (by title), each
+  marked as not downloaded. A page opened shows a line and "Download this guide" above its text; pressed, that page
+  and its pictures are downloaded, with a progress bar and Cancel on the page, and the guidebook loads again with its
+  text. Downloaded pages stay on disk and are used from then on. One download at a time. Until the list is fetched,
+  the guidebook has only the game's own pages. The Esc menu's Guidebook button stays as it is. (The owner,
+  2026-12-05: the earlier one-button download of every page and picture took about 26 minutes; the panel's
+  IP-address notice is gone.)
+- **The panel** (in the guidebook's style, under the contents): before the list, "/tg/station wiki" and "Get guides
+  from the wiki"; while listing, a progress bar and Cancel; errors in the panel itself ("The download failed: ...");
+  once listed, how many guides, the day, how many are downloaded, "Update the list" (a new list keeps the pages
+  downloaded before), and the listed titles the wiki does not have, if any. A page's own errors show on the page.
+- **Polite to the wiki.** The MediaWiki API only (`api.php`): the list is `action=query` with
+  `prop=revisions|redirects|categories` (50 titles a request, about 7 requests for 324 titles); a page is
+  `action=parse` (`prop=text|categories`), then `action=query&prop=imageinfo` with `iiurlwidth=1024&iiurlheight=1024`
+  for its pictures' thumbnails (50 a request), then the thumbnails themselves. A generic User-Agent,
+  `AnomalyStation-Guidebook/1.0`, with nothing about the player or the project's people. At most 2 requests in flight
+  and their starts at least 250 ms apart (at most 4 a second). An HTTP 429 or 503 stops the download ("the wiki asked
+  to slow down").
 - **Off the main thread.** The download, the conversion and the picture encoding run on the thread pool; the window
   only reads the progress each frame. Leaving the game cancels a download.
-- **The cache** is `user://guidebook/wiki/` (the client's user data folder): `index.json`, `pages/*.json` and
-  `images/`, the same files the window reads. A download is written to `user://guidebook/download/` and takes the
-  earlier one's place only once all of it is written; a failed or cancelled download leaves the earlier one as it was,
-  a Cancel while the guidebook is being written included (Cancel is checked before each page is built and written and
-  once more before the swap). The swap moves `wiki/` to `wiki-old/` and `download/` to `wiki/`; if the game stops
-  in the middle of it, `wiki-old/` is left and the next download removes it.
+- **The cache** is `user://guidebook/wiki/` (the client's user data folder): `index.json` (the list, with the
+  redirects, so a page downloaded later resolves its links and aliases), `pages/*.json` (the pages downloaded so far;
+  a listed page with no file is not downloaded) and `images/`, the same files the window reads. Each file is written
+  beside its place (`.part`) and moved there whole, and Cancel is checked once more before that move, so a failed or
+  cancelled download leaves the earlier file as it was. Pictures of all pages share `images/`; each file's name ends
+  in a short hash of the picture's exact wiki name, so two pictures never share a file (not even names that differ only in case). A link's
+  anchor is matched when it is followed (as written, its legacy decoding, or another case), since the page it names
+  may be downloaded later.
 - **Downloaded content is untrusted.**
   - HTTPS to `wiki.tgstation13.org` only (its default port, no user name): every address, the API's thumbnail
     addresses included, is checked before the request; a redirect is followed (at most 3) only when it stays on that
     host over HTTPS, and one off it is refused.
   - Size caps: 1 MiB for an `action=query` answer, 4 MiB for a page (`action=parse`; the largest page is about
-    0.7 MB), 8 MiB for a picture, 256 MiB for the whole download (the measured run wrote 83 MB); at most 8,000 pictures. A
+    0.7 MB), 8 MiB for a picture, 256 MiB for one download; at most 8,000 pictures. A
     request times out after 30 s, its body included (a server that sends the headers and then stalls fails that
     request as timed out; the player's Cancel still cancels the whole download).
   - The JSON is read defensively (a field of the wrong kind is as good as missing; titles of at most 255 characters
@@ -83,7 +87,7 @@ search palette).
     4,096 px. A table is laid out only within 5,000 rows, 100 columns and 50,000 drawn cells (its spans counted), and a
     page's tables together within 200,000 cells; a table over a cap is written as text, row by row (the largest table
     of the kept pages measured 2,421 rows, 25 columns, 8,052 cells). Each page is converted once inside its own
-    try, so a page the converter cannot read is skipped and named like any other. The conversion is linear in a page's
+    try, so a page the converter cannot read fails its download and says why on the page. The conversion is linear in a page's
     size: a list's check for content looks at each element once, and a link's anchor is looked up in a set of the
     target page's anchors built once per page.
   - Links resolve only to `gb:` pages of the guidebook; everything else is text. The text is escaped for BBCode.
@@ -92,9 +96,9 @@ search palette).
     the window reads a picture only through `GuidebookImages.FileOf` (the cache's `images/`, a plain file name) and
     `GuidebookData.Load` refuses an index whose page files are not plain names.
   - A picture's header is read before anything decodes it (PNG, GIF, JPEG or WebP, each side at most 4,096 px); a
-    picture that fails to download, is too large, is not a picture or fails to decode is skipped. A page that fails is
-    skipped and named in the panel; the download stops only when the wiki cannot be reached, asks to slow down, the
-    total cap is passed, or no page could be read.
+    picture that fails to download, is too large, is not a picture or fails to decode is skipped. A page that fails
+    says why on the page; the list's download stops when the wiki cannot be reached, asks to slow down, or has none of
+    the listed pages.
   - A cache that cannot be read (damaged on disk: a page or field missing or null) leaves the game's own pages and says
     so in the panel; the downloaded part and its search index are made together, and any failure of them falls back
     to the game's own pages.
@@ -137,9 +141,9 @@ search palette).
   pages and a downloaded fixture), the generated pages, and that neither the repository nor the export carries the
   wiki.
 - A gameplay test (`Integration/GuidebookGameplayTests`): a player joins a real server and gets tg's escape menu;
-  the guidebook is opened through `GuidebookWiki`, the code the window runs (its load, its panel, its download and the
-  reload after it): the game's own pages and the "Download the wiki" panel first, then the download's progress, then
-  the wiki's pages in the contents, searched and linked, and a cancelled download. The Godot scene code it cannot drive
+  the guidebook is opened through `GuidebookWiki`, the code the window runs (its load, its panel, a page's Download and the
+  reload after each): the game's own pages and "Get guides from the wiki" first, then the list in the contents,
+  a page's Download with its progress, then its text searched and linked, and a cancelled download. The Godot scene code it cannot drive
   (the Esc menu's Guidebook row, GameScene holding the keys while the window is open, drawing, the pictures' Godot
   decoding) is named in its summary.
 - Screenshots of the panel before, during and after a real download go in the pull request's description.
@@ -187,7 +191,7 @@ and a few comforts for reading. Everything below is new; the sections above are 
   cutting it would part a row's cells.
 - The wiki's tooltips (`<span class="tooltip">` with a `tooltiptext` div, which the wiki shows only while the pointer
   is over it) are left out by the converter. The chemistry pages put each ingredient's own recipe there, nested, so a
-  formula was buried under the recipes of its ingredients. This needs a new download ("Download again").
+  formula was buried under the recipes of its ingredients. A page downloaded before the change keeps the old layout.
 - The caps on tables (rows, columns, cells, cells per page) and the linear conversion are unchanged.
 
 ### Links to a table row
@@ -244,6 +248,8 @@ renamed sections, links to other pages' sections), which open the page's top as 
   when the window closes and when the game is left with it open.
 - **Bookmarks:** a star beside the page's title bookmarks it or takes the bookmark away; a "Bookmarks" group atop the
   contents lists the bookmarked pages and is hidden when there are none.
+- **Pictures twice their size:** every picture is drawn on the page at twice its size (`GuidebookImages.PageSize`), at
+  most the page's width; pixel art stays sharp, screenshots (WebP) are enlarged smoothly; tables make room for them.
 - **Bigger pictures:** a click on a picture that is not inside a link shows it over the window as large as fits nine
   tenths of the window (less the caption's line), its shape kept (`GuidebookImages.ViewSize`): pixel art (a PNG of at
   most 256 px on its long side) grows by a whole number and is drawn without smoothing, so its pixels stay sharp; a

@@ -1022,9 +1022,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_co
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:87
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/space"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_space : obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms
+// tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:87 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/space")]
+public partial class obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_space
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:87
     public obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_comms_space()
@@ -1035,9 +1035,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_lavaland_syndicate_co
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:4
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_oldstation : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation")]
+public partial class obj_effect_mob_spawn_ghost_role_human_oldstation
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:4
     public obj_effect_mob_spawn_ghost_role_human_oldstation()
@@ -1058,7 +1058,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation : obj_effe
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:37
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation/sec"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation/sec"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_sec : obj_effect_mob_spawn_ghost_role_human_oldstation
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:37
@@ -1072,7 +1072,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_sec : obj_
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:51
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation/eng"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation/eng"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_eng : obj_effect_mob_spawn_ghost_role_human_oldstation
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:51
@@ -1086,7 +1086,7 @@ public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_eng : obj_
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:72
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation/sci"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/oldstation/sci"), DmGeneratedOnly]
 public partial class obj_effect_mob_spawn_ghost_role_human_oldstation_sci : obj_effect_mob_spawn_ghost_role_human_oldstation
 {
     // tg: code/modules/mob_spawn/ghost_roles/space_roles.dm:72
@@ -1405,9 +1405,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_snow_operative : obj_
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:270
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicatespace"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_syndicatespace : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:270 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicatespace")]
+public partial class obj_effect_mob_spawn_ghost_role_human_syndicatespace
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:270
     public obj_effect_mob_spawn_ghost_role_human_syndicatespace()
@@ -1426,9 +1426,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_syndicatespace : obj_
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:291
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicatespace/captain"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_syndicatespace_captain : obj_effect_mob_spawn_ghost_role_human_syndicatespace
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:291 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/syndicatespace/captain")]
+public partial class obj_effect_mob_spawn_ghost_role_human_syndicatespace_captain
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:291
     public obj_effect_mob_spawn_ghost_role_human_syndicatespace_captain()
@@ -1996,9 +1996,9 @@ public partial class obj_effect_mob_spawn_corpse_human_tigercultist : obj_effect
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:14
-[DmPath("/obj/effect/mob_spawn/corpse/human/tigercultist/perforated"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_tigercultist_perforated : obj_effect_mob_spawn_corpse_human_tigercultist { }
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:14 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/tigercultist/perforated")]
+public partial class obj_effect_mob_spawn_corpse_human_tigercultist_perforated { }
 
 // tg: (implied by a subtype's path)
 [DmPath("/obj/effect/mob_spawn/corpse/human/waystation"), DmGeneratedOnly]
@@ -2824,9 +2824,9 @@ public partial class obj_effect_mob_spawn_corpse_human_commander : obj_effect_mo
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53
-[DmPath("/obj/effect/mob_spawn/corpse/human/intern"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_intern : obj_effect_mob_spawn_corpse_human
+// tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/intern")]
+public partial class obj_effect_mob_spawn_corpse_human_intern
 {
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53
     public obj_effect_mob_spawn_corpse_human_intern()

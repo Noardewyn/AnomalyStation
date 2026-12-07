@@ -73,6 +73,8 @@ public static class KeyChips
         "Equal" => "=",
         "Escape" => "Esc",
         "Capslock" => "Caps Lock",
+        "Pageup" => "Page Up",
+        "Pagedown" => "Page Down",
         _ when key.Length == 4 && key.StartsWith("Key", StringComparison.Ordinal) && char.IsAsciiDigit(key[3]) => key[3..],
         _ when key.Length == 3 && key.StartsWith("Kp", StringComparison.Ordinal) && char.IsAsciiDigit(key[2]) => key[2..],
         _ => key,
@@ -122,6 +124,14 @@ public static class KeyChips
         ContextHintAction.StopPulling => PlayAction.StopPulling,
         _ => null, // the radial's drags and extras are no key press
     };
+
+    /// <summary>
+    /// What the wheel shows beside a click entry: the player's key for the action that click is (<see cref="ActionOf"/>: the primary and secondary click,
+    /// examine, pull, the alt click), empty when that action has no key; <paramref name="tgChord"/>, tg's words for the chord, for a click no action is
+    /// pressed with (Alt+right click, Ctrl+Shift-click, which work with any click).
+    /// </summary>
+    public static string ChordLabel(KeyBindings bindings, ClickButton button, ClickModifiers modifiers, string tgChord)
+        => bindings != null && ActionOf(new ContextHint(button, modifiers, string.Empty)) is PlayAction action ? ChipOf(bindings, action) ?? string.Empty : tgChord;
 
     private static string ChipOf(KeyBindings bindings, PlayAction action) => action switch
     {
@@ -237,6 +247,9 @@ public static class KeyChips
         }
         return null;
     }
+
+    /// <summary>An entry DV694 labels only by its click ("Left click", "Alt-click") as that click labelled "Use"; null for any other.</summary>
+    public static ContextHint? AsUse(ContextHint hint) => Unnamed(hint);
 
     // DV760: an entry DV694 labels by its click, as that click with the label "Use"; null for any other
     private static ContextHint? Unnamed(ContextHint hint)
@@ -385,6 +398,16 @@ public static class KeyChips
     /// radial's title and the dev tools fall back to the client's own name; only the prompt goes bare (<see cref="PromptName"/>).
     /// </summary>
     public static string ServerName(ContextHintsMessage answer) => string.IsNullOrEmpty(answer?.Name) ? null : answer.Name;
+
+    /// <summary>The turf name shown with the crosshair, qualified by the type on the replicated map.</summary>
+    public static string TurfName(string path, string name)
+    {
+        path ??= string.Empty;
+        name ??= path.StartsWith("/turf/closed", StringComparison.Ordinal) ? "wall"
+            : path.StartsWith("/turf/open/space", StringComparison.Ordinal) ? "space" : "floor";
+        int slash = path.StartsWith("/turf/", StringComparison.Ordinal) ? path.IndexOf('/', 6) : -1;
+        return slash < 0 ? name : $"{name} ({path.Substring(slash + 1).Replace('_', ' ')})";
+    }
 
     /// <summary>The prompt block's height in reference pixels: the name line and <paramref name="lines"/> prompt lines.</summary>
     public static float PromptHeight(int lines) => UiTokens.PromptNameLine + Math.Clamp(lines, 0, MaxAllLines) * UiTokens.PromptLine;

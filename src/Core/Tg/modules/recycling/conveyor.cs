@@ -861,9 +861,7 @@ public partial class obj_item_conveyor_switch_construct : obj_item
         }
         if (!found)
         {
-            // [icon2html(src, user)] before the text: the assembly's picture in the chat line
-            Dm.Deferred("code/modules/recycling/conveyor.dm:644", "interact_with_atom: icon2html(src, user), the assembly's icon in the chat line (chat icons, not-translated.md 76)");
-            to_chat(user, span_notice(I18n.T("The conveyor switch did not detect any linked conveyor belts in range.")));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("The conveyor switch did not detect any linked conveyor belts in range."))));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_machinery_conveyor_switch built_switch = Dm.@new<obj_machinery_conveyor_switch>(interacting_with, id);

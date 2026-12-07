@@ -324,6 +324,7 @@ public class NullRodFormsTests
         r.Step(2);
         r.In(() => { bob.zone_selected = BODY_ZONE_HEAD; bob.combat_mode = FALSE; });
         r.In(() => ADD_TRAIT(dummy, TRAIT_INCAPACITATED, "test"));
+        var head = r.In(() => Assert.IsAssignableFrom<obj_item_bodypart_head>(dummy.get_bodypart(BODY_ZONE_HEAD)));
         Hit(r, scythe, bob, dummy, right: true);
         Assert.True(feed.Any("begins to raise"));
         Assert.True(feed.Any("This soul is almost nonexistent"));
@@ -333,8 +334,9 @@ public class NullRodFormsTests
         Assert.True(feed.Any("As you perform the death knell on"), string.Join("\n", feed.Chat.Select(c => c.Html)));
         Assert.True(Heard(r, "sound/items/weapons/bladeslice.ogg"));
         Assert.Equal(obj_item_vorpalscythe.SCYTHE_SATED, r.In(() => scythe.empowerment));
-        var head = r.In(() => Dm.each<obj_item_bodypart_head>(dummy.loc).FirstOrDefault() ?? Dm.each<obj_item_bodypart_head>(range(2, dummy)).FirstOrDefault());
-        Assert.NotNull(head);
+        // Follow the severed head itself. Its throw and haunted movement can take it beyond the dummy's tile.
+        Assert.False(r.In(() => QDELETED(head)));
+        Assert.IsAssignableFrom<turf>(r.In(() => head.loc));
         Assert.NotNull(r.In(() => head.GetComponent(typeof(datum_component_haunted_item))));
         Assert.True(r.In(() => bob.mob_mood?.mood_events["morbid_dismemberment"] != null), "the morbid reaper enjoys it");
         r.AssertNoRuntimes();

@@ -1,0 +1,8 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/whiteshipdock.dmm tg 1d99bd7f
+size 45 45 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+27,31: /obj/docking_port/stationary/picked/whiteship | /turf/template_noop | /area/space/nearstation

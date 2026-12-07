@@ -1,0 +1,173 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_narnar.dmm tg 1d99bd7f
+size 11 22 1
+chunk 32
+default /turf/open/floor/cult | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,22: /turf/template_noop | /area/template_noop
+2,22: /turf/template_noop | /area/template_noop
+3,22: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+4,22: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+5,22: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+6,22: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+7,22: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+8,22: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+9,22: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+10,22: /turf/template_noop | /area/template_noop
+11,22: /turf/template_noop | /area/template_noop
+1,21: /turf/template_noop | /area/template_noop
+2,21: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,21: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+4,21: /obj/structure/table | /obj/item/storage/medkit/fire | /turf/open/floor/cult | /area/shuttle/escape
+5,21: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/cult | /area/shuttle/escape
+6,21: /obj/machinery/computer/emergency_shuttle | /turf/open/floor/cult | /area/shuttle/escape
+7,21: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/cult | /area/shuttle/escape
+8,21: /obj/structure/table | /obj/item/storage/medkit/regular{pixel_x = 2; pixel_y = 3} | /obj/item/crowbar | /turf/open/floor/cult | /area/shuttle/escape
+9,21: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+10,21: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+11,21: /turf/template_noop | /area/template_noop
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,20: /obj/machinery/computer/atmos_alert{dir = 4} | /turf/open/floor/cult | /area/shuttle/escape
+4,20: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/cult | /area/shuttle/escape
+8,20: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/cult | /area/shuttle/escape
+9,20: /obj/machinery/computer/security{dir = 8} | /turf/open/floor/cult | /area/shuttle/escape
+10,20: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+11,20: /turf/template_noop | /area/template_noop
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,19: /obj/machinery/computer/crew{dir = 4} | /turf/open/floor/cult | /area/shuttle/escape
+4,19: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/cult | /area/shuttle/escape
+5,19: /obj/item/radio/intercom/directional/south | /turf/open/floor/cult | /area/shuttle/escape
+8,19: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/cult | /area/shuttle/escape
+9,19: /obj/machinery/computer/communications{dir = 8} | /turf/open/floor/cult | /area/shuttle/escape
+10,19: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+11,19: /turf/template_noop | /area/template_noop
+1,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+2,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+4,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+5,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+6,18: /obj/item/stack/sheet/iron | /obj/effect/decal/remains/human | /turf/open/floor/cult | /area/shuttle/escape
+7,18: /obj/machinery/door/airlock/cult/unruned/glass/friendly | /turf/open/floor/cult | /area/shuttle/escape
+8,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+9,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+10,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+11,18: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,17: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+8,17: /obj/machinery/status_display/evac/directional/north | /turf/open/floor/cult | /area/shuttle/escape
+9,17: /obj/structure/closet/emcloset | /turf/open/floor/cult | /area/shuttle/escape
+10,17: /obj/structure/table | /obj/item/storage/medkit/fire | /obj/item/storage/medkit/regular{pixel_x = 2; pixel_y = 3} | /obj/item/crowbar | /turf/open/floor/cult | /area/shuttle/escape
+11,17: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+1,16: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,16: /obj/effect/decal/cleanable/blood | /turf/open/floor/cult | /area/shuttle/escape
+5,16: /mob/living/basic/construct/artificer | /turf/open/floor/cult | /area/shuttle/escape
+7,16: /mob/living/basic/construct/artificer | /turf/open/floor/cult | /area/shuttle/escape
+11,16: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,15: /obj/machinery/door/airlock/cult/friendly | /turf/open/floor/cult | /area/shuttle/escape
+4,15: /obj/effect/decal/cleanable/blood/gibs/up | /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+6,15: /obj/effect/rune/raise_dead | /turf/open/floor/cult | /area/shuttle/escape
+8,15: /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+9,15: /obj/effect/decal/cleanable/blood | /turf/open/floor/cult | /area/shuttle/escape
+11,15: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+1,14: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,14: /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+4,14: /obj/effect/rune/convert | /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/blood/gibs/body | /obj/effect/decal/cleanable/blood/gibs/core | /turf/open/floor/cult | /area/shuttle/escape
+6,14: /mob/living/basic/construct/juggernaut | /turf/open/floor/cult | /area/shuttle/escape
+8,14: /obj/effect/rune/convert | /obj/effect/decal/remains/human | /turf/open/floor/cult | /area/shuttle/escape
+9,14: /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+11,14: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,13: /obj/machinery/door/airlock/cult/friendly | /obj/docking_port/mobile/emergency{name = "shuttle 667"} | /turf/open/floor/cult | /area/shuttle/escape
+4,13: /obj/effect/decal/cleanable/blood/gibs/down | /turf/open/floor/cult | /area/shuttle/escape
+10,13: /obj/structure/extinguisher_cabinet/directional/east | /obj/item/extinguisher{safety = 0} | /turf/open/floor/cult | /area/shuttle/escape
+11,13: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,12: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,12: /obj/effect/rune/raise_dead | /turf/open/floor/cult | /area/shuttle/escape
+4,12: /mob/living/basic/construct/wraith | /turf/open/floor/cult | /area/shuttle/escape
+6,12: /obj/effect/rune/narsie | /obj/effect/fun_balloon/sentience/emergency_shuttle{effect_range = 5; group_name = "horrible monsters on Shuttle 667"} | /turf/open/floor/cult | /area/shuttle/escape
+8,12: /mob/living/basic/construct/wraith | /turf/open/floor/cult | /area/shuttle/escape
+9,12: /obj/effect/rune/raise_dead | /turf/open/floor/cult | /area/shuttle/escape
+11,12: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,11: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+11,11: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+1,10: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+3,10: /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+4,10: /obj/effect/rune/convert | /obj/effect/decal/remains/human | /turf/open/floor/cult | /area/shuttle/escape
+6,10: /mob/living/basic/construct/juggernaut | /turf/open/floor/cult | /area/shuttle/escape
+8,10: /obj/effect/rune/convert | /obj/effect/decal/remains/human | /turf/open/floor/cult | /area/shuttle/escape
+9,10: /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+11,10: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+1,9: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+4,9: /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+6,9: /obj/effect/rune/raise_dead | /turf/open/floor/cult | /area/shuttle/escape
+8,9: /obj/item/flashlight/flare/candle/infinite | /turf/open/floor/cult | /area/shuttle/escape
+11,9: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+1,8: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+5,8: /mob/living/basic/eyeball{faction = list("cult"); name = "left eyeball"} | /turf/open/floor/cult | /area/shuttle/escape
+7,8: /mob/living/basic/eyeball{faction = list("cult"); name = "right eyeball"} | /turf/open/floor/cult | /area/shuttle/escape
+8,8: /obj/effect/decal/cleanable/blood | /turf/open/floor/cult | /area/shuttle/escape
+11,8: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,7: /obj/machinery/door/airlock/cult/friendly | /turf/open/floor/cult | /area/shuttle/escape
+3,7: /obj/effect/decal/cleanable/blood | /turf/open/floor/cult | /area/shuttle/escape
+5,7: /obj/effect/decal/cleanable/blood/drip | /turf/open/floor/cult | /area/shuttle/escape
+6,7: /obj/machinery/status_display/evac/directional/south | /turf/open/floor/cult | /area/shuttle/escape
+7,7: /obj/effect/decal/cleanable/blood/drip | /turf/open/floor/cult | /area/shuttle/escape
+10,7: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/cult | /area/shuttle/escape
+11,7: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,6: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+2,6: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,6: /obj/item/stack/sheet/iron | /obj/effect/decal/remains/human | /turf/open/floor/cult | /area/shuttle/escape
+4,6: /obj/machinery/door/airlock/cult/glass/friendly | /turf/open/floor/cult | /area/shuttle/escape
+5,6: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+6,6: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+7,6: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+8,6: /obj/machinery/door/airlock/cult/unruned/glass/friendly | /turf/open/floor/cult | /area/shuttle/escape
+9,6: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+10,6: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+11,6: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,5: /obj/machinery/door/airlock/cult/friendly | /turf/open/floor/cult | /area/shuttle/escape
+5,5: /obj/structure/dresser | /turf/open/floor/cult | /area/shuttle/escape
+6,5: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+7,5: /obj/structure/closet/emcloset | /turf/open/floor/cult | /area/shuttle/escape
+8,5: /obj/effect/decal/cleanable/blood/drip | /turf/open/floor/cult | /area/shuttle/escape
+9,5: /obj/machinery/stasis | /obj/machinery/vitals_reader/directional/north | /turf/open/floor/cult | /area/shuttle/escape
+10,5: /obj/structure/showcase/horrific_experiment | /turf/open/floor/cult | /area/shuttle/escape
+11,5: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+1,4: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+5,4: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/cult | /area/shuttle/escape
+6,4: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+10,4: /obj/item/storage/medkit/fire | /obj/item/storage/medkit/regular{pixel_x = 2; pixel_y = 3} | /obj/item/crowbar | /obj/structure/extinguisher_cabinet/directional/east | /obj/item/stack/sheet/iron | /turf/open/floor/cult | /area/shuttle/escape
+11,4: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,3: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+2,3: /obj/item/stack/sheet/iron | /turf/open/floor/cult | /area/shuttle/escape
+3,3: /obj/item/stack/sheet/iron | /turf/open/floor/cult | /area/shuttle/escape
+4,3: /obj/structure/table/wood | /obj/item/tome | /turf/open/floor/cult | /area/shuttle/escape
+5,3: /obj/structure/bed | /obj/item/bedsheet/cult | /turf/open/floor/cult | /area/shuttle/escape
+6,3: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+7,3: /obj/structure/closet/emcloset | /turf/open/floor/cult | /area/shuttle/escape
+9,3: /obj/machinery/stasis | /turf/open/floor/cult | /area/shuttle/escape
+10,3: /obj/structure/showcase/horrific_experiment | /obj/machinery/vitals_reader/directional/south | /turf/open/floor/cult | /area/shuttle/escape
+11,3: /obj/effect/forcefield/cult/permanent | /turf/open/floor/plating | /area/shuttle/escape
+1,2: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+2,2: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+7,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+8,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,2: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+11,2: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+3,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+7,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+8,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,1: /turf/closed/wall/mineral/cult | /area/shuttle/escape
+11,1: /turf/template_noop | /area/template_noop

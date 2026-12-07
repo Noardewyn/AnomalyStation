@@ -19,6 +19,7 @@ namespace Anomaly.Core.Tg;
 public partial class datum_element_ridable : datum_element
 {
     // tg: code/datums/elements/ridable.dm:17
+    [DmParams("target", "component_type", "force_rider_standup")]
     public override async DmTask<object> Attach(datum target = null, params object[] __extra)
     {
         object dot = await base.Attach(target, __extra);

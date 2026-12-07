@@ -1,0 +1,1219 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/dangerous_research.dmm tg 1d99bd7f
+size 42 40 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+2,32: /turf/closed/mineral/random | /area/space
+3,32: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+4,32: /obj/machinery/light/broken/directional/west | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+5,32: /obj/structure/chair/office{dir = 4} | /obj/item/stack/rods/two | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+6,32: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,32: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/west | /obj/item/paper/fluff/ruins/dangerous_research/armstrong_memo_1 | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,32: /obj/structure/chair/office{dir = 8} | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,32: /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/effect/turf_decal/tile/neutral/half{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+10,32: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+11,32: /obj/machinery/light/broken/directional/east | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+12,32: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+13,32: /obj/effect/turf_decal/stripes/corner | /obj/structure/fluff/paper/stack{dir = 1} | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+14,32: /obj/effect/turf_decal/stripes/asteroid | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+15,32: /obj/effect/turf_decal/stripes/asteroid | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+16,32: /obj/effect/turf_decal/stripes/asteroid | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+17,32: /obj/effect/turf_decal/stripes/asteroid | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+18,32: /obj/effect/turf_decal/stripes/asteroid | /obj/structure/fluff/paper/stack | /obj/item/stack/cable_coil | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+19,32: /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,32: /obj/structure/table | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+22,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+23,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+24,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+25,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+26,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+27,32: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+28,32: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+29,32: /turf/closed/mineral/random | /area/space
+30,32: /turf/closed/mineral/random | /area/space
+31,32: /turf/closed/mineral/random | /area/space
+32,32: /turf/closed/mineral/random | /area/space
+2,31: /turf/closed/mineral/random | /area/space
+3,31: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+4,31: /obj/effect/decal/cleanable/blood/bubblegum | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+5,31: /obj/effect/decal/cleanable/glass | /obj/item/shard | /obj/item/stack/sheet/iron | /mob/living/basic/heretic_summon/rust_walker | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+6,31: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/paper/fluff/ruins/dangerous_research/beaches_journal_2 | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,31: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/reagent_containers/blood/b_minus | /obj/item/reagent_containers/blood/b_minus | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,31: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,31: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/effect/turf_decal/tile/neutral/half{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+10,31: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,31: /obj/item/wallframe/camera | /obj/item/stack/cable_coil | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+12,31: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+13,31: /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+14,31: /obj/effect/turf_decal/stripes/corner | /obj/effect/decal/cleanable/blood/gibs | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+15,31: /obj/effect/turf_decal/stripes/asteroid | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/bubblegum | /obj/structure/window/reinforced/spawner/directional/north | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+16,31: /obj/item/shard | /obj/effect/decal/cleanable/glass | /obj/effect/turf_decal/stripes/asteroid | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/item/organ/liver | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+17,31: /obj/effect/turf_decal/stripes/asteroid | /obj/effect/decal/cleanable/blood/gibs/up | /obj/effect/decal/cleanable/blood/footprints | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+18,31: /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/decal/cleanable/blood/gibs | /obj/effect/decal/cleanable/blood/footprints | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+19,31: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,31: /obj/structure/table | /obj/item/folder/white | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,31: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+22,31: /obj/structure/table | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 4} | /obj/item/hemostat | /obj/item/circular_saw | /obj/item/surgical_drapes | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/structure/sign/departments/medbay/alt/directional/west | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+23,31: /obj/structure/table | /obj/item/organ/heart | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/spawner/random/medical/surgery_tool_advanced | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,31: /obj/machinery/computer/operating | /obj/machinery/light/very_dim/directional/north | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,31: /obj/structure/sink/directional/south | /obj/item/clothing/shoes/sneakers/white | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/mapping_helpers/atom_injector/element_injector{element_type = /datum/element/decal/blood; target_type = /obj/item/clothing} | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+26,31: /obj/item/stack/sheet/iron/five | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+27,31: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+28,31: /turf/open/misc/asteroid | /area/ruin/space/has_grav/dangerous_research/medical
+29,31: /turf/closed/mineral/random | /area/space
+30,31: /turf/closed/mineral/random | /area/space
+31,31: /turf/closed/mineral/random | /area/space
+32,31: /turf/closed/mineral/random | /area/space
+2,30: /turf/closed/mineral/random | /area/space
+3,30: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+4,30: /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/turf_decal/tile/neutral/half{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+5,30: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+6,30: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,30: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/drip | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,30: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/blood/bubblegum | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,30: /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/effect/turf_decal/tile/neutral/half{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+10,30: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,30: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+12,30: /mob/living/basic/heretic_summon/rust_walker | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+13,30: /obj/item/shard | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+14,30: /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+15,30: /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/item/organ/heart | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+16,30: /obj/effect/decal/cleanable/blood/footprints | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+17,30: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/bubblegum | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+18,30: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+19,30: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,30: /obj/effect/decal/cleanable/dirt | /obj/structure/fluff/paper/stack{dir = 4} | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,30: /obj/effect/spawner/structure/window/reinforced | /obj/effect/mapping_helpers/damaged_window | /obj/effect/decal/cleanable/blood/splatter/over_window | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/lab
+22,30: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 4} | /obj/effect/decal/cleanable/blood/splatter | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+23,30: /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,30: /obj/structure/table/optable | /obj/item/organ/eyes | /obj/item/organ/liver | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,30: /obj/effect/decal/cleanable/dirt | /obj/item/clothing/suit/toggle/labcoat | /obj/effect/mapping_helpers/atom_injector/element_injector{element_type = /datum/element/decal/blood; target_type = /obj/item/clothing} | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+26,30: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+27,30: /turf/open/misc/asteroid{icon_state = "asteroid8"} | /area/ruin/space/has_grav/dangerous_research/medical
+28,30: /turf/open/misc/asteroid | /area/ruin/space/has_grav/dangerous_research/medical
+29,30: /turf/open/misc/asteroid | /area/ruin/space/has_grav/dangerous_research/medical
+30,30: /turf/open/misc/asteroid{icon_state = "asteroid6"} | /area/ruin/space/has_grav/dangerous_research/medical
+31,30: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+32,30: /turf/closed/mineral/random | /area/space
+1,29: /turf/closed/mineral/random | /area/space
+2,29: /turf/closed/mineral/random | /area/space
+3,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+4,29: /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/gibs | /obj/item/organ/brain | /obj/item/skillchip/research_director | /obj/effect/turf_decal/tile/neutral/half{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+5,29: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/structure/trap/eldritch/tentacle | /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+6,29: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,29: /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/item/clothing/suit/toggle/labcoat/interdyne | /obj/effect/mapping_helpers/atom_injector/element_injector{element_type = /datum/element/decal/blood; target_type = /obj/item/clothing} | /obj/item/card/id/away/dangerous_research/head_occultist | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,29: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,29: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+10,29: /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,29: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+12,29: /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+13,29: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/gibs/limb{dir = 8} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+14,29: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+15,29: /obj/effect/decal/cleanable/blood/gibs/torso | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+16,29: /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/heretic_rune/big | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+17,29: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/item/reagent_containers/syringe | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+18,29: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/item/shard | /obj/effect/decal/cleanable/glass | /obj/item/electronics/airlock | /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/decal/cleanable/blood/footprints | /obj/structure/trap/eldritch/mad | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+19,29: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,29: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,29: /obj/effect/decal/cleanable/glass | /obj/structure/grille/broken | /obj/item/shard | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/lab
+22,29: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 4} | /obj/item/chair | /obj/item/clothing/under/rank/medical/doctor | /obj/effect/mapping_helpers/atom_injector/element_injector{element_type = /datum/element/decal/blood; target_type = /obj/item/clothing} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+23,29: /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/decal/cleanable/blood/footprints | /mob/living/basic/heretic_summon/raw_prophet/ruins | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,29: /obj/machinery/iv_drip | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,29: /obj/item/stack/rods/ten | /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/decal/cleanable/blood/gibs/down | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+26,29: /obj/item/stack/rods/ten | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+27,29: /mob/living/basic/heretic_summon/raw_prophet/ruins | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+28,29: /obj/item/stack/sheet/mineral/silver | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+29,29: /turf/open/misc/asteroid | /area/ruin/space/has_grav/dangerous_research/medical
+30,29: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+31,29: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+32,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+1,28: /turf/closed/mineral/random | /area/space
+2,28: /turf/closed/mineral/random | /area/space
+3,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+4,28: /obj/effect/decal/cleanable/blood/bubblegum | /obj/machinery/airalarm/directional/west | /obj/effect/turf_decal/tile/neutral/half{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+5,28: /obj/structure/window/reinforced/spawner/directional/north | /obj/effect/decal/cleanable/blood/gibs/core | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+6,28: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/north | /obj/item/trash/can | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,28: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,28: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/north | /obj/item/modular_computer/laptop/preset/civilian | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,28: /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/effect/turf_decal/tile/neutral/half{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+10,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,28: /mob/living/basic/heretic_summon/rust_walker | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+12,28: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+13,28: /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+14,28: /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+15,28: /obj/effect/decal/cleanable/blood/gibs/core | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+16,28: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/bubblegum | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+17,28: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+18,28: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/bubblegum | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+19,28: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /obj/effect/mapping_helpers/broken_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,28: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,28: /obj/effect/decal/cleanable/glass | /obj/structure/grille/broken | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/item/shard | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/lab
+22,28: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/turf_decal/trimline/blue/filled/corner{dir = 4} | /obj/effect/turf_decal/trimline/purple/corner | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+23,28: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 1} | /obj/effect/turf_decal/trimline/purple/line | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/decal/cleanable/blood/footprints | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,28: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 1} | /obj/effect/turf_decal/trimline/purple/line | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,28: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 1} | /obj/effect/turf_decal/trimline/purple/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+26,28: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 1} | /obj/effect/turf_decal/trimline/purple/line | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+27,28: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/effect/turf_decal/trimline/blue/filled/line{dir = 1} | /obj/effect/turf_decal/trimline/purple/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+28,28: /obj/effect/decal/cleanable/blood/tracks{dir = 5} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+29,28: /turf/closed/mineral/random | /area/ruin/space/has_grav/dangerous_research/medical
+30,28: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+31,28: /obj/effect/turf_decal/trimline/purple/line | /obj/machinery/chem_heater/withbuffer | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+32,28: /obj/effect/turf_decal/trimline/purple/line | /obj/machinery/chem_mass_spec | /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+1,27: /turf/closed/mineral/random | /area/space
+2,27: /turf/closed/mineral/random | /area/space
+3,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+4,27: /obj/item/trash/can{pixel_x = -8} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/bubblegum | /obj/machinery/light/very_dim/directional/west | /obj/effect/turf_decal/tile/neutral/half{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+5,27: /obj/structure/chair/comfy{dir = 4} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+6,27: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/east | /obj/item/trash/chips | /obj/item/trash/cnds | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,27: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/west | /obj/item/petri_dish/random | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,27: /obj/structure/chair/office{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,27: /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/effect/turf_decal/tile/neutral/half{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+10,27: /obj/effect/mapping_helpers/broken_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,27: /obj/structure/extinguisher_cabinet/directional/east | /obj/machinery/light/very_dim/directional/east | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+12,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+13,27: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+14,27: /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/effect/decal/cleanable/blood/gibs/limb | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/effect/decal/cleanable/blood/bubblegum | /obj/item/organ/appendix | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+15,27: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/effect/decal/cleanable/blood/gibs | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+16,27: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+17,27: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/effect/decal/cleanable/blood/gibs/torso | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+18,27: /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/decal/cleanable/blood/footprints | /obj/item/organ/lungs | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+19,27: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,27: /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,27: /obj/effect/spawner/structure/window/reinforced | /obj/effect/mapping_helpers/damaged_window | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/lab
+22,27: /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/turf_decal/trimline/purple/line{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+23,27: /obj/item/shard | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,27: /obj/effect/decal/cleanable/blood/bubblegum | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+26,27: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+27,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+28,27: /obj/effect/decal/cleanable/blood/tracks | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+29,27: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/misc/asteroid | /area/ruin/space/has_grav/dangerous_research/medical
+30,27: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/burnt_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+31,27: /obj/effect/mapping_helpers/burnt_floor | /obj/item/gun/ballistic/revolver/c38{name = "outpost revolver"; pin = /obj/item/firing_pin/explorer} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+32,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+1,26: /turf/closed/mineral/random | /area/space
+2,26: /turf/closed/mineral/random | /area/space
+3,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+4,26: /obj/item/trash/can/food/peaches/maint | /obj/item/trash/sosjerky | /obj/item/trash/semki | /obj/effect/turf_decal/tile/neutral/opposingcorners{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+5,26: /obj/item/trash/cheesie | /obj/structure/sign/poster/ripped/directional/south | /obj/effect/mapping_helpers/broken_floor | /obj/effect/turf_decal/tile/neutral/half{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+6,26: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/table | /obj/effect/decal/cleanable/dirt | /obj/structure/sign/clock/directional/south | /obj/effect/turf_decal/tile/neutral/half{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,26: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/microscope{pixel_x = -3; pixel_y = -2} | /obj/item/reagent_containers/dropper{pixel_x = -3; pixel_y = -6} | /obj/effect/turf_decal/tile/neutral/half{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,26: /obj/structure/sign/poster/official/safety_report/directional/south | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/half{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,26: /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/item/kirbyplants/random | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+10,26: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,26: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+12,26: /obj/machinery/door/airlock/science/glass{name = "Main Testing Room"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/mapping_helpers/airlock/access/all/away/science | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+13,26: /mob/living/basic/heretic_summon/rust_walker | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+14,26: /obj/machinery/light/broken/directional/south | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/lab
+15,26: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+16,26: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+17,26: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+18,26: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+19,26: /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/mapping_helpers/burnt_floor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,26: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+22,26: /obj/effect/spawner/surgery_tray/full | /obj/structure/table | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+23,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/machinery/computer/terminal/dangerous_research/greyham_report{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/tank_holder/anesthetic | /obj/machinery/airalarm/directional/south | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/item/wallframe/camera | /obj/item/stack/cable_coil | /obj/effect/decal/cleanable/blood/gibs/robot_debris/up | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+26,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/decal/cleanable/blood/splatter | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+27,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+28,26: /obj/effect/decal/cleanable/blood/tracks | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+29,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+30,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/mob_spawn/corpse/human/charredskeleton | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+31,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+32,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+2,25: /turf/closed/mineral/random | /area/space
+3,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+4,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+5,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+6,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+7,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+8,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+11,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,25: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/dorms
+13,25: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/dorms
+14,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+15,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+16,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+18,25: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/lab
+19,25: /obj/structure/door_assembly/door_assembly_vault | /obj/effect/turf_decal/stripes/full | /obj/item/electronics/airlock | /obj/effect/turf_decal/trimline/purple/line{dir = 4} | /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/burnt_floor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+20,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+21,25: /turf/closed/wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+22,25: /turf/closed/wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+23,25: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/medical
+24,25: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/medical
+25,25: /obj/effect/spawner/structure/window/reinforced | /obj/effect/mapping_helpers/damaged_window | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/medical
+26,25: /obj/effect/spawner/structure/window/reinforced | /obj/effect/decal/cleanable/blood/splatter/over_window | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/medical
+27,25: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/medical
+28,25: /obj/effect/decal/cleanable/glass | /obj/structure/grille/broken | /obj/effect/decal/cleanable/blood/tracks | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/medical
+29,25: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/medical
+30,25: /obj/effect/spawner/structure/window/reinforced | /obj/effect/mapping_helpers/damaged_window | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/medical
+31,25: /obj/effect/decal/cleanable/glass | /obj/structure/grille/broken | /obj/item/shard | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/medical
+32,25: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+2,24: /turf/closed/mineral/random | /area/space
+3,24: /turf/closed/mineral/random | /area/space
+4,24: /turf/closed/mineral/random | /area/space
+5,24: /turf/closed/mineral/random | /area/space
+6,24: /turf/closed/mineral/random | /area/space
+7,24: /turf/closed/mineral/random | /area/space
+8,24: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,24: /obj/effect/decal/cleanable/dirt | /obj/structure/bed{dir = 4} | /obj/item/bedsheet/purple{dir = 1} | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark/corner | /area/ruin/space/has_grav/dangerous_research/dorms
+10,24: /obj/machinery/light/small/directional/north | /obj/structure/weightmachine/weightlifter | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark/corner{dir = 8} | /area/ruin/space/has_grav/dangerous_research/dorms
+11,24: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark/corner | /area/ruin/space/has_grav/dangerous_research/dorms
+13,24: /obj/structure/bed | /obj/structure/sign/poster/contraband/interdyne_gene_clinics/directional/east | /obj/effect/spawner/random/contraband/narcotics | /obj/item/bedsheet/purple | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark/corner{dir = 8} | /area/ruin/space/has_grav/dangerous_research/dorms
+14,24: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+15,24: /obj/structure/bed | /obj/item/bedsheet/purple | /obj/structure/sign/flag/tizira/directional/north | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark/corner | /area/ruin/space/has_grav/dangerous_research/dorms
+16,24: /obj/structure/table | /obj/item/flashlight/lamp{pixel_x = -6; pixel_y = 13} | /obj/item/paper/fluff/ruins/dangerous_research/beaches_journal_1 | /obj/structure/sign/poster/contraband/tea_over_tizira/directional/east | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark/corner{dir = 8} | /area/ruin/space/has_grav/dangerous_research/dorms
+17,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+18,24: /obj/item/chair | /obj/effect/mapping_helpers/burnt_floor | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+19,24: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,24: /obj/structure/sign/warning/test_chamber/directional/north | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,24: /turf/closed/wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+22,24: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+23,24: /obj/structure/closet/l3closet/scientist | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,24: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+26,24: /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+27,24: /obj/effect/decal/cleanable/blood/bubblegum | /obj/item/shard | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+28,24: /obj/effect/decal/cleanable/blood/tracks | /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+29,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+30,24: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+31,24: /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+32,24: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+4,23: /turf/open/misc/asteroid/airless | /area/space
+5,23: /turf/closed/mineral/random | /area/space
+6,23: /turf/closed/mineral/random | /area/space
+7,23: /turf/closed/mineral/random | /area/space
+8,23: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,23: /obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6/directional/west | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark/corner{dir = 4} | /area/ruin/space/has_grav/dangerous_research/dorms
+10,23: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/dark/corner{dir = 1} | /area/ruin/space/has_grav/dangerous_research/dorms
+11,23: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,23: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/flag/ssc/directional/west | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark/corner{dir = 4} | /area/ruin/space/has_grav/dangerous_research/dorms
+13,23: /obj/structure/closet{name = "Greyham's Locker"} | /obj/machinery/light/small/directional/east | /obj/item/clothing/under/rank/medical/doctor | /obj/item/lighter | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/dark/corner{dir = 1} | /area/ruin/space/has_grav/dangerous_research/dorms
+14,23: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+15,23: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark/corner{dir = 4} | /area/ruin/space/has_grav/dangerous_research/dorms
+16,23: /obj/structure/chair/office{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/dark/corner{dir = 1} | /area/ruin/space/has_grav/dangerous_research/dorms
+17,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+18,23: /obj/item/chair{dir = 1} | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+19,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,23: /obj/effect/decal/cleanable/blood/bubblegum | /obj/effect/mapping_helpers/burnt_floor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,23: /obj/structure/door_assembly/door_assembly_vault | /obj/effect/turf_decal/stripes/full | /obj/item/electronics/airlock | /obj/effect/turf_decal/trimline/purple/line{dir = 4} | /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/burnt_floor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+22,23: /obj/effect/mapping_helpers/burnt_floor | /obj/structure/trap/eldritch/tentacle | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+23,23: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+24,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+25,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+26,23: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+27,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+28,23: /obj/effect/turf_decal/stripes/end{dir = 8} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/medical
+29,23: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/effect/turf_decal/stripes/asteroid | /obj/structure/sign/warning/biohazard/directional/south | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/medical
+30,23: /obj/effect/turf_decal/stripes/end{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/mineral/wood | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/medical
+31,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+32,23: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+4,22: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/space
+5,22: /turf/closed/mineral/random | /area/space
+6,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+7,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,22: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/machinery/door/airlock{name = "Dorms - Officer Simes"} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+11,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,22: /obj/machinery/door/airlock{name = "Dorms - Doctor Greyham"} | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+13,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+14,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+15,22: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/machinery/door/airlock{name = "Dorms - Researcher Beaches"} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+16,22: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/dorms
+18,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+19,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+20,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+21,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+22,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+23,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+24,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+25,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+26,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+27,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+28,22: /obj/structure/barricade/wooden/crude | /obj/machinery/door/airlock/vault{name = "Decontamination"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/mapping_helpers/airlock/access/all/away/science | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+29,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+30,22: /obj/structure/trap/eldritch/tentacle | /obj/structure/door_assembly/door_assembly_vault | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+31,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+32,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+3,21: /turf/open/misc/asteroid/airless | /area/space
+4,21: /turf/closed/mineral/random | /area/space
+5,21: /turf/closed/mineral/random | /area/space
+6,21: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+7,21: /obj/structure/table | /obj/machinery/light/small/directional/west | /obj/item/book/bible{pixel_x = 3} | /obj/item/book/manual/wiki/cytology{pixel_x = -4; pixel_y = 4} | /obj/item/paper/fluff/ruins/dangerous_research/armstrong_memo_2 | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark/corner | /area/ruin/space/has_grav/dangerous_research/dorms
+8,21: /obj/structure/bed | /obj/effect/decal/cleanable/dirt | /obj/item/bedsheet/purple{dir = 8} | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark/corner{dir = 8} | /area/ruin/space/has_grav/dangerous_research/dorms
+9,21: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,21: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+11,21: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/machinery/computer/arcade/battle | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+12,21: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+13,21: /obj/machinery/light/warm/directional/north | /obj/structure/table | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+14,21: /obj/machinery/washing_machine | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/machinery/airalarm/directional/north | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+15,21: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+16,21: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,21: /obj/effect/turf_decal/siding/purple/corner | /obj/effect/spawner/random/vending/snackvend | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+18,21: /obj/effect/turf_decal/siding/purple | /obj/structure/chair/sofa/bench/right | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+19,21: /obj/effect/turf_decal/siding/purple | /obj/structure/chair/sofa/bench/left | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+20,21: /obj/effect/turf_decal/siding/purple/corner{dir = 8} | /obj/machinery/airalarm/directional/north | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+21,21: /obj/structure/sign/poster/official/random/directional/north | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/dark_red/anticorner{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+22,21: /obj/structure/extinguisher_cabinet/directional/north | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+23,21: /obj/machinery/computer/security/telescreen/entertainment/directional/north | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+24,21: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/contraband/syndiemoth/directional/north | /obj/effect/turf_decal/tile/dark_red/half{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+25,21: /obj/item/stack/medical/bandage | /obj/item/stack/medical/wrap/gauze/twelve | /obj/item/reagent_containers/hypospray/medipen/blood_loss | /obj/effect/spawner/random/medical/injector | /obj/effect/turf_decal/tile/dark_red/anticorner{dir = 4} | /obj/structure/closet/crate/secure/freezer/interdyne{req_access = null} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+26,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research
+27,21: /obj/structure/barricade/wooden | /obj/structure/sign/warning/no_smoking/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+28,21: /obj/structure/barricade/wooden/crude | /obj/effect/decal/cleanable/blood/tracks | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+29,21: /obj/effect/turf_decal/stripes/end{dir = 1} | /obj/structure/barricade/wooden | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+30,21: /obj/structure/barricade/wooden/crude | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+31,21: /obj/structure/barricade/wooden | /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+32,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+3,20: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/space
+4,20: /turf/closed/mineral/random | /area/space
+5,20: /turf/closed/mineral/random | /area/space
+6,20: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+7,20: /obj/structure/chair/office{dir = 1} | /obj/structure/fluff/paper/stack{dir = 5} | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark/corner{dir = 4} | /area/ruin/space/has_grav/dangerous_research/dorms
+8,20: /obj/structure/fluff/paper/stack{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/dark/corner{dir = 1} | /area/ruin/space/has_grav/dangerous_research/dorms
+9,20: /obj/machinery/door/airlock{name = "Dorms - Researcher Armstrong"} | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+10,20: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+11,20: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+12,20: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+13,20: /obj/structure/table | /obj/item/stack/sheet/cardboard | /obj/item/food/pizzaslice/moldy/bacteria | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+14,20: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+15,20: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+16,20: /obj/machinery/door/airlock/science{name = "Living Quarters"} | /obj/machinery/door/firedoor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+17,20: /obj/effect/turf_decal/siding/purple{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+18,20: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+19,20: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+20,20: /obj/effect/turf_decal/siding/purple{dir = 8} | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+21,20: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/west | /obj/item/pen/blue | /obj/effect/turf_decal/tile/dark_red/half{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+22,20: /obj/effect/turf_decal/tile/dark_red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+23,20: /obj/structure/chair/office | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/dark_red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+24,20: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /obj/effect/turf_decal/tile/dark_red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+25,20: /obj/machinery/light/dim/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/dark_red/half{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+26,20: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research
+27,20: /obj/effect/turf_decal/stripes/end{dir = 8} | /obj/machinery/shower/directional/east | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+28,20: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/effect/turf_decal/stripes/asteroid | /obj/effect/decal/cleanable/blood/tracks | /obj/structure/barricade/wooden | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+29,20: /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/turf_decal/stripes/corner | /obj/structure/barricade/wooden/crude | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+30,20: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/effect/turf_decal/stripes/asteroid | /obj/structure/barricade/wooden | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+31,20: /obj/effect/turf_decal/stripes/end{dir = 4} | /obj/machinery/shower/directional/west | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+32,20: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+4,19: /turf/open/misc/asteroid/airless | /area/space
+5,19: /turf/closed/mineral/random | /area/space
+6,19: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+7,19: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,19: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,19: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,19: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/west | /obj/effect/mapping_helpers/apc/away_general_access | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+11,19: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+12,19: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+13,19: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+14,19: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+15,19: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+16,19: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,19: /obj/structure/sign/poster/official/random/directional/west | /obj/effect/turf_decal/siding/purple{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+18,19: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+19,19: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+20,19: /obj/effect/turf_decal/siding/purple{dir = 8} | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+21,19: /obj/structure/table | /obj/item/paper_bin{pixel_x = -1; pixel_y = 5} | /obj/item/pen | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/turf_decal/tile/dark_red/anticorner{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+22,19: /obj/effect/decal/cleanable/dirt | /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/computer/terminal/dangerous_research/front_desk{dir = 1} | /obj/effect/turf_decal/tile/dark_red/half | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+23,19: /obj/structure/table | /obj/structure/desk_bell{pixel_x = -7} | /obj/effect/turf_decal/tile/dark_red/half | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+24,19: /obj/structure/filingcabinet | /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /obj/item/paper/fluff/ruins/dangerous_research/manifest | /obj/effect/turf_decal/tile/dark_red/half | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+25,19: /obj/structure/closet{name = "Outpost Security Locker"} | /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/spawner/random/contraband/permabrig_weapon | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/item/ammo_box/speedloader/c38 | /obj/effect/turf_decal/tile/dark_red/anticorner | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+26,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research
+27,19: /obj/structure/closet/l3closet/scientist | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+28,19: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+29,19: /obj/effect/turf_decal/stripes/end | /obj/machinery/light/broken/directional/south | /obj/item/paper/fluff/ruins/dangerous_research/beaches_journal_3 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+30,19: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+31,19: /obj/structure/closet/l3closet/scientist | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+32,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+5,18: /turf/closed/mineral/random | /area/space
+6,18: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+7,18: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/official/work_for_a_future/directional/north | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark/corner | /area/ruin/space/has_grav/dangerous_research/dorms
+8,18: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/dark/corner{dir = 8} | /area/ruin/space/has_grav/dangerous_research/dorms
+9,18: /obj/machinery/door/airlock{name = "Dorms - Researcher Smith"} | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+10,18: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+11,18: /obj/structure/closet/crate/trashcart/filled | /obj/effect/turf_decal/siding/dark{dir = 9} | /obj/item/trash/cheesie | /obj/item/trash/ready_donk | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/white/small | /area/ruin/space/has_grav/dangerous_research/dorms
+12,18: /obj/structure/closet/crate/trashcart/laundry | /obj/effect/turf_decal/siding/dark{dir = 5} | /turf/open/floor/iron/white/small | /area/ruin/space/has_grav/dangerous_research/dorms
+13,18: /obj/structure/chair/comfy{dir = 4} | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+14,18: /obj/structure/table | /obj/machinery/computer/security/telescreen/entertainment/directional/south | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/item/clothing/suit/toggle/labcoat/science | /obj/effect/mapping_helpers/atom_injector/element_injector{element_type = /datum/element/decal/blood; target_type = /obj/item/clothing} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+15,18: /obj/structure/chair/comfy{dir = 8} | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+16,18: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,18: /obj/effect/turf_decal/siding/purple{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /obj/machinery/light/broken/directional/west | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+18,18: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+19,18: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+20,18: /obj/effect/turf_decal/siding/purple{dir = 10} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+21,18: /obj/effect/turf_decal/siding/purple | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+22,18: /obj/effect/turf_decal/siding/purple | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+23,18: /obj/effect/turf_decal/siding/purple | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+24,18: /obj/effect/turf_decal/siding/purple | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+25,18: /obj/effect/turf_decal/siding/purple/corner{dir = 8} | /obj/item/kirbyplants/random | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+26,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research
+27,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research
+28,18: /obj/machinery/door/airlock/science{name = "Decontamination"} | /obj/machinery/door/firedoor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/mapping_helpers/airlock/access/all/away/science | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+29,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research
+30,18: /obj/machinery/door/airlock/science{name = "Decontamination"} | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away/science | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+31,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research
+32,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+5,17: /turf/closed/mineral/random | /area/space
+6,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+7,17: /obj/structure/bed{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/item/bedsheet/purple{dir = 1} | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark/corner{dir = 4} | /area/ruin/space/has_grav/dangerous_research/dorms
+8,17: /obj/structure/closet{name = "Smith's Locker"} | /obj/structure/window/reinforced/spawner/directional/west | /obj/machinery/light/small/directional/east | /obj/item/paper/fluff/ruins/dangerous_research/smith | /obj/item/clothing/suit/toggle/labcoat/chemist | /obj/item/reagent_containers/applicator/pill/stimulant | /obj/item/card/id/away/dangerous_research | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/dark/corner{dir = 1} | /area/ruin/space/has_grav/dangerous_research/dorms
+9,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,17: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research/dorms
+11,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+13,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+14,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+15,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+16,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,17: /obj/effect/turf_decal/siding/purple{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+18,17: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+19,17: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+20,17: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+21,17: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+22,17: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+23,17: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+24,17: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+25,17: /obj/effect/turf_decal/siding/purple{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+26,17: /obj/structure/sign/poster/official/random/directional/north | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+27,17: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/warning/directional/north | /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+28,17: /obj/effect/turf_decal/stripes/end{dir = 8} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+29,17: /obj/effect/turf_decal/stripes/asteroid{dir = 1} | /obj/effect/turf_decal/stripes/asteroid | /obj/structure/sign/warning/biohazard/directional/north | /obj/machinery/light/dim/directional/north | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+30,17: /obj/effect/turf_decal/stripes/end{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+31,17: /obj/structure/sign/warning/directional/north | /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+32,17: /obj/structure/reagent_dispensers/water_cooler | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+4,16: /turf/open/misc/asteroid/airless | /area/space
+5,16: /turf/closed/mineral/random | /area/space
+6,16: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+7,16: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,16: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,16: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,16: /obj/machinery/door/airlock/maintenance{name = "Restroom"} | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/dangerous_research/dorms
+11,16: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,16: /obj/item/kirbyplants/random | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+13,16: /obj/structure/sign/poster/official/moth_piping/directional/north | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+14,16: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+15,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+16,16: /obj/machinery/door/airlock/command/glass{name = "Head Occultist Office"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/mapping_helpers/airlock/access/all/away/command | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+17,16: /obj/effect/turf_decal/siding/purple{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+18,16: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+19,16: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+20,16: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+21,16: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+22,16: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+23,16: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+24,16: /turf/open/floor/glass/reinforced | /area/ruin/space/has_grav/dangerous_research
+25,16: /obj/effect/turf_decal/siding/purple{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+26,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+27,16: /obj/effect/turf_decal/tile/purple{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+28,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+29,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+30,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+31,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+32,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+2,15: /turf/open/misc/asteroid/airless{icon_state = "asteroid9"} | /area/space
+3,15: /turf/open/misc/asteroid/airless | /area/space
+4,15: /turf/open/misc/asteroid/airless | /area/space
+5,15: /turf/open/misc/asteroid/airless | /area/space
+6,15: /turf/closed/mineral/random | /area/space
+7,15: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,15: /obj/structure/toilet{pixel_x = 15; pixel_y = 12} | /obj/structure/fluff/shower_drain | /obj/machinery/shower/directional/east | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/dangerous_research/dorms
+9,15: /obj/structure/sink/directional/south | /obj/structure/mirror/directional/north | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/dangerous_research/dorms
+10,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/dangerous_research/dorms
+11,15: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,15: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/clock/directional/west | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+13,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+14,15: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/office/light | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+15,15: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+16,15: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/dorms
+17,15: /obj/effect/turf_decal/siding/purple/corner{dir = 4} | /obj/item/kirbyplants/random | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+18,15: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+19,15: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+20,15: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+21,15: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+22,15: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+23,15: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+24,15: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+25,15: /obj/effect/turf_decal/siding/purple/corner{dir = 1} | /obj/effect/turf_decal/siding/dark/corner | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/power/apc/auto_name/directional/south | /obj/effect/mapping_helpers/apc/away_general_access | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+26,15: /obj/effect/turf_decal/siding/dark | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+27,15: /obj/effect/turf_decal/siding/dark | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+28,15: /obj/effect/turf_decal/siding/dark | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+29,15: /obj/effect/turf_decal/siding/dark | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+30,15: /obj/effect/turf_decal/siding/dark | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+31,15: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/dark | /obj/effect/turf_decal/tile/purple/half/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+32,15: /obj/effect/spawner/random/vending/colavend | /obj/effect/turf_decal/siding/dark/corner{dir = 8} | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research
+2,14: /turf/open/misc/asteroid/airless | /area/space
+3,14: /turf/open/misc/asteroid/airless | /area/space
+4,14: /turf/open/misc/asteroid/airless{icon_state = "asteroid6"} | /area/space
+5,14: /turf/open/misc/asteroid/airless | /area/space
+6,14: /turf/closed/mineral/random | /area/space
+7,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+11,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,14: /obj/machinery/light/dim/directional/west | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+13,14: /obj/structure/table/glass | /obj/item/pai_card | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+14,14: /obj/structure/table/glass | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+15,14: /obj/structure/table/glass | /obj/item/folder/white | /obj/item/toy/figure/rd{pixel_x = 6; pixel_y = 10} | /obj/item/pen/fountain{pixel_x = -5; pixel_y = -1} | /obj/item/pen/red | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+16,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+18,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+19,14: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+20,14: /obj/machinery/door/airlock/science/glass{name = "Alternate Sciences Research Center"} | /obj/machinery/door/firedoor | /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+21,14: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+22,14: /obj/machinery/door/firedoor | /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/machinery/door/airlock/science/glass{name = "Alternate Sciences Research Center"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+23,14: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+24,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+25,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+26,14: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/table | /obj/machinery/microwave{pixel_y = 6} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+27,14: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+28,14: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/dirt | /obj/structure/chair/sofa/bench/left{dir = 4} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+29,14: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/table | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+30,14: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/effect/decal/cleanable/ants | /obj/structure/chair/sofa/bench/right{dir = 8} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+31,14: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/sign/clock/directional/east | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+32,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/maint
+2,13: /turf/open/misc/asteroid/airless | /area/space
+3,13: /turf/closed/mineral/random | /area/space
+4,13: /turf/closed/mineral/random | /area/space
+5,13: /turf/open/misc/asteroid/airless | /area/space
+6,13: /turf/open/misc/asteroid/airless{icon_state = "asteroid5"} | /area/space
+7,13: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,13: /obj/effect/decal/cleanable/dirt | /obj/structure/closet{anchored = 1; name = "HO Locker"} | /obj/effect/spawner/random/aimodule/harmful | /obj/item/clothing/suit/toggle/labcoat/interdyne | /obj/item/gps/spaceruin | /obj/item/clothing/under/rank/rnd/research_director/turtleneck | /obj/item/clothing/under/rank/rnd/research_director/turtleneck/skirt | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+9,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/north | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+10,13: /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+11,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock/command{name = "Head Occultist Bedroom"} | /obj/effect/mapping_helpers/airlock/access/all/away/command | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+12,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+13,13: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+14,13: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/office{dir = 1} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+15,13: /obj/structure/sign/poster/official/random/directional/east | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+16,13: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,13: /obj/structure/flora/grass/brown/style_2 | /turf/open/misc/sandy_dirt | /area/ruin/space/has_grav/dangerous_research
+18,13: /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/machinery/suit_storage_unit/standard_unit | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+19,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+20,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+21,13: /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+22,13: /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+23,13: /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+24,13: /obj/structure/table | /obj/item/storage/box/matches | /obj/effect/spawner/random/entertainment/cigarette_pack | /obj/item/match | /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+25,13: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+26,13: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/item/food/donkpocket/spicy | /obj/item/food/ready_donk | /obj/item/food/ready_donk/mac_n_cheese | /obj/structure/sign/poster/contraband/donk_co/directional/west | /obj/machinery/light/dim/directional/west | /obj/structure/closet/secure_closet/freezer/empty{name = "fridge"} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+27,13: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+28,13: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/chair/sofa/bench{dir = 4} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+29,13: /obj/structure/table | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/item/food/badrecipe/moldy/bacteria{pixel_y = 15} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+30,13: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/chair/sofa/bench{dir = 8} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+31,13: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+32,13: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/maint
+2,12: /turf/open/misc/asteroid/airless | /area/space
+3,12: /turf/open/misc/asteroid/airless | /area/space
+4,12: /turf/open/misc/asteroid/airless | /area/space
+5,12: /turf/open/misc/asteroid/airless | /area/space
+6,12: /turf/closed/mineral/random | /area/space
+7,12: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,12: /obj/structure/bed/double{dir = 1} | /obj/item/bedsheet/rd/double{dir = 1} | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+9,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+10,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/item/reagent_containers/cup/glass/bottle/vodka/badminka{pixel_x = 8; pixel_y = 16} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = 5; pixel_y = 3} | /obj/structure/sign/poster/contraband/andromeda_bitters/directional/east | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+11,12: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,12: /obj/structure/closet/crate/bin | /obj/item/broken_bottle | /obj/item/shard | /obj/item/trash/champagne_cork | /obj/item/trash/ready_donk | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+13,12: /obj/structure/filingcabinet/chestdrawer | /obj/item/paper/fluff/ruins/dangerous_research/manifest | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+14,12: /obj/structure/table | /obj/item/disk/design_disk/bepis | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+15,12: /obj/structure/table | /obj/item/toy/nuke | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/dorms
+16,12: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,12: /obj/structure/flora/grass/brown | /obj/machinery/light/dim/directional/west | /turf/open/misc/sandy_dirt | /area/ruin/space/has_grav/dangerous_research
+18,12: /obj/machinery/suit_storage_unit/open | /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+19,12: /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+20,12: /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+21,12: /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+22,12: /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+23,12: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+24,12: /obj/machinery/light/broken/directional/east | /obj/effect/decal/cleanable/dirt | /obj/structure/sign/warning/yes_smoking/circle/directional/east | /obj/structure/chair{dir = 8} | /obj/effect/turf_decal/tile/purple/diagonal_edge | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+25,12: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+26,12: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/item/trash/ready_donk | /obj/structure/closet/secure_closet/freezer/empty/open | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+27,12: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+28,12: /obj/structure/chair/sofa/bench/right{dir = 4} | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+29,12: /obj/structure/table | /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/item/plate{pixel_x = -1; pixel_y = 5} | /obj/item/kitchen/fork/plastic{pixel_x = 6; pixel_y = 18} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+30,12: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /obj/structure/chair/sofa/bench/left{dir = 8} | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+31,12: /obj/effect/turf_decal/tile/neutral/diagonal_edge | /turf/open/floor/iron/dark/diagonal | /area/ruin/space/has_grav/dangerous_research
+32,12: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/maint
+4,11: /turf/open/misc/asteroid/airless | /area/space
+5,11: /obj/structure/flora/rock/pile/icy | /turf/open/misc/asteroid/airless | /area/space
+6,11: /turf/open/misc/asteroid/airless | /area/space
+7,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,11: /obj/effect/decal/cleanable/dirt | /obj/structure/bookcase/random | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+9,11: /obj/structure/chair/comfy/black{dir = 4} | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+10,11: /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/item/folder/syndicate/red | /obj/item/paper/fluff/ruins/dangerous_research/head_occultist_note | /obj/item/stamp/syndicate{pixel_x = -6} | /obj/machinery/button/door/directional/east{id = "asrc_supply"; name = "Supply Closet Access"; req_access = list("away_command")} | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/dangerous_research/dorms
+11,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+13,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/dorms
+14,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/dorms
+15,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+16,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+17,11: /obj/structure/flora/grass/brown/style_3 | /turf/open/misc/sandy_dirt | /area/ruin/space/has_grav/dangerous_research
+18,11: /obj/machinery/suit_storage_unit/open | /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/effect/turf_decal/stripes/corner | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+19,11: /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/effect/turf_decal/stripes/asteroid | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+20,11: /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+21,11: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+22,11: /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/effect/turf_decal/stripes/corner | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+23,11: /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/effect/turf_decal/stripes/asteroid | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+24,11: /obj/structure/chair{dir = 8} | /obj/effect/turf_decal/tile/purple/diagonal_edge | /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/iron/diagonal | /area/ruin/space/has_grav/dangerous_research
+25,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+26,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+27,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+28,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+29,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+30,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+31,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+32,11: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/maint
+5,10: /turf/open/misc/asteroid/airless | /area/space
+6,10: /turf/open/misc/asteroid/airless | /area/space
+7,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+8,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+9,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+10,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+11,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/dorms
+12,10: /turf/closed/mineral/random | /area/space
+13,10: /turf/open/misc/asteroid/airless | /area/space
+14,10: /turf/open/misc/asteroid/airless | /area/space
+15,10: /turf/closed/mineral/random | /area/space
+16,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+17,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+18,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+19,10: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+20,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+21,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+22,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+23,10: /obj/machinery/door/airlock/external | /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+24,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+25,10: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+26,10: /turf/closed/mineral/random | /area/space
+27,10: /turf/open/misc/asteroid/airless{icon_state = "asteroid6"} | /area/space
+28,10: /turf/open/misc/asteroid/airless | /area/space
+29,10: /obj/structure/flora/rock/icy/style_3 | /turf/open/misc/asteroid/airless | /area/space
+30,10: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/space
+31,10: /turf/closed/mineral/random | /area/space
+32,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+5,9: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/space
+6,9: /turf/open/misc/asteroid/airless | /area/space
+7,9: /turf/open/misc/asteroid/airless | /area/space
+8,9: /turf/open/misc/asteroid/airless | /area/space
+9,9: /obj/structure/flora/rock/icy/style_3 | /turf/open/misc/asteroid/airless | /area/space
+10,9: /turf/open/misc/asteroid/airless | /area/space
+11,9: /turf/closed/mineral/random | /area/space
+12,9: /turf/open/misc/asteroid/airless{icon_state = "asteroid2"} | /area/space
+13,9: /turf/open/misc/asteroid/airless | /area/space
+14,9: /turf/open/misc/asteroid/airless{icon_state = "asteroid6"} | /area/space
+15,9: /turf/closed/mineral/random | /area/space
+16,9: /turf/closed/mineral/random | /area/space
+17,9: /turf/closed/mineral/random | /area/space
+18,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+19,9: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+20,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+21,9: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+22,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+23,9: /obj/effect/turf_decal/stripes/asteroid{dir = 4} | /obj/effect/turf_decal/stripes/asteroid{dir = 8} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+24,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research
+25,9: /turf/closed/mineral/random | /area/space
+26,9: /turf/closed/mineral/random | /area/space
+27,9: /turf/open/misc/asteroid/airless | /area/space
+28,9: /turf/open/misc/asteroid/airless | /area/space
+29,9: /turf/open/misc/asteroid/airless | /area/space
+30,9: /turf/open/misc/asteroid/airless | /area/space
+31,9: /turf/closed/mineral/random | /area/space
+32,9: /turf/open/misc/asteroid/airless | /area/space
+6,8: /turf/open/misc/asteroid/airless | /area/space
+7,8: /turf/open/misc/asteroid/airless | /area/space
+8,8: /turf/open/misc/asteroid/airless | /area/space
+9,8: /turf/open/misc/asteroid/airless{icon_state = "asteroid6"} | /area/space
+10,8: /turf/open/misc/asteroid/airless | /area/space
+11,8: /turf/open/misc/asteroid/airless | /area/space
+12,8: /turf/open/misc/asteroid/airless | /area/space
+13,8: /turf/closed/wall | /area/space
+14,8: /turf/open/misc/asteroid/airless | /area/space
+15,8: /turf/open/misc/asteroid/airless | /area/space
+18,8: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+19,8: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+20,8: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+22,8: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+23,8: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/turf_decal/stripes/end | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research
+24,8: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research
+25,8: /turf/closed/mineral/random | /area/space
+26,8: /turf/open/misc/asteroid/airless{icon_state = "asteroid2"} | /area/space
+27,8: /turf/open/misc/asteroid/airless | /area/space
+28,8: /turf/open/misc/asteroid/airless | /area/space
+29,8: /turf/closed/wall | /area/space
+30,8: /turf/open/misc/asteroid/airless | /area/space
+31,8: /turf/open/misc/asteroid/airless | /area/space
+32,8: /turf/open/misc/asteroid/airless | /area/space
+4,7: /turf/closed/mineral/random | /area/space
+5,7: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/space
+6,7: /turf/open/misc/asteroid/airless | /area/space
+7,7: /turf/open/misc/asteroid/airless | /area/space
+8,7: /turf/open/misc/asteroid/airless | /area/space
+9,7: /turf/open/misc/asteroid/airless{icon_state = "asteroid5"} | /area/space
+10,7: /turf/open/misc/asteroid/airless{icon_state = "asteroid10"} | /area/space
+11,7: /turf/open/misc/asteroid/airless | /area/space
+13,7: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/purple | /turf/template_noop | /area/space/nearstation
+18,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,7: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+20,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,7: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+24,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,7: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/purple | /turf/template_noop | /area/space/nearstation
+31,7: /turf/open/misc/asteroid/airless | /area/space
+32,7: /turf/open/misc/asteroid/airless{icon_state = "asteroid5"} | /area/space
+4,6: /turf/closed/mineral/random | /area/space
+5,6: /turf/closed/mineral/random | /area/space
+6,6: /turf/open/misc/asteroid/airless | /area/space
+7,6: /turf/closed/mineral/random | /area/space
+8,6: /turf/closed/mineral/random | /area/space
+9,6: /turf/closed/mineral/random | /area/space
+10,6: /turf/open/misc/asteroid/airless | /area/space
+11,6: /turf/open/misc/asteroid/airless | /area/space
+12,6: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/space
+13,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,6: /turf/open/misc/asteroid/airless | /area/space
+31,6: /turf/closed/mineral/random | /area/space
+32,6: /turf/closed/mineral/random | /area/space
+4,5: /turf/closed/mineral/random | /area/space
+5,5: /turf/closed/mineral/random | /area/space
+6,5: /turf/closed/mineral/random | /area/space
+7,5: /turf/closed/mineral/random | /area/space
+8,5: /turf/closed/mineral/random | /area/space
+9,5: /turf/closed/mineral/random | /area/space
+10,5: /turf/closed/mineral/random | /area/space
+11,5: /turf/closed/wall | /area/space
+12,5: /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/space
+13,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,5: /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/space
+30,5: /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/space
+31,5: /turf/closed/wall | /area/space
+32,5: /turf/closed/mineral/random | /area/space
+4,4: /turf/closed/mineral/random | /area/space
+5,4: /turf/closed/mineral/random | /area/space
+6,4: /turf/closed/mineral/random | /area/space
+7,4: /turf/closed/mineral/random | /area/space
+8,4: /turf/closed/mineral/random | /area/space
+9,4: /turf/closed/mineral/random | /area/space
+10,4: /turf/closed/mineral/random | /area/space
+11,4: /turf/closed/mineral/random | /area/space
+12,4: /obj/structure/flora/rock/icy/style_random | /turf/open/misc/asteroid/airless | /area/space
+13,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,4: /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/space
+30,4: /turf/open/misc/asteroid/airless | /area/space
+31,4: /turf/closed/mineral/random | /area/space
+32,4: /turf/open/misc/asteroid/airless | /area/space
+5,3: /turf/closed/mineral/random | /area/space
+6,3: /turf/closed/mineral/random | /area/space
+7,3: /turf/closed/mineral/random | /area/space
+8,3: /turf/closed/mineral/random | /area/space
+9,3: /turf/closed/mineral/random | /area/space
+10,3: /turf/closed/mineral/random | /area/space
+11,3: /turf/closed/mineral/random | /area/space
+12,3: /turf/closed/mineral/random | /area/space
+13,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,3: /turf/open/misc/asteroid/airless | /area/space
+31,3: /turf/open/misc/asteroid/airless | /area/space
+7,2: /turf/closed/mineral/random | /area/space
+8,2: /turf/closed/mineral/random | /area/space
+9,2: /turf/closed/mineral/random | /area/space
+13,2: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/purple | /turf/template_noop | /area/space/nearstation
+29,2: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/purple | /turf/template_noop | /area/space/nearstation
+
+[chunk 33 1 1]
+33,32: /turf/closed/mineral/random | /area/space
+34,32: /turf/closed/mineral/random | /area/space
+35,32: /turf/closed/mineral/random | /area/space
+36,32: /turf/closed/mineral/random | /area/space
+37,32: /turf/closed/mineral/random | /area/space
+38,32: /turf/open/misc/asteroid/airless | /area/space
+39,32: /turf/closed/mineral/random | /area/space
+40,32: /turf/open/misc/asteroid/airless | /area/space
+33,31: /turf/closed/mineral/random | /area/space
+34,31: /turf/closed/mineral/random | /area/space
+35,31: /turf/closed/mineral/random | /area/space
+36,31: /turf/closed/mineral/random | /area/space
+37,31: /turf/closed/mineral/random | /area/space
+38,31: /turf/open/misc/asteroid/airless | /area/space
+39,31: /turf/open/misc/asteroid/airless | /area/space
+40,31: /turf/open/misc/asteroid/airless | /area/space
+33,30: /turf/closed/mineral/random | /area/space
+34,30: /turf/closed/mineral/random | /area/space
+35,30: /turf/closed/mineral/random | /area/space
+36,30: /turf/closed/mineral/random | /area/space
+37,30: /turf/closed/mineral/random | /area/space
+38,30: /turf/open/misc/asteroid/airless{icon_state = "asteroid2"} | /area/space
+39,30: /turf/open/misc/asteroid/airless | /area/space
+33,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+34,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+35,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+36,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+37,29: /turf/closed/mineral/random | /area/space
+38,29: /turf/closed/mineral/random | /area/space
+39,29: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/space
+33,28: /obj/effect/turf_decal/trimline/purple/line | /obj/machinery/chem_dispenser | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+34,28: /obj/effect/turf_decal/trimline/purple/line | /obj/structure/table | /obj/item/reagent_containers/cup/beaker/large | /obj/item/reagent_containers/cup/beaker{pixel_x = 8; pixel_y = 2} | /obj/item/reagent_containers/dropper | /obj/item/clothing/glasses/science | /obj/structure/sign/warning/chem_diamond/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+35,28: /obj/effect/turf_decal/trimline/purple/corner{dir = 8} | /obj/machinery/chem_master | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+36,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/medical
+37,28: /turf/closed/mineral/random | /area/space
+38,28: /turf/closed/mineral/random | /area/space
+39,28: /turf/closed/mineral/random | /area/space
+40,28: /turf/open/misc/asteroid/airless{icon_state = "asteroid10"} | /area/space
+33,27: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+34,27: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+35,27: /obj/effect/turf_decal/trimline/purple/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/away_general_access | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+36,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+38,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+40,27: /turf/closed/mineral/random | /area/space
+33,26: /obj/machinery/light/broken/directional/south | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+34,26: /obj/effect/turf_decal/trimline/purple/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+35,26: /obj/effect/turf_decal/trimline/purple/corner{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/computer/security/telescreen/entertainment/directional/south | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+36,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,26: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+38,26: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+39,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+40,26: /turf/closed/mineral/random | /area/space
+41,26: /turf/open/misc/asteroid/airless{icon_state = "asteroid5"} | /area/space
+33,25: /turf/closed/wall/rust | /area/ruin/space/has_grav/dangerous_research/medical
+34,25: /obj/machinery/door/airlock/science{name = "Science Lab"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/mapping_helpers/airlock/access/all/away/science | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+35,25: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/medical
+36,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,25: /obj/effect/spawner/structure/electrified_grille | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+38,25: /obj/effect/spawner/structure/electrified_grille | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+39,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+40,25: /turf/open/misc/asteroid/airless | /area/space
+41,25: /turf/open/misc/asteroid/airless | /area/space
+33,24: /obj/machinery/light/broken/directional/north | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/dangerous_research/medical
+34,24: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+35,24: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/warning/electric_shock/directional/east | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+36,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,24: /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+38,24: /obj/structure/cable | /obj/machinery/power/terminal | /obj/machinery/light/small/red/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+39,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+40,24: /turf/open/misc/asteroid/airless{icon_state = "asteroid2"} | /area/space
+41,24: /turf/closed/mineral/random | /area/space
+33,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+34,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+35,23: /obj/structure/cable | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/medical
+36,23: /obj/machinery/door/airlock/vault{name = "ASRC Electrical"} | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/away/science | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/maint
+37,23: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+38,23: /obj/structure/cable | /obj/machinery/power/smes/engineering | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+39,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+40,23: /turf/closed/mineral/random | /area/space
+41,23: /turf/closed/mineral/random | /area/space
+33,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+34,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+35,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+36,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+38,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+40,22: /turf/closed/mineral/random | /area/space
+41,22: /turf/closed/mineral/random | /area/space
+33,21: /obj/structure/rack | /obj/effect/decal/cleanable/dirt | /obj/item/storage/toolbox/mechanical | /obj/item/ammo_box/speedloader/c38 | /obj/item/ammo_box/speedloader/c38 | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+34,21: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/red/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,21: /obj/structure/rack | /obj/item/storage/box/swab | /obj/item/storage/medkit/regular{empty = 1; name = "First-Aid (empty)"} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,21: /turf/closed/mineral/random | /area/space
+38,21: /turf/closed/mineral/random | /area/space
+39,21: /turf/closed/mineral/random | /area/space
+40,21: /turf/closed/mineral/random | /area/space
+33,20: /obj/item/stack/sheet/mineral/plasma/thirty | /obj/item/stack/sheet/mineral/wood/fifty | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/sheet/plasteel{amount = 30} | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/secure/syndicate/interdyne{req_access = null} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+34,20: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,20: /obj/structure/rack | /obj/effect/decal/cleanable/dirt | /obj/item/soap | /obj/item/reagent_containers/spray/cleaner | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,20: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,20: /turf/closed/mineral/random | /area/space
+38,20: /turf/closed/mineral/random | /area/space
+39,20: /turf/open/misc/asteroid/airless | /area/space
+40,20: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/space
+33,19: /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 8} | /obj/structure/closet/crate/secure/syndicate/interdyne{req_access = null} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+34,19: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,19: /obj/structure/rack | /obj/item/electronics/airlock | /obj/item/electronics/airlock | /obj/item/electronics/airlock | /obj/effect/decal/cleanable/dirt | /obj/item/pen/screwdriver | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,19: /turf/closed/mineral/random | /area/space
+38,19: /turf/open/misc/asteroid/airless | /area/space
+39,19: /turf/open/misc/asteroid/airless{icon_state = "asteroid9"} | /area/space
+33,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+34,18: /obj/machinery/door/airlock/science{name = "Supply Closet"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/airlock/access/all/away/science | /obj/machinery/door/poddoor/shutters{id = "asrc_supply"; name = "Supply Closet Shutters"} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+36,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,18: /turf/closed/mineral/random | /area/space
+38,18: /turf/open/misc/asteroid/airless{icon_state = "asteroid10"} | /area/space
+39,18: /turf/open/misc/asteroid/airless | /area/space
+33,17: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/maint
+34,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,17: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/away_general_access | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,17: /turf/closed/mineral/random | /area/space
+38,17: /turf/open/misc/asteroid/airless | /area/space
+39,17: /obj/structure/flora/rock/icy/style_2 | /turf/open/misc/asteroid/airless | /area/space
+33,16: /obj/structure/cable | /obj/machinery/door/airlock/engineering{name = "ASRC Atmospherics"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/airlock/access/all/away/science | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+34,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,16: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/east | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+38,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,16: /turf/open/misc/asteroid/airless | /area/space
+33,15: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/maint
+34,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,15: /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("asrc_a"="Air Supply A")} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,15: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+37,15: /obj/machinery/air_sensor{chamber_id = "asrc_a"} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/dangerous_research/maint
+38,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,15: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/space
+33,14: /turf/closed/wall | /area/ruin/space/has_grav/dangerous_research/maint
+34,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/visible/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,14: /obj/machinery/atmospherics/components/binary/valve/on/layer4{dir = 4; name = "Air Tank A Valve"} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,14: /obj/machinery/atmospherics/pipe/layer_manifold/supply/visible{dir = 4} | /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+37,14: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored{dir = 8} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/dangerous_research/maint
+38,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,14: /turf/closed/mineral/random | /area/space
+33,13: /obj/effect/decal/cleanable/dirt | /obj/structure/extinguisher_cabinet/directional/west | /obj/structure/tank_holder/extinguisher/advanced | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+34,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/visible/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/effect/turf_decal/tile/yellow{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,13: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+38,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,13: /turf/closed/mineral/random | /area/space
+33,12: /obj/machinery/light/dim/directional/west | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+34,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/visible/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,12: /obj/machinery/atmospherics/components/binary/valve/layer4{dir = 4; name = "Air Tank B Valve"} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,12: /obj/machinery/atmospherics/pipe/layer_manifold/supply/visible{dir = 4} | /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+37,12: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored{dir = 8} | /turf/open/floor/engine/air | /area/ruin/space/has_grav/dangerous_research/maint
+38,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,12: /turf/closed/mineral/random | /area/space
+40,12: /turf/closed/mineral/random | /area/space
+33,11: /obj/machinery/portable_atmospherics/scrubber | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+34,11: /obj/machinery/atmospherics/components/binary/pump/layer2{name = "Scrubbers To External"} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+35,11: /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("asrc_b"="Air Supply B"); dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/dangerous_research/maint
+36,11: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+37,11: /obj/machinery/air_sensor{chamber_id = "asrc_b"} | /turf/open/floor/engine/air | /area/ruin/space/has_grav/dangerous_research/maint
+38,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,11: /turf/closed/mineral/random | /area/space
+40,11: /turf/closed/mineral/random | /area/space
+33,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+34,10: /obj/effect/spawner/structure/window/reinforced/plasma | /obj/machinery/atmospherics/pipe/layer_manifold/scrubbers/visible | /turf/open/floor/plating | /area/ruin/space/has_grav/dangerous_research/maint
+35,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+36,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+37,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+38,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/maint
+39,10: /turf/closed/mineral/random | /area/space
+33,9: /turf/open/misc/asteroid/airless | /area/space
+34,9: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/unary/passive_vent{dir = 1} | /turf/open/misc/asteroid/airless | /area/space
+35,9: /turf/open/misc/asteroid/airless | /area/space
+36,9: /turf/open/misc/asteroid/airless | /area/space
+37,9: /turf/open/misc/asteroid/airless{icon_state = "asteroid10"} | /area/space
+38,9: /turf/open/misc/asteroid/airless | /area/space
+39,9: /turf/closed/mineral/random | /area/space
+40,9: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/space
+33,8: /turf/closed/mineral/random | /area/space
+35,8: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/space
+36,8: /turf/open/misc/asteroid/airless | /area/space
+37,8: /turf/closed/mineral/random | /area/space
+38,8: /turf/closed/mineral/random | /area/space
+39,8: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/space
+40,8: /turf/open/misc/asteroid/airless | /area/space
+33,7: /turf/closed/mineral/random | /area/space
+36,7: /turf/open/misc/asteroid/airless | /area/space
+37,7: /turf/closed/mineral/random | /area/space
+38,7: /turf/open/misc/asteroid/airless | /area/space
+39,7: /turf/open/misc/asteroid/airless | /area/space
+33,6: /turf/open/misc/asteroid/airless | /area/space
+39,6: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/space
+33,5: /obj/structure/flora/rock/pile/icy | /turf/open/misc/asteroid/airless | /area/space
+34,5: /turf/open/misc/asteroid/airless | /area/space
+39,5: /turf/closed/mineral/random | /area/space
+33,4: /turf/open/misc/asteroid/airless | /area/space
+
+[chunk 1 33 1]
+9,39: /turf/closed/mineral/random | /area/space
+10,39: /turf/closed/mineral/random | /area/space
+11,39: /turf/closed/mineral/random | /area/space
+12,39: /turf/closed/mineral/random | /area/space
+13,39: /turf/closed/mineral/random | /area/space
+14,39: /turf/closed/mineral/random | /area/space
+15,39: /turf/closed/mineral/random | /area/space
+8,38: /turf/closed/mineral/random | /area/space
+9,38: /turf/closed/mineral/random | /area/space
+10,38: /turf/closed/mineral/random | /area/space
+11,38: /turf/closed/mineral/random | /area/space
+12,38: /turf/closed/mineral/random | /area/space
+13,38: /turf/closed/mineral/random | /area/space
+14,38: /turf/closed/mineral/random | /area/space
+15,38: /turf/closed/mineral/random | /area/space
+16,38: /turf/closed/mineral/random | /area/space
+23,38: /turf/closed/mineral/random | /area/space
+24,38: /turf/closed/mineral/random | /area/space
+25,38: /turf/closed/mineral/random | /area/space
+2,37: /turf/closed/mineral/random | /area/space
+3,37: /turf/closed/mineral/random | /area/space
+4,37: /turf/closed/mineral/random | /area/space
+8,37: /turf/closed/mineral/random | /area/space
+9,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+10,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+11,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+12,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+13,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+14,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+15,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+16,37: /turf/closed/mineral/random | /area/space
+17,37: /turf/closed/mineral/random | /area/space
+22,37: /turf/closed/mineral/random | /area/space
+23,37: /turf/closed/mineral/random | /area/space
+24,37: /turf/closed/mineral/random | /area/space
+25,37: /turf/closed/mineral/random | /area/space
+26,37: /turf/closed/mineral/random | /area/space
+2,36: /turf/closed/mineral/random | /area/space
+3,36: /turf/closed/mineral/random | /area/space
+4,36: /turf/closed/mineral/random | /area/space
+5,36: /turf/closed/mineral/random | /area/space
+7,36: /turf/closed/mineral/random | /area/space
+8,36: /turf/closed/mineral/random | /area/space
+9,36: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+10,36: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,36: /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+12,36: /obj/machinery/door/window/left/directional/west{name = "Subject Pen"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+13,36: /obj/effect/decal/cleanable/blood/splatter | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/north | /obj/item/toy/plush/snakeplushie{pixel_x = -14; pixel_y = -9} | /obj/item/switchblade/extended | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+14,36: /obj/structure/sink/directional/south | /obj/structure/mirror/directional/east | /obj/effect/decal/cleanable/dirt | /obj/item/radio{pixel_x = -8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+15,36: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+16,36: /turf/closed/mineral/random | /area/space
+17,36: /turf/closed/mineral/random | /area/space
+18,36: /turf/closed/mineral/random | /area/space
+19,36: /turf/open/misc/asteroid/airless{icon_state = "asteroid2"} | /area/space
+20,36: /turf/open/misc/asteroid/airless | /area/space
+21,36: /turf/closed/mineral/random | /area/space
+22,36: /turf/closed/mineral/random | /area/space
+23,36: /turf/closed/mineral/random | /area/space
+24,36: /turf/closed/mineral/random | /area/space
+25,36: /turf/closed/mineral/random | /area/space
+26,36: /turf/closed/mineral/random | /area/space
+27,36: /turf/closed/mineral/random | /area/space
+28,36: /turf/closed/mineral/random | /area/space
+29,36: /turf/closed/mineral/random | /area/space
+1,35: /turf/closed/mineral/random | /area/space
+2,35: /turf/closed/mineral/random | /area/space
+3,35: /turf/closed/mineral/random | /area/space
+4,35: /turf/closed/mineral/random | /area/space
+5,35: /turf/closed/mineral/random | /area/space
+6,35: /turf/closed/mineral/random | /area/space
+7,35: /turf/closed/mineral/random | /area/space
+8,35: /turf/closed/mineral/random | /area/space
+9,35: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+10,35: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,35: /obj/item/clothing/suit/jacket/straight_jacket | /obj/item/clothing/suit/jacket/straight_jacket | /obj/item/clothing/suit/jacket/straight_jacket | /obj/item/restraints/handcuffs | /obj/item/restraints/handcuffs | /obj/item/restraints/handcuffs | /obj/structure/rack | /obj/item/clothing/glasses/blindfold | /obj/item/clothing/glasses/blindfold | /obj/item/clothing/glasses/blindfold | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+12,35: /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/decal/cleanable/dirt | /obj/machinery/iv_drip | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+13,35: /obj/effect/decal/cleanable/dirt | /obj/structure/bed/medical/emergency | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+14,35: /obj/structure/toilet{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+15,35: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+16,35: /turf/closed/mineral/random | /area/space
+17,35: /turf/closed/mineral/random | /area/space
+18,35: /turf/closed/mineral/random | /area/space
+19,35: /turf/closed/mineral/random | /area/space
+20,35: /turf/closed/mineral/random | /area/space
+21,35: /turf/closed/mineral/random | /area/space
+22,35: /turf/closed/mineral/random | /area/space
+23,35: /turf/closed/mineral/random | /area/space
+24,35: /turf/closed/mineral/random | /area/space
+25,35: /turf/closed/mineral/random | /area/space
+26,35: /turf/closed/mineral/random | /area/space
+27,35: /turf/closed/mineral/random | /area/space
+28,35: /turf/closed/mineral/random | /area/space
+29,35: /turf/closed/mineral/random | /area/space
+30,35: /turf/closed/mineral/random | /area/space
+31,35: /turf/closed/mineral/random | /area/space
+1,34: /turf/closed/mineral/random | /area/space
+2,34: /turf/closed/mineral/random | /area/space
+3,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+4,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+5,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+6,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+7,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+8,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+9,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+10,34: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/vault{name = "Subject Containment"} | /obj/effect/mapping_helpers/airlock/access/all/away/command | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+12,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+13,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+14,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+15,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+16,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+17,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+18,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+19,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+20,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+21,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+22,34: /turf/closed/mineral/random | /area/space
+23,34: /turf/closed/mineral/random | /area/space
+24,34: /turf/closed/mineral/random | /area/space
+25,34: /turf/closed/mineral/random | /area/space
+26,34: /turf/closed/mineral/random | /area/space
+27,34: /turf/closed/mineral/random | /area/space
+28,34: /turf/closed/mineral/random | /area/space
+29,34: /turf/closed/mineral/random | /area/space
+30,34: /turf/closed/mineral/random | /area/space
+31,34: /turf/closed/mineral/random | /area/space
+32,34: /turf/closed/mineral/random | /area/space
+1,33: /turf/closed/mineral/random | /area/space
+2,33: /turf/closed/mineral/random | /area/space
+3,33: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/dangerous_research/lab
+4,33: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+5,33: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/warning/no_smoking/directional/north | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+6,33: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/east | /obj/item/modular_computer/laptop/buildable | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+7,33: /obj/structure/window/reinforced/spawner/directional/west | /obj/machinery/iv_drip/saline | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+8,33: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/away_general_access | /obj/effect/turf_decal/tile/neutral/half | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+9,33: /obj/item/kirbyplants/random | /obj/effect/turf_decal/siding/dark{dir = 4} | /obj/structure/sign/warning/directional/north | /obj/effect/turf_decal/tile/neutral/opposingcorners{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/dangerous_research/lab
+10,33: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+11,33: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/reagent_containers/hypospray/medipen/morphine{pixel_x = 3; pixel_y = 3} | /obj/item/reagent_containers/hypospray/medipen/morphine | /obj/item/reagent_containers/cup/bottle/morphine | /obj/item/reagent_containers/syringe | /obj/structure/sign/warning/directional/north | /obj/effect/turf_decal/tile/purple/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+12,33: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+13,33: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /obj/item/paper/fluff/ruins/dangerous_research/armstrong_memo_3 | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+14,33: /obj/structure/table | /obj/machinery/light/broken/directional/north | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+15,33: /obj/structure/table | /obj/structure/microscope | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+16,33: /obj/machinery/computer/terminal/dangerous_research/lab_recording | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+17,33: /obj/structure/fluff/paper/stack{dir = 9} | /obj/structure/sign/departments/science/directional/north | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+18,33: /obj/effect/decal/cleanable/dirt | /obj/item/wallframe/camera | /obj/effect/decal/cleanable/blood/gibs/robot_debris | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+19,33: /obj/machinery/light/broken/directional/north | /obj/effect/decal/cleanable/dirt | /obj/item/chair{dir = 1} | /obj/effect/turf_decal/tile/purple{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+20,33: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /obj/item/storage/fancy/candle_box | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/dangerous_research/lab
+21,33: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/dangerous_research/lab
+22,33: /turf/closed/mineral/random | /area/space
+23,33: /turf/closed/mineral/random | /area/space
+24,33: /turf/closed/mineral/random | /area/space
+25,33: /turf/closed/mineral/random | /area/space
+26,33: /turf/closed/mineral/random | /area/space
+27,33: /turf/closed/mineral/random | /area/space
+28,33: /turf/closed/mineral/random | /area/space
+29,33: /turf/closed/mineral/random | /area/space
+30,33: /turf/closed/mineral/random | /area/space
+31,33: /turf/closed/mineral/random | /area/space
+32,33: /turf/closed/mineral/random | /area/space
+
+[chunk 33 33 1]
+37,38: /turf/closed/mineral/random | /area/space
+36,37: /turf/closed/mineral/random | /area/space
+37,37: /turf/closed/mineral/random | /area/space
+38,37: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/space
+35,36: /turf/open/misc/asteroid/airless{icon_state = "asteroid5"} | /area/space
+36,36: /turf/closed/mineral/random | /area/space
+37,36: /turf/closed/mineral/random | /area/space
+38,36: /turf/open/misc/asteroid/airless{icon_state = "asteroid6"} | /area/space
+36,35: /turf/open/misc/asteroid/airless | /area/space
+37,35: /turf/open/misc/asteroid/airless | /area/space
+37,34: /turf/open/misc/asteroid/airless | /area/space
+33,33: /turf/closed/mineral/random | /area/space
+34,33: /turf/closed/mineral/random | /area/space
+35,33: /turf/closed/mineral/random | /area/space
+36,33: /turf/closed/mineral/random | /area/space
+37,33: /turf/open/misc/asteroid/airless{icon_state = "asteroid10"} | /area/space
+38,33: /turf/closed/mineral/random | /area/space

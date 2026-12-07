@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file: the card mat's machines: the card slot that projects a creature card's holographic summon with its power and
-// resolve, tapped, marked or modified, the blank card, and the mana and life control panels with their gem displays. The summon's
-// card picture in the examine name chaser is a chat icon (icon2html), a deferred leaf. The var blocks are generated (D111).
+// resolve, tapped, marked or modified, the blank card, and the mana and life control panels with their gem displays. The var blocks are generated (D111).
 
 // tg: code/game/objects/items/tcg/tcg_machines.dm:8
 public partial class obj_machinery_trading_card_holder : obj_machinery
@@ -223,8 +222,8 @@ public partial class obj_structure_trading_card_summon : obj_structure
         Dm.append(ref name_chaser, I18n.T("Power/Resolve: []/[]", summon_power, summon_resolve));
         if (Dm.truthy(template.rules)) //This can sometimes be empty
             Dm.append(ref name_chaser, I18n.T("Ruleset: []", template.rules));
-        // name_chaser += list("[icon2html(card_ref.get_cached_flat_icon(), user, "extra_classes" = "hugeicon")]"): the card's picture in the chat line
-        Dm.Deferred("code/game/objects/items/tcg/tcg_machines.dm:189", "get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)");
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(card_ref, user, extra_classes: "hugeicon"))));
         return name_chaser;
     }
 

@@ -129,6 +129,7 @@ public partial class TguiHost : Control
     {
         _windows = windows;
         _textures = textures;
+        ChatText.Pictures = source => IconTexture(source, ""); // the chat line's pictures (icon2html), from the same icons
         Name = "TguiWindows";
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
@@ -375,7 +376,11 @@ public partial class TguiHost : Control
             child.QueueFree();
         }
         var usedViews = new HashSet<string>(StringComparer.Ordinal);
-        frame.Env = new TguiRenderEnv { Icon = IconTexture, Local = window.Local, MapView = node => MapViewFor(frame, node, usedViews), AfterLayout = _afterLayout };
+        frame.Env = new TguiRenderEnv
+        {
+            Icon = window.Interface == "Spellbook" ? SpellbookIconTexture : IconTexture,
+            Local = window.Local, MapView = node => MapViewFor(frame, node, usedViews), AfterLayout = _afterLayout
+        };
         // the window's theme (tgui's Window theme prop, M9 slice E: an NtOS device's theme): its frame and its controls' colours
         // the changelog is in the Esc menu's look (the owner, 2026-10-28; MakeFrame sets its fonts); DV740: in the interface theme's colours
         TguiTheme.Palette palette = InMenuStyle(window) ? MenuStyle.PaletteFor(frame.Theme) : TguiTheme.Of(window.Context?.WindowTheme);
@@ -427,6 +432,11 @@ public partial class TguiHost : Control
             area.SetCaretColumn(areaCaret.Column);
         }
     }
+
+    // A missing spell state must not show the sheet's unrelated default icon.
+    private Texture2D SpellbookIconTexture(string icon, string state)
+        => _textures is AppearanceTextures textures && textures.Library.TryGetIcon(icon, out IIcon sheet) && sheet.TryGetState(state, out _)
+            ? IconTexture(icon, state) : null;
 
     private Texture2D IconTexture(string icon, string state)
     {

@@ -92,20 +92,20 @@ public partial class datum_wires_mulebot : datum_wires
         switch (wire as string)
         {
             case WIRE_POWER1: case WIRE_POWER2:
-                holder.visible_message(span_notice("The charge light flickers."));
+                holder.visible_message(span_notice(Dm.text("[] The charge light flickers.", icon2html(mule, viewers(holder)))));
                 break;
             case WIRE_AVOIDANCE:
-                holder.visible_message(span_notice("The external warning lights flash briefly."));
+                holder.visible_message(span_notice(Dm.text("[] The external warning lights flash briefly.", icon2html(mule, viewers(holder)))));
                 flick(Dm.text("[]1", mule.base_icon_state), mule);
                 break;
             case WIRE_LOADCHECK:
-                holder.visible_message(span_notice("The load platform clunks."));
+                holder.visible_message(span_notice(Dm.text("[] The load platform clunks.", icon2html(mule, viewers(holder)))));
                 break;
             case WIRE_MOTOR1: case WIRE_MOTOR2:
-                holder.visible_message(span_notice("The drive motor whines briefly."));
+                holder.visible_message(span_notice(Dm.text("[] The drive motor whines briefly.", icon2html(mule, viewers(holder)))));
                 break;
             default:
-                holder.visible_message(span_notice("You hear a radio crackle."));
+                holder.visible_message(span_notice(Dm.text("[] You hear a radio crackle.", icon2html(mule, viewers(holder)))));
                 break;
         }
     }

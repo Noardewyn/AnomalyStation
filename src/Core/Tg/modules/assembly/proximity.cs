@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C3: the bots' assemblies are built from it). The icon link in the beep's line is the chat icons gap (section 76).
+// The whole file (gaps package C3: the bots' assemblies are built from it).
 
 // tg: code/modules/assembly/proximity.dm:1
 public partial class obj_item_assembly_prox_sensor : obj_item_assembly
@@ -122,7 +122,7 @@ public partial class obj_item_assembly_prox_sensor : obj_item_assembly
             return FALSE;
         next_activate = world.time + (3 * SECONDS); // this must happen before anything else
         await pulse();
-        audible_message(span_infoplain("*beep* *beep* *beep*"), null, hearing_range);
+        audible_message(span_infoplain(Dm.text("[] *beep* *beep* *beep*", icon2html(this, hearers(this)))), null, hearing_range);
         foreach (mob hearing_mob in Dm.each<mob>(get_hearers_in_view(hearing_range, this)))
             hearing_mob.playsound_local(get_turf(this), Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
 

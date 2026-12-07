@@ -112,6 +112,14 @@ public partial class datum_brain_trauma_magic_stalker : datum_brain_trauma_magic
     public override async DmTask on_lose(object silent = null)
     {
         QDEL_NULL(ref stalker);
+        // DEVIATION(DV1010): Stop this phantom's heartbeat on loss if it still owns the listener's channel.
+        if (Dm.truthy(close_stalker))
+        {
+            sound stop = Dm.sound(channel: CHANNEL_HEARTBEAT);
+            stop.port_heartbeat_owner = dm_id;
+            Dm.output_to(owner, stop);
+            close_stalker = FALSE;
+        }
         await base.on_lose(silent);
     }
 
@@ -142,7 +150,8 @@ public partial class datum_brain_trauma_magic_stalker : datum_brain_trauma_magic
             if (!Dm.truthy(close_stalker))
             {
                 sound slowbeat = Dm.sound(Dm.resource("sound/effects/health/slowbeat.ogg"), repeat: TRUE);
-                owner.playsound_local(owner, slowbeat, 40, 0, channel: CHANNEL_HEARTBEAT, use_reverb: FALSE);
+                slowbeat.port_heartbeat_owner = dm_id;
+                owner.playsound_local(owner, vol: 40, vary: 0, channel: CHANNEL_HEARTBEAT, sound_to_use: slowbeat, use_reverb: FALSE);
                 close_stalker = TRUE;
             }
         }

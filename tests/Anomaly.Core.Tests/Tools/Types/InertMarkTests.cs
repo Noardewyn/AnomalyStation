@@ -54,27 +54,44 @@ public class InertMarkTests
     [Fact]
     public void DmInertIsExactlyOnTheTypesTheRuleMakesInert()
     {
-        // Types-converter.md 4.2: live when in the live base, or when the parent is live and every tg proc is declared.
+        // Types-converter.md 4.2: a type with a proc that is not translated is inert, and so is every type under an inert one.
         var inert = new Dictionary<string, bool>(StringComparer.Ordinal);
         var wrong = new List<string>();
         foreach (TypesIndex.TypeRow t in Index.Types)
         {
+            Type cls = DmTypes.FromPath(t.Path);
             bool isInert;
             if (t.Class == "-" || t.State == "none" || LiveBase.Contains(t.Path)) isInert = false;
             else
             {
                 bool undeclared = Index.ProcsAt(t.Path).Any(p => p.Translated == "no");
                 bool parentInert = inert.TryGetValue(t.Parent, out bool pi) && pi;
-                isInert = undeclared || parentInert;
+                isInert = parentInert || undeclared;
             }
             inert[t.Path] = isInert;
             string state = LiveBase.Contains(t.Path) ? "base" : t.Class == "-" || t.State == "none" ? "none" : isInert ? "inert" : "live";
             if (t.State != state) wrong.Add($"{t.Path}: index {t.State}, rule {state}");
-            Type cls = DmTypes.FromPath(t.Path);
             if (cls != null && cls.IsDefined(typeof(DmInertAttribute), inherit: false) != isInert)
                 wrong.Add($"{t.Path}: [DmInert] {(isInert ? "missing" : "on a live type")}");
         }
         Assert.True(wrong.Count == 0, string.Join("; ", wrong.Take(20)));
+    }
+
+    [Fact]
+    public void WizardAndItsBookAreLiveWithEveryProcTranslatedAndAdmitTheApprenticeRoles()
+    {
+        foreach (Type type in new[] { typeof(datum_antagonist_wizard), typeof(obj_item_spellbook) })
+        {
+            string path = DmTypes.PathOf(type);
+            AssertInert(type, false);
+            Assert.Equal("live", Index.ByPath[path].State);
+            Assert.DoesNotContain(Index.ProcsAt(path), proc => proc.Translated == "no");
+        }
+
+        AssertInert(typeof(datum_antagonist_wizard_apprentice), false);
+        AssertInert(typeof(datum_antagonist_wizard_apprentice_imposter), false);
+        AssertInert(typeof(datum_antagonist_wizard_academy), true);
+        AssertInert(typeof(datum_outfit_wizard_bookless), true);
     }
 
     [Fact]

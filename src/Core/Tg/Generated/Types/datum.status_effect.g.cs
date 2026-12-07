@@ -970,9 +970,9 @@ public partial class datum_status_effect_nest_sustenance
     }
 }
 
-// tg: code/datums/status_effects/buffs.dm:563
-[DmPath("/datum/status_effect/blessing_of_insanity"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_blessing_of_insanity : datum_status_effect
+// tg: code/datums/status_effects/buffs.dm:563 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/blessing_of_insanity")]
+public partial class datum_status_effect_blessing_of_insanity
 {
     // tg: code/datums/status_effects/buffs.dm:563
     public datum_status_effect_blessing_of_insanity()
@@ -2080,9 +2080,9 @@ public partial class datum_status_effect_stun_absorption
     public object recharge_time; // tg: code/datums/status_effects/buffs/stun_absorption.dm:35
 }
 
-// tg: code/datums/status_effects/buffs/xray.dm:5
-[DmPath("/datum/status_effect/temporary_xray"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_temporary_xray : datum_status_effect
+// tg: code/datums/status_effects/buffs/xray.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/temporary_xray")]
+public partial class datum_status_effect_temporary_xray
 {
     // tg: code/datums/status_effects/buffs/xray.dm:5
     public datum_status_effect_temporary_xray()
@@ -2095,9 +2095,9 @@ public partial class datum_status_effect_temporary_xray : datum_status_effect
     }
 }
 
-// tg: code/datums/status_effects/buffs/xray.dm:19
-[DmPath("/datum/status_effect/temporary_xray/eldritch"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_temporary_xray_eldritch : datum_status_effect_temporary_xray
+// tg: code/datums/status_effects/buffs/xray.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/temporary_xray/eldritch")]
+public partial class datum_status_effect_temporary_xray_eldritch
 {
     // tg: code/datums/status_effects/buffs/xray.dm:19
     public datum_status_effect_temporary_xray_eldritch()
@@ -2384,9 +2384,9 @@ public partial class datum_status_effect_borg_slow
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:95
-[DmPath("/datum/status_effect/incapacitating/immobilized/wizard_tentacle"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_incapacitating_immobilized_wizard_tentacle : datum_status_effect_incapacitating_immobilized
+// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:95 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/incapacitating/immobilized/wizard_tentacle")]
+public partial class datum_status_effect_incapacitating_immobilized_wizard_tentacle
 {
     public obj_effect_wizard_tentacle tentacle; // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:97
     public float? removable = 1; // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:99
@@ -4795,9 +4795,9 @@ public partial class datum_status_effect_void_chomped : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:138
-[DmPath("/datum/status_effect/teleport_flux"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_teleport_flux : datum_status_effect
+// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:138 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/teleport_flux"), DmInert]
+public partial class datum_status_effect_teleport_flux
 {
     public float tp_damage = 15; // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:146
     public string tp_damage_type = "brute"; // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:148
@@ -4814,9 +4814,9 @@ public partial class datum_status_effect_teleport_flux : datum_status_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:186
-[DmPath("/datum/status_effect/teleport_flux/perma"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_teleport_flux_perma : datum_status_effect_teleport_flux
+// tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:186 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/teleport_flux/perma"), DmInert]
+public partial class datum_status_effect_teleport_flux_perma
 {
     // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:186
     public datum_status_effect_teleport_flux_perma()
@@ -5241,9 +5241,9 @@ public partial class datum_status_effect_bald_flare : datum_status_effect
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:53
-[DmPath("/datum/status_effect/levitate"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_levitate : datum_status_effect
+// tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:53 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/levitate")]
+public partial class datum_status_effect_levitate
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:53
     public datum_status_effect_levitate()

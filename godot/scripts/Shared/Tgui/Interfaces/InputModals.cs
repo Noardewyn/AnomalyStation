@@ -235,7 +235,7 @@ public static class ListInputWindow
         {
             if (query == c.UseState("searchQuery", ""))
                 return;
-            c.Local.SetQuiet("searchQuery", query);
+            c.SetState("searchQuery", query);
             c.SetState("selected", 0);
         }
         // User presses the search button

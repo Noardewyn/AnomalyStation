@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7 radiation slice: the whole file. The var block is generated (D111). Its clicks are /datum/component/geiger_sound's loop
-// (datums/components/geiger_sound.cs); the chat icon of a scan (icon2html) is a deferred leaf (chat icons, M9).
+// (datums/components/geiger_sound.cs).
 
 //DISCLAIMER: I know nothing about how real-life Geiger counters work. This will not be realistic. ~Xhuis
 // tg: code/game/objects/items/devices/geiger_counter.dm:1
@@ -150,9 +150,7 @@ public partial class obj_item_geiger_counter : obj_item
         if (Dm.truthy(Dm.bitand(result, COMSIG_GEIGER_COUNTER_SCAN_SUCCESSFUL)))
             return;
 
-        // [icon2html(src, user)] before the text: the counter's picture in the chat line
-        Dm.Deferred("code/game/objects/items/devices/geiger_counter.dm:111", "scan: icon2html(src, user), the counter's icon in the chat line (chat icons, M10+)");
-        to_chat(user, span_notice(I18n.T("[] is free of radioactive contamination.", isliving(target) ? I18n.T("Subject") : I18n.T("Target"))));
+        to_chat(user, span_notice(I18n.T("[] [] is free of radioactive contamination.", icon2html(this, user), isliving(target) ? I18n.T("Subject") : I18n.T("Target"))));
     }
 
     // tg: code/game/objects/items/devices/geiger_counter.dm:113

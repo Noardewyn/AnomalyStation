@@ -206,7 +206,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
     /// The transport of the Godot client: LiteNetLib in normal mode (its own threads move bytes; events come only in
     /// <see cref="Poll"/>), with a connect that fails fast.
     /// </summary>
-    public static LiteNetClientTransport CreateTransport() => new(manualMode: false)
+    public static LiteNetClientTransport CreateTransport() => new(manualMode: false, Limits.ClientDisconnectTimeoutMs)
     {
         MaxConnectAttempts = ConnectAttempts,
         ReconnectDelayMs = ConnectRetryMs,

@@ -136,3 +136,29 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web_sealer : datum_a
         return Dm.locate<obj_structure_spider_stickyweb_sealed>(get_turf(owner)) != null ? TRUE : FALSE;
     }
 }
+
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:123
+public partial class datum_action_cooldown_mob_cooldown_lay_web_sticky_web : datum_action_cooldown_mob_cooldown_lay_web
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:129
+    public override object obstructed_by_other_web() => Dm.locate<obj_structure_spider_stickyweb_very_sticky>(get_turf(owner)) != null ? TRUE : FALSE;
+
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:132
+    public override void plant_web(turf target_turf = null, obj_structure_spider_stickyweb existing_web = null)
+    {
+        Dm.@new<obj_structure_spider_stickyweb_very_sticky>(target_turf);
+    }
+}
+
+// tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:136
+public partial class datum_action_cooldown_mob_cooldown_lay_web_web_spikes : datum_action_cooldown_mob_cooldown_lay_web
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:142
+    public override object obstructed_by_other_web() => Dm.locate<obj_structure_spider_spikes>(get_turf(owner)) != null ? TRUE : FALSE;
+
+    // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/web.dm:145
+    public override void plant_web(turf target_turf = null, obj_structure_spider_stickyweb existing_web = null)
+    {
+        Dm.@new<obj_structure_spider_spikes>(target_turf);
+    }
+}

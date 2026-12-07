@@ -91,8 +91,9 @@ public class MonkeysGameplayTests(ITestOutputHelper output)
         }
         Assert.Same(pun, In(w, () => GLOB.the_one_and_only_punpun));
         Assert.IsType<obj_item_clothing_under_suit_waiter>(In(w, () => pun.w_uniform));
-        Assert.Equal(4, In(w, () => Dm.each<obj_item_storage_box_monkeycubes>(world).Count()));
-        Assert.Single(In(w, () => Dm.each<obj_machinery_monkey_recycler>(world).ToList()));
+        // the station's four; CentCom, the space ruins and the whiteship bring their own
+        Assert.Equal(4, In(w, () => Dm.each<obj_item_storage_box_monkeycubes>(world).Count(b => get_turf(b) is turf t && Dm.truthy(is_station_level(t.z)))));
+        Assert.Single(In(w, () => Dm.each<obj_machinery_monkey_recycler>(world).Where(r => get_turf(r) is turf t && Dm.truthy(is_station_level(t.z))).ToList()));
         Assert.True(In(w, () => Dm.each<obj_structure_desk_bell>(world).Count(b => !InertSeam.IsInert(b))) >= 6, "the bells live");
 
         // the client sees Pun Pun's monkey body: the limbs, the tail and the suit

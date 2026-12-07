@@ -101,9 +101,13 @@ public class MalfGameplayTests(ITestOutputHelper output)
                 break;
             w.Run(1);
         }
+        // The blast dusts the crewman, who is deleted 1.3 s later (death.dm dust: QDEL_IN DUST_ANIMATION_TIME). The round
+        // ends on SSticker's next fire after the blast, which can come first, depending on SSticker's random first-fire offset.
+        for (int t = 0; t < 2 * Second && !In(w, () => QDELETED(crewMob)); t++)
+            w.Run(1);
 
         const string detonation = "cleansed the station of life";
-        Assert.True(In(w, () => QDELETED(crewMob)));
+        Assert.True(In(w, () => QDELETED(crewMob)), "the dusted crewman is deleted within 2 s of the round-end report");
         Assert.Contains(crewText, line => line.Contains("blast wave", StringComparison.Ordinal));
         Assert.Contains(aiText, line => line.Contains(detonation, StringComparison.Ordinal));
         Assert.Contains(crewText, line => line.Contains(detonation, StringComparison.Ordinal));

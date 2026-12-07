@@ -132,20 +132,20 @@ public class WikiHostileInputTests
             f => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(f))));
 
     [Fact]
-    public async Task A_cancel_while_the_guidebook_is_written_leaves_the_earlier_download_byte_for_byte()
+    public async Task A_cancel_while_a_page_is_written_leaves_its_earlier_download_byte_for_byte()
     {
         (_, string root) = WikiFixture.Download(titles: new[] { "Chemist" });
         try
         {
             Dictionary<string, string> before = Snapshot(root);
             var wiki = new GuidebookWiki(root, WikiFixture.Picture, () => new WikiClient(new WikiFixture { Delay = TimeSpan.FromMilliseconds(20) }, TimeSpan.Zero), WikiFixture.Titles);
-            Assert.True(wiki.StartDownload("2026-12-05"));
+            Assert.True(wiki.StartPageDownload("Chemist"));
             var stages = new List<WikiDownloadStage>();
             wiki.Progress.OnStage = stage =>
             {
                 stages.Add(stage);
                 if (stage == WikiDownloadStage.Writing)
-                    wiki.Cancel(); // after every page and picture is in: only the writing is left
+                    wiki.Cancel(); // after the page and its pictures are in: only the writing is left
             };
             WikiDownloadStep step;
             while ((step = wiki.StepDownload()) == WikiDownloadStep.Running)
@@ -169,7 +169,7 @@ public class WikiHostileInputTests
         {
             using (var client = new WikiClient(fixture, TimeSpan.Zero))
             {
-                WikiDownloadResult result = await new WikiDownloader(client, WikiFixture.Picture, new[] { "No thumb page" }).RunAsync(root, "2026-12-05", CancellationToken.None);
+                WikiFixture.Result result = await WikiFixture.DownloadAllAsync(client, root, new[] { "No thumb page" });
                 Assert.Equal((1, 0, 1), (result.Pages, result.Pictures, result.SkippedPictures));
             }
             Assert.DoesNotContain(fixture.Requests, r => r.Uri.AbsolutePath.Contains("Nothumb", StringComparison.Ordinal));

@@ -449,7 +449,7 @@ public static class CommunicationsConsole
                     // tg: messageIndex + 1 on the string key of Object.entries: "0" + 1 is "01", which text2num reads as 1
                     OnClick = () => c.Act("deleteMessage", ("message", index + "1")),
                 }),
-            }.With(new UiNode(UiKind.Box) { Key = "content", Wrap = true, Text = HtmlText.ToPlain(message.Str("content")) });
+            }.With(new UiNode(UiKind.Html) { Key = "content", TextValue = message.Str("content") ?? "" });
             if (possibleAnswers.Count > 0)
             {
                 section.Children.Add(new UiNode(UiKind.Box) { Key = "answers" }.With(possibleAnswers.Select((answer, answerIndex) => new UiNode(UiKind.Button)

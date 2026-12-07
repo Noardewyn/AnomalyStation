@@ -419,8 +419,8 @@ public class HotbarClientTests
         Assert.Equal(new[] { "Kp3" }, swapped.Bindings.KeysOf(PlayAction.SlotBelt));
         Assert.Null(swapped.Bindings.ActionOf("Key3"));
         Assert.Equal(new[] { "Key4", "Kp4" }, swapped.Bindings.KeysOf(PlayAction.SlotBack)); // no line: its defaults
-        // Classic TG's layout (DV720): its hotbar keys, given by the player, stay its hotbar's and go to its slot keys too; the digits stay its action
-        // buttons
+        // Classic TG's layout (DV720): its hotbar keys, given by the player, stay its hotbar's and go to its slot keys too; the digits stay the hotbar's and
+        // the slots' (tg has combat mode there), the action buttons on Shift
         string classic = "options_version=7\ncontrol_preset=classic_tg\nclassic_tg_bind.hotbar3=F7\nclassic_tg_bind.hotbar5=U\nclassic_tg_bind.hotbar8=F9\n";
         PlayOptions options = PlayOptions.Parse(classic, errors);
         Assert.Empty(errors);
@@ -430,7 +430,7 @@ public class HotbarClientTests
         Assert.Equal(PlayAction.Hotbar5, options.Bindings.ActionOf("U"));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.Rest));
         Assert.Equal(PlayAction.Hotbar8, options.Bindings.ActionOf("F9")); // cell 8 has no slot: the hotbar's alone
-        Assert.Equal(PlayAction.ActionButton1, options.Bindings.ActionOf("Key1"));
+        Assert.Equal(PlayAction.Hotbar1, options.Bindings.ActionOf("Key1"));
         Assert.Contains("classic_tg_bind.slot_belt=F7\n", options.ToText());
         Assert.Contains("classic_tg_bind.hotbar3=F7\n", options.ToText());
     }

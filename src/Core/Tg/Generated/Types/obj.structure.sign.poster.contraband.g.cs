@@ -3623,9 +3623,9 @@ public partial class obj_structure_sign_poster_contraband_moffuchis_pizza_direct
     }
 }
 
-// tg: code/game/objects/effects/posters/contraband.dm:390
-[DmPath("/obj/structure/sign/poster/contraband/donk_co"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_poster_contraband_donk_co : obj_structure_sign_poster_contraband
+// tg: code/game/objects/effects/posters/contraband.dm:390 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/poster/contraband/donk_co")]
+public partial class obj_structure_sign_poster_contraband_donk_co
 {
     // tg: code/game/objects/effects/posters/contraband.dm:390
     public obj_structure_sign_poster_contraband_donk_co()
@@ -3637,7 +3637,7 @@ public partial class obj_structure_sign_poster_contraband_donk_co : obj_structur
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:402
-[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_donk_co_directional : obj_structure_sign_poster_contraband_donk_co
 {
     // tg: code/game/objects/effects/posters/contraband.dm:402
@@ -3648,7 +3648,7 @@ public partial class obj_structure_sign_poster_contraband_donk_co_directional : 
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:402
-[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_donk_co_directional_north : obj_structure_sign_poster_contraband_donk_co_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:402
@@ -3660,7 +3660,7 @@ public partial class obj_structure_sign_poster_contraband_donk_co_directional_no
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:402
-[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_donk_co_directional_south : obj_structure_sign_poster_contraband_donk_co_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:402
@@ -3672,7 +3672,7 @@ public partial class obj_structure_sign_poster_contraband_donk_co_directional_so
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:402
-[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_donk_co_directional_east : obj_structure_sign_poster_contraband_donk_co_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:402
@@ -3684,7 +3684,7 @@ public partial class obj_structure_sign_poster_contraband_donk_co_directional_ea
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:402
-[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/donk_co/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_donk_co_directional_west : obj_structure_sign_poster_contraband_donk_co_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:402
@@ -4775,9 +4775,9 @@ public partial class obj_structure_sign_poster_contraband_triumphal_arch_directi
     }
 }
 
-// tg: code/game/objects/effects/posters/contraband.dm:527
-[DmPath("/obj/structure/sign/poster/contraband/mothic_rations"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_poster_contraband_mothic_rations : obj_structure_sign_poster_contraband
+// tg: code/game/objects/effects/posters/contraband.dm:527 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/poster/contraband/mothic_rations")]
+public partial class obj_structure_sign_poster_contraband_mothic_rations
 {
     // tg: code/game/objects/effects/posters/contraband.dm:527
     public obj_structure_sign_poster_contraband_mothic_rations()
@@ -4789,7 +4789,7 @@ public partial class obj_structure_sign_poster_contraband_mothic_rations : obj_s
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:545
-[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_mothic_rations_directional : obj_structure_sign_poster_contraband_mothic_rations
 {
     // tg: code/game/objects/effects/posters/contraband.dm:545
@@ -4800,7 +4800,7 @@ public partial class obj_structure_sign_poster_contraband_mothic_rations_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:545
-[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_mothic_rations_directional_north : obj_structure_sign_poster_contraband_mothic_rations_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:545
@@ -4812,7 +4812,7 @@ public partial class obj_structure_sign_poster_contraband_mothic_rations_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:545
-[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_mothic_rations_directional_south : obj_structure_sign_poster_contraband_mothic_rations_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:545
@@ -4824,7 +4824,7 @@ public partial class obj_structure_sign_poster_contraband_mothic_rations_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:545
-[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_mothic_rations_directional_east : obj_structure_sign_poster_contraband_mothic_rations_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:545
@@ -4836,7 +4836,7 @@ public partial class obj_structure_sign_poster_contraband_mothic_rations_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:545
-[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/mothic_rations/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_mothic_rations_directional_west : obj_structure_sign_poster_contraband_mothic_rations_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:545
@@ -5279,9 +5279,9 @@ public partial class obj_structure_sign_poster_contraband_tipper_cream_soda_dire
     }
 }
 
-// tg: code/game/objects/effects/posters/contraband.dm:599
-[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_poster_contraband_tea_over_tizira : obj_structure_sign_poster_contraband
+// tg: code/game/objects/effects/posters/contraband.dm:599 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira")]
+public partial class obj_structure_sign_poster_contraband_tea_over_tizira
 {
     // tg: code/game/objects/effects/posters/contraband.dm:599
     public obj_structure_sign_poster_contraband_tea_over_tizira()
@@ -5293,7 +5293,7 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira : obj_
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:613
-[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_tea_over_tizira_directional : obj_structure_sign_poster_contraband_tea_over_tizira
 {
     // tg: code/game/objects/effects/posters/contraband.dm:613
@@ -5304,7 +5304,7 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira_direct
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:613
-[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_tea_over_tizira_directional_north : obj_structure_sign_poster_contraband_tea_over_tizira_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:613
@@ -5316,7 +5316,7 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira_direct
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:613
-[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_tea_over_tizira_directional_south : obj_structure_sign_poster_contraband_tea_over_tizira_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:613
@@ -5328,7 +5328,7 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira_direct
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:613
-[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_tea_over_tizira_directional_east : obj_structure_sign_poster_contraband_tea_over_tizira_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:613
@@ -5340,7 +5340,7 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira_direct
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:613
-[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/tea_over_tizira/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_tea_over_tizira_directional_west : obj_structure_sign_poster_contraband_tea_over_tizira_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:613

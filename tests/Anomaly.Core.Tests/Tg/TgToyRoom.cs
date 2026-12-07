@@ -184,6 +184,7 @@ internal sealed class TgToyRoom
         if (SSradio == null)
             Dm.@new<datum_controller_subsystem_radio>(); // M9 slice D: a radio registers its frequencies (radio.dm:168), tg's MC always creates it
             Dm.@new<datum_controller_subsystem_cameras>(); // M10 slice D: a security camera registers itself (camera.dm:124), tg's MC always creates it
+            Dm.@new<datum_controller_subsystem_dynamic>(); // a spellbook's Initialize (prepare_spells) asks SSdynamic for the round's tier (summons.dm:22), tg's MC always creates it
             Waiting.NoSleep(Dm.@new<datum_controller_subsystem_verbs>().Initialize()); // silicons SI4: a human and an AI are given their verbs (human.dm:2, ai.dm:79), tg's MC always creates it
             Dm.@new<datum_controller_subsystem_pai>(); // silicons SI6: a pAI card joins SSpai's card list (card.dm:32), tg's MC always creates it
             Waiting.NoSleep(Dm.@new<datum_controller_subsystem_processing_instruments>().Initialize()); // silicons SI6c: an instrument's song takes its instrument from SSinstruments (_song.dm:182), tg's MC always creates it
@@ -240,6 +241,9 @@ internal sealed class TgToyRoom
         // M6 slice 1: a blood decal starts drying on SSblood_drying (blood.dm:43), which tg's MC always creates.
         if (SSblood_drying == null)
             Dm.@new<datum_controller_subsystem_processing_blood_drying>();
+        // A cult pylon's healing aura processes on SSaura (aura_healing.dm:75), which tg's MC always creates.
+        if (SSaura == null)
+            Dm.@new<datum_controller_subsystem_processing_aura>();
         // M7 slice G1: a solar panel, tracker or control computer registers for COMSIG_SUN_MOVED on SSsun (solar.dm:38), which tg's MC always creates.
         if (SSsun == null)
             Dm.@new<datum_controller_subsystem_sun>();

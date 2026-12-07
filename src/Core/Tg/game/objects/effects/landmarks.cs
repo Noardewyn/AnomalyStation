@@ -530,3 +530,145 @@ public partial class obj_effect_landmark_ruin : obj_effect_landmark
         return base.Destroy(force);
     }
 }
+
+//players that get put in admin jail show up here
+// tg: code/game/objects/effects/landmarks.dm:392
+public partial class obj_effect_landmark_prisonwarp : obj_effect_landmark
+{
+    // tg: code/game/objects/effects/landmarks.dm:396
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.prisonwarp, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/game/objects/effects/landmarks.dm:401
+public partial class obj_effect_landmark_ert_spawn : obj_effect_landmark
+{
+    // tg: code/game/objects/effects/landmarks.dm:405
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.emergencyresponseteamspawn, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/game/objects/effects/landmarks.dm:428
+public partial class obj_effect_landmark_thunderdome_observe : obj_effect_landmark_thunderdome
+{
+    // tg: code/game/objects/effects/landmarks.dm:432
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.tdomeobserve, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/game/objects/effects/landmarks.dm:437
+public partial class obj_effect_landmark_thunderdome_one : obj_effect_landmark_thunderdome
+{
+    // tg: code/game/objects/effects/landmarks.dm:441
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.tdome1, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/game/objects/effects/landmarks.dm:446
+public partial class obj_effect_landmark_thunderdome_two : obj_effect_landmark_thunderdome
+{
+    // tg: code/game/objects/effects/landmarks.dm:450
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.tdome2, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/game/objects/effects/landmarks.dm:455
+public partial class obj_effect_landmark_thunderdome_admin : obj_effect_landmark_thunderdome
+{
+    // tg: code/game/objects/effects/landmarks.dm:459
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.tdomeadmin, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// tg: code/game/objects/effects/landmarks.dm:257
+public partial class obj_effect_landmark_start_wizard : obj_effect_landmark_start
+{
+    // tg: code/game/objects/effects/landmarks.dm:262
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.wizardstart, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+// Must be immediate because players will join before SSatom initializes everything.
+// tg: code/game/objects/effects/landmarks.dm:325
+public partial class obj_effect_landmark_start_new_player : obj_effect_landmark_start
+{
+    // The New() that INITIALIZE_IMMEDIATE(/obj/effect/landmark/start/new_player) defines (__DEFINES/subsystems.dm:96; inline, rules 11.1 (c), (d))
+    // tg: code/game/objects/effects/landmarks.dm:327
+    [DmParams("loc")]
+    public override async DmTask New(params object[] __extra)
+    {
+        object loc = Dm.arg(__extra, 0);
+        await base.New(Dm.forward(__extra, loc));
+        if (!Dm.truthy(Dm.bitand(flags_1, INITIALIZED_1)))
+        {
+            float previous_initialized_value = SSatoms.initialized;
+            SSatoms.initialized = INITIALIZATION_INNEW_MAPLOAD;
+            DmList args = Dm.args(Dm.forward(__extra, loc));
+            args[1] = TRUE;
+            SSatoms.InitAtom(this, FALSE, args);
+            SSatoms.initialized = previous_initialized_value;
+        }
+    }
+
+    // tg: code/game/objects/effects/landmarks.dm:332
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.newplayer_start, loc);
+        return INITIALIZE_HINT_QDEL;
+    }
+}
+
+//Landmark that creates destinations for the navigate verb to path to
+// tg: code/game/objects/effects/landmarks.dm:621
+public partial class obj_effect_landmark_navigate_destination : obj_effect_landmark
+{
+    // tg: code/game/objects/effects/landmarks.dm:626
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        return INITIALIZE_HINT_LATELOAD;
+    }
+
+    // tg: code/game/objects/effects/landmarks.dm:630
+    public override void LateInitialize(params object[] __extra)
+    {
+        if (!Dm.truthy(location))
+        {
+            var A = Dm.locate<obj_machinery_door_airlock>(loc);
+            location = A != null ? format_text(A.name) : get_area_name(this, format_text: TRUE);
+        }
+
+        GLOB.navigate_destinations[loc] = location;
+
+        qdel(this);
+    }
+}

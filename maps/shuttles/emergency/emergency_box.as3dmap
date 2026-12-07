@@ -1,0 +1,197 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_box.dmm tg 1d99bd7f
+size 11 22 1
+chunk 32
+default /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,22: /turf/template_noop | /area/template_noop
+2,22: /turf/template_noop | /area/template_noop
+4,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+5,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+7,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+10,22: /turf/template_noop | /area/template_noop
+11,22: /turf/template_noop | /area/template_noop
+1,21: /turf/template_noop | /area/template_noop
+3,21: /turf/closed/wall/mineral/titanium/interior | /area/shuttle/escape
+4,21: /obj/structure/table | /obj/machinery/recharger | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,21: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,21: /obj/machinery/computer/emergency_shuttle | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+7,21: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,21: /obj/structure/table | /obj/item/storage/medkit/regular{pixel_x = 2; pixel_y = 3} | /obj/item/crowbar | /obj/item/storage/medkit/fire | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,21: /turf/closed/wall/mineral/titanium/interior | /area/shuttle/escape
+11,21: /turf/template_noop | /area/template_noop
+1,20: /turf/template_noop | /area/template_noop
+3,20: /obj/machinery/computer/atmos_alert{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,20: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,20: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,20: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,20: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,20: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,20: /obj/machinery/computer/security{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,20: /turf/template_noop | /area/template_noop
+1,19: /turf/template_noop | /area/template_noop
+3,19: /obj/machinery/computer/crew{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,19: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,19: /obj/item/radio/intercom/directional/south | /obj/machinery/camera/autoname | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,19: /obj/machinery/button/flasher{id = "cockpit_flasher"; pixel_x = 6; pixel_y = -24} | /obj/machinery/light/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,19: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,19: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,19: /obj/machinery/computer/communications{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,19: /turf/template_noop | /area/template_noop
+7,18: /obj/machinery/door/airlock/public/glass{name = "Emergency Shuttle Cockpit"} | /obj/effect/mapping_helpers/airlock/access/all/command/general | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,17: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,17: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,17: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+5,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,17: /obj/machinery/flasher/directional/north{id = "cockpit_flasher"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+7,17: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,17: /obj/machinery/light/directional/north | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,17: /obj/structure/closet/emcloset | /obj/machinery/status_display/evac/directional/north | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+10,17: /obj/structure/table | /obj/item/storage/medkit/fire | /obj/item/storage/medkit/regular{pixel_x = 2; pixel_y = 3} | /obj/item/crowbar | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,16: /obj/machinery/button/flasher{id = "shuttle_flasher"; pixel_x = -24; pixel_y = -6} | /obj/machinery/flasher/directional/west{id = "shuttle_flasher"} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,16: /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,16: /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+5,16: /obj/machinery/door/airlock/public/glass{name = "Emergency Shuttle Brig"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/mineral/titanium | /area/shuttle/escape/brig
+6,16: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,16: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,16: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,16: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,16: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+1,15: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+2,15: /obj/machinery/camera/autoname | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,15: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,15: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+5,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,15: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+7,15: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,15: /obj/structure/table | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,15: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+5,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,14: /obj/structure/table | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+7,14: /obj/structure/table | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,14: /obj/structure/table | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,14: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,14: /obj/machinery/camera/autoname{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+1,13: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/docking_port/mobile/emergency{name = "Box emergency shuttle"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,13: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,13: /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,13: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,13: /obj/machinery/wall_healer/free/directional/north{use_power = 0} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,13: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,13: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,13: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,13: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,13: /obj/structure/extinguisher_cabinet/directional/east | /obj/machinery/light/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,12: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,12: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,12: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,12: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,12: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,12: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,12: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,12: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,12: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+1,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,11: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,11: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,11: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,11: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,11: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,11: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,10: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,10: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,10: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,10: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,10: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,10: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,9: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,9: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,9: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,8: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,8: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,8: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,8: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,8: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,8: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+8,8: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+9,8: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,8: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+1,7: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,7: /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,7: /obj/machinery/camera/autoname | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,7: /obj/machinery/light/directional/south | /obj/machinery/status_display/evac/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,7: /obj/structure/extinguisher_cabinet/directional/east | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,6: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Cargo"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+7,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,6: /obj/machinery/door/airlock/public/glass{name = "Emergency Shuttle Infirmary"} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+9,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+10,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,5: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+2,5: /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+3,5: /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+4,5: /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+5,5: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+7,5: /obj/structure/closet/emcloset | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+8,5: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+9,5: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+10,5: /obj/machinery/stasis | /obj/machinery/vitals_reader/directional/east | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+2,4: /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+3,4: /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+4,4: /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+5,4: /obj/machinery/light/small/directional/east | /obj/machinery/camera/autoname{dir = 4} | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+7,4: /obj/machinery/light/small/directional/west | /obj/machinery/camera/autoname{dir = 8} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+8,4: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+9,4: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+10,4: /obj/structure/table | /obj/item/storage/medkit/fire | /obj/item/storage/medkit/regular{pixel_x = 2; pixel_y = 3} | /obj/item/crowbar | /obj/structure/extinguisher_cabinet/directional/east | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+2,3: /obj/structure/closet | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+3,3: /obj/structure/closet | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+4,3: /obj/structure/closet/crate | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+5,3: /obj/structure/closet/crate | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+7,3: /obj/structure/closet/emcloset | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+8,3: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+9,3: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+10,3: /obj/machinery/stasis | /obj/machinery/vitals_reader/directional/east | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+3,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+7,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+8,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+1,1: /turf/template_noop | /area/template_noop
+3,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+7,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+8,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+11,1: /turf/template_noop | /area/template_noop

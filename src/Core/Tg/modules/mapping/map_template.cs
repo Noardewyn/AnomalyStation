@@ -124,10 +124,33 @@ public partial class datum_map_template : datum
     // tg: code/modules/mapping/map_template.dm:109
     public virtual async DmTask<object> load_new_z(object secret = null)
     {
-        // tg: a new z-level of ZTRAITS_AWAY (or ZTRAITS_AWAY_SECRET), the template centered on it, initTemplateBounds and smooth_zlevel
-        Dm.NotTranslated("code/modules/mapping/map_template.dm:109", "load_new_z: the away missions' levels (D108 loads the station level only)");
-        await DmTask.CompletedTask;
-        return FALSE;
+        float x = Dm.round((Dm.world.maxx - width) * 0.5f) + 1;
+        float y = Dm.round((Dm.world.maxy - height) * 0.5f) + 1;
+
+        // ZTRAITS_AWAY and ZTRAITS_AWAY_SECRET (__DEFINES/maps.dm:153,155), expanded inline
+        DmList traits = Dm.truthy(secret)
+            ? Dm.list(Dm.kv(ZTRAIT_AWAY, TRUE), Dm.kv(ZTRAIT_SECRET, TRUE), Dm.kv(ZTRAIT_NOPHASE, TRUE))
+            : Dm.list(Dm.kv(ZTRAIT_AWAY, TRUE));
+        var level = (datum_space_level)await SSmapping.add_new_zlevel(name, traits, contain_turfs: FALSE);
+        var parsed = (datum_parsed_map)await load_map(
+            Dm.file(Dm.str(mappath)),
+            x,
+            y,
+            level.z_value,
+            no_changeturf: Dm.eq(SSatoms.initialized, INITIALIZATION_INSSATOMS) ? TRUE : FALSE,
+            place_on_top: Dm.num(should_place_on_top),
+            new_z: TRUE);
+        DmList bounds = parsed?.bounds;
+        if (bounds == null)
+            return FALSE;
+
+        require_area_resort();
+        //initialize things that are normally initialized after map load
+        await initTemplateBounds(bounds);
+        smooth_zlevel(Dm.world.maxz);
+        log_game(Dm.text("Z-level [] loaded at [],[],[]", name, x, y, Dm.world.maxz));
+
+        return level;
     }
 
     // tg: code/modules/mapping/map_template.dm:135

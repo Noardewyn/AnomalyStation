@@ -1205,70 +1205,70 @@ public partial class datum_round_event_spacevine
 [DmPath("/datum/round_event/wizard"), DmGeneratedOnly]
 public partial class datum_round_event_wizard : datum_round_event { }
 
-// tg: code/modules/events/wizard/aid.dm:14
-[DmPath("/datum/round_event/wizard/robelesscasting"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_robelesscasting : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/aid.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/robelesscasting")]
+public partial class datum_round_event_wizard_robelesscasting { }
 
-// tg: code/modules/events/wizard/aid.dm:42
-[DmPath("/datum/round_event/wizard/improvedcasting"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_improvedcasting : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/aid.dm:42 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/improvedcasting")]
+public partial class datum_round_event_wizard_improvedcasting { }
 
-// tg: code/modules/events/wizard/blobies.dm:10
-[DmPath("/datum/round_event/wizard/blobies"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_blobies : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/blobies.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/blobies")]
+public partial class datum_round_event_wizard_blobies { }
 
-// tg: code/modules/events/wizard/curseditems.dm:26
-[DmPath("/datum/round_event/wizard/cursed_items"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_cursed_items : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/curseditems.dm:26 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/cursed_items")]
+public partial class datum_round_event_wizard_cursed_items { }
 
-// tg: code/modules/events/wizard/departmentrevolt.dm:19
-[DmPath("/datum/round_event/wizard/deprevolt"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_deprevolt : datum_round_event_wizard
+// tg: code/modules/events/wizard/departmentrevolt.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/deprevolt")]
+public partial class datum_round_event_wizard_deprevolt
 {
     public datum_job_department picked_department; // tg: code/modules/events/wizard/departmentrevolt.dm:19
     public float? announce = 0; // tg: code/modules/events/wizard/departmentrevolt.dm:21
     public float dangerous_nation = 1; // tg: code/modules/events/wizard/departmentrevolt.dm:23
 }
 
-// tg: code/modules/events/wizard/embeddies.dm:21
-[DmPath("/datum/round_event/wizard/embedpocalypse"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_embedpocalypse : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/embeddies.dm:21 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/embedpocalypse")]
+public partial class datum_round_event_wizard_embedpocalypse { }
 
-// tg: code/modules/events/wizard/embeddies.dm:32
-[DmPath("/datum/round_event/wizard/embedpocalypse/sticky"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_embedpocalypse_sticky : datum_round_event_wizard_embedpocalypse { }
+// tg: code/modules/events/wizard/embeddies.dm:32 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/embedpocalypse/sticky")]
+public partial class datum_round_event_wizard_embedpocalypse_sticky { }
 
-// tg: code/modules/events/wizard/fakeexplosion.dm:9
-[DmPath("/datum/round_event/wizard/fake_explosion"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_fake_explosion : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/fakeexplosion.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/fake_explosion")]
+public partial class datum_round_event_wizard_fake_explosion { }
 
-// tg: code/modules/events/wizard/ghost.dm:11
-[DmPath("/datum/round_event/wizard/ghost"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_ghost : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/ghost.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/ghost")]
+public partial class datum_round_event_wizard_ghost { }
 
-// tg: code/modules/events/wizard/ghost.dm:26
-[DmPath("/datum/round_event/wizard/possession"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_possession : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/ghost.dm:26 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/possession")]
+public partial class datum_round_event_wizard_possession { }
 
-// tg: code/modules/events/wizard/greentext.dm:11
-[DmPath("/datum/round_event/wizard/greentext"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_greentext : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/greentext.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/greentext")]
+public partial class datum_round_event_wizard_greentext { }
 
-// tg: code/modules/events/wizard/identity_spoof.dm:17
-[DmPath("/datum/round_event/wizard/identity_spoof"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_identity_spoof : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/identity_spoof.dm:17 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/identity_spoof")]
+public partial class datum_round_event_wizard_identity_spoof { }
 
-// tg: code/modules/events/wizard/imposter.dm:11
-[DmPath("/datum/round_event/wizard/imposter"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_imposter : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/imposter.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/imposter")]
+public partial class datum_round_event_wizard_imposter { }
 
-// tg: code/modules/events/wizard/invincible.dm:11
-[DmPath("/datum/round_event/wizard/invincible"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_invincible : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/invincible.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/invincible")]
+public partial class datum_round_event_wizard_invincible { }
 
-// tg: code/modules/events/wizard/lava.dm:12
-[DmPath("/datum/round_event/wizard/lava"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_lava : datum_round_event_wizard
+// tg: code/modules/events/wizard/lava.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/lava")]
+public partial class datum_round_event_wizard_lava
 {
     public float started = 0; // tg: code/modules/events/wizard/lava.dm:13
 
@@ -1279,16 +1279,16 @@ public partial class datum_round_event_wizard_lava : datum_round_event_wizard
     }
 }
 
-// tg: code/modules/events/wizard/madness.dm:11
-[DmPath("/datum/round_event/wizard/madness"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_madness : datum_round_event_wizard
+// tg: code/modules/events/wizard/madness.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/madness")]
+public partial class datum_round_event_wizard_madness
 {
     public object horrifying_truth; // tg: code/modules/events/wizard/madness.dm:11
 }
 
-// tg: code/modules/events/wizard/magical_rain.dm:12
-[DmPath("/datum/round_event/wizard/magical_rain"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_magical_rain : datum_round_event_wizard
+// tg: code/modules/events/wizard/magical_rain.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/magical_rain")]
+public partial class datum_round_event_wizard_magical_rain
 {
     public float started = 0; // tg: code/modules/events/wizard/magical_rain.dm:13
 
@@ -1299,9 +1299,9 @@ public partial class datum_round_event_wizard_magical_rain : datum_round_event_w
     }
 }
 
-// tg: code/modules/events/wizard/object_rain.dm:43
-[DmPath("/datum/round_event/wizard/object_rain"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_object_rain : datum_round_event_wizard
+// tg: code/modules/events/wizard/object_rain.dm:43 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/object_rain")]
+public partial class datum_round_event_wizard_object_rain
 {
     public object target_region; // tg: code/modules/events/wizard/object_rain.dm:45
     public float max_things_per_second = 3; // tg: code/modules/events/wizard/object_rain.dm:47
@@ -1321,9 +1321,9 @@ public partial class datum_round_event_wizard_object_rain : datum_round_event_wi
     }
 }
 
-// tg: code/modules/events/wizard/object_rain.dm:92
-[DmPath("/datum/round_event/wizard/object_rain/animal"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_object_rain_animal : datum_round_event_wizard_object_rain
+// tg: code/modules/events/wizard/object_rain.dm:92 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/object_rain/animal")]
+public partial class datum_round_event_wizard_object_rain_animal
 {
     // tg: code/modules/events/wizard/object_rain.dm:92
     public datum_round_event_wizard_object_rain_animal()
@@ -1332,21 +1332,21 @@ public partial class datum_round_event_wizard_object_rain_animal : datum_round_e
     }
 }
 
-// tg: code/modules/events/wizard/object_rain.dm:111
-[DmPath("/datum/round_event/wizard/object_rain/food"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_object_rain_food : datum_round_event_wizard_object_rain { }
+// tg: code/modules/events/wizard/object_rain.dm:111 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/object_rain/food")]
+public partial class datum_round_event_wizard_object_rain_food { }
 
-// tg: code/modules/events/wizard/object_rain.dm:117
-[DmPath("/datum/round_event/wizard/object_rain/cash"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_object_rain_cash : datum_round_event_wizard_object_rain { }
+// tg: code/modules/events/wizard/object_rain.dm:117 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/object_rain/cash")]
+public partial class datum_round_event_wizard_object_rain_cash { }
 
-// tg: code/modules/events/wizard/object_rain.dm:146
-[DmPath("/datum/round_event/wizard/object_rain/fish"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_object_rain_fish : datum_round_event_wizard_object_rain { }
+// tg: code/modules/events/wizard/object_rain.dm:146 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/object_rain/fish")]
+public partial class datum_round_event_wizard_object_rain_fish { }
 
-// tg: code/modules/events/wizard/petsplosion.dm:51
-[DmPath("/datum/round_event/wizard/petsplosion"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_petsplosion : datum_round_event_wizard
+// tg: code/modules/events/wizard/petsplosion.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/petsplosion")]
+public partial class datum_round_event_wizard_petsplosion
 {
     public float? countdown = 0; // tg: code/modules/events/wizard/petsplosion.dm:52
     public float mobs_duped = 0; // tg: code/modules/events/wizard/petsplosion.dm:53
@@ -1358,42 +1358,42 @@ public partial class datum_round_event_wizard_petsplosion : datum_round_event_wi
     }
 }
 
-// tg: code/modules/events/wizard/race.dm:9
-[DmPath("/datum/round_event/wizard/race"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_race : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/race.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/race")]
+public partial class datum_round_event_wizard_race { }
 
-// tg: code/modules/events/wizard/rpgloot.dm:11
-[DmPath("/datum/round_event/wizard/rpgloot"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_rpgloot : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/rpgloot.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/rpgloot")]
+public partial class datum_round_event_wizard_rpgloot { }
 
-// tg: code/modules/events/wizard/rpgtitles.dm:11
-[DmPath("/datum/round_event/wizard/rpgtitles"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_rpgtitles : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/rpgtitles.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/rpgtitles")]
+public partial class datum_round_event_wizard_rpgtitles { }
 
 // tg: code/modules/events/wizard/shuffle.dm:1
 [DmPath("/datum/round_event/wizard/shuffle"), DmGeneratedOnly, DmInert]
 public partial class datum_round_event_wizard_shuffle : datum_round_event_wizard { }
 
-// tg: code/modules/events/wizard/shuffle.dm:14
-[DmPath("/datum/round_event/wizard/shuffleloc"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_shuffleloc : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/shuffle.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/shuffleloc")]
+public partial class datum_round_event_wizard_shuffleloc { }
 
-// tg: code/modules/events/wizard/shuffle.dm:49
-[DmPath("/datum/round_event/wizard/shufflenames"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_shufflenames : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/shuffle.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/shufflenames")]
+public partial class datum_round_event_wizard_shufflenames { }
 
-// tg: code/modules/events/wizard/shuffle.dm:82
-[DmPath("/datum/round_event/wizard/shuffleminds"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_shuffleminds : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/shuffle.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/shuffleminds")]
+public partial class datum_round_event_wizard_shuffleminds { }
 
-// tg: code/modules/events/wizard/summons.dm:14
-[DmPath("/datum/round_event/wizard/summonguns"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_summonguns : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/summons.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/summonguns")]
+public partial class datum_round_event_wizard_summonguns { }
 
-// tg: code/modules/events/wizard/summons.dm:30
-[DmPath("/datum/round_event/wizard/summonmagic"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_summonmagic : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/summons.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/summonmagic")]
+public partial class datum_round_event_wizard_summonmagic { }
 
-// tg: code/modules/events/wizard/tower_of_babel.dm:11
-[DmPath("/datum/round_event/wizard/tower_of_babel"), DmGeneratedOnly, DmInert]
-public partial class datum_round_event_wizard_tower_of_babel : datum_round_event_wizard { }
+// tg: code/modules/events/wizard/tower_of_babel.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/round_event/wizard/tower_of_babel")]
+public partial class datum_round_event_wizard_tower_of_babel { }

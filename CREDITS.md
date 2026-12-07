@@ -11,10 +11,17 @@ says whose work it uses and under which license.
 - **Art and media** in this repository (3D models, textures, interface images, screenshots): licensed under
   [CC BY-SA 3.0](LICENSE-ASSETS); see that file for exactly which folders it covers.
 
+## Graphite Ember HUD
+
+Tomahawk101 drew the Graphite Ember atlas. The state layout and animation timing follow the /tg/station contributors'
+[Midnight HUD](https://github.com/tgstation/tgstation/blob/1d99bd7f/icons/hud/screen_midnight.dmi) at snapshot `1d99bd7f`.
+The atlas is covered by [CC BY-SA 3.0](LICENSE-ASSETS).
+
 ## /tg/station
 
 Most of the game's logic is translated from [/tg/station](https://github.com/tgstation/tgstation) (snapshot
 `1d99bd7f`), copyright the tgstation contributors. Each translated file names its tg source.
+The Wizard spellbook displays the same tgstation action icons as the granted HUD buttons.
 
 - **Code:** GNU AGPL v3 (tg code after 2014-12-31; earlier code GNU GPL v3). Parts of tgui are under MIT, as marked
   in tg. Translated code stays under the AGPL.
@@ -34,6 +41,10 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
   [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) 2.0.3 soundfont by S. Christian Collins, whose
   GeneralUser GS License v2.0 allows its use in music and software, commercial included. The renders keep the tg
   files' license (CC BY-SA 3.0); the folder's `SOURCE.txt` says how they were made.
+- **Reused for the port's own floor spills** (same license as above): the chlorine and fluorine clouds use the
+  `nitryl_old` and `chem_gas_old` states of `icons/effects/atmospherics.dmi`; powder piles use `dust` and `ash` of
+  `icons/obj/debris.dmi` and `flour` of `icons/effects/tomatodecal.dmi`; dry pours use `light_dust_cloud` of
+  `icons/effects/effects.dmi` and `sound/effects/rustle/rustle1.ogg`.
 - Content whose license forbids commercial use is not ported: code tg marks as derived from Goonstation
   (CC BY-NC-SA 3.0), and Cards Against Spess (`code/modules/cards/deck/cas.dm`, a parody of Cards Against Humanity
   with CC BY-NC-SA 2.0 card texts).

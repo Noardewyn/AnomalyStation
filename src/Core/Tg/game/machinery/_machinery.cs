@@ -1391,18 +1391,24 @@ public partial class obj_machinery : obj
         foreach (object component_part in Dm.each(part_count))
         {
             string part_name;
+            object html_icon;
+            object icon_state;
             //infer name & icon of part. stacks are just type paths so we have to get their initial values
             if (Dm.ispath(component_part, typeof(obj_item_stack)))
+            {
                 part_name = Dm.str(Dm.initial(component_part, (obj_item_stack p) => p.singular_name));
+                html_icon = Dm.initial(component_part, (obj_item_stack p) => p.icon);
+                icon_state = Dm.initial(component_part, (obj_item_stack p) => p.icon_state);
+            }
             else
             {
                 obj_item part = (obj_item)component_part;
                 part_name = part.name;
+                html_icon = part.icon;
+                icon_state = part.icon_state;
             }
             //merge icon & name into text
-            // [icon2html(html_icon, user, icon_state)] before the count: the part's picture in the chat line
-            Dm.Deferred("code/game/machinery/_machinery.dm:1235", "display_parts: icon2html(html_icon, user, icon_state), the part's icon in the chat line (chat icons, later by the owner)");
-            text += span_notice(I18n.T("[] []\\s.", part_count[component_part], part_name));
+            text += span_notice(Dm.text("[] []", icon2html(html_icon, user, icon_state), I18n.T("[] []\\s.", part_count[component_part], part_name)));
         }
 
         return text;

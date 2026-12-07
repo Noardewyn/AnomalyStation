@@ -1488,9 +1488,9 @@ public partial class obj_item_paper_fluff_ruins_film_studio_layoff : obj_item_pa
 [DmPath("/obj/item/paper/fluff/ruins/forgottenship"), DmGeneratedOnly]
 public partial class obj_item_paper_fluff_ruins_forgottenship : obj_item_paper_fluff_ruins { }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60
-[DmPath("/obj/item/paper/fluff/ruins/forgottenship/password"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_fluff_ruins_forgottenship_password : obj_item_paper_fluff_ruins_forgottenship
+// tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/fluff/ruins/forgottenship/password")]
+public partial class obj_item_paper_fluff_ruins_forgottenship_password
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:60
     public obj_item_paper_fluff_ruins_forgottenship_password()
@@ -3391,9 +3391,9 @@ public partial class obj_item_paper_crumpled_ruins_derelict_sulaco_captain : obj
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:651
-[DmPath("/obj/item/paper/crumpled/ruins/note_institute"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_crumpled_ruins_note_institute : obj_item_paper_crumpled_ruins
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:651 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/crumpled/ruins/note_institute")]
+public partial class obj_item_paper_crumpled_ruins_note_institute
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:651
     public obj_item_paper_crumpled_ruins_note_institute()
@@ -3510,9 +3510,9 @@ public partial class obj_item_paper_pamphlet_gateway : obj_item_paper_pamphlet
     }
 }
 
-// tg: code/modules/awaymissions/pamphlet.dm:51
-[DmPath("/obj/item/paper/pamphlet/cybernetics"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_pamphlet_cybernetics : obj_item_paper_pamphlet
+// tg: code/modules/awaymissions/pamphlet.dm:51 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/pamphlet/cybernetics")]
+public partial class obj_item_paper_pamphlet_cybernetics
 {
     public obj_item_organ_heart_cybernetic sample; // tg: code/modules/awaymissions/pamphlet.dm:56
 
@@ -3763,9 +3763,9 @@ public partial class obj_item_paper_natural : obj_item_paper
     }
 }
 
-// tg: code/modules/reagents/chemistry/recipes/special.dm:231
-[DmPath("/obj/item/paper/secretrecipe"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_secretrecipe : obj_item_paper
+// tg: code/modules/reagents/chemistry/recipes/special.dm:231 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/secretrecipe")]
+public partial class obj_item_paper_secretrecipe
 {
     public DmList possible_recipes; // tg: code/modules/reagents/chemistry/recipes/special.dm:233
 

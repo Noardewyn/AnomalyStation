@@ -100,7 +100,7 @@ public class SyndicateN1cTests
         Assert.All(controls, c => Assert.False(InertSeam.IsInertType(c.GetType()) || InertSeam.IsInertType(c.typepath), c.GetType().Name));
         // an event of a type not ported is set aside, as tg sets aside an event of another kind of map (DV380)
         Assert.True(r.In(() => SSevents.nonrunning_events_by_name.len) > 0);
-        Assert.Contains("Robeless Casting", r.In(() => Dm.each(SSevents.nonrunning_events_by_name).Select(Dm.str).ToList())); // a wizard event (the meteors came with gaps E2b)
+        Assert.Contains("Chasmic Earthquake", r.In(() => Dm.each(SSevents.nonrunning_events_by_name).Select(Dm.str).ToList())); // an event not ported yet (the wizard events, "Robeless Casting" among them, are ported now; the meteors came with gaps E2b)
     }
 
     [Fact]

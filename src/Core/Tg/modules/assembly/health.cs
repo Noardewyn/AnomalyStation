@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (gaps AS1, D333): the health sensor, scanning the mob it is carried by (or the holder of its wires) on SSobj
 // and pulsing with the triple beep once that mob's health falls to crit or death (its target), the "HP: x%" maptext it shows
-// while a living mob holds it, its window ("HealthSensor"). The beep line's chat icon (icon2html) is left out, as at the other
-// icon2html sites (the chat icons, not-translated.md section 76). The var block is generated (D111).
+// while a living mob holds it, its window ("HealthSensor"). The var block is generated (D111).
 
 // tg: code/modules/assembly/health.dm:1
 public partial class obj_item_assembly_health : obj_item_assembly
@@ -97,8 +96,7 @@ public partial class obj_item_assembly_health : obj_item_assembly
 
         //do the pulse & the scan
         await pulse();
-        // [icon2html(src, hearers(src))]: the chat icons (section 76)
-        audible_message(span_infoplain(I18n.T("*beep* *beep* *beep*")));
+        audible_message(span_infoplain(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep* *beep* *beep*"))));
         playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
         toggle_scan();
         return null;

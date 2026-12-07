@@ -121,9 +121,8 @@ public sealed class GuidebookNavigator
         if (string.IsNullOrEmpty(anchor) || page < 0 || page >= _data.Pages.Count)
             return 0;
         List<GuidebookSection> sections = _data.Pages[page].Sections;
-        int found = sections.FindIndex(s => s.Anchor == anchor);
-        if (found < 0)
-            found = sections.FindIndex(s => string.Equals(s.Anchor, anchor, StringComparison.OrdinalIgnoreCase));
-        return found >= 0 ? found : 0;
+        // as written, its legacy decoding or another case: pages are downloaded one by one, so a link to a page downloaded later is not fixed when written
+        string real = GuidebookBuilder.RealAnchor(sections.Select(s => s.Anchor).ToList(), anchor);
+        return real == null ? 0 : Math.Max(0, sections.FindIndex(s => s.Anchor == real));
     }
 }

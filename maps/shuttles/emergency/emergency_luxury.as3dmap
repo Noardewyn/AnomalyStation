@@ -1,0 +1,505 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_luxury.dmm tg 1d99bd7f
+size 29 20 1
+chunk 32
+default /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/luxury
+
+[chunk 1 1 1]
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+3,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+4,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+5,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+7,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+8,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+9,20: /obj/machinery/door/airlock/external/ruin{name = "Economy-Class"} | /turf/open/floor/plating | /area/shuttle/escape
+10,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+11,20: /obj/effect/mapping_helpers/airlock/access/all/security/general | /obj/machinery/door/airlock/security/glass{name = "Escape Shuttle Cell"} | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+12,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+13,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+14,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+15,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+17,20: /obj/docking_port/mobile/emergency{dir = 2; name = "Luxurious Emergency Shuttle"} | /obj/machinery/scanner_gate/luxury_shuttle | /obj/machinery/door/airlock/silver{name = "First Class"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+19,20: /obj/machinery/scanner_gate/luxury_shuttle | /obj/machinery/door/airlock/silver{name = "First Class"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+1,19: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,19: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,19: /obj/structure/reagent_dispensers/fueltank/large | /obj/effect/decal/cleanable/cobweb | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+4,19: /obj/structure/ore_box | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+5,19: /obj/structure/closet/crate/large | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/maintenance/eight | /turf/open/floor/iron | /area/shuttle/escape
+6,19: /obj/structure/closet/crate/large | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/maintenance/eight | /turf/open/floor/iron | /area/shuttle/escape
+7,19: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/large | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/structure/window/reinforced/spawner/directional/east | /obj/item/toy/plush/rouny{name = "rouny plushie"} | /turf/open/floor/iron | /area/shuttle/escape
+8,19: /obj/structure/chair/comfy/shuttle | /obj/machinery/light/small/directional/north | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/plating | /area/shuttle/escape
+9,19: /turf/open/floor/plating | /area/shuttle/escape
+10,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+11,19: /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+12,19: /obj/structure/chair/comfy/shuttle | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+13,19: /obj/structure/chair/comfy/shuttle | /obj/structure/reagent_dispensers/wall/peppertank/directional/north | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+14,19: /obj/structure/chair/comfy/shuttle | /obj/machinery/wall_healer/free/directional/north | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+15,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+16,19: /obj/machinery/light/directional/north | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,19: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+18,19: /obj/item/kirbyplants/random | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+19,19: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+20,19: /obj/machinery/light/directional/north | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+21,19: /obj/machinery/wall_healer/free/directional/north | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+22,19: /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+23,19: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+24,19: /obj/structure/table/wood/fancy/black | /obj/item/storage/fancy/cigarettes/cigars/havana{pixel_y = 5} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,19: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+26,19: /obj/machinery/light/floor | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+27,19: /obj/structure/chair/comfy/teal{dir = 4} | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+28,19: /obj/machinery/computer/crew{dir = 8} | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+29,19: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+1,18: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,18: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,18: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/engineering/electrical | /obj/effect/decal/cleanable/blood/gibs/robot_debris | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/blood/oil | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+4,18: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/preopen | /obj/effect/decal/cleanable/blood/gibs/robot_debris | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/blood/oil | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+5,18: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/engineering | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+6,18: /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/medical | /obj/item/reagent_containers/applicator/pill/maintenance | /obj/item/reagent_containers/applicator/pill/maintenance | /obj/item/reagent_containers/applicator/pill/maintenance | /obj/item/reagent_containers/applicator/pill/maintenance | /obj/item/reagent_containers/applicator/pill/maintenance | /obj/item/reagent_containers/applicator/pill/maintenance | /obj/item/reagent_containers/applicator/pill/maintenance | /obj/item/reagent_containers/applicator/pill/maintenance | /turf/open/floor/iron | /area/shuttle/escape
+7,18: /obj/structure/girder | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron | /area/shuttle/escape
+8,18: /obj/item/stack/tile/iron/base | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+9,18: /turf/open/floor/iron | /area/shuttle/escape
+10,18: /obj/machinery/door/airlock/security/glass{name = "Escape Shuttle Cell"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+11,18: /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+12,18: /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+13,18: /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+14,18: /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+15,18: /obj/machinery/scanner_gate/luxury_shuttle | /obj/effect/mapping_helpers/airlock/access/all/security/general | /obj/machinery/door/airlock/security/glass{name = "Escape Shuttle Cell"} | /turf/open/indestructible/white | /area/shuttle/escape/brig
+16,18: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,18: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,18: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,18: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,18: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+21,18: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+22,18: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+23,18: /obj/machinery/door/airlock/silver{name = "Flight Control"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+24,18: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,18: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+26,18: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+27,18: /obj/structure/chair/comfy/teal{dir = 4} | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+28,18: /obj/machinery/computer/communications{dir = 8} | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+29,18: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+1,17: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,17: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,17: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/engineering/electrical | /obj/effect/decal/cleanable/blood/gibs/robot_debris | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+4,17: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/engineering | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/item/extinguisher/crafted | /turf/open/floor/iron | /area/shuttle/escape
+5,17: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/preopen | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron | /area/shuttle/escape
+6,17: /obj/effect/spawner/random/maintenance/eight | /obj/structure/closet/crate/engineering | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+7,17: /obj/structure/girder | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+8,17: /obj/effect/decal/cleanable/generic | /obj/effect/decal/cleanable/glass | /turf/open/floor/iron | /area/shuttle/escape
+9,17: /obj/machinery/light/small/directional/east | /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+10,17: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+11,17: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/machinery/light/directional/west | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+12,17: /obj/structure/table/wood/fancy/purple | /obj/item/restraints/handcuffs | /obj/machinery/recharger | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+13,17: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+14,17: /turf/open/floor/carpet/red | /area/shuttle/escape/brig
+15,17: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+16,17: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,17: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,17: /obj/effect/spawner/random/entertainment/arcade{loot = list(/obj/machinery/computer/arcade/orion_trail=49,/obj/machinery/computer/arcade/battle=49,/obj/machinery/computer/arcade/amputation=25)} | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+19,17: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+20,17: /obj/effect/spawner/random/entertainment/arcade | /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+21,17: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+22,17: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+23,17: /obj/machinery/door/airlock/silver{name = "Flight Control"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+24,17: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,17: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+26,17: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+27,17: /obj/structure/chair/comfy/teal{dir = 4} | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+28,17: /obj/machinery/computer/emergency_shuttle{dir = 8} | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+29,17: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+1,16: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,16: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,16: /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+4,16: /obj/effect/decal/cleanable/blood/oil/slippery | /obj/structure/door_assembly | /obj/item/stack/tile/iron/base | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+5,16: /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+6,16: /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+7,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+8,16: /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron | /area/shuttle/escape
+9,16: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+10,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+11,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+12,16: /obj/machinery/vending/boozeomat | /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+13,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+14,16: /obj/machinery/door/airlock/security/glass{name = "Escape Shuttle Cell"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /obj/machinery/scanner_gate/luxury_shuttle | /turf/open/indestructible/white | /area/shuttle/escape/brig
+15,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/brig
+16,16: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,16: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,16: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,16: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,16: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+21,16: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+22,16: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+23,16: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+24,16: /obj/structure/table/wood/fancy/black | /obj/machinery/recharger | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,16: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+26,16: /obj/machinery/light/floor | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+27,16: /obj/structure/chair/comfy/teal{dir = 4} | /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+28,16: /obj/machinery/computer/station_alert{dir = 8} | /turf/open/floor/mineral/diamond | /area/shuttle/escape/luxury
+29,16: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+1,15: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,15: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,15: /obj/effect/spawner/random/maintenance/six | /obj/structure/closet/crate/engineering | /obj/effect/turf_decal/delivery | /turf/open/floor/iron | /area/shuttle/escape
+4,15: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating | /area/shuttle/escape
+5,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+6,15: /obj/effect/spawner/random/maintenance/six | /obj/structure/closet/crate/trashcart/filled | /obj/effect/turf_decal/loading_area | /turf/open/floor/iron | /area/shuttle/escape
+7,15: /obj/effect/spawner/random/maintenance/six | /obj/structure/closet/crate/trashcart/filled | /obj/effect/turf_decal/loading_area | /turf/open/floor/iron | /area/shuttle/escape
+8,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+9,15: /obj/item/stack/tile/iron/base | /turf/open/floor/plating | /area/shuttle/escape
+11,15: /obj/structure/table/wood/fancy/black | /obj/machinery/chem_dispenser/drinks/beer/fullupgrade{dir = 4; pixel_y = 0} | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+12,15: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+13,15: /obj/machinery/light/directional/north | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+14,15: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+15,15: /obj/machinery/door/window/left/directional/east | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+16,15: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,15: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,15: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+19,15: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+20,15: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+21,15: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+22,15: /obj/machinery/light/directional/east | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+1,14: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,14: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,14: /obj/effect/spawner/random/maintenance/six | /obj/structure/closet/crate/engineering | /obj/effect/turf_decal/delivery | /obj/machinery/light/small/directional/west | /turf/open/floor/iron | /area/shuttle/escape
+4,14: /obj/item/stack/tile/iron/base | /turf/open/floor/plating | /area/shuttle/escape
+5,14: /obj/effect/decal/cleanable/generic | /turf/open/floor/iron | /area/shuttle/escape
+6,14: /obj/effect/decal/cleanable/glass | /turf/open/floor/plating | /area/shuttle/escape
+7,14: /turf/open/floor/iron | /area/shuttle/escape
+8,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+9,14: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron | /area/shuttle/escape
+11,14: /obj/structure/table/wood/fancy/black | /obj/item/storage/box/drinkingglasses | /obj/item/storage/box/drinkingglasses | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+12,14: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+13,14: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+14,14: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+15,14: /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+16,14: /obj/structure/chair/stool/bar{can_buckle = 1; dir = 8; name = "buckleable bar stool"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,14: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,14: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,14: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,14: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+21,14: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+22,14: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+23,14: /obj/machinery/door/airlock/silver{name = "Medical"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+24,14: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,14: /obj/structure/closet/crate/freezer | /obj/item/reagent_containers/blood | /obj/item/reagent_containers/blood | /obj/item/reagent_containers/blood/a_minus | /obj/item/reagent_containers/blood/b_minus{pixel_x = -4; pixel_y = 4} | /obj/item/reagent_containers/blood/b_plus{pixel_x = 1; pixel_y = 2} | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/o_plus{pixel_x = -2; pixel_y = -1} | /obj/item/reagent_containers/blood/random | /obj/item/reagent_containers/blood/random | /obj/item/reagent_containers/blood/a_plus | /obj/item/reagent_containers/blood/random | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+26,14: /obj/structure/table | /obj/item/storage/medkit/advanced | /obj/item/storage/medkit/regular | /obj/item/storage/medkit/fire | /obj/item/reagent_containers/cup/bottle/epinephrine{pixel_x = 6} | /obj/item/reagent_containers/cup/bottle/multiver{pixel_x = -3} | /obj/item/reagent_containers/cup/bottle/epinephrine{pixel_x = -3; pixel_y = 8} | /obj/item/reagent_containers/cup/bottle/multiver{pixel_x = 6; pixel_y = 8} | /obj/item/reagent_containers/syringe/epinephrine{pixel_x = 3; pixel_y = -2} | /obj/item/reagent_containers/syringe/epinephrine{pixel_x = 3; pixel_y = -2} | /obj/item/reagent_containers/syringe/epinephrine{pixel_x = 3; pixel_y = -2} | /obj/item/storage/medkit/brute | /obj/machinery/light/directional/north | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+27,14: /obj/machinery/wall_healer/free/directional/north | /obj/machinery/iv_drip | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+28,14: /obj/machinery/stasis | /obj/machinery/vitals_reader/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+1,13: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,13: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,13: /obj/structure/frame/machine | /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/shuttle/escape
+4,13: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+5,13: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /turf/open/floor/plating | /area/shuttle/escape
+6,13: /turf/open/floor/iron | /area/shuttle/escape
+7,13: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/plating | /area/shuttle/escape
+8,13: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+9,13: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+11,13: /obj/structure/table/wood/fancy/black | /obj/machinery/chem_dispenser/drinks/fullupgrade{dir = 4; pixel_y = 0} | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+12,13: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+13,13: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+14,13: /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+15,13: /obj/structure/table/wood/fancy/black | /obj/item/storage/box/fireworks/dangerous | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+16,13: /obj/structure/chair/stool/bar{can_buckle = 1; dir = 8; name = "buckleable bar stool"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,13: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,13: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+19,13: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+20,13: /obj/effect/spawner/random/entertainment/arcade | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+21,13: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+22,13: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+23,13: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+24,13: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,13: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+26,13: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+27,13: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+28,13: /obj/machinery/stasis | /obj/machinery/vitals_reader/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+1,12: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,12: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,12: /obj/structure/girder | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/structure/grille/broken | /turf/open/floor/plating | /area/shuttle/escape
+4,12: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+5,12: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+6,12: /obj/effect/decal/cleanable/generic | /obj/effect/decal/cleanable/vomit/old | /obj/item/stack/ore/glass | /turf/open/floor/iron | /area/shuttle/escape
+7,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+8,12: /obj/item/stack/tile/iron/base | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+9,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+12,12: /obj/structure/table/wood/fancy/black | /obj/item/reagent_containers/cup/glass/bottle/champagne{pixel_x = 7; pixel_y = 11} | /obj/item/rag{pixel_x = -6; pixel_y = 4} | /obj/item/reagent_containers/cup/glass/shaker{pixel_x = -7; pixel_y = 11} | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+13,12: /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+14,12: /obj/structure/table/wood/fancy/black | /obj/effect/spawner/random/entertainment/plushie_delux | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+15,12: /obj/structure/table/wood/fancy/black | /obj/item/gun/ballistic/revolver/russian | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+16,12: /obj/structure/chair/stool/bar{can_buckle = 1; dir = 8; name = "buckleable bar stool"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,12: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,12: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,12: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,12: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+21,12: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+22,12: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+23,12: /obj/machinery/door/airlock/silver{name = "Medical"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+24,12: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,12: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+26,12: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+27,12: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+28,12: /obj/machinery/stasis | /obj/machinery/vitals_reader/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+1,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,11: /obj/structure/closet/crate | /obj/effect/turf_decal/delivery | /obj/item/reagent_containers/cup/bucket | /obj/item/mop | /obj/item/reagent_containers/cup/glass/waterbottle | /turf/open/floor/iron | /area/shuttle/escape
+4,11: /obj/effect/decal/cleanable/generic | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+5,11: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass | /turf/open/floor/plating | /area/shuttle/escape
+6,11: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron | /area/shuttle/escape
+7,11: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+8,11: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+9,11: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/blood/oil | /obj/machinery/light/small/directional/east | /turf/open/floor/iron | /area/shuttle/escape
+11,11: /obj/effect/spawner/random/trash/botanical_waste | /obj/structure/closet/crate/bin | /obj/machinery/light/directional/west | /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,11: /obj/structure/chair/stool/bar{can_buckle = 1; dir = 1; name = "buckleable bar stool"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+13,11: /obj/structure/chair/stool/bar{can_buckle = 1; dir = 1; name = "buckleable bar stool"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+14,11: /obj/structure/chair/stool/bar{can_buckle = 1; dir = 1; name = "buckleable bar stool"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+15,11: /obj/structure/chair/stool/bar{can_buckle = 1; dir = 1; name = "buckleable bar stool"} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+16,11: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,11: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+18,11: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+19,11: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+20,11: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+21,11: /obj/structure/musician/piano | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+22,11: /obj/structure/chair/wood{dir = 8} | /obj/machinery/light/small/directional/east | /turf/open/floor/carpet/green | /area/shuttle/escape/luxury
+24,11: /obj/structure/table | /obj/item/scalpel{pixel_y = 12} | /obj/item/circular_saw | /obj/item/retractor{pixel_x = 4} | /obj/item/hemostat{pixel_x = -4} | /obj/item/clothing/gloves/latex | /obj/item/clothing/mask/surgical | /obj/item/surgicaldrill | /obj/item/cautery | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+25,11: /obj/structure/table/optable | /obj/item/surgical_drapes | /obj/machinery/vitals_reader/directional/south | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+26,11: /obj/machinery/light/directional/south | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+27,11: /mob/living/basic/bot/medbot | /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+28,11: /obj/machinery/stasis | /obj/machinery/vitals_reader/directional/east | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape/luxury
+1,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+4,10: /obj/structure/girder | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+5,10: /obj/structure/girder | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+6,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+7,10: /obj/structure/window/spawner/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+8,10: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+9,10: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+10,10: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+11,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+13,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+14,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+15,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+16,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+17,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+18,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+19,10: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+20,10: /obj/machinery/light/directional/east | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+1,9: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,9: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+4,9: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/generic | /obj/effect/decal/cleanable/blood/gibs/robot_debris | /turf/open/floor/iron | /area/shuttle/escape
+5,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+6,9: /obj/item/stack/tile/iron/base | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+7,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+8,9: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass | /obj/item/stack/tile/iron/base | /turf/open/floor/plating | /area/shuttle/escape
+9,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+10,9: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+11,9: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,9: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,9: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+14,9: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+15,9: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+16,9: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+17,9: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,9: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,9: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,9: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+21,9: /obj/machinery/door/airlock/silver{name = "Pool"} | /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+22,9: /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+23,9: /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/spawner/random/structure/closet_private | /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+24,9: /turf/open/floor/holofloor/beach{dir = 4} | /area/shuttle/escape/luxury
+25,9: /obj/machinery/light/directional/north | /turf/open/floor/holofloor/beach/coast{dir = 4} | /area/shuttle/escape/luxury
+26,9: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+27,9: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+28,9: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+1,8: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,8: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,8: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+4,8: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+5,8: /obj/item/shard | /turf/open/floor/iron | /area/shuttle/escape
+6,8: /obj/structure/girder | /turf/open/floor/plating | /area/shuttle/escape
+7,8: /obj/effect/decal/cleanable/generic | /turf/open/floor/iron | /area/shuttle/escape
+8,8: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+9,8: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+10,8: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+11,8: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,8: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,8: /obj/item/food/eggplantparm{pixel_y = 3} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+14,8: /obj/item/food/spaghetti/copypasta{pixel_y = 5} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+15,8: /obj/item/food/enchiladas{pixel_y = 3} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+16,8: /obj/item/food/candiedapple{pixel_y = 6} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+17,8: /obj/item/food/spaghetti/boiledspaghetti{pixel_y = 5} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+18,8: /obj/item/food/cherrycupcake{pixel_y = 2} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+19,8: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,8: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+21,8: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+22,8: /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+23,8: /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+24,8: /turf/open/floor/holofloor/beach{dir = 4} | /area/shuttle/escape/luxury
+25,8: /turf/open/floor/holofloor/beach/coast{dir = 4} | /area/shuttle/escape/luxury
+26,8: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+27,8: /obj/item/bikehorn/rubberducky | /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+28,8: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+1,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,7: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+4,7: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/escape
+5,7: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron | /area/shuttle/escape
+6,7: /obj/item/stack/tile/iron/base | /turf/open/floor/plating | /area/shuttle/escape
+7,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+8,7: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/plating | /area/shuttle/escape
+9,7: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/plating | /area/shuttle/escape
+10,7: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+11,7: /obj/structure/table/wood/fancy/black | /obj/item/gun/energy/laser/luxurypaywall | /obj/item/gun/energy/laser/luxurypaywall{pixel_y = 8} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,7: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,7: /obj/item/food/spaghetti/meatballspaghetti{pixel_y = 5} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+14,7: /obj/item/food/sandwich/notasandwich{pixel_y = 11} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+15,7: /obj/item/food/benedict{pixel_y = 1} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+16,7: /obj/item/food/cakeslice/chocolate{pixel_y = 1} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+17,7: /obj/item/food/candiedapple{pixel_y = 6} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+18,7: /obj/item/food/burger/baconburger{pixel_y = 2} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+19,7: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,7: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+21,7: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/plating | /area/shuttle/escape/luxury
+22,7: /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+23,7: /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+24,7: /turf/open/floor/holofloor/beach{dir = 4} | /area/shuttle/escape/luxury
+25,7: /turf/open/floor/holofloor/beach/coast{dir = 4} | /area/shuttle/escape/luxury
+26,7: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+27,7: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+28,7: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+1,6: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,6: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,6: /obj/structure/grille/broken | /obj/machinery/light/small/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+4,6: /obj/item/stack/tile/iron/base | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+5,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/generic | /turf/open/floor/iron | /area/shuttle/escape
+6,6: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/blood/gibs/robot_debris | /turf/open/floor/iron | /area/shuttle/escape
+7,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+8,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron | /area/shuttle/escape
+9,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass | /turf/open/floor/plating | /area/shuttle/escape
+11,6: /obj/machinery/button/door/indestructible{id = "gimmemoney"; name = "anti-poor shutters control"; pixel_x = -26} | /obj/structure/table/wood/fancy/black | /obj/machinery/recharger | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,6: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,6: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+14,6: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+15,6: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+16,6: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+17,6: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,6: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,6: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,6: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+21,6: /obj/machinery/door/airlock/silver{name = "Pool"} | /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+22,6: /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+23,6: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/rack | /obj/effect/spawner/random/trash/soap | /turf/open/floor/iron/white/herringbone | /area/shuttle/escape/luxury
+24,6: /turf/open/floor/holofloor/beach{dir = 4} | /area/shuttle/escape/luxury
+25,6: /obj/machinery/light/directional/south | /turf/open/floor/holofloor/beach/coast{dir = 4} | /area/shuttle/escape/luxury
+26,6: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+27,6: /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+28,6: /obj/item/clothing/head/collectable/paper | /turf/open/floor/holofloor/beach/water | /area/shuttle/escape/luxury
+1,5: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,5: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+4,5: /obj/machinery/door/airlock{name = "Economy Medical"} | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+5,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+7,5: /obj/effect/decal/cleanable/dirt | /obj/item/shard | /turf/open/floor/iron | /area/shuttle/escape
+8,5: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /turf/open/floor/plating | /area/shuttle/escape
+9,5: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+10,5: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+11,5: /obj/structure/table/wood/fancy/black | /obj/item/gun/energy/laser/luxurypaywall | /obj/item/gun/energy/laser/luxurypaywall{pixel_y = 8} | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,5: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,5: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+14,5: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+15,5: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+16,5: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+17,5: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,5: /obj/structure/chair/comfy/brown | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,5: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,5: /obj/machinery/light/directional/east | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+1,4: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,4: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,4: /obj/structure/frame/machine | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+4,4: /obj/effect/decal/cleanable/chem_pile | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+5,4: /obj/structure/table | /obj/item/knife/kitchen | /obj/item/hatchet | /obj/item/wirecutters{pixel_y = 6} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+6,4: /obj/structure/grille/broken | /obj/effect/decal/cleanable/glass | /obj/item/shard | /turf/open/floor/plating | /area/shuttle/escape
+7,4: /turf/open/floor/iron | /area/shuttle/escape
+8,4: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/plating | /area/shuttle/escape
+9,4: /obj/structure/chair/comfy/shuttle | /obj/structure/window/spawner/directional/north | /turf/open/floor/plating | /area/shuttle/escape
+10,4: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+11,4: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,4: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,4: /obj/item/food/melonfruitbowl{pixel_y = 4} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+14,4: /obj/item/food/khachapuri{pixel_y = 6} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+15,4: /obj/item/food/sandwich/grilled_cheese{pixel_y = 11} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+16,4: /obj/item/food/jelliedtoast/cherry{pixel_y = 6} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+17,4: /obj/item/food/spaghetti/copypasta{pixel_y = 5} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+18,4: /obj/item/food/bearsteak{pixel_y = 6} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+19,4: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,4: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+22,4: /obj/machinery/shower/directional/south | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+23,4: /obj/machinery/shower/directional/south | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+24,4: /obj/machinery/shower/directional/south | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+26,4: /obj/structure/toilet{pixel_y = 8} | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+28,4: /obj/structure/toilet{pixel_y = 8} | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+1,3: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating | /area/shuttle/escape
+2,3: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/shuttle/escape
+3,3: /obj/structure/closet/crate/freezer | /obj/effect/decal/cleanable/blood/old | /obj/item/reagent_containers/cup/glass/bottle/whiskey | /obj/item/reagent_containers/cup/bottle/ethanol | /obj/item/stack/medical/wrap/gauze/improvised | /obj/item/bot_assembly/medbot | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+4,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+5,3: /obj/structure/bed | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+6,3: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/shuttle/escape
+7,3: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass | /obj/item/stack/tile/iron/base | /turf/open/floor/plating | /area/shuttle/escape
+8,3: /obj/effect/decal/cleanable/dirt | /obj/item/stack/ore/glass | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron | /area/shuttle/escape
+9,3: /obj/effect/decal/cleanable/generic | /obj/item/shard | /turf/open/floor/iron | /area/shuttle/escape
+10,3: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+11,3: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,3: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,3: /obj/item/food/spaghetti/pastatomato{pixel_y = 5} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+14,3: /obj/item/food/kebab/tofu{pixel_y = 6} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+15,3: /obj/item/food/honeybun{pixel_y = 1} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+16,3: /obj/item/food/pizza/dank{pixel_y = 5} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+17,3: /obj/item/food/honkdae{pixel_y = 8} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+18,3: /obj/item/food/spaghetti/chowmein{pixel_y = 5} | /obj/structure/table/wood/fancy/black | /turf/open/floor/carpet/red | /area/shuttle/escape/luxury
+19,3: /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,3: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+22,3: /obj/structure/mirror/directional/west | /obj/structure/sink/greyscale{dir = 4; pixel_x = -14} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+23,3: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+24,3: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+26,3: /obj/machinery/door/airlock/silver{name = "Restroom"} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+28,3: /obj/machinery/door/airlock/silver{name = "Restroom"} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+1,2: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+2,2: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/escape
+3,2: /obj/structure/table | /obj/item/healthanalyzer | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+4,2: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/shuttle/escape
+5,2: /obj/structure/bed | /obj/effect/decal/cleanable/dirt | /obj/machinery/vitals_reader/directional/south | /turf/open/floor/plating | /area/shuttle/escape
+6,2: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/shuttle/escape
+7,2: /obj/structure/grille/broken | /obj/effect/spawner/random/maintenance/two | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+8,2: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass | /turf/open/floor/plating | /area/shuttle/escape
+9,2: /obj/machinery/light/small/directional/east | /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/window/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/escape
+10,2: /obj/machinery/door/poddoor/shutters/indestructible/preopen{dir = 4; id = "gimmemoney"} | /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/shuttle/escape/luxury
+11,2: /obj/item/kirbyplants/random | /obj/machinery/light/directional/west | /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+12,2: /obj/machinery/wall_healer/free/directional/south | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+13,2: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+14,2: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+15,2: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+16,2: /obj/structure/chair/comfy/brown{dir = 1} | /obj/machinery/light/directional/south | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+17,2: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+18,2: /obj/structure/chair/comfy/brown{dir = 1} | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+19,2: /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/carpet/orange | /area/shuttle/escape/luxury
+20,2: /turf/open/floor/carpet/blue | /area/shuttle/escape/luxury
+21,2: /obj/machinery/door/airlock/silver{name = "Restrooms"} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+22,2: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+23,2: /obj/machinery/light/directional/south | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+24,2: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+25,2: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+26,2: /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+27,2: /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+28,2: /obj/machinery/light/directional/east | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape/luxury
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+3,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+4,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+5,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+7,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+8,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+9,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape

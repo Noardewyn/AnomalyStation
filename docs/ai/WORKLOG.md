@@ -12,6 +12,108 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-06 — D367: the off-station campaign, the batch's Meta runs and three Server Meta tests fixed
+
+- **Meta**: the Core Meta suites pass. The Server Meta run was stopped part way (the owner asked); of the tests it reached,
+  three failed, all three fixed here. Two of them failed the same way on main before this batch (checked at `c67763f1`).
+- **Monkeys**: CentCom, the ruins and the whiteship bring their own monkey cubes and a monkey recycler; the test counts the
+  station's alone.
+- **M5 breach**: the axe-broken window's two shards are counted anywhere in the world: the drain's wind blows them out
+  through the hole within the second the test waits.
+- **M4b breach**: the fire alarm's siren is a sound token: one play, then updates. The engineer, without godmode, is knocked
+  out by the vacuum; `set_stat`'s `TRAIT_DEAF` has the token mute the siren for him, so no full-vacuum play ever comes. The test
+  takes either the silent vacuum update or that mute.
+- **Open**: the rest of the Server Meta suite is not run; the holodeck spawns did not render in the visual check (not this
+  batch); a runtime "addtimer called with a callback assigned to a qdeleted object" from `electrocute_act` via the Cybersun
+  core's lightning; the cloner, minebot and shuttle blueprint windows were not opened in game.
+
+## 2026-12-06 — D367: the off-station campaign, OS3 (the space ruins' code, first half)
+
+- **Done**: the ten `spaceruin_code/` files of OS3, the lore terminal with its window, the meteor heart with its AI and spine
+  traps, the rest of the chasing spikes, the hollow window spawners, `r_wall/rust` (results in `offstation.md` section 4). A
+  sonnet agent translated, an opus review found no logic bugs; its three findings (two terminal themes, a password regex that
+  missed "X-ray", two line references) are fixed, and the heart and spine tests now go through the real signals.
+- **Worktree**: the campaign works in `D:/GameDev/AnomalyStation-os` (branch `offstation-port`), because main's checkout has
+  other sessions' uncommitted work; `godot/assets/tg` is a copy there, not a junction.
+- **Tests**: build clean, `Offstation` and `Tools.Types` tests pass, the quick run passes. Meta suites wait for the end of the
+  batch (with a visual check in game). The first quick run had 15 OutOfMemory failures: the heap cap sized from the free memory
+  (11 GB then) still ran 16 tests at once; `FittedTestFramework` now lowers xUnit's thread count to the cap (also on main).
+- **OS4 first part** (same day): the rest of `spaceruin_code/`, the old station, the inert small subtypes on the ruin maps
+  (results in `offstation.md`); CAS decks stay inert (D343).
+- **OS4 second part** (same day): the ruin defenders, the experimental cloner, the minebot, with their windows (results in
+  `offstation.md`). The opus review found a `1 to rand()` loop bound re-rolled each pass, an ooze nutrition call widened past
+  the gelatinous ooze, a bare `return` that lost `.`, a human-only cast in the minebot's `attack_hand` and two empty test
+  asserts: all fixed. Open: a minebot already wandering did not switch to mining when told after its tree started (the test
+  sets the command first); not traced, maybe the behaviour-tree engine's blackboard aborts.
+- **OS5** (same day): custom shuttles (results in `offstation.md`). The opus review found a custom area's `previous_areas`
+  left keyed by the replaced turf (now rekeyed in ChangeTurf, with a test) and the ShuttleBlueprints dropdowns picking a
+  shuttle or area by its name, so two "Unnamed Shuttle"s were one (names that repeat now get a number); also DV938, signal
+  handler marks, I18n on the christening, a shared static in the window tests. Open: `remove_turf` tracks a turf it does not
+  listen to, so a second change of it before it rejoins a frame leaves a stale key (tg does the same; rare).
+- **OS6** (same day): CentCom's inert types (results in `offstation.md`). The opus review found the speaking tile searching
+  around itself instead of `usr` (`orange(7)`) and an always-null `SStitle` accessor declared in a turf file (now `__gap`
+  locals, rules 2.5): fixed. The quick run over OS5 and OS6 found only sweeps creating types tg crashes on by design (the
+  baseturf skipovers, the loading bay base area) and an inert-area test whose root went live: fixed, the touched tests pass.
+- **Next**: the batch's Meta suites one at a time, then the visual check in game. Heretic and cult pieces stay out
+  (antagonists not ported).
+
+## 2026-12-05 — D367: the off-station campaign, OS2 (the whiteship and its kin)
+
+- **Done**: `white_ship.dm`, `spaceship_navigation_beacon.dm`, `shuttle_remote.dm`, `special.dm` whole, `admin/fun_balloon.dm`
+  whole with the SentienceFunBalloon window, the Arena's portals, `load_new_z`. Maps converted (scratch folder, new files copied
+  only): the 11 white ships, the 5 ruin shuttles, the Scrapheap with its modules, the Arena with `templates/the_arena`, pod and
+  cramped; the emergency catalogue checked in (it was missing here). `DJstation.toml` and `emergency_scrapheap.toml` mounted.
+  Results in `offstation.md` section 4. The opus review found a slime crash in the luxury gate and the remote's dropped `.`
+  (fixed).
+- **Found**: OS1 broke four Meta core tests (z-level counts, ruin landmarks, mass drivers), and the cyborg mothership's dock
+  CRASHed at boot (its ruin shuttle was not converted); both fixed here. Run the Meta tests after any change to the level list.
+- **Tests**: the build is clean; the quick run passes; the Meta core tests named above and `OffstationShuttlesMetaTests` pass.
+  The Server Meta suite is NOT verified: its one full run had 50 failures, 26 of them OutOfMemory under a 16 GB cap with up
+  to 5 Meta worlds at once (a 12-level world is over 3 GB). One was real (`LavalandLevelTests` counted the cyborg mothership's
+  stackers, fixed). The rest is unchecked: `ShuttleDockCommandTests` (no emergency shuttle at line 21) and
+  `OutpostRoundTests` (the shuttle never docked) may be OOM fallout or real. The rerun was stopped; the owner set it aside.
+- **Test memory**: two uncapped runs froze the owner's machine. Every run is now capped at 12 GB, one test project at a time,
+  16 xUnit threads (`tools/test-quick.sh`, `docs/testing.md`); `MetaWorldGate` counts 5 GB a world (two at once under the cap).
+- **Branch**: the campaign's work is on the local branch `offstation-port` (OS0, OS1 and this package), not main.
+- **Paused** after this package at the owner's word. **Next: OS3** (the space ruins' code, first half per `offstation.md` section 3): start with the hollow window spawners and
+  the rusted reinforced wall (holes in 6 ruins), then `spaceruin_code/` by ruin; the caravan and cyborg mothership dockers are
+  inert on the new ruin shuttles.
+
+## 2026-12-04 — D367: the off-station campaign, OS1 (the space levels)
+
+- **Done**: tg's `SKIP_SPACE_LEVELS` block in SSmapping's Initialize (7 ruin levels, 1 empty, the wilderness branch; the
+  round-start away mission a guard), `space_transition.dm` whole (`setup_map_transitions` is called), the 86 space ruin maps
+  and the DJ station's modules converted (`maps/RandomRuins/SpaceRuins`, the Maps tool's `SpaceRuins` list; converted into a
+  scratch folder with `--allow-bad-paths` because `virtual_domains/meta_central.dmm` has an unknown path, then only the new
+  folder copied, so Meta's edited files stay). DV999 (no mirage border); DV635 is the ice moon's only. Results and the
+  measurement in `offstation.md` section 4: +1.15 GB of settled heap and +6 s of SSmapping's init for the 8 levels.
+- **Fixed on the way**: `FlightSeam.Advance` went on with a dropped body (a thrown player crossing a level edge flew on from the
+  new spot along the old arc, 134 tiles in a tick).
+- **Watch**: the memory. A space turf costs about 2.2 KB; the play server had OOM kills before. A diet for plain space turfs
+  is a separate task if the owner wants it; a map's json can also set `space_ruin_levels` lower (tg's runtimestation does).
+- **Next: OS2** (the whiteship and its kin). The census of the space ruins' inert types (99) is in `offstation.md`; the hollow
+  window spawners and the rusted reinforced wall leave holes in 6 ruins and are the first thing for OS3-OS4.
+
+## 2026-12-04 — D367: the off-station campaign, plan and OS0
+
+- **Done**: the plan `docs/ai/specs/offstation.md` (OS0-OS6; a survey of CentCom, the space levels, the shuttles, Lavaland's
+  leftovers); OS0: the geysers whole (`structures/lavaland/geyser.cs`), the scanner pulse's vent ping (`mineral_scanner.cs`),
+  the stale rows (survival pod stasis, ore generation, the vents, the cascade rift's CentCom arrival now a guard, class C).
+  Tests `Offstation/GeyserTests` (5).
+- **Next: OS1, the space levels.** Facts found: `mapping.cs` Initialize skips tg's `#ifndef SKIP_SPACE_LEVELS` block
+  (`mapping.dm:134-157`) and the `setup_map_transitions()` call (`:171`); `space_transition.cs` has only `set_linkage`
+  (`set_neigbours` is a Deferred; the transition points, `set_cross_linkages`, `set_grid_linkages` and
+  `setup_map_transitions` are untranslated); the station level is CROSSLINKED (`ZTRAITS_STATION`), so linking makes its edges
+  lead to the ruin levels; the edge crossing itself is live (`_open.cs:315-406`, `destination_x/y/z`); the client draws only
+  the viewer's level stack (`Replica.SameStack`), so unlinked levels do not stack visually; tg's `mirage_border` element
+  (the neighbour's strip drawn past an edge) has no client side yet: decide (draw it, or a DV row). tg's defaults are 7 ruin
+  levels and 1 empty (`maps.dm:185-186`); `map_config.cs:204` parses `space_empty_levels` but nothing uses it. The ruin maps:
+  the Maps tool's ruin list is `LavaRuins` (`tools/Anomaly.Tools.Maps/Program.cs:348`, added at `:247` for Meta); add the 87
+  `RandomRuins/SpaceRuins` maps the same way and translate `datums/ruins/space.dm` (557 lines of templates). Measure the
+  server's memory and boot time with the 8 new 255x255 levels (the protocol allows 80 levels). Census the ruins' inert
+  types for OS3-OS4.
+- **Open**: the away missions and the ice moon are outside D367 (not asked yet).
+
 ## 2026-12-02 — D362: the admin tools campaign, slice AD2c (View Tags, the header links) and AD1's small verbs
 
 - **Done:** the View Variables header links (topic.dm:44-147: rotate, adjust damage, item tweaks; the atom's name link is

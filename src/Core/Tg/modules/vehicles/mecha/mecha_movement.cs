@@ -90,7 +90,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 backup.last_pushoff = world.time;
                 step_silent = TRUE;
                 if (Dm.truthy(return_drivers()))
-                    to_chat(occupants, span_info(I18n.T("The [] push off [] to propel yourself.", this, backup)));
+                    to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_info(I18n.T("The [] push off [] to propel yourself.", this, backup))));
             }
             return TRUE;
         }
@@ -193,7 +193,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         {
             if (!Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_MECHA_MESSAGE)))
             {
-                to_chat(occupants, span_warning(I18n.T("Unable to move while connected to the air system port!")));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_warning(I18n.T("Unable to move while connected to the air system port!"))));
                 timer_cooldown_start(COOLDOWN_MECHA_MESSAGE, 2 * SECONDS);
             }
             return FALSE;
@@ -211,7 +211,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         {
             if (!Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_MECHA_MESSAGE)))
             {
-                to_chat(occupants, span_warning(I18n.T("Missing [].", english_list(missing_parts))));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_warning(I18n.T("Missing [].", english_list(missing_parts)))));
                 timer_cooldown_start(COOLDOWN_MECHA_MESSAGE, 2 * SECONDS);
             }
             return FALSE;
@@ -221,7 +221,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         {
             if (!Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_MECHA_MESSAGE)))
             {
-                to_chat(occupants, span_warning(I18n.T("Insufficient power to move!")));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_warning(I18n.T("Insufficient power to move!"))));
                 timer_cooldown_start(COOLDOWN_MECHA_MESSAGE, 2 * SECONDS);
             }
             return FALSE;

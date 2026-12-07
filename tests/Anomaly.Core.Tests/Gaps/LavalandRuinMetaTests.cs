@@ -45,11 +45,11 @@ public class LavalandRuinMetaTests : IClassFixture<MetaWorldFixture>
         {
             var lavaland = Dm.each(SSmapping.levels_by_trait(ZTRAIT_LAVA_RUINS)).Select(z => (int)Dm.num(z)).ToList();
             Assert.Single(lavaland);
-            var landmarks = Dm.each<obj_effect_landmark_ruin>(GLOB.ruin_landmarks).ToList();
+            // Lavaland's: the space ruin levels' ruins have landmarks of their own
+            var landmarks = Dm.each<obj_effect_landmark_ruin>(GLOB.ruin_landmarks).Where(l => (int)l.z == lavaland[0]).ToList();
             foreach (var landmark in landmarks)
                 _output.WriteLine($"{landmark.ruin_template.name} at {landmark.x},{landmark.y},{landmark.z} (cost {landmark.ruin_template.cost})");
             Assert.NotEmpty(landmarks);
-            Assert.All(landmarks, l => Assert.Equal(lavaland[0], (int)l.z));
             Assert.Contains(landmarks, l => l.ruin_template is datum_map_template_ruin_lavaland_hierophant);
             Assert.Contains(landmarks, l => l.ruin_template is datum_map_template_ruin_lavaland_blood_drunk_miner);
             Assert.Contains(landmarks, l => l.ruin_template is datum_map_template_ruin_lavaland_elite_tumor);

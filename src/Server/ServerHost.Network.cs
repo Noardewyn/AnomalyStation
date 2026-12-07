@@ -953,6 +953,8 @@ public sealed partial class ServerHost
             ActionsDone = s.ActionsReceived - (uint)s.PendingActions.Count,
             Access = s.Access,
             HandsBlocked = s.HandsBlocked,
+            ToolPassesSpills = s.ToolPassesSpills,
+            FullPileUnits = s.FullPileUnits,
             MeleeCooldownMs = s.MeleeCooldownMs,
             Body = s.OwnEntity != 0 ? _locomotion.OwnBody(World, s.OwnEntity) : 0,
         };

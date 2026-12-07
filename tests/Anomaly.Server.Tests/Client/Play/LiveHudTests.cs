@@ -1032,6 +1032,36 @@ public class LiveHudTests
         Assert.False(LiveHud.HandMarked(world, left with { Appearance = world.LocalAppearance(other) }));
     }
 
+    [Theory]
+    [InlineData(1920, 1080, HandsArrangement.Split, true, 0)]
+    [InlineData(1920, 1080, HandsArrangement.Together, true, 0)]
+    [InlineData(1100, 620, HandsArrangement.Split, true, 255)]
+    [InlineData(1100, 620, HandsArrangement.Together, true, -255)]
+    [InlineData(680, 440, HandsArrangement.Split, false, 180)]
+    [InlineData(680, 440, HandsArrangement.Together, false, -180)]
+    public void ExtraHandsFollowPrimaryColumnsWithoutMovingTheBeltOrOldHands(int width, int height,
+        HandsArrangement arrangement, bool beltCells, int dock)
+    {
+        var metrics = new HudMetrics(width, height, 1f);
+        var room = dock == 0 ? default : new HudRect(Math.Max(0, dock), 0, width - Math.Abs(dock), height);
+        HandsLayout before = LiveHud.Hands(metrics, true, false, arrangement: arrangement, within: room, beltCells: beltCells);
+        HandsLayout after = LiveHud.Hands(metrics, true, false, arrangement: arrangement, within: room, beltCells: beltCells,
+            thirdHand: true, fourthHand: true);
+        Assert.Equal((before.Left, before.Right, before.Hotbar, before.SplitAt), (after.Left, after.Right, after.Hotbar, after.SplitAt));
+        Assert.Equal(default, before.AdditionalHand(3));
+        Assert.Equal(default, after.AdditionalHand(5));
+        Assert.Equal(after.ExtraLeft.Top, after.ExtraRight.Top);
+        foreach ((HudRect primary, HudRect extra) in new[] { (after.Left, after.AdditionalHand(3)), (after.Right, after.AdditionalHand(4)) })
+        {
+            Assert.True(extra.Width > 0f && extra.Top >= 0f && extra.Bottom < primary.Top);
+            Assert.InRange(extra.Left + extra.Width / 2f - primary.Left - primary.Width / 2f, -0.5f, 0.5f);
+            Assert.InRange(extra.Left, room.Left, dock == 0 ? width : room.Right);
+            Assert.True(extra.Right <= (dock == 0 ? width : room.Right));
+        }
+        for (int cell = 1; cell <= HotbarMessage.CellCount; cell++)
+            Assert.Equal(LiveHud.BarCell(before, cell), LiveHud.BarCell(after, cell));
+    }
+
     [Fact]
     public void AtTheReferenceSizeTheRowIsFullSizeAtTheBottomCentreAndKeepsItsPlacesThroughASwap()
     {
@@ -1690,4 +1720,28 @@ public class LiveHudTests
         Assert.Equal(0.2f, LiveHud.ChipLook(LiveHud.Placed(LiveHudRole.Hunger, humanHud: true, vitals: false), midFade, LiveHudRole.Hunger).Alpha);
         Assert.Equal(0.2f, LiveHud.ChipLook(LiveHud.Placed(LiveHudRole.Hunger, humanHud: false, vitals: true), midFade, LiveHudRole.Hunger).Alpha);
     }
+    [Theory]
+    [InlineData(1920, 1080, true, HandsArrangement.Split)]
+    [InlineData(1920, 1080, true, HandsArrangement.Together)]
+    [InlineData(1280, 720, false, HandsArrangement.Split)]
+    [InlineData(1280, 720, false, HandsArrangement.Together)]
+    public void ExtraHandsAlignWithPrimaryColumnsWithoutMovingAnyHotbarCell(int width, int height,
+        bool belt, HandsArrangement arrangement)
+    {
+        var metrics = new HudMetrics(width, height, 1f) { BeltHotbar = belt };
+        HandsLayout before = LiveHud.Hands(metrics, true, false, arrangement: arrangement);
+        HandsLayout after = LiveHud.Hands(metrics, true, false, arrangement: arrangement, thirdHand: true, fourthHand: true);
+        Assert.Equal((before.Left, before.Right, before.Hotbar), (after.Left, after.Right, after.Hotbar));
+        Assert.Equal(default, before.AdditionalHand(3));
+        Assert.Equal(default, after.AdditionalHand(5));
+        Assert.Equal(after.ExtraLeft.Top, after.ExtraRight.Top);
+        foreach ((HudRect primary, HudRect extra) in new[] { (after.Left, after.ExtraLeft), (after.Right, after.ExtraRight) })
+        {
+            Assert.True(extra.Width > 0 && extra.Top >= 0 && extra.Bottom < primary.Top);
+            Assert.InRange(extra.Left + extra.Width / 2 - primary.Left - primary.Width / 2, -0.5f, 0.5f);
+        }
+        for (int cell = 1; cell <= (belt ? HotbarMessage.CellCount : LiveHud.BarCells); cell++)
+            Assert.Equal(LiveHud.BarCell(before, cell), LiveHud.BarCell(after, cell));
+    }
+
 }

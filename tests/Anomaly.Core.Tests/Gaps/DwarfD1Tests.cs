@@ -72,8 +72,13 @@ public class DwarfD1Tests
         r.In(() =>
         {
             Assert.IsType<datum_species_dwarf>(bob.dna.species);
-            foreach ((string key, float multiplier) in datum_species_dwarf.Physiology)
-                Assert.Equal(multiplier, Dm.num(GET_PHYSIOLOGY(bob, key)), 4);
+            // the stat block, with the sober tier of the dwarven liver on top (D2: stamina 1.12, tools 1/0.9 more)
+            foreach ((string key, float expected) in new[]
+            {
+                (BRUTE, 0.9f), (BURN, 0.9f), (TOX, 0.5f), (OXY, 1.35f), (STAMINA, 1.12f), (PHYS_COEFF_KNOCKDOWN, 0.75f),
+                (PHYS_COEFF_HUNGER_MOD, 1.2f), (PHYS_COEFF_TOOL_SPEED, 1 / 1.15f / 0.9f),
+            })
+                Assert.Equal(expected, Dm.num(GET_PHYSIOLOGY(bob, key)), 4);
             Assert.Equal(1.38f, Dm.num(GET_PHYSIOLOGY(bob, PHYS_COEFF_ELEC_CONDUCTIVITY)), 4); // the species' siemens_coeff
             foreach (string trait in new[] { TRAIT_DWARF, TRAIT_STUBBY_BODY, TRAIT_STRONG_STOMACH, TRAIT_PASSTABLE, TRAIT_USES_SKINTONES })
                 Assert.True(HAS_TRAIT(bob, trait), trait);
@@ -360,7 +365,13 @@ public class DwarfD1Tests
 
         int humanWeld = Weld(), humanWait = Wait(), humanClimb = Climb();
         Become(r, bob, typeof(datum_species_dwarf));
-        r.In(() => Waiting.NoSleep(bob.put_in_active_hand(welder)));
+        // at his shift-start drunkenness (Tier 1) the dwarven liver adds no sober tool penalty (D2): the species' own speed
+        r.In(() =>
+        {
+            Waiting.NoSleep(bob.set_drunk_effect(STOUT_SPAWN_DRUNK));
+            Waiting.NoSleep(((obj_item_organ_liver_dwarf)bob.get_organ_slot(ORGAN_SLOT_LIVER)).update_tier(bob));
+            Waiting.NoSleep(bob.put_in_active_hand(welder));
+        });
         int dwarfWeld = Weld(), dwarfWait = Wait(), dwarfClimb = Climb();
         string times = $"weld {humanWeld}/{dwarfWeld} wait {humanWait}/{dwarfWait} climb {humanClimb}/{dwarfClimb}";
 

@@ -106,8 +106,10 @@ public class LavalandLevelTests
             MapJoinTests.MapConfig("metastation", MetaServer.Folder(), noInterest: true), strict: false);
         using (w.World.Enter())
         {
-            // Meta's cargo stacker and the labour shuttle's collection unit each have the console of their area
-            var consoles = Dm.each<obj_machinery_mineral_stacking_unit_console>(Dm.world).ToList();
+            // Meta's cargo stacker and the labour shuttle's collection unit each have the console of their area (the space ruins'
+            // cyborg mothership has stackers of its own)
+            var consoles = Dm.each<obj_machinery_mineral_stacking_unit_console>(Dm.world)
+                .Where(c => !Dm.truthy(SSmapping.level_trait(c.z, ZTRAIT_SPACE_RUINS))).ToList();
             Assert.Equal(2, consoles.Count);
             Assert.All(consoles, c => Assert.Same(c, c.machine.console));
             Assert.Single(consoles, c => c.machine is obj_machinery_mineral_stacking_machine_laborstacker);
@@ -118,12 +120,14 @@ public class LavalandLevelTests
             var laborShuttle = (obj_docking_port_mobile)SSshuttle.getShuttle("laborcamp");
             Assert.True(Dm.truthy(laborShuttle._listen_lookup?[COMSIG_SHUTTLE_SHOULD_MOVE]), "the claim console listens to the labour shuttle");
 
-            // the camp's two furnaces have their consoles, and the unloading machines stand on Lavaland
-            var furnaces = Dm.each<obj_machinery_mineral_processing_unit>(Dm.world).ToList();
+            // the camp's two furnaces have their consoles, and the unloading machines stand on Lavaland (the space ruins' Hilbert
+            // research facility and old station carry furnaces and unloading machines of their own, when the round draws them)
+            var furnaces = Dm.each<obj_machinery_mineral_processing_unit>(Dm.world)
+                .Where(f => !Dm.truthy(SSmapping.level_trait(f.z, ZTRAIT_SPACE_RUINS))).ToList();
             Assert.Equal(2, furnaces.Count);
             Assert.All(furnaces, f => Assert.IsType<obj_machinery_mineral_processing_unit_console>(f.mineral_machine));
             Assert.All(furnaces, f => Assert.True(Dm.truthy(is_mining_level(f.z))));
-            Assert.Equal(2, Dm.each<obj_machinery_mineral_unloading_machine>(Dm.world).Count());
+            Assert.Equal(2, Dm.each<obj_machinery_mineral_unloading_machine>(Dm.world).Count(u => !Dm.truthy(SSmapping.level_trait(u.z, ZTRAIT_SPACE_RUINS))));
             Assert.Single(Dm.each<obj_machinery_mineral_labor_points_checker>(Dm.world));
         }
         foreach (string file in new[] { "machine_stacking.dm", "machine_processing.dm", "machine_unloading.dm", "laborstacker.dm" })

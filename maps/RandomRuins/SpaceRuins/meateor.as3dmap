@@ -1,0 +1,468 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/meateor.dmm tg 1d99bd7f
+size 28 29 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+12,28: /turf/closed/mineral/random | /area/ruin/space/meateor
+13,28: /turf/closed/mineral/random | /area/ruin/space/meateor
+14,28: /turf/closed/mineral/random | /area/ruin/space/meateor
+15,28: /turf/closed/mineral/random | /area/ruin/space/meateor
+16,28: /turf/closed/mineral/random | /area/ruin/space/meateor
+17,28: /turf/closed/mineral/random | /area/ruin/space/meateor
+10,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+11,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+12,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+13,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+14,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+15,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+16,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+17,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+18,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+19,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+20,27: /turf/closed/mineral/random | /area/ruin/space/meateor
+6,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+7,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+8,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+9,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+10,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+11,26: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+12,26: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+13,26: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+14,26: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+15,26: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+17,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+18,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+19,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+20,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+21,26: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+6,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+7,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+8,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+9,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+10,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+11,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+12,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+13,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+14,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+15,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+17,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+18,25: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+19,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+20,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+21,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+22,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+23,25: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,24: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,24: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+7,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+8,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+9,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+10,24: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,24: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,24: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,24: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+15,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+17,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+18,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+19,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+20,24: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+21,24: /turf/closed/mineral/random | /area/ruin/space/meateor
+22,24: /turf/closed/mineral/random | /area/ruin/space/meateor
+23,24: /turf/closed/mineral/random | /area/ruin/space/meateor
+24,24: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,23: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,23: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,23: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,23: /obj/item/paper/fluff/ruins/meateor/letter | /obj/structure/bed/maint | /obj/item/reagent_containers/cup/glass/bottle/ritual_wine{pixel_x = -10} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,23: /obj/effect/mob_spawn/corpse/headcrab | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,23: /obj/effect/spawner/random/trash/food_packaging | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,23: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,23: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,23: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,23: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,23: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,23: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,23: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,23: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+17,23: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,23: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,23: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,23: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+21,23: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+22,23: /turf/closed/mineral/random | /area/ruin/space/meateor
+23,23: /turf/closed/mineral/random | /area/ruin/space/meateor
+24,23: /turf/closed/mineral/random | /area/ruin/space/meateor
+25,23: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,22: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,22: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,22: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,22: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,22: /obj/effect/mob_spawn/corpse/human/tigercultist/perforated | /obj/item/storage/organbox/preloaded{desc = "Often used, but not often cleaned."; name = "abandoned lunchbox"} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,22: /obj/structure/statue/bone/rib{dir = 8} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,22: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,22: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,22: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,22: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,22: /obj/effect/decal/remains/human | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,22: /obj/structure/statue/bone/rib | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,22: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,22: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,22: /obj/structure/statue/bone/rib{dir = 8} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+17,22: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,22: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,22: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,22: /obj/structure/statue/bone/rib | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+21,22: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+22,22: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+23,22: /turf/closed/mineral/random | /area/ruin/space/meateor
+24,22: /turf/closed/mineral/random | /area/ruin/space/meateor
+25,22: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,21: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,21: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+4,21: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,21: /obj/effect/spawner/random/trash/food_packaging | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+6,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,21: /obj/effect/mob_spawn/corpse/headcrab | /obj/effect/decal/cleanable/blood/xeno | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+16,21: /obj/item/flashlight/flare | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+17,21: /obj/item/gun/energy/recharge/kinetic_accelerator | /obj/effect/decal/cleanable/blood | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,21: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,21: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,21: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+21,21: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+22,21: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+23,21: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,21: /turf/closed/mineral/random | /area/ruin/space/meateor
+25,21: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,20: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,20: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+4,20: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,20: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+6,20: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,20: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,20: /obj/effect/mob_spawn/corpse/human/miner | /obj/effect/decal/cleanable/blood | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+17,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,20: /obj/effect/mob_spawn/corpse/headcrab | /obj/effect/decal/cleanable/blood/gibs/xeno | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+21,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+22,20: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+23,20: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,20: /turf/closed/mineral/random | /area/ruin/space/meateor
+25,20: /turf/closed/mineral/random | /area/ruin/space/meateor
+26,20: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,19: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,19: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+4,19: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,19: /obj/effect/decal/remains/human | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+6,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,19: /mob/living/basic/meteor_heart | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,19: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,19: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,19: /obj/structure/statue/bone/rib{dir = 8} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+17,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,19: /obj/structure/statue/bone/rib | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+21,19: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+22,19: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+23,19: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,19: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+25,19: /turf/closed/mineral/random | /area/ruin/space/meateor
+26,19: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,18: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,18: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+4,18: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,18: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+6,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,18: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+17,18: /obj/effect/mob_spawn/corpse/headcrab | /obj/effect/decal/cleanable/blood/xeno | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+21,18: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+22,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+23,18: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+24,18: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+25,18: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,18: /turf/closed/mineral/random | /area/ruin/space/meateor
+27,18: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,17: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,17: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,17: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,17: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,17: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,17: /obj/effect/decal/remains/human | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,17: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,17: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+17,17: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,17: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+21,17: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+22,17: /obj/effect/mob_spawn/corpse/human/monkey | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /obj/effect/decal/cleanable/blood | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+23,17: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+24,17: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+25,17: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,17: /turf/closed/mineral/random | /area/ruin/space/meateor
+27,17: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,16: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,16: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,16: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,16: /obj/structure/statue/bone/rib{dir = 8} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,16: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,16: /obj/structure/statue/bone/rib | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,16: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,16: /obj/structure/statue/bone/rib{dir = 8} | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+17,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,16: /obj/structure/statue/bone/rib | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+21,16: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+22,16: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+23,16: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,16: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+25,16: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,16: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+27,16: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,15: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,15: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,15: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+7,15: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+8,15: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,15: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,15: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,15: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,15: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,15: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,15: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+15,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+17,15: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+18,15: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+19,15: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+20,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+21,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+22,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+23,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,15: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+25,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,15: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+27,15: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,14: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+7,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+8,14: /obj/structure/meateor_fluff/abandoned_headcrab_egg | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+9,14: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+10,14: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,14: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,14: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,14: /obj/structure/meateor_fluff/flesh_pod | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+14,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+15,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+17,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+18,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+19,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+20,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+21,14: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+22,14: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+23,14: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+24,14: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+25,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,14: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+27,14: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,13: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,13: /turf/closed/mineral/random | /area/ruin/space/meateor
+6,13: /turf/closed/mineral/random | /area/ruin/space/meateor
+7,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+8,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+9,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+10,13: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+11,13: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+12,13: /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+13,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+14,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+15,13: /obj/item/toy/plush/snakeplushie | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+16,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+17,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+18,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+19,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+20,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+21,13: /obj/structure/meateor_fluff/eyeball | /turf/open/floor/material/meat/airless | /area/ruin/space/meateor
+22,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+23,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+25,13: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,13: /turf/closed/mineral/random | /area/ruin/space/meateor
+27,13: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,12: /turf/closed/mineral/random | /area/ruin/space/meateor
+6,12: /turf/closed/mineral/random | /area/ruin/space/meateor
+7,12: /turf/closed/mineral/random | /area/ruin/space/meateor
+8,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+9,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+10,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+11,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+12,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+13,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+14,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+15,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+16,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+17,12: /turf/closed/mineral/random | /area/ruin/space/meateor
+18,12: /turf/closed/mineral/random | /area/ruin/space/meateor
+19,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+20,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+21,12: /turf/open/misc/asteroid/airless | /area/ruin/space/meateor
+22,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+23,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,12: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+25,12: /turf/closed/mineral/random | /area/ruin/space/meateor
+26,12: /turf/closed/mineral/random | /area/ruin/space/meateor
+6,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+7,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+8,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+9,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+10,11: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+11,11: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+12,11: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+13,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+14,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+15,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+16,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+17,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+18,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+19,11: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+20,11: /turf/open/misc/asteroid/airless | /area/ruin/space/meateor
+21,11: /turf/open/misc/asteroid/airless | /area/ruin/space/meateor
+22,11: /turf/open/misc/asteroid/airless | /area/ruin/space/meateor
+23,11: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+25,11: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+8,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+9,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+10,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+11,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+12,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+13,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+14,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+15,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+16,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+17,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+18,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+19,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+20,10: /turf/open/misc/asteroid/airless | /area/ruin/space/meateor
+23,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+24,10: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,9: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+10,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+11,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+12,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+13,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+14,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+16,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+17,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+18,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+26,9: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,8: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,8: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,8: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+5,8: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+25,8: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,8: /turf/closed/mineral/random | /area/ruin/space/meateor
+27,8: /turf/closed/mineral/random | /area/ruin/space/meateor
+2,7: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,7: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,7: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,7: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+6,7: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+7,7: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+23,7: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+24,7: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+25,7: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,7: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+27,7: /turf/closed/mineral/random | /area/ruin/space/meateor
+3,6: /turf/closed/mineral/random | /area/ruin/space/meateor
+4,6: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,6: /turf/closed/mineral/random | /area/ruin/space/meateor
+6,6: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+7,6: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+8,6: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+9,6: /turf/closed/mineral/random | /area/ruin/space/meateor
+23,6: /turf/closed/mineral/random | /area/ruin/space/meateor
+24,6: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+25,6: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+26,6: /turf/closed/mineral/random | /area/ruin/space/meateor
+27,6: /turf/closed/mineral/random | /area/ruin/space/meateor
+5,5: /turf/closed/mineral/random | /area/ruin/space/meateor
+6,5: /turf/closed/mineral/random | /area/ruin/space/meateor
+7,5: /turf/closed/mineral/random | /area/ruin/space/meateor
+8,5: /turf/closed/mineral/random | /area/ruin/space/meateor
+24,5: /turf/closed/mineral/random | /area/ruin/space/meateor
+25,5: /turf/closed/mineral/random | /area/ruin/space/meateor
+12,4: /turf/closed/mineral/random | /area/ruin/space/meateor
+13,4: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+11,3: /turf/closed/mineral/random | /area/ruin/space/meateor
+12,3: /turf/closed/mineral/random | /area/ruin/space/meateor
+13,3: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+14,3: /turf/closed/wall/material/meat/airless | /area/ruin/space/meateor
+12,2: /turf/closed/mineral/random | /area/ruin/space/meateor
+13,2: /turf/closed/mineral/random | /area/ruin/space/meateor
+14,2: /turf/closed/mineral/random | /area/ruin/space/meateor

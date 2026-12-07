@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared;
@@ -419,15 +420,13 @@ public static class InventoryRules
     public static List<RadialEntry> MenuEntries(ContextHintsMessage hints, bool inActiveHand, ActionsMessage actions = null, IReadOnlyDictionary<long, ScreenEntry> screen = null)
     {
         var entries = new List<RadialEntry>();
-        if (hints != null)
-        {
-            foreach (ContextHint hint in hints.Hints)
-                if (hint.Action == ContextHintAction.Extra)
-                    entries.Add(new RadialEntry(RadialKind.Extra, hint.Label, Icon: ActionPicture(actions, screen, hint.Label)));
-            foreach (ContextHint hint in hints.Hints)
-                if (hint.Action == ContextHintAction.Click)
-                    entries.Add(new RadialEntry(RadialKind.Hint, hint.Label, hint.Button, hint.Modifiers));
-        }
+        List<ContextHint> shown = RadialModel.WheelHints(hints).ToList();
+        foreach (ContextHint hint in shown)
+            if (hint.Action == ContextHintAction.Extra)
+                entries.Add(new RadialEntry(RadialKind.Extra, hint.Label, Icon: ActionPicture(actions, screen, hint.Label)));
+        foreach (ContextHint hint in shown)
+            if (hint.Action == ContextHintAction.Click)
+                entries.Add(new RadialEntry(RadialKind.Hint, hint.Label, hint.Button, hint.Modifiers));
         if (inActiveHand)
             entries.Add(new RadialEntry(RadialKind.UseInHand, "Use in hand"));
         entries.Add(new RadialEntry(RadialKind.Examine, "Examine", ClickButton.Left, ClickModifiers.Shift));

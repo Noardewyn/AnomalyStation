@@ -36,13 +36,14 @@
     ]
   },
   "destructive_scanner": {
-    "triangles": 192,
-    "meshes": 3,
-    "notes": "32x64 source. Hollow tube telescopes into base during 1.2s source closing cycle; source tube_on is a collapsed state. Specimen stays separate; destruction/scan effects are gameplay.",
+    "triangles": 552,
+    "meshes": 4,
+    "notes": "32x64 source. Hollow tube slides down into the base over the 1.2 s tube_down/tube_up cycle, cut at the floor; tube_on is the lowered state with the glowing grille. Specimen stays separate; destruction/scan effects are gameplay.",
     "parts": [
       "Scanner_Base",
       "Telescoping_Tube",
-      "Scanner_Glass"
+      "Scanner_Glass",
+      "Scanning_Grille_0"
     ]
   },
   "destructive_analyzer": {

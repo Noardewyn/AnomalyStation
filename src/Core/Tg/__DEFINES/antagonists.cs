@@ -129,6 +129,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/antagonists.dm:273  #define IS_TRAITOR(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/traitor))
     public static object IS_TRAITOR(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_traitor));
 
+    // tg: code/__DEFINES/antagonists.dm:320  #define IS_WIZARD_APPRENTICE(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/wizard/apprentice))
+    public static object IS_WIZARD_APPRENTICE(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_wizard_apprentice));
+
     // tg: code/__DEFINES/antagonists.dm:329  #define IS_MALF_AI(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/malf_ai)) (silicons SI1: the law rack)
     public static object IS_MALF_AI(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_malf_ai));
 
@@ -141,4 +144,7 @@ public static partial class GlobalProcs
 
     // tg: code/__DEFINES/antagonists.dm:312  #define IS_NUKE_OP(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/nukeop))
     public static object IS_NUKE_OP(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_nukeop));
+
+    // tg: code/__DEFINES/antagonists.dm:318  #define IS_WIZARD(mob) (mob?.mind?.has_antag_datum(/datum/antagonist/wizard))
+    public static object IS_WIZARD(object mob) => (mob as mob)?.mind?.has_antag_datum(typeof(datum_antagonist_wizard));
 }

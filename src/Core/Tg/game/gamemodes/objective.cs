@@ -1280,6 +1280,28 @@ public partial class datum_objective_steal_n_of_type_summon_guns : datum_objecti
     }
 }
 
+// tg: code/game/gamemodes/objective.dm:936,942,946
+public partial class datum_objective_steal_n_of_type_summon_magic
+{
+    public override async DmTask New(params object[] __extra)
+    {
+        wanted_items = GLOB.summoned_magic_objectives;
+        await base.New(__extra);
+    }
+
+    public override object check_completion()
+    {
+        int count = 0;
+        foreach (var mind in Dm.each<datum_mind>(get_owners()))
+        {
+            if (!isliving(mind.current)) continue;
+            foreach (var thing in Dm.each<obj>(mind.current.get_all_contents()))
+                if (thing is obj_item_book_granter_action_spell book ? book.uses > 0 : Dm.truthy(is_type_in_typecache(thing, wanted_items)))
+                    count++;
+        }
+        return count >= Dm.num(amount) ? TRUE : FALSE;
+    }
+}
 // tg: code/game/gamemodes/objective.dm:963
 public partial class datum_objective_steal_n_of_type_organs : datum_objective_steal_n_of_type
 {

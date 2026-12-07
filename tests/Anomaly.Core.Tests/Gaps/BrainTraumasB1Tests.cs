@@ -332,6 +332,130 @@ public class BrainTraumasB1Tests
     }
 
     [Fact]
+    public void WizardCurseRollsEachEligibleMagicTraumaOnce()
+    {
+        var (r, _, bob) = Room(7114);
+        r.In(() =>
+        {
+            var eligible = new HashSet<Type>
+            {
+                typeof(datum_brain_trauma_magic_lumiphobia), typeof(datum_brain_trauma_magic_poltergeist),
+                typeof(datum_brain_trauma_magic_antimagic), typeof(datum_brain_trauma_magic_stalker),
+            };
+            while (eligible.Count > 0)
+            {
+                var trauma = Assert.IsAssignableFrom<datum_brain_trauma_magic>(Waiting.NoSleep(
+                    bob.gain_trauma_type(typeof(datum_brain_trauma_magic), TRAUMA_RESILIENCE_LOBOTOMY)));
+                Assert.True(eligible.Remove(trauma.GetType()));
+                Assert.Equal(TRAUMA_RESILIENCE_LOBOTOMY, trauma.resilience);
+            }
+            Assert.Null(Waiting.NoSleep(bob.gain_trauma_type(typeof(datum_brain_trauma_magic), TRAUMA_RESILIENCE_LOBOTOMY)));
+            Assert.True(Dm.truthy(bob.can_block_magic(MAGIC_RESISTANCE | MAGIC_RESISTANCE_MIND)));
+            Assert.True(HAS_TRAIT(bob, TRAIT_RECENTLY_BLOCKED_MAGIC));
+            Assert.Single(r.Sounds.Of(bob, "sound/effects/magic/magic_block.ogg"));
+            Assert.False(Dm.truthy(bob.can_block_magic(NONE)));
+            bob.cure_trauma_type(typeof(datum_brain_trauma_magic_antimagic), TRAUMA_RESILIENCE_LOBOTOMY);
+            Assert.False(Dm.truthy(bob.can_block_magic(MAGIC_RESISTANCE | MAGIC_RESISTANCE_MIND)));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void WizardLumiphobiaScalesBurnsWithLightAndThrottlesWarnings()
+    {
+        var (r, feed, bob) = Room(7115);
+        var trauma = Gain<datum_brain_trauma_magic_lumiphobia>(r, bob);
+        r.In(() =>
+        {
+            turf floor = get_turf(bob);
+            floor.dm_lighting_object = TRUE;
+            float before = Dm.num(bob.get_fire_loss());
+            Waiting.NoSleep(trauma.on_life(2));
+            Assert.Equal(before, Dm.num(bob.get_fire_loss()));
+            floor.dm_lighting_object = FALSE;
+            Waiting.NoSleep(trauma.on_life(2));
+            Waiting.NoSleep(trauma.on_life(2));
+            Assert.Equal(before + 6, Dm.num(bob.get_fire_loss()), 2);
+            Assert.Equal(world.time + 10 * SECONDS, trauma.damage_warning_cooldown);
+            Assert.Single(feed.Chat, line => line.Html?.Contains("The light burns you!") == true);
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void WizardPoltergeistThrowsTheStrongestLooseItemAtItsOwner()
+    {
+        var (r, _, bob) = Room(7116);
+        var trauma = Gain<datum_brain_trauma_magic_poltergeist>(r, bob);
+        r.In(() =>
+        {
+            var fixedItem = Dm.@new<obj_item_wrench>(locate(8, 5, 1));
+            fixedItem.anchored = TRUE;
+            fixedItem.throwforce = 20;
+            var loose = Dm.@new<obj_item_wrench>(locate(9, 5, 1));
+            loose.throwforce = 10;
+            var weak = Dm.@new<obj_item_wrench>(locate(7, 5, 1));
+            weak.throwforce = 0;
+            Waiting.NoSleep(trauma.on_life(10000));
+            Assert.Null(fixedItem.throwing);
+            Assert.Null(weak.throwing);
+            Assert.Same(bob.loc, loose.throwing.target_turf);
+            Assert.Equal(8f, Dm.num(loose.throwing.maxrange));
+            Assert.Equal(2f, Dm.num(loose.throwing.speed));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void WizardPhantomFollowsAttacksAndPlaysAPrivateHeartbeat(bool cosmic)
+    {
+        var r = new AudioRoom(31, 31, seed: 7117);
+        var bob = r.Join(16, 16, "Bob");
+        var witness = r.Join(17, 16, "Carol");
+        r.In(() =>
+        {
+            Type type = cosmic ? typeof(datum_brain_trauma_magic_stalker_cosmic) : typeof(datum_brain_trauma_magic_stalker);
+            var trauma = (datum_brain_trauma_magic_stalker)Waiting.NoSleep(bob.gain_trauma(type, TRAUMA_RESILIENCE_ABSOLUTE));
+            var phantom = trauma.stalker;
+            Assert.Equal(12f, get_dist(phantom, bob));
+            Assert.Equal(cosmic ? "star_gazer" : "curseblob", phantom.image_state);
+            Assert.True(Dm.@in(phantom.shown_image, bob.client.images));
+            Assert.False(Dm.@in(phantom.shown_image, witness.client.images));
+            Waiting.NoSleep(trauma.on_life(10000));
+            Assert.Equal(11f, get_dist(phantom, bob));
+            Waiting.NoSleep(phantom.forceMove(locate(24, 16, 1)));
+            Waiting.NoSleep(trauma.on_life(0));
+            Waiting.NoSleep(trauma.on_life(0));
+            const string beat = "sound/effects/health/slowbeat.ogg";
+            var heard = Assert.Single(r.Sounds.Of(bob, beat));
+            Assert.Equal(CHANNEL_HEARTBEAT, heard.Channel);
+            Assert.Equal(1f, heard.Repeat);
+            Assert.Equal(trauma.dm_id, heard.HeartbeatOwner);
+            Assert.Empty(r.Sounds.Of(witness, beat));
+            Waiting.NoSleep(phantom.forceMove(locate(25, 16, 1)));
+            Waiting.NoSleep(trauma.on_life(0));
+            Assert.Contains(r.Sounds.Heard, s => s.Target == bob && s.Channel == CHANNEL_HEARTBEAT && s.File == null);
+            Waiting.NoSleep(phantom.forceMove(witness.loc));
+            float before = Dm.num(bob.get_brute_loss());
+            Waiting.NoSleep(trauma.on_life(0));
+            Assert.InRange(Dm.num(bob.get_brute_loss()) - before, 20f, 45f);
+            bob.cure_trauma_type(type, TRAUMA_RESILIENCE_LOBOTOMY);
+            Assert.False(QDELETED(phantom));
+            r.Sounds.Heard.Clear();
+            bob.cure_trauma_type(type, TRAUMA_RESILIENCE_ABSOLUTE);
+            Assert.True(QDELETED(phantom));
+            var stop = Assert.Single(r.Sounds.Heard, s => s.Channel == CHANNEL_HEARTBEAT);
+            Assert.Same(bob, stop.Target);
+            Assert.Null(stop.File);
+            Assert.Equal(heard.HeartbeatOwner, stop.HeartbeatOwner);
+            Assert.Equal(FALSE, trauma.close_stalker);
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void TheQuantumAlignmentSnapsBackAndTheCrisisFadesOut()
     {
         var (r, feed, bob) = Room(7109);

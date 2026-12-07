@@ -50,6 +50,7 @@ internal sealed class MobRoom
             SSstation.announcer = Dm.@new<datum_centcom_announcer_default>();
             Dm.@new<datum_controller_subsystem_radio>(); // M9 slice D: a headset registers its frequencies (radio.dm:168)
             Dm.@new<datum_controller_subsystem_cameras>(); // M10 slice D: a security camera registers itself (camera.dm:124), tg's MC always creates it
+            Dm.@new<datum_controller_subsystem_dynamic>(); // a spellbook's Initialize (prepare_spells) asks SSdynamic for the round's tier (summons.dm:22), tg's MC always creates it
             Waiting.NoSleep(Dm.@new<datum_controller_subsystem_verbs>().Initialize()); // silicons SI4: a human and an AI are given their verbs (human.dm:2, ai.dm:79), tg's MC always creates it
             Dm.@new<datum_controller_subsystem_pai>(); // silicons SI6: a pAI card joins SSpai's card list (card.dm:32), tg's MC always creates it
             Waiting.NoSleep(Dm.@new<datum_controller_subsystem_skills>().Initialize()); // gaps SL1: a mind's skills read the skill singletons (GetSkillRef), tg's MC always creates it
@@ -81,6 +82,9 @@ internal sealed class MobRoom
                 Dm.@new<datum_controller_subsystem_processing>();
             if (SSpriority_effects == null)
                 Dm.@new<datum_controller_subsystem_processing_priority_effects>();
+            // A cult pylon's healing aura processes on SSaura (aura_healing.dm:75), which tg's MC always creates.
+            if (SSaura == null)
+                Dm.@new<datum_controller_subsystem_processing_aura>();
             TgToyRoom.InitializeSecurityLevel(); // gaps E2b: the dark matt-eor raises the alert at creation
             // M2 F1: a GAGS item's Initialize names its icons through SSgreyscale (atom_greyscale.dm:26), and an outfit takes its
             // items from SSwardrobe (outfit.dm:162); tg's MC always creates both, and the Master counts an SS_NO_INIT one initialized.

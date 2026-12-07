@@ -1,0 +1,496 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/the_faceoff.dmm tg 1d99bd7f
+size 35 35 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+13,32: /turf/closed/mineral/asteroid | /area/ruin/space
+14,32: /turf/closed/mineral/asteroid | /area/ruin/space
+15,32: /turf/closed/mineral/asteroid | /area/ruin/space
+16,32: /turf/closed/mineral/asteroid | /area/ruin/space
+17,32: /turf/closed/mineral/asteroid | /area/ruin/space
+18,32: /turf/closed/mineral/asteroid | /area/ruin/space
+13,31: /turf/closed/mineral/asteroid | /area/ruin/space
+14,31: /turf/closed/mineral/asteroid | /area/ruin/space
+15,31: /turf/closed/mineral/asteroid | /area/ruin/space
+16,31: /turf/closed/mineral/asteroid | /area/ruin/space
+17,31: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+18,31: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+19,31: /turf/closed/mineral/asteroid | /area/ruin/space
+20,31: /turf/closed/mineral/asteroid | /area/ruin/space
+12,30: /turf/closed/mineral/asteroid | /area/ruin/space
+13,30: /turf/closed/mineral/asteroid | /area/ruin/space
+14,30: /turf/closed/mineral/asteroid | /area/ruin/space
+15,30: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+16,30: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/spawner/random/structure/crate_loot | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+17,30: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/spawner/random/structure/crate_abandoned | /obj/machinery/light/dim{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+18,30: /obj/structure/sign/poster/contraband/interdyne_gene_clinics | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+19,30: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+20,30: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+21,30: /turf/closed/mineral/asteroid | /area/ruin/space
+11,29: /turf/closed/mineral/asteroid | /area/ruin/space
+12,29: /turf/closed/mineral/asteroid | /area/ruin/space
+13,29: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+14,29: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+15,29: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+16,29: /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood | /obj/effect/gibspawner | /turf/open/floor/iron/dark/airless | /area/ruin/space
+17,29: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/fuel_pool | /turf/open/floor/iron/dark/airless | /area/ruin/space
+18,29: /obj/structure/closet/syndicate | /obj/item/clothing/under/syndicate | /obj/item/clothing/head/helmet/space/syndicate/black/red | /obj/item/pickaxe | /obj/effect/decal/cleanable/fuel_pool | /obj/effect/decal/cleanable/fuel_pool | /obj/item/flashlight/lantern | /obj/item/clothing/suit/hooded/explorer/syndicate{pixel_y = -2; pixel_x = 8} | /obj/item/clothing/mask/gas/syndicate | /turf/open/floor/iron/dark/airless | /area/ruin/space
+19,29: /obj/structure/closet/syndicate | /obj/item/clothing/under/syndicate | /obj/item/pickaxe | /obj/effect/decal/cleanable/fuel_pool | /obj/effect/decal/cleanable/fuel_pool | /obj/item/flashlight/lantern | /obj/item/clothing/suit/hooded/explorer/syndicate{pixel_x = 8; pixel_y = -2} | /obj/item/clothing/mask/gas/syndicate | /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,29: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+21,29: /turf/closed/mineral/asteroid | /area/ruin/space
+22,29: /turf/closed/mineral/asteroid | /area/ruin/space
+11,28: /turf/closed/mineral/asteroid | /area/ruin/space
+12,28: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+13,28: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+14,28: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/engineering | /turf/open/floor/iron/dark/airless | /area/ruin/space
+15,28: /obj/effect/decal/cleanable/dirt | /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/iron/dark/airless | /area/ruin/space
+16,28: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/fuel_pool | /obj/structure/cable | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+17,28: /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/fuel_pool | /obj/structure/cable | /obj/effect/decal/cleanable/blood | /turf/open/floor/iron/dark/airless | /area/ruin/space
+18,28: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/fuel_pool | /obj/effect/decal/cleanable/fuel_pool | /obj/structure/cable | /obj/machinery/power/port_gen/pacman | /turf/open/floor/iron/dark/airless | /area/ruin/space
+19,28: /obj/structure/reagent_dispensers/fueltank | /obj/effect/decal/cleanable/fuel_pool | /obj/effect/decal/cleanable/fuel_pool | /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,28: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+21,28: /turf/closed/mineral/asteroid | /area/ruin/space
+22,28: /turf/closed/mineral/asteroid | /area/ruin/space
+10,27: /turf/closed/mineral/asteroid | /area/ruin/space
+11,27: /turf/closed/mineral/asteroid | /area/ruin/space
+12,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+13,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+14,27: /obj/structure/sign/poster/contraband/syndicate_recruitment | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+15,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+16,27: /obj/structure/door_assembly/door_assembly_highsecurity | /obj/structure/cable | /obj/structure/barricade/wooden | /turf/open/floor/iron/dark/airless | /area/ruin/space
+17,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+18,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+19,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+20,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+21,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+22,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+23,27: /turf/closed/mineral/asteroid | /area/ruin/space
+9,26: /turf/closed/mineral/asteroid | /area/ruin/space
+10,26: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+11,26: /obj/structure/sign/poster/contraband/soviet_propaganda | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+12,26: /obj/structure/sign/poster/contraband/bountyhunters | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+13,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,26: /turf/open/floor/iron/dark/airless | /area/ruin/space
+15,26: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,26: /obj/structure/cable | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/iron/dark/airless | /area/ruin/space
+17,26: /obj/structure/cable | /obj/machinery/light/dim{dir = 1} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+18,26: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,26: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,26: /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,26: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,26: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+23,26: /turf/closed/mineral/asteroid | /area/ruin/space
+8,25: /turf/closed/mineral/asteroid | /area/ruin/space
+9,25: /turf/closed/mineral/asteroid | /area/ruin/space
+10,25: /turf/closed/mineral/asteroid | /area/ruin/space
+11,25: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,25: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+13,25: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,25: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,25: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+16,25: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,25: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+18,25: /turf/open/floor/iron/dark/airless | /area/ruin/space
+19,25: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/remains/human | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,25: /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,25: /obj/structure/sign/poster/contraband/random/directional/east | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+22,25: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+23,25: /turf/closed/mineral/asteroid | /area/ruin/space
+24,25: /turf/closed/mineral/asteroid | /area/ruin/space
+25,25: /turf/closed/mineral/asteroid | /area/ruin/space
+26,25: /turf/closed/mineral/asteroid | /area/ruin/space
+7,24: /turf/closed/mineral/asteroid | /area/ruin/space
+8,24: /turf/closed/mineral/asteroid | /area/ruin/space
+9,24: /turf/closed/mineral/asteroid | /area/ruin/space
+10,24: /turf/closed/mineral/asteroid | /area/ruin/space
+11,24: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/item/pickaxe | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,24: /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+13,24: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,24: /turf/open/floor/iron/dark/airless | /area/ruin/space
+15,24: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,24: /obj/effect/spawner/random/structure/chair_flipped | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+17,24: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+18,24: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,24: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,24: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,24: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,24: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+23,24: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+24,24: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+25,24: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+26,24: /turf/closed/mineral/asteroid | /area/ruin/space
+6,23: /turf/closed/mineral/asteroid | /area/ruin/space
+7,23: /turf/closed/mineral/asteroid | /area/ruin/space
+8,23: /turf/closed/mineral/asteroid | /area/ruin/space
+9,23: /turf/closed/mineral/asteroid | /area/ruin/space
+10,23: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+11,23: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/machinery/portable_atmospherics/canister/air | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,23: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+13,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,23: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,23: /obj/effect/spawner/random/structure/chair_flipped | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+16,23: /obj/effect/mapping_helpers/broken_floor | /obj/effect/spawner/random/structure/chair_flipped | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,23: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+18,23: /obj/effect/gibspawner/human | /obj/effect/spawner/random/structure/chair_flipped | /obj/effect/decal/remains/human | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+19,23: /obj/effect/spawner/random/structure/chair_flipped | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,23: /obj/effect/spawner/random/structure/chair_flipped | /obj/structure/cable | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+21,23: /obj/structure/cable | /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,23: /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9} | /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = -1; pixel_y = 5} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -7; pixel_y = 6} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = -5} | /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 2} | /obj/item/ammo_casing/c357/spent{dir = 4; pixel_x = 14; pixel_y = 14} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = -5} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = 12} | /obj/structure/cable | /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,23: /obj/structure/cable | /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,23: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = 12} | /obj/structure/cable | /obj/machinery/power/terminal{dir = 4} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+25,23: /obj/item/wallframe/apc | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+26,23: /turf/closed/mineral/asteroid | /area/ruin/space
+6,22: /turf/closed/mineral/asteroid | /area/ruin/space
+7,22: /turf/closed/mineral/asteroid | /area/ruin/space
+8,22: /turf/closed/mineral/asteroid | /area/ruin/space
+9,22: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/end{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+10,22: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+11,22: /obj/effect/decal/cleanable/dirt | /obj/item/pickaxe | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,22: /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+13,22: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,22: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+15,22: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/paperplane/syndicate | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,22: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/storage/fancy/donut_box | /turf/open/floor/iron/dark/airless | /area/ruin/space
+17,22: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/cigarette/syndicate | /obj/effect/spawner/random/entertainment/lighter | /turf/open/floor/iron/dark/airless | /area/ruin/space
+18,22: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/plastitaniumglass | /obj/item/paperplane/syndicate | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,22: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/plastitaniumglass | /obj/item/stack/medical/wrap/sticky_tape/pointy/super | /obj/structure/cable | /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,22: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced/plastitaniumglass | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,22: /obj/effect/spawner/random/structure/chair_flipped{dir = 8} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+22,22: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,22: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = -5} | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+24,22: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = 1} | /obj/machinery/light/dim/directional/east | /turf/open/floor/iron/dark/airless | /area/ruin/space
+25,22: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+26,22: /turf/closed/mineral/asteroid | /area/ruin/space
+6,21: /turf/closed/mineral/asteroid | /area/ruin/space
+7,21: /turf/closed/mineral/asteroid | /area/ruin/space
+8,21: /turf/closed/mineral/asteroid | /area/ruin/space
+9,21: /turf/closed/mineral/asteroid | /area/ruin/space
+10,21: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/item/pickaxe | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+11,21: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,21: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+13,21: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+14,21: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,21: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,21: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,21: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+18,21: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,21: /obj/effect/mapping_helpers/burnt_floor | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,21: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/toy/cards/deck/syndicate | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+22,21: /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 2} | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,21: /obj/item/ammo_casing/c357/spent{dir = 4; pixel_x = 14; pixel_y = 14} | /obj/item/ammo_casing/c357/spent | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 10; pixel_y = 5} | /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 10; pixel_y = 5} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -7; pixel_y = 6} | /obj/item/ammo_casing/c357/spent{pixel_x = 2; pixel_y = 12} | /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9; pixel_y = 9} | /obj/effect/spawner/random/structure/chair_flipped{dir = 8} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+24,21: /obj/effect/decal/cleanable/blood | /obj/effect/decal/remains/human | /turf/open/floor/iron/dark/airless | /area/ruin/space
+25,21: /obj/item/wallframe/firealarm | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+26,21: /turf/closed/mineral/asteroid | /area/ruin/space
+27,21: /turf/closed/mineral/asteroid | /area/ruin/space
+28,21: /turf/closed/mineral/asteroid | /area/ruin/space
+7,20: /turf/closed/mineral/asteroid | /area/ruin/space
+8,20: /turf/closed/mineral/asteroid | /area/ruin/space
+9,20: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+10,20: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+11,20: /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,20: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+13,20: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/mapping_helpers/burnt_floor | /obj/structure/chair/comfy{dir = 4} | /obj/effect/gibspawner/human | /obj/effect/mob_spawn/corpse/human/syndicatecommando/lessenedgear | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,20: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,20: /obj/effect/decal/hammerandsickle | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,20: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,20: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+18,20: /obj/effect/mapping_helpers/burnt_floor | /obj/item/folder/syndicate/red | /obj/effect/decal/cleanable/traitor_rune{icon_state = "traitor_rune_done"} | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,20: /obj/machinery/power/floodlight | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,20: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/cigarette/syndicate | /obj/item/storage/fancy/cigarettes/cigpack_syndicate{pixel_y = 7} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,20: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/structure/chair_flipped{dir = 8} | /obj/effect/mob_spawn/corpse/human/pirate/melee/space | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+22,20: /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+23,20: /obj/item/ammo_casing/c357/spent{dir = 4; pixel_x = 14; pixel_y = 14} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,20: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+25,20: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+26,20: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+27,20: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+28,20: /turf/closed/mineral/asteroid | /area/ruin/space
+8,19: /turf/closed/mineral/asteroid | /area/ruin/space
+9,19: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+10,19: /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/mineral/wood/fifty | /obj/machinery/light/dim/directional/west | /turf/open/floor/iron/dark/airless | /area/ruin/space
+11,19: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+12,19: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+13,19: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+14,19: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,19: /obj/item/paperplane/syndicate{dir = 8} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,19: /obj/effect/decal/cleanable/blood/drip{pixel_y = 9} | /obj/effect/decal/cleanable/blood/drip{pixel_y = 11; pixel_x = 16} | /obj/effect/decal/cleanable/blood/drip{pixel_y = 19} | /obj/effect/decal/cleanable/blood/drip{pixel_y = 12; pixel_x = 7} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,19: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+18,19: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,19: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,19: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/ammo_casing/c357/spent{pixel_x = 2; pixel_y = 12} | /obj/effect/spawner/random/entertainment/lighter | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,19: /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/structure/chair_flipped{dir = 8} | /obj/effect/gibspawner/human | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+22,19: /obj/item/ammo_casing/shotgun/buckshot/spent | /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,19: /obj/effect/mapping_helpers/broken_floor | /obj/item/ammo_casing/shotgun/buckshot/spent{pixel_y = -14} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+24,19: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+25,19: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+26,19: /obj/effect/mapping_helpers/broken_floor | /obj/structure/sign/poster/contraband/random/directional/east | /turf/open/floor/iron/dark/airless | /area/ruin/space
+27,19: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+28,19: /turf/closed/mineral/asteroid | /area/ruin/space
+7,18: /turf/closed/mineral/asteroid | /area/ruin/space
+8,18: /turf/closed/mineral/asteroid | /area/ruin/space
+9,18: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+10,18: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+11,18: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+12,18: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+13,18: /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,18: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,18: /obj/structure/table/reinforced/plastitaniumglass | /turf/open/floor/iron/dark/airless | /area/ruin/space
+16,18: /obj/structure/table/reinforced/plastitaniumglass | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,18: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/cigarette/syndicate | /obj/effect/spawner/random/entertainment/lighter | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+18,18: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/paperplane/syndicate{pixel_y = 1; dir = 1} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+19,18: /obj/structure/table/reinforced/plastitaniumglass | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,18: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/gun/energy/laser/chameleon | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,18: /obj/effect/spawner/random/structure/chair_flipped{dir = 8} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+22,18: /obj/item/ammo_casing/shotgun/buckshot{pixel_y = -9; pixel_x = 7} | /obj/item/ammo_casing/shotgun/buckshot/spent | /obj/item/ammo_casing/shotgun/buckshot/spent{pixel_x = -13; pixel_y = -15} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,18: /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,18: /obj/effect/mapping_helpers/burnt_floor | /mob/living/basic/viscerator | /turf/open/floor/iron/dark/airless | /area/ruin/space
+25,18: /obj/effect/mapping_helpers/broken_floor | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+26,18: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+27,18: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+28,18: /turf/closed/mineral/asteroid | /area/ruin/space
+29,18: /turf/closed/mineral/asteroid | /area/ruin/space
+6,17: /turf/closed/mineral/asteroid | /area/ruin/space
+7,17: /turf/closed/mineral/asteroid | /area/ruin/space
+8,17: /turf/closed/mineral/asteroid | /area/ruin/space
+9,17: /turf/closed/mineral/asteroid | /area/ruin/space
+10,17: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+11,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,17: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/iron/dark/airless | /area/ruin/space
+13,17: /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+15,17: /obj/effect/spawner/random/structure/chair_flipped{dir = 1} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,17: /obj/effect/spawner/random/structure/chair_flipped{dir = 1} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+17,17: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -7; pixel_y = 6} | /obj/effect/gibspawner/human | /obj/effect/spawner/random/structure/chair_flipped{dir = 1} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+18,17: /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 2} | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,17: /obj/item/ammo_casing/c357/spent{dir = 4; pixel_x = 14; pixel_y = 14} | /obj/effect/spawner/random/structure/chair_flipped{dir = 1} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+20,17: /obj/item/ammo_casing/c357/spent{pixel_x = 2; pixel_y = 12} | /obj/effect/spawner/random/structure/chair_flipped{dir = 1; pixel_y = 7; pixel_x = -5} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+21,17: /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9} | /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9; pixel_y = 9} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,17: /obj/item/ammo_casing/shotgun/buckshot/spent{pixel_x = 8; pixel_y = 8} | /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+23,17: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,17: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+25,17: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+26,17: /turf/open/floor/iron/dark/airless | /area/ruin/space
+27,17: /obj/structure/sign/poster/contraband/gorlex_recruitment | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+28,17: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+29,17: /turf/closed/mineral/asteroid | /area/ruin/space
+5,16: /turf/closed/mineral/asteroid | /area/ruin/space
+6,16: /turf/closed/mineral/asteroid | /area/ruin/space
+7,16: /turf/closed/mineral/asteroid | /area/ruin/space
+8,16: /turf/closed/mineral/asteroid | /area/ruin/space
+9,16: /turf/closed/mineral/asteroid | /area/ruin/space
+10,16: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+11,16: /obj/structure/barricade/wooden | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,16: /obj/effect/mapping_helpers/broken_floor | /obj/structure/barricade/wooden | /turf/open/floor/iron/dark/airless | /area/ruin/space
+13,16: /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,16: /obj/item/ammo_casing/c357/spent{dir = 4; pixel_x = 14; pixel_y = 14} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,16: /obj/item/ammo_casing/c357/spent{pixel_x = 2; pixel_y = 12} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+16,16: /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9; pixel_y = 9} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,16: /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 12} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -7; pixel_y = 6} | /obj/item/ammo_casing/c357/spent{dir = 4; pixel_x = 14; pixel_y = 14} | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+18,16: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/mob_spawn/corpse/human/pirate/melee/space | /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/spawner/random/structure/chair_flipped{dir = 1} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+19,16: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,16: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 10; pixel_y = 5} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,16: /obj/effect/mapping_helpers/broken_floor | /obj/item/ammo_casing/c357/spent{pixel_x = 2; pixel_y = 12} | /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9; pixel_y = 9} | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+22,16: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 10; pixel_y = 5} | /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 7} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -4; pixel_y = -7} | /obj/item/ammo_casing/c357/spent{pixel_x = 2; pixel_y = 12} | /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = -1; pixel_y = 8} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -2; pixel_y = -4} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -7; pixel_y = 8} | /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = -4} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,16: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,16: /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/iron/dark/airless | /area/ruin/space
+25,16: /turf/open/floor/iron/dark/airless | /area/ruin/space
+26,16: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+27,16: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+28,16: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+29,16: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+30,16: /turf/closed/mineral/asteroid | /area/ruin/space
+5,15: /turf/closed/mineral/asteroid | /area/ruin/space
+6,15: /turf/closed/mineral/asteroid | /area/ruin/space
+7,15: /turf/closed/mineral/asteroid | /area/ruin/space
+8,15: /turf/closed/mineral/asteroid | /area/ruin/space
+9,15: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/full | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+10,15: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/full | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+11,15: /obj/effect/mapping_helpers/broken_floor | /obj/structure/door_assembly/door_assembly_centcom | /obj/structure/barricade/wooden/crude | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,15: /obj/effect/mapping_helpers/broken_floor | /obj/structure/barricade/wooden | /turf/open/floor/iron/dark/airless | /area/ruin/space
+13,15: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 10; pixel_y = 5} | /obj/effect/decal/cleanable/blood | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,15: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -7; pixel_y = 6} | /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 2} | /obj/effect/decal/cleanable/blood | /obj/effect/decal/remains/human | /turf/open/floor/iron/dark/airless | /area/ruin/space
+15,15: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 10; pixel_y = 5} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = 12} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -2; pixel_y = -5} | /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 2} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = 1} | /obj/item/ammo_casing/c357/spent{pixel_x = 2; pixel_y = 6; dir = 1} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = -6} | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_y = 13; pixel_x = -5} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+16,15: /turf/open/floor/iron/dark/airless | /area/ruin/space
+17,15: /obj/effect/mapping_helpers/broken_floor | /obj/effect/mapping_helpers/burnt_floor | /obj/item/gun/ballistic/rifle/boltaction/pipegun | /turf/open/floor/iron/dark/airless | /area/ruin/space
+18,15: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,15: /obj/item/ammo_casing/a40mm{pixel_y = 13; pixel_x = -9} | /obj/item/ammo_casing/a40mm{pixel_y = -2; pixel_x = 5} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,15: /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = -1; pixel_y = 5} | /mob/living/basic/trooper/syndicate/melee/space | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,15: /obj/effect/mapping_helpers/broken_floor | /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = 2; pixel_y = 12} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,15: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+23,15: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,15: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+25,15: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+26,15: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+27,15: /turf/open/floor/iron/dark/airless | /area/ruin/space
+28,15: /obj/machinery/light/dim/directional/east | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+29,15: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+30,15: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+31,15: /turf/closed/mineral/asteroid | /area/ruin/space
+5,14: /turf/closed/mineral/asteroid | /area/ruin/space
+6,14: /turf/closed/mineral/asteroid | /area/ruin/space
+7,14: /turf/closed/mineral/asteroid | /area/ruin/space
+8,14: /turf/closed/mineral/asteroid | /area/ruin/space
+9,14: /obj/effect/spawner/random/maintenance | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/full | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+10,14: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+11,14: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+12,14: /obj/item/ammo_casing/c357/spent | /obj/structure/barricade/wooden | /turf/open/floor/iron/dark/airless | /area/ruin/space
+13,14: /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = -1; pixel_y = 5} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+14,14: /obj/item/ammo_casing/c357/spent{dir = 8; pixel_x = -2; pixel_y = -5} | /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+15,14: /turf/open/floor/iron/dark/airless | /area/ruin/space
+16,14: /obj/effect/mapping_helpers/broken_floor | /obj/effect/mapping_helpers/burnt_floor | /obj/machinery/light/small/broken | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+17,14: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+18,14: /obj/effect/mapping_helpers/broken_floor | /obj/effect/mapping_helpers/burnt_floor | /mob/living/basic/viscerator | /turf/open/floor/iron/dark/airless | /area/ruin/space
+19,14: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,14: /obj/effect/mapping_helpers/broken_floor | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+22,14: /obj/effect/mapping_helpers/broken_floor | /obj/item/ammo_casing/c357/spent{dir = 1; pixel_x = 9} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,14: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+24,14: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+25,14: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+26,14: /turf/open/floor/iron/dark/airless | /area/ruin/space
+27,14: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+28,14: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+29,14: /obj/structure/sign/poster/contraband/random/directional/east | /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+30,14: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+31,14: /turf/closed/mineral/asteroid | /area/ruin/space
+7,13: /turf/closed/mineral/asteroid | /area/ruin/space
+8,13: /turf/closed/mineral/asteroid | /area/ruin/space
+9,13: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/full | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+10,13: /obj/effect/spawner/random/maintenance | /obj/effect/decal/cleanable/dirt | /obj/item/flashlight/lantern | /turf/open/floor/iron/dark/airless | /area/ruin/space
+11,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+12,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+13,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+14,13: /obj/structure/sign/poster/contraband/soviet_propaganda | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+15,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+16,13: /obj/effect/mapping_helpers/burnt_floor | /obj/structure/sign/poster/contraband/syndicate_recruitment | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+17,13: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+18,13: /obj/effect/mapping_helpers/broken_floor | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,13: /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,13: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+21,13: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,13: /mob/living/basic/viscerator | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+23,13: /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,13: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+25,13: /turf/open/floor/iron/dark/airless | /area/ruin/space
+26,13: /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/blood | /obj/effect/decal/remains/human | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+27,13: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+28,13: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+29,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+30,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+31,13: /turf/closed/mineral/asteroid | /area/ruin/space
+7,12: /turf/closed/mineral/asteroid | /area/ruin/space
+8,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+9,12: /obj/structure/sink/directional/north | /obj/structure/mirror/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space
+10,12: /obj/effect/spawner/random/maintenance | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /turf/open/floor/iron/dark/airless | /area/ruin/space
+11,12: /obj/machinery/shower/directional/west | /obj/effect/decal/cleanable/dirt | /obj/item/pickaxe | /obj/effect/turf_decal/stripes/full | /obj/item/storage/belt/mining | /obj/effect/decal/cleanable/blood/tracks | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,12: /obj/structure/sign/poster/official/moth_meth | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+13,12: /turf/closed/mineral/asteroid | /area/ruin/space
+14,12: /turf/closed/mineral/asteroid | /area/ruin/space
+15,12: /turf/closed/mineral/asteroid | /area/ruin/space
+16,12: /turf/closed/mineral/asteroid | /area/ruin/space
+17,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+18,12: /turf/open/floor/iron/dark/airless | /area/ruin/space
+19,12: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+20,12: /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,12: /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,12: /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,12: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+24,12: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+25,12: /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+26,12: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+27,12: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+28,12: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+29,12: /turf/closed/mineral/asteroid | /area/ruin/space
+30,12: /turf/closed/mineral/asteroid | /area/ruin/space
+31,12: /turf/closed/mineral/asteroid | /area/ruin/space
+7,11: /turf/closed/mineral/asteroid | /area/ruin/space
+8,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+9,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+10,11: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/toilet{dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+11,11: /obj/effect/decal/cleanable/dirt | /obj/item/ammo_casing/c357/spent{pixel_x = 5; pixel_y = 12} | /obj/effect/mob_spawn/corpse/human/russian | /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/full | /mob/living/basic/mining_drone | /obj/item/grenade/c4 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/space
+12,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+13,11: /turf/closed/mineral/asteroid | /area/ruin/space
+14,11: /turf/closed/mineral/asteroid | /area/ruin/space
+16,11: /turf/closed/mineral/asteroid | /area/ruin/space
+17,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+18,11: /obj/machinery/light/small/broken | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+19,11: /turf/open/floor/iron/dark/airless | /area/ruin/space
+20,11: /turf/open/floor/iron/dark/textured/airless | /area/ruin/space
+21,11: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,11: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+23,11: /turf/open/floor/iron/dark/airless | /area/ruin/space
+24,11: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+25,11: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+26,11: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/ruin/space
+27,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+28,11: /obj/effect/mapping_helpers/broken_floor | /obj/structure/girder | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+7,10: /turf/closed/mineral/asteroid | /area/ruin/space
+8,10: /turf/closed/mineral/asteroid | /area/ruin/space
+9,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+10,10: /obj/structure/sign/poster/contraband/soviet_propaganda | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+11,10: /turf/closed/mineral/asteroid | /area/ruin/space
+12,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+13,10: /turf/closed/mineral/asteroid | /area/ruin/space
+16,10: /turf/closed/mineral/asteroid | /area/ruin/space
+17,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+18,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+19,10: /obj/structure/sign/poster/contraband/gorlex_recruitment | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+20,10: /turf/open/floor/iron/dark/airless | /area/ruin/space
+21,10: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+22,10: /turf/open/floor/iron/dark/airless | /area/ruin/space
+23,10: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space
+24,10: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+25,10: /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+26,10: /obj/effect/mapping_helpers/broken_floor | /obj/effect/mob_spawn/corpse/human/nanotrasensoldier | /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/blood/gibs/limb | /obj/item/gun/energy/e_gun/mini | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+27,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+28,10: /obj/effect/mapping_helpers/broken_floor | /obj/structure/girder | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+8,9: /turf/closed/mineral/asteroid | /area/ruin/space
+9,9: /turf/closed/mineral/asteroid | /area/ruin/space
+10,9: /turf/closed/mineral/asteroid | /area/ruin/space
+11,9: /turf/closed/mineral/asteroid | /area/ruin/space
+12,9: /turf/closed/mineral/asteroid | /area/ruin/space
+13,9: /turf/closed/mineral/asteroid | /area/ruin/space
+17,9: /turf/closed/mineral/asteroid | /area/ruin/space
+18,9: /turf/closed/mineral/asteroid | /area/ruin/space
+19,9: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+20,9: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+21,9: /turf/open/floor/iron/dark/airless | /area/ruin/space
+22,9: /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space
+23,9: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+24,9: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+25,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+26,9: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/ruin/space
+27,9: /turf/closed/wall/mineral/titanium | /area/ruin/space
+28,9: /obj/machinery/power/shuttle_engine/propulsion/burst/left{dir = 4} | /turf/closed/wall/mineral/titanium | /area/ruin/space
+18,8: /turf/closed/mineral/asteroid | /area/ruin/space
+19,8: /turf/closed/mineral/asteroid | /area/ruin/space
+20,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+21,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+22,8: /obj/effect/turf_decal/stripes/red/full | /obj/machinery/light/small/empty | /obj/item/light/bulb/broken | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+23,8: /obj/effect/turf_decal/stripes/red/full | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+24,8: /obj/effect/decal/cleanable/blood | /obj/effect/decal/remains/human | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+25,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+26,8: /obj/structure/chair/comfy/shuttle/tactical{dir = 8} | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+27,8: /obj/structure/chair/comfy/shuttle/tactical{dir = 8} | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+28,8: /obj/structure/door_assembly/door_assembly_shuttle | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+20,7: /turf/closed/mineral/asteroid | /area/ruin/space
+21,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+22,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+23,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space
+24,7: /turf/closed/wall/mineral/titanium | /area/ruin/space
+25,7: /turf/open/floor/iron/dark/smooth_large/airless | /area/ruin/space
+26,7: /turf/closed/wall/mineral/titanium | /area/ruin/space
+27,7: /turf/closed/wall/mineral/titanium | /area/ruin/space
+28,7: /obj/machinery/power/shuttle_engine/propulsion/burst/left{dir = 4} | /turf/closed/wall/mineral/titanium | /area/ruin/space
+21,6: /turf/closed/mineral/asteroid | /area/ruin/space
+22,6: /turf/closed/mineral/asteroid | /area/ruin/space
+23,6: /turf/closed/mineral/asteroid | /area/ruin/space
+24,6: /turf/closed/mineral/asteroid | /area/ruin/space
+25,6: /turf/closed/mineral/asteroid | /area/ruin/space
+
+[chunk 1 33 1]
+14,33: /turf/closed/mineral/asteroid | /area/ruin/space
+15,33: /turf/closed/mineral/asteroid | /area/ruin/space

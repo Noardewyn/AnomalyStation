@@ -93,4 +93,56 @@ public class ChatStylesTests
         Assert.Equal("red", ChatStyles.Apply(ChatStyles.Base, "chat_alert_red").Alert);
         Assert.Equal(ChatStyles.Hsl(0, 0, 12.5), ChatStyles.Apply(ChatStyles.Base, "minor_announcement_text").Bg); // outside a box
     }
+
+    [Fact]
+    public void Classes_take_the_sheets_sizes_fonts_backgrounds_glows_and_animations()
+    {
+        // chat-dark.scss: a font-size is a share of the parent's; .big inside .userdanger is both
+        (string text, List<ChatSpan> spans) = Read("<span class='userdanger'>A<span class='big'>B</span></span> <span class='clown'>C</span> <span class='mansus'>D</span> <span class='hypnophrase'>E</span> <span class='drone'>F</span>");
+        Assert.Equal(1.85f, At(spans, text.IndexOf('A')).Scale, 3);
+        Assert.Equal(1.85f * 1.85f, At(spans, text.IndexOf('B')).Scale, 3);
+        Assert.Equal(("Comic Sans MS", 1.6f, true), (At(spans, text.IndexOf('C')).Font, At(spans, text.IndexOf('C')).Scale, At(spans, text.IndexOf('C')).Bold));
+        Assert.Equal(0x0D9B00FFu, At(spans, text.IndexOf('D')).Glow);
+        Assert.Equal(ChatStyles.Hypnocolor, At(spans, text.IndexOf('E')).Effect);
+        Assert.Equal(ChatStyles.Hsl(287, 62, 36), At(spans, text.IndexOf('F')).Bg);
+        Assert.Equal("Georgia", At(Read("<h2>T</h2>").Spans, 0).Font); // the chat's headings
+    }
+
+    [Fact]
+    public void Hidden_text_is_dropped_and_a_margin_is_em_spaces_that_survive_the_lines_trim()
+    {
+        Assert.Equal("ab", Read("a<span class='hidden'>secret</span>b").Text);
+        // a scanner's readout (irradiated.dm: <span class='alert ml-1'>)
+        Assert.Equal("Scan\n\u2003Rads", Read("Scan<br><span class='alert ml-1'>Rads</span>").Text);
+    }
+
+    [Fact]
+    public void A_drawn_picture_is_one_object_character_in_a_style_that_carries_its_source()
+    {
+        // icon2html's <img class=' icon icon-STATE' src='iconops:...'>
+        (string text, List<ChatSpan> spans) = Read("<img class=' icon icon-toolbox' src='iconops:icons/obj/storage/toolbox.dmi|red|1|106,2,1,1'> That's a toolbox. <img src='http://x/y.png'>");
+        Assert.Equal("\uFFFC That's a toolbox.", text); // a picture the client cannot draw is dropped, as before
+        ChatStyle picture = At(spans, 0);
+        Assert.Equal(("iconops:icons/obj/storage/toolbox.dmi|red|1|106,2,1,1", true), (picture.Image, picture.IconSized));
+        Assert.Null(At(spans, 2).Image);
+        Assert.Equal(2.5f, At(Read("<img class='bigicon icon' src='iconops:a|b|1'>").Spans, 0).Scale); // the poll's picture
+    }
+
+    [Fact]
+    public void Centred_classes_centre_their_block()
+    {
+        var blocks = new List<HtmlBlock>();
+        HtmlText.ToPlain("<div class='memo'>Memo</div>", null, new List<ChatSpan>(), blocks);
+        Assert.Contains(blocks, b => b.Align == HtmlAlign.Center && b.Length > 0);
+    }
+
+    [Fact]
+    public void Animations_run_their_keyframes_and_upside_down_text_reads_backwards()
+    {
+        Assert.Equal(ChatStyles.Hsl(0, 90.8, 66.1), ChatStyles.AnimatedColor(ChatStyles.Phobia, 0));
+        Assert.Equal(ChatStyles.Hsl(0, 100, 43.3), ChatStyles.AnimatedColor(ChatStyles.Phobia, 0.375));
+        Assert.Equal(ChatStyles.Hsl(191.9, 83.4, 71.6), ChatStyles.AnimatedColor(ChatStyles.Hypnocolor, 1.5)); // the end, then back
+        Assert.Equal(ChatStyles.Hsl(0, 0, 12.5), ChatStyles.AnimatedColor(ChatStyles.Hypnocolor, 3.0));
+        Assert.Equal("¡ᴉɥ", ChatStyles.TurnUpsideDown("hi!"));
+    }
 }

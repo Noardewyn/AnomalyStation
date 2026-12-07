@@ -9,8 +9,40 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the emerging ground spike (chasing_spikes.dm:36-91), the base of the tendril's spikes; the meteor heart's
-// spike chaser ability comes with the meteor heart. The var blocks are generated.
+// The whole file: the meteor heart's spike ability, which sends a chaser after its target, and the spike that comes out of the
+// ground, the base of the tendril's spikes too. The var blocks are generated.
+
+/// An ability which makes spikes come out of the ground towards your target
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:2
+public partial class datum_action_cooldown_mob_cooldown_chasing_spikes : datum_action_cooldown_mob_cooldown
+{
+    // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:13
+    public override async DmTask<object> Activate(atom target = null)
+    {
+        object dot = await base.Activate(target);
+        playsound(owner, Dm.resource("sound/effects/magic/demon_attack1.ogg"), vol: 100, vary: TRUE, pressure_affected: FALSE);
+        obj_effect_temp_visual_effect_trail_spike_chaser chaser = Dm.@new<obj_effect_temp_visual_effect_trail_spike_chaser>(get_turf(owner), target);
+        LAZYADD(ref active_chasers, WEAKREF(chaser));
+        RegisterSignal(chaser, COMSIG_QDELETING, nameof(on_chaser_destroyed));
+        return dot;
+    }
+
+    /// Remove a spike trail from our list of active trails
+    // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:21
+    [SignalHandler]
+    public virtual void on_chaser_destroyed(atom chaser = null)
+    {
+        LAZYREMOVE(ref active_chasers, WEAKREF(chaser));
+    }
+
+    // Clean up after ourselves
+    // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:26
+    public override async DmTask Remove(mob removed_from = null)
+    {
+        QDEL_LIST(active_chasers);
+        await base.Remove(removed_from);
+    }
+}
 
 /// A spike comes out of the ground, dealing damage after a short delay
 // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/chasing_spikes.dm:36

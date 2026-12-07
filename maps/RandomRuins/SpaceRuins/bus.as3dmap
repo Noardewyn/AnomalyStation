@@ -1,0 +1,279 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/bus.dmm tg 1d99bd7f
+size 21 18 1
+chunk 32
+default /turf/open/misc/asteroid/airless | /area/ruin/space
+
+[chunk 1 1 1]
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/template_noop | /area/template_noop
+3,18: /turf/template_noop | /area/template_noop
+4,18: /turf/template_noop | /area/template_noop
+5,18: /turf/template_noop | /area/template_noop
+6,18: /turf/template_noop | /area/template_noop
+7,18: /turf/template_noop | /area/template_noop
+8,18: /turf/template_noop | /area/template_noop
+9,18: /turf/closed/mineral/ash_rock | /area/ruin/space
+10,18: /turf/closed/mineral/ash_rock | /area/ruin/space
+11,18: /turf/closed/mineral/ash_rock | /area/ruin/space
+12,18: /turf/template_noop | /area/template_noop
+13,18: /turf/closed/mineral/ash_rock | /area/ruin/space
+14,18: /turf/closed/mineral/ash_rock | /area/ruin/space
+15,18: /turf/closed/mineral/ash_rock | /area/ruin/space
+16,18: /turf/template_noop | /area/template_noop
+17,18: /turf/template_noop | /area/template_noop
+18,18: /turf/template_noop | /area/template_noop
+19,18: /turf/template_noop | /area/template_noop
+20,18: /turf/template_noop | /area/template_noop
+21,18: /turf/template_noop | /area/template_noop
+1,17: /turf/template_noop | /area/template_noop
+2,17: /turf/template_noop | /area/template_noop
+3,17: /turf/template_noop | /area/template_noop
+4,17: /turf/template_noop | /area/template_noop
+5,17: /turf/template_noop | /area/template_noop
+6,17: /turf/template_noop | /area/template_noop
+7,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+8,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+9,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+10,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+11,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+12,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+13,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+14,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+15,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+16,17: /turf/closed/mineral/ash_rock | /area/ruin/space
+17,17: /turf/template_noop | /area/template_noop
+18,17: /turf/template_noop | /area/template_noop
+19,17: /turf/template_noop | /area/template_noop
+20,17: /turf/template_noop | /area/template_noop
+21,17: /obj/item/trash/sosjerky | /turf/template_noop | /area/space/nearstation
+1,16: /turf/template_noop | /area/template_noop
+2,16: /turf/template_noop | /area/template_noop
+3,16: /turf/template_noop | /area/template_noop
+4,16: /turf/template_noop | /area/template_noop
+5,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+6,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+7,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+8,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+9,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+10,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+11,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+12,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+13,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+14,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+15,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+16,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+17,16: /turf/closed/mineral/ash_rock | /area/ruin/space
+18,16: /turf/template_noop | /area/template_noop
+19,16: /turf/template_noop | /area/template_noop
+20,16: /turf/template_noop | /area/template_noop
+21,16: /turf/template_noop | /area/template_noop
+1,15: /turf/template_noop | /area/template_noop
+2,15: /turf/template_noop | /area/template_noop
+3,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+4,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+5,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+6,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+7,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+8,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+9,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+10,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+11,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+12,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+13,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+14,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+15,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+16,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+17,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+18,15: /turf/closed/mineral/ash_rock | /area/ruin/space
+19,15: /turf/template_noop | /area/template_noop
+20,15: /turf/template_noop | /area/template_noop
+21,15: /turf/template_noop | /area/template_noop
+1,14: /turf/template_noop | /area/template_noop
+2,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+3,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+4,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+5,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+6,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+7,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+8,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+9,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+10,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+11,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+12,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+13,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+14,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+15,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+16,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+17,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+18,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+19,14: /turf/closed/mineral/ash_rock | /area/ruin/space
+20,14: /turf/template_noop | /area/template_noop
+21,14: /turf/template_noop | /area/template_noop
+1,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+2,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+3,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+4,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+5,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+6,13: /obj/structure/closet/crate/grave | /obj/item/clothing/head/collectable/swat | /turf/open/misc/asteroid/airless | /area/ruin/space
+8,13: /mob/living/basic/lizard/space | /turf/open/misc/asteroid/airless | /area/ruin/space
+9,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+10,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+11,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+12,13: /obj/structure/reagent_dispensers/fueltank | /turf/open/misc/asteroid/airless | /area/ruin/space
+13,13: /obj/item/stack/rods/fifty | /obj/item/stock_parts/servo/femto | /turf/open/misc/asteroid/airless | /area/ruin/space
+14,13: /obj/item/stack/cable_coil{amount = 5} | /obj/item/shard{icon_state = "small"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+15,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+16,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+17,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+18,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+19,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+20,13: /turf/closed/mineral/ash_rock | /area/ruin/space
+21,13: /turf/template_noop | /area/template_noop
+1,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+2,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+3,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+4,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+15,12: /obj/item/book/random | /turf/open/misc/asteroid/airless | /area/ruin/space
+16,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+17,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+18,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+19,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+20,12: /turf/closed/mineral/ash_rock | /area/ruin/space
+21,12: /turf/template_noop | /area/template_noop
+1,11: /turf/closed/mineral/ash_rock | /area/ruin/space
+2,11: /turf/closed/mineral/ash_rock | /area/ruin/space
+3,11: /turf/closed/mineral/ash_rock | /area/ruin/space
+6,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+7,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+8,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+9,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+10,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+11,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+12,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+13,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+14,11: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+15,11: /obj/structure/fluff/bus/passable{icon_state = "wheredahoodat"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+17,11: /turf/closed/mineral/ash_rock | /area/ruin/space
+18,11: /turf/closed/mineral/ash_rock | /area/ruin/space
+19,11: /turf/closed/mineral/ash_rock | /area/ruin/space
+20,11: /turf/closed/mineral/ash_rock | /area/ruin/space
+4,10: /obj/effect/decal/cleanable/food/salt | /obj/item/reagent_containers/condiment/saltshaker | /turf/open/misc/asteroid/airless | /area/ruin/space
+6,10: /obj/effect/decal/cleanable/dirt | /obj/item/toy/plush/awakenedplushie{pixel_z = 26; pixel_y = 1; anchored = 1} | /obj/machinery/telecomms/server{pixel_z = 12; name = "tgsv3"; desc = "It's, uh... pending an upgrade."} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+7,10: /obj/structure/fluff/bus/passable/seat | /obj/item/toy/plush/pkplush{pixel_z = 17; anchored = 1} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+8,10: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/cleanable/dirt | /obj/item/toy/singlecard{pixel_z = 24; pixel_y = 1; pixel_x = 0; anchored = 1} | /obj/item/food/grown/potato{offset_at_init = 0; pixel_z = 15; anchored = 1} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+9,10: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/cleanable/dirt | /obj/item/food/grown/tomato{offset_at_init = 0; pixel_z = 23; pixel_y = 2; anchored = 1} | /obj/item/food/donut/plain{pixel_z = 15; pixel_y = 1; pixel_x = 1; anchored = 1} | /obj/effect/decal/cleanable/ants{pixel_z = 8; pixel_x = 9} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+10,10: /obj/structure/fluff/bus/passable/seat{pixel_y = 15} | /obj/item/toy/plush/lizard_plushie/green{pixel_z = 17; anchored = 1} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+11,10: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/cleanable/dirt | /obj/item/clothing/head/helmet/knight{pixel_z = 16; anchored = 1} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+12,10: /obj/structure/fluff/bus/passable/seat | /obj/item/grown/novaflower{offset_at_init = 0; pixel_z = 24; pixel_y = 1; anchored = 1} | /obj/item/food/grown/melonlike/watermelon{offset_at_init = 0; pixel_z = 17; anchored = 1} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+13,10: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/cleanable/dirt | /obj/item/bodypart/arm/right{pixel_z = 25; pixel_y = 1; pixel_x = -4; anchored = 1} | /obj/item/food/meat/slab/penguin{pixel_z = 13; anchored = 1} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+14,10: /obj/structure/fluff/bus/passable/seat/driver | /obj/effect/decal/cleanable/dirt | /obj/item/toy/plush/moth{pixel_z = 26; pixel_y = 2; anchored = 1} | /obj/item/food/grown/citrus/orange{offset_at_init = 0; pixel_z = 18; pixel_y = 1; anchored = 1} | /obj/item/toy/talking/ai{pixel_z = 16; anchored = 1} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+15,10: /obj/structure/fluff/bus/dense{icon_state = "hoodtop"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+16,10: /obj/item/clothing/head/cone | /turf/open/misc/asteroid/airless | /area/ruin/space
+18,10: /turf/closed/mineral/ash_rock | /area/ruin/space
+19,10: /turf/closed/mineral/ash_rock | /area/ruin/space
+21,10: /obj/structure/table | /obj/item/pai_card | /turf/open/misc/asteroid/airless | /area/ruin/space
+3,9: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/ruin/space
+5,9: /obj/item/clothing/head/costume/paper_hat/savior | /turf/open/misc/asteroid/airless | /area/ruin/space
+6,9: /obj/structure/fluff/bus/passable | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+7,9: /obj/structure/fluff/bus/passable | /obj/item/storage/medkit/regular | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+8,9: /obj/structure/fluff/bus/passable | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+9,9: /obj/structure/fluff/bus/passable | /obj/structure/closet/crate/freezer | /obj/item/food/meatball | /obj/item/food/meatball | /obj/item/food/meatball | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+10,9: /obj/structure/fluff/bus/passable | /obj/effect/mine/sound/bwoink | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+11,9: /obj/structure/fluff/bus/passable | /obj/item/reagent_containers/condiment/saltshaker | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+12,9: /obj/structure/fluff/bus/passable | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+13,9: /obj/structure/fluff/bus/passable | /obj/item/food/meatball | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+14,9: /obj/structure/fluff/bus/passable{icon_state = "topdoor"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+15,9: /obj/structure/fluff/bus/dense{icon_state = "hoodbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+19,9: /obj/machinery/telecomms/server{pixel_z = 12; name = "tgsv3"; desc = "It's, uh... pending an upgrade."} | /turf/closed/mineral/ash_rock | /area/ruin/space
+20,9: /obj/structure/fluff/bus/passable/seat | /turf/open/misc/asteroid/airless | /area/ruin/space
+21,9: /obj/structure/table | /obj/item/reagent_containers/cup/glass/coffee | /turf/open/misc/asteroid/airless | /area/ruin/space
+2,8: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/ruin/space
+5,8: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/ruin/space
+6,8: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottomrear"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+7,8: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+8,8: /obj/structure/fluff/bus/dense{icon_state = "reartire"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+9,8: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+10,8: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+11,8: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/ruin/space
+12,8: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+13,8: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+14,8: /obj/structure/fluff/bus/passable{icon_state = "bottomdoor"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+15,8: /obj/structure/fluff/bus/dense{icon_state = "fronttire"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+17,8: /obj/effect/decal/cleanable/blood/gibs/robot_debris/old | /turf/open/misc/asteroid/airless | /area/ruin/space
+1,7: /obj/item/clothing/head/cone | /turf/open/misc/asteroid/airless | /area/ruin/space
+9,7: /obj/item/rag | /turf/open/misc/asteroid/airless | /area/ruin/space
+16,7: /obj/item/clothing/head/cone | /turf/open/misc/asteroid/airless | /area/ruin/space
+1,6: /turf/template_noop | /area/template_noop
+3,6: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+4,6: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+5,6: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+6,6: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+7,6: /obj/structure/fluff/bus/dense | /turf/open/misc/asteroid/airless | /area/ruin/space
+8,6: /obj/structure/fluff/bus/passable{icon_state = "wheredahoodat"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+10,6: /obj/item/storage/toolbox/mechanical | /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/ruin/space
+12,6: /obj/item/clothing/head/helmet/space | /turf/open/misc/asteroid/airless | /area/ruin/space
+13,6: /obj/effect/decal/cleanable/blood/gibs/robot_debris/old | /turf/open/misc/asteroid/airless | /area/ruin/space
+18,6: /obj/effect/decal/remains/human | /obj/item/clothing/head/helmet/space | /turf/open/misc/asteroid/airless | /area/ruin/space
+21,6: /turf/template_noop | /area/template_noop
+3,5: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+4,5: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+5,5: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/remains/human | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+6,5: /obj/structure/fluff/bus/passable/seat | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+7,5: /obj/structure/fluff/bus/passable/seat/driver | /obj/effect/decal/cleanable/dirt | /obj/item/banhammer{pixel_z = 22} | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+8,5: /obj/structure/fluff/bus/dense{icon_state = "hoodtop"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+9,5: /obj/effect/decal/cleanable/shreds | /turf/open/misc/asteroid/airless | /area/ruin/space
+11,5: /obj/effect/decal/remains/human | /obj/item/clothing/suit/space | /turf/open/misc/asteroid/airless | /area/ruin/space
+21,5: /turf/template_noop | /area/template_noop
+3,4: /obj/structure/fluff/bus/passable | /obj/structure/sacrificealtar | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+4,4: /obj/structure/fluff/bus/passable | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+5,4: /obj/structure/fluff/bus/passable | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+6,4: /obj/structure/fluff/bus/passable | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+7,4: /obj/structure/fluff/bus/passable{icon_state = "topdoor"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless{icon_state = "bus"} | /area/ruin/space
+8,4: /obj/structure/fluff/bus/dense{icon_state = "hoodbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+12,4: /obj/item/stack/sheet/iron/fifty | /turf/open/misc/asteroid/airless | /area/ruin/space
+19,4: /turf/template_noop | /area/template_noop
+20,4: /turf/template_noop | /area/template_noop
+21,4: /turf/template_noop | /area/template_noop
+3,3: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottomrear"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+4,3: /obj/structure/fluff/bus/dense{icon_state = "reartire"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+5,3: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/ruin/space
+6,3: /obj/structure/fluff/bus/dense{icon_state = "frontwallbottom"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+7,3: /obj/structure/fluff/bus/passable{icon_state = "bottomdoor"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+8,3: /obj/structure/fluff/bus/dense{icon_state = "fronttire"} | /turf/open/misc/asteroid/airless | /area/ruin/space
+10,3: /obj/item/clothing/head/cone | /turf/open/misc/asteroid/airless | /area/ruin/space
+14,3: /turf/template_noop | /area/template_noop
+15,3: /turf/template_noop | /area/template_noop
+16,3: /turf/template_noop | /area/template_noop
+17,3: /turf/template_noop | /area/template_noop
+18,3: /turf/template_noop | /area/template_noop
+19,3: /turf/template_noop | /area/template_noop
+20,3: /turf/template_noop | /area/template_noop
+21,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+11,2: /turf/template_noop | /area/template_noop
+12,2: /turf/template_noop | /area/template_noop
+13,2: /turf/template_noop | /area/template_noop
+14,2: /turf/template_noop | /area/template_noop
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/template_noop | /area/template_noop
+17,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+20,2: /turf/template_noop | /area/template_noop
+21,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+9,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop

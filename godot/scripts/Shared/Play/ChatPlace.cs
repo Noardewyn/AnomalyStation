@@ -146,6 +146,9 @@ public static class ChatPlace
         float left = LinesLeft(scale);
         return bottomRow && BottomClear(metrics, left, left + LinesWidth(metrics.Width, scale)) is float clear ? Math.Min(bottom, clear) : bottom;
     }
+
+    /// <summary>The chat lines go no higher than this, screen pixels: a quarter of the screen down, clear of the status icons at the top left; an older message that would reach above it is not drawn.</summary>
+    public static float LinesTop(float screenHeight) => screenHeight / 4f;
 }
 
 /// <summary>

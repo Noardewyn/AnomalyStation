@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M9 slice A): the pray verb, called by the say window's Pray channel (tgui_say's delegate_speech) as the speech verbs are
-// (mob_say.cs). M10x slice A: the prayer's type, its signal and the admins' boxed message, without the requests manager, the chat icon
+// (mob_say.cs). M10x slice A: the prayer's type, its signal and the admins' boxed message, without the requests manager
 // and the admins' links. M10 slice G5: message_centcom and message_syndicate (the communications console); gaps CM1: nuke_request.
 
 public partial class mob : atom_movable
@@ -57,9 +57,8 @@ public partial class mob : atom_movable
 
         object msg_tmp = message;
         // tg: :41  GLOB.requests.pray(src.client, message, src.job == JOB_CHAPLAIN): the requests manager (the admin panels, M10+)
-        // tg: :42  icon2html(cross, GLOB.admins), ADMIN_FULLMONTY(src) and ADMIN_SC(src): the chat icons (not-translated.md 70) and the
-        // admins' links (M10+), as message_centcom's: key_name_admin names the one who prays
-        message = span_adminnotice(Dm.text("<b><font color=[]>[][]: </font>[]:</b> []", GLOB.prayer_type_to_font_color[prayer_type], prayer_type, Dm.truthy(Dm.length(deities)) ? Dm.text(" (to [])", english_list(deities)) : "", key_name_admin(this), span_linkify(Dm.str(message))));
+        // tg: :42  ADMIN_FULLMONTY(src) and ADMIN_SC(src): the admins' links (M10+), as message_centcom's: key_name_admin names the one who prays
+        message = span_adminnotice(Dm.text("[]<b><font color=[]>[][]: </font>[]:</b> []", icon2html(cross, GLOB.admins), GLOB.prayer_type_to_font_color[prayer_type], prayer_type, Dm.truthy(Dm.length(deities)) ? Dm.text(" (to [])", english_list(deities)) : "", key_name_admin(this), span_linkify(Dm.str(message))));
         message = custom_boxed_message(GLOB.prayer_type_to_message_box[prayer_type] as string, message);
         foreach (client C in Dm.each<client>(GLOB.admins))
         {

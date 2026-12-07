@@ -898,7 +898,7 @@ public partial class GameScene
         => int.TryParse(TypeVars.Of(path).FirstOrDefault(v => v.Name == name)?.Default, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : 0;
 
     private static int XformInt(MapMember member, string name)
-        => member.Overrides?.FirstOrDefault(o => o.Var == name) is { } set && int.TryParse(set.Value.Literal, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : XformTypeInt(member.Path, name);
+        => member.Overrides?.FirstOrDefault(o => o.Var == name) is { Value: { } set } && int.TryParse(set.Literal, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : XformTypeInt(member.Path, name);
 
     // The Transform box shows the selected member (a turf or an area has no pixel offset or dir to change, and moves with its tile).
     private void UpdateTransform((int X, int Y, int Z, int Member)? selected)

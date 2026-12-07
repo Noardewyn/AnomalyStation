@@ -231,7 +231,7 @@ public class DragDropTests
         Assert.Contains("mouse_drop_receive", InertSeam.GuardedProcs);
         Assert.Contains("mouse_drop_dragged", InertSeam.GuardedProcs);
         var (r, bob) = Room(9109);
-        obj_machinery_experimental_cloner_scanner scanner = r.In(() => Dm.@new<obj_machinery_experimental_cloner_scanner>(locate(5, 4, 1)));
+        obj_machinery_fugitive_capture scanner = r.In(() => Dm.@new<obj_machinery_fugitive_capture>(locate(5, 4, 1)));
         turf spot = T(r, 4, 5);
         obj_item thing = Thing(r, spot);
         Drop(r, bob, thing, scanner);

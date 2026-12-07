@@ -48,7 +48,7 @@ public sealed partial class ServerHost
             return;
         }
         string reply = RunDev(dev, text, requester);
-        if (dev.Verb is DevVerb.Effects or DevVerb.Reagents && reply != null)
+        if (dev.Verb is DevVerb.Effects or DevVerb.Reagents or DevVerb.Urc && reply != null)
             ReplyLines(s, reply); // a list: a line per message, as the help
         else
             ReplyTo(s, reply);
@@ -66,7 +66,10 @@ public sealed partial class ServerHost
         foreach (Session other in _sessions)
         {
             if (!other.InWorld || MobOf(other) is not mob m) continue;
-            text.Append("players\t#").Append(m.dm_id.ToString(CultureInfo.InvariantCulture)).Append('\t').Append(Clean(other.Key)).Append(m is mob_dead_observer ? " (ghost)" : "").Append('\n');
+            // the key and the in-game name: the dev menu shows the value as it is
+            string name = Dm.str(m.real_name);
+            text.Append("players\t#").Append(m.dm_id.ToString(CultureInfo.InvariantCulture)).Append('\t').Append(Clean(other.Key))
+                .Append(name.Length > 0 ? " / " + Clean(name) : "").Append(m is mob_dead_observer ? " (ghost)" : "").Append('\n');
         }
         // DV580: the server's auto-respawn, for the panel's switch (the world's, whoever the target is)
         text.Append("Respawn\tauto\t").Append(_autoRespawn ? "on" : "off").Append('\n');
@@ -164,6 +167,19 @@ public sealed partial class ServerHost
                 return string.Create(CultureInfo.InvariantCulture, $"capsule speed scale is now {dev.Number:0.###}");
             case DevVerb.ProjectileSpeed:
                 return DevCommands.ProjectileSpeed(dev.Number);
+            case DevVerb.Clean:
+            {
+                if (dev.Mode == "stop")
+                    return DevCommands.CleanStop();
+                turf here = requester != null ? get_turf(requester) as turf : null;
+                if (dev.Mode == "all")
+                    return (dev.Z ?? (here != null ? (int)here.z : null)) is int level ? DevCommands.CleanAll(level, requester) : "clean needs X Y Z (or all Z) from the console";
+                if (dev.X.HasValue)
+                    return locate(dev.X.Value, dev.Y.Value, dev.Z ?? 1) is turf spot ? DevCommands.Clean(spot, dev.Radius, requester) : "clean: invalid coordinates";
+                return here != null ? DevCommands.Clean(here, dev.Radius, requester) : "clean needs X Y Z (or all Z) from the console";
+            }
+            case DevVerb.Urc:
+                return DevCommands.Urc(dev.Mode.Split(' ', StringSplitOptions.RemoveEmptyEntries));
             case DevVerb.Footstride:
                 return DevCommands.Footstride(dev.Mode == "walk", dev.Number);
             case DevVerb.MinimapMobs:
@@ -468,6 +484,7 @@ public sealed partial class ServerHost
             case DevVerb.Invulnerable: return DevCommands.Invulnerable(target);
             case DevVerb.Esp: return DevCommands.Esp(target);
             case DevVerb.Invisimin: return DevCommands.Invisimin(target);
+            case DevVerb.FarCamera: return DevCommands.FarCamera(target);
             case DevVerb.God: return DevCommands.God(target);
             case DevVerb.Up: return DevCommands.Level(target, up: true);
             case DevVerb.Down: return DevCommands.Level(target, up: false);

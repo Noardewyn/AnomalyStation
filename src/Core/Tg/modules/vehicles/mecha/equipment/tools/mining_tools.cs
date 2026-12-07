@@ -118,7 +118,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_drill : obj_item_mecha
                 if (!Dm.eq(giberal_turf.stage, GIBTONITE_UNSTRUCK))
                 {
                     playsound(chassis, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
-                    to_chat(source, span_warning(I18n.T("Active gibtonite ore deposit detected! Safety protocols preventing continued drilling.")));
+                    to_chat(source, Dm.text("[][]", icon2html(this, source), span_warning(I18n.T("Active gibtonite ore deposit detected! Safety protocols preventing continued drilling."))));
                     return null;
                 }
             }
@@ -274,7 +274,7 @@ public partial class turf_closed_wall_r_wall
             }
         }
         else
-            to_chat(user, span_danger(I18n.T("[] is too durable to drill through.", this)));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_danger(I18n.T("[] is too durable to drill through.", this))));
     }
 }
 

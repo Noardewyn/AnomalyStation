@@ -421,8 +421,7 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
         if (!Dm.truthy(new_timer) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return;
         timer_set = Dm.num(new_timer);
-        // [icon2html(src, viewers(src))]: the bomb's picture in the chat line (chat icons, not-translated section 76)
-        visible_message(span_notice(I18n.T("timer set for [] seconds.", timer_set)));
+        visible_message(span_notice(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("timer set for [] seconds.", timer_set))));
         object choice = await tgui_alert(user, I18n.T("Would you like to start the countdown now?"), I18n.T("Bomb Timer"), Dm.list("Yes", "No"));
         if (!Dm.eq(choice, "Yes") || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return;
@@ -431,7 +430,7 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
             to_chat(user, span_warning(I18n.T("The bomb is already active!")));
             return;
         }
-        visible_message(span_danger(I18n.T("[] seconds until detonation, please clear the area.", timer_set)));
+        visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(loc)), I18n.T("[] seconds until detonation, please clear the area.", timer_set))));
         activate();
         add_fingerprint(user);
         // We don't really concern ourselves with duds or fakes after this
@@ -553,8 +552,7 @@ public partial class obj_item_bombcore_training : obj_item_bombcore
         if (holder != null)
         {
             attempts++;
-            // [icon2html(holder, viewers(holder))]: the bomb's picture in the chat line (chat icons, not-translated section 76)
-            holder.loc.visible_message(span_danger(I18n.T("Alert: Bomb has detonated. Your score is now [] for []. Resetting wires...", defusals, attempts)));
+            holder.loc.visible_message(span_danger(Dm.text("[] []", icon2html(holder, viewers(holder)), I18n.T("Alert: Bomb has detonated. Your score is now [] for []. Resetting wires...", defusals, attempts))));
             await reset();
         }
         else
@@ -571,8 +569,7 @@ public partial class obj_item_bombcore_training : obj_item_bombcore
         {
             attempts++;
             defusals++;
-            // [icon2html(holder, viewers(holder))]: the bomb's picture in the chat line (chat icons, not-translated section 76)
-            holder.loc.visible_message(span_notice(I18n.T("Alert: Bomb has been defused. Your score is now [] for []! Resetting wires in 5 seconds...", defusals, attempts)));
+            holder.loc.visible_message(span_notice(Dm.text("[] []", icon2html(holder, viewers(holder)), I18n.T("Alert: Bomb has been defused. Your score is now [] for []! Resetting wires in 5 seconds...", defusals, attempts))));
             _addtimer(Dm.@new<datum_callback>(this, nameof(reset)), 5 * SECONDS, file: "code/game/machinery/syndicatebomb.dm", line: 468); //Just in case someone is trying to remove the bomb core this gives them a little window to crowbar it out
         }
     }

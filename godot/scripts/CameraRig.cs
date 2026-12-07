@@ -37,6 +37,26 @@ public partial class CameraRig : Node3D
         }
     }
 
+    /// <summary>
+    /// DEVIATION(DV786): the docked bar pushes the view: its middle is <paramref name="shift"/> window heights right of the window's (0: centred). The
+    /// lens is shifted, an off-axis frustum of the same vertical field of view, so the camera's forward, and every pick through the pointer, is drawn
+    /// in the view's middle; the window's height stays the view's, so nothing is squeezed. The world under the bar is covered by its opaque ground.
+    /// </summary>
+    public void SetLensShift(float shift)
+    {
+        if (_camera == null || _camera.Projection == Camera3D.ProjectionType.Orthogonal) // the map editor's top view is its own
+            return;
+        if (shift == 0f)
+        {
+            if (_camera.Projection == Camera3D.ProjectionType.Frustum)
+                _camera.Projection = Camera3D.ProjectionType.Perspective;
+            return;
+        }
+        // the frustum's height at the near plane is the field of view's; the window's middle is `offset` from the forward axis there
+        float size = 2f * _camera.Near * Mathf.Tan(Mathf.DegToRad(_camera.Fov) / 2f);
+        (_camera.Projection, _camera.KeepAspect, _camera.Size, _camera.FrustumOffset) = (Camera3D.ProjectionType.Frustum, Camera3D.KeepAspectEnum.Height, size, new Vector2(-shift * size, 0f));
+    }
+
     public CameraMode Mode { get; private set; } = CameraMode.FirstPerson;
 
     public float Yaw { get; set; }
@@ -44,7 +64,7 @@ public partial class CameraRig : Node3D
     public float Pitch { get; set; }
 
     /// <summary>Metres behind the own capsule in orbit mode.</summary>
-    public float OrbitDistance { get; set; } = 5.0f;
+    public float OrbitDistance { get; set; } = 3.6f;
 
     /// <summary>
     /// The third-person view (the owner, 2026-10-16: orbit is a play mode): it looks at a point this far ahead of the own mob along
@@ -66,17 +86,24 @@ public partial class CameraRig : Node3D
     }
 
     /// <summary>
-    /// The third-person free look (F5; the owner, 2026-10-16): the camera turns on its own and the mob does not turn with it; the keys walk
-    /// the mob relative to the camera (A walks it to the screen's left, seen from the side) and the mob faces the way it walks
-    /// (<c>GameScene.FreeLookMove</c>). Off: the mob faces where the camera looks, as in the first person.
+    /// The third person is always the free look (F5): the camera turns on its own and the mob does not turn with it; the keys walk the mob
+    /// relative to the camera (A walks it to the screen's left, seen from the side) and the mob faces the way it walks (<c>GameScene.FreeLookMove</c>).
     /// </summary>
-    public bool OrbitFreeLook { get; set; }
+    public bool OrbitFreeLook => Mode == CameraMode.Orbit;
 
-    /// <summary>The mouse wheel's range for <see cref="OrbitDistance"/> in the third-person view, metres.</summary>
-    public const float OrbitMinDistance = 3.5f, OrbitMaxDistance = 12f;
+    /// <summary>The mouse wheel's range for <see cref="OrbitDistance"/> in the third-person view, metres (PlayOptions: the debug panel sets them).</summary>
+    public float OrbitMinDistance { get; set; } = 2.6f;
+
+    public float OrbitMaxDistance { get; set; } = 3.6f;
+
+    /// <summary>
+    /// The look point's offset, metres along the view's yaw: X to the right (over the mob's right shoulder, so the mob does not cover the
+    /// crosshair; whole down to about 45 degrees, then easing to the mob's middle looking straight down, as the lead does), Y up, Z forward.
+    /// </summary>
+    public Vector3 OrbitOffset { get; set; } = new(0.4f, -0.1f, 0f);
 
     /// <summary>Wheel notches in or out of the third-person view (fractional from a trackpad's two-finger scroll).</summary>
-    public void Zoom(float notches) => OrbitDistance = Mathf.Clamp(OrbitDistance * Mathf.Pow(1.12f, notches), OrbitMinDistance, OrbitMaxDistance);
+    public void Zoom(float notches) => OrbitDistance = Mathf.Clamp(OrbitDistance * Mathf.Pow(1.12f, notches), OrbitMinDistance, Mathf.Max(OrbitMinDistance, OrbitMaxDistance));
 
     /// <summary>The orbit's look point above the floor, looking well down; at a shallower pitch it rises (<see cref="OrbitClearHead"/>).</summary>
     public const float OrbitLookHeight = 0.6f;
@@ -84,24 +111,23 @@ public partial class CameraRig : Node3D
     /// <summary>A level view looks at this height (over the drawn human's head, 1.45 m, and the 1.3 m eye), so the camera is well under the 2 m ceiling.</summary>
     public const float OrbitLevelHeight = 1.6f;
 
-    /// <summary>
-    /// A level view hangs the camera this far to the side, over the mob's right shoulder, so the mob does not cover the crosshair; looking
-    /// down by <see cref="OrbitShoulderDown"/> or more the line passes over its head and the camera is centred again.
-    /// </summary>
-    public const float OrbitShoulder = 0.4f;
-
-    private const float OrbitShoulderDown = 0.55f;
-
-    // The owner (2026-10-16): the orbit turns from straight down to the level and a little up; the camera stops short of a wall
+    // The orbit turns from straight down to the level and a little up; the camera stops short of a wall, a floor or a ceiling
     // (OrbitBlocked) instead of hanging inside it.
     private const float OrbitMaxUp = 0.35f;
     private const float OrbitMaxDown = 1.45f;
 
     /// <summary>
-    /// The third-person view's walls: whether a world point is inside something the camera must not go into (a wall, a closed airlock).
-    /// Null: nothing stops it.
+    /// The third-person view's walls: whether a world point is inside something the camera must not go into (a wall, a closed airlock,
+    /// a floor or a ceiling). Null: nothing stops it.
     /// </summary>
     public Func<Vector3, bool> OrbitBlocked { get; set; }
+
+    // The camera keeps OrbitProbe metres from anything that stops it. It eases in already when something comes within OrbitComfort of the
+    // line from the side (turning past a corner), so it seldom has to be pushed in at once; it eases out again more slowly.
+    private const float OrbitProbe = 0.2f, OrbitComfort = 0.6f, OrbitComfortLead = 1.5f;
+    private const float OrbitEaseIn = 7f, OrbitEaseOut = 2.5f;
+
+    private float _orbitReach = -1f; // the eased distance behind the look point; below 0: none yet (placed at once)
 
     public Camera3D Camera => _camera;
 
@@ -115,20 +141,42 @@ public partial class CameraRig : Node3D
         _camera.CullMask &= ~Light.LightLayer.MirrorOnlyLayer; // the own body's reflection is the mirrors' alone
     }
 
-    // How far back from the look point the camera may hang along back: the zoom, or less where a wall is in the way (a hand's breadth
-    // short of it). The look point itself is on the mob's side: the mob's own cell and the floor ahead of it are open.
-    private float OrbitReach(Vector3 look, Vector3 back, float from)
+    // How far back from the look point the camera may hang along back: Hard, the zoom or less where something is in the way (OrbitProbe
+    // short of it); Soft, where it would rather hang: short of what comes within OrbitComfort of the line from the side. A side is counted
+    // only once it was clear along the march, so a wall the mob stands at or faces (the side probes start in it or never meet it) does not
+    // pull the camera in. The march starts at from: the look point is on the mob's side, the mob's own cell and the floor ahead are open.
+    private (float Hard, float Soft) OrbitReach(Vector3 look, Vector3 back, Vector3 side, float from)
     {
+        float max = OrbitDistance;
         if (OrbitBlocked == null)
-            return OrbitDistance;
-        const float Step = 0.1f, Margin = 0.35f;
-        for (float d = from + Step; d <= OrbitDistance; d += Step)
+            return (max, max);
+        const float Step = 0.1f;
+        float start = Mathf.Min(from, max), soft = max;
+        bool leftClear = false, rightClear = false;
+        for (float d = start; d <= max; d += Step)
         {
-            if (OrbitBlocked(look + back * d))
-                return Mathf.Max(from + 0.3f, d - Margin);
+            Vector3 p = look + back * d;
+            if (OrbitProbeBlocked(p, OrbitProbe, true))
+            {
+                float hard = Mathf.Max(start, d - Step);
+                return (hard, Mathf.Clamp(soft, hard - OrbitComfortLead, hard));
+            }
+            if (soft == max)
+            {
+                bool left = OrbitBlocked(p - side * OrbitComfort), right = OrbitBlocked(p + side * OrbitComfort);
+                if (leftClear && left || rightClear && right)
+                    soft = Mathf.Max(start, d - Step);
+                leftClear |= !left;
+                rightClear |= !right;
+            }
         }
-        return OrbitDistance;
+        return (max, Mathf.Max(soft, max - OrbitComfortLead));
     }
+
+    // Whether anything stops the camera within r of p: along the level axes, and up and down too when vertical.
+    private bool OrbitProbeBlocked(Vector3 p, float r, bool vertical)
+        => OrbitBlocked(p) || OrbitBlocked(p + new Vector3(r, 0, 0)) || OrbitBlocked(p - new Vector3(r, 0, 0)) || OrbitBlocked(p + new Vector3(0, 0, r))
+        || OrbitBlocked(p - new Vector3(0, 0, r)) || vertical && (OrbitBlocked(p + new Vector3(0, r, 0)) || OrbitBlocked(p - new Vector3(0, r, 0)));
 
     /// <summary>Turns the view by a mouse movement (pixels); returns the turn, radians up and to the right.</summary>
     public (float Up, float Right) Look(Vector2 relative)
@@ -152,7 +200,10 @@ public partial class CameraRig : Node3D
         if (mode == CameraMode.Free)
             _freePosition = GlobalPosition; // a free camera starts where the view is now
         else if (mode == CameraMode.Orbit)
+        {
             Pitch = Mathf.Min(Pitch, -0.7f);
+            _orbitReach = -1f;
+        }
         else if (mode == CameraMode.FirstPerson && Mode == CameraMode.Orbit)
             Pitch = 0f; // back to the eye: level, not the orbit's look down
         Pitch = (float)LookDown.ClampPitch(Pitch, mode == CameraMode.FirstPerson); // T5a: past 89 degrees down is the first person's alone
@@ -228,16 +279,29 @@ public partial class CameraRig : Node3D
             case CameraMode.Orbit when hasOwn:
                 // Behind and above the point ahead of the mob that the view centres on (straight above the mob when looking straight down).
                 float down = -Pitch;
-                Vector3 ahead = new Basis(Vector3.Up, Yaw) * new Vector3(0, 0, -OrbitLeadAt(down));
-                float lookHeight = Mathf.Clamp(OrbitLevelHeight - OrbitAimLead * Mathf.Tan(down), OrbitLookHeight, OrbitLevelHeight + 0.3f);
-                float shoulder = OrbitShoulder * Mathf.Clamp(1f - down / OrbitShoulderDown, 0f, 1f);
-                Vector3 look = ownFeet + ahead + new Vector3(0, lookHeight, 0) + GlobalTransform.Basis.X * shoulder;
+                Vector3 offset = OrbitOffset;
+                OrbitDistance = Mathf.Clamp(OrbitDistance, OrbitMinDistance, Mathf.Max(OrbitMinDistance, OrbitMaxDistance));
+                Vector3 ahead = new Basis(Vector3.Up, Yaw) * new Vector3(0, 0, -(OrbitLeadAt(down) + offset.Z));
+                float lookHeight = Mathf.Clamp(OrbitLevelHeight - OrbitAimLead * Mathf.Tan(down), OrbitLookHeight, OrbitLevelHeight + 0.3f) + offset.Y;
+                // under a low ceiling over the mob the look point comes down below it, so the camera is not started inside it
+                for (int i = 0; i < 40 && lookHeight > 0.3f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight + OrbitProbe, 0)) == true; i++)
+                    lookHeight -= 0.05f;
+                // and the side offset comes in where a wall stands beside the mob, so the line does not start in it
+                Vector3 side = GlobalTransform.Basis.X;
+                float shoulder = offset.X * OrbitLeadAt(down) / OrbitAimLead;
+                for (int i = 0; i < 40 && Mathf.Abs(shoulder) > 0.01f && OrbitBlocked?.Invoke(ownFeet + new Vector3(0, lookHeight, 0) + side * (shoulder + Mathf.Sign(shoulder) * OrbitProbe)) == true; i++)
+                    shoulder -= Mathf.Sign(shoulder) * Mathf.Min(0.05f, Mathf.Abs(shoulder));
+                Vector3 look = ownFeet + ahead + new Vector3(0, lookHeight, 0) + side * shoulder;
                 Vector3 back = GlobalTransform.Basis.Z;
                 // the walls are looked for from where the line passes over the mob's own (open) cell: the look point and the line
                 // up to there may be in the wall the mob faces, and a camera stopped there would see through that wall
                 Vector3 backFlat = new(back.X, 0, back.Z), toMob = ownFeet - look;
                 float fromMob = Mathf.Max(0f, new Vector3(toMob.X, 0, toMob.Z).Dot(backFlat) / Mathf.Max(backFlat.LengthSquared(), 1e-4f));
-                GlobalPosition = look + back * OrbitReach(look, back, fromMob);
+                (float hard, float soft) = OrbitReach(look, back, side, fromMob);
+                _orbitReach = _orbitReach < 0f ? soft
+                    : _orbitReach + (soft - _orbitReach) * (1f - Mathf.Exp(-(soft < _orbitReach ? OrbitEaseIn : OrbitEaseOut) * (float)delta));
+                _orbitReach = Mathf.Min(_orbitReach, hard); // eased, but never into what stops it
+                GlobalPosition = look + back * _orbitReach;
                 break;
             default:
                 // Free, or nothing to follow yet.

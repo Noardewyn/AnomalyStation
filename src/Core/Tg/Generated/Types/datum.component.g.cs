@@ -416,9 +416,9 @@ public partial class datum_component_beetlejuice : datum_component
     public regex R; // tg: code/datums/components/beetlejuice.dm:10
 }
 
-// tg: code/datums/components/blob_minion.dm:5
-[DmPath("/datum/component/blob_minion"), DmGeneratedOnly, DmInert]
-public partial class datum_component_blob_minion : datum_component
+// tg: code/datums/components/blob_minion.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/component/blob_minion")]
+public partial class datum_component_blob_minion
 {
     public mob_eye_blob overmind; // tg: code/datums/components/blob_minion.dm:7
     public datum_callback on_strain_changed; // tg: code/datums/components/blob_minion.dm:9
@@ -831,9 +831,9 @@ public partial class datum_component_connect_containers
     }
 }
 
-// tg: code/datums/components/connect_inventory.dm:3
-[DmPath("/datum/component/connect_inventory"), DmGeneratedOnly, DmInert]
-public partial class datum_component_connect_inventory : datum_component
+// tg: code/datums/components/connect_inventory.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/connect_inventory")]
+public partial class datum_component_connect_inventory
 {
     public DmList connections; // tg: code/datums/components/connect_inventory.dm:5
     public mob_living tracked; // tg: code/datums/components/connect_inventory.dm:7
@@ -2209,9 +2209,9 @@ public partial class datum_component_health_scaling_effects
     public datum_callback additional_status_callback; // tg: code/datums/components/health_scaling_effects.dm:24
 }
 
-// tg: code/datums/components/heart_eater.dm:3
-[DmPath("/datum/component/heart_eater"), DmGeneratedOnly, DmInert]
-public partial class datum_component_heart_eater : datum_component
+// tg: code/datums/components/heart_eater.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/heart_eater")]
+public partial class datum_component_heart_eater
 {
     public float bites_taken = 0; // tg: code/datums/components/heart_eater.dm:3
     public float remember_modifier = 0; // tg: code/datums/components/heart_eater.dm:5
@@ -2579,9 +2579,9 @@ public partial class datum_component_listen_prayers
     public string toggle_desc = "Allows you to listen to prayers"; // tg: code/datums/components/listen_prayers.dm:13
 }
 
-// tg: code/datums/components/lock_on_cursor.dm:10
-[DmPath("/datum/component/lock_on_cursor"), DmGeneratedOnly, DmInert]
-public partial class datum_component_lock_on_cursor : datum_component
+// tg: code/datums/components/lock_on_cursor.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/lock_on_cursor")]
+public partial class datum_component_lock_on_cursor
 {
     public mutable_appearance lock_appearance; // tg: code/datums/components/lock_on_cursor.dm:12
     public DmList lock_images; // tg: code/datums/components/lock_on_cursor.dm:14
@@ -2783,14 +2783,14 @@ public partial class datum_component_mirv
     public object override_projectile_range; // tg: code/datums/components/mirv.dm:4
 }
 
-// tg: code/datums/components/mob_chain.dm:8
-[DmPath("/datum/component/mob_chain"), DmGeneratedOnly, DmInert]
-public partial class datum_component_mob_chain : datum_component
+// tg: code/datums/components/mob_chain.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/component/mob_chain")]
+public partial class datum_component_mob_chain
 {
     public object pass_damage_back; // tg: code/datums/components/mob_chain.dm:8
     public object vary_icon_state; // tg: code/datums/components/mob_chain.dm:10
     public mob_living front; // tg: code/datums/components/mob_chain.dm:13
-    public Type back; // tg: code/datums/components/mob_chain.dm:15
+    public mob_living back; // tg: code/datums/components/mob_chain.dm:15
 }
 
 // tg: code/datums/components/mob_harvest.dm:8 (the var block of a hand-written class)
@@ -3062,9 +3062,9 @@ public partial class datum_component_pellet_cloud
     }
 }
 
-// tg: code/datums/components/phylactery.dm:10
-[DmPath("/datum/component/phylactery"), DmGeneratedOnly, DmInert]
-public partial class datum_component_phylactery : datum_component
+// tg: code/datums/components/phylactery.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/phylactery")]
+public partial class datum_component_phylactery
 {
     public datum_mind lich_mind; // tg: code/datums/components/phylactery.dm:10
     public float base_respawn_time = 1800; // tg: code/datums/components/phylactery.dm:12
@@ -3295,9 +3295,9 @@ public partial class datum_component_reflection
     public DmList check_reflect_signals; // tg: code/datums/components/reflection.dm:32
 }
 
-// tg: code/datums/components/regenerative_shield.dm:6
-[DmPath("/datum/component/regenerative_shield"), DmGeneratedOnly, DmInert]
-public partial class datum_component_regenerative_shield : datum_component
+// tg: code/datums/components/regenerative_shield.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/component/regenerative_shield")]
+public partial class datum_component_regenerative_shield
 {
     public float number_of_hits = 15; // tg: code/datums/components/regenerative_shield.dm:6
     public object damage_threshold; // tg: code/datums/components/regenerative_shield.dm:8
@@ -3571,9 +3571,9 @@ public partial class datum_component_shovel_hands
     }
 }
 
-// tg: code/datums/components/shrink.dm:2
-[DmPath("/datum/component/shrink"), DmGeneratedOnly, DmInert]
-public partial class datum_component_shrink : datum_component
+// tg: code/datums/components/shrink.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/shrink")]
+public partial class datum_component_shrink
 {
     public object olddens; // tg: code/datums/components/shrink.dm:2
     public object oldopac; // tg: code/datums/components/shrink.dm:3
@@ -3731,9 +3731,9 @@ public partial class datum_component_slide_under_doors : datum_component
     }
 }
 
-// tg: code/datums/components/slime_friends.dm:3
-[DmPath("/datum/component/slime_friends"), DmGeneratedOnly, DmInert]
-public partial class datum_component_slime_friends : datum_component
+// tg: code/datums/components/slime_friends.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/slime_friends")]
+public partial class datum_component_slime_friends
 {
     public object timer; // tg: code/datums/components/slime_friends.dm:3
 }
@@ -3982,9 +3982,9 @@ public partial class datum_component_splat
     public datum_callback hit_callback; // tg: code/datums/components/splat.dm:15
 }
 
-// tg: code/datums/components/splattercasting.dm:14
-[DmPath("/datum/component/splattercasting"), DmGeneratedOnly, DmInert]
-public partial class datum_component_splattercasting : datum_component { }
+// tg: code/datums/components/splattercasting.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/component/splattercasting")]
+public partial class datum_component_splattercasting { }
 
 // tg: code/datums/components/squashable.dm:4 (the var block of a hand-written class)
 [DmPath("/datum/component/squashable")]
@@ -4639,9 +4639,9 @@ public partial class datum_component_wet_stacks_granting
     public float tick_cooldown = 0; // tg: code/datums/components/wet_stacks_clothing.dm:14
 }
 
-// tg: code/datums/components/wormborn.dm:3
-[DmPath("/datum/component/wormborn"), DmGeneratedOnly, DmInert]
-public partial class datum_component_wormborn : datum_component { }
+// tg: code/datums/components/wormborn.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/wormborn")]
+public partial class datum_component_wormborn { }
 
 // tg: code/datums/components/container_item/container_item.dm:4 (the var block of a hand-written class)
 [DmPath("/datum/component/container_item")]
@@ -5266,9 +5266,9 @@ public partial class datum_component_riding_creature_goldgrub
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:663
-[DmPath("/datum/component/riding/creature/leaper"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_leaper : datum_component_riding_creature
+// tg: code/datums/components/riding/riding_mob.dm:663 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/leaper")]
+public partial class datum_component_riding_creature_leaper
 {
     // tg: code/datums/components/riding/riding_mob.dm:663
     public datum_component_riding_creature_leaper()
@@ -5350,9 +5350,9 @@ public partial class datum_component_riding_creature_ed_bot_nukie { }
 [DmPath("/datum/component/riding/creature/wolf")]
 public partial class datum_component_riding_creature_wolf { }
 
-// tg: code/datums/components/riding/riding_mob.dm:695
-[DmPath("/datum/component/riding/leaper"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_leaper : datum_component_riding { }
+// tg: code/datums/components/riding/riding_mob.dm:695 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/leaper")]
+public partial class datum_component_riding_leaper { }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/component/riding/vehicle")]

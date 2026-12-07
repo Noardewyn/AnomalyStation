@@ -504,3 +504,81 @@ public static partial class GlobalProcs
     }
 }
 
+
+public static partial class GlobalProcs
+{
+    /// <summary>
+    /// Generate a html img tag for the icon of <paramref name="thing"/> (an atom, image, mutable appearance, icon or icon file), the
+    /// picture of a chat line. DEVIATION(DV937): tg registers the PNG with the asset cache and sends it to the targets; here the picture's
+    /// source is the icon's recipe (<see cref="DmShim.icon.dm_resource"/>, always with its direction, so its state is kept), which the
+    /// client draws from its own copy of tg's icons, so nothing is sent.
+    /// </summary>
+    // tg: code/__HELPERS/icons.dm:957
+    public static string icon2html(object thing = null, object target = null, object icon_state = null, object dir = null, object frame = null, object moving = null, object sourceonly = null, object extra_classes = null)
+    {
+        dir ??= SOUTH;
+        frame ??= 1f;
+        moving ??= FALSE;
+        if (!truthy(thing))
+            return null;
+        // SSlag_switch.measures[DISABLE_USR_ICON2HTML]: the lag switch is the admin tools, never on
+        if (!truthy(target))
+            return null;
+        if (target is DmList targets && targets.Count == 0)
+            return null;
+
+        object icon2collapse = thing;
+        // an icon file given as its path (initial(sole.icon)) is an icon, as BYOND's 'file.dmi'
+        bool iconFile = thing is string path && path.EndsWith(".dmi", StringComparison.OrdinalIgnoreCase)
+            || thing is DmResource { Path: var resourcePath } && resourcePath.EndsWith(".dmi", StringComparison.OrdinalIgnoreCase);
+        if (!isicon(icon2collapse) && !iconFile)
+        {
+            if (isfile(thing) || thing is string) // special snowflake: a picture file is its own source
+            {
+                string name = str(thing is DmResource r ? r.Path : thing is DmFileRef f ? f.Path : thing);
+                if (truthy(sourceonly))
+                    return name;
+                return text("<img class='[] icon icon-misc' src='[]'>", extra_classes, name);
+            }
+
+            // its either an atom, image, or mutable_appearance, we want its icon var
+            switch (thing)
+            {
+                case atom a:
+                    icon2collapse = a.icon;
+                    if (icon_state == null)
+                    {
+                        icon_state = a.icon_state;
+                        // Despite casting to atom, this code path supports mutable appearances, so let's be nice to them
+                        if (icon_state == null || truthy(bitand(a.flags_1, HTML_USE_INITAL_ICON_1)))
+                        {
+                            icon_state = initial(a, (atom p) => p.post_init_icon_state) ?? initial(a, (atom p) => p.icon_state);
+                            dir ??= initial(a, (atom p) => p.dir);
+                        }
+                    }
+                    break;
+                case image i:
+                    icon2collapse = i.icon;
+                    icon_state ??= i.icon_state;
+                    break;
+                default:
+                    return null;
+            }
+            // ishuman(thing): tg's BYOND workaround takes the south frames alone, as the direction below does
+            if (ishuman(thing))
+                dir = SOUTH;
+        }
+        else
+            icon_state ??= "";
+
+        if (!truthy(icon2collapse))
+            return null;
+        // an icon object keeps its own state: BYOND's icon(I, "") of a one-state icon is that state
+        string key = icon(icon2collapse, icon2collapse is DmShim.icon && str(icon_state) == "" ? null : str(icon_state), dir, frame, moving).dm_resource();
+        if (key == null)
+            return null;
+        if (truthy(sourceonly))
+            return key;
+        return text("<img class='[] icon icon-[]' src='[]'>", extra_classes, icon_state, key);
+    }
+}

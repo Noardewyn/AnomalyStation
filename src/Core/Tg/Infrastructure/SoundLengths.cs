@@ -78,18 +78,6 @@ public static class SoundLengths
         return Holder.Of(world).Table?.Length(path);
     }
 
-    /// <summary>
-    /// True the first time the current world asks about <paramref name="path"/> as a file its table lacks, false afterwards:
-    /// <c>SSsounds.get_sound_length</c> reports a missing file once (tg reports its CRASH on every call).
-    /// </summary>
-    internal static bool FirstMiss(string path)
-    {
-        World world = World.CurrentOrNull;
-        if (world == null)
-            return true;
-        return Holder.Of(world).Missed.Add(path ?? "");
-    }
-
     private sealed class DictionaryTable : ISoundLengths
     {
         private readonly IReadOnlyDictionary<string, float> _lengths;
@@ -105,8 +93,6 @@ public static class SoundLengths
     private sealed class Holder
     {
         internal ISoundLengths Table;
-
-        internal readonly HashSet<string> Missed = new HashSet<string>(StringComparer.Ordinal);
 
         internal static Holder Of(World world) => world.GetExtension(static _ => new Holder());
     }

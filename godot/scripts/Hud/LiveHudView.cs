@@ -133,10 +133,78 @@ public partial class LiveHudView : Control
 
     private static int FontPx(float referencePixels, float u) => Math.Max(1, (int)Math.Round(referencePixels * u));
 
+    private DockedLayout _dock;
+
+    /// <summary>DV784: the docked bar's sections this frame (<see cref="HudFrame.Sections"/>) and the HUD's unit they are drawn at.</summary>
+    public List<DockSection> DockSections { get; set; } = new();
+
+    public float DockUnit { get; set; } = 1f;
+
+    /// <summary>DV787: the line across the bar where a dragged module would dock; null: none.</summary>
+    public HudRect? DropLine { get; set; }
+
+    /// <summary>DV782: the docked layout's bar and strip, drawn under everything else (null: none).</summary>
+    public DockedLayout Dock
+    {
+        get => _dock;
+        set
+        {
+            if (value == _dock)
+                return;
+            _dock = value;
+            QueueRedraw();
+        }
+    }
+
     public override void _Draw()
     {
         Font font = ThemeDB.FallbackFont;
-        if (WornTab is Picture tab) // DV789
+        if (_dock != null)
+        {
+            Color back = ChatLines.Rgba(HudChrome.DockBack), edge = ChatLines.Rgba(HudChrome.DockEdge);
+            DrawRect(R(_dock.Bar), back);
+            // the bar's edge on the view's side
+            DrawRect(new Rect2(_dock.Bar.Left < _dock.World.Left ? _dock.Bar.Right - 2f : _dock.Bar.Left, 0f, 2f, _dock.Bar.Height), edge);
+            // DV784: each section's frame and its heading on a tab over the frame's top left
+            Color ink = ChatLines.Rgba(HudChrome.StorageText);
+            int line = Math.Max(1, (int)Math.Round(DockUnit)), size = HudFrame.StripFont(DockUnit);
+            float inset = MathF.Round(HudFrame.SectionPad * DockUnit);
+            // a section's heading: a box round its title at the heading's left; DV790: a pane tab fills its own place, its title centred
+            void Tab(HudRect heading, string title, bool showing, bool fill)
+            {
+                title = Anomaly.Core.DmShim.I18n.T(title);
+                float textWidth = font.GetStringSize(title, HorizontalAlignment.Left, -1, size).X;
+                var box = new Rect2(heading.Left, heading.Top, fill ? heading.Width : textWidth + 2 * inset, heading.Height + line);
+                if (showing) // DV790: the tab the pane shows, filled in the edge's colour
+                    DrawRect(box, edge with { A = edge.A * 0.35f });
+                DrawRect(box, edge, false, line);
+                float x = fill ? MathF.Round(heading.Left + (heading.Width - textWidth) / 2f) : heading.Left + inset;
+                DrawString(font, new Vector2(x, heading.Bottom - (heading.Height - font.GetAscent(size)) / 2f), title, HorizontalAlignment.Left, -1, size, ink);
+            }
+            foreach (DockSection s in DockSections)
+            {
+                DrawRect(R(s.Frame), edge, false, line);
+                if (s.Heading.Height > 0f && s.Title.Length > 0) // DV790: the Status pane has no header, the tabbed pane its tabs
+                    Tab(s.Heading, s.Title, false, false);
+            }
+            foreach ((HudModule paneTab, HudRect rect) in _dock.PaneTabs)
+                Tab(rect, HudFrame.Title(paneTab), paneTab == _dock.PaneShowing, true);
+        }
+        if (_dock != null)
+        {
+            // DV787: a floating piece keeps the frame and no fill (not the map, nor the ability slots, whose cells are their own frames); the drop line
+            // in the accent while a module is dragged over the bar
+            Color edge = ChatLines.Rgba(HudChrome.DockEdge);
+            int line = Math.Max(1, (int)Math.Round(DockUnit));
+            foreach (DockModule m in _dock.Modules)
+            {
+                if (!m.Docked && m.Body.Width > 0f && m.Body.Height > 0f && m.Module is not (HudModule.Map or HudModule.Actions))
+                    DrawRect(R(m.Body), edge, false, line);
+            }
+            if (DropLine is HudRect drop)
+                DrawRect(R(drop), edge);
+        }
+        if (WornTab is Picture tab) // DV783, DV789
             DrawTextureRect(tab.Texture, tab.Rect, false, ChatLines.Rgba(tab.Rgba));
         if (Hands.Shown)
             DrawHands(font);
@@ -228,7 +296,11 @@ public partial class LiveHudView : Control
     // A cell of the bar or a panel: section 16's tg slot picture filling it, the item's picture as a hand box draws it (fainter at a look's lower
     // picture opacity), tg's marks over it (a worn slot's), a red rim while a refused move blinks, its key cap in the top left corner (dim on an
     // empty cell); the whole cell at its look's opacity.
-    private void DrawCell(Font font, CellScene cell, float k) => DrawCellOn(this, font, cell, k, _frameStyle);
+    private void DrawCell(Font font, CellScene cell, float k)
+    {
+        if (cell.Rect.Width > 0f) // DV791: a condensed row leaves the belt's cells out
+            DrawCellOn(this, font, cell, k, _frameStyle);
+    }
 
     // the same on any canvas (slice 4B-2: the storage panels' clipped view; ui-overhaul.md section 10: the slot keys' strip), with its own frame style
     public static void DrawCellOn(CanvasItem canvas, Font font, CellScene cell, float k, StyleBoxFlat frame)

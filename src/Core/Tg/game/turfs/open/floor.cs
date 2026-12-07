@@ -534,3 +534,25 @@ public sealed partial class TgState
         typeof(obj_structure_rack),
         typeof(obj_structure_bed));
 }
+
+// tg: code/game/turfs/open/floor.dm:374
+public partial class turf_open_floor_material : turf_open_floor
+{
+    // tg: code/game/turfs/open/floor.dm:380
+    public override object has_tile()
+    {
+        return length(custom_materials);
+    }
+
+    // tg: code/game/turfs/open/floor.dm:383
+    public override async DmTask<object> spawn_tile()
+    {
+        object dot = await base.spawn_tile();
+        if (Dm.truthy(dot))
+        {
+            var tile = (obj_item_stack)dot;
+            await tile.set_custom_materials(custom_materials);
+        }
+        return dot;
+    }
+}

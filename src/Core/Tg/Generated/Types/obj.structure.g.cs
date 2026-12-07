@@ -445,9 +445,9 @@ public partial class obj_structure_emergency_shield_regenerating
     }
 }
 
-// tg: code/game/machinery/shieldgen.dm:80
-[DmPath("/obj/structure/emergency_shield/cult"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_emergency_shield_cult : obj_structure_emergency_shield
+// tg: code/game/machinery/shieldgen.dm:80 (the var block of a hand-written class)
+[DmPath("/obj/structure/emergency_shield/cult")]
+public partial class obj_structure_emergency_shield_cult
 {
     // tg: code/game/machinery/shieldgen.dm:80
     public obj_structure_emergency_shield_cult()
@@ -460,7 +460,7 @@ public partial class obj_structure_emergency_shield_cult : obj_structure_emergen
 }
 
 // tg: code/game/machinery/shieldgen.dm:90
-[DmPath("/obj/structure/emergency_shield/cult/narsie"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/emergency_shield/cult/narsie"), DmGeneratedOnly]
 public partial class obj_structure_emergency_shield_cult_narsie : obj_structure_emergency_shield_cult
 {
     // tg: code/game/machinery/shieldgen.dm:90
@@ -473,7 +473,7 @@ public partial class obj_structure_emergency_shield_cult_narsie : obj_structure_
 }
 
 // tg: code/game/machinery/shieldgen.dm:95
-[DmPath("/obj/structure/emergency_shield/cult/weak"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/emergency_shield/cult/weak"), DmGeneratedOnly]
 public partial class obj_structure_emergency_shield_cult_weak : obj_structure_emergency_shield_cult
 {
     // tg: code/game/machinery/shieldgen.dm:95
@@ -732,9 +732,9 @@ public partial class obj_structure_spider_stickyweb_genetic
     }
 }
 
-// tg: code/game/objects/effects/spiderwebs.dm:137
-[DmPath("/obj/structure/spider/stickyweb/very_sticky"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_stickyweb_very_sticky : obj_structure_spider_stickyweb
+// tg: code/game/objects/effects/spiderwebs.dm:137 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/stickyweb/very_sticky")]
+public partial class obj_structure_spider_stickyweb_very_sticky
 {
     // tg: code/game/objects/effects/spiderwebs.dm:137
     public obj_structure_spider_stickyweb_very_sticky()
@@ -810,9 +810,9 @@ public partial class obj_structure_spider_stickyweb_sealed_tough : obj_structure
     }
 }
 
-// tg: code/game/objects/effects/spiderwebs.dm:203
-[DmPath("/obj/structure/spider/passage"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_passage : obj_structure_spider
+// tg: code/game/objects/effects/spiderwebs.dm:203 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/passage")]
+public partial class obj_structure_spider_passage
 {
     // tg: code/game/objects/effects/spiderwebs.dm:203
     public obj_structure_spider_passage()
@@ -834,9 +834,9 @@ public partial class obj_structure_spider_passage : obj_structure_spider
     }
 }
 
-// tg: code/game/objects/effects/spiderwebs.dm:226
-[DmPath("/obj/structure/spider/cocoon"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_cocoon : obj_structure_spider
+// tg: code/game/objects/effects/spiderwebs.dm:226 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/cocoon")]
+public partial class obj_structure_spider_cocoon
 {
     // tg: code/game/objects/effects/spiderwebs.dm:226
     public obj_structure_spider_cocoon()
@@ -848,9 +848,9 @@ public partial class obj_structure_spider_cocoon : obj_structure_spider
     }
 }
 
-// tg: code/game/objects/effects/spiderwebs.dm:254
-[DmPath("/obj/structure/spider/spikes"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_spikes : obj_structure_spider
+// tg: code/game/objects/effects/spiderwebs.dm:254 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/spikes")]
+public partial class obj_structure_spider_spikes
 {
     // tg: code/game/objects/effects/spiderwebs.dm:254
     public obj_structure_spider_spikes()
@@ -869,9 +869,9 @@ public partial class obj_structure_spider_spikes : obj_structure_spider
     }
 }
 
-// tg: code/game/objects/effects/spiderwebs.dm:274
-[DmPath("/obj/structure/spider/effigy"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_spider_effigy : obj_structure_spider
+// tg: code/game/objects/effects/spiderwebs.dm:274 (the var block of a hand-written class)
+[DmPath("/obj/structure/spider/effigy")]
+public partial class obj_structure_spider_effigy
 {
     // tg: code/game/objects/effects/spiderwebs.dm:274
     public obj_structure_spider_effigy()
@@ -1466,9 +1466,9 @@ public partial class obj_structure_puzzle_blockade_oneway
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90
-[DmPath("/obj/structure/puzzle_blockade/meat"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_puzzle_blockade_meat : obj_structure_puzzle_blockade
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90 (the var block of a hand-written class)
+[DmPath("/obj/structure/puzzle_blockade/meat")]
+public partial class obj_structure_puzzle_blockade_meat
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:90
     public obj_structure_puzzle_blockade_meat()
@@ -3109,9 +3109,9 @@ public partial class obj_structure_destructible_cult_item_dispenser_forge_engine
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_structure_pylon.dm:3
-[DmPath("/obj/structure/destructible/cult/pylon"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_destructible_cult_pylon : obj_structure_destructible_cult
+// tg: code/modules/antagonists/cult/cult_structure_pylon.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/structure/destructible/cult/pylon")]
+public partial class obj_structure_destructible_cult_pylon
 {
     public float corruption_cooldown_duration = 50; // tg: code/modules/antagonists/cult/cult_structure_pylon.dm:12
     public float corruption_cooldown = 0; // tg: code/modules/antagonists/cult/cult_structure_pylon.dm:14
@@ -5747,9 +5747,9 @@ public partial class obj_structure_grille_broken
     }
 }
 
-// tg: code/modules/awaymissions/mission_code/murderdome.dm:10
-[DmPath("/obj/structure/grille/indestructible"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_grille_indestructible : obj_structure_grille
+// tg: code/modules/awaymissions/mission_code/murderdome.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/structure/grille/indestructible")]
+public partial class obj_structure_grille_indestructible
 {
     // tg: code/modules/awaymissions/mission_code/murderdome.dm:10
     public obj_structure_grille_indestructible()
@@ -6110,9 +6110,9 @@ public partial class obj_structure_holosign_barrier_cyborg_hacked
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:119
-[DmPath("/obj/structure/holosign/barrier/cyborg/cybersun_ai_shield"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_holosign_barrier_cyborg_cybersun_ai_shield : obj_structure_holosign_barrier_cyborg
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:119 (the var block of a hand-written class)
+[DmPath("/obj/structure/holosign/barrier/cyborg/cybersun_ai_shield")]
+public partial class obj_structure_holosign_barrier_cyborg_cybersun_ai_shield
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:119
     public obj_structure_holosign_barrier_cyborg_cybersun_ai_shield()
@@ -11046,9 +11046,9 @@ public partial class obj_structure_table_reinforced_plastitaniumglass : obj_stru
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_game.dm:469
-[DmPath("/obj/structure/table/reinforced/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_table_reinforced_ctf : obj_structure_table_reinforced
+// tg: code/modules/capture_the_flag/ctf_game.dm:469 (the var block of a hand-written class)
+[DmPath("/obj/structure/table/reinforced/ctf")]
+public partial class obj_structure_table_reinforced_ctf
 {
     // tg: code/modules/capture_the_flag/ctf_game.dm:469
     public obj_structure_table_reinforced_ctf()
@@ -11171,9 +11171,9 @@ public partial class obj_structure_table_abductor : obj_structure_table
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:73
-[DmPath("/obj/structure/table/abductor/wabbajack"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_table_abductor_wabbajack : obj_structure_table_abductor
+// tg: code/modules/shuttle/misc/special.dm:73 (the var block of a hand-written class)
+[DmPath("/obj/structure/table/abductor/wabbajack")]
+public partial class obj_structure_table_abductor_wabbajack
 {
     public obj_machinery_power_emitter_energycannon_magical our_statue; // tg: code/modules/shuttle/misc/special.dm:77
     public DmList sleepers; // tg: code/modules/shuttle/misc/special.dm:78
@@ -11197,7 +11197,7 @@ public partial class obj_structure_table_abductor_wabbajack : obj_structure_tabl
 }
 
 // tg: code/modules/shuttle/misc/special.dm:145
-[DmPath("/obj/structure/table/abductor/wabbajack/left"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/table/abductor/wabbajack/left"), DmGeneratedOnly]
 public partial class obj_structure_table_abductor_wabbajack_left : obj_structure_table_abductor_wabbajack
 {
     // tg: code/modules/shuttle/misc/special.dm:145
@@ -11208,7 +11208,7 @@ public partial class obj_structure_table_abductor_wabbajack_left : obj_structure
 }
 
 // tg: code/modules/shuttle/misc/special.dm:148
-[DmPath("/obj/structure/table/abductor/wabbajack/right"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/table/abductor/wabbajack/right"), DmGeneratedOnly]
 public partial class obj_structure_table_abductor_wabbajack_right : obj_structure_table_abductor_wabbajack
 {
     // tg: code/modules/shuttle/misc/special.dm:148
@@ -12587,9 +12587,9 @@ public partial class obj_structure_weightmachine_weightlifter : obj_structure_we
     }
 }
 
-// tg: code/game/objects/structures/lavaland/geyser.dm:6
-[DmPath("/obj/structure/geyser"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_geyser : obj_structure
+// tg: code/game/objects/structures/lavaland/geyser.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/structure/geyser")]
+public partial class obj_structure_geyser
 {
     public object erupting_state; // tg: code/game/objects/structures/lavaland/geyser.dm:12
     public Type reagent_id = typeof(datum_reagent_fuel_oil); // tg: code/game/objects/structures/lavaland/geyser.dm:14
@@ -12611,7 +12611,7 @@ public partial class obj_structure_geyser : obj_structure
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:93
-[DmPath("/obj/structure/geyser/wittel"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/wittel"), DmGeneratedOnly]
 public partial class obj_structure_geyser_wittel : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:93
@@ -12625,7 +12625,7 @@ public partial class obj_structure_geyser_wittel : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:99
-[DmPath("/obj/structure/geyser/plasma_oxide"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/plasma_oxide"), DmGeneratedOnly]
 public partial class obj_structure_geyser_plasma_oxide : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:99
@@ -12637,7 +12637,7 @@ public partial class obj_structure_geyser_plasma_oxide : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:103
-[DmPath("/obj/structure/geyser/protozine"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/protozine"), DmGeneratedOnly]
 public partial class obj_structure_geyser_protozine : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:103
@@ -12649,7 +12649,7 @@ public partial class obj_structure_geyser_protozine : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:107
-[DmPath("/obj/structure/geyser/hollowwater"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/hollowwater"), DmGeneratedOnly]
 public partial class obj_structure_geyser_hollowwater : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:107
@@ -12661,7 +12661,7 @@ public partial class obj_structure_geyser_hollowwater : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:111
-[DmPath("/obj/structure/geyser/chiral_buffer"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/chiral_buffer"), DmGeneratedOnly]
 public partial class obj_structure_geyser_chiral_buffer : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:111
@@ -12674,9 +12674,9 @@ public partial class obj_structure_geyser_chiral_buffer : obj_structure_geyser
     }
 }
 
-// tg: code/game/objects/structures/lavaland/geyser.dm:117
-[DmPath("/obj/structure/geyser/random"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_geyser_random : obj_structure_geyser
+// tg: code/game/objects/structures/lavaland/geyser.dm:117 (the var block of a hand-written class)
+[DmPath("/obj/structure/geyser/random")]
+public partial class obj_structure_geyser_random
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:117
     public obj_structure_geyser_random()
@@ -14880,9 +14880,9 @@ public partial class obj_structure_signpost_void
     }
 }
 
-// tg: code/modules/awaymissions/super_secret_room.dm:2
-[DmPath("/obj/structure/speaking_tile"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_speaking_tile : obj_structure
+// tg: code/modules/awaymissions/super_secret_room.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/speaking_tile")]
+public partial class obj_structure_speaking_tile
 {
     public float speaking = 0; // tg: code/modules/awaymissions/super_secret_room.dm:10
     public float times_spoken_to = 0; // tg: code/modules/awaymissions/super_secret_room.dm:11
@@ -16127,9 +16127,9 @@ public partial class obj_structure_meateor_fluff
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:62
-[DmPath("/obj/structure/meateor_fluff/flesh_pod"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_meateor_fluff_flesh_pod : obj_structure_meateor_fluff
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:62 (the var block of a hand-written class)
+[DmPath("/obj/structure/meateor_fluff/flesh_pod")]
+public partial class obj_structure_meateor_fluff_flesh_pod
 {
     public object stored_organ; // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:68
 
@@ -16600,9 +16600,9 @@ public partial class obj_structure_guardian_beacon : obj_structure
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:74
-[DmPath("/obj/structure/leaper_bubble"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_leaper_bubble : obj_structure
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:74 (the var block of a hand-written class)
+[DmPath("/obj/structure/leaper_bubble")]
+public partial class obj_structure_leaper_bubble
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:74
     public obj_structure_leaper_bubble()

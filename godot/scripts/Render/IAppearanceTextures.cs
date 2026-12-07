@@ -26,9 +26,11 @@ public interface IAppearanceTextures
     /// <summary>
     /// The appearance <paramref name="appearance"/> of <paramref name="replica"/>'s tables drawn facing <paramref name="dir"/>
     /// (BYOND's NORTH 1, SOUTH 2, EAST 4, WEST 8 and the diagonals for 8-direction icons) at animation time
-    /// <paramref name="seconds"/>; false while an icon file is missing or still loading (draw nothing then).
+    /// <paramref name="seconds"/>; false while an icon file is missing or still loading (draw nothing then). <paramref name="rootOffset"/>
+    /// keeps the root's pixel_x and pixel_y in the picture (a screen object's); false for a thing of the world shown in a cell, whose offset
+    /// is its placement on its tile (a wall mount's 27 pixels onto the wall).
     /// </summary>
-    bool TryCompose(ReplicaWorld replica, TableRef appearance, byte dir, double seconds, out ComposedAppearance composed);
+    bool TryCompose(ReplicaWorld replica, TableRef appearance, byte dir, double seconds, out ComposedAppearance composed, bool rootOffset = true);
 
     /// <summary>Drops every cached texture (a reconnect: a new run's tables).</summary>
     void Clear();

@@ -233,7 +233,7 @@ public class InventoryWheelGameplayTests
         w.Run(Second);
         List<RadialEntry> holding = Wheel(w, alice, suit, activeHand: false);
         Assert.DoesNotContain(holding, e => e.Label == "Toggle suit sensors");
-        Assert.Contains(holding, e => e.Label == "Ctrl-click"); // tg's context names the clicks only for an empty hand
+        Assert.Contains(holding, e => e.Label == "Use" && e.Modifiers == ClickModifiers.Ctrl); // tg's context names the clicks only for an empty hand
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 

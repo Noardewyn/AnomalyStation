@@ -15,6 +15,9 @@ public class sound
     /// <summary>1 to play repeatedly. Default 0.</summary>
     public float repeat;
 
+    /// <summary>DV1010: the phantom requesting a heartbeat play or conditional stop. Zero for ordinary sound events.</summary>
+    public long port_heartbeat_owner;
+
     /// <summary>1 to wait in the channel's queue, 0 to interrupt. Default 0.</summary>
     public float wait;
 

@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the four lists summoned_all_guns (gaps ST5: the wildcard mystery box), summoned_guns, summoned_magic and
-// summoned_special_magic translated (M8 slice G: the fake items of the
-// hallucination read them); the summon spells and the objective lists are the wizard's (M10).
+// PARTIAL: only the lists summoned_all_guns (gaps ST5: the wildcard mystery box), summoned_guns, summoned_magic,
+// summoned_special_magic (M8 slice G: the fake items of the hallucination read them) and summoned_magic_objectives
+// (the steal-magic objective reads it) translated; the summon spells are the wizard's (M10).
 
 public partial class datum_controller_global_vars
 {
@@ -159,5 +159,26 @@ public partial class datum_controller_global_vars
             typeof(obj_item_gun_magic_staff_chaos),
             typeof(obj_item_necromantic_stone));
         Dm.append(ref gvars_datum_init_order, "summoned_special_magic");
+    }
+
+    //everything above except for single use spellbooks, because they are counted separately (and are for basic bitches anyways)
+    // tg: code/modules/spells/spell_types/right_and_wrong.dm:130  GLOBAL_LIST_INIT(summoned_magic_objectives, list(...))
+    public DmList summoned_magic_objectives;
+
+    // tg: code/modules/spells/spell_types/right_and_wrong.dm:130  (GLOBAL_MANAGED(summoned_magic_objectives, list(...)), __DEFINES/__globals.dm:5)
+    public virtual void InitGlobalsummoned_magic_objectives()
+    {
+        summoned_magic_objectives = Dm.list(
+            typeof(obj_item_antag_spawner_contract),
+            typeof(obj_item_gun_magic),
+            typeof(obj_item_immortality_talisman),
+            typeof(obj_item_melee_ghost_sword),
+            typeof(obj_item_necromantic_stone),
+            typeof(obj_item_scrying),
+            typeof(obj_item_spellbook),
+            typeof(obj_item_storage_belt_wands_full),
+            typeof(obj_item_storage_belt_wands_full_discount),
+            typeof(obj_item_warp_whistle));
+        Dm.append(ref gvars_datum_init_order, "summoned_magic_objectives");
     }
 }

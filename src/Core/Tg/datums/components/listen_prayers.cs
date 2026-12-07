@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps R3 (D327): the whole file: the component that lets a mind hear the crew's prayers (Santa hears those that name him), and its
-// toggle action. The prayer's symbol in the chat line (icon2html) waits for the chat icons (not-translated.md 70), as the admins'
-// prayer lines in pray.cs. The var blocks are generated (D111).
+// toggle action. The var blocks are generated (D111).
 
 /**
  * A component that allows the attached mind to listen prayers from other mobs.
@@ -86,8 +85,7 @@ public partial class datum_component_listen_prayers : datum_component
             return null;
         prayer_type = arguments[ARG_PRAYER_TYPE];
         symbol = arguments[ARG_PRAYER_SYMBOL];
-        // tg: :59  icon2html(arguments[ARG_PRAYER_SYMBOL], mind.current.client): the chat icons (not-translated.md 70)
-        message = Dm.text("<b><font color=[]>[]: </font></b> []", GLOB.prayer_type_to_font_color[prayer_type], prayer_type, span_notice(Dm.str(arguments[ARG_PRAYER_MSG])));
+        message = Dm.text("[]<b><font color=[]>[]: </font></b> []", icon2html(arguments[ARG_PRAYER_SYMBOL], mind.current.client), GLOB.prayer_type_to_font_color[prayer_type], prayer_type, span_notice(Dm.str(arguments[ARG_PRAYER_MSG])));
         to_chat(mind.current, custom_boxed_message(GLOB.prayer_type_to_message_box[prayer_type] as string, message));
         Dm.output_to(mind.current, sound(Dm.resource("sound/effects/pray.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         if (Dm.truthy(deity_name))

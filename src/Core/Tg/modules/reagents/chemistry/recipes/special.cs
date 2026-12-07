@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (gaps P5): the randomized recipes (the secret sauce, metalgen and gorgium), generated at boot or loaded from
-// data/RandomizedChemRecipes.json. The old recipe papers (/obj/item/paper/secretrecipe) stay inert: they wait for SSpersistence
-// (not ported) and metalgen's metal_transmute (not-translated.md section 120). The game logs are comments (logs, M10+).
+// data/RandomizedChemRecipes.json, and the old recipe paper that writes one of them down once the round (or SSpersistence) is up.
+// Metalgen's metal_transmute is still left out (not-translated.md section 120). The game logs are comments (logs, M10+).
 
 // tg: code/modules/reagents/chemistry/recipes/special.dm:7
 public partial class datum_chemical_reaction_randomized : datum_chemical_reaction
@@ -273,5 +273,82 @@ public partial class datum_chemical_reaction_randomized_gorgium : datum_chemical
                 Dm.append(possible_ingredients, reagent);
         }
         return possible_ingredients;
+    }
+}
+
+// tg: code/modules/reagents/chemistry/recipes/special.dm:231
+public partial class obj_item_paper_secretrecipe : obj_item_paper
+{
+    // tg: code/modules/reagents/chemistry/recipes/special.dm:235
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+
+        if (Dm.truthy(SSpersistence.initialized))
+            UpdateInfo();
+        else
+            SSticker.OnRoundstart(Dm.@new<datum_callback>(this, nameof(UpdateInfo)));
+        return dot;
+    }
+
+    // tg: code/modules/reagents/chemistry/recipes/special.dm:243
+    public override async DmTask<object> ui_static_data(mob user = null)
+    {
+        object dot = await base.ui_static_data(user);
+        var living = user as mob_living;
+        if (living == null || living.stat == DEAD)
+            ((DmList)dot)["text"] = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+        return dot;
+    }
+
+    ///Updates the paper info
+    // tg: code/modules/reagents/chemistry/recipes/special.dm:256
+    public virtual void UpdateInfo()
+    {
+        var recipe = GLOB.chemical_reactions_list[pick(possible_recipes)] as datum_chemical_reaction;
+        if (recipe == null)
+        {
+            add_raw_text("This recipe is illegible.");
+            update_appearance();
+            return;
+        }
+        DmList dat = Dm.list("<ul>");
+        foreach (object R in Dm.each(recipe.required_reagents))
+            Dm.append(ref dat, Dm.text("<li>[]u of []</li>", recipe.required_reagents[R], Dm.initial(R, (datum_reagent r) => r.name)));
+        Dm.append(ref dat, "</ul>");
+        if (Dm.num(length(recipe.required_catalysts)) != 0)
+        {
+            Dm.append(ref dat, "With following present: <ul>");
+            foreach (object R in Dm.each(recipe.required_catalysts))
+                Dm.append(ref dat, Dm.text("<li>[]u of []</li>", recipe.required_catalysts[R], Dm.initial(R, (datum_reagent r) => r.name)));
+            Dm.append(ref dat, "</ul>");
+        }
+        Dm.append(ref dat, "</ul>Mix slowly<ul>");
+        if (recipe.required_container != null)
+            Dm.append(ref dat, Dm.text("<li> in a []</li>", Dm.initial(recipe.required_container, (obj_item i) => i.name)));
+        if (recipe.required_temp != 0)
+        {
+            if (Dm.truthy(recipe.is_cold_recipe))
+            {
+                Dm.append(ref dat, Dm.text(" <li>cooling it below [] degrees", recipe.required_temp));
+                Dm.append(ref dat, Dm.text(" but not below [] degrees</li>", recipe.overheat_temp));
+            }
+            else
+            {
+                Dm.append(ref dat, Dm.text(" <li>heating it above [] degrees", recipe.required_temp));
+                Dm.append(ref dat, Dm.text(" but not above [] degrees", recipe.overheat_temp));
+            }
+            if (recipe.thermic_constant > 0)
+                Dm.append(ref dat, "<li> taking care of its exothermic nature</li>");
+            else if (recipe.thermic_constant < 0)
+                Dm.append(ref dat, "<li> taking care of its endothermic nature</li>");
+        }
+        // tg: var/datum/chemical_reaction/randomized/random_recipe = recipe is not a cast in DM, so it is always set
+        Dm.append(ref dat, Dm.text("<li> keeping your pH between [] and []</li>", recipe.optimal_ph_min, recipe.optimal_ph_max));
+        Dm.append(ref dat, Dm.text("<li> and your purity above []</li>", recipe.purity_min));
+        Dm.append(ref dat, "</ul>");
+        Dm.append(ref dat, ".");
+        add_raw_text(dat.Join(""));
+        update_appearance();
     }
 }

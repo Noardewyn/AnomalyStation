@@ -346,6 +346,10 @@ public static class TguiInterfaces
         ["CommandReport"] = CommandReport.Render, // the admin's Create Command Report window
         ["ShuttleManipulator"] = ShuttleManipulator.Render, // the admin's Shuttle Manipulator window
         ["CentcomPodLauncher"] = CentcomPodLauncher.Render, // the admin's Config/Launch Supplypod window
+        ["Lawpanel"] = Lawpanel.Render, // the admin's Law Panel
+        ["BorgPanel"] = BorgPanel.Render, // the admin's Borg Panel
+        ["AdminPDA"] = AdminPDA.Render, // the admin's Send PDA Message window
+        ["AdminFax"] = AdminFax.Render, // the admin's Fax Panel
         ["SelectEquipment"] = SelectEquipment.Render, // the admin's Select Equipment
         ["OutfitManager"] = OutfitManager.Render, // the admin's custom outfit list
         ["OutfitEditor"] = OutfitEditor.Render, // the admin's outfit editor

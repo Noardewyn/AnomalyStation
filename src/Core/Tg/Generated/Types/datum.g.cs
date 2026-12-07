@@ -27970,9 +27970,9 @@ public partial class datum_admins
     public float given_profiling = 0; // tg: code/modules/admin/holder2.dm:54
 }
 
-// tg: code/modules/admin/admin_fax_panel.dm:8
-[DmPath("/datum/fax_panel_interface"), DmGeneratedOnly, DmInert]
-public partial class datum_fax_panel_interface : datum
+// tg: code/modules/admin/admin_fax_panel.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/fax_panel_interface")]
+public partial class datum_fax_panel_interface
 {
     public DmList available_faxes; // tg: code/modules/admin/admin_fax_panel.dm:8
     public DmList stamp_list; // tg: code/modules/admin/admin_fax_panel.dm:10
@@ -27990,9 +27990,9 @@ public partial class datum_fax_panel_interface : datum
     }
 }
 
-// tg: code/modules/admin/admin_pda_message.dm:20
-[DmPath("/datum/admin_pda_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_pda_panel : datum { }
+// tg: code/modules/admin/admin_pda_message.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/admin_pda_panel")]
+public partial class datum_admin_pda_panel { }
 
 // tg: code/modules/admin/admin_verb_panel.dm:13 (the var block of a hand-written class)
 [DmPath("/datum/admin_verb_panel")]
@@ -28933,9 +28933,9 @@ public partial class datum_spawnpanel
     }
 }
 
-// tg: code/modules/admin/verbs/admin_newscaster.dm:7
-[DmPath("/datum/newspanel"), DmGeneratedOnly, DmInert]
-public partial class datum_newspanel : datum
+// tg: code/modules/admin/verbs/admin_newscaster.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/newspanel")]
+public partial class datum_newspanel
 {
     public datum_feed_channel current_channel; // tg: code/modules/admin/verbs/admin_newscaster.dm:7
     public datum_feed_message current_message; // tg: code/modules/admin/verbs/admin_newscaster.dm:9
@@ -29088,9 +29088,9 @@ public partial class datum_anonymous_theme_station : datum_anonymous_theme
 [DmPath("/datum/beaker_panel")]
 public partial class datum_beaker_panel { }
 
-// tg: code/modules/admin/verbs/borgpanel.dm:7
-[DmPath("/datum/borgpanel"), DmGeneratedOnly, DmInert]
-public partial class datum_borgpanel : datum
+// tg: code/modules/admin/verbs/borgpanel.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/borgpanel")]
+public partial class datum_borgpanel
 {
     public mob_living_silicon_robot borg; // tg: code/modules/admin/verbs/borgpanel.dm:7
     public object user; // tg: code/modules/admin/verbs/borgpanel.dm:8
@@ -29152,9 +29152,9 @@ public partial class datum_ghost_pool_menu : datum
 [DmPath("/datum/highlander_controller"), DmGeneratedOnly, DmInert]
 public partial class datum_highlander_controller : datum { }
 
-// tg: code/modules/admin/verbs/lawpanel.dm:10
-[DmPath("/datum/law_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_law_panel : datum { }
+// tg: code/modules/admin/verbs/lawpanel.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/law_panel")]
+public partial class datum_law_panel { }
 
 // tg: code/modules/admin/verbs/path_debugger.dm:7
 [DmPath("/datum/pathfind_debug"), DmGeneratedOnly, DmInert]

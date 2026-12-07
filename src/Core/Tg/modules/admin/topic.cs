@@ -712,8 +712,35 @@ public partial class datum_admins : datum
         // tg: code/modules/admin/topic.dm:981
         else if (Dm.truthy(href_list["borgpanel"]))
         {
-            // SSadmin_verbs.dynamic_invoke_verb(usr, /datum/admin_verb/borg_panel, locate(href_list["borgpanel"])): the borg panel (silicon admin panels)
-            Dm.Deferred("code/modules/admin/topic.dm:982", "borgpanel: the borg_panel verb (the cyborg admin panel)");
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_borg_panel), Dm.locate_ref(href_list["borgpanel"]));
+            return null;
+        }
+
+        // tg: code/modules/admin/topic.dm:1414
+        else if (Dm.truthy(href_list["show_paper"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            if (Dm.locate_ref(href_list["show_paper"]) is not obj_item_paper paper_to_show)
+                return null;
+            await paper_to_show.ui_interact(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:1423
+        else if (Dm.truthy(href_list["print_fax"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            foreach (obj_machinery_fax_admin FAX in Dm.each<obj_machinery_fax_admin>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_fax_admin))))
+            {
+                if (!Dm.eq(FAX.fax_id, href_list["destination"]))
+                    continue;
+                if (Dm.locate_ref(href_list["print_fax"]) is obj_item paper_to_print)
+                    await FAX.receive(paper_to_print, href_list["sender_name"]);
+                return null;
+            }
         }
 
         // tg: code/modules/admin/topic.dm:984

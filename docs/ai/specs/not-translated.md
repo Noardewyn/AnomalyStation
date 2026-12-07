@@ -4863,3 +4863,12 @@ AD6's second slice made Summon ERT with the response team's antagonist datums, t
 | `code/modules/cargo/centcom_podlauncher.dm` (the sound buttons) | uploading a custom fall, land, open or leave sound: the button clears a set sound and tells the admin | the pod launcher | none (no file upload) | `modules/cargo/centcom_podlauncher.cs` |
 | `code/modules/cargo/centcom_podlauncher.dm` (Game Panel, Build Mode) | the two buttons that open other admin tools tell the admin they are not ported | the pod launcher | AD8 and the build mode pass | `modules/cargo/centcom_podlauncher.cs` |
 | `code/modules/admin/verbs/ert.dm:20-64` | the preview picture of the response team's outfit in the settings | Summon ERT | none (one prompt per setting) | `modules/admin/verbs/ert.cs` |
+
+## 289. The silicon and communication admin tools (D362 AD7, D369)
+
+AD7 made the Law Panel, List Law Changes and Check AI Laws, the Borg Panel, the admin PDA message, the Fax Panel, the admin newscaster and the fax request to CentCom live. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/admin_newscaster.dm:72`, `:96` | `browse_rsc` of the wanted issue's and the stories' photos: the window gets the names and no picture, as the newscaster machine's | the admin newscaster | the newscaster's photo pass | `modules/admin/verbs/admin_newscaster.cs` |
+| `code/modules/paperwork/fax.dm:366` | `GLOB.requests.fax_request`, the Requests Manager's record of a fax to CentCom | a fax sent to CentCom | AD9 | `modules/paperwork/fax.cs` |

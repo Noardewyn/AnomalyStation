@@ -116,7 +116,7 @@ public partial class obj_item_borg_upgrade_rename : obj_item_borg_upgrade
         await borg.updatename();
         if (Dm.eq(oldname, borg.real_name))
             borg.notify_ai(AI_NOTIFICATION_CYBORG_RENAMED, oldname, borg.real_name);
-        user.log_message(Dm.text("used a cyborg reclassification board to rename [] to []", oldkeyname, key_name(borg)), LOG_GAME);
+        user?.log_message(Dm.text("used a cyborg reclassification board to rename [] to []", oldkeyname, key_name(borg)), LOG_GAME); // an admin's panel may add the board with no living user
         return dot;
     }
 }

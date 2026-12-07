@@ -322,9 +322,9 @@ public partial class datum_admin_verb_create_or_modify_area : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_fax_panel.dm:1
-[DmPath("/datum/admin_verb/fax_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_fax_panel : datum_admin_verb
+// tg: code/modules/admin/admin_fax_panel.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/fax_panel")]
+public partial class datum_admin_verb_fax_panel
 {
     // tg: code/modules/admin/admin_fax_panel.dm:1
     public datum_admin_verb_fax_panel()
@@ -352,9 +352,9 @@ public partial class datum_admin_verb_investigate_show : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_pda_message.dm:2
-[DmPath("/datum/admin_verb/message_pda"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_message_pda : datum_admin_verb
+// tg: code/modules/admin/admin_pda_message.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/message_pda")]
+public partial class datum_admin_verb_message_pda
 {
     // tg: code/modules/admin/admin_pda_message.dm:2
     public datum_admin_verb_message_pda()
@@ -487,9 +487,9 @@ public partial class datum_admin_verb_list_signalers : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:136
-[DmPath("/datum/admin_verb/list_law_changes"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_list_law_changes : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:136 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/list_law_changes")]
+public partial class datum_admin_verb_list_law_changes
 {
     // tg: code/modules/admin/admin_verbs.dm:136
     public datum_admin_verb_list_law_changes()
@@ -877,9 +877,9 @@ public partial class datum_admin_verb_build_mode_self : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:513
-[DmPath("/datum/admin_verb/check_ai_laws"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_check_ai_laws : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:513 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/check_ai_laws")]
+public partial class datum_admin_verb_check_ai_laws
 {
     // tg: code/modules/admin/admin_verbs.dm:513
     public datum_admin_verb_check_ai_laws()
@@ -1387,9 +1387,9 @@ public partial class datum_admin_verb_drop_everything
     }
 }
 
-// tg: code/modules/admin/verbs/admin_newscaster.dm:1
-[DmPath("/datum/admin_verb/access_news_network"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_access_news_network : datum_admin_verb
+// tg: code/modules/admin/verbs/admin_newscaster.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/access_news_network")]
+public partial class datum_admin_verb_access_news_network
 {
     // tg: code/modules/admin/verbs/admin_newscaster.dm:1
     public datum_admin_verb_access_news_network()
@@ -2259,9 +2259,9 @@ public partial class datum_admin_verb_beaker_panel
     }
 }
 
-// tg: code/modules/admin/verbs/borgpanel.dm:1
-[DmPath("/datum/admin_verb/borg_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_borg_panel : datum_admin_verb
+// tg: code/modules/admin/verbs/borgpanel.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/borg_panel")]
+public partial class datum_admin_verb_borg_panel
 {
     // tg: code/modules/admin/verbs/borgpanel.dm:1
     public datum_admin_verb_borg_panel()
@@ -3294,9 +3294,9 @@ public partial class datum_admin_verb_browse_jukebox_music : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/lawpanel.dm:1
-[DmPath("/datum/admin_verb/law_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_law_panel : datum_admin_verb
+// tg: code/modules/admin/verbs/lawpanel.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/law_panel")]
+public partial class datum_admin_verb_law_panel
 {
     // tg: code/modules/admin/verbs/lawpanel.dm:1
     public datum_admin_verb_law_panel()

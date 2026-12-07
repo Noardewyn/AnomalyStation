@@ -323,7 +323,7 @@ public static partial class GlobalProcs
 {
     /// Adds something to the law change log
     // tg: code/_globalvars/logging.dm:82
-    public static void log_law_change(mob_living changer = null, object log_message = null)
+    public static void log_law_change(mob changer = null, object log_message = null)
     {
         if (changer == null)
             log_message = capitalize(log_message);

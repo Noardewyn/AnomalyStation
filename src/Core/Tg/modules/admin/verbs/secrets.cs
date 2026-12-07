@@ -176,8 +176,8 @@ public partial class datum_secrets_menu : datum
                 deferred(user, "List Signalers", "admin_investigate.dm");
                 break;
             case "list_lawchanges":
-            case "showailaws":
-                deferred(user, "List Law Changes", "lawpanel.dm");
+            case "showailaws": // tg: secrets.dm:113 lists the law changes for this button too
+                await holder.holder.list_law_changes(user);
                 break;
             case "manifest":
                 deferred(user, "Show Manifest", "admin_verbs.dm");

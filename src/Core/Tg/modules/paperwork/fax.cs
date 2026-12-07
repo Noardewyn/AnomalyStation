@@ -391,9 +391,16 @@ public partial class obj_machinery_fax : obj_machinery
 
                 history_add("Send", @params["name"]);
 
-                // GLOB.requests.fax_request(...), the admins' FAX REQUEST message with its links and the comms notification sound: the
-                // request manager and the admin tools are not ported
-                Dm.Deferred("code/modules/paperwork/fax.dm:366", "ui_act: send_special's request manager entry and the admins' fax request message (admin tooling)");
+                // GLOB.requests.fax_request(...): the requests manager is not ported; the admins' FAX REQUEST message is.
+                // DEVIATION(DV1010): ADMIN_FULLMONTY is the lookup and follow links, and the admins' comms notification sound is not played.
+                Dm.Deferred("code/modules/paperwork/fax.dm:366", "ui_act: send_special's requests manager entry and the admins' comms notification sound");
+                Dm.append(ref GLOB.fax_request_papers, fax_paper); // what keeps the paper alive for the SHOW and PRINT links, as tg's request record does
+                to_chat(GLOB.admins,
+                    type: MESSAGE_TYPE_PRAYER,
+                    html: span_adminnotice(Dm.text("[]<b><font color=green>FAX REQUEST: </font>[]:</b> [] [] []", icon2html(this.icon, GLOB.admins),
+                        ADMIN_LOOKUPFLW(usr), span_linkify(Dm.text("sent a fax message from []/[][] to []", fax_name, fax_id, ADMIN_FLW(this), html_encode(@params["name"]))),
+                        ADMIN_SHOW_PAPER(fax_paper), ADMIN_PRINT_FAX(fax_paper, fax_name, @params["id"]))),
+                    confidential: TRUE);
 
                 if (Dm.truthy(GLOB.fax_autoprinting))
                 {
@@ -851,4 +858,11 @@ public sealed partial class TgState
         typeof(obj_item_holochip),
         typeof(obj_item_stack_spacecash),
         typeof(obj_item_throwing_star));
+}
+
+public partial class datum_controller_global_vars
+{
+    // Stands in for the paper that tg's GLOB.requests.fax_request record holds (fax.dm:366) until the Requests Manager is ported:
+    // a fax sent to CentCom is in nullspace, and without a holder it would be collected before an admin clicks SHOW or PRINT.
+    public DmList fax_request_papers = Dm.list();
 }

@@ -12,6 +12,21 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD7 (silicons and communications)
+
+- **Done**: `lawpanel.dm`, List Law Changes and Check AI Laws (`list_law_changes`, `output_ai_laws`, also behind the two Secrets
+  buttons), `borgpanel.dm` with the Player Panel's BP link, `admin_pda_message.dm`, `admin_fax_panel.dm`, `admin_newscaster.dm`
+  (in the newscaster's own window), the fax's FAX REQUEST message to the admins with its SHOW and PRINT links. The Lawpanel,
+  BorgPanel, AdminPDA and AdminFax windows in the client.
+- **Deferred** (section 289): the newscaster photos, the Requests Manager's fax record (AD9). DV1010 (the panels' checks, the
+  censor act's two names, the fax request's links).
+- **Unchecked**: the windows were not opened in the real client; the Fax Panel's Follow.
+- **Review** (opus): no blocker. A fax request's paper had no holder once the Requests Manager was deferred, so SHOW and PRINT
+  failed after a collection (now held in a global until AD9); law changes by a ghost admin were logged as "(No mob)"; the Borg
+  Panel passed no user to an upgrade's action (a ghost admin's reclassification board threw) and wrote a new charge to the cell
+  read before the prompt; plain exceptions for tg's CRASH. The cell picker passed FALSE for tg's null, adding a search prompt tg
+  does not have (DM's `null == 0` is false).
+
 ## 2026-12-07 — D369: slice AD6b (ERT, the shuttle tools, the pod launcher)
 
 - **Done**: `verbs/ert.dm` (Summon ERT) with `antagonists/ert/` (the response team's datums and team), `verbs/adminshuttle.dm`

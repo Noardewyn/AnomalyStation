@@ -4512,12 +4512,12 @@ type	/datum/admin_verb/spawn_cargo	/datum/admin_verb	code/modules/admin/admin.dm
 proc	/datum/admin_verb/spawn_cargo	__avd_do_verb	code/modules/admin/admin.dm:99	user,structured_args	yes	full	proc
 type	/datum/admin_verb/create_or_modify_area	/datum/admin_verb	code/modules/admin/admin.dm:111	inert	datum_admin_verb_create_or_modify_area	0	0
 proc	/datum/admin_verb/create_or_modify_area	__avd_do_verb	code/modules/admin/admin.dm:111	user,structured_args	no	-	proc
-type	/datum/admin_verb/fax_panel	/datum/admin_verb	code/modules/admin/admin_fax_panel.dm:1	inert	datum_admin_verb_fax_panel	0	0
-proc	/datum/admin_verb/fax_panel	__avd_do_verb	code/modules/admin/admin_fax_panel.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/fax_panel	/datum/admin_verb	code/modules/admin/admin_fax_panel.dm:1	live	datum_admin_verb_fax_panel	1	0
+proc	/datum/admin_verb/fax_panel	__avd_do_verb	code/modules/admin/admin_fax_panel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/investigate_show	/datum/admin_verb	code/modules/admin/admin_investigate.dm:15	inert	datum_admin_verb_investigate_show	0	0
 proc	/datum/admin_verb/investigate_show	__avd_do_verb	code/modules/admin/admin_investigate.dm:15	user,structured_args	no	-	proc
-type	/datum/admin_verb/message_pda	/datum/admin_verb	code/modules/admin/admin_pda_message.dm:2	inert	datum_admin_verb_message_pda	0	0
-proc	/datum/admin_verb/message_pda	__avd_do_verb	code/modules/admin/admin_pda_message.dm:2	user,structured_args	no	-	proc
+type	/datum/admin_verb/message_pda	/datum/admin_verb	code/modules/admin/admin_pda_message.dm:2	live	datum_admin_verb_message_pda	1	0
+proc	/datum/admin_verb/message_pda	__avd_do_verb	code/modules/admin/admin_pda_message.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/admin_verb_panel	/datum/admin_verb	code/modules/admin/admin_verb_panel.dm:1	live	datum_admin_verb_admin_verb_panel	1	0
 proc	/datum/admin_verb/admin_verb_panel	__avd_do_verb	code/modules/admin/admin_verb_panel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/hide_verbs	/datum/admin_verb	code/modules/admin/admin_verbs.dm:12	inert	datum_admin_verb_hide_verbs	0	0
@@ -4534,8 +4534,8 @@ type	/datum/admin_verb/list_bombers	/datum/admin_verb	code/modules/admin/admin_v
 proc	/datum/admin_verb/list_bombers	__avd_do_verb	code/modules/admin/admin_verbs.dm:128	user,structured_args	no	-	proc
 type	/datum/admin_verb/list_signalers	/datum/admin_verb	code/modules/admin/admin_verbs.dm:132	inert	datum_admin_verb_list_signalers	0	0
 proc	/datum/admin_verb/list_signalers	__avd_do_verb	code/modules/admin/admin_verbs.dm:132	user,structured_args	no	-	proc
-type	/datum/admin_verb/list_law_changes	/datum/admin_verb	code/modules/admin/admin_verbs.dm:136	inert	datum_admin_verb_list_law_changes	0	0
-proc	/datum/admin_verb/list_law_changes	__avd_do_verb	code/modules/admin/admin_verbs.dm:136	user,structured_args	no	-	proc
+type	/datum/admin_verb/list_law_changes	/datum/admin_verb	code/modules/admin/admin_verbs.dm:136	live	datum_admin_verb_list_law_changes	1	0
+proc	/datum/admin_verb/list_law_changes	__avd_do_verb	code/modules/admin/admin_verbs.dm:136	user,structured_args	yes	full	proc
 type	/datum/admin_verb/show_manifest	/datum/admin_verb	code/modules/admin/admin_verbs.dm:140	inert	datum_admin_verb_show_manifest	0	0
 proc	/datum/admin_verb/show_manifest	__avd_do_verb	code/modules/admin/admin_verbs.dm:140	user,structured_args	no	-	proc
 type	/datum/admin_verb/list_dna	/datum/admin_verb	code/modules/admin/admin_verbs.dm:144	inert	datum_admin_verb_list_dna	0	0
@@ -4586,8 +4586,8 @@ type	/datum/admin_verb/object_say	/datum/admin_verb	code/modules/admin/admin_ver
 proc	/datum/admin_verb/object_say	__avd_do_verb	code/modules/admin/admin_verbs.dm:499	user,structured_args	yes	full	proc
 type	/datum/admin_verb/build_mode_self	/datum/admin_verb	code/modules/admin/admin_verbs.dm:509	inert	datum_admin_verb_build_mode_self	0	0
 proc	/datum/admin_verb/build_mode_self	__avd_do_verb	code/modules/admin/admin_verbs.dm:509	user,structured_args	no	-	proc
-type	/datum/admin_verb/check_ai_laws	/datum/admin_verb	code/modules/admin/admin_verbs.dm:513	inert	datum_admin_verb_check_ai_laws	0	0
-proc	/datum/admin_verb/check_ai_laws	__avd_do_verb	code/modules/admin/admin_verbs.dm:513	user,structured_args	no	-	proc
+type	/datum/admin_verb/check_ai_laws	/datum/admin_verb	code/modules/admin/admin_verbs.dm:513	live	datum_admin_verb_check_ai_laws	1	0
+proc	/datum/admin_verb/check_ai_laws	__avd_do_verb	code/modules/admin/admin_verbs.dm:513	user,structured_args	yes	full	proc
 type	/datum/admin_verb/manage_sect	/datum/admin_verb	code/modules/admin/admin_verbs.dm:516	inert	datum_admin_verb_manage_sect	0	0
 proc	/datum/admin_verb/manage_sect	__avd_do_verb	code/modules/admin/admin_verbs.dm:516	user,structured_args	no	-	proc
 type	/datum/admin_verb/deadmin	/datum/admin_verb	code/modules/admin/admin_verbs.dm:540	live	datum_admin_verb_deadmin	1	0
@@ -4655,8 +4655,8 @@ type	/datum/admin_verb/cmd_admin_check_player_exp	/datum/admin_verb	code/modules
 proc	/datum/admin_verb/cmd_admin_check_player_exp	__avd_do_verb	code/modules/admin/verbs/admin.dm:41	user,structured_args	no	-	proc
 type	/datum/admin_verb/drop_everything	/datum/admin_verb	code/modules/admin/verbs/admin.dm:153	live	datum_admin_verb_drop_everything	1	0
 proc	/datum/admin_verb/drop_everything	__avd_do_verb	code/modules/admin/verbs/admin.dm:153	user,structured_args	yes	full	proc
-type	/datum/admin_verb/access_news_network	/datum/admin_verb	code/modules/admin/verbs/admin_newscaster.dm:1	inert	datum_admin_verb_access_news_network	0	0
-proc	/datum/admin_verb/access_news_network	__avd_do_verb	code/modules/admin/verbs/admin_newscaster.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/access_news_network	/datum/admin_verb	code/modules/admin/verbs/admin_newscaster.dm:1	live	datum_admin_verb_access_news_network	1	0
+proc	/datum/admin_verb/access_news_network	__avd_do_verb	code/modules/admin/verbs/admin_newscaster.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/cmd_admin_subtle_message	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:3	live	datum_admin_verb_cmd_admin_subtle_message	1	0
 proc	/datum/admin_verb/cmd_admin_subtle_message	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/cmd_admin_headset_message	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:23	live	datum_admin_verb_cmd_admin_headset_message	1	0
@@ -4771,8 +4771,8 @@ type	/datum/admin_verb/power_debug	/datum/admin_verb	code/modules/admin/verbs/at
 proc	/datum/admin_verb/power_debug	__avd_do_verb	code/modules/admin/verbs/atmosdebug.dm:24	user,structured_args	no	-	proc
 type	/datum/admin_verb/beaker_panel	/datum/admin_verb	code/modules/admin/verbs/beakerpanel.dm:91	live	datum_admin_verb_beaker_panel	1	0
 proc	/datum/admin_verb/beaker_panel	__avd_do_verb	code/modules/admin/verbs/beakerpanel.dm:91	user,structured_args	yes	full	proc
-type	/datum/admin_verb/borg_panel	/datum/admin_verb	code/modules/admin/verbs/borgpanel.dm:1	inert	datum_admin_verb_borg_panel	0	0
-proc	/datum/admin_verb/borg_panel	__avd_do_verb	code/modules/admin/verbs/borgpanel.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/borg_panel	/datum/admin_verb	code/modules/admin/verbs/borgpanel.dm:1	live	datum_admin_verb_borg_panel	1	0
+proc	/datum/admin_verb/borg_panel	__avd_do_verb	code/modules/admin/verbs/borgpanel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/cinematic	/datum/admin_verb	code/modules/admin/verbs/cinematic.dm:1	live	datum_admin_verb_cinematic	1	0
 proc	/datum/admin_verb/cinematic	__avd_do_verb	code/modules/admin/verbs/cinematic.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/change_command_name	/datum/admin_verb	code/modules/admin/verbs/commandreport.dm:11	live	datum_admin_verb_change_command_name	1	0
@@ -4910,8 +4910,8 @@ type	/datum/admin_verb/upload_jukebox_music	/datum/admin_verb	code/modules/admin
 proc	/datum/admin_verb/upload_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/browse_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	inert	datum_admin_verb_browse_jukebox_music	0	0
 proc	/datum/admin_verb/browse_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	user,structured_args	no	-	proc
-type	/datum/admin_verb/law_panel	/datum/admin_verb	code/modules/admin/verbs/lawpanel.dm:1	inert	datum_admin_verb_law_panel	0	0
-proc	/datum/admin_verb/law_panel	__avd_do_verb	code/modules/admin/verbs/lawpanel.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/law_panel	/datum/admin_verb	code/modules/admin/verbs/lawpanel.dm:1	live	datum_admin_verb_law_panel	1	0
+proc	/datum/admin_verb/law_panel	__avd_do_verb	code/modules/admin/verbs/lawpanel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/machine_upgrade	/datum/admin_verb	code/modules/admin/verbs/machine_upgrade.dm:1	inert	datum_admin_verb_machine_upgrade	0	0
 proc	/datum/admin_verb/machine_upgrade	__avd_do_verb	code/modules/admin/verbs/machine_upgrade.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/manipulate_organs	/datum/admin_verb	code/modules/admin/verbs/manipulate_organs.dm:1	live	datum_admin_verb_manipulate_organs	1	0
@@ -33227,7 +33227,7 @@ type	/datum/sound_effect/assoc/cat_meow	/datum/sound_effect/assoc	code/game/soun
 type	/datum/admins	/datum	code/modules/admin/holder2.dm:13	base	datum_admins	1	0
 proc	/datum/admins	Game	code/modules/admin/admin.dm:18		no	-	proc root
 proc	/datum/admins	cmd_ghost_drag	code/modules/admin/admin.dm:131	frommob,tomob	no	-	proc root
-proc	/datum/admins	message_pda	code/modules/admin/admin_pda_message.dm:6		no	-	proc root
+proc	/datum/admins	message_pda	code/modules/admin/admin_pda_message.dm:6		yes	full	proc root
 proc	/datum/admins	open_centcom_bans	code/modules/admin/centcom.dm:2	ckey	no	-	proc root
 proc	/datum/admins	check_centcom_permabans	code/modules/admin/centcom.dm:66	ckey	no	-	proc root
 proc	/datum/admins	build_antag_listing	code/modules/admin/check_antagonists.dm:51		yes	full	proc root
@@ -33308,24 +33308,24 @@ proc	/datum/admins	makeERTPreviewIcon	code/modules/admin/verbs/ert.dm:34	setting
 proc	/datum/admins	make_emergency_response_team	code/modules/admin/verbs/ert.dm:74	ertemplate	yes	full	proc root
 proc	/datum/admins	list_bombers	code/modules/admin/verbs/list_exposer.dm:3		no	-	proc root
 proc	/datum/admins	list_signalers	code/modules/admin/verbs/list_exposer.dm:12		no	-	proc root
-proc	/datum/admins	list_law_changes	code/modules/admin/verbs/list_exposer.dm:21		no	-	proc root
+proc	/datum/admins	list_law_changes	code/modules/admin/verbs/list_exposer.dm:21		yes	full	proc root
 proc	/datum/admins	list_dna	code/modules/admin/verbs/list_exposer.dm:33		no	-	proc root
 proc	/datum/admins	list_fingerprints	code/modules/admin/verbs/list_exposer.dm:46		no	-	proc root
 proc	/datum/admins	show_manifest	code/modules/admin/verbs/list_exposer.dm:59		no	-	proc root
-proc	/datum/admins	output_ai_laws	code/modules/admin/verbs/list_exposer.dm:65		no	-	proc root
+proc	/datum/admins	output_ai_laws	code/modules/admin/verbs/list_exposer.dm:65		yes	full	proc root
 proc	/datum/admins	handle_marked_del	code/modules/admin/view_variables/mark_datum.dm:17	source	yes	full	proc root
-type	/datum/fax_panel_interface	/datum	code/modules/admin/admin_fax_panel.dm:8	inert	datum_fax_panel_interface	0	0
-proc	/datum/fax_panel_interface	New	code/modules/admin/admin_fax_panel.dm:20		no	-	proc
-proc	/datum/fax_panel_interface	get_fax_by_name	code/modules/admin/admin_fax_panel.dm:42	name	no	-	proc root
-proc	/datum/fax_panel_interface	ui_interact	code/modules/admin/admin_fax_panel.dm:53	user,ui	no	-	proc
-proc	/datum/fax_panel_interface	ui_state	code/modules/admin/admin_fax_panel.dm:59	user	no	-	proc
-proc	/datum/fax_panel_interface	ui_static_data	code/modules/admin/admin_fax_panel.dm:62	user	no	-	proc
-proc	/datum/fax_panel_interface	ui_act	code/modules/admin/admin_fax_panel.dm:78	action,params,ui,state	no	-	proc
-type	/datum/admin_pda_panel	/datum	code/modules/admin/admin_pda_message.dm:20	inert	datum_admin_pda_panel	0	0
-proc	/datum/admin_pda_panel	ui_interact	code/modules/admin/admin_pda_message.dm:20	user,ui	no	-	proc
-proc	/datum/admin_pda_panel	ui_state	code/modules/admin/admin_pda_message.dm:26	user	no	-	proc
-proc	/datum/admin_pda_panel	ui_static_data	code/modules/admin/admin_pda_message.dm:29	user	no	-	proc
-proc	/datum/admin_pda_panel	ui_act	code/modules/admin/admin_pda_message.dm:41	action,params,ui,state	no	-	proc
+type	/datum/fax_panel_interface	/datum	code/modules/admin/admin_fax_panel.dm:8	live	datum_fax_panel_interface	1	0
+proc	/datum/fax_panel_interface	New	code/modules/admin/admin_fax_panel.dm:20		yes	full	proc
+proc	/datum/fax_panel_interface	get_fax_by_name	code/modules/admin/admin_fax_panel.dm:42	name	yes	full	proc root
+proc	/datum/fax_panel_interface	ui_interact	code/modules/admin/admin_fax_panel.dm:53	user,ui	yes	full	proc
+proc	/datum/fax_panel_interface	ui_state	code/modules/admin/admin_fax_panel.dm:59	user	yes	full	proc
+proc	/datum/fax_panel_interface	ui_static_data	code/modules/admin/admin_fax_panel.dm:62	user	yes	full	proc
+proc	/datum/fax_panel_interface	ui_act	code/modules/admin/admin_fax_panel.dm:78	action,params,ui,state	yes	full	proc
+type	/datum/admin_pda_panel	/datum	code/modules/admin/admin_pda_message.dm:20	live	datum_admin_pda_panel	1	0
+proc	/datum/admin_pda_panel	ui_interact	code/modules/admin/admin_pda_message.dm:20	user,ui	yes	full	proc
+proc	/datum/admin_pda_panel	ui_state	code/modules/admin/admin_pda_message.dm:26	user	yes	full	proc
+proc	/datum/admin_pda_panel	ui_static_data	code/modules/admin/admin_pda_message.dm:29	user	yes	full	proc
+proc	/datum/admin_pda_panel	ui_act	code/modules/admin/admin_pda_message.dm:41	action,params,ui,state	yes	full	proc
 type	/datum/admin_rank	/datum	code/modules/admin/admin_ranks.dm:9	live	datum_admin_rank	1	0
 proc	/datum/admin_rank	New	code/modules/admin/admin_ranks.dm:21	init_name,init_source,init_rights,init_exclude_rights,init_edit_rights	yes	partial	proc
 proc	/datum/admin_rank	Destroy	code/modules/admin/admin_ranks.dm:45		yes	partial	proc
@@ -33670,20 +33670,20 @@ proc	/datum/spawnpanel	toggle_precise_mode	code/modules/admin/spawn_panel/spawn_
 proc	/datum/spawnpanel	InterceptClickOn	code/modules/admin/spawn_panel/spawn_panel.dm:206	user,params,target	yes	full	proc root
 proc	/datum/spawnpanel	ui_data	code/modules/admin/spawn_panel/spawn_panel.dm:266	user	yes	full	proc
 proc	/datum/spawnpanel	ui_assets	code/modules/admin/spawn_panel/spawn_panel.dm:281	user	yes	full	proc
-type	/datum/newspanel	/datum	code/modules/admin/verbs/admin_newscaster.dm:7	inert	datum_newspanel	0	0
-proc	/datum/newspanel	ui_state	code/modules/admin/verbs/admin_newscaster.dm:31	user	no	-	proc
-proc	/datum/newspanel	ui_interact	code/modules/admin/verbs/admin_newscaster.dm:34	user,ui	no	-	proc
-proc	/datum/newspanel	ui_static_data	code/modules/admin/verbs/admin_newscaster.dm:40	user	no	-	proc
-proc	/datum/newspanel	ui_data	code/modules/admin/verbs/admin_newscaster.dm:46	user	no	-	proc
-proc	/datum/newspanel	ui_act	code/modules/admin/verbs/admin_newscaster.dm:137	action,params,ui,state	no	-	proc
-proc	/datum/newspanel	send_photo_data	code/modules/admin/verbs/admin_newscaster.dm:270		no	-	proc root
-proc	/datum/newspanel	attach_photo	code/modules/admin/verbs/admin_newscaster.dm:279	user	no	-	proc root
-proc	/datum/newspanel	create_channel	code/modules/admin/verbs/admin_newscaster.dm:287	channel_locked	no	-	proc root
-proc	/datum/newspanel	create_comment	code/modules/admin/verbs/admin_newscaster.dm:307		no	-	proc root
-proc	/datum/newspanel	start_creating_channel	code/modules/admin/verbs/admin_newscaster.dm:325		no	-	proc root
-proc	/datum/newspanel	create_story	code/modules/admin/verbs/admin_newscaster.dm:340	channel_id	no	-	proc root
-proc	/datum/newspanel	toggle_photo	code/modules/admin/verbs/admin_newscaster.dm:360		no	-	proc root
-proc	/datum/newspanel	clear_wanted_issue	code/modules/admin/verbs/admin_newscaster.dm:368	user	no	-	proc root
+type	/datum/newspanel	/datum	code/modules/admin/verbs/admin_newscaster.dm:7	live	datum_newspanel	1	0
+proc	/datum/newspanel	ui_state	code/modules/admin/verbs/admin_newscaster.dm:31	user	yes	full	proc
+proc	/datum/newspanel	ui_interact	code/modules/admin/verbs/admin_newscaster.dm:34	user,ui	yes	full	proc
+proc	/datum/newspanel	ui_static_data	code/modules/admin/verbs/admin_newscaster.dm:40	user	yes	full	proc
+proc	/datum/newspanel	ui_data	code/modules/admin/verbs/admin_newscaster.dm:46	user	yes	full	proc
+proc	/datum/newspanel	ui_act	code/modules/admin/verbs/admin_newscaster.dm:137	action,params,ui,state	yes	full	proc
+proc	/datum/newspanel	send_photo_data	code/modules/admin/verbs/admin_newscaster.dm:270		yes	full	proc root
+proc	/datum/newspanel	attach_photo	code/modules/admin/verbs/admin_newscaster.dm:279	user	yes	full	proc root
+proc	/datum/newspanel	create_channel	code/modules/admin/verbs/admin_newscaster.dm:287	channel_locked	yes	full	proc root
+proc	/datum/newspanel	create_comment	code/modules/admin/verbs/admin_newscaster.dm:307		yes	full	proc root
+proc	/datum/newspanel	start_creating_channel	code/modules/admin/verbs/admin_newscaster.dm:325		yes	full	proc root
+proc	/datum/newspanel	create_story	code/modules/admin/verbs/admin_newscaster.dm:340	channel_id	yes	full	proc root
+proc	/datum/newspanel	toggle_photo	code/modules/admin/verbs/admin_newscaster.dm:360		yes	full	proc root
+proc	/datum/newspanel	clear_wanted_issue	code/modules/admin/verbs/admin_newscaster.dm:368	user	yes	full	proc root
 type	/datum/command_footnote	/datum	code/modules/admin/verbs/adminevents.dm:193	live	datum_command_footnote	0	0
 type	/datum/admin_help_tickets	/datum	code/modules/admin/verbs/adminhelp.dm:13	inert	datum_admin_help_tickets	1	0
 proc	/datum/admin_help_tickets	Destroy	code/modules/admin/verbs/adminhelp.dm:23		yes	full	proc
@@ -33768,12 +33768,12 @@ proc	/datum/beaker_panel	spawn_container_from_data	code/modules/admin/verbs/beak
 proc	/datum/beaker_panel	spawn_container	code/modules/admin/verbs/beakerpanel.dm:60	user,container_type,container_reagents	yes	full	proc root
 proc	/datum/beaker_panel	spawn_grenade_from_data	code/modules/admin/verbs/beakerpanel.dm:68	user,all_spawn_info,grenade_info	yes	full	proc root
 proc	/datum/beaker_panel	spawn_grenade	code/modules/admin/verbs/beakerpanel.dm:75	user,beakers,grenade_info	yes	full	proc root
-type	/datum/borgpanel	/datum	code/modules/admin/verbs/borgpanel.dm:7	inert	datum_borgpanel	0	0
-proc	/datum/borgpanel	New	code/modules/admin/verbs/borgpanel.dm:10	to_user,to_borg	no	-	proc
-proc	/datum/borgpanel	ui_state	code/modules/admin/verbs/borgpanel.dm:19	user	no	-	proc
-proc	/datum/borgpanel	ui_interact	code/modules/admin/verbs/borgpanel.dm:22	user,ui	no	-	proc
-proc	/datum/borgpanel	ui_data	code/modules/admin/verbs/borgpanel.dm:28	user	no	-	proc
-proc	/datum/borgpanel	ui_act	code/modules/admin/verbs/borgpanel.dm:68	action,params,ui,state	no	-	proc
+type	/datum/borgpanel	/datum	code/modules/admin/verbs/borgpanel.dm:7	live	datum_borgpanel	1	0
+proc	/datum/borgpanel	New	code/modules/admin/verbs/borgpanel.dm:10	to_user,to_borg	yes	full	proc
+proc	/datum/borgpanel	ui_state	code/modules/admin/verbs/borgpanel.dm:19	user	yes	full	proc
+proc	/datum/borgpanel	ui_interact	code/modules/admin/verbs/borgpanel.dm:22	user,ui	yes	full	proc
+proc	/datum/borgpanel	ui_data	code/modules/admin/verbs/borgpanel.dm:28	user	yes	full	proc
+proc	/datum/borgpanel	ui_act	code/modules/admin/verbs/borgpanel.dm:68	action,params,ui,state	yes	full	proc
 type	/datum/colorblind_tester	/datum	code/modules/admin/verbs/color_blind_test.dm:11	inert	datum_colorblind_tester	0	0
 proc	/datum/colorblind_tester	ui_state	code/modules/admin/verbs/color_blind_test.dm:25	user	no	-	proc
 proc	/datum/colorblind_tester	ui_interact	code/modules/admin/verbs/color_blind_test.dm:28	user,ui	no	-	proc
@@ -33805,16 +33805,16 @@ type	/datum/highlander_controller	/datum	code/modules/admin/verbs/highlander_dat
 proc	/datum/highlander_controller	New	code/modules/admin/verbs/highlander_datum.dm:10		no	-	proc
 proc	/datum/highlander_controller	Destroy	code/modules/admin/verbs/highlander_datum.dm:41	force	no	-	proc
 proc	/datum/highlander_controller	new_highlander	code/modules/admin/verbs/highlander_datum.dm:59	source,new_crewmember,rank	no	-	proc root
-type	/datum/law_panel	/datum	code/modules/admin/verbs/lawpanel.dm:10	inert	datum_law_panel	0	0
-proc	/datum/law_panel	ui_interact	code/modules/admin/verbs/lawpanel.dm:10	user,ui	no	-	proc
-proc	/datum/law_panel	ui_state	code/modules/admin/verbs/lawpanel.dm:16	user	no	-	proc
-proc	/datum/law_panel	ui_close	code/modules/admin/verbs/lawpanel.dm:19	user	no	-	proc
-proc	/datum/law_panel	add_law_helper	code/modules/admin/verbs/lawpanel.dm:22	user,borgo	no	-	proc root
-proc	/datum/law_panel	move_law_helper	code/modules/admin/verbs/lawpanel.dm:55	user,borgo,direction,law	no	-	proc root
-proc	/datum/law_panel	edit_law_text_helper	code/modules/admin/verbs/lawpanel.dm:83	user,borgo,lawtype,oldlaw	no	-	proc root
-proc	/datum/law_panel	remove_law_helper	code/modules/admin/verbs/lawpanel.dm:117	user,borgo,lawtype,law	no	-	proc root
-proc	/datum/law_panel	ui_act	code/modules/admin/verbs/lawpanel.dm:135	action,params,ui,state	no	-	proc
-proc	/datum/law_panel	ui_data	code/modules/admin/verbs/lawpanel.dm:190	user	no	-	proc
+type	/datum/law_panel	/datum	code/modules/admin/verbs/lawpanel.dm:10	live	datum_law_panel	1	0
+proc	/datum/law_panel	ui_interact	code/modules/admin/verbs/lawpanel.dm:10	user,ui	yes	full	proc
+proc	/datum/law_panel	ui_state	code/modules/admin/verbs/lawpanel.dm:16	user	yes	full	proc
+proc	/datum/law_panel	ui_close	code/modules/admin/verbs/lawpanel.dm:19	user	yes	full	proc
+proc	/datum/law_panel	add_law_helper	code/modules/admin/verbs/lawpanel.dm:22	user,borgo	yes	full	proc root
+proc	/datum/law_panel	move_law_helper	code/modules/admin/verbs/lawpanel.dm:55	user,borgo,direction,law	yes	full	proc root
+proc	/datum/law_panel	edit_law_text_helper	code/modules/admin/verbs/lawpanel.dm:83	user,borgo,lawtype,oldlaw	yes	full	proc root
+proc	/datum/law_panel	remove_law_helper	code/modules/admin/verbs/lawpanel.dm:117	user,borgo,lawtype,law	yes	full	proc root
+proc	/datum/law_panel	ui_act	code/modules/admin/verbs/lawpanel.dm:135	action,params,ui,state	yes	full	proc
+proc	/datum/law_panel	ui_data	code/modules/admin/verbs/lawpanel.dm:190	user	yes	full	proc
 type	/datum/pathfind_debug	/datum	code/modules/admin/verbs/path_debugger.dm:7	inert	datum_pathfind_debug	0	0
 proc	/datum/pathfind_debug	New	code/modules/admin/verbs/path_debugger.dm:11	owner	no	-	proc
 proc	/datum/pathfind_debug	Destroy	code/modules/admin/verbs/path_debugger.dm:15	force	no	-	proc

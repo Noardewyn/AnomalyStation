@@ -68,3 +68,14 @@ public partial class datum_round_event_anomaly : datum_round_event
         return;
     }
 }
+
+// tg: code/modules/events/anomaly/_anomaly.dm:55
+public partial class datum_event_admin_setup_set_location_anomaly : datum_event_admin_setup_set_location
+{
+    // tg: code/modules/events/anomaly/_anomaly.dm:58
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_anomaly)@event).spawn_location = chosen_turf as turf;
+        return null;
+    }
+}

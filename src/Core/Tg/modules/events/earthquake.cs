@@ -230,3 +230,18 @@ public partial class datum_round_event_earthquake : datum_round_event
         }
     }
 }
+
+// tg: code/modules/events/earthquake.dm:188
+public partial class datum_event_admin_setup_set_location_earthquake : datum_event_admin_setup_set_location
+{
+    // tg: code/modules/events/earthquake.dm:191
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var quake = (datum_round_event_earthquake)@event;
+        quake.special_spot = chosen_turf as turf;
+        string log_message = Dm.text("[] triggered an earthquake at [].", key_name_admin(usr), quake.special_spot != null ? AREACOORD(quake.special_spot) : "a random location");
+        message_admins(log_message);
+        log_admin(log_message);
+        return null;
+    }
+}

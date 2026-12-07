@@ -113,3 +113,20 @@ public static partial class GlobalProcs
         return dot;
     }
 }
+
+// tg: code/modules/events/false_alarm.dm:83
+public partial class datum_event_admin_setup_listed_options_false_alarm : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/false_alarm.dm:86
+    public override object get_list()
+    {
+        return get_potential_false_alarm();
+    }
+
+    // tg: code/modules/events/false_alarm.dm:89
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_falsealarm)@event).forced_type = chosen;
+        return null;
+    }
+}

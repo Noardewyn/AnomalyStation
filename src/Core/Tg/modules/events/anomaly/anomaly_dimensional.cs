@@ -31,3 +31,20 @@ public partial class datum_round_event_anomaly_anomaly_dimensional : datum_round
         priority_announce(Dm.text("Dimensional instability detected on [] [].", ANOMALY_ANNOUNCE_MEDIUM_TEXT, impact_area.name), "Anomaly Alert");
     }
 }
+
+// tg: code/modules/events/anomaly/anomaly_dimensional.dm:30
+public partial class datum_event_admin_setup_listed_options_anomaly_dimensional : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/anomaly/anomaly_dimensional.dm:34
+    public override object get_list()
+    {
+        return subtypesof(typeof(datum_dimension_theme));
+    }
+
+    // tg: code/modules/events/anomaly/anomaly_dimensional.dm:37
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_anomaly_anomaly_dimensional)@event).anomaly_theme = chosen;
+        return null;
+    }
+}

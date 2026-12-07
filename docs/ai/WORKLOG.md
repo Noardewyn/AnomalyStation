@@ -12,6 +12,19 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD6a (the round-event tools)
+
+- **Done**: `force_event.dm` (Trigger Event) with `_event_admin_setup.dm` applied by `run_event` and the setups of eight events;
+  `commandreport.dm` and Change Command Name; the rest of `adminevents.dm`; the weather verbs; Cinematic; `secrets.dm` with every
+  button whose system is translated. The ForceEvent, CommandReport and Secrets windows in the client.
+- **Deferred** (section 287): the Secrets buttons of untranslated systems, the setups of 19 events (they run with defaults), the
+  report's uploaded sound; Summon ERT, the shuttle tools and the pod launcher are AD6b. DV1006.
+- **Unchecked**: Toggle Nuke, Add Custom AI Law and Cinematic have no gameplay test (no nuke or law rack on the test map); the windows
+  were not opened in the real client. The types tool gives `anomaly_ectoplasm`'s untyped `chosen_effect` the type `Type`.
+- **Review** (opus): no blocker. Cinematic offered the two cult cinematics whose `play_cinematic` is not translated (now left out);
+  the maintenance doors test had no door to change; meteor mode cancelled on an empty prompt where tg starts now; the not-ported
+  Secrets buttons shared one deferred leaf; DEVIATION ids, the report sound's and the cascade's returns as in tg.
+
 ## 2026-12-07 — D369: slice AD5b (the spawning windows)
 
 - **Done**: `spawn_panel/` (the Spawn Panel with precise mode through `click_intercept`), `spawn_menu.dm` (Spawn Search, which Spawn

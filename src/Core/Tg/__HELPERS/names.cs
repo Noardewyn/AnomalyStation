@@ -58,6 +58,14 @@ public static partial class GlobalProcs
         return name;
     }
 
+    // tg: code/__HELPERS/names.dm:81
+    public static object change_command_name(object name = null)
+    {
+        GLOB.command_name = name;
+
+        return name;
+    }
+
     // tg: code/__HELPERS/names.dm:87  (M9 slice D2: the announcements that name the station)
     public static object station_name()
     {

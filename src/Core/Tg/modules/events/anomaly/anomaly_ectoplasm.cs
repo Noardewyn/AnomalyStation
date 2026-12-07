@@ -45,3 +45,52 @@ public partial class datum_round_event_anomaly_anomaly_ectoplasm : datum_round_e
         priority_announce(Dm.text("Paranormal ectoplasmic outburst detected on [] [].", ANOMALY_ANNOUNCE_HARMFUL_TEXT, impact_area.name), "Anomaly Alert");
     }
 }
+
+// tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:46
+public partial class datum_event_admin_setup_anomaly_ectoplasm : datum_event_admin_setup
+{
+    // PORT: the generated var block types the untyped `chosen_effect` as a typepath, so the text choice and the number made of it live here
+    private object chosen_effect_choice, chosen_effect_value;
+
+    // tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:1  #define ANOMALY_INTENSITY_MINOR, ANOMALY_INTENSITY_MODERATE, ANOMALY_INTENSITY_MAJOR
+    private const string ANOMALY_INTENSITY_MINOR = "Minor Intensity";
+    private const string ANOMALY_INTENSITY_MODERATE = "Moderate Intensity";
+    private const string ANOMALY_INTENSITY_MAJOR = "Major Intensity";
+
+    // tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:52
+    public override async DmTask<object> prompt_admins()
+    {
+        if (Dm.eq(await tgui_alert(usr, "Override the anomaly effect and power?", "You'll be ruining the authenticity.", Dm.list("Yes", "No")), "Yes"))
+        {
+            DmList power_values = Dm.list(ANOMALY_INTENSITY_MINOR, ANOMALY_INTENSITY_MODERATE, ANOMALY_INTENSITY_MAJOR);
+            chosen_effect_choice = await tgui_input_list(usr, "Provide effect override", "Criiiiinge.", power_values);
+            if (!Dm.truthy(chosen_effect_choice))
+                return ADMIN_CANCEL_EVENT;
+            ghost_override = await tgui_input_number(usr, "How many ghosts do you want simulate orbiting your anomaly? (determines the effect radius).", "Seriously, CRINGE.", 0, 20, 1);
+            if (!Dm.truthy(ghost_override))
+                return ADMIN_CANCEL_EVENT;
+        }
+        switch (Dm.str(chosen_effect_choice)) //Converts the text choice into a number for the anomaly to use
+        {
+            case ANOMALY_INTENSITY_MINOR:
+                chosen_effect_value = 10;
+                break;
+            case ANOMALY_INTENSITY_MODERATE:
+                chosen_effect_value = 35;
+                break;
+            case ANOMALY_INTENSITY_MAJOR:
+                chosen_effect_value = 50;
+                break;
+        }
+        return null;
+    }
+
+    // tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:71
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        var ectoplasm = (datum_round_event_anomaly_anomaly_ectoplasm)@event;
+        ectoplasm.effect_override = chosen_effect_value;
+        ectoplasm.orbit_override = ghost_override;
+        return null;
+    }
+}

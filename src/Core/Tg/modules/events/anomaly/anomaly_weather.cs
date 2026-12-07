@@ -52,3 +52,37 @@ public partial class datum_round_event_anomaly_anomaly_weather_thundering : datu
         priority_announce(Dm.text("Severe barometric anomaly detected on [] [].", ANOMALY_ANNOUNCE_DANGEROUS_TEXT, impact_area.name), "Anomaly Alert");
     }
 }
+
+// tg: code/modules/events/anomaly/anomaly_weather.dm:59
+public partial class datum_event_admin_setup_listed_options_weather_anomaly : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/anomaly/anomaly_weather.dm:63
+    public override object get_list()
+    {
+        return valid_subtypesof(typeof(datum_weather));
+    }
+
+    // tg: code/modules/events/anomaly/anomaly_weather.dm:66
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_anomaly_anomaly_weather)@event).forced_weather_type = chosen;
+        return null;
+    }
+}
+
+// tg: code/modules/events/anomaly/anomaly_weather.dm:69
+public partial class datum_event_admin_setup_listed_options_weather_thunder : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/anomaly/anomaly_weather.dm:73
+    public override object get_list()
+    {
+        return datum_admin_verb_run_weather.thunder_chance_options().Copy();
+    }
+
+    // tg: code/modules/events/anomaly/anomaly_weather.dm:76
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_anomaly_anomaly_weather)@event).forced_thunder_chance = chosen == null ? null : datum_admin_verb_run_weather.thunder_chance_options()[chosen];
+        return null;
+    }
+}

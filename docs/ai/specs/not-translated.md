@@ -4843,3 +4843,14 @@ AD5's window slice made the Spawn Panel and Spawn Search, the Beaker Panel, Sele
 | `code/modules/admin/spawn_panel/spawn_panel.dm` | the `winset` of the map's right-click in precise mode, and the settings tg keeps in the browser's storage between openings | Spawn Panel, precise mode | none | `modules/admin/spawn_panel/spawn_panel.cs` |
 | `code/modules/admin/topic.dm:1002` | the Game Panel's `spawn_panel` link | the Game Panel | AD8 (the Game Panel) | `modules/admin/topic.cs` |
 | `code/modules/admin/spawn_panel/admin_hotkeys.dm` | the admin hotkeys that open the Spawn Panel, and Spawn Search's Alt+R/N/F | keyboard | the keybindings pass | none |
+
+## 287. The round-event admin tools (D362 AD6, D369)
+
+AD6's first slice made Trigger Event with the events' admin setups, Command Report and Change Command Name, the rest of `adminevents.dm` (Set Security Level, Toggle Nuke, Add Custom AI Law, the report's footnote, content and delay), Run and Stop Weather, Cinematic and the Secrets window live. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/secrets.dm` | the Secrets buttons whose systems are not translated: List Bombers, Signalers, DNA and Fingerprints (`admin_investigate.dm`), List Laws, Show Manifest, the CTF toggle and Instagib, Reset Thunderdome, Anonymous Names, Triple AI, There Can Be Only One, Summon Guns, Magic and Events, Tower of Babel and its cure, Custom Portal Storm (`present_pref_like_picker`), Everyone is the antag (`secrets.dm:517`), Chinese Cartoons, Make N.E.R.D., Fully Immerse; each tells the admin it is not ported (`Dm.Deferred`) | the Secrets window | AD7-AD12 and the systems they need | `modules/admin/verbs/secrets.cs` |
+| `code/modules/events/*.dm` (`/datum/event_admin_setup/...`) | the admin setups of the events whose setups are not translated (bitrunning, disease outbreak, heart attack, immovable rod, mass hallucination, dark and stray meteors, sandstorm, scrubber overflow, shuttle catastrophe, shuttle loan, space vines (`tgui_input_checkboxes`), stray cargo, supermatter surge, wisdom cow, department revolt, madness, object rain, magicarp): the event runs with its defaults and the admins are told | Trigger Event | the events' own passes | `modules/events/_event_admin_setup.cs` |
+| `code/modules/admin/verbs/commandreport.dm` | the custom announcement sound uploaded as a file: the standard sound is kept and the admin told | Command Report, "Upload sound" | none (no file upload) | `modules/admin/verbs/commandreport.cs` |
+| `code/modules/admin/verbs/ert.dm`, `adminshuttle.dm`, `code/modules/cargo/centcom_podlauncher.dm` | Summon ERT, the shuttle verbs and the Shuttle Manipulator, the CentCom pod launcher | their verbs | AD6b | none |

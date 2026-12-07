@@ -9,9 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate N1c, D316: the round's events, the lone operative's; the ghosts' alert of an event's object of interest
-// since gaps E1a) but an admin-forced event's options (the event admin setups, /datum/event_admin_setup: the admins' Trigger Event
-// panel, the admin tools, D275). The var blocks are generated (D111).
+// The whole file (D316: the round's events, the lone operative's; the ghosts' alert of an event's object of interest). An admin-forced event applies its admin setups (_event_admin_setup.cs). The var blocks are generated (D111).
 
 //this singleton datum is used by the events controller to dictate how it selects events
 // tg: code/modules/events/_event.dm:4
@@ -161,9 +159,12 @@ public partial class datum_round_event_control : datum
         if (Dm.truthy(admin_forced) && Dm.truthy(length(admin_setup)))
         {
             //not part of the signal because it's conditional and relies on usr heavily
-            // for(var/datum/event_admin_setup/admin_setup_datum in admin_setup) admin_setup_datum.apply_to_event(round_event): the admins'
-            // event options (the event admin setups, the admin tools' Trigger Event panel, D275)
-            Dm.Deferred("code/modules/events/_event.dm:167", "run_event: an admin-forced event's options (/datum/event_admin_setup, the admin tools)");
+            foreach (datum_event_admin_setup admin_setup_datum in Dm.each_cast<datum_event_admin_setup>(admin_setup))
+            {
+                // a setup whose procs are not translated was skipped when the admin was asked (prompt_admin_setups)
+                if (!Attribute.IsDefined(admin_setup_datum.GetType(), typeof(DmGeneratedOnlyAttribute), inherit: false))
+                    admin_setup_datum.apply_to_event(round_event);
+            }
         }
         SEND_SIGNAL(COMSIG_CREATED_ROUND_EVENT, Dm.list(this, round_event));
         await round_event.setup();

@@ -98,3 +98,37 @@ public partial class datum_round_event_carp_migration : datum_round_event
         }
     }
 }
+
+// tg: code/modules/events/carp_migration.dm:81
+public partial class datum_event_admin_setup_carp_migration : datum_event_admin_setup
+{
+    // tg: code/modules/events/carp_migration.dm:85
+    public override async DmTask<object> prompt_admins()
+    {
+        targets_per_z = Dm.list();
+        if (!Dm.eq(await tgui_alert(usr, "Direct carp to your current location? Only applies to your current Z level.", "Carp Direction", Dm.list("Yes", "No")), "Yes"))
+            return null;
+        record_admin_location();
+        while (Dm.eq(await tgui_alert(usr, "Add additional locations? Only applies to your current Z level.", "More Carp Direction", Dm.list("Yes", "No")), "Yes"))
+            record_admin_location();
+        return null;
+    }
+
+    /// Stores the admin's current location corresponding to the z level of that location
+    // tg: code/modules/events/carp_migration.dm:94
+    public virtual void record_admin_location()
+    {
+        turf aimed_turf = get_turf(usr);
+        string z_level_key = Dm.text("[]", aimed_turf.z);
+        if (!Dm.truthy(targets_per_z[z_level_key]))
+            targets_per_z[z_level_key] = Dm.list();
+        Dm.append((DmList)targets_per_z[z_level_key], WEAKREF(aimed_turf));
+    }
+
+    // tg: code/modules/events/carp_migration.dm:101
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_carp_migration)@event).z_migration_paths = targets_per_z;
+        return null;
+    }
+}

@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the narrate, subtle and headset message verbs (:1-110) and reformat_narration; the rest of the file (the AI law, the nuke,
-// the security level, the command report) comes with the verbs of the events slice.
+// The whole file.
 // BYOND's input(...) as text|null / as num|null prompts are tgui's text and number prompts (DV217, DV340); a text prompt keeps the raw
 // text (encode = FALSE) as BYOND's input() does, so an admin may type markup.
 // BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
@@ -200,5 +199,127 @@ public partial class datum_admin_verb_cmd_admin_direct_narrate : datum_admin_ver
         msg = span_adminnotice(Dm.text("<b> DirectNarrate: [] to ([]):</b> []<BR>", key_name_admin(user), key_name_admin(target), msg));
         message_admins(msg);
         admin_ticket_log(target, msg);
+    }
+}
+
+// tg: code/modules/admin/verbs/adminevents.dm:111  ADMIN_VERB(cmd_admin_add_freeform_ai_law, R_ADMIN, "Add Custom AI Law", ...)
+public partial class datum_admin_verb_cmd_admin_add_freeform_ai_law : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object input = await tgui_input_text(user, "Please enter anything you want the AI to do. Anything. Serious.", "What?", "", encode: FALSE);
+        if (!Dm.truthy(input))
+            return;
+
+        log_admin(Dm.text("Admin [] has added a new AI law - []", key_name(user), input));
+        message_admins(Dm.text("Admin [] has added a new AI law - []", key_name_admin(user), input));
+
+        object show_log = await tgui_alert(user, "Show ion message?", "Message", Dm.list("Yes", "No"));
+        float announce_ion_laws = Dm.eq(show_log, "Yes") ? 100 : 0;
+
+        var ion = await Dm.new_async<datum_round_event_ion_storm>();
+        ion.announce_chance = announce_ion_laws;
+        ion.ionMessage = input;
+        ion.replaceLawsetChance = 0;
+        ion.removeRandomLawChance = 0;
+        ion.removeDontImproveChance = 0;
+        ion.shuffleLawsChance = 0;
+        ion.botEmagChance = 0;
+    }
+}
+
+// tg: code/modules/admin/verbs/adminevents.dm:133  ADMIN_VERB(toggle_nuke, R_DEBUG|R_ADMIN, "Toggle Nuke", ...)
+public partial class datum_admin_verb_toggle_nuke : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        DmList nukes = Dm.list();
+        foreach (obj_machinery_nuclearbomb bomb in Dm.each<obj_machinery_nuclearbomb>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_nuclearbomb))))
+            Dm.append(nukes, bomb);
+        var nuke = await tgui_input_list(user, "", "Toggle Nuke", nukes) as obj_machinery_nuclearbomb;
+        if (nuke == null)
+            return;
+        if (!Dm.truthy(nuke.timing))
+        {
+            object newtime = await tgui_input_number(user, "Set activation timer.", "Activate Nuke", nuke.timer_set);
+            if (!Dm.truthy(newtime))
+                return;
+            nuke.timer_set = Dm.num(newtime);
+        }
+        nuke.toggle_nuke_safety();
+        nuke.toggle_nuke_armed();
+
+        log_admin(Dm.text("[] [] a nuke at [].", key_name(user), Dm.truthy(nuke.timing) ? "activated" : "deactivated", AREACOORD(nuke)));
+        message_admins(Dm.text("[] [] a nuke at [].", ADMIN_LOOKUPFLW(user), Dm.truthy(nuke.timing) ? "activated" : "deactivated", ADMIN_VERBOSEJMP(nuke)));
+        // SSblackbox.record_feedback("nested tally", "admin_toggle", ...): the blackbox (not translated)
+    }
+}
+
+// tg: code/modules/admin/verbs/adminevents.dm:152  ADMIN_VERB(change_sec_level, R_ADMIN, "Set Security Level", ...)
+public partial class datum_admin_verb_change_sec_level : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object level = await tgui_input_list(user, "Select Security Level:", "Set Security Level", SSsecurity_level.available_levels);
+
+        if (!Dm.truthy(level))
+            return;
+
+        SSsecurity_level.set_level(level);
+
+        log_admin(Dm.text("[] changed the security level to []", key_name(user), level));
+        message_admins(Dm.text("[] changed the security level to []", key_name_admin(user), level));
+    }
+}
+
+// tg: code/modules/admin/verbs/adminevents.dm:164  ADMIN_VERB(command_report_footnote, R_ADMIN, "Command Report Footnote", ...)
+public partial class datum_admin_verb_command_report_footnote : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var command_report_footnote = Dm.@new<datum_command_footnote>();
+        GLOB.communications_controller.block_command_report += 1; //Add a blocking condition to the counter until the inputs are done.
+
+        command_report_footnote.message = await tgui_input_text(user, "This message will be attached to the bottom of the roundstart threat report.", "P.S.");
+        if (!Dm.truthy(command_report_footnote.message))
+        {
+            GLOB.communications_controller.block_command_report -= 1;
+            qdel(command_report_footnote);
+            return;
+        }
+
+        command_report_footnote.signature = await tgui_input_text(user, "Whose signature will appear on this footnote?", "Also sign here, here, aaand here.");
+
+        if (!Dm.truthy(command_report_footnote.signature))
+            command_report_footnote.signature = "Classified";
+
+        Dm.append(GLOB.communications_controller.command_report_footnotes, command_report_footnote);
+        GLOB.communications_controller.block_command_report -= 1;
+
+        message_admins(Dm.text("[] has added a footnote to the command report: [], signed []", user, command_report_footnote.message, command_report_footnote.signature));
+    }
+}
+
+// tg: code/modules/admin/verbs/adminevents.dm:196  ADMIN_VERB(command_report_content, R_FUN, "Command Report Content", ...)
+public partial class datum_admin_verb_command_report_content : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        GLOB.communications_controller.block_command_report += 1;
+        GLOB.communications_controller.command_report_main_content = Dm.str(await tgui_input_text(user, "This message will be the main content of the roundstart command report, above the threat report (if enabled).", "To Whom It May Concern"));
+        GLOB.communications_controller.block_command_report -= 1;
+        message_admins(Dm.text("[] has [] the main content of the roundstart command report.", key_name_admin(user), Dm.truthy(GLOB.communications_controller.command_report_main_content) ? "set" : "cleared"));
+    }
+}
+
+// tg: code/modules/admin/verbs/adminevents.dm:206  ADMIN_VERB(delay_command_report, R_FUN, "Delay Command Report", ...)
+public partial class datum_admin_verb_delay_command_report : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        // tg: block_command_report = !block_command_report (a counter that is 0 or 1 here)
+        GLOB.communications_controller.block_command_report = Dm.truthy(GLOB.communications_controller.block_command_report) ? 0 : 1;
+        message_admins(Dm.text("[] has [] the roundstart command report.", key_name_admin(user), Dm.truthy(GLOB.communications_controller.block_command_report) ? "delayed" : "sent"));
+        await DmTask.CompletedTask;
     }
 }

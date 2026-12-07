@@ -1147,9 +1147,9 @@ public partial class datum_admin_verb_new_blackmarket_item : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/force_event.dm:2
-[DmPath("/datum/admin_verb/force_event"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_force_event : datum_admin_verb
+// tg: code/modules/admin/force_event.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/force_event")]
+public partial class datum_admin_verb_force_event
 {
     // tg: code/modules/admin/force_event.dm:2
     public datum_admin_verb_force_event()
@@ -1477,9 +1477,9 @@ public partial class datum_admin_verb_cmd_admin_direct_narrate
     }
 }
 
-// tg: code/modules/admin/verbs/adminevents.dm:111
-[DmPath("/datum/admin_verb/cmd_admin_add_freeform_ai_law"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_cmd_admin_add_freeform_ai_law : datum_admin_verb
+// tg: code/modules/admin/verbs/adminevents.dm:111 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/cmd_admin_add_freeform_ai_law")]
+public partial class datum_admin_verb_cmd_admin_add_freeform_ai_law
 {
     // tg: code/modules/admin/verbs/adminevents.dm:111
     public datum_admin_verb_cmd_admin_add_freeform_ai_law()
@@ -1492,9 +1492,9 @@ public partial class datum_admin_verb_cmd_admin_add_freeform_ai_law : datum_admi
     }
 }
 
-// tg: code/modules/admin/verbs/adminevents.dm:133
-[DmPath("/datum/admin_verb/toggle_nuke"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_nuke : datum_admin_verb
+// tg: code/modules/admin/verbs/adminevents.dm:133 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_nuke")]
+public partial class datum_admin_verb_toggle_nuke
 {
     // tg: code/modules/admin/verbs/adminevents.dm:133
     public datum_admin_verb_toggle_nuke()
@@ -1507,9 +1507,9 @@ public partial class datum_admin_verb_toggle_nuke : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminevents.dm:152
-[DmPath("/datum/admin_verb/change_sec_level"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_change_sec_level : datum_admin_verb
+// tg: code/modules/admin/verbs/adminevents.dm:152 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/change_sec_level")]
+public partial class datum_admin_verb_change_sec_level
 {
     // tg: code/modules/admin/verbs/adminevents.dm:152
     public datum_admin_verb_change_sec_level()
@@ -1522,9 +1522,9 @@ public partial class datum_admin_verb_change_sec_level : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminevents.dm:164
-[DmPath("/datum/admin_verb/command_report_footnote"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_command_report_footnote : datum_admin_verb
+// tg: code/modules/admin/verbs/adminevents.dm:164 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/command_report_footnote")]
+public partial class datum_admin_verb_command_report_footnote
 {
     // tg: code/modules/admin/verbs/adminevents.dm:164
     public datum_admin_verb_command_report_footnote()
@@ -1537,9 +1537,9 @@ public partial class datum_admin_verb_command_report_footnote : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminevents.dm:196
-[DmPath("/datum/admin_verb/command_report_content"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_command_report_content : datum_admin_verb
+// tg: code/modules/admin/verbs/adminevents.dm:196 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/command_report_content")]
+public partial class datum_admin_verb_command_report_content
 {
     // tg: code/modules/admin/verbs/adminevents.dm:196
     public datum_admin_verb_command_report_content()
@@ -1552,9 +1552,9 @@ public partial class datum_admin_verb_command_report_content : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminevents.dm:206
-[DmPath("/datum/admin_verb/delay_command_report"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_delay_command_report : datum_admin_verb
+// tg: code/modules/admin/verbs/adminevents.dm:206 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/delay_command_report")]
+public partial class datum_admin_verb_delay_command_report
 {
     // tg: code/modules/admin/verbs/adminevents.dm:206
     public datum_admin_verb_delay_command_report()
@@ -2182,9 +2182,9 @@ public partial class datum_admin_verb_shuttle_panel : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminweather.dm:1
-[DmPath("/datum/admin_verb/run_weather"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_run_weather : datum_admin_verb
+// tg: code/modules/admin/verbs/adminweather.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/run_weather")]
+public partial class datum_admin_verb_run_weather
 {
     // tg: code/modules/admin/verbs/adminweather.dm:1
     public datum_admin_verb_run_weather()
@@ -2197,9 +2197,9 @@ public partial class datum_admin_verb_run_weather : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminweather.dm:87
-[DmPath("/datum/admin_verb/stop_weather"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_stop_weather : datum_admin_verb
+// tg: code/modules/admin/verbs/adminweather.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/stop_weather")]
+public partial class datum_admin_verb_stop_weather
 {
     // tg: code/modules/admin/verbs/adminweather.dm:87
     public datum_admin_verb_stop_weather()
@@ -2274,9 +2274,9 @@ public partial class datum_admin_verb_borg_panel : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/cinematic.dm:1
-[DmPath("/datum/admin_verb/cinematic"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_cinematic : datum_admin_verb
+// tg: code/modules/admin/verbs/cinematic.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/cinematic")]
+public partial class datum_admin_verb_cinematic
 {
     // tg: code/modules/admin/verbs/cinematic.dm:1
     public datum_admin_verb_cinematic()
@@ -2289,9 +2289,9 @@ public partial class datum_admin_verb_cinematic : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/commandreport.dm:11
-[DmPath("/datum/admin_verb/change_command_name"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_change_command_name : datum_admin_verb
+// tg: code/modules/admin/verbs/commandreport.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/change_command_name")]
+public partial class datum_admin_verb_change_command_name
 {
     // tg: code/modules/admin/verbs/commandreport.dm:11
     public datum_admin_verb_change_command_name()
@@ -2304,9 +2304,9 @@ public partial class datum_admin_verb_change_command_name : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/commandreport.dm:20
-[DmPath("/datum/admin_verb/create_command_report"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_create_command_report : datum_admin_verb
+// tg: code/modules/admin/verbs/commandreport.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/create_command_report")]
+public partial class datum_admin_verb_create_command_report
 {
     // tg: code/modules/admin/verbs/commandreport.dm:20
     public datum_admin_verb_create_command_report()

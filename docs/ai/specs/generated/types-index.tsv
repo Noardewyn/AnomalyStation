@@ -266,7 +266,7 @@ proc	/	can_see	code/__HELPERS/atoms.dm:61	source,target,length	yes	full	global
 proc	/	capitalize	code/__HELPERS/text.dm:374	t	yes	full	global
 proc	/	censor_ic_filter_for_pdas	code/__HELPERS/chat_filter.dm:89	message	yes	partial	global
 proc	/	center_image	code/__HELPERS/icons.dm:1144	image_to_center,x_dimension,y_dimension	yes	full	global
-proc	/	change_command_name	code/__HELPERS/names.dm:81	name	no	-	global
+proc	/	change_command_name	code/__HELPERS/names.dm:81	name	yes	full	global
 proc	/	chatter	code/modules/chatter/chatter.dm:1	message,phomeme,speaker	yes	full	global
 proc	/	chatter_get_delay_multiplier	code/modules/chatter/chatter.dm:61	phomeme	yes	full	global
 proc	/	chatter_speak	code/modules/chatter/chatter.dm:22	speaker,letter_count,phomeme,extra_delay	yes	full	global
@@ -1305,7 +1305,7 @@ proc	/	reta_set_cooldown	code/modules/reta/reta_system.dm:33	origin,target,cd_ds
 proc	/	reta_track_call	code/modules/reta/reta_system.dm:39	origin,target	yes	full	global
 proc	/	retrieve_ban_cache	code/modules/admin/sql_ban_system.dm:125	player_client	no	-	global
 proc	/	return_atmos_handbooks	code/__HELPERS/atmospherics.dm:129		yes	full	global
-proc	/	return_escape_shuttle	code/modules/admin/verbs/secrets.dm:758	make_announcement	no	-	global
+proc	/	return_escape_shuttle	code/modules/admin/verbs/secrets.dm:758	make_announcement	yes	full	global
 proc	/	return_generator_args	code/__HELPERS/generators.dm:7	target	no	-	global
 proc	/	return_typenames	code/__HELPERS/type_processing.dm:172	type	yes	full	global
 proc	/	return_unused_frequency	code/__HELPERS/radio.dm:24	free	yes	full	global
@@ -4622,8 +4622,8 @@ type	/datum/admin_verb/view_behavior_tree	/datum/admin_verb	code/modules/admin/a
 proc	/datum/admin_verb/view_behavior_tree	__avd_do_verb	code/modules/admin/admin_verbs.dm:779	user,structured_args	no	-	proc
 type	/datum/admin_verb/new_blackmarket_item	/datum/admin_verb	code/modules/admin/admin_verbs.dm:782	inert	datum_admin_verb_new_blackmarket_item	0	0
 proc	/datum/admin_verb/new_blackmarket_item	__avd_do_verb	code/modules/admin/admin_verbs.dm:782	user,structured_args	no	-	proc
-type	/datum/admin_verb/force_event	/datum/admin_verb	code/modules/admin/force_event.dm:2	inert	datum_admin_verb_force_event	0	0
-proc	/datum/admin_verb/force_event	__avd_do_verb	code/modules/admin/force_event.dm:2	user,structured_args	no	-	proc
+type	/datum/admin_verb/force_event	/datum/admin_verb	code/modules/admin/force_event.dm:2	live	datum_admin_verb_force_event	1	0
+proc	/datum/admin_verb/force_event	__avd_do_verb	code/modules/admin/force_event.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/known_alts_panel	/datum/admin_verb	code/modules/admin/known_alts.dm:184	inert	datum_admin_verb_known_alts_panel	0	0
 proc	/datum/admin_verb/known_alts_panel	__avd_do_verb	code/modules/admin/known_alts.dm:184	user,structured_args	no	-	proc
 type	/datum/admin_verb/outfit_manager	/datum/admin_verb	code/modules/admin/outfit_manager.dm:1	live	datum_admin_verb_outfit_manager	1	0
@@ -4667,18 +4667,18 @@ type	/datum/admin_verb/cmd_admin_local_narrate	/datum/admin_verb	code/modules/ad
 proc	/datum/admin_verb/cmd_admin_local_narrate	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:79	user,structured_args	yes	full	proc
 type	/datum/admin_verb/cmd_admin_direct_narrate	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:95	live	datum_admin_verb_cmd_admin_direct_narrate	1	0
 proc	/datum/admin_verb/cmd_admin_direct_narrate	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:95	user,structured_args	yes	full	proc
-type	/datum/admin_verb/cmd_admin_add_freeform_ai_law	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:111	inert	datum_admin_verb_cmd_admin_add_freeform_ai_law	0	0
-proc	/datum/admin_verb/cmd_admin_add_freeform_ai_law	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:111	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_nuke	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:133	inert	datum_admin_verb_toggle_nuke	0	0
-proc	/datum/admin_verb/toggle_nuke	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:133	user,structured_args	no	-	proc
-type	/datum/admin_verb/change_sec_level	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:152	inert	datum_admin_verb_change_sec_level	0	0
-proc	/datum/admin_verb/change_sec_level	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:152	user,structured_args	no	-	proc
-type	/datum/admin_verb/command_report_footnote	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:164	inert	datum_admin_verb_command_report_footnote	0	0
-proc	/datum/admin_verb/command_report_footnote	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:164	user,structured_args	no	-	proc
-type	/datum/admin_verb/command_report_content	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:196	inert	datum_admin_verb_command_report_content	0	0
-proc	/datum/admin_verb/command_report_content	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:196	user,structured_args	no	-	proc
-type	/datum/admin_verb/delay_command_report	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:206	inert	datum_admin_verb_delay_command_report	0	0
-proc	/datum/admin_verb/delay_command_report	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:206	user,structured_args	no	-	proc
+type	/datum/admin_verb/cmd_admin_add_freeform_ai_law	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:111	live	datum_admin_verb_cmd_admin_add_freeform_ai_law	1	0
+proc	/datum/admin_verb/cmd_admin_add_freeform_ai_law	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:111	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_nuke	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:133	live	datum_admin_verb_toggle_nuke	1	0
+proc	/datum/admin_verb/toggle_nuke	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:133	user,structured_args	yes	full	proc
+type	/datum/admin_verb/change_sec_level	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:152	live	datum_admin_verb_change_sec_level	1	0
+proc	/datum/admin_verb/change_sec_level	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:152	user,structured_args	yes	full	proc
+type	/datum/admin_verb/command_report_footnote	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:164	live	datum_admin_verb_command_report_footnote	1	0
+proc	/datum/admin_verb/command_report_footnote	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:164	user,structured_args	yes	full	proc
+type	/datum/admin_verb/command_report_content	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:196	live	datum_admin_verb_command_report_content	1	0
+proc	/datum/admin_verb/command_report_content	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:196	user,structured_args	yes	full	proc
+type	/datum/admin_verb/delay_command_report	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:206	live	datum_admin_verb_delay_command_report	1	0
+proc	/datum/admin_verb/delay_command_report	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:206	user,structured_args	yes	full	proc
 type	/datum/admin_verb/admin_explosion	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:1	live	datum_admin_verb_admin_explosion	1	0
 proc	/datum/admin_verb/admin_explosion	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/admin_emp	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:29	live	datum_admin_verb_admin_emp	1	0
@@ -4761,10 +4761,10 @@ type	/datum/admin_verb/hostile_environment	/datum/admin_verb	code/modules/admin/
 proc	/datum/admin_verb/hostile_environment	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:113	user,structured_args	no	-	proc
 type	/datum/admin_verb/shuttle_panel	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:132	inert	datum_admin_verb_shuttle_panel	0	0
 proc	/datum/admin_verb/shuttle_panel	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:132	user,structured_args	no	-	proc
-type	/datum/admin_verb/run_weather	/datum/admin_verb	code/modules/admin/verbs/adminweather.dm:1	inert	datum_admin_verb_run_weather	0	0
-proc	/datum/admin_verb/run_weather	__avd_do_verb	code/modules/admin/verbs/adminweather.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/stop_weather	/datum/admin_verb	code/modules/admin/verbs/adminweather.dm:87	inert	datum_admin_verb_stop_weather	0	0
-proc	/datum/admin_verb/stop_weather	__avd_do_verb	code/modules/admin/verbs/adminweather.dm:87	user,structured_args	no	-	proc
+type	/datum/admin_verb/run_weather	/datum/admin_verb	code/modules/admin/verbs/adminweather.dm:1	live	datum_admin_verb_run_weather	1	0
+proc	/datum/admin_verb/run_weather	__avd_do_verb	code/modules/admin/verbs/adminweather.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/stop_weather	/datum/admin_verb	code/modules/admin/verbs/adminweather.dm:87	live	datum_admin_verb_stop_weather	1	0
+proc	/datum/admin_verb/stop_weather	__avd_do_verb	code/modules/admin/verbs/adminweather.dm:87	user,structured_args	yes	full	proc
 type	/datum/admin_verb/atmos_debug	/datum/admin_verb	code/modules/admin/verbs/atmosdebug.dm:1	inert	datum_admin_verb_atmos_debug	0	0
 proc	/datum/admin_verb/atmos_debug	__avd_do_verb	code/modules/admin/verbs/atmosdebug.dm:2	user,structured_args	no	-	proc
 type	/datum/admin_verb/power_debug	/datum/admin_verb	code/modules/admin/verbs/atmosdebug.dm:23	inert	datum_admin_verb_power_debug	0	0
@@ -4773,12 +4773,12 @@ type	/datum/admin_verb/beaker_panel	/datum/admin_verb	code/modules/admin/verbs/b
 proc	/datum/admin_verb/beaker_panel	__avd_do_verb	code/modules/admin/verbs/beakerpanel.dm:91	user,structured_args	yes	full	proc
 type	/datum/admin_verb/borg_panel	/datum/admin_verb	code/modules/admin/verbs/borgpanel.dm:1	inert	datum_admin_verb_borg_panel	0	0
 proc	/datum/admin_verb/borg_panel	__avd_do_verb	code/modules/admin/verbs/borgpanel.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/cinematic	/datum/admin_verb	code/modules/admin/verbs/cinematic.dm:1	inert	datum_admin_verb_cinematic	0	0
-proc	/datum/admin_verb/cinematic	__avd_do_verb	code/modules/admin/verbs/cinematic.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/change_command_name	/datum/admin_verb	code/modules/admin/verbs/commandreport.dm:11	inert	datum_admin_verb_change_command_name	0	0
-proc	/datum/admin_verb/change_command_name	__avd_do_verb	code/modules/admin/verbs/commandreport.dm:11	user,structured_args	no	-	proc
-type	/datum/admin_verb/create_command_report	/datum/admin_verb	code/modules/admin/verbs/commandreport.dm:20	inert	datum_admin_verb_create_command_report	0	0
-proc	/datum/admin_verb/create_command_report	__avd_do_verb	code/modules/admin/verbs/commandreport.dm:20	user,structured_args	no	-	proc
+type	/datum/admin_verb/cinematic	/datum/admin_verb	code/modules/admin/verbs/cinematic.dm:1	live	datum_admin_verb_cinematic	1	0
+proc	/datum/admin_verb/cinematic	__avd_do_verb	code/modules/admin/verbs/cinematic.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/change_command_name	/datum/admin_verb	code/modules/admin/verbs/commandreport.dm:11	live	datum_admin_verb_change_command_name	1	0
+proc	/datum/admin_verb/change_command_name	__avd_do_verb	code/modules/admin/verbs/commandreport.dm:11	user,structured_args	yes	full	proc
+type	/datum/admin_verb/create_command_report	/datum/admin_verb	code/modules/admin/verbs/commandreport.dm:20	live	datum_admin_verb_create_command_report	1	0
+proc	/datum/admin_verb/create_command_report	__avd_do_verb	code/modules/admin/verbs/commandreport.dm:20	user,structured_args	yes	full	proc
 type	/datum/admin_verb/generate_job_config	/datum/admin_verb	code/modules/admin/verbs/config_helpers.dm:3	inert	datum_admin_verb_generate_job_config	0	0
 proc	/datum/admin_verb/generate_job_config	__avd_do_verb	code/modules/admin/verbs/config_helpers.dm:3	user,structured_args	no	-	proc
 type	/datum/admin_verb/dsay	/datum/admin_verb	code/modules/admin/verbs/deadsay.dm:2	live	datum_admin_verb_dsay	1	0
@@ -33232,7 +33232,7 @@ proc	/datum/admins	open_centcom_bans	code/modules/admin/centcom.dm:2	ckey	no	-	p
 proc	/datum/admins	check_centcom_permabans	code/modules/admin/centcom.dm:66	ckey	no	-	proc root
 proc	/datum/admins	build_antag_listing	code/modules/admin/check_antagonists.dm:51		yes	full	proc root
 proc	/datum/admins	check_antagonists	code/modules/admin/check_antagonists.dm:93		yes	full	proc root
-proc	/datum/admins	forceEvent	code/modules/admin/force_event.dm:6		no	-	proc root
+proc	/datum/admins	forceEvent	code/modules/admin/force_event.dm:6		yes	full	proc root
 proc	/datum/admins	New	code/modules/admin/holder2.dm:56	ranks,ckey,force_active,protected	yes	partial	proc
 proc	/datum/admins	Destroy	code/modules/admin/holder2.dm:82		no	-	proc
 proc	/datum/admins	can_vv_get	code/modules/admin/holder2.dm:89	var_name	yes	full	proc
@@ -33374,11 +33374,11 @@ proc	/datum/event_logger	ui_close	code/modules/admin/event_logger.dm:398	user	no
 proc	/datum/event_logger	ui_state	code/modules/admin/event_logger.dm:404	user	no	-	proc
 proc	/datum/event_logger	ui_data	code/modules/admin/event_logger.dm:407	user	no	-	proc
 proc	/datum/event_logger	ui_act	code/modules/admin/event_logger.dm:442	action,params,ui,state	no	-	proc
-type	/datum/force_event	/datum	code/modules/admin/force_event.dm:16	inert	datum_force_event	0	0
-proc	/datum/force_event	ui_interact	code/modules/admin/force_event.dm:16	user,ui	no	-	proc
-proc	/datum/force_event	ui_state	code/modules/admin/force_event.dm:22	user	no	-	proc
-proc	/datum/force_event	ui_static_data	code/modules/admin/force_event.dm:25	user	no	-	proc
-proc	/datum/force_event	ui_act	code/modules/admin/force_event.dm:70	action,params,ui,state	no	-	proc
+type	/datum/force_event	/datum	code/modules/admin/force_event.dm:16	live	datum_force_event	1	0
+proc	/datum/force_event	ui_interact	code/modules/admin/force_event.dm:16	user,ui	yes	full	proc
+proc	/datum/force_event	ui_state	code/modules/admin/force_event.dm:22	user	yes	full	proc
+proc	/datum/force_event	ui_static_data	code/modules/admin/force_event.dm:25	user	yes	full	proc
+proc	/datum/force_event	ui_act	code/modules/admin/force_event.dm:70	action,params,ui,state	yes	full	proc
 type	/datum/greyscale_modify_menu	/datum	code/modules/admin/greyscale_modify_menu.dm:5	live	datum_greyscale_modify_menu	1	0
 proc	/datum/greyscale_modify_menu	New	code/modules/admin/greyscale_modify_menu.dm:42	target,user,allowed_configs,apply_callback,starting_icon_state,starting_config,starting_colors,unlocked	yes	full	proc
 proc	/datum/greyscale_modify_menu	Destroy	code/modules/admin/greyscale_modify_menu.dm:83		yes	full	proc
@@ -33780,15 +33780,15 @@ proc	/datum/colorblind_tester	ui_interact	code/modules/admin/verbs/color_blind_t
 proc	/datum/colorblind_tester	ui_data	code/modules/admin/verbs/color_blind_test.dm:34		no	-	proc
 proc	/datum/colorblind_tester	ui_act	code/modules/admin/verbs/color_blind_test.dm:40	action,params,ui,state	no	-	proc
 proc	/datum/colorblind_tester	set_selected_type	code/modules/admin/verbs/color_blind_test.dm:57	selected,remove_from	no	-	proc root
-type	/datum/command_report_menu	/datum	code/modules/admin/verbs/commandreport.dm:28	inert	datum_command_report_menu	0	0
-proc	/datum/command_report_menu	New	code/modules/admin/verbs/commandreport.dm:48	user	no	-	proc
-proc	/datum/command_report_menu	ui_state	code/modules/admin/verbs/commandreport.dm:54	user	no	-	proc
-proc	/datum/command_report_menu	ui_close	code/modules/admin/verbs/commandreport.dm:57		no	-	proc
-proc	/datum/command_report_menu	ui_interact	code/modules/admin/verbs/commandreport.dm:60	user,ui	no	-	proc
-proc	/datum/command_report_menu	ui_data	code/modules/admin/verbs/commandreport.dm:66	user	no	-	proc
-proc	/datum/command_report_menu	ui_static_data	code/modules/admin/verbs/commandreport.dm:79	user	no	-	proc
-proc	/datum/command_report_menu	ui_act	code/modules/admin/verbs/commandreport.dm:87	action,params,ui,state	no	-	proc
-proc	/datum/command_report_menu	send_announcement	code/modules/admin/verbs/commandreport.dm:143		no	-	proc root
+type	/datum/command_report_menu	/datum	code/modules/admin/verbs/commandreport.dm:28	live	datum_command_report_menu	1	0
+proc	/datum/command_report_menu	New	code/modules/admin/verbs/commandreport.dm:48	user	yes	full	proc
+proc	/datum/command_report_menu	ui_state	code/modules/admin/verbs/commandreport.dm:54	user	yes	full	proc
+proc	/datum/command_report_menu	ui_close	code/modules/admin/verbs/commandreport.dm:57		yes	full	proc
+proc	/datum/command_report_menu	ui_interact	code/modules/admin/verbs/commandreport.dm:60	user,ui	yes	full	proc
+proc	/datum/command_report_menu	ui_data	code/modules/admin/verbs/commandreport.dm:66	user	yes	full	proc
+proc	/datum/command_report_menu	ui_static_data	code/modules/admin/verbs/commandreport.dm:79	user	yes	full	proc
+proc	/datum/command_report_menu	ui_act	code/modules/admin/verbs/commandreport.dm:87	action,params,ui,state	yes	full	proc
+proc	/datum/command_report_menu	send_announcement	code/modules/admin/verbs/commandreport.dm:143		yes	full	proc root
 type	/datum/mc_dependency_ui	/datum	code/modules/admin/verbs/debug.dm:940	inert	datum_mc_dependency_ui	0	0
 proc	/datum/mc_dependency_ui	ui_interact	code/modules/admin/verbs/debug.dm:940	user,ui	no	-	proc
 proc	/datum/mc_dependency_ui	ui_state	code/modules/admin/verbs/debug.dm:947	user	no	-	proc
@@ -38068,32 +38068,32 @@ type	/datum/round_event_control/stray_meteor	/datum/round_event_control	code/mod
 type	/datum/round_event_control/shuttle_loan	/datum/round_event_control	code/modules/events/shuttle_loan/shuttle_loan_event.dm:3	live	datum_round_event_control_shuttle_loan	1	0
 proc	/datum/round_event_control/shuttle_loan	can_spawn_event	code/modules/events/shuttle_loan/shuttle_loan_event.dm:14	players_amt,allow_magic	yes	full	proc
 type	/datum/round_event_control/spacevine	/datum/round_event_control	code/modules/events/space_vines/vine_event.dm:2	live	datum_round_event_control_spacevine	0	0
-type	/datum/event_admin_setup	/datum	code/modules/events/_event_admin_setup.dm:5	inert	datum_event_admin_setup	0	0
-proc	/datum/event_admin_setup	New	code/modules/events/_event_admin_setup.dm:7	event_control	no	-	proc
-proc	/datum/event_admin_setup	prompt_admins	code/modules/events/_event_admin_setup.dm:10		no	-	proc root
-proc	/datum/event_admin_setup	apply_to_event	code/modules/events/_event_admin_setup.dm:14	event	no	-	proc root
-type	/datum/event_admin_setup/listed_options	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:22	inert	datum_event_admin_setup_listed_options	0	0
-proc	/datum/event_admin_setup/listed_options	get_list	code/modules/events/_event_admin_setup.dm:31		no	-	proc root
-proc	/datum/event_admin_setup/listed_options	prompt_admins	code/modules/events/_event_admin_setup.dm:35		no	-	proc
+type	/datum/event_admin_setup	/datum	code/modules/events/_event_admin_setup.dm:5	live	datum_event_admin_setup	1	0
+proc	/datum/event_admin_setup	New	code/modules/events/_event_admin_setup.dm:7	event_control	yes	full	proc
+proc	/datum/event_admin_setup	prompt_admins	code/modules/events/_event_admin_setup.dm:10		yes	full	proc root
+proc	/datum/event_admin_setup	apply_to_event	code/modules/events/_event_admin_setup.dm:14	event	yes	full	proc root
+type	/datum/event_admin_setup/listed_options	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:22	live	datum_event_admin_setup_listed_options	1	0
+proc	/datum/event_admin_setup/listed_options	get_list	code/modules/events/_event_admin_setup.dm:31		yes	full	proc root
+proc	/datum/event_admin_setup/listed_options	prompt_admins	code/modules/events/_event_admin_setup.dm:35		yes	full	proc
 type	/datum/event_admin_setup/listed_options/bitrunning_glitch	/datum/event_admin_setup/listed_options	code/modules/bitrunning/event.dm:38	inert	datum_event_admin_setup_listed_options_bitrunning_glitch	0	0
 proc	/datum/event_admin_setup/listed_options/bitrunning_glitch	get_list	code/modules/bitrunning/event.dm:40		no	-	proc
 proc	/datum/event_admin_setup/listed_options/bitrunning_glitch	apply_to_event	code/modules/bitrunning/event.dm:46	event	no	-	proc
-type	/datum/event_admin_setup/listed_options/brand_intelligence	/datum/event_admin_setup/listed_options	code/modules/events/brand_intelligence.dm:132	inert	datum_event_admin_setup_listed_options_brand_intelligence	0	0
-proc	/datum/event_admin_setup/listed_options/brand_intelligence	get_list	code/modules/events/brand_intelligence.dm:135		no	-	proc
-proc	/datum/event_admin_setup/listed_options/brand_intelligence	apply_to_event	code/modules/events/brand_intelligence.dm:138	event	no	-	proc
+type	/datum/event_admin_setup/listed_options/brand_intelligence	/datum/event_admin_setup/listed_options	code/modules/events/brand_intelligence.dm:132	live	datum_event_admin_setup_listed_options_brand_intelligence	1	0
+proc	/datum/event_admin_setup/listed_options/brand_intelligence	get_list	code/modules/events/brand_intelligence.dm:135		yes	full	proc
+proc	/datum/event_admin_setup/listed_options/brand_intelligence	apply_to_event	code/modules/events/brand_intelligence.dm:138	event	yes	full	proc
 type	/datum/event_admin_setup/listed_options/disease_outbreak	/datum/event_admin_setup/listed_options	code/modules/events/disease_outbreak.dm:80	inert	datum_event_admin_setup_listed_options_disease_outbreak	0	0
 proc	/datum/event_admin_setup/listed_options/disease_outbreak	get_list	code/modules/events/disease_outbreak.dm:84		no	-	proc
 proc	/datum/event_admin_setup/listed_options/disease_outbreak	apply_to_event	code/modules/events/disease_outbreak.dm:87	event	no	-	proc
-type	/datum/event_admin_setup/listed_options/disease_outbreak_advanced	/datum/event_admin_setup/listed_options	(implied by a subtype's path)	inert	datum_event_admin_setup_listed_options_disease_outbreak_advanced	0	0
+type	/datum/event_admin_setup/listed_options/disease_outbreak_advanced	/datum/event_admin_setup/listed_options	(implied by a subtype's path)	live	datum_event_admin_setup_listed_options_disease_outbreak_advanced	0	0
 type	/datum/event_admin_setup/listed_options/disease_outbreak_advanced/severity	/datum/event_admin_setup/listed_options/disease_outbreak_advanced	code/modules/events/disease_outbreak.dm:192	inert	datum_event_admin_setup_listed_options_disease_outbreak_advanced_severity	0	0
 proc	/datum/event_admin_setup/listed_options/disease_outbreak_advanced/severity	get_list	code/modules/events/disease_outbreak.dm:195		no	-	proc
 proc	/datum/event_admin_setup/listed_options/disease_outbreak_advanced/severity	apply_to_event	code/modules/events/disease_outbreak.dm:198	event	no	-	proc
 type	/datum/event_admin_setup/listed_options/disease_outbreak_advanced/transmissibility	/datum/event_admin_setup/listed_options/disease_outbreak_advanced	code/modules/events/disease_outbreak.dm:212	inert	datum_event_admin_setup_listed_options_disease_outbreak_advanced_transmissibility	0	0
 proc	/datum/event_admin_setup/listed_options/disease_outbreak_advanced/transmissibility	get_list	code/modules/events/disease_outbreak.dm:215		no	-	proc
 proc	/datum/event_admin_setup/listed_options/disease_outbreak_advanced/transmissibility	apply_to_event	code/modules/events/disease_outbreak.dm:218	event	no	-	proc
-type	/datum/event_admin_setup/listed_options/false_alarm	/datum/event_admin_setup/listed_options	code/modules/events/false_alarm.dm:84	inert	datum_event_admin_setup_listed_options_false_alarm	0	0
-proc	/datum/event_admin_setup/listed_options/false_alarm	get_list	code/modules/events/false_alarm.dm:86		no	-	proc
-proc	/datum/event_admin_setup/listed_options/false_alarm	apply_to_event	code/modules/events/false_alarm.dm:89	event	no	-	proc
+type	/datum/event_admin_setup/listed_options/false_alarm	/datum/event_admin_setup/listed_options	code/modules/events/false_alarm.dm:84	live	datum_event_admin_setup_listed_options_false_alarm	1	0
+proc	/datum/event_admin_setup/listed_options/false_alarm	get_list	code/modules/events/false_alarm.dm:86		yes	full	proc
+proc	/datum/event_admin_setup/listed_options/false_alarm	apply_to_event	code/modules/events/false_alarm.dm:89	event	yes	full	proc
 type	/datum/event_admin_setup/listed_options/sandstorm	/datum/event_admin_setup/listed_options	code/modules/events/sandstorm.dm:87	inert	datum_event_admin_setup_listed_options_sandstorm	0	0
 proc	/datum/event_admin_setup/listed_options/sandstorm	get_list	code/modules/events/sandstorm.dm:90		no	-	proc
 proc	/datum/event_admin_setup/listed_options/sandstorm	apply_to_event	code/modules/events/sandstorm.dm:93	event	no	-	proc
@@ -38112,15 +38112,15 @@ proc	/datum/event_admin_setup/listed_options/wisdom_cow_wisdom	apply_to_event	co
 type	/datum/event_admin_setup/listed_options/wisdom_cow_milk	/datum/event_admin_setup/listed_options	code/modules/events/wisdomcow.dm:64	inert	datum_event_admin_setup_listed_options_wisdom_cow_milk	0	0
 proc	/datum/event_admin_setup/listed_options/wisdom_cow_milk	get_list	code/modules/events/wisdomcow.dm:67		no	-	proc
 proc	/datum/event_admin_setup/listed_options/wisdom_cow_milk	apply_to_event	code/modules/events/wisdomcow.dm:70	event	no	-	proc
-type	/datum/event_admin_setup/listed_options/anomaly_dimensional	/datum/event_admin_setup/listed_options	code/modules/events/anomaly/anomaly_dimensional.dm:31	inert	datum_event_admin_setup_listed_options_anomaly_dimensional	0	0
-proc	/datum/event_admin_setup/listed_options/anomaly_dimensional	get_list	code/modules/events/anomaly/anomaly_dimensional.dm:34		no	-	proc
-proc	/datum/event_admin_setup/listed_options/anomaly_dimensional	apply_to_event	code/modules/events/anomaly/anomaly_dimensional.dm:37	event	no	-	proc
-type	/datum/event_admin_setup/listed_options/weather_anomaly	/datum/event_admin_setup/listed_options	code/modules/events/anomaly/anomaly_weather.dm:60	inert	datum_event_admin_setup_listed_options_weather_anomaly	0	0
-proc	/datum/event_admin_setup/listed_options/weather_anomaly	get_list	code/modules/events/anomaly/anomaly_weather.dm:63		no	-	proc
-proc	/datum/event_admin_setup/listed_options/weather_anomaly	apply_to_event	code/modules/events/anomaly/anomaly_weather.dm:66	event	no	-	proc
-type	/datum/event_admin_setup/listed_options/weather_thunder	/datum/event_admin_setup/listed_options	code/modules/events/anomaly/anomaly_weather.dm:70	inert	datum_event_admin_setup_listed_options_weather_thunder	0	0
-proc	/datum/event_admin_setup/listed_options/weather_thunder	get_list	code/modules/events/anomaly/anomaly_weather.dm:73		no	-	proc
-proc	/datum/event_admin_setup/listed_options/weather_thunder	apply_to_event	code/modules/events/anomaly/anomaly_weather.dm:76	event	no	-	proc
+type	/datum/event_admin_setup/listed_options/anomaly_dimensional	/datum/event_admin_setup/listed_options	code/modules/events/anomaly/anomaly_dimensional.dm:31	live	datum_event_admin_setup_listed_options_anomaly_dimensional	1	0
+proc	/datum/event_admin_setup/listed_options/anomaly_dimensional	get_list	code/modules/events/anomaly/anomaly_dimensional.dm:34		yes	full	proc
+proc	/datum/event_admin_setup/listed_options/anomaly_dimensional	apply_to_event	code/modules/events/anomaly/anomaly_dimensional.dm:37	event	yes	full	proc
+type	/datum/event_admin_setup/listed_options/weather_anomaly	/datum/event_admin_setup/listed_options	code/modules/events/anomaly/anomaly_weather.dm:60	live	datum_event_admin_setup_listed_options_weather_anomaly	1	0
+proc	/datum/event_admin_setup/listed_options/weather_anomaly	get_list	code/modules/events/anomaly/anomaly_weather.dm:63		yes	full	proc
+proc	/datum/event_admin_setup/listed_options/weather_anomaly	apply_to_event	code/modules/events/anomaly/anomaly_weather.dm:66	event	yes	full	proc
+type	/datum/event_admin_setup/listed_options/weather_thunder	/datum/event_admin_setup/listed_options	code/modules/events/anomaly/anomaly_weather.dm:70	live	datum_event_admin_setup_listed_options_weather_thunder	1	0
+proc	/datum/event_admin_setup/listed_options/weather_thunder	get_list	code/modules/events/anomaly/anomaly_weather.dm:73		yes	full	proc
+proc	/datum/event_admin_setup/listed_options/weather_thunder	apply_to_event	code/modules/events/anomaly/anomaly_weather.dm:76	event	yes	full	proc
 type	/datum/event_admin_setup/listed_options/stray_meteor	/datum/event_admin_setup/listed_options	code/modules/events/meteors/stray_meteor_event.dm:36	inert	datum_event_admin_setup_listed_options_stray_meteor	0	0
 proc	/datum/event_admin_setup/listed_options/stray_meteor	get_list	code/modules/events/meteors/stray_meteor_event.dm:39		no	-	proc
 proc	/datum/event_admin_setup/listed_options/stray_meteor	apply_to_event	code/modules/events/meteors/stray_meteor_event.dm:42	event	no	-	proc
@@ -38133,46 +38133,46 @@ proc	/datum/event_admin_setup/listed_options/departmental_revolt	apply_to_event	
 type	/datum/event_admin_setup/listed_options/object_rain	/datum/event_admin_setup/listed_options	code/modules/events/wizard/object_rain.dm:152	inert	datum_event_admin_setup_listed_options_object_rain	0	0
 proc	/datum/event_admin_setup/listed_options/object_rain	get_list	code/modules/events/wizard/object_rain.dm:155		no	-	proc
 proc	/datum/event_admin_setup/listed_options/object_rain	apply_to_event	code/modules/events/wizard/object_rain.dm:158	event	no	-	proc
-type	/datum/event_admin_setup/minimum_candidate_requirement	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:127	inert	datum_event_admin_setup_minimum_candidate_requirement	0	0
-proc	/datum/event_admin_setup/minimum_candidate_requirement	prompt_admins	code/modules/events/_event_admin_setup.dm:131		no	-	proc
-proc	/datum/event_admin_setup/minimum_candidate_requirement	count_candidates	code/modules/events/_event_admin_setup.dm:139		no	-	proc root
-proc	/datum/event_admin_setup/minimum_candidate_requirement	apply_to_event	code/modules/events/_event_admin_setup.dm:143	event	no	-	proc
+type	/datum/event_admin_setup/minimum_candidate_requirement	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:127	live	datum_event_admin_setup_minimum_candidate_requirement	1	0
+proc	/datum/event_admin_setup/minimum_candidate_requirement	prompt_admins	code/modules/events/_event_admin_setup.dm:131		yes	full	proc
+proc	/datum/event_admin_setup/minimum_candidate_requirement	count_candidates	code/modules/events/_event_admin_setup.dm:139		yes	full	proc root
+proc	/datum/event_admin_setup/minimum_candidate_requirement	apply_to_event	code/modules/events/_event_admin_setup.dm:143	event	yes	full	proc
 type	/datum/event_admin_setup/minimum_candidate_requirement/bitrunning_glitch	/datum/event_admin_setup/minimum_candidate_requirement	code/modules/bitrunning/event.dm:53	inert	datum_event_admin_setup_minimum_candidate_requirement_bitrunning_glitch	0	0
 proc	/datum/event_admin_setup/minimum_candidate_requirement/bitrunning_glitch	count_candidates	code/modules/bitrunning/event.dm:55		no	-	proc
 type	/datum/event_admin_setup/minimum_candidate_requirement/disease_outbreak	/datum/event_admin_setup/minimum_candidate_requirement	code/modules/events/disease_outbreak.dm:70	inert	datum_event_admin_setup_minimum_candidate_requirement_disease_outbreak	0	0
 proc	/datum/event_admin_setup/minimum_candidate_requirement/disease_outbreak	count_candidates	code/modules/events/disease_outbreak.dm:72		no	-	proc
 type	/datum/event_admin_setup/minimum_candidate_requirement/heart_attack	/datum/event_admin_setup/minimum_candidate_requirement	code/modules/events/heart_attack.dm:87	inert	datum_event_admin_setup_minimum_candidate_requirement_heart_attack	0	0
 proc	/datum/event_admin_setup/minimum_candidate_requirement/heart_attack	count_candidates	code/modules/events/heart_attack.dm:89		no	-	proc
-type	/datum/event_admin_setup/text_input	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:50	inert	datum_event_admin_setup_text_input	0	0
-proc	/datum/event_admin_setup/text_input	get_text_suggestion	code/modules/events/_event_admin_setup.dm:56		no	-	proc root
-proc	/datum/event_admin_setup/text_input	prompt_admins	code/modules/events/_event_admin_setup.dm:59		no	-	proc
+type	/datum/event_admin_setup/text_input	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:50	live	datum_event_admin_setup_text_input	1	0
+proc	/datum/event_admin_setup/text_input	get_text_suggestion	code/modules/events/_event_admin_setup.dm:56		yes	full	proc root
+proc	/datum/event_admin_setup/text_input	prompt_admins	code/modules/events/_event_admin_setup.dm:59		yes	full	proc
 type	/datum/event_admin_setup/text_input/madness	/datum/event_admin_setup/text_input	code/modules/events/wizard/madness.dm:20	inert	datum_event_admin_setup_text_input_madness	0	0
 proc	/datum/event_admin_setup/text_input/madness	get_text_suggestion	code/modules/events/wizard/madness.dm:22		no	-	proc
 proc	/datum/event_admin_setup/text_input/madness	apply_to_event	code/modules/events/wizard/madness.dm:25	event	no	-	proc
-type	/datum/event_admin_setup/warn_admin	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:69	inert	datum_event_admin_setup_warn_admin	0	0
-proc	/datum/event_admin_setup/warn_admin	prompt_admins	code/modules/events/_event_admin_setup.dm:73		no	-	proc
-proc	/datum/event_admin_setup/warn_admin	should_warn	code/modules/events/_event_admin_setup.dm:84		no	-	proc root
-proc	/datum/event_admin_setup/warn_admin	apply_to_event	code/modules/events/_event_admin_setup.dm:88	event	no	-	proc
+type	/datum/event_admin_setup/warn_admin	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:69	live	datum_event_admin_setup_warn_admin	1	0
+proc	/datum/event_admin_setup/warn_admin	prompt_admins	code/modules/events/_event_admin_setup.dm:73		yes	full	proc
+proc	/datum/event_admin_setup/warn_admin	should_warn	code/modules/events/_event_admin_setup.dm:84		yes	full	proc root
+proc	/datum/event_admin_setup/warn_admin	apply_to_event	code/modules/events/_event_admin_setup.dm:88	event	yes	full	proc
 type	/datum/event_admin_setup/warn_admin/shuttle_catastrophe	/datum/event_admin_setup/warn_admin	code/modules/events/shuttle_catastrophe.dm:69	inert	datum_event_admin_setup_warn_admin_shuttle_catastrophe	0	0
 proc	/datum/event_admin_setup/warn_admin/shuttle_catastrophe	should_warn	code/modules/events/shuttle_catastrophe.dm:72		no	-	proc
 type	/datum/event_admin_setup/warn_admin/dark_matteor	/datum/event_admin_setup/warn_admin	code/modules/events/meteors/dark_matteor_event.dm:31	inert	datum_event_admin_setup_warn_admin_dark_matteor	0	0
 proc	/datum/event_admin_setup/warn_admin/dark_matteor	should_warn	code/modules/events/meteors/dark_matteor_event.dm:34		no	-	proc
-type	/datum/event_admin_setup/set_location	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:93	inert	datum_event_admin_setup_set_location	0	0
-proc	/datum/event_admin_setup/set_location	prompt_admins	code/modules/events/_event_admin_setup.dm:97		no	-	proc
-type	/datum/event_admin_setup/set_location/earthquake	/datum/event_admin_setup/set_location	code/modules/events/earthquake.dm:189	inert	datum_event_admin_setup_set_location_earthquake	0	0
-proc	/datum/event_admin_setup/set_location/earthquake	apply_to_event	code/modules/events/earthquake.dm:191	event	no	-	proc
+type	/datum/event_admin_setup/set_location	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:93	live	datum_event_admin_setup_set_location	1	0
+proc	/datum/event_admin_setup/set_location	prompt_admins	code/modules/events/_event_admin_setup.dm:97		yes	full	proc
+type	/datum/event_admin_setup/set_location/earthquake	/datum/event_admin_setup/set_location	code/modules/events/earthquake.dm:189	live	datum_event_admin_setup_set_location_earthquake	1	0
+proc	/datum/event_admin_setup/set_location/earthquake	apply_to_event	code/modules/events/earthquake.dm:191	event	yes	full	proc
 type	/datum/event_admin_setup/set_location/stray_cargo	/datum/event_admin_setup/set_location	code/modules/events/stray_cargo.dm:13	inert	datum_event_admin_setup_set_location_stray_cargo	0	0
 proc	/datum/event_admin_setup/set_location/stray_cargo	apply_to_event	code/modules/events/stray_cargo.dm:15	event	no	-	proc
 type	/datum/event_admin_setup/set_location/wisdom_cow	/datum/event_admin_setup/set_location	code/modules/events/wisdomcow.dm:39	inert	datum_event_admin_setup_set_location_wisdom_cow	0	0
 proc	/datum/event_admin_setup/set_location/wisdom_cow	apply_to_event	code/modules/events/wisdomcow.dm:41	event	no	-	proc
-type	/datum/event_admin_setup/set_location/anomaly	/datum/event_admin_setup/set_location	code/modules/events/anomaly/_anomaly.dm:56	inert	datum_event_admin_setup_set_location_anomaly	0	0
-proc	/datum/event_admin_setup/set_location/anomaly	apply_to_event	code/modules/events/anomaly/_anomaly.dm:58	event	no	-	proc
+type	/datum/event_admin_setup/set_location/anomaly	/datum/event_admin_setup/set_location	code/modules/events/anomaly/_anomaly.dm:56	live	datum_event_admin_setup_set_location_anomaly	1	0
+proc	/datum/event_admin_setup/set_location/anomaly	apply_to_event	code/modules/events/anomaly/_anomaly.dm:58	event	yes	full	proc
 type	/datum/event_admin_setup/set_location/immovable_rod	/datum/event_admin_setup/set_location	code/modules/events/immovable_rod/immovable_rod_event.dm:33	inert	datum_event_admin_setup_set_location_immovable_rod	0	0
 proc	/datum/event_admin_setup/set_location/immovable_rod	apply_to_event	code/modules/events/immovable_rod/immovable_rod_event.dm:35	event	no	-	proc
 type	/datum/event_admin_setup/set_location/spacevine	/datum/event_admin_setup/set_location	code/modules/events/space_vines/vine_event.dm:76	inert	datum_event_admin_setup_set_location_spacevine	0	0
 proc	/datum/event_admin_setup/set_location/spacevine	apply_to_event	code/modules/events/space_vines/vine_event.dm:78	event	no	-	proc
-type	/datum/event_admin_setup/input_number	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:109	inert	datum_event_admin_setup_input_number	0	0
-proc	/datum/event_admin_setup/input_number	prompt_admins	code/modules/events/_event_admin_setup.dm:119		no	-	proc
+type	/datum/event_admin_setup/input_number	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:109	live	datum_event_admin_setup_input_number	1	0
+proc	/datum/event_admin_setup/input_number	prompt_admins	code/modules/events/_event_admin_setup.dm:119		yes	full	proc
 type	/datum/event_admin_setup/input_number/disease_outbreak_advanced	/datum/event_admin_setup/input_number	code/modules/events/disease_outbreak.dm:232	inert	datum_event_admin_setup_input_number_disease_outbreak_advanced	0	0
 proc	/datum/event_admin_setup/input_number/disease_outbreak_advanced	prompt_admins	code/modules/events/disease_outbreak.dm:237		no	-	proc
 proc	/datum/event_admin_setup/input_number/disease_outbreak_advanced	apply_to_event	code/modules/events/disease_outbreak.dm:247	event	no	-	proc
@@ -38190,8 +38190,8 @@ proc	/datum/event_admin_setup/input_number/spacevine_potency	apply_to_event	code
 type	/datum/event_admin_setup/input_number/spacevine_production	/datum/event_admin_setup/input_number	code/modules/events/space_vines/vine_event.dm:117	inert	datum_event_admin_setup_input_number_spacevine_production	0	0
 proc	/datum/event_admin_setup/input_number/spacevine_production	prompt_admins	code/modules/events/space_vines/vine_event.dm:121		no	-	proc
 proc	/datum/event_admin_setup/input_number/spacevine_production	apply_to_event	code/modules/events/space_vines/vine_event.dm:125	event	no	-	proc
-type	/datum/event_admin_setup/question	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:149	inert	datum_event_admin_setup_question	0	0
-proc	/datum/event_admin_setup/question	prompt_admins	code/modules/events/_event_admin_setup.dm:153		no	-	proc
+type	/datum/event_admin_setup/question	/datum/event_admin_setup	code/modules/events/_event_admin_setup.dm:149	live	datum_event_admin_setup_question	1	0
+proc	/datum/event_admin_setup/question	prompt_admins	code/modules/events/_event_admin_setup.dm:153		yes	full	proc
 type	/datum/event_admin_setup/question/immovable_rod	/datum/event_admin_setup/question	code/modules/events/immovable_rod/immovable_rod_event.dm:40	inert	datum_event_admin_setup_question_immovable_rod	0	0
 proc	/datum/event_admin_setup/question/immovable_rod	apply_to_event	code/modules/events/immovable_rod/immovable_rod_event.dm:42	event	no	-	proc
 type	/datum/event_admin_setup/question/departmental_revolt_annouce	/datum/event_admin_setup/question	code/modules/events/wizard/departmentrevolt.dm:42	inert	datum_event_admin_setup_question_departmental_revolt_annouce	0	0
@@ -38205,10 +38205,10 @@ type	/datum/event_admin_setup/multiple_choice/spacevine	/datum/event_admin_setup
 proc	/datum/event_admin_setup/multiple_choice/spacevine	prompt_admins	code/modules/events/space_vines/vine_event.dm:85		no	-	proc
 proc	/datum/event_admin_setup/multiple_choice/spacevine	get_options	code/modules/events/space_vines/vine_event.dm:95		no	-	proc
 proc	/datum/event_admin_setup/multiple_choice/spacevine	apply_to_event	code/modules/events/space_vines/vine_event.dm:98	event	no	-	proc
-type	/datum/event_admin_setup/carp_migration	/datum/event_admin_setup	code/modules/events/carp_migration.dm:83	inert	datum_event_admin_setup_carp_migration	0	0
-proc	/datum/event_admin_setup/carp_migration	prompt_admins	code/modules/events/carp_migration.dm:85		no	-	proc
-proc	/datum/event_admin_setup/carp_migration	record_admin_location	code/modules/events/carp_migration.dm:94		no	-	proc root
-proc	/datum/event_admin_setup/carp_migration	apply_to_event	code/modules/events/carp_migration.dm:101	event	no	-	proc
+type	/datum/event_admin_setup/carp_migration	/datum/event_admin_setup	code/modules/events/carp_migration.dm:83	live	datum_event_admin_setup_carp_migration	1	0
+proc	/datum/event_admin_setup/carp_migration	prompt_admins	code/modules/events/carp_migration.dm:85		yes	full	proc
+proc	/datum/event_admin_setup/carp_migration	record_admin_location	code/modules/events/carp_migration.dm:94		yes	full	proc root
+proc	/datum/event_admin_setup/carp_migration	apply_to_event	code/modules/events/carp_migration.dm:101	event	yes	full	proc
 type	/datum/event_admin_setup/mass_hallucination	/datum/event_admin_setup	code/modules/events/mass_hallucination.dm:101	inert	datum_event_admin_setup_mass_hallucination	0	0
 proc	/datum/event_admin_setup/mass_hallucination	prompt_admins	code/modules/events/mass_hallucination.dm:105		no	-	proc
 proc	/datum/event_admin_setup/mass_hallucination	apply_to_event	code/modules/events/mass_hallucination.dm:132	event	no	-	proc
@@ -38216,9 +38216,9 @@ type	/datum/event_admin_setup/syndicate_cargo_pod	/datum/event_admin_setup	code/
 proc	/datum/event_admin_setup/syndicate_cargo_pod	prompt_admins	code/modules/events/stray_cargo.dm:184		no	-	proc
 proc	/datum/event_admin_setup/syndicate_cargo_pod	override_contents	code/modules/events/stray_cargo.dm:195		no	-	proc root
 proc	/datum/event_admin_setup/syndicate_cargo_pod	apply_to_event	code/modules/events/stray_cargo.dm:216	event	no	-	proc
-type	/datum/event_admin_setup/anomaly_ectoplasm	/datum/event_admin_setup	code/modules/events/anomaly/anomaly_ectoplasm.dm:48	inert	datum_event_admin_setup_anomaly_ectoplasm	0	0
-proc	/datum/event_admin_setup/anomaly_ectoplasm	prompt_admins	code/modules/events/anomaly/anomaly_ectoplasm.dm:52		no	-	proc
-proc	/datum/event_admin_setup/anomaly_ectoplasm	apply_to_event	code/modules/events/anomaly/anomaly_ectoplasm.dm:71	event	no	-	proc
+type	/datum/event_admin_setup/anomaly_ectoplasm	/datum/event_admin_setup	code/modules/events/anomaly/anomaly_ectoplasm.dm:48	live	datum_event_admin_setup_anomaly_ectoplasm	1	0
+proc	/datum/event_admin_setup/anomaly_ectoplasm	prompt_admins	code/modules/events/anomaly/anomaly_ectoplasm.dm:52		yes	full	proc
+proc	/datum/event_admin_setup/anomaly_ectoplasm	apply_to_event	code/modules/events/anomaly/anomaly_ectoplasm.dm:71	event	yes	full	proc
 type	/datum/round_event	/datum	code/modules/events/_event.dm:199	live	datum_round_event	1	0
 proc	/datum/round_event	setup	code/modules/events/_event.dm:230		yes	full	proc root
 proc	/datum/round_event	announce_deadchat	code/modules/events/_event.dm:235	random,cause	yes	full	proc root

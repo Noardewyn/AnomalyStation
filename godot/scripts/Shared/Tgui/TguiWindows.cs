@@ -333,7 +333,7 @@ public static class TguiInterfaces
         ["Uplink"] = Uplink.Render, // syndicate package A2
         ["DynamicAdmin"] = DynamicAdmin.Render, // syndicate package A3
         ["DynamicTester"] = DynamicTester.Render, // syndicate package A3
-        ["Secrets"] = Secrets.Render, // the station's power and lights (DV351)
+        ["Secrets"] = Secrets.Render, // the admin's Secrets Panel
         ["AdminVerbPanel"] = AdminVerbPanel.Render, // the admin verb panel
         ["ViewVariables"] = ViewVariables.Render, // the admin's View Variables window
         ["ViewTags"] = ViewTags.Render, // the admin's View Tags window
@@ -342,6 +342,8 @@ public static class TguiInterfaces
         ["SpawnPanel"] = SpawnPanel.Render, // the admin's Spawn Panel
         ["SpawnSearch"] = SpawnSearch.Render, // the admin's Spawn Atom search
         ["BeakerPanel"] = BeakerPanel.Render, // the admin's reagent container spawner
+        ["ForceEvent"] = ForceEvent.Render, // the admin's Trigger Event window
+        ["CommandReport"] = CommandReport.Render, // the admin's Create Command Report window
         ["SelectEquipment"] = SelectEquipment.Render, // the admin's Select Equipment
         ["OutfitManager"] = OutfitManager.Render, // the admin's custom outfit list
         ["OutfitEditor"] = OutfitEditor.Render, // the admin's outfit editor

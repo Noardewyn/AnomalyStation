@@ -152,3 +152,20 @@ public partial class datum_round_event_brand_intelligence : datum_round_event
         return VENDING_DENIED;
     }
 }
+
+// tg: code/modules/events/brand_intelligence.dm:131
+public partial class datum_event_admin_setup_listed_options_brand_intelligence : datum_event_admin_setup_listed_options
+{
+    // tg: code/modules/events/brand_intelligence.dm:135
+    public override object get_list()
+    {
+        return subtypesof(typeof(obj_machinery_vending));
+    }
+
+    // tg: code/modules/events/brand_intelligence.dm:138
+    public override object apply_to_event(datum_round_event @event = null)
+    {
+        ((datum_round_event_brand_intelligence)@event).chosen_vendor_type = chosen;
+        return null;
+    }
+}

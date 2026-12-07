@@ -28051,9 +28051,9 @@ public partial class datum_event_logger : datum
     }
 }
 
-// tg: code/modules/admin/force_event.dm:16
-[DmPath("/datum/force_event"), DmGeneratedOnly, DmInert]
-public partial class datum_force_event : datum { }
+// tg: code/modules/admin/force_event.dm:16 (the var block of a hand-written class)
+[DmPath("/datum/force_event")]
+public partial class datum_force_event { }
 
 // tg: code/modules/admin/greyscale_modify_menu.dm:5 (the vars the hand-written class does not declare)
 [DmPath("/datum/greyscale_modify_menu")]
@@ -29113,9 +29113,9 @@ public partial class datum_colorblind_tester : datum
     }
 }
 
-// tg: code/modules/admin/verbs/commandreport.dm:28
-[DmPath("/datum/command_report_menu"), DmGeneratedOnly, DmInert]
-public partial class datum_command_report_menu : datum
+// tg: code/modules/admin/verbs/commandreport.dm:28 (the var block of a hand-written class)
+[DmPath("/datum/command_report_menu")]
+public partial class datum_command_report_menu
 {
     public mob ui_user; // tg: code/modules/admin/verbs/commandreport.dm:28
     public string command_name = "Central Command"; // tg: code/modules/admin/verbs/commandreport.dm:30
@@ -35266,16 +35266,16 @@ public partial class datum_avatar_help_text
     public object help_text; // tg: code/modules/bitrunning/abilities.dm:3
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:5
-[DmPath("/datum/event_admin_setup"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup : datum
+// tg: code/modules/events/_event_admin_setup.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup")]
+public partial class datum_event_admin_setup
 {
     public datum_round_event_control event_control; // tg: code/modules/events/_event_admin_setup.dm:5
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:22
-[DmPath("/datum/event_admin_setup/listed_options"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options")]
+public partial class datum_event_admin_setup_listed_options
 {
     public string input_text = "Unset Text"; // tg: code/modules/events/_event_admin_setup.dm:22
     public object normal_run_option; // tg: code/modules/events/_event_admin_setup.dm:24
@@ -35294,9 +35294,9 @@ public partial class datum_event_admin_setup_listed_options_bitrunning_glitch : 
     }
 }
 
-// tg: code/modules/events/brand_intelligence.dm:132
-[DmPath("/datum/event_admin_setup/listed_options/brand_intelligence"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_brand_intelligence : datum_event_admin_setup_listed_options
+// tg: code/modules/events/brand_intelligence.dm:132 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/brand_intelligence")]
+public partial class datum_event_admin_setup_listed_options_brand_intelligence
 {
     // tg: code/modules/events/brand_intelligence.dm:132
     public datum_event_admin_setup_listed_options_brand_intelligence()
@@ -35320,7 +35320,7 @@ public partial class datum_event_admin_setup_listed_options_disease_outbreak : d
 }
 
 // tg: (implied by a subtype's path)
-[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak_advanced"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/event_admin_setup/listed_options/disease_outbreak_advanced"), DmGeneratedOnly]
 public partial class datum_event_admin_setup_listed_options_disease_outbreak_advanced : datum_event_admin_setup_listed_options { }
 
 // tg: code/modules/events/disease_outbreak.dm:192
@@ -35347,9 +35347,9 @@ public partial class datum_event_admin_setup_listed_options_disease_outbreak_adv
     }
 }
 
-// tg: code/modules/events/false_alarm.dm:84
-[DmPath("/datum/event_admin_setup/listed_options/false_alarm"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_false_alarm : datum_event_admin_setup_listed_options
+// tg: code/modules/events/false_alarm.dm:84 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/false_alarm")]
+public partial class datum_event_admin_setup_listed_options_false_alarm
 {
     // tg: code/modules/events/false_alarm.dm:84
     public datum_event_admin_setup_listed_options_false_alarm()
@@ -35430,9 +35430,9 @@ public partial class datum_event_admin_setup_listed_options_wisdom_cow_milk : da
     }
 }
 
-// tg: code/modules/events/anomaly/anomaly_dimensional.dm:31
-[DmPath("/datum/event_admin_setup/listed_options/anomaly_dimensional"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_anomaly_dimensional : datum_event_admin_setup_listed_options
+// tg: code/modules/events/anomaly/anomaly_dimensional.dm:31 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/anomaly_dimensional")]
+public partial class datum_event_admin_setup_listed_options_anomaly_dimensional
 {
     // tg: code/modules/events/anomaly/anomaly_dimensional.dm:31
     public datum_event_admin_setup_listed_options_anomaly_dimensional()
@@ -35442,9 +35442,9 @@ public partial class datum_event_admin_setup_listed_options_anomaly_dimensional 
     }
 }
 
-// tg: code/modules/events/anomaly/anomaly_weather.dm:60
-[DmPath("/datum/event_admin_setup/listed_options/weather_anomaly"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_weather_anomaly : datum_event_admin_setup_listed_options
+// tg: code/modules/events/anomaly/anomaly_weather.dm:60 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/weather_anomaly")]
+public partial class datum_event_admin_setup_listed_options_weather_anomaly
 {
     // tg: code/modules/events/anomaly/anomaly_weather.dm:60
     public datum_event_admin_setup_listed_options_weather_anomaly()
@@ -35454,9 +35454,9 @@ public partial class datum_event_admin_setup_listed_options_weather_anomaly : da
     }
 }
 
-// tg: code/modules/events/anomaly/anomaly_weather.dm:70
-[DmPath("/datum/event_admin_setup/listed_options/weather_thunder"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_listed_options_weather_thunder : datum_event_admin_setup_listed_options
+// tg: code/modules/events/anomaly/anomaly_weather.dm:70 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/listed_options/weather_thunder")]
+public partial class datum_event_admin_setup_listed_options_weather_thunder
 {
     // tg: code/modules/events/anomaly/anomaly_weather.dm:70
     public datum_event_admin_setup_listed_options_weather_thunder()
@@ -35513,9 +35513,9 @@ public partial class datum_event_admin_setup_listed_options_object_rain : datum_
     }
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:127
-[DmPath("/datum/event_admin_setup/minimum_candidate_requirement"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_minimum_candidate_requirement : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:127 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/minimum_candidate_requirement")]
+public partial class datum_event_admin_setup_minimum_candidate_requirement
 {
     public string output_text = "There are no candidates eligible to..."; // tg: code/modules/events/_event_admin_setup.dm:127
     public float min_candidates = 1; // tg: code/modules/events/_event_admin_setup.dm:129
@@ -35554,9 +35554,9 @@ public partial class datum_event_admin_setup_minimum_candidate_requirement_heart
     }
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:50
-[DmPath("/datum/event_admin_setup/text_input"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_text_input : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:50 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/text_input")]
+public partial class datum_event_admin_setup_text_input
 {
     public string input_text = "Unset Text"; // tg: code/modules/events/_event_admin_setup.dm:50
     public object chosen; // tg: code/modules/events/_event_admin_setup.dm:52
@@ -35573,9 +35573,9 @@ public partial class datum_event_admin_setup_text_input_madness : datum_event_ad
     }
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:69
-[DmPath("/datum/event_admin_setup/warn_admin"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_warn_admin : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/warn_admin")]
+public partial class datum_event_admin_setup_warn_admin
 {
     public string warning_text = "Unset warning text"; // tg: code/modules/events/_event_admin_setup.dm:69
     public string snitch_text = "Unset snitching text (be mad at coders AND the admin responsible)"; // tg: code/modules/events/_event_admin_setup.dm:71
@@ -35605,17 +35605,17 @@ public partial class datum_event_admin_setup_warn_admin_dark_matteor : datum_eve
     }
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:93
-[DmPath("/datum/event_admin_setup/set_location"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_set_location : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:93 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/set_location")]
+public partial class datum_event_admin_setup_set_location
 {
     public string input_text = "Aimed at the turf we're on?"; // tg: code/modules/events/_event_admin_setup.dm:93
     public atom chosen_turf; // tg: code/modules/events/_event_admin_setup.dm:95
 }
 
-// tg: code/modules/events/earthquake.dm:189
-[DmPath("/datum/event_admin_setup/set_location/earthquake"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_set_location_earthquake : datum_event_admin_setup_set_location
+// tg: code/modules/events/earthquake.dm:189 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/set_location/earthquake")]
+public partial class datum_event_admin_setup_set_location_earthquake
 {
     // tg: code/modules/events/earthquake.dm:189
     public datum_event_admin_setup_set_location_earthquake()
@@ -35646,9 +35646,9 @@ public partial class datum_event_admin_setup_set_location_wisdom_cow : datum_eve
     }
 }
 
-// tg: code/modules/events/anomaly/_anomaly.dm:56
-[DmPath("/datum/event_admin_setup/set_location/anomaly"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_set_location_anomaly : datum_event_admin_setup_set_location
+// tg: code/modules/events/anomaly/_anomaly.dm:56 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/set_location/anomaly")]
+public partial class datum_event_admin_setup_set_location_anomaly
 {
     // tg: code/modules/events/anomaly/_anomaly.dm:56
     public datum_event_admin_setup_set_location_anomaly()
@@ -35679,9 +35679,9 @@ public partial class datum_event_admin_setup_set_location_spacevine : datum_even
     }
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:109
-[DmPath("/datum/event_admin_setup/input_number"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_input_number : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:109 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/input_number")]
+public partial class datum_event_admin_setup_input_number
 {
     public string input_text = "Unset text"; // tg: code/modules/events/_event_admin_setup.dm:109
     public object default_value; // tg: code/modules/events/_event_admin_setup.dm:111
@@ -35770,9 +35770,9 @@ public partial class datum_event_admin_setup_input_number_spacevine_production :
     }
 }
 
-// tg: code/modules/events/_event_admin_setup.dm:149
-[DmPath("/datum/event_admin_setup/question"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_question : datum_event_admin_setup
+// tg: code/modules/events/_event_admin_setup.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/question")]
+public partial class datum_event_admin_setup_question
 {
     public string input_text = "Are you sure you would like to do this?"; // tg: code/modules/events/_event_admin_setup.dm:149
     public object chosen; // tg: code/modules/events/_event_admin_setup.dm:151
@@ -35840,9 +35840,9 @@ public partial class datum_event_admin_setup_multiple_choice_spacevine : datum_e
     }
 }
 
-// tg: code/modules/events/carp_migration.dm:83
-[DmPath("/datum/event_admin_setup/carp_migration"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_carp_migration : datum_event_admin_setup
+// tg: code/modules/events/carp_migration.dm:83 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/carp_migration")]
+public partial class datum_event_admin_setup_carp_migration
 {
     public DmList targets_per_z; // tg: code/modules/events/carp_migration.dm:83
 
@@ -35869,9 +35869,9 @@ public partial class datum_event_admin_setup_syndicate_cargo_pod : datum_event_a
     public object pack_type_override; // tg: code/modules/events/stray_cargo.dm:182
 }
 
-// tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:48
-[DmPath("/datum/event_admin_setup/anomaly_ectoplasm"), DmGeneratedOnly, DmInert]
-public partial class datum_event_admin_setup_anomaly_ectoplasm : datum_event_admin_setup
+// tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:48 (the var block of a hand-written class)
+[DmPath("/datum/event_admin_setup/anomaly_ectoplasm")]
+public partial class datum_event_admin_setup_anomaly_ectoplasm
 {
     public Type chosen_effect; // tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:48
     public object ghost_override; // tg: code/modules/events/anomaly/anomaly_ectoplasm.dm:50

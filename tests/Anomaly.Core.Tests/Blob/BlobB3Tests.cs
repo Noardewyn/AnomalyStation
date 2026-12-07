@@ -331,12 +331,13 @@ public class BlobB3Tests
             return (menu.dm_id, i + 1, menu.dm_elements[i].Name);
         });
         Assert.Equal(typeof(datum_blobstrain_reagent_reactive_spines), r.In(() => om.blobstrain.type));
+        SetPoints(r, om, 60);
         r.Command(() => ClientSeam.RadialPick(om.client, id, index));
         r.Step(4);
         Assert.Equal(typeof(datum_blobstrain_reagent_synchronous_mesh), r.In(() => om.blobstrain.type));
         Assert.Equal(0f, r.In(() => om.free_strain_rerolls));
         Assert.True(feed.Any("Your strain is now: "));
-        Assert.Equal(60f, Points(r, om)); // the free reroll costs nothing
+        Assert.InRange(Points(r, om), 60f, 100f); // the free reroll costs nothing (the core's income may tick meanwhile)
 
         // without a free reroll it costs BLOB_POWER_REROLL_COST (40), and is refused below it
         Hover(r, om, readapt);

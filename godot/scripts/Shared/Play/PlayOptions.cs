@@ -300,7 +300,7 @@ public enum PlayAction : byte
 
     /// <summary>DV871 (SS14's ShowEscapeMenu) [F10 in SS14 faithful; unbound elsewhere, Esc always works]: opens and closes the escape menu, as Esc does.</summary>
     EscapeMenu,
-    
+
     /// <summary>
     /// DEVIATION(DV918): the blob overmind's keys (tg has none): each presses one of the overmind's HUD buttons, as a click on it does
     /// (<see cref="LiveHud.ButtonEntry"/>) [1 to 6, Q, E, R, H]. Live only while the own mob is the overmind, where they come before the body's keys
@@ -598,6 +598,12 @@ public sealed class KeyBindings
     private bool Live(PlayAction action) => SlotKeysLive ? !IsHotbarKey(action) : SlotKeys.CellOf(action) == 0;
 
     /// <summary>
+    /// Whether the keys page lists <paramref name="action"/>: every action once, but the inventory keys of the mode the server is not running
+    /// (<see cref="SlotKeysLive"/>: the belt hotbar's ten, or the slot keys' six), which do nothing now, unless <paramref name="bothModes"/>. They stay
+    /// bound and reachable by that switch, and by the mode changing.
+    /// </summary>
+    public bool Listed(PlayAction action, bool bothModes) => bothModes || Live(action);
+
     /// <summary>
     /// The first live action (<see cref="SlotKeysLive"/>) <paramref name="key"/> is bound to, or null. DV918: the blob keys (<see cref="IsBlob"/>) only
     /// for the <paramref name="overmind"/>, and then before any other action on the same key; for any other mob they are not there.
@@ -1594,13 +1600,21 @@ public sealed class PlayOptions
 
     // DV918: a file from before the blob keys names none of them, and its lines took from them the keys of the actions they do not share keys with
     // (a file before version 6 has the action buttons on the digits, which UpgradeTo6 moves away again): each blob key gets back those of its default
-    // keys that no action it clashes with holds now (pull on H keeps H).
+    // keys that no action it clashes with holds now (pull on H keeps H). Each saved layout (the default, Classic TG's and SS14's) gets its own preset's.
     private void UpgradeTo9()
     {
-        KeyBindings defaults = KeyBindings.Defaults();
+        RestoreBlobKeys(_defaultKeys, KeyBindings.Defaults());
+        if (_classicKeys != null)
+            RestoreBlobKeys(_classicKeys, KeyBindings.ClassicTg());
+        if (_ss14Keys != null)
+            RestoreBlobKeys(_ss14Keys, KeyBindings.Ss14());
+    }
+
+    private static void RestoreBlobKeys(KeyBindings bindings, KeyBindings stock)
+    {
         PlayAction[] all = Enum.GetValues<PlayAction>();
         foreach (PlayAction blob in all.Where(KeyBindings.IsBlob))
-            Bindings.Set(blob, defaults.KeysOf(blob).Where(key => !all.Any(other => other != blob && !KeyBindings.SharesKeys(blob, other) && Bindings.Has(other, key))).ToArray());
+            bindings.Set(blob, stock.KeysOf(blob).Where(key => !all.Any(other => other != blob && !KeyBindings.SharesKeys(blob, other) && bindings.Has(other, key))).ToArray());
     }
 
     // ui-overhaul.md section 15: the scoreboard moves from K to Caps Lock when the file kept the old default and Caps Lock is free, and K then opens

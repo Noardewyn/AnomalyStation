@@ -149,15 +149,11 @@ public class BlobKeybindTests
         PlayOptions read = PlayOptions.Parse(options.ToText());
         Assert.Equal(new[] { "Key9" }, read.Bindings.KeysOf(PlayAction.BlobJumpToNode));
         Assert.Equal(new[] { "Key9", "Kp9" }, read.Bindings.KeysOf(PlayAction.Hotbar9));
-        // Classic TG puts the action buttons (the overmind has one) on the digits and pull (a Ctrl click, the overmind's strong blob) on H: those
-        // keys are live for the overmind, so the blob keys there lose them; drop, quick equip and throw share Q, E and R
-        KeyBindings classic = KeyBindings.ClassicTg();
-        for (PlayAction blob = PlayAction.BlobBlobbernaut; blob <= PlayAction.BlobRelocateCore; blob++)
-            Assert.Empty(classic.KeysOf(blob));
-        Assert.Empty(classic.KeysOf(PlayAction.BlobHelp));
-        Assert.Equal(new[] { "Q" }, classic.KeysOf(PlayAction.BlobJumpToCore));
-        Assert.Equal(new[] { "E" }, classic.KeysOf(PlayAction.BlobJumpToNode));
-        Assert.Equal(new[] { "R" }, classic.KeysOf(PlayAction.BlobPlaceCore));
+        // Classic TG (tg's own keys) leaves the digits to the hotbar and puts the action buttons on Shift, and H stops pulling: none is live for the
+        // overmind, so the blob keys keep their defaults there; drop, quick equip and throw share Q, E and R
+        KeyBindings classic = KeyBindings.ClassicTg(), stock = KeyBindings.Defaults();
+        foreach (PlayAction blob in Enum.GetValues<PlayAction>().Where(KeyBindings.IsBlob))
+            Assert.Equal(stock.KeysOf(blob), classic.KeysOf(blob));
     }
 
     [Fact]

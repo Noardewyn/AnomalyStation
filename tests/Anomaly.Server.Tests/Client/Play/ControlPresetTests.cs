@@ -82,9 +82,7 @@ public class ControlPresetTests
         var seen = new Dictionary<string, PlayAction>();
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in classic.KeysOf(action))
-
-        Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice"); // DV918: a blob key may share a body key
-        Assert.True(seen.Add(key) || KeyBindings.SharesKeys(action, classic.ActionOf(key).Value), key + " is bound twice");
+                Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice"); // DV918: a blob key may share a body key
         // a press finds tg's action: Ctrl+1 is the left pocket, not the hotbar's cell 1, and the plain key is still the cell
         Assert.Equal(PlayAction.QuickEquipLeftPocket, classic.ActionOfPress("Key1", shift: false, ctrl: true));
         Assert.Equal(PlayAction.Hotbar1, classic.ActionOfPress("Key1", shift: false));
@@ -155,7 +153,7 @@ public class ControlPresetTests
     public void PointOnShiftMiddleLeavesThePlainMiddleClickToTheSwapOfHandsAndSurvivesTheFile()
     {
         KeyBindings keys = KeyBindings.Defaults();
-        Assert.Null(keys.Bind(PlayAction.Point, "Shift_MouseMiddle"));
+        Assert.Empty(keys.Bind(PlayAction.Point, "Shift_MouseMiddle"));
         Assert.Equal(PlayAction.MiddleClick, keys.ActionOf("MouseMiddle"));
         (PlayAction? shifted, bool ownShift, bool ownCtrl) = keys.MatchPress("MouseMiddle", shift: true);
         Assert.Equal(PlayAction.Point, shifted);
@@ -374,7 +372,7 @@ public class ControlPresetTests
         for (int slot = 0; slot < 10; slot++)
             Assert.Empty(b.KeysOf(PlayAction.Hotbar1 + (byte)slot));
         foreach (string key in new[] { "Shift_F", "Shift_G", "Shift_H", "Shift_V", "V", "H", "Shift_Key1", "Shift_Key2" })
-            Assert.Equal(1, Enum.GetValues<PlayAction>().Count(a => b.KeysOf(a).Contains(key)));
+            Assert.Equal(1, Enum.GetValues<PlayAction>().Count(a => !KeyBindings.IsBlob(a) && b.KeysOf(a).Contains(key))); // DV918: a blob key shares a body key
         Assert.True(PlayOptions.FillInsOf(ControlPreset.Ss14));
     }
 

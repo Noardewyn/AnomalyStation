@@ -173,6 +173,15 @@ public class BlobOvermindGameplayTests
         w.Run(Second / 2);
         obj_structure_blob strong = In(w, () => Dm.locate<obj_structure_blob>(second));
         Assert.True(strong is obj_structure_blob_shield, "the Ctrl click made a strong blob; chat: " + string.Join(" | ", chat.TakeLast(5)));
+        // the node below needs a normal blob two tiles or more from the core; the core's own growth is random, so grow one beside the blob if it has none
+        if (In(w, () => !Dm.each<obj_structure_blob_normal>(om.all_blobs).Any(b => get_dist(b, core) >= 2)))
+        {
+            turf third = In(w, () => Dm.each<obj_structure_blob>(om.all_blobs)
+                .SelectMany(b => new float[] { Dm.NORTH, Dm.EAST, Dm.SOUTH, Dm.WEST }.Select(dir => get_step(b, dir) as turf))
+                .FirstOrDefault(t => t != null && Clear(t) && get_dist(t, core) >= 2));
+            Assert.NotNull(third);
+            Assert.IsType<obj_structure_blob_normal>(Expand(third));
+        }
 
         // Placed, the eye stays within a tile of the blob: it flies off and stops at the blob's edge.
         Do(w, () => Waiting.NoSleep(om.forceMove(start)));

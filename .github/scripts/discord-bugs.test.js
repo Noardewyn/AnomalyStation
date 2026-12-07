@@ -118,7 +118,7 @@ function fakes() {
       issues: {
         listForRepo: async () => g.issues.map(i => ({ ...i, labels: [...i.labels] })),
         create: async p => {
-          const issue = { number: g.nextNumber++, title: p.title, body: p.body, labels: p.labels.map(name => ({ name })), state: 'open', state_reason: null, html_url: 'U' };
+          const issue = { number: g.nextNumber++, title: p.title, body: p.body, labels: p.labels.map(name => ({ name })), type: p.type, state: 'open', state_reason: null, html_url: 'U' };
           g.issues.push(issue);
           return { data: { ...issue } };
         },
@@ -172,6 +172,7 @@ test('run: files a post, takes replies and commands by role, tells closes and re
   assert.strictEqual(g.issues.length, 1);
   assert.ok(g.issues[0].body.includes('in-game bug report form') && g.issues[0].body.includes('Tags: Crash'));
   assert.ok(d.said[0].startsWith('🐞 Reported as GitHub issue **#1**'));
+  assert.strictEqual(g.issues[0].type, 'Bug');
   await run(); // nothing new: no second issue, nothing said
   assert.strictEqual(g.issues.length, 1);
   assert.strictEqual(d.said.length, 1);

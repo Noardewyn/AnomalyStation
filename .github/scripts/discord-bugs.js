@@ -389,6 +389,7 @@ async function run({ github, context, core, gh = runGh }) {
       title: issueTitle(post),
       body: issueBody(post, first, postLink(post.id), tagNames, await reportText(first)),
       labels: ['bug', LABEL],
+      type: 'Bug', // the repository's issue type, beside the label
     });
     issueOfPost.set(post.id, issue);
     // An older post (the forum's reports from before the bot) is filed without a word, so its followers get no notification.

@@ -109,8 +109,8 @@ public partial class datum_circuit_admin_panel : datum
                 break;
             }
             case "follow_circuit":
-                // usr.client?.admin_follow(circuit): the admins' follow (an observer orbit; the admin tools, D275)
-                Dm.Deferred("code/modules/wiremod/core/admin_panel.dm:58", "ui_act follow_circuit: the admins' follow (admin_follow, D275)");
+                if (usr.client != null)
+                    await usr.client.admin_follow(circuit);
                 break;
             case "save_circuit":
                 circuit.attempt_save_to(usr.client);
@@ -123,9 +123,11 @@ public partial class datum_circuit_admin_panel : datum
                 await circuit.ui_interact(usr);
                 break;
             case "open_player_panel":
-                // SSadmin_verbs.dynamic_invoke_verb(usr, /datum/admin_verb/show_player_panel, inserter?.current): the player panel (D275)
-                Dm.Deferred("code/modules/wiremod/core/admin_panel.dm:67", "ui_act open_player_panel: the player panel (show_player_panel, D275)");
+            {
+                datum_mind inserter = circuit.inserter_mind?.resolve() as datum_mind;
+                await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_show_player_panel), inserter?.current);
                 break;
+            }
         }
 
         return TRUE;

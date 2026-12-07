@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (D362, the admin tools campaign): add_admin_verbs and remove_admin_verbs. The file's ADMIN_VERBs come in the campaign's
+// PARTIAL: add_admin_verbs, remove_admin_verbs and OSay. The file's other ADMIN_VERBs come in the campaign's
 // slices (docs/ai/specs/admin.md). control_freak is BYOND's skin and macro lock (rules 13).
 
 public partial class client
@@ -53,5 +53,26 @@ public partial class datum_admin_verb_check_antagonists : datum_admin_verb
         if (!isobserver(user.mob) && Dm.truthy(SSticker.HasRoundStarted()))
             message_admins(Dm.text("[] checked antagonists.", key_name_admin(user)));
         // BLACKBOX_LOG_ADMIN_VERB("Check Antagonists"): the blackbox (not translated)
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:499  ADMIN_VERB_AND_CONTEXT_MENU(object_say, R_FUN, "OSay", ..., /obj)
+public partial class datum_admin_verb_object_say : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_object_say), "/datum/admin_verb/object_say/proc/__avd_do_verb", "speaker", VERB_ARG_TYPE_OBJ, typeof(obj), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var speaker = structured_args["speaker"] as obj;
+        object message = await tgui_input_text(user, "What do you want the message to be?", "Make Sound", encode: FALSE);
+        if (!Dm.truthy(message))
+            return;
+        await speaker.say(message, sanitize: FALSE);
+        log_admin(Dm.text("[] made [] at [] say \"[]\"", key_name(user), speaker, AREACOORD(speaker), message));
+        message_admins(span_adminnotice(Dm.text("[] made [] at []. say \"[]\"", key_name_admin(user), speaker, AREACOORD(speaker), message)));
+        // BLACKBOX_LOG_ADMIN_VERB("Object Say"): the blackbox (not translated)
     }
 }

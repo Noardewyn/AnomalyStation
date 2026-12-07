@@ -593,7 +593,12 @@ public partial class datum_emote_imaginary_friend_custom : datum_emote_imaginary
         // tg: :366-368  is_banned_from(user.ckey, "Emote"): the port has no ban database (as mob_say.cs), nobody is banned
         else if (QDELETED(user))
             return FALSE;
-        // tg: :371-373  user.client.prefs.muted & MUTE_IC: the admin mutes are M10's admin tools; nobody is muted
+        // tg: :371
+        else if (user.client != null && Dm.truthy(Dm.bitand(user.client.prefs.muted, MUTE_IC)))
+        {
+            to_chat(user, span_boldwarning(I18n.T("You cannot send IC messages (muted).")));
+            return FALSE;
+        }
         else if (!Dm.truthy(@params))
             message = copytext(sanitize(await Dm.input("Choose an emote to display.")), 1, MAX_MESSAGE_LEN);
         else

@@ -31,7 +31,12 @@ public partial class mob : atom_movable
         log_prayer(Dm.text("[]/([]): []", key, name, message));
         if (client != null)
         {
-            // tg: :12-14  if(src.client.prefs.muted & MUTE_PRAY): the admin mutes (M10); prefs read as defaults (DV161): not muted
+            // tg: :12
+            if (Dm.truthy(Dm.bitand(client.prefs.muted, MUTE_PRAY)))
+            {
+                to_chat(this, span_danger(I18n.T("You cannot pray (muted).")), confidential: TRUE);
+                return;
+            }
             if (Dm.truthy(client.handle_spam_prevention(message, MUTE_PRAY)))
                 return;
         }

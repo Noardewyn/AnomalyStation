@@ -93,8 +93,8 @@ public partial class client : datum
         {
             total_message_count = 0;
             total_count_reset = 0;
-            // tg: :210  cmd_admin_mute(src, mute_type, 1): the admin mutes are the admin tools (M10); the message is suppressed as tg's
-            Dm.Deferred("code/modules/client/client_procs.dm:210", "handle_spam_prevention: cmd_admin_mute, the automatic mute of a spammer (the admin tools, M10+)");
+            // tg: :210
+            cmd_admin_mute(this, Dm.num(mute_type), 1);
             return TRUE;
         }
 
@@ -112,8 +112,8 @@ public partial class client : datum
             if (last_message_count >= SPAM_TRIGGER_AUTOMUTE)
             {
                 to_chat(this, span_danger(I18n.T("You have exceeded the spam filter limit for identical messages. A mute was automatically applied for the current round. Contact admins to request its removal.")));
-                // tg: :225  cmd_admin_mute(src, mute_type, 1): the admin tools (M10)
-                Dm.Deferred("code/modules/client/client_procs.dm:225", "handle_spam_prevention: cmd_admin_mute, the automatic mute of a spammer (the admin tools, M10+)");
+                // tg: :225
+                cmd_admin_mute(this, Dm.num(mute_type), 1);
                 return TRUE;
             }
             if (last_message_count >= SPAM_TRIGGER_WARNING)

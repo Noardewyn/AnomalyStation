@@ -4788,3 +4788,23 @@ ruleset (it left the inert rulesets' row). The blob's minions are rows of `docs/
 | `code/modules/antagonists/blob/blob_antag.dm:83` | `apply_innate_effects`' Pop action of an infected host (`Dm.NotTranslated`; the overmind's own branch is translated) | the "Blob Infection" ruleset, inert (DV346) | the blob B7 | `modules/antagonists/blob/blob_antag.cs` |
 | `code/modules/antagonists/blob/overmind.dm:369` | the overmind's stat panel: `get_status_tab_items` is translated (critical mass progress, the placement timers, the rerolls), but no client shows a stat panel yet (blob.md Q7, a gap row as D142 allows) | the overmind's player | group 2's stat panel | `modules/antagonists/blob/overmind.cs` |
 | `code/modules/antagonists/blob/overmind.dm:260` | the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server, but areas have no appearance on the wire, so the client does not draw it (blob.md Q8, a gap row as D142 allows) | a blob's victory | an area appearance on the wire (a protocol change) | `modules/antagonists/blob/overmind.cs` |
+
+## 283. The admin tools left by the player panel and the people verbs (D362 AD3, D369)
+
+AD3 made tg's people verbs (`adminjump.dm`, `adminevents.dm:1-110`, `admin.dm`, `debug.dm:470-520`, Respawn Character, OSay) and
+the two player panels live (DV912: the client's PlayersPanel and PlayerPanel windows); the panel links' `topic.dm` handlers whose
+callees belong to later slices log once and return (`Dm.Deferred`):
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/adminjump.dm:48`, `:77` | Jump To Key and Jump To Ghost call the Aghost verb, not translated: the admin jumps in their own body or stays a ghost | the two verbs | AD8 (the admin ghost) | `modules/admin/verbs/adminjump.cs` |
+| `code/modules/admin/topic.dm:42` | `getplaytimewindow`: `cmd_show_exp_panel` | the panel's playtime link | AD8 (playtime) | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:75` | `editrights`: `edit_rights_topic` (the permissions panel) | the panel's rank link | AD8 | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:178` | `simplemake=human`: `robust_dress_shop` | the panel's Human transformation | AD5 (Select Equipment) | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:361` | `showmessageckey`: `browse_messages` (notes on tg's database) | the panel's Notes link | AD13 (SQL panels) | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:413` | `applyquirks`: SSquirks is not ported; the checks run, nothing is assigned | the panel's quirks link | group 3 (quirks) | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:901` | `playsoundto`: the sound file prompt and `play_direct_mob_sound` | the panel's Play sound link | AD8 (the playsounds) | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:910` | `individuallog`: `show_individual_logging_panel` | the panels' LOGS link | AD9 | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:981` | `borgpanel`: the Borg Panel verb | the panels' BP link | AD7 | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:1142` | `centcomlookup`: the CentCom ban database over outside HTTP | the panel's Search link | never (outside services, D61) | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:1218` | `newbankey`: the Ban Panel verb | the panel's Ban link | AD9 (bans) | `modules/admin/topic.cs` |

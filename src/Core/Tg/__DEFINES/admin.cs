@@ -41,6 +41,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/admin.dm:51  (gaps A1b)
     public static string ADMIN_VV(object atom) => Dm.text("(<a href='byond://?_src_=vars;[];Vars=[]'>VV</a>)", HrefToken(forceGlobal: TRUE), REF(atom));
 
+    // tg: code/__DEFINES/admin.dm:71  (the macro writes REF(src) of whoever expands it; the verbs' src is the verb datum)
+    public static string ADMIN_TAG(object src, object datum) => Dm.text("(<A href='byond://?src=[];[];tag_datum=[]'>TAG</a>)", REF(src), HrefToken(forceGlobal: TRUE), REF(datum));
+
     // tg: code/__DEFINES/admin.dm:60
     public static string ADMIN_LOOKUP(object user) => Dm.text("[][]", key_name_admin(user), ADMIN_QUE(user));
 

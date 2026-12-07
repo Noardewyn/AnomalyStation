@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (M10x slice G6: the admin help's links): CheckAdminHref and the holder's Topic as far as its first keys, the tickets' (ahelp,
 // ahelp_tickets); syndicate A1 (D316): the antagonist tools' keys (traitor, check_teams, team_command); syndicate A3: gamemode_panel;
 // syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D362): del_tag, show_tags, mark_datum. Not translated: every other key
-// (the admin panels' links: the port's admin tools are the console's commands, D275).
+// (the other admin panels' links).
 
 // tg: code/modules/admin/holder2.dm:12
 public partial class datum_admins : datum
@@ -217,7 +217,602 @@ public partial class datum_admins : datum
                 await usr.client.mark_datum(datum_to_mark);
             return null;
         }
-        // the rest of the keys: the admin panels (not translated)
+        // The player panels' links (D362, DV912): the keys of tg's player panel pages and the Check Antagonists page
+
+        // tg: code/modules/admin/topic.dm:42
+        else if (Dm.truthy(href_list["getplaytimewindow"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            var M = Dm.locate_ref(href_list["getplaytimewindow"]) as mob;
+            if (M == null || !Dm.@in(M, GLOB.mob_list))
+            {
+                to_chat(usr, span_danger("ERROR: Mob not found."), confidential: TRUE);
+                return null;
+            }
+            // cmd_show_exp_panel(M.client): the playtime panel (admin.dm:69, a table of the client's role playtimes from the database)
+            Dm.Deferred("code/modules/admin/topic.dm:48", "getplaytimewindow: cmd_show_exp_panel, the client's playtime page (the playtime database)");
+        }
+
+        // tg: code/modules/admin/topic.dm:75
+        else if (Dm.truthy(href_list["editrights"]))
+            Dm.Deferred("code/modules/admin/topic.dm:76", "editrights: edit_rights_topic, the permissions panel (permissionedit.dm:386; the rank and admin file editing)");
+
+        // tg: code/modules/admin/topic.dm:178
+        else if (Dm.truthy(href_list["simplemake"]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return null;
+
+            var M = Dm.locate_ref(href_list["mob"]) as mob;
+            if (!ismob(M))
+            {
+                to_chat(usr, "This can only be used on instances of type /mob.", confidential: TRUE);
+                return null;
+            }
+
+            float delmob = TRUE;
+            if (!isobserver(M))
+            {
+                switch (Dm.str(await tgui_alert(usr, "Delete old mob?", "Message", Dm.list("Yes", "No", "Cancel"))))
+                {
+                    case "Cancel":
+                        return null;
+                    case "No":
+                        delmob = FALSE;
+                        break;
+                }
+            }
+
+            log_admin(Dm.text("[] has used rudimentary transformation on []. Transforming to [].; deletemob=[]", key_name(usr), key_name(M), href_list["simplemake"], delmob));
+            message_admins(span_adminnotice(Dm.text("[] has used rudimentary transformation on []. Transforming to [].; deletemob=[]", key_name_admin(usr), key_name_admin(M), href_list["simplemake"], delmob)));
+            switch (Dm.str(href_list["simplemake"]))
+            {
+                case "observer":
+                    await M.change_mob_type(typeof(mob_dead_observer), null, null, delmob);
+                    break;
+                case "human":
+                    // var/posttransformoutfit = usr.client.robust_dress_shop(): the quick dress shop (debug.dm:419, an outfit picker)
+                    Dm.Deferred("code/modules/admin/topic.dm:201", "simplemake=human: client.robust_dress_shop, the outfit picker (debug.dm:419)");
+                    break;
+                case "monkey":
+                    if (ishuman(M))
+                    {
+                        var human = (mob_living_carbon_human)M;
+                        await human.dna.add_mutation(typeof(datum_mutation_race), MUTATION_SOURCE_ACTIVATED);
+                    }
+                    else
+                        await M.change_mob_type(typeof(mob_living_carbon_human_species_monkey), null, null, delmob);
+                    break;
+                case "robot":
+                    await M.change_mob_type(typeof(mob_living_silicon_robot), null, null, delmob);
+                    break;
+            }
+        }
+
+        // tg: code/modules/admin/topic.dm:218
+        else if (Dm.truthy(href_list["boot2"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            var M = Dm.locate_ref(href_list["boot2"]) as mob;
+            if (ismob(M))
+            {
+                if (!Dm.truthy(check_if_greater_rights_than(M.client)))
+                {
+                    to_chat(usr, span_danger("Error: They have more rights than you do."), confidential: TRUE);
+                    return null;
+                }
+                if (!Dm.eq(await tgui_alert(usr, Dm.text("Kick []?", key_name(M)), "Confirm", Dm.list("Yes", "No")), "Yes"))
+                    return null;
+                if (QDELETED(M))
+                {
+                    to_chat(usr, span_danger(Dm.text("Error: [] no longer exists!", M)), confidential: TRUE);
+                    return null;
+                }
+                if (M.client == null)
+                {
+                    to_chat(usr, span_danger(Dm.text("Error: [] no longer has a client!", M)), confidential: TRUE);
+                    return null;
+                }
+                to_chat(M, span_danger(Dm.text("You have been kicked from the server by [].", Dm.truthy(usr.client.holder.fakekey) ? "an Administrator" : Dm.text("[]", usr.client.key))), confidential: TRUE);
+                log_admin(Dm.text("[] kicked [].", key_name(usr), key_name(M)));
+                message_admins(span_adminnotice(Dm.text("[] kicked [].", key_name_admin(usr), key_name_admin(M))));
+                qdel(M.client);
+            }
+        }
+
+        // tg: code/modules/admin/topic.dm:361
+        else if (Dm.truthy(href_list["showmessageckey"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            // browse_messages(target_ckey = target, agegate = agegate): the admin notes, messages and watchlist (sql_message_system.dm:370; the database)
+            Dm.Deferred("code/modules/admin/topic.dm:366", "showmessageckey: browse_messages, the notes, messages and watchlist page (the database)");
+        }
+
+        // tg: code/modules/admin/topic.dm:392
+        else if (Dm.truthy(href_list["mute"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            cmd_admin_mute(href_list["mute"], Dm.text2num(href_list["mute_type"]));
+        }
+
+        // tg: code/modules/admin/topic.dm:397
+        else if (Dm.truthy(href_list["forcespeech"]))
+        {
+            if (!Dm.truthy(check_rights(R_FUN)))
+                return null;
+
+            var M = Dm.locate_ref(href_list["forcespeech"]) as mob;
+            if (!ismob(M))
+            {
+                to_chat(usr, "this can only be used on instances of type /mob.", confidential: TRUE);
+                return null;
+            }
+            // Don't need to sanitize, since it does that in say(), we also trust our admins.
+            object speech = await tgui_input_text(usr, Dm.text("What will [] say?", key_name(M)), "Force speech", "", encode: FALSE);
+            if (!Dm.truthy(speech))
+                return null;
+            await M.say(speech, forced: "admin speech");
+            speech = sanitize(speech); // Nah, we don't trust them
+            log_admin(Dm.text("[] forced [] to say: []", key_name(usr), key_name(M), speech));
+            message_admins(span_adminnotice(Dm.text("[] forced [] to say: []", key_name_admin(usr), key_name_admin(M), speech)));
+        }
+
+        // tg: code/modules/admin/topic.dm:413
+        else if (Dm.truthy(href_list["applyquirks"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var target = Dm.locate_ref(href_list["applyquirks"]) as mob_living_carbon_human;
+            if (target == null)
+            {
+                to_chat(usr, "this can only be used on instances of type /mob/living/carbon/human.", confidential: TRUE);
+                return null;
+            }
+            if (target.client == null)
+            {
+                to_chat(usr, Dm.text("[] has no client!", target), confidential: TRUE);
+                return null;
+            }
+            // SSquirks.AssignQuirks(target, target.client): the quirks are not ported; the log lines wait with the assignment
+            Dm.Deferred("code/modules/admin/topic.dm:422", "applyquirks: SSquirks.AssignQuirks (the quirks)");
+        }
+
+        // tg: code/modules/admin/topic.dm:428
+        else if (Dm.truthy(href_list["sendtoprison"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var M = Dm.locate_ref(href_list["sendtoprison"]) as mob;
+            if (!ismob(M))
+            {
+                to_chat(usr, "This can only be used on instances of type /mob.", confidential: TRUE);
+                return null;
+            }
+            if (isAI(M))
+            {
+                to_chat(usr, "This cannot be used on instances of type /mob/living/silicon/ai.", confidential: TRUE);
+                return null;
+            }
+
+            if (!Dm.eq(await tgui_alert(usr, Dm.text("Send [] to Prison?", key_name(M)), "Message", Dm.list("Yes", "No")), "Yes"))
+                return null;
+
+            await M.forceMove(pick(GLOB.prisonwarp) as atom);
+            to_chat(M, span_adminnotice("You have been sent to Prison!"), confidential: TRUE);
+
+            log_admin(Dm.text("[] has sent [] to Prison!", key_name(usr), key_name(M)));
+            message_admins(Dm.text("[] has sent [] to Prison!", key_name_admin(usr), key_name_admin(M)));
+        }
+
+        // tg: code/modules/admin/topic.dm:449
+        else if (Dm.truthy(href_list["sendbacktolobby"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var M = Dm.locate_ref(href_list["sendbacktolobby"]) as mob;
+
+            if (!isobserver(M))
+            {
+                to_chat(usr, span_notice("You can only send ghost players back to the Lobby."), confidential: TRUE);
+                return null;
+            }
+
+            if (M.client == null)
+            {
+                to_chat(usr, span_warning(Dm.text("[] doesn't seem to have an active client.", M)), confidential: TRUE);
+                return null;
+            }
+
+            if (!Dm.eq(await tgui_alert(usr, Dm.text("Send [] back to Lobby?", key_name(M)), "Message", Dm.list("Yes", "No")), "Yes"))
+                return null;
+
+            log_admin(Dm.text("[] has sent [] back to the Lobby.", key_name(usr), key_name(M)));
+            message_admins(Dm.text("[] has sent [] back to the Lobby.", key_name(usr), key_name(M)));
+
+            var NP = await Dm.new_async<mob_dead_new_player>();
+            NP.ckey = M.ckey;
+            qdel(M);
+        }
+
+        // tg: code/modules/admin/topic.dm:466 (tdome1 and tdome2), :504 (tdomeadmin), :525 (tdomeobserve)
+        else if (Dm.truthy(href_list["tdome1"]) || Dm.truthy(href_list["tdome2"]) || Dm.truthy(href_list["tdomeadmin"]) || Dm.truthy(href_list["tdomeobserve"]))
+        {
+            string tdome_key = Dm.truthy(href_list["tdome1"]) ? "tdome1" : Dm.truthy(href_list["tdome2"]) ? "tdome2" : Dm.truthy(href_list["tdomeadmin"]) ? "tdomeadmin" : "tdomeobserve";
+            if (!Dm.truthy(check_rights(R_FUN)))
+                return null;
+
+            if (!Dm.eq(await tgui_alert(usr, "Confirm?", "Message", Dm.list("Yes", "No")), "Yes"))
+                return null;
+
+            var M = Dm.locate_ref(href_list[tdome_key]) as mob;
+            if (!isliving(M))
+            {
+                to_chat(usr, "This can only be used on instances of type /mob/living.", confidential: TRUE);
+                return null;
+            }
+            if (isAI(M))
+            {
+                to_chat(usr, "This cannot be used on instances of type /mob/living/silicon/ai.", confidential: TRUE);
+                return null;
+            }
+            var L = (mob_living)M;
+
+            if (tdome_key != "tdomeadmin")
+            {
+                foreach (obj_item I in Dm.each<obj_item>(L.contents.Copy()))
+                    await L.dropItemToGround(I, TRUE);
+            }
+
+            if (tdome_key == "tdomeobserve" && ishuman(L))
+            {
+                var observer = (mob_living_carbon_human)L;
+                await observer.equip_to_slot_or_del(Dm.@new<obj_item_clothing_under_costume_buttondown_slacks_service>(observer), ITEM_SLOT_ICLOTHING);
+                await observer.equip_to_slot_or_del(Dm.@new<obj_item_clothing_neck_tie_black_tied>(observer), ITEM_SLOT_NECK);
+                await observer.equip_to_slot_or_del(Dm.@new<obj_item_clothing_shoes_sneakers_black>(observer), ITEM_SLOT_FEET);
+            }
+            await L.Unconscious(100);
+            await sleep(0.5f * SECONDS);
+            DmList destinations = tdome_key switch { "tdome1" => GLOB.tdome1, "tdome2" => GLOB.tdome2, "tdomeadmin" => GLOB.tdomeadmin, _ => GLOB.tdomeobserve };
+            await L.forceMove(pick(destinations) as atom);
+            _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), L, span_adminnotice("You have been sent to the Thunderdome.")), 5 * SECONDS, file: "code/modules/admin/topic.dm", line: 500);
+            string tdome_where = tdome_key switch { "tdome1" => "(Team 1)", "tdome2" => "(Team 2)", "tdomeadmin" => "(Admin.)", _ => "(Observer.)" };
+            log_admin(Dm.text("[] has sent [] to the thunderdome. []", key_name(usr), key_name(L), tdome_where));
+            message_admins(Dm.text("[] has sent [] to the thunderdome. []", key_name_admin(usr), key_name_admin(L), tdome_where));
+        }
+
+        // tg: code/modules/admin/topic.dm:579
+        else if (Dm.truthy(href_list["revive"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var L = Dm.locate_ref(href_list["revive"]) as mob_living;
+            if (L == null)
+            {
+                to_chat(usr, "This can only be used on instances of type /mob/living.", confidential: TRUE);
+                return null;
+            }
+
+            await L.revive(ADMIN_HEAL_ALL);
+            message_admins(span_danger(Dm.text("Admin [] healed / revived []!", key_name_admin(usr), key_name_admin(L))));
+            log_admin(Dm.text("[] healed / Revived [].", key_name(usr), key_name(L)));
+        }
+
+        // tg: code/modules/admin/topic.dm:592
+        else if (Dm.truthy(href_list["makeai"]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return null;
+
+            var our_mob = Dm.locate_ref(href_list["makeai"]) as mob;
+            if (our_mob == null)
+                return null;
+            if (isAI(our_mob))
+            {
+                to_chat(usr, "That's already an AI.", confidential: TRUE);
+                return null;
+            }
+
+            float move = TRUE;
+            object move_answer = await tgui_alert(usr, "Move new AI to AI spawn location?", "Move AI?", Dm.list("Yes", "No", "Cancel"));
+            if (move_answer == null || Dm.eq(move_answer, "Cancel"))
+                return null;
+            if (Dm.eq(move_answer, "No"))
+                move = FALSE;
+            if (QDELETED(our_mob))
+            {
+                to_chat(usr, span_danger("Subject was deleted already. Transform canceled."));
+                return null;
+            }
+            message_admins(span_danger(Dm.text("Admin [] AIized []!", key_name_admin(usr), key_name_admin(our_mob))));
+            log_admin(Dm.text("[] AIized [].", key_name(usr), key_name(our_mob)));
+            await our_mob.AIize(our_mob.client, move);
+        }
+
+        // tg: code/modules/admin/topic.dm:619
+        else if (Dm.truthy(href_list["adminplayeropts"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_show_player_panel), Dm.locate_ref(href_list["adminplayeropts"]));
+            return null;
+        }
+
+        // tg: code/modules/admin/topic.dm:622
+        else if (Dm.truthy(href_list["ppbyckey"]))
+        {
+            object target_ckey = href_list["ppbyckey"];
+            object original_mob = Dm.locate_ref(href_list["ppbyckeyorigmob"]);
+            if (!Dm.@in(original_mob, GLOB.mob_list))
+                original_mob = null;
+            var target_mob = get_mob_by_ckey(target_ckey) as mob;
+            if (target_mob == null)
+            {
+                to_chat(usr, span_warning("No mob found with that ckey."));
+                return null;
+            }
+
+            if (ReferenceEquals(original_mob, target_mob))
+            {
+                to_chat(usr, span_warning(Dm.text("[] is still in their original mob: [].", target_ckey, original_mob)));
+                return null;
+            }
+
+            to_chat(usr, span_notice(Dm.text("Jumping to []'s new mob: []!", target_ckey, target_mob)));
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_show_player_panel), target_mob);
+            return null;
+        }
+
+        // tg: code/modules/admin/topic.dm:637
+        else if (Dm.truthy(href_list["adminplayerobservefollow"]))
+        {
+            if (!isobserver(usr) && !Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            if (usr.client != null)
+                await usr.client.admin_follow(Dm.locate_ref(href_list["adminplayerobservefollow"]) as atom_movable);
+        }
+
+        // tg: code/modules/admin/topic.dm:872
+        else if (Dm.truthy(href_list["HeadsetMessage"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var M = Dm.locate_ref(href_list["HeadsetMessage"]) as mob;
+            await usr.client.admin_headset_message(M);
+        }
+
+        // tg: code/modules/admin/topic.dm:886
+        else if (Dm.truthy(href_list["jumpto"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_jump_to_mob), Dm.locate_ref(href_list["jumpto"]));
+            return null;
+        }
+
+        else if (Dm.truthy(href_list["getmob"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_get_mob), Dm.locate_ref(href_list["getmob"]));
+            return null;
+        }
+
+        else if (Dm.truthy(href_list["sendmob"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_send_mob), Dm.locate_ref(href_list["sendmob"]));
+            return null;
+        }
+
+        else if (Dm.truthy(href_list["narrateto"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_cmd_admin_direct_narrate), Dm.locate_ref(href_list["narrateto"]));
+            return null;
+        }
+
+        else if (Dm.truthy(href_list["subtlemessage"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_cmd_admin_subtle_message), Dm.locate_ref(href_list["subtlemessage"]));
+            return null;
+        }
+
+        // tg: code/modules/admin/topic.dm:901
+        else if (Dm.truthy(href_list["playsoundto"]))
+        {
+            if (!Dm.truthy(check_rights(R_SOUND)))
+                return null;
+
+            // input("", "Select a sound file") as null|sound, then the play_direct_mob_sound verb (playsound.dm:51): the sound file picker
+            // and the direct sound verb are not ported (the client has no file upload to the server)
+            Dm.Deferred("code/modules/admin/topic.dm:906", "playsoundto: the sound file prompt and the play_direct_mob_sound verb (playsound.dm:51)");
+        }
+
+        // tg: code/modules/admin/topic.dm:910
+        else if (Dm.truthy(href_list["individuallog"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var M = Dm.locate_ref(href_list["individuallog"]) as mob;
+            if (!ismob(M) || !Dm.@in(M, GLOB.mob_list))
+            {
+                to_chat(usr, "This can only be used on instances of type /mob.", confidential: TRUE);
+                return null;
+            }
+
+            // show_individual_logging_panel(M, href_list["log_src"], href_list["log_type"]): the individual logging page (individual_logging.dm:1)
+            Dm.Deferred("code/modules/admin/topic.dm:918", "individuallog: show_individual_logging_panel, the individual logging page (individual_logging.dm:1)");
+        }
+
+        // tg: code/modules/admin/topic.dm:920
+        else if (Dm.truthy(href_list["languagemenu"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var M = Dm.locate_ref(href_list["languagemenu"]) as mob;
+            if (!ismob(M) || !Dm.@in(M, GLOB.mob_list))
+            {
+                to_chat(usr, "This can only be used on instances of type /mob.", confidential: TRUE);
+                return null;
+            }
+            await M.get_language_holder().open_language_menu(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:930
+        else if (Dm.truthy(href_list["rpreminder"]))
+        {
+            var rper = Dm.locate_ref(href_list["rpreminder"]) as mob;
+            if (rper == null || !Dm.@in(rper, GLOB.player_list) || QDELETED(rper))
+                return null;
+            // literally just gives them a sound and a message
+            Dm.output_to(rper, sound("sound/misc/roleplay.ogg")); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
+            to_chat(rper, boxed_message(Dm.text("You hear a nagging voice in your head... []", span_hypnophrase("Please roleplay appropriately."))));
+            message_admins(Dm.text("[] reminded [] to roleplay appropriately.", ADMIN_LOOKUPFLW(usr), ADMIN_LOOKUPFLW(rper)));
+            log_admin(Dm.text("[] reminded [] to roleplay appropriately.", key_name(usr), key_name(rper)));
+        }
+
+        // tg: code/modules/admin/topic.dm:960
+        else if (Dm.truthy(href_list["skill"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            if (!Dm.truthy(SSticker.HasRoundStarted()))
+            {
+                await tgui_alert(usr, "The game hasn't started yet!");
+                return null;
+            }
+
+            object target = Dm.locate_ref(href_list["skill"]);
+            datum_mind target_mind;
+            if (ismob(target))
+                target_mind = ((mob)target).mind;
+            else if (target is datum_mind)
+                target_mind = (datum_mind)target;
+            else
+            {
+                to_chat(usr, "This can only be used on instances of type /mob and /mind", confidential: TRUE);
+                return null;
+            }
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_show_skill_panel), target_mind);
+            return null;
+        }
+
+        // tg: code/modules/admin/topic.dm:981
+        else if (Dm.truthy(href_list["borgpanel"]))
+        {
+            // SSadmin_verbs.dynamic_invoke_verb(usr, /datum/admin_verb/borg_panel, locate(href_list["borgpanel"])): the borg panel (silicon admin panels)
+            Dm.Deferred("code/modules/admin/topic.dm:982", "borgpanel: the borg_panel verb (the cyborg admin panel)");
+        }
+
+        // tg: code/modules/admin/topic.dm:984
+        else if (Dm.truthy(href_list["initmind"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            var M = Dm.locate_ref(href_list["initmind"]) as mob;
+            if (!ismob(M) || M.mind != null)
+            {
+                to_chat(usr, "This can only be used on instances on mindless mobs", confidential: TRUE);
+                return null;
+            }
+            await M.mind_initialize();
+        }
+
+        // tg: code/modules/admin/topic.dm:1010
+        else if (Dm.truthy(href_list["check_antagonist"]))
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_check_antagonists));
+
+        // tg: code/modules/admin/topic.dm:1013
+        else if (Dm.truthy(href_list["kick_all_from_lobby"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            if (Dm.truthy(SSticker.IsRoundInProgress()))
+            {
+                float afkonly = Dm.num(Dm.text2num(href_list["afkonly"]));
+                if (!Dm.eq(await tgui_alert(usr, Dm.text("Are you sure you want to kick all [] clients from the lobby??", Dm.truthy(afkonly) ? "AFK" : ""), "Message", Dm.list("Yes", "Cancel")), "Yes"))
+                {
+                    to_chat(usr, "Kick clients from lobby aborted", confidential: TRUE);
+                    return null;
+                }
+                DmList listkicked = kick_clients_in_lobby(span_danger(Dm.text("You were kicked from the lobby by [].", Dm.truthy(usr.client.holder.fakekey) ? "an Administrator" : Dm.text("[]", usr.client.key))), afkonly);
+
+                string strkicked = "";
+                foreach (object name in Dm.each(listkicked))
+                    strkicked += Dm.text("[], ", name);
+                message_admins(Dm.text("[] has kicked [] clients from the lobby. [] clients kicked: []", key_name_admin(usr), Dm.truthy(afkonly) ? "all AFK" : "all", length(listkicked), strkicked.Length > 0 ? strkicked : "--"));
+                log_admin(Dm.text("[] has kicked [] clients from the lobby. [] clients kicked: []", key_name(usr), Dm.truthy(afkonly) ? "all AFK" : "all", length(listkicked), strkicked.Length > 0 ? strkicked : "--"));
+            }
+            else
+                to_chat(usr, "You may only use this when the game is running.", confidential: TRUE);
+        }
+
+        // tg: code/modules/admin/topic.dm:1123
+        else if (Dm.truthy(href_list["showrelatedacc"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            var C = Dm.locate_ref(href_list["client"]) as client;
+            if (C == null || !Dm.@in(C, GLOB.clients))
+                return null;
+            object thing_to_check;
+            if (Dm.eq(href_list["showrelatedacc"], "cid"))
+                thing_to_check = C.related_accounts_cid;
+            else
+                thing_to_check = C.related_accounts_ip;
+            thing_to_check = splittext(Dm.str(thing_to_check), ", ");
+
+            DmList dat = Dm.list(Dm.text("Related accounts by []:", uppertext(Dm.str(href_list["showrelatedacc"]))));
+            dat.Add(thing_to_check as DmList);
+
+            var browser = Dm.@new<datum_browser>(usr, Dm.text("related_[]", C), Dm.text("[] Related Accounts", C.ckey), 420, 300);
+            browser.set_content(dat.Join("<br>"));
+            browser.open();
+        }
+
+        // tg: code/modules/admin/topic.dm:1142
+        else if (Dm.truthy(href_list["centcomlookup"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            // open_centcom_bans(href_list["centcomlookup"]): an HTTP request to the CentCom Galactic Ban DB (centcom.dm:2)
+            Dm.Deferred("code/modules/admin/topic.dm:1146", "centcomlookup: open_centcom_bans, the CentCom ban database request (no outside HTTP)");
+        }
+
+        // tg: code/modules/admin/topic.dm:1218
+        else if (Dm.truthy(href_list["newbankey"]))
+            // ban_panel(player_key, player_ip, player_cid): the ban panel (sql_ban_system.dm; only is_banned_from is ported, and the bans database)
+            Dm.Deferred("code/modules/admin/topic.dm:1222", "newbankey: ban_panel, the ban panel (sql_ban_system.dm; the bans database)");
+
+        // tg: code/modules/admin/topic.dm:1332
+        else if (Dm.truthy(href_list["admincommend"]))
+        {
+            var heart_recepient = Dm.locate_ref(href_list["admincommend"]) as mob;
+            if (heart_recepient == null || !Dm.truthy(heart_recepient.ckey))
+            {
+                to_chat(usr, span_warning("This mob either no longer exists or no longer is being controlled by someone!"));
+                return null;
+            }
+
+            switch (Dm.str(await tgui_alert(usr, "Would you like the effects to apply immediately or at the end of the round? Applying them now will make it clear it was an admin commendation.", "<3?", Dm.list("Apply now", "Apply at round end", "Cancel"))))
+            {
+                case "Apply now":
+                    heart_recepient.receive_heart(usr, instant: TRUE);
+                    break;
+                case "Apply at round end":
+                    heart_recepient.receive_heart(usr);
+                    break;
+                default:
+                    return null;
+            }
+        }
+
+        // the rest of the keys (not translated)
         return null;
     }
 

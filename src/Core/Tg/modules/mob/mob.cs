@@ -1846,7 +1846,10 @@ public partial class mob : atom_movable
         }
 
         if (Dm.truthy(href_list[VV_HK_PLAYER_PANEL]))
-            Dm.Deferred("code/modules/mob/mob.dm:1376", "VV_HK_PLAYER_PANEL: the show_player_panel verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_show_player_panel), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_GODMODE]))
             Dm.Deferred("code/modules/mob/mob.dm:1379", "VV_HK_GODMODE: client.cmd_admin_godmode comes with the admin tools' later slices");

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M9 slice A (docs/ai/specs/social.md): the OOC verb, called by the say window's OOC channel (tgui_say's delegate_speech) as the speech
 // verbs are (mob_say.cs). The admin side (holder, fakekeys, admin OOC colours, mutes, bans, the admin and access logs) is the admin
-// tools (M10, D73): holder is never set and nobody is muted or banned. The OOC word filters read config/word_filter.toml, which the
+// tools (M10, D73): the admin mutes are read; nobody is banned yet. The OOC word filters read config/word_filter.toml, which the
 // port has none of, so they match nothing. Chat emojis (emoji_parse) need tg's chat spritesheet (not-translated.md section 70).
 // DEVIATION(DV161): the preferences are not ported (prefs is null), so a sender's and a receiver's preferences read as tg's defaults:
 // no hearts, no BYOND member badge, nobody ignored, OOC shown (get_chat_toggles).
@@ -74,7 +74,12 @@ public partial class client : datum
                 to_chat(usr, span_danger(I18n.T("OOC for dead mobs has been turned off.")));
                 return;
             }
-            // tg: :26-28  if(prefs.muted & MUTE_OOC): the admin mutes (M10); prefs read as defaults (DV161): not muted
+            // tg: :26
+            if (Dm.truthy(Dm.bitand(prefs.muted, MUTE_OOC)))
+            {
+                to_chat(this, span_danger(I18n.T("You cannot use OOC (muted).")));
+                return;
+            }
         }
         // tg: :29-31  if(is_banned_from(ckey, "OOC")): the bans are the admin tools (M10); nobody is banned
         if (QDELETED(this))

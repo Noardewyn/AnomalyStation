@@ -2572,7 +2572,12 @@ public partial class atom_movable : atom
             return dot;
 
         if (Dm.truthy(href_list[VV_HK_OBSERVE_FOLLOW]))
-            Dm.Deferred("code/game/atoms_movable.dm:1791", "VV_HK_OBSERVE_FOLLOW: client.admin_follow (the admin ghost follow) comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+            if (usr.client != null)
+                await usr.client.admin_follow(this);
+        }
 
         if (Dm.truthy(href_list[VV_HK_GET_MOVABLE]))
         {

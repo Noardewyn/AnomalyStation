@@ -296,7 +296,10 @@ public partial class obj : atom_movable
             return dot;
 
         if (Dm.truthy(href_list[VV_HK_OSAY]))
-            Dm.Deferred("code/game/objects/objs.dm:183", "VV_HK_OSAY: the object_say verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_object_say), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_MASS_DEL_TYPE]))
             Dm.Deferred("code/game/objects/objs.dm:186", "VV_HK_MASS_DEL_TYPE: walking every obj of the world (for(var/obj/Obj in world)) comes with the admin tools' later slices");

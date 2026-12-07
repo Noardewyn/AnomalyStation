@@ -139,7 +139,12 @@ public partial class mob : atom_movable
 
         if (client != null && !(Dm.truthy(ignore_spam) || Dm.truthy(forced)))
         {
-            // tg: :80  if(client.prefs.muted & MUTE_IC): the admin mutes are M10's admin tools; nobody is muted
+            // tg: :78
+            if (Dm.truthy(Dm.bitand(client.prefs.muted, MUTE_IC)))
+            {
+                to_chat(this, span_danger(I18n.T("You cannot speak IC (muted).")));
+                return FALSE;
+            }
             if (Dm.truthy(client.handle_spam_prevention(message, MUTE_IC)))
                 return FALSE;
         }

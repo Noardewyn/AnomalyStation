@@ -337,6 +337,8 @@ public static class TguiInterfaces
         ["AdminVerbPanel"] = AdminVerbPanel.Render, // the admin verb panel
         ["ViewVariables"] = ViewVariables.Render, // the admin's View Variables window
         ["ViewTags"] = ViewTags.Render, // the admin's View Tags window
+        ["PlayerPanel"] = PlayerPanel.Render, // the admin's individual player panel window
+        ["PlayersPanel"] = PlayersPanel.Render, // the admin's Player Panel list window
         ["SentienceFunBalloon"] = SentienceFunBalloon.Render, // the admins' sentience fun balloon (a shuttle's balloon, an admin's spawn)
         ["Terminal"] = Terminal.Render, // the space ruins' lore terminals
         ["VaultController"] = VaultController.Render, // the derelict vault's controller

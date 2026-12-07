@@ -15,6 +15,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Added the Wizard: a host can queue it from the Dynamic panel; illustrated spellbook, apprentices, magical events and the Grand Ritual.
 - Added a Docked HUD option (Settings, Interface, HUD layout): a side bar with resizable map, Status and chat panes, status shortcuts and belt cells.
 - The Docked HUD group has its own Open containers choice (inventory or compact panel); the compact panel stays the default there.
+- Admins get tg's people verbs: jumps and gets, Send Mob, the narrates, subtle and headset messages, Announce, Drop Everything, Rejuvenate, OSay.
+- Admins get tg's Player Panel: a searchable list of every player and each player's own panel of actions.
 
 ### Fixed
 
@@ -38,6 +40,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The Docked bar's inner edge shows a line in cursor mode, its resize grip is wider, and its tooltip says when the panes are locked.
 - With the compact panel chosen, opening a worn toolbelt shows its slots in the panel instead of opening the full inventory.
 - Point can be bound to Shift with the middle button in Settings, and the SS14 faithful controls bind it there by default.
+- Admin mutes now silence a player's say, emotes, OOC and prayers.
 
 ### Changed
 

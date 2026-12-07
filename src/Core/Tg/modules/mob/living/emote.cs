@@ -483,7 +483,12 @@ public partial class datum_emote_living_custom : datum_emote_living
         // tg: :756-758  is_banned_from(user.ckey, "Emote"): the port has no ban database (as mob_say.cs), nobody is banned
         if (QDELETED(user))
             return FALSE;
-        // tg: :761-763  user.client.prefs.muted & MUTE_IC: the admin mutes are M10's admin tools; nobody is muted
+        // tg: :764
+        if (user.client != null && Dm.truthy(Dm.bitand(user.client.prefs.muted, MUTE_IC)))
+        {
+            to_chat(user, span_boldwarning(I18n.T("You cannot send IC messages (muted).")));
+            return FALSE;
+        }
         return dot;
     }
 

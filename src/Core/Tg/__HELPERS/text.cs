@@ -145,6 +145,14 @@ public static partial class GlobalProcs
         return sanitize(STRIP_HTML_SIMPLE(text, limit));
     }
 
+    /// Runs STRIP_HTML_SIMPLE and byond's sanitization proc.
+    // tg: code/__HELPERS/text.dm:53
+    public static object adminscrub(object text = null, object limit = null)
+    {
+        limit ??= MAX_MESSAGE_LEN;
+        return html_encode(STRIP_HTML_SIMPLE(text, limit));
+    }
+
     /// Runs STRIP_HTML_FULL and sanitize.
     // tg: code/__HELPERS/text.dm:48  (gaps SC2: the records consoles' crimes, notes and printouts)
     public static object strip_html_full(object text = null, float? limit = null)

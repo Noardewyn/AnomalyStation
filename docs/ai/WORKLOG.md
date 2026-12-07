@@ -12,6 +12,25 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: the admin tools campaign resumed, slice AD3 (the people verbs and the player panels)
+
+- **Order**: the off-station plan being finished, the owner asked for the rest "by the old plan" (D369): the admin tools AD3-AD13,
+  the interface items, the rest of group 3 with the away missions and the ice moon, then group 4. Branch `port-campaign` in the
+  worktree `D:/GameDev/AnomalyStation-os`.
+- **Done**: `adminjump.dm` whole, `adminevents.dm:1-110` (subtle and headset messages, the three narrates), `admin.dm` (Show Tip,
+  Announce with `__HELPERS/announcements.dm`, Drop Everything, `cmd_admin_mute`), Rejuvenate, Check Contents, Respawn Character,
+  OSay; the Player Panel list and the individual player panel as the client's PlayersPanel and PlayerPanel windows (DV912
+  extended), with their 33 `topic.dm` handlers; Show Occupants PP. The admin mutes are now read by say, custom emotes, the
+  imaginary friend, OOC and pray (deadchat and adminhelp already were); the automute calls `cmd_admin_mute`.
+- **Fixed on the way**: a client in text was "/client" (BYOND: its key), so list prompts of clients showed no names.
+- **Delegated**: two sonnet translators (the verbs; the panels), two opus reviews. Fixed from them: Get Key moved nobody (`get_turf`
+  of a client), the five missing mute checks, the toggle-all colour, the panel table kept closed panels' mobs, Show Occupants was a
+  stub (translated whole), tests that passed without exercising their step (Jump to, the mute whitelist, rights below R_ADMIN).
+- **Left** (`not-translated.md` section 283): the links whose callees are later slices (playtime, rights, notes, quirks, play
+  sound, logs, Borg Panel, bans, the Aghost the key jumps use); the CentCom ban lookup never (outside HTTP).
+- **Tests**: `AdminPeopleVerbsGameplayTests` (7), `PlayerPanelGameplayTests` (2), `Client/Tgui/PlayerPanelTests` (3); the admin
+  suites (ViewVariables, AdminVerbs) still pass. Not checked: the real Godot client.
+
 ## 2026-12-06 — D367: the off-station campaign, the batch's Meta runs and three Server Meta tests fixed
 
 - **Meta**: the Core Meta suites pass. The Server Meta run was stopped part way (the owner asked); of the tests it reached,

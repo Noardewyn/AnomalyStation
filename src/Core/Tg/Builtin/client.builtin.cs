@@ -48,6 +48,8 @@ public partial class client : datum
 
     /// <summary>BYOND <c>key</c>: the player's key ("Once the player is attached to a mob M, M.key == M.client.key").</summary>
     public string key;
+    /// <summary>BYOND: a client in text (<c>"[client]"</c>, a list prompt's choice) is its key; the client has no <c>name</c>.</summary>
+    public object operator__text() => key;
     /// <summary>BYOND <c>ckey</c>: the canonical form of <see cref="key"/> (<c>ckey(key)</c>).</summary>
     public string ckey;
     /// <summary>BYOND <c>address</c>: the player's network address, as the host gives it (D67: the port does not store it beyond the session).</summary>

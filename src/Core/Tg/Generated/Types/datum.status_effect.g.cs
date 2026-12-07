@@ -1615,9 +1615,9 @@ public partial class datum_status_effect_washing_regen_hot_spring
     }
 }
 
-// tg: code/datums/status_effects/neutral.dm:778
-[DmPath("/datum/status_effect/spotlight_light"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_spotlight_light : datum_status_effect
+// tg: code/datums/status_effects/neutral.dm:778 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/spotlight_light")]
+public partial class datum_status_effect_spotlight_light
 {
     public string spotlight_color = "#e2e2ca"; // tg: code/datums/status_effects/neutral.dm:782
     public obj_effect_dummy_lighting_obj_moblight mob_light_obj; // tg: code/datums/status_effects/neutral.dm:784
@@ -1635,7 +1635,7 @@ public partial class datum_status_effect_spotlight_light : datum_status_effect
 }
 
 // tg: code/datums/status_effects/neutral.dm:843
-[DmPath("/datum/status_effect/spotlight_light/divine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/spotlight_light/divine"), DmGeneratedOnly]
 public partial class datum_status_effect_spotlight_light_divine : datum_status_effect_spotlight_light
 {
     // tg: code/datums/status_effects/neutral.dm:843

@@ -9,10 +9,19 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only spanname_to_formatting (the narrate verbs' span list); the file's other globals are translated beside the code that uses them.
+// PARTIAL: spanname_to_formatting (the narrate verbs' span list) and the smites; the file's other globals are translated beside the code that uses them.
 
 public partial class datum_controller_global_vars
 {
+    // tg: code/_globalvars/admin.dm:12  GLOBAL_LIST_INIT_TYPED(smites, /datum/smite, init_smites())
+    public DmList smites;
+
+    // tg: code/_globalvars/admin.dm:12
+    public virtual void InitGlobalsmites()
+    {
+        smites = init_smites() as DmList;
+    }
+
     ///A giant associative list of span names, and the associated key to create the text span. Used for narrate verbs.
     // tg: code/_globalvars/admin.dm:36  GLOBAL_LIST_INIT(spanname_to_formatting, list(...))
     public DmList spanname_to_formatting;
@@ -141,5 +150,22 @@ public partial class datum_controller_global_vars
             Dm.kv("Warning", "warning"),
             Dm.kv("Yelling", "yell"),
             Dm.kv("Yellow Team Radio", "yellowteamradio"));
+    }
+}
+
+public static partial class GlobalProcs
+{
+    // tg: code/_globalvars/admin.dm:5
+    public static object init_smites()
+    {
+        DmList smites = Dm.list();
+        foreach (Type smite_path in Dm.each_cast<Type>(subtypesof(typeof(datum_smite))))
+        {
+            // DEVIATION(DV1002): a smite whose system is not translated yet (an inert type) is not offered
+            if (Attribute.IsDefined(smite_path, typeof(DmInertAttribute), inherit: false))
+                continue;
+            smites[Dm.initial(smite_path, "name")] = smite_path;
+        }
+        return smites;
     }
 }

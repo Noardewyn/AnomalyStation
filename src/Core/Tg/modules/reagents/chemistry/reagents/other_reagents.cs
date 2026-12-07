@@ -3037,9 +3037,7 @@ public partial class datum_reagent_polyjuice : datum_reagent
         var mob = (mob_living_carbon)affected_mob;
 
         if (current_cycle > polymorph_cycle)
-            // GAP(M10+): /mob/living/proc/wabbajack (living.dm:1489, the random transformation the wizard's staff shares) is not
-            // translated; not-translated.md section 226.
-            Dm.Deferred("code/modules/reagents/chemistry/reagents/other_reagents.dm:3611", "polyjuice on_mob_life: affected_mob.wabbajack() (the random transformation, M10+)");
+            await mob.wabbajack();
         return dot;
     }
 }

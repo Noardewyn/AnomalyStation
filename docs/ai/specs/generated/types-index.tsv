@@ -566,7 +566,7 @@ proc	/	finish_equip_mob	code/datums/elements/strippable.dm:297	item,source,user	
 proc	/	finish_unequip_mob	code/datums/elements/strippable.dm:309	item,source,user	yes	full	global
 proc	/	fire_curse_hand	code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.dm:101	victim,forced_turf,range,projectile_type	yes	full	global
 proc	/	fire_flicker_middleman	code/modules/lighting/light_middleman.dm:125	middleman	yes	full	global
-proc	/	firing_squad	code/modules/admin/verbs/adminfun.dm:297	target,source_turf,body_zone,wound_bonus,damage	no	-	global
+proc	/	firing_squad	code/modules/admin/verbs/adminfun.dm:297	target,source_turf,body_zone,wound_bonus,damage	yes	full	global
 proc	/	first_day_of_month	code/__HELPERS/time.dm:74	year,month	yes	full	global
 proc	/	first_name	code/__HELPERS/names.dm:379	given_name	yes	full	global
 proc	/	flash_color	code/__HELPERS/colors.dm:53	mob_or_client,flash_color,flash_time	yes	full	global
@@ -591,7 +591,7 @@ proc	/	generateMapList	code/modules/awaymissions/zlevel.dm:72	filename	yes	full	
 proc	/	generateStealthCkey	code/modules/admin/admin_verbs.dm:181		no	-	global
 proc	/	generate_adjacent_directions	code/__HELPERS/icon_smoothing.dm:73		yes	full	global
 proc	/	generate_admin_objective_list	code/game/gamemodes/objective.dm:1001		yes	full	global
-proc	/	generate_admin_trait_name_map	code/_globalvars/traits/admin_tooling.dm:448		no	-	global
+proc	/	generate_admin_trait_name_map	code/_globalvars/traits/admin_tooling.dm:448		yes	full	global
 proc	/	generate_and_hash_rsc_file	code/__HELPERS/icons.dm:835	file,dmi_file_path	no	-	global
 proc	/	generate_armor_type_cache	code/datums/armor/_armor.dm:4		yes	full	global
 proc	/	generate_asset_name	code/__HELPERS/icons.dm:849	file	no	-	global
@@ -756,7 +756,7 @@ proc	/	get_minimap_blip	code/modules/minimap/_minimap.dm:14	tag,object	no	-	glob
 proc	/	get_minimap_blips_in_area	code/modules/minimap/_minimap.dm:30	tag,target_turf,distance	no	-	global
 proc	/	get_minimap_for_z	code/modules/minimap/minimap.dm:72	z	no	-	global
 proc	/	get_mixed_mutation	code/datums/mutations/_combined.dm:6	mutation1,mutation2	yes	full	global
-proc	/	get_mob_admin_traits	code/modules/admin/verbs/adminfun.dm:254		no	-	global
+proc	/	get_mob_admin_traits	code/modules/admin/verbs/adminfun.dm:254		yes	full	global
 proc	/	get_mob_by_ckey	code/__HELPERS/mobs.dm:483	key	yes	full	global
 proc	/	get_mob_by_key	code/__HELPERS/game.dm:23	key	yes	full	global
 proc	/	get_mob_by_name	code/modules/admin/verbs/adminhelp.dm:1031	msg	yes	full	global
@@ -911,7 +911,7 @@ proc	/	init_raptor_colors	code/modules/mob/living/basic/lavaland/raptor/raptor_c
 proc	/	init_scan_conditions	code/modules/explorer_drone/scanner_array.dm:10		yes	full	global
 proc	/	init_slime_auto_activate_reaction_list	code/modules/research/xenobiology/xenobiology.dm:118		yes	full	global
 proc	/	init_sm_gas	code/modules/power/supermatter/supermatter_gas.dm:1		yes	full	global
-proc	/	init_smites	code/_globalvars/admin.dm:5		no	-	global
+proc	/	init_smites	code/_globalvars/admin.dm:5		yes	full	global
 proc	/	init_special_list_names	code/_globalvars/admin.dm:22		yes	full	global
 proc	/	init_species_list	code/_globalvars/lists/mobs.dm:83		yes	full	global
 proc	/	init_species_prototypes	code/_globalvars/lists/mobs.dm:89		yes	full	global
@@ -1952,7 +1952,7 @@ proc	/datum/controller/global_vars	InitGlobaltest_areacoord_regex	code/_globalva
 proc	/datum/controller/global_vars	InitGlobalstickybanadminexemptions	code/_globalvars/admin.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalstickybanadmintexts	code/_globalvars/admin.dm:2		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalstickbanadminexemptiontimerid	code/_globalvars/admin.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalsmites	code/_globalvars/admin.dm:12		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalsmites	code/_globalvars/admin.dm:12		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_notice	code/_globalvars/admin.dm:14		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalvv_special_lists	code/_globalvars/admin.dm:17		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballogout_timer_set	code/_globalvars/admin.dm:20		no	-	proc root
@@ -2355,7 +2355,7 @@ proc	/datum/controller/global_vars	InitGlobalglobal_trait_name_map	code/_globalv
 proc	/datum/controller/global_vars	InitGlobalmovement_type_trait_to_flag	code/_globalvars/traits/_traits.dm:900		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmovement_type_addtrait_signals	code/_globalvars/traits/_traits.dm:909		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmovement_type_removetrait_signals	code/_globalvars/traits/_traits.dm:910		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobaladmin_visible_traits	code/_globalvars/traits/admin_tooling.dm:5		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobaladmin_visible_traits	code/_globalvars/traits/admin_tooling.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_trait_name_map	code/_globalvars/traits/admin_tooling.dm:446		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalavailable_ui_styles	code/_onclick/hud/hud.dm:8		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalinventory_slot_datums	code/_onclick/hud/inventory_slot.dm:1		yes	full	proc root
@@ -4552,16 +4552,16 @@ type	/datum/admin_verb/poll_panel	/datum/admin_verb	code/modules/admin/admin_ver
 proc	/datum/admin_verb/poll_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:164	user,structured_args	no	-	proc
 type	/datum/admin_verb/stealth	/datum/admin_verb	code/modules/admin/admin_verbs.dm:201	inert	datum_admin_verb_stealth	0	0
 proc	/datum/admin_verb/stealth	__avd_do_verb	code/modules/admin/admin_verbs.dm:201	user,structured_args	no	-	proc
-type	/datum/admin_verb/drop_bomb	/datum/admin_verb	code/modules/admin/admin_verbs.dm:247	inert	datum_admin_verb_drop_bomb	0	0
-proc	/datum/admin_verb/drop_bomb	__avd_do_verb	code/modules/admin/admin_verbs.dm:247	user,structured_args	no	-	proc
-type	/datum/admin_verb/drop_bomb_dynex	/datum/admin_verb	code/modules/admin/admin_verbs.dm:285	inert	datum_admin_verb_drop_bomb_dynex	0	0
-proc	/datum/admin_verb/drop_bomb_dynex	__avd_do_verb	code/modules/admin/admin_verbs.dm:285	user,structured_args	no	-	proc
-type	/datum/admin_verb/get_dynex_range	/datum/admin_verb	code/modules/admin/admin_verbs.dm:295	inert	datum_admin_verb_get_dynex_range	0	0
-proc	/datum/admin_verb/get_dynex_range	__avd_do_verb	code/modules/admin/admin_verbs.dm:295	user,structured_args	no	-	proc
-type	/datum/admin_verb/get_dynex_power	/datum/admin_verb	code/modules/admin/admin_verbs.dm:302	inert	datum_admin_verb_get_dynex_power	0	0
-proc	/datum/admin_verb/get_dynex_power	__avd_do_verb	code/modules/admin/admin_verbs.dm:302	user,structured_args	no	-	proc
-type	/datum/admin_verb/set_dynex_scale	/datum/admin_verb	code/modules/admin/admin_verbs.dm:309	inert	datum_admin_verb_set_dynex_scale	0	0
-proc	/datum/admin_verb/set_dynex_scale	__avd_do_verb	code/modules/admin/admin_verbs.dm:309	user,structured_args	no	-	proc
+type	/datum/admin_verb/drop_bomb	/datum/admin_verb	code/modules/admin/admin_verbs.dm:247	live	datum_admin_verb_drop_bomb	1	0
+proc	/datum/admin_verb/drop_bomb	__avd_do_verb	code/modules/admin/admin_verbs.dm:247	user,structured_args	yes	full	proc
+type	/datum/admin_verb/drop_bomb_dynex	/datum/admin_verb	code/modules/admin/admin_verbs.dm:285	live	datum_admin_verb_drop_bomb_dynex	1	0
+proc	/datum/admin_verb/drop_bomb_dynex	__avd_do_verb	code/modules/admin/admin_verbs.dm:285	user,structured_args	yes	full	proc
+type	/datum/admin_verb/get_dynex_range	/datum/admin_verb	code/modules/admin/admin_verbs.dm:295	live	datum_admin_verb_get_dynex_range	1	0
+proc	/datum/admin_verb/get_dynex_range	__avd_do_verb	code/modules/admin/admin_verbs.dm:295	user,structured_args	yes	full	proc
+type	/datum/admin_verb/get_dynex_power	/datum/admin_verb	code/modules/admin/admin_verbs.dm:302	live	datum_admin_verb_get_dynex_power	1	0
+proc	/datum/admin_verb/get_dynex_power	__avd_do_verb	code/modules/admin/admin_verbs.dm:302	user,structured_args	yes	full	proc
+type	/datum/admin_verb/set_dynex_scale	/datum/admin_verb	code/modules/admin/admin_verbs.dm:309	live	datum_admin_verb_set_dynex_scale	1	0
+proc	/datum/admin_verb/set_dynex_scale	__avd_do_verb	code/modules/admin/admin_verbs.dm:309	user,structured_args	yes	full	proc
 type	/datum/admin_verb/atmos_control	/datum/admin_verb	code/modules/admin/admin_verbs.dm:317	inert	datum_admin_verb_atmos_control	0	0
 proc	/datum/admin_verb/atmos_control	__avd_do_verb	code/modules/admin/admin_verbs.dm:317	user,structured_args	no	-	proc
 type	/datum/admin_verb/reload_cards	/datum/admin_verb	code/modules/admin/admin_verbs.dm:320	inert	datum_admin_verb_reload_cards	0	0
@@ -4608,8 +4608,8 @@ type	/datum/admin_verb/load_lazy_template	/datum/admin_verb	code/modules/admin/a
 proc	/datum/admin_verb/load_lazy_template	__avd_do_verb	code/modules/admin/admin_verbs.dm:664	user,structured_args	no	-	proc
 type	/datum/admin_verb/library_control	/datum/admin_verb	code/modules/admin/admin_verbs.dm:694	inert	datum_admin_verb_library_control	0	0
 proc	/datum/admin_verb/library_control	__avd_do_verb	code/modules/admin/admin_verbs.dm:694	user,structured_args	no	-	proc
-type	/datum/admin_verb/create_mob_worm	/datum/admin_verb	code/modules/admin/admin_verbs.dm:700	inert	datum_admin_verb_create_mob_worm	0	0
-proc	/datum/admin_verb/create_mob_worm	__avd_do_verb	code/modules/admin/admin_verbs.dm:700	user,structured_args	no	-	proc
+type	/datum/admin_verb/create_mob_worm	/datum/admin_verb	code/modules/admin/admin_verbs.dm:700	live	datum_admin_verb_create_mob_worm	1	0
+proc	/datum/admin_verb/create_mob_worm	__avd_do_verb	code/modules/admin/admin_verbs.dm:700	user,structured_args	yes	full	proc
 type	/datum/admin_verb/give_ai_controller	/datum/admin_verb	code/modules/admin/admin_verbs.dm:737	inert	datum_admin_verb_give_ai_controller	0	0
 proc	/datum/admin_verb/give_ai_controller	__avd_do_verb	code/modules/admin/admin_verbs.dm:737	user,structured_args	no	-	proc
 type	/datum/admin_verb/clear_legacy_asset_cache	/datum/admin_verb	code/modules/admin/admin_verbs.dm:753	inert	datum_admin_verb_clear_legacy_asset_cache	0	0
@@ -4679,28 +4679,28 @@ type	/datum/admin_verb/command_report_content	/datum/admin_verb	code/modules/adm
 proc	/datum/admin_verb/command_report_content	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:196	user,structured_args	no	-	proc
 type	/datum/admin_verb/delay_command_report	/datum/admin_verb	code/modules/admin/verbs/adminevents.dm:206	inert	datum_admin_verb_delay_command_report	0	0
 proc	/datum/admin_verb/delay_command_report	__avd_do_verb	code/modules/admin/verbs/adminevents.dm:206	user,structured_args	no	-	proc
-type	/datum/admin_verb/admin_explosion	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:1	inert	datum_admin_verb_admin_explosion	0	0
-proc	/datum/admin_verb/admin_explosion	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/admin_emp	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:29	inert	datum_admin_verb_admin_emp	0	0
-proc	/datum/admin_verb/admin_emp	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:29	user,structured_args	no	-	proc
-type	/datum/admin_verb/gib_them	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:44	inert	datum_admin_verb_gib_them	0	0
-proc	/datum/admin_verb/gib_them	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:44	user,structured_args	no	-	proc
-type	/datum/admin_verb/gib_self	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:70	inert	datum_admin_verb_gib_self	0	0
-proc	/datum/admin_verb/gib_self	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:70	user,structured_args	no	-	proc
-type	/datum/admin_verb/dust_self	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:82	inert	datum_admin_verb_dust_self	0	0
-proc	/datum/admin_verb/dust_self	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:82	user,structured_args	no	-	proc
-type	/datum/admin_verb/everyone_random	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:94	inert	datum_admin_verb_everyone_random	0	0
-proc	/datum/admin_verb/everyone_random	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:94	user,structured_args	no	-	proc
-type	/datum/admin_verb/mass_zombie_infection	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:121	inert	datum_admin_verb_mass_zombie_infection	0	0
-proc	/datum/admin_verb/mass_zombie_infection	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:121	user,structured_args	no	-	proc
-type	/datum/admin_verb/mass_zombie_cure	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:134	inert	datum_admin_verb_mass_zombie_cure	0	0
-proc	/datum/admin_verb/mass_zombie_cure	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:134	user,structured_args	no	-	proc
-type	/datum/admin_verb/polymorph_all	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:146	inert	datum_admin_verb_polymorph_all	0	0
-proc	/datum/admin_verb/polymorph_all	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:146	user,structured_args	no	-	proc
-type	/datum/admin_verb/mass_modify_traits	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:172	inert	datum_admin_verb_mass_modify_traits	0	0
-proc	/datum/admin_verb/mass_modify_traits	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:172	user,structured_args	no	-	proc
-type	/datum/admin_verb/admin_smite	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:261	inert	datum_admin_verb_admin_smite	0	0
-proc	/datum/admin_verb/admin_smite	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:261	user,structured_args	no	-	proc
+type	/datum/admin_verb/admin_explosion	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:1	live	datum_admin_verb_admin_explosion	1	0
+proc	/datum/admin_verb/admin_explosion	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/admin_emp	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:29	live	datum_admin_verb_admin_emp	1	0
+proc	/datum/admin_verb/admin_emp	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:29	user,structured_args	yes	full	proc
+type	/datum/admin_verb/gib_them	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:44	live	datum_admin_verb_gib_them	1	0
+proc	/datum/admin_verb/gib_them	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:44	user,structured_args	yes	full	proc
+type	/datum/admin_verb/gib_self	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:70	live	datum_admin_verb_gib_self	1	0
+proc	/datum/admin_verb/gib_self	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:70	user,structured_args	yes	full	proc
+type	/datum/admin_verb/dust_self	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:82	live	datum_admin_verb_dust_self	1	0
+proc	/datum/admin_verb/dust_self	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:82	user,structured_args	yes	full	proc
+type	/datum/admin_verb/everyone_random	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:94	live	datum_admin_verb_everyone_random	1	0
+proc	/datum/admin_verb/everyone_random	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:94	user,structured_args	yes	full	proc
+type	/datum/admin_verb/mass_zombie_infection	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:121	live	datum_admin_verb_mass_zombie_infection	1	0
+proc	/datum/admin_verb/mass_zombie_infection	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:121	user,structured_args	yes	full	proc
+type	/datum/admin_verb/mass_zombie_cure	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:134	live	datum_admin_verb_mass_zombie_cure	1	0
+proc	/datum/admin_verb/mass_zombie_cure	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:134	user,structured_args	yes	full	proc
+type	/datum/admin_verb/polymorph_all	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:146	live	datum_admin_verb_polymorph_all	1	0
+proc	/datum/admin_verb/polymorph_all	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:146	user,structured_args	yes	full	proc
+type	/datum/admin_verb/mass_modify_traits	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:172	live	datum_admin_verb_mass_modify_traits	1	0
+proc	/datum/admin_verb/mass_modify_traits	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:172	user,structured_args	yes	full	proc
+type	/datum/admin_verb/admin_smite	/datum/admin_verb	code/modules/admin/verbs/adminfun.dm:261	live	datum_admin_verb_admin_smite	1	0
+proc	/datum/admin_verb/admin_smite	__avd_do_verb	code/modules/admin/verbs/adminfun.dm:261	user,structured_args	yes	full	proc
 type	/datum/admin_verb/cmd_player_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:1	live	datum_admin_verb_cmd_player_panel	1	0
 proc	/datum/admin_verb/cmd_player_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/show_player_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:4	live	datum_admin_verb_show_player_panel	1	0
@@ -13012,12 +13012,12 @@ proc	/datum/status_effect/washing_regen	tick	code/datums/status_effects/neutral.
 type	/datum/status_effect/washing_regen/hot_spring	/datum/status_effect/washing_regen	code/datums/status_effects/neutral.dm:750	live	datum_status_effect_washing_regen_hot_spring	1	0
 proc	/datum/status_effect/washing_regen/hot_spring	on_apply	code/datums/status_effects/neutral.dm:755		yes	full	proc
 proc	/datum/status_effect/washing_regen/hot_spring	tick	code/datums/status_effects/neutral.dm:760	seconds_between_ticks	yes	full	proc
-type	/datum/status_effect/spotlight_light	/datum/status_effect	code/datums/status_effects/neutral.dm:778	inert	datum_status_effect_spotlight_light	0	0
-proc	/datum/status_effect/spotlight_light	on_creation	code/datums/status_effects/neutral.dm:792	new_owner,duration,additional_overlay	no	-	proc
-proc	/datum/status_effect/spotlight_light	on_apply	code/datums/status_effects/neutral.dm:799		no	-	proc
-proc	/datum/status_effect/spotlight_light	on_remove	code/datums/status_effects/neutral.dm:825		no	-	proc
-proc	/datum/status_effect/spotlight_light	on_z_change	code/datums/status_effects/neutral.dm:837	source,old_turf,new_turf,same_z_layer	no	-	proc root
-type	/datum/status_effect/spotlight_light/divine	/datum/status_effect/spotlight_light	code/datums/status_effects/neutral.dm:843	inert	datum_status_effect_spotlight_light_divine	0	0
+type	/datum/status_effect/spotlight_light	/datum/status_effect	code/datums/status_effects/neutral.dm:778	live	datum_status_effect_spotlight_light	1	0
+proc	/datum/status_effect/spotlight_light	on_creation	code/datums/status_effects/neutral.dm:792	new_owner,duration,additional_overlay	yes	full	proc
+proc	/datum/status_effect/spotlight_light	on_apply	code/datums/status_effects/neutral.dm:799		yes	full	proc
+proc	/datum/status_effect/spotlight_light	on_remove	code/datums/status_effects/neutral.dm:825		yes	full	proc
+proc	/datum/status_effect/spotlight_light	on_z_change	code/datums/status_effects/neutral.dm:837	source,old_turf,new_turf,same_z_layer	yes	full	proc root
+type	/datum/status_effect/spotlight_light/divine	/datum/status_effect/spotlight_light	code/datums/status_effects/neutral.dm:843	live	datum_status_effect_spotlight_light_divine	0	0
 type	/datum/status_effect/moodlet_in_area	/datum/status_effect	code/datums/status_effects/neutral.dm:848	inert	datum_status_effect_moodlet_in_area	0	0
 proc	/datum/status_effect/moodlet_in_area	on_creation	code/datums/status_effects/neutral.dm:860	new_owner,moodlet_type,allowed_areas,special_check	no	-	proc
 proc	/datum/status_effect/moodlet_in_area	before_remove	code/datums/status_effects/neutral.dm:866	moodlet_type	no	-	proc
@@ -33566,99 +33566,99 @@ proc	/datum/trophy_manager	ui_state	code/modules/admin/trophy_manager.dm:8	user	
 proc	/datum/trophy_manager	ui_interact	code/modules/admin/trophy_manager.dm:11	user,ui	no	-	proc
 proc	/datum/trophy_manager	ui_data	code/modules/admin/trophy_manager.dm:17	user	no	-	proc
 proc	/datum/trophy_manager	ui_act	code/modules/admin/trophy_manager.dm:22	action,params,ui,state	no	-	proc
-type	/datum/smite	/datum	code/modules/admin/smites/_smite.dm:4	inert	datum_smite	0	0
-proc	/datum/smite	configure	code/modules/admin/smites/_smite.dm:13	user	no	-	proc root
-proc	/datum/smite	do_effect	code/modules/admin/smites/_smite.dm:16	user,target	no	-	proc root
-proc	/datum/smite	delayed_effect	code/modules/admin/smites/_smite.dm:33	user,target	no	-	proc root
-proc	/datum/smite	effect	code/modules/admin/smites/_smite.dm:39	user,target	no	-	proc root
-type	/datum/smite/bad_luck	/datum/smite	code/modules/admin/smites/bad_luck.dm:3	inert	datum_smite_bad_luck	0	0
-proc	/datum/smite/bad_luck	configure	code/modules/admin/smites/bad_luck.dm:11	user	no	-	proc
-proc	/datum/smite/bad_luck	effect	code/modules/admin/smites/bad_luck.dm:17	user,target	no	-	proc
-proc	/datum/smite/bad_luck	on_death	code/modules/admin/smites/bad_luck.dm:34	omen	no	-	proc root
-type	/datum/smite/objectify	/datum/smite	code/modules/admin/smites/become_object.dm:5	inert	datum_smite_objectify	0	0
-proc	/datum/smite/objectify	configure	code/modules/admin/smites/become_object.dm:9	user	no	-	proc
-proc	/datum/smite/objectify	effect	code/modules/admin/smites/become_object.dm:30	user,target	no	-	proc
-type	/datum/smite/objectify/divine	/datum/smite/objectify	code/modules/admin/smites/become_object.dm:45	inert	datum_smite_objectify_divine	0	0
-type	/datum/smite/berforate	/datum/smite	code/modules/admin/smites/berforate.dm:3	inert	datum_smite_berforate	0	0
-proc	/datum/smite/berforate	configure	code/modules/admin/smites/berforate.dm:8	user	no	-	proc
-proc	/datum/smite/berforate	effect	code/modules/admin/smites/berforate.dm:12	user,target	no	-	proc
-type	/datum/smite/berforate/divine	/datum/smite/berforate	code/modules/admin/smites/berforate.dm:56	inert	datum_smite_berforate_divine	0	0
-type	/datum/smite/bloodless	/datum/smite	code/modules/admin/smites/bloodless.dm:3	inert	datum_smite_bloodless	0	0
-proc	/datum/smite/bloodless	effect	code/modules/admin/smites/bloodless.dm:5	user,target	no	-	proc
-type	/datum/smite/boneless	/datum/smite	code/modules/admin/smites/boneless.dm:3	inert	datum_smite_boneless	0	0
-proc	/datum/smite/boneless	effect	code/modules/admin/smites/boneless.dm:5	user,target	no	-	proc
-type	/datum/smite/brain_damage	/datum/smite	code/modules/admin/smites/brain_damage.dm:3	inert	datum_smite_brain_damage	0	0
-proc	/datum/smite/brain_damage	effect	code/modules/admin/smites/brain_damage.dm:5	user,target	no	-	proc
-type	/datum/smite/bsa	/datum/smite	code/modules/admin/smites/bsa.dm:8	inert	datum_smite_bsa	0	0
-proc	/datum/smite/bsa	effect	code/modules/admin/smites/bsa.dm:10	user,target	no	-	proc
-type	/datum/smite/clownify_blood	/datum/smite	code/modules/admin/smites/cluwndice.dm:3	inert	datum_smite_clownify_blood	0	0
-proc	/datum/smite/clownify_blood	effect	code/modules/admin/smites/cluwndice.dm:5	user,target	no	-	proc
-type	/datum/smite/curse_of_babel	/datum/smite	code/modules/admin/smites/curse_of_babel.dm:3	inert	datum_smite_curse_of_babel	0	0
-proc	/datum/smite/curse_of_babel	configure	code/modules/admin/smites/curse_of_babel.dm:7	user	no	-	proc
-proc	/datum/smite/curse_of_babel	effect	code/modules/admin/smites/curse_of_babel.dm:10	user,target	no	-	proc
-type	/datum/smite/dock_pay	/datum/smite	code/modules/admin/smites/dock_pay.dm:3	inert	datum_smite_dock_pay	0	0
-proc	/datum/smite/dock_pay	effect	code/modules/admin/smites/dock_pay.dm:5	user,target	no	-	proc
-type	/datum/smite/dust	/datum/smite	code/modules/admin/smites/dust.dm:2	inert	datum_smite_dust	0	0
-proc	/datum/smite/dust	effect	code/modules/admin/smites/dust.dm:4	user,target	no	-	proc
-type	/datum/smite/dust/divine	/datum/smite/dust	code/modules/admin/smites/dust.dm:9	inert	datum_smite_dust_divine	0	0
-type	/datum/smite/fake_bwoink	/datum/smite	code/modules/admin/smites/fake_bwoink.dm:3	inert	datum_smite_fake_bwoink	0	0
-proc	/datum/smite/fake_bwoink	effect	code/modules/admin/smites/fake_bwoink.dm:5	user,target	no	-	proc
-type	/datum/smite/fat	/datum/smite	code/modules/admin/smites/fat.dm:3	inert	datum_smite_fat	0	0
-proc	/datum/smite/fat	effect	code/modules/admin/smites/fat.dm:5	user,target	no	-	proc
-type	/datum/smite/fireball	/datum/smite	code/modules/admin/smites/fireball.dm:3	inert	datum_smite_fireball	0	0
-proc	/datum/smite/fireball	effect	code/modules/admin/smites/fireball.dm:5	user,target	no	-	proc
-type	/datum/smite/ghost_control	/datum/smite	code/modules/admin/smites/ghost_control.dm:2	inert	datum_smite_ghost_control	0	0
-proc	/datum/smite/ghost_control	effect	code/modules/admin/smites/ghost_control.dm:4	user,target	no	-	proc
-proc	/datum/smite/ghost_control	ghost_shove	code/modules/admin/smites/ghost_control.dm:26	target	no	-	proc root
-proc	/datum/smite/ghost_control	ghost_sit	code/modules/admin/smites/ghost_control.dm:37	target	no	-	proc root
-proc	/datum/smite/ghost_control	ghost_speed	code/modules/admin/smites/ghost_control.dm:48	target,new_speed	no	-	proc root
-type	/datum/smite/gib	/datum/smite	code/modules/admin/smites/gib.dm:3	inert	datum_smite_gib	0	0
-proc	/datum/smite/gib	effect	code/modules/admin/smites/gib.dm:5	user,target	no	-	proc
-type	/datum/smite/gib/divine	/datum/smite/gib	code/modules/admin/smites/gib.dm:10	inert	datum_smite_gib_divine	0	0
+type	/datum/smite	/datum	code/modules/admin/smites/_smite.dm:4	live	datum_smite	1	0
+proc	/datum/smite	configure	code/modules/admin/smites/_smite.dm:13	user	yes	full	proc root
+proc	/datum/smite	do_effect	code/modules/admin/smites/_smite.dm:16	user,target	yes	full	proc root
+proc	/datum/smite	delayed_effect	code/modules/admin/smites/_smite.dm:33	user,target	yes	full	proc root
+proc	/datum/smite	effect	code/modules/admin/smites/_smite.dm:39	user,target	yes	full	proc root
+type	/datum/smite/bad_luck	/datum/smite	code/modules/admin/smites/bad_luck.dm:3	live	datum_smite_bad_luck	1	0
+proc	/datum/smite/bad_luck	configure	code/modules/admin/smites/bad_luck.dm:11	user	yes	full	proc
+proc	/datum/smite/bad_luck	effect	code/modules/admin/smites/bad_luck.dm:17	user,target	yes	full	proc
+proc	/datum/smite/bad_luck	on_death	code/modules/admin/smites/bad_luck.dm:34	omen	yes	full	proc root
+type	/datum/smite/objectify	/datum/smite	code/modules/admin/smites/become_object.dm:5	live	datum_smite_objectify	1	0
+proc	/datum/smite/objectify	configure	code/modules/admin/smites/become_object.dm:9	user	yes	full	proc
+proc	/datum/smite/objectify	effect	code/modules/admin/smites/become_object.dm:30	user,target	yes	full	proc
+type	/datum/smite/objectify/divine	/datum/smite/objectify	code/modules/admin/smites/become_object.dm:45	live	datum_smite_objectify_divine	0	0
+type	/datum/smite/berforate	/datum/smite	code/modules/admin/smites/berforate.dm:3	live	datum_smite_berforate	1	0
+proc	/datum/smite/berforate	configure	code/modules/admin/smites/berforate.dm:8	user	yes	full	proc
+proc	/datum/smite/berforate	effect	code/modules/admin/smites/berforate.dm:12	user,target	yes	full	proc
+type	/datum/smite/berforate/divine	/datum/smite/berforate	code/modules/admin/smites/berforate.dm:56	live	datum_smite_berforate_divine	0	0
+type	/datum/smite/bloodless	/datum/smite	code/modules/admin/smites/bloodless.dm:3	live	datum_smite_bloodless	1	0
+proc	/datum/smite/bloodless	effect	code/modules/admin/smites/bloodless.dm:5	user,target	yes	full	proc
+type	/datum/smite/boneless	/datum/smite	code/modules/admin/smites/boneless.dm:3	live	datum_smite_boneless	1	0
+proc	/datum/smite/boneless	effect	code/modules/admin/smites/boneless.dm:5	user,target	yes	full	proc
+type	/datum/smite/brain_damage	/datum/smite	code/modules/admin/smites/brain_damage.dm:3	live	datum_smite_brain_damage	1	0
+proc	/datum/smite/brain_damage	effect	code/modules/admin/smites/brain_damage.dm:5	user,target	yes	full	proc
+type	/datum/smite/bsa	/datum/smite	code/modules/admin/smites/bsa.dm:8	live	datum_smite_bsa	1	0
+proc	/datum/smite/bsa	effect	code/modules/admin/smites/bsa.dm:10	user,target	yes	full	proc
+type	/datum/smite/clownify_blood	/datum/smite	code/modules/admin/smites/cluwndice.dm:3	live	datum_smite_clownify_blood	1	0
+proc	/datum/smite/clownify_blood	effect	code/modules/admin/smites/cluwndice.dm:5	user,target	yes	full	proc
+type	/datum/smite/curse_of_babel	/datum/smite	code/modules/admin/smites/curse_of_babel.dm:3	live	datum_smite_curse_of_babel	1	0
+proc	/datum/smite/curse_of_babel	configure	code/modules/admin/smites/curse_of_babel.dm:7	user	yes	full	proc
+proc	/datum/smite/curse_of_babel	effect	code/modules/admin/smites/curse_of_babel.dm:10	user,target	yes	full	proc
+type	/datum/smite/dock_pay	/datum/smite	code/modules/admin/smites/dock_pay.dm:3	live	datum_smite_dock_pay	1	0
+proc	/datum/smite/dock_pay	effect	code/modules/admin/smites/dock_pay.dm:5	user,target	yes	full	proc
+type	/datum/smite/dust	/datum/smite	code/modules/admin/smites/dust.dm:2	live	datum_smite_dust	1	0
+proc	/datum/smite/dust	effect	code/modules/admin/smites/dust.dm:4	user,target	yes	full	proc
+type	/datum/smite/dust/divine	/datum/smite/dust	code/modules/admin/smites/dust.dm:9	live	datum_smite_dust_divine	0	0
+type	/datum/smite/fake_bwoink	/datum/smite	code/modules/admin/smites/fake_bwoink.dm:3	live	datum_smite_fake_bwoink	1	0
+proc	/datum/smite/fake_bwoink	effect	code/modules/admin/smites/fake_bwoink.dm:5	user,target	yes	full	proc
+type	/datum/smite/fat	/datum/smite	code/modules/admin/smites/fat.dm:3	live	datum_smite_fat	1	0
+proc	/datum/smite/fat	effect	code/modules/admin/smites/fat.dm:5	user,target	yes	full	proc
+type	/datum/smite/fireball	/datum/smite	code/modules/admin/smites/fireball.dm:3	live	datum_smite_fireball	1	0
+proc	/datum/smite/fireball	effect	code/modules/admin/smites/fireball.dm:5	user,target	yes	full	proc
+type	/datum/smite/ghost_control	/datum/smite	code/modules/admin/smites/ghost_control.dm:2	live	datum_smite_ghost_control	1	0
+proc	/datum/smite/ghost_control	effect	code/modules/admin/smites/ghost_control.dm:4	user,target	yes	full	proc
+proc	/datum/smite/ghost_control	ghost_shove	code/modules/admin/smites/ghost_control.dm:26	target	yes	full	proc root
+proc	/datum/smite/ghost_control	ghost_sit	code/modules/admin/smites/ghost_control.dm:37	target	yes	full	proc root
+proc	/datum/smite/ghost_control	ghost_speed	code/modules/admin/smites/ghost_control.dm:48	target,new_speed	yes	full	proc root
+type	/datum/smite/gib	/datum/smite	code/modules/admin/smites/gib.dm:3	live	datum_smite_gib	1	0
+proc	/datum/smite/gib	effect	code/modules/admin/smites/gib.dm:5	user,target	yes	full	proc
+type	/datum/smite/gib/divine	/datum/smite/gib	code/modules/admin/smites/gib.dm:10	live	datum_smite_gib_divine	0	0
 type	/datum/smite/hitsplat	/datum/smite	code/modules/admin/smites/hitsplat.dm:2	inert	datum_smite_hitsplat	0	0
 proc	/datum/smite/hitsplat	effect	code/modules/admin/smites/hitsplat.dm:4	user,target	no	-	proc
 type	/datum/smite/hitsplat/stackout	/datum/smite/hitsplat	code/modules/admin/smites/hitsplat.dm:11	inert	datum_smite_hitsplat_stackout	0	0
 proc	/datum/smite/hitsplat/stackout	effect	code/modules/admin/smites/hitsplat.dm:13	user,target	no	-	proc
-type	/datum/smite/custom_imaginary_friend	/datum/smite	code/modules/admin/smites/imaginary_friend_special.dm:19	inert	datum_smite_custom_imaginary_friend	0	0
-proc	/datum/smite/custom_imaginary_friend	configure	code/modules/admin/smites/imaginary_friend_special.dm:27	user	no	-	proc
-proc	/datum/smite/custom_imaginary_friend	poll_ghosts	code/modules/admin/smites/imaginary_friend_special.dm:55	user,target	no	-	proc root
-proc	/datum/smite/custom_imaginary_friend	pick_client	code/modules/admin/smites/imaginary_friend_special.dm:79	user	no	-	proc root
-proc	/datum/smite/custom_imaginary_friend	effect	code/modules/admin/smites/imaginary_friend_special.dm:104	user,target	no	-	proc
+type	/datum/smite/custom_imaginary_friend	/datum/smite	code/modules/admin/smites/imaginary_friend_special.dm:19	live	datum_smite_custom_imaginary_friend	1	0
+proc	/datum/smite/custom_imaginary_friend	configure	code/modules/admin/smites/imaginary_friend_special.dm:27	user	yes	full	proc
+proc	/datum/smite/custom_imaginary_friend	poll_ghosts	code/modules/admin/smites/imaginary_friend_special.dm:55	user,target	yes	full	proc root
+proc	/datum/smite/custom_imaginary_friend	pick_client	code/modules/admin/smites/imaginary_friend_special.dm:79	user	yes	full	proc root
+proc	/datum/smite/custom_imaginary_friend	effect	code/modules/admin/smites/imaginary_friend_special.dm:104	user,target	yes	full	proc
 type	/datum/smite/immerse	/datum/smite	code/modules/admin/smites/immerse.dm:3	inert	datum_smite_immerse	0	0
 proc	/datum/smite/immerse	effect	code/modules/admin/smites/immerse.dm:5	user,target	no	-	proc
-type	/datum/smite/knot_shoes	/datum/smite	code/modules/admin/smites/knot_shoes.dm:3	inert	datum_smite_knot_shoes	0	0
-proc	/datum/smite/knot_shoes	effect	code/modules/admin/smites/knot_shoes.dm:5	user,target	no	-	proc
-type	/datum/smite/lightning	/datum/smite	code/modules/admin/smites/lightning.dm:3	inert	datum_smite_lightning	0	0
-proc	/datum/smite/lightning	effect	code/modules/admin/smites/lightning.dm:5	user,target	no	-	proc
-type	/datum/smite/lightning/divine	/datum/smite/lightning	code/modules/admin/smites/lightning.dm:21	inert	datum_smite_lightning_divine	0	0
-type	/datum/smite/nugget	/datum/smite	code/modules/admin/smites/nugget.dm:3	inert	datum_smite_nugget	0	0
-proc	/datum/smite/nugget	effect	code/modules/admin/smites/nugget.dm:5	user,target	no	-	proc
-type	/datum/smite/petrify	/datum/smite	code/modules/admin/smites/petrify.dm:3	inert	datum_smite_petrify	0	0
-proc	/datum/smite/petrify	effect	code/modules/admin/smites/petrify.dm:5	user,target	no	-	proc
-type	/datum/smite/petrify/divine	/datum/smite/petrify	code/modules/admin/smites/petrify.dm:15	inert	datum_smite_petrify_divine	0	0
-type	/datum/smite/ocky_icky	/datum/smite	code/modules/admin/smites/phobia_ocky_icky.dm:3	inert	datum_smite_ocky_icky	0	0
-proc	/datum/smite/ocky_icky	effect	code/modules/admin/smites/phobia_ocky_icky.dm:5	user,target	no	-	proc
+type	/datum/smite/knot_shoes	/datum/smite	code/modules/admin/smites/knot_shoes.dm:3	live	datum_smite_knot_shoes	1	0
+proc	/datum/smite/knot_shoes	effect	code/modules/admin/smites/knot_shoes.dm:5	user,target	yes	full	proc
+type	/datum/smite/lightning	/datum/smite	code/modules/admin/smites/lightning.dm:3	live	datum_smite_lightning	1	0
+proc	/datum/smite/lightning	effect	code/modules/admin/smites/lightning.dm:5	user,target	yes	full	proc
+type	/datum/smite/lightning/divine	/datum/smite/lightning	code/modules/admin/smites/lightning.dm:21	live	datum_smite_lightning_divine	0	0
+type	/datum/smite/nugget	/datum/smite	code/modules/admin/smites/nugget.dm:3	live	datum_smite_nugget	1	0
+proc	/datum/smite/nugget	effect	code/modules/admin/smites/nugget.dm:5	user,target	yes	full	proc
+type	/datum/smite/petrify	/datum/smite	code/modules/admin/smites/petrify.dm:3	live	datum_smite_petrify	1	0
+proc	/datum/smite/petrify	effect	code/modules/admin/smites/petrify.dm:5	user,target	yes	full	proc
+type	/datum/smite/petrify/divine	/datum/smite/petrify	code/modules/admin/smites/petrify.dm:15	live	datum_smite_petrify_divine	0	0
+type	/datum/smite/ocky_icky	/datum/smite	code/modules/admin/smites/phobia_ocky_icky.dm:3	live	datum_smite_ocky_icky	1	0
+proc	/datum/smite/ocky_icky	effect	code/modules/admin/smites/phobia_ocky_icky.dm:5	user,target	yes	full	proc
 type	/datum/smite/puzzgrid	/datum/smite	code/modules/admin/smites/puzzgrid.dm:3	inert	datum_smite_puzzgrid	0	0
 proc	/datum/smite/puzzgrid	configure	code/modules/admin/smites/puzzgrid.dm:8	user	no	-	proc
 proc	/datum/smite/puzzgrid	effect	code/modules/admin/smites/puzzgrid.dm:20	user,target	no	-	proc
-type	/datum/smite/puzzle	/datum/smite	code/modules/admin/smites/puzzle.dm:3	inert	datum_smite_puzzle	0	0
-proc	/datum/smite/puzzle	effect	code/modules/admin/smites/puzzle.dm:5	user,target	no	-	proc
-type	/datum/smite/retcon	/datum/smite	code/modules/admin/smites/retcon.dm:2	inert	datum_smite_retcon	0	0
-proc	/datum/smite/retcon	configure	code/modules/admin/smites/retcon.dm:8	user	no	-	proc
-proc	/datum/smite/retcon	effect	code/modules/admin/smites/retcon.dm:16	user,target	no	-	proc
-proc	/datum/smite/retcon	delete_record	code/modules/admin/smites/retcon.dm:24	target	no	-	proc root
-proc	/datum/smite/retcon	delete_bank_account	code/modules/admin/smites/retcon.dm:28	target	no	-	proc root
-proc	/datum/smite/retcon	reopen_job_slot	code/modules/admin/smites/retcon.dm:36	target	no	-	proc root
-type	/datum/smite/rod	/datum/smite	code/modules/admin/smites/rod.dm:3	inert	datum_smite_rod	0	0
-proc	/datum/smite/rod	configure	code/modules/admin/smites/rod.dm:6	user	no	-	proc
-proc	/datum/smite/rod	effect	code/modules/admin/smites/rod.dm:11	user,target	no	-	proc
-type	/datum/smite/scarify	/datum/smite	code/modules/admin/smites/scarify.dm:3	inert	datum_smite_scarify	0	0
-proc	/datum/smite/scarify	effect	code/modules/admin/smites/scarify.dm:5	user,target	no	-	proc
+type	/datum/smite/puzzle	/datum/smite	code/modules/admin/smites/puzzle.dm:3	live	datum_smite_puzzle	1	0
+proc	/datum/smite/puzzle	effect	code/modules/admin/smites/puzzle.dm:5	user,target	yes	full	proc
+type	/datum/smite/retcon	/datum/smite	code/modules/admin/smites/retcon.dm:2	live	datum_smite_retcon	1	0
+proc	/datum/smite/retcon	configure	code/modules/admin/smites/retcon.dm:8	user	yes	full	proc
+proc	/datum/smite/retcon	effect	code/modules/admin/smites/retcon.dm:16	user,target	yes	full	proc
+proc	/datum/smite/retcon	delete_record	code/modules/admin/smites/retcon.dm:24	target	yes	full	proc root
+proc	/datum/smite/retcon	delete_bank_account	code/modules/admin/smites/retcon.dm:28	target	yes	full	proc root
+proc	/datum/smite/retcon	reopen_job_slot	code/modules/admin/smites/retcon.dm:36	target	yes	full	proc root
+type	/datum/smite/rod	/datum/smite	code/modules/admin/smites/rod.dm:3	live	datum_smite_rod	1	0
+proc	/datum/smite/rod	configure	code/modules/admin/smites/rod.dm:6	user	yes	full	proc
+proc	/datum/smite/rod	effect	code/modules/admin/smites/rod.dm:11	user,target	yes	full	proc
+type	/datum/smite/scarify	/datum/smite	code/modules/admin/smites/scarify.dm:3	live	datum_smite_scarify	1	0
+proc	/datum/smite/scarify	effect	code/modules/admin/smites/scarify.dm:5	user,target	yes	full	proc
 type	/datum/smite/supply_pod	/datum/smite	code/modules/admin/smites/supply_pod.dm:5	inert	datum_smite_supply_pod	0	0
 proc	/datum/smite/supply_pod	effect	code/modules/admin/smites/supply_pod.dm:10	user,target	no	-	proc
-type	/datum/smite/supply_pod_quick	/datum/smite	code/modules/admin/smites/supply_pod_quick.dm:6	inert	datum_smite_supply_pod_quick	0	0
-proc	/datum/smite/supply_pod_quick	configure	code/modules/admin/smites/supply_pod_quick.dm:11	user	no	-	proc
-proc	/datum/smite/supply_pod_quick	effect	code/modules/admin/smites/supply_pod_quick.dm:35	user,target	no	-	proc
+type	/datum/smite/supply_pod_quick	/datum/smite	code/modules/admin/smites/supply_pod_quick.dm:6	live	datum_smite_supply_pod_quick	1	0
+proc	/datum/smite/supply_pod_quick	configure	code/modules/admin/smites/supply_pod_quick.dm:11	user	yes	full	proc
+proc	/datum/smite/supply_pod_quick	effect	code/modules/admin/smites/supply_pod_quick.dm:35	user,target	yes	full	proc
 type	/datum/spawnpanel	/datum	code/modules/admin/spawn_panel/spawn_panel.dm:23	inert	datum_spawnpanel	0	0
 proc	/datum/spawnpanel	spawn_atom	code/modules/admin/spawn_panel/spawn_handling.dm:16	spawn_params,user	no	-	proc root
 proc	/datum/spawnpanel	New	code/modules/admin/spawn_panel/spawn_panel.dm:51		no	-	proc
@@ -45799,8 +45799,8 @@ type	/datum/blood_type/meat	/datum/blood_type	code/modules/mob/living/blood_type
 type	/datum/blood_type/xeno	/datum/blood_type	code/modules/mob/living/blood_types.dm:322	live	datum_blood_type_xeno	1	0
 proc	/datum/blood_type/xeno	get_blood_name	code/modules/mob/living/blood_types.dm:330		yes	full	proc
 proc	/datum/blood_type/xeno	set_up_blood	code/modules/mob/living/blood_types.dm:333	blood,new_splat	yes	full	proc
-type	/datum/blood_type/clown	/datum/blood_type	code/modules/mob/living/blood_types.dm:344	inert	datum_blood_type_clown	0	0
-proc	/datum/blood_type/clown	get_color	code/modules/mob/living/blood_types.dm:351	dynamic	no	-	proc
+type	/datum/blood_type/clown	/datum/blood_type	code/modules/mob/living/blood_types.dm:344	live	datum_blood_type_clown	1	0
+proc	/datum/blood_type/clown	get_color	code/modules/mob/living/blood_types.dm:351	dynamic	yes	full	proc
 type	/datum/blood_type/slime	/datum/blood_type	code/modules/mob/living/blood_types.dm:363	live	datum_blood_type_slime	1	0
 proc	/datum/blood_type/slime	get_wound_color	code/modules/mob/living/blood_types.dm:370	victim	yes	full	proc
 proc	/datum/blood_type/slime	get_damage_color	code/modules/mob/living/blood_types.dm:373	victim	yes	full	proc
@@ -111144,7 +111144,7 @@ proc	/client	__avd_mass_zombie_cure	code/modules/admin/verbs/adminfun.dm:134		no
 proc	/client	__avd_polymorph_all	code/modules/admin/verbs/adminfun.dm:146		no	-	proc root
 proc	/client	__avd_mass_modify_traits	code/modules/admin/verbs/adminfun.dm:172		no	-	proc root
 proc	/client	__avd_admin_smite	code/modules/admin/verbs/adminfun.dm:261	__context_target	no	-	proc root
-proc	/client	punish_log	code/modules/admin/verbs/adminfun.dm:310	whom,punishment	no	-	proc root
+proc	/client	punish_log	code/modules/admin/verbs/adminfun.dm:310	whom,punishment	yes	full	proc root
 proc	/client	__avd_cmd_player_panel	code/modules/admin/verbs/admingame.dm:1		no	-	proc root
 proc	/client	__avd_show_player_panel	code/modules/admin/verbs/admingame.dm:4	__context_target	no	-	proc root
 proc	/client	__avd_show_occupants_player_panel	code/modules/admin/verbs/admingame.dm:155	__context_target	no	-	proc root

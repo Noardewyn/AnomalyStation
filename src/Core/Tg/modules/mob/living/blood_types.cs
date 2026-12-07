@@ -529,6 +529,27 @@ public partial class datum_blood_type_xeno : datum_blood_type
     }
 }
 
+/// April fool's blood for clowns
+// tg: code/modules/mob/living/blood_types.dm:343
+public partial class datum_blood_type_clown : datum_blood_type
+{
+    // tg: code/modules/mob/living/blood_types.dm:351
+    public override async DmTask<object> get_color(float? dynamic = null)
+    {
+        dynamic ??= TRUE;
+        // Set up the random color list if we haven't done that yet. Only need to do this once.
+        if (random_color_list == null)
+        {
+            datum_reagent_colorful_reagent clown_blood = await Dm.new_async<datum_reagent_colorful_reagent>();
+            random_color_list = clown_blood.random_color_list.Copy();
+            qdel(clown_blood);
+        }
+
+        color = Dm.str(pick(random_color_list));
+        return await base.get_color(dynamic);
+    }
+}
+
 /// Slimeperson blood, aka 'toxin' blood type
 // tg: code/modules/mob/living/blood_types.dm:362
 public partial class datum_blood_type_slime : datum_blood_type

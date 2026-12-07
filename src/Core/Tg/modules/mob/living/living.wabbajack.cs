@@ -12,6 +12,7 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/mob/living/living.dm:1489
 public partial class mob_living
 {
+    // DEVIATION(DV1002): a random form whose type is inert (its procs are not translated yet) is left out of the pick.
     public virtual async DmTask<object> wabbajack(object what_to_randomize = null, float? change_flags = null)
     {
         var kind = what_to_randomize;
@@ -48,10 +49,10 @@ public partial class mob_living
                 body = Dm.@new<mob_living_carbon_human_species_monkey>(loc);
                 break;
             case WABBAJACK_CLOWN:
-                body = (mob_living)Dm.@new((Type)pick(typesof(typeof(mob_living_basic_clown))), loc);
+                body = (mob_living)Dm.@new(wabbajack_pick(typesof(typeof(mob_living_basic_clown))), loc);
                 break;
             case WABBAJACK_ROBOT:
-                body = (mob_living)Dm.@new((Type)pick_weight(Dm.list(
+                body = (mob_living)Dm.@new(wabbajack_pick_weight(Dm.list(
                     Dm.kv(typeof(mob_living_silicon_robot), 200),
                     Dm.kv(typeof(mob_living_basic_drone_polymorphed), 200),
                     Dm.kv(typeof(mob_living_silicon_robot_model_syndicate), 100),
@@ -84,12 +85,12 @@ public partial class mob_living
                 body = Dm.@new<mob_living_basic_slime_random>(loc);
                 break;
             case WABBAJACK_XENO:
-                body = (mob_living)Dm.@new((Type)pick(typeof(mob_living_carbon_alien_adult_hunter),
+                body = (mob_living)Dm.@new(wabbajack_pick(Dm.list(typeof(mob_living_carbon_alien_adult_hunter),
                     Dm.truthy(ckey) ? typeof(mob_living_carbon_alien_adult_sentinel) : typeof(mob_living_basic_alien_sentinel),
-                    typeof(mob_living_basic_alien_maid)), loc);
+                    typeof(mob_living_basic_alien_maid))), loc);
                 break;
             case WABBAJACK_ANIMAL:
-                body = (mob_living)Dm.@new((Type)pick(Dm.list(
+                body = (mob_living)Dm.@new(wabbajack_pick(Dm.list(
                     typeof(mob_living_basic_ant),
                     typeof(mob_living_basic_axolotl),
                     typeof(mob_living_basic_bat),
@@ -232,6 +233,25 @@ public partial class mob_living
         }
         qdel(this);
         return body;
+    }
+
+    // wabbajack's random forms leave out the inert types (DV1002)
+    private static Type wabbajack_pick(DmList types)
+    {
+        var live = Dm.list();
+        foreach (var type in Dm.each_cast<Type>(types))
+            if (!Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false))
+                live.Add(type);
+        return pick(live) as Type;
+    }
+
+    private static Type wabbajack_pick_weight(DmList weighted_types)
+    {
+        var live = Dm.alist();
+        foreach (var type in Dm.each_cast<Type>(weighted_types))
+            if (!Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false))
+                live[type] = weighted_types[type];
+        return pick_weight(live) as Type;
     }
 
     // tg: code/modules/mob/living/living.dm:1757

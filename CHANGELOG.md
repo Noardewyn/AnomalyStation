@@ -17,6 +17,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - The Docked HUD group has its own Open containers choice (inventory or compact panel); the compact panel stays the default there.
 - Admins get tg's people verbs: jumps and gets, Send Mob, the narrates, subtle and headset messages, Announce, Drop Everything, Rejuvenate, OSay.
 - Admins get tg's Player Panel: a searchable list of every player and each player's own panel of actions.
+- Admins get tg's smites and fun verbs: the Smite list, Gib, Dust, EMP, Explosion, (DynEx) bombs, Polymorph All, Mass Zombie, Mass Modify Traits, Mob Worm.
+- Polyjuice past its cycle polymorphs the drinker into a random creature, as in tg.
 
 ### Fixed
 

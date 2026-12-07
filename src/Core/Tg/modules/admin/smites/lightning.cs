@@ -9,8 +9,18 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only lightningbolt translated (the chapel: the honorbound's and the sparring god's punishments); the admin smites come with
-// the admin tools.
+/// Strikes the target with a lightning bolt
+// tg: code/modules/admin/smites/lightning.dm:2
+public partial class datum_smite_lightning : datum_smite
+{
+    // tg: code/modules/admin/smites/lightning.dm:5
+    public override async DmTask effect(client user = null, mob_living target = null)
+    {
+        await base.effect(user, target);
+        await lightningbolt(target);
+        to_chat(target, span_userdanger("The gods have punished you for your sins!"), confidential: TRUE);
+    }
+}
 
 public static partial class GlobalProcs
 {

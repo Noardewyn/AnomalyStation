@@ -933,3 +933,79 @@ public partial class datum_status_effect_heads_up : datum_status_effect
         qdel(this);
     }
 }
+
+///Makes the mob luminescent for the duration of the effect, and project a large spotlight overtop them.
+// tg: code/datums/status_effects/neutral.dm:777
+public partial class datum_status_effect_spotlight_light : datum_status_effect
+{
+    // tg: code/datums/status_effects/neutral.dm:774  #define BEAM_ALPHA 62
+    private const float BEAM_ALPHA = 62;
+
+    // tg: code/datums/status_effects/neutral.dm:792
+    [DmParams("new_owner", "duration", "additional_overlay")]
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        object duration = Dm.arg(__extra, 0);
+        object additional_overlay = Dm.arg(__extra, 1);
+        if (Dm.truthy(duration))
+            this.duration = Dm.num_or_null(duration);
+        if (Dm.truthy(additional_overlay))
+            this.additional_overlay = additional_overlay as image;
+        return await base.on_creation(new_owner, Dm.forward(__extra, duration, additional_overlay));
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:799
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        mob_light_obj = owner.mob_light(2, 1.5, spotlight_color) as obj_effect_dummy_lighting_obj_moblight;
+
+        turf owner_turf = get_turf(owner);
+
+        beam_from_above_a = Dm.@new<obj_effect_overlay_spotlight>();
+        beam_from_above_a.color = spotlight_color;
+        beam_from_above_a.alpha = BEAM_ALPHA;
+        beam_from_above_a.layer = BELOW_MOB_LAYER;
+        SET_PLANE(beam_from_above_a, Dm.num(PLANE_TO_TRUE(beam_from_above_a.plane)), owner_turf);
+        Dm.append(owner.vis_contents, beam_from_above_a);
+
+        beam_from_above_b = Dm.@new<obj_effect_overlay_spotlight>();
+        beam_from_above_b.color = spotlight_color;
+        beam_from_above_b.alpha = BEAM_ALPHA;
+        beam_from_above_b.layer = ABOVE_MOB_LAYER;
+        beam_from_above_b.pixel_y = -2; //Slight vertical offset for an illusion of volume
+        SET_PLANE(beam_from_above_b, Dm.num(PLANE_TO_TRUE(beam_from_above_b.plane)), owner_turf);
+        Dm.append(owner.vis_contents, beam_from_above_b);
+
+        if (additional_overlay != null)
+            owner.add_overlay(additional_overlay);
+
+        RegisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED, nameof(on_z_change));
+        await DmTask.CompletedTask;
+        return TRUE;
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:825
+    public override async DmTask<object> on_remove()
+    {
+        Dm.remove(owner.vis_contents, beam_from_above_a);
+        Dm.remove(owner.vis_contents, beam_from_above_b);
+        QDEL_NULL(ref beam_from_above_a);
+        QDEL_NULL(ref beam_from_above_b);
+        QDEL_NULL(ref mob_light_obj);
+
+        if (additional_overlay != null)
+            owner.cut_overlay(additional_overlay);
+
+        UnregisterSignal(owner, COMSIG_MOVABLE_Z_CHANGED);
+        await DmTask.CompletedTask;
+        return null;
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:835
+    [SignalHandler]
+    public virtual void on_z_change(mob_living source = null, turf old_turf = null, turf new_turf = null, object same_z_layer = null)
+    {
+        SET_PLANE(beam_from_above_a, Dm.num(PLANE_TO_TRUE(beam_from_above_a.plane)), new_turf);
+        SET_PLANE(beam_from_above_b, Dm.num(PLANE_TO_TRUE(beam_from_above_b.plane)), new_turf);
+    }
+}

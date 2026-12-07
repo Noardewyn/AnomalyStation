@@ -12,6 +12,22 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD4 (the smites and the fun verbs)
+
+- **Done**: `_smite.dm` and every smite file but the deferred ones, `GLOB.smites` (`init_smites`), `adminfun.dm` whole (Explosion,
+  EM Pulse, Gib, Gibself, Dustself, Make Everyone Random, Mass Zombie Infection and Cure, Polymorph All, Mass Modify Traits with the
+  411-trait `admin_visible_traits`, Smite), `admin_verbs.dm`'s Drop Bomb, the DynEx verbs and Create Mob Worm (`mob_chain.dm`),
+  the `adminsmite` topic link, the spotlight status effect, clown blood, and `wabbajack`/`on_wabbajacked` (Polymorph All needs them;
+  polyjuice now calls it as tg does, and the Lepton's unlock works).
+- **Deferred** (not-translated section 284): Hitsplat and Stackout (the hitsplat component), Fully Immerse (manual breathing and
+  blinking), Puzzgrid, Supply Pod (the CentCom pod launcher, AD6; Supply Pod (Quick) works), Become Object's
+  `transformation_animation`. The inert smites stay off the list (DV1002).
+- **Review** (opus): Dock Pay's prompt was bounded at 0-10000, so it could never give money (now the unbounded admin number
+  prompt); a cancelled Berforate still immobilized; the worm's icon skipped simple animals; two test asserts checked nothing (now a
+  lobby test toggles the random-names flag both ways, and a moderator gets Mass Zombie Infection's prompt).
+- **Not checked**: the spotlight beams and the smites' effects in the client (an in-game look at the end of the batch).
+- **Delegation**: a sonnet translator, an opus review. Tests: `AdminFunVerbsGameplayTests` (11), the admin tests 25 of 25.
+
 ## 2026-12-07 — D369: the admin tools campaign resumed, slice AD3 (the people verbs and the player panels)
 
 - **Order**: the off-station plan being finished, the owner asked for the rest "by the old plan" (D369): the admin tools AD3-AD13,

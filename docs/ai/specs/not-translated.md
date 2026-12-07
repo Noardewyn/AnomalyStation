@@ -3295,7 +3295,7 @@ since M10 slice G5 and gaps W1 (tested in `Gaps/CommsCM1Tests.cs`).
 | `communications.dm:331-377`, `:492-509`, `:568-579`, `:682-702`, `:772-776`; `CommunicationsConsole/Main.tsx:283-330` | the cross-sector messages: the `sendToOtherSector` act (`Dm.Deferred`), `send_cross_comms_message`, the admins' reject link (`Topic`) and `can_send_messages_to_other_sectors` (live-partial stubs), the sectors of the window data and its Allied Sectors section: they need other servers named in `cross_server` (inert) and tg's server-to-server topic (`send2otherserver`) | a server configured with other servers | other servers (no package) | `communications.cs`, `CommunicationsConsole.cs` |
 | `communications.dm:122-135` | the battlecruiser card's branch of `emag_act` (section 134) | an admin's spawn of the card | the nuclear operatives (N1) or later | `communications.cs` |
 | `modules_ninja.dm:389-406` | the space ninja's drain of the console (`ninjadrain_act`, `ninjadrain_charge`, live-partial stubs) and its hacker module, the only caller of `try_hack_console`; the hack's pirate and fugitive results start inert rulesets (DV346) | the space ninja | the space ninja (antagonists paused, D333) | live-partial |
-| `elements/nullrod_core.dm:39`, `living.dm:1747`, `zombie/organs.dm:101` | the unlocks of Shuttle 667 (the null rod's core), the wabbajack (polymorph and mirror magic) and the Tombstone (the zombies; the blob's unlock came with the blob B1, section 282, its biohazard disease unlock came with gaps VI1, the medisim dome's, by the holodeck's 1218 AD program, with gaps RC1): those shuttles show in the catalogue with their prerequisite and cannot be bought | the catalogue | the chaplain's null rods, magic, the zombies | their systems |
+| `elements/nullrod_core.dm:39`, `zombie/organs.dm:101` | the unlocks of Shuttle 667 (the null rod's core) and the Tombstone (the zombies; the blob's unlock came with the blob B1, section 282, its biohazard disease unlock came with gaps VI1, the medisim dome's, by the holodeck's 1218 AD program, with gaps RC1): those shuttles show in the catalogue with their prerequisite and cannot be bought | the catalogue | the chaplain's null rods, the zombies | their systems |
 | `pray.dm:58-60`, `:82-83` | the admins' comms notification sound preference (`comms_notification`) for the messages to CentCom and the Syndicate (the nuke codes' request plays it to every admin, as tg) | an admin online | the admins' preferences (section 83) | `admin/verbs/pray.cs` |
 ## 202. The experimentor and the relics (gaps RD4, D333)
 Translated whole: `research/experimentor/` (`experimentor.dm` with the Experimentor window, `experiments.dm`, `wires.dm`,
@@ -4674,8 +4674,6 @@ hypospray live. What is left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `other_reagents.dm:3611` | polyjuice's random transformation: `/mob/living/proc/wabbajack` (`living.dm:1489`, 268 lines, the staff of change's polymorph into a random mob) is not translated (`Dm.Deferred`) | polyjuice past its cycle | the wizard (D333) | `reagents/other_reagents.cs` |
-| `components/curse_of_polymorph.dm:35` | the curse of polymorph's transformation (the fantasy suffix "curse of polymorph" and the wizard's curse): wearing the cursed item drops it, then calls the same untranslated `wabbajack` (`living.dm:1489`), whose stub reports a runtime | a cursed item worn | the wizard (D333) | `components/curse_of_polymorph.cs` |
 | `status_effects/debuffs/choke.dm:220` | the Heimlich's samaritan achievement (`give_award`, `Dm.Deferred`) | saving a choking player | the achievements (D333) | `datums/status_effects/debuffs/choke.cs` |
 
 
@@ -4765,7 +4763,6 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/mob/living/carbon/human/human_helpers.dm:222` | `save_persistent_scars`: the scars written to the player's savefile at the round end (BYOND's `/savefile`), with section 79's persistent scars | the round end | B, 3: round: persistence between rounds (SSpersistence) | `modules/mob/living/carbon/human/human_helpers.cs` |
-| `code/modules/mob/living/living.dm:1489`, `:1757` | `wabbajack` and `on_wabbajacked`: the polymorph into a random mob (268 lines; polyjuice's call is section 266's row) | the staff of change, polyjuice, the magic mirror | B, 4: the wizard (D333) | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:3044`, `:3061` | looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down verbs | the keys, the verbs, the floor changer's right click | C: DV882 (the first-person camera's pitch looks at the levels the client draws) | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:2972`, `:2988`, `:3002` | `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucination, delusion and guardian spirit (their tgui pickers, the ghost poll) | an admin | B, 2: admin VV | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/status_procs.dm:458`, `:470`, `:529` | `add_quirk`, `remove_quirk`, `transfer_quirk_datums`: the quirks (their datums are skeletons; every caller finds the quirks list empty) | the quirks, a clone, a slime's body swap | B, 3: quirks (D359) | `modules/mob/living/status_procs.cs` |
@@ -4808,3 +4805,19 @@ callees belong to later slices log once and return (`Dm.Deferred`):
 | `code/modules/admin/topic.dm:981` | `borgpanel`: the Borg Panel verb | the panels' BP link | AD7 | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1142` | `centcomlookup`: the CentCom ban database over outside HTTP | the panel's Search link | never (outside services, D61) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1218` | `newbankey`: the Ban Panel verb | the panel's Ban link | AD9 (bans) | `modules/admin/topic.cs` |
+
+## 284. The admin tools left by the smites and the fun verbs (D362 AD4, D369)
+
+AD4 made tg's smites (`smites/*`, `_globalvars/admin.dm`), the fun verbs (`adminfun.dm`, `admin_verbs.dm:247-315`, Create Mob Worm) and the
+adminsmite panel link live, and translated what they stand on: `wabbajack` and `on_wabbajacked` (`living.dm:1489`, `:1757`, section 266's and
+the staff of change's rows no longer wait for them), `/datum/component/mob_chain`, `/datum/status_effect/spotlight_light`,
+`/datum/blood_type/clown`, `_globalvars/traits/admin_tooling.dm`. A smite whose system is not translated stays an inert type and `init_smites`
+leaves it out of the Smite list (DV1002); those are:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/smites/become_object.dm:30` | `transformation_animation` (`__HELPERS/icons.dm:1091`: an alpha-mask filter wipes the victim's icon into the object's under a scanline; `Dm.Deferred`): the victim stands immobilised for the same 5 s and then becomes the object | the Become Object smites | the client's icon filters | `modules/admin/smites/become_object.cs` |
+| `code/modules/admin/smites/hitsplat.dm` | the Hitsplat and Stackout (Hitsplat) smites: `/datum/component/hitsplat` (`components/hitsplat.dm`) and its vis overlays with maptext damage numbers | the two smites, not in the list | the hitsplat component | `modules/admin/smites/hitsplat.cs` |
+| `code/modules/admin/smites/immerse.dm` | the Fully Immerse smite: `immerse_player` (`verbs/admin.dm:246`) adds `/datum/component/manual_breathing` and `/datum/component/manual_blinking` | the smite, not in the list | the manual breathing and blinking components | `modules/admin/smites/immerse.cs` |
+| `code/modules/admin/smites/puzzgrid.dm` | the Puzzgrid smite: `/datum/puzzgrid`, `create_random_puzzgrid`, `/obj/structure/puzzgrid_effect` and the Puzzgrid window | the smite, not in the list | the puzzgrid component | `modules/admin/smites/puzzgrid.cs` |
+| `code/modules/admin/smites/supply_pod.dm` | the Supply Pod smite: `/datum/centcom_podlauncher` (the Config/Launch Supplypod verb and its window); Supply Pod (Quick) is live | the smite, not in the list | AD8 (the pod launcher) | `modules/admin/smites/supply_pod.cs` |

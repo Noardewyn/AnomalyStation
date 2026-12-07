@@ -578,6 +578,13 @@ public partial class datum_admins : datum
                 await usr.client.admin_follow(Dm.locate_ref(href_list["adminplayerobservefollow"]) as atom_movable);
         }
 
+        // tg: code/modules/admin/topic.dm:856
+        else if (Dm.truthy(href_list["adminsmite"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_admin_smite), Dm.locate_ref(href_list["adminsmite"]));
+            return null;
+        }
+
         // tg: code/modules/admin/topic.dm:872
         else if (Dm.truthy(href_list["HeadsetMessage"]))
         {

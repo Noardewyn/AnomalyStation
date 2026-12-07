@@ -28449,18 +28449,18 @@ public partial class datum_team_xeno_captive
 [DmPath("/datum/trophy_manager"), DmGeneratedOnly, DmInert]
 public partial class datum_trophy_manager : datum { }
 
-// tg: code/modules/admin/smites/_smite.dm:4
-[DmPath("/datum/smite"), DmGeneratedOnly, DmInert]
-public partial class datum_smite : datum
+// tg: code/modules/admin/smites/_smite.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/smite")]
+public partial class datum_smite
 {
     public object name; // tg: code/modules/admin/smites/_smite.dm:4
     public float smite_flags = 0; // tg: code/modules/admin/smites/_smite.dm:6
     public float should_log = 1; // tg: code/modules/admin/smites/_smite.dm:8
 }
 
-// tg: code/modules/admin/smites/bad_luck.dm:3
-[DmPath("/datum/smite/bad_luck"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_bad_luck : datum_smite
+// tg: code/modules/admin/smites/bad_luck.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/bad_luck")]
+public partial class datum_smite_bad_luck
 {
     public object silent; // tg: code/modules/admin/smites/bad_luck.dm:6
     public object incidents; // tg: code/modules/admin/smites/bad_luck.dm:9
@@ -28472,9 +28472,9 @@ public partial class datum_smite_bad_luck : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/become_object.dm:5
-[DmPath("/datum/smite/objectify"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_objectify : datum_smite
+// tg: code/modules/admin/smites/become_object.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/smite/objectify")]
+public partial class datum_smite_objectify
 {
     public Type transform_path = typeof(obj_item_food_bread_plain); // tg: code/modules/admin/smites/become_object.dm:7
 
@@ -28486,7 +28486,7 @@ public partial class datum_smite_objectify : datum_smite
 }
 
 // tg: code/modules/admin/smites/become_object.dm:45
-[DmPath("/datum/smite/objectify/divine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/smite/objectify/divine"), DmGeneratedOnly]
 public partial class datum_smite_objectify_divine : datum_smite_objectify
 {
     // tg: code/modules/admin/smites/become_object.dm:45
@@ -28497,9 +28497,9 @@ public partial class datum_smite_objectify_divine : datum_smite_objectify
     }
 }
 
-// tg: code/modules/admin/smites/berforate.dm:3
-[DmPath("/datum/smite/berforate"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_berforate : datum_smite
+// tg: code/modules/admin/smites/berforate.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/berforate")]
+public partial class datum_smite_berforate
 {
     public object hatred; // tg: code/modules/admin/smites/berforate.dm:6
 
@@ -28511,7 +28511,7 @@ public partial class datum_smite_berforate : datum_smite
 }
 
 // tg: code/modules/admin/smites/berforate.dm:56
-[DmPath("/datum/smite/berforate/divine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/smite/berforate/divine"), DmGeneratedOnly]
 public partial class datum_smite_berforate_divine : datum_smite_berforate
 {
     // tg: code/modules/admin/smites/berforate.dm:56
@@ -28522,9 +28522,9 @@ public partial class datum_smite_berforate_divine : datum_smite_berforate
     }
 }
 
-// tg: code/modules/admin/smites/bloodless.dm:3
-[DmPath("/datum/smite/bloodless"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_bloodless : datum_smite
+// tg: code/modules/admin/smites/bloodless.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/bloodless")]
+public partial class datum_smite_bloodless
 {
     // tg: code/modules/admin/smites/bloodless.dm:3
     public datum_smite_bloodless()
@@ -28533,9 +28533,9 @@ public partial class datum_smite_bloodless : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/boneless.dm:3
-[DmPath("/datum/smite/boneless"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_boneless : datum_smite
+// tg: code/modules/admin/smites/boneless.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/boneless")]
+public partial class datum_smite_boneless
 {
     // tg: code/modules/admin/smites/boneless.dm:3
     public datum_smite_boneless()
@@ -28544,9 +28544,9 @@ public partial class datum_smite_boneless : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/brain_damage.dm:3
-[DmPath("/datum/smite/brain_damage"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_brain_damage : datum_smite
+// tg: code/modules/admin/smites/brain_damage.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/brain_damage")]
+public partial class datum_smite_brain_damage
 {
     // tg: code/modules/admin/smites/brain_damage.dm:3
     public datum_smite_brain_damage()
@@ -28555,9 +28555,9 @@ public partial class datum_smite_brain_damage : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/bsa.dm:8
-[DmPath("/datum/smite/bsa"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_bsa : datum_smite
+// tg: code/modules/admin/smites/bsa.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/smite/bsa")]
+public partial class datum_smite_bsa
 {
     // tg: code/modules/admin/smites/bsa.dm:8
     public datum_smite_bsa()
@@ -28566,9 +28566,9 @@ public partial class datum_smite_bsa : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/cluwndice.dm:3
-[DmPath("/datum/smite/clownify_blood"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_clownify_blood : datum_smite
+// tg: code/modules/admin/smites/cluwndice.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/clownify_blood")]
+public partial class datum_smite_clownify_blood
 {
     // tg: code/modules/admin/smites/cluwndice.dm:3
     public datum_smite_clownify_blood()
@@ -28577,9 +28577,9 @@ public partial class datum_smite_clownify_blood : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/curse_of_babel.dm:3
-[DmPath("/datum/smite/curse_of_babel"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_curse_of_babel : datum_smite
+// tg: code/modules/admin/smites/curse_of_babel.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/curse_of_babel")]
+public partial class datum_smite_curse_of_babel
 {
     public object duration; // tg: code/modules/admin/smites/curse_of_babel.dm:5
 
@@ -28590,9 +28590,9 @@ public partial class datum_smite_curse_of_babel : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/dock_pay.dm:3
-[DmPath("/datum/smite/dock_pay"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_dock_pay : datum_smite
+// tg: code/modules/admin/smites/dock_pay.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/dock_pay")]
+public partial class datum_smite_dock_pay
 {
     // tg: code/modules/admin/smites/dock_pay.dm:3
     public datum_smite_dock_pay()
@@ -28601,9 +28601,9 @@ public partial class datum_smite_dock_pay : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/dust.dm:2
-[DmPath("/datum/smite/dust"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_dust : datum_smite
+// tg: code/modules/admin/smites/dust.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/smite/dust")]
+public partial class datum_smite_dust
 {
     // tg: code/modules/admin/smites/dust.dm:2
     public datum_smite_dust()
@@ -28613,7 +28613,7 @@ public partial class datum_smite_dust : datum_smite
 }
 
 // tg: code/modules/admin/smites/dust.dm:9
-[DmPath("/datum/smite/dust/divine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/smite/dust/divine"), DmGeneratedOnly]
 public partial class datum_smite_dust_divine : datum_smite_dust
 {
     // tg: code/modules/admin/smites/dust.dm:9
@@ -28624,9 +28624,9 @@ public partial class datum_smite_dust_divine : datum_smite_dust
     }
 }
 
-// tg: code/modules/admin/smites/fake_bwoink.dm:3
-[DmPath("/datum/smite/fake_bwoink"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_fake_bwoink : datum_smite
+// tg: code/modules/admin/smites/fake_bwoink.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/fake_bwoink")]
+public partial class datum_smite_fake_bwoink
 {
     // tg: code/modules/admin/smites/fake_bwoink.dm:3
     public datum_smite_fake_bwoink()
@@ -28635,9 +28635,9 @@ public partial class datum_smite_fake_bwoink : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/fat.dm:3
-[DmPath("/datum/smite/fat"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_fat : datum_smite
+// tg: code/modules/admin/smites/fat.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/fat")]
+public partial class datum_smite_fat
 {
     // tg: code/modules/admin/smites/fat.dm:3
     public datum_smite_fat()
@@ -28646,9 +28646,9 @@ public partial class datum_smite_fat : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/fireball.dm:3
-[DmPath("/datum/smite/fireball"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_fireball : datum_smite
+// tg: code/modules/admin/smites/fireball.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/fireball")]
+public partial class datum_smite_fireball
 {
     // tg: code/modules/admin/smites/fireball.dm:3
     public datum_smite_fireball()
@@ -28657,9 +28657,9 @@ public partial class datum_smite_fireball : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/ghost_control.dm:2
-[DmPath("/datum/smite/ghost_control"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_ghost_control : datum_smite
+// tg: code/modules/admin/smites/ghost_control.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/smite/ghost_control")]
+public partial class datum_smite_ghost_control
 {
     // tg: code/modules/admin/smites/ghost_control.dm:2
     public datum_smite_ghost_control()
@@ -28668,9 +28668,9 @@ public partial class datum_smite_ghost_control : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/gib.dm:3
-[DmPath("/datum/smite/gib"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_gib : datum_smite
+// tg: code/modules/admin/smites/gib.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/gib")]
+public partial class datum_smite_gib
 {
     // tg: code/modules/admin/smites/gib.dm:3
     public datum_smite_gib()
@@ -28680,7 +28680,7 @@ public partial class datum_smite_gib : datum_smite
 }
 
 // tg: code/modules/admin/smites/gib.dm:10
-[DmPath("/datum/smite/gib/divine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/smite/gib/divine"), DmGeneratedOnly]
 public partial class datum_smite_gib_divine : datum_smite_gib
 {
     // tg: code/modules/admin/smites/gib.dm:10
@@ -28713,9 +28713,9 @@ public partial class datum_smite_hitsplat_stackout : datum_smite_hitsplat
     }
 }
 
-// tg: code/modules/admin/smites/imaginary_friend_special.dm:19
-[DmPath("/datum/smite/custom_imaginary_friend"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_custom_imaginary_friend : datum_smite
+// tg: code/modules/admin/smites/imaginary_friend_special.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/smite/custom_imaginary_friend")]
+public partial class datum_smite_custom_imaginary_friend
 {
     public object random_appearance; // tg: code/modules/admin/smites/imaginary_friend_special.dm:21
     public object ghost_polling; // tg: code/modules/admin/smites/imaginary_friend_special.dm:23
@@ -28739,9 +28739,9 @@ public partial class datum_smite_immerse : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/knot_shoes.dm:3
-[DmPath("/datum/smite/knot_shoes"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_knot_shoes : datum_smite
+// tg: code/modules/admin/smites/knot_shoes.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/knot_shoes")]
+public partial class datum_smite_knot_shoes
 {
     // tg: code/modules/admin/smites/knot_shoes.dm:3
     public datum_smite_knot_shoes()
@@ -28750,9 +28750,9 @@ public partial class datum_smite_knot_shoes : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/lightning.dm:3
-[DmPath("/datum/smite/lightning"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_lightning : datum_smite
+// tg: code/modules/admin/smites/lightning.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/lightning")]
+public partial class datum_smite_lightning
 {
     // tg: code/modules/admin/smites/lightning.dm:3
     public datum_smite_lightning()
@@ -28762,7 +28762,7 @@ public partial class datum_smite_lightning : datum_smite
 }
 
 // tg: code/modules/admin/smites/lightning.dm:21
-[DmPath("/datum/smite/lightning/divine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/smite/lightning/divine"), DmGeneratedOnly]
 public partial class datum_smite_lightning_divine : datum_smite_lightning
 {
     // tg: code/modules/admin/smites/lightning.dm:21
@@ -28773,9 +28773,9 @@ public partial class datum_smite_lightning_divine : datum_smite_lightning
     }
 }
 
-// tg: code/modules/admin/smites/nugget.dm:3
-[DmPath("/datum/smite/nugget"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_nugget : datum_smite
+// tg: code/modules/admin/smites/nugget.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/nugget")]
+public partial class datum_smite_nugget
 {
     // tg: code/modules/admin/smites/nugget.dm:3
     public datum_smite_nugget()
@@ -28784,9 +28784,9 @@ public partial class datum_smite_nugget : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/petrify.dm:3
-[DmPath("/datum/smite/petrify"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_petrify : datum_smite
+// tg: code/modules/admin/smites/petrify.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/petrify")]
+public partial class datum_smite_petrify
 {
     // tg: code/modules/admin/smites/petrify.dm:3
     public datum_smite_petrify()
@@ -28796,7 +28796,7 @@ public partial class datum_smite_petrify : datum_smite
 }
 
 // tg: code/modules/admin/smites/petrify.dm:15
-[DmPath("/datum/smite/petrify/divine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/smite/petrify/divine"), DmGeneratedOnly]
 public partial class datum_smite_petrify_divine : datum_smite_petrify
 {
     // tg: code/modules/admin/smites/petrify.dm:15
@@ -28807,9 +28807,9 @@ public partial class datum_smite_petrify_divine : datum_smite_petrify
     }
 }
 
-// tg: code/modules/admin/smites/phobia_ocky_icky.dm:3
-[DmPath("/datum/smite/ocky_icky"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_ocky_icky : datum_smite
+// tg: code/modules/admin/smites/phobia_ocky_icky.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/ocky_icky")]
+public partial class datum_smite_ocky_icky
 {
     // tg: code/modules/admin/smites/phobia_ocky_icky.dm:3
     public datum_smite_ocky_icky()
@@ -28832,9 +28832,9 @@ public partial class datum_smite_puzzgrid : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/puzzle.dm:3
-[DmPath("/datum/smite/puzzle"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_puzzle : datum_smite
+// tg: code/modules/admin/smites/puzzle.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/puzzle")]
+public partial class datum_smite_puzzle
 {
     // tg: code/modules/admin/smites/puzzle.dm:3
     public datum_smite_puzzle()
@@ -28843,9 +28843,9 @@ public partial class datum_smite_puzzle : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/retcon.dm:2
-[DmPath("/datum/smite/retcon"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_retcon : datum_smite
+// tg: code/modules/admin/smites/retcon.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/smite/retcon")]
+public partial class datum_smite_retcon
 {
     public object timer; // tg: code/modules/admin/smites/retcon.dm:4
     public object fade_out_timer; // tg: code/modules/admin/smites/retcon.dm:6
@@ -28857,9 +28857,9 @@ public partial class datum_smite_retcon : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/rod.dm:3
-[DmPath("/datum/smite/rod"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_rod : datum_smite
+// tg: code/modules/admin/smites/rod.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/rod")]
+public partial class datum_smite_rod
 {
     public float force_looping = 0; // tg: code/modules/admin/smites/rod.dm:4
 
@@ -28870,9 +28870,9 @@ public partial class datum_smite_rod : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/scarify.dm:3
-[DmPath("/datum/smite/scarify"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_scarify : datum_smite
+// tg: code/modules/admin/smites/scarify.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/smite/scarify")]
+public partial class datum_smite_scarify
 {
     // tg: code/modules/admin/smites/scarify.dm:3
     public datum_smite_scarify()
@@ -28893,9 +28893,9 @@ public partial class datum_smite_supply_pod : datum_smite
     }
 }
 
-// tg: code/modules/admin/smites/supply_pod_quick.dm:6
-[DmPath("/datum/smite/supply_pod_quick"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_supply_pod_quick : datum_smite
+// tg: code/modules/admin/smites/supply_pod_quick.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/smite/supply_pod_quick")]
+public partial class datum_smite_supply_pod_quick
 {
     public object target_path; // tg: code/modules/admin/smites/supply_pod_quick.dm:9
 
@@ -49064,9 +49064,9 @@ public partial class datum_blood_type_xeno
     }
 }
 
-// tg: code/modules/mob/living/blood_types.dm:344
-[DmPath("/datum/blood_type/clown"), DmGeneratedOnly, DmInert]
-public partial class datum_blood_type_clown : datum_blood_type
+// tg: code/modules/mob/living/blood_types.dm:344 (the var block of a hand-written class)
+[DmPath("/datum/blood_type/clown")]
+public partial class datum_blood_type_clown
 {
     public DmList random_color_list; // tg: code/modules/mob/living/blood_types.dm:349
 

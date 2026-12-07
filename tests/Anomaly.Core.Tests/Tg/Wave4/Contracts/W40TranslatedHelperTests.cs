@@ -159,8 +159,8 @@ public class W40TranslatedHelperTests
         Assert.Equal(0, GLOB.mob_list.Count);
         // init_blood_types (M2 P2): one singleton per concrete blood type, keyed by id (the eight human blood types and, since
         // M8 slice C, the universal, lizard, ethereal, slime, water and snail ones, since M9 slice D oil, since gaps C3 meat, and since
-        // gaps X5 the xenomorphs' acid; the rest come with their species)
-        Assert.Equal(17, GLOB.blood_types.Count);
+        // gaps X5 the xenomorphs' acid, and since the smites the clown's; the rest come with their species)
+        Assert.Equal(18, GLOB.blood_types.Count);
         Assert.IsType<datum_blood_type_oil>(GLOB.blood_types["Oil"]);
         Assert.IsType<datum_blood_type_human_o_plus>(GLOB.blood_types["O+"]);
         var juggernaut = (image)GLOB.construct_radial_images[CONSTRUCT_JUGGERNAUT];

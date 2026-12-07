@@ -187,7 +187,6 @@ function issueBody(post, first, link, tagNames, reportText) {
   if (body.length > MAX_TEXT)
     body = body.slice(0, MAX_TEXT) + '\n\n(cut: the full report is in Discord)\n';
   return `${body}<!-- discord-post: ${post.id} -->\n<!-- discord-synced: ${post.id} -->\n<!-- discord-state: open -->\n`
-    + '<!-- discord-files: given -->\n';
 }
 
 // The replies of one run as one comment, each in its own block with its attachments (r.files, filesMarkdown).
@@ -292,19 +291,36 @@ async function run({ github, context, core, gh = runGh }) {
 
   // A comment whose attachments (files, downloaded into dir) are uploaded with it by gh; build(uploaded) makes its text. When the
   // upload fails, the comment goes without the pictures and videos, which are named instead.
-  async function commentWithFiles(number, files, build) {
+  // False when the upload failed and fallback is off (nothing was posted then).
+  let uploadFailed = false;
+  async function commentWithFiles(number, files, build, fallback) {
     if (files.some(f => f.kind !== 'text')) {
       const bodyFile = path.join(dir, `comment-${number}-${Date.now()}.md`);
       fs.writeFileSync(bodyFile, build(true));
       const attach = files.filter(f => f.kind !== 'text').flatMap(f => ['--attach', `./${f.file}`]);
       try {
         await gh(['issue', 'comment', String(number), '--repo', `${repo.owner}/${repo.repo}`, '--body-file', bodyFile, ...attach], dir);
-        return;
+        return true;
       } catch (e) {
         core.warning(`attachments of issue #${number} not uploaded: ${e.message}`);
+        uploadFailed = true;
+        if (!fallback)
+          return false;
       }
     }
     await github.rest.issues.createComment({ ...repo, issue_number: number, body: build(false) });
+    return true;
+  }
+
+  // A post's attachments as the comment after its issue, and the issue marked; false when the upload failed (the issue stays
+  // unmarked and gets them in a later run, step 4; its body names them meanwhile).
+  async function giveFiles(postId, issue, first) {
+    const files = await downloadAttachments(first, dir, core);
+    if (files.length && !(await commentWithFiles(issue.number, files, uploaded => `Attachments of the Discord post:\n\n${filesMarkdown(files, uploaded)}`, false)))
+      return false;
+    issue.body = writeMarker(issue.body, 'files', 'given');
+    await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
+    return true;
   }
 
   const bot = await discord(token, 'GET', '/users/@me');
@@ -343,9 +359,6 @@ async function run({ github, context, core, gh = runGh }) {
       labels: ['bug', LABEL],
     });
     issueOfPost.set(post.id, issue);
-    const files = await downloadAttachments(first, dir, core);
-    if (files.length)
-      await commentWithFiles(issue.number, files, uploaded => `Attachments of the Discord post:\n\n${filesMarkdown(files, uploaded)}`);
     // An older post (the forum's reports from before the bot) is filed without a word, so its followers get no notification.
     const said = Date.now() - postTime(post.id) < FRESH_MS
       && await say(token, post.id, `Reported as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
@@ -354,6 +367,8 @@ async function run({ github, context, core, gh = runGh }) {
       await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
     }
     core.info(`post ${post.id} -> issue #${issue.number}${said ? '' : ' (no answer in the post)'}`);
+    if (!uploadFailed)
+      await giveFiles(post.id, issue, first);
   }
 
   // 2. Replies and commands in filed posts.
@@ -388,7 +403,7 @@ async function run({ github, context, core, gh = runGh }) {
         last = said;
     }
     if (replies.length)
-      await commentWithFiles(issue.number, replies.flatMap(r => r.files), uploaded => repliesComment(replies, postLink(thread.id), uploaded));
+      await commentWithFiles(issue.number, replies.flatMap(r => r.files), uploaded => repliesComment(replies, postLink(thread.id), uploaded), true);
     issue.body = writeMarker(issue.body, 'synced', last);
     await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
   }
@@ -458,19 +473,16 @@ async function run({ github, context, core, gh = runGh }) {
     await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
   }
 
-  // 4. Issues filed before attachments were uploaded get their post's, a few per run.
+  // 4. Issues without their post's attachments yet (filed before uploads worked, or an upload failed) get them, a few per run; after
+  // a failed upload the rest wait for the next run.
   let backfilled = 0;
   for (const [postId, issue] of issueOfPost) {
-    if (backfilled >= MAX_BACKFILL)
+    if (backfilled >= MAX_BACKFILL || uploadFailed)
       break;
     if (readMarker(issue.body, 'files'))
       continue;
     backfilled++;
-    const files = await downloadAttachments(await discord(token, 'GET', `/channels/${postId}/messages/${postId}`, null, true), dir, core);
-    if (files.length)
-      await commentWithFiles(issue.number, files, uploaded => `Attachments of the Discord post:\n\n${filesMarkdown(files, uploaded)}`);
-    issue.body = writeMarker(issue.body, 'files', 'given');
-    await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
+    await giveFiles(postId, issue, await discord(token, 'GET', `/channels/${postId}/messages/${postId}`, null, true));
   }
   fs.rmSync(dir, { recursive: true, force: true });
   core.info(`${posts.length} new post(s)`);

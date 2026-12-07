@@ -279,4 +279,19 @@ test('run: attachments are uploaded with the comment, earlier issues get theirs 
   await run();
   assert.ok(g.comments.at(-1).startsWith('New replies') && g.comments.at(-1).includes('reply.png (in Discord)'));
   assert.ok(g.warnings.some(w => w.includes('HTTP 403')));
+
+  // a post's attachments that cannot be uploaded wait: no comment, no marker, and they come once the upload works
+  const Q = fresh(40);
+  d.cdn.set('later.png', PNG);
+  d.posts.set(Q, [post(Q, { id: 'player' }, 'Lights flicker', { attachments: [file('later.png')] })]);
+  d.threads.push({ id: Q, parent_id: 'F', name: 'Lights', last_message_id: Q });
+  const comments = g.comments.length;
+  await run();
+  const later = g.issues.find(i => i.title === 'Lights');
+  assert.strictEqual(readMarker(later.body, 'files'), null);
+  assert.strictEqual(g.comments.length, comments);
+  g.ghFails = false;
+  await run();
+  assert.strictEqual(readMarker(later.body, 'files'), 'given');
+  assert.ok(g.comments.at(-1).includes(`![later.png](https://uploaded/${Q}-0-later.png)`));
 });

@@ -195,13 +195,14 @@ public static partial class GlobalProcs
     /// <summary>
     /// rust-g's <c>sound_len</c>: the duration of the file in deciseconds, as text. M4b audio slice 1: the length comes from the
     /// host's table (<see cref="SoundLengths"/>), which the sound tool reads from the files (M4b slice 2) where rust-g decodes them
-    /// in BYOND's resource folder; a file the table lacks gives null, which tg's callers report as
-    /// <c>"rustg_sound_length error: []"</c> (sounds.dm:255).
+    /// in BYOND's resource folder. rust-g never returns null: a path it cannot read (a file the table lacks, or text that is no
+    /// file, such as an SFX key like "screech") comes back as error text, which tg's <c>text2num</c> turns into null, so
+    /// <c>get_sound_length</c> returns null and raises nothing (sounds.dm:251-255).
     /// </summary>
     internal static string rustg_call_sound_len(object file_path)
     {
         float? length = SoundLengths.Length(file_path as string);
-        return length.HasValue ? length.Value.ToString("R", CultureInfo.InvariantCulture) : null;
+        return length.HasValue ? length.Value.ToString("R", CultureInfo.InvariantCulture) : "SoundLen: the host's sound index has no such file";
     }
 
     // tg: code/__DEFINES/rust_g.dm:528  #define rustg_sound_length_list(file_paths) json_decode(RUSTG_CALL(RUST_G, "sound_len_list")(json_encode(file_paths)))

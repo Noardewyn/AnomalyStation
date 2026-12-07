@@ -1,10 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Anomaly.Client.Shared;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
-/// <summary>DV720, DV721: the control presets. Default is the port's own keys, untouched; Classic TG is loaded by choice.</summary>
+/// <summary>DV720, DV721: the control presets. Default is the port's own keys, untouched; Classic TG (tg's own default keys) is loaded by choice.</summary>
 public class ControlPresetTests
 {
     private static Dictionary<string, string> KeysById(KeyBindings keys) =>
@@ -39,41 +40,54 @@ public class ControlPresetTests
         Assert.Equal(before.ToText(), read.ToText());
     }
 
-    // The keys of KeyBindings.Defaults() before the SS14-style defaults, written out for the actions that still exist.
-    private const string EarlierKeys =
-        "move_forward=W,Up;move_back=S,Down;move_left=A,Left;move_right=D,Right;rest=U;toggle_move_intent=C;toggle_combat_mode=F;"
-        + "primary_click=MouseLeft;secondary_click=MouseRight;middle_click=MouseMiddle;drop_item=Q;throw_mode=R;swap_hand=X;"
-        + "activate_in_hand=Z;quick_equip=E;hold_throw=;cursor_mode=Tab;examine=V;stop_pulling=Delete;pull=H;resist=B;say=T;radio=Y;"
-        + "me=M;ooc=O;pray=P;emote_wheel=J;chat_window=Shift_T;view_pet_commands=Shift;close_windows=Shift_Escape;"
-        + "inventory=I;push_to_talk=N;push_to_talk_typing=Alt;move_up_level=Space;move_down_level=Ctrl;"
-        + "action_button1=Key1,Kp1;action_button2=Key2,Kp2;action_button3=Key3,Kp3;action_button4=Key4,Kp4;action_button5=Key5,Kp5;"
-        + "action_button6=Key6,Kp6;action_button7=Key7,Kp7;action_button8=Key8,Kp8;action_button9=Key9,Kp9;console=Quoteleft;"
-        + "options=F10;dev_menu=Backslash;camera_mode=F1;third_person_view=F5;ceiling=F2;names=F3;debug_hud=F4;hide_interface=F6;"
-        + "flashlight=L;scoreboard=K;fullscreen=F12";
+    // tg's own default keys (code/datums/keybinding/*.dm at tgstation 1d99bd7f) for every action the game has a counterpart for, written by action.
+    // A key tg binds with a modifier is written as the port names it (Shift_E, Ctrl_Key1).
+    private static readonly (PlayAction Action, string[] Keys)[] TgKeys =
+    {
+        (PlayAction.MoveForward, new[] { "W", "Up" }), (PlayAction.MoveBack, new[] { "S", "Down" }),
+        (PlayAction.MoveLeft, new[] { "A", "Left" }), (PlayAction.MoveRight, new[] { "D", "Right" }),
+        (PlayAction.MoveUpLevel, new[] { "Pageup" }), (PlayAction.MoveDownLevel, new[] { "Pagedown" }), // zlevel_upwards, zlevel_downwards
+        (PlayAction.Rest, new[] { "U" }), (PlayAction.ToggleMoveIntent, new[] { "C" }), (PlayAction.ToggleCombatMode, new[] { "F" }),
+        (PlayAction.ThrowMode, new[] { "R" }), (PlayAction.HoldThrow, new[] { "Space" }), (PlayAction.ViewPetCommands, new[] { "Shift" }),
+        (PlayAction.Resist, new[] { "B" }), (PlayAction.StopPulling, new[] { "H", "Delete" }),
+        (PlayAction.SwapHand, new[] { "X" }), (PlayAction.ActivateInHand, new[] { "Z" }), (PlayAction.DropItem, new[] { "Q" }),
+        (PlayAction.QuickEquip, new[] { "E" }), (PlayAction.QuickEquipBelt, new[] { "Shift_E" }), (PlayAction.QuickEquipBag, new[] { "Shift_B" }),
+        (PlayAction.QuickEquipSuitStorage, new[] { "Shift_Q" }), (PlayAction.QuickEquipLeftPocket, new[] { "Ctrl_Key1" }),
+        (PlayAction.QuickEquipRightPocket, new[] { "Ctrl_Key2" }),
+        (PlayAction.Say, new[] { "T" }), (PlayAction.Radio, new[] { "Y" }), (PlayAction.Ooc, new[] { "O" }), (PlayAction.Me, new[] { "M" }),
+        (PlayAction.Pray, new[] { "P" }),
+        (PlayAction.Fullscreen, new[] { "F11" }), (PlayAction.HideInterface, new[] { "F12" }), (PlayAction.CloseWindows, new[] { "Home" }),
+        // tg's clicks with a modifier: examine on Shift, pull on Ctrl (click.dm lines 87 to 112)
+        (PlayAction.Examine, new[] { "Shift_MouseLeft" }), (PlayAction.Pull, new[] { "Ctrl_MouseLeft" }),
+    };
 
     [Fact]
-    public void ClassicTgIsTheEarlierKeySetAndNoKeyServesTwoActions()
+    public void ClassicTgHasTgsOwnKeysAndNoKeyServesTwoActions()
     {
         KeyBindings classic = KeyBindings.ClassicTg();
-        Dictionary<string, string> keys = KeysById(classic);
-        foreach (string[] pair in EarlierKeys.Split(';').Select(pair => pair.Split('=')))
-            Assert.True(pair[1] == keys[pair[0]], $"{pair[0]}: expected '{pair[1]}', got '{keys[pair[0]]}'");
-        // the newer actions whose default key an earlier action takes back are left unbound
-        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu, PlayAction.Hotbar1, PlayAction.Hotbar9, PlayAction.SlotSuitStorage, PlayAction.SlotRightPocket })
+        foreach ((PlayAction action, string[] keys) in TgKeys)
+            Assert.True(keys.SequenceEqual(classic.KeysOf(action)), $"{action}: expected '{string.Join(',', keys)}', got '{string.Join(',', classic.KeysOf(action))}'");
+        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+            foreach (string key in classic.KeysOf(action))
+                Assert.True(KeyBindings.IsValidKeyName(key), $"{action}: '{key}' is not a key name");
+        // the port's actions on the keys tg uses for something else are left for the player to bind (tg's E, M, L and K)
+        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu })
             Assert.Empty(classic.KeysOf(freed));
-        // the others keep the default: the belt hotbar's cell 0 keeps its key (the slot keys have none on 7 to 0)
+        // the number row stays the hotbar's and the slots' (tg has combat mode there, which the game has no key for), the action buttons on Shift
+        Assert.Equal(new[] { "Key1", "Kp1" }, classic.KeysOf(PlayAction.Hotbar1));
         Assert.Equal(new[] { "Key0", "Kp0" }, classic.KeysOf(PlayAction.Hotbar10));
-        classic.SlotKeysLive = true;
-        Assert.Null(classic.LiveActionOf("Key0"));
+        Assert.Equal(new[] { "Shift_Key1" }, classic.KeysOf(PlayAction.ActionButton1));
         Assert.Equal(new[] { "Alt_E" }, classic.KeysOf(PlayAction.AltInteract));
-        Assert.Equal(new[] { "Shift_E" }, classic.KeysOf(PlayAction.QuickEquipBelt));
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, classic.KeysOf(PlayAction.QuickTransfer));
         var seen = new HashSet<string>();
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in classic.KeysOf(action))
                 Assert.True(seen.Add(key) || KeyBindings.SharesKeys(action, classic.ActionOf(key).Value), key + " is bound twice");
-        Assert.Equal(PlayAction.Examine, classic.ActionOfPress("V", shift: false));
-        Assert.Equal(PlayAction.PrimaryClick, classic.ActionOfPress("MouseLeft", shift: true)); // Shift held to run still clicks
+        // a press finds tg's action: Ctrl+1 is the left pocket, not the hotbar's cell 1, and the plain key is still the cell
+        Assert.Equal(PlayAction.QuickEquipLeftPocket, classic.ActionOfPress("Key1", shift: false, ctrl: true));
+        Assert.Equal(PlayAction.Hotbar1, classic.ActionOfPress("Key1", shift: false));
+        Assert.Equal(PlayAction.Examine, classic.ActionOfPress("MouseLeft", shift: true));
+        Assert.Equal(PlayAction.PrimaryClick, classic.ActionOfPress("MouseLeft", shift: false));
     }
 
     // DV722
@@ -94,22 +108,78 @@ public class ControlPresetTests
         Assert.Empty(read.Bindings.KeysOf(PlayAction.MiddleClick));
     }
 
-    // DV722: the Settings capture's rule (what OptionsPanel asks of a mouse press, not Bind): Point takes the plain middle button, never the left
-    // or right one, which are the primary and secondary clicks, nor a modified middle press (Shift with the middle click already points)
+    // DV722: the Settings capture's rule (what OptionsPanel asks of a mouse press, not Bind): Point takes the middle button, plain or with Shift
+    // (SS14's key), never the left or right one, which are the primary and secondary clicks, nor Ctrl with the middle button
     [Fact]
-    public void TheCaptureTakesThePlainMiddleButtonForPointAndNoOtherButton()
+    public void TheCaptureTakesTheMiddleButtonWithOrWithoutShiftForPointAndNoOtherButton()
     {
         Assert.Equal("MouseMiddle", KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: false, ctrl: false));
         Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseLeft", shift: false, ctrl: false));
         Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseRight", shift: false, ctrl: false));
-        Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: true, ctrl: false));
+        Assert.Equal("Shift_MouseMiddle", KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: true, ctrl: false));
         Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: false, ctrl: true));
+        Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: true, ctrl: true));
         Assert.Equal("MouseMiddle", KeyBindings.MouseBindingName(PlayAction.MiddleClick, "MouseMiddle", shift: false, ctrl: false)); // as before
         Assert.Empty(KeyBindings.Defaults().KeysOf(PlayAction.Point)); // still unbound by default
     }
 
+    // the keys page lists every action once, and the inventory keys of the server's mode only (the belt hotbar's ten or the slot keys' six), the other
+    // mode's staying bound and reachable by the page's switch
+    [Fact]
+    public void TheKeysPageListsTheInventoryKeysOfTheModeInUseAndEveryActionIsReachable()
+    {
+        KeyBindings keys = KeyBindings.Defaults();
+        keys.SlotKeysLive = false;
+        Assert.True(keys.Listed(PlayAction.Hotbar1, bothModes: false));
+        Assert.True(keys.Listed(PlayAction.Hotbar10, bothModes: false));
+        Assert.False(keys.Listed(PlayAction.SlotBelt, bothModes: false));
+        Assert.True(keys.Listed(PlayAction.SlotBelt, bothModes: true));
+        Assert.True(keys.Listed(PlayAction.Point, bothModes: false)); // any other action, always
+        keys.SlotKeysLive = true;
+        Assert.False(keys.Listed(PlayAction.Hotbar1, bothModes: false));
+        Assert.True(keys.Listed(PlayAction.SlotBelt, bothModes: false));
+        Assert.True(keys.Listed(PlayAction.Hotbar1, bothModes: true));
+        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        {
+            keys.SlotKeysLive = false;
+            bool first = keys.Listed(action, bothModes: false);
+            keys.SlotKeysLive = true;
+            Assert.True(first || keys.Listed(action, bothModes: false), action.ToString()); // listed in one mode or the other
+        }
+    }
+
+    // DV722: Point on Shift with the middle button, in any preset the player binds it and in SS14 faithful by default; the plain middle click stays the swap of hands
+    [Fact]
+    public void PointOnShiftMiddleLeavesThePlainMiddleClickToTheSwapOfHandsAndSurvivesTheFile()
+    {
+        KeyBindings keys = KeyBindings.Defaults();
+        Assert.Null(keys.Bind(PlayAction.Point, "Shift_MouseMiddle"));
+        Assert.Equal(PlayAction.MiddleClick, keys.ActionOf("MouseMiddle"));
+        (PlayAction? shifted, bool ownShift, bool ownCtrl) = keys.MatchPress("MouseMiddle", shift: true);
+        Assert.Equal(PlayAction.Point, shifted);
+        Assert.True(ownShift);
+        Assert.False(ownCtrl);
+        Assert.Equal(PlayAction.MiddleClick, keys.MatchPress("MouseMiddle", shift: false).Action);
+
+        var options = new PlayOptions();
+        options.Bindings.Bind(PlayAction.Point, "Shift_MouseMiddle");
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.Equal(new[] { "Shift_MouseMiddle" }, read.Bindings.KeysOf(PlayAction.Point));
+
+        KeyBindings ss14 = KeyBindings.Ss14();
+        Assert.Equal(new[] { "Shift_MouseMiddle" }, ss14.KeysOf(PlayAction.Point));
+        Assert.Equal(new[] { "MouseMiddle" }, ss14.KeysOf(PlayAction.MiddleClick));
+        Assert.Equal(new[] { "Shift_MouseLeft" }, ss14.KeysOf(PlayAction.Examine)); // SS14's ExamineEntity
+        Assert.Empty(ss14.KeysOf(PlayAction.QuickTransfer)); // SS14 has no quick transfer: Ctrl+click is only its pull
+        Assert.Equal(new[] { "Ctrl_MouseLeft" }, ss14.KeysOf(PlayAction.Pull));
+        Assert.Equal(new[] { "Ctrl_MouseLeft" }, KeyBindings.ClassicTg().KeysOf(PlayAction.QuickTransfer)); // the other presets keep it
+        Assert.Equal(new[] { "Ctrl_MouseLeft" }, KeyBindings.Defaults().KeysOf(PlayAction.QuickTransfer));
+        Assert.Empty(KeyBindings.ClassicTg().KeysOf(PlayAction.Point)); // the other presets keep Shift with the middle click as tg's own point
+    }
+
     [Theory]
     [InlineData(ControlPreset.ClassicTg, "classic_tg")]
+    [InlineData(ControlPreset.Ss14, "ss14")] // DV871
     public void AChosenPresetLoadsItsKeysAndSurvivesTheFile(ControlPreset preset, string id)
     {
         var options = new PlayOptions();
@@ -136,7 +206,7 @@ public class ControlPresetTests
         PlayOptions read = PlayOptions.Parse(options.ToText());
         Assert.Equal(ControlPreset.ClassicTg, read.ControlPreset);
         Assert.Equal(new[] { "Apostrophe" }, read.Bindings.KeysOf(PlayAction.Rest));
-        Assert.Equal(new[] { "V" }, read.Bindings.KeysOf(PlayAction.Examine));
+        Assert.Equal(new[] { "Shift_MouseLeft" }, read.Bindings.KeysOf(PlayAction.Examine));
         Assert.True(read.FreeCursorHold);
     }
 
@@ -154,7 +224,7 @@ public class ControlPresetTests
         Assert.Single(errors);
     }
 
-    // DV724: interact to sit comes with the SS14-style preset and goes with Classic TG; DV723: use in hand stays on with both; a player's own change is kept
+    // DV723, DV724: the SS14-style preset's fill-ins come with it, and go with Classic TG; a player's own change on top is kept
     [Fact]
     public void TheFillInsFollowThePresetAndThePlayersOwnChangeIsKept()
     {
@@ -164,17 +234,17 @@ public class ControlPresetTests
         Assert.DoesNotContain("\nuse_in_hand=", options.ToText());
         Assert.DoesNotContain("interact_to_sit", options.ToText());
         options.LoadControlPreset(ControlPreset.ClassicTg);
-        Assert.Equal(PlayOptions.Ss14FillInsByDefault, options.UseInHandOnSelf);
+        Assert.False(options.UseInHandOnSelf);
         Assert.False(options.InteractToSit);
         options.InteractToSit = true; // the player's own choice on top of Classic TG
         var errors = new List<string>();
         PlayOptions read = PlayOptions.Parse(options.ToText(), errors);
         Assert.Empty(errors);
         Assert.Equal(ControlPreset.ClassicTg, read.ControlPreset);
-        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf); // not set by hand: on with Classic TG too
+        Assert.False(read.UseInHandOnSelf);
         Assert.True(read.InteractToSit);
         read.LoadControlPreset(ControlPreset.Default);
-        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf);
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf); // not set by hand: it follows the preset
         Assert.True(read.InteractToSit); // set by hand (true): it stays as the player set it
         Assert.False(PlayOptions.Parse("use_in_hand=item\n", errors).UseInHandOnSelf);
         Assert.Empty(errors);
@@ -198,17 +268,18 @@ public class ControlPresetTests
         Assert.False(read.FreeCursorHold); // independent of the preset
     }
 
-    // DV724: interact to sit is on with the SS14-style preset, which a new player has, and off with Classic TG; DV723: use in hand is on with both
+    // DV723, DV724: the fill-ins are on with the SS14-style preset, which a new player has, and with SS14 faithful, and off with Classic TG
     [Fact]
-    public void TheFillInsAreOnForSs14StyleAndANewPlayerAndUseInHandAlsoForClassicTg()
+    public void TheFillInsAreOnForSs14StyleAndANewPlayerAndOffForClassicTg()
     {
         Assert.True(PlayOptions.FillInsOf(ControlPreset.Default));
         Assert.False(PlayOptions.FillInsOf(ControlPreset.ClassicTg));
         var player = new PlayOptions();
         Assert.True(player.UseInHandOnSelf && player.InteractToSit);
         player.LoadControlPreset(ControlPreset.ClassicTg);
-        Assert.True(player.UseInHandOnSelf);
-        Assert.False(player.InteractToSit);
+        Assert.False(player.UseInHandOnSelf || player.InteractToSit);
+        player.LoadControlPreset(ControlPreset.Ss14);
+        Assert.True(player.UseInHandOnSelf && player.InteractToSit);
     }
 
     // DV720: each preset keeps the player's own keys; switching never throws them away
@@ -277,5 +348,105 @@ public class ControlPresetTests
         Assert.Single(errors);
         Assert.Equal(ControlPreset.Default, read.ControlPreset);
         Assert.Equal(new[] { "Apostrophe" }, read.Bindings.KeysOf(PlayAction.Rest));
+    }
+
+    // DV871: the SS14 faithful preset
+    [Fact]
+    public void Ss14FaithfulHasSs14sKeysAndNumbersUseTheAbilityRow()
+    {
+        KeyBindings b = KeyBindings.Ss14();
+        Assert.Equal(new[] { "W" }, b.KeysOf(PlayAction.MoveForward));
+        Assert.Equal(new[] { "Shift_F" }, b.KeysOf(PlayAction.QuickEquipLeftPocket));
+        Assert.Equal(new[] { "Shift_G" }, b.KeysOf(PlayAction.QuickEquipRightPocket));
+        Assert.Equal(new[] { "Shift_H" }, b.KeysOf(PlayAction.QuickEquipSuitStorage));
+        Assert.Equal(new[] { "H" }, b.KeysOf(PlayAction.StopPulling));
+        Assert.Equal(new[] { "V" }, b.KeysOf(PlayAction.OpenBackpack));
+        Assert.Equal(new[] { "Shift_V" }, b.KeysOf(PlayAction.OpenBelt));
+        Assert.Equal("Shift_Key1", b.KeysOf(PlayAction.PreviousAbilityPage).Single());
+        Assert.Equal("Shift_Key2", b.KeysOf(PlayAction.NextAbilityPage).Single());
+        for (int n = 1; n <= 9; n++)
+        {
+            Assert.Equal(PlayAction.ActionButton1 + (byte)(n - 1), b.ActionOf("Key" + n));
+            Assert.Equal(new[] { "Key" + n }, b.KeysOf(PlayAction.ActionButton1 + (byte)(n - 1)));
+        }
+        for (int slot = 0; slot < 10; slot++)
+            Assert.Empty(b.KeysOf(PlayAction.Hotbar1 + (byte)slot));
+        foreach (string key in new[] { "Shift_F", "Shift_G", "Shift_H", "Shift_V", "V", "H", "Shift_Key1", "Shift_Key2" })
+            Assert.Equal(1, Enum.GetValues<PlayAction>().Count(a => b.KeysOf(a).Contains(key)));
+        Assert.True(PlayOptions.FillInsOf(ControlPreset.Ss14));
+    }
+
+    // the Keybinds page's per-row buttons
+    [Fact]
+    public void RestoreStockPutsAnActionBackAndTakesTheKeysFromWhoHoldsThemNow()
+    {
+        KeyBindings b = KeyBindings.Defaults();
+        KeyBindings stock = KeyBindings.Defaults();
+        string[] pull = stock.KeysOf(PlayAction.Say).ToArray();
+        b.Set(PlayAction.Say, "Apostrophe");
+        b.Claim(PlayAction.Rest, pull); // another action took Say's keys
+        List<PlayAction> losers = b.RestoreStock(PlayAction.Say, stock);
+        Assert.Equal(pull, b.KeysOf(PlayAction.Say));
+        Assert.Equal(new[] { PlayAction.Rest }, losers);
+        Assert.Empty(b.KeysOf(PlayAction.Rest));
+        Assert.Empty(b.RestoreStock(PlayAction.Say, stock)); // nothing to take the second time
+    }
+
+    [Fact]
+    public void UnbindEmptiesOnlyThatAction()
+    {
+        KeyBindings b = KeyBindings.ClassicTg();
+        string[] before = b.KeysOf(PlayAction.Rest).ToArray();
+        b.Unbind(PlayAction.Say);
+        Assert.Empty(b.KeysOf(PlayAction.Say));
+        Assert.Equal(before, b.KeysOf(PlayAction.Rest));
+        var options = new PlayOptions();
+        options.Bindings.Unbind(PlayAction.Say);
+        Assert.Empty(PlayOptions.Parse(options.ToText()).Bindings.KeysOf(PlayAction.Say)); // an unbound action stays unbound in the file
+    }
+
+    // DV871: the keys for the escape menu's entries, and the walk key's hold
+    [Fact]
+    public void AdminHelpCharacterAndEscapeMenuKeysFollowThePresets()
+    {
+        foreach (PlayAction action in new[] { PlayAction.AdminHelp, PlayAction.CharacterMenu, PlayAction.EscapeMenu })
+            Assert.Empty(KeyBindings.Defaults().KeysOf(action)); // the default keys do not change
+        KeyBindings classic = KeyBindings.ClassicTg(), ss14 = KeyBindings.Ss14();
+        Assert.Equal(new[] { "F1" }, classic.KeysOf(PlayAction.AdminHelp)); // tg's admin_help
+        Assert.Empty(classic.KeysOf(PlayAction.CameraMode)); // which took F1 from the dev camera mode
+        Assert.Empty(classic.KeysOf(PlayAction.CharacterMenu));
+        Assert.Empty(classic.KeysOf(PlayAction.EscapeMenu));
+        Assert.Equal(new[] { "F1" }, ss14.KeysOf(PlayAction.AdminHelp));
+        Assert.Equal(new[] { "U" }, ss14.KeysOf(PlayAction.CharacterMenu));
+        Assert.Equal(new[] { "F10" }, ss14.KeysOf(PlayAction.EscapeMenu));
+        Assert.Empty(ss14.KeysOf(PlayAction.Options)); // SS14 has no separate options key
+        Assert.Empty(ss14.KeysOf(PlayAction.Flashlight));
+        Assert.Equal(new[] { "C" }, ss14.KeysOf(PlayAction.Rest)); // SS14's ToggleKnockdown stays
+        foreach (KeyBindings layout in new[] { classic, ss14 })
+            foreach (string key in new[] { "F1", "U", "F10" })
+                Assert.True(Enum.GetValues<PlayAction>().Count(a => layout.KeysOf(a).Contains(key)) <= 1);
+    }
+
+    [Fact]
+    public void TheWalkKeyHoldsInClassicTgAndSs14FaithfulUnlessThePlayerSetsItAndSurvivesTheFile()
+    {
+        var options = new PlayOptions();
+        Assert.False(options.WalkHold);
+        options.LoadControlPreset(ControlPreset.Ss14);
+        Assert.True(options.WalkHold);
+        Assert.DoesNotContain("walk_key", options.ToText()); // it follows the preset until set by hand
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.True(options.WalkHold); // /tg/'s C is a hold
+        options.LoadControlPreset(ControlPreset.Default);
+        Assert.False(options.WalkHold);
+        options.WalkHold = false; // by hand
+        options.LoadControlPreset(ControlPreset.Ss14);
+        Assert.False(options.WalkHold);
+        options.WalkHold = true;
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.True(read.WalkHold);
+        var errors = new List<string>();
+        PlayOptions.Parse("walk_key=sideways\n", errors);
+        Assert.Single(errors);
     }
 }

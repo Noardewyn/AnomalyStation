@@ -160,10 +160,12 @@ public static class StorageColumn
     /// <see cref="UiTokens.StorageMaxCells"/>), its items in tg's order from the first; the room as tg counts it ("14 / 21"). A locked storage is a
     /// header reading "Locked" with no cells; a storage whose contents tg hides has no panel. With the slot keys (<paramref name="onBar"/> null) the belt has
     /// a full panel, as the backpack has (ui-overhaul.md section 10); with the belt hotbar a panel only for its slots beyond the bar's seven cells,
-    /// holding the items no bar cell shows (<paramref name="onBar"/>, <see cref="BeltOnBar"/>), titled with the belt's name.
+    /// holding the items no bar cell shows (<paramref name="onBar"/>, <see cref="BeltOnBar"/>), titled with the belt's name. DV809: the belt the
+    /// compact view has open (<paramref name="open"/>) is the exception, a panel of all its slots: its first seven are the bar's cells in the bar's
+    /// order (a drop on one wishes for that cell), the items no cell shows follow.
     /// Slice 4C-2: the other container's panel (<see cref="StoragePlace.Other"/>) is always the last, the one <see cref="Layout"/> pins.
     /// </summary>
-    public static List<StoragePanel> Panels(IReadOnlyList<CarriedStorage> storages, IReadOnlyList<long> onBar = null)
+    public static List<StoragePanel> Panels(IReadOnlyList<CarriedStorage> storages, IReadOnlyList<long> onBar = null, long open = 0)
     {
         var panels = new List<StoragePanel>();
         StoragePanel other = null;
@@ -180,13 +182,33 @@ public static class StorageColumn
                     panels.Add(locked);
                 continue;
             }
-            bool barBelt = s.Place == StoragePlace.Belt && onBar != null; // the belt hotbar's belt: its first seven slots are bar cells
+            bool barBelt = s.Place == StoragePlace.Belt && onBar != null && s.Entity != open; // the belt hotbar's belt: its first seven slots are bar cells
             var items = new List<(StorageItem Item, int Wish)>();
-            for (int i = 0; i < s.Items.Count; i++)
+            if (s.Place == StoragePlace.Belt && onBar != null && s.Entity == open)
             {
-                if (!barBelt || !System.Linq.Enumerable.Contains(onBar, s.Items[i].Entity))
-                    // the belt hotbar's belt wish is a bar cell (DV693, DV696): its panel's cells, which are off the bar, wish for none
-                    items.Add((s.Items[i], barBelt ? 0 : i + 1));
+                // the opened belt in full: the bar's cells first, each with its item (none for an empty cell, or an item out of it in a hand)
+                for (int cell = 0; cell < Math.Min(onBar.Count, s.Slots); cell++)
+                    items.Add((onBar[cell] == 0 ? default : System.Linq.Enumerable.FirstOrDefault(s.Items, item => item.Entity == onBar[cell]), cell + 1));
+                // the items no cell of the panel shows: none of the bar's cells holds them, or the cell is past the belt's slots (a small belt's item the
+                // bar's reconcile put in cell 6 or 7 while another cell's item was out in a hand)
+                for (int i = 0; i < s.Items.Count; i++)
+                {
+                    int cell = -1;
+                    for (int c = 0; c < onBar.Count && cell < 0; c++)
+                        if (onBar[c] == s.Items[i].Entity)
+                            cell = c;
+                    if (cell < 0 || cell >= s.Slots)
+                        items.Add((s.Items[i], 0));
+                }
+            }
+            else
+            {
+                for (int i = 0; i < s.Items.Count; i++)
+                {
+                    if (!barBelt || !System.Linq.Enumerable.Contains(onBar, s.Items[i].Entity))
+                        // the belt hotbar's belt wish is a bar cell (DV693, DV696): its panel's cells, which are off the bar, wish for none
+                        items.Add((s.Items[i], barBelt ? 0 : i + 1));
+                }
             }
             int slots = barBelt ? s.Slots - HotbarMessage.BeltCells : s.Slots;
             int count = Math.Min(UiTokens.StorageMaxCells, Math.Max(slots, items.Count));

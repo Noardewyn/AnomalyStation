@@ -86,9 +86,11 @@ public class InducerGameplayTests(ITestOutputHelper output)
             return look == null ? null : catalog.Find(replica.ResolveResource(look.Icon), replica.ResolveString(look.IconState), OverlaysOf(look))?.Id;
         }
 
-        // the cell drained (the test hook leaves 1 J): the equipment and the lights off at tg's thresholds (the environment comes
-        // back with the first charge the grid gives), the APC drawn as tg draws it
-        In(w, () => apc.cell.charge = 1);
+        // the cell drained below tg's lighting threshold: the equipment and the lights off, the environment on, the APC drawn as tg
+        // draws it. 2 % rather than empty: an empty cell turns the environment off too until the grid's charge reaches the APC,
+        // and the station grid at this point may have no surplus left for it for several cycles. 2 % stays below 15 % even with
+        // the grid charging at its capped rate (50 kJ a cycle) for all 8 seconds, and above 0 with the APC's own draw.
+        In(w, () => apc.cell.charge = apc.cell.maxcharge * 0.02f);
         w.Run(8 * Second);
         In(w, () => Assert.Equal((1f, 1f, 3f), (Dm.num(apc.equipment), apc.lighting, apc.environ)));
         string drainedModel = ModelOf(apc);

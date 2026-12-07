@@ -37,6 +37,26 @@ public partial class CameraRig : Node3D
         }
     }
 
+    /// <summary>
+    /// DEVIATION(DV786): the docked bar pushes the view: its middle is <paramref name="shift"/> window heights right of the window's (0: centred). The
+    /// lens is shifted, an off-axis frustum of the same vertical field of view, so the camera's forward, and every pick through the pointer, is drawn
+    /// in the view's middle; the window's height stays the view's, so nothing is squeezed. The world under the bar is covered by its opaque ground.
+    /// </summary>
+    public void SetLensShift(float shift)
+    {
+        if (_camera == null || _camera.Projection == Camera3D.ProjectionType.Orthogonal) // the map editor's top view is its own
+            return;
+        if (shift == 0f)
+        {
+            if (_camera.Projection == Camera3D.ProjectionType.Frustum)
+                _camera.Projection = Camera3D.ProjectionType.Perspective;
+            return;
+        }
+        // the frustum's height at the near plane is the field of view's; the window's middle is `offset` from the forward axis there
+        float size = 2f * _camera.Near * Mathf.Tan(Mathf.DegToRad(_camera.Fov) / 2f);
+        (_camera.Projection, _camera.KeepAspect, _camera.Size, _camera.FrustumOffset) = (Camera3D.ProjectionType.Frustum, Camera3D.KeepAspectEnum.Height, size, new Vector2(-shift * size, 0f));
+    }
+
     public CameraMode Mode { get; private set; } = CameraMode.FirstPerson;
 
     public float Yaw { get; set; }

@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Server.Tests.Client.Render;
@@ -16,6 +17,50 @@ public sealed class HudArtCollection;
 [Collection(nameof(HudArtTests))]
 public class HudArtTests
 {
+    [RealIconsFact]
+    public void Detached_hand_plaques_match_their_themed_siblings_pixel_for_pixel_in_silhouette()
+    {
+        var library = RealIcons.NewLibrary();
+        foreach (string sheet in new[] { Midnight, Plasmafire, "icons/hud/screen_operative.dmi" })
+        {
+            Assert.True(library.TryGetIcon(sheet, out IIcon icon), sheet);
+            foreach ((string action, string sibling) in new[] { ("act_drop", "act_rest"), ("act_swap", "act_resist") })
+            {
+                Assert.True(icon.TryGetState(action, out IIconState originalState));
+                Assert.True(icon.TryGetState(sibling, out IIconState siblingState));
+                Raster source = originalState.Get(0, 0), template = siblingState.Get(0, 0);
+                var repaired = HudArt.ShortPlaque(source, template);
+                Assert.True(repaired.HasValue, $"{sheet} {action}");
+                (Raster picture, HudRect bounds) = repaired.Value;
+                Assert.Equal(sheet.Contains("operative") ? (30f, 14f) : (32f, 15f), (bounds.Width, bounds.Height));
+                var nativeColors = new HashSet<uint>();
+                for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                {
+                    nativeColors.Add(source.Get(x, y));
+                    nativeColors.Add(template.Get(x, y));
+                    uint originalAlpha = template.Get(x, y) & 0xff, repairedAlpha = picture.Get(x, y) & 0xff;
+                    Assert.Equal(originalAlpha == 0, repairedAlpha == 0);
+                    Assert.Equal(originalAlpha >= BillboardMath.PickAlpha, repairedAlpha >= BillboardMath.PickAlpha);
+                }
+                Assert.False(template.Pixels.SequenceEqual(picture.Pixels));
+                for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                    Assert.Contains(picture.Get(x, y), nativeColors);
+                HudRect place = HudFrame.FitArt(new HudRect(5, 5, 40, 20), (bounds.Width, bounds.Height));
+                HudRect texture = HudFrame.KeyPicture(place, bounds, picture.Width, picture.Height, 0, 0);
+                var picker = new HudPicker(new PlaqueSurface(new HudDrawn(1, texture, picture, 0, 0)));
+                Assert.Equal(1, picker.PickScreen(place.Left + place.Width / 2, place.Top + place.Height / 2).Id);
+                Assert.False(picker.PickScreen(place.Left + .1f, place.Top + .1f).IsHit);
+            }
+        }
+    }
+
+    private sealed class PlaqueSurface(HudDrawn plaque) : IHudSurface
+    {
+        public void Collect(List<HudDrawn> drawn) => drawn.Add(plaque);
+    }
+
     private const string Midnight = "icons/hud/screen_midnight.dmi", Plasmafire = "icons/hud/screen_plasmafire.dmi", Retro = "icons/hud/screen_retro.dmi";
 
     private static readonly (UiTheme Theme, string Sheet)[] Styles =
@@ -37,7 +82,7 @@ public class HudArtTests
     [Fact]
     public void Classic_and_a_theme_without_a_tg_sheet_keep_the_servers_sheet_and_other_sheets_are_never_touched()
     {
-        foreach (UiTheme theme in new[] { UiTheme.Classic, UiTheme.Ss14Neutral, UiTheme.GraphiteEmber })
+        foreach (UiTheme theme in new[] { UiTheme.Classic, UiTheme.Ss14Neutral })
         {
             foreach ((UiTheme _, string sent) in Styles)
                 Assert.Equal(sent, HudArt.SheetFor(sent, theme));
@@ -70,7 +115,9 @@ public class HudArtTests
             Assert.Equal(Plasmafire, HudArt.Sheet(Midnight));
             Assert.Equal("plasmafire", HudArt.TooltipTheme("midnight"));
             InterfaceThemes.Current = UiTheme.GraphiteEmber;
-            Assert.Equal(Midnight, HudArt.Sheet(Midnight));
+            foreach ((UiTheme _, string sent) in Styles)
+                Assert.Equal(HudArt.GraphiteEmberSheet, HudArt.Sheet(sent));
+            Assert.Equal("midnight", HudArt.TooltipTheme("midnight"));
             InterfaceThemes.Current = UiTheme.Classic;
             Assert.Equal(Retro, HudArt.Sheet(Retro));
             Assert.Equal("retro", HudArt.TooltipTheme("retro"));
@@ -78,6 +125,89 @@ public class HudArtTests
         finally
         {
             InterfaceThemes.Current = theme;
+        }
+    }
+
+    [Fact]
+    public void Graphite_Ember_loads_the_embedded_atlas_and_mirrors_only_its_hand_boxes()
+    {
+        UiTheme previous = InterfaceThemes.Current;
+        try
+        {
+            var files = new MemoryIconFiles();
+            AddSheet(files, Midnight, ("fallback", 0x112233ff));
+            var library = new IconLibrary(files) { SheetAlias = HudArt.Sheet };
+            InterfaceThemes.Current = UiTheme.GraphiteEmber;
+            Assert.True(library.TryGetIcon(Midnight, out IIcon icon));
+            var sheet = Assert.IsType<IconSheet>(icon);
+            using Stream png = typeof(IconLibrary).Assembly.GetManifestResourceStream("screen_graphite_ember.png");
+            using var bytes = new MemoryStream();
+            png.CopyTo(bytes);
+            Raster source = PngDecoder.Decode(bytes.ToArray());
+            // the atlas is drawn in tg's orientation, so its hand boxes load as every other sheet's do (DV212): mirrored
+            using Stream json = typeof(IconLibrary).Assembly.GetManifestResourceStream("screen_graphite_ember.json");
+            using var jsonText = new StreamReader(json);
+            Raster mirrored = PngDecoder.Decode(bytes.ToArray());
+            HandBoxes.Mirror(HudArt.GraphiteEmberSheet, IconSheet.Parse(jsonText.ReadToEnd(), mirrored), mirrored);
+            string[] handStates = { "hand_l", "hand_r", "lhandactive", "rhandactive" };
+
+            Assert.Equal(62, sheet.States.Count);
+            Assert.Equal(66, sheet.States.Sum(state => state.Frames));
+            Assert.Equal(new[] { 3d, 3d, 3d, 3d }, sheet.Find("act_sleep_flick").Delays);
+            Assert.Equal(new[] { 2d, 1d }, sheet.Find("act_resist_on").Delays);
+            foreach (IconState state in sheet.States)
+            {
+                Assert.True(sheet.TryGetState(state.Name, out IIconState pictures));
+                for (int frame = 0; frame < state.Frames; frame++)
+                {
+                    var (left, top, width, height) = state.Rects[frame];
+                    Raster picture = pictures.Get(0, frame);
+                    Raster expected = handStates.Contains(state.Name) ? mirrored : source;
+                    for (int y = 0; y < height; y++)
+                    for (int x = 0; x < width; x++)
+                        Assert.Equal(expected.Get(left + x, top + y), picture.Get(x, y));
+                }
+            }
+            foreach (string name in handStates)
+            {
+                var (left, top, width, height) = sheet.Find(name).Rects[0];
+                bool differs = false;
+                for (int y = 0; y < height && !differs; y++)
+                for (int x = 0; x < width && !differs; x++)
+                    differs = source.Get(left + x, top + y) != mirrored.Get(left + x, top + y);
+                Assert.True(differs, name); // the mirror changed the hand box, so the comparison above is not vacuous
+            }
+            Assert.True(sheet.TryGetState("fallback", out _));
+            InterfaceThemes.Current = UiTheme.Midnight;
+            Assert.True(library.TryGetIcon(Midnight, out IIcon midnight));
+            Assert.False(midnight.TryGetState("uniform", out _));
+        }
+        finally
+        {
+            InterfaceThemes.Current = previous;
+        }
+    }
+
+    [RealIconsFact]
+    public void Retro_keeps_its_native_storage_grid()
+    {
+        var library = RealIcons.NewLibrary();
+        var files = new DirectoryIconFiles(RealIcons.Root);
+        Assert.True(files.TryRead("icons/hud/screen_retro.json", out byte[] json));
+        Assert.True(files.TryRead("icons/hud/screen_retro.png", out byte[] png));
+        IconSheet native = IconSheet.Parse(System.Text.Encoding.UTF8.GetString(json), PngDecoder.Decode(png));
+
+        foreach (UiTheme theme in new[] { UiTheme.Classic, UiTheme.Retro })
+        {
+            library.SheetAlias = resource => HudArt.SheetFor(resource, theme);
+            Assert.True(library.TryGetIcon(theme == UiTheme.Classic ? Retro : Midnight, out IIcon retro));
+            foreach (string name in new[] { "storage_cell", "storage_corner_topleft", "storage_corner_topright",
+                "storage_corner_bottomleft", "storage_corner_bottomright", "storage_rowjoin_left", "storage_rowjoin_right" })
+            {
+                Assert.True(native.TryGetState(name, out IIconState from), name);
+                Assert.True(retro.TryGetState(name, out IIconState drawn), name);
+                Assert.Equal(from.Get(0, 0).Pixels, drawn.Get(0, 0).Pixels);
+            }
         }
     }
 
@@ -113,6 +243,8 @@ public class HudArtTests
             foreach (UiTheme theme in Enum.GetValues<UiTheme>().Append(UiTheme.Classic))
             {
                 InterfaceThemes.Current = theme;
+                if (theme == UiTheme.GraphiteEmber)
+                    continue; // The embedded atlas has its own pixel regression below.
                 var expected = Styles.Any(style => style.Theme == theme) ? theme : UiTheme.Midnight;
                 Assert.True(library.GetSheet(Midnight).TryGetState(LiveHud.BlankSlotState, out IIconState slot));
                 Assert.Equal(Tint(expected), slot.Get(0, 0).Get(0, 0));

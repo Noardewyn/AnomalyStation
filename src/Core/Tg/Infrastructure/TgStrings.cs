@@ -102,6 +102,7 @@ public static class TgStrings
         "config/admin_nicknames.json",
         // syndicate A2: the traitors' code words (generate_code_phrase, __HELPERS/names.dm: ION_FILE) and their employers' flavor
         // (TRAITOR_FLAVOR_FILE, datum_traitor.dm's pick_employer)
+        "strings/antagonist_flavor/heretic_influences.json",
         "strings/ion_laws.json", "strings/antagonist_flavor/traitor_flavor.json",
         "strings/antagonist_flavor/malfunction_flavor.json", // silicons SI8: the malfunctioning AI's flavor (malf_ai.dm:38)
         // the round-start command report's flavour text (datums/communications.dm:165, through pick_list_replacements; syndicate A3)

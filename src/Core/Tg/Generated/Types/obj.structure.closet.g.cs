@@ -4641,9 +4641,9 @@ public partial class obj_structure_closet_stasis
     }
 }
 
-// tg: code/modules/projectiles/projectile/magic.dm:259
-[DmPath("/obj/structure/closet/decay"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_closet_decay : obj_structure_closet
+// tg: code/modules/projectiles/projectile/magic.dm:259 (the var block of a hand-written class)
+[DmPath("/obj/structure/closet/decay")]
+public partial class obj_structure_closet_decay
 {
     public string weakened_icon = "decursed"; // tg: code/modules/projectiles/projectile/magic.dm:263
     public float auto_destroy = 1; // tg: code/modules/projectiles/projectile/magic.dm:264

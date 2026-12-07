@@ -236,6 +236,10 @@ internal sealed partial class Generator
         // A custom shuttle's default area is the area its blueprints made for it (custom.dm:12); the name is a typepath elsewhere in tg
         // (the ruin templates' default area).
         "/obj/docking_port/mobile/custom:default_area",
+        // The mob chain's back link is the mob behind it (mob_chain.dm:15) and the blob zombie's corpse is the human inside it
+        // (blob_zombie.dm:28); the names are typepaths elsewhere in tg (an outfit's back, a mob spawner's corpse).
+        "/datum/component/mob_chain:back",
+        "/mob/living/basic/blob_minion/zombie:corpse",
     };
 
     /// <summary>Typed vars that hold typepaths read from a list (rules 3.2, "typepaths read from a list": <c>Type</c>), which the V3

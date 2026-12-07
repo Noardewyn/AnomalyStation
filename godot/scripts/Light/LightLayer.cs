@@ -134,7 +134,7 @@ public partial class LightLayer : Node3D
     private ILightCells _cells;
     private int _levels;
     private readonly Dictionary<int, Level> _byZ = new();
-    private readonly Dictionary<long, (int X, int Y, int Z, LightState S)> _lit = new();
+    private readonly Dictionary<long, (int X, int Y, int Z, LightState S, bool CornerOnly)> _lit = new();
     private Level _active;
     // D325: the camera's multi-z stack (its lowest and highest level): the textures hold every level of it, a block of rows each
     private int _stackLow, _stackHigh;
@@ -413,7 +413,7 @@ public partial class LightLayer : Node3D
         LevelFor(z).Grid.SetSource(key, x, y, GridLight(FlashlightBeam.Presented(state)));
         bool live = !state.IsNone && state.On && state.Power != 0f && TgLightMath.OnGrid(state.System);
         if (live && key > 0)
-            _lit[key] = (x, y, z, state);
+            _lit[key] = (x, y, z, state, false);
         else
             _lit.Remove(key);
         LampChanged(key);
@@ -690,7 +690,7 @@ public partial class LightLayer : Node3D
             level.Grid.SetSource(e.Id, s.X, s.Y, GridLight(light));
         bool live = !light.IsNone && light.On && light.Power != 0f && TgLightMath.OnGrid(light.System);
         if (live)
-            _lit[e.Id] = (s.X, s.Y, s.Z, light);
+            _lit[e.Id] = (s.X, s.Y, s.Z, light, ShadowedLightSelector.UsesCornerLightOnly(e.TypePath));
         else
             _lit.Remove(e.Id);
         LampChanged(e.Id);
@@ -707,7 +707,7 @@ public partial class LightLayer : Node3D
             if (_byZ.TryGetValue(t.Z, out Level level))
                 level.Grid.SetSource(key, t.X, t.Y, t.Light);
             if (!t.Light.IsNone && t.Light.On && t.Light.Power != 0f && TgLightMath.OnGrid(t.Light.System))
-                _lit[key] = (t.X, t.Y, t.Z, t.Light);
+                _lit[key] = (t.X, t.Y, t.Z, t.Light, false);
             else
                 _lit.Remove(key);
             LampChanged(key);
@@ -1024,7 +1024,7 @@ public partial class LightLayer : Node3D
         {
             foreach ((long id, var at) in _lit)
             {
-                if (at.Z != z)
+                if (at.Z != z || at.CornerOnly)
                     continue;
                 LightState l = at.S;
                 if (l.Power <= 0f || l.System != TgLightMath.ComplexLight) // an overlay light (a flashlight) is the grid's and the camera's spot
@@ -1127,7 +1127,7 @@ public partial class LightLayer : Node3D
         }
         foreach ((long id, var at) in _lit)
         {
-            if (!InStack(at.Z) || FlashlightBeam.IsBeam(at.S)) // D325: the lamps of every level of the camera's stack
+            if (!InStack(at.Z) || at.CornerOnly || FlashlightBeam.IsBeam(at.S)) // D325: the lamps of every level of the camera's stack
                 continue;
             if (IsFire(id) && _fireLamps[ShadowedLightSelector.FireGroup(at.X, at.Y)] != id)
                 continue;
@@ -1300,7 +1300,7 @@ public partial class LightLayer : Node3D
     {
         if (!_dynamic)
             return;
-        if (!_lit.ContainsKey(id))
+        if (!_lit.TryGetValue(id, out var source) || source.CornerOnly)
         {
             RemoveLamp(id);
             return;

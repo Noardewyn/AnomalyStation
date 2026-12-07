@@ -124,7 +124,23 @@ public partial class datum_disease_wizarditis : datum_disease
                     if (Dm.truthy(length(targets)))
                     {
                         if (spell_is_ported(target_picked))
-                            await target_picked.Activate(pick(targets) as atom);
+                        {
+                            var cough_target = pick(targets) as atom;
+                            // DEVIATION(DV1003): Give this ownerless Swap or Lightning Bolt cast the afflicted mob as its caster.
+                            var needs_caster = target_picked.owner == null
+                                && target_picked is (datum_action_cooldown_spell_pointed_swap or datum_action_cooldown_spell_pointed_projectile_lightningbolt);
+                            if (needs_caster)
+                                target_picked.owner = affected_mob;
+                            try
+                            {
+                                await target_picked.Activate(cough_target);
+                            }
+                            finally
+                            {
+                                if (needs_caster)
+                                    target_picked.owner = null;
+                            }
+                        }
                         else
                             Dm.Deferred("code/datums/diseases/wizarditis.dm:96", "stage_act: casting a wizard's targeted spell whose code is not ported (DV560, D333)");
                         await affected_mob.emote("cough");

@@ -133,13 +133,13 @@ public class FishTests
         {
             var f = Dm.@new<obj_item_fish_jumpercable>(tank);
             f.last_feeding = world.time;
-            f.breeding_wait = 0; // a new fish waits before its first breeding
             return f;
         });
-        r.Step(2);
+        r.Step(2); // the new fish's first breeding wait keeps its own processing from breeding it in these ticks
         r.In(() =>
         {
             Assert.True(HAS_TRAIT(fish, TRAIT_FISH_SELF_REPRODUCE), "the jumpercable reproduces on its own");
+            fish.breeding_wait = 0; // a new fish waits before its first breeding
             Assert.True(Dm.truthy(fish.ready_to_reproduce()));
             var jr = Waiting.NoSleep(fish.try_to_reproduce()) as obj_item_fish_jumpercable;
             Assert.NotNull(jr);

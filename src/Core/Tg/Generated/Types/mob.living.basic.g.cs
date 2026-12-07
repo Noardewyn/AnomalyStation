@@ -959,9 +959,9 @@ public partial class mob_living_basic_bot_vibebot
     }
 }
 
-// tg: code/datums/components/wormborn.dm:31
-[DmPath("/mob/living/basic/wizard_worm"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_wizard_worm : mob_living_basic
+// tg: code/datums/components/wormborn.dm:31 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/wizard_worm")]
+public partial class mob_living_basic_wizard_worm
 {
     // tg: code/datums/components/wormborn.dm:31
     public mob_living_basic_wizard_worm()
@@ -5859,9 +5859,9 @@ public partial class mob_living_basic_alien_sentinel
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blob_mob.dm:3
-[DmPath("/mob/living/basic/blob_minion"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion : mob_living_basic
+// tg: code/modules/mob/living/basic/blob_minions/blob_mob.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion")]
+public partial class mob_living_basic_blob_minion
 {
     public float death_cloud_size = -1; // tg: code/modules/mob/living/basic/blob_minions/blob_mob.dm:26
     public object loot = typeof(obj_item_food_spore_sack); // tg: code/modules/mob/living/basic/blob_minions/blob_mob.dm:27
@@ -5900,9 +5900,9 @@ public partial class mob_living_basic_blob_minion : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:5
-[DmPath("/mob/living/basic/blob_minion/spore"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_spore : mob_living_basic_blob_minion
+// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:5 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/spore")]
+public partial class mob_living_basic_blob_minion_spore
 {
     public Type zombie_type = typeof(mob_living_basic_blob_minion_zombie); // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:30
 
@@ -5936,9 +5936,9 @@ public partial class mob_living_basic_blob_minion_spore : mob_living_basic_blob_
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:65
-[DmPath("/mob/living/basic/blob_minion/spore/minion"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_spore_minion : mob_living_basic_blob_minion_spore
+// tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:65 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/spore/minion")]
+public partial class mob_living_basic_blob_minion_spore_minion
 {
     public turf z_turf; // tg: code/modules/mob/living/basic/blob_minions/blob_spore.dm:68
 
@@ -5980,11 +5980,11 @@ public partial class mob_living_basic_blob_minion_spore_independent : mob_living
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:3
-[DmPath("/mob/living/basic/blob_minion/zombie"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_zombie : mob_living_basic_blob_minion
+// tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/zombie")]
+public partial class mob_living_basic_blob_minion_zombie
 {
-    public Type corpse; // tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:28
+    public mob_living_carbon_human corpse; // tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:28
     public mutable_appearance blob_head_overlay; // tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:30
 
     // tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:3
@@ -6017,9 +6017,9 @@ public partial class mob_living_basic_blob_minion_zombie : mob_living_basic_blob
     }
 }
 
-// tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:91
-[DmPath("/mob/living/basic/blob_minion/zombie/controlled"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_blob_minion_zombie_controlled : mob_living_basic_blob_minion_zombie { }
+// tg: code/modules/mob/living/basic/blob_minions/blob_zombie.dm:91 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/blob_minion/zombie/controlled")]
+public partial class mob_living_basic_blob_minion_zombie_controlled { }
 
 // tg: code/modules/mob/living/basic/blob_minions/blobbernaut.dm:6
 [DmPath("/mob/living/basic/blob_minion/blobbernaut"), DmGeneratedOnly, DmInert]
@@ -6783,9 +6783,9 @@ public partial class mob_living_basic_construct_harvester_heretic : mob_living_b
     }
 }
 
-// tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:2
-[DmPath("/mob/living/basic/construct/juggernaut"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_construct_juggernaut : mob_living_basic_construct
+// tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/construct/juggernaut")]
+public partial class mob_living_basic_construct_juggernaut
 {
     // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:2
     public mob_living_basic_construct_juggernaut()
@@ -6821,7 +6821,7 @@ public partial class mob_living_basic_construct_juggernaut : mob_living_basic_co
 }
 
 // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:35
-[DmPath("/mob/living/basic/construct/juggernaut/hostile"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/construct/juggernaut/hostile"), DmGeneratedOnly]
 public partial class mob_living_basic_construct_juggernaut_hostile : mob_living_basic_construct_juggernaut
 {
     // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:35
@@ -6852,7 +6852,7 @@ public partial class mob_living_basic_construct_juggernaut_angelic : mob_living_
 }
 
 // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:64
-[DmPath("/mob/living/basic/construct/juggernaut/mystic"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/construct/juggernaut/mystic"), DmGeneratedOnly]
 public partial class mob_living_basic_construct_juggernaut_mystic : mob_living_basic_construct_juggernaut
 {
     // tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:65
@@ -8760,9 +8760,9 @@ public partial class mob_living_basic_venus_human_trap
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper.dm:2
-[DmPath("/mob/living/basic/leaper"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_leaper : mob_living_basic
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/leaper")]
+public partial class mob_living_basic_leaper
 {
     public mutable_appearance dead_overlay; // tg: code/modules/mob/living/basic/jungle/leaper/leaper.dm:37
     public mutable_appearance living_overlay; // tg: code/modules/mob/living/basic/jungle/leaper/leaper.dm:39
@@ -11519,9 +11519,9 @@ public partial class mob_living_basic_headslug_beakless : mob_living_basic_heads
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/demon/demon.dm:3
-[DmPath("/mob/living/basic/demon"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_demon : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/demon/demon.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/demon")]
+public partial class mob_living_basic_demon
 {
     public Type antag_type; // tg: code/modules/mob/living/basic/space_fauna/demon/demon.dm:53
 
@@ -11575,9 +11575,9 @@ public partial class mob_living_basic_demon : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:3
-[DmPath("/mob/living/basic/demon/slaughter"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_demon_slaughter : mob_living_basic_demon
+// tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/demon/slaughter")]
+public partial class mob_living_basic_demon_slaughter
 {
     public Type crawl_type = typeof(datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demon); // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:26
     public float slam_cooldown_time = 450; // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:28
@@ -11612,9 +11612,9 @@ public partial class mob_living_basic_demon_slaughter : mob_living_basic_demon
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:121
-[DmPath("/mob/living/basic/demon/slaughter/laughter"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_demon_slaughter_laughter : mob_living_basic_demon_slaughter
+// tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:121 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/demon/slaughter/laughter")]
+public partial class mob_living_basic_demon_slaughter_laughter
 {
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:121
     public mob_living_basic_demon_slaughter_laughter()
@@ -11644,7 +11644,7 @@ public partial class mob_living_basic_demon_slaughter_laughter : mob_living_basi
 }
 
 // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:168
-[DmPath("/mob/living/basic/demon/slaughter/engine_demon"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/demon/slaughter/engine_demon"), DmGeneratedOnly]
 public partial class mob_living_basic_demon_slaughter_engine_demon : mob_living_basic_demon_slaughter
 {
     // tg: code/modules/mob/living/basic/space_fauna/demon/demon_subtypes.dm:168
@@ -13367,9 +13367,9 @@ public partial class mob_living_basic_spider_giant_viper
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:555
-[DmPath("/mob/living/basic/spider/giant/viper/wizard"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_spider_giant_viper_wizard : mob_living_basic_spider_giant_viper
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:555 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/spider/giant/viper/wizard")]
+public partial class mob_living_basic_spider_giant_viper_wizard
 {
     // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:555
     public mob_living_basic_spider_giant_viper_wizard()

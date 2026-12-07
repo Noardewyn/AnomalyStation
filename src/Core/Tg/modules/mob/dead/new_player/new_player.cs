@@ -269,7 +269,8 @@ public partial class mob_dead_new_player : mob_dead
             humanc.increment_scar_slot();
             humanc.load_persistent_scars();
 
-            // if(GLOB.curse_of_madness_triggered) give_madness(...): the curse of madness (a wizard's ritual, the antagonists) never triggers
+            if (Dm.truthy(GLOB.curse_of_madness_triggered))
+                await give_madness(humanc, GLOB.curse_of_madness_triggered);
         }
 
         Dm.append(ref GLOB.joined_player_list, character.ckey);

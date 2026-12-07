@@ -82,7 +82,7 @@ public class MobSeamTests
         {
             var living = NewAt<mob_living>();
             const string mobdm = "code/modules/mob/mob.dm";
-            AssertSeam(mobdm, () => living.on_block_magic_effects(MAGIC_RESISTANCE, Dm.list()));
+            // BrainTraumasB1Tests exercises on_block_magic_effects through can_block_magic.
             var carbon = NewAt<mob_living_carbon>();
             AssertSeam(mobdm, () => carbon.can_eye_contact());
             Assert.True(Dm.eq(living.can_eye_contact(), TRUE));

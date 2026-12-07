@@ -27,6 +27,15 @@ public partial class StatsCorner : Control
     /// <summary>How opaque the corner's three texts (the version tag, these lines, the prompts) are (PlayOptions.HudTextOpacity).</summary>
     public static float TextAlpha { get; set; } = 0.6f;
 
+    /// <summary>DV782: where the texts must start at the least, screen pixels from the left (the docked Status pane's Info band's left edge); 0: no bound.</summary>
+    public float LeftEdge { get; set; }
+
+    /// <summary>DV782: where the texts end, screen pixels from the left (the docked Status pane's Info band's right edge, on either side); 0: upstream's place by the screen's right edge.</summary>
+    public float RightEdge { get; set; }
+
+    /// <summary>DV790: where the readout's lines must end, screen pixels from the top (the docked Info band's bottom edge): a line that would pass it is not drawn; 0: no bound.</summary>
+    public float BottomEdge { get; set; }
+
     private int Px(float px) => Math.Max(1, (int)Math.Round(px * TextScale));
 
     public override void _Ready()
@@ -55,7 +64,7 @@ public partial class StatsCorner : Control
         int fontSize = Px(11);
         float u = Unit;
         // tg's alerts stand in the screen's last column (screen_loc EAST-1): the text ends left of it
-        float right = size.X - 48 * TextScale;
+        float right = RightEdge > 0f ? RightEdge : size.X - 48 * TextScale;
         float top = Top(TextScale);
         if (!string.IsNullOrEmpty(Chip))
         {
@@ -69,10 +78,19 @@ public partial class StatsCorner : Control
         float lineHeight = font.GetHeight(fontSize) + 2 * TextScale;
         foreach (string line in Lines)
         {
-            float width = font.GetStringSize(line, HorizontalAlignment.Left, -1, fontSize).X;
+            // DV782: a line wider than the room left of the bound is drawn smaller to fit it
+            int lineSize = fontSize;
+            float width = font.GetStringSize(line, HorizontalAlignment.Left, -1, lineSize).X;
+            if (LeftEdge > 0f && width > right - LeftEdge)
+            {
+                lineSize = Math.Max(1, (int)(lineSize * (right - LeftEdge) / width));
+                width = font.GetStringSize(line, HorizontalAlignment.Left, -1, lineSize).X;
+            }
+            if (BottomEdge > 0f && y + font.GetDescent(lineSize) > BottomEdge)
+                break;
             var at = new Vector2(right - width, y);
-            DrawStringOutline(font, at, line, HorizontalAlignment.Left, -1, fontSize, Px(4), new Color(0, 0, 0, 0.85f));
-            DrawString(font, at, line, HorizontalAlignment.Left, -1, fontSize, new Color(0.85f, 0.95f, 0.85f));
+            DrawStringOutline(font, at, line, HorizontalAlignment.Left, -1, lineSize, Px(4), new Color(0, 0, 0, 0.85f));
+            DrawString(font, at, line, HorizontalAlignment.Left, -1, lineSize, new Color(0.85f, 0.95f, 0.85f));
             y += lineHeight;
         }
     }

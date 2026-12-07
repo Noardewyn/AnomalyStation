@@ -56,4 +56,8 @@
     <Using Include="System.Linq" />
     <Using Include="System.Threading" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../godot/assets/ui/graphite-ember/screen_graphite_ember.png;../../godot/assets/ui/graphite-ember/screen_graphite_ember.json"
+                      LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

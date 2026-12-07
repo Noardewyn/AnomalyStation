@@ -177,9 +177,9 @@ public partial class obj_item_ammo_casing_magic_arcane_barrage_blood : obj_item_
     }
 }
 
-// tg: code/modules/projectiles/ammunition/special/magic.dm:10
-[DmPath("/obj/item/ammo_casing/magic/change"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ammo_casing_magic_change : obj_item_ammo_casing_magic
+// tg: code/modules/projectiles/ammunition/special/magic.dm:10 (the var block of a hand-written class)
+[DmPath("/obj/item/ammo_casing/magic/change")]
+public partial class obj_item_ammo_casing_magic_change
 {
     // tg: code/modules/projectiles/ammunition/special/magic.dm:10
     public obj_item_ammo_casing_magic_change()

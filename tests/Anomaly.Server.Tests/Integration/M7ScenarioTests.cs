@@ -234,6 +234,19 @@ if (cables.Count != 1 || cables[0].powernet != apc.terminal.powernet || !Dm.trut
                 + $"{room.Lights.Count} lit fixtures, the airlock at {In(() => room.Door.x)},{In(() => room.Door.y)}, the vent at {In(() => room.Vent.x)},{In(() => room.Vent.y)}, "
                 + $"the scrubber at {In(() => room.Scrubber.x)},{In(() => room.Scrubber.y)}; the feeder's network {In(() => room.Cable.powernet.cables.len)} cables, {In(() => room.Cable.powernet.avail)} W");
 
+            // At round start the APCs' static loads take all but a fraction of a percent of what MetaStation's engineering SMESes
+            // put out, and SSmachines charges the APCs in its list's order, this one last: after the lay its drained cell would get
+            // nothing back. The SMESes are turned up to their full output, as an engineer does at round start with their output
+            // setting (smes.dm ui_act "output"), so the net has spare power; an SMES takes back what the net does not use.
+            Do(() =>
+            {
+                foreach (var smes in Dm.each_cast<atom>(((datum_powernet)apc.terminal.powernet).nodes).OfType<obj_machinery_power_smes_engineering>())
+                {
+                    _output.WriteLine($"the SMES at {smes.x},{smes.y}: output {smes.output_level} W -> {smes.output_level_max} W, {Dm.num(smes.total_charge())} J stored");
+                    smes.output_level = smes.output_level_max;
+                }
+            });
+
             // The kit (set up, as the job's outfit would be): insulated gloves; his assistant's ID gives way to the Captain's spare, given into his hand.
             Do(() => qdel(engineer.Mob.wear_id));
             Do(() => Assert.True(Dm.truthy(Waiting.NoSleep(engineer.Mob.equip_to_slot_if_possible(Dm.@new<obj_item_clothing_gloves_color_yellow>(engineer.Mob.loc), ITEM_SLOT_GLOVES)))));
@@ -308,6 +321,15 @@ if (cables.Count != 1 || cables[0].powernet != apc.terminal.powernet || !Dm.trut
             Assert.Contains("apco1-3", OverlaysOf(engineer, apc));
             Run(4);
             Assert.All(room.Lights, l => Assert.True(In(() => Dm.truthy(l.on))));
+
+            _output.WriteLine(In(() =>
+            {
+                var net = (datum_powernet)apc.terminal.powernet;
+                float statics = Dm.each_cast<obj_machinery_power_apc>(SSmachines.processing_apcs).Where(a => a.terminal?.powernet == net && a.area != null)
+                    .Sum(a => Dm.num(a.area.energy_usage[AREA_USAGE_STATIC_LIGHT]) + Dm.num(a.area.energy_usage[AREA_USAGE_STATIC_EQUIP]) + Dm.num(a.area.energy_usage[AREA_USAGE_STATIC_ENVIRON]));
+                // the APCs' cell charging takes whatever the static loads leave, so at a cycle's end the load is the whole supply
+                return $"before the cut: the net's avail {net.avail} J a cycle, the APCs' static loads {statics:0} J; at the cycle's end load {Dm.num(net.load)} J, surplus {Math.Clamp(net.avail - Dm.num(net.load), 0, net.avail)} J";
+            }));
 
             // 5. The feeder cut: the floor tile pried off if the cable is under one, the wirecutters on the cable.
             if (In(() => ApcTurf().underfloor_accessibility < UNDERFLOOR_INTERACTABLE))

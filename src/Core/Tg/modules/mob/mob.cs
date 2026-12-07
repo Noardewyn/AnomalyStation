@@ -1384,7 +1384,41 @@ public partial class mob_living : mob
     // tg: code/modules/mob/mob.dm:1020
     public override void on_block_magic_effects(object magic_flags = null, DmList antimagic_sources = null)
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:1020", "on_block_magic_effects: the anti-magic effects (mutable_appearance, mob_light, playsound) are translated with magic (M10+)");
+        ADD_TRAIT(this, TRAIT_RECENTLY_BLOCKED_MAGIC, MAGIC_TRAIT);
+        _addtimer(TRAIT_CALLBACK_REMOVE(this, TRAIT_RECENTLY_BLOCKED_MAGIC, MAGIC_TRAIT), 6 * SECONDS, file: "code/modules/mob/mob.dm", line: 1022);
+
+        mutable_appearance antimagic_effect = null;
+        object antimagic_color = null;
+        atom antimagic_source = length(antimagic_sources) != 0 ? pick(antimagic_sources) as atom : this;
+
+        if (Dm.truthy(Dm.bitand(magic_flags, MAGIC_RESISTANCE)))
+        {
+            visible_message(span_warning(I18n.T("[] pulses red as [] absorbs magic energy!", this, ismob(antimagic_source) ? p_they() : antimagic_source)),
+                span_userdanger(I18n.T("An intense magical aura pulses around [] as it dissipates into the air!", ismob(antimagic_source) ? I18n.T("you") : antimagic_source)));
+            antimagic_effect = mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "shield-red", MOB_SHIELD_LAYER) as mutable_appearance;
+            antimagic_color = LIGHT_COLOR_BLOOD_MAGIC;
+            playsound(this, Dm.resource("sound/effects/magic/magic_block.ogg"), 50, TRUE);
+        }
+        else if (Dm.truthy(Dm.bitand(magic_flags, MAGIC_RESISTANCE_HOLY)))
+        {
+            visible_message(span_warning(I18n.T("[] starts to glow as [] emits a halo of light!", this, ismob(antimagic_source) ? p_they() : antimagic_source)),
+                span_userdanger(I18n.T("A feeling of warmth washes over [] as rays of light surround your body and protect you!", ismob(antimagic_source) ? I18n.T("you") : antimagic_source)));
+            antimagic_effect = mutable_appearance(Dm.resource("icons/mob/effects/genetics.dmi"), "servitude", -MUTATIONS_LAYER) as mutable_appearance;
+            antimagic_color = LIGHT_COLOR_HOLY_MAGIC;
+            playsound(this, Dm.resource("sound/effects/magic/magic_block_holy.ogg"), 50, TRUE);
+        }
+        else if (Dm.truthy(Dm.bitand(magic_flags, MAGIC_RESISTANCE_MIND)))
+        {
+            visible_message(span_warning(I18n.T("[] forehead shines as [] repulses magic from their mind!", this, ismob(antimagic_source) ? p_they() : antimagic_source)),
+                span_userdanger(I18n.T("A feeling of cold splashes on [] as your forehead reflects magic usering your mind!", ismob(antimagic_source) ? I18n.T("you") : antimagic_source)));
+            antimagic_effect = mutable_appearance(Dm.resource("icons/mob/effects/genetics.dmi"), "telekinesishead", MOB_SHIELD_LAYER) as mutable_appearance;
+            antimagic_color = LIGHT_COLOR_DARK_BLUE;
+            playsound(this, Dm.resource("sound/effects/magic/magic_block_mind.ogg"), 50, TRUE);
+        }
+
+        mob_light(range: 2, power: 2, color: antimagic_color, duration: 5 * SECONDS);
+        add_overlay(antimagic_effect);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(cut_overlay), antimagic_effect), 5 * SECONDS, file: "code/modules/mob/mob.dm", line: 1057);
     }
 }
 

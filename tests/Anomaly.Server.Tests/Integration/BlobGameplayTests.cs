@@ -332,6 +332,15 @@ public class BlobGameplayTests
             last = b;
             In(w, () => Waiting.NoSleep(me.forceMove(spot)));
             w.Run(Second);
+            // A tile a try destroys is no longer drawn at its cell, so the carpet has nothing there to whip. When the blob's random
+            // growth leaves one tile in reach, every try lands on it in turn and a later one can finish it: each try starts from the
+            // tile at full integrity (tg's repair_damage), which no single try here takes away. The appearance is updated after the
+            // repair, as tg's pulse heal does: a normal tile sets its brute resistance from its integrity in update_icon_state.
+            In(w, () =>
+            {
+                Waiting.NoSleep(b.repair_damage(b.max_integrity - Dm.num(b.get_integrity())));
+                return b.update_appearance();
+            });
             float before = In(w, () => Dm.num(b.get_integrity()));
             (int X, int Y, int Z) cell = In(w, () => ((int)b.x, (int)b.y, (int)b.z));
             long from = w.Ticks;

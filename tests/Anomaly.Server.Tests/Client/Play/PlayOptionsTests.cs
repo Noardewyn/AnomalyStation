@@ -80,7 +80,8 @@ public class PlayOptionsTests
             // DV422: the server takes Space as hold throw mode for a mob that cannot change level; section 15: the open-backpack and open-belt keys have
             // no default (V and Shift+V are free; the inventory key does the same)
             // DV722: Point has no default key (Shift with the middle click points)
-            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.Point))
+            // DV792: the ability page keys have no default
+            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.Point or PlayAction.PreviousAbilityPage or PlayAction.NextAbilityPage or PlayAction.AdminHelp or PlayAction.CharacterMenu or PlayAction.EscapeMenu))
                 Assert.NotEmpty(keys.KeysOf(action));
             foreach (string key in keys.KeysOf(action))
             {
@@ -626,6 +627,11 @@ public class PlayOptionsTests
         [PlayAction.Scoreboard] = new[] { "Capslock" }, // section 15: K is the actions menu
         [PlayAction.ActionsMenu] = new[] { "K" },
         [PlayAction.Point] = new string[0], // DV722: unbound; Shift with the middle click points
+        [PlayAction.PreviousAbilityPage] = new string[0], // DV792: the ability slots' pages turn with the pager; the keys are the player's to bind
+        [PlayAction.NextAbilityPage] = new string[0],
+        [PlayAction.AdminHelp] = new string[0], // DV871: unbound in the default keys
+        [PlayAction.CharacterMenu] = new string[0],
+        [PlayAction.EscapeMenu] = new string[0],
         [PlayAction.MoveUpLevel] = new[] { "Space" },
         [PlayAction.MoveDownLevel] = new[] { "Ctrl" },
         [PlayAction.CameraMode] = new[] { "F1" },
@@ -793,7 +799,7 @@ public class PlayOptionsTests
         }
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key and DV722's point key, and the give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 + 2, lines);
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 + 2 - 2 - 3, lines); // less the two ability page keys and the three escape menu keys (DV871), which are unbound
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));

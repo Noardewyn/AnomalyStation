@@ -1,4 +1,7 @@
 {
+  "/obj/effect/cross_action/spacetime_dist": {
+    "mode": "floor"
+  },
   "/obj/effect/decal/cleanable/ash": {
     "mode": "billboard",
     "scale": 0.9,

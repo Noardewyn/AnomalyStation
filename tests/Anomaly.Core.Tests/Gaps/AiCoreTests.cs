@@ -136,9 +136,6 @@ public class AiCoreTests
             var failures = new List<string>();
             foreach (string path in names)
             {
-                // tg's own bug: mimic_animator.bt.json sets a "key" var its basic_ranged_attack leaf does not have (a runtime in tg too; the gun mimics stay inert)
-                if (path.Contains("mimic_animator"))
-                    continue;
                 try
                 {
                     var controller = Dm.@new<datum_ai_controller>();

@@ -447,7 +447,8 @@ public static class Program
     /// Syndicate X1a (D316): the lazy templates (tg's code/datums/lazy_template.dm map names) the port loads: the ninja holding facility.
     internal static readonly string[] LazyTemplates = ["templates/lazy_templates/ninja_den.dmm",
         // Syndicate N1b (D316): the nuclear operatives' base and the elevator they arrive in
-        "templates/lazy_templates/nukie_base.dmm", "templates/lazy_templates/nukie_elevator.dmm"];
+        "templates/lazy_templates/nukie_base.dmm", "templates/lazy_templates/nukie_elevator.dmm",
+        "templates/lazy_templates/wizard_den.dmm"];
 
     /// The shuttle templates of MetaStation's round-start docks (the stationary ports' roundstart_template, the map json's shuttles and
     /// the CentCom docks' json keys, which slice G's stand-in loads): arrivals, cargo, emergency, ferry, the mining, common mining and

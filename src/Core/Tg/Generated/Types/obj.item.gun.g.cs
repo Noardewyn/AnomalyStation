@@ -1421,9 +1421,9 @@ public partial class obj_item_gun_ballistic_rifle_rebarxbow_syndie
     }
 }
 
-// tg: code/modules/projectiles/guns/ballistic/rifle.dm:450
-[DmPath("/obj/item/gun/ballistic/rifle/enchanted"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_rifle_enchanted : obj_item_gun_ballistic_rifle
+// tg: code/modules/projectiles/guns/ballistic/rifle.dm:450 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/rifle/enchanted")]
+public partial class obj_item_gun_ballistic_rifle_enchanted
 {
     public float guns_left = 30; // tg: code/modules/projectiles/guns/ballistic/rifle.dm:456
 
@@ -5336,9 +5336,9 @@ public partial class obj_item_gun_magic_tentacle
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:2
-[DmPath("/obj/item/gun/magic/wand"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand : obj_item_gun_magic
+// tg: code/modules/projectiles/guns/magic/wand.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand")]
+public partial class obj_item_gun_magic_wand
 {
     public float variable_charges = 1; // tg: code/modules/projectiles/guns/magic/wand.dm:16
 
@@ -5361,9 +5361,9 @@ public partial class obj_item_gun_magic_wand : obj_item_gun_magic
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/arcane_barrage.dm:2
-[DmPath("/obj/item/gun/magic/wand/arcane_barrage"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_arcane_barrage : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/arcane_barrage.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/arcane_barrage")]
+public partial class obj_item_gun_magic_wand_arcane_barrage
 {
     // tg: code/modules/projectiles/guns/magic/arcane_barrage.dm:2
     public obj_item_gun_magic_wand_arcane_barrage()
@@ -5388,7 +5388,7 @@ public partial class obj_item_gun_magic_wand_arcane_barrage : obj_item_gun_magic
 }
 
 // tg: code/modules/antagonists/cult/cult_items.dm:921
-[DmPath("/obj/item/gun/magic/wand/arcane_barrage/blood"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/arcane_barrage/blood"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_arcane_barrage_blood : obj_item_gun_magic_wand_arcane_barrage
 {
     // tg: code/modules/antagonists/cult/cult_items.dm:921
@@ -5402,9 +5402,9 @@ public partial class obj_item_gun_magic_wand_arcane_barrage_blood : obj_item_gun
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:306
-[DmPath("/obj/item/gun/magic/wand/fireball"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_fireball : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:306 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/fireball")]
+public partial class obj_item_gun_magic_wand_fireball
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:306
     public obj_item_gun_magic_wand_fireball()
@@ -5421,7 +5421,7 @@ public partial class obj_item_gun_magic_wand_fireball : obj_item_gun_magic_wand
 }
 
 // tg: code/modules/awaymissions/cold_stuff.dm:28
-[DmPath("/obj/item/gun/magic/wand/fireball/inert"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/fireball/inert"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_fireball_inert : obj_item_gun_magic_wand_fireball
 {
     // tg: code/modules/awaymissions/cold_stuff.dm:28
@@ -5433,9 +5433,9 @@ public partial class obj_item_gun_magic_wand_fireball_inert : obj_item_gun_magic
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:113
-[DmPath("/obj/item/gun/magic/wand/resurrection"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_resurrection : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:113 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/resurrection")]
+public partial class obj_item_gun_magic_wand_resurrection
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:113
     public obj_item_gun_magic_wand_resurrection()
@@ -5452,7 +5452,7 @@ public partial class obj_item_gun_magic_wand_resurrection : obj_item_gun_magic_w
 }
 
 // tg: code/modules/awaymissions/cold_stuff.dm:33
-[DmPath("/obj/item/gun/magic/wand/resurrection/inert"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/resurrection/inert"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_resurrection_inert : obj_item_gun_magic_wand_resurrection
 {
     // tg: code/modules/awaymissions/cold_stuff.dm:33
@@ -5465,7 +5465,7 @@ public partial class obj_item_gun_magic_wand_resurrection_inert : obj_item_gun_m
 }
 
 // tg: code/modules/projectiles/guns/magic/wand.dm:148
-[DmPath("/obj/item/gun/magic/wand/resurrection/debug"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/resurrection/debug"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_resurrection_debug : obj_item_gun_magic_wand_resurrection
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:148
@@ -5479,9 +5479,9 @@ public partial class obj_item_gun_magic_wand_resurrection_debug : obj_item_gun_m
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:71
-[DmPath("/obj/item/gun/magic/wand/death"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_death : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:71 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/death")]
+public partial class obj_item_gun_magic_wand_death
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:71
     public obj_item_gun_magic_wand_death()
@@ -5498,7 +5498,7 @@ public partial class obj_item_gun_magic_wand_death : obj_item_gun_magic_wand
 }
 
 // tg: code/modules/projectiles/guns/magic/wand.dm:104
-[DmPath("/obj/item/gun/magic/wand/death/debug"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/death/debug"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_death_debug : obj_item_gun_magic_wand_death
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:104
@@ -5512,9 +5512,9 @@ public partial class obj_item_gun_magic_wand_death_debug : obj_item_gun_magic_wa
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:156
-[DmPath("/obj/item/gun/magic/wand/polymorph"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_polymorph : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:156 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/polymorph")]
+public partial class obj_item_gun_magic_wand_polymorph
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:156
     public obj_item_gun_magic_wand_polymorph()
@@ -5530,9 +5530,9 @@ public partial class obj_item_gun_magic_wand_polymorph : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:187
-[DmPath("/obj/item/gun/magic/wand/teleport"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_teleport : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:187 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/teleport")]
+public partial class obj_item_gun_magic_wand_teleport
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:187
     public obj_item_gun_magic_wand_teleport()
@@ -5583,9 +5583,9 @@ public partial class obj_item_gun_magic_wand_safety_debug : obj_item_gun_magic_w
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:268
-[DmPath("/obj/item/gun/magic/wand/door"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_door : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:268 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/door")]
+public partial class obj_item_gun_magic_wand_door
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:268
     public obj_item_gun_magic_wand_door()
@@ -5602,9 +5602,9 @@ public partial class obj_item_gun_magic_wand_door : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:322
-[DmPath("/obj/item/gun/magic/wand/nothing"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_nothing : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:322 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/nothing")]
+public partial class obj_item_gun_magic_wand_nothing
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:322
     public obj_item_gun_magic_wand_nothing()
@@ -5632,7 +5632,7 @@ public partial class obj_item_gun_magic_wand_nothing_fake_resurrection : obj_ite
 }
 
 // tg: code/modules/projectiles/guns/magic/wand.dm:328
-[DmPath("/obj/item/gun/magic/wand/disabler"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/disabler"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_disabler : obj_item_gun_magic_wand
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:328
@@ -5646,7 +5646,7 @@ public partial class obj_item_gun_magic_wand_disabler : obj_item_gun_magic_wand
 }
 
 // tg: code/modules/projectiles/guns/magic/wand.dm:336
-[DmPath("/obj/item/gun/magic/wand/missile"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/missile"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_missile : obj_item_gun_magic_wand
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:336
@@ -5660,7 +5660,7 @@ public partial class obj_item_gun_magic_wand_missile : obj_item_gun_magic_wand
 }
 
 // tg: code/modules/projectiles/guns/magic/wand.dm:344
-[DmPath("/obj/item/gun/magic/wand/arrow"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/arrow"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_arrow : obj_item_gun_magic_wand
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:344
@@ -5673,7 +5673,7 @@ public partial class obj_item_gun_magic_wand_arrow : obj_item_gun_magic_wand
 }
 
 // tg: code/modules/projectiles/guns/magic/wand.dm:351
-[DmPath("/obj/item/gun/magic/wand/anti_tank"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/wand/anti_tank"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_wand_anti_tank : obj_item_gun_magic_wand
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:351
@@ -5686,9 +5686,9 @@ public partial class obj_item_gun_magic_wand_anti_tank : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wand.dm:383
-[DmPath("/obj/item/gun/magic/wand/shrink"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_shrink : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wand.dm:383 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/shrink")]
+public partial class obj_item_gun_magic_wand_shrink
 {
     // tg: code/modules/projectiles/guns/magic/wand.dm:383
     public obj_item_gun_magic_wand_shrink()
@@ -5705,9 +5705,9 @@ public partial class obj_item_gun_magic_wand_shrink : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_animate.dm:4
-[DmPath("/obj/item/gun/magic/wand/animate"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_animate : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_animate.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/animate")]
+public partial class obj_item_gun_magic_wand_animate
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_animate.dm:4
     public obj_item_gun_magic_wand_animate()
@@ -5723,9 +5723,9 @@ public partial class obj_item_gun_magic_wand_animate : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_babel.dm:5
-[DmPath("/obj/item/gun/magic/wand/babel"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_babel : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_babel.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/babel")]
+public partial class obj_item_gun_magic_wand_babel
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_babel.dm:5
     public obj_item_gun_magic_wand_babel()
@@ -5741,9 +5741,9 @@ public partial class obj_item_gun_magic_wand_babel : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:3
-[DmPath("/obj/item/gun/magic/wand/bald"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_bald : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/bald")]
+public partial class obj_item_gun_magic_wand_bald
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_bald.dm:3
     public obj_item_gun_magic_wand_bald()
@@ -5777,9 +5777,9 @@ public partial class obj_item_gun_magic_wand_booze : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_freeze.dm:5
-[DmPath("/obj/item/gun/magic/wand/freeze"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_freeze : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_freeze.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/freeze")]
+public partial class obj_item_gun_magic_wand_freeze
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_freeze.dm:5
     public obj_item_gun_magic_wand_freeze()
@@ -5795,9 +5795,9 @@ public partial class obj_item_gun_magic_wand_freeze : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_hallucination.dm:28
-[DmPath("/obj/item/gun/magic/wand/hallucination"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_hallucination : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_hallucination.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/hallucination")]
+public partial class obj_item_gun_magic_wand_hallucination
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_hallucination.dm:28
     public obj_item_gun_magic_wand_hallucination()
@@ -5813,9 +5813,9 @@ public partial class obj_item_gun_magic_wand_hallucination : obj_item_gun_magic_
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:5
-[DmPath("/obj/item/gun/magic/wand/levitate"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_levitate : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/levitate")]
+public partial class obj_item_gun_magic_wand_levitate
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_levitate.dm:5
     public obj_item_gun_magic_wand_levitate()
@@ -5831,9 +5831,9 @@ public partial class obj_item_gun_magic_wand_levitate : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:5
-[DmPath("/obj/item/gun/magic/wand/pax"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_pax : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/pax")]
+public partial class obj_item_gun_magic_wand_pax
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_pax.dm:5
     public obj_item_gun_magic_wand_pax()
@@ -5849,9 +5849,9 @@ public partial class obj_item_gun_magic_wand_pax : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_pizza.dm:5
-[DmPath("/obj/item/gun/magic/wand/pizza"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_pizza : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_pizza.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/pizza")]
+public partial class obj_item_gun_magic_wand_pizza
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_pizza.dm:5
     public obj_item_gun_magic_wand_pizza()
@@ -5867,9 +5867,9 @@ public partial class obj_item_gun_magic_wand_pizza : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_plague.dm:3
-[DmPath("/obj/item/gun/magic/wand/plague"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_plague : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_plague.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/plague")]
+public partial class obj_item_gun_magic_wand_plague
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_plague.dm:3
     public obj_item_gun_magic_wand_plague()
@@ -5885,9 +5885,9 @@ public partial class obj_item_gun_magic_wand_plague : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:5
-[DmPath("/obj/item/gun/magic/wand/prank"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_prank : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/prank")]
+public partial class obj_item_gun_magic_wand_prank
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:5
     public obj_item_gun_magic_wand_prank()
@@ -5903,9 +5903,9 @@ public partial class obj_item_gun_magic_wand_prank : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_rebel.dm:6
-[DmPath("/obj/item/gun/magic/wand/rebel"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_rebel : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_rebel.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/rebel")]
+public partial class obj_item_gun_magic_wand_rebel
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_rebel.dm:6
     public obj_item_gun_magic_wand_rebel()
@@ -5921,9 +5921,9 @@ public partial class obj_item_gun_magic_wand_rebel : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_repulse.dm:7
-[DmPath("/obj/item/gun/magic/wand/repulse"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_repulse : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_repulse.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/repulse")]
+public partial class obj_item_gun_magic_wand_repulse
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_repulse.dm:7
     public obj_item_gun_magic_wand_repulse()
@@ -5939,9 +5939,9 @@ public partial class obj_item_gun_magic_wand_repulse : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_swap.dm:5
-[DmPath("/obj/item/gun/magic/wand/swap"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_swap : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_swap.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/swap")]
+public partial class obj_item_gun_magic_wand_swap
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_swap.dm:5
     public obj_item_gun_magic_wand_swap()
@@ -5957,9 +5957,9 @@ public partial class obj_item_gun_magic_wand_swap : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:7
-[DmPath("/obj/item/gun/magic/wand/tentacles"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_tentacles : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/tentacles")]
+public partial class obj_item_gun_magic_wand_tentacles
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_tentacle.dm:7
     public obj_item_gun_magic_wand_tentacles()
@@ -5975,9 +5975,9 @@ public partial class obj_item_gun_magic_wand_tentacles : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_zap.dm:5
-[DmPath("/obj/item/gun/magic/wand/zap"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_wand_zap : obj_item_gun_magic_wand
+// tg: code/modules/projectiles/guns/magic/wands/wand_zap.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/wand/zap")]
+public partial class obj_item_gun_magic_wand_zap
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_zap.dm:5
     public obj_item_gun_magic_wand_zap()
@@ -5993,9 +5993,9 @@ public partial class obj_item_gun_magic_wand_zap : obj_item_gun_magic_wand
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:2
-[DmPath("/obj/item/gun/magic/staff"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff : obj_item_gun_magic
+// tg: code/modules/projectiles/guns/magic/staff.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff")]
+public partial class obj_item_gun_magic_staff
 {
     public float allow_intruder_use = 0; // tg: code/modules/projectiles/guns/magic/staff.dm:12
 
@@ -6013,9 +6013,9 @@ public partial class obj_item_gun_magic_staff : obj_item_gun_magic
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:40
-[DmPath("/obj/item/gun/magic/staff/change"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_change : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:40 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/change")]
+public partial class obj_item_gun_magic_staff_change
 {
     public object preset_wabbajack_type; // tg: code/modules/projectiles/guns/magic/staff.dm:48
     public object preset_wabbajack_changeflag; // tg: code/modules/projectiles/guns/magic/staff.dm:50
@@ -6034,7 +6034,7 @@ public partial class obj_item_gun_magic_staff_change : obj_item_gun_magic_staff
 }
 
 // tg: code/modules/projectiles/guns/magic/staff.dm:53
-[DmPath("/obj/item/gun/magic/staff/change/unrestricted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/staff/change/unrestricted"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_staff_change_unrestricted : obj_item_gun_magic_staff_change
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:53
@@ -6044,9 +6044,9 @@ public partial class obj_item_gun_magic_staff_change_unrestricted : obj_item_gun
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:83
-[DmPath("/obj/item/gun/magic/staff/animate"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_animate : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:83 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/animate")]
+public partial class obj_item_gun_magic_staff_animate
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:83
     public obj_item_gun_magic_staff_animate()
@@ -6061,9 +6061,9 @@ public partial class obj_item_gun_magic_staff_animate : obj_item_gun_magic_staff
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:128
-[DmPath("/obj/item/gun/magic/staff/healing"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_healing : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:128 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/healing")]
+public partial class obj_item_gun_magic_staff_healing
 {
     public obj_item_gun_medbeam healing_beam; // tg: code/modules/projectiles/guns/magic/staff.dm:136
 
@@ -6081,7 +6081,7 @@ public partial class obj_item_gun_magic_staff_healing : obj_item_gun_magic_staff
 }
 
 // tg: code/modules/projectiles/guns/magic/staff.dm:159
-[DmPath("/obj/item/gun/magic/staff/healing/unrestricted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/staff/healing/unrestricted"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_staff_healing_unrestricted : obj_item_gun_magic_staff_healing
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:159
@@ -6091,9 +6091,9 @@ public partial class obj_item_gun_magic_staff_healing_unrestricted : obj_item_gu
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:184
-[DmPath("/obj/item/gun/magic/staff/chaos"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_chaos : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:184 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/chaos")]
+public partial class obj_item_gun_magic_staff_chaos
 {
     public DmList allowed_projectile_types; // tg: code/modules/projectiles/guns/magic/staff.dm:197
 
@@ -6121,7 +6121,7 @@ public partial class obj_item_gun_magic_staff_chaos : obj_item_gun_magic_staff
 }
 
 // tg: code/modules/projectiles/guns/magic/staff.dm:226
-[DmPath("/obj/item/gun/magic/staff/chaos/unrestricted"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/gun/magic/staff/chaos/unrestricted"), DmGeneratedOnly]
 public partial class obj_item_gun_magic_staff_chaos_unrestricted : obj_item_gun_magic_staff_chaos
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:226
@@ -6131,9 +6131,9 @@ public partial class obj_item_gun_magic_staff_chaos_unrestricted : obj_item_gun_
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:262
-[DmPath("/obj/item/gun/magic/staff/chaos/true_wabbajack"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_chaos_true_wabbajack : obj_item_gun_magic_staff_chaos
+// tg: code/modules/projectiles/guns/magic/staff.dm:262 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/chaos/true_wabbajack")]
+public partial class obj_item_gun_magic_staff_chaos_true_wabbajack
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:262
     public obj_item_gun_magic_staff_chaos_true_wabbajack()
@@ -6149,9 +6149,9 @@ public partial class obj_item_gun_magic_staff_chaos_true_wabbajack : obj_item_gu
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:297
-[DmPath("/obj/item/gun/magic/staff/door"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_door : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:297 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/door")]
+public partial class obj_item_gun_magic_staff_door
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:297
     public obj_item_gun_magic_staff_door()
@@ -6188,9 +6188,9 @@ public partial class obj_item_gun_magic_staff_honk : obj_item_gun_magic_staff
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:344
-[DmPath("/obj/item/gun/magic/staff/spellblade"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_spellblade : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:344 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/spellblade")]
+public partial class obj_item_gun_magic_staff_spellblade
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:344
     public obj_item_gun_magic_staff_spellblade()
@@ -6215,9 +6215,9 @@ public partial class obj_item_gun_magic_staff_spellblade : obj_item_gun_magic_st
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:389
-[DmPath("/obj/item/gun/magic/staff/locker"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_locker : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:389 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/locker")]
+public partial class obj_item_gun_magic_staff_locker
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:389
     public obj_item_gun_magic_staff_locker()
@@ -6253,9 +6253,9 @@ public partial class obj_item_gun_magic_staff_flying : obj_item_gun_magic_staff
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:427
-[DmPath("/obj/item/gun/magic/staff/babel"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_babel : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:427 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/babel")]
+public partial class obj_item_gun_magic_staff_babel
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:427
     public obj_item_gun_magic_staff_babel()
@@ -6307,9 +6307,9 @@ public partial class obj_item_gun_magic_staff_wipe : obj_item_gun_magic_staff
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/staff.dm:479
-[DmPath("/obj/item/gun/magic/staff/shrink"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_magic_staff_shrink : obj_item_gun_magic_staff
+// tg: code/modules/projectiles/guns/magic/staff.dm:479 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/magic/staff/shrink")]
+public partial class obj_item_gun_magic_staff_shrink
 {
     // tg: code/modules/projectiles/guns/magic/staff.dm:479
     public obj_item_gun_magic_staff_shrink()

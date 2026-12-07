@@ -484,8 +484,8 @@ public partial class datum_objective_steal_n_of_type_summon_guns
     }
 }
 
-// tg: code/game/gamemodes/objective.dm:937
-[DmPath("/datum/objective/steal_n_of_type/summon_magic"), DmGeneratedOnly, DmInert]
+// tg: code/game/gamemodes/objective.dm:937 (the var block of a hand-written class)
+[DmPath("/datum/objective/steal_n_of_type/summon_magic")]
 public partial class datum_objective_steal_n_of_type_summon_magic : datum_objective_steal_n_of_type
 {
     // tg: code/game/gamemodes/objective.dm:937
@@ -956,9 +956,9 @@ public partial class datum_objective_pyro_slime
     }
 }
 
-// tg: code/modules/antagonists/separatist/objectives.dm:2
-[DmPath("/datum/objective/destroy_nation"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_destroy_nation : datum_objective
+// tg: code/modules/antagonists/separatist/objectives.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/objective/destroy_nation")]
+public partial class datum_objective_destroy_nation
 {
     public datum_team_nation target_team; // tg: code/modules/antagonists/separatist/objectives.dm:5
 
@@ -971,13 +971,13 @@ public partial class datum_objective_destroy_nation : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/separatist/objectives.dm:38
-[DmPath("/datum/objective/separatist_fluff"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_separatist_fluff : datum_objective { }
+// tg: code/modules/antagonists/separatist/objectives.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/objective/separatist_fluff")]
+public partial class datum_objective_separatist_fluff { }
 
-// tg: code/modules/antagonists/separatist/objectives.dm:56
-[DmPath("/datum/objective/united_nations"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_united_nations : datum_objective
+// tg: code/modules/antagonists/separatist/objectives.dm:56 (the var block of a hand-written class)
+[DmPath("/datum/objective/united_nations")]
+public partial class datum_objective_united_nations
 {
     // tg: code/modules/antagonists/separatist/objectives.dm:56
     public datum_objective_united_nations()

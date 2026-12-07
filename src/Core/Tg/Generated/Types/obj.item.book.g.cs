@@ -595,9 +595,9 @@ public partial class obj_item_book_granter_action_spell_true_random : obj_item_b
     }
 }
 
-// tg: code/game/objects/items/granters/magic/barnyard.dm:2
-[DmPath("/obj/item/book/granter/action/spell/barnyard"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_barnyard : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/barnyard.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/barnyard")]
+public partial class obj_item_book_granter_action_spell_barnyard
 {
     // tg: code/game/objects/items/granters/magic/barnyard.dm:2
     public obj_item_book_granter_action_spell_barnyard()
@@ -616,9 +616,9 @@ public partial class obj_item_book_granter_action_spell_barnyard : obj_item_book
     }
 }
 
-// tg: code/game/objects/items/granters/magic/blind.dm:2
-[DmPath("/obj/item/book/granter/action/spell/blind"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_blind : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/blind.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/blind")]
+public partial class obj_item_book_granter_action_spell_blind
 {
     // tg: code/game/objects/items/granters/magic/blind.dm:2
     public obj_item_book_granter_action_spell_blind()
@@ -638,7 +638,7 @@ public partial class obj_item_book_granter_action_spell_blind : obj_item_book_gr
 }
 
 // tg: code/game/objects/items/granters/magic/blind.dm:22
-[DmPath("/obj/item/book/granter/action/spell/blind/wgw"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/book/granter/action/spell/blind/wgw"), DmGeneratedOnly]
 public partial class obj_item_book_granter_action_spell_blind_wgw : obj_item_book_granter_action_spell_blind
 {
     // tg: code/game/objects/items/granters/magic/blind.dm:22
@@ -658,9 +658,9 @@ public partial class obj_item_book_granter_action_spell_blind_wgw : obj_item_boo
     }
 }
 
-// tg: code/game/objects/items/granters/magic/charge.dm:2
-[DmPath("/obj/item/book/granter/action/spell/charge"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_charge : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/charge.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/charge")]
+public partial class obj_item_book_granter_action_spell_charge
 {
     // tg: code/game/objects/items/granters/magic/charge.dm:2
     public obj_item_book_granter_action_spell_charge()
@@ -679,9 +679,9 @@ public partial class obj_item_book_granter_action_spell_charge : obj_item_book_g
     }
 }
 
-// tg: code/game/objects/items/granters/magic/fireball.dm:2
-[DmPath("/obj/item/book/granter/action/spell/fireball"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_fireball : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/fireball.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/fireball")]
+public partial class obj_item_book_granter_action_spell_fireball
 {
     // tg: code/game/objects/items/granters/magic/fireball.dm:2
     public obj_item_book_granter_action_spell_fireball()
@@ -700,9 +700,9 @@ public partial class obj_item_book_granter_action_spell_fireball : obj_item_book
     }
 }
 
-// tg: code/game/objects/items/granters/magic/forcewall.dm:2
-[DmPath("/obj/item/book/granter/action/spell/forcewall"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_forcewall : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/forcewall.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/forcewall")]
+public partial class obj_item_book_granter_action_spell_forcewall
 {
     // tg: code/game/objects/items/granters/magic/forcewall.dm:2
     public obj_item_book_granter_action_spell_forcewall()
@@ -721,9 +721,9 @@ public partial class obj_item_book_granter_action_spell_forcewall : obj_item_boo
     }
 }
 
-// tg: code/game/objects/items/granters/magic/knock.dm:2
-[DmPath("/obj/item/book/granter/action/spell/knock"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_knock : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/knock.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/knock")]
+public partial class obj_item_book_granter_action_spell_knock
 {
     // tg: code/game/objects/items/granters/magic/knock.dm:2
     public obj_item_book_granter_action_spell_knock()
@@ -826,9 +826,9 @@ public partial class obj_item_book_granter_action_spell_mime_mimery
     }
 }
 
-// tg: code/game/objects/items/granters/magic/mindswap.dm:2
-[DmPath("/obj/item/book/granter/action/spell/mindswap"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_mindswap : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/mindswap.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/mindswap")]
+public partial class obj_item_book_granter_action_spell_mindswap
 {
     public datum_weakref stored_swap_ref; // tg: code/game/objects/items/granters/magic/mindswap.dm:16
 

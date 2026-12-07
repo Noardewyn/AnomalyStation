@@ -35,6 +35,18 @@ public class MarketGameplayTests
         return 0;
     });
 
+    /// <summary>
+    /// Runs until SSeconomy has fired once. Its first fire pays every account its paycheck (economy.dm issue_paydays) and posts
+    /// the Station Earnings Report on the news (price_update). It comes at the Master's random first-fire offset, up to 2 s
+    /// into the round, so a test that starts early would otherwise see it land in its middle; the next fire is 5 minutes later.
+    /// </summary>
+    internal static void WaitForFirstPayday(RealHeadlessWorld w)
+    {
+        for (int t = 0; t < (int)(10 / RealHeadlessWorld.TickSeconds) && In(w, () => SSeconomy.times_fired) == 0; t++)
+            w.Run(1);
+        Assert.True(In(w, () => SSeconomy.times_fired) > 0, "SSeconomy's first fire");
+    }
+
     [MetaServerFact]
     public void A_crewman_buys_groceries_at_the_produce_console()
     {
@@ -48,6 +60,7 @@ public class MarketGameplayTests
         In(w, () => account.adjust_money(1000));
         StandBy(w, me, console);
         w.Run(10);
+        WaitForFirstPayday(w); // the purchase is priced after the payday, so the balance moves by the price alone
 
         var windows = new TguiWindows { SendAct = (window, action, parameters) => alice.Session.UiAct(window, action, parameters), SendClose = window => alice.Session.UiClose(window) };
         TguiWindow window = OpenWindow(w, alice, windows, console, "ProduceConsole");

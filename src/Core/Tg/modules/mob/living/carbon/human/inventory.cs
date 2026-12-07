@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: the M4a inventory procs translated (M4a P2: the slot lookups, the visible items, equip_to_slot, doUnEquip,
 // the coverage); smart_equip_targeted (ui-overhaul.md section 12, slice 4E: the quick-equip keys); the rest stays for its milestone:
-// delete_equipment (M10; syndicate N1 ported equip_species_outfit), change_number_of_hands (the
-// wizard's extra hands, M10). The internals and breathing checks
+// delete_equipment (M10; syndicate N1 ported equip_species_outfit). The internals and breathing checks
 // (toggle_internals, toggle_externals, can_breathe_helmet, can_breathe_mask, can_breathe_internals) are M4c slice 1's.
 
 // tg: code/modules/mob/living/carbon/human/inventory.dm:8
@@ -281,9 +280,13 @@ public partial class mob_living_carbon_human : mob_living_carbon
     }
 
     // tg: code/modules/mob/living/carbon/human/inventory.dm:377
-    public virtual async DmTask delete_equipment()
+    public virtual DmTask delete_equipment()
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/inventory.dm:377", "delete_equipment: M4a P2 (skeleton)");
+        foreach (var item in Dm.each<obj_item>(get_equipped_items(INCLUDE_POCKETS | INCLUDE_HELD)))
+            qdel(item);
+        foreach (var item in Dm.each<obj_item>(held_items))
+            qdel(item);
+        return DmTask.CompletedTask;
     }
 
     // tg: code/modules/mob/living/carbon/human/inventory.dm:385
@@ -622,6 +625,37 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 await update_suit_storage();
         }
         return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/human/inventory.dm:427
+    public override async DmTask change_number_of_hands(object amt = null)
+    {
+        var old_limbs = (int)held_items.len;
+        var count = (int)Dm.num(amt);
+        if (count < old_limbs)
+        {
+            for (var i = hand_bodyparts.len; i >= count; i--)
+            {
+                if (hand_bodyparts[i] is obj_item_bodypart limb)
+                    await limb.dismember();
+                hand_bodyparts[i] = null;
+            }
+            hand_bodyparts.len = count;
+        }
+        else if (count > old_limbs)
+        {
+            hand_bodyparts.len = count;
+            for (var i = old_limbs + 1; i <= count; i++)
+            {
+                var limb = (obj_item_bodypart)await newBodyPart(i % 2 == 0 ? BODY_ZONE_R_ARM : BODY_ZONE_L_ARM);
+                limb.held_index = i;
+                if (i >= 3)
+                    limb.body_zone = Dm.text("[]_[]", limb.body_zone, (i + 1) / 2);
+                await limb.try_attach_limb(this, TRUE);
+                hand_bodyparts[i] = limb;
+            }
+        }
+        await base.change_number_of_hands(amt);
     }
 
     // tg: code/modules/mob/living/carbon/human/inventory.dm:295

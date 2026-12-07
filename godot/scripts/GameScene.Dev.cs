@@ -508,7 +508,7 @@ public partial class GameScene
 
     private void DrawViewTab()
     {
-        ImGui.Checkbox("Ceiling (F2)", ref _ceiling);
+        ImGui.Checkbox("Ceiling (" + KeyLabel(PlayAction.Ceiling) + ")", ref _ceiling);
         ImGui.Checkbox("Fullbright (every surface lit)", ref _fullbright);
         bool mobs = _minimapMobs;
         if (ImGui.Checkbox("Minimap: living mobs (players green, the rest red)", ref mobs))

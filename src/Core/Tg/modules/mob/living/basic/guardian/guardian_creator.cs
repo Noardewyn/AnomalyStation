@@ -198,13 +198,11 @@ public partial class obj_item_guardian_creator_wizard : obj_item_guardian_creato
         mob guardian = await base.spawn_guardian(user, candidate, guardian_path) as mob;
         if (guardian == null)
             return null;
-        // Add the wizard team datum
-        datum_antagonist antag_datum = user.mind.has_antag_datum(typeof(datum_antagonist_wizard)) as datum_antagonist;
-        if (antag_datum == null)
+        if (user.mind.has_antag_datum(typeof(datum_antagonist_wizard)) is not datum_antagonist_wizard wizard)
             return guardian;
-        // if(!antag_datum.wiz_team) antag_datum.create_wiz_team(); guardian.mind.add_antag_datum(/datum/antagonist/wizard_minion, antag_datum.wiz_team)
-        // (:184-186): the wizard's team and minion datum come with the wizard (no package yet); nobody is a wizard before it
-        Dm.NotTranslated("code/modules/mob/living/basic/guardian/guardian_creator.dm:184", "wizard spawn_guardian: the wizard's team and its minion datum (the wizard)");
+        if (wizard.wiz_team == null)
+            wizard.create_wiz_team();
+        await guardian.mind.add_antag_datum(typeof(datum_antagonist_wizard_minion), wizard.wiz_team);
         return guardian;
     }
 }

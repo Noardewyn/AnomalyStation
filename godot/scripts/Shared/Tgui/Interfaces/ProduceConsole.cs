@@ -35,10 +35,6 @@ public static class ProduceConsole
         bool condensed = c.UseState(CondensedKey, false);
         double freeUsesRemaining = Math.Max(0, freeUses - itemAmts.Sum(item => item.Num("amt")));
 
-        var content = new UiNode(UiKind.Fragment) { Key = "content" };
-        if (!offCooldown)
-            content.With(OrderSent());
-
         var counters = new UiNode(UiKind.Stack) { Key = "counters" }.With(
             new UiNode(UiKind.StackItem) { Key = "points" }.With(Cost(points, creditType)));
         if (hasFreeUses)
@@ -74,10 +70,12 @@ public static class ProduceConsole
                 }),
                 new UiNode(UiKind.StackItem) { Key = "countersItem" }.With(counters)))));
 
-        content.With(new UiNode(UiKind.Stack) { Key = "main", Vertical = true, Fill = true }.With(
+        // The window's own Fragment holds these directly: a Fragment of their own in between would not grow with the window, and the list
+        // (a scrolled box with no height of its own) would be left no height at all.
+        var main = new UiNode(UiKind.Stack) { Key = "main", Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem) { Key = "headerItem" }.With(header),
-            new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(tab == "checkout" ? CheckoutTab(c) : ShoppingTab(c, condensed))));
-        return c.Window(Math.Max(categories.Count * 125, 500), 400, null, content);
+            new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 }.With(tab == "checkout" ? CheckoutTab(c) : ShoppingTab(c, condensed)));
+        return offCooldown ? c.Window(Math.Max(categories.Count * 125, 500), 400, null, main) : c.Window(Math.Max(categories.Count * 125, 500), 400, null, OrderSent(), main);
     }
 
     // tg: ProduceConsole.tsx:85
@@ -97,7 +95,8 @@ public static class ProduceConsole
             ? orderDatums.Where(item => item != null && !item.IsNull && Matches(searchItem, item.Str("name")))
             : orderDatums.Where(item => item != null && !item.IsNull && item.Str("cat") == shopCategory);
 
-        var tabs = new UiNode(UiKind.Tabs) { Key = "categories", Fluid = true, TextAlign = "center" };
+        // tg: the search Input is the last item inside the Tabs; a row too narrow for the tabs and the box wraps the box under them
+        var tabs = new UiNode(UiKind.Tabs) { Key = "categories", Fluid = true, TextAlign = "center", Wrap = true };
         foreach (UiValue categoryValue in categories)
         {
             string category = categoryValue.AsStr("");
@@ -127,7 +126,7 @@ public static class ProduceConsole
                 row.With(new UiNode(UiKind.TableCell) { Key = "icon", Width = "36px" }.With(
                     new UiNode(UiKind.Box) { Key = "picture", DmIcon = item.Str("icon"), DmIconState = item.Str("icon_state"), Width = "36px", Height = "36px" }));
             row.With(
-                new UiNode(UiKind.TableCell) { Key = "name", Color = "label", Text = TguiFormat.Capitalize(name) },
+                new UiNode(UiKind.TableCell) { Key = "name", Color = "label", Wrap = true, Text = TguiFormat.Capitalize(name) },
                 new UiNode(UiKind.TableCell) { Key = "info", Color = "label", FontSize = "10px" }.With(
                     new UiNode(UiKind.Button) { Key = "desc", Color = "transparent", Icon = "info", Tooltip = item.Str("desc") }),
                 new UiNode(UiKind.TableCell) { Key = "cost", FontSize = "10px", TextAlign = "right", Tooltip = CostTooltip(item, creditType) }.With(Cost(item.Num("cost"), creditType)),
@@ -147,19 +146,18 @@ public static class ProduceConsole
             table.With(row);
         }
 
+        tabs.With(new UiNode(UiKind.StackItem) { Key = "searchItem" }.With(new UiNode(UiKind.Input)
+        {
+            Key = "search",
+            AutoFocus = true,
+            Width = "150px",
+            Tooltip = "Search item...",
+            TextValue = searchItem,
+            OnInput = value => c.SetState(SearchKey, value),
+        }));
+
         return new UiNode(UiKind.Stack) { Key = "shopping", Fill = true, Vertical = true }.With(
-            new UiNode(UiKind.Section) { Key = "categoriesSection" }.With(new UiNode(UiKind.StackItem) { Key = "tabsItem" }.With(
-                new UiNode(UiKind.Stack) { Key = "tabsRow" }.With(
-                    new UiNode(UiKind.StackItem) { Key = "tabsGrow", Grow = 1 }.With(tabs),
-                    new UiNode(UiKind.StackItem) { Key = "searchItem" }.With(new UiNode(UiKind.Input)
-                    {
-                        Key = "search",
-                        AutoFocus = true,
-                        Width = "150px",
-                        Tooltip = "Search item...",
-                        TextValue = searchItem,
-                        OnInput = value => c.SetState(SearchKey, value),
-                    })))),
+            new UiNode(UiKind.Section) { Key = "categoriesSection" }.With(new UiNode(UiKind.StackItem) { Key = "tabsItem" }.With(tabs)),
             new UiNode(UiKind.StackItem) { Key = "goodsItem", Grow = 1 }.With(
                 new UiNode(UiKind.Section) { Key = "goodsSection", Fill = true, Scrollable = true }.With(table)));
     }
@@ -224,8 +222,8 @@ public static class ProduceConsole
                 cost.With(Cost(item.Num("cost"), creditType));
             }
             table.With(new UiNode(UiKind.TableRow) { Key = "row:" + index++ + ":" + reference, Candystripe = true }.With(
-                new UiNode(UiKind.TableCell) { Key = "name", Text = TguiFormat.Capitalize(item.Str("name")) },
-                new UiNode(UiKind.TableCell) { Key = "desc", Color = "label", FontSize = "10px", Text = "\"" + item.Str("desc") + "\"" },
+                new UiNode(UiKind.TableCell) { Key = "name", Wrap = true, Text = TguiFormat.Capitalize(item.Str("name")) },
+                new UiNode(UiKind.TableCell) { Key = "desc", Color = "label", FontSize = "10px", Wrap = true, Text = "\"" + item.Str("desc") + "\"" },
                 cost,
                 new UiNode(UiKind.TableCell) { Key = "amount" }.With(new UiNode(UiKind.NumberInput)
                 {

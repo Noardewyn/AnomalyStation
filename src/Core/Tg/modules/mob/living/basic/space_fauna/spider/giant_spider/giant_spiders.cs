@@ -115,3 +115,15 @@ public partial class mob_living_basic_spider_giant_viper : mob_living_basic_spid
         return dot;
     }
 }
+
+// tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:555
+public partial class mob_living_basic_spider_giant_viper_wizard : mob_living_basic_spider_giant_viper
+{
+    // tg: code/modules/mob/living/basic/space_fauna/spider/giant_spider/giant_spiders.dm:573
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT);
+        return dot;
+    }
+}

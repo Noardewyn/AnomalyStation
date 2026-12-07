@@ -434,9 +434,12 @@ public partial class GameScene : Node3D
         _console.Bind(_consoleModel, () => _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
         _console.Submitted += OnConsoleSubmitted;
         _consoleModel.Interface = InterfaceCommand;
+        _consoleModel.UiKey = () => KeyChips.KeyOf(_options.Bindings, PlayAction.HideInterface);
         _optionsPanel = new OptionsPanel();
         ui.AddChild(_optionsPanel);
         _optionsPanel.Bind(_options, new WindowChrome(_optionsPanel, "settings", _options, SaveOptions));
+        _optionsPanel.DockMapHeightChanged += _hudLayer.SetMapHeightFromSettings;
+        _hudLayer.DockFitChanged += _optionsPanel.SetDockFallback;
         _optionsPanel.Changed += OnOptionsChanged;
         _optionsPanel.PlayerInfo = () => _feed?.PlayerInfo; // chat.md 7.3: the character filter's names and the automatic entry's words
         _optionsPanel.HighlightsApplied += RehighlightChat;
@@ -446,6 +449,7 @@ public partial class GameScene : Node3D
         BuildSpeechUi(ui, (textures as AppearanceTextures)?.Library);
         BuildTextToSpeech();
         BuildChatWindow(ui);
+        ApplyKeyHints();
         BuildEmoteWheel(ui);
         BuildActionsMenu(ui); // ui-overhaul.md section 15: the actions menu (K) and the top-left row's states and keys
         BuildEscMenu();
@@ -556,6 +560,8 @@ public partial class GameScene : Node3D
         InterfaceThemes.Changed -= ForgetHudArt;
         if (_themedTextures != null)
             _themedTextures.Library.SheetAlias = null; // the app's shared textures read every sheet as named outside a round
+        App.Instance.VersionTagWidth = 0f;
+        App.Instance.VersionTagInset = Vector2.Zero;
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
         _playJoining?.Dispose(); // a round the map editor was starting
         _playStarting?.Dispose();
@@ -896,6 +902,10 @@ public partial class GameScene : Node3D
         Vector3 feet = hasOwn ? new Vector3(TileSpace.WorldX(pose.X), TileSpace.WorldY(pose.Z) + standHeight + pose.Rise, TileSpace.WorldZ(pose.Y)) : Vector3.Zero; // DV371: a level change's rise
         bool typing = _imgui?.WantsText == true || _tguiHost?.Typing == true || SayOpen;
         _rig.UpdateRig(delta, feet, hasOwn, typing ? Vector3.Zero : FlyWish(), !typing && (EditorOn ? EditorHeld("cam.fast") : Input.IsPhysicalKeyPressed(Key.Shift)), offsets);
+        Vector2 window = GetViewport().GetVisibleRect().Size; // DV786: the docked bar pushes the view (last frame's layout; the HUD is laid out after)
+        float offset = HudLayer.ViewMiddle is Vector2 middle ? middle.X - window.X / 2f : 0f;
+        _rig.SetLensShift(window.Y > 0f ? offset / window.Y : 0f);
+        _crosshair.Position = new Vector2(offset, 0f);
         _bodyMarker.Update(_rig.Camera, _feed.Replica?.OwnBody, new Vector2(pose.X, pose.Y));
         VisionState vision = _feed.Replica?.OwnVision ?? VisionState.Normal;
         byte posture = _feed.Replica.TryGet(own, out ReplicaEntity viewer) ? viewer.State.Posture : (byte)0;
@@ -930,6 +940,8 @@ public partial class GameScene : Node3D
         // Godot rasterizes a scaled Control's text at its unscaled size; the viewport's oversampling draws the glyphs at the windows' scale, so
         // their text stays sharp (the text drawn at its own size is not blurred by it).
         float chatScale = _options.ChatWindowScaleFor(GetViewport().GetVisibleRect().Size.Y);
+        if (_hudLayer?.Dock != null) // DV782: in the docked bar the chat's text is its own option, the window's scale not
+            chatScale = _options.Hud.DockedChatScale(ChatWindow.LogFontSize, GetViewport().GetVisibleRect().Size.Y, _options.UiScale);
         float oversampling = Math.Max(1f, Math.Max(windowScale, chatScale));
         if (!Mathf.IsEqualApprox(GetViewport().OversamplingOverride, oversampling))
             GetViewport().OversamplingOverride = oversampling;
@@ -942,11 +954,14 @@ public partial class GameScene : Node3D
             _chatWindow.Opacity = _options.ChatOpacity; // chat.md 7.1: the chat's own opacity, apart from the tgui windows'
             _chatWindow.CursorMode = _mouse.CursorMode;
             _chatWindow.Docked = InLobby ? null : _hudLayer.ChatDock; // slice 4A: the left column of the Tab inventory
+            // DV782: the docked bar's Chat section is the bar's, not a window: always open (the X, Esc and Shift+T do not close it there)
+            _chatWindow.InBar = !InLobby && _hudLayer.Dock?.Chat.Width > 0f;
         }
         using (Dev.FrameProbe.Scope("GameScene/tgui.Update"))
             _tguiHost?.Update(_feed.Replica, windowScale);
         UpdateSpeech(now, windowScale, _chatLines?.TextScale ?? 1f);
         UpdateMic();
+        UpdateWalkHold();
         UpdateTextToSpeech();
         _chatWindow?.Update(chatScale);
         UpdateMiniChat(chatScale);
@@ -974,6 +989,7 @@ public partial class GameScene : Node3D
             float top = Math.Max(8f, (App.Instance?.VersionTagBottom ?? 0f) + 4f);
             _cursorHint.OffsetTop = top;
             _cursorHint.OffsetBottom = top + _cursorHint.GetCombinedMinimumSize().Y;
+            _cursorHint.Position = _cursorHint.Position with { X = HudLayer.ViewCentre(GetViewport()).X - _cursorHint.Size.X / 2f }; // DV786: over the view's middle
         }
         long interactionStart = System.Diagnostics.Stopwatch.GetTimestamp();
         UpdateInteraction(now);
@@ -987,7 +1003,11 @@ public partial class GameScene : Node3D
         _hudLayer.SelfDrag = _selfDrag.Holding; // DV695: the hint strip reads "Yourself" while the own body is dragged
         _hudLayer.SelfDragPicture = _selfDrag.HintPicture(_feed.Replica); // with the own body's picture, as the drag mark shows it
         // ui-overhaul.md section 10: the server's inventory key mode (protocol 106): only its keys are live, and the HUD's bottom row follows it
-        _options.Bindings.SlotKeysLive = _session.Hotbar.SlotKeys;
+        if (_options.Bindings.SlotKeysLive != _session.Hotbar.SlotKeys)
+        {
+            _options.Bindings.SlotKeysLive = _session.Hotbar.SlotKeys;
+            _optionsPanel.RefreshHandSettings();
+        }
         if (!_session.Hotbar.SlotKeys)
             _slotKeys.Cancel();
         _hudLayer.Hotbar = _session.Hotbar; // ui-overhaul.md section 10: the belt hotbar's cells, the held items' names, the mode
@@ -1096,6 +1116,11 @@ public partial class GameScene : Node3D
                 ToggleEscMenu();
             return;
         }
+        if (_escMenu.IsOpen && _options.Bindings.ActionOfPress(key.PhysicalKeycode.ToString(), key.ShiftPressed, key.CtrlPressed) == PlayAction.EscapeMenu)
+        {
+            ToggleEscMenu(); // DV871: the escape menu's own key closes it, as Esc does
+            return;
+        }
         if (_escMenu.IsOpen || GuidebookOpen)
             return; // the game behind the menu or the guidebook gets no keys
         if (key.PhysicalKeycode is Key.Enter or Key.KpEnter && !_console.IsOpen && _tguiHost?.Typing != true && _tguiWindows?.Enter() == true)
@@ -1121,6 +1146,11 @@ public partial class GameScene : Node3D
         PlayAction? action = pressed;
         // a key bound to Pull or Examine: only a modifier held on top of its binding goes with tg's click (KeyBindings.ModifiedClick)
         (_pressExtraShift, _pressExtraCtrl) = (key.ShiftPressed && !ownShift, key.CtrlPressed && !ownCtrl);
+        if (action == PlayAction.ToggleMoveIntent && _options.WalkHold)
+        {
+            BeginWalkHold(key.PhysicalKeycode); // DV871: the walk key held, not a switch
+            return;
+        }
         if (!_modifierTap.Wait(name, action, KeyboardTaken || _rig.Mode == CameraMode.Free, ModifierTap.OtherModifiers(name, key.ShiftPressed, key.CtrlPressed, key.AltPressed, key.MetaPressed), (long)Input.GetMouseButtonMask()))
             RunKeyAction(action, name);
     }
@@ -1139,6 +1169,15 @@ public partial class GameScene : Node3D
                 break;
             case PlayAction.ToggleMoveIntent:
                 _session.ToggleMoveIntent();
+                break;
+            case PlayAction.AdminHelp:
+                _escMenu.CreateTicket();
+                break;
+            case PlayAction.CharacterMenu:
+                _escMenu.OpenCharacter();
+                break;
+            case PlayAction.EscapeMenu:
+                ToggleEscMenu();
                 break;
             case PlayAction.ToggleCombatMode:
                 _session.ToggleCombatMode();
@@ -1293,8 +1332,18 @@ public partial class GameScene : Node3D
         return true;
     }
 
+    // The texts outside the Settings window that name a key (the chat input's placeholder and mic tooltip, the "Things here" footer's chips): from
+    // the bindings, rewritten whenever the options change (KeyChips, SettingsHints).
+    private void ApplyKeyHints()
+    {
+        _chatWindow?.SetKeyHints(_options.Bindings);
+        if (_thingsView != null)
+            (_thingsView.PrimaryKey, _thingsView.SecondaryKey) = (KeyChips.MouseButtonOf(_options.Bindings, PlayAction.PrimaryClick), KeyChips.MouseButtonOf(_options.Bindings, PlayAction.SecondaryClick));
+    }
+
     private void OnOptionsChanged()
     {
+        ApplyKeyHints(); // the texts that name a key follow the bindings
         InterfaceThemes.Current = _options.Theme; // DV740: the surfaces that follow it retint at once
         ApplyQuality(_options.Graphics);
         ApplyLook();
@@ -1569,6 +1618,12 @@ public partial class GameScene : Node3D
         Vector2 view = GetViewport().GetVisibleRect().Size;
         var metrics = _options.HudMetricsAt(view.X, view.Y);
         App.Instance.HudTextScale = metrics.TextScale;
+        // DV782, DV790: in the docked layout the version tag and the numbers stay in the Status pane's Info band, or the view's top right while Status floats
+        HudRect info = _hudLayer?.Dock is DockedLayout dock ? HudFrame.VersionRoom(dock) : default;
+        App.Instance.VersionTagWidth = Math.Max(0f, info.Width - 2 * MathF.Round(HudFrame.SectionPad * UiTokens.Unit(metrics))); // inside the section's frame
+        App.Instance.VersionTagInset = info.Width > 0f ? new Vector2(view.X - info.Right, info.Top) : Vector2.Zero;
+        (_statsCorner.LeftEdge, _statsCorner.RightEdge) = (info.Left, info.Right);
+        _statsCorner.BottomEdge = info.Width > 0f ? info.Bottom : 0f;
         StatsCorner.TextAlpha = _options.HudTextOpacity;
         _statsCorner.Visible = _options.ShowStats;
         if (!_statsCorner.Visible) return;

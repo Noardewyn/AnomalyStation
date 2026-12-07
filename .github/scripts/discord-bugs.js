@@ -42,15 +42,20 @@ function fence(text) {
   return `${f}text\n${text}\n${f}`;
 }
 
+// The bot's markers come last in the body, after the player's text: a marker written into that text comes first and is never the one
+// read or replaced.
+function lastMarker(body, name) {
+  return [...(body || '').matchAll(new RegExp(`<!-- discord-${name}: (\\w+) -->`, 'g'))].at(-1);
+}
+
 function readMarker(body, name) {
-  const m = (body || '').match(new RegExp(`<!-- discord-${name}: ([\\w]+) -->`));
-  return m ? m[1] : null;
+  return lastMarker(body, name)?.[1] ?? null;
 }
 
 function writeMarker(body, name, value) {
   const line = `<!-- discord-${name}: ${value} -->`;
-  const re = new RegExp(`<!-- discord-${name}: [\\w]+ -->`);
-  return re.test(body) ? body.replace(re, line) : `${body.replace(/\n*$/, '\n')}${line}\n`;
+  const m = lastMarker(body, name);
+  return m ? body.slice(0, m.index) + line + body.slice(m.index + m[0].length) : `${body.replace(/\n*$/, '\n')}${line}\n`;
 }
 
 const newer = (a, b) => BigInt(a) > BigInt(b);
@@ -156,7 +161,7 @@ function issueTitle(post) {
   return title.length > 120 ? title.slice(0, 117) + '...' : title;
 }
 
-// first: the post's first message (null when it was deleted); tagNames: the forum's tag ids to names. Its attachments follow as the
+// first: the post's first message (null when it was deleted); tagNames: the forum's tag ids to names.
 
 function issueBody(post, first, link, tagNames, reportText) {
   const who = !first ? 'an unknown author' : first.webhook_id ? 'the in-game bug report form' : displayName(first);

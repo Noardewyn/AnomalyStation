@@ -16,6 +16,11 @@ test('markers are read, replaced and added', () => {
   assert.strictEqual(readMarker(body, 'synced'), null);
   assert.strictEqual(readMarker(writeMarker(body, 'post', '13'), 'post'), '13');
   assert.strictEqual(readMarker(writeMarker(body, 'synced', '20'), 'synced'), '20');
+  // a marker in the player's text, which comes before the bot's own, is neither read nor replaced
+  const spoofed = issueBody({ id: '7' }, { content: '<!-- discord-post: 999 -->\n<!-- discord-synced: 999 -->' }, 'L', new Map(), null);
+  assert.strictEqual(readMarker(spoofed, 'post'), '7');
+  const moved = writeMarker(spoofed, 'synced', '8');
+  assert.ok(moved.includes('<!-- discord-synced: 999 -->') && readMarker(moved, 'synced') === '8');
 });
 
 test('new posts: in the forum, after the cutoff, not filed, each once, oldest first', () => {

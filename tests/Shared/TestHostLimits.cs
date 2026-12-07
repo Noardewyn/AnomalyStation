@@ -101,6 +101,9 @@ public sealed class FittedTestFramework : XunitTestFramework
     /// <summary>How many tests this process runs at once, 0 until the run starts.</summary>
     internal static int AppliedThreads { get; private set; }
 
+    /// <summary>The most the run was set to run at once (xunit.runner.json, or the command line's xUnit.MaxParallelThreads), 0 until the run starts.</summary>
+    internal static int ConfiguredThreads { get; private set; }
+
     public FittedTestFramework(IMessageSink sink) : base(sink) { }
 
     protected override ITestFrameworkExecutor CreateExecutor(AssemblyName assemblyName) =>
@@ -113,7 +116,8 @@ public sealed class FittedTestFramework : XunitTestFramework
         protected override void RunTestCases(IEnumerable<IXunitTestCase> testCases, IMessageSink sink, ITestFrameworkExecutionOptions options)
         {
             long heap = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes; // the cap, ours or the environment's
-            AppliedThreads = TestHostLimits.Threads(heap, options.MaxParallelThreadsOrDefault());
+            ConfiguredThreads = options.MaxParallelThreadsOrDefault();
+            AppliedThreads = TestHostLimits.Threads(heap, ConfiguredThreads);
             options.SetValue("xunit.execution.MaxParallelThreads", AppliedThreads);
             base.RunTestCases(testCases, sink, options);
         }

@@ -25,8 +25,9 @@ public class TestHostLimitsTests
     [Fact]
     public void ThisProcessRunsUnderTheCap()
     {
-        Assert.Equal(TestHostLimits.Threads(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes, Environment.ProcessorCount / 2),
-            FittedTestFramework.AppliedThreads); // the run's thread count was fitted to the cap
+        // the run's thread count was fitted to the cap, from what the run was set to (CI's command line sets all the cores, xunit.runner.json half)
+        Assert.Equal(TestHostLimits.Threads(GC.GetGCMemoryInfo().TotalAvailableMemoryBytes, FittedTestFramework.ConfiguredThreads),
+            FittedTestFramework.AppliedThreads);
 
         if (TestHostLimits.AppliedCap == 0)
             return; // the environment set the cap

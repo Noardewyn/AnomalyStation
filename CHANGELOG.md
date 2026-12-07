@@ -22,6 +22,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's spawning verbs: Spawn, PodSpawn, Spawn Cargo, Spawn Object-Mob, Give Spell/Action/Disease/AI Controller, Manipulate Organs.
 - Admins get tg's spawning windows: the Spawn Panel and Spawn Search, the Beaker Panel, Select Equipment, the Outfit Manager and Editor.
 - Admins get tg's round-event tools: Trigger Event with event options, Command Report, security level, weather, cinematics and the Secrets panel.
+- Admins get tg's Summon ERT, shuttle verbs, the Shuttle Manipulator and the CentCom supply pod launcher with its Supply Pod smite.
 
 ### Fixed
 

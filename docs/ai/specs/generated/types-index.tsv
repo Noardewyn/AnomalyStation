@@ -506,7 +506,7 @@ proc	/	drop_shadow_filter	code/__HELPERS/filters.dm:217	x,y,size,offset,color	ye
 proc	/	ducting_layer_check	code/__HELPERS/plumbing.dm:8	destination,ducting_layer	yes	full	global
 proc	/	dump_in_space	code/game/turfs/open/space/transit.dm:63	dumpee	yes	full	global
 proc	/	dump_stack	code/__HELPERS/stack_trace.dm:10	max_depth	yes	skeleton	global
-proc	/	duplicate_object	code/__HELPERS/duplicating.dm:61	original,spawning_location	no	-	global
+proc	/	duplicate_object	code/__HELPERS/duplicating.dm:61	original,spawning_location	yes	full	global
 proc	/	dview	code/__HELPERS/mobs.dm:664	range,center,invis_flags	yes	full	global
 proc	/	dyn_explosion	code/controllers/subsystem/explosions.dm:185	epicenter,power,flame_range,flash_range,adminlog,ignorecap,silent,smoke,explosion_cause	yes	full	global
 proc	/	dynamic_panel	code/controllers/subsystem/dynamic/dynamic_admin.dm:4	user	yes	full	global
@@ -1896,8 +1896,8 @@ proc	/datum/controller/global_vars	InitGlobalstring_filename_current_key	code/__
 proc	/datum/controller/global_vars	InitGlobalreaction_handbook	code/__HELPERS/atmospherics.dm:64		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalgas_handbook	code/__HELPERS/atmospherics.dm:65		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbitflag_lists	code/__HELPERS/bitflag_lists.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalduplicate_forbidden_vars	code/__HELPERS/duplicating.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalduplicate_forbidden_vars	code/__HELPERS/duplicating.dm:51		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalduplicate_forbidden_vars	code/__HELPERS/duplicating.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalduplicate_forbidden_vars	code/__HELPERS/duplicating.dm:51		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaldynamic_human_appearances	code/__HELPERS/dynamic_human_icon_gen.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfileaccess_timer	code/__HELPERS/files.dm:6		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalmaster_filter_info	code/__HELPERS/filters.dm:4		yes	full	proc root
@@ -3891,10 +3891,10 @@ proc	/datum/controller/subsystem/shuttle	update_hidden_docking_ports	code/contro
 proc	/datum/controller/subsystem/shuttle	action_load	code/controllers/subsystem/shuttle.dm:918	loading_template,destination_port,replace	yes	full	proc root
 proc	/datum/controller/subsystem/shuttle	load_template	code/controllers/subsystem/shuttle.dm:989	loading_template	yes	full	proc root
 proc	/datum/controller/subsystem/shuttle	unload_preview	code/controllers/subsystem/shuttle.dm:1038		yes	full	proc root
-proc	/datum/controller/subsystem/shuttle	ui_state	code/controllers/subsystem/shuttle.dm:1045	user	stub	deferred	proc
-proc	/datum/controller/subsystem/shuttle	ui_interact	code/controllers/subsystem/shuttle.dm:1048	user,ui	stub	deferred	proc
-proc	/datum/controller/subsystem/shuttle	ui_data	code/controllers/subsystem/shuttle.dm:1054	user	stub	deferred	proc
-proc	/datum/controller/subsystem/shuttle	ui_act	code/controllers/subsystem/shuttle.dm:1117	action,params,ui,state	stub	deferred	proc
+proc	/datum/controller/subsystem/shuttle	ui_state	code/controllers/subsystem/shuttle.dm:1045	user	yes	full	proc
+proc	/datum/controller/subsystem/shuttle	ui_interact	code/controllers/subsystem/shuttle.dm:1048	user,ui	yes	full	proc
+proc	/datum/controller/subsystem/shuttle	ui_data	code/controllers/subsystem/shuttle.dm:1054	user	yes	full	proc
+proc	/datum/controller/subsystem/shuttle	ui_act	code/controllers/subsystem/shuttle.dm:1117	action,params,ui,state	yes	full	proc
 proc	/datum/controller/subsystem/shuttle	init_has_purchase_shuttle_access	code/controllers/subsystem/shuttle.dm:1209		yes	full	proc root
 type	/datum/controller/subsystem/skills	/datum/controller/subsystem	code/controllers/subsystem/skills.dm:6	live	datum_controller_subsystem_skills	1	0
 proc	/datum/controller/subsystem/skills	New	code/controllers/subsystem/skills.dm:5		yes	full	proc
@@ -4747,20 +4747,20 @@ type	/datum/admin_verb/cmd_admin_pm_panel	/datum/admin_verb	code/modules/admin/v
 proc	/datum/admin_verb/cmd_admin_pm_panel	__avd_do_verb	code/modules/admin/verbs/adminpm.dm:29	user,structured_args	no	-	proc
 type	/datum/admin_verb/cmd_admin_say	/datum/admin_verb	code/modules/admin/verbs/adminsay.dm:1	live	datum_admin_verb_cmd_admin_say	1	0
 proc	/datum/admin_verb/cmd_admin_say	__avd_do_verb	code/modules/admin/verbs/adminsay.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/change_shuttle_events	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:1	inert	datum_admin_verb_change_shuttle_events	0	0
-proc	/datum/admin_verb/change_shuttle_events	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/call_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:33	inert	datum_admin_verb_call_shuttle	0	0
-proc	/datum/admin_verb/call_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:33	user,structured_args	no	-	proc
-type	/datum/admin_verb/cancel_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:50	inert	datum_admin_verb_cancel_shuttle	0	0
-proc	/datum/admin_verb/cancel_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:50	user,structured_args	no	-	proc
-type	/datum/admin_verb/disable_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:64	inert	datum_admin_verb_disable_shuttle	0	0
-proc	/datum/admin_verb/disable_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:64	user,structured_args	no	-	proc
-type	/datum/admin_verb/enable_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:87	inert	datum_admin_verb_enable_shuttle	0	0
-proc	/datum/admin_verb/enable_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:87	user,structured_args	no	-	proc
-type	/datum/admin_verb/hostile_environment	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:113	inert	datum_admin_verb_hostile_environment	0	0
-proc	/datum/admin_verb/hostile_environment	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:113	user,structured_args	no	-	proc
-type	/datum/admin_verb/shuttle_panel	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:132	inert	datum_admin_verb_shuttle_panel	0	0
-proc	/datum/admin_verb/shuttle_panel	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:132	user,structured_args	no	-	proc
+type	/datum/admin_verb/change_shuttle_events	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:1	live	datum_admin_verb_change_shuttle_events	1	0
+proc	/datum/admin_verb/change_shuttle_events	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/call_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:33	live	datum_admin_verb_call_shuttle	1	0
+proc	/datum/admin_verb/call_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:33	user,structured_args	yes	full	proc
+type	/datum/admin_verb/cancel_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:50	live	datum_admin_verb_cancel_shuttle	1	0
+proc	/datum/admin_verb/cancel_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:50	user,structured_args	yes	full	proc
+type	/datum/admin_verb/disable_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:64	live	datum_admin_verb_disable_shuttle	1	0
+proc	/datum/admin_verb/disable_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:64	user,structured_args	yes	full	proc
+type	/datum/admin_verb/enable_shuttle	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:87	live	datum_admin_verb_enable_shuttle	1	0
+proc	/datum/admin_verb/enable_shuttle	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:87	user,structured_args	yes	full	proc
+type	/datum/admin_verb/hostile_environment	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:113	live	datum_admin_verb_hostile_environment	1	0
+proc	/datum/admin_verb/hostile_environment	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:113	user,structured_args	yes	full	proc
+type	/datum/admin_verb/shuttle_panel	/datum/admin_verb	code/modules/admin/verbs/adminshuttle.dm:132	live	datum_admin_verb_shuttle_panel	1	0
+proc	/datum/admin_verb/shuttle_panel	__avd_do_verb	code/modules/admin/verbs/adminshuttle.dm:132	user,structured_args	yes	full	proc
 type	/datum/admin_verb/run_weather	/datum/admin_verb	code/modules/admin/verbs/adminweather.dm:1	live	datum_admin_verb_run_weather	1	0
 proc	/datum/admin_verb/run_weather	__avd_do_verb	code/modules/admin/verbs/adminweather.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/stop_weather	/datum/admin_verb	code/modules/admin/verbs/adminweather.dm:87	live	datum_admin_verb_stop_weather	1	0
@@ -4892,8 +4892,8 @@ type	/datum/admin_verb/reload_admins	/datum/admin_verb	code/modules/admin/verbs/
 proc	/datum/admin_verb/reload_admins	__avd_do_verb	code/modules/admin/verbs/diagnostics.dm:66	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_cdn	/datum/admin_verb	code/modules/admin/verbs/diagnostics.dm:75	inert	datum_admin_verb_toggle_cdn	0	0
 proc	/datum/admin_verb/toggle_cdn	__avd_do_verb	code/modules/admin/verbs/diagnostics.dm:75	user,structured_args	no	-	proc
-type	/datum/admin_verb/summon_ert	/datum/admin_verb	code/modules/admin/verbs/ert.dm:266	inert	datum_admin_verb_summon_ert	0	0
-proc	/datum/admin_verb/summon_ert	__avd_do_verb	code/modules/admin/verbs/ert.dm:266	user,structured_args	no	-	proc
+type	/datum/admin_verb/summon_ert	/datum/admin_verb	code/modules/admin/verbs/ert.dm:266	live	datum_admin_verb_summon_ert	1	0
+proc	/datum/admin_verb/summon_ert	__avd_do_verb	code/modules/admin/verbs/ert.dm:266	user,structured_args	yes	full	proc
 type	/datum/admin_verb/fix_air	/datum/admin_verb	code/modules/admin/verbs/fix_air.dm:2	inert	datum_admin_verb_fix_air	0	0
 proc	/datum/admin_verb/fix_air	__avd_do_verb	code/modules/admin/verbs/fix_air.dm:2	user,structured_args	no	-	proc
 type	/datum/admin_verb/toggle_fov	/datum/admin_verb	code/modules/admin/verbs/fov.dm:1	inert	datum_admin_verb_toggle_fov	0	0
@@ -5043,8 +5043,8 @@ type	/datum/admin_verb/debug_variables	/datum/admin_verb	code/modules/admin/view
 proc	/datum/admin_verb/debug_variables	__avd_do_verb	code/modules/admin/view_variables/view_variables.dm:4	user,structured_args	yes	full	proc
 type	/datum/admin_verb/generate_pipe_spritesheet	/datum/admin_verb	code/modules/atmospherics/machinery/pipes/pipe_spritesheet_helper.dm:1	inert	datum_admin_verb_generate_pipe_spritesheet	0	0
 proc	/datum/admin_verb/generate_pipe_spritesheet	__avd_do_verb	code/modules/atmospherics/machinery/pipes/pipe_spritesheet_helper.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/centcom_podlauncher	/datum/admin_verb	code/modules/cargo/centcom_podlauncher.dm:19	inert	datum_admin_verb_centcom_podlauncher	0	0
-proc	/datum/admin_verb/centcom_podlauncher	__avd_do_verb	code/modules/cargo/centcom_podlauncher.dm:19	user,structured_args	no	-	proc
+type	/datum/admin_verb/centcom_podlauncher	/datum/admin_verb	code/modules/cargo/centcom_podlauncher.dm:19	live	datum_admin_verb_centcom_podlauncher	1	0
+proc	/datum/admin_verb/centcom_podlauncher	__avd_do_verb	code/modules/cargo/centcom_podlauncher.dm:19	user,structured_args	yes	full	proc
 type	/datum/admin_verb/set_ooc_color	/datum/admin_verb	code/modules/client/verbs/ooc.dm:150	inert	datum_admin_verb_set_ooc_color	0	0
 proc	/datum/admin_verb/set_ooc_color	__avd_do_verb	code/modules/client/verbs/ooc.dm:150	user,structured_args	no	-	proc
 type	/datum/admin_verb/reset_ooc_color	/datum/admin_verb	code/modules/client/verbs/ooc.dm:159	inert	datum_admin_verb_reset_ooc_color	0	0
@@ -28807,62 +28807,62 @@ proc	/datum/antagonist/cult	check_invoke_validity	code/modules/antagonists/cult/
 type	/datum/antagonist/cult/construct	/datum/antagonist/cult	code/modules/antagonists/cult/datums/constructs.dm:2	inert	datum_antagonist_cult_construct	0	0
 type	/datum/antagonist/cult/shade	/datum/antagonist/cult	code/modules/antagonists/cult/datums/shade.dm:2	inert	datum_antagonist_cult_shade	0	0
 proc	/datum/antagonist/cult/shade	check_invoke_validity	code/modules/antagonists/cult/datums/shade.dm:12		no	-	proc
-type	/datum/antagonist/ert	/datum/antagonist	code/modules/antagonists/ert/ert.dm:7	inert	datum_antagonist_ert	0	0
-proc	/datum/antagonist/ert	on_gain	code/modules/antagonists/ert/ert.dm:31		no	-	proc
-proc	/datum/antagonist/ert	get_team	code/modules/antagonists/ert/ert.dm:40		no	-	proc
-proc	/datum/antagonist/ert	New	code/modules/antagonists/ert/ert.dm:43		no	-	proc
-proc	/datum/antagonist/ert	update_name	code/modules/antagonists/ert/ert.dm:47		no	-	proc root
-proc	/datum/antagonist/ert	create_team	code/modules/antagonists/ert/ert.dm:224	new_team	no	-	proc
-proc	/datum/antagonist/ert	forge_objectives	code/modules/antagonists/ert/ert.dm:240		no	-	proc
-proc	/datum/antagonist/ert	equipERT	code/modules/antagonists/ert/ert.dm:244		no	-	proc root
-proc	/datum/antagonist/ert	greet	code/modules/antagonists/ert/ert.dm:260		no	-	proc
-type	/datum/antagonist/ert/official	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:51	inert	datum_antagonist_ert_official	0	0
-proc	/datum/antagonist/ert/official	greet	code/modules/antagonists/ert/ert.dm:59		no	-	proc
-proc	/datum/antagonist/ert/official	forge_objectives	code/modules/antagonists/ert/ert.dm:66		no	-	proc
-type	/datum/antagonist/ert/security	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:79	inert	datum_antagonist_ert_security	0	0
-type	/datum/antagonist/ert/security/red	/datum/antagonist/ert/security	code/modules/antagonists/ert/ert.dm:82	inert	datum_antagonist_ert_security_red	0	0
-type	/datum/antagonist/ert/security/inquisitor	/datum/antagonist/ert/security	code/modules/antagonists/ert/ert.dm:143	inert	datum_antagonist_ert_security_inquisitor	0	0
-proc	/datum/antagonist/ert/security/inquisitor	on_gain	code/modules/antagonists/ert/ert.dm:145		no	-	proc
-type	/datum/antagonist/ert/security/party	/datum/antagonist/ert/security	code/modules/antagonists/ert/ert.dm:207	inert	datum_antagonist_ert_security_party	0	0
-type	/datum/antagonist/ert/engineer	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:85	inert	datum_antagonist_ert_engineer	0	0
-type	/datum/antagonist/ert/engineer/red	/datum/antagonist/ert/engineer	code/modules/antagonists/ert/ert.dm:90	inert	datum_antagonist_ert_engineer_red	0	0
-type	/datum/antagonist/ert/engineer/party	/datum/antagonist/ert/engineer	code/modules/antagonists/ert/ert.dm:212	inert	datum_antagonist_ert_engineer_party	0	0
-type	/datum/antagonist/ert/medic	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:93	inert	datum_antagonist_ert_medic	0	0
-type	/datum/antagonist/ert/medic/red	/datum/antagonist/ert/medic	code/modules/antagonists/ert/ert.dm:98	inert	datum_antagonist_ert_medic_red	0	0
-type	/datum/antagonist/ert/medic/inquisitor	/datum/antagonist/ert/medic	code/modules/antagonists/ert/ert.dm:136	inert	datum_antagonist_ert_medic_inquisitor	0	0
-proc	/datum/antagonist/ert/medic/inquisitor	on_gain	code/modules/antagonists/ert/ert.dm:138		no	-	proc
-type	/datum/antagonist/ert/commander	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:101	inert	datum_antagonist_ert_commander	0	0
-type	/datum/antagonist/ert/commander/red	/datum/antagonist/ert/commander	code/modules/antagonists/ert/ert.dm:107	inert	datum_antagonist_ert_commander_red	0	0
-type	/datum/antagonist/ert/commander/inquisitor	/datum/antagonist/ert/commander	code/modules/antagonists/ert/ert.dm:162	inert	datum_antagonist_ert_commander_inquisitor	0	0
-proc	/datum/antagonist/ert/commander/inquisitor	on_gain	code/modules/antagonists/ert/ert.dm:164		no	-	proc
-type	/datum/antagonist/ert/commander/party	/datum/antagonist/ert/commander	code/modules/antagonists/ert/ert.dm:221	inert	datum_antagonist_ert_commander_party	0	0
-type	/datum/antagonist/ert/janitor	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:110	inert	datum_antagonist_ert_janitor	0	0
-type	/datum/antagonist/ert/janitor/heavy	/datum/antagonist/ert/janitor	code/modules/antagonists/ert/ert.dm:115	inert	datum_antagonist_ert_janitor_heavy	0	0
-type	/datum/antagonist/ert/janitor/party	/datum/antagonist/ert/janitor	code/modules/antagonists/ert/ert.dm:202	inert	datum_antagonist_ert_janitor_party	0	0
-type	/datum/antagonist/ert/deathsquad	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:119	inert	datum_antagonist_ert_deathsquad	0	0
-proc	/datum/antagonist/ert/deathsquad	New	code/modules/antagonists/ert/ert.dm:126		no	-	proc
-type	/datum/antagonist/ert/deathsquad/leader	/datum/antagonist/ert/deathsquad	code/modules/antagonists/ert/ert.dm:131	inert	datum_antagonist_ert_deathsquad_leader	0	0
-type	/datum/antagonist/ert/chaplain	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:150	inert	datum_antagonist_ert_chaplain	0	0
-proc	/datum/antagonist/ert/chaplain	on_gain	code/modules/antagonists/ert/ert.dm:157		no	-	proc
-type	/datum/antagonist/ert/chaplain/inquisitor	/datum/antagonist/ert/chaplain	code/modules/antagonists/ert/ert.dm:155	inert	datum_antagonist_ert_chaplain_inquisitor	0	0
-type	/datum/antagonist/ert/intern	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:169	inert	datum_antagonist_ert_intern	0	0
-type	/datum/antagonist/ert/intern/leader	/datum/antagonist/ert/intern	code/modules/antagonists/ert/ert.dm:178	inert	datum_antagonist_ert_intern_leader	0	0
-type	/datum/antagonist/ert/intern/leader/unarmed	/datum/antagonist/ert/intern/leader	code/modules/antagonists/ert/ert.dm:188	inert	datum_antagonist_ert_intern_leader_unarmed	0	0
-type	/datum/antagonist/ert/intern/unarmed	/datum/antagonist/ert/intern	code/modules/antagonists/ert/ert.dm:185	inert	datum_antagonist_ert_intern_unarmed	0	0
-type	/datum/antagonist/ert/clown	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:192	inert	datum_antagonist_ert_clown	0	0
-proc	/datum/antagonist/ert/clown	New	code/modules/antagonists/ert/ert.dm:197		no	-	proc
-type	/datum/antagonist/ert/clown/party	/datum/antagonist/ert/clown	code/modules/antagonists/ert/ert.dm:217	inert	datum_antagonist_ert_clown_party	0	0
-type	/datum/antagonist/ert/bounty_armor	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:229	inert	datum_antagonist_ert_bounty_armor	0	0
-type	/datum/antagonist/ert/bounty_hook	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:233	inert	datum_antagonist_ert_bounty_hook	0	0
-type	/datum/antagonist/ert/bounty_synth	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:237	inert	datum_antagonist_ert_bounty_synth	0	0
-type	/datum/antagonist/ert/marine	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:278	inert	datum_antagonist_ert_marine	0	0
-type	/datum/antagonist/ert/marine/security	/datum/antagonist/ert/marine	code/modules/antagonists/ert/ert.dm:284	inert	datum_antagonist_ert_marine_security	0	0
-type	/datum/antagonist/ert/marine/engineer	/datum/antagonist/ert/marine	code/modules/antagonists/ert/ert.dm:290	inert	datum_antagonist_ert_marine_engineer	0	0
-type	/datum/antagonist/ert/marine/medic	/datum/antagonist/ert/marine	code/modules/antagonists/ert/ert.dm:296	inert	datum_antagonist_ert_marine_medic	0	0
-type	/datum/antagonist/ert/militia	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:302	inert	datum_antagonist_ert_militia	0	0
-type	/datum/antagonist/ert/militia/general	/datum/antagonist/ert/militia	code/modules/antagonists/ert/ert.dm:307	inert	datum_antagonist_ert_militia_general	0	0
-type	/datum/antagonist/ert/medical_commander	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:312	inert	datum_antagonist_ert_medical_commander	0	0
-type	/datum/antagonist/ert/medical_technician	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:318	inert	datum_antagonist_ert_medical_technician	0	0
+type	/datum/antagonist/ert	/datum/antagonist	code/modules/antagonists/ert/ert.dm:7	live	datum_antagonist_ert	1	0
+proc	/datum/antagonist/ert	on_gain	code/modules/antagonists/ert/ert.dm:31		yes	full	proc
+proc	/datum/antagonist/ert	get_team	code/modules/antagonists/ert/ert.dm:40		yes	full	proc
+proc	/datum/antagonist/ert	New	code/modules/antagonists/ert/ert.dm:43		yes	full	proc
+proc	/datum/antagonist/ert	update_name	code/modules/antagonists/ert/ert.dm:47		yes	full	proc root
+proc	/datum/antagonist/ert	create_team	code/modules/antagonists/ert/ert.dm:224	new_team	yes	full	proc
+proc	/datum/antagonist/ert	forge_objectives	code/modules/antagonists/ert/ert.dm:240		yes	full	proc
+proc	/datum/antagonist/ert	equipERT	code/modules/antagonists/ert/ert.dm:244		yes	full	proc root
+proc	/datum/antagonist/ert	greet	code/modules/antagonists/ert/ert.dm:260		yes	full	proc
+type	/datum/antagonist/ert/official	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:51	live	datum_antagonist_ert_official	1	0
+proc	/datum/antagonist/ert/official	greet	code/modules/antagonists/ert/ert.dm:59		yes	full	proc
+proc	/datum/antagonist/ert/official	forge_objectives	code/modules/antagonists/ert/ert.dm:66		yes	full	proc
+type	/datum/antagonist/ert/security	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:79	live	datum_antagonist_ert_security	0	0
+type	/datum/antagonist/ert/security/red	/datum/antagonist/ert/security	code/modules/antagonists/ert/ert.dm:82	live	datum_antagonist_ert_security_red	0	0
+type	/datum/antagonist/ert/security/inquisitor	/datum/antagonist/ert/security	code/modules/antagonists/ert/ert.dm:143	live	datum_antagonist_ert_security_inquisitor	1	0
+proc	/datum/antagonist/ert/security/inquisitor	on_gain	code/modules/antagonists/ert/ert.dm:145		yes	full	proc
+type	/datum/antagonist/ert/security/party	/datum/antagonist/ert/security	code/modules/antagonists/ert/ert.dm:207	live	datum_antagonist_ert_security_party	0	0
+type	/datum/antagonist/ert/engineer	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:85	live	datum_antagonist_ert_engineer	0	0
+type	/datum/antagonist/ert/engineer/red	/datum/antagonist/ert/engineer	code/modules/antagonists/ert/ert.dm:90	live	datum_antagonist_ert_engineer_red	0	0
+type	/datum/antagonist/ert/engineer/party	/datum/antagonist/ert/engineer	code/modules/antagonists/ert/ert.dm:212	live	datum_antagonist_ert_engineer_party	0	0
+type	/datum/antagonist/ert/medic	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:93	live	datum_antagonist_ert_medic	0	0
+type	/datum/antagonist/ert/medic/red	/datum/antagonist/ert/medic	code/modules/antagonists/ert/ert.dm:98	live	datum_antagonist_ert_medic_red	0	0
+type	/datum/antagonist/ert/medic/inquisitor	/datum/antagonist/ert/medic	code/modules/antagonists/ert/ert.dm:136	live	datum_antagonist_ert_medic_inquisitor	1	0
+proc	/datum/antagonist/ert/medic/inquisitor	on_gain	code/modules/antagonists/ert/ert.dm:138		yes	full	proc
+type	/datum/antagonist/ert/commander	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:101	live	datum_antagonist_ert_commander	0	0
+type	/datum/antagonist/ert/commander/red	/datum/antagonist/ert/commander	code/modules/antagonists/ert/ert.dm:107	live	datum_antagonist_ert_commander_red	0	0
+type	/datum/antagonist/ert/commander/inquisitor	/datum/antagonist/ert/commander	code/modules/antagonists/ert/ert.dm:162	live	datum_antagonist_ert_commander_inquisitor	1	0
+proc	/datum/antagonist/ert/commander/inquisitor	on_gain	code/modules/antagonists/ert/ert.dm:164		yes	full	proc
+type	/datum/antagonist/ert/commander/party	/datum/antagonist/ert/commander	code/modules/antagonists/ert/ert.dm:221	live	datum_antagonist_ert_commander_party	0	0
+type	/datum/antagonist/ert/janitor	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:110	live	datum_antagonist_ert_janitor	0	0
+type	/datum/antagonist/ert/janitor/heavy	/datum/antagonist/ert/janitor	code/modules/antagonists/ert/ert.dm:115	live	datum_antagonist_ert_janitor_heavy	0	0
+type	/datum/antagonist/ert/janitor/party	/datum/antagonist/ert/janitor	code/modules/antagonists/ert/ert.dm:202	live	datum_antagonist_ert_janitor_party	0	0
+type	/datum/antagonist/ert/deathsquad	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:119	live	datum_antagonist_ert_deathsquad	1	0
+proc	/datum/antagonist/ert/deathsquad	New	code/modules/antagonists/ert/ert.dm:126		yes	full	proc
+type	/datum/antagonist/ert/deathsquad/leader	/datum/antagonist/ert/deathsquad	code/modules/antagonists/ert/ert.dm:131	live	datum_antagonist_ert_deathsquad_leader	0	0
+type	/datum/antagonist/ert/chaplain	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:150	live	datum_antagonist_ert_chaplain	1	0
+proc	/datum/antagonist/ert/chaplain	on_gain	code/modules/antagonists/ert/ert.dm:157		yes	full	proc
+type	/datum/antagonist/ert/chaplain/inquisitor	/datum/antagonist/ert/chaplain	code/modules/antagonists/ert/ert.dm:155	live	datum_antagonist_ert_chaplain_inquisitor	0	0
+type	/datum/antagonist/ert/intern	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:169	live	datum_antagonist_ert_intern	0	0
+type	/datum/antagonist/ert/intern/leader	/datum/antagonist/ert/intern	code/modules/antagonists/ert/ert.dm:178	live	datum_antagonist_ert_intern_leader	0	0
+type	/datum/antagonist/ert/intern/leader/unarmed	/datum/antagonist/ert/intern/leader	code/modules/antagonists/ert/ert.dm:188	live	datum_antagonist_ert_intern_leader_unarmed	0	0
+type	/datum/antagonist/ert/intern/unarmed	/datum/antagonist/ert/intern	code/modules/antagonists/ert/ert.dm:185	live	datum_antagonist_ert_intern_unarmed	0	0
+type	/datum/antagonist/ert/clown	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:192	live	datum_antagonist_ert_clown	1	0
+proc	/datum/antagonist/ert/clown	New	code/modules/antagonists/ert/ert.dm:197		yes	full	proc
+type	/datum/antagonist/ert/clown/party	/datum/antagonist/ert/clown	code/modules/antagonists/ert/ert.dm:217	live	datum_antagonist_ert_clown_party	0	0
+type	/datum/antagonist/ert/bounty_armor	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:229	live	datum_antagonist_ert_bounty_armor	0	0
+type	/datum/antagonist/ert/bounty_hook	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:233	live	datum_antagonist_ert_bounty_hook	0	0
+type	/datum/antagonist/ert/bounty_synth	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:237	live	datum_antagonist_ert_bounty_synth	0	0
+type	/datum/antagonist/ert/marine	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:278	live	datum_antagonist_ert_marine	0	0
+type	/datum/antagonist/ert/marine/security	/datum/antagonist/ert/marine	code/modules/antagonists/ert/ert.dm:284	live	datum_antagonist_ert_marine_security	0	0
+type	/datum/antagonist/ert/marine/engineer	/datum/antagonist/ert/marine	code/modules/antagonists/ert/ert.dm:290	live	datum_antagonist_ert_marine_engineer	0	0
+type	/datum/antagonist/ert/marine/medic	/datum/antagonist/ert/marine	code/modules/antagonists/ert/ert.dm:296	live	datum_antagonist_ert_marine_medic	0	0
+type	/datum/antagonist/ert/militia	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:302	live	datum_antagonist_ert_militia	0	0
+type	/datum/antagonist/ert/militia/general	/datum/antagonist/ert/militia	code/modules/antagonists/ert/ert.dm:307	live	datum_antagonist_ert_militia_general	0	0
+type	/datum/antagonist/ert/medical_commander	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:312	live	datum_antagonist_ert_medical_commander	0	0
+type	/datum/antagonist/ert/medical_technician	/datum/antagonist/ert	code/modules/antagonists/ert/ert.dm:318	live	datum_antagonist_ert_medical_technician	0	0
 type	/datum/antagonist/evil_clone	/datum/antagonist	code/modules/antagonists/evil_clone/evil_clone.dm:3	live	datum_antagonist_evil_clone	1	0
 proc	/datum/antagonist/evil_clone	on_gain	code/modules/antagonists/evil_clone/evil_clone.dm:12		yes	full	proc
 proc	/datum/antagonist/evil_clone	greet	code/modules/antagonists/evil_clone/evil_clone.dm:18		yes	full	proc
@@ -33302,10 +33302,10 @@ proc	/datum/admins	toggle_exempt_status	code/modules/admin/verbs/admin.dm:81	C	n
 proc	/datum/admins	modify_traits	code/modules/admin/verbs/admin.dm:104	D	no	-	proc root
 proc	/datum/admins	manage_free_slots	code/modules/admin/verbs/admingame.dm:355		no	-	proc root
 proc	/datum/admins	modify_goals	code/modules/admin/verbs/debug.dm:497		no	-	proc root
-proc	/datum/admins	makeERTTemplateModified	code/modules/admin/verbs/ert.dm:9	settings	no	-	proc root
+proc	/datum/admins	makeERTTemplateModified	code/modules/admin/verbs/ert.dm:9	settings	yes	full	proc root
 proc	/datum/admins	equipAntagOnDummy	code/modules/admin/verbs/ert.dm:27	mannequin,antag	no	-	proc root
 proc	/datum/admins	makeERTPreviewIcon	code/modules/admin/verbs/ert.dm:34	settings	no	-	proc root
-proc	/datum/admins	make_emergency_response_team	code/modules/admin/verbs/ert.dm:74	ertemplate	no	-	proc root
+proc	/datum/admins	make_emergency_response_team	code/modules/admin/verbs/ert.dm:74	ertemplate	yes	full	proc root
 proc	/datum/admins	list_bombers	code/modules/admin/verbs/list_exposer.dm:3		no	-	proc root
 proc	/datum/admins	list_signalers	code/modules/admin/verbs/list_exposer.dm:12		no	-	proc root
 proc	/datum/admins	list_law_changes	code/modules/admin/verbs/list_exposer.dm:21		no	-	proc root
@@ -33511,7 +33511,7 @@ proc	/datum/team/cult	is_sacrifice_target	code/modules/antagonists/cult/datums/c
 proc	/datum/team/cult	set_blood_target	code/modules/antagonists/cult/datums/cult_team.dm:144	new_target,marker,duration	stub	deferred	proc root
 proc	/datum/team/cult	unset_blood_target	code/modules/antagonists/cult/datums/cult_team.dm:180		no	-	proc root
 proc	/datum/team/cult	unset_blood_target_and_timer	code/modules/antagonists/cult/datums/cult_team.dm:201	source	no	-	proc root
-type	/datum/team/ert	/datum/team	code/modules/antagonists/ert/ert.dm:3	live	datum_team_ert	0	0
+type	/datum/team/ert	/datum/team	code/modules/antagonists/ert/ert.dm:3	live	datum_team_ert	1	0
 type	/datum/team/fugitive	/datum/team	code/modules/antagonists/fugitive/fugitive.dm:106	inert	datum_team_fugitive	0	0
 proc	/datum/team/fugitive	roundend_report	code/modules/antagonists/fugitive/fugitive.dm:106		no	-	proc
 type	/datum/team/fugitive_hunters	/datum/team	code/modules/antagonists/fugitive/hunters/hunter.dm:83	inert	datum_team_fugitive_hunters	0	0
@@ -33654,8 +33654,8 @@ proc	/datum/smite/rod	configure	code/modules/admin/smites/rod.dm:6	user	yes	full
 proc	/datum/smite/rod	effect	code/modules/admin/smites/rod.dm:11	user,target	yes	full	proc
 type	/datum/smite/scarify	/datum/smite	code/modules/admin/smites/scarify.dm:3	live	datum_smite_scarify	1	0
 proc	/datum/smite/scarify	effect	code/modules/admin/smites/scarify.dm:5	user,target	yes	full	proc
-type	/datum/smite/supply_pod	/datum/smite	code/modules/admin/smites/supply_pod.dm:5	inert	datum_smite_supply_pod	0	0
-proc	/datum/smite/supply_pod	effect	code/modules/admin/smites/supply_pod.dm:10	user,target	no	-	proc
+type	/datum/smite/supply_pod	/datum/smite	code/modules/admin/smites/supply_pod.dm:5	live	datum_smite_supply_pod	1	0
+proc	/datum/smite/supply_pod	effect	code/modules/admin/smites/supply_pod.dm:10	user,target	yes	full	proc
 type	/datum/smite/supply_pod_quick	/datum/smite	code/modules/admin/smites/supply_pod_quick.dm:6	live	datum_smite_supply_pod_quick	1	0
 proc	/datum/smite/supply_pod_quick	configure	code/modules/admin/smites/supply_pod_quick.dm:11	user	yes	full	proc
 proc	/datum/smite/supply_pod_quick	effect	code/modules/admin/smites/supply_pod_quick.dm:35	user,target	yes	full	proc
@@ -39727,34 +39727,34 @@ type	/datum/bounty/virus/stealth	/datum/bounty/virus	code/modules/cargo/bounties
 proc	/datum/bounty/virus/stealth	accepts_virus	code/modules/cargo/bounties/virus.dm:59	virus	yes	full	proc
 type	/datum/bounty/virus/transmit	/datum/bounty/virus	code/modules/cargo/bounties/virus.dm:63	live	datum_bounty_virus_transmit	1	0
 proc	/datum/bounty/virus/transmit	accepts_virus	code/modules/cargo/bounties/virus.dm:65	virus	yes	full	proc
-type	/datum/centcom_podlauncher	/datum	code/modules/cargo/centcom_podlauncher.dm:37	inert	datum_centcom_podlauncher	0	0
-proc	/datum/centcom_podlauncher	New	code/modules/cargo/centcom_podlauncher.dm:71	user	no	-	proc
-proc	/datum/centcom_podlauncher	setup	code/modules/cargo/centcom_podlauncher.dm:82	user	no	-	proc root
-proc	/datum/centcom_podlauncher	initMap	code/modules/cargo/centcom_podlauncher.dm:101	ui	no	-	proc root
-proc	/datum/centcom_podlauncher	ui_state	code/modules/cargo/centcom_podlauncher.dm:119	user	no	-	proc
+type	/datum/centcom_podlauncher	/datum	code/modules/cargo/centcom_podlauncher.dm:37	inert	datum_centcom_podlauncher	1	0
+proc	/datum/centcom_podlauncher	New	code/modules/cargo/centcom_podlauncher.dm:71	user	yes	full	proc
+proc	/datum/centcom_podlauncher	setup	code/modules/cargo/centcom_podlauncher.dm:82	user	yes	full	proc root
+proc	/datum/centcom_podlauncher	initMap	code/modules/cargo/centcom_podlauncher.dm:101	ui	yes	full	proc root
+proc	/datum/centcom_podlauncher	ui_state	code/modules/cargo/centcom_podlauncher.dm:119	user	yes	full	proc
 proc	/datum/centcom_podlauncher	ui_assets	code/modules/cargo/centcom_podlauncher.dm:124	user	no	-	proc
-proc	/datum/centcom_podlauncher	ui_interact	code/modules/cargo/centcom_podlauncher.dm:129	user,ui	no	-	proc
-proc	/datum/centcom_podlauncher	ui_static_data	code/modules/cargo/centcom_podlauncher.dm:138	user	no	-	proc
-proc	/datum/centcom_podlauncher	ui_data	code/modules/cargo/centcom_podlauncher.dm:145	user	no	-	proc
-proc	/datum/centcom_podlauncher	ui_act	code/modules/cargo/centcom_podlauncher.dm:191	action,params,ui,state	no	-	proc
-proc	/datum/centcom_podlauncher	ui_close	code/modules/cargo/centcom_podlauncher.dm:545	user	no	-	proc
-proc	/datum/centcom_podlauncher	setupViewPod	code/modules/cargo/centcom_podlauncher.dm:549		no	-	proc root
-proc	/datum/centcom_podlauncher	setupViewBay	code/modules/cargo/centcom_podlauncher.dm:552		no	-	proc root
-proc	/datum/centcom_podlauncher	setupViewDropoff	code/modules/cargo/centcom_podlauncher.dm:558		no	-	proc root
-proc	/datum/centcom_podlauncher	setupView	code/modules/cargo/centcom_podlauncher.dm:563	visible_turfs	no	-	proc root
-proc	/datum/centcom_podlauncher	updateCursor	code/modules/cargo/centcom_podlauncher.dm:570	forceClear	no	-	proc root
-proc	/datum/centcom_podlauncher	InterceptClickOn	code/modules/cargo/centcom_podlauncher.dm:591	user,params,target	no	-	proc root
-proc	/datum/centcom_podlauncher	refreshView	code/modules/cargo/centcom_podlauncher.dm:643		no	-	proc root
-proc	/datum/centcom_podlauncher	refreshBay	code/modules/cargo/centcom_podlauncher.dm:652		no	-	proc root
-proc	/datum/centcom_podlauncher	createOrderedArea	code/modules/cargo/centcom_podlauncher.dm:658	area_to_order	no	-	proc root
-proc	/datum/centcom_podlauncher	preLaunch	code/modules/cargo/centcom_podlauncher.dm:682		no	-	proc root
-proc	/datum/centcom_podlauncher	launch	code/modules/cargo/centcom_podlauncher.dm:715	target_turf	no	-	proc root
-proc	/datum/centcom_podlauncher	updateSelector	code/modules/cargo/centcom_podlauncher.dm:767		no	-	proc root
-proc	/datum/centcom_podlauncher	clearBay	code/modules/cargo/centcom_podlauncher.dm:776		no	-	proc root
-proc	/datum/centcom_podlauncher	Destroy	code/modules/cargo/centcom_podlauncher.dm:787		no	-	proc
-proc	/datum/centcom_podlauncher	supplypod_punish_log	code/modules/cargo/centcom_podlauncher.dm:794	whoDyin	no	-	proc root
-proc	/datum/centcom_podlauncher	loadData	code/modules/cargo/centcom_podlauncher.dm:807	dataToLoad	no	-	proc root
-proc	/datum/centcom_podlauncher	setDropoff	code/modules/cargo/centcom_podlauncher.dm:854	target	no	-	proc root
+proc	/datum/centcom_podlauncher	ui_interact	code/modules/cargo/centcom_podlauncher.dm:129	user,ui	yes	full	proc
+proc	/datum/centcom_podlauncher	ui_static_data	code/modules/cargo/centcom_podlauncher.dm:138	user	yes	full	proc
+proc	/datum/centcom_podlauncher	ui_data	code/modules/cargo/centcom_podlauncher.dm:145	user	yes	full	proc
+proc	/datum/centcom_podlauncher	ui_act	code/modules/cargo/centcom_podlauncher.dm:191	action,params,ui,state	yes	full	proc
+proc	/datum/centcom_podlauncher	ui_close	code/modules/cargo/centcom_podlauncher.dm:545	user	yes	full	proc
+proc	/datum/centcom_podlauncher	setupViewPod	code/modules/cargo/centcom_podlauncher.dm:549		yes	full	proc root
+proc	/datum/centcom_podlauncher	setupViewBay	code/modules/cargo/centcom_podlauncher.dm:552		yes	full	proc root
+proc	/datum/centcom_podlauncher	setupViewDropoff	code/modules/cargo/centcom_podlauncher.dm:558		yes	full	proc root
+proc	/datum/centcom_podlauncher	setupView	code/modules/cargo/centcom_podlauncher.dm:563	visible_turfs	yes	full	proc root
+proc	/datum/centcom_podlauncher	updateCursor	code/modules/cargo/centcom_podlauncher.dm:570	forceClear	yes	full	proc root
+proc	/datum/centcom_podlauncher	InterceptClickOn	code/modules/cargo/centcom_podlauncher.dm:591	user,params,target	yes	full	proc root
+proc	/datum/centcom_podlauncher	refreshView	code/modules/cargo/centcom_podlauncher.dm:643		yes	full	proc root
+proc	/datum/centcom_podlauncher	refreshBay	code/modules/cargo/centcom_podlauncher.dm:652		yes	full	proc root
+proc	/datum/centcom_podlauncher	createOrderedArea	code/modules/cargo/centcom_podlauncher.dm:658	area_to_order	yes	full	proc root
+proc	/datum/centcom_podlauncher	preLaunch	code/modules/cargo/centcom_podlauncher.dm:682		yes	full	proc root
+proc	/datum/centcom_podlauncher	launch	code/modules/cargo/centcom_podlauncher.dm:715	target_turf	yes	full	proc root
+proc	/datum/centcom_podlauncher	updateSelector	code/modules/cargo/centcom_podlauncher.dm:767		yes	full	proc root
+proc	/datum/centcom_podlauncher	clearBay	code/modules/cargo/centcom_podlauncher.dm:776		yes	full	proc root
+proc	/datum/centcom_podlauncher	Destroy	code/modules/cargo/centcom_podlauncher.dm:787		yes	full	proc
+proc	/datum/centcom_podlauncher	supplypod_punish_log	code/modules/cargo/centcom_podlauncher.dm:794	whoDyin	yes	full	proc root
+proc	/datum/centcom_podlauncher	loadData	code/modules/cargo/centcom_podlauncher.dm:807	dataToLoad	yes	full	proc root
+proc	/datum/centcom_podlauncher	setDropoff	code/modules/cargo/centcom_podlauncher.dm:854	target	yes	full	proc root
 type	/datum/coupon_code	/datum	code/modules/cargo/coupon.dm:4	live	datum_coupon_code	1	0
 proc	/datum/coupon_code	New	code/modules/cargo/coupon.dm:19	discount,discounted_pack,expires_in	yes	full	proc
 proc	/datum/coupon_code	Destroy	code/modules/cargo/coupon.dm:26		yes	full	proc
@@ -107739,7 +107739,7 @@ proc	/obj/docking_port	get_docked	code/modules/shuttle/shuttle.dm:165		yes	full	
 proc	/obj/docking_port	getDockedId	code/modules/shuttle/shuttle.dm:169		yes	full	proc root
 proc	/obj/docking_port	is_in_shuttle_bounds	code/modules/shuttle/shuttle.dm:175	A	yes	full	proc root
 type	/obj/docking_port/mobile	/obj/docking_port	code/modules/shuttle/mobile_port/mobile_port.dm:2	base	obj_docking_port_mobile	1	0
-proc	/obj/docking_port/mobile	admin_fly_shuttle	code/modules/admin/verbs/adminshuttle.dm:135	user	no	-	proc root
+proc	/obj/docking_port/mobile	admin_fly_shuttle	code/modules/admin/verbs/adminshuttle.dm:135	user	yes	full	proc root
 proc	/obj/docking_port/mobile	Initialize	code/modules/shuttle/mobile_port/mobile_port.dm:64	mapload,areas	yes	full	proc
 proc	/obj/docking_port/mobile	Destroy	code/modules/shuttle/mobile_port/mobile_port.dm:95	force	yes	full	proc
 proc	/obj/docking_port/mobile	calculate_docking_port_information	code/modules/shuttle/mobile_port/mobile_port.dm:117	loading_from	yes	full	proc root
@@ -107793,7 +107793,7 @@ proc	/obj/docking_port/mobile	cleanup_runway	code/modules/shuttle/mobile_port/sh
 proc	/obj/docking_port/mobile	hypotheticalShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:415	rotation,move_mode,moving_dock	yes	full	proc
 proc	/obj/docking_port/mobile	beforeShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:420	newT,rotation,move_mode,moving_dock	yes	full	proc
 type	/obj/docking_port/mobile/emergency	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:2	live	obj_docking_port_mobile_emergency	1	0
-proc	/obj/docking_port/mobile/emergency	admin_fly_shuttle	code/modules/admin/verbs/adminshuttle.dm:174	user	stub	deferred	proc
+proc	/obj/docking_port/mobile/emergency	admin_fly_shuttle	code/modules/admin/verbs/adminshuttle.dm:174	user	yes	full	proc
 proc	/obj/docking_port/mobile/emergency	in_flight	code/modules/shuttle/mobile_port/mobile_port.dm:746		yes	full	proc
 proc	/obj/docking_port/mobile/emergency	on_emergency_launch	code/modules/shuttle/mobile_port/mobile_port.dm:765		yes	full	proc
 proc	/obj/docking_port/mobile/emergency	on_emergency_dock	code/modules/shuttle/mobile_port/mobile_port.dm:780		yes	full	proc
@@ -107816,7 +107816,7 @@ proc	/obj/docking_port/mobile/emergency/backup	Destroy	code/modules/shuttle/mobi
 type	/obj/docking_port/mobile/emergency/shuttle_build	/obj/docking_port/mobile/emergency	code/modules/shuttle/mobile_port/variants/emergency/emergency_types.dm:36	live	obj_docking_port_mobile_emergency_shuttle_build	1	0
 proc	/obj/docking_port/mobile/emergency/shuttle_build	postregister	code/modules/shuttle/mobile_port/variants/emergency/emergency_types.dm:36		yes	full	proc
 type	/obj/docking_port/mobile/arrivals	/obj/docking_port/mobile	code/modules/shuttle/mobile_port/variants/arrivals.dm:2	live	obj_docking_port_mobile_arrivals	1	0
-proc	/obj/docking_port/mobile/arrivals	admin_fly_shuttle	code/modules/admin/verbs/adminshuttle.dm:177	user	stub	deferred	proc
+proc	/obj/docking_port/mobile/arrivals	admin_fly_shuttle	code/modules/admin/verbs/adminshuttle.dm:177	user	yes	full	proc
 proc	/obj/docking_port/mobile/arrivals	Initialize	code/modules/shuttle/mobile_port/variants/arrivals.dm:22	mapload	yes	full	proc
 proc	/obj/docking_port/mobile/arrivals	register	code/modules/shuttle/mobile_port/variants/arrivals.dm:27		yes	full	proc
 proc	/obj/docking_port/mobile/arrivals	LateInitialize	code/modules/shuttle/mobile_port/variants/arrivals.dm:33		yes	full	proc

@@ -113,42 +113,6 @@ public partial class datum_controller_subsystem_shuttle
     {
         Dm.Deferred("code/controllers/subsystem/shuttle.dm:776", "Recover: the Master's restart of a subsystem (slice H) (M10+)");
     }
-
-    // tg: code/controllers/subsystem/shuttle.dm:1045
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public override object ui_state(mob user = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:1045", "ui_state: the shuttle manipulator's window (admin tools, after M10) (M10+)");
-        return default;
-    }
-
-    // tg: code/controllers/subsystem/shuttle.dm:1048
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public override DmTask<object> ui_interact(mob user = null, datum_tgui ui = null, params object[] __extra)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:1048", "ui_interact: the shuttle manipulator's window (admin tools, after M10) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/controllers/subsystem/shuttle.dm:1054
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public override DmTask<object> ui_data(mob user = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:1054", "ui_data: the shuttle manipulator's window (admin tools, after M10) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/controllers/subsystem/shuttle.dm:1117
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public override DmTask<object> ui_act(object action = null, DmList @params = null, datum_tgui ui = null, datum_ui_state state = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:1117", "ui_act: the shuttle manipulator's window (admin tools, after M10) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
 }
 
 // tg: code/controllers/subsystem/tts.dm:5

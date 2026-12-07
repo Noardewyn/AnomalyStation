@@ -108,7 +108,7 @@ public sealed class AdminFunVerbsGameplayTests : IDisposable
         // the list holds the translated smites and leaves out those whose system is not translated
         Assert.True(In(w, () => GLOB.smites["Lightning Bolt"] is Type));
         Assert.True(In(w, () => GLOB.smites["Gib (Divine)"] is Type));
-        Assert.Null(In(w, () => GLOB.smites["Supply Pod"]));
+        Assert.True(In(w, () => GLOB.smites["Supply Pod"] is Type)); // the pod launcher it needs is translated
 
         // Fatten up: the nutrition is doubled fat level
         Smite(w, boss, "Fatten up");

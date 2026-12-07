@@ -39721,6 +39721,10 @@ public static partial class TypeOrder
 13314	sspraytan_fallback
 13516	sacid_buffer_fallback
 13517	sbase_buffer_fallback
+#fallingSound
+39722	rsound/items/weapons/mortar_long_whistle.ogg
+#fallingSoundLength
+39722	f11
 #false_alarm_able
 2233	f0
 2234	f1
@@ -116622,6 +116626,8 @@ public static partial class TypeOrder
 44883	f0
 44886	f9
 44907	f9
+#soundVolume
+39722	f80
 #spawn_blacklisted
 21062	f1
 21649	f1
@@ -121230,6 +121236,51 @@ public static partial class TypeOrder
 17432	s#1fad4e
 17433	s#d9268e
 28276	sblue
+#ui_name
+3358	sStandard
+3359	sAdvanced
+3360	sNanotrasen
+3361	sSyndicate
+3362	sDeathsquad
+3363	sCultist
+3364	sMissile
+3365	sSyndie Missile
+3366	sSupply Box
+3367	sClown Pod
+3368	sFruit
+3369	sInvisible
+3370	sGondola
+3371	sSeethrough
+10196	sAntagInfoGeneric
+10208	sAntagInfoBlob
+10211	sAntagInfoBloodWorm
+10213	sAntagInfoBrainwashed
+10215	sAntagInfoChangeling
+10275	sAntagInfoHeretic
+10282	sAntagInfoBrainwashed
+10284	sAntagInfoMalf
+10286	sAntagInfoMorph
+10287	sAntagInfoNightmare
+10289	n
+10295	sAntagInfoRevolution
+10298	sAntagInfoSentient
+10299	sAntagInfoSeparatist
+10300	sAntagInfoShade
+10303	sAntagInfoNinja
+10306	sAntagInfoSpy
+10312	sAntagInfoTraitor
+10315	n
+10318	sAntagInfoSunwalker
+10319	sAntagInfoVoidwalker
+10321	sAntagInfoDemon
+10322	sAntagInfoDemon
+10324	sAntagInfoWizard
+10332	sAntagInfoGlitch
+10336	sAntagInfoGlitch
+29515	n
+29517	sInfuserBook
+29518	sDSMBook
+29519	sIDCBook
 #ui_panel
 34244	sWorld Map
 #ui_style

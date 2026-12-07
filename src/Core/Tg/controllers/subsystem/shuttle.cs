@@ -633,14 +633,14 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
     }
 
     // tg: code/controllers/subsystem/shuttle.dm:559
-    public virtual void registerHostileEnvironment(datum bad = null)
+    public virtual void registerHostileEnvironment(object bad = null)
     {
         hostile_environments[bad] = TRUE;
         checkHostileEnvironment();
     }
 
     // tg: code/controllers/subsystem/shuttle.dm:563
-    public virtual void clearHostileEnvironment(datum bad = null)
+    public virtual void clearHostileEnvironment(object bad = null)
     {
         Dm.remove(ref hostile_environments, bad);
         checkHostileEnvironment();
@@ -1189,6 +1189,253 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
             qdel(preview_reservation);
             preview_reservation = null;
         }
+    }
+}
+
+// The Shuttle Manipulator window (tgui ShuttleManipulator).
+public partial class datum_controller_subsystem_shuttle
+{
+    // tg: code/controllers/subsystem/shuttle.dm:1044
+    public override object ui_state(mob user = null)
+    {
+        return ADMIN_STATE(R_ADMIN);
+    }
+
+    // tg: code/controllers/subsystem/shuttle.dm:1047
+    public override async DmTask<object> ui_interact(mob user = null, datum_tgui ui = null, params object[] __extra)
+    {
+        ui = await SStgui.try_update_ui(user, this, ui) as datum_tgui;
+        if (!Dm.truthy(ui))
+        {
+            ui = Dm.@new<datum_tgui>(user, this, "ShuttleManipulator");
+            await ui.open();
+        }
+        return null;
+    }
+
+    // tg: code/controllers/subsystem/shuttle.dm:1052
+    public override async DmTask<object> ui_data(mob user = null)
+    {
+        await DmTask.CompletedTask;
+        DmList data = Dm.list();
+        data["tabs"] = Dm.list("Status", "Templates", "Modification");
+
+        // Templates panel
+        data["templates"] = Dm.list();
+        DmList templates = (DmList)data["templates"];
+        data["templates_tabs"] = Dm.list();
+        data["selected"] = Dm.list();
+
+        foreach (object shuttle_id in Dm.each(SSmapping.shuttle_templates))
+        {
+            var S = (datum_map_template_shuttle)SSmapping.shuttle_templates[shuttle_id];
+
+            if (!Dm.truthy(templates[S.port_id]))
+            {
+                Dm.append((DmList)data["templates_tabs"], S.port_id);
+                templates[S.port_id] = Dm.list(
+                    Dm.kv("port_id", S.port_id),
+                    Dm.kv("templates", Dm.list()));
+            }
+
+            DmList L = Dm.list();
+            L["name"] = S.name;
+            L["shuttle_id"] = S.shuttle_id;
+            L["port_id"] = S.port_id;
+            L["description"] = S.description;
+            L["admin_notes"] = S.admin_notes;
+
+            if (selected == S)
+                data["selected"] = L;
+
+            Dm.append((DmList)((DmList)templates[S.port_id])["templates"], Dm.list(L));
+        }
+
+        data["templates_tabs"] = sort_list((DmList)data["templates_tabs"]);
+
+        data["existing_shuttle"] = null;
+
+        // Status panel
+        data["shuttles"] = Dm.list();
+        foreach (obj_docking_port_mobile M in Dm.each_cast<obj_docking_port_mobile>(mobile_docking_ports))
+        {
+            object timeleft = M.timeLeft(1);
+            DmList L = Dm.list();
+            L["name"] = M.name;
+            L["id"] = M.shuttle_id;
+            L["timer"] = M.timer;
+            L["timeleft"] = M.getTimerStr();
+            if (Dm.gt(timeleft, 1 * HOURS))
+                L["timeleft"] = "Infinity";
+            L["can_fast_travel"] = Dm.truthy(M.timer) && Dm.ge(timeleft, 50) ? TRUE : FALSE;
+            L["can_fly"] = TRUE;
+            if (M is obj_docking_port_mobile_emergency)
+                L["can_fly"] = FALSE;
+            else if (M.destination == null)
+                L["can_fast_travel"] = FALSE;
+            if (!Dm.eq(M.mode, SHUTTLE_IDLE))
+                L["mode"] = capitalize(M.mode);
+            L["status"] = M.getDbgStatusText();
+            if (M == existing_shuttle)
+                data["existing_shuttle"] = L;
+
+            Dm.append((DmList)data["shuttles"], Dm.list(L));
+        }
+
+        return data;
+    }
+
+    // tg: code/controllers/subsystem/shuttle.dm:1112
+    public override async DmTask<object> ui_act(object action = null, DmList @params = null, datum_tgui ui = null, datum_ui_state state = null)
+    {
+        object dot = await base.ui_act(action, @params, ui, state);
+        if (Dm.truthy(dot))
+            return dot;
+        if (!Dm.truthy(check_rights(R_ADMIN)))
+            return null;
+
+        mob user = usr;
+
+        // Preload some common parameters
+        object shuttle_id = @params["shuttle_id"];
+        var S = (shuttle_id is string ? SSmapping.shuttle_templates[shuttle_id] : null) as datum_map_template_shuttle;
+
+        switch (Dm.str(action))
+        {
+            case "select_template":
+                if (S != null)
+                {
+                    existing_shuttle = getShuttle(S.port_id) as obj_docking_port_mobile;
+                    selected = S;
+                    dot = TRUE;
+                }
+                break;
+            case "jump_to":
+                if (Dm.eq(@params["type"], "mobile"))
+                {
+                    foreach (obj_docking_port_mobile M in Dm.each_cast<obj_docking_port_mobile>(mobile_docking_ports))
+                    {
+                        if (Dm.eq(M.shuttle_id, @params["id"]))
+                        {
+                            await user.forceMove(get_turf(M));
+                            dot = TRUE;
+                            break;
+                        }
+                    }
+                }
+                break;
+
+            case "fly":
+                foreach (obj_docking_port_mobile M in Dm.each_cast<obj_docking_port_mobile>(mobile_docking_ports))
+                {
+                    if (Dm.eq(M.shuttle_id, @params["id"]))
+                    {
+                        dot = TRUE;
+                        await M.admin_fly_shuttle(user);
+                        break;
+                    }
+                }
+                break;
+
+            case "fast_travel":
+                foreach (obj_docking_port_mobile M in Dm.each_cast<obj_docking_port_mobile>(mobile_docking_ports))
+                {
+                    if (Dm.eq(M.shuttle_id, @params["id"]) && Dm.truthy(M.timer) && Dm.ge(M.timeLeft(1), 50))
+                    {
+                        M.setTimer(50);
+                        dot = TRUE;
+                        message_admins(Dm.text("[] fast travelled []", key_name_admin(usr), M));
+                        log_admin(Dm.text("[] fast travelled []", key_name(usr), M));
+                        SSblackbox.record_feedback("text", "shuttle_manipulator", 1, Dm.text("[]", M.name));
+                        break;
+                    }
+                }
+                break;
+
+            case "load":
+                if (S != null && !Dm.truthy(shuttle_loading))
+                {
+                    dot = TRUE;
+                    shuttle_loading = TRUE;
+                    try
+                    {
+                        // If successful, returns the mobile docking port
+                        var mdp = await action_load(S) as obj_docking_port_mobile;
+                        if (mdp != null)
+                        {
+                            await user.forceMove(get_turf(mdp));
+                            message_admins(Dm.text("[] loaded [] with the shuttle manipulator.", key_name_admin(usr), mdp));
+                            log_admin(Dm.text("[] loaded [] with the shuttle manipulator.</span>", key_name(usr), mdp));
+                            SSblackbox.record_feedback("text", "shuttle_manipulator", 1, Dm.text("[]", mdp.name));
+                        }
+                    }
+                    finally
+                    {
+                        shuttle_loading = FALSE; // DEVIATION(DV1009): tg leaves it set when the load runtimes, and the window stays dead until the round restarts
+                    }
+                }
+                break;
+
+            case "preview":
+                //if(preview_shuttle && (loading_template != preview_template))
+                if (S != null && !Dm.truthy(shuttle_loading))
+                {
+                    dot = TRUE;
+                    shuttle_loading = TRUE;
+                    try
+                    {
+                        await unload_preview();
+                        await load_template(S);
+                        if (preview_shuttle != null)
+                        {
+                            preview_template = S;
+                            await user.forceMove(get_turf(preview_shuttle));
+                        }
+                    }
+                    finally
+                    {
+                        shuttle_loading = FALSE;
+                    }
+                }
+                break;
+
+            case "replace":
+                if (existing_shuttle == backup_shuttle)
+                {
+                    // TODO make the load button disabled
+                    warning("The shuttle that the selected shuttle will replace is the backup shuttle. Backup shuttle is required to be intact for round sanity.");
+                }
+                else if (S != null && !Dm.truthy(shuttle_loading))
+                {
+                    dot = TRUE;
+                    shuttle_loading = TRUE;
+                    obj_docking_port_mobile mdp = null;
+                    try
+                    {
+                        // If successful, returns the mobile docking port
+                        mdp = await action_load(S, replace: TRUE) as obj_docking_port_mobile;
+                        if (mdp != null)
+                        {
+                            await user.forceMove(get_turf(mdp));
+                            message_admins(Dm.text("[] load/replaced [] with the shuttle manipulator.", key_name_admin(usr), mdp));
+                            log_admin(Dm.text("[] load/replaced [] with the shuttle manipulator.</span>", key_name(usr), mdp));
+                            SSblackbox.record_feedback("text", "shuttle_manipulator", 1, Dm.text("[]", mdp.name));
+                        }
+                    }
+                    finally
+                    {
+                        shuttle_loading = FALSE;
+                    }
+                    if (mdp != null && emergency == mdp) //you just changed the emergency shuttle, there are events in game + captains that can change your snowflake choice.
+                    {
+                        object set_purchase = await tgui_alert(usr, "Do you want to also disable shuttle purchases/random events that would change the shuttle?", "Butthurt Admin Prevention", Dm.list("Yes, disable purchases/events", "No, I want to possibly get owned"));
+                        if (Dm.eq(set_purchase, "Yes, disable purchases/events"))
+                            SSshuttle.shuttle_purchased = SHUTTLEPURCHASE_FORCED;
+                    }
+                }
+                break;
+        }
+        return dot;
     }
 }
 

@@ -28314,9 +28314,9 @@ public partial class datum_team_cult : datum_team
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:3
-[DmPath("/datum/team/ert"), DmGeneratedOnly]
-public partial class datum_team_ert : datum_team
+// tg: code/modules/antagonists/ert/ert.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/team/ert")]
+public partial class datum_team_ert
 {
     public datum_objective mission; // tg: code/modules/antagonists/ert/ert.dm:4
 
@@ -28881,9 +28881,9 @@ public partial class datum_smite_scarify
     }
 }
 
-// tg: code/modules/admin/smites/supply_pod.dm:5
-[DmPath("/datum/smite/supply_pod"), DmGeneratedOnly, DmInert]
-public partial class datum_smite_supply_pod : datum_smite
+// tg: code/modules/admin/smites/supply_pod.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/smite/supply_pod")]
+public partial class datum_smite_supply_pod
 {
     // tg: code/modules/admin/smites/supply_pod.dm:5
     public datum_smite_supply_pod()
@@ -36649,9 +36649,9 @@ public partial class datum_deck_card_blank
     }
 }
 
-// tg: code/modules/cargo/centcom_podlauncher.dm:37
-[DmPath("/datum/centcom_podlauncher"), DmGeneratedOnly, DmInert]
-public partial class datum_centcom_podlauncher : datum
+// tg: code/modules/cargo/centcom_podlauncher.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/centcom_podlauncher"), DmInert]
+public partial class datum_centcom_podlauncher
 {
     public turf oldTurf; // tg: code/modules/cargo/centcom_podlauncher.dm:37
     public client holder; // tg: code/modules/cargo/centcom_podlauncher.dm:38

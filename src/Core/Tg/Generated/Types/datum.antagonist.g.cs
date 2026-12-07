@@ -667,9 +667,9 @@ public partial class datum_antagonist_cult_shade : datum_antagonist_cult
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:7
-[DmPath("/datum/antagonist/ert"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert : datum_antagonist
+// tg: code/modules/antagonists/ert/ert.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert")]
+public partial class datum_antagonist_ert
 {
     public datum_team_ert ert_team; // tg: code/modules/antagonists/ert/ert.dm:17
     public float leader = 0; // tg: code/modules/antagonists/ert/ert.dm:18
@@ -698,9 +698,9 @@ public partial class datum_antagonist_ert : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:51
-[DmPath("/datum/antagonist/ert/official"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert_official : datum_antagonist_ert
+// tg: code/modules/antagonists/ert/ert.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert/official")]
+public partial class datum_antagonist_ert_official
 {
     public datum_objective mission; // tg: code/modules/antagonists/ert/ert.dm:53
 
@@ -717,7 +717,7 @@ public partial class datum_antagonist_ert_official : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:79
-[DmPath("/datum/antagonist/ert/security"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/security"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_security : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:79
@@ -728,7 +728,7 @@ public partial class datum_antagonist_ert_security : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:82
-[DmPath("/datum/antagonist/ert/security/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/security/red"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_security_red : datum_antagonist_ert_security
 {
     // tg: code/modules/antagonists/ert/ert.dm:82
@@ -738,9 +738,9 @@ public partial class datum_antagonist_ert_security_red : datum_antagonist_ert_se
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:143
-[DmPath("/datum/antagonist/ert/security/inquisitor"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert_security_inquisitor : datum_antagonist_ert_security
+// tg: code/modules/antagonists/ert/ert.dm:143 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert/security/inquisitor")]
+public partial class datum_antagonist_ert_security_inquisitor
 {
     // tg: code/modules/antagonists/ert/ert.dm:143
     public datum_antagonist_ert_security_inquisitor()
@@ -750,7 +750,7 @@ public partial class datum_antagonist_ert_security_inquisitor : datum_antagonist
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:207
-[DmPath("/datum/antagonist/ert/security/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/security/party"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_security_party : datum_antagonist_ert_security
 {
     // tg: code/modules/antagonists/ert/ert.dm:207
@@ -763,7 +763,7 @@ public partial class datum_antagonist_ert_security_party : datum_antagonist_ert_
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:85
-[DmPath("/datum/antagonist/ert/engineer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/engineer"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_engineer : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:85
@@ -776,7 +776,7 @@ public partial class datum_antagonist_ert_engineer : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:90
-[DmPath("/datum/antagonist/ert/engineer/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/engineer/red"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_engineer_red : datum_antagonist_ert_engineer
 {
     // tg: code/modules/antagonists/ert/ert.dm:90
@@ -787,7 +787,7 @@ public partial class datum_antagonist_ert_engineer_red : datum_antagonist_ert_en
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:212
-[DmPath("/datum/antagonist/ert/engineer/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/engineer/party"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_engineer_party : datum_antagonist_ert_engineer
 {
     // tg: code/modules/antagonists/ert/ert.dm:212
@@ -800,7 +800,7 @@ public partial class datum_antagonist_ert_engineer_party : datum_antagonist_ert_
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:93
-[DmPath("/datum/antagonist/ert/medic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/medic"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_medic : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:93
@@ -813,7 +813,7 @@ public partial class datum_antagonist_ert_medic : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:98
-[DmPath("/datum/antagonist/ert/medic/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/medic/red"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_medic_red : datum_antagonist_ert_medic
 {
     // tg: code/modules/antagonists/ert/ert.dm:98
@@ -823,9 +823,9 @@ public partial class datum_antagonist_ert_medic_red : datum_antagonist_ert_medic
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:136
-[DmPath("/datum/antagonist/ert/medic/inquisitor"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert_medic_inquisitor : datum_antagonist_ert_medic
+// tg: code/modules/antagonists/ert/ert.dm:136 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert/medic/inquisitor")]
+public partial class datum_antagonist_ert_medic_inquisitor
 {
     // tg: code/modules/antagonists/ert/ert.dm:136
     public datum_antagonist_ert_medic_inquisitor()
@@ -835,7 +835,7 @@ public partial class datum_antagonist_ert_medic_inquisitor : datum_antagonist_er
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:101
-[DmPath("/datum/antagonist/ert/commander"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/commander"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_commander : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:101
@@ -849,7 +849,7 @@ public partial class datum_antagonist_ert_commander : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:107
-[DmPath("/datum/antagonist/ert/commander/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/commander/red"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_commander_red : datum_antagonist_ert_commander
 {
     // tg: code/modules/antagonists/ert/ert.dm:107
@@ -859,9 +859,9 @@ public partial class datum_antagonist_ert_commander_red : datum_antagonist_ert_c
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:162
-[DmPath("/datum/antagonist/ert/commander/inquisitor"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert_commander_inquisitor : datum_antagonist_ert_commander
+// tg: code/modules/antagonists/ert/ert.dm:162 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert/commander/inquisitor")]
+public partial class datum_antagonist_ert_commander_inquisitor
 {
     // tg: code/modules/antagonists/ert/ert.dm:162
     public datum_antagonist_ert_commander_inquisitor()
@@ -871,7 +871,7 @@ public partial class datum_antagonist_ert_commander_inquisitor : datum_antagonis
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:221
-[DmPath("/datum/antagonist/ert/commander/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/commander/party"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_commander_party : datum_antagonist_ert_commander
 {
     // tg: code/modules/antagonists/ert/ert.dm:221
@@ -883,7 +883,7 @@ public partial class datum_antagonist_ert_commander_party : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:110
-[DmPath("/datum/antagonist/ert/janitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/janitor"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_janitor : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:110
@@ -896,7 +896,7 @@ public partial class datum_antagonist_ert_janitor : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:115
-[DmPath("/datum/antagonist/ert/janitor/heavy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/janitor/heavy"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_janitor_heavy : datum_antagonist_ert_janitor
 {
     // tg: code/modules/antagonists/ert/ert.dm:115
@@ -908,7 +908,7 @@ public partial class datum_antagonist_ert_janitor_heavy : datum_antagonist_ert_j
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:202
-[DmPath("/datum/antagonist/ert/janitor/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/janitor/party"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_janitor_party : datum_antagonist_ert_janitor
 {
     // tg: code/modules/antagonists/ert/ert.dm:202
@@ -920,9 +920,9 @@ public partial class datum_antagonist_ert_janitor_party : datum_antagonist_ert_j
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:119
-[DmPath("/datum/antagonist/ert/deathsquad"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert_deathsquad : datum_antagonist_ert
+// tg: code/modules/antagonists/ert/ert.dm:119 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert/deathsquad")]
+public partial class datum_antagonist_ert_deathsquad
 {
     // tg: code/modules/antagonists/ert/ert.dm:119
     public datum_antagonist_ert_deathsquad()
@@ -937,7 +937,7 @@ public partial class datum_antagonist_ert_deathsquad : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:131
-[DmPath("/datum/antagonist/ert/deathsquad/leader"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/deathsquad/leader"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_deathsquad_leader : datum_antagonist_ert_deathsquad
 {
     // tg: code/modules/antagonists/ert/ert.dm:131
@@ -949,9 +949,9 @@ public partial class datum_antagonist_ert_deathsquad_leader : datum_antagonist_e
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:150
-[DmPath("/datum/antagonist/ert/chaplain"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert_chaplain : datum_antagonist_ert
+// tg: code/modules/antagonists/ert/ert.dm:150 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert/chaplain")]
+public partial class datum_antagonist_ert_chaplain
 {
     // tg: code/modules/antagonists/ert/ert.dm:150
     public datum_antagonist_ert_chaplain()
@@ -963,7 +963,7 @@ public partial class datum_antagonist_ert_chaplain : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:155
-[DmPath("/datum/antagonist/ert/chaplain/inquisitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/chaplain/inquisitor"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_chaplain_inquisitor : datum_antagonist_ert_chaplain
 {
     // tg: code/modules/antagonists/ert/ert.dm:155
@@ -974,7 +974,7 @@ public partial class datum_antagonist_ert_chaplain_inquisitor : datum_antagonist
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:169
-[DmPath("/datum/antagonist/ert/intern"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/intern"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_intern : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:169
@@ -991,7 +991,7 @@ public partial class datum_antagonist_ert_intern : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:178
-[DmPath("/datum/antagonist/ert/intern/leader"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/intern/leader"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_intern_leader : datum_antagonist_ert_intern
 {
     // tg: code/modules/antagonists/ert/ert.dm:178
@@ -1006,7 +1006,7 @@ public partial class datum_antagonist_ert_intern_leader : datum_antagonist_ert_i
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:188
-[DmPath("/datum/antagonist/ert/intern/leader/unarmed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/intern/leader/unarmed"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_intern_leader_unarmed : datum_antagonist_ert_intern_leader
 {
     // tg: code/modules/antagonists/ert/ert.dm:188
@@ -1018,7 +1018,7 @@ public partial class datum_antagonist_ert_intern_leader_unarmed : datum_antagoni
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:185
-[DmPath("/datum/antagonist/ert/intern/unarmed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/intern/unarmed"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_intern_unarmed : datum_antagonist_ert_intern
 {
     // tg: code/modules/antagonists/ert/ert.dm:185
@@ -1028,9 +1028,9 @@ public partial class datum_antagonist_ert_intern_unarmed : datum_antagonist_ert_
     }
 }
 
-// tg: code/modules/antagonists/ert/ert.dm:192
-[DmPath("/datum/antagonist/ert/clown"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_ert_clown : datum_antagonist_ert
+// tg: code/modules/antagonists/ert/ert.dm:192 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/ert/clown")]
+public partial class datum_antagonist_ert_clown
 {
     // tg: code/modules/antagonists/ert/ert.dm:192
     public datum_antagonist_ert_clown()
@@ -1043,7 +1043,7 @@ public partial class datum_antagonist_ert_clown : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:217
-[DmPath("/datum/antagonist/ert/clown/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/clown/party"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_clown_party : datum_antagonist_ert_clown
 {
     // tg: code/modules/antagonists/ert/ert.dm:217
@@ -1055,7 +1055,7 @@ public partial class datum_antagonist_ert_clown_party : datum_antagonist_ert_clo
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:229
-[DmPath("/datum/antagonist/ert/bounty_armor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/bounty_armor"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_bounty_armor : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:229
@@ -1067,7 +1067,7 @@ public partial class datum_antagonist_ert_bounty_armor : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:233
-[DmPath("/datum/antagonist/ert/bounty_hook"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/bounty_hook"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_bounty_hook : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:233
@@ -1079,7 +1079,7 @@ public partial class datum_antagonist_ert_bounty_hook : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:237
-[DmPath("/datum/antagonist/ert/bounty_synth"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/bounty_synth"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_bounty_synth : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:237
@@ -1091,7 +1091,7 @@ public partial class datum_antagonist_ert_bounty_synth : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:278
-[DmPath("/datum/antagonist/ert/marine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/marine"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_marine : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:278
@@ -1105,7 +1105,7 @@ public partial class datum_antagonist_ert_marine : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:284
-[DmPath("/datum/antagonist/ert/marine/security"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/marine/security"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_marine_security : datum_antagonist_ert_marine
 {
     // tg: code/modules/antagonists/ert/ert.dm:284
@@ -1119,7 +1119,7 @@ public partial class datum_antagonist_ert_marine_security : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:290
-[DmPath("/datum/antagonist/ert/marine/engineer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/marine/engineer"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_marine_engineer : datum_antagonist_ert_marine
 {
     // tg: code/modules/antagonists/ert/ert.dm:290
@@ -1133,7 +1133,7 @@ public partial class datum_antagonist_ert_marine_engineer : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:296
-[DmPath("/datum/antagonist/ert/marine/medic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/marine/medic"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_marine_medic : datum_antagonist_ert_marine
 {
     // tg: code/modules/antagonists/ert/ert.dm:296
@@ -1147,7 +1147,7 @@ public partial class datum_antagonist_ert_marine_medic : datum_antagonist_ert_ma
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:302
-[DmPath("/datum/antagonist/ert/militia"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/militia"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_militia : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:302
@@ -1160,7 +1160,7 @@ public partial class datum_antagonist_ert_militia : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:307
-[DmPath("/datum/antagonist/ert/militia/general"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/militia/general"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_militia_general : datum_antagonist_ert_militia
 {
     // tg: code/modules/antagonists/ert/ert.dm:307
@@ -1173,7 +1173,7 @@ public partial class datum_antagonist_ert_militia_general : datum_antagonist_ert
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:312
-[DmPath("/datum/antagonist/ert/medical_commander"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/medical_commander"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_medical_commander : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:312
@@ -1187,7 +1187,7 @@ public partial class datum_antagonist_ert_medical_commander : datum_antagonist_e
 }
 
 // tg: code/modules/antagonists/ert/ert.dm:318
-[DmPath("/datum/antagonist/ert/medical_technician"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/antagonist/ert/medical_technician"), DmGeneratedOnly]
 public partial class datum_antagonist_ert_medical_technician : datum_antagonist_ert
 {
     // tg: code/modules/antagonists/ert/ert.dm:318

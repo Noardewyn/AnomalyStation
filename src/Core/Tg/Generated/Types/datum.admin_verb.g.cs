@@ -2077,9 +2077,9 @@ public partial class datum_admin_verb_cmd_admin_say
     }
 }
 
-// tg: code/modules/admin/verbs/adminshuttle.dm:1
-[DmPath("/datum/admin_verb/change_shuttle_events"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_change_shuttle_events : datum_admin_verb
+// tg: code/modules/admin/verbs/adminshuttle.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/change_shuttle_events")]
+public partial class datum_admin_verb_change_shuttle_events
 {
     // tg: code/modules/admin/verbs/adminshuttle.dm:1
     public datum_admin_verb_change_shuttle_events()
@@ -2092,9 +2092,9 @@ public partial class datum_admin_verb_change_shuttle_events : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminshuttle.dm:33
-[DmPath("/datum/admin_verb/call_shuttle"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_call_shuttle : datum_admin_verb
+// tg: code/modules/admin/verbs/adminshuttle.dm:33 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/call_shuttle")]
+public partial class datum_admin_verb_call_shuttle
 {
     // tg: code/modules/admin/verbs/adminshuttle.dm:33
     public datum_admin_verb_call_shuttle()
@@ -2107,9 +2107,9 @@ public partial class datum_admin_verb_call_shuttle : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminshuttle.dm:50
-[DmPath("/datum/admin_verb/cancel_shuttle"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_cancel_shuttle : datum_admin_verb
+// tg: code/modules/admin/verbs/adminshuttle.dm:50 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/cancel_shuttle")]
+public partial class datum_admin_verb_cancel_shuttle
 {
     // tg: code/modules/admin/verbs/adminshuttle.dm:50
     public datum_admin_verb_cancel_shuttle()
@@ -2122,9 +2122,9 @@ public partial class datum_admin_verb_cancel_shuttle : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminshuttle.dm:64
-[DmPath("/datum/admin_verb/disable_shuttle"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_disable_shuttle : datum_admin_verb
+// tg: code/modules/admin/verbs/adminshuttle.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/disable_shuttle")]
+public partial class datum_admin_verb_disable_shuttle
 {
     // tg: code/modules/admin/verbs/adminshuttle.dm:64
     public datum_admin_verb_disable_shuttle()
@@ -2137,9 +2137,9 @@ public partial class datum_admin_verb_disable_shuttle : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminshuttle.dm:87
-[DmPath("/datum/admin_verb/enable_shuttle"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_enable_shuttle : datum_admin_verb
+// tg: code/modules/admin/verbs/adminshuttle.dm:87 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/enable_shuttle")]
+public partial class datum_admin_verb_enable_shuttle
 {
     // tg: code/modules/admin/verbs/adminshuttle.dm:87
     public datum_admin_verb_enable_shuttle()
@@ -2152,9 +2152,9 @@ public partial class datum_admin_verb_enable_shuttle : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminshuttle.dm:113
-[DmPath("/datum/admin_verb/hostile_environment"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_hostile_environment : datum_admin_verb
+// tg: code/modules/admin/verbs/adminshuttle.dm:113 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/hostile_environment")]
+public partial class datum_admin_verb_hostile_environment
 {
     // tg: code/modules/admin/verbs/adminshuttle.dm:113
     public datum_admin_verb_hostile_environment()
@@ -2167,9 +2167,9 @@ public partial class datum_admin_verb_hostile_environment : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/adminshuttle.dm:132
-[DmPath("/datum/admin_verb/shuttle_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_shuttle_panel : datum_admin_verb
+// tg: code/modules/admin/verbs/adminshuttle.dm:132 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/shuttle_panel")]
+public partial class datum_admin_verb_shuttle_panel
 {
     // tg: code/modules/admin/verbs/adminshuttle.dm:132
     public datum_admin_verb_shuttle_panel()
@@ -3158,9 +3158,9 @@ public partial class datum_admin_verb_toggle_cdn : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/ert.dm:266
-[DmPath("/datum/admin_verb/summon_ert"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_summon_ert : datum_admin_verb
+// tg: code/modules/admin/verbs/ert.dm:266 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/summon_ert")]
+public partial class datum_admin_verb_summon_ert
 {
     // tg: code/modules/admin/verbs/ert.dm:266
     public datum_admin_verb_summon_ert()
@@ -4302,9 +4302,9 @@ public partial class datum_admin_verb_generate_pipe_spritesheet : datum_admin_ve
     }
 }
 
-// tg: code/modules/cargo/centcom_podlauncher.dm:19
-[DmPath("/datum/admin_verb/centcom_podlauncher"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_centcom_podlauncher : datum_admin_verb
+// tg: code/modules/cargo/centcom_podlauncher.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/centcom_podlauncher")]
+public partial class datum_admin_verb_centcom_podlauncher
 {
     // tg: code/modules/cargo/centcom_podlauncher.dm:19
     public datum_admin_verb_centcom_podlauncher()

@@ -12,6 +12,23 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD6b (ERT, the shuttle tools, the pod launcher)
+
+- **Done**: `verbs/ert.dm` (Summon ERT) with `antagonists/ert/` (the response team's datums and team), `verbs/adminshuttle.dm`
+  (Change Shuttle Events, Call, Cancel, Disable, Enable, Hostile Environment), SSshuttle's Shuttle Manipulator window,
+  `centcom_podlauncher.dm` with click targeting through `click_intercept`, the Supply Pod smite, `duplicate_object`. The
+  ShuttleManipulator and CentcomPodLauncher windows in the client.
+- **Deferred** (section 288): the launcher's sound uploads, its Game Panel and Build Mode buttons, the ERT outfit preview. DV1007
+  (ERT settings one prompt at a time), DV1008 (the launcher's map view, presets and bounds), DV1009 (the manipulator's load flag,
+  inert shuttle events, `duplicate_object`).
+- **Unchecked**: the manipulator's load, preview and replace (no docks on the test map); ERT's custom shuttle and briefing officer;
+  reverse, burst and clone launches; the windows were not opened in the real client. A launcher click lands only on a turf the
+  admin's client sees, as every click.
+- **Review** (opus): no blocker. The ERT mission and poll text reached ghosts and the team unencoded (now encoded as tg's
+  `stripped_input`); `duplicate_forbidden_vars` was not a protected global; a pasted launcher preset's pod name and description were
+  not encoded; the launcher's selector and dropoff moves could not sleep (now awaited); a fractional tab index was taken. Tests
+  added: Delete Shuttle's confirm, Summon ERT for a fun-only admin, a blank preset name; a test assert that checked nothing removed.
+
 ## 2026-12-07 — D369: slice AD6a (the round-event tools)
 
 - **Done**: `force_event.dm` (Trigger Event) with `_event_admin_setup.dm` applied by `run_event` and the setups of eight events;

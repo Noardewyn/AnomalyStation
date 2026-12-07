@@ -214,13 +214,7 @@
 
 ## M10 slice G (D272): shuttles
 /datum/controller/subsystem/shuttle	Recover	M10+	deferred	the Master's restart of a subsystem (slice H)
-/datum/controller/subsystem/shuttle	ui_state	M10+	deferred	the shuttle manipulator's window (admin tools, after M10)
-/datum/controller/subsystem/shuttle	ui_interact	M10+	deferred	the shuttle manipulator's window (admin tools, after M10)
-/datum/controller/subsystem/shuttle	ui_data	M10+	deferred	the shuttle manipulator's window (admin tools, after M10)
-/datum/controller/subsystem/shuttle	ui_act	M10+	deferred	the shuttle manipulator's window (admin tools, after M10)
-/obj/docking_port/mobile/emergency	admin_fly_shuttle	M10+	deferred	the admins' fly-shuttle verb (admin tools, after M10)
 /obj/docking_port/mobile/emergency	ShuttleDBStuff	M10+	deferred	the round's shuttle name in the database (the statistics, M10+)
-/obj/docking_port/mobile/arrivals	admin_fly_shuttle	M10+	deferred	the admins' fly-shuttle verb (admin tools, after M10)
 /turf/closed/wall/mineral/titanium	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/computer/communications	send_cross_comms_message	M10+	deferred	the cross-server messages (no other server is configured)
 /obj/machinery/computer/communications	Topic	M10+	deferred	the admins' cross-server message links (admin tools, M10+)

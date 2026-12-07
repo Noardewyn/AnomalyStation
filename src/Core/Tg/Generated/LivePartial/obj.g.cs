@@ -695,33 +695,11 @@ public partial class obj_vehicle_sealed_mecha
 // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:2
 public partial class obj_docking_port_mobile_emergency
 {
-    // tg: code/modules/admin/verbs/adminshuttle.dm:174
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual DmTask admin_fly_shuttle(mob user = null)
-    {
-        Dm.Deferred("code/modules/admin/verbs/adminshuttle.dm:174", "admin_fly_shuttle: the admins' fly-shuttle verb (admin tools, after M10) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
     // tg: code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:136
     // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
     [DmGeneratedStub]
     public virtual void ShuttleDBStuff()
     {
         Dm.Deferred("code/modules/shuttle/mobile_port/variants/emergency/emergency.dm:136", "ShuttleDBStuff: the round's shuttle name in the database (the statistics, M10+) (M10+)");
-    }
-}
-
-// tg: code/modules/shuttle/mobile_port/variants/arrivals.dm:2
-public partial class obj_docking_port_mobile_arrivals
-{
-    // tg: code/modules/admin/verbs/adminshuttle.dm:177
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual DmTask admin_fly_shuttle(mob user = null)
-    {
-        Dm.Deferred("code/modules/admin/verbs/adminshuttle.dm:177", "admin_fly_shuttle: the admins' fly-shuttle verb (admin tools, after M10) (M10+)");
-        return DmTask.CompletedTask;
     }
 }

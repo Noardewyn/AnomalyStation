@@ -4367,9 +4367,9 @@ public partial class atom_movable_screen_alien_alien_queen_finder : atom_movable
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:2
-[DmPath("/atom/movable/screen/blob"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob : atom_movable_screen
+// tg: code/_onclick/hud/screen_objects/blob.dm:2 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob")]
+public partial class atom_movable_screen_blob
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:2
     public atom_movable_screen_blob()
@@ -4379,9 +4379,9 @@ public partial class atom_movable_screen_blob : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:13
-[DmPath("/atom/movable/screen/blob/jump_to_node"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_jump_to_node : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:13 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/jump_to_node")]
+public partial class atom_movable_screen_blob_jump_to_node
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:13
     public atom_movable_screen_blob_jump_to_node()
@@ -4393,9 +4393,9 @@ public partial class atom_movable_screen_blob_jump_to_node : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:25
-[DmPath("/atom/movable/screen/blob/jump_to_core"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_jump_to_core : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:25 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/jump_to_core")]
+public partial class atom_movable_screen_blob_jump_to_core
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:25
     public atom_movable_screen_blob_jump_to_core()
@@ -4407,9 +4407,9 @@ public partial class atom_movable_screen_blob_jump_to_core : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:51
-[DmPath("/atom/movable/screen/blob/blobbernaut"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_blobbernaut : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:51 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/blobbernaut")]
+public partial class atom_movable_screen_blob_blobbernaut
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:51
     public atom_movable_screen_blob_blobbernaut()
@@ -4421,9 +4421,9 @@ public partial class atom_movable_screen_blob_blobbernaut : atom_movable_screen_
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:69
-[DmPath("/atom/movable/screen/blob/resource_blob"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_resource_blob : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:69 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/resource_blob")]
+public partial class atom_movable_screen_blob_resource_blob
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:69
     public atom_movable_screen_blob_resource_blob()
@@ -4435,9 +4435,9 @@ public partial class atom_movable_screen_blob_resource_blob : atom_movable_scree
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:87
-[DmPath("/atom/movable/screen/blob/node_blob"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_node_blob : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:87 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/node_blob")]
+public partial class atom_movable_screen_blob_node_blob
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:87
     public atom_movable_screen_blob_node_blob()
@@ -4448,9 +4448,9 @@ public partial class atom_movable_screen_blob_node_blob : atom_movable_screen_bl
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:104
-[DmPath("/atom/movable/screen/blob/factory_blob"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_factory_blob : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:104 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/factory_blob")]
+public partial class atom_movable_screen_blob_factory_blob
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:104
     public atom_movable_screen_blob_factory_blob()
@@ -4461,9 +4461,9 @@ public partial class atom_movable_screen_blob_factory_blob : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:121
-[DmPath("/atom/movable/screen/blob/readapt_strain"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_readapt_strain : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:121 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/readapt_strain")]
+public partial class atom_movable_screen_blob_readapt_strain
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:121
     public atom_movable_screen_blob_readapt_strain()
@@ -4475,9 +4475,9 @@ public partial class atom_movable_screen_blob_readapt_strain : atom_movable_scre
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/blob.dm:144
-[DmPath("/atom/movable/screen/blob/relocate_core"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_blob_relocate_core : atom_movable_screen_blob
+// tg: code/_onclick/hud/screen_objects/blob.dm:144 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/blob/relocate_core")]
+public partial class atom_movable_screen_blob_relocate_core
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:144
     public atom_movable_screen_blob_relocate_core()
@@ -4490,7 +4490,7 @@ public partial class atom_movable_screen_blob_relocate_core : atom_movable_scree
 }
 
 // tg: code/_onclick/hud/screen_objects/blob.dm:160
-[DmPath("/atom/movable/screen/blob/blob_power"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/blob/blob_power"), DmGeneratedOnly]
 public partial class atom_movable_screen_blob_blob_power : atom_movable_screen_blob
 {
     // tg: code/_onclick/hud/screen_objects/blob.dm:160

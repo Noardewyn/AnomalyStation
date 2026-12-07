@@ -28,6 +28,12 @@ public static class ObserverVision
     /// </summary>
     public static bool IsCameraEye(string typePath) => typePath != null && typePath.StartsWith("/mob/eye/camera", StringComparison.Ordinal);
 
+    /// <summary>
+    /// DEVIATION(DV917): whether the own mob is the blob's overmind (tg's <c>/mob/eye/blob</c>): the server flies its eye (it is not predicted, the
+    /// replica draws it) and the camera sees it as a ghost is, from its orbit through the station with the ceilings off, F5 for the first person.
+    /// </summary>
+    public static bool IsOvermind(string typePath) => typePath != null && typePath.StartsWith("/mob/eye/blob", StringComparison.Ordinal);
+
     /// <summary>The observed mob's eye above its floor: the camera layer's standing or lying eye.</summary>
     public static float EyeHeight(byte posture) => PostureBits.IsLying(posture) ? CameraLayer.LyingEye : CameraLayer.StandingEye;
 

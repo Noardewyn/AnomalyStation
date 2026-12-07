@@ -117,7 +117,7 @@ public class KeyChipsTests
         ContextHintsMessage hints = Hints(new ContextHint(ClickButton.Left, ClickModifiers.Shift, "Examine"), new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, "Pull"));
         Assert.Equal(new[] { new PromptLine("Ctrl+LMB", "Pull"), new PromptLine("Shift+LMB", "Examine") }, KeyChips.Prompts(hints, KeyBindings.Defaults()));
         KeyBindings b = KeyBindings.Defaults();
-        Assert.Equal(PlayAction.Examine, b.Bind(PlayAction.Pull, "Shift_MouseLeft"));
+        Assert.Equal(new[] { PlayAction.Examine }, b.Bind(PlayAction.Pull, "Shift_MouseLeft"));
         Assert.Equal(new[] { new PromptLine("Shift+LMB", "Pull") }, KeyChips.Prompts(hints, b));
     }
 

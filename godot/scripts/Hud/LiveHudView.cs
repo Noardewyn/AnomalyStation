@@ -344,11 +344,12 @@ public partial class LiveHudView : Control
 
         public KeyCap() => MouseFilter = MouseFilterEnum.Ignore;
 
-        /// <summary>The cap for <paramref name="label"/> in the button <paramref name="button"/> at <paramref name="unit"/> screen pixels per reference pixel.</summary>
-        public void Set(HudRect button, string label, float unit)
+        /// <summary>The cap for <paramref name="label"/> in the button <paramref name="button"/> at <paramref name="unit"/> screen pixels per reference pixel; in its top right corner when <paramref name="right"/> (DV918, LiveHud.RightCap).</summary>
+        public void Set(HudRect button, string label, float unit, bool right = false)
         {
             int size = FontPx(UiTokens.SwapCapFont, unit);
-            HudRect cap = LiveHud.CellCap(button, unit, ThemeDB.FallbackFont.GetStringSize(label, HorizontalAlignment.Left, -1, size).X + 2 * UiTokens.SwapCapInset * unit);
+            float width = ThemeDB.FallbackFont.GetStringSize(label, HorizontalAlignment.Left, -1, size).X + 2 * UiTokens.SwapCapInset * unit;
+            HudRect cap = right ? LiveHud.RightCap(button, unit, width) : LiveHud.CellCap(button, unit, width);
             if (cap == _cap && label == _label && unit == _unit)
                 return;
             (_cap, _label, _unit) = (cap, label, unit);

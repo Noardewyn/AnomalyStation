@@ -476,13 +476,8 @@
 /turf/closed/wall/concrete/reinforced	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## The blob B1 (D358): the blob grows; docs/ai/specs/blob.md section 4
-# The overmind's speech and clicks come with its player (B3); the spores, zombies and blobbernauts with the minions (B5).
-/mob/eye/blob	say	B3	not_translated	the blob telepathy (relay_to_list_and_observers)
-/mob/eye/blob	blob_talk	B3	not_translated	the blob telepathy (relay_to_list_and_observers)
-/mob/eye/blob	ClickOn	B3	not_translated	the overmind's clicks
-/mob/eye/blob	MiddleClickOn	B3	not_translated	the overmind's clicks
-/mob/eye/blob	CtrlClickOn	B3	not_translated	the overmind's clicks
-/mob/eye/blob	blob_click_alt	B3	not_translated	the overmind's clicks
+# The overmind's speech and clicks came with its player (B3); the spores, zombies and blobbernauts come with the minions (B5): the HUD's
+# blobbernaut button calls create_blobbernaut, which stays this row until B5.
 /mob/eye/blob	create_spore	B5	deferred	the blob spores (the blob's minions)
 /mob/eye/blob	create_blobbernaut	B5	not_translated	the blobbernaut (the blob's minions)
 /mob/eye/blob	pick_blobbernaut_candidate	B5	not_translated	the blobbernaut (the blob's minions)

@@ -1,15 +1,15 @@
 # What is not ported yet: the tg port checklist
 
-Status: recounted 2026-12-03 (1.20.0-pre-alpha). A list of everything in tg's MetaStation round that
+Status: recounted 2026-12-04 (1.20.0-pre-alpha). A list of everything in tg's MetaStation round that
 the port does not have yet, to tick off as it is ported. Things that are not on MetaStation, cut or obsolete are listed apart
 in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-03): 46,051 tg types, of them 41,790
-  live and 4,251 inert; 65,645 tg procs, of them 54,765 translated (83%) and 152 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-04): 46,051 tg types, of them 41,802
+  live and 4,239 inert; 65,645 tg procs, of them 54,795 translated (83%) and 146 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 359 of tg's 444 interfaces;
+- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 360 of tg's 444 interfaces;
 - `docs/ROADMAP.md`, `docs/ai/DECISIONS.md`, `docs/ai/specs/not-translated.md` for what is planned, deferred or cut by the owner.
 
 How to read a row:
@@ -29,14 +29,14 @@ How to read a row:
 
 ## 0. Overview by tg area
 
-Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-03 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,917/65,645 (83%). An area at 100% can still have leaves in
+Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-04 by
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,941/65,645 (83%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
 | Done (100%) | AI modules 71/71, art 98/98, brain traumas 216/216, detective work 36/36, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, language 65/65, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, mining 947/947, movespeed and actionspeed 28/28, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, TCG 67/67, telecomms 123/123, transit tubes 74/74, water structures 60/60, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | fishing 786/787, modular computers 749/751, storage 216/217, explorer drones 206/207, transport 366/368, computers 522/525, station traits 137/138, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, surgery dir (bodyparts, organs) 1,593/1,616, pai 121/123, items 1,256/1,280, wiremod 1,043/1,063, tools 254/259, manufactorio 95/97, atmospherics 1,151/1,178, devices 706/724, clothing 1,143/1,173, wires 190/195, doors 362/372, weaponry 414/426, diseases 299/308, machinery 1,661/1,715, cards 59/61, carbon 1,138/1,182, photography 102/106, `mob/living` base 603/631, vending 141/148, tgui 137/144, vehicles and mechs 831/876, uplink 55/58, AI controllers 806/853, turfs 709/761, MODsuits 817/882, cargo 368/398, status effects 688/755, actions 222/246, elements 1,051/1,200, martial arts 143/164, jobs 218/251, mapping 341/393, components 3,058/3,579, lobby menu 26/31, effects 727/876, projectiles 952/1,153, implants 131/160, basic mobs 2,174/2,756, `__HELPERS` 832/1,108, subsystems 1,177/1,578, `_onclick` 683/935, shuttles 285/401, events 398/564 |
+| Mostly ported (70-99%) | fishing 786/787, modular computers 749/751, storage 216/217, explorer drones 206/207, transport 366/368, computers 522/525, station traits 137/138, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, surgery dir (bodyparts, organs) 1,593/1,616, pai 121/123, items 1,256/1,280, wiremod 1,043/1,063, tools 254/259, manufactorio 95/97, atmospherics 1,151/1,178, devices 706/724, clothing 1,143/1,173, wires 190/195, doors 362/372, weaponry 414/426, diseases 299/308, machinery 1,661/1,715, cards 59/61, carbon 1,138/1,182, photography 102/106, `mob/living` base 603/631, vending 141/148, tgui 137/144, vehicles and mechs 831/876, uplink 55/58, AI controllers 806/853, turfs 709/761, MODsuits 817/882, cargo 368/398, status effects 688/755, actions 222/246, elements 1,051/1,200, martial arts 143/164, jobs 218/251, mapping 341/393, components 3,058/3,579, lobby menu 26/31, effects 727/876, projectiles 952/1,153, implants 131/160, basic mobs 2,174/2,756, `__HELPERS` 834/1,108, `_onclick` 701/935, subsystems 1,181/1,578, shuttles 285/401, events 398/564 |
 | Partly (2-69%) | mob spawners 78/116, basketball 29/51, awaymissions 74/136, client 395/737, mapfluff 135/268, spells 203/426, keybindings 28/71, antagonists 1,118/3,715, admin 276/1,643, admin verbs 99/975, quirks 11/287 |
 | Not started (0-1%) | achievements 1/72, minimap 1/127, buildmode 0/102, CTF 0/101, deathmatch 0/113, tutorials 0/48 |
 
@@ -57,7 +57,7 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 - [x] Memory panel (gaps G4: the 54 memories and the HUD button; win: MemoryPanel; DV191 retired by gaps S3: the captain's code folder). The tattoo kit came with leftovers LO13. Left: the engravings (with the art), the memories of callers not yet live
 - [x] Floors with their own procs (gaps G2; the engine floor family, 35 types, Meta 496 tiles: engineering E4): wood (Meta 480), carpet (223), grass (68), large, circuit, the reinforced plating (`plating/reinforced`) and others (Meta's 24 floor types, 1,045 tiles); volcanic mineral turfs (9), plastitanium walls (5). Left inert, none on Meta: the tram's high-traction floor, the rusted and meat platings, the random, ore, gibtonite and biome rocks, the explosive plastitanium wall, snow, ice and lavaland floors
 - [x] Meta's untranslated mapping helpers and spawners (gaps G3; the dead body placer's cadavers came with gaps OG1; left: the holidays wait for `check_holidays`) (ROADMAP 3, M4 follow-up): request console helpers (Meta 64), mail sorting, `dead_body_placer`, Ian's birthday and new year, `turn_off_lights_with_lightswitch`, xmas trees, costumes, maintenance MOD, `round_default_module`
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (256 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (149 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
+- [ ] The deferred leaves of ported mechanics: `not-translated.md` (256 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (143 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
 - [ ] Owner-deferred pieces of ported milestones: screentips (M9 G, owner; the object examines and `examine_more` are done, D288: X1, X2, X3; the doors' and atmos devices' done, PR #18; the world's machines, structures, turfs and components done, leftovers LO2; the items' done, leftovers LO3); chat icons, icon2html (owner: later); the fireman carry and piggyback (done, leftovers LO26: carried over the shoulders or on the back, drawn on the carrier, the carried eye riding with him); leaning on walls, the table slam and the table flip (done, gaps L1); the hand-item emotes' leftovers
 - [x] M10x's slices (D281, D282, `docs/ai/specs/lobby.md`; done, released in 1.1.0-pre-alpha): G the Esc menu, bug reports and tg's admin help, D the character's looks, E the preview, I the closing; not now (owner): tg's server game preferences (stashed, D282), the Quirks, Loadout and Personality tabs, the polls (the Antagonists tab: syndicate A3, D316)
 - [x] M9x station life (D228, D249): eating, drinking and hunger with the nutrition HUD (done, gaps S1), vending machines (done, gaps S2: free until the economy, DV225), paper, pens, clipboards and the hand labeler (done, gaps S3), the PDA's job apps (done, gaps S4; the cargo apps, the budget orders, shipping and bounty board: gaps P4)
@@ -71,9 +71,9 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 Already ported: the ticker, the lobby and the round start, late join, the emergency shuttle, the round end and a clean restart
 (M10 F, G, H). The round is extended play: no antagonist, no director, no objectives (ROADMAP 4).
 
-- [ ] **Dynamic** (`controllers/subsystem/dynamic`, `/datum/dynamic_ruleset` 26/50): the threat budget, ruleset picking, midround and latejoin injection, the admin panel and the tester (win: DynamicAdmin, DynamicTester) (syndicate A3: SSdynamic with tg's tiers (this snapshot has tiers, not a threat budget), the traitor rulesets roundstart, latejoin, midround and mass, extended, the panel and the tester; the changeling's and the revolution's came with gaps K1 and V1, the meteor ruleset with LO23; the other rulesets wait for their antagonists, DV346)
+- [ ] **Dynamic** (`controllers/subsystem/dynamic`, `/datum/dynamic_ruleset` 27/50): the threat budget, ruleset picking, midround and latejoin injection, the admin panel and the tester (win: DynamicAdmin, DynamicTester) (syndicate A3: SSdynamic with tg's tiers (this snapshot has tiers, not a threat budget), the traitor rulesets roundstart, latejoin, midround and mass, extended, the panel and the tester; the changeling's and the revolution's came with gaps K1 and V1, the meteor ruleset with LO23; the other rulesets wait for their antagonists, DV346)
   - [ ] Roundstart rulesets: traitor (done, syndicate A3; extended too), blood brother (done, syndicate X4), changeling (done, gaps K1), heretic, malf AI (done, silicons SI8), wizard, blood cult, revolution (done, gaps V1), nuclear operatives (done, syndicate N1b) (and clown ops: done, N3a), spies, blood worm, meteor, nations, extended
-  - [ ] Midround rulesets from ghosts: wizard, nukies (done, syndicate N1c), blob, xenomorph (done, gaps X5), blood worms, nightmare, space dragon, abductors, space ninja, revenant, space changeling (done, gaps K1, with the mass one), paradox clone, voidwalker, fugitives, morph, slaughter demon; pirates, spiders
+  - [ ] Midround rulesets from ghosts: wizard, nukies (done, syndicate N1c), blob (done, blob B3), xenomorph (done, gaps X5), blood worms, nightmare, space dragon, abductors, space ninja, revenant, space changeling (done, gaps K1, with the mass one), paradox clone, voidwalker, fugitives, morph, slaughter demon; pirates, spiders
   - [ ] Midround rulesets from the living: traitor (done, syndicate A3, with mass traitors), malf AI (done, silicons SI8), blob, obsessed
   - [x] Latejoin rulesets: traitor (done, syndicate A3), changeling (done, gaps K1), revolution (done, gaps V1)
 - [ ] **Random events** (`modules/events` 398/564; `/datum/round_event_control` 107/114; SSevents, the event controls and the lone operative and scrubber overflows live since syndicate N1c, the rest set aside, DV380)
@@ -116,7 +116,7 @@ Each row means the antagonist with its datum, team, objectives, powers, items, H
 - [ ] Nations: departments as nations, separatists (win: AntagInfoSeparatist)
 - [ ] Obsessed (and the former obsessed), paradox clone, brainwashed and hypnotized victims (win: AntagInfoBrainwashed) (the obsessed and the hypnotized: done with the brain traumas, gaps B1; the brainwashed victims with their window: done, LO23)
 - [x] Xenomorphs: the castes, larvae, facehuggers and eggs, resin, the hive, the queen (carbon aliens 9/9 with the abstract base; `/obj/structure/alien` 17/17; gaps X5: with the nest, the alien HUDs, the hivemind, the infestation ruleset, the aliens' attacks on doors, vents and rocks, and ventcrawling; left: the royals' see-through (DV460), the pipe vision inside the vents, the see-death mood with the moods, the 3D models in required-models.md)
-- [ ] Blob: the overmind (its server half: points, placement, the Biohazard Alert, victory and defeat, blob B1; its eye, clicks, powers and HUD wait for B3), the 17 strains (`/datum/blobstrain` 9/17; five live with B1, the rest B6), blob structures (`/obj/structure/blob` 11/11), blobbernauts and spores (win: AntagInfoBlob)
+- [ ] Blob: the overmind (its server half: points, placement, the Biohazard Alert, victory and defeat, blob B1; its eye, clicks, powers, HUD, telepathy and the "Blob" ruleset, blob B3, DV917; the blobbernaut button waits for B5), the 17 strains (`/datum/blobstrain` 9/17; five live with B1, the rest B6), blob structures (`/obj/structure/blob` 11/11), blobbernauts and spores (win: AntagInfoBlob, done with B3)
 - [ ] Space dragon with carp rifts
 - [ ] Nightmare (light eater; win: AntagInfoNightmare), revenant, morph (win: AntagInfoMorph)
 - [ ] Space ninja (win: AntagInfoNinja)
@@ -394,7 +394,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 
 ### 11.1 Interface and HUD
 
-- [ ] The tgui windows the client does not draw: 85 of tg's 444; the full index is section 13
+- [ ] The tgui windows the client does not draw: 84 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant, guardian and dextrous (done, syndicate X2), soulscythe); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4)
 - [ ] Action buttons: item actions (`/datum/action/item_action` 118/125 live); spells (226), innate actions (`/datum/action/innate` 114/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
 - [ ] The remaining screen alerts (`/atom/movable/screen/alert` 192/201 live)
@@ -476,7 +476,7 @@ Well-known SS13 mechanics that are not in tg any more; nothing to port. Checked 
 
 ## 13. Index of the tgui windows not drawn yet
 
-396 of tg's 444 windows (the client drew 48 when this index was made); 313 of the 396 are ticked now. One row per
+396 of tg's 444 windows (the client drew 48 when this index was made); 314 of the 396 are ticked now. One row per
 window, grouped by where its mechanic sits above; tick it when the client draws it (a registration in TguiWindows.cs), in the
 package that draws it. Windows of section 12 are listed for completeness.
 
@@ -495,12 +495,12 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] Supermatter (E2)
 - [x] Tank (E3)
 
-### The round and antagonists (sections 2, 3): 47 (27 drawn)
+### The round and antagonists (sections 2, 3): 47 (28 drawn)
 
 - [ ] AbductorConsole
 - [ ] Achievements
 - [x] AiVoiceChanger (silicons SI8)
-- [ ] AntagInfoBlob
+- [x] AntagInfoBlob (the blob B3)
 - [ ] AntagInfoBloodWorm
 - [x] AntagInfoBrainwashed (LO23)
 - [x] AntagInfoBrother (syndicate X4)

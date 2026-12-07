@@ -255,6 +255,8 @@ public sealed partial class ServerHost
             _locomotion.Register(living);
         else if (avatar is mob_dead_observer joinedGhost && !_locomotion.IsRegistered(avatar))
             _locomotion.RegisterGhost(joinedGhost); // DV68: back into one's ghost
+        else if (avatar is mob_eye_blob joinedOvermind && !_locomotion.IsRegistered(avatar))
+            _locomotion.RegisterBlobEye(joinedOvermind); // DV917: back into one's overmind
         // M3 I1d: each join's step time (wall clock, a status line outside the deterministic output).
         double joinMs = (Stopwatch.GetTimestamp() - joinStart) * 1000.0 / Stopwatch.Frequency;
         _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"status join step #{s.Ordinal} {s.Key}: {joinMs:0.0} ms{(newPlayer ? "" : " (back to its mob)")}"));
@@ -1315,9 +1317,14 @@ public sealed partial class ServerHost
             _locomotion.SetFrame(left, MotionInput.Idle(s.LastFrameSeq, s.LastYaw));
         else if (old_mob is mob_dead_observer leftGhost && _locomotion.IsRegistered(leftGhost))
             _locomotion.Unregister(leftGhost); // back in the body: the ghost is deleted, or left behind without a player
+        else if (old_mob is mob_eye_blob leftOvermind && _locomotion.IsRegistered(leftOvermind))
+            _locomotion.Unregister(leftOvermind); // DV917: an overmind left without a player stays where it is, as tg's does
         // DV68: a player who becomes a ghost flies it by the bridge (its capsule starts on the ghost's turf)
         if (new_mob is mob_dead_observer ghost && !_locomotion.IsRegistered(ghost) && World.CurrentOrNull != null)
             _locomotion.RegisterGhost(ghost);
+        // DV917: a player who becomes the blob's overmind (the "Blob" ruleset) flies its eye by the bridge, as a ghost's
+        else if (new_mob is mob_eye_blob overmind && !_locomotion.IsRegistered(overmind) && World.CurrentOrNull != null)
+            _locomotion.RegisterBlobEye(overmind);
         // M10 slice F: tg's create_character and transfer_character move the key from the lobby's new player into the new crew
         // member: it becomes the player's capsule (D105)
         else if (new_mob is mob_living body && !_locomotion.IsRegistered(body) && World.CurrentOrNull != null)

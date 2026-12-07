@@ -111,59 +111,6 @@ public partial class mob_dead_observer
 // tg: code/modules/antagonists/blob/overmind.dm:17
 public partial class mob_eye_blob
 {
-    // tg: code/modules/antagonists/blob/overmind.dm:324
-    // STUB(B3): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override DmTask<object> say(object message = null, object bubble_type = null, DmList spans = null, float? sanitize = null, object language = null, float? ignore_spam = null, object forced = null, float? filterproof = null, float? message_range = null, datum_saymode saymode = null, DmList message_mods = null)
-    {
-        Dm.NotTranslated("code/modules/antagonists/blob/overmind.dm:324", "say: the blob telepathy (relay_to_list_and_observers) (B3)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/antagonists/blob/overmind.dm:352
-    // STUB(B3): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public virtual DmTask blob_talk(object message = null)
-    {
-        Dm.NotTranslated("code/modules/antagonists/blob/overmind.dm:352", "blob_talk: the blob telepathy (relay_to_list_and_observers) (B3)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/_onclick/overmind.dm:4
-    // STUB(B3): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override DmTask ClickOn(atom A = null, object @params = null)
-    {
-        Dm.NotTranslated("code/_onclick/overmind.dm:4", "ClickOn: the overmind's clicks (B3)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/_onclick/overmind.dm:22
-    // STUB(B3): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override object MiddleClickOn(atom A = null, object @params = null)
-    {
-        Dm.NotTranslated("code/_onclick/overmind.dm:22", "MiddleClickOn: the overmind's clicks (B3)");
-        return default;
-    }
-
-    // tg: code/_onclick/overmind.dm:28
-    // STUB(B3): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override DmTask CtrlClickOn(atom A = null)
-    {
-        Dm.NotTranslated("code/_onclick/overmind.dm:28", "CtrlClickOn: the overmind's clicks (B3)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/_onclick/overmind.dm:33
-    // STUB(B3): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public virtual void blob_click_alt(atom clicked_on = null)
-    {
-        Dm.NotTranslated("code/_onclick/overmind.dm:33", "blob_click_alt: the overmind's clicks (B3)");
-    }
-
     // tg: code/modules/antagonists/blob/overmind.dm:185
     // STUB(B5): docs/ai/specs/live-partial.txt, section The
     [DmGeneratedStub]

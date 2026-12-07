@@ -1926,7 +1926,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, wizard, blood cult, nuclear and clown operatives (N1, N3), revolution, spies, nations; spiders, pirates, blob, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection, obsessed; the latejoin changeling (K1) and revolution | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, wizard, blood cult, nuclear and clown operatives (N1, N3), revolution, spies, nations; spiders, pirates, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection, obsessed; the latejoin changeling (K1) and revolution | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
@@ -4779,8 +4779,8 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 The blob B1 made the blob's structures, its five live strains (DV926), the overmind's server half, the antagonist datum and the
 `blob_act` sweep live: the blob core's point of interest, the chemical spray's, decals', walls', floors', rocks' and the other
 `blob_act` overrides, a turret's blob branch, a blob's `zap_act`, the field generator's `blob_act` and the Tombstone's blob unlock
-left the rows above. The overmind's player half (its eye, clicks, HUD and the "Blob" ruleset) is B3, with the rows of
-`docs/ai/specs/live-partial.txt` ("The blob B1"). Left:
+left the rows above. The blob B3 made the overmind's player half live: its eye, clicks, HUD, telepathy, info window and the "Blob"
+ruleset (it left the inert rulesets' row). The blob's minions are rows of `docs/ai/specs/live-partial.txt` ("The blob B1"). Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|

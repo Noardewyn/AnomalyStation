@@ -68,7 +68,7 @@ The owner left the blob's design decisions to the contributor (2026-12-03, on th
   - status displays (`send_status_display_biohazard_alert`), `stationloving`;
   - the nuke (N1), behaviour trees (C1), ventcrawling (X5), possess (D346);
   - the `blobstart` landmarks (MT1).
-- **Missing:** `relay_to_list_and_observers`.
+- **Missing:** `relay_to_list_and_observers` (translated with B3).
 
 ## 3. First-person design decisions
 
@@ -79,7 +79,7 @@ Mockups (schematic: shapes and places, not final art): the overmind's orbit view
 
 - **Q1. How the overmind sees.** Recommended: the ghost's third-person orbit around the eye, ceilings off, with free-look and zoom, and F5 for first person (D160, D326). Pitched down, the orbit looks nearly top-down. The server keeps tg's line-of-sight interest, so the high camera reveals nothing tg hides (D40). Alternatives: a new top-down RTS camera; a first-person floating eye. *Contributor mockup; owner signs off the DV.*
 - **Q2. How the eye moves.** Recommended: a server-flown capsule like the AI eye (DV423) at the ghost's 7 tiles/s, with each crossing tg's `Move`. Before placement it can go anywhere on station ground; after placement it must stay within one tile of a blob. Not predicted, so no protocol change. *The owner decides the speed.*
-- **Q3. How it clicks.** Left click at the crosshair (orbit) or with the pointer (Tab). Ctrl for a strong or reflective blob, Alt to remove, middle click to rally. The radial lists tg's screentip labels (D125). No new keys and no protocol change.
+- **Q3. How it clicks.** Left click at the crosshair (orbit) or with the pointer (Tab). Ctrl for a strong or reflective blob, Alt to remove, middle click to rally. The radial lists tg's screentip labels (D125). No protocol change; the HUD's powers also have rebindable keys (DV918, section 4 B3).
 - **Q4. Where special structures go.** tg builds node, factory and resource blobs on the eye's own tile. Recommended: keep that, and mark the eye's tile with tg's `marker` sprite lying flat. Alternatives (button then click; the hovered tile) are deviations for the owner.
 - **Q5. How blob tiles look.** Movement stays exactly as in tg (`_blob.dm:7` `density = TRUE`, `opacity = FALSE`, `pass_flags_self = PASSBLOB`, `layer = BELOW_MOB_LAYER`):
   - a blob tile blocks the crew (they bump it and attack it);
@@ -155,6 +155,8 @@ Each PR includes:
   - Blob telepathy (`relay_to_list_and_observers`).
   - The `AntagInfoBlob` window and the "Blob" ghost ruleset made live, with the preference picture and the alert stinger.
   - Protocol: none expected; if one is needed, it gets its own commit and the owner's release.
+  - Built (DV917, no protocol change): the eye is a ghost's capsule the server flies from the player's frames, not predicted (`LocomotionSeam.ServerFlown`: the private block carries no capsule), so a crossing tg's `Move` refuses never moves the client's view first; a refused crossing holds the eye at that border and it slides along it (`BlobEyeFlightGameplayTests`); the client sees it as a ghost (`ObserverVision.IsOvermind`) and aims and clicks from its drawn place. The `marker` lies flat by its look (`world_looks.json`). The "Blob" ruleset's base `prepare_for_role` takes any mob as the body (tg types it `/mob/living`, which DM does not check). The blobbernaut button calls `create_blobbernaut`, a live-partial row until B5.
+  - Keys (DV918, no protocol change): the powers are rebindable keys in their own "Blob" group of Settings > Keybindings, 1 to 6 for blobbernaut, resource, factory and node blob, readapt strain and relocate core (the HUD's bottom row from the left), Q jump to core, E jump to node, R place blob core (tg's jump-to-core button before placement) and H blob help (the "Open Blob Information" action button). A key sends the click of that HUD button, so the server's checks apply; the keys are live only for the overmind, where they come before the body's Q, E, R, H and digits, and the HUD buttons show them in their corner.
 - **B4. PASSBLOB for player capsules** (1 day; **protocol change, the owner releases**). A blob cell flag in MapGrid and Delta (the v73 flaps precedent), so standing capsules treat blob cells as solid. No mispredictions (D314).
 - **B5. Spores, zombies, blobbernauts** (3.5 days, after B4). Factory spores and their AI, zombification, controlled zombies, death clouds, rally, blobbernauts from the ghost poll with their HUD, the `blob_minion` component and antagonist, and minion telepathy.
 - **B6. The other 9 strains and their reagents** (3 days): blazing oil, cryogenic poison, electromagnetic web, energized jelly, explosive lattice, pressurized slime, regenerative materia, distributed neurons, debris devourer. Retires B1's temporary DV.

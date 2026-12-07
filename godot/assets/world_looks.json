@@ -1,4 +1,7 @@
 {
+  "/mob/eye/blob": {
+    "mode": "floor"
+  },
   "/obj/effect/cross_action/spacetime_dist": {
     "mode": "floor"
   },

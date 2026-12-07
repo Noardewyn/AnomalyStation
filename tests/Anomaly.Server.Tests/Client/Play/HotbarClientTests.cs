@@ -126,10 +126,11 @@ public class HotbarClientTests
             Assert.Equal(new[] { "Shift_Key" + n }, keys.KeysOf(button));
             Assert.Equal(button, keys.ActionOfPress("Key" + n, shift: true));
         }
-        var seen = new HashSet<string>();
+        var seen = new Dictionary<string, PlayAction>();
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in keys.KeysOf(action))
-                Assert.True(seen.Add(key) || (action == PlayAction.QuickTransfer && keys.Has(PlayAction.Pull, key)) || KeyBindings.SharesKeys(action, keys.ActionOf(key).Value), key + " is bound twice");
+                // slice 4B-2: the quick transfer shares Pull's Ctrl+left click; section 10: a slot key its hotbar cell's; DV918: a blob key a body key (KeyBindings.SharesKeys)
+                Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice");
         Assert.Equal("Slot: suit storage", KeyBindings.TitleOf(PlayAction.SlotSuitStorage));
         Assert.Equal("Slot: belt (hold and scroll to draw)", KeyBindings.TitleOf(PlayAction.SlotBelt));
         Assert.Equal("Slot: right pocket", KeyBindings.TitleOf(PlayAction.SlotRightPocket));
@@ -209,6 +210,13 @@ public class HotbarClientTests
         Assert.Null(options.Bindings.LiveActionOf("Key7"));
         Assert.Equal(PlayAction.SlotSuitStorage, options.Bindings.ActionOfPress("Key1", shift: false));
         Assert.Equal(PlayAction.ActionButton1, options.Bindings.ActionOfPress("Key1", shift: true));
+        // DV918 (options version 9): the blob keys, which the action buttons' lines took the digits from, get them back
+        for (int n = 1; n <= 6; n++)
+            Assert.Equal(new[] { "Key" + n }, options.Bindings.KeysOf(PlayAction.BlobBlobbernaut + (byte)(n - 1)));
+        // a digit the player gave to an action live for the overmind stays theirs: the blob key does not take it back
+        PlayOptions own = PlayOptions.Parse("options_version=5\nbind.flashlight=Key2\n", errors);
+        Assert.Equal(new[] { "Key2" }, own.Bindings.KeysOf(PlayAction.Flashlight));
+        Assert.Empty(own.Bindings.KeysOf(PlayAction.BlobResource));
         // a saved file round trips with the new keys
         PlayOptions back = PlayOptions.Parse(new PlayOptions().ToText(), errors);
         Assert.Empty(errors);

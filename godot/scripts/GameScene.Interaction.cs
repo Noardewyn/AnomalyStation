@@ -303,7 +303,9 @@ public partial class GameScene
 
     // The hints that belong to what is hovered now (the answer to an older hover is dropped).
     // DV382: what the own view looks from: a camera eye's drawn place (the AI's eye far from its core), else the own predicted mob
-    private (float X, float Y, int Z) ViewerPosition() => _cameraEye ? (_eyePose.X, _eyePose.Y, (int)_eyePose.Z) : _session.Prediction.RenderPosition();
+    // DV917: the overmind's eye, which the server flies, from its drawn place
+    private (float X, float Y, int Z) ViewerPosition() => _cameraEye ? (_eyePose.X, _eyePose.Y, (int)_eyePose.Z)
+        : _session.Overmind ? (_ownPose.X, _ownPose.Y, (int)_ownPose.Z) : _session.Prediction.RenderPosition();
 
     private ClickTarget _hudHover; // the HUD entry the free pointer hovers (cursor mode), else none
     private TooltipMessage _hudTip;
@@ -437,10 +439,10 @@ public partial class GameScene
     private void UpdateInteraction(double now)
     {
         Camera3D camera = _rig.Camera;
-        bool firstPerson = _rig.Mode == CameraMode.FirstPerson && _session.Predicting && camera != null;
+        bool firstPerson = _rig.Mode == CameraMode.FirstPerson && _session.Aiming && camera != null;
         // Third-person play (the owner, 2026-10-16): the orbit view aims as the first person does, along the crosshair from the camera;
         // in cursor mode the pointer aims at the world as BYOND's and Space Station 14's mouse does (the HUD under it first).
-        bool thirdPerson = _rig.Mode == CameraMode.Orbit && _session.Predicting && camera != null;
+        bool thirdPerson = _rig.Mode == CameraMode.Orbit && _session.Aiming && camera != null;
         bool panels = PanelsOpen;
         // DV695: the view lost (a window, death, a stun that lays the body down, a body swap), something else taking the mouse, or the left
         // button let go where the release never reached OnSelfDragReleased: the drag of oneself ends, nothing sent
@@ -520,7 +522,7 @@ public partial class GameScene
         // Protocol version 14: in cursor mode the pointer hovers the HUD entry under it, as BYOND's mouse over the screen does (tg's hover
         // states: the suit display's percentage, an inventory slot's outline, the action buttons' names), and leaving it is an unhover.
         // A tgui window lying over the HUD takes the pointer: the HUD under it is not hovered (no tooltip of it over the window).
-        if (_mouse.CursorMode && _session.Predicting && !PanelsOpen && !pointerAim)
+        if (_mouse.CursorMode && _session.Aiming && !PanelsOpen && !pointerAim)
             hover = PointerOnWindow() ? ClickTarget.None : ClickTarget.Of(_hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y));
         // DV694: while the inventory wheel is open its item stays hovered (the server's hints for it fill the wheel), and no tooltip shows over it
         bool menu = _inventoryMenu && _radialModel.Phase == RadialPhase.Open;
@@ -826,8 +828,9 @@ public partial class GameScene
         if (button == ClickButton.Middle && (modifiers & ClickModifiers.Shift) != 0 && (!_mouse.CursorMode || !PointerHud().IsSet))
         {
             Camera3D camera = _rig.Camera;
-            if (camera == null || !_session.Predicting) return;
-            (float ox, float oy, int z) = _session.Prediction.RenderPosition();
+            // DV917: the overmind's Shift+middle is sent too (tg overmind.dm:6-8 takes the middle click first: it rallies), from its eye's drawn place
+            if (camera == null || !_session.Aiming) return;
+            (float ox, float oy, int z) = _session.Overmind ? ViewerPosition() : _session.Prediction.RenderPosition();
             double lead = 0;
             PickRay ray = _rig.Mode == CameraMode.Orbit
                 ? ThirdPersonRay(camera, z, _mouse.CursorMode, out lead)
@@ -851,8 +854,8 @@ public partial class GameScene
             // 2026-11-13; interaction.md 4.4); the Pull key ctrl-clicks the world pick there (DV422)
             if (!hud.IsHit)
             {
-                // the owner (2026-11-14): through a camera eye (the AI's) the pointer clicks the world, as BYOND's mouse does
-                PickHit world = _cameraEye ? PointerWorldPick(_rig.Camera, out _) : default;
+                // the owner (2026-11-14): through a camera eye (the AI's) the pointer clicks the world, as BYOND's mouse does; the overmind's too (DV917)
+                PickHit world = _cameraEye || _session.Overmind ? PointerWorldPick(_rig.Camera, out _) : default;
                 if (world.IsHit)
                     SendClick(ClickTarget.Of(world), button, modifiers);
                 return;
@@ -910,7 +913,7 @@ public partial class GameScene
         if (wheel)
         {
             // version 70: BYOND's MouseWheel over the aimed thing (tg's RPD: the wheel picks the pipe layer, D320: Shift with it turns the next build)
-            if (_session.Predicting && (Input.MouseMode == Input.MouseModeEnum.Captured || _mouse.CursorMode || automated) && _radialModel.Phase == RadialPhase.Closed && !PanelsOpen)
+            if (_session.Aiming && (Input.MouseMode == Input.MouseModeEnum.Captured || _mouse.CursorMode || automated) && _radialModel.Phase == RadialPhase.Closed && !PanelsOpen)
                 _session.MouseWheel(_target, button.ButtonIndex == MouseButton.WheelUp, HeldModifiers() | (button.ShiftPressed ? ClickModifiers.Shift : ClickModifiers.None));
             return;
         }
@@ -1071,7 +1074,7 @@ public partial class GameScene
     private PickHit PointerWorldPick(Camera3D camera, out PickShape shape)
     {
         shape = null;
-        if (camera == null || !_session.Predicting)
+        if (camera == null || !_session.Aiming)
             return default;
         if (_rig.Mode == CameraMode.Orbit)
         {
@@ -1091,7 +1094,7 @@ public partial class GameScene
         Vector2 pointer = GetViewport().GetMousePosition();
         Vector3 origin = camera.ProjectRayOrigin(pointer);
         Vector3 dir = camera.ProjectRayNormal(pointer);
-        (_, _, int z) = _session.Prediction.RenderPosition();
+        (_, _, int z) = ViewerPosition(); // DV917: the overmind's eye is not predicted, its level is the drawn one
         _pickWorld.PickExclude = OwnPickExclude;
         PickRay ray = Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.DefaultRange), camera);
         PickHit hit = _picker.Pick(ray, OwnPickExclude);
@@ -1137,7 +1140,7 @@ public partial class GameScene
         switch (outcome)
         {
             case DragOutcome.Click:
-                if (DragModel.ClickIsSent(release, _cameraEye))
+                if (DragModel.ClickIsSent(release, _cameraEye || _session.Overmind)) // DV917: the overmind clicks the world with the pointer too
                     SendClick(DragModel.SelfCtrlClickOnDoll(release.Source, release.Modifiers, _hudLayer.IsDoll, _feed.OwnEntity,
                         release.Source.Kind == TargetKind.Screen ? _hudLayer.DollZoneAt(release.Source.Id, release.Source.IconX, release.Source.IconY) : AimZone.None), release.Button, release.Modifiers);
                 break;
@@ -1725,8 +1728,9 @@ public partial class GameScene
             case PlayAction.Resist:
                 _session.Keybinding(KeybindingCode.Resist); // version 37 (M8z): tg's resist keybinding
                 break;
-            case PlayAction.CraftingMenu or PlayAction.LanguageMenu or PlayAction.Navigate:
+            case PlayAction.CraftingMenu or PlayAction.LanguageMenu or PlayAction.Navigate or (>= PlayAction.BlobBlobbernaut and <= PlayAction.BlobHelp):
                 // ui-overhaul.md section 6, slice E: the click of tg's button the human HUD no longer draws; nothing on a HUD without one
+                // DEVIATION(DV918): a blob key, the click of the overmind's HUD button (only the overmind gets these keys, KeyBindings.ActionOf)
                 long menu = LiveHud.ButtonEntry(_feed.Replica, action.Value);
                 if (menu != 0)
                     _session.Click(new ClickTarget(TargetKind.Screen, menu, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);

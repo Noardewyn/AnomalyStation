@@ -1854,6 +1854,19 @@ void fragment() {
         item.Whole.Visible = !fullscreen || _options.FullscreenStrength > 0.001f;
         UpdateFitted(item, fitted, rect, composed);
         item.LastRect = rect;
+        // DEVIATION(DV918): an overmind's HUD button shows its blob key in its top left corner, as the action slots show theirs; on the information
+        // action button (the help key's) in the top right one, as its slot's own key is in the top left
+        bool overmind = _replica.TryGet(_replica.OwnEntity, out ReplicaEntity ownMob) && ObserverVision.IsOvermind(ownMob.TypePath);
+        if (LiveHud.BlobCap(_replica, item.Entry, _options.Bindings, overmind) is string cap)
+        {
+            item.Cap ??= new LiveHudView.KeyCap();
+            if (item.Cap.GetParent() == null)
+                item.Container.AddChild(item.Cap);
+            item.Cap.Set(rect, cap, UiTokens.ActionsUnit(metrics), right: action);
+            item.Cap.Visible = true;
+        }
+        else if (item.Cap != null)
+            item.Cap.Visible = false;
         item.OriginX = composed.OriginX;
         item.OriginY = composed.OriginY;
         item.Fullscreen = fullscreen;
@@ -2136,6 +2149,7 @@ void fragment() {
         public TextureRect Whole;
         public readonly List<TextureRect> Fitted = new(); // DV575: the slot's items too big for it, fitted into its square
         public MultitoolIndicator Scanner;
+        public LiveHudView.KeyCap Cap; // DV918: a blob key's cap on the overmind's HUD button
         public MaptextNode Text; // protocol version 18: the entry's maptexts
         public TableRef FlickSeen; // M4v slice 4: the flick whose length FlickLength is
         public long FlickSeenTick;

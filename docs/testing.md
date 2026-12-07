@@ -37,8 +37,9 @@ memory and cores, and leaves room for the other programs on it (`tests/Shared/Te
   folder), so two runs, or the two projects of one solution run, never share the memory.
 - **A heap cap from the free memory.** When it starts, a test process caps its GC heap at the memory the machine has free,
   less a reserve left to other programs (a quarter of the memory, at least 4 GB), and at most 40% of the memory; with
-  little free memory the floor is 2 GB. `DOTNET_GCHeapHardLimit` (bytes, in hex) or `DOTNET_GCHeapHardLimitPercent` set in
-  the environment replace it.
+  little free memory the floor is 2 GB. On a machine you know has room to spare, `ANOMALY_TEST_HEAP_EXTRA_GB` (for
+  example `5`) adds that many gigabytes to the cap, past the 40% limit too, but always leaves 4 GB free. `DOTNET_GCHeapHardLimit`
+  (bytes, in hex) or `DOTNET_GCHeapHardLimitPercent` set in the environment replace the cap.
 - **Tests at once fit the cap.** xUnit runs as many tests at once as the cap holds (about 0.8 GB each over 1 GB), at most one
   per two cores (`maxParallelThreads` in the projects' `xunit.runner.json`, lowered by `FittedTestFramework` in `TestHostLimits.cs`),
   and the test process runs below normal priority, so other programs keep the CPU.

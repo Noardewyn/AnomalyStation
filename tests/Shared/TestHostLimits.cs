@@ -21,7 +21,8 @@ namespace Anomaly.Tests.Shared;
 /// <item>it runs below normal priority, so other programs keep the CPU, and runs as many tests at once as the cap holds, at most
 /// one per two cores (xunit.runner.json; <see cref="FittedTestFramework"/>).</item>
 /// </list>
-/// DOTNET_GCHeapHardLimit or DOTNET_GCHeapHardLimitPercent set in the environment replace the computed cap.
+/// ANOMALY_TEST_HEAP_EXTRA_GB adds that many gigabytes to the computed cap on a machine whose owner knows it has the room, still
+/// leaving 4 GB free. DOTNET_GCHeapHardLimit or DOTNET_GCHeapHardLimitPercent set in the environment replace the computed cap.
 /// </summary>
 internal static class TestHostLimits
 {
@@ -46,7 +47,7 @@ internal static class TestHostLimits
         GC.Collect(); // the memory load below is measured at a collection
         var info = GC.GetGCMemoryInfo();
         long total = info.TotalAvailableMemoryBytes; // physical memory, or the container's limit
-        AppliedCap = HeapCap(total, total - info.MemoryLoadBytes);
+        AppliedCap = HeapCap(total, total - info.MemoryLoadBytes, ExtraBytes());
         if (AppliedCap == MinCap)
             Console.Error.WriteLine($"Little free memory: the tests run under a {MinCap / GB} GB heap and may run out of it.");
         AppContext.SetData("GCHeapHardLimit", (ulong)AppliedCap);
@@ -59,12 +60,23 @@ internal static class TestHostLimits
     /// </summary>
     internal static int Threads(long heap, int configured) => (int)Math.Clamp((heap - GB) / (GB * 4 / 5), 1, Math.Max(1, configured));
 
-    /// <summary>The heap cap for a machine with <paramref name="total"/> bytes of memory, <paramref name="free"/> of them free.</summary>
-    internal static long HeapCap(long total, long free)
+    /// <summary>
+    /// The heap cap for a machine with <paramref name="total"/> bytes of memory, <paramref name="free"/> of them free, raised by
+    /// <paramref name="extra"/> bytes but never past the last 4 GB free.
+    /// </summary>
+    internal static long HeapCap(long total, long free, long extra = 0)
     {
         long reserve = Math.Max(4 * GB, total / 4);
-        return Math.Max(MinCap, Math.Min(free - reserve, total / 5 * 2));
+        long cap = Math.Min(free - reserve, total / 5 * 2);
+        if (extra > 0)
+            cap = Math.Min(cap + extra, free - 4 * GB);
+        return Math.Max(MinCap, cap);
     }
+
+    // ANOMALY_TEST_HEAP_EXTRA_GB, in whole or fractional gigabytes; 0 when unset or not a positive number.
+    private static long ExtraBytes() =>
+        double.TryParse(Environment.GetEnvironmentVariable("ANOMALY_TEST_HEAP_EXTRA_GB"), System.Globalization.NumberStyles.Float,
+            System.Globalization.CultureInfo.InvariantCulture, out double gb) && gb > 0 ? (long)(gb * GB) : 0;
 
     private static void WaitForOtherRuns()
     {

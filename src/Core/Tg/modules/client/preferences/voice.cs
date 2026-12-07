@@ -89,6 +89,13 @@ public partial class datum_preference_numeric_tts_voice_pitch : datum_preference
         return 0;
     }
 
+    // DEVIATION(DV1029): a new or randomized character gets a random pitch from the whole range (tg keeps 0); a saved pitch and an unsaved
+    // one (create_default_value) stay as they are
+    public override object create_random_value(datum_preferences preferences = null)
+    {
+        return rand(Dm.num(minimum), Dm.num(maximum));
+    }
+
     // tg: code/modules/client/preferences/voice.dm:46
     public override void apply_to_human(mob_living_carbon_human target = null, object value = null, datum_preferences preferences = null)
     {

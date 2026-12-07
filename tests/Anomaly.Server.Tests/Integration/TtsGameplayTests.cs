@@ -240,6 +240,17 @@ public class TtsGameplayTests(ITestOutputHelper output)
             Set("tts_voice_pitch", -3);
             Assert.Equal(-3f, Dm.num(prefs.read_preference(typeof(datum_preference_numeric_tts_voice_pitch))));
             Assert.Equal(voice, aliceMob.voice);
+            // DV1029: a new (randomized) character gets a random pitch in -5..5 and a voice that fits its gender
+            var pitches = new HashSet<float>();
+            for (int i = 0; i < 40; i++)
+            {
+                prefs.randomise_appearance_prefs();
+                float rolled = Dm.num(prefs.read_preference(typeof(datum_preference_numeric_tts_voice_pitch)));
+                Assert.InRange(rolled, -5f, 5f);
+                pitches.Add(rolled);
+                Assert.True(datum_controller_subsystem_tts.fits_gender(Voice(), datum_preference_choiced_voice.character_gender(prefs)));
+            }
+            Assert.True(pitches.Count > 1);
             Assert.True(datum_controller_subsystem_tts.fits_gender(SStts.random_tts_voice(MALE), MALE));
             Assert.True(datum_controller_subsystem_tts.fits_gender(SStts.random_tts_voice(FEMALE), FEMALE));
         }

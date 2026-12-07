@@ -411,6 +411,10 @@ async function run({ github, context, core, gh = runGh }) {
     if (!issue || !synced || !thread.last_message_id || !newer(thread.last_message_id, synced))
       continue;
     const messages = (await discord(token, 'GET', `/channels/${thread.id}/messages?after=${synced}&limit=100`)).sort(byId);
+    // Discord answers with no messages, not an error, when the bot may not read the channel's history.
+    if (!messages.length)
+      core.warning(`post of issue #${issue.number} has new messages the bot cannot read: give it Read Message History in the forum`);
+    core.info(`issue #${issue.number}: ${messages.length} new message(s)`);
     let last = synced;
     const replies = [];
     for (const message of messages) {

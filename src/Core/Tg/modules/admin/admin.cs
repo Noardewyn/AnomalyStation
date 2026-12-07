@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only message_admins and relay_msg_admins translated (logging and chat, wave 3: to_chat to GLOB.admins, which
-// the Master, the timers and the boot code reach), and the [DmPath] of /datum/admins (the M1 contracts: the type the
-// /client var block names, client_defines.dm:43); the admin panels, verbs and tools of admin.dm come with the admin
-// tools (M10).
+// PARTIAL: message_admins and relay_msg_admins (logging and chat: to_chat to GLOB.admins, which the Master, the timers and the
+// boot code reach), the [DmPath] of /datum/admins (the type the /client var block names, client_defines.dm:43) and the spawn verbs
+// (Spawn, PodSpawn, Spawn Cargo); the admin panels and the other tools of admin.dm come in the campaign's slices.
 
 public static partial class GlobalProcs
 {
@@ -42,4 +41,110 @@ public static partial class GlobalProcs
 [DmPath("/datum/admins")]
 public partial class datum_admins : datum
 {
+}
+
+// tg: code/modules/admin/admin.dm:38  ADMIN_VERB(spawn_atom, R_SPAWN, "Spawn", "Spawn an atom.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_spawn_atom : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_spawn_atom), "/datum/admin_verb/spawn_atom/proc/__avd_do_verb", "object", VERB_ARG_TYPE_TYPEPATH, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        // a typepath argument arrives as the typed text, or as "" from the Admin Verb Panel's prompt (verb_metadata.dm:47)
+        object @object = structured_args["object"];
+        DmList atom_types = subtypesof(typeof(atom)); // tg caches it in a static
+
+        object chosen_path = null;
+        DmList preparsed = null;
+        if (Dm.truthy(@object))
+        {
+            preparsed = splittext(Dm.str(@object), ":");
+            DmList matches = filter_fancy_list(atom_types, preparsed[1]) as DmList;
+            if (length(matches) == 1)
+                chosen_path = matches[1];
+        }
+
+        if (!Dm.truthy(chosen_path))
+        {
+            // the Spawn Panel window (spawn_menu.dm) is not ported
+            Dm.Deferred("code/modules/admin/admin.dm:50", "Spawn: with no single type matching the text, tg opens the Spawn Panel (user.holder.spawn_menu); nothing is spawned here");
+            to_chat(user, span_warning(Dm.truthy(structured_args["object"]) ? "No single type matches that text." : "Type a type path: the Spawn Panel is not ported."));
+            return;
+        }
+
+        float amount = 1;
+        if (length(preparsed) > 1)
+            amount = clamp(Dm.num(text2num(preparsed[2])), 1, ADMIN_SPAWN_CAP);
+
+        turf target_turf = get_turf(user.mob);
+        if (ispath(chosen_path, typeof(turf)))
+            await target_turf.ChangeTurf(chosen_path);
+        else
+        {
+            for (float i = 1; i <= amount; i++)
+            {
+                atom spawned = await Dm.new_async((Type)chosen_path, target_turf) as atom;
+                if (spawned != null)
+                    Dm.combine(ref spawned.flags_1, ADMIN_SPAWNED_1);
+            }
+        }
+
+        log_admin(Dm.text("[] spawned [] x [] at []", key_name(user.mob), amount, chosen_path, AREACOORD(user.mob)));
+    }
+}
+
+// tg: code/modules/admin/admin.dm:78  ADMIN_VERB(spawn_atom_pod, R_SPAWN, "PodSpawn", "Spawn an atom via supply drop.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_spawn_atom_pod : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_spawn_atom_pod), "/datum/admin_verb/spawn_atom_pod/proc/__avd_do_verb", "object", VERB_ARG_TYPE_TYPEPATH, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object chosen = await pick_closest_path(structured_args["object"]);
+        if (!Dm.truthy(chosen))
+            return;
+        turf target_turf = get_turf(user.mob);
+
+        if (ispath(chosen, typeof(turf)))
+            await target_turf.ChangeTurf(chosen);
+        else
+        {
+            var pod = await podspawn(Dm.list(
+                Dm.kv("target", target_turf),
+                Dm.kv("path", typeof(obj_structure_closet_supplypod_centcompod)))) as obj_structure_closet_supplypod;
+            //we need to set the admin spawn flag for the spawned items so we do it outside of the podspawn proc
+            atom A = await Dm.new_async((Type)chosen, pod) as atom;
+            if (A != null)
+                Dm.combine(ref A.flags_1, ADMIN_SPAWNED_1);
+        }
+
+        log_admin(Dm.text("[] pod-spawned [] at []", key_name(user), chosen, AREACOORD(user.mob)));
+    }
+}
+
+// tg: code/modules/admin/admin.dm:99  ADMIN_VERB(spawn_cargo, R_SPAWN, "Spawn Cargo", "Spawn a cargo crate.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_spawn_cargo : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_spawn_cargo), "/datum/admin_verb/spawn_cargo/proc/__avd_do_verb", "object", VERB_ARG_TYPE_TYPEPATH, null, VERB_ARG_SOURCE_INPUT);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        object chosen = await pick_closest_path(structured_args["object"], make_types_fancy(subtypesof(typeof(datum_supply_pack))) as DmList);
+        if (!Dm.truthy(chosen))
+            return;
+        var S = Dm.@new((Type)chosen) as datum_supply_pack;
+        Dm.combine(ref S.order_flags, ORDER_ADMIN_SPAWNED);
+        await S.generate(get_turf(user.mob));
+
+        log_admin(Dm.text("[] spawned cargo pack [] at []", key_name(user), chosen, AREACOORD(user.mob)));
+    }
 }

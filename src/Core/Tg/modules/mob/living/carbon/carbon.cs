@@ -1104,7 +1104,10 @@ public partial class mob_living_carbon : mob_living
         }
 
         if (Dm.truthy(href_list[VV_HK_MODIFY_ORGANS]))
-            Dm.Deferred("code/modules/mob/living/carbon/carbon.dm:966", "VV_HK_MODIFY_ORGANS: the manipulate_organs verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_manipulate_organs), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_MARTIAL_ART]))
         {

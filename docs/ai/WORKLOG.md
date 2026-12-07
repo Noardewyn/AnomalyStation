@@ -12,6 +12,20 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD5a (the spawning verbs)
+
+- **Done**: `admin.dm`'s Spawn, PodSpawn and Spawn Cargo; `spawnobjasmob.dm`; `admin_verbs.dm`'s Give/Remove Mob Action, Give/Remove
+  Spell, Give Disease, Give AI Controller (with `admin_ai_templates`); `manipulate_organs.dm`; the mob and carbon View Variables hooks
+  that open them. The console takes a free-text type argument for the Spawn verbs (`path*:3`).
+- **Deferred** (section 285): Spawn with no single match opens the Spawn Panel in tg (AD5b); the Hostile Ranged template's sound
+  upload; Spawn Object-Mob's settings window is one prompt per setting (DV1003, with the inert types left out of the pick lists).
+- **Review** (opus): Spawn Object-Mob's type and ckey settings were free text, and a non-ID type for Access threw after the object
+  was made (now tg's type picker and the client list); Spawn's message with no text; a dead console condition; the rights test now
+  also sends the moderator's View Variables hooks and checks the host's opens its prompt.
+- **Note**: the first quick run of AD4 ran while this slice's translator built and tested: the type-tool tests saw its half-done
+  tree, and the MultiZ and map tests ran out of memory; all passed alone. A test run now has the machine to itself.
+- **Delegation**: a sonnet translator, an opus review. Tests: `AdminSpawnVerbsGameplayTests` (9), the admin tests.
+
 ## 2026-12-07 — D369: slice AD4 (the smites and the fun verbs)
 
 - **Done**: `_smite.dm` and every smite file but the deferred ones, `GLOB.smites` (`init_smites`), `adminfun.dm` whole (Explosion,

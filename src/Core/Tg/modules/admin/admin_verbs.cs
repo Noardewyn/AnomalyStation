@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: add_admin_verbs, remove_admin_verbs, OSay, the bomb verbs and Create Mob Worm. The file's other ADMIN_VERBs come in the campaign's
+// PARTIAL: add_admin_verbs, remove_admin_verbs, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
 // slices (docs/ai/specs/admin.md). control_freak is BYOND's skin and macro lock (rules 13).
 
 public partial class client
@@ -232,5 +232,242 @@ public partial class datum_admin_verb_create_mob_worm : datum_admin_verb
             await segment.AddComponent(typeof(datum_component_mob_chain), Dm.named("front", previous));
             previous = segment;
         }
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:352  ADMIN_VERB(give_mob_action, R_FUN, "Give Mob Action", ...)
+public partial class datum_admin_verb_give_mob_action : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_give_mob_action), "/datum/admin_verb/give_mob_action/proc/__avd_do_verb", "ability_recipient", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var ability_recipient = structured_args["ability_recipient"] as mob;
+        DmList actions_by_name = admin_mob_actions_by_name();
+
+        object ability = await tgui_input_list(user, "Choose an ability", "Ability", actions_by_name);
+        if (ability == null)
+            return;
+
+        object ability_type = actions_by_name[ability];
+        datum_action_cooldown_mob_cooldown add_ability;
+
+        object make_sequence = await tgui_alert(user, "Would you like this action to be a sequence of multiple abilities?", "Sequence Ability", Dm.list("Yes", "No"));
+        if (Dm.eq(make_sequence, "Yes"))
+        {
+            add_ability = await Dm.new_async<datum_action_cooldown_mob_cooldown>(ability_recipient);
+            add_ability.sequence_actions = Dm.list();
+            while (ability_type != null)
+            {
+                object ability_delay = await tgui_input_number(user, "Enter the delay in seconds before the next ability in the sequence is used", "Ability Delay", 2);
+                if (ability_delay == null || Dm.num(ability_delay) < 0)
+                    ability_delay = 0;
+                add_ability.sequence_actions[ability_type] = Dm.num(ability_delay) * 1 * SECONDS;
+                ability = await tgui_input_list(user, "Choose a new sequence ability", "Sequence Ability", actions_by_name);
+                ability_type = ability == null ? null : actions_by_name[ability];
+            }
+            object ability_cooldown = await tgui_input_number(user, "Enter the sequence abilities cooldown in seconds", "Ability Cooldown", 2);
+            if (ability_cooldown == null || Dm.num(ability_cooldown) < 0)
+                ability_cooldown = 2;
+            add_ability.cooldown_time = Dm.num(ability_cooldown) * 1 * SECONDS;
+            object ability_melee_cooldown = await tgui_input_number(user, "Enter the abilities melee cooldown in seconds", "Melee Cooldown", 2);
+            if (ability_melee_cooldown == null || Dm.num(ability_melee_cooldown) < 0)
+                ability_melee_cooldown = 2;
+            add_ability.melee_cooldown_time = Dm.num(ability_melee_cooldown) * 1 * SECONDS;
+            add_ability.name = Dm.str(await tgui_input_text(user, "Choose ability name", "Ability name", "Generic Ability", max_length: MAX_NAME_LEN));
+            add_ability.create_sequence_actions();
+        }
+        else
+            add_ability = await Dm.new_async((Type)ability_type, ability_recipient) as datum_action_cooldown_mob_cooldown;
+
+        if (ability_recipient == null)
+            return;
+        await add_ability.Grant(ability_recipient);
+
+        message_admins(Dm.text("[] added mob ability [] to mob [].", key_name_admin(user), ability_type, ability_recipient));
+        log_admin(Dm.text("[] added mob ability [] to mob [].", key_name(user), ability_type, ability_recipient));
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:393  ADMIN_VERB(remove_mob_action, R_FUN, "Remove Mob Action", ...)
+public partial class datum_admin_verb_remove_mob_action : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_remove_mob_action), "/datum/admin_verb/remove_mob_action/proc/__avd_do_verb", "removal_target", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var removal_target = structured_args["removal_target"] as mob;
+        DmList target_abilities = Dm.list();
+        foreach (datum_action_cooldown_mob_cooldown ability in Dm.each<datum_action_cooldown_mob_cooldown>(removal_target.actions))
+            target_abilities[ability.name] = ability;
+
+        if (length(target_abilities) == 0)
+            return;
+
+        object chosen_ability = await tgui_input_list(user, Dm.text("Choose the spell to remove from []", removal_target), "Depower", sort_list(target_abilities) as DmList);
+        if (chosen_ability == null)
+            return;
+        var to_remove = target_abilities[chosen_ability] as datum_action_cooldown_mob_cooldown;
+        if (to_remove == null)
+            return;
+
+        qdel(to_remove);
+        log_admin(Dm.text("[] removed the ability [] from [].", key_name(user), chosen_ability, key_name(removal_target)));
+        message_admins(Dm.text("[] removed the ability [] from [].", key_name_admin(user), chosen_ability, key_name_admin(removal_target)));
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:420  ADMIN_VERB(give_spell, R_FUN, "Give Spell", ...)
+public partial class datum_admin_verb_give_spell : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_give_spell), "/datum/admin_verb/give_spell/proc/__avd_do_verb", "spell_recipient", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var spell_recipient = structured_args["spell_recipient"] as mob;
+        object which = await tgui_alert(user, "Chose by name or by type path?", "Chose option", Dm.list("Name", "Typepath"));
+        if (!Dm.truthy(which))
+            return;
+        if (QDELETED(spell_recipient))
+        {
+            to_chat(user, span_warning("The intended spell recipient no longer exists."));
+            return;
+        }
+
+        DmList spell_list = Dm.list();
+        foreach (Type to_add in Dm.each<Type>(subtypesof(typeof(datum_action_cooldown_spell))))
+        {
+            // DEVIATION(DV1003): the types whose system is not translated (inert types) are left out
+            if (InertSeam.IsInertType(to_add))
+                continue;
+            string spell_name = Dm.str(Dm.initial(to_add, nameof(datum_action.name)));
+            if (spell_name == "Spell") // abstract or un-named spells should be skipped.
+                continue;
+
+            if (Dm.eq(which, "Name"))
+                spell_list[spell_name] = to_add;
+            else
+                spell_list.Add(to_add);
+        }
+
+        object chosen_spell = await tgui_input_list(user, Dm.text("Choose the spell to give to []", spell_recipient), "ABRAKADABRA", sort_list(spell_list) as DmList);
+        if (chosen_spell == null)
+            return;
+        object spell_path = Dm.eq(which, "Typepath") ? chosen_spell : spell_list[chosen_spell];
+        if (!ispath(spell_path))
+            return;
+
+        bool robeless = Dm.eq(await tgui_alert(user, "Would you like to force this spell to be robeless?", "Robeless Casting?", Dm.list("Force Robeless", "Use Spell Setting")), "Force Robeless");
+
+        if (QDELETED(spell_recipient))
+        {
+            to_chat(user, span_warning("The intended spell recipient no longer exists."));
+            return;
+        }
+
+        log_admin(Dm.text("[] gave [] the spell [][].", key_name(user), key_name(spell_recipient), chosen_spell, robeless ? " (Forced robeless)" : ""));
+        message_admins(Dm.text("[] gave [] the spell [][].", key_name_admin(user), key_name_admin(spell_recipient), chosen_spell, robeless ? " (Forced robeless)" : ""));
+
+        var new_spell = await Dm.new_async((Type)spell_path, spell_recipient.mind ?? (object)spell_recipient) as datum_action_cooldown_spell;
+
+        if (robeless)
+            new_spell.spell_requirements = Dm.num(Dm.bitand(new_spell.spell_requirements, ~SPELL_REQUIRES_WIZARD_GARB));
+
+        await new_spell.Grant(spell_recipient);
+
+        if (spell_recipient.mind == null)
+            to_chat(user, span_userdanger("Spells given to mindless mobs will belong to the mob and not their mind, and as such will not be transferred if their mind changes body (Such as from Mindswap)."));
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:467  ADMIN_VERB(remove_spell, R_FUN, "Remove Spell", ...)
+public partial class datum_admin_verb_remove_spell : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_remove_spell), "/datum/admin_verb/remove_spell/proc/__avd_do_verb", "removal_target", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var removal_target = structured_args["removal_target"] as mob;
+        DmList target_spell_list = Dm.list();
+        foreach (datum_action_cooldown_spell spell in Dm.each<datum_action_cooldown_spell>(removal_target.actions))
+            target_spell_list[spell.name] = spell;
+
+        if (length(target_spell_list) == 0)
+            return;
+
+        object chosen_spell = await tgui_input_list(user, Dm.text("Choose the spell to remove from []", removal_target), "ABRAKADABRA", sort_list(target_spell_list) as DmList);
+        if (chosen_spell == null)
+            return;
+        var to_remove = target_spell_list[chosen_spell] as datum_action_cooldown_spell;
+        if (to_remove == null)
+            return;
+
+        qdel(to_remove);
+        log_admin(Dm.text("[] removed the spell [] from [].", key_name(user), chosen_spell, key_name(removal_target)));
+        message_admins(Dm.text("[] removed the spell [] from [].", key_name_admin(user), chosen_spell, key_name_admin(removal_target)));
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:489  ADMIN_VERB(give_disease, R_FUN, "Give Disease", ...)
+public partial class datum_admin_verb_give_disease : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_give_disease), "/datum/admin_verb/give_disease/proc/__avd_do_verb", "victim", VERB_ARG_TYPE_MOB, typeof(mob_living), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var victim = structured_args["victim"] as mob_living;
+        // DEVIATION(DV1003): the types whose system is not translated (inert types) are left out
+        DmList diseases = Dm.list();
+        foreach (Type disease_type in Dm.each<Type>(SSdisease.diseases))
+        {
+            if (!InertSeam.IsInertType(disease_type))
+                diseases.Add(disease_type);
+        }
+        object disease = await tgui_input_list(user, "Choose the disease to give to that guy", "ACHOO", sort_list(diseases, "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+        if (!Dm.truthy(disease))
+            return;
+        await victim.ForceContractDisease(Dm.@new((Type)disease) as datum_disease, FALSE, TRUE);
+        log_admin(Dm.text("[] gave [] the disease [].", key_name(user), key_name(victim), disease));
+        message_admins(span_adminnotice(Dm.text("[] gave [] the disease [].", key_name_admin(user), key_name_admin(victim), disease)));
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:737  ADMIN_VERB(give_ai_controller, R_FUN, "Give AI Controller", ...)
+public partial class datum_admin_verb_give_ai_controller : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_give_ai_controller), "/datum/admin_verb/give_ai_controller/proc/__avd_do_verb", "my_guy", VERB_ARG_TYPE_MOB, typeof(mob_living), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var my_guy = structured_args["my_guy"] as mob_living;
+        DmList controllers_by_name = Dm.list();
+        foreach (Type template in Dm.each<Type>(subtypesof(typeof(datum_admin_ai_template))))
+            controllers_by_name[Dm.text("[]", Dm.initial(template, nameof(datum_admin_ai_template.name)))] = template;
+
+        object chosen = await tgui_input_list(user, "Which template should we apply?", "Select Template", controllers_by_name);
+        if (chosen == null)
+            return;
+
+        object chosen_type = controllers_by_name[chosen];
+        var using_template = Dm.@new((Type)chosen_type) as datum_admin_ai_template;
+        await using_template.apply(my_guy, user);
     }
 }

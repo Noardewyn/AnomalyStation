@@ -262,9 +262,9 @@ public partial class datum_admin_verb_station_traits_panel
     }
 }
 
-// tg: code/modules/admin/admin.dm:38
-[DmPath("/datum/admin_verb/spawn_atom"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_spawn_atom : datum_admin_verb
+// tg: code/modules/admin/admin.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/spawn_atom")]
+public partial class datum_admin_verb_spawn_atom
 {
     // tg: code/modules/admin/admin.dm:38
     public datum_admin_verb_spawn_atom()
@@ -277,9 +277,9 @@ public partial class datum_admin_verb_spawn_atom : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin.dm:78
-[DmPath("/datum/admin_verb/spawn_atom_pod"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_spawn_atom_pod : datum_admin_verb
+// tg: code/modules/admin/admin.dm:78 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/spawn_atom_pod")]
+public partial class datum_admin_verb_spawn_atom_pod
 {
     // tg: code/modules/admin/admin.dm:78
     public datum_admin_verb_spawn_atom_pod()
@@ -292,9 +292,9 @@ public partial class datum_admin_verb_spawn_atom_pod : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin.dm:99
-[DmPath("/datum/admin_verb/spawn_cargo"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_spawn_cargo : datum_admin_verb
+// tg: code/modules/admin/admin.dm:99 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/spawn_cargo")]
+public partial class datum_admin_verb_spawn_cargo
 {
     // tg: code/modules/admin/admin.dm:99
     public datum_admin_verb_spawn_cargo()
@@ -772,9 +772,9 @@ public partial class datum_admin_verb_print_cards : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:352
-[DmPath("/datum/admin_verb/give_mob_action"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_give_mob_action : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:352 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/give_mob_action")]
+public partial class datum_admin_verb_give_mob_action
 {
     // tg: code/modules/admin/admin_verbs.dm:352
     public datum_admin_verb_give_mob_action()
@@ -787,9 +787,9 @@ public partial class datum_admin_verb_give_mob_action : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:399
-[DmPath("/datum/admin_verb/remove_mob_action"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_remove_mob_action : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:399 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/remove_mob_action")]
+public partial class datum_admin_verb_remove_mob_action
 {
     // tg: code/modules/admin/admin_verbs.dm:399
     public datum_admin_verb_remove_mob_action()
@@ -802,9 +802,9 @@ public partial class datum_admin_verb_remove_mob_action : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:420
-[DmPath("/datum/admin_verb/give_spell"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_give_spell : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:420 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/give_spell")]
+public partial class datum_admin_verb_give_spell
 {
     // tg: code/modules/admin/admin_verbs.dm:420
     public datum_admin_verb_give_spell()
@@ -817,9 +817,9 @@ public partial class datum_admin_verb_give_spell : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:468
-[DmPath("/datum/admin_verb/remove_spell"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_remove_spell : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:468 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/remove_spell")]
+public partial class datum_admin_verb_remove_spell
 {
     // tg: code/modules/admin/admin_verbs.dm:468
     public datum_admin_verb_remove_spell()
@@ -832,9 +832,9 @@ public partial class datum_admin_verb_remove_spell : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:489
-[DmPath("/datum/admin_verb/give_disease"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_give_disease : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:489 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/give_disease")]
+public partial class datum_admin_verb_give_disease
 {
     // tg: code/modules/admin/admin_verbs.dm:489
     public datum_admin_verb_give_disease()
@@ -1057,9 +1057,9 @@ public partial class datum_admin_verb_create_mob_worm
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:737
-[DmPath("/datum/admin_verb/give_ai_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_give_ai_controller : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:737 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/give_ai_controller")]
+public partial class datum_admin_verb_give_ai_controller
 {
     // tg: code/modules/admin/admin_verbs.dm:737
     public datum_admin_verb_give_ai_controller()
@@ -3324,9 +3324,9 @@ public partial class datum_admin_verb_machine_upgrade : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/manipulate_organs.dm:1
-[DmPath("/datum/admin_verb/manipulate_organs"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_manipulate_organs : datum_admin_verb
+// tg: code/modules/admin/verbs/manipulate_organs.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/manipulate_organs")]
+public partial class datum_admin_verb_manipulate_organs
 {
     // tg: code/modules/admin/verbs/manipulate_organs.dm:1
     public datum_admin_verb_manipulate_organs()
@@ -4182,9 +4182,9 @@ public partial class datum_admin_verb_toggle_guests : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/spawnobjasmob.dm:1
-[DmPath("/datum/admin_verb/spawn_obj_as_mob"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_spawn_obj_as_mob : datum_admin_verb
+// tg: code/modules/admin/verbs/spawnobjasmob.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/spawn_obj_as_mob")]
+public partial class datum_admin_verb_spawn_obj_as_mob
 {
     // tg: code/modules/admin/verbs/spawnobjasmob.dm:1
     public datum_admin_verb_spawn_obj_as_mob()

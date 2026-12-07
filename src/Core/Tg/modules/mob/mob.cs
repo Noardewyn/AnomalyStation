@@ -1855,22 +1855,40 @@ public partial class mob : atom_movable
             Dm.Deferred("code/modules/mob/mob.dm:1379", "VV_HK_GODMODE: client.cmd_admin_godmode comes with the admin tools' later slices");
 
         if (Dm.truthy(href_list[VV_HK_GIVE_AI]))
-            Dm.Deferred("code/modules/mob/mob.dm:1384", "VV_HK_GIVE_AI: the give_ai_controller verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_give_ai_controller), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_GIVE_MOB_ACTION]))
-            Dm.Deferred("code/modules/mob/mob.dm:1387", "VV_HK_GIVE_MOB_ACTION: the give_mob_action verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_give_mob_action), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_REMOVE_MOB_ACTION]))
-            Dm.Deferred("code/modules/mob/mob.dm:1390", "VV_HK_REMOVE_MOB_ACTION: the remove_mob_action verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_remove_mob_action), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_GIVE_SPELL]))
-            Dm.Deferred("code/modules/mob/mob.dm:1393", "VV_HK_GIVE_SPELL: the give_spell verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_give_spell), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_REMOVE_SPELL]))
-            Dm.Deferred("code/modules/mob/mob.dm:1396", "VV_HK_REMOVE_SPELL: the remove_spell verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_remove_spell), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_GIVE_DISEASE]))
-            Dm.Deferred("code/modules/mob/mob.dm:1399", "VV_HK_GIVE_DISEASE: the give_disease verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_give_disease), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_GIB]))
             Dm.Deferred("code/modules/mob/mob.dm:1402", "VV_HK_GIB: the gib_them verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");

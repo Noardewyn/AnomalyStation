@@ -8245,9 +8245,9 @@ public partial class datum_bt_viewer : datum
     public mob awaiting_pick_user; // tg: code/datums/ai/bt_viewer.dm:11
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:4
-[DmPath("/datum/admin_ai_template"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template : datum
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template")]
+public partial class datum_admin_ai_template
 {
     public string name = ""; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:4
     public Type controller_type; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:6
@@ -8258,7 +8258,7 @@ public partial class datum_admin_ai_template : datum
 }
 
 // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:76
-[DmPath("/datum/admin_ai_template/hostile"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/admin_ai_template/hostile"), DmGeneratedOnly]
 public partial class datum_admin_ai_template_hostile : datum_admin_ai_template
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:76
@@ -8269,9 +8269,9 @@ public partial class datum_admin_ai_template_hostile : datum_admin_ai_template
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:81
-[DmPath("/datum/admin_ai_template/hostile_ranged"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_hostile_ranged : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:81 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/hostile_ranged")]
+public partial class datum_admin_ai_template_hostile_ranged
 {
     public object min_range; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:84
     public object max_range; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:86
@@ -8289,9 +8289,9 @@ public partial class datum_admin_ai_template_hostile_ranged : datum_admin_ai_tem
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:177
-[DmPath("/datum/admin_ai_template/hostile_ranged/and_melee"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_hostile_ranged_and_melee : datum_admin_ai_template_hostile_ranged
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:177 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/hostile_ranged/and_melee")]
+public partial class datum_admin_ai_template_hostile_ranged_and_melee
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:177
     public datum_admin_ai_template_hostile_ranged_and_melee()
@@ -8301,9 +8301,9 @@ public partial class datum_admin_ai_template_hostile_ranged_and_melee : datum_ad
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:248
-[DmPath("/datum/admin_ai_template/hostile_ranged/ability"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_hostile_ranged_ability : datum_admin_ai_template_hostile_ranged
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:248 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/hostile_ranged/ability")]
+public partial class datum_admin_ai_template_hostile_ranged_ability
 {
     public object ability_type; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:251
 
@@ -8315,9 +8315,9 @@ public partial class datum_admin_ai_template_hostile_ranged_ability : datum_admi
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:295
-[DmPath("/datum/admin_ai_template/hostile_ranged/ability/retaliate"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_hostile_ranged_ability_retaliate : datum_admin_ai_template_hostile_ranged_ability
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:295 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/hostile_ranged/ability/retaliate")]
+public partial class datum_admin_ai_template_hostile_ranged_ability_retaliate
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:295
     public datum_admin_ai_template_hostile_ranged_ability_retaliate()
@@ -8328,9 +8328,9 @@ public partial class datum_admin_ai_template_hostile_ranged_ability_retaliate : 
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:185
-[DmPath("/datum/admin_ai_template/ability"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_ability : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:185 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/ability")]
+public partial class datum_admin_ai_template_ability
 {
     public object ability_type; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:188
     public object min_range; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:190
@@ -8344,9 +8344,9 @@ public partial class datum_admin_ai_template_ability : datum_admin_ai_template
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:240
-[DmPath("/datum/admin_ai_template/ability/melee"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_ability_melee : datum_admin_ai_template_ability
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:240 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/ability/melee")]
+public partial class datum_admin_ai_template_ability_melee
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:240
     public datum_admin_ai_template_ability_melee()
@@ -8356,9 +8356,9 @@ public partial class datum_admin_ai_template_ability_melee : datum_admin_ai_temp
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:306
-[DmPath("/datum/admin_ai_template/ability/retaliate"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_ability_retaliate : datum_admin_ai_template_ability
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:306 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/ability/retaliate")]
+public partial class datum_admin_ai_template_ability_retaliate
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:306
     public datum_admin_ai_template_ability_retaliate()
@@ -8369,9 +8369,9 @@ public partial class datum_admin_ai_template_ability_retaliate : datum_admin_ai_
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:284
-[DmPath("/datum/admin_ai_template/retaliate"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_retaliate : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:284 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/retaliate")]
+public partial class datum_admin_ai_template_retaliate
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:284
     public datum_admin_ai_template_retaliate()
@@ -8382,9 +8382,9 @@ public partial class datum_admin_ai_template_retaliate : datum_admin_ai_template
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:317
-[DmPath("/datum/admin_ai_template/grumpy"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_grumpy : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:317 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/grumpy")]
+public partial class datum_admin_ai_template_grumpy
 {
     public object flipout_chance; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:321
     public object calm_down_chance; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:323
@@ -8399,7 +8399,7 @@ public partial class datum_admin_ai_template_grumpy : datum_admin_ai_template
 }
 
 // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:351
-[DmPath("/datum/admin_ai_template/fearful"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/admin_ai_template/fearful"), DmGeneratedOnly]
 public partial class datum_admin_ai_template_fearful : datum_admin_ai_template
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:351
@@ -8412,9 +8412,9 @@ public partial class datum_admin_ai_template_fearful : datum_admin_ai_template
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:358
-[DmPath("/datum/admin_ai_template/skittish"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_skittish : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:358 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/skittish")]
+public partial class datum_admin_ai_template_skittish
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:358
     public datum_admin_ai_template_skittish()
@@ -8426,9 +8426,9 @@ public partial class datum_admin_ai_template_skittish : datum_admin_ai_template
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:370
-[DmPath("/datum/admin_ai_template/goon"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_goon : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:370 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/goon")]
+public partial class datum_admin_ai_template_goon
 {
     public mob_living da_boss; // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:373
 
@@ -8440,9 +8440,9 @@ public partial class datum_admin_ai_template_goon : datum_admin_ai_template
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:432
-[DmPath("/datum/admin_ai_template/reset"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_reset : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:432 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/reset")]
+public partial class datum_admin_ai_template_reset
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:432
     public datum_admin_ai_template_reset()
@@ -8451,9 +8451,9 @@ public partial class datum_admin_ai_template_reset : datum_admin_ai_template
     }
 }
 
-// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:444
-[DmPath("/datum/admin_ai_template/clear"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_ai_template_clear : datum_admin_ai_template
+// tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:444 (the var block of a hand-written class)
+[DmPath("/datum/admin_ai_template/clear")]
+public partial class datum_admin_ai_template_clear
 {
     // tg: code/datums/ai/basic_mobs/admin_ai_templates.dm:444
     public datum_admin_ai_template_clear()

@@ -576,9 +576,15 @@ public sealed partial class ServerHost
             if ((argType & (int)VERB_ARG_TYPE_TYPEPATH) != 0)
             {
                 // tg offers only typesof(type_path) (verb_metadata.dm:38)
-                Type path = Dm.text2path(word);
                 Type root = arg.type_path as Type;
-                if (path == null || (root != null && path != root && !path.IsSubclassOf(root)))
+                if (root == null)
+                {
+                    // no type to offer (the Spawn verbs): the typed words are the text the verb searches the types with
+                    positional.Add(i == argCount ? command.Rest(i) : word);
+                    continue;
+                }
+                Type path = Dm.text2path(word);
+                if (path == null || (path != root && !path.IsSubclassOf(root)))
                 {
                     Say($"admin-verb: '{word}' is not a type under {Dm.str(arg.type_path)}");
                     return;

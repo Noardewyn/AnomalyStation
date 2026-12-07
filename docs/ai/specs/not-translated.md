@@ -1613,7 +1613,7 @@ The live-partial rows are in `live-partial.txt`'s C1 section.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/datums/ai/bt_viewer.dm`, `basic_mobs/admin_ai_templates.dm` | the admin behaviour tree viewer and the admin's AI templates | admin tooling | M10+ | none |
+| `code/datums/ai/bt_viewer.dm`, `basic_mobs/admin_ai_templates.dm` | the admin behaviour tree viewer (the admin's AI templates are translated, section 285) | admin tooling | M10+ | none |
 | `code/datums/ai/` (every `EVLOG_*`), `_ai_controller.dm:1037-1098` | the admin event logger's lines and the controller's snapshot for it | admin tooling | M10+ | the AI files |
 | `code/controllers/subsystem/ai_controllers.dm:66`, `:85-146` | the MC panel line and the pass statistics that feed it (rules 13) | the MC panel | none | `controllers/subsystem/ai_controllers.cs` |
 | `code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63` | the path maps and `get_swarm_path_to`, `get_sssp` (only tg's admin path debugger calls them at the snapshot) | none | M10+ | none |
@@ -4821,3 +4821,13 @@ leaves it out of the Smite list (DV1002); those are:
 | `code/modules/admin/smites/immerse.dm` | the Fully Immerse smite: `immerse_player` (`verbs/admin.dm:246`) adds `/datum/component/manual_breathing` and `/datum/component/manual_blinking` | the smite, not in the list | the manual breathing and blinking components | `modules/admin/smites/immerse.cs` |
 | `code/modules/admin/smites/puzzgrid.dm` | the Puzzgrid smite: `/datum/puzzgrid`, `create_random_puzzgrid`, `/obj/structure/puzzgrid_effect` and the Puzzgrid window | the smite, not in the list | the puzzgrid component | `modules/admin/smites/puzzgrid.cs` |
 | `code/modules/admin/smites/supply_pod.dm` | the Supply Pod smite: `/datum/centcom_podlauncher` (the Config/Launch Supplypod verb and its window); Supply Pod (Quick) is live | the smite, not in the list | AD8 (the pod launcher) | `modules/admin/smites/supply_pod.cs` |
+
+## 285. The admin tools left by the spawning verbs (D362 AD5, D369)
+
+AD5's spawning slice made Spawn, PodSpawn, Spawn Cargo (`admin.dm:38-99`), Spawn Object-Mob, Manipulate Organs, Give and Remove Mob Action, Give and Remove Spell, Give Disease and Give AI Controller live (with `admin_ai_templates.dm` and the VV dropdown links of mobs and carbons). What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/admin.dm:50` | Spawn with no single type matching its text opens the Spawn Panel (`/datum/spawn_menu`, `user.holder.spawn_menu`); here the admin is told no single type matches and nothing is spawned (`Dm.Deferred`) | Spawn typed without an exact type | AD5b (the Spawn Panel and Search windows) | `modules/admin/admin.cs` |
+| `code/datums/browser.dm:448` | `present_pref_like_picker`, the one settings window Spawn Object-Mob uses: replaced by one tgui prompt per setting (DV1003) | Spawn Object-Mob | none (the prompts stand in) | `modules/admin/verbs/spawnobjasmob.cs` |
+| `code/datums/ai/basic_mobs/admin_ai_templates.dm:140` | the Hostile Ranged template's firing sound is picked from an uploaded file (`input() as null|sound`); the projectile keeps its own sound (`Dm.Deferred`) | the Hostile Ranged templates, "Select a firing sound effect? Yes" | AD13 (the jukebox upload's file dialog) | `datums/ai/basic_mobs/admin_ai_templates.cs` |

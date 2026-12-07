@@ -4504,12 +4504,12 @@ type	/datum/admin_verb/validate_puzzgrids	/datum/admin_verb	code/datums/componen
 proc	/datum/admin_verb/validate_puzzgrids	__avd_do_verb	code/datums/components/puzzgrid.dm:283	user,structured_args	no	-	proc
 type	/datum/admin_verb/station_traits_panel	/datum/admin_verb	code/datums/station_traits/admin_panel.dm:1	live	datum_admin_verb_station_traits_panel	1	0
 proc	/datum/admin_verb/station_traits_panel	__avd_do_verb	code/datums/station_traits/admin_panel.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/spawn_atom	/datum/admin_verb	code/modules/admin/admin.dm:38	inert	datum_admin_verb_spawn_atom	0	0
-proc	/datum/admin_verb/spawn_atom	__avd_do_verb	code/modules/admin/admin.dm:38	user,structured_args	no	-	proc
-type	/datum/admin_verb/spawn_atom_pod	/datum/admin_verb	code/modules/admin/admin.dm:78	inert	datum_admin_verb_spawn_atom_pod	0	0
-proc	/datum/admin_verb/spawn_atom_pod	__avd_do_verb	code/modules/admin/admin.dm:78	user,structured_args	no	-	proc
-type	/datum/admin_verb/spawn_cargo	/datum/admin_verb	code/modules/admin/admin.dm:99	inert	datum_admin_verb_spawn_cargo	0	0
-proc	/datum/admin_verb/spawn_cargo	__avd_do_verb	code/modules/admin/admin.dm:99	user,structured_args	no	-	proc
+type	/datum/admin_verb/spawn_atom	/datum/admin_verb	code/modules/admin/admin.dm:38	live	datum_admin_verb_spawn_atom	1	0
+proc	/datum/admin_verb/spawn_atom	__avd_do_verb	code/modules/admin/admin.dm:38	user,structured_args	yes	full	proc
+type	/datum/admin_verb/spawn_atom_pod	/datum/admin_verb	code/modules/admin/admin.dm:78	live	datum_admin_verb_spawn_atom_pod	1	0
+proc	/datum/admin_verb/spawn_atom_pod	__avd_do_verb	code/modules/admin/admin.dm:78	user,structured_args	yes	full	proc
+type	/datum/admin_verb/spawn_cargo	/datum/admin_verb	code/modules/admin/admin.dm:99	live	datum_admin_verb_spawn_cargo	1	0
+proc	/datum/admin_verb/spawn_cargo	__avd_do_verb	code/modules/admin/admin.dm:99	user,structured_args	yes	full	proc
 type	/datum/admin_verb/create_or_modify_area	/datum/admin_verb	code/modules/admin/admin.dm:111	inert	datum_admin_verb_create_or_modify_area	0	0
 proc	/datum/admin_verb/create_or_modify_area	__avd_do_verb	code/modules/admin/admin.dm:111	user,structured_args	no	-	proc
 type	/datum/admin_verb/fax_panel	/datum/admin_verb	code/modules/admin/admin_fax_panel.dm:1	inert	datum_admin_verb_fax_panel	0	0
@@ -4572,16 +4572,16 @@ type	/datum/admin_verb/test_cardpack_distribution	/datum/admin_verb	code/modules
 proc	/datum/admin_verb/test_cardpack_distribution	__avd_do_verb	code/modules/admin/admin_verbs.dm:337	user,structured_args	no	-	proc
 type	/datum/admin_verb/print_cards	/datum/admin_verb	code/modules/admin/admin_verbs.dm:349	inert	datum_admin_verb_print_cards	0	0
 proc	/datum/admin_verb/print_cards	__avd_do_verb	code/modules/admin/admin_verbs.dm:349	user,structured_args	no	-	proc
-type	/datum/admin_verb/give_mob_action	/datum/admin_verb	code/modules/admin/admin_verbs.dm:352	inert	datum_admin_verb_give_mob_action	0	0
-proc	/datum/admin_verb/give_mob_action	__avd_do_verb	code/modules/admin/admin_verbs.dm:352	user,structured_args	no	-	proc
-type	/datum/admin_verb/remove_mob_action	/datum/admin_verb	code/modules/admin/admin_verbs.dm:399	inert	datum_admin_verb_remove_mob_action	0	0
-proc	/datum/admin_verb/remove_mob_action	__avd_do_verb	code/modules/admin/admin_verbs.dm:399	user,structured_args	no	-	proc
-type	/datum/admin_verb/give_spell	/datum/admin_verb	code/modules/admin/admin_verbs.dm:420	inert	datum_admin_verb_give_spell	0	0
-proc	/datum/admin_verb/give_spell	__avd_do_verb	code/modules/admin/admin_verbs.dm:420	user,structured_args	no	-	proc
-type	/datum/admin_verb/remove_spell	/datum/admin_verb	code/modules/admin/admin_verbs.dm:468	inert	datum_admin_verb_remove_spell	0	0
-proc	/datum/admin_verb/remove_spell	__avd_do_verb	code/modules/admin/admin_verbs.dm:468	user,structured_args	no	-	proc
-type	/datum/admin_verb/give_disease	/datum/admin_verb	code/modules/admin/admin_verbs.dm:489	inert	datum_admin_verb_give_disease	0	0
-proc	/datum/admin_verb/give_disease	__avd_do_verb	code/modules/admin/admin_verbs.dm:489	user,structured_args	no	-	proc
+type	/datum/admin_verb/give_mob_action	/datum/admin_verb	code/modules/admin/admin_verbs.dm:352	live	datum_admin_verb_give_mob_action	1	0
+proc	/datum/admin_verb/give_mob_action	__avd_do_verb	code/modules/admin/admin_verbs.dm:352	user,structured_args	yes	full	proc
+type	/datum/admin_verb/remove_mob_action	/datum/admin_verb	code/modules/admin/admin_verbs.dm:399	live	datum_admin_verb_remove_mob_action	1	0
+proc	/datum/admin_verb/remove_mob_action	__avd_do_verb	code/modules/admin/admin_verbs.dm:399	user,structured_args	yes	full	proc
+type	/datum/admin_verb/give_spell	/datum/admin_verb	code/modules/admin/admin_verbs.dm:420	live	datum_admin_verb_give_spell	1	0
+proc	/datum/admin_verb/give_spell	__avd_do_verb	code/modules/admin/admin_verbs.dm:420	user,structured_args	yes	full	proc
+type	/datum/admin_verb/remove_spell	/datum/admin_verb	code/modules/admin/admin_verbs.dm:468	live	datum_admin_verb_remove_spell	1	0
+proc	/datum/admin_verb/remove_spell	__avd_do_verb	code/modules/admin/admin_verbs.dm:468	user,structured_args	yes	full	proc
+type	/datum/admin_verb/give_disease	/datum/admin_verb	code/modules/admin/admin_verbs.dm:489	live	datum_admin_verb_give_disease	1	0
+proc	/datum/admin_verb/give_disease	__avd_do_verb	code/modules/admin/admin_verbs.dm:489	user,structured_args	yes	full	proc
 type	/datum/admin_verb/object_say	/datum/admin_verb	code/modules/admin/admin_verbs.dm:499	live	datum_admin_verb_object_say	1	0
 proc	/datum/admin_verb/object_say	__avd_do_verb	code/modules/admin/admin_verbs.dm:499	user,structured_args	yes	full	proc
 type	/datum/admin_verb/build_mode_self	/datum/admin_verb	code/modules/admin/admin_verbs.dm:509	inert	datum_admin_verb_build_mode_self	0	0
@@ -4610,8 +4610,8 @@ type	/datum/admin_verb/library_control	/datum/admin_verb	code/modules/admin/admi
 proc	/datum/admin_verb/library_control	__avd_do_verb	code/modules/admin/admin_verbs.dm:694	user,structured_args	no	-	proc
 type	/datum/admin_verb/create_mob_worm	/datum/admin_verb	code/modules/admin/admin_verbs.dm:700	live	datum_admin_verb_create_mob_worm	1	0
 proc	/datum/admin_verb/create_mob_worm	__avd_do_verb	code/modules/admin/admin_verbs.dm:700	user,structured_args	yes	full	proc
-type	/datum/admin_verb/give_ai_controller	/datum/admin_verb	code/modules/admin/admin_verbs.dm:737	inert	datum_admin_verb_give_ai_controller	0	0
-proc	/datum/admin_verb/give_ai_controller	__avd_do_verb	code/modules/admin/admin_verbs.dm:737	user,structured_args	no	-	proc
+type	/datum/admin_verb/give_ai_controller	/datum/admin_verb	code/modules/admin/admin_verbs.dm:737	live	datum_admin_verb_give_ai_controller	1	0
+proc	/datum/admin_verb/give_ai_controller	__avd_do_verb	code/modules/admin/admin_verbs.dm:737	user,structured_args	yes	full	proc
 type	/datum/admin_verb/clear_legacy_asset_cache	/datum/admin_verb	code/modules/admin/admin_verbs.dm:753	inert	datum_admin_verb_clear_legacy_asset_cache	0	0
 proc	/datum/admin_verb/clear_legacy_asset_cache	__avd_do_verb	code/modules/admin/admin_verbs.dm:753	user,structured_args	no	-	proc
 type	/datum/admin_verb/clear_smart_asset_cache	/datum/admin_verb	code/modules/admin/admin_verbs.dm:766	inert	datum_admin_verb_clear_smart_asset_cache	0	0
@@ -4914,8 +4914,8 @@ type	/datum/admin_verb/law_panel	/datum/admin_verb	code/modules/admin/verbs/lawp
 proc	/datum/admin_verb/law_panel	__avd_do_verb	code/modules/admin/verbs/lawpanel.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/machine_upgrade	/datum/admin_verb	code/modules/admin/verbs/machine_upgrade.dm:1	inert	datum_admin_verb_machine_upgrade	0	0
 proc	/datum/admin_verb/machine_upgrade	__avd_do_verb	code/modules/admin/verbs/machine_upgrade.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/manipulate_organs	/datum/admin_verb	code/modules/admin/verbs/manipulate_organs.dm:1	inert	datum_admin_verb_manipulate_organs	0	0
-proc	/datum/admin_verb/manipulate_organs	__avd_do_verb	code/modules/admin/verbs/manipulate_organs.dm:3	user,structured_args	no	-	proc
+type	/datum/admin_verb/manipulate_organs	/datum/admin_verb	code/modules/admin/verbs/manipulate_organs.dm:1	live	datum_admin_verb_manipulate_organs	1	0
+proc	/datum/admin_verb/manipulate_organs	__avd_do_verb	code/modules/admin/verbs/manipulate_organs.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/map_export	/datum/admin_verb	code/modules/admin/verbs/map_export.dm:1	inert	datum_admin_verb_map_export	0	0
 proc	/datum/admin_verb/map_export	__avd_do_verb	code/modules/admin/verbs/map_export.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/map_template_load	/datum/admin_verb	code/modules/admin/verbs/map_template_loadverb.dm:1	inert	datum_admin_verb_map_template_load	0	0
@@ -5027,8 +5027,8 @@ type	/datum/admin_verb/set_admin_notice	/datum/admin_verb	code/modules/admin/ver
 proc	/datum/admin_verb/set_admin_notice	__avd_do_verb	code/modules/admin/verbs/server.dm:230	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_guests	/datum/admin_verb	code/modules/admin/verbs/server.dm:251	inert	datum_admin_verb_toggle_guests	0	0
 proc	/datum/admin_verb/toggle_guests	__avd_do_verb	code/modules/admin/verbs/server.dm:251	user,structured_args	no	-	proc
-type	/datum/admin_verb/spawn_obj_as_mob	/datum/admin_verb	code/modules/admin/verbs/spawnobjasmob.dm:1	inert	datum_admin_verb_spawn_obj_as_mob	0	0
-proc	/datum/admin_verb/spawn_obj_as_mob	__avd_do_verb	code/modules/admin/verbs/spawnobjasmob.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/spawn_obj_as_mob	/datum/admin_verb	code/modules/admin/verbs/spawnobjasmob.dm:1	live	datum_admin_verb_spawn_obj_as_mob	1	0
+proc	/datum/admin_verb/spawn_obj_as_mob	__avd_do_verb	code/modules/admin/verbs/spawnobjasmob.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/sprite_auditor	/datum/admin_verb	code/modules/admin/verbs/sprite_auditor.dm:38	inert	datum_admin_verb_sprite_auditor	0	0
 proc	/datum/admin_verb/sprite_auditor	__avd_do_verb	code/modules/admin/verbs/sprite_auditor.dm:38	user,structured_args	no	-	proc
 type	/datum/admin_verb/lua_editor	/datum/admin_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	inert	datum_admin_verb_lua_editor	0	0
@@ -16520,49 +16520,49 @@ proc	/datum/bt_viewer	_clear_target	code/datums/ai/bt_viewer.dm:108		no	-	proc r
 proc	/datum/bt_viewer	_end_pick	code/datums/ai/bt_viewer.dm:116		no	-	proc root
 proc	/datum/bt_viewer	collect_nodes	code/datums/ai/bt_viewer.dm:122	root_indices,node_list	no	-	proc root
 proc	/datum/bt_viewer	_collect_node	code/datums/ai/bt_viewer.dm:130	node,node_list,priority_index	no	-	proc root
-type	/datum/admin_ai_template	/datum	code/datums/ai/basic_mobs/admin_ai_templates.dm:4	inert	datum_admin_ai_template	0	0
-proc	/datum/admin_ai_template	apply	code/datums/ai/basic_mobs/admin_ai_templates.dm:17	target,user	no	-	proc root
-proc	/datum/admin_ai_template	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:25	target,user	no	-	proc root
-proc	/datum/admin_ai_template	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:55	target,user	no	-	proc root
-type	/datum/admin_ai_template/hostile	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:76	inert	datum_admin_ai_template_hostile	0	0
-type	/datum/admin_ai_template/hostile_ranged	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:81	inert	datum_admin_ai_template_hostile_ranged	0	0
-proc	/datum/admin_ai_template/hostile_ranged	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:98	target,user	no	-	proc
-proc	/datum/admin_ai_template/hostile_ranged	setup_ranged_attacks	code/datums/ai/basic_mobs/admin_ai_templates.dm:109	target,user	no	-	proc root
-proc	/datum/admin_ai_template/hostile_ranged	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:142	target,user	no	-	proc root
-proc	/datum/admin_ai_template/hostile_ranged	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:153	target,user	no	-	proc
-type	/datum/admin_ai_template/hostile_ranged/and_melee	/datum/admin_ai_template/hostile_ranged	code/datums/ai/basic_mobs/admin_ai_templates.dm:177	inert	datum_admin_ai_template_hostile_ranged_and_melee	0	0
-proc	/datum/admin_ai_template/hostile_ranged/and_melee	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:180	target,user	no	-	proc
-type	/datum/admin_ai_template/hostile_ranged/ability	/datum/admin_ai_template/hostile_ranged	code/datums/ai/basic_mobs/admin_ai_templates.dm:248	inert	datum_admin_ai_template_hostile_ranged_ability	0	0
-proc	/datum/admin_ai_template/hostile_ranged/ability	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:253	target,user	no	-	proc
-proc	/datum/admin_ai_template/hostile_ranged/ability	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:271	target,user	no	-	proc
-type	/datum/admin_ai_template/hostile_ranged/ability/retaliate	/datum/admin_ai_template/hostile_ranged/ability	code/datums/ai/basic_mobs/admin_ai_templates.dm:295	inert	datum_admin_ai_template_hostile_ranged_ability_retaliate	0	0
-proc	/datum/admin_ai_template/hostile_ranged/ability/retaliate	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:299	target,user	no	-	proc
-type	/datum/admin_ai_template/ability	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:185	inert	datum_admin_ai_template_ability	0	0
-proc	/datum/admin_ai_template/ability	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:194	target,user	no	-	proc
-proc	/datum/admin_ai_template/ability	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:214	target,user	no	-	proc root
-proc	/datum/admin_ai_template/ability	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:225	target,user	no	-	proc
-type	/datum/admin_ai_template/ability/melee	/datum/admin_ai_template/ability	code/datums/ai/basic_mobs/admin_ai_templates.dm:240	inert	datum_admin_ai_template_ability_melee	0	0
-proc	/datum/admin_ai_template/ability/melee	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:243	target,user	no	-	proc
-type	/datum/admin_ai_template/ability/retaliate	/datum/admin_ai_template/ability	code/datums/ai/basic_mobs/admin_ai_templates.dm:306	inert	datum_admin_ai_template_ability_retaliate	0	0
-proc	/datum/admin_ai_template/ability/retaliate	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:310	target,user	no	-	proc
-type	/datum/admin_ai_template/retaliate	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:284	inert	datum_admin_ai_template_retaliate	0	0
-proc	/datum/admin_ai_template/retaliate	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:288	target,user	no	-	proc
-type	/datum/admin_ai_template/grumpy	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:317	inert	datum_admin_ai_template_grumpy	0	0
-proc	/datum/admin_ai_template/grumpy	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:325	target,user	no	-	proc
-proc	/datum/admin_ai_template/grumpy	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:340	target,user	no	-	proc
-type	/datum/admin_ai_template/fearful	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:351	inert	datum_admin_ai_template_fearful	0	0
-type	/datum/admin_ai_template/skittish	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:358	inert	datum_admin_ai_template_skittish	0	0
-proc	/datum/admin_ai_template/skittish	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:363	target,user	no	-	proc
-type	/datum/admin_ai_template/goon	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:370	inert	datum_admin_ai_template_goon	0	0
-proc	/datum/admin_ai_template/goon	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:375	target,user	no	-	proc
-proc	/datum/admin_ai_template/goon	grab_mob	code/datums/ai/basic_mobs/admin_ai_templates.dm:390	target,user	no	-	proc root
-proc	/datum/admin_ai_template/goon	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:413	target,user	no	-	proc
-type	/datum/admin_ai_template/reset	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:432	inert	datum_admin_ai_template_reset	0	0
-proc	/datum/admin_ai_template/reset	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:434	target,user	no	-	proc
-proc	/datum/admin_ai_template/reset	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:437	target,user	no	-	proc
-type	/datum/admin_ai_template/clear	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:444	inert	datum_admin_ai_template_clear	0	0
-proc	/datum/admin_ai_template/clear	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:446	target,user	no	-	proc
-proc	/datum/admin_ai_template/clear	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:449	target,user	no	-	proc
+type	/datum/admin_ai_template	/datum	code/datums/ai/basic_mobs/admin_ai_templates.dm:4	live	datum_admin_ai_template	1	0
+proc	/datum/admin_ai_template	apply	code/datums/ai/basic_mobs/admin_ai_templates.dm:17	target,user	yes	full	proc root
+proc	/datum/admin_ai_template	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:25	target,user	yes	full	proc root
+proc	/datum/admin_ai_template	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:55	target,user	yes	full	proc root
+type	/datum/admin_ai_template/hostile	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:76	live	datum_admin_ai_template_hostile	0	0
+type	/datum/admin_ai_template/hostile_ranged	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:81	live	datum_admin_ai_template_hostile_ranged	1	0
+proc	/datum/admin_ai_template/hostile_ranged	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:98	target,user	yes	full	proc
+proc	/datum/admin_ai_template/hostile_ranged	setup_ranged_attacks	code/datums/ai/basic_mobs/admin_ai_templates.dm:109	target,user	yes	full	proc root
+proc	/datum/admin_ai_template/hostile_ranged	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:142	target,user	yes	full	proc root
+proc	/datum/admin_ai_template/hostile_ranged	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:153	target,user	yes	full	proc
+type	/datum/admin_ai_template/hostile_ranged/and_melee	/datum/admin_ai_template/hostile_ranged	code/datums/ai/basic_mobs/admin_ai_templates.dm:177	live	datum_admin_ai_template_hostile_ranged_and_melee	1	0
+proc	/datum/admin_ai_template/hostile_ranged/and_melee	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:180	target,user	yes	full	proc
+type	/datum/admin_ai_template/hostile_ranged/ability	/datum/admin_ai_template/hostile_ranged	code/datums/ai/basic_mobs/admin_ai_templates.dm:248	live	datum_admin_ai_template_hostile_ranged_ability	1	0
+proc	/datum/admin_ai_template/hostile_ranged/ability	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:253	target,user	yes	full	proc
+proc	/datum/admin_ai_template/hostile_ranged/ability	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:271	target,user	yes	full	proc
+type	/datum/admin_ai_template/hostile_ranged/ability/retaliate	/datum/admin_ai_template/hostile_ranged/ability	code/datums/ai/basic_mobs/admin_ai_templates.dm:295	live	datum_admin_ai_template_hostile_ranged_ability_retaliate	1	0
+proc	/datum/admin_ai_template/hostile_ranged/ability/retaliate	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:299	target,user	yes	full	proc
+type	/datum/admin_ai_template/ability	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:185	live	datum_admin_ai_template_ability	1	0
+proc	/datum/admin_ai_template/ability	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:194	target,user	yes	full	proc
+proc	/datum/admin_ai_template/ability	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:214	target,user	yes	full	proc root
+proc	/datum/admin_ai_template/ability	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:225	target,user	yes	full	proc
+type	/datum/admin_ai_template/ability/melee	/datum/admin_ai_template/ability	code/datums/ai/basic_mobs/admin_ai_templates.dm:240	live	datum_admin_ai_template_ability_melee	1	0
+proc	/datum/admin_ai_template/ability/melee	decide_min_max_range	code/datums/ai/basic_mobs/admin_ai_templates.dm:243	target,user	yes	full	proc
+type	/datum/admin_ai_template/ability/retaliate	/datum/admin_ai_template/ability	code/datums/ai/basic_mobs/admin_ai_templates.dm:306	live	datum_admin_ai_template_ability_retaliate	1	0
+proc	/datum/admin_ai_template/ability/retaliate	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:310	target,user	yes	full	proc
+type	/datum/admin_ai_template/retaliate	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:284	live	datum_admin_ai_template_retaliate	1	0
+proc	/datum/admin_ai_template/retaliate	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:288	target,user	yes	full	proc
+type	/datum/admin_ai_template/grumpy	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:317	live	datum_admin_ai_template_grumpy	1	0
+proc	/datum/admin_ai_template/grumpy	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:325	target,user	yes	full	proc
+proc	/datum/admin_ai_template/grumpy	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:340	target,user	yes	full	proc
+type	/datum/admin_ai_template/fearful	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:351	live	datum_admin_ai_template_fearful	0	0
+type	/datum/admin_ai_template/skittish	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:358	live	datum_admin_ai_template_skittish	1	0
+proc	/datum/admin_ai_template/skittish	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:363	target,user	yes	full	proc
+type	/datum/admin_ai_template/goon	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:370	live	datum_admin_ai_template_goon	1	0
+proc	/datum/admin_ai_template/goon	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:375	target,user	yes	full	proc
+proc	/datum/admin_ai_template/goon	grab_mob	code/datums/ai/basic_mobs/admin_ai_templates.dm:390	target,user	yes	full	proc root
+proc	/datum/admin_ai_template/goon	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:413	target,user	yes	full	proc
+type	/datum/admin_ai_template/reset	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:432	live	datum_admin_ai_template_reset	1	0
+proc	/datum/admin_ai_template/reset	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:434	target,user	yes	full	proc
+proc	/datum/admin_ai_template/reset	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:437	target,user	yes	full	proc
+type	/datum/admin_ai_template/clear	/datum/admin_ai_template	code/datums/ai/basic_mobs/admin_ai_templates.dm:444	live	datum_admin_ai_template_clear	1	0
+proc	/datum/admin_ai_template/clear	gather_information	code/datums/ai/basic_mobs/admin_ai_templates.dm:446	target,user	yes	full	proc
+proc	/datum/admin_ai_template/clear	apply_controller	code/datums/ai/basic_mobs/admin_ai_templates.dm:449	target,user	yes	full	proc
 type	/datum/target_priority_strategy	/datum	code/datums/ai/basic_mobs/target_priority_strategies/_target_priority_strategy.dm:5	live	datum_target_priority_strategy	1	0
 proc	/datum/target_priority_strategy	get_target_priority	code/datums/ai/basic_mobs/target_priority_strategies/_target_priority_strategy.dm:5	controller,target	yes	full	proc root
 proc	/datum/target_priority_strategy	select_target	code/datums/ai/basic_mobs/target_priority_strategies/_target_priority_strategy.dm:9	controller,targets	yes	full	proc root

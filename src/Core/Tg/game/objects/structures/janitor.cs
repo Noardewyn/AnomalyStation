@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // Gaps H4 (D333, the janitor): the whole file: the mop bucket (filled from a container, wetting a mop with a right click) and the
 // janitorial cart (its mop, broom, trash bag, spray, light replacer and up to four wet floor signs, taken out from a radial menu,
 // the mop with a right click; things put in its bag with a right click; its bucket dumped with a crowbar). The var blocks are
-// generated (D111). The examine lines' chat icons (icon2html) are left out: the 3D client's chat is text.
+// generated (D111).
 
 // tg: code/game/objects/structures/janitor.dm:3
 public partial class obj_structure_mop_bucket : obj_structure
@@ -161,16 +161,15 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
             {
                 if (Dm.@in(thing, held_signs))
                     continue; //we'll do this after.
-                // tg: "\t[icon2html(thing, user)] \a [thing]": the chat icon is left out (the 3D client's chat is text)
-                Dm.append(ref dot, Dm.text("\t\\a []", thing));
+                Dm.append(ref dot, Dm.text("\t[] \\a []", icon2html(thing, user), thing));
             }
             if (Dm.truthy(held_signs.len))
             {
                 var sign_obj = held_signs[1] as obj_item_clothing_suit_caution;
                 if (held_signs.len > 1)
-                    Dm.append(ref dot, Dm.text("\t[] []\\s", convert_integer_to_words(length(held_signs)), sign_obj.name));
+                    Dm.append(ref dot, Dm.text("\t[] [] []\\s", icon2html(sign_obj, user), convert_integer_to_words(length(held_signs)), sign_obj.name));
                 else
-                    Dm.append(ref dot, Dm.text("\t\\a []", sign_obj));
+                    Dm.append(ref dot, Dm.text("\t[] \\a []", icon2html(sign_obj, user), sign_obj));
             }
             Dm.append(ref dot, span_notice(contents.len > 1
                 ? I18n.T("\n<b>Left-click</b> to search [].", this)
@@ -368,10 +367,23 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)))
         {
             balloon_alert(user, Dm.text("dumped []", this));
-            to_chat(user, span_notice(I18n.T("You dumped the contents of []'s mop bucket onto the floor.", this)));
+            // DEVIATION(DV954): over a custodial floor drain the load goes down the drain: no exposure and no puddle.
+            obj_structure_fluff_shower_drain_custodial drain = FloorPuddle.DrainUnder(this);
+            if (drain != null)
+                to_chat(user, span_notice(I18n.T("You dumped the contents of []'s mop bucket down [].", this, drain)));
+            else
+                to_chat(user, span_notice(I18n.T("You dumped the contents of []'s mop bucket onto the floor.", this)));
             var holder = (datum_reagents)reagents;
-            await holder.expose(loc);
-            await holder.clear_reagents();
+            if (drain == null)
+            {
+                var spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(loc)); // DEVIATION(DV972): what the tile effect spends
+                // DEVIATION(DV952): on a solid floor the liquid stays as a puddle; what tg's tile effect spent (gas-forming
+                // reagents included) is removed. What no floor nearby has room for stays in the bucket.
+                if (!await FloorPuddle.KeepOnFloor(loc, holder, user, spent: spent))
+                    await holder.clear_reagents();
+            }
+            else
+                await holder.clear_reagents();
             update_appearance(UPDATE_OVERLAYS);
         }
         return ITEM_INTERACT_SUCCESS;

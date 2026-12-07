@@ -50,4 +50,8 @@
     <PackageReference Include="LLamaSharp" Version="0.30.0" />
     <PackageReference Include="LLamaSharp.Backend.Cpu" Version="0.30.0" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/ui/graphite-ember/screen_graphite_ember.png;assets/ui/graphite-ember/screen_graphite_ember.json"
+                      LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

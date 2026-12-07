@@ -1,0 +1,1253 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/originalcontent.dmm tg 1d99bd7f
+size 45 43 1
+chunk 32
+default /turf/closed/indestructible/paper | /area/ruin/space/has_grav/powered
+
+[chunk 1 1 1]
+1,32: /turf/template_noop | /area/template_noop
+2,32: /turf/template_noop | /area/template_noop
+3,32: /turf/template_noop | /area/template_noop
+4,32: /turf/template_noop | /area/template_noop
+5,32: /turf/template_noop | /area/template_noop
+6,32: /turf/template_noop | /area/template_noop
+7,32: /turf/template_noop | /area/template_noop
+8,32: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+18,32: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,32: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,32: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,32: /obj/structure/fluff/paper/stack{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,32: /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/fluff/paper/corner | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,32: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,32: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,32: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,32: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,32: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,32: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,31: /turf/template_noop | /area/template_noop
+2,31: /turf/template_noop | /area/template_noop
+3,31: /turf/template_noop | /area/template_noop
+4,31: /turf/template_noop | /area/template_noop
+5,31: /turf/template_noop | /area/template_noop
+6,31: /turf/template_noop | /area/template_noop
+7,31: /turf/template_noop | /area/template_noop
+8,31: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+20,31: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,31: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,31: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,31: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,31: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,31: /obj/structure/fluff/paper | /mob/living/basic/stickman/dog | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,31: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,31: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,30: /turf/template_noop | /area/template_noop
+2,30: /turf/template_noop | /area/template_noop
+3,30: /turf/template_noop | /area/template_noop
+4,30: /turf/template_noop | /area/template_noop
+5,30: /turf/template_noop | /area/template_noop
+6,30: /turf/template_noop | /area/template_noop
+7,30: /turf/template_noop | /area/template_noop
+8,30: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+22,30: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,30: /obj/structure/fluff/paper{dir = 10} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,30: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,30: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,30: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,29: /turf/template_noop | /area/template_noop
+2,29: /turf/template_noop | /area/template_noop
+3,29: /turf/template_noop | /area/template_noop
+4,29: /turf/template_noop | /area/template_noop
+5,29: /turf/template_noop | /area/template_noop
+6,29: /turf/template_noop | /area/template_noop
+7,29: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+8,29: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+22,29: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,29: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,29: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,29: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,29: /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,29: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,29: /obj/structure/fluff/paper{dir = 6} | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,28: /turf/template_noop | /area/template_noop
+2,28: /turf/template_noop | /area/template_noop
+3,28: /turf/template_noop | /area/template_noop
+4,28: /turf/template_noop | /area/template_noop
+5,28: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+6,28: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+7,28: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+12,28: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,28: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+14,28: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/stack | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,28: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,28: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,28: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,28: /obj/structure/fluff/paper/stack | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,28: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,27: /turf/template_noop | /area/template_noop
+2,27: /turf/template_noop | /area/template_noop
+3,27: /turf/template_noop | /area/template_noop
+4,27: /turf/template_noop | /area/template_noop
+5,27: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,27: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,27: /obj/structure/fluff/paper/corner | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,27: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+14,27: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,27: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,27: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,27: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,27: /obj/structure/fluff/paper{dir = 1} | /mob/living/basic/stickman/dog | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,27: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,27: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,27: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,27: /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,27: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,27: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,26: /turf/template_noop | /area/template_noop
+2,26: /turf/template_noop | /area/template_noop
+3,26: /turf/template_noop | /area/template_noop
+4,26: /turf/template_noop | /area/template_noop
+5,26: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,26: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,26: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,26: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,26: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,26: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,26: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,26: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,26: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,26: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper/stack{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,26: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,26: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,26: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,25: /turf/template_noop | /area/template_noop
+2,25: /turf/template_noop | /area/template_noop
+3,25: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+4,25: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+5,25: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+11,25: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,25: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,25: /obj/structure/fluff/paper{dir = 8} | /obj/item/toy/crayon/yellow | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,25: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,25: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,25: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,25: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,25: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,25: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,25: /obj/structure/fluff/paper{dir = 1} | /obj/item/toy/crayon/red | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,25: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,25: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,25: /obj/structure/fluff/paper | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,25: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,25: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,24: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+2,24: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+3,24: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+11,24: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,24: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,24: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,24: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,24: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,24: /obj/structure/fluff/paper/stack{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,24: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,24: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,24: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,24: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,24: /obj/structure/fluff/paper | /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,24: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,23: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+12,23: /obj/structure/fluff/paper{dir = 8} | /obj/item/toy/crayon/rainbow | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,23: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper/stack{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,23: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,23: /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,23: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,23: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,23: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,23: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,23: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,22: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,22: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,22: /obj/structure/fluff/paper/corner | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,22: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,22: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,22: /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,22: /obj/structure/fluff/paper/stack{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,22: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,22: /obj/item/storage/crayons | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,22: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,22: /mob/living/basic/stickman/ranged | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,22: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,22: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,22: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,21: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+2,21: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+3,21: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+11,21: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,21: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,21: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,21: /obj/structure/fluff/paper/corner | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,21: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,21: /obj/structure/fluff/paper/stack{dir = 9} | /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,21: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,21: /obj/structure/fluff/paper/stack | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,21: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,21: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/template_noop | /area/template_noop
+3,20: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+4,20: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+5,20: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+6,20: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+7,20: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+11,20: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,20: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,20: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,20: /mob/living/basic/stickman/ranged | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,20: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,20: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,20: /obj/structure/fluff/paper/stack{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,20: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,20: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/template_noop | /area/template_noop
+3,19: /turf/template_noop | /area/template_noop
+4,19: /turf/template_noop | /area/template_noop
+5,19: /turf/template_noop | /area/template_noop
+6,19: /turf/template_noop | /area/template_noop
+7,19: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,19: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,19: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,19: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,19: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,19: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,19: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,19: /obj/item/toner | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,19: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,19: /obj/structure/easel | /obj/item/paper/pamphlet/ruin/originalcontent/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,19: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,19: /obj/item/toy/crayon/yellow | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,19: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,19: /obj/structure/fluff/paper/corner | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,19: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,19: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,19: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,19: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/template_noop | /area/template_noop
+3,18: /turf/template_noop | /area/template_noop
+4,18: /turf/template_noop | /area/template_noop
+5,18: /turf/template_noop | /area/template_noop
+6,18: /turf/template_noop | /area/template_noop
+7,18: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,18: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,18: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,18: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,18: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,18: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,18: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,18: /mob/living/basic/stickman/dog | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,18: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,18: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,18: /obj/structure/fluff/paper/stack{dir = 1} | /obj/structure/fluff/paper/stack | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,18: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,18: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,18: /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,18: /obj/item/toy/crayon/blue | /mob/living/basic/stickman/ranged | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,18: /obj/structure/fluff/paper{dir = 4} | /obj/item/toy/crayon/yellow | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,17: /turf/template_noop | /area/template_noop
+2,17: /turf/template_noop | /area/template_noop
+3,17: /turf/template_noop | /area/template_noop
+4,17: /turf/template_noop | /area/template_noop
+5,17: /turf/template_noop | /area/template_noop
+6,17: /turf/template_noop | /area/template_noop
+7,17: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+8,17: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+11,17: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,17: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper/stack{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,17: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,17: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,17: /obj/structure/fluff/paper/stack{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,17: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,17: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,17: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,17: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,17: /obj/item/paper/crumpled/ruins/originalcontent | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,17: /obj/item/toy/crayon/purple | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,17: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,17: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,17: /obj/structure/fluff/paper/corner | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,17: /obj/machinery/door/airlock/freezer{name = "Airlock"; opacity = 0} | /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,17: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/stack{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,17: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,17: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/stack | /obj/structure/fluff/paper/stack{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,17: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,16: /turf/template_noop | /area/template_noop
+2,16: /turf/template_noop | /area/template_noop
+3,16: /turf/template_noop | /area/template_noop
+4,16: /turf/template_noop | /area/template_noop
+5,16: /turf/template_noop | /area/template_noop
+6,16: /turf/template_noop | /area/template_noop
+7,16: /turf/template_noop | /area/template_noop
+8,16: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,16: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,16: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,16: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,16: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,16: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,16: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,16: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,16: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,16: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,16: /obj/structure/fluff/paper/stack{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,16: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,16: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,16: /obj/item/toy/crayon/purple | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,16: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,16: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,16: /obj/item/paper/secretrecipe | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,16: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,16: /obj/structure/fluff/paper/stack{dir = 1} | /obj/structure/fluff/paper/stack | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,15: /turf/template_noop | /area/template_noop
+2,15: /turf/template_noop | /area/template_noop
+3,15: /turf/template_noop | /area/template_noop
+4,15: /turf/template_noop | /area/template_noop
+5,15: /turf/template_noop | /area/template_noop
+6,15: /turf/template_noop | /area/template_noop
+7,15: /turf/template_noop | /area/template_noop
+8,15: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,15: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,15: /obj/structure/fluff/paper{dir = 4} | /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,15: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,15: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,15: /mob/living/basic/stickman/ranged | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,15: /obj/item/storage/crayons | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,15: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,15: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,15: /obj/item/toy/crayon/yellow | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,15: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,15: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,15: /obj/structure/fluff/paper{dir = 8} | /obj/structure/easel | /obj/item/paper/pamphlet/ruin/originalcontent/pennywise | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,15: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,15: /obj/item/toy/crayon/blue | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,14: /turf/template_noop | /area/template_noop
+2,14: /turf/template_noop | /area/template_noop
+3,14: /turf/template_noop | /area/template_noop
+4,14: /turf/template_noop | /area/template_noop
+5,14: /turf/template_noop | /area/template_noop
+6,14: /turf/template_noop | /area/template_noop
+7,14: /turf/template_noop | /area/template_noop
+8,14: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,14: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,14: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,14: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,14: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,14: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,14: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,14: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,14: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,14: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,14: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,14: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,14: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,14: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,14: /obj/structure/fluff/paper{dir = 10} | /obj/structure/table/wood | /obj/item/storage/crayons | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,14: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,14: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,13: /turf/template_noop | /area/template_noop
+2,13: /turf/template_noop | /area/template_noop
+3,13: /turf/template_noop | /area/template_noop
+4,13: /turf/template_noop | /area/template_noop
+5,13: /turf/template_noop | /area/template_noop
+6,13: /turf/template_noop | /area/template_noop
+7,13: /turf/template_noop | /area/template_noop
+8,13: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,13: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,13: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,13: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,13: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,13: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,13: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,13: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,13: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,13: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper/stack | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,13: /obj/structure/fluff/paper/stack{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,12: /turf/template_noop | /area/template_noop
+2,12: /turf/template_noop | /area/template_noop
+3,12: /turf/template_noop | /area/template_noop
+4,12: /turf/template_noop | /area/template_noop
+5,12: /turf/template_noop | /area/template_noop
+6,12: /turf/template_noop | /area/template_noop
+7,12: /turf/template_noop | /area/template_noop
+8,12: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+11,12: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+12,12: /obj/structure/fluff/paper | /obj/item/paper/crumpled/ruins/originalcontent | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+13,12: /obj/structure/fluff/paper | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+14,12: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,12: /obj/structure/fluff/paper{dir = 1} | /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,12: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,12: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,12: /obj/structure/fluff/paper{dir = 10} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,12: /obj/structure/fluff/paper{dir = 6} | /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,12: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,12: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,11: /turf/template_noop | /area/template_noop
+2,11: /turf/template_noop | /area/template_noop
+3,11: /turf/template_noop | /area/template_noop
+4,11: /turf/template_noop | /area/template_noop
+5,11: /turf/template_noop | /area/template_noop
+6,11: /turf/template_noop | /area/template_noop
+7,11: /turf/template_noop | /area/template_noop
+8,11: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+9,11: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+14,11: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+15,11: /obj/structure/fluff/paper | /obj/structure/fluff/paper/stack{dir = 9} | /obj/item/toy/crayon/blue | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+16,11: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+17,11: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,11: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,11: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,11: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,11: /obj/structure/fluff/paper{dir = 10} | /obj/machinery/photocopier/prebuilt | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,11: /obj/structure/fluff/paper | /obj/structure/table/wood | /obj/item/storage/crayons | /obj/item/pen/fourcolor | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,10: /turf/template_noop | /area/template_noop
+2,10: /turf/template_noop | /area/template_noop
+3,10: /turf/template_noop | /area/template_noop
+4,10: /turf/template_noop | /area/template_noop
+5,10: /turf/template_noop | /area/template_noop
+6,10: /turf/template_noop | /area/template_noop
+7,10: /turf/template_noop | /area/template_noop
+8,10: /turf/template_noop | /area/template_noop
+9,10: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+17,10: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+18,10: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,10: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,10: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,10: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,10: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,10: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,10: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+25,10: /obj/structure/fluff/paper | /obj/structure/fluff/paper{dir = 1} | /mob/living/basic/stickman/dog | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+26,10: /obj/structure/fluff/paper | /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,10: /obj/structure/fluff/paper | /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,10: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,10: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,9: /turf/template_noop | /area/template_noop
+2,9: /turf/template_noop | /area/template_noop
+3,9: /turf/template_noop | /area/template_noop
+4,9: /turf/template_noop | /area/template_noop
+5,9: /turf/template_noop | /area/template_noop
+6,9: /turf/template_noop | /area/template_noop
+7,9: /turf/template_noop | /area/template_noop
+8,9: /turf/template_noop | /area/template_noop
+9,9: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+10,9: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+20,9: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,9: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,9: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+23,9: /obj/structure/fluff/paper | /obj/structure/fluff/paper/stack{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+24,9: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,9: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,9: /obj/structure/fluff/paper | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,9: /obj/structure/fluff/paper{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,9: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,9: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,8: /turf/template_noop | /area/template_noop
+2,8: /turf/template_noop | /area/template_noop
+3,8: /turf/template_noop | /area/template_noop
+4,8: /turf/template_noop | /area/template_noop
+5,8: /turf/template_noop | /area/template_noop
+6,8: /turf/template_noop | /area/template_noop
+7,8: /turf/template_noop | /area/template_noop
+8,8: /turf/template_noop | /area/template_noop
+9,8: /turf/template_noop | /area/template_noop
+10,8: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+30,8: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,8: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,8: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+3,7: /turf/template_noop | /area/template_noop
+4,7: /turf/template_noop | /area/template_noop
+5,7: /turf/template_noop | /area/template_noop
+6,7: /turf/template_noop | /area/template_noop
+7,7: /turf/template_noop | /area/template_noop
+8,7: /turf/template_noop | /area/template_noop
+9,7: /turf/template_noop | /area/template_noop
+10,7: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+15,7: /obj/structure/fluff/paper{dir = 9} | /turf/template_noop | /area/space/nearstation
+16,7: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+17,7: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+18,7: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+19,7: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+20,7: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+32,7: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,6: /turf/template_noop | /area/template_noop
+2,6: /turf/template_noop | /area/template_noop
+3,6: /turf/template_noop | /area/template_noop
+4,6: /turf/template_noop | /area/template_noop
+5,6: /turf/template_noop | /area/template_noop
+6,6: /turf/template_noop | /area/template_noop
+7,6: /turf/template_noop | /area/template_noop
+8,6: /turf/template_noop | /area/template_noop
+9,6: /turf/template_noop | /area/template_noop
+10,6: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+15,6: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+16,6: /turf/template_noop | /area/template_noop
+17,6: /turf/template_noop | /area/template_noop
+18,6: /turf/template_noop | /area/template_noop
+19,6: /turf/template_noop | /area/template_noop
+20,6: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+1,5: /turf/template_noop | /area/template_noop
+2,5: /turf/template_noop | /area/template_noop
+3,5: /turf/template_noop | /area/template_noop
+4,5: /turf/template_noop | /area/template_noop
+5,5: /turf/template_noop | /area/template_noop
+6,5: /turf/template_noop | /area/template_noop
+7,5: /turf/template_noop | /area/template_noop
+8,5: /turf/template_noop | /area/template_noop
+9,5: /turf/template_noop | /area/template_noop
+10,5: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+15,5: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+16,5: /turf/template_noop | /area/template_noop
+17,5: /turf/template_noop | /area/template_noop
+18,5: /turf/template_noop | /area/template_noop
+19,5: /turf/template_noop | /area/template_noop
+20,5: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+21,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+22,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+23,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+24,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+25,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+26,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+27,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+28,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+29,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+30,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+31,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+32,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+3,4: /turf/template_noop | /area/template_noop
+4,4: /turf/template_noop | /area/template_noop
+5,4: /turf/template_noop | /area/template_noop
+6,4: /turf/template_noop | /area/template_noop
+7,4: /turf/template_noop | /area/template_noop
+8,4: /turf/template_noop | /area/template_noop
+9,4: /turf/template_noop | /area/template_noop
+10,4: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+11,4: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+14,4: /obj/structure/fluff/paper{dir = 9} | /turf/template_noop | /area/space/nearstation
+15,4: /obj/structure/fluff/paper/corner{dir = 4} | /turf/template_noop | /area/space/nearstation
+16,4: /turf/template_noop | /area/template_noop
+17,4: /turf/template_noop | /area/template_noop
+18,4: /turf/template_noop | /area/template_noop
+19,4: /turf/template_noop | /area/template_noop
+20,4: /turf/template_noop | /area/template_noop
+21,4: /turf/template_noop | /area/template_noop
+22,4: /turf/template_noop | /area/template_noop
+23,4: /turf/template_noop | /area/template_noop
+24,4: /turf/template_noop | /area/template_noop
+25,4: /turf/template_noop | /area/template_noop
+26,4: /turf/template_noop | /area/template_noop
+27,4: /turf/template_noop | /area/template_noop
+28,4: /turf/template_noop | /area/template_noop
+29,4: /turf/template_noop | /area/template_noop
+30,4: /turf/template_noop | /area/template_noop
+31,4: /turf/template_noop | /area/template_noop
+32,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/template_noop | /area/template_noop
+4,3: /turf/template_noop | /area/template_noop
+5,3: /turf/template_noop | /area/template_noop
+6,3: /turf/template_noop | /area/template_noop
+7,3: /turf/template_noop | /area/template_noop
+8,3: /turf/template_noop | /area/template_noop
+9,3: /turf/template_noop | /area/template_noop
+10,3: /turf/template_noop | /area/template_noop
+11,3: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+14,3: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+15,3: /turf/template_noop | /area/template_noop
+16,3: /turf/template_noop | /area/template_noop
+17,3: /turf/template_noop | /area/template_noop
+18,3: /turf/template_noop | /area/template_noop
+19,3: /turf/template_noop | /area/template_noop
+20,3: /turf/template_noop | /area/template_noop
+21,3: /turf/template_noop | /area/template_noop
+22,3: /turf/template_noop | /area/template_noop
+23,3: /turf/template_noop | /area/template_noop
+24,3: /turf/template_noop | /area/template_noop
+25,3: /turf/template_noop | /area/template_noop
+26,3: /turf/template_noop | /area/template_noop
+27,3: /turf/template_noop | /area/template_noop
+28,3: /turf/template_noop | /area/template_noop
+29,3: /turf/template_noop | /area/template_noop
+30,3: /turf/template_noop | /area/template_noop
+31,3: /turf/template_noop | /area/template_noop
+32,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /turf/template_noop | /area/template_noop
+5,2: /turf/template_noop | /area/template_noop
+6,2: /turf/template_noop | /area/template_noop
+7,2: /turf/template_noop | /area/template_noop
+8,2: /turf/template_noop | /area/template_noop
+9,2: /turf/template_noop | /area/template_noop
+10,2: /turf/template_noop | /area/template_noop
+11,2: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+14,2: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/template_noop | /area/template_noop
+17,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+20,2: /turf/template_noop | /area/template_noop
+21,2: /turf/template_noop | /area/template_noop
+22,2: /turf/template_noop | /area/template_noop
+23,2: /turf/template_noop | /area/template_noop
+24,2: /turf/template_noop | /area/template_noop
+25,2: /turf/template_noop | /area/template_noop
+26,2: /turf/template_noop | /area/template_noop
+27,2: /turf/template_noop | /area/template_noop
+28,2: /turf/template_noop | /area/template_noop
+29,2: /turf/template_noop | /area/template_noop
+30,2: /turf/template_noop | /area/template_noop
+31,2: /turf/template_noop | /area/template_noop
+32,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /turf/template_noop | /area/template_noop
+6,1: /turf/template_noop | /area/template_noop
+7,1: /turf/template_noop | /area/template_noop
+8,1: /turf/template_noop | /area/template_noop
+9,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+12,1: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+13,1: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+14,1: /obj/structure/fluff/paper/corner{dir = 4} | /turf/template_noop | /area/space/nearstation
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop
+24,1: /turf/template_noop | /area/template_noop
+25,1: /turf/template_noop | /area/template_noop
+26,1: /turf/template_noop | /area/template_noop
+27,1: /turf/template_noop | /area/template_noop
+28,1: /turf/template_noop | /area/template_noop
+29,1: /turf/template_noop | /area/template_noop
+30,1: /turf/template_noop | /area/template_noop
+31,1: /turf/template_noop | /area/template_noop
+32,1: /turf/template_noop | /area/template_noop
+
+[chunk 33 1 1]
+34,32: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,32: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,32: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,32: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,32: /obj/structure/fluff/paper/stack{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,32: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,32: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+45,32: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+36,31: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,31: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,31: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,31: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,31: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+41,31: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+45,31: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+37,30: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,30: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,30: /obj/structure/fluff/paper/corner | /mob/living/basic/stickman/dog | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,30: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+41,30: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+45,30: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+37,29: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,29: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,29: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+45,29: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,28: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+43,27: /obj/structure/fluff/paper{dir = 9} | /turf/template_noop | /area/space/nearstation
+44,27: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+45,27: /obj/structure/fluff/paper/corner{dir = 4} | /turf/template_noop | /area/space/nearstation
+33,26: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,26: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,26: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,26: /turf/template_noop | /area/template_noop
+45,26: /turf/template_noop | /area/template_noop
+33,25: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,25: /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,25: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,25: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,25: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,25: /turf/template_noop | /area/template_noop
+45,25: /turf/template_noop | /area/template_noop
+34,24: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,24: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,24: /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,24: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,24: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+42,24: /obj/structure/fluff/paper{dir = 9} | /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+43,24: /obj/structure/fluff/paper/corner{dir = 4} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,24: /turf/template_noop | /area/template_noop
+45,24: /turf/template_noop | /area/template_noop
+36,23: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper/stack{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,23: /obj/item/toy/crayon/spraycan | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,23: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,23: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,23: /turf/template_noop | /area/template_noop
+45,23: /turf/template_noop | /area/template_noop
+36,22: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,22: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,22: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper/stack{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,22: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,22: /turf/template_noop | /area/template_noop
+45,22: /turf/template_noop | /area/template_noop
+38,21: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,21: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,21: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,21: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,21: /turf/template_noop | /area/template_noop
+45,21: /turf/template_noop | /area/template_noop
+38,20: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,20: /mob/living/basic/stickman/ranged | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,20: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,20: /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+44,20: /turf/template_noop | /area/template_noop
+45,20: /turf/template_noop | /area/template_noop
+38,19: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,19: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,19: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,19: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,19: /turf/template_noop | /area/template_noop
+33,18: /obj/structure/fluff/paper{dir = 9} | /obj/structure/closet/crate/bin | /obj/item/paper/crumpled/ruins/originalcontent | /obj/item/paper/crumpled/ruins/originalcontent | /obj/item/paper/crumpled/ruins/originalcontent | /obj/item/gps/spaceruin | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,18: /obj/structure/fluff/paper{dir = 1} | /obj/structure/easel | /obj/item/paper/pamphlet/ruin/originalcontent/treeside | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,18: /obj/structure/fluff/paper{dir = 5} | /obj/structure/table/wood | /obj/item/storage/crayons | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,18: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,18: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,18: /turf/template_noop | /area/template_noop
+33,17: /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,17: /obj/item/toner | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,17: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,17: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,17: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,17: /turf/template_noop | /area/template_noop
+33,16: /obj/item/toy/crayon/purple | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,16: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,16: /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/fluff/paper/stack{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,16: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,16: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,16: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,16: /turf/template_noop | /area/template_noop
+33,15: /obj/item/storage/crayons | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,15: /obj/item/toy/crayon/red | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,15: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,15: /obj/structure/fluff/paper{dir = 4} | /obj/structure/bed | /obj/item/bedsheet/rainbow | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,15: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,15: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,15: /turf/template_noop | /area/template_noop
+33,14: /obj/structure/fluff/paper/stack{dir = 9} | /obj/item/toy/crayon/purple | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,14: /mob/living/basic/paper_wizard | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,14: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,14: /obj/structure/fluff/paper{dir = 4} | /obj/structure/table/wood | /obj/item/toy/crayon/rainbow | /obj/item/toy/crayon/spraycan | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,14: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,14: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,14: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,14: /turf/template_noop | /area/template_noop
+33,13: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,13: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,13: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,13: /obj/structure/fluff/paper{dir = 4} | /obj/structure/table/wood | /obj/item/paper_bin | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,13: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,13: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper/stack{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,13: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,13: /turf/template_noop | /area/template_noop
+33,12: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,12: /obj/structure/fluff/paper/corner | /obj/structure/fluff/paper/stack{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,12: /obj/structure/fluff/paper | /obj/structure/table/wood | /obj/item/storage/crayons | /obj/item/storage/crayons | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,12: /obj/structure/fluff/paper{dir = 6} | /obj/structure/table/wood | /obj/item/canvas/twentythree_twentythree | /obj/item/canvas | /obj/item/canvas/nineteen_nineteen | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,12: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,12: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,12: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,12: /turf/template_noop | /area/template_noop
+33,11: /obj/structure/fluff/paper | /obj/structure/easel | /obj/item/paper/pamphlet/ruin/originalcontent/yelling | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,11: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,11: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,11: /obj/structure/fluff/paper/corner | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,11: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,11: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,11: /turf/template_noop | /area/template_noop
+38,10: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper/stack{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,10: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,10: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,10: /turf/template_noop | /area/template_noop
+35,9: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,9: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,9: /obj/structure/fluff/paper{dir = 1} | /mob/living/basic/stickman/ranged | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,9: /obj/structure/fluff/paper/corner | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,9: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,9: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,9: /turf/template_noop | /area/template_noop
+33,8: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,8: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,8: /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,8: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,8: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,8: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,8: /obj/structure/fluff/paper{dir = 9} | /turf/template_noop | /area/space/nearstation
+44,8: /obj/structure/fluff/paper/corner{dir = 4} | /turf/template_noop | /area/space/nearstation
+45,8: /turf/template_noop | /area/template_noop
+33,7: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,7: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,7: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,7: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,7: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,7: /obj/structure/fluff/paper{dir = 6} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+43,7: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,7: /turf/template_noop | /area/template_noop
+45,7: /turf/template_noop | /area/template_noop
+43,6: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+44,6: /turf/template_noop | /area/template_noop
+45,6: /turf/template_noop | /area/template_noop
+33,5: /obj/structure/fluff/paper{dir = 5} | /turf/template_noop | /area/space/nearstation
+40,5: /obj/structure/fluff/paper{dir = 9} | /turf/template_noop | /area/space/nearstation
+41,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+42,5: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+43,5: /obj/structure/fluff/paper/corner{dir = 4} | /turf/template_noop | /area/space/nearstation
+44,5: /turf/template_noop | /area/template_noop
+45,5: /turf/template_noop | /area/template_noop
+33,4: /obj/structure/fluff/paper/corner{dir = 1} | /turf/template_noop | /area/space/nearstation
+34,4: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+35,4: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+36,4: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+37,4: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+38,4: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+39,4: /obj/structure/fluff/paper{dir = 1} | /turf/template_noop | /area/space/nearstation
+40,4: /obj/structure/fluff/paper/corner{dir = 4} | /turf/template_noop | /area/space/nearstation
+41,4: /turf/template_noop | /area/template_noop
+42,4: /turf/template_noop | /area/template_noop
+43,4: /turf/template_noop | /area/template_noop
+44,4: /turf/template_noop | /area/template_noop
+45,4: /turf/template_noop | /area/template_noop
+33,3: /turf/template_noop | /area/template_noop
+34,3: /turf/template_noop | /area/template_noop
+35,3: /turf/template_noop | /area/template_noop
+36,3: /turf/template_noop | /area/template_noop
+37,3: /turf/template_noop | /area/template_noop
+38,3: /turf/template_noop | /area/template_noop
+39,3: /turf/template_noop | /area/template_noop
+40,3: /turf/template_noop | /area/template_noop
+41,3: /turf/template_noop | /area/template_noop
+42,3: /turf/template_noop | /area/template_noop
+43,3: /turf/template_noop | /area/template_noop
+44,3: /turf/template_noop | /area/template_noop
+45,3: /turf/template_noop | /area/template_noop
+33,2: /turf/template_noop | /area/template_noop
+34,2: /turf/template_noop | /area/template_noop
+35,2: /turf/template_noop | /area/template_noop
+36,2: /turf/template_noop | /area/template_noop
+37,2: /turf/template_noop | /area/template_noop
+38,2: /turf/template_noop | /area/template_noop
+39,2: /turf/template_noop | /area/template_noop
+40,2: /turf/template_noop | /area/template_noop
+41,2: /turf/template_noop | /area/template_noop
+42,2: /turf/template_noop | /area/template_noop
+43,2: /turf/template_noop | /area/template_noop
+44,2: /turf/template_noop | /area/template_noop
+45,2: /turf/template_noop | /area/template_noop
+33,1: /turf/template_noop | /area/template_noop
+34,1: /turf/template_noop | /area/template_noop
+35,1: /turf/template_noop | /area/template_noop
+36,1: /turf/template_noop | /area/template_noop
+37,1: /turf/template_noop | /area/template_noop
+38,1: /turf/template_noop | /area/template_noop
+39,1: /turf/template_noop | /area/template_noop
+40,1: /turf/template_noop | /area/template_noop
+41,1: /turf/template_noop | /area/template_noop
+42,1: /turf/template_noop | /area/template_noop
+43,1: /turf/template_noop | /area/template_noop
+44,1: /turf/template_noop | /area/template_noop
+45,1: /turf/template_noop | /area/template_noop
+
+[chunk 1 33 1]
+1,43: /turf/template_noop | /area/template_noop
+2,43: /turf/template_noop | /area/template_noop
+3,43: /turf/template_noop | /area/template_noop
+4,43: /turf/template_noop | /area/template_noop
+5,43: /turf/template_noop | /area/template_noop
+6,43: /turf/template_noop | /area/template_noop
+7,43: /turf/template_noop | /area/template_noop
+8,43: /turf/template_noop | /area/template_noop
+9,43: /turf/template_noop | /area/template_noop
+10,43: /turf/template_noop | /area/template_noop
+11,43: /turf/template_noop | /area/template_noop
+12,43: /turf/template_noop | /area/template_noop
+13,43: /turf/template_noop | /area/template_noop
+14,43: /turf/template_noop | /area/template_noop
+15,43: /turf/template_noop | /area/template_noop
+16,43: /turf/template_noop | /area/template_noop
+17,43: /turf/template_noop | /area/template_noop
+18,43: /turf/template_noop | /area/template_noop
+19,43: /turf/template_noop | /area/template_noop
+20,43: /turf/template_noop | /area/template_noop
+21,43: /turf/template_noop | /area/template_noop
+22,43: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+23,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+24,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+25,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+26,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+27,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+28,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+29,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+30,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+31,43: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+32,43: /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+1,42: /turf/template_noop | /area/template_noop
+2,42: /turf/template_noop | /area/template_noop
+3,42: /turf/template_noop | /area/template_noop
+4,42: /turf/template_noop | /area/template_noop
+5,42: /turf/template_noop | /area/template_noop
+6,42: /turf/template_noop | /area/template_noop
+7,42: /turf/template_noop | /area/template_noop
+8,42: /turf/template_noop | /area/template_noop
+9,42: /turf/template_noop | /area/template_noop
+10,42: /turf/template_noop | /area/template_noop
+11,42: /turf/template_noop | /area/template_noop
+12,42: /turf/template_noop | /area/template_noop
+13,42: /turf/template_noop | /area/template_noop
+14,42: /turf/template_noop | /area/template_noop
+15,42: /turf/template_noop | /area/template_noop
+16,42: /turf/template_noop | /area/template_noop
+17,42: /turf/template_noop | /area/template_noop
+18,42: /turf/template_noop | /area/template_noop
+19,42: /turf/template_noop | /area/template_noop
+20,42: /turf/template_noop | /area/template_noop
+21,42: /turf/template_noop | /area/template_noop
+22,42: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+32,42: /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+1,41: /turf/template_noop | /area/template_noop
+2,41: /turf/template_noop | /area/template_noop
+3,41: /turf/template_noop | /area/template_noop
+4,41: /turf/template_noop | /area/template_noop
+5,41: /turf/template_noop | /area/template_noop
+6,41: /turf/template_noop | /area/template_noop
+7,41: /turf/template_noop | /area/template_noop
+8,41: /turf/template_noop | /area/template_noop
+9,41: /turf/template_noop | /area/template_noop
+10,41: /turf/template_noop | /area/template_noop
+11,41: /turf/template_noop | /area/template_noop
+12,41: /turf/template_noop | /area/template_noop
+13,41: /turf/template_noop | /area/template_noop
+14,41: /turf/template_noop | /area/template_noop
+15,41: /turf/template_noop | /area/template_noop
+16,41: /turf/template_noop | /area/template_noop
+17,41: /turf/template_noop | /area/template_noop
+18,41: /turf/template_noop | /area/template_noop
+19,41: /turf/template_noop | /area/template_noop
+20,41: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+21,41: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+22,41: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+1,40: /turf/template_noop | /area/template_noop
+2,40: /turf/template_noop | /area/template_noop
+3,40: /turf/template_noop | /area/template_noop
+4,40: /turf/template_noop | /area/template_noop
+5,40: /turf/template_noop | /area/template_noop
+6,40: /turf/template_noop | /area/template_noop
+7,40: /turf/template_noop | /area/template_noop
+8,40: /turf/template_noop | /area/template_noop
+9,40: /turf/template_noop | /area/template_noop
+10,40: /turf/template_noop | /area/template_noop
+11,40: /turf/template_noop | /area/template_noop
+12,40: /turf/template_noop | /area/template_noop
+13,40: /turf/template_noop | /area/template_noop
+14,40: /turf/template_noop | /area/template_noop
+15,40: /turf/template_noop | /area/template_noop
+16,40: /turf/template_noop | /area/template_noop
+17,40: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+18,40: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+19,40: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+20,40: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+30,40: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,40: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,40: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,39: /turf/template_noop | /area/template_noop
+2,39: /turf/template_noop | /area/template_noop
+3,39: /turf/template_noop | /area/template_noop
+4,39: /turf/template_noop | /area/template_noop
+5,39: /turf/template_noop | /area/template_noop
+6,39: /turf/template_noop | /area/template_noop
+7,39: /turf/template_noop | /area/template_noop
+8,39: /turf/template_noop | /area/template_noop
+9,39: /turf/template_noop | /area/template_noop
+10,39: /turf/template_noop | /area/template_noop
+11,39: /turf/template_noop | /area/template_noop
+12,39: /turf/template_noop | /area/template_noop
+13,39: /turf/template_noop | /area/template_noop
+14,39: /turf/template_noop | /area/template_noop
+15,39: /turf/template_noop | /area/template_noop
+16,39: /turf/template_noop | /area/template_noop
+17,39: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+26,39: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,39: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,39: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,39: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,39: /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,39: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,39: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,38: /turf/template_noop | /area/template_noop
+2,38: /turf/template_noop | /area/template_noop
+3,38: /turf/template_noop | /area/template_noop
+4,38: /turf/template_noop | /area/template_noop
+5,38: /turf/template_noop | /area/template_noop
+6,38: /turf/template_noop | /area/template_noop
+7,38: /turf/template_noop | /area/template_noop
+8,38: /turf/template_noop | /area/template_noop
+9,38: /turf/template_noop | /area/template_noop
+10,38: /turf/template_noop | /area/template_noop
+11,38: /turf/template_noop | /area/template_noop
+12,38: /turf/template_noop | /area/template_noop
+13,38: /turf/template_noop | /area/template_noop
+14,38: /turf/template_noop | /area/template_noop
+15,38: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+16,38: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+17,38: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+26,38: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,38: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,38: /obj/item/paper/crumpled/ruins/originalcontent | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,38: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,38: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,38: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,38: /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,37: /turf/template_noop | /area/template_noop
+2,37: /turf/template_noop | /area/template_noop
+3,37: /turf/template_noop | /area/template_noop
+4,37: /turf/template_noop | /area/template_noop
+5,37: /turf/template_noop | /area/template_noop
+6,37: /turf/template_noop | /area/template_noop
+7,37: /turf/template_noop | /area/template_noop
+8,37: /turf/template_noop | /area/template_noop
+9,37: /turf/template_noop | /area/template_noop
+10,37: /turf/template_noop | /area/template_noop
+11,37: /turf/template_noop | /area/template_noop
+12,37: /turf/template_noop | /area/template_noop
+13,37: /turf/template_noop | /area/template_noop
+14,37: /turf/template_noop | /area/template_noop
+15,37: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+26,37: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,36: /turf/template_noop | /area/template_noop
+2,36: /turf/template_noop | /area/template_noop
+3,36: /turf/template_noop | /area/template_noop
+4,36: /turf/template_noop | /area/template_noop
+5,36: /turf/template_noop | /area/template_noop
+6,36: /turf/template_noop | /area/template_noop
+7,36: /turf/template_noop | /area/template_noop
+8,36: /turf/template_noop | /area/template_noop
+9,36: /turf/template_noop | /area/template_noop
+10,36: /turf/template_noop | /area/template_noop
+11,36: /turf/template_noop | /area/template_noop
+12,36: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+13,36: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+14,36: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+15,36: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+26,36: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+27,36: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+28,36: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,36: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,36: /obj/structure/fluff/paper/stack | /obj/structure/fluff/paper/stack{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,35: /turf/template_noop | /area/template_noop
+2,35: /turf/template_noop | /area/template_noop
+3,35: /turf/template_noop | /area/template_noop
+4,35: /turf/template_noop | /area/template_noop
+5,35: /turf/template_noop | /area/template_noop
+6,35: /turf/template_noop | /area/template_noop
+7,35: /turf/template_noop | /area/template_noop
+8,35: /turf/template_noop | /area/template_noop
+9,35: /turf/template_noop | /area/template_noop
+10,35: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+11,35: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+12,35: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+21,35: /obj/structure/fluff/paper{dir = 5} | /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+29,35: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,35: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper/corner | /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,35: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+32,35: /obj/structure/fluff/paper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,34: /turf/template_noop | /area/template_noop
+2,34: /turf/template_noop | /area/template_noop
+3,34: /turf/template_noop | /area/template_noop
+4,34: /turf/template_noop | /area/template_noop
+5,34: /turf/template_noop | /area/template_noop
+6,34: /turf/template_noop | /area/template_noop
+7,34: /turf/template_noop | /area/template_noop
+8,34: /turf/template_noop | /area/template_noop
+9,34: /turf/template_noop | /area/template_noop
+10,34: /obj/structure/fluff/paper{dir = 4} | /turf/template_noop | /area/space/nearstation
+21,34: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,34: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,34: /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /obj/structure/barricade/wooden | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+1,33: /turf/template_noop | /area/template_noop
+2,33: /turf/template_noop | /area/template_noop
+3,33: /turf/template_noop | /area/template_noop
+4,33: /turf/template_noop | /area/template_noop
+5,33: /turf/template_noop | /area/template_noop
+6,33: /turf/template_noop | /area/template_noop
+7,33: /turf/template_noop | /area/template_noop
+8,33: /obj/structure/fluff/paper/corner | /turf/template_noop | /area/space/nearstation
+9,33: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+10,33: /obj/structure/fluff/paper{dir = 6} | /turf/template_noop | /area/space/nearstation
+18,33: /obj/structure/fluff/paper{dir = 9} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+19,33: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+20,33: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+21,33: /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+22,33: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+30,33: /obj/structure/fluff/paper{dir = 10} | /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/barricade/wooden | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+31,33: /obj/structure/fluff/paper/corner{dir = 8} | /obj/structure/fluff/paper{dir = 5} | /obj/structure/barricade/wooden | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+
+[chunk 33 33 1]
+33,43: /turf/template_noop | /area/template_noop
+34,43: /turf/template_noop | /area/template_noop
+35,43: /turf/template_noop | /area/template_noop
+36,43: /turf/template_noop | /area/template_noop
+37,43: /turf/template_noop | /area/template_noop
+38,43: /turf/template_noop | /area/template_noop
+39,43: /turf/template_noop | /area/template_noop
+40,43: /turf/template_noop | /area/template_noop
+41,43: /turf/template_noop | /area/template_noop
+42,43: /turf/template_noop | /area/template_noop
+43,43: /turf/template_noop | /area/template_noop
+44,43: /turf/template_noop | /area/template_noop
+45,43: /turf/template_noop | /area/template_noop
+33,42: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+34,42: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+35,42: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+36,42: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+37,42: /obj/structure/fluff/paper/corner | /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+38,42: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+39,42: /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+40,42: /turf/template_noop | /area/template_noop
+41,42: /turf/template_noop | /area/template_noop
+42,42: /turf/template_noop | /area/template_noop
+43,42: /turf/template_noop | /area/template_noop
+44,42: /turf/template_noop | /area/template_noop
+45,42: /turf/template_noop | /area/template_noop
+37,41: /obj/machinery/door/airlock/freezer{name = "Airlock"; opacity = 0} | /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,41: /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+40,41: /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+41,41: /turf/template_noop | /area/template_noop
+42,41: /turf/template_noop | /area/template_noop
+43,41: /turf/template_noop | /area/template_noop
+44,41: /turf/template_noop | /area/template_noop
+45,41: /turf/template_noop | /area/template_noop
+33,40: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,40: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,40: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,40: /obj/structure/fluff/paper{dir = 4} | /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,40: /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+41,40: /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+42,40: /turf/template_noop | /area/template_noop
+43,40: /turf/template_noop | /area/template_noop
+44,40: /turf/template_noop | /area/template_noop
+45,40: /turf/template_noop | /area/template_noop
+33,39: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,39: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,39: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,39: /obj/machinery/door/airlock/freezer{name = "Airlock"; opacity = 0} | /obj/structure/fluff/paper{dir = 8} | /obj/structure/fluff/paper{dir = 4} | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+41,39: /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+42,39: /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+43,39: /turf/template_noop | /area/template_noop
+44,39: /turf/template_noop | /area/template_noop
+45,39: /turf/template_noop | /area/template_noop
+33,38: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,38: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,38: /obj/structure/fluff/paper/stack{dir = 4} | /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,38: /obj/structure/fluff/paper{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,38: /obj/structure/fluff/paper/corner{dir = 1} | /obj/structure/fluff/paper/corner{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,38: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+42,38: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+43,38: /turf/template_noop | /area/template_noop
+44,38: /turf/template_noop | /area/template_noop
+45,38: /turf/template_noop | /area/template_noop
+33,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,37: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,37: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,37: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+42,37: /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+43,37: /obj/structure/fluff/paper | /turf/template_noop | /area/space/nearstation
+44,37: /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,37: /turf/template_noop | /area/template_noop
+33,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,36: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,36: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,36: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,36: /turf/template_noop | /area/template_noop
+33,35: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,35: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,35: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,35: /mob/living/basic/stickman | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,35: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,35: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,35: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,35: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation
+45,35: /turf/template_noop | /area/template_noop
+33,34: /obj/structure/fluff/paper{dir = 10} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+34,34: /obj/structure/fluff/paper/corner{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,34: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,34: /obj/item/paper/crumpled/ruins/originalcontent | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,34: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,34: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,34: /obj/structure/fluff/paper/corner{dir = 1} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,34: /obj/structure/fluff/paper{dir = 5} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+44,34: /obj/structure/fluff/paper{dir = 10} | /turf/template_noop | /area/space/nearstation
+45,34: /obj/structure/fluff/paper/corner{dir = 8} | /turf/template_noop | /area/space/nearstation
+34,33: /obj/structure/fluff/paper{dir = 8} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+35,33: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+36,33: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+37,33: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+38,33: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+39,33: /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+40,33: /obj/structure/fluff/paper{dir = 4} | /turf/open/indestructible/paper | /area/ruin/space/has_grav/powered
+45,33: /obj/structure/fluff/paper{dir = 8} | /turf/template_noop | /area/space/nearstation

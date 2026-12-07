@@ -244,14 +244,15 @@ public static partial class Dm
     /// <summary>
     /// DM <c>locate(T) in C</c> with a typepath value <paramref name="type"/> (rules 10.4; M2 integration, the SHIM-GAP of
     /// M2 P2 and P3): the first item of that type (as <c>istype</c>) in <paramref name="container"/> (a list, an atom's
-    /// contents, or <c>world</c>); null when there is none, the container or the type is null.
+    /// contents, or <c>world</c>); a typepath item derived from it matches too (OpenDream DMOpcodeHandlers.Locate: a seed's
+    /// <c>genes</c> still holding paths in its Initialize); null when there is none, the container or the type is null.
     /// </summary>
     public static object locate_type(Type type, object container)
     {
         if (type == null || container == null) return null;
         foreach (object item in each(container))
         {
-            if (istype(item, type))
+            if (istype(item, type) || ispath(item, type))
                 return item;
         }
         return null;

@@ -88,11 +88,11 @@ public sealed class AppearanceTextures : IAppearanceTextures
         return _tables;
     }
 
-    public bool TryCompose(ReplicaWorld replica, TableRef appearance, byte dir, double seconds, out ComposedAppearance composed)
+    public bool TryCompose(ReplicaWorld replica, TableRef appearance, byte dir, double seconds, out ComposedAppearance composed, bool rootOffset = true)
     {
         composed = default;
         // The screen objects of the HUD have no 3D placement, so their own pixel offset stays in the picture (M3 R2).
-        if (!TryGet(TablesOf(replica), appearance, dir, seconds, out ComposedRaster raster, out GodotPicture picture, rootOffset: true))
+        if (!TryGet(TablesOf(replica), appearance, dir, seconds, out ComposedRaster raster, out GodotPicture picture, rootOffset))
             return false;
         composed = new ComposedAppearance(picture.Texture, raster.Image.Width, raster.Image.Height, raster.OriginX, raster.OriginY);
         return true;

@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M3 P2): the station path (D108: Meta's station level only): PreInit, Initialize with loadWorld, LoadGroup, the
 // z-level management (manage_z_level, build_area_turfs, the linkages and gravities, zlevel_manager.cs, traits.cs) and
-// generate_station_area_list. Initialize leaves out what D108 does not load (the space ruin and empty levels, the
-// wilderness, away missions and the space transitions; Lavaland's ruins are seeded) and the BYOND
+// generate_station_area_list. Initialize loads the space ruin and empty levels and links them (space_transition.cs);
+// it leaves out the away missions (not ported) and the BYOND
 // plane cube (create_plane_offsets: client presentation; the plane macros keep their base case, max_plane_offset 0);
 // M10 slice G1 (D272) adds the first transit level, the turf reservations and fire.
 // A world without a selected map (MapSeam.Select: the host-built test and toy rooms, M2's server) keeps the M2 stub's
@@ -83,6 +83,17 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
     // emergency dock (50 and a tile around, DV190) and the transit of a shuttle 32 tiles long
     private const int ReservedLevelLeastSize = 2 * SHUTTLE_TRANSIT_BORDER + 64;
 
+    // The side of tg's world: CentCom's compiled-in 255 x 255 level, which every tg station map fills.
+    private const int TgWorldSide = 255;
+
+    /// <summary>
+    /// DEVIATION(DV932): the station loaded into a world of at least tg's 255 x 255, so its edges are open space as in tg. tg centres every
+    /// station in such a world before anything else loads; the port loads the station first at the world's corner (DV239, DV509), so a
+    /// smaller station (the port's own maps, the test maps) has its own floors in the edge strips that the space transitions would link,
+    /// and it gets neither the space levels nor the transitions.
+    /// </summary>
+    public bool StationEdgesInSpace { get; private set; }
+
     // tg: code/controllers/subsystem/mapping.dm:104
     public override async DmTask<object> Initialize(params object[] __extra)
     {
@@ -111,8 +122,39 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         require_area_resort();
         process_teleport_locs(); //Sets up the wizard teleport locations
         preloadTemplates(); // M10 slice G2: the shuttles'; the survival capsules' shelters; the holodeck's programs; the ruins
-        // tg: :134-157  #ifndef SKIP_SPACE_LEVELS: the space ruin and empty levels, the wilderness and the away missions: D108 loads
-        // the station level only (with CentCom and Lavaland)
+        // tg: :135 #ifndef SKIP_SPACE_LEVELS (a compile flag tg never sets)
+        // DEVIATION(DV932): a station smaller than tg's world (the port's own maps and the test maps) makes no space levels
+        // Create space ruin levels
+        while (StationEdgesInSpace && space_levels_so_far < current_map.space_ruin_levels)
+        {
+            // ZTRAITS_SPACE (__DEFINES/maps.dm:136), expanded inline (rules 11.1 (e)): a new list at every use
+            await add_new_zlevel(Dm.text("Ruin Area []", space_levels_so_far + 1), Dm.list(Dm.kv(ZTRAIT_LINKAGE, CROSSLINKED), Dm.kv(ZTRAIT_SPACE_RUINS, TRUE)));
+            ++space_levels_so_far;
+        }
+
+        // Create empty space levels
+        while (StationEdgesInSpace && space_levels_so_far < current_map.space_empty_levels + current_map.space_ruin_levels)
+        {
+            empty_space = (datum_space_level)await add_new_zlevel(Dm.text("Empty Area []", space_levels_so_far + 1), Dm.list(Dm.kv(ZTRAIT_LINKAGE, CROSSLINKED)));
+            ++space_levels_so_far;
+        }
+
+        if (Dm.truthy(current_map.wilderness_levels))
+        {
+            DmList FailedZs = Dm.list();
+
+            await LoadGroup(FailedZs, "Wilderness Area", current_map.wilderness_directory, current_map.wilderness_maps_to_spawn, default_traits: current_map.wilderness_z_traits, height_autosetup: FALSE);
+
+            if (Dm.truthy(LAZYLEN(FailedZs)))
+                throw Dm.CRASH("Ice wilds failed to load!", "code/controllers/subsystem/mapping.dm", 152);
+        }
+
+        // Pick a random away mission.
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_roundstart_away))))
+            Dm.Deferred("code/controllers/subsystem/mapping.dm:155", "Initialize: createRandomZlevel (the away missions are not ported)");
+        else if (Dm.truthy(SSmapping.current_map.load_all_away_missions)) // we're likely in a local testing environment, so punch it.
+            await load_all_away_missions();
+
         await setup_ruins();
         // Run map generation after ruin space is reserved, since this space is used for the cave gen.
         await run_map_terrain_generation();
@@ -147,7 +189,10 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         // Add the first transit level (M10 slice G1, D272: the shuttles' templates and transit docks)
         var base_transit = (datum_space_level)await add_reservation_zlevel();
         require_area_resort();
-        // tg: :171 setup_map_transitions(): D108 (the space transitions link levels D108 does not load)
+        // Set up Z-level transitions.
+        // tg: code/controllers/subsystem/mapping.dm:176  DEVIATION(DV932): not around a station smaller than tg's world
+        if (StationEdgesInSpace)
+            await setup_map_transitions();
         generate_station_area_list();
         await initialize_reserved_level(base_transit.z_value);
         calculate_default_z_level_gravities();
@@ -552,6 +597,8 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
         log_world(announce);
         // ZTRAITS_STATION (__DEFINES/maps.dm:134), expanded inline
         await LoadGroup(FailedZs, "Station", current_map.map_path, current_map.map_file, current_map.traits as DmList, Dm.list(Dm.kv(ZTRAIT_LINKAGE, CROSSLINKED), Dm.kv(ZTRAIT_STATION, TRUE)), height_autosetup: current_map.height_autosetup);
+        // DEVIATION(DV932): whether the station has tg's open space around it (see StationEdgesInSpace)
+        StationEdgesInSpace = Dm.world.maxx >= TgWorldSide && Dm.world.maxy >= TgWorldSide;
 
         // DEVIATION(DV239): CentCom loads after the station (tg's loadWorld loads it first, as z 1), so the station stays on z 1, which every coordinate here assumes
         if (Dm.truthy(Dm.fexists("_maps/map_files/generic/CentCom.dmm")))
@@ -657,9 +704,9 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
             // screen out the abstract subtypes
             if (!Dm.truthy(Dm.initial(ruin_type, (datum_map_template_ruin r) => r.id)))
                 continue;
-            // DEVIATION(DV635): only the ruins whose map the host mounted (Lavaland's, maps/RandomRuins); tg preloads every ruin of
-            // every planet and of space, whose maps the port has not converted (the ice moon is not loaded; the space ruins come with
-            // the space level). A ruin whose map file is picked in its New (the random blood-drunk miner) is made to know its file.
+            // DEVIATION(DV635): only the ruins whose map the host mounted (Lavaland's and space's, maps/RandomRuins); tg preloads every
+            // ruin of every planet, and the ice moon's maps are not converted (it is not loaded). A ruin whose map file is picked in its
+            // New (the random blood-drunk miner) is made to know its file.
             object prefix = Dm.initial(ruin_type, (datum_map_template_ruin r) => r.prefix);
             object suffix = Dm.initial(ruin_type, (datum_map_template_ruin r) => r.suffix);
             if (suffix != null ? !Dm.truthy(fexists(Dm.text("[][]", prefix, suffix))) : !Dm.truthy((flist(prefix) as DmList)?.len))

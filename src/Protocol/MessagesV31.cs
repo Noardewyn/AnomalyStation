@@ -16,6 +16,12 @@ public static class SightFlags
     public const int SeeMobs = 4;
     public const int SeeObjs = 8;
     public const int SeeTurfs = 16;
+
+    /// <summary>
+    /// The port's own bit, no tg sight flag: the dev switch <c>farcam</c> (the mob's <c>anomaly_dev_far_camera</c> trait) lets the own
+    /// third-person camera rise over the walls and ceilings. The top of the wire's 24 bits, which tg's sight never uses.
+    /// </summary>
+    public const int FarCamera = 1 << 23;
 }
 
 /// <summary>Version 31: the own mob's sight flags and lighting cutoffs (tg's <c>sight</c>, <c>lighting_cutoff</c>, <c>lighting_color_cutoffs</c>).</summary>

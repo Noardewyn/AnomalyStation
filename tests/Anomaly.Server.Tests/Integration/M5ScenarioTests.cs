@@ -718,11 +718,13 @@ public class M5ScenarioTests
             _p.Session.ToggleCombatMode();
             Run(0.5f);
             from = _w.Ticks;
+            int shardsBefore = In(() => Dm.each<obj_item_shard>(Dm.world).Count());
             Click(window);
             Assert.True(In(() => QDELETED(window)), "one wielded hit destroys the window (fireaxe.dm:68)");
             Assert.False(Seen(window));
             Assert.NotEmpty(Plays(Shatter, from));
-            Assert.Equal(2, On<obj_item_shard>(HoleX, HoleY).Count + On<obj_item_shard>(HoleX - 1, HoleY).Count + On<obj_item_shard>(HoleX + 1, HoleY).Count);
+            // a fulltile window's two shards (window.dm:363-365); the drain's wind blows them out through the hole within the second
+            Assert.Equal(shardsBefore + 2, In(() => Dm.each<obj_item_shard>(Dm.world).Count()));
             Assert.False(In(() => QDELETED(grille)), "the grille stays");
             _p.Session.ToggleCombatMode();
 

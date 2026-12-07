@@ -166,9 +166,9 @@ public partial class obj_item_melee_touch_attack_scream_for_me : obj_item_melee_
     }
 }
 
-// tg: code/modules/spells/spell_types/touch/smite.dm:55
-[DmPath("/obj/item/melee/touch_attack/smite"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_touch_attack_smite : obj_item_melee_touch_attack
+// tg: code/modules/spells/spell_types/touch/smite.dm:55 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/touch_attack/smite")]
+public partial class obj_item_melee_touch_attack_smite
 {
     // tg: code/modules/spells/spell_types/touch/smite.dm:55
     public obj_item_melee_touch_attack_smite()

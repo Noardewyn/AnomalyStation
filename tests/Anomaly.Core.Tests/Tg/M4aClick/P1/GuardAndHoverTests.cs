@@ -177,7 +177,7 @@ public class GuardAndHoverTests
         Assert.EndsWith(">flammable</span> item.", lines[1]);
         Assert.Equal(2, lines.Length);
         Assert.Equal("a stub", room.In(() => Dm.str(item.get_examine_name(a))).Replace("<em>", "").Replace("</em>", ""));
-        Assert.Equal("That's <em>a stub</em>", room.In(() => Dm.str(item.examine_title(a, TRUE))));
+        Assert.EndsWith("That's <em>a stub</em>", room.In(() => Dm.str(item.examine_title(a, TRUE)))); // the chat icon (icon2html) leads the title
         room.AssertNoRuntimes();
     }
 

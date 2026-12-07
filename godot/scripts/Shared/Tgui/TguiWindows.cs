@@ -316,6 +316,9 @@ public static class TguiInterfaces
         ["Limbgrower"] = Limbgrower.Render, // gaps MD3
         ["PlantAnalyzer"] = PlantAnalyzer.Render, // gaps package P2
         ["AntagInfoGeneric"] = AntagInfoGeneric.Render, // syndicate package A1
+        ["AntagInfoWizard"] = AntagInfoWizard.Render,
+        ["Spellbook"] = WizardSpellbook.Render,
+        ["ApprenticeContract"] = ApprenticeContract.Render,
         ["LaunchpadRemote"] = LaunchpadRemote.Render, // syndicate campaign G2 (D316)
         ["RadioactiveMicrolaser"] = RadioactiveMicrolaser.Render, // syndicate campaign G2 (D316)
         ["AntagInfoTraitor"] = AntagInfoTraitor.Render, // syndicate package A2
@@ -333,6 +336,12 @@ public static class TguiInterfaces
         ["AdminVerbPanel"] = AdminVerbPanel.Render, // the admin verb panel
         ["ViewVariables"] = ViewVariables.Render, // the admin's View Variables window
         ["ViewTags"] = ViewTags.Render, // the admin's View Tags window
+        ["SentienceFunBalloon"] = SentienceFunBalloon.Render, // the admins' sentience fun balloon (a shuttle's balloon, an admin's spawn)
+        ["Terminal"] = Terminal.Render, // the space ruins' lore terminals
+        ["VaultController"] = VaultController.Render, // the derelict vault's controller
+        ["ExperimentalCloner"] = ExperimentalCloner.Render, // the experimental cloner's control console
+        ["MineBot"] = MineBot.Render, // the minebot's settings
+        ["ShuttleBlueprints"] = ShuttleBlueprints.Render, // the custom shuttles' blueprints
         ["StationTraitsPanel"] = StationTraitsPanel.Render, // gaps R2: the admins' Modify Station Traits
         ["PortableTurret"] = PortableTurret.Render, // syndicate package G4d
         ["TurretControl"] = TurretControl.Render, // syndicate package G4d

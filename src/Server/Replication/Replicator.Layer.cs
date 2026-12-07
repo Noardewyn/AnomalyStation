@@ -24,6 +24,55 @@ public sealed partial class Replicator
 
     private sealed partial class SessionState
     {
+        // DEVIATION(DV976): the same spill can pass one viewer's tool while another viewer scoops it.
+        // Its ordinary appearance in this viewer's entity update carries BYOND's PASS_MOUSE flag.
+        private readonly Dictionary<long, uint> _spillLooks = new();
+
+        private void UpdateSpillPicking(Replicator owner, in PrivateInputs inputs)
+        {
+            bool passes = inputs.ToolPassesSpills;
+            float fullUnits = inputs.FullPileUnits;
+            uint Look(long id)
+            {
+                ref Shadow s = ref owner._slots[owner._index[id]];
+                if (s.FullPileAppearance != 0 && owner._registry.TryGet(id, out object value)
+                    && value is obj_effect_decal_cleanable_powder_pile pile && ((datum_reagents)pile.reagents).total_volume >= fullUnits)
+                    return s.FullPileAppearance;
+                return passes ? s.SpillToolAppearance : s.Appearance;
+            }
+
+            foreach (long id in Block.LayerDespawned) _spillLooks.Remove(id);
+            for (int i = 0; i < Block.LayerSpawned.Count; i++)
+            {
+                EntityState spawn = Block.LayerSpawned[i];
+                if (owner._slots[owner._index[spawn.Id]].SpillToolAppearance == 0) continue;
+                uint look = Look(spawn.Id);
+                _spillLooks[spawn.Id] = look;
+                Block.LayerSpawned[i] = spawn with { Appearance = TableRef.Public(look) };
+            }
+            if (_spillLooks.Count == 0) return;
+            for (int i = 0; i < Block.LayerChanged.Count; i++)
+            {
+                EntityChange change = Block.LayerChanged[i];
+                if (!_spillLooks.TryGetValue(change.Id, out uint prior)) continue;
+                uint look = Look(change.Id);
+                if (look == prior && (change.Mask & NetField.Appearance) == 0) continue;
+                change.Mask |= NetField.Appearance;
+                change.Appearance = TableRef.Public(look);
+                Block.LayerChanged[i] = change;
+                _spillLooks[change.Id] = look;
+            }
+            int count = Block.LayerChanged.Count;
+            foreach ((long id, uint prior) in _spillLooks)
+            {
+                uint look = Look(id);
+                if (look == prior) continue;
+                Block.LayerChanged.Add(new EntityChange { Id = id, Mask = NetField.Appearance, Appearance = TableRef.Public(look) });
+                _spillLooks[id] = look;
+            }
+            if (Block.LayerChanged.Count != count) Block.LayerChanged.Sort(static (a, b) => a.Id.CompareTo(b.Id));
+        }
+
         // The layer entities this session's client has (spawned to it and not despawned), in id order.
         private readonly SortedSet<long> _layerHeld = new();
         private readonly List<long> _layerGone = new();

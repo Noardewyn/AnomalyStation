@@ -334,8 +334,6 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
         await clone.dress_up_as_job(SSjob.get_job(job) as datum_job);
 
-        // No quirk or personality is given yet (the quirks and the personalities wait for the character setup), so both
-        // lists are empty and the two loops do nothing until they come.
         foreach (datum_quirk original_quircks in Dm.each<datum_quirk>(quirks))
             await clone.add_quirk(original_quircks.type, override_client: client, announce: FALSE);
 

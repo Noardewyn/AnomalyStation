@@ -194,3 +194,15 @@ public partial class turf_open_floor_plating_rust : turf_open_floor_plating
         return dot;
     }
 }
+
+// tg: code/game/turfs/open/floor/misc_floor.dm:351
+public partial class turf_open_floor_material_meat : turf_open_floor_material
+{
+    // tg: code/game/turfs/open/floor/misc_floor.dm:357
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(set_custom_materials(Dm.list(Dm.kv(Waiting.NoSleep(SSmaterials.get_material(typeof(datum_material_meat))), SHEET_MATERIAL_AMOUNT))));
+        return dot;
+    }
+}

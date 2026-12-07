@@ -1133,6 +1133,8 @@ public partial class obj_machinery_ai_law_rack_base : obj_machinery_ai_law_rack
         RegisterSignal(new_bot, COMSIG_MOB_FULLY_RENAMED, nameof(silicon_renamed));
         linked_mobs[new_bot.name] = new_bot;
         new_bot.no_law_rack_link = TRUE; // don't let other racks link to us
+        if (new_bot is mob_living_silicon_robot linked_borg)
+            linked_borg.dm_unlinked_at_creation = false; // DEVIATION(DV1015)
         apply_lawset(new_bot, announce);
         refresh_linkable_lists();
         await update_static_data_for_all_viewers();
@@ -1147,6 +1149,8 @@ public partial class obj_machinery_ai_law_rack_base : obj_machinery_ai_law_rack
         if (!QDELING(unlinked_bot) && issilicon(unlinked_bot)) // TBH I don't know why this issilicon is here.
         {
             unlinked_bot.no_law_rack_link = FALSE;
+            if (unlinked_bot is mob_living_silicon_robot unlinked_borg)
+                unlinked_borg.dm_unlinked_at_creation = false; // DEVIATION(DV1015)
             unlinked_bot.laws.set_zeroth_law(null, null);
             unlinked_bot.laws.clear_hacked_laws();
             unlinked_bot.laws.clear_inherent_laws();

@@ -171,7 +171,7 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
     /// <summary>A pivoted part's slide while the model is open, in source metres (a drawer, a morgue tray), with or besides its swing.</summary>
     public System.Numerics.Vector3 Move { get; init; }
 
-    /// <summary>A pivoted part's scale while the model is open, about its pivot (<c>"openScale"</c>: a netpod's shutter rolled up, a scanner's tube let down); one: none.</summary>
+    /// <summary>A pivoted part's scale while the model is open, about its pivot (<c>"openScale"</c>: a netpod's shutter rolled up); one: none.</summary>
     public System.Numerics.Vector3 OpenScale { get; init; } = System.Numerics.Vector3.One;
 
     /// <summary>The part's texture drawn without its alpha (<c>"opaque"</c>: glTF's OPAQUE, as Blender shows it), from the file, not the live picture: faces whose
@@ -237,12 +237,13 @@ public sealed record ModelPart(string File, string Node, System.Numerics.Vector2
 
     /// <summary>
     /// The shader a part is drawn by instead of the prop shader (<c>"shader"</c>): <c>crystal</c>, a see-through gem that bends the room behind it, shimmers and
-    /// glows by itself (the supermatter, whose sprite tg draws on its emissive plane); <c>field</c>, a see-through energy box (its causality field); <c>nozzle</c>, a blue self-lit energy core that stays blue (a propulsion engine's). Null: the prop shader.
+    /// glows by itself (the supermatter, whose sprite tg draws on its emissive plane); <c>field</c>, a see-through energy box (its causality field); <c>nozzle</c>, a blue self-lit energy core that stays blue (a propulsion engine's); <c>water</c>, running water (falling drops on upright faces, splash rings
+    /// on level ones: a shower's spray and the floor under it, a tap's stream and the basin); <c>swirl</c>, water spinning down a drain (a toilet's flush). Null: the prop shader.
     /// </summary>
     public string Shader { get; init; }
 
     /// <summary>The <see cref="Shader"/> names: a crystal, a field.</summary>
-    public const string CrystalShader = "crystal", FieldShader = "field", NozzleShader = "nozzle";
+    public const string CrystalShader = "crystal", FieldShader = "field", NozzleShader = "nozzle", WaterShader = "water", SwirlShader = "swirl";
 
     /// <summary>The most frames a <see cref="Pulse"/> has (the shaders' arrays).</summary>
     public const int MaxPulse = 8;
@@ -751,7 +752,8 @@ public sealed class ModelCatalog
     }
 
     private static string ShaderName(string name)
-        => name is ModelPart.CrystalShader or ModelPart.FieldShader or ModelPart.NozzleShader ? name : throw new InvalidDataException($"no model shader '{name}' (crystal, field or nozzle)");
+        => name is ModelPart.CrystalShader or ModelPart.FieldShader or ModelPart.NozzleShader or ModelPart.WaterShader or ModelPart.SwirlShader ? name
+            : throw new InvalidDataException($"no model shader '{name}' (crystal, field, nozzle, water or swirl)");
 
     private static ModelPulse[] Pulses(JsonElement frames)
     {

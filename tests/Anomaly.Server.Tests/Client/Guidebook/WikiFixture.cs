@@ -202,6 +202,7 @@ public sealed class WikiFixture : HttpMessageHandler
                 ns = 0, title = t,
                 redirects = Redirects.Where(r => r.Value.To == t).Select(r => r.Value.Fragment == null ? (object)new { ns = 0, title = r.Key } : new { ns = 0, title = r.Key, fragment = r.Value.Fragment }).ToArray(),
                 revisions = new[] { new { timestamp = p.Edited } },
+                categories = p.Categories.Select(c => new { ns = 14, title = "Category:" + c }).ToArray(),
             }
             : new { ns = 0, title = t, missing = true }).ToList();
         return new { batchcomplete = true, query = new { redirects = redirected, pages } };
@@ -335,23 +336,46 @@ public sealed class WikiFixture : HttpMessageHandler
 
     // ---- a download of it, shared by the tests that read its result
 
+    /// <summary>What <see cref="Download"/> did: the pages and pictures written, and the pages not written (each "Title: why").</summary>
+    public sealed record Result(int Pages, int Pictures, IReadOnlyList<string> SkippedPages, int SkippedPictures);
+
+    /// <summary>The contents, then every page they list, as a player pressing each page's Download would; the pages that fail are named.</summary>
+    public static async Task<Result> DownloadAllAsync(WikiClient client, string root, IReadOnlyList<string> titles, string today = "2026-12-04", CancellationToken cancel = default)
+    {
+        GuidebookIndex index = await new WikiDownloader(client, Picture, titles).RunIndexAsync(root, today, cancel);
+        var skipped = new List<string>(index.Skipped);
+        int pages = 0, pictures = 0, skippedPictures = 0;
+        foreach (GuidebookPageInfo page in index.Pages)
+        {
+            try
+            {
+                WikiPageResult r = await new WikiDownloader(client, Picture, titles).RunPageAsync(root, page.Title, cancel);
+                (pages, pictures, skippedPictures) = (pages + 1, pictures + r.Pictures, skippedPictures + r.SkippedPictures);
+            }
+            catch (WikiStopException e)
+            {
+                skipped.Add(page.Title + ": " + e.Message);
+            }
+        }
+        return new Result(pages, pictures, skipped.Order(StringComparer.Ordinal).ToList(), skippedPictures);
+    }
+
     /// <summary>Downloads the fixture into a new folder; the result and the guidebook's cache folder.</summary>
-    public static (WikiDownloadResult Result, string Root) Download(WikiFixture wiki = null, IReadOnlyList<string> titles = null)
+    public static (Result Result, string Root) Download(WikiFixture wiki = null, IReadOnlyList<string> titles = null)
     {
         string root = Path.Combine(Path.GetTempPath(), "anomaly-guidebook-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         using var client = new WikiClient(wiki ?? new WikiFixture(), TimeSpan.Zero);
-        WikiDownloadResult result = new WikiDownloader(client, Picture, titles ?? Titles).RunAsync(root, "2026-12-04", CancellationToken.None).GetAwaiter().GetResult();
-        return (result, root);
+        return (DownloadAllAsync(client, root, titles ?? Titles).GetAwaiter().GetResult(), root);
     }
 
-    private static readonly Lazy<(WikiDownloadResult Result, string Folder, GuidebookData Data)> Shared = new(() =>
+    private static readonly Lazy<(Result Result, string Folder, GuidebookData Data)> Shared = new(() =>
     {
-        (WikiDownloadResult result, string root) = Download();
+        (Result result, string root) = Download();
         string folder = WikiDownloader.WikiFolder(root);
         return (result, folder, GuidebookData.Load(folder));
     });
 
     /// <summary>The fixture downloaded once (left in the temp folder for the test run).</summary>
-    public static (WikiDownloadResult Result, string Folder, GuidebookData Data) Downloaded => Shared.Value;
+    public static (Result Result, string Folder, GuidebookData Data) Downloaded => Shared.Value;
 }

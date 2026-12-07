@@ -39,11 +39,12 @@ public static class CompactContainer
 
     /// <summary>
     /// Whether the carried storage <paramref name="storage"/> has a panel among <paramref name="storages"/> with the bar <paramref name="bar"/>
-    /// (<see cref="StorageColumn.Panels"/>): a worn belt of seven slots or fewer has none (the bar is it), nor has a storage whose contents tg hides.
+    /// (<see cref="StorageColumn.Panels"/>): every storage has one but a storage whose contents tg hides; a worn belt's, opened here, holds all its
+    /// slots, though the inventory lists only those past the bar's seven cells.
     /// Read from the session's models as they are now, not from the HUD's last frame, so a container listed this frame counts.
     /// </summary>
     public static bool HasPanel(IReadOnlyList<CarriedStorage> storages, HotbarModel bar, long storage)
-        => storage != 0 && StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar)).Exists(p => p.Storage == storage);
+        => storage != 0 && StorageColumn.Panels(storages, StorageColumn.BeltOnBar(bar), storage).Exists(p => p.Storage == storage);
 
     /// <summary>
     /// The storage the view keeps open (<paramref name="storage"/>, 0 for none): while it has a panel among this frame's <paramref name="panels"/> on

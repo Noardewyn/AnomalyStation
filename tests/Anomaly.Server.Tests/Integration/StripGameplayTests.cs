@@ -255,7 +255,8 @@ public class StripGameplayTests(ITestOutputHelper output)
         float equipDelay = In(w, () => shoes.equip_delay_other);
         Assert.Null(ByKey(content, "slot:shoes").Tooltip); // empty again
         ByKey(content, "slot:shoes").OnClick();
-        w.Run(2);
+        for (int i = 0; i < Second / 2 && !carolTexts.Any(t => t.Html.Contains(aliceName + " tries to put", StringComparison.Ordinal)); i++)
+            w.Run(1); // as for taking them off: a busy tick queues the act to SSverb_manager's next fire
         Assert.Contains(carolTexts, t => t.Html.Contains(aliceName + " tries to put", StringComparison.Ordinal));
         Assert.Null(In(w, () => bobMob.shoes));
         w.Run((int)(equipDelay * 2) + Second);

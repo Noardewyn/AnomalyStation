@@ -52,8 +52,8 @@ public static class HintExtras
     }
 
     /// <summary>
-    /// The held item's own lines: tg's activate in hand (the label tg's screentip gives the item hovered in hand, else "Use" where its type or a component
-    /// has an <c>attack_self</c>), tg's alt-click on it (likewise, else "Alt use" where it has a <c>click_alt</c>), and whether tg's quick equip would put
+    /// The held item's own lines: tg's activate in hand (the label tg's screentip gives the item hovered in hand, else "Eat" or "Drink" where the use
+    /// in hand consumes it, else "Use" where its type or a component has an <c>attack_self</c>), tg's alt-click on it (likewise, else "Alt use" where it has a <c>click_alt</c>), and whether tg's quick equip would put
     /// it somewhere (a human's only: tg's quick-equip key is the human's). Nulls and false with an empty active hand.
     /// </summary>
     public static (string Use, string Alt, bool Equips) Held(mob_living user)
@@ -62,6 +62,9 @@ public static class HintExtras
             return (null, null, false);
         DmList context = Context(item, user, item);
         string use = Label(context, SCREENTIP_CONTEXT_LMB);
+        // DV723: the use in hand eats held food and drinks from an open drink (tg's click on oneself), which no attack_self names
+        if (use == null && ClientSeam.HeldUseOf(item) == HeldUse.OnSelf)
+            use = IS_EDIBLE(item) ? I18n.T("Eat") : I18n.T("Drink");
         if (use == null && (InertSeam.TgDefiningClass(item, "attack_self") is Type self && self != typeof(obj_item) || ActsOnAttackSelf(item)))
             use = I18n.T("Use");
         // DEVIATION(DV764): tg's line, else the click's written name; none where its tg proc does nothing now; else the generic "Alt use"

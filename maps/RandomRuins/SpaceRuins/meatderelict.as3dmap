@@ -1,0 +1,1180 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/meatderelict.dmm tg 1d99bd7f
+size 40 40 1
+chunk 32
+default /turf/closed/mineral/random/low_chance | /area/ruin/space
+
+[chunk 1 1 1]
+4,32: /turf/closed/mineral/random | /area/ruin/space
+5,32: /turf/closed/mineral/random | /area/ruin/space
+6,32: /turf/closed/mineral/random | /area/ruin/space
+7,32: /turf/closed/mineral/random | /area/ruin/space
+8,32: /turf/closed/mineral/random | /area/ruin/space
+9,32: /turf/closed/mineral/random | /area/ruin/space
+12,32: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,32: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,32: /obj/effect/decal/cleanable/glass | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/powered/biooutpost
+15,32: /obj/structure/chair/comfy/black | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,32: /obj/effect/decal/cleanable/glass | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/powered/biooutpost
+17,32: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,32: /obj/machinery/door/airlock/vault | /obj/item/grown/bananapeel | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,32: /obj/effect/spawner/structure/window/hollow/reinforced/plasma/end{dir = 4} | /obj/structure/sign/warning/electric_shock/directional/west | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+26,32: /obj/machinery/door/airlock/engineering | /obj/structure/cable | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+27,32: /obj/effect/spawner/structure/window/hollow/reinforced/plasma/end{dir = 8} | /obj/structure/sign/warning/electric_shock/directional/east | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+28,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,32: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,32: /obj/machinery/light/dim/directional/north | /obj/lightning_thrower | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+31,32: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+32,32: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+4,31: /turf/closed/mineral/random | /area/ruin/space
+5,31: /turf/closed/mineral/random | /area/ruin/space
+6,31: /turf/closed/mineral/random | /area/ruin/space
+7,31: /turf/closed/mineral/random | /area/ruin/space
+8,31: /turf/closed/mineral/random | /area/ruin/space
+9,31: /turf/closed/mineral/random | /area/ruin/space
+12,31: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,31: /obj/item/fakeartefact | /obj/structure/table/wood/fancy/orange | /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+14,31: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+15,31: /obj/structure/table/wood | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/item/storage/fancy/rollingpapers | /obj/item/paper/pamphlet/cybernetics | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+16,31: /obj/structure/table/wood | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/item/storage/fancy/cigarettes/cigpack_mindbreaker | /obj/machinery/light/directional/east | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+17,31: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+19,31: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,31: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,31: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,31: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,31: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,31: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,31: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 1} | /obj/effect/turf_decal/trimline/yellow/filled/warning{dir = 1} | /obj/machinery/computer/old | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+26,31: /obj/structure/cable | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /obj/effect/turf_decal/trimline/yellow/filled/warning{dir = 1} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+27,31: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 4} | /obj/effect/turf_decal/trimline/yellow/filled/warning{dir = 1} | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+28,31: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/machinery/door/airlock/engineering | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+29,31: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,31: /obj/effect/turf_decal/trimline/yellow/filled/end{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,31: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+32,31: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+4,30: /turf/closed/mineral/random | /area/ruin/space
+5,30: /turf/closed/mineral/random | /area/ruin/space
+6,30: /turf/closed/mineral/random | /area/ruin/space
+7,30: /turf/closed/mineral/random | /area/ruin/space
+8,30: /turf/closed/mineral/random | /area/ruin/space
+9,30: /turf/closed/mineral/random | /area/ruin/space
+12,30: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,30: /obj/structure/table/wood/fancy/orange | /obj/item/ai_module/law/core/full/ten_commandments | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+14,30: /obj/effect/turf_decal/siding/wood | /obj/effect/decal/cleanable/blood/splatter | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+15,30: /obj/effect/turf_decal/siding/wood | /obj/effect/decal/cleanable/glass | /obj/structure/chair/office{dir = 1} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+16,30: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+17,30: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+19,30: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,30: /obj/effect/mob_spawn/corpse/human/scientist | /obj/effect/decal/cleanable/glass | /obj/machinery/light/small/dim/directional/west | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,30: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,30: /obj/structure/showcase/horrific_experiment | /obj/machinery/light/small/dim/directional/east | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,30: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,30: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,30: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 8} | /obj/structure/chair/office{dir = 1} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+26,30: /obj/structure/cable | /obj/effect/turf_decal/tile/yellow/half/contrasted | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+27,30: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+28,30: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,30: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,30: /obj/effect/turf_decal/trimline/yellow/filled/end | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,30: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+32,30: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+4,29: /turf/closed/mineral/random | /area/ruin/space
+5,29: /turf/closed/mineral/random | /area/ruin/space
+6,29: /turf/closed/mineral/random | /area/ruin/space
+7,29: /turf/closed/mineral/random | /area/ruin/space
+8,29: /turf/closed/mineral/random | /area/ruin/space
+9,29: /turf/closed/mineral/random | /area/ruin/space
+12,29: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,29: /obj/structure/table/wood/fancy/orange | /obj/item/food/pancakes/chocolatechip | /obj/item/toy/figure/cargotech{pixel_y = 12} | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+14,29: /mob/living/basic/living_floor/white | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+15,29: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/biooutpost
+16,29: /obj/effect/spawner/random/vending/snackvend | /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+17,29: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+19,29: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,29: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,29: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,29: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,29: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,29: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,29: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,29: /obj/machinery/power/rtg/old_station | /obj/structure/cable | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/machinery/light/small/directional/south | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+27,29: /obj/machinery/power/rtg/old_station | /obj/structure/cable | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+28,29: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,29: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,29: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,29: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+32,29: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+12,28: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,28: /obj/structure/table/wood/fancy/orange | /obj/effect/spawner/random/exotic/technology | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+14,28: /obj/effect/decal/cleanable/blood/tracks | /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/biooutpost
+15,28: /obj/effect/turf_decal/tile/purple | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/biooutpost
+16,28: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+17,28: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,28: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,28: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,28: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,28: /obj/structure/puzzle_blockade/meat{id = "md_heart"} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,28: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,28: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,28: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,28: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,28: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,28: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+28,28: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,28: /obj/structure/puzzle_blockade{id = "md_toeng"} | /obj/effect/turf_decal/stripes/full | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,28: /obj/structure/puzzle_blockade{id = "md_toeng"} | /obj/effect/turf_decal/stripes/full | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,28: /obj/structure/puzzle_blockade{id = "md_toeng"} | /obj/effect/turf_decal/stripes/full | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+32,28: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+4,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+6,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+7,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+12,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,27: /obj/machinery/door/puzzle/keycard{puzzle_id = "md_director"; name = "Directors Office"} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/biooutpost
+15,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+16,27: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,27: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,27: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,27: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,27: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,27: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,27: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,27: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,27: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,27: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,27: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,27: /obj/structure/mecha_wreckage/ripley | /turf/open/indestructible{icon_state = "recharge_floor"} | /area/ruin/space/has_grav/powered/biooutpost
+28,27: /obj/structure/mecha_wreckage/ripley | /obj/structure/window/spawner/directional/east | /turf/open/indestructible{icon_state = "recharge_floor"} | /area/ruin/space/has_grav/powered/biooutpost
+29,27: /obj/structure/broken_flooring/corner/always_floorplane{dir = 4} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+30,27: /obj/structure/broken_flooring/side/always_floorplane{dir = 8} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+31,27: /obj/structure/broken_flooring/side/always_floorplane{dir = 8} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+32,27: /obj/structure/broken_flooring/side/always_floorplane{dir = 8} | /obj/machinery/light/small/dim/directional/north | /obj/effect/spawner/random/vending/colavend | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+4,26: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,26: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+6,26: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+7,26: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+8,26: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+9,26: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+12,26: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,26: /obj/structure/table | /obj/item/storage/box/petridish | /obj/item/healthanalyzer | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,26: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+15,26: /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/broken/directional/north | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,26: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,26: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,26: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,26: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,26: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,26: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,26: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,26: /obj/structure/broken_flooring/corner/always_floorplane{dir = 4} | /obj/structure/sign/warning/directional/west | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+28,26: /obj/structure/broken_flooring/side/always_floorplane{dir = 8} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+29,26: /obj/structure/broken_flooring/side/always_floorplane{dir = 1} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+30,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+31,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+32,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+4,25: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,25: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+6,25: /mob/living/basic/living_floor/white | /obj/item/flashlight | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+7,25: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+8,25: /mob/living/basic/living_floor/white | /obj/effect/spawner/random/structure/chair_flipped | /obj/effect/gibspawner/generic | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+9,25: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,25: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+11,25: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+12,25: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,25: /obj/machinery/photocopier/prebuilt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,25: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+15,25: /obj/structure/sign/warning/biohazard/directional/east | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,25: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,25: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,25: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,25: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,25: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,25: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,25: /obj/structure/broken_flooring/side/always_floorplane{dir = 4} | /obj/machinery/light/small/directional/west | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+28,25: /obj/structure/broken_flooring/side/always_floorplane | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+29,25: /mob/living/basic/living_floor | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+30,25: /obj/structure/broken_flooring/side/always_floorplane{dir = 4} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+31,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+32,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+4,24: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,24: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+6,24: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+7,24: /obj/effect/mob_spawn/corpse/human/scientist | /obj/item/keycard/meatderelict/director | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+8,24: /mob/living/basic/living_floor/white | /obj/machinery/light/small/dim/directional/east | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+9,24: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,24: /obj/structure/window/spawner/directional/west | /obj/structure/window/spawner/directional/north | /obj/effect/gibspawner/generic | /mob/living/basic/living_limb_flesh | /mob/living/basic/living_limb_flesh | /obj/structure/window/spawner/directional/east | /turf/open/floor/circuit{baseturfs = /turf/open/indestructible/plating} | /area/ruin/space/has_grav/powered/biooutpost
+11,24: /obj/machinery/computer/old | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/structure/sign/poster/official/random/directional/north | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,24: /obj/structure/window/spawner/directional/north | /obj/structure/window/spawner/directional/east | /obj/structure/window/spawner/directional/south | /obj/structure/window/spawner/directional/west | /obj/effect/gibspawner/generic | /mob/living/basic/living_limb_flesh | /turf/open/floor/circuit{baseturfs = /turf/open/indestructible/plating} | /area/ruin/space/has_grav/powered/biooutpost
+13,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/mob_spawn/corpse/human/scientist | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+15,24: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,24: /obj/machinery/door/puzzle/meatderelict | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,24: /obj/machinery/door/airlock/vault{name = "Teleportation Research"} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,24: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,24: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,24: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,24: /mob/living/basic/meteor_heart/opens_puzzle_door{id = "md_heart"; name = "tumor heart"} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,24: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,24: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,24: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,24: /obj/machinery/door/airlock/vault{name = "Teleportation Research"} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,24: /obj/machinery/door/puzzle/meatderelict | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,24: /obj/structure/broken_flooring/side/always_floorplane{dir = 4} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+28,24: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+29,24: /obj/structure/broken_flooring/side/always_floorplane{dir = 8} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+30,24: /obj/structure/chair/office | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+31,24: /obj/structure/broken_flooring/singular{dir = 1} | /obj/structure/table | /obj/item/food/strawberryicecreamsandwich | /obj/item/food/strawberryicecreamsandwich | /obj/item/food/strawberryicecreamsandwich | /obj/item/food/strawberryicecreamsandwich | /obj/structure/closet/mini_fridge | /obj/structure/broken_flooring/singular/always_floorplane{dir = 1} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+32,24: /obj/structure/broken_flooring/side/always_floorplane{dir = 1} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+4,23: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,23: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+6,23: /mob/living/basic/living_floor/white | /obj/effect/gibspawner/generic | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+7,23: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+8,23: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+9,23: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/blood/innards | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+15,23: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /obj/structure/sign/warning/directional/east | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,23: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,23: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,23: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,23: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,23: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,23: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,23: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,23: /obj/structure/sign/warning/biohazard/directional/west | /obj/structure/broken_flooring/corner/always_floorplane{dir = 1} | /obj/item/kirbyplants/random/dead | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+28,23: /obj/structure/broken_flooring/side/always_floorplane{dir = 1} | /obj/structure/filingcabinet/chestdrawer | /obj/item/keycard/meatderelict/engpost | /obj/item/food/candy | /obj/item/food/candy | /obj/item/food/candy_corn | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+29,23: /obj/structure/broken_flooring/side/always_floorplane{dir = 1} | /obj/structure/table | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/refreshing_beverage{pixel_x = 16} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+30,23: /obj/structure/broken_flooring/side/always_floorplane{dir = 1} | /obj/structure/table | /obj/item/paper/crumpled/fluff/meatderelict/fridge | /obj/item/pen{pixel_x = 12} | /obj/structure/sign/poster/random/directional/south | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+31,23: /obj/structure/broken_flooring/corner/always_floorplane | /obj/structure/table | /obj/item/flashlight/lamp | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+32,23: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+1,22: /turf/template_noop | /area/template_noop
+4,22: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,22: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+6,22: /obj/structure/broken_flooring/plating/directional/east | /obj/effect/spawner/random/structure/chair_flipped | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+7,22: /obj/effect/gibspawner/generic | /obj/item/mop | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+8,22: /obj/item/crowbar | /obj/structure/broken_flooring/plating/directional/north | /obj/item/reagent_containers/cup/bucket | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+9,22: /obj/structure/barricade/wooden/crude | /obj/machinery/door/airlock/science/glass{name = "Janitorial Closet"} | /obj/effect/mapping_helpers/airlock_note_placer{note_info = "DO NOT ENTER!!!"} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,22: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,22: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,22: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,22: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,22: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+15,22: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/structure/sign/poster/official/random/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,22: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,22: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,22: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,22: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,22: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,22: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,22: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,22: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,22: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,22: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,22: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,22: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+28,22: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+29,22: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+30,22: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+31,22: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+32,22: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+4,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+6,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+7,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+8,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+9,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,21: /obj/structure/window/spawner/directional/west | /obj/structure/window/spawner/directional/east | /obj/structure/window/spawner/directional/south | /obj/effect/gibspawner/generic | /turf/open/floor/circuit{baseturfs = /turf/open/indestructible/plating} | /area/ruin/space/has_grav/powered/biooutpost
+11,21: /mob/living/basic/living_limb_flesh | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,21: /obj/structure/window/spawner/directional/north | /obj/structure/window/spawner/directional/east | /obj/structure/window/spawner/directional/south | /obj/effect/gibspawner/generic | /mob/living/basic/living_limb_flesh | /turf/open/floor/circuit{baseturfs = /turf/open/indestructible/plating} | /area/ruin/space/has_grav/powered/biooutpost
+13,21: /obj/machinery/computer/old{dir = 1} | /obj/machinery/light/cold/dim/directional/south | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,21: /obj/structure/window/spawner/directional/west | /obj/structure/window/spawner/directional/east | /obj/structure/window/spawner/directional/south | /obj/structure/window/spawner/directional/north | /obj/effect/gibspawner/generic | /turf/open/floor/circuit{baseturfs = /turf/open/indestructible/plating} | /area/ruin/space/has_grav/powered/biooutpost
+15,21: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,21: /obj/structure/sign/directions/security/directional/south{pixel_y = 0} | /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,21: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,21: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,21: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,21: /obj/structure/meateor_fluff/eyeball | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,21: /obj/structure/showcase/horrific_experiment | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+27,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+28,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+29,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+30,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+31,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+32,21: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+4,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+6,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+7,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+10,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+11,20: /obj/machinery/door/airlock/science/glass | /obj/effect/mapping_helpers/airlock/welded | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,20: /turf/closed/mineral/random/stationside/asteroid{baseturfs = /turf/open/indestructible/white} | /area/ruin/space/has_grav/powered/biooutpost
+16,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+17,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,20: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,20: /obj/machinery/door/airlock/vault{name = "Teleportation Research"} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,20: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+26,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+27,20: /obj/machinery/computer/operating | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+28,20: /obj/structure/table/optable | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+29,20: /obj/structure/bodycontainer/morgue{dir = 2} | /obj/effect/mob_spawn/corpse/human/damaged | /obj/machinery/light/cold/dim/directional/north | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+30,20: /obj/structure/bodycontainer/morgue{dir = 2} | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+31,20: /obj/structure/bodycontainer/morgue{dir = 2} | /obj/item/knife/combat/survival | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+32,20: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+3,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+4,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,19: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/machinery/chem_dispenser | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+6,19: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/table | /obj/item/storage/box/beakers | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+7,19: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/structure/table | /obj/item/reagent_containers/cup/beaker/meta | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+8,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,19: /obj/structure/broken_flooring/pile/always_floorplane | /obj/structure/table | /obj/machinery/microwave | /obj/machinery/light/broken/directional/west | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+10,19: /obj/structure/table | /obj/item/plate/large | /obj/effect/spawner/random/food_or_drink/donkpockets | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+11,19: /mob/living/basic/living_floor/white | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/tracks | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+12,19: /obj/structure/broken_flooring/plating/directional/west | /obj/item/crowbar | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+13,19: /obj/structure/broken_flooring/pile/always_floorplane | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+14,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,19: /turf/closed/mineral/random/stationside/asteroid{baseturfs = /turf/open/indestructible/white} | /area/ruin/space/has_grav/powered/biooutpost
+16,19: /turf/closed/mineral/random/stationside/asteroid{baseturfs = /turf/open/indestructible/white} | /area/ruin/space/has_grav/powered/biooutpost
+17,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+18,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,19: /obj/machinery/door/puzzle/meatderelict | /obj/effect/turf_decal/stripes/corner | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+26,19: /obj/structure/filingcabinet/chestdrawer | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+27,19: /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+28,19: /obj/effect/decal/cleanable/blood/tracks | /mob/living/basic/zombie | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+29,19: /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+30,19: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+31,19: /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+32,19: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+3,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+4,18: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+5,18: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+6,18: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/structure/chair/office/light{dir = 1} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+7,18: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/table | /obj/item/assembly/igniter | /obj/item/assembly/igniter | /obj/item/assembly/igniter | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+8,18: /obj/effect/spawner/structure/window/hollow/end | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+9,18: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+10,18: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+11,18: /mob/living/basic/living_floor/white | /obj/effect/decal/cleanable/blood/tracks | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+12,18: /obj/structure/broken_flooring/pile/always_floorplane{dir = 8} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+13,18: /obj/effect/mob_spawn/corpse/human/scientist | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+14,18: /obj/effect/spawner/structure/window/hollow/middle{dir = 4} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+15,18: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,18: /obj/machinery/light/cold/dim/directional/east | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+17,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,18: /obj/effect/turf_decal/tile/red/anticorner/contrasted{dir = 1} | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+19,18: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 1} | /obj/structure/chair/office{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+20,18: /obj/structure/sign/warning/biohazard/directional/north | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 1} | /obj/structure/table/reinforced | /obj/item/book/manual/wiki/security_space_law | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+21,18: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/tile/red/anticorner/contrasted{dir = 4} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+22,18: /obj/structure/puzzle_blockade{id = "md_armory"} | /obj/effect/turf_decal/stripes/full | /obj/structure/sign/warning/directional/north | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,18: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/end{dir = 1} | /obj/structure/rack | /obj/item/gun/ballistic/automatic/wt550{pin = /obj/item/firing_pin/explorer} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+24,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+26,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+27,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+28,18: /obj/machinery/door/airlock/grunge{id_tag = "md_morgue"} | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock_note_placer{note_info = "Reminder for medbay staff to not stick failed and active experiments in the morgue."} | /turf/open/indestructible/white{icon_state = "showroomfloor"} | /area/ruin/space/has_grav/powered/biooutpost
+29,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+30,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+31,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+32,18: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+3,17: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+4,17: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/light/cold/dim/directional/west | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+5,17: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+6,17: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+7,17: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+8,17: /obj/structure/door_assembly/door_assembly_science | /obj/effect/mapping_helpers/broken_floor | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+9,17: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,17: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,17: /obj/effect/decal/cleanable/blood/tracks | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,17: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+13,17: /obj/effect/decal/cleanable/glass | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+14,17: /obj/structure/grille/broken | /obj/effect/decal/cleanable/glass | /obj/structure/window/spawner/directional/east | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+15,17: /mob/living/basic/living_floor/white | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+16,17: /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+17,17: /obj/machinery/door/airlock/security | /obj/effect/turf_decal/tile/purple/half/contrasted{dir = 8} | /turf/open/indestructible{icon_state = "whitehall"; dir = 8} | /area/ruin/space/has_grav/powered/biooutpost
+18,17: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+19,17: /obj/effect/turf_decal/tile/red/diagonal_centre | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+20,17: /obj/effect/turf_decal/tile/red/diagonal_centre | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+21,17: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 4} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+22,17: /obj/structure/puzzle_blockade{id = "md_armory"} | /obj/effect/turf_decal/stripes/full | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,17: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/rack | /obj/item/ammo_box/magazine/wt550m9 | /obj/item/ammo_box/magazine/wt550m9{pixel_x = 6; pixel_y = 6} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+24,17: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,17: /obj/effect/turf_decal/siding/blue{dir = 9} | /obj/machinery/vending/medical{shut_up = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+26,17: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,17: /obj/effect/turf_decal/siding/blue{dir = 1} | /obj/structure/sign/poster/official/random/directional/north | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+28,17: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+29,17: /obj/effect/turf_decal/siding/blue{dir = 1} | /obj/machinery/button/door/directional/north{normaldoorcontrol = 1; specialfunctions = 4; id = "md_morgue"} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+30,17: /obj/effect/turf_decal/siding/blue{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+31,17: /obj/effect/turf_decal/siding/blue{dir = 5} | /obj/structure/bed/medical/anchored{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+32,17: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+3,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+4,16: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+5,16: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+6,16: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+7,16: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+8,16: /obj/effect/spawner/structure/window/hollow/end{dir = 1} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+9,16: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+10,16: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+11,16: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/tracks | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,16: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+13,16: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+14,16: /obj/effect/spawner/structure/window/hollow/middle{dir = 4} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+15,16: /obj/effect/turf_decal/tile/purple/half/contrasted | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,16: /obj/effect/turf_decal/tile/purple/anticorner/contrasted | /obj/structure/sign/departments/security/directional/east | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+17,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,16: /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /obj/structure/table/reinforced | /obj/item/grenade/flashbang | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+19,16: /obj/effect/turf_decal/tile/red/diagonal_centre | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+20,16: /obj/effect/turf_decal/tile/red/diagonal_centre | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+21,16: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 4} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+22,16: /obj/structure/puzzle_blockade{id = "md_armory"} | /obj/effect/turf_decal/stripes/full | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,16: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/rack | /obj/item/storage/medkit/brute | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+24,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,16: /obj/effect/turf_decal/siding/blue{dir = 8} | /obj/structure/table | /obj/structure/window/spawner/directional/north | /obj/effect/spawner/random/medical/supplies | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+26,16: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,16: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+28,16: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+29,16: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+30,16: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+31,16: /obj/effect/turf_decal/siding/blue{dir = 4} | /obj/machinery/iv_drip | /obj/machinery/light/cold/directional/east | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+32,16: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+3,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+4,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,15: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/structure/rack | /obj/structure/window/reinforced/spawner/directional/north | /obj/item/grenade/chem_grenade/cleaner | /obj/item/grenade/chem_grenade/cleaner | /obj/item/grenade/chem_grenade/cleaner | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+6,15: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line | /obj/structure/rack | /obj/structure/sign/warning/chem_diamond/directional/south | /obj/machinery/door/window/left/directional/north | /obj/item/grenade/chem_grenade/large | /obj/item/grenade/chem_grenade/adv_release{pixel_x = 8} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+7,15: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/structure/closet/secure_closet/chemical | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+8,15: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+9,15: /obj/structure/broken_flooring/pile/always_floorplane{dir = 8} | /obj/structure/broken_flooring/plating/directional/east | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+10,15: /mob/living/basic/living_floor/white | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+11,15: /obj/effect/decal/cleanable/blood/tracks | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,15: /obj/structure/broken_flooring/plating/directional/east | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+13,15: /obj/structure/broken_flooring/pile/always_floorplane{dir = 1} | /obj/structure/broken_flooring/plating/directional/north | /obj/machinery/light/cold/dim/directional/east | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+14,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+16,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+17,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,15: /obj/effect/turf_decal/tile/red/anticorner/contrasted{dir = 8} | /obj/structure/table/reinforced | /obj/item/storage/box/handcuffs | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+19,15: /obj/effect/turf_decal/tile/red/half/contrasted | /obj/structure/chair/office{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+20,15: /obj/effect/turf_decal/tile/red/half/contrasted | /obj/machinery/computer/old{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+21,15: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/tile/red/anticorner/contrasted | /obj/structure/chair{dir = 1} | /obj/item/restraints/handcuffs | /obj/machinery/light/warm/directional/south | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+22,15: /obj/structure/puzzle_blockade{id = "md_armory"} | /obj/effect/turf_decal/stripes/full | /obj/machinery/puzzle/keycardpad/directional/south{id = "md_armory"; name = "armory authentication pad"; queue_size = 5} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,15: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/stripes/end | /obj/structure/rack | /obj/item/climbing_hook | /obj/item/extinguisher | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+24,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,15: /obj/effect/turf_decal/siding/blue{dir = 8} | /obj/structure/table | /obj/machinery/light/cold/directional/west | /obj/effect/spawner/random/medical/supplies | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+26,15: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,15: /obj/structure/table | /obj/item/pen/fourcolor | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+28,15: /obj/structure/chair/office/light | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+29,15: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+30,15: /obj/effect/turf_decal/siding/blue/corner | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+31,15: /obj/effect/turf_decal/siding/blue{dir = 6} | /obj/structure/bed/medical/anchored{dir = 1} | /obj/structure/sign/poster/official/random/directional/south | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+32,15: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+1,14: /turf/template_noop | /area/template_noop
+4,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space
+5,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space
+6,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space
+7,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space
+8,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+11,14: /obj/machinery/door/airlock/science | /obj/effect/turf_decal/tile/purple/fourcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,14: /obj/structure/closet/l3closet/scientist | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,14: /obj/structure/closet/l3closet/scientist | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+17,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+19,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+20,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+21,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+22,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+23,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+24,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,14: /obj/effect/turf_decal/siding/blue{dir = 10} | /obj/structure/table | /obj/effect/spawner/random/medical/supplies | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+26,14: /obj/effect/turf_decal/siding/blue/corner | /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,14: /obj/effect/turf_decal/siding/blue | /obj/structure/table | /obj/item/paper_bin | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+28,14: /obj/effect/turf_decal/siding/blue | /obj/machinery/modular_computer/preset/civilian{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+29,14: /obj/effect/turf_decal/siding/blue | /obj/structure/table | /obj/item/storage/medkit/brute | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+30,14: /obj/effect/turf_decal/siding/blue{dir = 6} | /obj/effect/spawner/surgery_tray/full/deployed | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+31,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+32,14: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+1,13: /turf/template_noop | /area/template_noop
+9,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,13: /obj/structure/window/reinforced/spawner/directional/east | /mob/living/basic/rabbit | /obj/structure/flora/bush/fullgrass/style_random | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/biooutpost
+11,13: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,13: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/structure/table | /obj/item/petri_dish/random | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,13: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/structure/table | /obj/structure/microscope | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,13: /obj/effect/turf_decal/siding/red | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/structure/sign/poster/random/directional/west | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,13: /obj/effect/turf_decal/siding/red | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/machinery/light/cold/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+17,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,13: /obj/machinery/vending/coffee | /obj/effect/turf_decal/siding/purple{dir = 9} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+19,13: /obj/structure/chair/sofa/bench/right | /obj/effect/mob_spawn/corpse/human/scientist{brute_damage = 100; corpse_description = "They were shot in the head, and heart."} | /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+20,13: /obj/structure/chair/sofa/bench | /obj/effect/turf_decal/siding/purple{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+21,13: /obj/structure/chair/sofa/bench | /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/machinery/light/cold/directional/north | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+22,13: /obj/structure/chair/sofa/bench/left | /obj/effect/turf_decal/siding/purple{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,13: /obj/item/kirbyplants/organic/plant12 | /obj/effect/turf_decal/siding/purple{dir = 5} | /obj/structure/sign/directions/engineering/directional/east | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+24,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+26,13: /obj/machinery/door/airlock/medical | /obj/effect/turf_decal/siding/blue{dir = 8} | /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+28,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+29,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+30,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+31,13: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+32,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+1,12: /turf/template_noop | /area/template_noop
+8,12: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,12: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,12: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/flora/bush/fullgrass/style_random | /obj/item/food/grown/carrotlike/carrot{preserved_food = 1} | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/biooutpost
+11,12: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,12: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,12: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+14,12: /obj/machinery/door/airlock/science | /obj/effect/turf_decal/tile/purple/fourcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+15,12: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+16,12: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+17,12: /obj/structure/puzzle_blockade{id = "md_tosci"} | /obj/effect/turf_decal/stripes/full | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+18,12: /obj/effect/turf_decal/siding/purple{dir = 8} | /obj/item/ammo_casing/c45/spent | /obj/item/ammo_casing/c45/spent | /obj/item/ammo_casing/c45/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+19,12: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+20,12: /obj/effect/mob_spawn/corpse/human/scientist{brute_damage = 100; corpse_description = "They were shot in the head, and heart."} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+21,12: /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+22,12: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,12: /obj/effect/turf_decal/siding/purple/corner{dir = 4} | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+24,12: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/item/ammo_casing/c357/spent | /obj/item/ammo_casing/c357/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+25,12: /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/item/ammo_casing/c357/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+26,12: /obj/effect/turf_decal/siding/purple/corner{dir = 4} | /obj/effect/turf_decal/siding/purple/corner{dir = 1} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,12: /obj/effect/turf_decal/siding/purple{dir = 5} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+28,12: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+29,12: /obj/structure/closet/emcloset/anchored | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,12: /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,12: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+32,12: /obj/structure/broken_flooring/pile/always_floorplane{dir = 1} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+5,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+6,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+7,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,11: /obj/machinery/iv_drip | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/siding/purple{dir = 6} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+10,11: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,11: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,11: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/machinery/light/cold/dim/directional/east | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,11: /obj/machinery/door/airlock/security/glass | /obj/effect/turf_decal/siding/red{dir = 1} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+17,11: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,11: /obj/structure/sign/directions/science/directional/west | /obj/effect/turf_decal/siding/purple{dir = 8} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+19,11: /obj/item/ammo_casing/spent | /obj/item/ammo_casing/spent | /obj/item/ammo_casing/c45/spent | /obj/item/ammo_casing/c45/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+20,11: /obj/item/ammo_casing/spent | /obj/item/ammo_casing/spent | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+21,11: /obj/item/ammo_casing/spent | /obj/item/ammo_casing/spent | /obj/effect/decal/cleanable/blood/tracks | /obj/item/ammo_casing/c45/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+22,11: /obj/item/ammo_casing/spent | /obj/item/ammo_casing/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,11: /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_machine | /obj/machinery/vending/snack/orange | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+24,11: /obj/effect/mob_spawn/corpse/human/scientist{brute_damage = 100; corpse_description = "They were shot in the head, and heart."} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+25,11: /obj/item/ammo_casing/c357/spent | /obj/item/ammo_casing/c357/spent | /obj/item/ammo_casing/c357/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+26,11: /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,11: /obj/effect/turf_decal/siding/purple/corner | /obj/effect/turf_decal/siding/purple/corner{dir = 4} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+28,11: /obj/machinery/door/airlock/engineering | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+29,11: /obj/effect/spawner/random/engineering/flashlight | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,11: /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,11: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+32,11: /obj/lightning_thrower | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+4,10: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,10: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+6,10: /obj/structure/closet/secure_closet/chemical | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+7,10: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,10: /obj/structure/fluff/empty_cryostasis_sleeper{name = "broken genetics device"; desc = "Depowered and broken, this machine no longer serves its purpose."} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/siding/purple{dir = 6} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+9,10: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,10: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,10: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,10: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,10: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,10: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+15,10: /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,10: /obj/item/instrument/piano_synth/headphones | /obj/structure/table | /obj/machinery/puzzle/button/directional/north{used = 1} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+17,10: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+18,10: /obj/effect/turf_decal/siding/purple{dir = 8} | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+19,10: /obj/item/ammo_casing/c45/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+20,10: /obj/effect/decal/cleanable/dirt | /obj/item/ammo_casing/c45/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+21,10: /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /obj/item/ammo_casing/c45/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+22,10: /obj/effect/decal/cleanable/blood/tracks{dir = 5} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,10: /obj/effect/turf_decal/siding/purple/corner | /obj/item/ammo_casing/shotgun/buckshot/spent | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+24,10: /obj/effect/turf_decal/siding/purple | /obj/effect/decal/cleanable/blood/splatter | /obj/item/scalpel{pixel_y = 16; pixel_x = 4} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+25,10: /obj/effect/turf_decal/siding/purple | /obj/structure/table/reinforced/rglass | /obj/item/storage/fancy/coffee_cart_rack | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+26,10: /obj/effect/turf_decal/siding/purple | /obj/machinery/light/cold/directional/south | /obj/structure/table/reinforced/rglass | /obj/item/reagent_containers/cup/glass/coffee_cup{pixel_y = 3} | /obj/item/reagent_containers/cup/glass/coffee_cup{pixel_y = 6} | /obj/item/reagent_containers/cup/glass/coffee_cup | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+27,10: /obj/effect/turf_decal/siding/purple{dir = 6} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /obj/structure/table/reinforced/rglass | /obj/machinery/coffeemaker | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+28,10: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+29,10: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,10: /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,10: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+32,10: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+4,9: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,9: /obj/structure/rack | /obj/item/reagent_containers/cup/bottle/mutagen | /obj/item/reagent_containers/cup/bottle/mutagen | /obj/item/reagent_containers/cup/bottle/mutagen | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+6,9: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+7,9: /obj/machinery/door/airlock/science | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+8,9: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+9,9: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,9: /obj/effect/decal/cleanable/blood/tracks{dir = 9} | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,9: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,9: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,9: /obj/machinery/door/airlock/security | /obj/effect/turf_decal/siding/red{dir = 8} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+14,9: /obj/item/ammo_casing/spent | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+15,9: /obj/structure/chair/office | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,9: /obj/structure/table | /obj/item/toy/figure/secofficer | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+17,9: /obj/effect/spawner/structure/window/reinforced/shuttle/indestructible | /obj/effect/decal/cleanable/blood/splatter/over_window | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+18,9: /obj/effect/turf_decal/siding/purple{dir = 10} | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+19,9: /obj/structure/reagent_dispensers/water_cooler | /obj/effect/turf_decal/stripes/corner | /obj/effect/turf_decal/siding/purple | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+20,9: /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/siding/purple | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+21,9: /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/siding/purple | /obj/machinery/light/cold/dim/directional/south | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+22,9: /obj/effect/decal/cleanable/blood/tracks | /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/siding/purple | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+23,9: /obj/structure/table | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/turf_decal/siding/purple{dir = 6} | /obj/structure/sign/directions/engineering/directional/east | /obj/effect/spawner/random/bureaucracy/pen | /obj/item/paper/crumpled/fluff/meatderelict/shieldgens | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+24,9: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+25,9: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+26,9: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+27,9: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+28,9: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+29,9: /obj/item/storage/toolbox/mechanical | /obj/structure/table | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,9: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,9: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+32,9: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+4,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,8: /obj/structure/rack | /obj/item/reagent_containers/cup/bottle/flash_powder | /obj/item/reagent_containers/cup/bottle/lithium | /obj/item/reagent_containers/cup/bottle/nitrogen | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+6,8: /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+7,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,8: /obj/structure/fluff/empty_cryostasis_sleeper{name = "broken genetics device"; desc = "Depowered and broken, this machine no longer serves its purpose."} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/turf_decal/siding/purple{dir = 5} | /obj/structure/sign/warning/chem_diamond/directional/west | /obj/structure/sign/warning/directional/south | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+9,8: /obj/effect/decal/cleanable/blood/tracks{dir = 9} | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,8: /obj/machinery/button/door/directional/south{normaldoorcontrol = 1; specialfunctions = 4; id = "md_scis"; name = "safety lock control"} | /obj/effect/decal/cleanable/blood/tracks{dir = 6} | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,8: /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+12,8: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+13,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,8: /obj/structure/filingcabinet/chestdrawer | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+15,8: /obj/structure/table | /obj/item/plate | /obj/item/food/burger/cheese | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/machinery/light/small/broken/directional/south | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,8: /obj/structure/table | /obj/item/flashlight/lamp | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+17,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+19,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+20,8: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/welded | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+21,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+22,8: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/welded | /obj/effect/decal/cleanable/blood/tracks | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+23,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+24,8: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+28,8: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,8: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+30,8: /obj/structure/broken_flooring/side/directional/north | /obj/machinery/door/puzzle{puzzle_id = "md_42069"; desc = "This door only opens from the other side. It looks virtually indestructible."} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,8: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+32,8: /obj/machinery/computer/old{dir = 4} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+4,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+5,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+6,7: /obj/structure/closet/secure_closet/chemical | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/tile/purple/opposingcorners | /obj/effect/decal/cleanable/dirt/dust | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+7,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,7: /obj/machinery/door/airlock/research/glass{id_tag = "md_scis"} | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/decal/cleanable/blood/old | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+11,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+12,7: /obj/structure/closet/wardrobe/science_white | /obj/effect/turf_decal/siding/purple{dir = 1} | /obj/effect/turf_decal/tile/neutral/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost
+13,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+16,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+17,7: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,7: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+19,7: /obj/machinery/light/small/dim/directional/west | /obj/machinery/suit_storage_unit/open | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/biooutpost
+20,7: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/biooutpost
+21,7: /obj/machinery/suit_storage_unit/spaceruin | /obj/machinery/light/small/dim/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/biooutpost
+22,7: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/biooutpost
+23,7: /obj/machinery/light/small/dim/directional/east | /obj/machinery/suit_storage_unit/open | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/biooutpost
+24,7: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+28,7: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,7: /obj/structure/reagent_dispensers/fueltank | /obj/machinery/light/small/dim/directional/north | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,7: /obj/item/pressure_plate/puzzle{puzzle_id = "md_42069"} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,7: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+32,7: /obj/structure/broken_flooring/corner/always_floorplane{dir = 4} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+1,6: /turf/template_noop | /area/template_noop
+5,6: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+6,6: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+7,6: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,6: /obj/structure/fluff/empty_cryostasis_sleeper{name = "broken genetics device"; desc = "Depowered and broken, this machine no longer serves its purpose."} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+9,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,6: /obj/effect/decal/cleanable/glass | /mob/living/basic/living_limb_flesh | /obj/item/kirbyplants/random/dead | /obj/effect/decal/cleanable/blood/old | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,6: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+12,6: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+13,6: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+19,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+20,6: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock_note_placer{note_name = "notice"; note_info = "This area is condemned by Nanotrasen. Employees seen near or in this area will be fined or punished otherwise."} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/biooutpost
+21,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+22,6: /obj/machinery/door/airlock/external | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/biooutpost
+23,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+24,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+28,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,6: /obj/structure/table | /obj/item/clothing/gloves/color/yellow | /obj/structure/sign/poster/contraband/missing_gloves/directional/west | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+30,6: /obj/effect/spawner/random/trash/garbage | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+31,6: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+32,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+1,5: /turf/template_noop | /area/template_noop
+6,5: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+7,5: /obj/structure/window/spawner/directional/east | /mob/living/basic/living_limb_flesh | /mob/living/basic/living_limb_flesh | /obj/item/keycard/meatderelict/armory | /obj/machinery/light/small/dim/directional/west | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+8,5: /obj/effect/decal/cleanable/blood/old | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+9,5: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,5: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,5: /mob/living/basic/living_limb_flesh | /obj/machinery/light/small/dim/directional/east | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+12,5: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+17,5: /obj/structure/fluff/oldturret | /turf/open/floor/plating/airless | /area/ruin/space
+18,5: /turf/open/floor/plating/airless | /area/ruin/space
+19,5: /turf/open/floor/plating/airless | /area/ruin/space
+20,5: /obj/structure/holosign/barrier | /turf/open/floor/plating/airless | /area/ruin/space
+21,5: /obj/structure/holosign/barrier | /turf/open/floor/plating/airless | /area/ruin/space
+22,5: /obj/effect/decal/cleanable/blood/tracks | /obj/structure/holosign/barrier | /turf/open/floor/plating/airless | /area/ruin/space
+23,5: /turf/open/floor/plating/airless | /area/ruin/space
+24,5: /obj/item/gps/spaceruin | /turf/open/floor/plating/airless | /area/ruin/space
+25,5: /obj/structure/fluff/oldturret | /turf/open/floor/plating/airless | /area/ruin/space
+28,5: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,5: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+30,5: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+31,5: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+32,5: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+1,4: /turf/template_noop | /area/template_noop
+6,4: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+7,4: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,4: /obj/structure/table/reinforced/rglass | /obj/item/storage/medkit/toxin | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+9,4: /obj/effect/decal/cleanable/blood/old | /obj/structure/chair/office/light | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,4: /obj/structure/table/reinforced/rglass | /obj/item/reagent_containers/syringe | /obj/item/reagent_containers/syringe{pixel_y = -4} | /obj/item/reagent_containers/syringe{pixel_y = 4} | /obj/item/reagent_containers/syringe{pixel_y = 8} | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+11,4: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+12,4: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+16,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,4: /turf/open/floor/plating/airless | /area/ruin/space
+18,4: /obj/structure/marker_beacon/burgundy | /obj/effect/turf_decal/stripes{dir = 9} | /obj/effect/turf_decal/stripes/corner | /turf/open/floor/plating/airless | /area/ruin/space
+19,4: /obj/effect/turf_decal/stripes{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space
+20,4: /obj/effect/turf_decal/stripes{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space
+21,4: /obj/effect/turf_decal/stripes{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space
+22,4: /obj/effect/turf_decal/stripes{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space
+23,4: /obj/effect/turf_decal/stripes{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space
+24,4: /obj/structure/marker_beacon/burgundy | /obj/effect/turf_decal/stripes{dir = 5} | /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space
+25,4: /turf/open/floor/plating/airless | /area/ruin/space
+26,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+1,3: /turf/template_noop | /area/template_noop
+7,3: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+8,3: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,3: /obj/machinery/computer/terminal/meatderelict{dir = 1} | /obj/machinery/light/small/directional/south | /obj/effect/turf_decal/tile/purple/opposingcorners | /turf/open/indestructible/white | /area/ruin/space/has_grav/powered/biooutpost
+10,3: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+11,3: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+16,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,3: /turf/open/floor/plating/airless | /area/ruin/space
+18,3: /obj/effect/turf_decal/stripes{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space
+19,3: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+20,3: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+21,3: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+22,3: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+23,3: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+24,3: /obj/effect/turf_decal/stripes{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space
+25,3: /turf/open/floor/plating/airless | /area/ruin/space
+1,2: /turf/template_noop | /area/template_noop
+8,2: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+9,2: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+10,2: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+17,2: /turf/open/floor/plating/airless | /area/ruin/space
+18,2: /obj/effect/turf_decal/stripes{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space
+19,2: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+20,2: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+21,2: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+22,2: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+23,2: /obj/effect/turf_decal/stripes/full | /turf/open/floor/plating/airless | /area/ruin/space
+24,2: /obj/effect/turf_decal/stripes{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space
+25,2: /turf/open/floor/plating/airless | /area/ruin/space
+29,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+16,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,1: /turf/open/floor/plating/airless | /area/ruin/space
+18,1: /obj/structure/marker_beacon/burgundy | /obj/effect/turf_decal/stripes{dir = 10} | /obj/effect/turf_decal/stripes/corner{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space
+19,1: /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space
+20,1: /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space
+21,1: /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space
+22,1: /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space
+23,1: /obj/effect/turf_decal/stripes | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space
+24,1: /obj/structure/marker_beacon/burgundy | /obj/effect/turf_decal/stripes{dir = 6} | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space
+25,1: /turf/open/floor/plating/airless | /area/ruin/space
+26,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,1: /turf/template_noop | /area/template_noop
+32,1: /turf/template_noop | /area/template_noop
+
+[chunk 33 1 1]
+40,32: /turf/template_noop | /area/template_noop
+33,31: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,31: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+35,31: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+40,31: /turf/template_noop | /area/template_noop
+33,30: /obj/structure/table | /obj/item/paper/crumpled/fluff/meatderelict | /obj/item/pen | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+34,30: /obj/machinery/puzzle/button/directional/north{id = "md_toeng"; queue_size = 4} | /obj/structure/chair/office{dir = 8} | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/machinery/light/small/broken/directional/east | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+35,30: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+40,30: /turf/template_noop | /area/template_noop
+33,29: /obj/structure/table | /obj/item/flashlight/lamp | /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+34,29: /obj/effect/turf_decal/tile/yellow/fourcorners | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+35,29: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+40,29: /turf/template_noop | /area/template_noop
+33,28: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+34,28: /obj/machinery/door/puzzle/keycard{puzzle_id = "md_engpost"} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+35,28: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+40,28: /turf/template_noop | /area/template_noop
+33,27: /obj/structure/broken_flooring/side/always_floorplane{dir = 8} | /obj/structure/table | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,27: /obj/structure/broken_flooring/corner/always_floorplane{dir = 8} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+35,27: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+36,27: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+37,27: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+38,27: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,26: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,26: /obj/structure/broken_flooring/side/always_floorplane | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+35,26: /obj/structure/table | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 4} | /obj/item/crowbar | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,26: /obj/structure/table | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/structure/sign/poster/contraband/lusty_xenomorph/directional/north | /obj/item/flashlight/flare/candle{pixel_x = 7; pixel_y = 4} | /obj/item/flashlight/flare/candle{pixel_x = -7; pixel_y = 4} | /obj/item/flashlight/flare/candle{pixel_y = 8} | /obj/item/toy/toy_xeno | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,26: /obj/machinery/vending/tool | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+38,26: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,25: /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,25: /obj/structure/broken_flooring/side/always_floorplane | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+35,25: /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 4} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,25: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/machinery/light/floor | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,25: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+38,25: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,24: /obj/structure/broken_flooring/side/always_floorplane{dir = 1} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,24: /obj/structure/broken_flooring/corner/always_floorplane | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+35,24: /obj/effect/turf_decal/tile/yellow/anticorner/contrasted | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,24: /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,24: /obj/item/kirbyplants/random/dead | /obj/effect/turf_decal/tile/yellow/fourcorners | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+38,24: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+35,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+36,23: /obj/machinery/door/airlock/engineering | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+38,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,22: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,22: /mob/living/basic/living_floor | /obj/effect/mob_spawn/corpse/human/engineer | /obj/machinery/light/small/dim/directional/west | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,22: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+36,22: /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,22: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,22: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,21: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,21: /mob/living/basic/living_floor | /obj/item/chair | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,21: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+36,21: /obj/structure/table | /obj/effect/spawner/random/engineering/toolbox | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,21: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+39,21: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+33,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,20: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,20: /obj/structure/table | /obj/effect/spawner/random/bureaucracy/folder | /obj/effect/spawner/random/bureaucracy/stamp | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,20: /obj/structure/table | /obj/item/flashlight/lamp | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,20: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,20: /obj/machinery/computer/old{dir = 8} | /turf/open/floor/circuit | /area/ruin/space/has_grav/powered/biooutpost
+39,20: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+33,19: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,19: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,19: /obj/structure/table | /obj/effect/spawner/random/bureaucracy/paper | /obj/effect/spawner/random/bureaucracy/pen | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,19: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,19: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,19: /obj/machinery/computer/old{dir = 8} | /turf/open/floor/circuit | /area/ruin/space/has_grav/powered/biooutpost
+39,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,18: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,18: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,18: /obj/structure/table | /obj/effect/spawner/random/engineering/flashlight | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,18: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,18: /mob/living/basic/living_floor | /obj/item/chair | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,18: /obj/machinery/computer/old{dir = 8} | /turf/open/floor/circuit | /area/ruin/space/has_grav/powered/biooutpost
+39,18: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+33,17: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,17: /mob/living/basic/living_floor | /obj/structure/sign/poster/random/directional/west | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,17: /obj/structure/table | /obj/effect/spawner/random/engineering/tool | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,17: /obj/structure/table | /obj/effect/spawner/random/engineering/tool | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,17: /mob/living/basic/living_floor | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,17: /obj/machinery/computer/old{dir = 8} | /turf/open/floor/circuit | /area/ruin/space/has_grav/powered/biooutpost
+39,17: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,16: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,16: /obj/machinery/light/small/dim/directional/west | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+35,16: /obj/structure/broken_flooring/side/always_floorplane | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+36,16: /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+37,16: /obj/structure/broken_flooring/side/always_floorplane{dir = 4} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+38,16: /turf/closed/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+39,16: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,15: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,15: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+35,15: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+36,15: /obj/machinery/door/airlock/engineering | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,15: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+38,15: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,14: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+35,14: /obj/machinery/light/small/dim/directional/north | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+36,14: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,14: /obj/machinery/light/small/dim/directional/north | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,14: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+35,13: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+36,13: /obj/lightning_thrower | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,13: /obj/structure/broken_flooring/pile/always_floorplane{dir = 8} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,12: /obj/item/flashlight/flare{icon_state = "flare-on"} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+34,12: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,12: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+36,12: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,12: /obj/structure/sign/poster/random/directional/east | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,12: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,11: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+34,11: /obj/lightning_thrower | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,11: /obj/structure/grille/indestructible | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+36,11: /obj/lightning_thrower | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,11: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,11: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,10: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+34,10: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,10: /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+36,10: /obj/structure/broken_flooring/pile/always_floorplane | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,10: /obj/structure/broken_flooring/side/always_floorplane{dir = 1} | /obj/structure/cable | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,10: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,9: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+34,9: /obj/effect/spawner/structure/window/reinforced/indestructible | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+35,9: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+36,9: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+37,9: /obj/machinery/door/airlock/engineering | /obj/structure/cable | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+38,9: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,8: /obj/structure/chair/office{dir = 8} | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+34,8: /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+35,8: /obj/structure/toiletbong | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,8: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+37,8: /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+38,8: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,7: /obj/structure/broken_flooring/side/always_floorplane{dir = 8} | /obj/structure/sign/poster/random/directional/south | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+34,7: /obj/machinery/light/small/directional/south | /obj/structure/broken_flooring/corner/always_floorplane{dir = 8} | /turf/open/indestructible/meat | /area/ruin/space/has_grav/powered/biooutpost
+35,7: /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+36,7: /obj/structure/broken_flooring/side/always_floorplane{dir = 4} | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+37,7: /obj/structure/broken_flooring/side/always_floorplane | /turf/open/indestructible/plating | /area/ruin/space/has_grav/powered/biooutpost
+38,7: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+33,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+34,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+35,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+36,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+37,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+38,6: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+40,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,1: /turf/template_noop | /area/template_noop
+34,1: /turf/template_noop | /area/template_noop
+35,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+
+[chunk 1 33 1]
+1,40: /turf/template_noop | /area/template_noop
+2,40: /turf/template_noop | /area/template_noop
+3,40: /turf/template_noop | /area/template_noop
+4,40: /turf/template_noop | /area/template_noop
+5,40: /turf/template_noop | /area/template_noop
+6,40: /turf/template_noop | /area/template_noop
+7,40: /turf/template_noop | /area/template_noop
+8,40: /turf/template_noop | /area/template_noop
+9,40: /turf/template_noop | /area/template_noop
+10,40: /turf/closed/mineral/random | /area/ruin/space
+11,40: /turf/closed/mineral/random | /area/ruin/space
+12,40: /turf/closed/mineral/random | /area/ruin/space
+13,40: /turf/closed/mineral/random | /area/ruin/space
+14,40: /turf/closed/mineral/random | /area/ruin/space
+30,40: /turf/template_noop | /area/template_noop
+31,40: /turf/template_noop | /area/template_noop
+32,40: /turf/template_noop | /area/template_noop
+1,39: /turf/template_noop | /area/template_noop
+2,39: /turf/template_noop | /area/template_noop
+3,39: /turf/template_noop | /area/template_noop
+4,39: /turf/template_noop | /area/template_noop
+5,39: /turf/template_noop | /area/template_noop
+6,39: /turf/template_noop | /area/template_noop
+7,39: /turf/template_noop | /area/template_noop
+8,39: /turf/closed/mineral/random | /area/ruin/space
+9,39: /turf/closed/mineral/random | /area/ruin/space
+10,39: /turf/closed/mineral/random | /area/ruin/space
+11,39: /turf/closed/mineral/random | /area/ruin/space
+12,39: /turf/closed/mineral/random | /area/ruin/space
+13,39: /turf/closed/mineral/random | /area/ruin/space
+1,38: /turf/template_noop | /area/template_noop
+8,38: /turf/closed/mineral/random | /area/ruin/space
+9,38: /turf/closed/mineral/random | /area/ruin/space
+10,38: /turf/closed/mineral/bananium | /area/ruin/space
+11,38: /turf/closed/mineral/bananium | /area/ruin/space
+12,38: /turf/closed/mineral/random | /area/ruin/space
+19,38: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,38: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,38: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,38: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,38: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+8,37: /turf/closed/mineral/random | /area/ruin/space
+9,37: /turf/closed/mineral/random | /area/ruin/space
+10,37: /turf/closed/mineral/bananium | /area/ruin/space
+18,37: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,37: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,37: /obj/item/food/muffin/moffin{preserved_food = 1} | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,37: /obj/machinery/light/directional/north | /mob/living/basic/mothroach{name = "Moff"} | /obj/machinery/door/window/right/directional/south{req_access = list("science")} | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,37: /obj/item/food/muffin/moffin{preserved_food = 1} | /obj/structure/flora/bush/fullgrass/style_random | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,37: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,37: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+4,36: /turf/closed/mineral/random | /area/ruin/space
+5,36: /turf/closed/mineral/random | /area/ruin/space
+6,36: /turf/closed/mineral/random | /area/ruin/space
+7,36: /turf/closed/mineral/random | /area/ruin/space
+8,36: /turf/closed/mineral/random | /area/ruin/space
+9,36: /turf/closed/mineral/random | /area/ruin/space
+10,36: /turf/closed/mineral/random | /area/ruin/space
+18,36: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,36: /obj/structure/table/wood/fancy/purple | /obj/item/mod/module/recycler/donk | /obj/item/mod/module/recycler | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,36: /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,36: /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,36: /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,36: /obj/structure/table/wood/fancy/purple | /obj/item/reagent_containers/hypospray/medipen/methamphetamine{pixel_x = -3} | /obj/item/book/manual/wiki/research_and_development{pixel_x = 5; pixel_y = 5} | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,36: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+4,35: /turf/closed/mineral/random | /area/ruin/space
+5,35: /turf/closed/mineral/random | /area/ruin/space
+6,35: /turf/closed/mineral/random | /area/ruin/space
+7,35: /turf/closed/mineral/random | /area/ruin/space
+8,35: /turf/closed/mineral/random | /area/ruin/space
+9,35: /turf/closed/mineral/random | /area/ruin/space
+10,35: /turf/closed/mineral/random | /area/ruin/space
+18,35: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,35: /obj/structure/table/wood/fancy/purple | /obj/effect/spawner/random/engineering/tool_advanced | /obj/effect/spawner/random/engineering/tool_advanced | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,35: /obj/effect/turf_decal/tile/red | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,35: /obj/effect/turf_decal/tile/red | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,35: /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,35: /obj/structure/table/wood/fancy/purple | /obj/effect/spawner/random/clothing/kittyears_or_rabbitears | /obj/item/seeds/cannabis/white | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,35: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,35: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+26,35: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+27,35: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+28,35: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+4,34: /turf/closed/mineral/random | /area/ruin/space
+5,34: /turf/closed/mineral/random | /area/ruin/space
+6,34: /turf/closed/mineral/random | /area/ruin/space
+7,34: /turf/closed/mineral/random | /area/ruin/space
+8,34: /turf/closed/mineral/random | /area/ruin/space
+9,34: /turf/closed/mineral/random | /area/ruin/space
+10,34: /turf/closed/mineral/random | /area/ruin/space
+13,34: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,34: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+15,34: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+16,34: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+17,34: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,34: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,34: /obj/structure/table/wood/fancy/purple | /obj/effect/spawner/random/entertainment/money_large | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,34: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,34: /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,34: /obj/effect/turf_decal/tile/red{dir = 1} | /obj/effect/turf_decal/tile/red | /turf/open/indestructible/dark | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,34: /obj/structure/table/wood/fancy/purple | /obj/item/raw_anomaly_core/bluespace | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,34: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,34: /obj/lightning_thrower | /obj/machinery/light/small/dim/directional/north | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 1} | /obj/effect/turf_decal/trimline/yellow/filled/warning{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+26,34: /obj/machinery/puzzle/button/directional/north{id = "md_tosci"; name = "shield power panel"} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 1} | /obj/effect/turf_decal/trimline/yellow/filled/warning{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/remains/human | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+27,34: /obj/lightning_thrower | /obj/machinery/light/small/dim/directional/north | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 4} | /obj/effect/turf_decal/trimline/yellow/filled/warning{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+28,34: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+4,33: /turf/closed/mineral/random | /area/ruin/space
+5,33: /turf/closed/mineral/random | /area/ruin/space
+6,33: /turf/closed/mineral/random | /area/ruin/space
+7,33: /turf/closed/mineral/random | /area/ruin/space
+8,33: /turf/closed/mineral/random | /area/ruin/space
+9,33: /turf/closed/mineral/random | /area/ruin/space
+13,33: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+14,33: /obj/effect/decal/cleanable/glass | /obj/item/kirbyplants/random | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/powered/biooutpost
+15,33: /obj/machinery/puzzle/button/meatderelict{pixel_y = 32; queue_size = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/powered/biooutpost
+16,33: /obj/structure/filingcabinet/chestdrawer | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/powered/biooutpost
+17,33: /turf/closed/indestructible/riveted/plastinum/nodiagonal | /area/ruin/space/has_grav/powered/biooutpost
+18,33: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+19,33: /obj/structure/aquarium/prefilled | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+20,33: /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+21,33: /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+22,33: /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+23,33: /obj/item/kirbyplants/random | /turf/open/floor/iron/dark/textured_large | /area/ruin/space/has_grav/powered/biooutpost/vault
+24,33: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost/vault
+25,33: /obj/structure/grille/indestructible | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted{dir = 8} | /obj/effect/turf_decal/trimline/yellow/filled/warning | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+26,33: /obj/effect/turf_decal/tile/yellow/half/contrasted | /obj/effect/turf_decal/trimline/yellow/filled/warning | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+27,33: /obj/structure/grille/indestructible | /obj/effect/turf_decal/tile/yellow/anticorner/contrasted | /obj/effect/turf_decal/trimline/yellow/filled/warning | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible | /area/ruin/space/has_grav/powered/biooutpost
+28,33: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+29,33: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+30,33: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+31,33: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+32,33: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/powered/biooutpost
+
+[chunk 33 33 1]
+33,40: /turf/template_noop | /area/template_noop
+34,40: /turf/template_noop | /area/template_noop
+35,40: /turf/template_noop | /area/template_noop
+36,40: /turf/template_noop | /area/template_noop
+37,40: /turf/template_noop | /area/template_noop
+38,40: /turf/template_noop | /area/template_noop
+39,40: /turf/template_noop | /area/template_noop
+40,40: /turf/template_noop | /area/template_noop
+34,39: /turf/template_noop | /area/template_noop
+35,39: /turf/template_noop | /area/template_noop
+36,39: /turf/template_noop | /area/template_noop
+37,39: /turf/template_noop | /area/template_noop
+38,39: /turf/template_noop | /area/template_noop
+39,39: /turf/template_noop | /area/template_noop
+40,39: /turf/template_noop | /area/template_noop
+36,38: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,38: /turf/template_noop | /area/template_noop
+39,38: /turf/template_noop | /area/template_noop
+40,38: /turf/template_noop | /area/template_noop
+35,37: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,37: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,37: /turf/template_noop | /area/template_noop
+35,36: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,36: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,36: /turf/template_noop | /area/template_noop
+35,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+37,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,35: /turf/template_noop | /area/template_noop
+36,34: /turf/open/misc/asteroid/airless | /area/ruin/space
+37,34: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,34: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,34: /turf/template_noop | /area/template_noop
+37,33: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,33: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,33: /turf/template_noop | /area/template_noop

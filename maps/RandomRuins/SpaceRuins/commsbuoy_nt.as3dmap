@@ -1,0 +1,254 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/commsbuoy_nt.dmm tg 1d99bd7f
+size 32 18 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+12,17: /obj/structure/fluff/tram_rail/end{dir = 4} | /turf/template_noop | /area/space/nearstation
+13,17: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail/end{dir = 8} | /turf/template_noop | /area/space/nearstation
+14,17: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+15,17: /obj/structure/lattice | /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+16,17: /obj/structure/fluff/tram_rail/end{dir = 1} | /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+17,17: /obj/structure/fluff/tram_rail/end | /turf/template_noop | /area/space/nearstation
+25,17: /obj/structure/fluff{icon = 'icons/mob/simple/hivebot.dmi'; icon_state = "def_radar-off"; name = "radio dish component"; desc = "Remarkable Nanotrasen technology. This does... something to make the radio dish work."; pixel_y = 16} | /turf/open/floor/plating/reinforced/airless | /area/space/nearstation
+15,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+16,16: /obj/structure/fluff/tram_rail/end{dir = 4} | /turf/template_noop | /area/space/nearstation
+17,16: /obj/structure/lattice | /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+18,16: /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+19,16: /obj/structure/fluff/tram_rail/end{dir = 1} | /turf/template_noop | /area/space/nearstation
+23,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+25,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+14,15: /obj/structure/fluff/tram_rail/end{dir = 4} | /turf/template_noop | /area/space/nearstation
+15,15: /obj/structure/lattice | /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+16,15: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail/end{dir = 8} | /turf/template_noop | /area/space/nearstation
+17,15: /obj/structure/lattice | /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+18,15: /obj/structure/fluff/tram_rail/end{dir = 1} | /obj/structure/fluff/tram_rail/end | /turf/template_noop | /area/space/nearstation
+23,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+24,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+25,15: /turf/open/floor/mineral/titanium/white/airless | /area/space/nearstation
+26,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+27,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+14,14: /obj/structure/fluff/sat_dish{pixel_y = -18; pixel_x = 6} | /turf/template_noop | /area/space/nearstation
+15,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,14: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+25,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+26,14: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+13,13: /obj/structure/fluff/sat_dish{dir = 8; pixel_y = -5; pixel_x = 17} | /obj/structure/fluff/sat_dish{pixel_y = -10; pixel_x = -5} | /turf/template_noop | /area/space/nearstation
+14,13: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+15,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+16,13: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+17,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,13: /turf/closed/wall/mineral/iron | /area/ruin/space/nt_commsbuoy
+11,12: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+12,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+13,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+14,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+15,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+16,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+17,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+18,12: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+22,12: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+23,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+24,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+25,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+26,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+27,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+28,12: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+4,11: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+5,11: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+8,11: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+9,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+10,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+11,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+12,11: /obj/item/storage/toolbox/electrical{pixel_y = 9} | /obj/structure/rack | /obj/effect/spawner/random/engineering/tool_advanced | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+13,11: /obj/machinery/computer/terminal/nt_commsbuoy/blackbox | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+14,11: /obj/structure/fluff{name = "comms buoy blackbox recorder"; desc = "A recording device that logs recent events and communications in the event of a catastrophic failiure or accident. This one is haphazardly adjusted to print the readout onto the accompanying console."; icon = 'icons/obj/machines/telecomms.dmi'; icon_state = "blackbox"} | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+15,11: /obj/structure/fluff{name = "telecommunication hub"; desc = "A mighty piece of hardware used to send/receive massive amounts of data."; icon = 'icons/obj/machines/telecomms.dmi'; icon_state = "hub"} | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+16,11: /obj/machinery/telecomms/relay/preset/telecomms | /obj/structure/fluff/fake_camera{dir = 1} | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+17,11: /obj/structure/fluff/commsbuoy_processor | /obj/structure/sign/nanotrasen/directional/east | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+18,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+19,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+20,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+21,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+22,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+23,11: /obj/machinery/porta_turret/syndicate/energy | /turf/open/floor/mineral/titanium/yellow | /area/ruin/space/nt_commsbuoy
+24,11: /obj/structure/fluff{icon = 'icons/obj/machines/wallmounts.dmi'; icon_state = "airlock_control_standby"; name = "radio dish component"; desc = "Remarkable Nanotrasen technology. This does... something to make the radio dish work."; pixel_y = 32; pixel_x = 6} | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+25,11: /obj/structure/fluff{icon = 'icons/obj/machines/wallmounts.dmi'; icon_state = "pod_off"; name = "radio dish controller"; desc = "A console for adjusting the satellite's radio dishes manually. The screen won't even power on without proper authorization, which you know you're never getting."; pixel_y = 30} | /obj/effect/decal/cleanable/blood/gibs/old | /obj/effect/mob_spawn/corpse/human/engineer | /obj/item/keycard/nt_commsbuoy{pixel_y = 9; pixel_x = 3} | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+26,11: /obj/machinery/computer/terminal/nt_commsbuoy | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+27,11: /obj/structure/table | /obj/structure/noticeboard/directional/north | /obj/item/paper/fluff/ruins/nt_commsbuoy/table_of_contents | /obj/machinery/light/small/directional/east | /obj/item/gps/spaceruin{pixel_y = 4; pixel_x = 5} | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+28,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+29,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+30,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+31,11: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+5,10: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+6,10: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+8,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+9,10: /obj/structure/fluff{icon = 'icons/obj/machines/wallmounts.dmi'; icon_state = "pod_off"; name = "radio dish controller"; desc = "A console for adjusting the satellite's radio dishes manually. The screen won't even power on without proper authorization, which you know you're never getting."; pixel_y = 30} | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+10,10: /obj/machinery/computer/terminal/nt_commsbuoy | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+11,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+12,10: /obj/structure/sign/nanotrasen/directional/west | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+13,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+14,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+15,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+16,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+17,10: /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+18,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+19,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+20,10: /obj/machinery/light/small/directional/north | /obj/structure/sign/nanotrasen/directional/north | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+21,10: /obj/structure/fluff/fake_camera{dir = 9} | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+22,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+23,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+24,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+25,10: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+26,10: /obj/effect/mob_spawn/corpse/human/nanotrasensoldier | /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+27,10: /obj/effect/decal/cleanable/blood/splatter | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+28,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+29,10: /obj/structure/rack | /obj/item/clothing/suit/space/syndicate/orange{pixel_x = 6; pixel_y = 4} | /obj/item/clothing/head/helmet/space/syndicate/orange{pixel_x = 9; pixel_y = -5} | /obj/structure/sign/nanotrasen/directional/west | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+30,10: /obj/structure/tank_dispenser/oxygen | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+31,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+32,10: /obj/structure/fluff/fake_camera{dir = 8} | /turf/template_noop | /area/space/nearstation
+2,9: /obj/structure/fluff/commsbuoy_receiver | /turf/open/floor/plating/reinforced/airless | /area/space/nearstation
+3,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,9: /turf/open/floor/mineral/titanium/white/airless | /area/space/nearstation
+6,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+7,9: /turf/closed/wall/mineral/iron | /area/ruin/space/nt_commsbuoy
+8,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+9,9: /obj/structure/fluff/fake_camera{dir = 8} | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+10,9: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+11,9: /obj/machinery/door/airlock/titanium{name = "Comms Buoy Airlock"} | /obj/effect/mapping_helpers/airlock/cutaiwire | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+12,9: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+13,9: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+14,9: /obj/structure/sign/warning/radiation/directional/south | /turf/open/floor/mineral/titanium/yellow | /area/ruin/space/nt_commsbuoy
+15,9: /obj/structure/cable | /turf/open/floor/mineral/titanium/yellow | /area/ruin/space/nt_commsbuoy
+16,9: /obj/structure/cable | /turf/open/floor/mineral/titanium/yellow | /area/ruin/space/nt_commsbuoy
+17,9: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/south | /obj/effect/mapping_helpers/apc/cell_5k | /obj/effect/mapping_helpers/apc/full_charge | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+18,9: /obj/machinery/door/puzzle/keycard/nt_commsbuoy | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+19,9: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+20,9: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+21,9: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+22,9: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+23,9: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+24,9: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+25,9: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+26,9: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+27,9: /obj/structure/sign/warning/vacuum/external/directional/east | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+28,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+29,9: /obj/effect/mob_spawn/corpse/human/nanotrasensoldier | /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+30,9: /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+31,9: /obj/machinery/door/airlock/external/ruin{name = "Comms Buoy External Airlock"} | /obj/structure/fans/tiny | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+5,8: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+6,8: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+8,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+9,8: /obj/structure/table | /obj/item/paper/fluff/ruins/nt_commsbuoy/inspection{pixel_y = 3; pixel_x = 6} | /obj/item/reagent_containers/cup/glass/mug/nanotrasen{pixel_y = 5; pixel_x = 4} | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+10,8: /obj/machinery/computer/terminal/nt_commsbuoy/relay{dir = 1} | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+11,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+12,8: /obj/structure/closet/firecloset/full | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+13,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+14,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+15,8: /obj/structure/cable | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/machinery/door/airlock/titanium{name = "Comms Buoy Airlock"} | /turf/open/floor/mineral/titanium/yellow | /area/ruin/space/nt_commsbuoy
+16,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+17,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+18,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+19,8: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+20,8: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+21,8: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+22,8: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+23,8: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+24,8: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+25,8: /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+26,8: /obj/effect/decal/cleanable/blood/splatter | /turf/open/floor/mineral/titanium/white | /area/ruin/space/nt_commsbuoy
+27,8: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /obj/effect/decal/cleanable/blood/footprints{dir = 4} | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+28,8: /obj/effect/decal/cleanable/blood | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/machinery/door/airlock/titanium{name = "Comms Buoy Airlock"} | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+29,8: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /obj/item/paper/fluff/ruins/nt_commsbuoy/torn_page | /obj/structure/fluff/fake_camera{dir = 5} | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+30,8: /obj/structure/rack | /obj/item/clothing/suit/space{pixel_y = 5; pixel_x = -10} | /obj/item/clothing/suit/space{pixel_y = 1; pixel_x = 5} | /obj/item/clothing/head/helmet/space{pixel_x = -7; pixel_y = -5} | /obj/item/clothing/head/helmet/space{pixel_y = -10; pixel_x = 8} | /obj/machinery/light/small/directional/east | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+31,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+4,7: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+5,7: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+8,7: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+9,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+10,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+11,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+12,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+13,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+14,7: /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+15,7: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+16,7: /obj/effect/decal/cleanable/greenglow/radioactive | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+17,7: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+18,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+19,7: /obj/structure/closet/firecloset/full | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+20,7: /obj/machinery/light/small/directional/south | /obj/structure/sign/nanotrasen/directional/south | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+21,7: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+22,7: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+23,7: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+24,7: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+25,7: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+26,7: /obj/structure/fluff/fake_camera{dir = 5} | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+27,7: /turf/open/floor/mineral/titanium | /area/ruin/space/nt_commsbuoy
+28,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+29,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+30,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+31,7: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+12,6: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+13,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+14,6: /obj/item/stock_parts/subspace/treatment | /obj/item/stock_parts/subspace/transmitter | /obj/item/stock_parts/subspace/filter | /obj/item/stock_parts/subspace/crystal | /obj/item/stock_parts/subspace/ansible | /obj/item/stock_parts/subspace/analyzer | /obj/item/stock_parts/subspace/amplifier | /obj/structure/closet/crate/centcom | /obj/item/storage/box/lights/bulbs | /obj/effect/spawner/random/exotic/technology | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+15,6: /obj/structure/cable | /obj/machinery/power/smes/full | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+16,6: /obj/structure/cable | /obj/machinery/power/terminal{dir = 8} | /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+17,6: /obj/structure/cable | /obj/machinery/power/rtg/advanced | /turf/open/floor/plating | /area/ruin/space/nt_commsbuoy
+18,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+19,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+20,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+21,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+22,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+23,6: /obj/machinery/porta_turret/syndicate/energy | /turf/open/floor/mineral/titanium/yellow | /area/ruin/space/nt_commsbuoy
+24,6: /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+25,6: /obj/structure/frame/computer{dir = 1} | /obj/item/shard | /obj/effect/decal/cleanable/glass | /turf/open/floor/mineral/titanium/blue | /area/ruin/space/nt_commsbuoy
+26,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+27,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+28,6: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+13,5: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+14,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+15,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+16,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+17,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+18,5: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+22,5: /turf/closed/wall/mineral/titanium | /area/ruin/space/nt_commsbuoy
+23,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+24,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+25,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+26,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/nt_commsbuoy
+24,4: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+25,4: /obj/structure/marker_beacon/cerulean | /turf/open/floor/plating/reinforced/airless | /area/space/nearstation
+16,3: /obj/structure/fluff/tram_rail/end{dir = 8} | /turf/template_noop | /area/space/nearstation
+17,3: /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+18,3: /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+19,3: /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+20,3: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail/end{dir = 4} | /turf/template_noop | /area/space/nearstation
+21,3: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+22,3: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+23,3: /obj/structure/fluff/commsbuoy_broadcaster | /turf/open/floor/plating/reinforced/airless | /area/space/nearstation
+24,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/space/nearstation
+25,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/space/nearstation
+26,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/space/nearstation
+27,3: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+28,3: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail/end{dir = 1} | /turf/template_noop | /area/space/nearstation
+29,3: /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+30,3: /obj/structure/fluff/tram_rail/end | /turf/template_noop | /area/space/nearstation
+14,2: /obj/structure/fluff/tram_rail/end{dir = 4} | /turf/template_noop | /area/space/nearstation
+15,2: /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+16,2: /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+17,2: /obj/structure/fluff/tram_rail/end{dir = 8} | /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+18,2: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,2: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+20,2: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail/end | /turf/template_noop | /area/space/nearstation
+21,2: /obj/structure/fluff/tram_rail{dir = 1} | /turf/template_noop | /area/space/nearstation
+22,2: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail/end{dir = 8} | /turf/template_noop | /area/space/nearstation
+23,2: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+24,2: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail/anchor{dir = 1} | /turf/template_noop | /area/space/nearstation
+25,2: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,2: /obj/structure/fluff/tram_rail | /obj/structure/fluff/tram_rail/anchor{dir = 1} | /turf/template_noop | /area/space/nearstation
+27,2: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail | /turf/template_noop | /area/space/nearstation
+28,2: /obj/structure/fluff/tram_rail{dir = 1} | /obj/structure/fluff/tram_rail/end | /turf/template_noop | /area/space/nearstation
+29,2: /obj/structure/fluff/tram_rail/end{dir = 1} | /turf/template_noop | /area/space/nearstation

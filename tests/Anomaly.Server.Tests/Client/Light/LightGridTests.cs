@@ -22,6 +22,28 @@ public class LightGridTests
     }
 
     [Fact]
+    public void SpacetimeLinksShareCornerLightAndItsExpiryRestoresTheStationLamp()
+    {
+        Assert.True(ShadowedLightSelector.UsesCornerLightOnly("/obj/effect/cross_action/spacetime_dist"));
+        Assert.False(ShadowedLightSelector.UsesCornerLightOnly("/obj/machinery/light"));
+        Assert.False(ShadowedLightSelector.UsesCornerLightOnly("/obj/effect/hotspot"));
+        var grid = new LightGrid(Room(11, 11), 1);
+        grid.SetSource(1, 5, 5, Lamp());
+        var station = grid.LightAt(5, 5, out _);
+        Assert.InRange(station.G, 0.01f, 0.99f);
+        var link = Lamp(range: 4f, power: 30f, rgba: 0xC9FFF5FFu);
+        grid.SetSource(2, 5, 5, link);
+        var single = grid.RawAt(5, 5);
+        grid.SetSource(3, 6, 5, link);
+        Assert.True(grid.RawAt(5, 5).G > single.G);
+        Assert.Equal(1f, grid.LightAt(5, 5, out _).G);
+        grid.RemoveSource(2);
+        Assert.Equal(1f, grid.LightAt(5, 5, out _).G);
+        grid.RemoveSource(3);
+        Assert.Equal(station, grid.LightAt(5, 5, out _));
+    }
+
+    [Fact]
     public void ALampLightsTheCornersAroundItByTgsFalloff()
     {
         var cells = Room(11, 11);

@@ -229,6 +229,17 @@ internal sealed partial class Generator
         "/obj/machinery/portable_atmospherics/canister:internal_cell",
         // A reagent blob strain's reagent is its typepath until the strain's New makes the reagent (_reagent.dm:6, the blob B1).
         "/datum/blobstrain/reagent:reagent",
+        // The experimental cloner console's scanner and pod are the machines it is linked to; the names are typepaths elsewhere in tg
+        // (the processor recipes' input and output).
+        "/obj/machinery/computer/experimental_cloner:input",
+        "/obj/machinery/computer/experimental_cloner:output",
+        // A custom shuttle's default area is the area its blueprints made for it (custom.dm:12); the name is a typepath elsewhere in tg
+        // (the ruin templates' default area).
+        "/obj/docking_port/mobile/custom:default_area",
+        // The mob chain's back link is the mob behind it (mob_chain.dm:15) and the blob zombie's corpse is the human inside it
+        // (blob_zombie.dm:28); the names are typepaths elsewhere in tg (an outfit's back, a mob spawner's corpse).
+        "/datum/component/mob_chain:back",
+        "/mob/living/basic/blob_minion/zombie:corpse",
     };
 
     /// <summary>Typed vars that hold typepaths read from a list (rules 3.2, "typepaths read from a list": <c>Type</c>), which the V3

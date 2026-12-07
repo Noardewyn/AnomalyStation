@@ -109,11 +109,25 @@ public class SoundsSubsystemTests
             Assert.Equal(12.5f, Dm.num(SSsounds.get_sound_length(Dm.resource("sound/machines/airlock/airlock.ogg"))));
             Assert.Equal(12.5f, Dm.num(SSsounds.get_sound_length("sound/machines/airlock/airlock.ogg"))); // cached
             Assert.Equal(12.5f, Dm.num(SSsounds.sound_lengths["sound/machines/airlock/airlock.ogg"]));
-            // a file the table lacks: 0, reported once (tg's CRASH after `. = 0`)
-            Assert.Equal(0f, Dm.num(SSsounds.get_sound_length("sound/no/such.ogg")));
-            Assert.Equal(0f, Dm.num(SSsounds.get_sound_length("sound/no/such.ogg")));
+            // a path rust-g cannot read (a file the table lacks, or an SFX key such as "screech"): its error text is no number,
+            // so tg returns null, with no runtime (sounds.dm:251-255)
+            Assert.Null(SSsounds.get_sound_length("sound/no/such.ogg"));
+            Assert.Null(SSsounds.get_sound_length("sound/no/such.ogg"));
+            Assert.Null(SSsounds.get_sound_length("screech"));
         });
-        Assert.Single(room.Room.Runtimes);
-        Assert.Contains("rustg_sound_length error", room.Room.Runtimes[0].Message);
+        room.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void AMonkeysScreamPlaysItsSoundTokenWithoutARuntime()
+    {
+        var room = new AudioRoom(6, 6, seed: 5205);
+        var monkey = room.In(() => Dm.@new<mob_living_carbon_human_species_monkey>(locate(3, 3, 1)));
+        room.Step(2);
+        // the scream's sound is the SFX key "screech" (a text that is no file): the token asks SSsounds for its length
+        object ran = room.In(() => Waiting.NoSleep(monkey.emote("scream", intentional: TRUE)));
+        room.Step(5);
+        Assert.True(Dm.truthy(ran));
+        room.AssertNoRuntimes();
     }
 }

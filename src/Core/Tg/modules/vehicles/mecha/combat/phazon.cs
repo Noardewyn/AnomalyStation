@@ -54,7 +54,7 @@ public partial class obj_vehicle_sealed_mecha_phazon : obj_vehicle_sealed_mecha
     {
         if (Dm.truthy(phasing)) // Theres only one cause for phasing canpass fails
         {
-            to_chat(occupants, span_warning(I18n.T("A dull, universal force is preventing you from phasing here!")));
+            to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_warning(I18n.T("A dull, universal force is preventing you from phasing here!"))));
             await spark_system.start();
             return;
         }

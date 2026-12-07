@@ -149,13 +149,17 @@ public static partial class GlobalProcs
         // Remove anything we can't see
         foreach (atom thing in Dm.each_cast<atom>(Dm.bitand((object)dview(spread_range, epicenter), reactable)))
         {
+            // TURF-IDENTITY: an earlier exposure may have replaced a turf in this snapshot.
+            atom target = (atom)turf.dm_identity(thing);
             // DEVIATION(DV922): an earlier exposure can delete a later thing (water on a turf deletes its hotspot), which is then
             // off the map: get_dist is infinite, the fraction 0, and expose stack_traces in tg
-            if (QDELETED(thing))
+            if (QDELETED(target))
                 continue;
-            float distance = Dm.max(1, get_dist(thing, epicenter));
+            float distance = Dm.max(1, get_dist(target, turf.dm_identity(epicenter)));
+            if (float.IsPositiveInfinity(distance))
+                continue; // a previous exposure removed this atom from the map
             float fraction = 0.5f / Dm.pow(2, distance); //50/25/12/6... for a 200u splash, 25/12/6/3... for a 100u, 12/6/3/1 for a 50u
-            await source.expose(thing, TOUCH, fraction);
+            await source.expose(target, TOUCH, fraction);
         }
         return null;
     }

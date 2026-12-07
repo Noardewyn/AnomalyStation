@@ -70,7 +70,7 @@ internal sealed class AudioRoom
 }
 
 /// <summary>One sound as a listener got it: the fields of the shared /sound copied at the SEND_SOUND.</summary>
-internal sealed record HeardSound(object Target, string File, float Volume, float Channel, float Frequency, float X, float Y, float Z, float Falloff, object Environment, float Status, float Offset = 0, float Repeat = 0, long Tick = 0, float Wait = 0);
+internal sealed record HeardSound(object Target, string File, float Volume, float Channel, float Frequency, float X, float Y, float Z, float Falloff, object Environment, float Status, float Offset = 0, float Repeat = 0, long Tick = 0, float Wait = 0, long HeartbeatOwner = 0);
 
 /// <summary>A sound sink that copies what it is handed (rules 15: a recording harness).</summary>
 internal sealed class SoundCapture : ISoundSink
@@ -78,7 +78,7 @@ internal sealed class SoundCapture : ISoundSink
     public List<HeardSound> Heard { get; } = new List<HeardSound>();
 
     public void Play(object target, sound s)
-        => Heard.Add(new HeardSound(target, s.file == null ? null : s.file is DmResource resource ? resource.Path : Dm.str(s.file), s.volume, s.channel, s.frequency, s.x, s.y, s.z, s.falloff, s.environment, s.status, s.offset, s.repeat, World.CurrentOrNull?.Tick ?? 0, s.wait));
+        => Heard.Add(new HeardSound(target, s.file == null ? null : s.file is DmResource resource ? resource.Path : Dm.str(s.file), s.volume, s.channel, s.frequency, s.x, s.y, s.z, s.falloff, s.environment, s.status, s.offset, s.repeat, World.CurrentOrNull?.Tick ?? 0, s.wait, s.port_heartbeat_owner));
 
     /// <summary>The sounds <paramref name="who"/> heard of <paramref name="file"/>.</summary>
     public List<HeardSound> Of(mob who, string file) => Heard.Where(h => ReferenceEquals(h.Target, who) && h.File == file).ToList();

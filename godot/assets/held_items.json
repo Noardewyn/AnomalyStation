@@ -7,13 +7,13 @@
     "z": -0.176,
     "attack": "melee_swing"
   },
-  "_wield": {
-    "x": -0.389,
-    "y": 0.178,
-    "z": 0.083,
-    "pitch": -17,
-    "yaw": -6,
-    "roll": -53
+  "_wield_gun": {
+    "x": -0.22,
+    "y": 0.04,
+    "z": -0.017,
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0
   },
   "gags:/datum/greyscale_config/cleric_mace|#B6BEC2#855932:default": {
     "pitch": 9,
@@ -187,6 +187,11 @@
     "roll": -41,
     "z": -0.01
   },
+  "icons/obj/devices/scanner.dmi:hydro": {
+    "scale": 1.21,
+    "y": 0.029,
+    "flip_x": 1
+  },
   "icons/obj/devices/tool.dmi:multitool": {
     "z": -0.086
   },
@@ -213,8 +218,49 @@
   "icons/obj/lighting.dmi:seclite": {
     "pitch": 100
   },
+  "icons/obj/medical/chemical.dmi:jerrycan": {
+    "roll": -180,
+    "scale": 1.05,
+    "x": -0.071,
+    "y": 0.277,
+    "z": -0.057,
+    "flip_y": 1
+  },
+  "icons/obj/medical/syringe.dmi:syringe_0": {
+    "y": 0.088,
+    "attack": "stab"
+  },
+  "icons/obj/mining.dmi:spade": {
+    "pitch": -15,
+    "roll": 180,
+    "scale": 1.2,
+    "x": 0.014,
+    "y": 0.226,
+    "z": -0.312
+  },
   "icons/obj/service/bureaucracy.dmi:cutterblade": {
     "scale": 1.45
+  },
+  "icons/obj/service/bureaucracy.dmi:labeler0": {
+    "yaw": 15,
+    "pitch": 41,
+    "roll": -31,
+    "scale": 1.5,
+    "flip_x": 1
+  },
+  "icons/obj/service/bureaucracy.dmi:labeler1": {
+    "yaw": 15,
+    "pitch": 41,
+    "roll": -31,
+    "scale": 1.5,
+    "flip_x": 1
+  },
+  "icons/obj/service/hydroponics/equipment.dmi:cultivator": {
+    "roll": -178,
+    "scale": 1.32,
+    "x": 0.043,
+    "y": 0.156,
+    "z": -0.468
   },
   "icons/obj/service/hydroponics/equipment.dmi:hatchet": {
     "yaw": 164,
@@ -223,12 +269,29 @@
     "x": -0.11,
     "y": 0.308
   },
+  "icons/obj/service/hydroponics/equipment.dmi:pestspray": {
+    "scale": 1.12,
+    "y": 0.029,
+    "flip_x": 1
+  },
   "icons/obj/service/hydroponics/equipment.dmi:scythe0": {
     "yaw": -9,
     "pitch": 9,
     "roll": 26,
     "scale": 1.6,
     "x": -0.1
+  },
+  "icons/obj/service/hydroponics/equipment.dmi:secateurs": {
+    "roll": 163,
+    "scale": 1.11,
+    "x": -0.118,
+    "y": 0.264
+  },
+  "icons/obj/service/hydroponics/equipment.dmi:watering_can": {
+    "pitch": 15,
+    "roll": -31,
+    "scale": 1.13,
+    "y": 0.057
   },
   "icons/obj/service/hydroponics/equipment.dmi:woodhatchet": {
     "yaw": -20,
@@ -237,6 +300,15 @@
     "scale": 1.3,
     "y": 0.26,
     "z": -0.15
+  },
+  "icons/obj/service/hydroponics/harvest.dmi:apple": {
+    "roll": -5,
+    "scale": 0.86,
+    "y": 0.014,
+    "flip_x": 1
+  },
+  "icons/obj/service/hydroponics/harvest.dmi:sugarcane": {
+    "scale": 0.6
   },
   "icons/obj/service/kitchen.dmi:butch": {
     "yaw": 14,

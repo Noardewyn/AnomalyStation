@@ -30,15 +30,24 @@ runs on MetaStation), run those Meta tests by name too.
 
 ## Memory
 
-The tests run in parallel, and the Meta tests need a lot of memory:
+The tests run in parallel, and the Meta tests need a lot of memory. A test run fits itself to the machine, whatever its
+memory and cores, and leaves room for the other programs on it (`tests/Shared/TestHostLimits.cs`, in both test projects):
 
-- **The quick run** caps each test process at 16 GB (`DOTNET_GCHeapHardLimit` in `tools/test-quick.sh`). It needs a
-  machine with **32 GB of RAM**. With 16 GB, run one project or one area at a time instead.
-- **The full run** has no cap and needs about 3 GB for each MetaStation it boots at once. The test helpers start a new one
-  only while enough memory is free (`ANOMALY_META_PARALLEL` sets how many Server tests may boot one at once).
+- **One test process at a time.** A test process waits until no other one of this repository runs (a lock file in the temp
+  folder), so two runs, or the two projects of one solution run, never share the memory.
+- **A heap cap from the free memory.** When it starts, a test process caps its GC heap at the memory the machine has free,
+  less a reserve left to other programs (a quarter of the memory, at least 4 GB), and at most 40% of the memory; with
+  little free memory the floor is 2 GB. `DOTNET_GCHeapHardLimit` (bytes, in hex) or `DOTNET_GCHeapHardLimitPercent` set in
+  the environment replace it.
+- **Tests at once fit the cap.** xUnit runs as many tests at once as the cap holds (about 0.8 GB each over 1 GB), at most one
+  per two cores (`maxParallelThreads` in the projects' `xunit.runner.json`, lowered by `FittedTestFramework` in `TestHostLimits.cs`),
+  and the test process runs below normal priority, so other programs keep the CPU.
+- **The Meta tests** need 3 GB or more for each MetaStation they boot at once (twelve z-levels). The Server tests' helper
+  boots as many at once as the cap holds at 5 GB each, at least one (`ANOMALY_META_PARALLEL` sets the count); the Core tests'
+  gate does the same, at most four, and starts a boot only while 4 GB stays free under the cap and on the machine. With a cap
+  under about 5 GB, run the Meta tests by name, a few at a time, or close other programs first.
 
-If a run is killed or hangs when memory runs out, set a lower cap yourself, for example
-`DOTNET_GCHeapHardLimit=0x200000000` (8 GB), or filter the run down to the area you changed.
+This holds for `tools/test-quick.sh`, a plain `dotnet test`, an IDE and a filtered run alike.
 
 ## Determinism checks
 

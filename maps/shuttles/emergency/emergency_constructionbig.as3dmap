@@ -1,0 +1,217 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_constructionbig.dmm tg 1d99bd7f
+size 23 39 1
+chunk 32
+default /turf/open/floor/plating | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,32: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,32: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,31: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+23,31: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,30: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,30: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,29: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/docking_port/mobile/emergency/shuttle_build{name = "Shuttle Under Construction"; port_direction = 4; preferred_direction = 2} | /turf/open/floor/plating | /area/shuttle/escape
+23,29: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,28: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,28: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,27: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,27: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,26: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+23,26: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,25: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,25: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,24: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,24: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,23: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+9,23: /obj/structure/table/reinforced | /obj/item/stack/sheet/mineral/silver{pixel_x = 5; pixel_y = 7} | /obj/item/stack/sheet/mineral/silver{pixel_x = -7; pixel_y = 7} | /obj/item/stack/sheet/mineral/silver{pixel_x = -1; pixel_y = 10} | /turf/open/floor/plating | /area/shuttle/escape
+11,23: /obj/item/storage/toolbox/mechanical{pixel_x = 3; pixel_y = 10} | /obj/item/storage/toolbox/mechanical{pixel_y = 4} | /obj/item/storage/toolbox/mechanical{pixel_x = -3; pixel_y = -2} | /obj/structure/table/reinforced | /turf/open/floor/plating | /area/shuttle/escape
+12,23: /obj/item/storage/toolbox/electrical | /obj/item/clothing/gloves/color/yellow{pixel_y = 8} | /obj/item/storage/toolbox/electrical | /obj/item/multitool{pixel_x = 2; pixel_y = -4} | /obj/structure/table/reinforced | /turf/open/floor/plating | /area/shuttle/escape
+13,23: /obj/item/storage/box/lights/mixed{pixel_x = -4; pixel_y = 8} | /obj/item/electronics/airalarm{pixel_x = 8} | /obj/item/electronics/airalarm{pixel_x = 8} | /obj/item/electronics/airalarm{pixel_x = 8} | /obj/item/electronics/airalarm{pixel_x = 8} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/item/electronics/airlock{pixel_x = -6; pixel_y = -6} | /obj/structure/table/reinforced | /turf/open/floor/plating | /area/shuttle/escape
+15,23: /obj/structure/table/reinforced | /obj/item/stack/sheet/titaniumglass/fifty{pixel_x = 6; pixel_y = 6} | /obj/item/stack/sheet/titaniumglass/fifty{pixel_x = -7; pixel_y = 6} | /turf/open/floor/plating | /area/shuttle/escape
+23,23: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,22: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+9,22: /obj/structure/table/reinforced | /obj/item/airlock_painter/decal | /obj/item/airlock_painter | /obj/item/construction/rcd | /turf/open/floor/plating | /area/shuttle/escape
+11,22: /obj/item/stack/sheet/iron/fifty{pixel_x = 7; pixel_y = 7} | /obj/item/stack/sheet/iron/fifty{pixel_x = -6; pixel_y = 7} | /obj/structure/table/reinforced | /obj/item/stack/sheet/iron/fifty{pixel_x = 0; pixel_y = 9} | /turf/open/floor/plating | /area/shuttle/escape
+12,22: /obj/item/stack/sheet/mineral/titanium/fifty{pixel_x = 7; pixel_y = 8} | /obj/item/stack/sheet/mineral/titanium/fifty{pixel_x = -7; pixel_y = 8} | /obj/structure/table/reinforced | /obj/item/stack/sheet/mineral/titanium/fifty{pixel_x = 0; pixel_y = 8} | /turf/open/floor/plating | /area/shuttle/escape
+13,22: /obj/item/stack/sheet/glass/fifty{pixel_x = -6; pixel_y = 7} | /obj/structure/table/reinforced | /obj/item/stack/sheet/glass/fifty{pixel_x = 6; pixel_y = 7} | /turf/open/floor/plating | /area/shuttle/escape
+15,22: /obj/structure/table/reinforced | /obj/item/stack/rods/fifty{pixel_x = -5; pixel_y = 4} | /obj/item/stack/rods/fifty{pixel_x = 7; pixel_y = 2} | /turf/open/floor/plating | /area/shuttle/escape
+23,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,21: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+23,21: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,18: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+23,18: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,15: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+23,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,13: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+23,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,10: /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+2,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+3,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+21,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+22,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,10: /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+1,9: /turf/template_noop | /area/template_noop
+2,9: /turf/template_noop | /area/template_noop
+3,9: /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+4,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+20,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+21,9: /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+22,9: /turf/template_noop | /area/template_noop
+23,9: /turf/template_noop | /area/template_noop
+1,8: /turf/template_noop | /area/template_noop
+2,8: /turf/template_noop | /area/template_noop
+3,8: /turf/template_noop | /area/template_noop
+4,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+20,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+21,8: /turf/template_noop | /area/template_noop
+22,8: /turf/template_noop | /area/template_noop
+23,8: /turf/template_noop | /area/template_noop
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+3,7: /turf/template_noop | /area/template_noop
+4,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+20,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+21,7: /turf/template_noop | /area/template_noop
+22,7: /turf/template_noop | /area/template_noop
+23,7: /turf/template_noop | /area/template_noop
+1,6: /turf/template_noop | /area/template_noop
+2,6: /turf/template_noop | /area/template_noop
+3,6: /turf/template_noop | /area/template_noop
+4,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+20,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+21,6: /turf/template_noop | /area/template_noop
+22,6: /turf/template_noop | /area/template_noop
+23,6: /turf/template_noop | /area/template_noop
+1,5: /turf/template_noop | /area/template_noop
+2,5: /turf/template_noop | /area/template_noop
+3,5: /turf/template_noop | /area/template_noop
+4,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+20,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,5: /turf/template_noop | /area/template_noop
+22,5: /turf/template_noop | /area/template_noop
+23,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+3,4: /turf/template_noop | /area/template_noop
+4,4: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+20,4: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,4: /turf/template_noop | /area/template_noop
+22,4: /turf/template_noop | /area/template_noop
+23,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/template_noop | /area/template_noop
+4,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+20,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,3: /turf/template_noop | /area/template_noop
+22,3: /turf/template_noop | /area/template_noop
+23,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+5,2: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+11,2: /obj/structure/frame | /turf/open/floor/plating | /area/shuttle/escape
+12,2: /obj/machinery/computer/emergency_shuttle{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+13,2: /obj/structure/frame/computer{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+19,2: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+20,2: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,2: /turf/template_noop | /area/template_noop
+22,2: /turf/template_noop | /area/template_noop
+23,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+7,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+9,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+10,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+11,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+12,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+13,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+14,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+15,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+16,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+17,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+18,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+19,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop
+
+[chunk 1 33 1]
+1,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+2,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+3,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+4,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+5,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+6,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+7,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+8,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+9,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+10,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+11,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+12,39: /obj/effect/turf_decal/stripes/full | /obj/machinery/door/airlock/external | /turf/open/floor/plating | /area/shuttle/escape
+13,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+14,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+15,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+16,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+17,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+18,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+19,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+20,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+21,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+22,39: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/power/shuttle_engine/propulsion{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+23,39: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+1,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+2,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+3,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+4,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+5,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+6,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+7,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+8,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+9,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+10,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+11,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+12,38: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /obj/effect/turf_decal/stripes/end{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+13,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+14,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+15,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+16,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+17,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+18,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+19,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+20,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+21,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+22,38: /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/power/shuttle_engine/heater{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+23,38: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+1,37: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+23,37: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+1,36: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+23,36: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+1,35: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+23,35: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+1,34: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+23,34: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+1,33: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,33: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape

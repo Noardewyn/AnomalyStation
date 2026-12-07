@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The mech's own log (log_message(..., LOG_MECHA)) is written. The chat icons
-// ([icon2html(src, occupants)]) are left out of the lines as everywhere (a text chat).
+// The mech's own log (log_message(..., LOG_MECHA)) is written.
 
 /***************** WELCOME TO MECHA.DM, ENJOY YOUR STAY *****************/
 
@@ -400,7 +399,7 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
             {
                 if (istype(ME, typeof(obj_item_mecha_parts_mecha_equipment_concealed_weapon_bay)))
                     continue;
-                Dm.append(ref dot, span_notice(I18n.T("\\A [].", ME)));
+                Dm.append(ref dot, span_notice(Dm.text("[] []", icon2html(ME, user), I18n.T("\\A [].", ME))));
             }
         }
         if (Dm.truthy(Dm.bitand(mecha_flags, PANEL_OPEN)))

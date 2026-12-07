@@ -542,6 +542,13 @@ public sealed class UiNode
 
     public List<UiNode> Children { get; } = new();
 
+    /// <summary>
+    /// tg's Box is a block whose inline children (tgui-core's plain Buttons and its non-fluid ImageButtons with no text, Techweb's design icons) sit in a
+    /// row and wrap at its width; two or more of them make a flowing row, anything else goes one under another.
+    /// </summary>
+    public static bool FlowsInline(IReadOnlyList<UiNode> children) =>
+        children.Count > 1 && (children.All(c => c is { Kind: UiKind.Button, Fluid: false }) || children.All(c => c is { Kind: UiKind.ImageButton, Fluid: false, ButtonsAlt: null, Children.Count: 0 }));
+
     /// <summary>Adds children (nulls, React's <c>{false &amp;&amp; ...}</c>, are skipped); returns this node.</summary>
     public UiNode With(params UiNode[] children)
     {

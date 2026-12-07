@@ -1,0 +1,726 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/allamericandiner.dmm tg 1d99bd7f
+size 35 35 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+20,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,29: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,29: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+22,29: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+23,29: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,29: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+25,29: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+13,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+14,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+15,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+16,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+17,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+18,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+19,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+20,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,28: /obj/structure/filingcabinet | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+22,28: /obj/structure/filingcabinet | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+23,28: /obj/machinery/photocopier/gratis | /obj/structure/sign/flag/ssc/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+24,28: /obj/structure/table/wood | /obj/item/paper_bin{pixel_x = -3; pixel_y = 3} | /obj/item/pen{pixel_x = -3; pixel_y = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+25,28: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,28: /obj/structure/table/wood | /obj/effect/spawner/random/food_or_drink/booze{pixel_x = -6; pixel_y = 3} | /turf/open/misc/asteroid/airless | /area/ruin/space
+29,28: /obj/structure/table/wood | /turf/open/misc/asteroid/airless | /area/ruin/space
+30,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,27: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+13,27: /obj/structure/closet/secure_closet/freezer/meat/open | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/effect/turf_decal/bot/right | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+14,27: /obj/structure/closet/secure_closet/freezer/meat/open | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/effect/turf_decal/bot | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+15,27: /obj/structure/kitchenspike | /obj/effect/turf_decal/bot | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+16,27: /obj/structure/kitchenspike | /obj/effect/turf_decal/bot | /obj/machinery/light/cold/directional/north | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+17,27: /obj/structure/kitchenspike | /obj/effect/turf_decal/bot | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+18,27: /obj/structure/closet/secure_closet/freezer/meat/open | /obj/effect/turf_decal/bot | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+19,27: /obj/structure/closet/secure_closet/freezer/meat/open | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/item/food/meat/slab/monkey | /obj/effect/turf_decal/bot/left | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+20,27: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,27: /obj/machinery/light/directional/west | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+22,27: /obj/structure/chair/comfy/brown | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+23,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+24,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+25,27: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,27: /obj/structure/closet{desc = "Why leave the chairs in a locker?"; name = "CHAIRS"} | /obj/item/chair/plastic | /obj/item/chair/plastic | /obj/item/chair/plastic | /obj/item/chair/plastic | /turf/open/misc/asteroid/airless | /area/ruin/space
+27,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,27: /obj/structure/table/wood | /obj/item/pizzabox | /turf/open/misc/asteroid/airless | /area/ruin/space
+29,27: /obj/structure/table/wood | /obj/effect/spawner/random/food_or_drink/booze{pixel_y = 3; pixel_x = 5} | /turf/open/misc/asteroid/airless | /area/ruin/space
+30,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,26: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+13,26: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/sink/kitchen/directional/east | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+14,26: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+15,26: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+16,26: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+17,26: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+18,26: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+19,26: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/sink/kitchen/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+20,26: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,26: /obj/structure/table/wood | /obj/item/clipboard{pixel_x = -6; pixel_y = 4} | /obj/item/stamp/granted{pixel_x = 7; pixel_y = 9} | /obj/item/stamp/denied{pixel_x = 7; pixel_y = 4} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+22,26: /obj/structure/table/wood | /obj/item/folder{pixel_x = -4} | /obj/item/pen{pixel_x = -6; pixel_y = 5} | /obj/item/reagent_containers/cup/glass/mug{pixel_x = 9; pixel_y = 1} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+23,26: /obj/structure/table/wood | /obj/item/storage/fancy/cigarettes/cigars/havana{pixel_x = 2; pixel_y = 11} | /obj/item/reagent_containers/cup/glass/bottle/whiskey{pixel_x = -7; pixel_y = 11} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = -9; pixel_y = -4} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_y = -4} | /obj/item/lighter{pixel_y = -3; pixel_x = 9} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+24,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/allamericandiner
+25,26: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,26: /obj/structure/closet/crate/trashcart/filled | /turf/open/misc/asteroid/airless | /area/ruin/space
+27,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,25: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+13,25: /obj/item/reagent_containers/condiment/flour | /obj/item/reagent_containers/condiment/flour | /obj/effect/turf_decal/bot | /obj/structure/closet/secure_closet/freezer/fridge{locked = 0} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+14,25: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+15,25: /obj/structure/table | /obj/item/storage/box/monkeycubes{pixel_x = -4} | /obj/item/storage/box/monkeycubes{pixel_x = 6} | /obj/effect/turf_decal/bot | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+16,25: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+17,25: /obj/effect/spawner/random/food_or_drink/keg | /obj/effect/turf_decal/bot | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+18,25: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+19,25: /obj/item/reagent_containers/condiment/flour | /obj/item/reagent_containers/condiment/flour | /obj/effect/turf_decal/bot | /obj/structure/closet/secure_closet/freezer/fridge{locked = 0} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+20,25: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,25: /obj/effect/turf_decal/siding/dark_green{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/allamericandiner
+22,25: /obj/structure/chair/office{dir = 1} | /obj/effect/turf_decal/siding/dark_green{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/allamericandiner
+23,25: /obj/effect/turf_decal/siding/dark_green{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/allamericandiner
+24,25: /obj/effect/turf_decal/siding/dark_green{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/allamericandiner
+25,25: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,25: /obj/structure/closet/crate/trashcart/filled | /turf/open/misc/asteroid/airless | /area/ruin/space
+27,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,25: /obj/machinery/light/small/directional/south | /turf/open/misc/asteroid/airless | /area/ruin/space
+30,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+1,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+13,24: /obj/item/reagent_containers/condiment/soymilk | /obj/item/reagent_containers/condiment/milk | /obj/item/reagent_containers/condiment/milk | /obj/item/storage/fancy/egg_box | /obj/item/storage/fancy/egg_box | /obj/effect/turf_decal/bot | /obj/item/storage/fancy/egg_box | /obj/structure/closet/secure_closet/freezer/fridge{locked = 0} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+14,24: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+15,24: /obj/item/storage/box/ingredients/american | /obj/item/storage/box/ingredients/american | /obj/item/storage/box/ingredients/american | /obj/effect/turf_decal/bot | /obj/structure/closet/secure_closet/freezer/fridge{locked = 0} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+16,24: /obj/machinery/gibber{pixel_y = -2} | /obj/effect/turf_decal/stripes/end{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+17,24: /obj/item/storage/box/ingredients/american | /obj/item/storage/box/ingredients/american | /obj/item/storage/box/ingredients/american | /obj/effect/turf_decal/bot | /obj/structure/closet/secure_closet/freezer/fridge{locked = 0} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+18,24: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+19,24: /obj/item/reagent_containers/condiment/soymilk | /obj/item/reagent_containers/condiment/milk | /obj/item/reagent_containers/condiment/milk | /obj/item/storage/fancy/egg_box | /obj/item/storage/fancy/egg_box | /obj/effect/turf_decal/bot | /obj/item/storage/fancy/egg_box | /obj/structure/closet/secure_closet/freezer/fridge{locked = 0} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+20,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+22,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+23,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,24: /obj/machinery/door/airlock/command | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/wood{name = "Boss's Room"} | /area/ruin/space/has_grav/allamericandiner
+25,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,24: /obj/machinery/door/window/left/directional/south{name = "Trash Dumpster"} | /obj/structure/plasticflaps | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+27,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+28,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+29,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+30,24: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+1,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+5,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+6,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+7,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+8,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+9,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+10,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+11,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+12,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+13,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+14,23: /obj/machinery/door/airlock{name = "Freezer Room"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+15,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+16,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+17,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+18,23: /obj/machinery/door/airlock{name = "Freezer Room"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+19,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+20,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,23: /obj/structure/table | /obj/machinery/coffeemaker | /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 9} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+22,23: /obj/structure/table | /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/item/storage/fancy/donut_box{pixel_y = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+23,23: /obj/item/kirbyplants/random | /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+24,23: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+25,23: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+26,23: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+27,23: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 1} | /obj/machinery/computer/security/telescreen/entertainment/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+28,23: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 1} | /obj/item/trash/raisins | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+29,23: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 5} | /obj/item/kirbyplants/random | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+30,23: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,22: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,22: /obj/structure/chair/sofa/right/maroon | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,22: /obj/structure/chair/sofa/left/maroon | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,22: /obj/structure/sign/poster/contraband/space_cola/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,22: /obj/structure/sign/poster/official/bless_this_spess/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,22: /obj/machinery/vending/cigarette | /obj/structure/window/spawner/directional/east | /obj/machinery/light/dim/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+9,22: /obj/structure/tank_holder/extinguisher | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+10,22: /obj/machinery/griddle | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+11,22: /obj/machinery/griddle | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+12,22: /obj/structure/sign/poster/contraband/moffuchis_pizza/directional/north{name = "Ray's Pizza"; desc = "Ray's Famous Original Pizza: Family style pizza for 2 centuries."} | /obj/structure/table | /obj/machinery/microwave | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+13,22: /obj/structure/table | /obj/machinery/processor | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+14,22: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+15,22: /obj/machinery/vending/dinnerware | /obj/machinery/light/dim/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+16,22: /obj/structure/noticeboard/directional/north | /obj/machinery/deepfryer | /obj/effect/decal/cleanable/dirt | /obj/item/paper/fluff/ruins/allamericandiner | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+17,22: /obj/machinery/deepfryer | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+18,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+19,22: /obj/structure/closet/crate/bin | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+20,22: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,22: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+22,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+23,22: /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+24,22: /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+25,22: /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+26,22: /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/item/trash/popcorn/salty{pixel_x = -3; pixel_y = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+27,22: /obj/structure/table/wood | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = -9; pixel_y = 7} | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = -9} | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = -3; pixel_y = 2} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+28,22: /obj/structure/table/wood | /obj/item/pizzabox{open = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+29,22: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+30,22: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,21: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+4,21: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,21: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,21: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,21: /obj/machinery/vending/cola | /obj/structure/window/spawner/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+9,21: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+10,21: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+11,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+12,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+13,21: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+14,21: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+15,21: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+16,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+17,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+18,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+19,21: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+20,21: /obj/machinery/door/airlock{name = "Kitchen Access"} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+21,21: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+22,21: /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/item/storage/crayons{pixel_x = -2; pixel_y = -5} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+23,21: /obj/structure/table/wood | /obj/item/paper_bin | /obj/item/pen | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+24,21: /obj/structure/chair/stool/directional{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+25,21: /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+26,21: /obj/effect/decal/cleanable/dirt | /obj/item/trash/sosjerky{pixel_x = -7; pixel_y = 5} | /obj/structure/chair/sofa/left/brown{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+27,21: /obj/structure/chair/sofa/middle/brown{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+28,21: /obj/item/trash/cheesie{pixel_y = -3; pixel_x = 11} | /obj/structure/chair/sofa/right/brown{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+29,21: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+30,21: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,20: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,20: /obj/structure/chair/sofa/left/maroon{dir = 1} | /obj/structure/window/reinforced/tinted/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,20: /obj/structure/chair/sofa/right/maroon{dir = 1} | /obj/structure/window/reinforced/tinted/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,20: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,20: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,20: /obj/machinery/door/window/left/directional/east{name = "Kitchen"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+9,20: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+10,20: /obj/machinery/oven | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+11,20: /obj/machinery/oven | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+12,20: /obj/structure/table | /obj/item/storage/bag/tray | /obj/item/kitchen/rollingpin | /obj/item/knife/kitchen | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+13,20: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+14,20: /obj/structure/table | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+15,20: /obj/structure/table | /obj/item/reagent_containers/condiment/soysauce{pixel_x = -7; pixel_y = 9} | /obj/item/reagent_containers/condiment/enzyme{pixel_y = 3; pixel_x = -7} | /obj/item/reagent_containers/cup/beaker{pixel_x = 5} | /obj/machinery/reagentgrinder{pixel_x = 4; pixel_y = 13} | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+16,20: /obj/structure/table | /obj/item/book/manual/chef_recipes | /obj/item/lighter{pixel_y = -3; pixel_x = -9} | /obj/item/stack/sheet/mineral/coal{amount = 10} | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+17,20: /obj/machinery/grill | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+18,20: /obj/machinery/chem_master/condimaster{name = "CondiMaster Neo"} | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+19,20: /obj/structure/sink/kitchen/directional/west | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+20,20: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,20: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 10} | /obj/structure/chair/stool/directional{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+22,20: /obj/effect/turf_decal/trimline/dark_green/filled/line | /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/item/storage/dice | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+23,20: /obj/effect/turf_decal/trimline/dark_green/filled/line | /obj/structure/table/wood | /obj/item/toy/cards/deck | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+24,20: /obj/effect/turf_decal/trimline/dark_green/filled/line | /obj/structure/chair/stool/directional{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+25,20: /obj/effect/turf_decal/trimline/dark_green/filled/line | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+26,20: /obj/effect/turf_decal/trimline/dark_green/filled/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+27,20: /obj/effect/turf_decal/trimline/dark_green/filled/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+28,20: /obj/effect/turf_decal/trimline/dark_green/filled/line | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+29,20: /obj/effect/turf_decal/trimline/dark_green/filled/line{dir = 6} | /obj/item/kirbyplants/random | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+30,20: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,19: /obj/structure/chair/sofa/right/maroon | /obj/structure/window/reinforced/tinted/spawner/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,19: /obj/structure/chair/sofa/left/maroon | /obj/structure/window/reinforced/tinted/spawner/directional/north | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,19: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,19: /obj/structure/chair/stool/bar/directional/east | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,19: /obj/structure/table/reinforced | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+9,19: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+10,19: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+11,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+12,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+13,19: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+14,19: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+15,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+16,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+17,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+18,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+19,19: /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+20,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+22,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+23,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+25,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+28,19: /obj/machinery/door/airlock/maintenance_hatch{name = "Janitorial Closet"} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+29,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+30,19: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,18: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+4,18: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,18: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,18: /obj/structure/chair/stool/bar/directional/east | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,18: /obj/structure/table/reinforced | /obj/item/reagent_containers/condiment/peppermill{pixel_x = 3} | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = -3} | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+9,18: /obj/structure/table/reinforced | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+10,18: /obj/structure/table/reinforced | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+11,18: /obj/structure/table/reinforced | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = -3} | /obj/item/reagent_containers/condiment/peppermill{pixel_x = 3} | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+12,18: /obj/structure/table/reinforced | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+13,18: /obj/structure/table/reinforced | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+14,18: /obj/structure/table/reinforced | /obj/structure/desk_bell{pixel_y = 10} | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+15,18: /obj/structure/table/reinforced | /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/spray/cleaner{pixel_x = -1; pixel_y = 5} | /obj/item/rag{pixel_x = 8; pixel_y = 3} | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+16,18: /obj/structure/table/reinforced | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+17,18: /obj/structure/table/reinforced | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = -3} | /obj/item/reagent_containers/condiment/peppermill{pixel_x = 3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+18,18: /obj/structure/table/reinforced | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/item/storage/box/cups | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+19,18: /obj/structure/table/reinforced | /obj/machinery/light/dim/directional/east | /obj/machinery/chem_dispenser/drinks/fullupgrade{dir = 1} | /obj/structure/window/spawner/directional/south | /turf/open/floor/iron/kitchen/small | /area/ruin/space/has_grav/allamericandiner
+20,18: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,18: /obj/structure/urinal/directional/north | /obj/effect/turf_decal/bot | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+22,18: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+23,18: /obj/effect/turf_decal/bot | /obj/structure/urinal/directional/north | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+24,18: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+25,18: /obj/structure/urinal/directional/north | /obj/effect/turf_decal/bot | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+26,18: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,18: /obj/effect/turf_decal/bot | /obj/structure/reagent_dispensers/watertank | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+28,18: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+29,18: /obj/structure/reagent_dispensers/cooking_oil | /obj/item/reagent_containers/cup/bucket | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+30,18: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,17: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,17: /obj/machinery/light/dim/directional/west | /obj/structure/chair/sofa/left/maroon{dir = 1} | /obj/structure/window/reinforced/tinted/spawner/directional/south | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,17: /obj/structure/chair/sofa/right/maroon{dir = 1} | /obj/structure/window/reinforced/tinted/spawner/directional/south | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,17: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,17: /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+9,17: /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+10,17: /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+11,17: /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+12,17: /obj/structure/chair/stool/bar/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+13,17: /obj/structure/chair/stool/bar/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+14,17: /obj/structure/chair/stool/bar/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+15,17: /obj/structure/chair/stool/bar/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+16,17: /obj/structure/chair/stool/bar/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+17,17: /obj/structure/chair/stool/bar/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+18,17: /obj/structure/chair/stool/bar/directional/north | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+19,17: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+20,17: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,17: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+22,17: /obj/structure/mirror/directional/north | /obj/structure/sink/directional/south | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+23,17: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+24,17: /obj/structure/mirror/directional/north | /obj/structure/sink/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+25,17: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/east | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+26,17: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,17: /obj/structure/reagent_dispensers/fueltank | /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+28,17: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+29,17: /obj/structure/mop_bucket/janitorialcart | /obj/item/mop/advanced | /obj/item/storage/bag/trash | /obj/item/holosign_creator/janibarrier | /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/official/cleanliness/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+30,17: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,16: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+4,16: /obj/structure/window/reinforced/tinted/spawner/directional/north | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,16: /obj/structure/window/reinforced/tinted/spawner/directional/north | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+9,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+10,16: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+11,16: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+12,16: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+13,16: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+14,16: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+15,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+16,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+17,16: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+18,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+19,16: /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+20,16: /obj/machinery/door/airlock{name = "Bathrooms"} | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+21,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+22,16: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+23,16: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+24,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+25,16: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+26,16: /obj/machinery/door/airlock/maintenance_hatch{name = "Janitorial Closet"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+27,16: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+28,16: /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+29,16: /obj/structure/rack | /obj/item/storage/toolbox/mechanical | /obj/machinery/light/small/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+30,16: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,15: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,15: /obj/structure/chair/sofa/left/maroon{dir = 4} | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,15: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,15: /obj/structure/chair/sofa/right/maroon{dir = 8} | /obj/structure/window/reinforced/tinted/spawner/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,15: /obj/structure/chair/sofa/left/maroon{dir = 4} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,15: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+9,15: /obj/structure/chair/sofa/right/maroon{dir = 8} | /obj/structure/window/reinforced/tinted/spawner/directional/east | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+10,15: /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/effect/turf_decal/siding/green{dir = 1} | /obj/structure/rack | /obj/item/radio | /obj/item/gps/spaceruin{pixel_x = 7; pixel_y = -2} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+11,15: /obj/effect/turf_decal/siding/green{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+12,15: /obj/effect/turf_decal/siding/green{dir = 1} | /obj/effect/turf_decal/siding/brown/corner | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+13,15: /obj/structure/window/reinforced/tinted/spawner/directional/east | /obj/effect/turf_decal/siding/green{dir = 1} | /obj/effect/turf_decal/siding/brown | /obj/machinery/jukebox{req_access = null} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+14,15: /obj/structure/chair/sofa/left/maroon{dir = 4} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+15,15: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+16,15: /obj/structure/chair/sofa/right/maroon{dir = 8} | /obj/structure/window/reinforced/tinted/spawner/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+17,15: /obj/structure/chair/sofa/left/maroon{dir = 4} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+18,15: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+19,15: /obj/structure/chair/sofa/right/maroon{dir = 8} | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+20,15: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,15: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+22,15: /obj/machinery/door/airlock{name = "Bathroom 1"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+23,15: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,15: /obj/machinery/door/airlock{name = "Bathroom 2"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+25,15: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,15: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,15: /obj/effect/decal/cleanable/dirt | /obj/item/clothing/under/misc/patriotsuit | /obj/item/bedsheet/patriot | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+28,15: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/corner{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+29,15: /obj/machinery/power/apc/auto_name/directional/east | /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+30,15: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,14: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,14: /obj/structure/chair/sofa/right/maroon{dir = 4} | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+5,14: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+6,14: /obj/structure/chair/sofa/left/maroon{dir = 8} | /obj/structure/window/reinforced/tinted/spawner/directional/east | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+7,14: /obj/structure/chair/sofa/right/maroon{dir = 4} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+8,14: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+9,14: /obj/machinery/light/dim/directional/south | /obj/structure/window/reinforced/tinted/spawner/directional/east | /obj/structure/chair/sofa/left/maroon{dir = 8} | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+10,14: /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/effect/turf_decal/siding/brown | /obj/structure/tank_dispenser/oxygen | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+11,14: /obj/effect/turf_decal/siding/brown/corner{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+12,14: /obj/effect/turf_decal/siding/brown{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+13,14: /obj/effect/turf_decal/bot | /obj/machinery/suit_storage_unit/open | /obj/structure/window/reinforced/tinted/spawner/directional/east | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+14,14: /obj/structure/chair/sofa/right/maroon{dir = 4} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /obj/machinery/light/dim/directional/south | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+15,14: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+16,14: /obj/structure/chair/sofa/left/maroon{dir = 8} | /obj/structure/window/reinforced/tinted/spawner/directional/east | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+17,14: /obj/structure/chair/sofa/right/maroon{dir = 4} | /obj/structure/window/reinforced/tinted/spawner/directional/west | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+18,14: /obj/structure/table | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+19,14: /obj/structure/chair/sofa/left/maroon{dir = 8} | /turf/open/floor/iron/kitchen | /area/ruin/space/has_grav/allamericandiner
+20,14: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,14: /obj/structure/sink/directional/east | /obj/structure/mirror/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+22,14: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+23,14: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+25,14: /obj/structure/sink/directional/west | /obj/structure/mirror/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+26,14: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,14: /obj/structure/table | /obj/machinery/cell_charger | /obj/item/stock_parts/power_store/cell/high | /obj/machinery/power/terminal{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+28,14: /obj/structure/cable | /obj/machinery/power/smes | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+29,14: /obj/structure/table | /obj/item/storage/toolbox/electrical{pixel_x = 1; pixel_y = -1} | /obj/item/multitool | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+30,14: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+4,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+5,13: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+6,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+7,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+8,13: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+9,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+10,13: /obj/effect/turf_decal/bot | /obj/machinery/suit_storage_unit/open | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+11,13: /obj/effect/turf_decal/siding/brown{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+12,13: /obj/effect/turf_decal/siding/brown{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+13,13: /obj/effect/turf_decal/bot | /obj/machinery/suit_storage_unit/open | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+14,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+15,13: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+16,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+17,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+18,13: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+19,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+20,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+22,13: /obj/machinery/light/small/directional/east | /obj/structure/curtain | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+23,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,13: /obj/structure/curtain | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+25,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,13: /obj/effect/spawner/structure/electrified_grille | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+28,13: /obj/effect/spawner/structure/electrified_grille | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+29,13: /obj/effect/spawner/structure/electrified_grille | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+30,13: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,12: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+10,12: /obj/effect/turf_decal/bot | /obj/machinery/suit_storage_unit/open | /obj/machinery/light/small/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+11,12: /obj/effect/turf_decal/siding/brown{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+12,12: /obj/effect/turf_decal/siding/brown{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+13,12: /obj/effect/turf_decal/bot | /obj/machinery/suit_storage_unit/open | /obj/machinery/light/small/directional/east | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+14,12: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+20,12: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,12: /obj/structure/toilet{dir = 4} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+22,12: /obj/machinery/shower/directional/west | /obj/structure/fluff/shower_drain | /obj/item/soap | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+23,12: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,12: /obj/machinery/shower/directional/east | /obj/structure/fluff/shower_drain | /obj/item/soap | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+25,12: /obj/structure/toilet{dir = 8} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/allamericandiner
+26,12: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,12: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+28,12: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+29,12: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+30,12: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+10,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+11,11: /obj/machinery/door/airlock/external/glass/ruin{name = "The All-American Diner"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper_multi{cycle_id = "the_all_american_diner"} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+12,11: /obj/machinery/door/airlock/external/glass/ruin{name = "The All-American Diner"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper_multi{cycle_id = "the_all_american_diner"} | /turf/open/floor/iron | /area/ruin/space/has_grav/allamericandiner
+13,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+14,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+20,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+21,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+22,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+23,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+24,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+25,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+26,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+27,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+28,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+29,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+30,11: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+31,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,10: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+11,10: /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+12,10: /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+13,10: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+20,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,9: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+11,9: /obj/structure/fans/tiny | /obj/machinery/door/airlock/external/glass/ruin{name = "The All-American Diner"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper_multi{cycle_id = "the_all_american_diner"} | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+12,9: /obj/structure/fans/tiny | /obj/machinery/door/airlock/external/glass/ruin{name = "The All-American Diner"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper_multi{cycle_id = "the_all_american_diner"} | /turf/open/floor/plating | /area/ruin/space/has_grav/allamericandiner
+13,9: /turf/closed/wall | /area/ruin/space/has_grav/allamericandiner
+20,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,8: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+13,8: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+20,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,8: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space
+23,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,8: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space
+25,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,7: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+13,7: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+21,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,7: /obj/structure/billboard/american_diner | /turf/open/misc/asteroid/airless | /area/ruin/space
+23,7: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space
+24,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+26,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,6: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+13,6: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+21,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+26,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,5: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+13,5: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+22,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+26,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,4: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+13,4: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+23,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+26,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,3: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/teal | /turf/template_noop | /area/ruin/space
+13,3: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/fuchsia | /turf/template_noop | /area/ruin/space
+25,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+26,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+
+[chunk 33 1 1]
+33,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,7: /turf/closed/mineral/random/low_chance | /area/ruin/space

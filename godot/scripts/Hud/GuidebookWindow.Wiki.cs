@@ -5,10 +5,12 @@ using Anomaly.Client.Shared.Guidebook;
 namespace Anomaly.Client.Hud;
 
 /// <summary>
-/// The guidebook's "/tg/station wiki" panel (docs/ai/specs/guidebook.md, "Downloading"), drawn from <see cref="GuidebookWiki.Panel"/>: under the
-/// contents, it says the wiki's pages are downloaded from the wiki only when asked and that this sends the player's IP address to that site,
-/// with "Download the wiki"; while downloading, a progress bar ("Downloading 120 of 324 pages") and Cancel; an error in the panel itself;
-/// once downloaded, the day and "Download again". The download runs on the thread pool (<see cref="GuidebookWiki"/>) and is only polled here.
+/// The guidebook's "/tg/station wiki" panel and a page's own Download (docs/ai/specs/guidebook.md, "Downloading"), drawn from
+/// <see cref="GuidebookWiki.Panel"/> and <see cref="GuidebookWiki.PageView"/>: under the contents, "Get guides from the wiki" in the accent
+/// colour downloads the list of guides only; while it runs, a progress bar and Cancel; an error in the panel itself; once listed, how many
+/// guides and how many are downloaded, and "Update the list". A listed page not downloaded yet shows a line and "Download this guide" above its
+/// text, then its progress ("Downloading 12 of 30 pictures") and Cancel. The downloads run on the thread pool (<see cref="GuidebookWiki"/>)
+/// and are only polled here.
 /// </summary>
 public partial class GuidebookWindow
 {
@@ -17,6 +19,10 @@ public partial class GuidebookWindow
     private Label _wikiTitle, _wikiText, _wikiNote;
     private ProgressBar _wikiBar;
     private Button _wikiButton;
+    private PanelContainer _pagePanel;
+    private Label _pageText, _pageNote;
+    private ProgressBar _pageBar;
+    private Button _pageButton;
 
     private Control BuildWikiPanel()
     {
@@ -44,16 +50,47 @@ public partial class GuidebookWindow
             if (_wiki.Downloading)
                 _wiki.Cancel();
             else if (_wiki.StartDownload(DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)))
-                GD.Print($"[anomaly] guidebook: downloading {GuidebookWikiPages.Titles.Length} pages from {WikiClient.Host} into {_wiki.Root}");
+                GD.Print($"[anomaly] guidebook: listing {GuidebookWikiPages.Titles.Length} pages from {WikiClient.Host} into {_wiki.Root}");
             UpdateWikiPanel();
         };
         column.AddChild(_wikiButton);
         return _wikiPanel;
     }
 
-    private static Label WikiLabel()
+    /// <summary>The box above a page that is not downloaded yet: a line, its progress bar, a note and Download.</summary>
+    private Control BuildPagePanel()
     {
-        var label = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(SideWidth - 24, 0) };
+        _pagePanel = new PanelContainer { Visible = false };
+        var column = new VBoxContainer();
+        column.AddThemeConstantOverride("separation", 8);
+        _pagePanel.AddChild(column);
+        _pageText = WikiLabel(0);
+        column.AddChild(_pageText);
+        _pageBar = new ProgressBar { ShowPercentage = false, CustomMinimumSize = new Vector2(0, 8), Visible = false, MinValue = 0, MaxValue = 1 };
+        column.AddChild(_pageBar);
+        _pageNote = WikiLabel(0);
+        _pageNote.Visible = false;
+        column.AddChild(_pageNote);
+        _pageButton = new Button { FocusMode = FocusModeEnum.None, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        _pageButton.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+        _pageButton.AddThemeFontSizeOverride("font_size", 15);
+        _pageButton.Pressed += () =>
+        {
+            string title = _shownTitle;
+            if (_wiki.DownloadingPage == title)
+                _wiki.Cancel();
+            else if (title != null && _wiki.StartPageDownload(title))
+                GD.Print($"[anomaly] guidebook: downloading \"{title}\" from {WikiClient.Host}");
+            UpdatePagePanel();
+            UpdateWikiPanel();
+        };
+        column.AddChild(_pageButton);
+        return _pagePanel;
+    }
+
+    private static Label WikiLabel(float width = SideWidth - 24)
+    {
+        var label = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, CustomMinimumSize = new Vector2(width, 0) };
         label.AddThemeFontOverride("font", ThemeDB.FallbackFont);
         label.AddThemeFontSizeOverride("font_size", 12);
         return label;
@@ -64,7 +101,34 @@ public partial class GuidebookWindow
         _wikiPanel.AddThemeStyleboxOverride("panel", Box(_look.Window, _look.Line, 1, 10, radius: 4));
         _wikiTitle.AddThemeColorOverride("font_color", _look.Ink);
         _wikiText.AddThemeColorOverride("font_color", _look.Dim);
+        _pagePanel.AddThemeStyleboxOverride("panel", Box(_look.Window.Lightened(0.03f), _look.Accent with { A = 0.6f }, 1, 14, radius: 6));
+        _pageText.AddThemeColorOverride("font_color", _look.Ink);
         UpdateWikiPanel();
+        UpdatePagePanel();
+    }
+
+    // the button to press stands out: filled with the theme's accent, its text in the window's colour; otherwise the theme's own button
+    private void StyleButton(Button button, bool highlight)
+    {
+        foreach (string state in new[] { "normal", "hover", "pressed", "disabled" })
+        {
+            if (!highlight)
+            {
+                button.RemoveThemeStyleboxOverride(state);
+                continue;
+            }
+            Color fill = state switch { "hover" => _look.Accent.Lightened(0.15f), "pressed" => _look.Accent.Darkened(0.15f), "disabled" => _look.Accent with { A = 0.4f }, _ => _look.Accent };
+            StyleBoxFlat box = Box(fill, fill, 0, 8, radius: 4);
+            box.ContentMarginLeft = box.ContentMarginRight = 14;
+            button.AddThemeStyleboxOverride(state, box);
+        }
+        foreach (string color in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_disabled_color" })
+        {
+            if (highlight)
+                button.AddThemeColorOverride(color, _look.Window);
+            else
+                button.RemoveThemeColorOverride(color);
+        }
     }
 
     /// <summary>The panel as <see cref="GuidebookWiki.Panel"/> says (called on a change and each frame of a download).</summary>
@@ -75,6 +139,8 @@ public partial class GuidebookWindow
         WikiPanelView view = _wiki.Panel(_data);
         if (_wikiText.Text != view.Text)
             _wikiText.Text = view.Text;
+        _wikiText.Visible = view.Text.Length > 0;
+        StyleButton(_wikiButton, view.Highlight);
         _wikiBar.Visible = view.ShowBar;
         _wikiBar.Value = view.Fill;
         _wikiButton.Text = view.Button;
@@ -82,6 +148,28 @@ public partial class GuidebookWindow
         _wikiNote.Visible = view.Note != null;
         _wikiNote.Text = view.Note ?? "";
         _wikiNote.AddThemeColorOverride("font_color", view.NoteIsError ? _look.Accent : _look.Dim);
+    }
+
+    /// <summary>The box above the shown page as <see cref="GuidebookWiki.PageView"/> says; hidden for a page that is downloaded.</summary>
+    private void UpdatePagePanel()
+    {
+        if (_pagePanel == null)
+            return;
+        bool missing = _shown?.NotDownloaded == true && _shownTitle != null;
+        _pagePanel.Visible = missing;
+        if (!missing)
+            return;
+        WikiPanelView view = _wiki.PageView(_shownTitle);
+        if (_pageText.Text != view.Text)
+            _pageText.Text = view.Text;
+        _pageBar.Visible = view.ShowBar;
+        _pageBar.Value = view.Fill;
+        _pageButton.Text = view.Button;
+        _pageButton.Disabled = !view.ButtonEnabled;
+        StyleButton(_pageButton, view.Highlight);
+        _pageNote.Visible = view.Note != null;
+        _pageNote.Text = view.Note ?? "";
+        _pageNote.AddThemeColorOverride("font_color", view.NoteIsError ? _look.Accent : _look.Dim);
     }
 
     private void StepDownload()
@@ -95,18 +183,15 @@ public partial class GuidebookWindow
                 GD.Print("[anomaly] guidebook: download cancelled");
                 break;
             case WikiDownloadStep.Failed:
-                GD.PrintErr($"[anomaly] guidebook: {_wiki.Note}");
+                GD.PrintErr($"[anomaly] guidebook: {_wiki.Note ?? _wiki.PageNote?.Text}");
                 break;
             case WikiDownloadStep.Finished:
-                WikiDownloadResult result = _wiki.LastResult;
-                GD.Print($"[anomaly] guidebook: downloaded {result.Pages} pages and {result.Pictures} pictures ({result.SkippedPages.Count} pages and "
-                    + $"{result.SkippedPictures} pictures left out)");
-                foreach (string page in result.SkippedPages)
-                    GD.Print($"[anomaly] guidebook: not downloaded: {page}");
-                StartLoading(); // the new pages, then the panel says so
+                GD.Print($"[anomaly] guidebook: {_wiki.LastResult}");
+                StartLoading(); // the new contents or page, then the panel says so
                 break;
         }
         UpdateWikiPanel();
+        UpdatePagePanel();
     }
 
     /// <summary>

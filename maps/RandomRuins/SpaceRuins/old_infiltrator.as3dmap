@@ -1,0 +1,271 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/old_infiltrator.dmm tg 1d99bd7f
+size 25 25 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+9,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,23: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor/shutters{id = "ruined_infiltrator_shutters"; name = "Cockpit Shutters"} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+12,23: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor/shutters{id = "ruined_infiltrator_shutters"; name = "Cockpit Shutters"} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+13,23: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor/shutters{id = "ruined_infiltrator_shutters"; name = "Cockpit Shutters"} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+14,23: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor/shutters{id = "ruined_infiltrator_shutters"; name = "Cockpit Shutters"} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+15,23: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor/shutters{id = "ruined_infiltrator_shutters"; name = "Cockpit Shutters"} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+16,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+17,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+9,22: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,22: /obj/structure/table | /obj/machinery/microwave | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+11,22: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+12,22: /obj/structure/table | /obj/item/folder/red{pixel_y = 6; pixel_x = 5} | /obj/item/paper/crumpled/ruins{default_raw_text = "The nuclear authorization code is: <b>6</b>---..."; name = "nuclear bomb code"} | /obj/item/pen{pixel_y = 6; pixel_x = -3} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+13,22: /obj/structure/frame/computer{anchored = 1} | /obj/item/stack/cable_coil/five | /obj/item/stack/sheet/glass{pixel_y = 3} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+14,22: /obj/structure/table | /obj/machinery/button/door{name = "Cockpit View Control"; req_access = list("syndicate"); pixel_y = 6; id = "ruined_infiltrator_shutters"} | /obj/item/knife/combat/survival | /obj/item/reagent_containers/applicator/pill/cyanide{pixel_y = -2; pixel_x = 6} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+15,22: /obj/item/circuitboard/computer/security | /obj/structure/frame/computer{anchored = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+16,22: /obj/structure/frame/computer{anchored = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+17,22: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+9,21: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,21: /obj/machinery/status_display/evac{pixel_x = -32} | /obj/machinery/light/directional/west | /obj/structure/table | /obj/effect/spawner/random/food_or_drink/donkpockets{pixel_y = 7; pixel_x = 5} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+11,21: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+12,21: /obj/item/ammo_casing/c357/match | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+13,21: /obj/structure/chair/stool/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+14,21: /obj/effect/decal/cleanable/blood/old | /obj/item/shield/riot{pixel_y = 4; pixel_x = 7} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+15,21: /obj/effect/mob_spawn/corpse/human/syndicatepilot | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+16,21: /obj/machinery/light/directional/east | /obj/effect/decal/cleanable/blood/old | /obj/machinery/status_display/ai/directional/east | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+17,21: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+9,20: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,20: /obj/structure/table | /obj/item/food/ready_donk{pixel_x = -2; pixel_y = 18} | /obj/item/toy/talking/ai{pixel_y = 6; pixel_x = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+11,20: /obj/machinery/newscaster/directional/south | /obj/item/ammo_casing/c357/match | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+12,20: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+13,20: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+14,20: /obj/item/ammo_casing/c357/match | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+15,20: /obj/item/radio/intercom/directional/south | /obj/effect/decal/cleanable/blood/old | /obj/item/ammo_casing/c357/match | /obj/item/ammo_casing/c357/match{pixel_y = -4; pixel_x = -7} | /obj/item/disk/computer/syndicate/camera_app{pixel_x = -5; pixel_y = 9} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+16,20: /obj/structure/closet/syndicate | /obj/item/storage/fancy/cigarettes/cigpack_syndicate | /obj/item/coin/antagtoken{pixel_y = 4; pixel_x = 3} | /obj/item/trench_tool | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+17,20: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+9,19: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,19: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,19: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+12,19: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+13,19: /obj/item/ammo_casing/c357/match | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+14,19: /obj/item/ammo_casing/c357/match | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/unpowered
+15,19: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+16,19: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+17,19: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,18: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,18: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+12,18: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+13,18: /obj/machinery/door/airlock/hatch{name = "Cockpit"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/leader | /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /obj/effect/turf_decal/stripes/red/line | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+14,18: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+15,18: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+16,18: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+5,17: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+8,17: /obj/item/stack/sheet/mineral/plastitanium | /turf/template_noop | /area/space/nearstation
+11,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+12,17: /obj/item/rack_parts | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,17: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,17: /obj/machinery/vending/assist | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,17: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+19,17: /obj/item/shard | /turf/template_noop | /area/space/nearstation
+20,17: /mob/living/basic/carp | /turf/template_noop | /area/template_noop
+7,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,16: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,16: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,16: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+12,16: /obj/machinery/light/directional/west | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,16: /mob/living/basic/carp | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,16: /obj/machinery/light/directional/east | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,16: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+20,16: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+6,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+8,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,15: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,15: /obj/structure/closet/crate/secure/loot | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+12,15: /obj/item/ammo_casing/spent | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,15: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,15: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+7,14: /obj/effect/turf_decal/bot_red | /obj/machinery/suit_storage_unit/open | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+8,14: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,14: /obj/structure/chair | /obj/item/toy/plush/nukeplushie | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,14: /obj/structure/table | /obj/item/tank/internals/emergency_oxygen/engi | /obj/item/clothing/mask/gas | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,14: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/unpowered
+12,14: /obj/item/flamethrower{pixel_x = 9; pixel_y = 4} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,14: /obj/item/tank/internals/plasma/empty{pixel_y = -13; pixel_x = -12} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,14: /obj/effect/decal/remains/human | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+16,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+17,14: /obj/machinery/door/poddoor{id = "ruined_infiltrator"; name = "Exterior Blast Door"} | /obj/structure/fans/tiny | /obj/effect/turf_decal/siding/thinplating_new/dark{dir = 8} | /obj/machinery/button/door/directional/west{id = "ruined_infiltrator"} | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+18,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+19,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,13: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+7,13: /obj/effect/turf_decal/bot_red | /obj/machinery/suit_storage_unit/open | /obj/machinery/light/directional/west | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+8,13: /obj/item/ammo_casing/spent | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,13: /obj/item/chair{dir = 4} | /mob/living/basic/carp | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,13: /obj/structure/table | /obj/item/assembly/relic{pixel_y = 5} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,13: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+12,13: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,13: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,13: /obj/item/ammo_casing/spent | /obj/item/ammo_casing/spent{pixel_y = -8; pixel_x = 2} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,13: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+16,13: /obj/effect/spawner/random/structure/tank_holder | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+17,13: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+18,13: /obj/item/crowbar/red | /obj/structure/sign/warning/vacuum/external/directional/north | /obj/structure/rack | /obj/item/book/manual/nuclear | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+19,13: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,12: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+7,12: /obj/effect/turf_decal/bot_red | /obj/structure/sign/poster/contraband/random/directional/west | /obj/machinery/suit_storage_unit/open | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+8,12: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,12: /obj/effect/decal/cleanable/blood/oil | /obj/effect/spawner/random/maintenance | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,12: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,12: /obj/machinery/door/window/brigdoor/left/directional/east{name = "EVA"; req_access = list("syndicate")} | /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+12,12: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,12: /mob/living/basic/carp/mega | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,12: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,12: /obj/effect/turf_decal/siding/thinplating_new/dark/corner{dir = 1} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/machinery/door/airlock/external/ruin{name = "Exterior Airlock"} | /obj/effect/mapping_helpers/airlock/cutaiwire | /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+16,12: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+17,12: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+18,12: /obj/machinery/light/directional/east | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+19,12: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,11: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+7,11: /obj/effect/turf_decal/bot_red | /obj/machinery/suit_storage_unit/nuke_med | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+8,11: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,11: /obj/machinery/status_display/evac/directional/south | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,11: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,11: /obj/machinery/door/window/brigdoor/right/directional/east{name = "EVA"; req_access = list("syndicate")} | /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+12,11: /obj/effect/turf_decal/syndicateemblem/top/left | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,11: /obj/effect/turf_decal/syndicateemblem/top/middle | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,11: /obj/effect/turf_decal/syndicateemblem/top/right | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,11: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/unpowered
+16,11: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+17,11: /obj/machinery/status_display/evac/directional/south | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+18,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+7,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+8,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+9,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+10,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,10: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+12,10: /obj/effect/turf_decal/syndicateemblem/middle/left | /obj/item/radio/intercom/directional/west | /obj/item/ammo_casing/spent | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,10: /obj/effect/turf_decal/syndicateemblem/middle/middle | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,10: /obj/effect/turf_decal/syndicateemblem/middle/right | /obj/machinery/newscaster/directional/east | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,10: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+16,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+17,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+18,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,9: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,9: /obj/structure/frame/machine | /obj/item/circuitboard/machine/cyborgrecharger | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+7,9: /obj/machinery/recharge_station | /obj/machinery/status_display/ai/directional/north | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+8,9: /obj/machinery/light/directional/north | /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,9: /obj/structure/table | /obj/item/restraints/handcuffs/cable/zipties | /obj/item/storage/fancy/cigarettes/cigpack_syndicate{pixel_x = -4; pixel_y = 3} | /obj/machinery/status_display/evac/directional/north | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,9: /obj/structure/table | /obj/item/radio{pixel_y = 6; pixel_x = 6} | /obj/item/flashlight{pixel_y = 4} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,9: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+12,9: /obj/effect/turf_decal/syndicateemblem/bottom/left | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,9: /obj/effect/turf_decal/syndicateemblem/bottom/middle | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,9: /obj/effect/turf_decal/syndicateemblem/bottom/right | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,9: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+16,9: /obj/structure/table | /obj/item/storage/belt/bandolier{pixel_y = 2; pixel_x = 15} | /obj/item/assembly/igniter{pixel_y = 4; pixel_x = -1} | /obj/item/assembly/signaler{pixel_y = 4; pixel_x = -8} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+17,9: /obj/structure/table | /obj/item/storage/toolbox/emergency/old{pixel_y = 4; pixel_x = 8} | /obj/machinery/status_display/evac/directional/north | /obj/machinery/light/directional/north | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+18,9: /obj/structure/table | /obj/effect/spawner/random/engineering/tool | /obj/item/stack/cable_coil | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+19,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,8: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,8: /obj/item/stock_parts/capacitor/adv{pixel_x = 8; pixel_y = 5} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+7,8: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+8,8: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,8: /obj/effect/decal/cleanable/blood/old | /obj/item/ammo_casing/spent{pixel_y = -6; pixel_x = -4} | /obj/item/ammo_casing/spent | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,8: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,8: /obj/effect/decal/cleanable/glass | /obj/item/shard | /obj/item/stack/cable_coil/five | /obj/item/electronics/airlock | /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+12,8: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,8: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,8: /obj/item/grenade/smokebomb{pixel_x = 5} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,8: /obj/machinery/door/window/brigdoor/right/directional/west{req_access = list("syndicate"); name = "Engineering"} | /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+16,8: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+17,8: /obj/effect/decal/cleanable/blood/old | /obj/item/ammo_casing/spent | /obj/item/ammo_casing/spent{pixel_y = -8; pixel_x = 2} | /obj/item/ammo_casing/spent{pixel_y = -6; pixel_x = -4} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+18,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,8: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+21,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+7,7: /mob/living/basic/carp | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+8,7: /obj/item/restraints/handcuffs/cable/zipties/used{pixel_y = 13} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,7: /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /obj/machinery/door/window/brigdoor/right/directional/east{name = "Medical"; req_access = list("syndicate")} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+12,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+13,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+14,7: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+15,7: /obj/machinery/door/window/brigdoor/left/directional/west{req_access = list("syndicate"); name = "Engineering"} | /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+16,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+17,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+18,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+19,7: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+20,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,7: /obj/item/stack/sheet/mineral/plastitanium | /turf/template_noop | /area/space/nearstation
+5,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,6: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,6: /obj/structure/table | /obj/item/storage/medkit/ancient{pixel_y = 3; pixel_x = 19} | /obj/item/reagent_containers/applicator/pill/stimulant{pixel_y = -2} | /obj/item/reagent_containers/applicator/pill/epinephrine{pixel_y = 4; pixel_x = -2} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+10,6: /obj/structure/table | /obj/item/reagent_containers/applicator/pill/morphine{pixel_y = 8; pixel_x = 6} | /obj/item/reagent_containers/applicator/pill/morphine{pixel_x = 4} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+11,6: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+12,6: /obj/effect/spawner/random/engineering/tool | /obj/machinery/light/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /obj/effect/turf_decal/stripes/red/line | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+13,6: /obj/machinery/door/window/brigdoor/left/directional/north{name = "Bomb Storage"; req_access = list("syndicate")} | /obj/effect/spawner/random/engineering/tracking_beacon | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /obj/effect/turf_decal/stripes/red/line | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+14,6: /obj/machinery/light/directional/east | /obj/structure/window/reinforced/spawner/directional/north | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /obj/effect/turf_decal/stripes/red/line | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+15,6: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+16,6: /obj/structure/extinguisher_cabinet/directional/west | /obj/structure/table | /obj/item/stock_parts/power_store/cell/high/empty{pixel_y = 4; pixel_x = 5} | /obj/item/stock_parts/power_store/cell/emproof/empty | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+17,6: /obj/structure/table | /obj/item/gps/spaceruin{pixel_y = 3; pixel_x = -6} | /obj/item/grenade/smokebomb{pixel_y = 5; pixel_x = 6} | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+18,6: /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+19,6: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+20,6: /obj/effect/spawner/random/maintenance | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+21,6: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+4,5: /obj/item/stack/rods/two | /turf/template_noop | /area/space/nearstation
+6,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,5: /obj/structure/mirror/directional/east | /turf/open/floor/mineral/plastitanium/red/airless | /area/ruin/space/unpowered
+9,5: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+10,5: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,5: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+12,5: /obj/structure/frame/machine | /turf/open/floor/circuit/red/airless | /area/ruin/space/unpowered
+13,5: /turf/open/floor/circuit/red/airless | /area/ruin/space/unpowered
+14,5: /obj/structure/closet/cardboard/metal | /turf/open/floor/circuit/red/airless | /area/ruin/space/unpowered
+15,5: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+16,5: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+17,5: /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/unpowered
+18,5: /obj/effect/turf_decal/stripes/red/line | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+19,5: /obj/effect/turf_decal/stripes/red/line | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /obj/machinery/door/window/brigdoor/left/directional/north{name = "Teleporter"; req_access = list("syndicate")} | /obj/item/stock_parts/scanning_module/adv{pixel_x = 8} | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+20,5: /obj/effect/turf_decal/stripes/red/line | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/iron/dark/airless | /area/ruin/space/unpowered
+21,5: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+8,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,4: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,4: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+12,4: /obj/machinery/power/shuttle_engine/heater | /obj/effect/turf_decal/stripes/line | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+13,4: /obj/machinery/power/shuttle_engine/heater | /obj/effect/turf_decal/stripes/line | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+14,4: /obj/machinery/power/shuttle_engine/heater | /obj/effect/turf_decal/stripes/line | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+15,4: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+17,4: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+18,4: /obj/structure/frame/computer{dir = 1} | /turf/open/floor/circuit/red/airless | /area/ruin/space/unpowered
+19,4: /obj/structure/frame/machine | /obj/item/stack/cable_coil/five | /turf/open/floor/circuit/red/airless | /area/ruin/space/unpowered
+20,4: /obj/structure/frame/machine | /obj/item/stock_parts/matter_bin/adv{pixel_y = 3} | /turf/open/floor/circuit/red/airless | /area/ruin/space/unpowered
+21,4: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+6,3: /obj/item/stack/sheet/mineral/plastitanium | /turf/template_noop | /area/space/nearstation
+9,3: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+11,3: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+12,3: /obj/machinery/power/shuttle_engine/propulsion/left | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+13,3: /obj/machinery/power/shuttle_engine/propulsion | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+14,3: /obj/machinery/power/shuttle_engine/propulsion/right | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+15,3: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+17,3: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+18,3: /obj/machinery/power/shuttle_engine/heater | /obj/effect/turf_decal/stripes/line | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+19,3: /obj/machinery/power/shuttle_engine/heater | /obj/effect/turf_decal/stripes/line | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+20,3: /obj/machinery/power/shuttle_engine/heater | /obj/effect/turf_decal/stripes/line | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+21,3: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+7,2: /obj/item/shard | /turf/template_noop | /area/space/nearstation
+17,2: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered
+18,2: /obj/machinery/power/shuttle_engine/propulsion/left | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+19,2: /obj/machinery/power/shuttle_engine/propulsion | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+20,2: /obj/machinery/power/shuttle_engine/propulsion/right | /obj/effect/turf_decal/stripes/line | /turf/open/floor/plating/airless | /area/ruin/space/unpowered
+21,2: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/unpowered

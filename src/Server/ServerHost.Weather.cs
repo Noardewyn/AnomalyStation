@@ -116,7 +116,14 @@ public sealed partial class ServerHost
             if (a.turfs_by_zlevel == null || a.turfs_by_zlevel.len < z || a.turfs_by_zlevel[z] is not DmList turfs)
                 continue;
             foreach (turf t in Dm.each<turf>(turfs))
-                covered.Add(((int)t.x, (int)t.y));
+            {
+                int x = (int)t.x, y = (int)t.y;
+                // Area lists can retain moved or replaced turfs until their deferred cleanup.
+                if (t.z != z || !ReferenceEquals(t.loc, a) || x is < 1 or > Limits.MaxMapSize ||
+                    y is < 1 or > Limits.MaxMapSize || !ReferenceEquals(Builtins.locate(x, y, z), t))
+                    continue;
+                covered.Add((x, y));
+            }
         }
         var cells = new WeatherCells { MinX = 1, MinY = 1, Width = 1, Height = 1, Runs = new List<TurfRun>() };
         if (covered.Count > 0)

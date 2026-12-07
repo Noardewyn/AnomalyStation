@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J6 (D298): the file whole, the manual and automatic mining scanners and their ping. The ore vents stay inert (Lavaland's, not in
-// the plan): none exists, so the pulse's vent loop finds nothing.
+// The file whole: the manual and automatic mining scanners, their pulse over the rock and the ore vents' ping.
 
 /**********************Mining Scanners**********************/
 // tg: code/modules/mining/equipment/mineral_scanner.dm:3
@@ -90,14 +89,40 @@ public static partial class GlobalProcs
         // A runtime in tg: world.view is the text "15x15" and RANGE_TURFS does arithmetic on it; its half width is what the pulse means.
         if (range is string view_text)
             range = (Dm.num((getviewsize(view_text))[1]) - 1) / 2;
-        // for(var/obj/structure/ore_vent/vent in range(range, start_turf)): the ore vents are Lavaland's (inert, none exists), so nothing
-        // near sets vents_nearby and the pulse plays no sound of its own; add_mineral_overlays and the radar sound wait with them.
-        Dm.Deferred("code/modules/mining/equipment/mineral_scanner.dm:80", "mineral_scan_pulse: the ore vents' overlays and the radar ping (Lavaland's ore vents, not in the plan)");
+        float vents_nearby = FALSE;
+        float undiscovered = FALSE;
+        float radar_volume = 30;
+
+        foreach (obj_structure_ore_vent vent in Dm.each<obj_structure_ore_vent>(Builtins.range(range, start_turf)))
+        {
+            if (!Dm.truthy(vents_nearby) && (!Dm.truthy(vent.discovered) || !Dm.truthy(vent.tapped)))
+            {
+                vents_nearby = TRUE;
+                // tg's own test: a discovered vent sets it, so the radar ping plays for a discovered, untapped vent
+                if (Dm.truthy(vent.discovered))
+                    undiscovered = TRUE;
+            }
+            float potential_volume = 80 - (Dm.num(get_dist(scanner, vent)) * 10);
+            radar_volume = max(potential_volume, radar_volume);
+            vent.add_mineral_overlays();
+        }
 
         foreach (turf_closed_mineral mineral in Dm.each<turf_closed_mineral>(RANGE_TURFS(range, start_turf)))
         {
             if (Dm.truthy(mineral.scan_state))
                 mineral.flash_scan();
+        }
+
+        if (Dm.truthy(vents_nearby) && scanner != null)
+        {
+            if (Dm.truthy(undiscovered))
+            {
+                playsound(scanner, Dm.resource("sound/machines/radar-ping.ogg"), radar_volume, FALSE);
+                scanner.balloon_alert_to_viewers(I18n.T("ore vent nearby"));
+            }
+            else
+                playsound(scanner, Dm.resource("sound/machines/sonar-ping.ogg"), radar_volume, FALSE);
+            scanner.spasm_animation(1.5f * SECONDS);
         }
     }
 }

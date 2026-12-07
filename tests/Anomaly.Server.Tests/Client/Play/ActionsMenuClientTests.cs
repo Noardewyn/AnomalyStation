@@ -21,6 +21,45 @@ public class ActionsMenuClientTests
 
     private static long[] Row(ActionSlots slots) => Enumerable.Range(1, ActionSlots.Count).Select(slots.ButtonIn).ToArray();
 
+    [Theory]
+    [InlineData(PlayAction.PreviousAbilityPage, -1)]
+    [InlineData(PlayAction.NextAbilityPage, 1)]
+    public void PageKeysYieldToTextFocusWhilePointerCanStillPage(PlayAction action, int direction)
+    {
+        var slots = new ActionSlots { PageLimit = 3 };
+        slots.Sync(Enumerable.Range(101, 11).Select(value => (long)value));
+        Assert.Equal(0, ActionSlots.KeyPageStep(action, keyboardTaken: true));
+
+        int keyStep = ActionSlots.KeyPageStep(action, keyboardTaken: false);
+        Assert.Equal(direction, keyStep);
+        slots.Step(keyStep);
+        Assert.Equal(direction > 0 ? 2 : 3, slots.Page);
+
+        // An arrow reaches the shared pager directly, even when key dispatch is suppressed.
+        slots.Step(-direction);
+        Assert.Equal(1, slots.Page);
+    }
+
+    [Fact]
+    public void VisibleBindingsFollowThePageAndRetainSs14DirectShortcuts()
+    {
+        var slots = new ActionSlots { PageLimit = 3 };
+        slots.Sync(Enumerable.Range(101, 11).Select(value => (long)value));
+        Assert.Equal(101L, slots.ButtonForBinding(1, allowDirect: true));
+        slots.Step(1);
+        Assert.Equal(110L, slots.ButtonForBinding(1, allowDirect: true));
+        Assert.Equal(110L, slots.ButtonForBinding(1, allowDirect: false));
+        Assert.Equal(0L, slots.ButtonForBinding(9, allowDirect: true));
+        Assert.Equal(110L, slots.ButtonForBinding(10, allowDirect: true));
+        Assert.Equal(0L, slots.ButtonForBinding(10, allowDirect: false));
+        slots.Step(1);
+        Assert.Equal(0L, slots.ButtonForBinding(1, allowDirect: true));
+        slots.Step(1);
+        Assert.Equal(101L, slots.ButtonForBinding(1, allowDirect: true));
+        slots.Step(-1);
+        Assert.Equal(0L, slots.ButtonForBinding(1, allowDirect: true));
+    }
+
     [Fact]
     public void ANewActionTakesTheFirstFreeSlotAndAGoneOneLeavesItsSlotEmptyAndUndrawn()
     {

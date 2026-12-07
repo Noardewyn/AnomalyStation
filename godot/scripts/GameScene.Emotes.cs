@@ -28,7 +28,7 @@ public partial class GameScene
         if (_emoteWheel.IsOpen && _mouse.CursorMode)
         {
             // cursor mode: the pointer aims from the screen's centre, as for the server's radial
-            Vector2 pointer = GetViewport().GetMousePosition() - GetViewport().GetVisibleRect().Size / 2f;
+            Vector2 pointer = GetViewport().GetMousePosition() - HudLayer.ViewCentre(GetViewport()); // DV786
             _emoteWheel.Model.AimAt(pointer.X, pointer.Y);
         }
         (_emoteRadial.UiScale, _emoteRadial.WheelSize) = (_options.UiScale, _options.RadialScale); // ui-overhaul.md 18

@@ -1,0 +1,1335 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/the_outlet.dmm tg 1d99bd7f
+size 44 44 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+4,32: /turf/closed/mineral/random | /area/ruin/space
+5,32: /turf/closed/mineral/random | /area/ruin/space
+6,32: /turf/closed/mineral/random | /area/ruin/space
+7,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,32: /obj/structure/closet/secure_closet/freezer/empty | /obj/item/food/meat/rawcutlet/plain/human | /obj/item/food/meat/rawcutlet/plain/human | /obj/item/food/meat/slab/human | /obj/item/food/meat/slab/human/mutant/lizard | /obj/item/food/meat/slab/human/mutant/lizard | /obj/item/food/meat/slab/human/mutant/lizard | /obj/item/stack/sheet/meat/five | /obj/item/stack/sheet/meat/five | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,32: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,32: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,32: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,32: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-137"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,32: /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,32: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,32: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,32: /obj/structure/cable | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/door/airlock/freezer{name = "Fabric Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/mapping_helpers/airlock/access/all/away/medical | /obj/machinery/door/firedoor | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,32: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/structure/cable | /obj/effect/decal/cleanable/blood/tracks{dir = 5} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,32: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,32: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,32: /obj/effect/decal/cleanable/cobweb | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,32: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,32: /obj/effect/decal/cleanable/blood{icon_state = "floor2-old"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,32: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,32: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,32: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,32: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,32: /turf/closed/mineral/random | /area/ruin/space
+28,32: /turf/closed/mineral/random | /area/ruin/space
+29,32: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,32: /obj/effect/decal/cleanable/crayon | /obj/effect/decal/cleanable/blood/gibs/old | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,32: /obj/structure/statue/bone/rib{dir = 1} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,32: /obj/item/flashlight/flare/candle | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,31: /turf/closed/mineral/random | /area/ruin/space
+5,31: /turf/closed/mineral/random | /area/ruin/space
+6,31: /turf/closed/mineral/random | /area/ruin/space
+7,31: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,31: /obj/structure/closet/secure_closet/freezer/empty | /obj/item/organ/tongue/lizard | /obj/item/food/meat/slab/human/mutant/lizard | /obj/item/organ/tail/lizard | /obj/item/organ/heart | /obj/item/organ/brain | /obj/item/organ/liver | /obj/item/organ/lungs | /obj/item/organ/stomach | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,31: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,31: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-14"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,31: /obj/structure/kitchenspike | /obj/effect/decal/cleanable/blood/gibs{icon_state = "gib2-old"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,31: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,31: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-10"} | /obj/structure/kitchenspike | /obj/effect/decal/cleanable/blood/gibs{icon_state = "gibup1"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,31: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,31: /obj/structure/cable | /obj/machinery/light/broken/directional/east | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,31: /obj/structure/sign/warning/cold_temp | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,31: /obj/structure/cable | /obj/effect/decal/cleanable/blood/tracks | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,31: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,31: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,31: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,31: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,31: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,31: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,31: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,31: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,31: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,31: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,31: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,31: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,31: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,31: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,31: /obj/item/paper/crumpled/bloody/ruins/the_outlet/final_regrets | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,30: /turf/closed/mineral/random | /area/ruin/space
+6,30: /turf/closed/mineral/random | /area/ruin/space
+7,30: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,30: /obj/effect/decal/cleanable/blood{icon_state = "floor4-old"} | /obj/structure/cable | /obj/machinery/atmospherics/components/unary/thermomachine/freezer/on | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,30: /obj/structure/cable | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,30: /obj/structure/cable | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,30: /obj/machinery/power/apc/auto_name/directional/south | /obj/structure/cable | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,30: /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,30: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,30: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,30: /obj/structure/cable | /obj/structure/sink/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,30: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,30: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-4"} | /mob/living/basic/construct/proteon/hostile | /obj/effect/decal/cleanable/crayon{icon_state = "rune6"} | /obj/effect/decal/cleanable/blood/tracks | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,30: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,30: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,30: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-14"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,30: /obj/effect/decal/cleanable/blood{icon_state = "bubblegumfoot"} | /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,30: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,30: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,30: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,30: /obj/effect/decal/cleanable/blood{icon_state = "floor1-old"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,30: /obj/effect/decal/cleanable/blood{icon_state = "floor7-old"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,30: /obj/effect/decal/cleanable/blood{icon_state = "floor1-old"} | /obj/effect/decal/cleanable/blood/gibs{icon_state = "gib2-old"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,30: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,30: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,30: /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,30: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,30: /obj/effect/decal/cleanable/blood/tracks{dir = 5} | /obj/item/card/id/away/the_outlet/mad_manager | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+2,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,29: /turf/closed/mineral/random | /area/ruin/space
+5,29: /turf/closed/mineral/random | /area/ruin/space
+6,29: /turf/closed/mineral/random | /area/ruin/space
+7,29: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,29: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,29: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,29: /obj/machinery/chem_master | /obj/structure/cable | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,29: /obj/machinery/chem_dispenser | /obj/structure/cable | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,29: /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-46"} | /obj/structure/table/reinforced/rglass | /obj/item/reagent_containers/cup/beaker/large | /obj/item/reagent_containers/cup/beaker | /obj/item/reagent_containers/syringe | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,29: /obj/structure/cable | /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/ash/large | /obj/effect/decal/remains/human/smokey | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,29: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,29: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /obj/structure/cable | /obj/effect/decal/cleanable/blood/tracks | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/firealarm/directional/west | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,29: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,29: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,29: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,29: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,29: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,29: /obj/effect/decal/cleanable/crayon{icon_state = "rune4"} | /mob/living/basic/construct/proteon/hostile | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,29: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /obj/effect/decal/cleanable/blood{icon_state = "gib3-old"} | /obj/structure/emergency_shield/cult | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,29: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,29: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,29: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,29: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,29: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,29: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,29: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,29: /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,28: /turf/closed/mineral/random | /area/ruin/space
+4,28: /turf/closed/mineral/random | /area/ruin/space
+5,28: /turf/closed/mineral/random | /area/ruin/space
+6,28: /turf/closed/mineral/random | /area/ruin/space
+7,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,28: /obj/structure/table/reinforced/rglass | /obj/machinery/microwave | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,28: /obj/structure/table/reinforced/rglass | /obj/item/reagent_containers/cup/coffeepot | /obj/effect/spawner/random/food_or_drink/donkpockets | /obj/machinery/light/small/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,28: /obj/structure/table/reinforced/rglass | /obj/machinery/coffeemaker | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,28: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,28: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,28: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-8"} | /obj/effect/decal/cleanable/blood/tracks | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/broken/directional/west | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,28: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,28: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,28: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,28: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,28: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,28: /obj/effect/decal/cleanable/blood{icon_state = "gibbl4"} | /obj/structure/emergency_shield/cult | /obj/effect/decal/cleanable/blood/gibs{icon_state = "gib1-old"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,28: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,28: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,28: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,28: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,28: /obj/effect/decal/cleanable/blood{icon_state = "floor4-old"} | /obj/structure/emergency_shield/cult | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,28: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,28: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,28: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+2,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,27: /turf/closed/mineral/random | /area/ruin/space
+4,27: /turf/closed/mineral/random | /area/ruin/space
+5,27: /turf/closed/mineral/random | /area/ruin/space
+6,27: /turf/closed/mineral/random | /area/ruin/space
+7,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,27: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,27: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,27: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,27: /obj/structure/chair/sofa/corp/right | /obj/item/pillow | /obj/item/bedsheet/cult{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,27: /obj/structure/chair/sofa/corp | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,27: /obj/structure/chair/sofa/corp/left | /obj/machinery/light/small/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,27: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,27: /obj/machinery/airalarm/directional/north | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-7"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,27: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /obj/structure/cable | /obj/effect/decal/cleanable/blood/tracks | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,27: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,27: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,27: /obj/effect/decal/cleanable/blood{icon_state = "floor7-old"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,27: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,27: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-157"} | /obj/effect/decal/cleanable/blood{icon_state = "floor4-old"} | /obj/structure/emergency_shield/cult | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,27: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,27: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,27: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,27: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,27: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /obj/effect/decal/cleanable/blood{icon_state = "floor3-old"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,27: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-127"} | /obj/structure/emergency_shield/cult | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,27: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,27: /obj/structure/trap/cult | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,27: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,27: /obj/structure/emergency_shield/cult | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+2,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,26: /turf/closed/mineral/random | /area/ruin/space
+5,26: /turf/closed/mineral/random | /area/ruin/space
+6,26: /turf/closed/mineral/random | /area/ruin/space
+7,26: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,26: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-11"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,26: /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,26: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-159"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,26: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,26: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-2"} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,26: /obj/effect/decal/cleanable/blood/tracks{dir = 9} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,26: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,26: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/grunge{name = "Research Quarters"} | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,26: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-95"} | /obj/effect/decal/cleanable/blood/tracks{dir = 6} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,26: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,26: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,26: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,26: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,26: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,26: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,26: /mob/living/basic/construct/proteon/hostile | /obj/effect/decal/cleanable/crayon | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,26: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,25: /turf/closed/mineral/random | /area/ruin/space
+5,25: /turf/closed/mineral/random | /area/ruin/space
+6,25: /turf/closed/mineral/random | /area/ruin/space
+7,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,25: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,25: /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,25: /obj/structure/table/reinforced | /obj/item/card/id/away/the_outlet/angry_assistant_manager | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,25: /obj/structure/table/reinforced | /obj/item/folder | /obj/item/pen | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,25: /obj/structure/table/reinforced | /obj/item/clipboard | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,25: /obj/structure/table/reinforced | /obj/item/gps/spaceruin | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,25: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-143"} | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,25: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,25: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,25: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-95"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,25: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,25: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,25: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,25: /obj/effect/decal/cleanable/blood{icon_state = "floor1-old"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,25: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,25: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,25: /obj/structure/emergency_shield/cult | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,25: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,25: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,25: /obj/effect/baseturf_helper/asteroid/airless | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,25: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,25: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-8"} | /obj/effect/decal/cleanable/blood{icon_state = "floor6-old"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,25: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,24: /turf/closed/mineral/random | /area/ruin/space
+5,24: /turf/closed/mineral/random | /area/ruin/space
+6,24: /turf/closed/mineral/random | /area/ruin/space
+7,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,24: /mob/living/basic/construct/proteon/hostile | /obj/machinery/light/small/directional/west | /obj/effect/decal/cleanable/blood{icon_state = "floor2-old"} | /obj/effect/decal/cleanable/crayon{icon_state = "rune5"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,24: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-46"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,24: /obj/item/paper/crumpled/bloody/ruins/the_outlet/concerned_note | /obj/effect/decal/cleanable/blood{icon_state = "floor1-old"} | /obj/effect/decal/cleanable/blood{icon_state = "floor3-old"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,24: /obj/structure/chair/office{dir = 1} | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,24: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,24: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,24: /obj/effect/decal/cleanable/blood/tracks{dir = 6} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,24: /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,24: /obj/effect/mapping_helpers/airlock/locked | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/door/airlock/highsecurity{name = "Merchandise Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,24: /obj/effect/mapping_helpers/airlock/locked | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/door/airlock/highsecurity{name = "Merchandise Storage"} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,24: /obj/effect/gibspawner/human | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,24: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,24: /obj/structure/trap/cult | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,24: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-3"} | /obj/effect/decal/cleanable/blood{icon_state = "floor7-old"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,24: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,23: /turf/closed/mineral/random | /area/ruin/space
+6,23: /turf/closed/mineral/random | /area/ruin/space
+7,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,23: /obj/item/kirbyplants/random | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,23: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-8"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,23: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,23: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,23: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,23: /obj/effect/decal/cleanable/blood{icon_state = "floor7-old"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,23: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-143"} | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,23: /obj/item/kirbyplants/random | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+18,23: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+19,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+20,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+21,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+22,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+23,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+24,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+25,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/cultinfluence
+26,23: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+27,23: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+28,23: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+29,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,23: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,23: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,22: /turf/closed/mineral/random | /area/ruin/space
+6,22: /turf/closed/mineral/random | /area/ruin/space
+7,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,22: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+18,22: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+19,22: /obj/structure/broken_flooring/plating/directional/south | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+20,22: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+21,22: /obj/structure/noticeboard/directional/north | /obj/item/paper/fluff/ruins/the_outlet/warning_notice | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+22,22: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+23,22: /obj/effect/decal/cleanable/confetti | /obj/machinery/light/dim/directional/north | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+24,22: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-63"} | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+25,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+26,22: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+27,22: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+28,22: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+29,22: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+30,22: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+31,22: /obj/structure/mirror/directional | /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+32,22: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+4,21: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,21: /turf/closed/mineral/random | /area/ruin/space
+6,21: /turf/closed/mineral/random | /area/ruin/space
+7,21: /turf/closed/mineral/random | /area/ruin/space
+8,21: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+9,21: /obj/effect/decal/cleanable/cobweb | /obj/item/kirbyplants/random | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+10,21: /obj/structure/table/wood | /obj/effect/spawner/random/trash/garbage | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+11,21: /obj/structure/table/wood | /obj/item/reagent_containers/cup/glass/dry_ramen | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+12,21: /obj/structure/table/wood | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+13,21: /obj/structure/table/wood | /obj/item/reagent_containers/cup/glass/bottle/beer | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+14,21: /obj/structure/aquarium/prefilled | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+15,21: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-143"} | /obj/item/kirbyplants/random | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+16,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+17,21: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/dim/directional/west | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+18,21: /obj/effect/decal/cleanable/confetti | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+19,21: /obj/structure/rack | /obj/effect/spawner/random/clothing | /obj/effect/spawner/random/clothing | /obj/effect/spawner/random/clothing | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+20,21: /obj/item/rack_parts | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+21,21: /obj/structure/broken_flooring/plating/directional/east | /obj/structure/broken_flooring/plating/directional/north | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+22,21: /obj/structure/rack | /obj/item/storage/backpack | /obj/item/storage/backpack/duffelbag | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+23,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+24,21: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+25,21: /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/door/airlock/grunge{name = "STORAGE - EMPLOYEES ONLY"} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+26,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+27,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+28,21: /obj/machinery/light/blacklight/directional/north | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+29,21: /obj/machinery/door/firedoor | /obj/machinery/door/airlock{name = "Mens Bathroom"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+30,21: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+31,21: /obj/structure/sink | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+32,21: /obj/machinery/light/dim/directional/north | /obj/structure/table | /obj/item/soap | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+3,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,20: /turf/closed/mineral/random | /area/ruin/space
+5,20: /turf/closed/mineral/random | /area/ruin/space
+6,20: /turf/closed/mineral/random | /area/ruin/space
+7,20: /turf/closed/mineral/random | /area/ruin/space
+8,20: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+9,20: /obj/effect/spawner/random/trash/garbage | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+10,20: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+11,20: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+12,20: /obj/effect/decal/cleanable/glass | /obj/item/broken_bottle | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+13,20: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-159"} | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+14,20: /obj/effect/spawner/random/trash/garbage | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,20: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-110"} | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+16,20: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+17,20: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+18,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+19,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+20,20: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+21,20: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+22,20: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+23,20: /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+24,20: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+25,20: /obj/structure/cable | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/door/airlock/grunge{name = "STORAGE - EMPLOYEES ONLY"} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+26,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+27,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+28,20: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+29,20: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+30,20: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-207"} | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+31,20: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+32,20: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-9"} | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+4,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,19: /turf/closed/mineral/random | /area/ruin/space
+7,19: /turf/closed/mineral/random | /area/ruin/space
+8,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+9,19: /obj/effect/spawner/random/vending/colavend | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+10,19: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-5"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+11,19: /obj/item/chair/stool | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+12,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+13,19: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-191"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+14,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+16,19: /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/door/airlock{name = "Break Room"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+17,19: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+18,19: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+19,19: /obj/structure/rack | /obj/effect/spawner/random/clothing/gloves | /obj/effect/spawner/random/clothing/gloves | /obj/effect/spawner/random/clothing/gloves | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+20,19: /obj/item/rack_parts | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-23"} | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+21,19: /obj/structure/rack | /obj/effect/spawner/random/clothing/mafia_outfit | /obj/effect/spawner/random/clothing/mafia_outfit | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+22,19: /obj/item/rack_parts | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+23,19: /obj/structure/broken_flooring/plating/directional/south | /obj/structure/broken_flooring/plating/directional/west | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+24,19: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+25,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+26,19: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+27,19: /obj/machinery/power/apc/auto_name/directional/west | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+28,19: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+29,19: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+30,19: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+31,19: /obj/structure/mirror/directional | /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+32,19: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+5,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,18: /turf/closed/mineral/random | /area/ruin/space
+7,18: /turf/closed/mineral/random | /area/ruin/space
+8,18: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+9,18: /obj/effect/spawner/random/vending/snackvend | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+10,18: /obj/effect/spawner/random/trash/garbage | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+11,18: /obj/effect/decal/cleanable/ants | /obj/machinery/light/directional/south | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-143"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+12,18: /obj/effect/spawner/random/trash/garbage | /obj/machinery/airalarm/directional/south | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+13,18: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+14,18: /obj/item/chair/stool{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,18: /obj/effect/spawner/random/trash/garbage | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-95"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+16,18: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+17,18: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+18,18: /obj/structure/broken_flooring/plating/directional/west | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+19,18: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+20,18: /obj/machinery/light/dim/directional/south | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+21,18: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+22,18: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-63"} | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+23,18: /obj/effect/decal/cleanable/confetti | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+24,18: /obj/item/kirbyplants/random | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/employeesection
+25,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+26,18: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+27,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+28,18: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+29,18: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+30,18: /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+31,18: /obj/structure/sink | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-14"} | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+32,18: /obj/machinery/light/dim/directional/north | /obj/structure/table | /obj/item/soap | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+5,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,17: /turf/closed/mineral/random | /area/ruin/space
+7,17: /turf/closed/mineral/random | /area/ruin/space
+8,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+9,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+10,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+11,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+12,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+13,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+14,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+15,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+16,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+17,17: /obj/machinery/door/airlock/maintenance_hatch{name = "Electrical"} | /obj/structure/cable | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+18,17: /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/door/airlock/maintenance_hatch{name = "Electrical"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+19,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+20,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+21,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+22,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+23,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+24,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+25,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+26,17: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+27,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+28,17: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+29,17: /obj/machinery/door/firedoor | /obj/machinery/door/airlock{name = "Womens Bathroom"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+30,17: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+31,17: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+32,17: /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+5,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,16: /turf/closed/mineral/random | /area/ruin/space
+7,16: /turf/closed/mineral/random | /area/ruin/space
+8,16: /turf/closed/mineral/random | /area/ruin/space
+9,16: /turf/closed/mineral/random | /area/ruin/space
+10,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+11,16: /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-8"} | /obj/machinery/power/terminal{dir = 4} | /obj/machinery/power/port_gen/pacman/super{anchored = 1} | /obj/structure/cable | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+12,16: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-95"} | /obj/machinery/power/smes/engineering | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+13,16: /obj/structure/cable | /obj/machinery/light/dim/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+14,16: /obj/machinery/airalarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+15,16: /obj/structure/closet/crate/trashcart | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+16,16: /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+17,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+18,16: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-55"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+19,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+20,16: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+21,16: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+22,16: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+23,16: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+24,16: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+25,16: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+26,16: /obj/structure/sign/departments/restroom | /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+27,16: /obj/machinery/door/airlock/public/glass | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+28,16: /obj/machinery/door/airlock/public/glass | /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/the_outlet/storefront
+29,16: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+30,16: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+31,16: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+32,16: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+5,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,15: /turf/closed/mineral/random | /area/ruin/space
+9,15: /turf/closed/mineral/random | /area/ruin/space
+10,15: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+11,15: /obj/effect/decal/cleanable/greenglow | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+12,15: /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+13,15: /obj/structure/cable | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+14,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,15: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-14"} | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+16,15: /obj/structure/broken_flooring/side/directional/south | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+17,15: /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/blood/oil{icon_state = "floor4"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+18,15: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-13"} | /obj/machinery/firealarm/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+19,15: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+20,15: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+21,15: /obj/machinery/vending/cigarette | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,15: /obj/structure/chair/sofa/bench | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+23,15: /obj/structure/chair/sofa/bench | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+24,15: /obj/effect/spawner/random/entertainment/plushie | /obj/machinery/firealarm/directional/north | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+25,15: /obj/machinery/light/blacklight/directional/north | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,15: /obj/item/kirbyplants | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+27,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+28,15: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,15: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+30,15: /obj/item/toy/plush/narplush | /obj/effect/decal/cleanable/crayon | /turf/open/misc/asteroid/airless | /area/ruin/space
+31,15: /obj/effect/spawner/random/trash/bin | /turf/closed/mineral/random | /area/ruin/space
+32,15: /turf/closed/mineral/random | /area/ruin/space
+5,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,14: /turf/closed/mineral/random | /area/ruin/space
+9,14: /turf/closed/mineral/random | /area/ruin/space
+10,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+11,14: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+12,14: /obj/structure/broken_flooring/singular/directional/east | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+13,14: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /obj/structure/cable | /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+14,14: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,14: /obj/structure/cable | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-11"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+16,14: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+17,14: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+18,14: /obj/structure/closet/crate/trashcart | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+19,14: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+20,14: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+21,14: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,14: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+23,14: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+24,14: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+25,14: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,14: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+27,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,14: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+30,14: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+31,14: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+32,14: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+7,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,13: /turf/closed/mineral/random | /area/ruin/space
+10,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+11,13: /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+12,13: /obj/structure/broken_flooring/corner/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+13,13: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-23"} | /obj/effect/spawner/random/structure/crate_abandoned | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+14,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,13: /obj/structure/broken_flooring/pile/directional/east | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+16,13: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-4"} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+17,13: /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+18,13: /obj/effect/spawner/random/structure/crate_abandoned | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+19,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+20,13: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+21,13: /obj/item/kirbyplants/random | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,13: /obj/effect/decal/cleanable/ants | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+23,13: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+24,13: /obj/structure/rack | /obj/effect/spawner/random/clothing | /obj/effect/spawner/random/clothing | /obj/effect/spawner/random/clothing | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+25,13: /obj/item/rack_parts | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,13: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+27,13: /obj/structure/rack | /obj/effect/spawner/random/clothing/costume | /obj/effect/spawner/random/clothing/costume | /obj/effect/spawner/random/clothing/costume | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,13: /obj/effect/decal/cleanable/confetti | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,13: /obj/structure/rack | /obj/effect/spawner/random/clothing/gloves | /obj/effect/spawner/random/clothing/gloves | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+30,13: /obj/item/rack_parts | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+31,13: /obj/machinery/airalarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+32,13: /obj/effect/spawner/random/food_or_drink/booze | /obj/structure/table/wood | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+7,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,12: /turf/closed/mineral/random | /area/ruin/space
+10,12: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+11,12: /obj/structure/broken_flooring/singular/directional/east | /obj/structure/broken_flooring/singular/directional/south | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+12,12: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-95"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+13,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+14,12: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/meter/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+16,12: /obj/structure/broken_flooring/pile/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+17,12: /obj/structure/broken_flooring/corner/directional/south | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+18,12: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+19,12: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+20,12: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+21,12: /obj/effect/spawner/random/entertainment/arcade{dir = 4} | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,12: /obj/structure/chair/stool/bar/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+23,12: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+24,12: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+25,12: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,12: /obj/effect/decal/cleanable/confetti | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+27,12: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+30,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+31,12: /obj/effect/spawner/random/trash/food_packaging | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+32,12: /obj/item/stack/spacecash/c20 | /obj/item/stack/spacecash/c50 | /obj/structure/cable | /obj/structure/table/wood | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+6,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,11: /turf/closed/mineral/random | /area/ruin/space
+9,11: /turf/closed/mineral/random | /area/ruin/space
+10,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+11,11: /obj/structure/closet/crate | /obj/item/stack/sheet/mineral/uranium/five | /obj/item/stack/sheet/mineral/uranium/five | /obj/item/stack/sheet/mineral/uranium/five | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+12,11: /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+13,11: /obj/machinery/atmospherics/components/tank/air{dir = 1} | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+14,11: /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+15,11: /obj/machinery/atmospherics/components/unary/portables_connector/layer4{dir = 1} | /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+16,11: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-137"} | /obj/effect/decal/cleanable/blood/oil{icon_state = "floor7"} | /obj/machinery/light/dim/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+17,11: /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/employeesection
+18,11: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-55"} | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/employeesection
+19,11: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+20,11: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+21,11: /obj/effect/spawner/random/entertainment/arcade{dir = 4} | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,11: /obj/structure/chair/stool/bar/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+23,11: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+24,11: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+25,11: /obj/structure/rack | /obj/effect/spawner/random/clothing/costume | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,11: /obj/structure/rack | /obj/effect/spawner/random/clothing/costume | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+27,11: /obj/item/rack_parts | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,11: /obj/structure/rack | /obj/effect/spawner/random/clothing | /obj/effect/spawner/random/clothing | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,11: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+30,11: /obj/structure/rack | /obj/effect/spawner/random/bureaucracy/briefcase | /obj/item/storage/backpack/satchel/leather | /obj/item/storage/backpack/satchel | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+31,11: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+32,11: /obj/item/stack/spacecash/c10 | /obj/item/stack/spacecash/c10 | /obj/item/stack/spacecash/c10 | /obj/structure/table/wood | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+6,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,10: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+11,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+12,10: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+13,10: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+14,10: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+15,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+16,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+17,10: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+18,10: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/employeesection
+19,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/employeesection
+20,10: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+21,10: /obj/effect/spawner/random/entertainment/arcade{dir = 4} | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,10: /obj/structure/chair/stool/bar/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+23,10: /obj/effect/spawner/random/trash/food_packaging | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+24,10: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+25,10: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,10: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+27,10: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,10: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,10: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+30,10: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+31,10: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+32,10: /obj/structure/table/wood | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+6,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,9: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+21,9: /obj/effect/spawner/random/vending/colavend | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,9: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+23,9: /obj/item/flashlight | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+24,9: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+25,9: /obj/item/rack_parts | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,9: /obj/item/rack_parts | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+27,9: /obj/structure/rack | /obj/effect/spawner/random/clothing/mafia_outfit | /obj/effect/spawner/random/clothing/mafia_outfit | /obj/effect/spawner/random/clothing/mafia_outfit | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,9: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+29,9: /obj/structure/rack | /obj/effect/spawner/random/clothing/gloves | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+30,9: /obj/effect/decal/cleanable/confetti | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+31,9: /obj/effect/decal/cleanable/ants | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+32,9: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+8,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,8: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+21,8: /obj/effect/spawner/random/vending/snackvend | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+22,8: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+23,8: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+24,8: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+25,8: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+26,8: /obj/machinery/light/blacklight/directional/south | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+27,8: /obj/machinery/door/window/left/directional/south | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,8: /obj/machinery/door/window/left/directional/south | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,8: /obj/machinery/door/window/left/directional/south | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+30,8: /obj/machinery/door/window/left/directional/south | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+31,8: /obj/machinery/door/window/left/directional/south | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+32,8: /obj/machinery/door/window/left/directional/south | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+9,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+21,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+22,7: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+23,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+24,7: /obj/machinery/door/airlock/multi_tile/public/glass | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/storefront
+25,7: /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/storefront
+26,7: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+27,7: /obj/structure/rack | /obj/item/clothing/under/shorts/blue | /obj/item/clothing/shoes/sneakers/blue | /obj/item/clothing/glasses/regular | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+28,7: /obj/structure/rack | /obj/item/clothing/head/cowboy/brown | /obj/item/clothing/shoes/cowboy | /obj/item/clothing/under/costume/dutch | /obj/item/clothing/suit/costume/poncho | /obj/item/cigarette/cigar | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+29,7: /obj/structure/rack | /obj/item/clothing/under/syndicate/tacticool | /obj/item/clothing/shoes/combat | /obj/item/clothing/gloves/color/brown | /obj/item/clothing/head/beret | /obj/item/clothing/suit/costume/gothcoat | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+30,7: /obj/structure/rack | /obj/item/clothing/suit/jacket/leather | /obj/item/clothing/under/color/lightbrown | /obj/item/clothing/shoes/cowboy/black | /obj/item/clothing/glasses/eyepatch | /obj/item/clothing/gloves/fingerless | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+31,7: /obj/structure/rack | /obj/item/clothing/head/costume/papersack | /obj/item/clothing/under/rank/medical/scrubs/blue | /obj/item/scalpel | /obj/item/clothing/shoes/sneakers/yellow | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+32,7: /obj/structure/rack | /obj/item/clothing/under/misc/bouncer | /obj/item/clothing/glasses/sunglasses | /obj/item/clothing/shoes/laceup | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+18,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,6: /obj/structure/billboard/space_cola | /turf/open/misc/asteroid/airless | /area/ruin/space
+21,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,6: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+24,6: /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/storefront
+25,6: /obj/structure/broken_flooring/pile/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/storefront
+26,6: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+27,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,5: /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space
+23,5: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+24,5: /obj/structure/broken_flooring/corner/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/storefront
+25,5: /obj/structure/broken_flooring/singular/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/the_outlet/storefront
+26,5: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+27,5: /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space
+28,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,4: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+24,4: /obj/machinery/door/airlock/external/glass/ruin | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/storefront
+25,4: /obj/machinery/door/airlock/external/glass/ruin | /turf/open/floor/iron | /area/ruin/space/has_grav/the_outlet/storefront
+26,4: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+27,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,3: /obj/item/stack/rods/two | /turf/template_noop | /area/space/nearstation
+22,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,3: /obj/structure/lattice/catwalk | /turf/open/floor/plating/airless | /area/ruin/space
+25,3: /obj/structure/lattice/catwalk | /turf/open/floor/plating/airless | /area/ruin/space
+26,3: /obj/item/stack/rods/two | /turf/template_noop | /area/space/nearstation
+27,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,2: /obj/item/stack/rods/two | /turf/template_noop | /area/space/nearstation
+24,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,2: /obj/item/stack/rods/two | /turf/template_noop | /area/space/nearstation
+28,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+
+[chunk 33 1 1]
+33,32: /obj/effect/rune/apocalypse{req_cultists = 999} | /obj/structure/destructible/cult/pants_altar | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,32: /obj/item/flashlight/flare/candle | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,32: /obj/structure/statue/bone/rib | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,32: /obj/effect/decal/cleanable/crayon | /obj/effect/decal/cleanable/blood/gibs/old | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,32: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,32: /turf/closed/mineral/random | /area/ruin/space
+39,32: /turf/closed/mineral/random | /area/ruin/space
+40,32: /turf/closed/mineral/random | /area/ruin/space
+41,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,31: /obj/effect/decal/cleanable/blood{icon_state = "gib2-old"} | /mob/living/basic/construct/juggernaut/hostile | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,31: /obj/effect/decal/cleanable/blood/splatter | /obj/item/knife/ritual | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,31: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,31: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,31: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,31: /turf/closed/mineral/random | /area/ruin/space
+39,31: /turf/closed/mineral/random | /area/ruin/space
+40,31: /turf/closed/mineral/random | /area/ruin/space
+41,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,30: /obj/structure/headpike/bone | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,30: /obj/effect/decal/cleanable/blood/tracks{dir = 9} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,30: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,30: /obj/effect/decal/cleanable/blood/tracks{dir = 6} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,30: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,30: /turf/closed/mineral/random | /area/ruin/space
+39,30: /turf/closed/mineral/random | /area/ruin/space
+40,30: /turf/closed/mineral/random | /area/ruin/space
+41,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,29: /obj/effect/decal/cleanable/crayon | /obj/effect/decal/cleanable/blood/gibs/old | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,29: /obj/effect/decal/cleanable/blood/tracks{dir = 6} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,29: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,29: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,29: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,29: /turf/closed/mineral/random | /area/ruin/space
+39,29: /turf/closed/mineral/random | /area/ruin/space
+40,29: /turf/closed/mineral/random | /area/ruin/space
+41,29: /turf/closed/mineral/random | /area/ruin/space
+42,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,28: /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/mapping_helpers/airlock/access/all/away/medical | /obj/effect/mapping_helpers/airlock/access/all/away/security | /obj/machinery/door/airlock/vault{name = "Clothing Storage"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,28: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,28: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,28: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,28: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,28: /turf/closed/mineral/random | /area/ruin/space
+39,28: /turf/closed/mineral/random | /area/ruin/space
+40,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+41,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,27: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,27: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,27: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,27: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,27: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,27: /turf/closed/mineral/random | /area/ruin/space
+39,27: /turf/closed/mineral/random | /area/ruin/space
+40,27: /turf/closed/mineral/random | /area/ruin/space
+41,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,26: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,26: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,26: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-55"} | /obj/structure/trap/cult | /obj/effect/decal/cleanable/blood/gibs{icon_state = "gibmid3"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,26: /obj/structure/emergency_shield/cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,26: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,26: /turf/closed/mineral/random | /area/ruin/space
+39,26: /turf/closed/mineral/random | /area/ruin/space
+40,26: /turf/closed/mineral/random | /area/ruin/space
+41,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,25: /obj/effect/decal/cleanable/blood/gibs{icon_state = "gibdown1"} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,25: /obj/effect/decal/cleanable/crayon | /mob/living/basic/construct/proteon/hostile | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,25: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,25: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,25: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,25: /turf/closed/mineral/random | /area/ruin/space
+39,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,25: /turf/closed/mineral/random | /area/ruin/space
+41,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,24: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,24: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,24: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,24: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,24: /turf/closed/mineral/random | /area/ruin/space
+39,24: /turf/closed/mineral/random | /area/ruin/space
+40,24: /turf/closed/mineral/random | /area/ruin/space
+41,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,23: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,23: /turf/closed/mineral/random | /area/ruin/space
+38,23: /turf/closed/mineral/random | /area/ruin/space
+39,23: /turf/closed/mineral/random | /area/ruin/space
+40,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+41,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,22: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+34,22: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+35,22: /turf/closed/mineral/random | /area/ruin/space
+36,22: /turf/closed/mineral/random | /area/ruin/space
+37,22: /turf/closed/mineral/random | /area/ruin/space
+38,22: /turf/closed/mineral/random | /area/ruin/space
+39,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,21: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-137"} | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/blood/gibs | /obj/structure/toilet | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+34,21: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+35,21: /turf/closed/mineral/random | /area/ruin/space
+36,21: /turf/closed/mineral/random | /area/ruin/space
+37,21: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,21: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,21: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,20: /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+34,20: /obj/structure/urinal{dir = 4} | /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+35,20: /turf/closed/mineral/random | /area/ruin/space
+36,20: /turf/closed/mineral/random | /area/ruin/space
+37,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,19: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+34,19: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+35,19: /turf/closed/mineral/random | /area/ruin/space
+36,19: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/mineral/random | /area/ruin/space
+37,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,19: /turf/closed/mineral/random | /area/ruin/space
+33,18: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-13"} | /obj/structure/toilet | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+34,18: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+35,18: /turf/closed/mineral/random | /area/ruin/space
+36,18: /turf/closed/mineral/random | /area/ruin/space
+37,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,17: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-9"} | /turf/open/floor/iron/small | /area/ruin/space/has_grav/the_outlet/storefront
+34,17: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+35,17: /turf/closed/mineral/random | /area/ruin/space
+36,17: /turf/closed/mineral/random | /area/ruin/space
+37,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,16: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+34,16: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+35,16: /turf/closed/mineral/random | /area/ruin/space
+36,16: /turf/closed/mineral/random | /area/ruin/space
+37,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,15: /turf/closed/mineral/random | /area/ruin/space
+34,15: /turf/closed/mineral/random | /area/ruin/space
+35,15: /turf/closed/mineral/random | /area/ruin/space
+36,15: /turf/closed/mineral/random | /area/ruin/space
+37,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,14: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+34,14: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+35,14: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+36,14: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+37,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,13: /obj/effect/decal/cleanable/confetti | /obj/item/paper/fluff/ruins/the_outlet/amos_note | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+34,13: /obj/effect/decal/remains/human | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+35,13: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/item/card/id/away/the_outlet | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+36,13: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+37,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,12: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+34,12: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+35,12: /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+36,12: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+37,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,11: /obj/structure/chair/wood{dir = 8} | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+34,11: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+35,11: /obj/effect/decal/cleanable/confetti | /obj/machinery/light/blacklight/directional/east | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+36,11: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+37,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,10: /obj/effect/spawner/random/food_or_drink/snack | /obj/structure/table/wood | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+34,10: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/storefront
+35,10: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+36,10: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+37,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,9: /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /obj/structure/table/wood | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+34,9: /obj/effect/spawner/random/decoration | /obj/structure/table/wood | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+35,9: /obj/machinery/door/window/brigdoor/right/directional/north | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+36,9: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+37,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,8: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+34,8: /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+35,8: /obj/effect/decal/cleanable/confetti | /turf/open/floor/eighties | /area/ruin/space/has_grav/the_outlet/storefront
+36,8: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+37,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+34,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+35,7: /turf/closed/wall | /area/ruin/space/has_grav/the_outlet/storefront
+36,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/the_outlet/storefront
+37,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+34,6: /obj/structure/billboard/donk_n_go | /turf/open/misc/asteroid/airless | /area/ruin/space
+35,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+37,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+34,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+35,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+37,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+35,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+
+[chunk 1 33 1]
+26,43: /turf/closed/mineral/random | /area/ruin/space
+10,42: /turf/closed/mineral/random | /area/ruin/space
+23,42: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,42: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,42: /turf/closed/mineral/random | /area/ruin/space
+26,42: /turf/closed/mineral/random | /area/ruin/space
+7,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,41: /turf/closed/mineral/random | /area/ruin/space
+9,41: /turf/closed/mineral/random | /area/ruin/space
+10,41: /turf/closed/mineral/random | /area/ruin/space
+11,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,41: /turf/closed/mineral/random | /area/ruin/space
+18,41: /turf/closed/mineral/random | /area/ruin/space
+19,41: /turf/closed/mineral/random | /area/ruin/space
+20,41: /turf/closed/mineral/random | /area/ruin/space
+21,41: /turf/closed/mineral/random | /area/ruin/space
+22,41: /turf/closed/mineral/random | /area/ruin/space
+23,41: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,41: /turf/closed/mineral/random | /area/ruin/space
+25,41: /turf/closed/mineral/random | /area/ruin/space
+26,41: /turf/closed/mineral/random | /area/ruin/space
+27,41: /turf/closed/mineral/random | /area/ruin/space
+4,40: /turf/closed/mineral/random | /area/ruin/space
+5,40: /turf/closed/mineral/random | /area/ruin/space
+6,40: /turf/closed/mineral/random | /area/ruin/space
+7,40: /turf/closed/mineral/random | /area/ruin/space
+8,40: /turf/closed/mineral/random | /area/ruin/space
+9,40: /turf/closed/mineral/random | /area/ruin/space
+10,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,40: /turf/closed/mineral/random | /area/ruin/space
+13,40: /turf/closed/mineral/random | /area/ruin/space
+14,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,40: /turf/closed/mineral/random | /area/ruin/space
+18,40: /turf/closed/mineral/random | /area/ruin/space
+19,40: /turf/closed/mineral/random | /area/ruin/space
+20,40: /turf/closed/mineral/random | /area/ruin/space
+21,40: /turf/closed/mineral/random | /area/ruin/space
+22,40: /turf/closed/mineral/random | /area/ruin/space
+23,40: /turf/closed/mineral/random | /area/ruin/space
+24,40: /turf/closed/mineral/random | /area/ruin/space
+25,40: /turf/closed/mineral/random | /area/ruin/space
+26,40: /turf/closed/mineral/random | /area/ruin/space
+27,40: /turf/closed/mineral/random | /area/ruin/space
+28,40: /turf/closed/mineral/random | /area/ruin/space
+4,39: /turf/closed/mineral/random | /area/ruin/space
+5,39: /turf/closed/mineral/random | /area/ruin/space
+6,39: /turf/closed/mineral/random | /area/ruin/space
+7,39: /turf/closed/mineral/random | /area/ruin/space
+8,39: /turf/closed/mineral/random | /area/ruin/space
+9,39: /turf/closed/mineral/random | /area/ruin/space
+10,39: /turf/closed/mineral/random | /area/ruin/space
+11,39: /turf/closed/mineral/random | /area/ruin/space
+12,39: /turf/closed/mineral/random | /area/ruin/space
+13,39: /turf/closed/mineral/random | /area/ruin/space
+14,39: /turf/closed/mineral/random | /area/ruin/space
+15,39: /turf/closed/mineral/random | /area/ruin/space
+16,39: /turf/closed/mineral/random | /area/ruin/space
+17,39: /turf/closed/mineral/random | /area/ruin/space
+18,39: /turf/closed/mineral/random | /area/ruin/space
+19,39: /turf/closed/mineral/random | /area/ruin/space
+20,39: /turf/closed/mineral/random | /area/ruin/space
+21,39: /turf/closed/mineral/random | /area/ruin/space
+22,39: /turf/closed/mineral/random | /area/ruin/space
+23,39: /turf/closed/mineral/random | /area/ruin/space
+24,39: /turf/closed/mineral/random | /area/ruin/space
+25,39: /turf/closed/mineral/random | /area/ruin/space
+26,39: /turf/closed/mineral/random | /area/ruin/space
+27,39: /turf/closed/mineral/random | /area/ruin/space
+28,39: /turf/closed/mineral/random | /area/ruin/space
+29,39: /turf/closed/mineral/random | /area/ruin/space
+30,39: /turf/closed/mineral/random | /area/ruin/space
+31,39: /turf/closed/mineral/random | /area/ruin/space
+4,38: /turf/closed/mineral/random | /area/ruin/space
+5,38: /turf/closed/mineral/random | /area/ruin/space
+6,38: /turf/closed/mineral/random | /area/ruin/space
+7,38: /turf/closed/mineral/random | /area/ruin/space
+8,38: /turf/closed/mineral/random | /area/ruin/space
+9,38: /turf/closed/mineral/random | /area/ruin/space
+10,38: /turf/closed/mineral/random | /area/ruin/space
+11,38: /turf/closed/mineral/random | /area/ruin/space
+12,38: /turf/closed/mineral/random | /area/ruin/space
+13,38: /turf/closed/mineral/random | /area/ruin/space
+14,38: /turf/closed/mineral/random | /area/ruin/space
+15,38: /turf/closed/mineral/random | /area/ruin/space
+16,38: /turf/closed/mineral/random | /area/ruin/space
+17,38: /turf/closed/mineral/random | /area/ruin/space
+18,38: /turf/closed/mineral/random | /area/ruin/space
+19,38: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+20,38: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+21,38: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+22,38: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+23,38: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+24,38: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+25,38: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+26,38: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+27,38: /turf/closed/mineral/random | /area/ruin/space
+28,38: /turf/closed/mineral/random | /area/ruin/space
+29,38: /turf/closed/mineral/random | /area/ruin/space
+30,38: /turf/closed/mineral/random | /area/ruin/space
+31,38: /turf/closed/mineral/random | /area/ruin/space
+32,38: /turf/closed/mineral/random | /area/ruin/space
+4,37: /turf/closed/mineral/random | /area/ruin/space
+5,37: /turf/closed/mineral/random | /area/ruin/space
+6,37: /turf/closed/mineral/random | /area/ruin/space
+7,37: /turf/closed/mineral/random | /area/ruin/space
+8,37: /turf/closed/mineral/random | /area/ruin/space
+9,37: /turf/closed/mineral/random | /area/ruin/space
+10,37: /turf/closed/mineral/random | /area/ruin/space
+11,37: /turf/closed/mineral/random | /area/ruin/space
+12,37: /turf/closed/mineral/random | /area/ruin/space
+13,37: /turf/closed/mineral/random | /area/ruin/space
+14,37: /turf/closed/mineral/random | /area/ruin/space
+15,37: /turf/closed/mineral/random | /area/ruin/space
+16,37: /turf/closed/mineral/random | /area/ruin/space
+17,37: /turf/closed/mineral/random | /area/ruin/space
+18,37: /turf/closed/mineral/random | /area/ruin/space
+19,37: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+20,37: /obj/effect/turf_decal/tile/bar/half/contrasted | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-46"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+21,37: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+22,37: /obj/effect/turf_decal/tile/bar/anticorner/contrasted | /obj/machinery/light/cold/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+23,37: /obj/effect/turf_decal/tile/bar/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+24,37: /obj/effect/turf_decal/tile/bar/opposingcorners{dir = 8} | /obj/effect/decal/cleanable/crayon | /mob/living/basic/construct/proteon/hostile | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-127"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+25,37: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+26,37: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+27,37: /turf/closed/mineral/random | /area/ruin/space
+28,37: /turf/closed/mineral/random | /area/ruin/space
+29,37: /turf/closed/mineral/random | /area/ruin/space
+30,37: /turf/closed/mineral/random | /area/ruin/space
+31,37: /turf/closed/mineral/random | /area/ruin/space
+32,37: /turf/closed/mineral/random | /area/ruin/space
+4,36: /turf/closed/mineral/random | /area/ruin/space
+5,36: /turf/closed/mineral/random | /area/ruin/space
+6,36: /turf/closed/mineral/random | /area/ruin/space
+7,36: /turf/closed/mineral/random | /area/ruin/space
+8,36: /turf/closed/mineral/random | /area/ruin/space
+9,36: /turf/closed/mineral/random | /area/ruin/space
+10,36: /turf/closed/mineral/random | /area/ruin/space
+11,36: /turf/closed/mineral/random | /area/ruin/space
+12,36: /turf/closed/mineral/random | /area/ruin/space
+13,36: /turf/closed/mineral/random | /area/ruin/space
+14,36: /turf/closed/mineral/random | /area/ruin/space
+15,36: /turf/closed/mineral/random | /area/ruin/space
+16,36: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,36: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,36: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,36: /obj/structure/sign/departments/security | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+20,36: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+21,36: /obj/effect/turf_decal/tile/bar/opposingcorners{dir = 8} | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-1"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+22,36: /obj/structure/table/reinforced | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+23,36: /obj/effect/turf_decal/tile/bar/opposingcorners{dir = 8} | /obj/structure/table/reinforced | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-95"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+24,36: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table/reinforced | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+25,36: /obj/effect/turf_decal/tile/bar/opposingcorners{dir = 8} | /obj/structure/table/reinforced | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-207"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+26,36: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+27,36: /turf/closed/mineral/random | /area/ruin/space
+28,36: /turf/closed/mineral/random | /area/ruin/space
+29,36: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,36: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,36: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,36: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+4,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,35: /turf/closed/mineral/random | /area/ruin/space
+6,35: /turf/closed/mineral/random | /area/ruin/space
+7,35: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,35: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,35: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,35: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,35: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,35: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,35: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,35: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,35: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,35: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,35: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,35: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,35: /obj/machinery/door/airlock/security{name = "Decontamination"} | /obj/machinery/door/firedoor | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/mapping_helpers/airlock/access/all/away/medical | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+20,35: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+21,35: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+22,35: /obj/effect/turf_decal/tile/bar/anticorner/contrasted | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-141"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+23,35: /obj/effect/turf_decal/tile/bar/anticorner/contrasted{dir = 8} | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+24,35: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+25,35: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-191"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+26,35: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+27,35: /turf/closed/mineral/random | /area/ruin/space
+28,35: /turf/closed/mineral/random | /area/ruin/space
+29,35: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,35: /obj/structure/destructible/cult/pylon | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,35: /obj/item/clothing/suit/hooded/cultrobes | /obj/item/clothing/shoes/cult | /obj/item/sharpener/cult | /obj/structure/closet/crate | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,35: /obj/effect/decal/cleanable/blood/tracks{dir = 9} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,34: /turf/closed/mineral/random | /area/ruin/space
+4,34: /turf/closed/mineral/random | /area/ruin/space
+5,34: /turf/closed/mineral/random | /area/ruin/space
+6,34: /turf/closed/mineral/random | /area/ruin/space
+7,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,34: /obj/structure/table/reinforced | /obj/item/stack/sheet/animalhide/carbon/lizard/five | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,34: /obj/structure/table/reinforced | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/knife/butcher | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,34: /obj/structure/table/reinforced | /obj/machinery/gibber | /obj/machinery/light/dim/directional/north | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,34: /obj/machinery/airalarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,34: /obj/structure/table/reinforced/rglass | /obj/item/clothing/glasses/blindfold | /obj/item/clothing/mask/breath/muzzle | /obj/item/clothing/suit/jacket/straight_jacket | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,34: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-127"} | /obj/effect/decal/cleanable/blood{icon_state = "floor2-old"} | /obj/effect/decal/cleanable/blood{icon_state = "floor3-old"} | /obj/structure/table/optable | /obj/effect/mob_spawn/corpse/human/damaged | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,34: /obj/structure/table/reinforced/rglass | /obj/effect/spawner/surgery_tray/full | /obj/item/reagent_containers/syringe/lethal/execution | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,34: /obj/structure/bodycontainer/morgue{dir = 2} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,34: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,34: /obj/machinery/light/small/directional/east | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,34: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+20,34: /obj/structure/closet/l3closet/virology | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+21,34: /obj/machinery/shower/directional/north | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+22,34: /obj/effect/turf_decal/tile/bar/half/contrasted | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-110"} | /obj/effect/decal/cleanable/crayon/rune2 | /mob/living/basic/construct/proteon/hostile | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+23,34: /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+24,34: /obj/effect/turf_decal/tile/bar/anticorner/contrasted{dir = 8} | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-5"} | /obj/machinery/shower/directional/north | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+25,34: /obj/structure/closet/l3closet/virology | /turf/open/floor/plating/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+26,34: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+27,34: /turf/closed/mineral/random | /area/ruin/space
+28,34: /turf/closed/mineral/random | /area/ruin/space
+29,34: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,34: /obj/effect/decal/cleanable/blood/tracks{dir = 9} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,34: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,34: /obj/effect/decal/cleanable/blood/tracks{dir = 6} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+3,33: /turf/closed/mineral/random | /area/ruin/space
+4,33: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,33: /turf/closed/mineral/random | /area/ruin/space
+6,33: /turf/closed/mineral/random | /area/ruin/space
+7,33: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+8,33: /obj/structure/table/reinforced | /obj/item/clothing/suit/hooded/bloated_human | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+9,33: /mob/living/basic/construct/proteon/hostile | /obj/effect/decal/cleanable/crayon/rune2 | /obj/effect/gibspawner/human | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+10,33: /obj/structure/table/reinforced | /obj/item/paper/fluff/ruins/the_outlet/tanners_steps | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+11,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+12,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+13,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+14,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+15,33: /obj/effect/decal/cleanable/dirt{icon_state = "dirt-9"} | /obj/machinery/firealarm/directional/east | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/the_outlet/researchrooms
+16,33: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/the_outlet/researchrooms
+17,33: /obj/effect/turf_decal/tile/dark_blue/opposingcorners{dir = 8} | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-0"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+18,33: /obj/effect/turf_decal/tile/dark_blue/opposingcorners | /obj/effect/decal/cleanable/dirt{icon_state = "dirt-207"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/the_outlet/researchrooms
+19,33: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+20,33: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+21,33: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+22,33: /obj/structure/door_assembly/door_assembly_cult | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+23,33: /obj/machinery/door/airlock/cult/weak | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+24,33: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+25,33: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/researchrooms
+26,33: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/researchrooms
+27,33: /turf/closed/mineral/random | /area/ruin/space
+28,33: /turf/closed/mineral/random | /area/ruin/space
+29,33: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+30,33: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+31,33: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+32,33: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+
+[chunk 33 33 1]
+41,40: /turf/closed/mineral/random | /area/ruin/space
+37,39: /turf/closed/mineral/random | /area/ruin/space
+40,39: /turf/closed/mineral/random | /area/ruin/space
+41,39: /turf/closed/mineral/random | /area/ruin/space
+42,39: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,38: /turf/closed/mineral/random | /area/ruin/space
+34,38: /turf/closed/mineral/random | /area/ruin/space
+35,38: /turf/closed/mineral/random | /area/ruin/space
+36,38: /turf/closed/mineral/random | /area/ruin/space
+37,38: /turf/closed/mineral/random | /area/ruin/space
+38,38: /turf/closed/mineral/random | /area/ruin/space
+39,38: /turf/closed/mineral/random | /area/ruin/space
+40,38: /turf/closed/mineral/random | /area/ruin/space
+41,38: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,37: /turf/closed/mineral/random | /area/ruin/space
+34,37: /turf/closed/mineral/random | /area/ruin/space
+35,37: /turf/closed/mineral/random | /area/ruin/space
+36,37: /turf/closed/mineral/random | /area/ruin/space
+37,37: /turf/closed/mineral/random | /area/ruin/space
+38,37: /turf/closed/mineral/random | /area/ruin/space
+39,37: /turf/closed/mineral/random | /area/ruin/space
+40,37: /turf/closed/mineral/random | /area/ruin/space
+41,37: /turf/closed/mineral/random | /area/ruin/space
+33,36: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,36: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,36: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,36: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,36: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,36: /turf/closed/mineral/random | /area/ruin/space
+39,36: /turf/closed/mineral/random | /area/ruin/space
+40,36: /turf/closed/mineral/random | /area/ruin/space
+41,36: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,35: /obj/effect/decal/cleanable/crayon | /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /obj/effect/decal/cleanable/blood/gibs/old | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,35: /obj/effect/decal/cleanable/blood/tracks{dir = 5} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,35: /obj/item/clothing/suit/hooded/cultrobes/alt | /obj/item/clothing/shoes/cult/alt | /obj/structure/closet/crate | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,35: /obj/structure/destructible/cult/pylon | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,35: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,35: /turf/closed/mineral/random | /area/ruin/space
+39,35: /turf/closed/mineral/random | /area/ruin/space
+40,35: /turf/closed/mineral/random | /area/ruin/space
+41,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,34: /obj/structure/headpike/bone | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,34: /obj/effect/decal/cleanable/blood/tracks{dir = 10} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,34: /obj/effect/decal/cleanable/blood/tracks{dir = 8} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,34: /obj/effect/decal/cleanable/blood/tracks{dir = 5} | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,34: /turf/closed/wall/mineral/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,34: /turf/closed/mineral/random | /area/ruin/space
+39,34: /turf/closed/mineral/random | /area/ruin/space
+40,34: /turf/closed/mineral/random | /area/ruin/space
+41,34: /turf/closed/mineral/random | /area/ruin/space
+33,33: /obj/item/flashlight/flare/candle | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+34,33: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+35,33: /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+36,33: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/cult | /area/ruin/space/has_grav/the_outlet/cultinfluence
+37,33: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/the_outlet/cultinfluence
+38,33: /turf/closed/mineral/random | /area/ruin/space
+39,33: /turf/closed/mineral/random | /area/ruin/space
+40,33: /turf/closed/mineral/random | /area/ruin/space
+41,33: /turf/open/misc/asteroid/airless | /area/ruin/space

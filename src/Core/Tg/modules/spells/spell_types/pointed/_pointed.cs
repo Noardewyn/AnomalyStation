@@ -179,7 +179,8 @@ public partial class datum_action_cooldown_spell_pointed_projectile : datum_acti
 
         await fire_projectile(cast_on);
         await owner.newtonian_move(get_angle(caster_front_turf, caster_turf));
-        if (current_amount <= 0)
+        // DEVIATION(DV1003): A direct Wizarditis cast can borrow an owner while a different action holds their aim.
+        if (current_amount <= 0 && owner.click_intercept == this)
             await unset_click_ability(owner, refund_cooldown: FALSE);
 
         return TRUE;

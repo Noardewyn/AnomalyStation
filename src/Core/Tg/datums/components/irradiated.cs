@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7 radiation slice: the whole file. The var blocks of the component and of /atom/movable/screen/alert/irradiated are
-// generated (D111). The green glow is tg's outline filter, drawn and animated by the client (D155, D156). The geiger counter's
-// chat icon (icon2html) is a deferred leaf (chat icons, M9).
+// generated (D111). The green glow is tg's outline filter, drawn and animated by the client (D155, D156).
 
 /// This atom is irradiated, and will glow green.
 /// Humans will take toxin damage until all their toxin damage is cleared.
@@ -255,17 +254,15 @@ public partial class datum_component_irradiated : datum_component
     {
         // SIGNAL_HANDLER
 
-        // [icon2html(geiger_counter, user)] before the text: the device's picture in the chat line
-        Dm.Deferred("code/datums/components/irradiated.dm:184", "on_geiger_counter_scan: icon2html(geiger_counter, user), the counter's icon in the chat line (chat icons, M10+)");
         if (isliving(source))
         {
             mob_living living_source = (mob_living)source;
-            to_chat(user, span_bolddanger(I18n.T("Subject is irradiated. Contamination traces back to roughly [] ago. Current toxin levels: [].", DisplayTimeText(world.time - Dm.num(beginning_of_irradiation), 5), living_source.get_tox_loss())));
+            to_chat(user, span_bolddanger(Dm.text("[] []", icon2html(geiger_counter, user), I18n.T("Subject is irradiated. Contamination traces back to roughly [] ago. Current toxin levels: [].", DisplayTimeText(world.time - Dm.num(beginning_of_irradiation), 5), living_source.get_tox_loss()))));
         }
         else
         {
             // In case the green wasn't obvious enough...
-            to_chat(user, span_bolddanger(I18n.T("Target is irradiated.")));
+            to_chat(user, span_bolddanger(Dm.text("[] []", icon2html(geiger_counter, user), I18n.T("Target is irradiated."))));
         }
 
         return COMSIG_GEIGER_COUNTER_SCAN_SUCCESSFUL;

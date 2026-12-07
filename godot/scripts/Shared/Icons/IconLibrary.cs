@@ -318,7 +318,9 @@ public sealed class IconLibrary
         // a .dmi, one of tgui's GIF pictures (M9 slice E) or the title's PNG: tools/Anomaly.Tools.Icons converts each into the same .png and .json
         if (stem.EndsWith(".dmi", StringComparison.OrdinalIgnoreCase) || stem.EndsWith(".gif", StringComparison.OrdinalIgnoreCase) || stem.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
             stem = stem.Substring(0, stem.Length - 4);
-        if (!_files.TryRead(stem + ".json", out byte[] json) || !_files.TryRead(stem + ".png", out byte[] png))
+        bool graphiteEmber = resource == HudArt.GraphiteEmberSheet;
+        if (!TryReadSheetFile(stem + ".json", graphiteEmber, out byte[] json) ||
+            !TryReadSheetFile(stem + ".png", graphiteEmber, out byte[] png))
             return (null, "the icon " + resource + " is not in the converted icons (run tools/Anomaly.Tools.Icons)");
         try
         {
@@ -331,6 +333,23 @@ public sealed class IconLibrary
         {
             return (null, "the icon " + resource + " is unreadable: " + e.Message);
         }
+    }
+
+    private bool TryReadSheetFile(string path, bool embedded, out byte[] bytes)
+    {
+        if (!embedded)
+            return _files.TryRead(path, out bytes);
+
+        using Stream source = typeof(IconLibrary).Assembly.GetManifestResourceStream(Path.GetFileName(path));
+        if (source == null)
+        {
+            bytes = null;
+            return false;
+        }
+        using var buffer = new MemoryStream();
+        source.CopyTo(buffer);
+        bytes = buffer.ToArray();
+        return true;
     }
 
     private IIcon LoadGags(string resource)

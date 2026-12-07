@@ -1,0 +1,409 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/listeningstation.dmm tg 1d99bd7f
+size 25 23 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+15,22: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/cerulean | /obj/structure/sign/nanotrasen/directional/south | /turf/template_noop | /area/ruin/space
+10,21: /turf/closed/mineral/random | /area/ruin/space
+11,21: /turf/closed/mineral/random | /area/ruin/space
+12,21: /turf/closed/mineral/random | /area/ruin/space
+13,21: /turf/closed/mineral/random | /area/ruin/space
+14,21: /turf/closed/mineral/random | /area/ruin/space
+15,21: /turf/closed/wall | /area/ruin/space
+16,21: /turf/closed/mineral/random | /area/ruin/space
+17,21: /turf/closed/mineral/random | /area/ruin/space
+18,21: /turf/closed/mineral/random | /area/ruin/space
+19,21: /turf/closed/mineral/random | /area/ruin/space
+20,21: /turf/closed/mineral/random | /area/ruin/space
+21,21: /turf/closed/mineral/random | /area/ruin/space
+22,21: /turf/closed/mineral/random | /area/ruin/space
+9,20: /turf/closed/mineral/random | /area/ruin/space
+10,20: /turf/closed/mineral/random | /area/ruin/space
+11,20: /turf/closed/mineral/random | /area/ruin/space
+12,20: /turf/closed/mineral/random | /area/ruin/space
+13,20: /turf/closed/mineral/random | /area/ruin/space
+14,20: /turf/closed/mineral/random | /area/ruin/space
+15,20: /obj/effect/mob_spawn/corpse/human/syndicatecommando/lessenedgear | /turf/open/misc/asteroid/airless | /area/ruin/space
+16,20: /obj/item/paper/fluff/ruins/listeningstation/reports/june | /turf/open/misc/asteroid/airless | /area/ruin/space
+17,20: /turf/closed/mineral/random | /area/ruin/space
+18,20: /turf/closed/mineral/random | /area/ruin/space
+19,20: /turf/closed/mineral/random | /area/ruin/space
+20,20: /turf/closed/mineral/random | /area/ruin/space
+21,20: /turf/closed/mineral/random | /area/ruin/space
+22,20: /turf/closed/mineral/random | /area/ruin/space
+23,20: /turf/closed/mineral/random | /area/ruin/space
+4,19: /turf/closed/mineral/random | /area/ruin/space
+5,19: /turf/closed/mineral/random | /area/ruin/space
+7,19: /turf/closed/mineral/random | /area/ruin/space
+8,19: /turf/closed/mineral/random | /area/ruin/space
+9,19: /turf/closed/mineral/random | /area/ruin/space
+10,19: /turf/closed/mineral/random | /area/ruin/space
+11,19: /turf/closed/mineral/random | /area/ruin/space
+12,19: /turf/closed/mineral/random | /area/ruin/space
+13,19: /turf/closed/mineral/random | /area/ruin/space
+14,19: /turf/closed/mineral/random | /area/ruin/space
+15,19: /obj/item/toy/waterballoon{name = "Donk Corporation's Emergency Air Supply Balloon"; desc = "The efficacy of this product is doubted."} | /turf/open/misc/asteroid/airless | /area/ruin/space
+16,19: /turf/closed/mineral/random | /area/ruin/space
+17,19: /turf/closed/mineral/random | /area/ruin/space
+18,19: /turf/closed/mineral/random | /area/ruin/space
+19,19: /turf/closed/mineral/random | /area/ruin/space
+20,19: /turf/closed/mineral/random | /area/ruin/space
+21,19: /turf/closed/mineral/random | /area/ruin/space
+22,19: /turf/closed/mineral/random | /area/ruin/space
+23,19: /turf/closed/mineral/random | /area/ruin/space
+24,19: /turf/closed/mineral/random | /area/ruin/space
+3,18: /turf/closed/mineral/random | /area/ruin/space
+4,18: /turf/closed/mineral/random | /area/ruin/space
+5,18: /turf/closed/mineral/random | /area/ruin/space
+6,18: /turf/closed/mineral/random | /area/ruin/space
+7,18: /turf/closed/mineral/random | /area/ruin/space
+8,18: /turf/closed/mineral/random | /area/ruin/space
+9,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+10,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+11,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+12,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+13,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+15,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+16,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+17,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+18,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+19,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+20,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+21,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+22,18: /turf/closed/mineral/random | /area/ruin/space
+23,18: /turf/closed/mineral/random | /area/ruin/space
+24,18: /turf/closed/mineral/random | /area/ruin/space
+3,17: /turf/closed/mineral/random | /area/ruin/space
+4,17: /turf/closed/mineral/random | /area/ruin/space
+5,17: /turf/closed/mineral/random | /area/ruin/space
+6,17: /turf/closed/mineral/random | /area/ruin/space
+7,17: /turf/closed/mineral/random | /area/ruin/space
+8,17: /turf/closed/mineral/random | /area/ruin/space
+9,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+10,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+11,17: /obj/item/chair/wood | /obj/machinery/light/dim/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+12,17: /obj/structure/sign/poster/official/nanotrasen_logo/directional/north | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+13,17: /obj/machinery/airalarm/directional/north | /obj/effect/decal/cleanable/blood/old | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+14,17: /obj/item/wallframe/button{pixel_x = 7; pixel_y = -7; name = "Busted Button"; desc = "Someone appears to have broken this button off it's frame. Not likely to be useful where you found it."} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+15,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+16,17: /obj/item/mining_scanner | /obj/item/pickaxe | /obj/item/clothing/mask/gas | /obj/structure/rack | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+17,17: /obj/machinery/computer/records/medical/syndie{req_access = list("syndicate")} | /obj/machinery/light/small/directional/north | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+18,17: /obj/structure/table/reinforced | /obj/machinery/computer/libraryconsole/bookmanagement | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+19,17: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+20,17: /obj/structure/bed/maint | /obj/item/bedsheet/syndie | /obj/item/paper/fluff/ruins/listeningstation/reports/october | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+22,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+23,17: /turf/closed/mineral/random | /area/ruin/space
+24,17: /turf/closed/mineral/random | /area/ruin/space
+3,16: /turf/closed/mineral/random | /area/ruin/space
+4,16: /turf/closed/mineral/random | /area/ruin/space
+5,16: /turf/closed/mineral/random | /area/ruin/space
+6,16: /turf/closed/mineral/random | /area/ruin/space
+7,16: /turf/closed/mineral/random | /area/ruin/space
+8,16: /turf/closed/mineral/random | /area/ruin/space
+9,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+10,16: /obj/structure/table | /obj/item/flashlight/lantern/syndicate{start_on = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+11,16: /obj/structure/table | /obj/item/toy/figure/dsquad{pixel_x = -7} | /obj/structure/desk_bell{pixel_y = -1; pixel_x = 9} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+12,16: /obj/structure/table | /obj/item/folder/red | /obj/item/pen/red | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+13,16: /obj/structure/table | /obj/item/paper/pamphlet/centcom/visitor_info | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+14,16: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+15,16: /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/machinery/door/airlock/centcom{name = "Nanotrasen Real Locked Door"; desc = "Truly, a marvel of modern engineering."} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+16,16: /obj/structure/cable | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+17,16: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+18,16: /obj/structure/table | /obj/item/paper/fluff/ruins/listeningstation/briefing | /obj/machinery/newscaster/directional/east | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+19,16: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+20,16: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/atmospherics/pipe/smart/simple/supply/visible/layer4{dir = 6} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,16: /obj/effect/turf_decal/bot_red | /obj/structure/tank_frame | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+22,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+23,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,16: /turf/closed/mineral/random | /area/ruin/space
+3,15: /turf/closed/mineral/random | /area/ruin/space
+4,15: /turf/closed/mineral/random | /area/ruin/space
+5,15: /turf/closed/mineral/random | /area/ruin/space
+6,15: /turf/closed/mineral/random | /area/ruin/space
+7,15: /turf/closed/mineral/random | /area/ruin/space
+8,15: /turf/closed/mineral/random | /area/ruin/space
+9,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+10,15: /obj/structure/extinguisher_cabinet/directional/south | /obj/machinery/hydroponics/soil | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+11,15: /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+12,15: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+13,15: /obj/structure/cable | /obj/effect/turf_decal/tile/blue/fourcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+14,15: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+15,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+16,15: /obj/structure/sign/poster/contraband/random/directional/west | /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+17,15: /obj/structure/cable | /obj/structure/chair/office{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+18,15: /obj/item/radio/intercom/directional/east{freerange = 1} | /obj/machinery/computer/camera_advanced{dir = 8} | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+19,15: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+20,15: /obj/machinery/atmospherics/components/binary/valve/layer4 | /obj/effect/spawner/random/trash/mess | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,15: /obj/machinery/power/terminal{dir = 4} | /obj/structure/reagent_dispensers/fueltank | /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+22,15: /obj/machinery/power/smes/super/full | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+23,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,15: /turf/closed/mineral/random | /area/ruin/space
+3,14: /turf/closed/wall | /area/ruin/space
+4,14: /turf/closed/wall | /area/ruin/space
+5,14: /turf/closed/mineral/random | /area/ruin/space
+6,14: /turf/closed/mineral/random | /area/ruin/space
+7,14: /turf/closed/mineral/random | /area/ruin/space
+8,14: /turf/closed/mineral/random | /area/ruin/space
+9,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+10,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+11,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+12,14: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+13,14: /obj/machinery/atmospherics/components/unary/passive_vent/layer2{desc = "Doesn't seem to be connected to anything."} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+14,14: /obj/effect/decal/cleanable/blood/drip | /obj/structure/table | /obj/item/camera | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+15,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+16,14: /obj/structure/table | /obj/item/flashlight{pixel_y = -12} | /obj/item/storage/toolbox/syndicate | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+17,14: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+18,14: /obj/machinery/airalarm/directional/east | /obj/machinery/computer/message_monitor{dir = 8} | /obj/item/paper/monitorkey | /obj/effect/turf_decal/tile/red/opposingcorners | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+19,14: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+20,14: /obj/machinery/atmospherics/pipe/smart/simple/supply/visible/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,14: /obj/machinery/power/port_gen/pacman{anchored = 1} | /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+22,14: /obj/effect/turf_decal/bot | /obj/structure/cable | /obj/machinery/suit_storage_unit/open{name = "Empty E.V.A. Suit Storage"; desc = "There's no suit inside."} | /obj/item/paper/fluff/ruins/listeningstation/reports/august | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+23,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,14: /turf/closed/mineral/random | /area/ruin/space
+3,13: /obj/structure/marker_beacon/cerulean | /obj/structure/sign/nanotrasen/directional/north | /obj/structure/sign/nanotrasen/directional/east | /turf/open/floor/plating/airless | /area/ruin/space
+4,13: /turf/closed/wall | /area/ruin/space
+5,13: /turf/open/floor/plating/airless | /area/ruin/space
+6,13: /obj/structure/marker_beacon/cerulean | /turf/open/floor/plating/airless | /area/ruin/space
+7,13: /turf/closed/mineral/random | /area/ruin/space
+8,13: /turf/closed/mineral/random | /area/ruin/space
+9,13: /turf/closed/mineral/random | /area/ruin/space
+10,13: /turf/closed/mineral/random | /area/ruin/space
+11,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+12,13: /obj/machinery/door/airlock/external/ruin{id_tag = "syndie_listeningpost_external_interior"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper_multi{cycle_id = "syndicate_comms_base"} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+13,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+15,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+16,13: /obj/structure/table | /obj/machinery/cell_charger | /obj/item/stock_parts/power_store/cell/high | /obj/item/stack/cable_coil{pixel_x = 3; pixel_y = 10} | /obj/machinery/light/small/directional/west | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+17,13: /obj/structure/cable | /obj/effect/turf_decal/stripes/line | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+18,13: /obj/machinery/firealarm/directional/east | /obj/structure/filingcabinet | /obj/item/paper/fluff/ruins/listeningstation/receipt | /obj/item/paper/fluff/ruins/listeningstation/reports/may | /obj/item/paper/fluff/ruins/listeningstation/reports/april | /obj/item/paper/fluff/ruins/listeningstation/reports/march | /obj/item/paper/fluff/ruins/listeningstation/reports/july | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+19,13: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+20,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,13: /obj/effect/turf_decal/bot | /obj/item/weldingtool/largetank | /obj/item/wrench | /obj/item/clothing/head/utility/welding | /obj/structure/rack | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+22,13: /obj/machinery/atmospherics/components/tank/air | /obj/effect/turf_decal/bot | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+23,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,13: /turf/closed/mineral/random | /area/ruin/space
+2,12: /obj/docking_port/stationary{dir = 8; dwidth = 4; height = 5; shuttle_id = "caravansyndicate1_listeningpost"; name = "Syndicate Listening Post"; width = 9} | /turf/template_noop | /area/space/nearstation
+3,12: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+4,12: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+5,12: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+6,12: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+7,12: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+8,12: /turf/open/floor/plating/airless | /area/ruin/space
+9,12: /turf/open/floor/plating/airless | /area/ruin/space
+10,12: /turf/open/floor/plating/airless | /area/ruin/space
+11,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+12,12: /obj/structure/sign/warning/vacuum/external/directional/west | /obj/structure/cable | /obj/machinery/light/small/red/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+13,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,12: /obj/structure/sign/warning/explosives/alt/directional/north | /obj/machinery/syndicatebomb/self_destruct{anchored = 1} | /obj/machinery/door/window/brigdoor/left/directional/south{req_access = list("syndicate"); name = "Self Destruct Option"} | /obj/machinery/light/small/red/directional/north | /turf/open/floor/circuit/red | /area/ruin/space/has_grav/listeningstation
+15,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+16,12: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+17,12: /obj/machinery/door/airlock/centcom{name = "Syndicate Secure Airlock System"; desc = "Truly, a marvel of modern engineering."} | /obj/structure/cable | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/effect/turf_decal/tile/red/opposingcorners | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/listeningstation
+18,12: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+19,12: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+20,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/meter/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,12: /obj/effect/turf_decal/delivery | /obj/structure/closet/emcloset/anchored | /obj/machinery/atmospherics/pipe/layer_manifold/visible{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+22,12: /obj/item/stack/sheet/iron/twenty | /obj/item/stack/sheet/glass{amount = 10} | /obj/item/stack/rods/ten | /obj/effect/decal/cleanable/dirt | /obj/item/storage/box/lights/bulbs | /obj/item/stack/sheet/mineral/plasma{amount = 30} | /obj/item/stock_parts/power_store/cell/high | /obj/machinery/light/small/directional/east | /obj/structure/closet/crate | /obj/effect/turf_decal/delivery | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+23,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,12: /turf/closed/wall | /area/ruin/space
+25,12: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/cerulean | /obj/structure/sign/nanotrasen/directional/west | /turf/template_noop | /area/ruin/space
+3,11: /obj/structure/marker_beacon/cerulean | /obj/structure/sign/nanotrasen/directional/south | /obj/structure/sign/nanotrasen/directional/east | /turf/open/floor/plating/airless | /area/ruin/space
+4,11: /turf/closed/wall | /area/ruin/space
+5,11: /turf/closed/mineral/random | /area/ruin/space
+6,11: /turf/closed/mineral/random | /area/ruin/space
+7,11: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+8,11: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+9,11: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+10,11: /obj/structure/cable | /obj/structure/sign/nanotrasen/directional/south | /turf/open/floor/plating/airless | /area/ruin/space
+11,11: /obj/machinery/door/airlock/external/ruin{id_tag = "syndie_listeningpost_external"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper_multi{cycle_id = "syndicate_comms_base"} | /obj/structure/fans/tiny | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+12,11: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+13,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,11: /obj/structure/extinguisher_cabinet/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+15,11: /obj/structure/table | /obj/item/reagent_containers/cup/glass/bottle/beer/almost_empty{name = "Use To Avert Loneliness"; desc = "It's been used..."; pixel_x = 8} | /obj/item/reagent_containers/spray/cleaner{pixel_x = -6} | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+16,11: /obj/structure/closet/crate/bin | /obj/effect/decal/cleanable/dirt | /obj/machinery/firealarm/directional/north | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+17,11: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+18,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/small/directional/north | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+19,11: /obj/machinery/door/airlock/maintenance | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+20,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+22,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /obj/structure/reagent_dispensers/plumbed{name = "Syndicate Ceritified Drinking Water"; desc = "Who knew water could taste so good?"} | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+23,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,11: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/unary/passive_vent/layer2{dir = 8} | /turf/template_noop | /area/ruin/space
+3,10: /turf/closed/wall | /area/ruin/space
+4,10: /turf/closed/wall | /area/ruin/space
+5,10: /turf/closed/mineral/random | /area/ruin/space
+6,10: /turf/closed/mineral/random | /area/ruin/space
+7,10: /turf/closed/wall | /area/ruin/space
+8,10: /turf/open/floor/plating/airless | /area/ruin/space
+9,10: /obj/structure/marker_beacon/cerulean | /turf/open/floor/plating/airless | /area/ruin/space
+10,10: /turf/closed/wall | /area/ruin/space
+11,10: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+12,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+13,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,10: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/stool/directional/north | /obj/structure/sign/poster/contraband/random/directional/west | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+15,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+16,10: /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+17,10: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/spawner/random/trash/cigbutt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+18,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+19,10: /obj/machinery/computer/arcade/orion_trail | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+20,10: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+21,10: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+22,10: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+23,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,10: /turf/closed/mineral/random | /area/ruin/space
+3,9: /turf/closed/mineral/random | /area/ruin/space
+4,9: /turf/closed/mineral/random | /area/ruin/space
+5,9: /turf/closed/mineral/random | /area/ruin/space
+6,9: /turf/closed/mineral/random | /area/ruin/space
+7,9: /turf/closed/mineral/random | /area/ruin/space
+8,9: /turf/closed/mineral/random | /area/ruin/space
+9,9: /turf/closed/mineral/random | /area/ruin/space
+10,9: /turf/closed/mineral/random | /area/ruin/space
+11,9: /turf/closed/mineral/random | /area/ruin/space
+12,9: /turf/closed/mineral/random | /area/ruin/space
+13,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,9: /obj/machinery/airalarm/directional/west | /obj/structure/closet/crate/secure/freezer/commsagent | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+15,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+16,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+17,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+18,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+19,9: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+20,9: /obj/machinery/washing_machine{pixel_x = 4} | /obj/structure/sign/poster/contraband/random/directional/north | /obj/structure/window/spawner/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+21,9: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+22,9: /obj/structure/toilet{pixel_y = 18} | /obj/effect/decal/cleanable/dirt | /obj/item/soap/syndie | /obj/structure/sign/poster/contraband/gorlex_recruitment/directional/west | /obj/machinery/light/very_dim/directional/east | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/listeningstation
+23,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,9: /turf/closed/mineral/random | /area/ruin/space
+4,8: /turf/closed/mineral/random | /area/ruin/space
+5,8: /turf/closed/mineral/random | /area/ruin/space
+6,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+7,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+8,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+9,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+10,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+11,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+12,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+13,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,8: /obj/item/multitool{pixel_x = 8; pixel_y = 3} | /obj/structure/table | /obj/item/toy/cards/deck/syndicate{pixel_x = -5; pixel_y = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+15,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+16,8: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/storage/photo_album/listeningstation | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+17,8: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+18,8: /obj/structure/table | /obj/item/paper_bin | /obj/item/pen/edagger | /obj/item/reagent_containers/cup/glass/waterbottle{pixel_x = 10; pixel_y = 16} | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+19,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+20,8: /obj/effect/spawner/random/trash/cigbutt | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,8: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+22,8: /obj/structure/curtain | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/listeningstation
+23,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,8: /turf/closed/mineral/random | /area/ruin/space
+4,7: /turf/closed/mineral/random | /area/ruin/space
+5,7: /turf/closed/mineral/random | /area/ruin/space
+6,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+7,7: /obj/structure/table/wood | /obj/item/seeds/potato | /obj/item/ammo_box/magazine/m9mm | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+8,7: /obj/structure/closet{icon_door = "black"; name = "wardrobe"} | /obj/item/clothing/under/color/black{pixel_x = -3; pixel_y = 3} | /obj/item/clothing/under/color/black{pixel_x = 1; pixel_y = -1} | /obj/item/clothing/head/soft/black{pixel_x = -3; pixel_y = 3} | /obj/item/clothing/head/soft/black{pixel_x = 1; pixel_y = -1} | /obj/item/clothing/gloves/fingerless | /obj/item/clothing/shoes/sneakers/black{pixel_x = -3; pixel_y = 3} | /obj/item/clothing/shoes/sneakers/black{pixel_x = 1; pixel_y = -1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+9,7: /obj/structure/bookcase/random | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+10,7: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+11,7: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/freezer | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/o_minus{pixel_x = -3; pixel_y = 3} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+12,7: /obj/structure/sign/departments/medbay/alt/directional/north | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/iv_drip | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+13,7: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/storage/medkit/regular | /obj/item/clothing/neck/stethoscope | /obj/machinery/light/small/directional/north | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+14,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+15,7: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+16,7: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/ash | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+17,7: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+18,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+19,7: /obj/effect/decal/cleanable/dirt | /obj/item/toy/balloon/syndicate | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+20,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+21,7: /obj/structure/curtain | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/listeningstation
+22,7: /obj/structure/sink/directional/west | /obj/machinery/shower/directional/north | /obj/effect/decal/cleanable/dirt | /obj/structure/mirror/directional/east | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/listeningstation
+23,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,7: /turf/closed/mineral/random | /area/ruin/space
+4,6: /turf/closed/mineral/random | /area/ruin/space
+5,6: /turf/closed/mineral/random | /area/ruin/space
+6,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+7,6: /obj/structure/table/wood | /obj/item/paper/fluff/ruins/listeningstation/reports/november | /obj/item/crowbar/red | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+8,6: /obj/effect/spawner/random/trash/mess | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+9,6: /obj/machinery/telecomms/relay/preset/ruskie{use_power = 0} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+10,6: /turf/closed/wall | /area/ruin/space/has_grav/listeningstation
+11,6: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/secure_closet/medical1{req_access = list("syndicate")} | /obj/item/paper/fluff/ruins/listeningstation/reports/september | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+12,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+13,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/listeningstation
+14,6: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+15,6: /obj/structure/cable | /obj/structure/chair/sofa/left/brown{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+16,6: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+17,6: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+18,6: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/decal/cleanable/ash | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+19,6: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+20,6: /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/syndicate_access | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+21,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+22,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+23,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+24,6: /turf/closed/mineral/random | /area/ruin/space
+4,5: /turf/closed/mineral/random | /area/ruin/space
+5,5: /turf/closed/mineral/random | /area/ruin/space
+6,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+7,5: /obj/structure/cable | /obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms/space{dir = 4} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+8,5: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /obj/machinery/light/warm/directional/south | /obj/structure/sign/nanotrasen/directional/south | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+9,5: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/listeningstation
+10,5: /obj/structure/barricade/wooden/crude | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/mapping_helpers/broken_floor | /obj/machinery/door/airlock{name = "Emergency Backup"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+11,5: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+12,5: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+13,5: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/cigbutt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+14,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+15,5: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/sofa/right/brown{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+16,5: /obj/machinery/computer/slot_machine/syndicate | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+17,5: /obj/machinery/computer/security/telescreen/entertainment/directional/south | /obj/structure/closet/secure_closet/freezer/empty/open | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+18,5: /obj/structure/table | /obj/item/food/chocolatebar{pixel_y = 8} | /obj/item/storage/fancy/cigarettes/cigpack_syndicate{pixel_x = -3} | /obj/item/lighter{pixel_x = 7; pixel_y = -3} | /turf/open/floor/plating | /area/ruin/space/has_grav/listeningstation
+19,5: /obj/structure/table | /obj/machinery/microwave | /obj/machinery/light/directional/south | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+20,5: /obj/structure/table | /obj/item/paper/fluff/ruins/listeningstation/reports/september | /obj/item/storage/box/donkpockets{pixel_x = -2; pixel_y = 6} | /obj/item/storage/box/donkpockets{pixel_x = 2} | /turf/open/floor/iron/small | /area/ruin/space/has_grav/listeningstation
+21,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+22,5: /turf/closed/mineral/random | /area/ruin/space
+23,5: /turf/closed/mineral/random | /area/ruin/space
+24,5: /turf/closed/mineral/random | /area/ruin/space
+5,4: /turf/closed/mineral/random | /area/ruin/space
+6,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+7,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+8,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+9,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+10,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+11,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+12,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+13,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+14,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+15,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+16,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+17,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+18,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+19,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+20,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+21,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/listeningstation
+22,4: /turf/closed/mineral/random | /area/ruin/space
+23,4: /turf/closed/mineral/random | /area/ruin/space
+24,4: /turf/closed/mineral/random | /area/ruin/space
+5,3: /turf/closed/mineral/random | /area/ruin/space
+6,3: /turf/closed/mineral/random | /area/ruin/space
+7,3: /turf/closed/mineral/random | /area/ruin/space
+8,3: /turf/closed/wall | /area/ruin/space
+9,3: /turf/closed/mineral/random | /area/ruin/space
+10,3: /turf/closed/mineral/random | /area/ruin/space
+11,3: /turf/closed/mineral/random | /area/ruin/space
+12,3: /turf/closed/mineral/random | /area/ruin/space
+13,3: /turf/closed/mineral/random | /area/ruin/space
+14,3: /turf/closed/mineral/random | /area/ruin/space
+15,3: /turf/closed/mineral/random | /area/ruin/space
+16,3: /turf/closed/mineral/random | /area/ruin/space
+17,3: /turf/closed/mineral/random | /area/ruin/space
+18,3: /turf/closed/mineral/random | /area/ruin/space
+19,3: /turf/closed/mineral/random | /area/ruin/space
+20,3: /turf/closed/mineral/random | /area/ruin/space
+21,3: /turf/closed/mineral/random | /area/ruin/space
+22,3: /turf/closed/mineral/random | /area/ruin/space
+23,3: /turf/closed/mineral/random | /area/ruin/space
+24,3: /turf/closed/mineral/random | /area/ruin/space
+8,2: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/cerulean | /turf/template_noop | /area/ruin/space
+14,2: /turf/closed/mineral/random | /area/ruin/space
+15,2: /turf/closed/mineral/random | /area/ruin/space
+16,2: /turf/closed/mineral/random | /area/ruin/space
+17,2: /turf/closed/mineral/random | /area/ruin/space
+18,2: /turf/closed/mineral/random | /area/ruin/space
+19,2: /turf/closed/mineral/random | /area/ruin/space

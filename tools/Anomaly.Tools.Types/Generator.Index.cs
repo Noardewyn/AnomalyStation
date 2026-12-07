@@ -112,7 +112,7 @@ public static partial class TypeOrder
         sb.Append(HashHeader("the DM type and proc index, the translation tracker"));
         sb.Append("# Rows: \"type\" rows in DM object-tree order, each followed by the \"proc\" rows of the procs and verbs tg defines at it;\n");
         sb.Append("# the global procs (owner /) come first. Columns are tab-separated; types-converter.md section 3.9 defines them.\n");
-        sb.Append("#type\tpath\tparent\tfile:line\tstate\tclass\thand\tmeta\n");
+        sb.Append("#type\tpath\tparent\tfile:line\tstate\tclass\thand\tmeta\tcoverage (optional)\n");
         sb.Append("#proc\towner\tname\tfile:line\targs\ttranslated\tbody\tkind\n");
         foreach (ProcDef p in _model.GlobalProcs)
         {
@@ -125,7 +125,8 @@ public static partial class TypeOrder
             string state = _liveBase.Contains(n.Path) ? "base" : !n.HasClass ? "none" : n.Inert ? "inert" : "live";
             sb.Append("type\t").Append(n.Path).Append('\t').Append(n.Parent?.Path ?? "/").Append('\t').Append(Loc(n.Info.File, n.Info.Line))
               .Append('\t').Append(state).Append('\t').Append(n.ClassName ?? "-").Append('\t').Append(n.Hand != null ? "1" : "0")
-              .Append('\t').Append(n.InMeta ? "1" : "0").Append('\n');
+              .Append('\t').Append(n.InMeta ? "1" : "0");
+            sb.Append('\n');
             foreach ((ProcDef p, Translation.State s, LivePartialRow row) in _procStates[n])
             {
                 string translated = Translation.Counts(s) ? "yes" : row != null ? "stub" : "no";

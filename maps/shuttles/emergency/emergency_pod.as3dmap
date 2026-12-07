@@ -1,0 +1,63 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_pod.dmm tg 1d99bd7f
+size 6 13 1
+chunk 32
+default /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,13: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+3,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,13: /turf/template_noop | /area/template_noop
+1,12: /obj/machinery/door/airlock/titanium{name = "Shuttle Airlock"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+2,12: /obj/structure/chair/comfy/shuttle | /obj/machinery/light/small/directional/north | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,12: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,12: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+2,11: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,11: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,11: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,11: /obj/machinery/computer/emergency_shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,10: /obj/machinery/door/airlock/titanium{name = "Shuttle Airlock"} | /obj/docking_port/mobile/emergency{port_direction = 2; preferred_direction = 4} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+2,10: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,10: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,10: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+1,9: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+3,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,9: /turf/template_noop | /area/template_noop
+1,8: /turf/template_noop | /area/template_noop
+2,8: /turf/template_noop | /area/template_noop
+3,8: /turf/template_noop | /area/template_noop
+4,8: /turf/template_noop | /area/template_noop
+5,8: /turf/template_noop | /area/template_noop
+6,8: /turf/template_noop | /area/template_noop
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+3,7: /turf/template_noop | /area/template_noop
+4,7: /turf/template_noop | /area/template_noop
+5,7: /turf/template_noop | /area/template_noop
+6,7: /turf/template_noop | /area/template_noop
+1,6: /turf/template_noop | /area/template_noop
+2,6: /turf/template_noop | /area/template_noop
+3,6: /turf/template_noop | /area/template_noop
+4,6: /turf/template_noop | /area/template_noop
+5,6: /turf/template_noop | /area/template_noop
+6,6: /turf/template_noop | /area/template_noop
+1,5: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+3,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,5: /turf/template_noop | /area/template_noop
+1,4: /obj/machinery/door/airlock/titanium{name = "Shuttle Airlock"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+2,4: /obj/structure/chair/comfy/shuttle | /obj/machinery/light/small/directional/north | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,4: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,4: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+2,3: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,3: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,3: /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+5,3: /obj/machinery/computer/emergency_shuttle{dir = 8} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+6,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,2: /obj/machinery/door/airlock/titanium{name = "Shuttle Airlock"} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+2,2: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+3,2: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+4,2: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+1,1: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+3,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,1: /turf/template_noop | /area/template_noop

@@ -25,6 +25,67 @@ public class HudRowGameplayTests
         public void Collect(List<HudDrawn> bottomToTop) => bottomToTop.AddRange(drawn);
     }
 
+    [Fact]
+    public void Run_HUD_click_changes_move_intent_and_replicates_the_new_art_in_both_directions()
+    {
+        using var world = new RealHeadlessWorld();
+        RealHeadlessWorld.Player player = world.Join("Assistant");
+        var body = Assert.IsType<mob_living_carbon_human>(world.MobOf(player));
+        PlaySession session = player.Session;
+        world.Run(Second);
+
+        ScreenEntry MoveButton() => Assert.Single(session.Replica.Screen.Values,
+            entry => LiveHud.RoleOf(session.Replica, entry) == LiveHudRole.MoveIntent);
+
+        string start = In(world, () => body.move_intent);
+        Assert.Contains(start, new[] { MOVE_INTENT_RUN, MOVE_INTENT_WALK });
+        ScreenEntry button = MoveButton();
+        var target = new ClickTarget(TargetKind.Screen, button.Id, 0, 0, 0, 16, 16);
+        int runtimes = world.World.RuntimeErrorCount;
+        foreach (string expected in new[] { start == MOVE_INTENT_RUN ? MOVE_INTENT_WALK : MOVE_INTENT_RUN, start })
+        {
+            Assert.True(session.Click(target, ClickButton.Left, ClickModifiers.None));
+            world.Run(Second);
+            Assert.Equal(expected, In(world, () => body.move_intent));
+            ScreenEntry updated = MoveButton();
+            Assert.Equal(button.Id, updated.Id);
+            Assert.True(session.Replica.TryGetAppearance(updated.Appearance, out AppearanceEntry appearance));
+            Assert.Equal(expected == MOVE_INTENT_RUN ? "running" : "walking", session.Replica.ResolveString(appearance.IconState));
+        }
+        Assert.Equal(runtimes, world.World.RuntimeErrorCount);
+    }
+
+    [Theory]
+    [InlineData(DockSide.Left)]
+    [InlineData(DockSide.Right)]
+    public void AJoinedHumansDockedUtilitiesAreVisibleInBothCursorModes(DockSide side)
+    {
+        using var world = new RealHeadlessWorld();
+        var player = world.Join("Assistant");
+        Assert.IsType<mob_living_carbon_human>(world.MobOf(player));
+        world.Run(Second);
+        ReplicaWorld replica = player.Session.Replica;
+
+        var metrics = new PlayOptions().HudMetricsAt(1920, 1080);
+        DockedLayout dock = HudFrame.Docked(metrics, 0f, ChatPlace.MinWidth, 0f, side);
+        Assert.NotNull(dock);
+        var tiles = new List<HudRect>();
+        foreach (LiveHudRole role in new[] { LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.Crafting, LiveHudRole.Language })
+        {
+            ScreenEntry entry = Assert.Single(replica.Screen.Values, e => LiveHud.RoleOf(replica, e) == role);
+            Assert.True(ScreenLoc.TryParse(entry.ScreenLoc, out _));
+            LiveHudRole placed = LiveHud.Placed(role, humanHud: true);
+            Assert.True(LiveHud.Shown(placed, cursorMode: false, docked: true));
+            Assert.True(LiveHud.Shown(placed, cursorMode: true, docked: true));
+
+            HudRect square = role == LiveHudRole.ZoneSelector ? dock.ZoneSelector : dock.UtilitySquare(role);
+            HudRect art = LiveHud.DrawnPart(role, square);
+            Assert.True(art.Left >= dock.World.Left && art.Right <= dock.World.Right && art.Top >= dock.World.Top && art.Bottom <= dock.World.Bottom);
+            Assert.All(tiles, tile => Assert.False(art.Left < tile.Right && tile.Left < art.Right && art.Top < tile.Bottom && tile.Top < art.Bottom));
+            tiles.Add(art);
+        }
+    }
+
     // Alice wears a backpack. The bar's back cell (ui-overhaul.md section 10, the fourth: tg's ui_back left of the hands) is drawn and picked as
     // HudLayer does (tg's slot entry in LiveHud.BarCell): a click there with an empty hand opens the backpack as tg's click on the slot does, and a drag
     // from that cell onto the other hand's box takes the backpack off, as the same slot's drag does in the Tab inventory

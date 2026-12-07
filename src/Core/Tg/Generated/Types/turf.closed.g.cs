@@ -914,9 +914,9 @@ public partial class turf_closed_wall_r_wall
     }
 }
 
-// tg: code/game/turfs/closed/wall/misc_walls.dm:63
-[DmPath("/turf/closed/wall/r_wall/rust"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_r_wall_rust : turf_closed_wall_r_wall
+// tg: code/game/turfs/closed/wall/misc_walls.dm:63 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/r_wall/rust")]
+public partial class turf_closed_wall_r_wall_rust
 {
     // tg: code/game/turfs/closed/wall/misc_walls.dm:63
     public turf_closed_wall_r_wall_rust()
@@ -1175,9 +1175,9 @@ public partial class turf_closed_indestructible_sandstone : turf_closed_indestru
     }
 }
 
-// tg: code/game/turfs/closed/indestructible.dm:61
-[DmPath("/turf/closed/indestructible/splashscreen"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_splashscreen : turf_closed_indestructible
+// tg: code/game/turfs/closed/indestructible.dm:61 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/splashscreen")]
+public partial class turf_closed_indestructible_splashscreen
 {
     // tg: code/game/turfs/closed/indestructible.dm:61
     public turf_closed_indestructible_splashscreen()
@@ -1461,9 +1461,9 @@ public partial class turf_closed_indestructible_opshuttle : turf_closed_indestru
     }
 }
 
-// tg: code/game/turfs/closed/indestructible.dm:200
-[DmPath("/turf/closed/indestructible/fakeglass"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_fakeglass : turf_closed_indestructible
+// tg: code/game/turfs/closed/indestructible.dm:200 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/fakeglass")]
+public partial class turf_closed_indestructible_fakeglass
 {
     // tg: code/game/turfs/closed/indestructible.dm:200
     public turf_closed_indestructible_fakeglass()

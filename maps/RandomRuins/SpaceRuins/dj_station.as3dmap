@@ -1,0 +1,155 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/dj_station.dmm tg 1d99bd7f
+size 23 25 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+12,15: /obj/modular_map_root/djstation{key = "radioroom"} | /turf/template_noop | /area/space/nearstation
+10,14: /turf/closed/wall | /area/ruin/space/djstation/service
+11,14: /obj/machinery/door/airlock/maintenance_hatch | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,14: /turf/closed/wall | /area/ruin/space/djstation/service
+13,14: /obj/machinery/door/airlock/maintenance_hatch | /obj/machinery/duct | /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,14: /turf/closed/wall | /area/ruin/space/djstation/service
+10,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+11,13: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,13: /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,13: /obj/machinery/duct | /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+3,12: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+4,12: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+5,12: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+6,12: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+7,12: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+9,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,12: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+11,12: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,12: /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,12: /obj/machinery/duct | /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,12: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+15,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,11: /turf/closed/wall | /area/ruin/space/djstation/service
+11,11: /obj/structure/cable | /obj/machinery/door/airlock/maintenance_hatch | /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,11: /turf/closed/wall | /area/ruin/space/djstation/service
+13,11: /obj/machinery/door/airlock/maintenance_hatch | /obj/machinery/duct | /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,11: /turf/closed/wall | /area/ruin/space/djstation/service
+15,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,10: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+2,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,10: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+4,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,10: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+6,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,10: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+8,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,10: /turf/closed/wall | /area/ruin/space/djstation/service
+10,10: /turf/closed/wall | /area/ruin/space/djstation/service
+11,10: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,10: /obj/structure/cable | /obj/effect/spawner/random/maintenance/two | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,10: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/east | /obj/machinery/duct | /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,10: /turf/closed/wall | /area/ruin/space/djstation/service
+15,10: /turf/closed/wall | /area/ruin/space/djstation/service
+16,10: /turf/closed/wall | /area/ruin/space/djstation/service
+17,10: /turf/closed/wall | /area/ruin/space/djstation/service
+1,9: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+3,9: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+5,9: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+7,9: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+9,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+10,9: /obj/machinery/light/small/directional/north | /obj/structure/closet/crate | /obj/item/gps/spaceruin | /obj/effect/spawner/random/maintenance/three | /turf/open/floor/plating | /area/ruin/space/djstation/service
+11,9: /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,9: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,9: /obj/machinery/duct | /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,9: /obj/structure/reagent_dispensers/plumbed{dir = 8} | /turf/open/floor/plating | /area/ruin/space/djstation/service
+15,9: /turf/closed/wall | /area/ruin/space/djstation/service
+16,9: /obj/machinery/telecomms/relay/preset/telecomms | /turf/open/floor/plating | /area/ruin/space/djstation/service
+17,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+1,8: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+2,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,8: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space/djstation/solars
+4,8: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space/djstation/solars
+5,8: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space/djstation/solars
+6,8: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space/djstation/solars
+7,8: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space/djstation/solars
+8,8: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space/djstation/solars
+9,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+10,8: /obj/structure/cable | /obj/structure/closet/crate | /obj/effect/spawner/random/maintenance/five | /turf/open/floor/plating | /area/ruin/space/djstation/service
+11,8: /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,8: /obj/machinery/power/smes/magical{desc = "A high-capacity superconducting magnetic energy storage (SMES) unit."; name = "power storage unit"} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,8: /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,8: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+15,8: /obj/structure/cable | /obj/machinery/door/airlock/maintenance_hatch{name = "Telecommunications"} | /turf/open/floor/plating | /area/ruin/space/djstation/service
+16,8: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+17,8: /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+18,8: /obj/modular_map_root/djstation{key = "solars"} | /turf/template_noop | /area/space/nearstation
+1,7: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+3,7: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+5,7: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+7,7: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+9,7: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+10,7: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+11,7: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,7: /obj/machinery/power/terminal{dir = 1} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,7: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,7: /obj/structure/cable | /obj/machinery/light/small/directional/south | /obj/structure/closet/crate | /obj/item/clothing/head/costume/ushanka | /obj/effect/spawner/random/maintenance/two | /turf/open/floor/plating | /area/ruin/space/djstation/service
+15,7: /turf/closed/wall | /area/ruin/space/djstation/service
+16,7: /obj/machinery/light/small/directional/south | /obj/item/taperecorder | /turf/open/floor/plating | /area/ruin/space/djstation/service
+17,7: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation/service
+1,6: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+2,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,6: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+4,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,6: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+6,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,6: /obj/machinery/power/solar/fake | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space/djstation/solars
+8,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,6: /turf/closed/wall | /area/ruin/space/djstation/service
+10,6: /turf/closed/wall | /area/ruin/space/djstation/service
+11,6: /obj/structure/sign/warning/vacuum/external/directional/south | /obj/effect/spawner/random/maintenance | /turf/open/floor/plating | /area/ruin/space/djstation/service
+12,6: /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,6: /turf/open/floor/plating | /area/ruin/space/djstation/service
+14,6: /turf/closed/wall | /area/ruin/space/djstation/service
+15,6: /turf/closed/wall | /area/ruin/space/djstation/service
+16,6: /turf/closed/wall | /area/ruin/space/djstation/service
+17,6: /turf/closed/wall | /area/ruin/space/djstation/service
+5,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,5: /turf/closed/wall | /area/ruin/space/djstation/service
+11,5: /turf/closed/wall | /area/ruin/space/djstation/service
+12,5: /obj/machinery/door/airlock/external/ruin{name = "Ruskie DJ Station"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,5: /turf/closed/wall | /area/ruin/space/djstation/service
+14,5: /turf/closed/wall | /area/ruin/space/djstation/service
+3,4: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+4,4: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+5,4: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+6,4: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+7,4: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+8,4: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+11,4: /turf/closed/wall | /area/ruin/space/djstation/service
+12,4: /obj/machinery/light/small/directional/east | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,4: /turf/closed/wall | /area/ruin/space/djstation/service
+8,3: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+9,3: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+10,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,3: /turf/closed/wall | /area/ruin/space/djstation/service
+12,3: /obj/machinery/door/airlock/external/ruin{name = "Ruskie DJ Station"} | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/plating | /area/ruin/space/djstation/service
+13,3: /turf/closed/wall | /area/ruin/space/djstation/service
+14,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,3: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+16,3: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+9,2: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+11,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+12,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+13,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+15,2: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+9,1: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+10,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+12,1: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+13,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,1: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation

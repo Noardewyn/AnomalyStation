@@ -1172,6 +1172,13 @@ public static partial class GlobalProcs
         }
         return dot;
     }
+
+    //Used for applying byonds text macros to strings that are loaded at runtime
+    // tg: code/__HELPERS/text.dm:797  (the map reader's text values use the same body, datum_parsed_map.dm_apply_text_macros)
+    public static string apply_text_macros(string @string)
+    {
+        return datum_parsed_map.dm_apply_text_macros(@string);
+    }
 }
 
 // tg: code/__HELPERS/text.dm:1188 (gaps H4: the janitorial cart's trash bag; the item's examine tags, the parcel's name and the

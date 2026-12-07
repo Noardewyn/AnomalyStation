@@ -1,0 +1,1075 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/dragoontomb.dmm tg 1d99bd7f
+size 40 40 1
+chunk 32
+default /turf/closed/mineral/volcanic/airless | /area/ruin/unpowered/no_grav
+
+[chunk 1 1 1]
+1,32: /turf/open/space/basic | /area/space
+2,32: /turf/open/space/basic | /area/space
+3,32: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+4,32: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,32: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,32: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,32: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,32: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,32: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,32: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,32: /obj/item/clothing/under/plasmaman/clown | /obj/item/clothing/shoes/clown_shoes | /obj/item/clothing/mask/gas/clown_hat | /obj/effect/mob_spawn/corpse/human/charredskeleton | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,32: /obj/structure/flora/rock/style_2 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,32: /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/crayon/rune4 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,32: /obj/structure/stone_tile | /obj/item/flashlight/flare/candle/infinite | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,32: /obj/structure/flora/ash/leaf_shroom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,32: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,32: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,32: /turf/open/space/basic | /area/space
+32,32: /turf/open/space/basic | /area/space
+1,31: /turf/open/space/basic | /area/space
+2,31: /turf/open/space/basic | /area/space
+7,31: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,31: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,31: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,31: /mob/living/basic/mining/ice_whelp/ash | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,31: /obj/effect/decal/cleanable/blood/trail_holder | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,31: /obj/effect/decal/cleanable/blood | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,31: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,31: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,31: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,31: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,31: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,31: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,31: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,30: /turf/open/space/basic | /area/space
+2,30: /turf/open/space/basic | /area/space
+7,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,30: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,30: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,30: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,30: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,30: /obj/effect/mapping_helpers/bombable_wall | /turf/closed/mineral/volcanic/airless | /area/ruin/unpowered/no_grav
+25,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,30: /obj/structure/flora/rock/style_4 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,30: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /mob/living/basic/mining/ice_whelp/ash | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,30: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,30: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,30: /obj/effect/mob_spawn/corpse/human/charredskeleton | /obj/item/organ/legion_tumour | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,29: /turf/open/space/basic | /area/space
+2,29: /turf/open/space/basic | /area/space
+3,29: /turf/open/space/basic | /area/space
+8,29: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,29: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,29: /obj/structure/flora/ash/fireblossom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,29: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,29: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,29: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,29: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,29: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,29: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,29: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,29: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,29: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,29: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,29: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,29: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,29: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,29: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,28: /turf/open/space/basic | /area/space
+2,28: /turf/open/space/basic | /area/space
+3,28: /turf/open/space/basic | /area/space
+7,28: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,28: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,28: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,28: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,28: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,28: /obj/item/bikehorn | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,28: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,28: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,27: /turf/open/space/basic | /area/space
+2,27: /turf/open/space/basic | /area/space
+3,27: /turf/open/space/basic | /area/space
+4,27: /turf/open/space/basic | /area/space
+8,27: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,27: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,27: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,27: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,27: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,27: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,27: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,27: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,27: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,27: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,27: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,27: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+25,27: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+26,27: /obj/effect/mapping_helpers/bombable_wall | /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+27,27: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+28,27: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+29,27: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+30,27: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,26: /turf/open/space/basic | /area/space
+2,26: /turf/open/space/basic | /area/space
+3,26: /turf/open/space/basic | /area/space
+4,26: /turf/open/space/basic | /area/space
+11,26: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,26: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,26: /obj/effect/decal/cleanable/blood | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,26: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,26: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,26: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,26: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,26: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,26: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+24,26: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+25,26: /obj/structure/stone_tile/slab/cracked{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,26: /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,26: /obj/structure/stone_tile/slab/cracked{dir = 6} | /obj/item/flashlight/flare/torch/everburning | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,26: /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,26: /obj/structure/stone_tile/slab/cracked{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,26: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+31,26: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,25: /turf/open/space/basic | /area/space
+2,25: /turf/open/space/basic | /area/space
+3,25: /turf/open/space/basic | /area/space
+4,25: /turf/open/space/basic | /area/space
+12,25: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,25: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,25: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,25: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,25: /turf/closed/mineral/gibtonite/volcanic/airless | /area/ruin/unpowered/no_grav
+23,25: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+24,25: /obj/structure/stone_tile/slab/cracked{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,25: /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,25: /obj/structure/stone_tile/slab/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,25: /obj/structure/fluff/drake_statue/falling | /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,25: /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,25: /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,25: /obj/structure/stone_tile/surrounding/cracked{dir = 4} | /obj/structure/stone_tile/cracked{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,25: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,24: /turf/open/space/basic | /area/space
+2,24: /turf/open/space/basic | /area/space
+3,24: /turf/open/space/basic | /area/space
+23,24: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+24,24: /obj/structure/closet/crate/grave/filled | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,24: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,24: /obj/structure/stone_tile/surrounding/cracked{dir = 8} | /obj/structure/stone_tile/center/burnt | /obj/item/flashlight/flare/candle/infinite{pixel_x = 12; pixel_y = -6} | /obj/item/flashlight/flare/candle/infinite{pixel_x = 12; pixel_y = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,24: /obj/structure/stone_tile/slab | /obj/structure/closet/crate/coffin | /obj/effect/mob_spawn/corpse/human/charredskeleton/dragoon | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,24: /obj/structure/stone_tile/slab/cracked{dir = 6} | /obj/item/flashlight/flare/candle/infinite{pixel_x = -12; pixel_y = -6} | /obj/item/flashlight/flare/candle/infinite{pixel_x = -12; pixel_y = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,24: /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,24: /obj/structure/closet/crate/grave/filled | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,24: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,23: /turf/open/space/basic | /area/space
+2,23: /turf/open/space/basic | /area/space
+3,23: /turf/open/space/basic | /area/space
+7,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,23: /obj/item/reagent_containers/hypospray/medipen/survival | /obj/effect/decal/remains/human | /obj/item/clothing/under/rank/cargo/miner/lavaland | /obj/item/clothing/mask/gas/explorer | /obj/item/clothing/shoes/workboots/mining | /obj/item/clothing/gloves/color/black | /obj/effect/mob_spawn/corpse/human/charredskeleton | /obj/item/clothing/glasses/meson | /obj/item/pickaxe/improvised | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+14,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+15,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+16,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+17,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+18,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+19,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+23,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+24,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,23: /obj/structure/stone_tile/center/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,23: /obj/structure/stone_tile/block/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,23: /obj/structure/stone_tile/burnt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,23: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,22: /turf/open/space/basic | /area/space
+2,22: /turf/open/space/basic | /area/space
+3,22: /turf/open/space/basic | /area/space
+6,22: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,22: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,22: /obj/structure/flora/rock | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,22: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,22: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,22: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,22: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+13,22: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+14,22: /obj/structure/stone_tile/block | /obj/structure/stone_tile{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,22: /obj/structure/stone_tile/cracked{dir = 1} | /obj/structure/stone_tile{dir = 4} | /obj/structure/stone_tile | /obj/structure/stone_tile{dir = 8} | /obj/structure/statue/dragonman | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,22: /obj/structure/stone_tile/block{dir = 1} | /obj/structure/stone_tile/cracked{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,22: /obj/structure/stone_tile/block/cracked{dir = 0} | /obj/structure/stone_tile/block{dir = 1} | /obj/structure/statue/dragonman | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,22: /obj/structure/stone_tile/cracked{dir = 8} | /obj/structure/stone_tile{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,22: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+20,22: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+23,22: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+24,22: /obj/structure/altar | /obj/item/flashlight/flare/candle/infinite{pixel_y = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,22: /obj/structure/closet/crate/grave/filled | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,22: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,22: /obj/structure/stone_tile/block/cracked{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,22: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,22: /obj/structure/closet/crate/grave/filled | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,22: /obj/structure/altar | /obj/item/flashlight/flare/candle/infinite{pixel_y = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,22: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,21: /turf/open/space/basic | /area/space
+2,21: /turf/open/space/basic | /area/space
+6,21: /obj/structure/flora/rock/pile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,21: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,21: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,21: /mob/living/basic/mining/ice_whelp/ash | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,21: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,21: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+13,21: /obj/structure/stone_tile/block{dir = 4} | /obj/structure/stone_tile/cracked{dir = 4} | /obj/structure/stone_tile{dir = 8} | /obj/structure/statue/dragonman | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,21: /obj/structure/stone_tile | /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile/cracked{dir = 4} | /obj/structure/stone_tile/cracked{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,21: /obj/structure/stone_tile/block | /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile{dir = 4} | /obj/effect/mob_spawn/corpse/human/charredskeleton | /obj/item/knife/hunting | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,21: /obj/structure/stone_tile/block | /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,21: /obj/structure/stone_tile/block | /obj/structure/stone_tile/cracked{dir = 1} | /obj/structure/stone_tile{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,21: /obj/structure/stone_tile | /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile/cracked{dir = 4} | /obj/structure/stone_tile/cracked{dir = 8} | /obj/item/assembly/relic/lavaland | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,21: /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile{dir = 4} | /obj/structure/stone_tile/cracked | /obj/structure/stone_tile{dir = 1} | /obj/structure/statue/dragonman | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+21,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+22,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+23,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+24,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+25,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+26,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+27,21: /obj/structure/stone_tile/slab/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+29,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+30,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+31,21: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,20: /turf/open/space/basic | /area/space
+2,20: /turf/open/space/basic | /area/space
+7,20: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,20: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,20: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,20: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,20: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,20: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+13,20: /obj/structure/stone_tile/cracked{dir = 4} | /obj/structure/stone_tile/cracked{dir = 1} | /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,20: /obj/structure/stone_tile/block/cracked{dir = 4} | /obj/structure/stone_tile/cracked{dir = 4} | /obj/structure/stone_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,20: /obj/structure/stone_tile/surrounding_tile/cracked | /obj/structure/stone_tile/center | /obj/structure/stone_tile/surrounding_tile{dir = 1} | /obj/structure/stone_tile/surrounding_tile{dir = 8} | /obj/effect/decal/cleanable/blood/old | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,20: /obj/structure/stone_tile/block/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,20: /obj/structure/stone_tile/surrounding_tile/cracked | /obj/structure/stone_tile/surrounding_tile/cracked{dir = 4} | /obj/structure/stone_tile/center | /obj/structure/stone_tile/surrounding_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,20: /obj/structure/stone_tile/block/cracked{dir = 8} | /obj/structure/stone_tile/cracked{dir = 1} | /obj/structure/stone_tile | /obj/effect/decal/cleanable/blood/old | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,20: /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile/cracked | /obj/structure/stone_tile/cracked{dir = 4} | /obj/structure/stone_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,20: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+21,20: /obj/structure/stone_tile/cracked | /obj/structure/statue/drake | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,20: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+23,20: /obj/structure/statue/drake | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,20: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+25,20: /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,20: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+27,20: /obj/structure/stone_tile/block | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,20: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+1,19: /turf/open/space/basic | /area/space
+2,19: /turf/open/space/basic | /area/space
+7,19: /obj/effect/decal/cleanable/blood/trail_holder | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,19: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,19: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,19: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+13,19: /obj/structure/stone_tile/block/cracked{dir = 8} | /obj/structure/stone_tile | /obj/structure/stone_tile/cracked{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,19: /obj/structure/stone_tile/block{dir = 4} | /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,19: /obj/structure/stone_tile/block/cracked{dir = 4} | /obj/item/spear | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,19: /obj/effect/decal/cleanable/blood/old | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,19: /obj/structure/stone_tile/block{dir = 8} | /obj/item/spear | /obj/effect/decal/remains/human | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,19: /obj/structure/stone_tile/block{dir = 8} | /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,19: /obj/structure/stone_tile/block/cracked{dir = 8} | /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,19: /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,19: /obj/structure/stone_tile/block{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,19: /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,19: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,19: /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,19: /obj/structure/stone_tile/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,19: /obj/structure/stone_tile/cracked{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,19: /obj/structure/stone_tile/cracked | /obj/structure/stone_tile{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,19: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+32,19: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,18: /turf/open/space/basic | /area/space
+2,18: /turf/open/space/basic | /area/space
+7,18: /obj/effect/decal/cleanable/blood/trail_holder | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,18: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+13,18: /obj/structure/stone_tile/cracked{dir = 1} | /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile | /obj/structure/stone_tile{dir = 4} | /obj/item/assembly/relic/lavaland | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,18: /obj/structure/stone_tile/block{dir = 4} | /obj/structure/stone_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,18: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 4} | /obj/structure/stone_tile/center/cracked | /obj/structure/stone_tile/surrounding_tile | /obj/structure/stone_tile/surrounding_tile{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,18: /obj/structure/stone_tile/block{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,18: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 8} | /obj/structure/stone_tile/center | /obj/structure/stone_tile/surrounding_tile{dir = 1} | /obj/structure/stone_tile/surrounding_tile{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,18: /obj/structure/stone_tile/block{dir = 8} | /obj/structure/stone_tile/cracked{dir = 1} | /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,18: /obj/structure/stone_tile/block{dir = 8} | /obj/structure/stone_tile/cracked{dir = 1} | /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,18: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+21,18: /obj/structure/stone_tile/cracked{dir = 4} | /obj/structure/statue/drake | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,18: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+23,18: /obj/structure/stone_tile{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,18: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+25,18: /obj/structure/stone_tile/cracked{dir = 8} | /obj/structure/statue/drake | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,18: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+27,18: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+28,18: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+32,18: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,17: /turf/open/space/basic | /area/space
+2,17: /turf/open/space/basic | /area/space
+7,17: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,17: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+13,17: /obj/structure/stone_tile/block{dir = 1} | /obj/structure/stone_tile/cracked{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,17: /obj/structure/stone_tile | /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile{dir = 4} | /obj/effect/decal/remains/human/smokey | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,17: /obj/structure/stone_tile/block{dir = 1} | /obj/structure/stone_tile/cracked | /obj/structure/stone_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,17: /obj/structure/stone_tile/slab/cracked | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,17: /obj/structure/stone_tile/block/cracked{dir = 0} | /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile | /obj/structure/stone_tile/block{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,17: /obj/structure/stone_tile | /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile/cracked{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,17: /obj/structure/stone_tile/block/cracked{dir = 4} | /obj/structure/stone_tile/block{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+21,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+22,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+23,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+24,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+25,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+26,17: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+30,17: /turf/closed/mineral/gibtonite/volcanic/airless | /area/ruin/unpowered/no_grav
+32,17: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,16: /turf/open/space/basic | /area/space
+2,16: /turf/open/space/basic | /area/space
+8,16: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,16: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,16: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,16: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+13,16: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+14,16: /obj/structure/stone_tile/block{dir = 1} | /obj/structure/stone_tile/block | /obj/item/flashlight/flare/torch/everburning | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,16: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+16,16: /obj/structure/stone_tile | /obj/structure/stone_tile{dir = 8} | /obj/structure/stone_tile{dir = 1} | /obj/structure/stone_tile{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,16: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+18,16: /obj/structure/stone_tile/block{dir = 1} | /obj/structure/stone_tile/block/cracked | /obj/item/flashlight/flare/torch/everburning | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,16: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+20,16: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+29,16: /obj/structure/flora/ash/leaf_shroom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,16: /obj/structure/flora/rock/pile/style_3 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+32,16: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,15: /turf/open/space/basic | /area/space
+2,15: /turf/open/space/basic | /area/space
+3,15: /turf/open/space/basic | /area/space
+9,15: /obj/effect/decal/cleanable/blood | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,15: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,15: /obj/structure/flora/rock/pile/style_3 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,15: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+14,15: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+15,15: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+16,15: /obj/structure/necropolis_gate | /obj/structure/stone_tile/block{dir = 8} | /obj/structure/stone_tile/block/cracked{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,15: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+18,15: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+19,15: /turf/closed/wall/tomb | /area/ruin/unpowered/no_grav
+28,15: /obj/effect/decal/remains/human | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,15: /obj/structure/stone_tile/cracked{dir = 4} | /obj/item/shovel/serrated/dull | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,15: /obj/item/assembly/relic/lavaland | /obj/structure/stone_tile/slab | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+32,15: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,14: /turf/open/space/basic | /area/space
+2,14: /turf/open/space/basic | /area/space
+3,14: /turf/open/space/basic | /area/space
+10,14: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,14: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,14: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,14: /obj/structure/stone_tile{dir = 8} | /obj/structure/flora/ash/fireblossom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,14: /obj/structure/stone_tile/surrounding_tile{dir = 1} | /obj/structure/stone_tile/surrounding_tile/cracked{dir = 4} | /obj/structure/stone_tile/surrounding_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,14: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,14: /obj/structure/stone_tile/surrounding_tile{dir = 4} | /obj/structure/stone_tile/surrounding_tile{dir = 1} | /obj/structure/stone_tile/surrounding_tile/cracked{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,14: /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,14: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,14: /obj/structure/ore_box | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,14: /obj/item/stack/ore/glass/basalt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,14: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,14: /obj/item/storage/bag/ore | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,14: /obj/item/stack/ore/glass/basalt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,14: /obj/item/pickaxe | /obj/structure/flora/rock/pile/style_2 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,14: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,13: /turf/open/space/basic | /area/space
+2,13: /turf/open/space/basic | /area/space
+3,13: /turf/open/space/basic | /area/space
+8,13: /turf/closed/mineral/gibtonite/volcanic/airless | /area/ruin/unpowered/no_grav
+11,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,13: /obj/structure/statue/bone/rib{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,13: /obj/structure/stone_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,13: /obj/structure/stone_tile/block/cracked{dir = 4} | /obj/structure/stone_tile/block{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,13: /obj/structure/stone_tile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,13: /obj/structure/statue/bone/rib | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,13: /obj/structure/flora/ash/fireblossom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,13: /obj/item/stack/ore/glass/basalt | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,12: /turf/open/space/basic | /area/space
+2,12: /turf/open/space/basic | /area/space
+3,12: /turf/open/space/basic | /area/space
+12,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,12: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,12: /obj/structure/stone_tile{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,12: /obj/structure/stone_tile/block{dir = 4} | /obj/structure/stone_tile/block/cracked{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,12: /obj/structure/stone_tile/cracked{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,12: /obj/structure/flora/rock/pile/style_3 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,11: /turf/open/space/basic | /area/space
+2,11: /turf/open/space/basic | /area/space
+3,11: /turf/open/space/basic | /area/space
+7,11: /obj/effect/mob_spawn/corpse/human/charredskeleton | /obj/item/clothing/under/color/grey | /obj/item/clothing/shoes/sneakers/black | /obj/item/clothing/mask/gas | /obj/item/spear | /obj/item/gps/spaceruin | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,11: /obj/effect/decal/cleanable/blood | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,11: /obj/structure/statue/bone/rib{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,11: /obj/structure/stone_tile/cracked | /obj/structure/stone_tile/cracked{dir = 8} | /obj/structure/stone_tile/cracked{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,11: /obj/structure/flora/ash/fireblossom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,11: /obj/structure/statue/bone/rib | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,11: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+32,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,10: /turf/open/space/basic | /area/space
+2,10: /turf/open/space/basic | /area/space
+3,10: /turf/open/space/basic | /area/space
+4,10: /turf/open/space/basic | /area/space
+7,10: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,10: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,10: /obj/effect/decal/cleanable/blood/trail_holder | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,10: /obj/structure/flora/ash/fireblossom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,10: /obj/structure/stone_tile/surrounding_tile{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,10: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,10: /obj/structure/flora/rock/style_4 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+32,10: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,9: /turf/open/space/basic | /area/space
+2,9: /turf/open/space/basic | /area/space
+3,9: /turf/open/space/basic | /area/space
+4,9: /turf/open/space/basic | /area/space
+6,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,9: /mob/living/basic/mining/ice_whelp/ash | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,9: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,9: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+10,9: /obj/effect/decal/cleanable/blood/trail_holder{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,9: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,9: /obj/structure/flora/ash/fireblossom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,9: /obj/structure/flora/rock/pile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,9: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+32,9: /obj/effect/decal/cleanable/blood | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,8: /turf/open/space/basic | /area/space
+2,8: /turf/open/space/basic | /area/space
+3,8: /turf/open/space/basic | /area/space
+4,8: /turf/open/space/basic | /area/space
+6,8: /obj/structure/flora/rock/pile | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,8: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,8: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+9,8: /obj/item/clothing/head/helmet/space/eva | /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,8: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,8: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,8: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,7: /turf/open/space/basic | /area/space
+2,7: /turf/open/space/basic | /area/space
+3,7: /turf/open/space/basic | /area/space
+4,7: /turf/open/space/basic | /area/space
+7,7: /obj/item/clothing/suit/space/eva | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,7: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,7: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,7: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,7: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,7: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,7: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,7: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,6: /turf/open/space/basic | /area/space
+2,6: /turf/open/space/basic | /area/space
+3,6: /turf/open/space/basic | /area/space
+4,6: /turf/open/space/basic | /area/space
+16,6: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,6: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,6: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,6: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,6: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,6: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,5: /turf/open/space/basic | /area/space
+2,5: /turf/open/space/basic | /area/space
+3,5: /turf/open/space/basic | /area/space
+4,5: /turf/open/space/basic | /area/space
+14,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,5: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,4: /turf/open/space/basic | /area/space
+2,4: /turf/open/space/basic | /area/space
+3,4: /turf/open/space/basic | /area/space
+4,4: /turf/open/space/basic | /area/space
+5,4: /turf/open/space/basic | /area/space
+14,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,4: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+1,3: /turf/open/space/basic | /area/space
+2,3: /turf/open/space/basic | /area/space
+3,3: /turf/open/space/basic | /area/space
+4,3: /turf/open/space/basic | /area/space
+5,3: /turf/open/space/basic | /area/space
+6,3: /turf/open/space/basic | /area/space
+7,3: /turf/open/space/basic | /area/space
+8,3: /turf/open/space/basic | /area/space
+12,3: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,3: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,3: /turf/open/space/basic | /area/space
+15,3: /turf/open/space/basic | /area/space
+16,3: /turf/open/space/basic | /area/space
+17,3: /turf/open/space/basic | /area/space
+18,3: /turf/open/space/basic | /area/space
+19,3: /turf/open/space/basic | /area/space
+20,3: /turf/open/space/basic | /area/space
+21,3: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,3: /turf/open/space/basic | /area/space
+24,3: /turf/open/space/basic | /area/space
+27,3: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,3: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,3: /turf/open/space/basic | /area/space
+30,3: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+31,3: /turf/open/space/basic | /area/space
+32,3: /turf/open/space/basic | /area/space
+1,2: /turf/open/space/basic | /area/space
+2,2: /turf/open/space/basic | /area/space
+3,2: /turf/open/space/basic | /area/space
+4,2: /turf/open/space/basic | /area/space
+5,2: /turf/open/space/basic | /area/space
+6,2: /turf/open/space/basic | /area/space
+7,2: /turf/open/space/basic | /area/space
+8,2: /turf/open/space/basic | /area/space
+9,2: /turf/open/space/basic | /area/space
+10,2: /turf/open/space/basic | /area/space
+11,2: /turf/open/space/basic | /area/space
+12,2: /turf/open/space/basic | /area/space
+13,2: /turf/open/space/basic | /area/space
+14,2: /turf/open/space/basic | /area/space
+15,2: /turf/open/space/basic | /area/space
+16,2: /turf/open/space/basic | /area/space
+17,2: /turf/open/space/basic | /area/space
+18,2: /turf/open/space/basic | /area/space
+19,2: /turf/open/space/basic | /area/space
+20,2: /turf/open/space/basic | /area/space
+21,2: /turf/open/space/basic | /area/space
+22,2: /turf/open/space/basic | /area/space
+23,2: /turf/open/space/basic | /area/space
+24,2: /turf/open/space/basic | /area/space
+25,2: /turf/open/space/basic | /area/space
+26,2: /turf/open/space/basic | /area/space
+27,2: /turf/open/space/basic | /area/space
+28,2: /turf/open/space/basic | /area/space
+29,2: /turf/open/space/basic | /area/space
+30,2: /turf/open/space/basic | /area/space
+31,2: /turf/open/space/basic | /area/space
+32,2: /turf/open/space/basic | /area/space
+1,1: /turf/open/space/basic | /area/space
+2,1: /turf/open/space/basic | /area/space
+3,1: /turf/open/space/basic | /area/space
+4,1: /turf/open/space/basic | /area/space
+5,1: /turf/open/space/basic | /area/space
+6,1: /turf/open/space/basic | /area/space
+7,1: /turf/open/space/basic | /area/space
+8,1: /turf/open/space/basic | /area/space
+9,1: /turf/open/space/basic | /area/space
+10,1: /turf/open/space/basic | /area/space
+11,1: /turf/open/space/basic | /area/space
+12,1: /turf/open/space/basic | /area/space
+13,1: /turf/open/space/basic | /area/space
+14,1: /turf/open/space/basic | /area/space
+15,1: /turf/open/space/basic | /area/space
+16,1: /turf/open/space/basic | /area/space
+17,1: /turf/open/space/basic | /area/space
+18,1: /turf/open/space/basic | /area/space
+19,1: /turf/open/space/basic | /area/space
+20,1: /turf/open/space/basic | /area/space
+21,1: /turf/open/space/basic | /area/space
+22,1: /turf/open/space/basic | /area/space
+23,1: /turf/open/space/basic | /area/space
+24,1: /turf/open/space/basic | /area/space
+25,1: /turf/open/space/basic | /area/space
+26,1: /turf/open/space/basic | /area/space
+27,1: /turf/open/space/basic | /area/space
+28,1: /turf/open/space/basic | /area/space
+29,1: /turf/open/space/basic | /area/space
+30,1: /turf/open/space/basic | /area/space
+31,1: /turf/open/space/basic | /area/space
+32,1: /turf/open/space/basic | /area/space
+
+[chunk 33 1 1]
+33,32: /turf/open/space/basic | /area/space
+34,32: /turf/open/space/basic | /area/space
+35,32: /turf/open/space/basic | /area/space
+36,32: /turf/open/space/basic | /area/space
+37,32: /turf/open/space/basic | /area/space
+38,32: /turf/open/space/basic | /area/space
+39,32: /turf/open/space/basic | /area/space
+40,32: /turf/open/space/basic | /area/space
+33,31: /turf/open/space/basic | /area/space
+34,31: /turf/open/space/basic | /area/space
+35,31: /turf/open/space/basic | /area/space
+36,31: /turf/open/space/basic | /area/space
+37,31: /turf/open/space/basic | /area/space
+38,31: /turf/open/space/basic | /area/space
+39,31: /turf/open/space/basic | /area/space
+40,31: /turf/open/space/basic | /area/space
+34,30: /turf/open/space/basic | /area/space
+35,30: /turf/open/space/basic | /area/space
+36,30: /turf/open/space/basic | /area/space
+37,30: /turf/open/space/basic | /area/space
+38,30: /turf/open/space/basic | /area/space
+39,30: /turf/open/space/basic | /area/space
+40,30: /turf/open/space/basic | /area/space
+35,29: /turf/open/space/basic | /area/space
+36,29: /turf/open/space/basic | /area/space
+37,29: /turf/open/space/basic | /area/space
+38,29: /turf/open/space/basic | /area/space
+39,29: /turf/open/space/basic | /area/space
+40,29: /turf/open/space/basic | /area/space
+35,28: /turf/open/space/basic | /area/space
+36,28: /turf/open/space/basic | /area/space
+37,28: /turf/open/space/basic | /area/space
+38,28: /turf/open/space/basic | /area/space
+39,28: /turf/open/space/basic | /area/space
+40,28: /turf/open/space/basic | /area/space
+36,27: /turf/open/space/basic | /area/space
+37,27: /turf/open/space/basic | /area/space
+38,27: /turf/open/space/basic | /area/space
+39,27: /turf/open/space/basic | /area/space
+40,27: /turf/open/space/basic | /area/space
+36,26: /turf/open/space/basic | /area/space
+37,26: /turf/open/space/basic | /area/space
+38,26: /turf/open/space/basic | /area/space
+39,26: /turf/open/space/basic | /area/space
+40,26: /turf/open/space/basic | /area/space
+37,25: /turf/open/space/basic | /area/space
+38,25: /turf/open/space/basic | /area/space
+39,25: /turf/open/space/basic | /area/space
+40,25: /turf/open/space/basic | /area/space
+38,24: /turf/open/space/basic | /area/space
+39,24: /turf/open/space/basic | /area/space
+40,24: /turf/open/space/basic | /area/space
+34,23: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+35,23: /mob/living/basic/mining/ice_whelp/ash | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+38,23: /turf/open/space/basic | /area/space
+39,23: /turf/open/space/basic | /area/space
+40,23: /turf/open/space/basic | /area/space
+33,22: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,22: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+35,22: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+36,22: /obj/effect/mob_spawn/corpse/human/charredskeleton | /obj/item/spear/bonespear | /obj/item/clothing/under/costume/gladiator/ash_walker | /obj/item/clothing/head/helmet/gladiator | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+39,22: /turf/open/space/basic | /area/space
+40,22: /turf/open/space/basic | /area/space
+33,21: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,21: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+35,21: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+39,21: /turf/open/space/basic | /area/space
+40,21: /turf/open/space/basic | /area/space
+33,20: /obj/effect/decal/cleanable/blood/trail_holder{dir = 1} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,20: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+40,20: /turf/open/space/basic | /area/space
+33,19: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,19: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+40,19: /turf/open/space/basic | /area/space
+33,18: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+39,18: /turf/open/space/basic | /area/space
+40,18: /turf/open/space/basic | /area/space
+33,17: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+39,17: /turf/open/space/basic | /area/space
+40,17: /turf/open/space/basic | /area/space
+33,16: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,16: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+38,16: /turf/open/space/basic | /area/space
+39,16: /turf/open/space/basic | /area/space
+40,16: /turf/open/space/basic | /area/space
+33,15: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,15: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+38,15: /turf/open/space/basic | /area/space
+39,15: /turf/open/space/basic | /area/space
+40,15: /turf/open/space/basic | /area/space
+33,14: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,14: /obj/effect/decal/cleanable/blood/trail_holder{dir = 10} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+35,14: /obj/effect/decal/cleanable/blood/trail_holder{dir = 5} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+38,14: /turf/open/space/basic | /area/space
+39,14: /turf/open/space/basic | /area/space
+40,14: /turf/open/space/basic | /area/space
+34,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+35,13: /obj/effect/decal/cleanable/blood/trail_holder | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+36,13: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+38,13: /turf/open/space/basic | /area/space
+39,13: /turf/open/space/basic | /area/space
+40,13: /turf/open/space/basic | /area/space
+33,12: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,12: /obj/effect/decal/cleanable/blood/trail_holder{dir = 9} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+35,12: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+39,12: /turf/open/space/basic | /area/space
+40,12: /turf/open/space/basic | /area/space
+33,11: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,11: /obj/effect/decal/cleanable/blood/trail_holder | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+39,11: /turf/open/space/basic | /area/space
+40,11: /turf/open/space/basic | /area/space
+33,10: /obj/effect/decal/cleanable/blood/trail_holder{dir = 8} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+34,10: /obj/effect/decal/cleanable/blood/trail_holder{dir = 6} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+39,10: /turf/open/space/basic | /area/space
+40,10: /turf/open/space/basic | /area/space
+38,9: /turf/open/space/basic | /area/space
+39,9: /turf/open/space/basic | /area/space
+40,9: /turf/open/space/basic | /area/space
+38,8: /turf/open/space/basic | /area/space
+39,8: /turf/open/space/basic | /area/space
+40,8: /turf/open/space/basic | /area/space
+38,7: /turf/open/space/basic | /area/space
+39,7: /turf/open/space/basic | /area/space
+40,7: /turf/open/space/basic | /area/space
+37,6: /turf/open/space/basic | /area/space
+38,6: /turf/open/space/basic | /area/space
+39,6: /turf/open/space/basic | /area/space
+40,6: /turf/open/space/basic | /area/space
+36,5: /turf/open/space/basic | /area/space
+37,5: /turf/open/space/basic | /area/space
+38,5: /turf/open/space/basic | /area/space
+39,5: /turf/open/space/basic | /area/space
+40,5: /turf/open/space/basic | /area/space
+35,4: /turf/open/space/basic | /area/space
+36,4: /turf/open/space/basic | /area/space
+37,4: /turf/open/space/basic | /area/space
+38,4: /turf/open/space/basic | /area/space
+39,4: /turf/open/space/basic | /area/space
+40,4: /turf/open/space/basic | /area/space
+33,3: /turf/open/space/basic | /area/space
+34,3: /turf/open/space/basic | /area/space
+35,3: /turf/open/space/basic | /area/space
+36,3: /turf/open/space/basic | /area/space
+37,3: /turf/open/space/basic | /area/space
+38,3: /turf/open/space/basic | /area/space
+39,3: /turf/open/space/basic | /area/space
+40,3: /turf/open/space/basic | /area/space
+33,2: /turf/open/space/basic | /area/space
+34,2: /turf/open/space/basic | /area/space
+35,2: /turf/open/space/basic | /area/space
+36,2: /turf/open/space/basic | /area/space
+37,2: /turf/open/space/basic | /area/space
+38,2: /turf/open/space/basic | /area/space
+39,2: /turf/open/space/basic | /area/space
+40,2: /turf/open/space/basic | /area/space
+33,1: /turf/open/space/basic | /area/space
+34,1: /turf/open/space/basic | /area/space
+35,1: /turf/open/space/basic | /area/space
+36,1: /turf/open/space/basic | /area/space
+37,1: /turf/open/space/basic | /area/space
+38,1: /turf/open/space/basic | /area/space
+39,1: /turf/open/space/basic | /area/space
+40,1: /turf/open/space/basic | /area/space
+
+[chunk 1 33 1]
+1,40: /turf/open/space/basic | /area/space
+2,40: /turf/open/space/basic | /area/space
+3,40: /turf/open/space/basic | /area/space
+4,40: /turf/open/space/basic | /area/space
+5,40: /turf/open/space/basic | /area/space
+6,40: /turf/open/space/basic | /area/space
+7,40: /turf/open/space/basic | /area/space
+8,40: /turf/open/space/basic | /area/space
+9,40: /turf/open/space/basic | /area/space
+10,40: /turf/open/space/basic | /area/space
+11,40: /turf/open/space/basic | /area/space
+12,40: /turf/open/space/basic | /area/space
+13,40: /turf/open/space/basic | /area/space
+14,40: /turf/open/space/basic | /area/space
+15,40: /turf/open/space/basic | /area/space
+16,40: /turf/open/space/basic | /area/space
+17,40: /turf/open/space/basic | /area/space
+18,40: /turf/open/space/basic | /area/space
+19,40: /turf/open/space/basic | /area/space
+20,40: /turf/open/space/basic | /area/space
+21,40: /turf/open/space/basic | /area/space
+22,40: /turf/open/space/basic | /area/space
+23,40: /turf/open/space/basic | /area/space
+24,40: /turf/open/space/basic | /area/space
+25,40: /turf/open/space/basic | /area/space
+26,40: /turf/open/space/basic | /area/space
+27,40: /turf/open/space/basic | /area/space
+28,40: /turf/open/space/basic | /area/space
+29,40: /turf/open/space/basic | /area/space
+30,40: /turf/open/space/basic | /area/space
+31,40: /turf/open/space/basic | /area/space
+32,40: /turf/open/space/basic | /area/space
+1,39: /turf/open/space/basic | /area/space
+2,39: /turf/open/space/basic | /area/space
+3,39: /turf/open/space/basic | /area/space
+4,39: /turf/open/space/basic | /area/space
+5,39: /turf/open/space/basic | /area/space
+6,39: /turf/open/space/basic | /area/space
+7,39: /turf/open/space/basic | /area/space
+8,39: /turf/open/space/basic | /area/space
+9,39: /turf/open/space/basic | /area/space
+10,39: /turf/open/space/basic | /area/space
+11,39: /turf/open/space/basic | /area/space
+12,39: /turf/open/space/basic | /area/space
+13,39: /turf/open/space/basic | /area/space
+14,39: /turf/open/space/basic | /area/space
+15,39: /turf/open/space/basic | /area/space
+16,39: /turf/open/space/basic | /area/space
+17,39: /turf/open/space/basic | /area/space
+18,39: /turf/open/space/basic | /area/space
+19,39: /turf/open/space/basic | /area/space
+20,39: /turf/open/space/basic | /area/space
+21,39: /turf/open/space/basic | /area/space
+22,39: /turf/open/space/basic | /area/space
+23,39: /turf/open/space/basic | /area/space
+24,39: /turf/open/space/basic | /area/space
+25,39: /turf/open/space/basic | /area/space
+26,39: /turf/open/space/basic | /area/space
+27,39: /turf/open/space/basic | /area/space
+28,39: /turf/open/space/basic | /area/space
+29,39: /turf/open/space/basic | /area/space
+30,39: /turf/open/space/basic | /area/space
+31,39: /turf/open/space/basic | /area/space
+32,39: /turf/open/space/basic | /area/space
+1,38: /turf/open/space/basic | /area/space
+2,38: /turf/open/space/basic | /area/space
+3,38: /turf/open/space/basic | /area/space
+4,38: /turf/open/space/basic | /area/space
+5,38: /turf/open/space/basic | /area/space
+6,38: /turf/open/space/basic | /area/space
+7,38: /turf/open/space/basic | /area/space
+8,38: /turf/open/space/basic | /area/space
+9,38: /turf/open/space/basic | /area/space
+10,38: /turf/open/space/basic | /area/space
+11,38: /turf/open/space/basic | /area/space
+12,38: /turf/open/space/basic | /area/space
+13,38: /turf/open/space/basic | /area/space
+14,38: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+15,38: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+16,38: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,38: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,38: /turf/open/space/basic | /area/space
+19,38: /turf/open/space/basic | /area/space
+20,38: /turf/open/space/basic | /area/space
+21,38: /turf/open/space/basic | /area/space
+22,38: /turf/open/space/basic | /area/space
+23,38: /turf/open/space/basic | /area/space
+24,38: /turf/open/space/basic | /area/space
+25,38: /turf/open/space/basic | /area/space
+26,38: /turf/open/space/basic | /area/space
+27,38: /turf/open/space/basic | /area/space
+28,38: /turf/open/space/basic | /area/space
+29,38: /turf/open/space/basic | /area/space
+30,38: /turf/open/space/basic | /area/space
+31,38: /turf/open/space/basic | /area/space
+32,38: /turf/open/space/basic | /area/space
+1,37: /turf/open/space/basic | /area/space
+2,37: /turf/open/space/basic | /area/space
+3,37: /turf/open/space/basic | /area/space
+4,37: /turf/open/space/basic | /area/space
+5,37: /turf/open/space/basic | /area/space
+6,37: /turf/open/space/basic | /area/space
+7,37: /turf/open/space/basic | /area/space
+8,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+11,37: /turf/open/space/basic | /area/space
+12,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+17,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+18,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+19,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,37: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,37: /turf/open/space/basic | /area/space
+22,37: /turf/open/space/basic | /area/space
+23,37: /turf/open/space/basic | /area/space
+24,37: /turf/open/space/basic | /area/space
+25,37: /turf/open/space/basic | /area/space
+26,37: /turf/open/space/basic | /area/space
+27,37: /turf/open/space/basic | /area/space
+28,37: /turf/open/space/basic | /area/space
+29,37: /turf/open/space/basic | /area/space
+30,37: /turf/open/space/basic | /area/space
+31,37: /turf/open/space/basic | /area/space
+32,37: /turf/open/space/basic | /area/space
+1,36: /turf/open/space/basic | /area/space
+2,36: /turf/open/space/basic | /area/space
+3,36: /turf/open/space/basic | /area/space
+4,36: /turf/open/space/basic | /area/space
+5,36: /turf/open/space/basic | /area/space
+6,36: /turf/open/space/basic | /area/space
+7,36: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,36: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,36: /turf/open/space/basic | /area/space
+23,36: /turf/open/space/basic | /area/space
+24,36: /turf/open/space/basic | /area/space
+25,36: /turf/open/space/basic | /area/space
+26,36: /turf/open/space/basic | /area/space
+27,36: /turf/open/space/basic | /area/space
+28,36: /turf/open/space/basic | /area/space
+29,36: /turf/open/space/basic | /area/space
+30,36: /turf/open/space/basic | /area/space
+31,36: /turf/open/space/basic | /area/space
+32,36: /turf/open/space/basic | /area/space
+1,35: /turf/open/space/basic | /area/space
+2,35: /turf/open/space/basic | /area/space
+3,35: /turf/open/space/basic | /area/space
+4,35: /turf/open/space/basic | /area/space
+5,35: /turf/open/space/basic | /area/space
+6,35: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,35: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+8,35: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,35: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+25,35: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,35: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,35: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,35: /turf/open/space/basic | /area/space
+29,35: /turf/open/space/basic | /area/space
+30,35: /turf/open/space/basic | /area/space
+31,35: /turf/open/space/basic | /area/space
+32,35: /turf/open/space/basic | /area/space
+1,34: /turf/open/space/basic | /area/space
+2,34: /turf/open/space/basic | /area/space
+3,34: /turf/open/space/basic | /area/space
+4,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+5,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+6,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+20,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+26,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+27,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+28,34: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+29,34: /turf/open/space/basic | /area/space
+30,34: /turf/open/space/basic | /area/space
+31,34: /turf/open/space/basic | /area/space
+32,34: /turf/open/space/basic | /area/space
+1,33: /turf/open/space/basic | /area/space
+2,33: /turf/open/space/basic | /area/space
+3,33: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+4,33: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+5,33: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+6,33: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+7,33: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+12,33: /obj/structure/flora/rock/style_3 | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+13,33: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+14,33: /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+21,33: /obj/structure/flora/ash/stem_shroom | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+22,33: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 8} | /obj/item/toy/eldritch_book | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+23,33: /obj/structure/stone_tile/slab | /obj/item/assembly/relic/lavaland | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+24,33: /obj/structure/stone_tile/slab/cracked{dir = 4} | /turf/open/misc/asteroid/basalt/airless | /area/ruin/unpowered/no_grav
+30,33: /turf/open/space/basic | /area/space
+31,33: /turf/open/space/basic | /area/space
+32,33: /turf/open/space/basic | /area/space
+
+[chunk 33 33 1]
+33,40: /turf/open/space/basic | /area/space
+34,40: /turf/open/space/basic | /area/space
+35,40: /turf/open/space/basic | /area/space
+36,40: /turf/open/space/basic | /area/space
+37,40: /turf/open/space/basic | /area/space
+38,40: /turf/open/space/basic | /area/space
+39,40: /turf/open/space/basic | /area/space
+40,40: /turf/open/space/basic | /area/space
+33,39: /turf/open/space/basic | /area/space
+34,39: /turf/open/space/basic | /area/space
+35,39: /turf/open/space/basic | /area/space
+36,39: /turf/open/space/basic | /area/space
+37,39: /turf/open/space/basic | /area/space
+38,39: /turf/open/space/basic | /area/space
+39,39: /turf/open/space/basic | /area/space
+40,39: /turf/open/space/basic | /area/space
+33,38: /turf/open/space/basic | /area/space
+34,38: /turf/open/space/basic | /area/space
+35,38: /turf/open/space/basic | /area/space
+36,38: /turf/open/space/basic | /area/space
+37,38: /turf/open/space/basic | /area/space
+38,38: /turf/open/space/basic | /area/space
+39,38: /turf/open/space/basic | /area/space
+40,38: /turf/open/space/basic | /area/space
+33,37: /turf/open/space/basic | /area/space
+34,37: /turf/open/space/basic | /area/space
+35,37: /turf/open/space/basic | /area/space
+36,37: /turf/open/space/basic | /area/space
+37,37: /turf/open/space/basic | /area/space
+38,37: /turf/open/space/basic | /area/space
+39,37: /turf/open/space/basic | /area/space
+40,37: /turf/open/space/basic | /area/space
+33,36: /turf/open/space/basic | /area/space
+34,36: /turf/open/space/basic | /area/space
+35,36: /turf/open/space/basic | /area/space
+36,36: /turf/open/space/basic | /area/space
+37,36: /turf/open/space/basic | /area/space
+38,36: /turf/open/space/basic | /area/space
+39,36: /turf/open/space/basic | /area/space
+40,36: /turf/open/space/basic | /area/space
+33,35: /turf/open/space/basic | /area/space
+34,35: /turf/open/space/basic | /area/space
+35,35: /turf/open/space/basic | /area/space
+36,35: /turf/open/space/basic | /area/space
+37,35: /turf/open/space/basic | /area/space
+38,35: /turf/open/space/basic | /area/space
+39,35: /turf/open/space/basic | /area/space
+40,35: /turf/open/space/basic | /area/space
+33,34: /turf/open/space/basic | /area/space
+34,34: /turf/open/space/basic | /area/space
+35,34: /turf/open/space/basic | /area/space
+36,34: /turf/open/space/basic | /area/space
+37,34: /turf/open/space/basic | /area/space
+38,34: /turf/open/space/basic | /area/space
+39,34: /turf/open/space/basic | /area/space
+40,34: /turf/open/space/basic | /area/space
+33,33: /turf/open/space/basic | /area/space
+34,33: /turf/open/space/basic | /area/space
+35,33: /turf/open/space/basic | /area/space
+36,33: /turf/open/space/basic | /area/space
+37,33: /turf/open/space/basic | /area/space
+38,33: /turf/open/space/basic | /area/space
+39,33: /turf/open/space/basic | /area/space
+40,33: /turf/open/space/basic | /area/space

@@ -54,6 +54,30 @@ STATION_TRAITS
 ## the command line turns it off for one run).
 REAL_DATE
 
+## DV961, DV962: what boils off a floor puddle, or an open drink or vessel, into the tile's air. Each BOIL_RULE is
+## REAGENT_PATH GAS_ID MOL_PER_UNIT KELVIN|ANY [FLOOR]: the reagent itself (not its subtypes) leaves at once as that gas at or above
+## KELVIN (ANY: at any temperature); FLOOR: from a floor only, never from a container. tg's oxygen, nitrogen, carbon dioxide and
+## nitrous oxide reagents and liquid plasma keep tg's rules and cannot be listed. Each BOIL_VESSEL is a cup type, its subtypes
+## included, that boils while open; every other cup keeps its liquid however hot. Any line of a key replaces all of that key's
+## built-in entries, which are these; a line that cannot be read is reported and skipped. Keep water's MOL_PER_UNIT at 0.05:
+## its steam condenses back (DV960) at 20 u a mole, so any other value makes or loses water on the round trip.
+#BOIL_RULE /datum/reagent/water water_vapor 0.05 373.15
+#BOIL_RULE /datum/reagent/hydrogen hydrogen 0.05 20.28 FLOOR
+#BOIL_RULE /datum/reagent/halon halon 0.05 215.4 FLOOR
+#BOIL_RULE /datum/reagent/freon freon 0.05 20 FLOOR
+#BOIL_RULE /datum/reagent/healium healium 0.05 ANY FLOOR
+#BOIL_RULE /datum/reagent/hypernoblium hypernoblium 0.05 ANY FLOOR
+#BOIL_RULE /datum/reagent/pluoxium pluoxium 0.05 ANY FLOOR
+#BOIL_RULE /datum/reagent/zauker zauker 0.05 ANY FLOOR
+#BOIL_RULE /datum/reagent/nitrium_low_metabolization nitrium 0.05 ANY FLOOR
+#BOIL_RULE /datum/reagent/chlorine chlorine 0.05 239.11
+#BOIL_RULE /datum/reagent/fluorine fluorine 0.05 85.03
+#BOIL_VESSEL /obj/item/reagent_containers/cup/glass
+#BOIL_VESSEL /obj/item/reagent_containers/cup/soda_cans
+#BOIL_VESSEL /obj/item/reagent_containers/cup/bucket
+#BOIL_VESSEL /obj/item/reagent_containers/cup/jerrycan
+#BOIL_VESSEL /obj/item/reagent_containers/cup/watering_can
+
 ## The 3D model catalog, whose "dir" rules the server applies to the things the models draw (DV49): a closet faces away from the wall
 ## behind it and keeps its way when pushed. Default: the repository's godot/assets/models/models.json, found upward.
 #MODELS_CATALOG godot/assets/models/models.json
@@ -108,6 +132,10 @@ CONSOLE 1
 ## Ticks between status lines (200 = 10 seconds).
 STATUS_EVERY_TICKS 200
 
+## Seconds of silence before a client is dropped (5 to 120; the client gives up at 120). A slow PC can stall while it builds a big
+## map. The running server applies an edit of this line within a few seconds, no restart needed (the log says "NETWORK_TIMEOUT is now").
+NETWORK_TIMEOUT 60
+
 ## A state hash every N ticks; 0 is off. A hash forces two full GCs and costs about 200 ms at 1.5k objects.
 HASH_EVERY 0
 
@@ -143,7 +171,8 @@ PERSISTENCE_SAVES data/persistence
 #LOGS data/logs
 
 ## M10x slice G5: the Esc menu's bug reports, saved as DATE/ROUND-N/ (report.txt and screenshot.webp) in this folder, and posted with
-## the screenshot to a Discord webhook when one is set (Server Settings > Integrations > Webhooks).
+## the screenshot to a Discord webhook when one is set (the channel's Edit Channel > Integrations > Webhooks). In a forum channel each
+## report is a post titled by the report; in a text channel, a message.
 BUG_REPORTS data/bug_reports
 #BUG_REPORT_WEBHOOK_URL https://discord.com/api/webhooks/...
 

@@ -429,9 +429,9 @@ public partial class turf_open_floor_plating_co2_pressurized : turf_open_floor_p
     }
 }
 
-// tg: code/game/turfs/open/floor.dm:374
-[DmPath("/turf/open/floor/material"), DmGeneratedOnly, DmInert]
-public partial class turf_open_floor_material : turf_open_floor
+// tg: code/game/turfs/open/floor.dm:374 (the var block of a hand-written class)
+[DmPath("/turf/open/floor/material")]
+public partial class turf_open_floor_material
 {
     // tg: code/game/turfs/open/floor.dm:374
     public turf_open_floor_material()
@@ -443,9 +443,9 @@ public partial class turf_open_floor_material : turf_open_floor
     }
 }
 
-// tg: code/game/turfs/open/floor/misc_floor.dm:351
-[DmPath("/turf/open/floor/material/meat"), DmGeneratedOnly, DmInert]
-public partial class turf_open_floor_material_meat : turf_open_floor_material
+// tg: code/game/turfs/open/floor/misc_floor.dm:351 (the var block of a hand-written class)
+[DmPath("/turf/open/floor/material/meat")]
+public partial class turf_open_floor_material_meat
 {
     // tg: code/game/turfs/open/floor/misc_floor.dm:351
     public turf_open_floor_material_meat()
@@ -458,7 +458,7 @@ public partial class turf_open_floor_material_meat : turf_open_floor_material
 }
 
 // tg: code/game/turfs/open/floor/misc_floor.dm:361
-[DmPath("/turf/open/floor/material/meat/airless"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/floor/material/meat/airless"), DmGeneratedOnly]
 public partial class turf_open_floor_material_meat_airless : turf_open_floor_material_meat
 {
     // tg: code/game/turfs/open/floor/misc_floor.dm:361

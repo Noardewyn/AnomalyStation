@@ -266,11 +266,16 @@ public class ExplosionGameplayTests
         w.Run(1); // SSexplosions fires
         _output.WriteLine("reply: " + string.Join(" | ", texts));
         float brute = In(w, () => Dm.num(victim.get_brute_loss()));
-        float ears = In(w, () => Dm.num(((obj_item_organ_ears)victim.get_organ_slot(Defines.ORGAN_SLOT_EARS)).damage));
+        var earsOrgan = In(w, () => (obj_item_organ_ears)victim.get_organ_slot(Defines.ORGAN_SLOT_EARS));
+        float ears = In(w, () => Dm.num(earsOrgan.damage));
+        // The light blast sets 15 (human_defense.dm ex_act). The ears heal on each of the mob's life ticks (SSmobs, every 2 s):
+        // _organ.dm on_life takes healing_factor (more when sated) times maxHealth times 2 s off. Where SSmobs fires between
+        // the blast and this read depends on its random first-fire offset, so one such step may already be gone.
+        float oneLifeTickHeal = In(w, () => (earsOrgan.healing_factor + (victim.satiety > 0 ? 4 * earsOrgan.healing_factor * victim.satiety / Defines.MAX_SATIETY : 0)) * earsOrgan.maxHealth * 2);
         _output.WriteLine($"victim: brute {brute}, knocked down {In(w, () => Dm.truthy(victim.IsKnockdown()))}, ears {ears}, deaf {In(w, () => HAS_TRAIT(victim, Defines.TRAIT_DEAF))}, at ({victim.x},{victim.y})");
         Assert.InRange(brute, 5f, 30f); // 5 to a limb, the loop ending at the second wound roll at the earliest
         Assert.True(In(w, () => Dm.truthy(victim.IsKnockdown())), "16 s of knockdown");
-        Assert.True(ears >= 15, "15 ear damage");
+        Assert.True(ears >= 15 - oneLifeTickHeal - 0.001f, "15 ear damage, less at most one life tick's healing");
         Assert.True(In(w, () => HAS_TRAIT(victim, Defines.TRAIT_DEAF)), "deafened for 120 s");
 
         // Version 21: tg's shake_camera of the blast reached both clients as a view path.

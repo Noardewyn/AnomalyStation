@@ -33,12 +33,13 @@ reflection (section 3.1):
 
 ```
 dotnet run -c Release --project tools/Anomaly.Tools.Types -- --tg <tg clone> --opendream <OpenDream clone> --out <repo>
-    [--check | --summary | --model-only] [--scratch <dir>] [--no-cache]
+    [--check | --summary | --model-only] [--scratch <dir>] [--write-to <dir>] [--no-cache]
 ```
 
 - Without a flag it writes every output and deletes stale `.g.cs` files in its two folders. `--check` compares the outputs
   instead of writing them and exits 1 on a difference. `--summary` prints the tracker's totals from the checked-in index
   and needs no clone. `--model-only` compiles tg and caches the model.
+- `--write-to <dir>` writes every generated output under a separate directory while reading handwritten code and metadata from `--out <repo>`. Use a fresh directory to inspect changes before applying them.
 - The spellings `generate`, `check`, `model` and `summary` as the first argument work too.
 - **Clone checks.** It refuses an OpenDream, RobustToolbox or tg clone at another commit than the pin.
 - **The scratch folder** (`--scratch`, default `$TMPDIR/anomaly-types`) holds a symbolic-link farm of tg plus a copy of
@@ -284,12 +285,12 @@ Each declared var's C# type is fixed by the first matching rule:
 
 - **Order.** Header lines start with `#`. The global procs (owner `/`) come first, then one `type` row per type in DM
   object-tree order, each followed by the `proc` rows of the procs and verbs tg defines at it, in file and line order.
-- `type	path	parent	file:line	state	class	hand	meta`:
+- `type	path	parent	file:line	state	class	hand	meta	coverage (optional)`:
   - `file:line` is the first tg place that declares something on the type, or "(implied by a subtype's path)";
   - `state` is `base` (the live base), `live`, `inert` (section 4.2) or `none` (Skip);
   - `class` is the C# class or `-`;
   - `hand` is 1 when a hand-written part exists;
-  - `meta` is 1 for MetaStation's 2,702 types and their ancestors (3,710 types).
+  - `meta` is 1 for MetaStation's 2,702 types and their ancestors (3,710 types);
 - `proc	owner	name	file:line	args	translated	body	kind`:
   - `translated` is `yes` (the class declares the method), `stub` (a `live-partial.txt` row) or `no` (section 4.1);
   - `body` is 3.1's IL classification, or the live-partial kind;

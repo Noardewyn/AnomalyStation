@@ -132,9 +132,9 @@ public partial class obj_item_clothing_suit_hooded_cultrobes : obj_item_clothing
     }
 }
 
-// tg: code/modules/antagonists/cult/cult_armor.dm:55
-[DmPath("/obj/item/clothing/suit/hooded/cultrobes/alt"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_cultrobes_alt : obj_item_clothing_suit_hooded_cultrobes
+// tg: code/modules/antagonists/cult/cult_armor.dm:55 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/cultrobes/alt")]
+public partial class obj_item_clothing_suit_hooded_cultrobes_alt
 {
     // tg: code/modules/antagonists/cult/cult_armor.dm:55
     public obj_item_clothing_suit_hooded_cultrobes_alt()

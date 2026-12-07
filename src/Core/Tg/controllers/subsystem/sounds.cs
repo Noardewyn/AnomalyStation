@@ -292,7 +292,6 @@ public partial class datum_controller_subsystem_sounds : datum_controller_subsys
     public virtual object get_sound_length(object file_path = null)
     {
         object dot = null;
-        bool missing = false;
         try
         {
             dot = 0;
@@ -316,19 +315,16 @@ public partial class datum_controller_subsystem_sounds : datum_controller_subsys
             if (ret == null)
             {
                 dot = 0;
-                missing = true;
-                throw Dm.CRASH(Dm.text("rustg_sound_length error: [] ([])", ret, file_path), "code/controllers/subsystem/sounds.dm", 255); // the path added: the host has no length for it
+                throw Dm.CRASH(Dm.text("rustg_sound_length error: []", ret), "code/controllers/subsystem/sounds.dm", 255);
             }
 
             sound_lengths[file_path] = as_num;
             return as_num;
         }
-        // DM: a runtime ends only this proc and returns '.' (0, set at :237 and :254; rules 9.3). PORT: a file the host's table
-        // lacks is reported once per file (the table does not change while the world runs), not on every call.
+        // DM: a runtime ends only this proc and returns '.' (0, set at :237 and :254; rules 9.3).
         catch (Exception e)
         {
-            if (!missing || SoundLengths.FirstMiss(file_path as string))
-                World.Current.ReportRuntime(e);
+            World.Current.ReportRuntime(e);
             return dot;
         }
     }

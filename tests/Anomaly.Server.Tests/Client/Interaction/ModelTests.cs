@@ -49,6 +49,21 @@ public class ModelTests
     }
 
     [Fact]
+    public void TheWheelShowsOneEntryPerActionAndAnUnnamedClickAsUseOnItsChord()
+    {
+        // tg's closet names both buttons "Close"; an unnamed click comes labelled by the click itself, as a click (an item's) or an entry
+        // that is no click (a world thing's), and one whose chord a named click has (the plain left's Close) is that click already
+        ContextHintsMessage hints = Hints((ClickButton.Left, ClickModifiers.None, "Close"), (ClickButton.Right, ClickModifiers.None, "Close"),
+            (ClickButton.Left, ClickModifiers.Alt, "Rotate left"), (ClickButton.Left, ClickModifiers.Ctrl, "Ctrl-click"));
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Left click", ContextHintAction.Extra));
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Alt+right click", ContextHintAction.Extra));
+        List<RadialEntry> entries = RadialModel.Build(hints, pileCount: 1, targetIsEntity: true);
+        Assert.Equal(new[] { "Close LMB", "Rotate left Alt-LMB", "Use Ctrl-LMB", "Use Alt-RMB", "Examine " }, entries.Take(5).Select(e => $"{e.Label} {e.Chord}"));
+        Assert.All(entries.Take(4), e => Assert.Equal(RadialKind.Hint, e.Kind));
+        Assert.Equal(new[] { "Close", "Rotate left", "Use", "Use", "Examine" }, InventoryRules.MenuEntries(hints, inActiveHand: false).Select(e => e.Label));
+    }
+
+    [Fact]
     public void EveryClientEntryHasAnIconAndAPileItemShowsItsSprite()
     {
         List<RadialEntry> entries = RadialModel.Build(Hints((ClickButton.Left, ClickModifiers.None, "Pick up"), (ClickButton.Left, ClickModifiers.Alt, "Rename")), pileCount: 2, targetIsEntity: true);

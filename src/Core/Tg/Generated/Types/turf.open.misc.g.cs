@@ -1173,9 +1173,9 @@ public partial class turf_open_misc_beach_coast_corner
     }
 }
 
-// tg: code/game/turfs/open/sand.dm:91
-[DmPath("/turf/open/misc/sandy_dirt"), DmGeneratedOnly, DmInert]
-public partial class turf_open_misc_sandy_dirt : turf_open_misc
+// tg: code/game/turfs/open/sand.dm:91 (the var block of a hand-written class)
+[DmPath("/turf/open/misc/sandy_dirt")]
+public partial class turf_open_misc_sandy_dirt
 {
     // tg: code/game/turfs/open/sand.dm:91
     public turf_open_misc_sandy_dirt()

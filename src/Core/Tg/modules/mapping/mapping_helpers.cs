@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // welds, access and the abandoned airlocks of the map), broken_floor and burnt_floor; M4b slice 2: the air alarm helpers
 // (the locks, accesses, thresholds, sensor links and the surgery scrubbers); gaps G3 (D291): the APC helpers, the lights-off
 // helper, the dead body placer (its bodies deferred: the morgue is inert), Ian's birthday and new year helpers and the request
-// console helpers. The damaged window helper (a virtual domain's cracked windows). The injectors and the file's other helpers stay inert (D112) until their milestones.
+// console helpers. The damaged window helper (a virtual domain's cracked windows). The element injector and the broken machine helper (the space ruins'). The other injectors and the file's other helpers stay inert (D112) until their milestones.
 // Gaps BR1 (D339): the baseturf helper (:6-46). The trapdoor placer (:1193). The var blocks are generated (D111).
 
 // Gaps BR1 (D339): the baseturf helper, the virtual domains lay their binary floor under every tile of their area
@@ -1330,6 +1330,34 @@ public partial class obj_effect_mapping_helpers_atom_injector : obj_effect_mappi
     }
 }
 
+///This helper applies elements to things on the map directly.
+// tg: code/modules/mapping/mapping_helpers.dm:788
+public partial class obj_effect_mapping_helpers_atom_injector_element_injector : obj_effect_mapping_helpers_atom_injector
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:797
+    public override object check_validity()
+    {
+        if (!ispath(element_type, typeof(datum_element)))
+            throw Dm.CRASH(Dm.text("Wrong element type in [] - [] is not a element", type, element_type), "code/modules/mapping/mapping_helpers.dm", 798);
+        return TRUE;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:801
+    public override void inject(atom target = null)
+    {
+        DmList arguments = Dm.list(element_type);
+        Dm.append(ref arguments, element_args);
+        Waiting.NoSleep(target._AddElement(arguments));
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:806
+    public override object generate_stack_trace()
+    {
+        object dot = base.generate_stack_trace();
+        return Dm.text("[] | element type: [] | element arguments: []", dot, element_type, list2params(element_args));
+    }
+}
+
 // tg: code/modules/mapping/mapping_helpers.dm:766
 public partial class obj_effect_mapping_helpers_atom_injector_obj_flag : obj_effect_mapping_helpers_atom_injector
 {
@@ -1426,5 +1454,58 @@ public partial class obj_effect_mapping_helpers_bombable_wall : obj_effect_mappi
         turf our_turf = get_turf(this); // In case a locker ate us or something
         Waiting.NoSleep(our_turf.AddElement(typeof(datum_element_bombable_turf)));
         return INITIALIZE_HINT_QDEL;
+    }
+}
+
+///Applies BROKEN flag to the first found machine on a tile
+// tg: code/modules/mapping/mapping_helpers.dm:1298
+public partial class obj_effect_mapping_helpers_broken_machine : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1304
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        if (!Dm.truthy(mapload))
+        {
+            log_mapping(Dm.text("[] spawned outside of mapload!", this));
+            return INITIALIZE_HINT_QDEL;
+        }
+
+        var target = Dm.locate<obj_machinery>(loc);
+        if (target == null)
+        {
+            area target_area = get_area(this) as area;
+            log_mapping(Dm.text("[] failed to find a machine at [] ([]).", this, AREACOORD(this), target_area.type));
+        }
+        else
+            payload(target);
+
+        return INITIALIZE_HINT_LATELOAD;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1318
+    public override void LateInitialize(params object[] __extra)
+    {
+        var target = Dm.locate<obj_machinery>(loc);
+
+        if (target == null)
+        {
+            qdel(this);
+            return;
+        }
+
+        target.update_appearance();
+        qdel(this);
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1329
+    public virtual void payload(obj_machinery target = null)
+    {
+        if (Dm.truthy(Dm.bitand(target.machine_stat, BROKEN)))
+        {
+            area area_ = get_area(target) as area;
+            log_mapping(Dm.text("[] at [] [] tried to break [] but it's already broken!", this, AREACOORD(this), area_.type, target));
+        }
+        Waiting.NoSleep(target.set_machine_stat(Dm.bitor(target.machine_stat, BROKEN)));
     }
 }

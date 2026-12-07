@@ -113,3 +113,21 @@ public partial class turf_open_misc_beach_coast_corner : turf_open_misc_beach_co
         return dot;
     }
 }
+
+// tg: code/game/turfs/open/sand.dm:91
+public partial class turf_open_misc_sandy_dirt : turf_open_misc
+{
+    // tg: code/game/turfs/open/sand.dm:105
+    public override object break_tile()
+    {
+        object dot = base.break_tile();
+        icon_state = "sand_damaged";
+        return dot;
+    }
+
+    // tg: code/game/turfs/open/sand.dm:109
+    public override object broken_states()
+    {
+        return Dm.list("sand_damaged");
+    }
+}

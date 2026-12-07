@@ -20,7 +20,8 @@ public sealed partial class ChatWindow : Control
 {
     public static readonly Vector2 MinSize = new(ChatPlace.MinWidth, ChatPlace.MinHeight);
     private const float Edge = 6f;
-    internal const int LogFontSize = 13; // tg's chat font size (settings/atoms.ts)
+    /// <summary>tg's chat font size (settings/atoms.ts), before the window's scale.</summary>
+    public const int LogFontSize = 13;
 
     private static readonly string[] ActionChannels = { SayChannels.Say, ChatInputModel.Whisper, ChatInputModel.Shout, SayChannels.Radio, SayChannels.Me, EmotesButton, SayChannels.Ooc, MessageButton };
     private const string EmotesButton = "Emotes";
@@ -59,6 +60,14 @@ public sealed partial class ChatWindow : Control
     private Button _scrollButton;
     private readonly Dictionary<string, Button> _actionButtons = new(StringComparer.Ordinal);
     private Button _channel;
+    private Button _mic;
+
+    /// <summary>The keys the input's placeholder and the mic button's tooltip name, from the player's bindings (<see cref="SettingsHints"/>).</summary>
+    public void SetKeyHints(KeyBindings bindings)
+    {
+        _edit.PlaceholderText = SettingsHints.ChatPlaceholder(bindings);
+        _mic.TooltipText = SettingsHints.Mic(bindings);
+    }
     private InputTextEdit _edit;
     private float _scale = 1f;
     private Vector2? _position; // the top left's share of the screen: it keeps it when the game's window is resized
@@ -170,7 +179,10 @@ public sealed partial class ChatWindow : Control
         // tg's ChatTabs
         _tabs = new HBoxContainer();
         _tabs.AddThemeConstantOverride("separation", 2);
-        column.AddChild(_tabs);
+        // DV782: the tabs scroll sideways in a window narrower than they are (the docked layout's panel), so they never push it wider
+        _tabsRow = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, VerticalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        _tabsRow.AddChild(_tabs);
+        column.AddChild(_tabsRow);
 
         // tg's ChatPanel: the log, and "Scroll to bottom" while it is scrolled up
         var logBox = new Panel { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
@@ -257,7 +269,7 @@ public sealed partial class ChatWindow : Control
             ContextMenuEnabled = true,
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             CustomMinimumSize = new Vector2(0, 24),
-            PlaceholderText = "Type here; Enter sends, Tab or Esc returns to the game, Shift+Tab: channel",
+            PlaceholderText = SettingsHints.ChatPlaceholder(KeyBindings.Defaults()),
         };
         StyleBoxFlat field = _field = TguiRender.Flat(TguiTheme.InputBg, 2);
         field.SetBorderWidthAll(1);
@@ -290,8 +302,8 @@ public sealed partial class ChatWindow : Control
             ApplyRows();
         };
         inputRow.AddChild(_edit);
-        Button mic = MakeButton("Mic", false);
-        mic.TooltipText = "Hold and speak: your words go into the input (speech to text; Alt does it too while typing)";
+        Button mic = _mic = MakeButton("Mic", false);
+        mic.TooltipText = SettingsHints.Mic(KeyBindings.Defaults());
         mic.ButtonDown += () => MicHeld?.Invoke(true);
         mic.ButtonUp += () => MicHeld?.Invoke(false);
         inputRow.AddChild(mic);
@@ -309,6 +321,33 @@ public sealed partial class ChatWindow : Control
     /// Docking never moves the player's own place, never opens a closed window, and the title bar and edges neither move nor resize it meanwhile.
     /// </summary>
     public HudRect? Docked { get; set; }
+
+    private ScrollContainer _tabsRow;
+    private bool _openedForBar;
+
+    /// <summary>DV782: the window is the docked bar's Chat section: always open, its close button not shown.</summary>
+    public bool InBar
+    {
+        get => !_close.Visible;
+        set
+        {
+            if (InBar == value)
+                return;
+            _close.Visible = !value;
+            _tabsRow.HorizontalScrollMode = value ? ScrollContainer.ScrollMode.ShowNever : ScrollContainer.ScrollMode.Disabled;
+            if (value)
+            {
+                _openedForBar = !Visible;
+                if (_openedForBar)
+                    Open();
+            }
+            else if (_openedForBar)
+            {
+                _openedForBar = false;
+                Close();
+            }
+        }
+    }
 
     /// <summary>The place and size, as shares of the screen, of a window with no saved place or size.</summary>
     public Rect2 DefaultShare { get; set; } = new(0.01f, 0.4f, 0.3f, 0.35f);
@@ -328,6 +367,17 @@ public sealed partial class ChatWindow : Control
     {
         _position = position;
         _size = size is Vector2 s ? new Vector2(Math.Max(MinSize.X, s.X), Math.Max(MinSize.Y, s.Y)) : null;
+    }
+
+    /// <summary>The floating window's open state for the lobby or round. While docked, restore that state on leaving the bar.</summary>
+    public void SetPlaceOpen(bool open)
+    {
+        if (InBar)
+            _openedForBar = !open;
+        else if (open)
+            Open();
+        else
+            Close();
     }
 
     public void Open()
@@ -598,6 +648,15 @@ public sealed partial class ChatWindow : Control
         }
     }
 
+    // A line's text: its alignment, rules and tables as tgui's chat draws them (while its text is still the one they were read from).
+    private static void Body(RichTextLabel label, ChatEntry entry, string text, IReadOnlyList<ChatSpan> spans)
+    {
+        if (entry.Blocks != null && text == entry.Plain)
+            ChatText.AppendBlocks(label, text, spans ?? Array.Empty<ChatSpan>(), entry.Links ?? Array.Empty<ChatLink>(), entry.Blocks, LogFontSize, ChatText.ToColor(ChatStyles.Base.Rgba) with { A = 0.5f });
+        else
+            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
+    }
+
     private static void AppendBody(RichTextLabel label, ChatEntry entry, string text, IReadOnlyList<ChatSpan> spans)
     {
         if (entry.Box is ChatBox box)
@@ -616,14 +675,14 @@ public sealed partial class ChatWindow : Control
             label.PushCell();
             label.SetCellRowBackgroundColor(ToColor(box.Bg), ToColor(box.Bg));
             label.SetCellPadding(new Rect2(LogFontSize * 0.75f, LogFontSize * 0.5f, LogFontSize * 0.75f, LogFontSize * 0.5f));
-            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
+            Body(label, entry, text, spans);
             label.Pop();
             label.Pop();
             label.Pop();
             label.Pop();
         }
         else
-            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
+            Body(label, entry, text, spans);
         if (entry.Times > 1)
         {
             // tg's Chat__badge: "x" and the count, white on red

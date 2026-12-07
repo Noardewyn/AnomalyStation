@@ -119,9 +119,8 @@ public partial class obj_item_storage_wallet : obj_item_storage
     // tg: code/game/objects/items/storage/wallets.dm:82
     public override object get_examine_icon(mob user = null)
     {
-        // icon2html(get_cached_flat_icon(), user): the wallet's picture in the examine line (the chat icons, as the ID card's)
-        Dm.Deferred("code/game/objects/items/storage/wallets.dm:83", "get_examine_icon: icon2html of the wallet's flat icon (the 3D client's chat is text: the chat icons)");
-        return null;
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        return icon2html(this, user);
     }
 
     // tg: code/game/objects/items/storage/wallets.dm:85

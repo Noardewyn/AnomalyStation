@@ -1,0 +1,639 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/whiteshipruin_box.dmm tg 1d99bd7f
+size 42 20 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+32,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+20,18: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+21,18: /obj/machinery/door/poddoor{id = "oldship_ruin_gun"; name = "Pod Bay Door"} | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+22,18: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+31,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+32,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+19,17: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+20,17: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+21,17: /obj/machinery/mass_driver{dir = 1; id = "carrier_pod_north"} | /obj/effect/turf_decal/stripes/white/end | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+22,17: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+23,17: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+30,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+31,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+32,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+7,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+8,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+9,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+10,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+11,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+12,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+13,16: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+14,16: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+15,16: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+16,16: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+17,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+18,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+19,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+20,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+21,16: /obj/effect/turf_decal/caution/red | /obj/effect/turf_decal/caution/stand_clear/red{pixel_y = -7} | /obj/machinery/door/poddoor/preopen | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+22,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+23,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+24,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+25,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+27,16: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+28,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+29,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+30,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+31,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+32,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+5,15: /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+6,15: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,15: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+8,15: /obj/effect/decal/cleanable/dirt | /obj/structure/reagent_dispensers/watertank | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+11,15: /obj/machinery/sleeper{dir = 4} | /obj/effect/turf_decal/siding/wideplating/terracotta{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/extinguisher_cabinet/directional/west | /turf/open/floor/carpet | /area/ruin/space/has_grav/whiteship/box
+12,15: /obj/effect/turf_decal/siding/wideplating/terracotta{dir = 5} | /turf/open/floor/carpet | /area/ruin/space/has_grav/whiteship/box
+13,15: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/sofa/corp/right | /obj/effect/turf_decal/siding/wideplating{dir = 9} | /turf/open/floor/iron/textured_corner | /area/ruin/space/has_grav/whiteship/box
+14,15: /obj/machinery/light/broken/directional/north | /obj/structure/chair/sofa/corp | /obj/effect/turf_decal/siding/wideplating{dir = 1} | /turf/open/floor/iron/textured_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+15,15: /obj/structure/chair/sofa/corp/left | /obj/effect/turf_decal/siding/wideplating{dir = 1} | /turf/open/floor/iron/textured_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+16,15: /obj/structure/dresser | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating{dir = 1} | /turf/open/floor/iron/textured_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+17,15: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating{dir = 1} | /turf/open/floor/iron/textured_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+18,15: /obj/structure/closet/wardrobe/pjs | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating{dir = 5} | /turf/open/floor/iron/textured_corner{dir = 8} | /area/ruin/space/has_grav/whiteship/box
+19,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,15: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced | /obj/effect/spawner/random/decoration/flower | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+21,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+22,15: /obj/machinery/light/broken/directional/north | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+23,15: /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+24,15: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced | /obj/effect/spawner/random/decoration/flower | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+25,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+26,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+27,15: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+28,15: /obj/structure/girder/reinforced | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+29,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+30,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+31,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+32,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+4,14: /obj/machinery/power/shuttle_engine/large{dir = 8; pixel_x = 8} | /turf/template_noop | /area/space/nearstation
+5,14: /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+6,14: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,14: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+8,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/structure/reagent_dispensers/fueltank | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,14: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,14: /obj/machinery/sleeper{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/broken/directional/west | /turf/open/floor/carpet | /area/ruin/space/has_grav/whiteship/box
+12,14: /obj/effect/turf_decal/siding/wideplating/terracotta{dir = 4} | /turf/open/floor/carpet | /area/ruin/space/has_grav/whiteship/box
+13,14: /obj/effect/spawner/random/entertainment/plushie | /obj/effect/turf_decal/siding/wideplating{dir = 8} | /turf/open/floor/iron/textured_edge{dir = 8} | /area/ruin/space/has_grav/whiteship/box
+14,14: /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/effect/turf_decal/tile/green/diagonal_centre | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+15,14: /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/effect/turf_decal/tile/green/diagonal_centre | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+16,14: /obj/effect/turf_decal/tile/green/diagonal_centre | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+17,14: /obj/effect/turf_decal/tile/green/diagonal_centre | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+18,14: /obj/item/gun/energy/laser/retro{pixel_y = -12} | /obj/machinery/light/broken/directional/east | /obj/effect/turf_decal/siding/wideplating{dir = 4} | /obj/structure/rack | /turf/open/floor/iron/textured_edge{dir = 4} | /area/ruin/space/has_grav/whiteship/box
+19,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,14: /obj/structure/table/reinforced | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+21,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+22,14: /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+23,14: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+24,14: /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+25,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+26,14: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/firecloset/full | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/broken/directional/north | /obj/item/stack/sheet/iron | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,14: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+29,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+30,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+31,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+32,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+3,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+4,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+5,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+6,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+7,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+8,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+9,13: /obj/machinery/door/airlock/engineering/glass{name = "Engine Bay Access"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,13: /obj/machinery/sleeper{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating/terracotta | /turf/open/floor/carpet | /area/ruin/space/has_grav/whiteship/box
+12,13: /obj/effect/turf_decal/siding/wideplating/terracotta{dir = 6} | /turf/open/floor/carpet | /area/ruin/space/has_grav/whiteship/box
+13,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating{dir = 10} | /turf/open/floor/iron/textured_corner{dir = 4} | /area/ruin/space/has_grav/whiteship/box
+14,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating | /turf/open/floor/iron/textured_edge | /area/ruin/space/has_grav/whiteship/box
+15,13: /obj/effect/turf_decal/siding/wideplating | /turf/open/floor/iron/textured_edge | /area/ruin/space/has_grav/whiteship/box
+16,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating/corner | /obj/effect/turf_decal/siding/wideplating/corner{dir = 8} | /turf/open/floor/iron/textured_edge | /area/ruin/space/has_grav/whiteship/box
+17,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating | /turf/open/floor/iron/textured_edge | /area/ruin/space/has_grav/whiteship/box
+18,13: /obj/structure/closet/wardrobe/pjs | /obj/effect/turf_decal/siding/wideplating{dir = 6} | /turf/open/floor/iron/textured_corner{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+19,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+21,13: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/titanium | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/whiteship/box
+22,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+23,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+24,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+25,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+26,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/broken/directional/west | /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,13: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,13: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+29,13: /obj/effect/decal/cleanable/glass | /obj/structure/lattice | /obj/item/stack/sheet/glass | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+30,13: /obj/item/shard/plastitanium | /obj/effect/decal/cleanable/glass | /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+31,13: /obj/item/stack/sheet/iron | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+32,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+2,12: /turf/template_noop | /area/ruin/space/has_grav/whiteship/box
+3,12: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+4,12: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+5,12: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+6,12: /obj/machinery/portable_atmospherics/canister/carbon_dioxide | /obj/machinery/atmospherics/components/unary/portables_connector/visible | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,12: /obj/machinery/power/port_gen/pacman/super | /obj/machinery/light/broken/directional/north | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+8,12: /obj/machinery/power/apc/auto_name/directional/north | /obj/structure/cable | /obj/structure/closet/crate/radiation | /obj/item/stack/sheet/mineral/uranium/five | /obj/effect/mapping_helpers/apc/no_charge | /obj/effect/mapping_helpers/apc/cell_10k | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+12,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+13,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+14,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+15,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+16,12: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/titanium | /obj/effect/turf_decal/siding/wideplating{dir = 4} | /obj/effect/turf_decal/siding/wideplating{dir = 8} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+17,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+18,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+19,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced | /obj/machinery/light/broken/directional/west | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+21,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+22,12: /obj/machinery/suit_storage_unit/mining/eva | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+23,12: /obj/machinery/suit_storage_unit/standard_unit | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+24,12: /obj/machinery/suit_storage_unit/standard_unit | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+25,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+26,12: /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/cloth | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,12: /obj/effect/decal/cleanable/glass/plastitanium | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,12: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/structure/girder/displaced | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+29,12: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass/plastitanium | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+30,12: /obj/structure/lattice | /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+31,12: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+32,12: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+2,11: /obj/machinery/power/shuttle_engine/large{dir = 8; pixel_x = 8} | /turf/template_noop | /area/ruin/space/has_grav/whiteship/box
+3,11: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+4,11: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+5,11: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+6,11: /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,11: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+8,11: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,11: /obj/effect/turf_decal/siding/wideplating{dir = 9} | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+12,11: /obj/effect/turf_decal/siding/wideplating{dir = 5} | /obj/item/storage/medkit{pixel_x = 7; pixel_y = -3} | /obj/item/storage/medkit | /obj/structure/closet/crate | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+13,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+14,11: /obj/effect/turf_decal/siding/wideplating{dir = 9} | /obj/effect/decal/cleanable/dirt | /obj/structure/chair{dir = 4} | /obj/machinery/light/broken/directional/west | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+15,11: /obj/effect/turf_decal/siding/wideplating{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/item/toy/cards/deck{pixel_y = 4} | /obj/structure/table/glass | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+16,11: /obj/effect/turf_decal/siding/wideplating/corner{dir = 1} | /obj/effect/turf_decal/siding/wideplating/corner{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+17,11: /obj/effect/turf_decal/siding/wideplating{dir = 5} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+18,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+19,11: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/titanium | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+20,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+21,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+22,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+23,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+24,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+25,11: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/titanium | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+26,11: /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/glass | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,11: /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/iron | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+29,11: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass/plastitanium | /obj/item/shard{icon_state = "small"} | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+30,11: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+31,11: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+32,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+2,10: /turf/template_noop | /area/ruin/space/has_grav/whiteship/box
+3,10: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+4,10: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+5,10: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+6,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,10: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+8,10: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/machinery/light/broken/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,10: /obj/effect/turf_decal/siding/wideplating{dir = 10} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+12,10: /obj/effect/turf_decal/siding/wideplating{dir = 6} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+13,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+14,10: /obj/effect/turf_decal/siding/wideplating{dir = 10} | /obj/structure/chair{dir = 4} | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+15,10: /obj/effect/turf_decal/siding/wideplating/corner{dir = 8} | /obj/structure/table/glass | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+16,10: /obj/effect/turf_decal/siding/wideplating/corner | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+17,10: /obj/effect/turf_decal/siding/wideplating{dir = 6} | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+18,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+19,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+20,10: /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+21,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+22,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+23,10: /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+24,10: /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+25,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+26,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,10: /obj/item/gps/spaceruin | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,10: /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+29,10: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/glass | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+30,10: /obj/effect/decal/cleanable/dirt | /obj/structure/girder/displaced | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+31,10: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+32,10: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass/plastitanium | /obj/item/stack/sheet/glass | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+2,9: /turf/template_noop | /area/ruin/space/has_grav/whiteship/box
+3,9: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+4,9: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+5,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+6,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+8,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/machinery/door/airlock/engineering/glass{name = "Engine Bay Access"} | /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+11,9: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+12,9: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+13,9: /obj/machinery/door/airlock/titanium | /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+14,9: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 5} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+15,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+16,9: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+17,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+18,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+19,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,9: /obj/machinery/vending/snack | /obj/machinery/light/broken/directional/west | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+21,9: /obj/machinery/vending/cola/black | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+22,9: /obj/machinery/vending/coffee | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+23,9: /obj/structure/reagent_dispensers/water_cooler | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+24,9: /obj/structure/table/reinforced | /obj/item/food/sustenance_bar/cheese{pixel_x = 3} | /obj/item/food/sustenance_bar/neapolitan | /obj/item/food/taco{pixel_y = 10} | /turf/open/floor/mineral/titanium/tiled/white | /area/ruin/space/has_grav/whiteship/box
+25,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+26,9: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,9: /obj/effect/decal/cleanable/dirt | /obj/item/chair | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,9: /obj/effect/decal/cleanable/dirt | /obj/structure/girder/displaced | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+29,9: /obj/item/stack/sheet/iron | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+30,9: /obj/effect/decal/cleanable/dirt | /obj/structure/girder/displaced | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+31,9: /obj/item/shard/plastitanium | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+32,9: /obj/effect/decal/cleanable/glass | /obj/structure/lattice | /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/iron | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+1,8: /obj/machinery/power/shuttle_engine/huge{dir = 8; pixel_x = 9} | /turf/template_noop | /area/space/nearstation
+2,8: /turf/template_noop | /area/ruin/space/has_grav/whiteship/box
+3,8: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+4,8: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+5,8: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+6,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,8: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+8,8: /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/machinery/light/broken/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,8: /obj/structure/closet/emcloset | /obj/effect/turf_decal/siding/wideplating/end{dir = 8} | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+12,8: /obj/structure/closet/firecloset/full | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating/end{dir = 4} | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+13,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+14,8: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 4} | /obj/effect/turf_decal/siding/wideplating{dir = 9} | /obj/effect/decal/cleanable/dirt | /obj/structure/extinguisher_cabinet/directional/west | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+15,8: /obj/effect/turf_decal/siding/wideplating/corner{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+16,8: /obj/effect/turf_decal/siding/wideplating/corner{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+17,8: /obj/effect/turf_decal/siding/wideplating{dir = 5} | /turf/open/floor/mineral/titanium/white | /area/ruin/space/has_grav/whiteship/box
+18,8: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+19,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+21,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+22,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+23,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+24,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+25,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+26,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/broken/directional/west | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,8: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+29,8: /obj/structure/bed/medical/emergency | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+30,8: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+31,8: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+32,8: /obj/structure/lattice | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+2,7: /turf/template_noop | /area/ruin/space/has_grav/whiteship/box
+3,7: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+4,7: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+5,7: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+6,7: /obj/machinery/atmospherics/components/binary/pump/layer4{dir = 1} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,7: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+8,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+12,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+13,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+14,7: /obj/effect/turf_decal/trimline/yellow/corner{dir = 4} | /obj/effect/turf_decal/siding/wideplating{dir = 10} | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/broken/directional/west | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+15,7: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/effect/turf_decal/siding/wideplating | /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/random/directional/south | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+16,7: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/effect/turf_decal/siding/wideplating/corner | /obj/effect/turf_decal/siding/wideplating/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+17,7: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/effect/turf_decal/siding/wideplating{dir = 6} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_large | /area/ruin/space/has_grav/whiteship/box
+18,7: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+19,7: /obj/machinery/door/firedoor | /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/machinery/door/airlock/titanium | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+20,7: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+21,7: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+22,7: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 5} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+23,7: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+24,7: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+25,7: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/titanium | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron_white | /area/ruin/space/has_grav/whiteship/box
+26,7: /obj/effect/decal/cleanable/blood | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+27,7: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 9} | /obj/effect/turf_decal/trimline/dark_red/corner | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+28,7: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 1} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw | /obj/item/stack/sheet/iron | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+29,7: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 1} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw | /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/cloth | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+30,7: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 1} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw | /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/random/directional/south | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+31,7: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 1} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+32,7: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 5} | /obj/effect/turf_decal/trimline/dark_red/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+2,6: /obj/machinery/power/shuttle_engine/large{dir = 8; pixel_x = 8} | /turf/template_noop | /area/ruin/space/has_grav/whiteship/box
+3,6: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+4,6: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+5,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+6,6: /obj/machinery/portable_atmospherics/canister/air | /obj/machinery/atmospherics/components/unary/portables_connector/layer4{dir = 1} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,6: /obj/machinery/light/broken/directional/south | /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /obj/machinery/portable_atmospherics/canister/oxygen | /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 1} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+8,6: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/trashcart | /obj/item/trash/peanuts | /obj/item/trash/chips | /obj/item/trash/shrimp_chips | /obj/item/trash/syndi_cakes | /obj/item/trash/tray | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,6: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,6: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/machinery/light/broken/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+12,6: /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+13,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+14,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+15,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+16,6: /obj/machinery/door/firedoor | /obj/machinery/door/airlock/mining/glass{name = "Resource Collector Dock"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+17,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+18,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+19,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+21,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+22,6: /obj/machinery/door/firedoor | /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 4} | /obj/machinery/door/airlock/mining/glass{name = "Resource Collector Dock"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+23,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+24,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+25,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+26,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+27,6: /obj/machinery/door/firedoor | /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 8} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw{dir = 4} | /obj/effect/turf_decal/trimline/dark_red/mid_joiner{dir = 4} | /obj/machinery/door/airlock/mining/glass{name = "Resource Collector Dock"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+28,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+29,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+30,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+31,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+32,6: /obj/machinery/door/firedoor | /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 4} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw{dir = 8} | /obj/machinery/door/airlock/medical/glass{name = "Medical Bay Storage AccesS"} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+3,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+4,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+5,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+6,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+7,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+8,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+9,5: /obj/machinery/door/airlock/engineering/glass{name = "Engine Bay Access"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,5: /obj/structure/closet/crate{icon_state = "crateopen"} | /obj/item/stack/sheet/mineral/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+12,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+13,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+14,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+15,5: /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+16,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+17,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+18,5: /obj/structure/closet/crate | /obj/item/mod/module/clamp | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+19,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+20,5: /obj/effect/turf_decal/siding/yellow{dir = 9} | /turf/open/floor/iron/smooth_corner | /area/ruin/space/has_grav/whiteship/box
+21,5: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+22,5: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 4} | /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+23,5: /obj/structure/closet/crate | /obj/item/mod/module/anomaly_locked/kinesis | /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+24,5: /obj/structure/closet/crate/large | /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+25,5: /obj/structure/closet/crate/large | /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+26,5: /obj/structure/closet/crate/large | /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+27,5: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 8} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw{dir = 4} | /obj/effect/turf_decal/trimline/dark_red/mid_joiner{dir = 4} | /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+28,5: /obj/effect/turf_decal/siding/yellow{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+29,5: /obj/effect/turf_decal/siding/yellow{dir = 5} | /turf/open/floor/iron/smooth_corner{dir = 8} | /area/ruin/space/has_grav/whiteship/box
+30,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+31,5: /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 1} | /obj/structure/rack | /obj/item/healthanalyzer{pixel_y = 3} | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/whiteship/box
+32,5: /obj/effect/turf_decal/trimline/dark_red/warning{dir = 10} | /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 4} | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 4} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+5,4: /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+6,4: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,4: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+8,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/effect/decal/cleanable/dirt | /obj/machinery/portable_atmospherics/pump | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,4: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,4: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/item/mod/module/springlock | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+12,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+13,4: /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+14,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+15,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+16,4: /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+17,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+18,4: /obj/effect/spawner/random/engineering/material_rare | /obj/structure/closet/crate | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+19,4: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+20,4: /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/iron/smooth_edge{dir = 8} | /area/ruin/space/has_grav/whiteship/box
+21,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+22,4: /obj/effect/turf_decal/trimline/yellow/arrow_ccw{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+23,4: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+24,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+25,4: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+26,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+27,4: /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 8} | /obj/effect/turf_decal/trimline/dark_red/arrow_ccw{dir = 4} | /obj/effect/turf_decal/trimline/dark_red/mid_joiner{dir = 4} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+28,4: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+29,4: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/iron/smooth_edge{dir = 4} | /area/ruin/space/has_grav/whiteship/box
+30,4: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+31,4: /obj/effect/turf_decal/tile/blue/half{dir = 8} | /obj/structure/bed/pod{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/whiteship/box
+32,4: /obj/effect/turf_decal/tile/blue/half{dir = 4} | /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 6} | /obj/effect/turf_decal/trimline/blue/arrow_cw{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+4,3: /obj/machinery/power/shuttle_engine/large{dir = 8; pixel_x = 8} | /turf/template_noop | /area/space/nearstation
+5,3: /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+6,3: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+7,3: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+8,3: /obj/machinery/portable_atmospherics/scrubber | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+9,3: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/broken/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+10,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+11,3: /obj/effect/spawner/random/engineering/material_rare | /obj/effect/spawner/random/engineering/material_rare | /obj/structure/closet/crate | /obj/machinery/light/broken/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+12,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+13,3: /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+14,3: /obj/structure/closet/crate{icon_state = "crateopen"} | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /obj/item/food/canned/beans | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+15,3: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/item/storage/medkit/brute | /obj/item/storage/medkit/fire | /obj/machinery/light/directional/south | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+16,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+17,3: /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+18,3: /obj/item/mod/module/holster | /turf/open/floor/iron/large | /area/ruin/space/has_grav/whiteship/box
+19,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+20,3: /obj/structure/closet/crate/medical | /obj/machinery/light/broken/directional/west | /obj/effect/turf_decal/siding/yellow{dir = 8} | /turf/open/floor/iron/smooth_edge{dir = 8} | /area/ruin/space/has_grav/whiteship/box
+21,3: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+22,3: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+23,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+24,3: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+25,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+26,3: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+27,3: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+28,3: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/whiteship/box
+29,3: /obj/effect/turf_decal/siding/yellow{dir = 4} | /turf/open/floor/iron/smooth_edge{dir = 4} | /area/ruin/space/has_grav/whiteship/box
+30,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+31,3: /obj/effect/turf_decal/tile/blue/half{dir = 8} | /obj/structure/bed/pod{dir = 1} | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/whiteship/box
+32,3: /obj/effect/turf_decal/tile/blue/half{dir = 4} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+7,2: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+8,2: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+9,2: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+10,2: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+11,2: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/whiteship/box
+12,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+13,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+14,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+15,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+16,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+17,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+18,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+19,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+20,2: /obj/structure/closet/crate/internals | /obj/effect/turf_decal/siding/yellow{dir = 10} | /turf/open/floor/iron/smooth_corner{dir = 4} | /area/ruin/space/has_grav/whiteship/box
+21,2: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+22,2: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+23,2: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+24,2: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+25,2: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+26,2: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+27,2: /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+28,2: /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/whiteship/box
+29,2: /obj/structure/bed/medical/emergency | /obj/effect/turf_decal/siding/yellow{dir = 6} | /turf/open/floor/iron/smooth_corner{dir = 1} | /area/ruin/space/has_grav/whiteship/box
+30,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/whiteship/box
+31,2: /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 8} | /obj/structure/rack | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/whiteship/box
+32,2: /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+19,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+20,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+21,1: /obj/machinery/door/poddoor/preopen | /obj/structure/fans/tiny/shield | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+22,1: /obj/machinery/door/poddoor/preopen | /obj/structure/fans/tiny/shield | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+23,1: /obj/machinery/door/poddoor/preopen | /obj/structure/fans/tiny/shield | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+24,1: /obj/machinery/door/poddoor | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+25,1: /obj/machinery/door/poddoor | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+26,1: /obj/machinery/door/poddoor | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+27,1: /obj/machinery/door/poddoor | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+28,1: /obj/machinery/door/poddoor | /turf/open/floor/engine | /area/ruin/space/has_grav/whiteship/box
+29,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+30,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+31,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+32,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+
+[chunk 33 1 1]
+33,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+42,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+42,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+42,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,12: /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+34,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+42,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+34,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,10: /obj/effect/decal/cleanable/glass | /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+34,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+35,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,9: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav/whiteship/box
+34,9: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass/plastitanium | /obj/item/stack/sheet/iron | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+35,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+36,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+42,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,8: /obj/effect/decal/remains/human | /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+34,8: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+35,8: /obj/effect/decal/cleanable/glass | /obj/structure/girder/displaced | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+36,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+37,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+38,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,7: /obj/effect/decal/cleanable/glass | /obj/structure/lattice | /obj/effect/decal/cleanable/blood | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+34,7: /obj/structure/lattice | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+35,7: /obj/structure/lattice | /obj/item/stack/sheet/iron | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+36,7: /obj/item/shard/plastitanium | /obj/effect/decal/cleanable/glass | /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+37,7: /obj/effect/decal/cleanable/glass | /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+38,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+39,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+40,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+41,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/footprints | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+34,6: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/glass | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+35,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+36,6: /obj/effect/decal/cleanable/glass | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+37,6: /obj/effect/decal/cleanable/dirt | /obj/item/shard{icon_state = "small"} | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+38,6: /obj/structure/lattice | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+39,6: /obj/structure/girder/reinforced | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/whiteship/box
+40,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,5: /obj/effect/turf_decal/trimline/dark_red/warning | /obj/item/shard{icon_state = "small"} | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+34,5: /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /obj/effect/turf_decal/trimline/dark_red/warning | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+35,5: /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /obj/effect/turf_decal/trimline/dark_red/warning | /obj/effect/decal/cleanable/dirt | /obj/item/shard | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+36,5: /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /obj/effect/turf_decal/trimline/dark_red/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/glass/plastitanium | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+37,5: /obj/effect/decal/cleanable/glass | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+38,5: /obj/structure/lattice | /obj/machinery/modular_computer{dir = 8} | /obj/item/shard | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/whiteship/box
+39,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+40,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/whiteship/box
+33,4: /obj/item/stack/sheet/glass | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/turf_decal/tile/blue/half{dir = 8} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+34,4: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+35,4: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+36,4: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/effect/turf_decal/trimline/dark_red/warning{dir = 10} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+37,4: /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+38,4: /obj/effect/turf_decal/tile/blue/half{dir = 4} | /obj/effect/turf_decal/stripes/red/box | /obj/structure/table/optable | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+39,4: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+33,3: /obj/effect/decal/cleanable/dirt | /obj/effect/mob_spawn/corpse/human/doctor | /obj/effect/turf_decal/tile/blue/half{dir = 8} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+34,3: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+35,3: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+36,3: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/effect/decal/cleanable/glass/plastitanium | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+37,3: /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/item/stack/sheet/glass | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+38,3: /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /obj/effect/decal/cleanable/dirt | /obj/structure/table/reinforced | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+39,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/whiteship/box
+33,2: /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 8} | /obj/machinery/vending/medical | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+34,2: /obj/effect/turf_decal/tile/blue/half/contrasted | /obj/machinery/sleeper{dir = 1} | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+35,2: /obj/effect/turf_decal/tile/blue/half/contrasted | /obj/machinery/sleeper{dir = 1} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+36,2: /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /obj/structure/closet/crate/medical | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+37,2: /obj/effect/turf_decal/tile/blue/anticorner/contrasted | /obj/item/defibrillator/loaded | /turf/open/floor/iron/showroomfloor/airless | /area/ruin/space/has_grav/whiteship/box
+38,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+39,2: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+33,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+34,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+35,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+36,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+37,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box
+38,1: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/whiteship/box

@@ -54,7 +54,7 @@ public enum PlayAction : byte
     /// <summary>F1: first person, free fly, orbit.</summary>
     CameraMode,
 
-    /// <summary>F5 (the owner, 2026-10-16): first person, the third person behind the mob, the third person's free look (the mob walks apart from the camera).</summary>
+    /// <summary>F5: the first person and the third person's free look (the mob walks apart from the camera).</summary>
     ThirdPersonView,
 
     /// <summary>F2: the ceiling.</summary>
@@ -284,9 +284,22 @@ public enum PlayAction : byte
     /// <summary>
     /// DV722: points at what the crosshair is on, tg's Shift-middle-click (<c>ShiftMiddleClickOn</c>, pointed), as its own bindable key. Unbound by
     /// default, where Shift with the middle click still points; bound to the middle button it takes it from <see cref="MiddleClick"/> (swap hands
-    /// keeps <see cref="SwapHand"/>).
+    /// keeps <see cref="SwapHand"/>); bound to Shift with the middle button (SS14's key, the SS14 faithful preset's) the plain middle click stays
+    /// <see cref="MiddleClick"/>.
     /// </summary>
     Point, // DEVIATION(DV722): tg points with Shift+middle-click only
+
+    PreviousAbilityPage,
+    NextAbilityPage,
+
+    /// <summary>tg's <c>/datum/keybinding/client/admin_help</c> [F1 in Classic TG and SS14 faithful; unbound by default]: the escape menu's "Create Admin Ticket", greyed out as it is there.</summary>
+    AdminHelp,
+
+    /// <summary>DV871 (SS14's OpenCharacterMenu) [U in SS14 faithful; unbound elsewhere]: the escape menu's "Character" entry.</summary>
+    CharacterMenu,
+
+    /// <summary>DV871 (SS14's ShowEscapeMenu) [F10 in SS14 faithful; unbound elsewhere, Esc always works]: opens and closes the escape menu, as Esc does.</summary>
+    EscapeMenu,
 }
 
 /// <summary>DV720: a named key layout the player can load in Settings. Default is the port's own, SS14-style keys (<see cref="KeyBindings.Defaults"/>).</summary>
@@ -296,6 +309,9 @@ public enum ControlPreset : byte
 
     /// <summary>tg's keys as the port had them before the SS14-style defaults (<see cref="KeyBindings.ClassicTg"/>).</summary>
     ClassicTg,
+
+    /// <summary>DEVIATION(DV871): Space Station 14's (Wizden's) default keys for the actions the game has (<see cref="KeyBindings.Ss14"/>).</summary>
+    Ss14,
 }
 
 /// <summary>The colourblind palettes of the health HUD (D70: the colours of medical parameters are never the only carrier).</summary>
@@ -419,13 +435,55 @@ public sealed class KeyBindings
     public static KeyBindings Preset(ControlPreset preset) => preset switch
     {
         ControlPreset.ClassicTg => ClassicTg(),
+        ControlPreset.Ss14 => Ss14(),
         _ => Defaults(),
     };
 
     /// <summary>
-    /// DEVIATION(DV720): the Classic TG preset: the keys from before the SS14-style defaults (U rests, C switches walk and run, R throws, E quick
-    /// equips, V examines, H pulls, the digits click the action buttons), each taken from the newer action that has it now. Those actions (the
-    /// world interact key, the hotbar's 1 to 9, the bottom slots' 1 to 6, the language, navigate and actions menus) are left for the player to bind; the rest keep the default.
+    /// DEVIATION(DV871): the SS14 faithful preset: the keys of Space Station 14's (Wizden's) default keybindings, audited against its
+    /// source, for every action the game has. WASD only for moving, H stops pulling, Shift+F, Shift+G and Shift+H the first pocket, the second pocket and suit
+    /// storage, V and Shift+V open the backpack and the belt, F11 is fullscreen, T and . open Say, / also opens the console, and the number row 1 to 9 (not the
+    /// keypad, nor 0) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of nine); Shift+1 and Shift+2 turn the page back
+    /// and on. There is no belt hotbar on the number row. A deliberate difference from SS14: no direct keys for positions 10 to 20, so the numbers stay the same as the pages
+    /// change. F1, U and F10 reach the escape menu's admin ticket, Character entry and the menu itself. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
+    /// </summary>
+    public static KeyBindings Ss14()
+    {
+        KeyBindings b = Defaults();
+        b.Claim(PlayAction.MoveForward, "W");
+        b.Claim(PlayAction.MoveBack, "S");
+        b.Claim(PlayAction.MoveLeft, "A");
+        b.Claim(PlayAction.MoveRight, "D");
+        b.Claim(PlayAction.ToggleMoveIntent, "Shift"); // SS14 holds Shift to walk: held (WalkHold, on with this preset) it switches walk and run on its press and back on its release; with the option off a lone Shift let go switches once
+        b.Claim(PlayAction.OpenBackpack, "V");
+        b.Claim(PlayAction.OpenBelt, "Shift_V");
+        b.Claim(PlayAction.QuickEquipLeftPocket, "Shift_F"); // SS14's SmartEquipPocket1, then 2 and SmartEquipSuitStorage
+        b.Claim(PlayAction.QuickEquipRightPocket, "Shift_G");
+        b.Claim(PlayAction.QuickEquipSuitStorage, "Shift_H");
+        b.Claim(PlayAction.StopPulling, "H");
+        b.Claim(PlayAction.Point, "Shift_MouseMiddle"); // SS14's Point; the plain middle click stays tg's
+        b.Claim(PlayAction.Fullscreen, "F11");
+        b.Claim(PlayAction.AdminHelp, "F1"); // SS14's OpenAHelp; the dev camera mode loses F1
+        b.Claim(PlayAction.CharacterMenu, "U"); // SS14's OpenCharacterMenu; the dev flashlight loses U
+        b.Claim(PlayAction.EscapeMenu, "F10"); // SS14's ShowEscapeMenu; Settings loses F10 (SS14 has no separate options key), Esc still works
+        b.Claim(PlayAction.Say, "T", "Period");
+        b.Set(PlayAction.Console, "Quoteleft", "Slash");
+        for (int slot = 1; slot <= 10; slot++)
+            b.Set(PlayAction.Hotbar1 + (byte)(slot - 1));
+        for (int n = 1; n <= 9; n++)
+            b.Claim(PlayAction.ActionButton1 + (byte)(n - 1), "Key" + n);
+        b.Claim(PlayAction.PreviousAbilityPage, "Shift_Key1");
+        b.Claim(PlayAction.NextAbilityPage, "Shift_Key2");
+        b.Unbind(PlayAction.QuickTransfer); // the port's own Tab-inventory shortcut shared Ctrl+click with SS14's pull; SS14 has no such key
+        return b;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV720): the Classic TG preset: tg's own default keys (<c>code/datums/keybinding</c>) for every action tg has a key for: U rests, C switches walk
+    /// and run, R throws, E quick equips (with Shift for the belt, the bag and suit storage on Shift+Q, Ctrl+1 and Ctrl+2 the pockets), Y the radio, M, O and P
+    /// as tg has them, Shift pets, PageUp and PageDown change level with Space held for throw mode, Home closes the windows, F11 is the fullscreen and F12 the minimal
+    /// HUD; Shift and Ctrl with the left click examine and pull, and H and Delete stop pulling, as the default layout has them (they are tg's too). The port's
+    /// own actions take the keys tg has free: the actions that sat on keys tg uses (the world interact key, the language, navigate and actions menus) are left for the player to bind.
     /// </summary>
     public static KeyBindings ClassicTg()
     {
@@ -434,22 +492,25 @@ public sealed class KeyBindings
         b.Claim(PlayAction.ToggleMoveIntent, "C");
         b.Claim(PlayAction.ThrowMode, "R");
         b.Claim(PlayAction.QuickEquip, "E");
-        b.Claim(PlayAction.Examine, "V");
-        b.Claim(PlayAction.StopPulling, "Delete");
-        b.Claim(PlayAction.Pull, "H");
+        b.Claim(PlayAction.QuickEquipSuitStorage, "Shift_Q");
+        b.Claim(PlayAction.QuickEquipLeftPocket, "Ctrl_Key1");
+        b.Claim(PlayAction.QuickEquipRightPocket, "Ctrl_Key2");
         b.Claim(PlayAction.Radio, "Y");
         b.Claim(PlayAction.Me, "M");
         b.Claim(PlayAction.Ooc, "O");
         b.Claim(PlayAction.EmoteWheel, "J");
         b.Claim(PlayAction.ViewPetCommands, "Shift");
-        for (int n = 1; n <= 9; n++)
-            b.Claim((PlayAction)((int)PlayAction.ActionButton1 + n - 1), "Key" + n, "Kp" + n);
+        b.Claim(PlayAction.MoveUpLevel, "Pageup");
+        b.Claim(PlayAction.MoveDownLevel, "Pagedown");
+        b.Claim(PlayAction.HoldThrow, "Space");
+        b.Claim(PlayAction.CloseWindows, "Home");
+        b.Claim(PlayAction.Fullscreen, "F11");
+        b.Claim(PlayAction.HideInterface, "F12");
         b.Claim(PlayAction.Names, "F3");
         b.Claim(PlayAction.DebugHud, "F4");
-        b.Claim(PlayAction.HideInterface, "F6");
         b.Claim(PlayAction.Flashlight, "L");
         b.Claim(PlayAction.Scoreboard, "K");
-        b.Claim(PlayAction.Fullscreen, "F12");
+        b.Claim(PlayAction.AdminHelp, "F1"); // tg's admin_help; the dev camera mode loses F1 here
         return b;
     }
 
@@ -460,6 +521,26 @@ public sealed class KeyBindings
     public void Set(PlayAction action, params string[] keys)
     {
         _keys[action] = new List<string>(keys);
+    }
+
+    /// <summary>Takes every key off <paramref name="action"/>.</summary>
+    public void Unbind(PlayAction action) => _keys[action] = new List<string>();
+
+    /// <summary>
+    /// Puts <paramref name="action"/> back on its keys in <paramref name="stock"/> (a preset's own layout); a key another action holds now goes to it,
+    /// which is left without it. Returns the actions that lost a key.
+    /// </summary>
+    public List<PlayAction> RestoreStock(PlayAction action, KeyBindings stock)
+    {
+        string[] keys = stock.KeysOf(action).ToArray();
+        var losers = new List<PlayAction>();
+        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        {
+            if (other != action && !SharesKeys(action, other) && _keys[other].Any(keys.Contains))
+                losers.Add(other);
+        }
+        Claim(action, keys);
+        return losers;
     }
 
     /// <summary>
@@ -482,6 +563,13 @@ public sealed class KeyBindings
 
     // an action a press may find now: not the other mode's inventory keys
     private bool Live(PlayAction action) => SlotKeysLive ? !IsHotbarKey(action) : SlotKeys.CellOf(action) == 0;
+
+    /// <summary>
+    /// Whether the keys page lists <paramref name="action"/>: every action once, but the inventory keys of the mode the server is not running
+    /// (<see cref="SlotKeysLive"/>: the belt hotbar's ten, or the slot keys' six), which do nothing now, unless <paramref name="bothModes"/>. They stay
+    /// bound and reachable by that switch, and by the mode changing.
+    /// </summary>
+    public bool Listed(PlayAction action, bool bothModes) => bothModes || Live(action);
 
     /// <summary>The first live action (<see cref="SlotKeysLive"/>) <paramref name="key"/> is bound to, or null.</summary>
     public PlayAction? LiveActionOf(string key)
@@ -600,15 +688,15 @@ public sealed class KeyBindings
     /// ui-overhaul.md section 5: the binding name the options panel records for <paramref name="button"/> pressed for <paramref name="action"/>, or
     /// null when the panel does not take that press (it keeps waiting): a plain button for the three click actions only (a modifier held then is
     /// not recorded); for Examine and Pull the left button with Shift, Ctrl or both, the one whose whole click (press, release, cursor mode's
-    /// drag) the game handles as tg's left click, so they never take a button from a click action; for Point (DV722) the plain middle button; for any
-    /// other action nothing from the mouse.
+    /// drag) the game handles as tg's left click, so they never take a button from a click action; for Point (DV722) the middle button, plain or with
+    /// Shift; for any other action nothing from the mouse.
     /// </summary>
     public static string MouseBindingName(PlayAction action, string button, bool shift, bool ctrl) => action switch
     {
         PlayAction.PrimaryClick or PlayAction.SecondaryClick or PlayAction.MiddleClick => button,
         PlayAction.Examine or PlayAction.Pull or PlayAction.QuickTransfer when button == "MouseLeft" && (shift || ctrl) => NameOf(button, shift, ctrl),
         PlayAction.MovePulled when button == "MouseRight" && (shift || ctrl) => NameOf(button, shift, ctrl), // slice 4E: the right button with a modifier
-        PlayAction.Point when button == "MouseMiddle" && !shift && !ctrl => button, // DV722: the plain middle button, taken from the middle click
+        PlayAction.Point when button == "MouseMiddle" && !ctrl => NameOf(button, shift), // DV722: the middle button, taken from the middle click; with Shift it leaves the middle click its plain press
         _ => null,
     };
 
@@ -741,8 +829,11 @@ public sealed class KeyBindings
         PlayAction.ChatWindow => "Chat window",
         PlayAction.Console => "Dev console",
         PlayAction.Options => "Settings",
+        PlayAction.AdminHelp => "Admin help (create an admin ticket)",
+        PlayAction.CharacterMenu => "Character menu",
+        PlayAction.EscapeMenu => "Escape menu (Esc always does it)",
         PlayAction.CameraMode => "Camera mode",
-        PlayAction.ThirdPersonView => "View: first person, third person, free look",
+        PlayAction.ThirdPersonView => "View: first person, third person",
         PlayAction.Ceiling => "Ceiling",
         PlayAction.Names => "Names overlay",
         PlayAction.DevMenu => "Dev menu",
@@ -771,6 +862,8 @@ public sealed class KeyBindings
         PlayAction.Whisper => "Whisper",
         PlayAction.MovePulled => "Move what you pull onto the tile at the crosshair",
         PlayAction.ActionsMenu => "Actions menu",
+        PlayAction.PreviousAbilityPage => "Previous ability page",
+        PlayAction.NextAbilityPage => "Next ability page",
         _ => action.ToString(),
     };
 
@@ -832,6 +925,19 @@ public sealed class PlayOptions
     public float AimFacingSeconds { get; set; } = 1f;
 
     public const float MaxAimFacingSeconds = 5f;
+
+    /// <summary>
+    /// The third-person camera's look point offset from where it would be, metres along the view's yaw: X to the right (the shoulder,
+    /// at every pitch), Y up, Z forward. The debug panel's Camera sliders set it and the next round keeps it.
+    /// </summary>
+    public (float X, float Y, float Z) OrbitOffset { get; set; } = (0.4f, -0.1f, 0f);
+
+    /// <summary>The third-person mouse wheel's nearest and farthest camera distance, metres.</summary>
+    public float OrbitMinDistance { get; set; } = 2.6f;
+
+    public float OrbitMaxDistance { get; set; } = 3.6f;
+
+    public const float MaxOrbitOffset = 3f, MinOrbitDistanceLimit = 0.5f, MaxOrbitDistanceLimit = 30f;
 
     /// <summary>The camera shakes when shoved, knocked down or hurt (D70: off switch).</summary>
     public bool CameraShake { get; set; } = true;
@@ -1114,10 +1220,22 @@ public sealed class PlayOptions
 
     // DV723, DV724: the switches' values, and whether the player set them by hand (then a preset no longer sets them, and the file keeps them)
     private bool _useInHand = Ss14FillInsByDefault, _interactToSit = Ss14FillInsByDefault, _useInHandByHand, _interactToSitByHand;
+    private bool _walkHold, _walkHoldByHand;
 
     /// <summary>
-    /// DV723, DV724: whether the SS14-style preset's fill-ins (use in hand that eats and drinks, interact to sit) are on with that preset, and so for
-    /// a player who never chose one. They act where tg's own click would do nothing, except on a drink (a glass, a drink bottle, a can), where Z
+    /// DEVIATION(DV871): tg's "Hold to toggle move intent" (<c>keybinding/living.dm</c>): the walk key going down switches walk and run and going up switches
+    /// back (<see cref="WalkHoldPairing"/>), instead of one switch per press. Classic TG and SS14 faithful turn it on, the default preset leaves it off, unless
+    /// the player set it by hand.
+    /// </summary>
+    public bool WalkHold
+    {
+        get => _walkHold;
+        set => (_walkHold, _walkHoldByHand) = (value, true);
+    }
+
+    /// <summary>
+    /// DV723, DV724: whether the fill-ins (use in hand that eats and drinks, interact to sit) are on with the SS14-style and SS14 faithful presets,
+    /// and so for a player who never chose one, and off with Classic TG. They act where tg's own click would do nothing, except on a drink (a glass, a drink bottle, a can), where Z
     /// drinks instead of tg's transfer-amount cycle (still a click on the drink in its hand box), and they skip no check; false turns them off by default, and the
     /// switches stay for players to turn on.
     /// </summary>
@@ -1142,28 +1260,32 @@ public sealed class PlayOptions
     /// <summary>
     /// DV720: switches to a preset's own layout, as the player left it (its stock keys the first time it is chosen), keeping the other preset's
     /// layout for switching back; only "Default keys" puts a preset's stock keys back. The fill-ins (DV723, DV724) take the preset's values unless the
-    /// player set them by hand.
+    /// player set them by hand: on with SS14-style and SS14 faithful, off with Classic TG.
     /// </summary>
     public void LoadControlPreset(ControlPreset preset)
     {
         ControlPreset = preset;
         if (preset == ControlPreset.ClassicTg)
             _classicKeys ??= KeyBindings.ClassicTg();
+        if (preset == ControlPreset.Ss14)
+            _ss14Keys ??= KeyBindings.Ss14();
         if (!_useInHandByHand)
             _useInHand = FillInsOf(preset);
         if (!_interactToSitByHand)
             _interactToSit = FillInsOf(preset);
+        if (!_walkHoldByHand)
+            _walkHold = preset != ControlPreset.Default;
     }
 
     // DV720: each preset's layout: the default one is the file's bind.* lines, as before the presets; Classic TG's its classic_tg_bind.* lines,
     // made from its stock keys the first time it is chosen
-    private KeyBindings _defaultKeys = KeyBindings.Defaults(), _classicKeys;
+    private KeyBindings _defaultKeys = KeyBindings.Defaults(), _classicKeys, _ss14Keys;
 
     /// <summary>DV723, DV724: whether a preset turns its fill-ins on.</summary>
-    public static bool FillInsOf(ControlPreset preset) => preset == ControlPreset.Default && Ss14FillInsByDefault;
+    public static bool FillInsOf(ControlPreset preset) => preset is ControlPreset.Default or ControlPreset.Ss14 && Ss14FillInsByDefault;
 
     /// <summary>The words of a control preset in the file.</summary>
-    public static string ControlPresetId(ControlPreset preset) => preset == ControlPreset.ClassicTg ? "classic_tg" : "default";
+    public static string ControlPresetId(ControlPreset preset) => preset switch { ControlPreset.ClassicTg => "classic_tg", ControlPreset.Ss14 => "ss14", _ => "default" };
 
     /// <summary>D288: the graphics preset, low, medium, high or max, or <see cref="RenderPreset.CustomName"/> for <see cref="CustomGraphics"/>.</summary>
     public string Quality { get; set; } = "medium";
@@ -1205,11 +1327,13 @@ public sealed class PlayOptions
     /// <summary>The key bindings.</summary>
     public KeyBindings Bindings
     {
-        get => ControlPreset == ControlPreset.ClassicTg ? _classicKeys : _defaultKeys;
+        get => ControlPreset switch { ControlPreset.ClassicTg => _classicKeys, ControlPreset.Ss14 => _ss14Keys, _ => _defaultKeys };
         set
         {
             if (ControlPreset == ControlPreset.ClassicTg)
                 _classicKeys = value;
+            else if (ControlPreset == ControlPreset.Ss14)
+                _ss14Keys = value;
             else
                 _defaultKeys = value;
         }
@@ -1443,6 +1567,8 @@ public sealed class PlayOptions
         // DV720: the preset in use, no line for the default (Parse applies it after the bind.* lines, wherever it stands)
         if (ControlPreset != ControlPreset.Default)
             sb.Append("control_preset=").Append(ControlPresetId(ControlPreset)).Append('\n');
+        if (_walkHoldByHand)
+            sb.Append("walk_key=").Append(_walkHold ? "hold" : "toggle").Append('\n'); // DV871: written once set by hand, else it follows the preset
         if (FreeCursorHold)
             sb.Append("free_cursor=hold\n"); // DV721: no line for the default, toggle
         // DV723, DV724: written once the player set them by hand; otherwise they follow the preset
@@ -1462,6 +1588,10 @@ public sealed class PlayOptions
         sb.Append("port_status=").Append(PortStatus ? "true" : "false").Append('\n');
         sb.Append("third_person_fov=").Append(ThirdPersonFov ? "true" : "false").Append('\n');
         sb.Append("aim_facing=").Append(AimFacingSeconds.ToString("0.##", c)).Append('\n');
+        sb.Append("orbit_offset=").Append(OrbitOffset.X.ToString("0.###", c)).Append(',').Append(OrbitOffset.Y.ToString("0.###", c)).Append(',')
+            .Append(OrbitOffset.Z.ToString("0.###", c)).Append('\n');
+        sb.Append("orbit_min_distance=").Append(OrbitMinDistance.ToString("0.###", c)).Append('\n');
+        sb.Append("orbit_max_distance=").Append(OrbitMaxDistance.ToString("0.###", c)).Append('\n');
         sb.Append("camera_shake=").Append(CameraShake ? "true" : "false").Append('\n');
         sb.Append("zero_g_bob=").Append(ZeroGLevelId(ZeroGBob)).Append('\n');
         sb.Append("zero_g_roll=").Append(ZeroGLevelId(ZeroGRoll)).Append('\n');
@@ -1553,6 +1683,9 @@ public sealed class PlayOptions
         if (_classicKeys != null) // DV720: Classic TG's layout, once it was chosen
             foreach (PlayAction action in Enum.GetValues<PlayAction>())
                 sb.Append("classic_tg_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _classicKeys.KeysOf(action))).Append('\n');
+        if (_ss14Keys != null) // DV871: the SS14 faithful layout, once it was chosen
+            foreach (PlayAction action in Enum.GetValues<PlayAction>())
+                sb.Append("ss14_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _ss14Keys.KeysOf(action))).Append('\n');
         return sb.ToString();
     }
 
@@ -1653,6 +1786,22 @@ public sealed class PlayOptions
                 }
                 problem = "expected seconds from 0 to 5";
                 return false;
+            case "orbit_offset":
+            {
+                string[] parts = value.Split(',');
+                var xyz = new float[3];
+                if (parts.Length == 3 && Enumerable.Range(0, 3).All(i => float.TryParse(parts[i].Trim(), NumberStyles.Float, c, out xyz[i]) && Math.Abs(xyz[i]) <= MaxOrbitOffset))
+                {
+                    OrbitOffset = (xyz[0], xyz[1], xyz[2]);
+                    return true;
+                }
+                problem = "expected x,y,z metres from -3 to 3";
+                return false;
+            }
+            case "orbit_min_distance":
+                return TryMetres(value, v => OrbitMinDistance = v, out problem);
+            case "orbit_max_distance":
+                return TryMetres(value, v => OrbitMaxDistance = v, out problem);
             case "camera_shake":
                 return TryBool(value, v => CameraShake = v, out problem);
             case "zero_g_bob":
@@ -1995,7 +2144,7 @@ public sealed class PlayOptions
                         return true;
                     }
                 }
-                problem = "expected default or classic_tg";
+                problem = "expected default, classic_tg or ss14";
                 return false;
             case "interact_to_sit":
                 if (value is "true" or "false")
@@ -2012,6 +2161,14 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = "expected item or self";
+                return false;
+            case "walk_key":
+                if (value is "toggle" or "hold")
+                {
+                    WalkHold = value == "hold";
+                    return true;
+                }
+                problem = "expected toggle or hold";
                 return false;
             case "free_cursor":
                 if (value is "toggle" or "hold")
@@ -2034,6 +2191,8 @@ public sealed class PlayOptions
             return TrySetBinding(name.Substring(5), value, out problem);
         if (name.StartsWith("classic_tg_bind.", StringComparison.Ordinal)) // DV720
             return TrySetBinding(name.Substring(16), value, out problem, _classicKeys ??= KeyBindings.ClassicTg());
+        if (name.StartsWith("ss14_bind.", StringComparison.Ordinal)) // DV871
+            return TrySetBinding(name.Substring(10), value, out problem, _ss14Keys ??= KeyBindings.Ss14());
         if (name.StartsWith("dev.", StringComparison.Ordinal))
             return Dev.TrySet(name.Substring(4), value, out problem);
         if (name.StartsWith("hud.", StringComparison.Ordinal))
@@ -2201,6 +2360,18 @@ public sealed class PlayOptions
                 problem = "expected off, reduced or on";
                 return false;
         }
+    }
+
+    private static bool TryMetres(string value, Action<float> set, out string problem)
+    {
+        problem = null;
+        if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float m) && m >= MinOrbitDistanceLimit && m <= MaxOrbitDistanceLimit)
+        {
+            set(m);
+            return true;
+        }
+        problem = "expected metres from 0.5 to 30";
+        return false;
     }
 
     private static bool TryPercent(string value, Action<int> set, out string problem) => TryRange(value, 0, 100, set, out problem);

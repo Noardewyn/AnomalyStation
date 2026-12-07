@@ -9,21 +9,124 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Graphite Ember now uses its own HUD artwork for hands, slots and buttons.
+- Added the Wizard: a host can queue it from the Dynamic panel; illustrated spellbook, apprentices, magical events and the Grand Ritual.
+- Added a Docked HUD option (Settings, Interface, HUD layout): a side bar with resizable map, Status and chat panes, status shortcuts and belt cells.
+- The Docked HUD group has its own Open containers choice (inventory or compact panel); the compact panel stays the default there.
+
+### Fixed
+
+- The bitrunning, mining and kitchen order consoles show their list of goods under the tabs and fit their window.
+- The R&D console: a node's design icons sit side by side in a wrapping row, as in tg, instead of one per line.
+- A cyborg that joins late while the arrivals shuttle is away now gets its laws when the shuttle docks, instead of staying without any.
+- Four Hands keeps the two extra hand slots aligned with the primary hands.
+- The Wizard's spellbook follows /tg/: refunds only at the lair, the four approved loadouts, the locked Challenges page and tg's info window.
+- Buying a maxed Summon Simians or Untie Shoes again no longer adds a second gorilla form, an extra summon or a repeated notice.
+- Crew taught a Wizard perk by Mass Wizard Teaching now see its icon on their HUD.
+- Fixed a server crash when weather replication encountered stale map cells.
+- Room beauty follows the current area when a floor tile is reassigned under a player.
+- Settings text, chat hints, radial wheel labels and the console's `ui` help now name the keys you have bound, not the defaults.
+- Clicking the HUD's Run/Walk button now switches walk and run.
+- Graphite Ember's hand boxes now face the right way, with the L and R letters on their outer corners.
+- The Docked bar's inner edge shows a line in cursor mode, its resize grip is wider, and its tooltip says when the panes are locked.
+- With the compact panel chosen, opening a worn toolbelt shows its slots in the panel instead of opening the full inventory.
+- Point can be bound to Shift with the middle button in Settings, and the SS14 faithful controls bind it there by default.
+
+### Changed
+
+- In-game bug reports can go to a Discord forum channel, one post per report titled by the report.
+- Bug reports also carry the CPU, memory, graphics driver, FPS and where the camera was looking.
+- The Classic TG key preset is now /tg/station's own default keys.
+- Classic TG keys: Shift+click examines, Ctrl+click pulls, Ctrl+1 and Ctrl+2 are the pockets.
+- Classic TG keys: PageUp and PageDown change level, F11 is fullscreen, F12 hides the HUD.
+- A third key preset, SS14 faithful, uses SS14's own keys.
+- SS14 faithful keys: WASD, Shift+F/G/H pockets, 1 to 9 use the abilities on the row showing, Shift+1 and Shift+2 turn the row.
+- F1 opens the admin ticket (in Classic TG too, as in /tg/).
+- SS14 faithful: U opens the Character entry and F10 the escape menu.
+- New setting "Hold to switch walk and run": hold the walk key to switch, let go to switch back, as /tg/'s C does.
+- "Hold to switch walk and run" is on in Classic TG and SS14 faithful.
+- Each row of the Keybinds page has two small buttons: restore that action's keys of the control preset, and unbind it.
+- The Classic TG keys start with "Use in hand: eat, drink, open" off again; the switch stays in Settings, Controls.
+- SS14 faithful controls no longer bind Quick transfer, so Ctrl+click is only the pull there, as in SS14.
+- The Controls keys page lists only the inventory keys of the mode the server runs (Hotbar or Slot keys); a switch there lists both.
+
+## [1.23.1-pre-alpha] - 2026-12-06
+
+### Fixed
+
+- Slower PCs no longer drop with "The connection timed out" while a big map loads; hosts can tune NETWORK_TIMEOUT without a restart.
+
+## [1.23.0-pre-alpha] - 2026-12-06
+
+### Protocol
+
+- Network protocol 106: clients and servers older than 1.23.0-pre-alpha cannot connect to this version.
+
+### Added
+
+- New 3D shower, toilet and washbasin: water falls and splashes, swirls down the flush, runs from the tap and fills the basin; 3D chain-link fences.
 - Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
 - Dwarves run on ale: drink to reach tiers that heal and speed tools, start the shift tipsy with a pewter flask, and sleep off too much in a coma.
+- Floor spills mix and change phase. Scoop powders, watch cleanbots scrub spills, and detect chlorine and fluorine with an analyzer.
+- Dev Player tab: a per-player Far camera switch lets the third-person view rise over the walls, back off ten times as far and see every level.
+- Dev Player tab: the player list names each player's character, and the switches wrap to the panel's width.
+- Lavaland's geysers bubble in the caves: the plumbing pump draws their chemicals, and a mining scanner discovers them for points.
+- Space around the station is no longer empty: seven levels of space ruins and an empty one, and drifting off an edge carries you to the next.
+- The mining scanner pings near an unclaimed ore vent and lights up its minerals.
+- An abandoned white ship waits at a dock in space, with its navigation computer, beacons and remote, ready for a crew to take it.
+- The emergency shuttle catalogue is complete: the Scrapheap Challenge, the Arena with its deadly arena, and the pod and cramped shuttles.
+- Hydroponics harvests pay out one item at a time, each flying from the tray to your feet or into your plant bag; tray actions show a burst and a sound.
+- Chat shows tg's little pictures: the item before an examine line, a scanner, a bomb or a beeping assembly before its message.
+- Chat text takes tg's sizes, fonts, glows and animations: huge danger lines, the clown's Comic Sans, a glowing Mansus, a pulsing hypnophrase.
+- Speech emphasis works as in tg: |italic|, +bold+, _underline_ and ^small^ in what you say.
+- Space ruins come alive: the meteor heart and its spines, the meat derelict's traps, the Cybersun ship's password vault, lore terminals.
+- The old station's MOD installer and R&D server work, and the haunted trading post sets its tripwires, overloader traps and self-destruct.
+- Space ruins are defended: living floors, flesh limbs, the mad piano and the Cybersun AI core; the experimental cloner and minebots work.
+- Build your own shuttle: lay rods in space, floor it, mark it out with shuttle blueprints, add a console and engines, and fly it.
 
 ### Fixed
 
+- The experimental destructive scanner has a new model whose tube slides down into the floor and back up as it scans.
+- Holding food or an open drink shows its Eat or Drink key in the hint strip.
+- Seated, the chair's wings and armrests no longer catch clicks meant for what is beside you (the theatre's piano); clicking the chair still gets up.
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
 - Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
+- Table frames are 3D: wooden and alien frames got models, and a frame thrown out of a broken table no longer turns flat.
+- Map editor: selecting a thing no longer floods the log with errors from the Transform box.
+- Third person: the side offset holds until you look nearly straight down; the camera no longer creeps in at a wall you walk into.
+- The inventory always shows your whole character: a sprite set high in its icon, like a monkey's, no longer loses its head and hair.
+- The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
+- The thing behind an open window is no longer outlined or named in a tooltip while the mouse is over the window.
+- A thrown thing that something teleports mid-flight no longer keeps flying its old path from the new spot.
+- The space ruins' own shuttles load at the round's start, and the DJ station ruin loads its rooms.
+- Deployable items that unfold into a machine or a structure no longer fail to set up.
+- Without gravity, a key held through a drift moves you on as soon as you stop at a wall, without a jerk back.
+- Seed packets lying in the world are drawn smaller, closer to their size next to other items.
+- The chat lines shown while the chat is closed stop a quarter of the screen down instead of running off its top over the status icons.
+- Books show black text on a white page with bold headings and numbered or bulleted lists, instead of one long line of raw text.
+- Books, papers and windows lay out their HTML as a browser does: centred text, tables, rules, paragraph spacing, list indents, underline.
+- Formatted text in the newscaster, newspaper, comms console, bounty and other windows uses the window's text colour and shows in full.
+- Tables are laid out as in tgui: spans, backgrounds, pictures and nested tables in cells; chat tables keep their columns; code is monospace.
+- Ripe mushrooms in a hydroponics tray show their grown picture instead of a red ERROR sign.
+- Hydroponics trays: auto-grow lights the basin walls gold and orange as in SS13 with a dimmer yellow glow; soil shows in the basin; lights on both sides.
+- Particle effects stay inside their area as in SS13; tray pollen is sparser and drifts up slowly from across the basin instead of streaming up like fire.
+- Wall-mounted things such as air alarms sit centred in the "Things here" grid and the Nearby panel instead of hanging below their cell.
 
 ### Changed
 
 - Server option `inventory_keys=slot_keys`: 1 to 6 are tg's bottom slots (hold a storage's key and scroll to draw) instead of the belt hotbar.
 - In the inventory the zone selector moves down into the bottom-right buttons, so the storage column is taller.
 - The pull button moves above the resist button, in line with the other bottom-right buttons.
+- Z eats and drinks held food with the Classic TG keys too; the switch stays in Settings, Controls.
+- Every Alt-click now says what it does (Flip, Zip, Remove tank, Open / Close) on the wheel and in the hints; one that only refuses is not shown.
+- MetaStation_Tall: wall fixtures in the bar, theatre and lounge (cameras, signs, intercoms, an air alarm, an APC) moved along their walls.
+- F5 switches between first person and the third person, which is always the free look; the plain third person is gone.
+- Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
+- Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
+- Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
+- Third person: the camera sits 0.4 m off the shoulder by default instead of 0.6 m.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

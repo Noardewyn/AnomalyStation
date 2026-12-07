@@ -1,0 +1,114 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/cloning_facility.dmm tg 1d99bd7f
+size 23 9 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+10,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+11,8: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+12,8: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+13,8: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+14,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+15,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+16,8: /obj/machinery/defibrillator_mount/loaded | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+17,8: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+18,8: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+19,8: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+20,8: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+21,8: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+3,7: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+4,7: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+5,7: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+6,7: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+7,7: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+9,7: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+10,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+11,7: /obj/structure/table | /obj/item/flashlight/lamp | /obj/effect/decal/cleanable/cobweb | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+12,7: /obj/structure/table | /obj/item/pen | /obj/item/paper/fluff/ruins/exp_cloning/log | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+13,7: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/machinery/computer/experimental_cloner | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+14,7: /obj/item/paper/fluff/ruins/exp_cloning/manual | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/structure/table | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+15,7: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/machinery/experimental_cloner | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+16,7: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/structure/showcase/horrific_experiment | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+17,7: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /obj/machinery/light/small/directional/north | /obj/structure/sign/nanotrasen/directional/east | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+18,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+19,7: /obj/machinery/vending/snack/teal | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+20,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+21,7: /obj/structure/sign/directions/science{dir = 8} | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+22,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+3,6: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+4,6: /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/blood/old | /obj/item/organ/ears/cat | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+5,6: /obj/machinery/iv_drip | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+6,6: /obj/structure/bed | /obj/item/bedsheet/medical | /mob/living/basic/living_limb_flesh | /obj/machinery/light/small/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+7,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+8,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+9,6: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+10,6: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+11,6: /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+12,6: /obj/structure/chair{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+13,6: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+14,6: /obj/structure/chair{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+15,6: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 4} | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+16,6: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+17,6: /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+18,6: /obj/structure/sign/departments/science | /turf/closed/wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+19,6: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+20,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+21,6: /turf/open/floor/plating/airless | /area/space/nearstation
+22,6: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+3,5: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+4,5: /obj/structure/chair/comfy{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+5,5: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+6,5: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+7,5: /obj/machinery/door/airlock/research/glass | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+8,5: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+9,5: /obj/machinery/door/airlock/research/glass | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+10,5: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+11,5: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+12,5: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+13,5: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+14,5: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+15,5: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+16,5: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+17,5: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+18,5: /obj/machinery/door/airlock/research/glass | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+19,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/powered/ancient_shuttle
+20,5: /turf/open/floor/plating/airless | /area/space/nearstation
+21,5: /turf/open/floor/plating/airless | /area/space/nearstation
+22,5: /obj/structure/broken_flooring{dir = 8; icon_state = "plating"; name = "broken plating"} | /turf/template_noop | /area/space/nearstation
+3,4: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+4,4: /obj/item/book/random | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+5,4: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+6,4: /obj/structure/bookcase/random/fiction | /obj/machinery/light/small/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+7,4: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+8,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+9,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+10,4: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+11,4: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+12,4: /obj/machinery/experimental_cloner_scanner | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+13,4: /obj/structure/table/glass | /obj/structure/bedsheetbin | /obj/machinery/light/cold/directional/south | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+14,4: /obj/structure/table/glass | /obj/item/disk/design_disk/limbs/felinid | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+15,4: /obj/structure/table/glass | /obj/item/storage/medkit/regular | /obj/item/healthanalyzer{desc = "A prototype hand-held body scanner able to distinguish vital signs of the subject."; name = "prototype health analyzer"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+16,4: /obj/structure/table/glass | /obj/item/storage/box/syringes | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+17,4: /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/ancient_shuttle
+18,4: /turf/closed/wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+19,4: /obj/item/gps/spaceruin | /turf/open/floor/plating/airless | /area/space/nearstation
+20,4: /turf/open/floor/plating/airless | /area/space/nearstation
+21,4: /obj/structure/broken_flooring{dir = 8; icon_state = "plating"; name = "broken plating"} | /turf/template_noop | /area/space/nearstation
+3,3: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+4,3: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+5,3: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+6,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+7,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+9,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+10,3: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+11,3: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+12,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+13,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+14,3: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+15,3: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/ancient_shuttle
+16,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+17,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/powered/ancient_shuttle
+18,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/powered/ancient_shuttle
+19,3: /turf/closed/wall/r_wall/rust | /area/space/nearstation
+20,3: /obj/structure/broken_flooring{dir = 8; icon_state = "plating"; name = "broken plating"} | /turf/template_noop | /area/space/nearstation

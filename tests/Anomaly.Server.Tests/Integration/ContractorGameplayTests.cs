@@ -99,8 +99,18 @@ public class ContractorGameplayTests
             w.Run(Second / 4); // it opens once it has landed
         Assert.True(In(w, () => Dm.truthy(pod.opened)), "the pod did not open");
 
-        // the target is put in: the contract pays, and the pod takes them away to the holding facility
-        In(w, () => Waiting.NoSleep(target.forceMove(pod)));
+        // the target is put in: the contract pays, and the pod takes them away to the holding facility. Closing, the pod also takes
+        // every other living mob on its turf (supplypod.dm take_contents), and any of them aborts the contract (enter_check). Which
+        // mobs stand where the pod's random landing put it is not the test's concern: they step off first, so only the target goes in.
+        In(w, () =>
+        {
+            foreach (mob_living other in Dm.each<mob_living>(pod.loc).Where(m => m != target).ToList())
+            {
+                _output.WriteLine($"moved off the pod's turf: {DmTypes.PathOf(other.GetType())}");
+                Waiting.NoSleep(other.forceMove(spot));
+            }
+            Waiting.NoSleep(target.forceMove(pod));
+        });
         Assert.Equal((float)Defines.CONTRACT_STATUS_COMPLETE, In(w, () => contract.status));
         Assert.True(In(w, () => hub.contract_TC_to_redeem) > 0);
         area holding = null;

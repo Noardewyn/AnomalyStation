@@ -32,6 +32,8 @@ public partial class datum_mood : datum
     // tg: code/datums/mood.dm:16
     public float? mood;
 
+    private area beauty_area;
+
     // tg: code/datums/mood.dm:43
     public override async DmTask New(params object[] __extra)
     {
@@ -77,9 +79,7 @@ public partial class datum_mood : datum
         unmodify_hud();
         mob_parent.lose_area_sensitivity(MOOD_DATUM_TRAIT);
         UnregisterSignal(mob_parent, Dm.list(COMSIG_MOB_HUD_CREATED, COMSIG_ENTER_AREA, COMSIG_EXIT_AREA, COMSIG_LIVING_REVIVE, COMSIG_MOB_STATCHANGE, COMSIG_QDELETING));
-        area our_area = get_area(mob_parent) as area;
-        if (Dm.truthy(our_area))
-            UnregisterSignal(our_area, COMSIG_AREA_BEAUTY_UPDATED);
+        set_beauty_area(null);
 
         mob_parent = null;
     }
@@ -89,6 +89,7 @@ public partial class datum_mood : datum
     {
         if (SSmood != null) // PORT: as in New
             STOP_PROCESSING(SSmood, this);
+        set_beauty_area(null);
         QDEL_LIST_ASSOC_VAL(mood_events);
         return base.Destroy(force);
     }
@@ -647,7 +648,7 @@ public partial class datum_mood : datum
     [SignalHandler]
     public virtual void check_area_mood(datum source = null, area new_area = null)
     {
-        RegisterSignal(new_area, COMSIG_AREA_BEAUTY_UPDATED, nameof(update_beauty));
+        set_beauty_area(new_area);
 
         update_beauty(new_area);
         if (Dm.truthy(new_area.mood_bonus) && (!Dm.truthy(new_area.mood_trait) || HAS_TRAIT(source, new_area.mood_trait)))
@@ -661,6 +662,8 @@ public partial class datum_mood : datum
     [SignalHandler]
     public virtual void update_beauty(area area_to_beautify = null)
     {
+        if (area_to_beautify == null || area_to_beautify != beauty_area)
+            return;
         if (Dm.truthy(area_to_beautify.outdoors)) // if we're outside, we don't care
         {
             clear_mood_event(MOOD_CATEGORY_AREA_BEAUTY);
@@ -724,7 +727,20 @@ public partial class datum_mood : datum
     [SignalHandler]
     public virtual void exit_area(datum source = null, area old_area = null)
     {
-        UnregisterSignal(old_area, COMSIG_AREA_BEAUTY_UPDATED);
+        if (old_area == beauty_area)
+            set_beauty_area(null);
+    }
+
+    // DEVIATION(DV1012): own one beauty subscription so missed area exits cannot leave stale listeners.
+    private void set_beauty_area(area next_area)
+    {
+        if (next_area == beauty_area)
+            return;
+        if (beauty_area != null)
+            UnregisterSignal(beauty_area, COMSIG_AREA_BEAUTY_UPDATED);
+        beauty_area = next_area;
+        if (beauty_area != null)
+            RegisterSignal(beauty_area, COMSIG_AREA_BEAUTY_UPDATED, nameof(update_beauty));
     }
 
     /// Called when parent is ahealed.

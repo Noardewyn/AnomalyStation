@@ -1,0 +1,253 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/botanical_haven.dmm tg 1d99bd7f
+size 19 21 1
+chunk 32
+default /turf/closed/mineral/asteroid | /area/ruin/space/has_grav/powered/botanical_haven
+
+[chunk 1 1 1]
+1,21: /turf/template_noop | /area/template_noop
+2,21: /turf/template_noop | /area/template_noop
+3,21: /turf/template_noop | /area/template_noop
+4,21: /turf/template_noop | /area/template_noop
+5,21: /turf/template_noop | /area/template_noop
+6,21: /turf/template_noop | /area/template_noop
+7,21: /turf/template_noop | /area/template_noop
+8,21: /turf/template_noop | /area/template_noop
+9,21: /turf/template_noop | /area/template_noop
+10,21: /turf/template_noop | /area/template_noop
+11,21: /turf/template_noop | /area/template_noop
+12,21: /turf/template_noop | /area/template_noop
+13,21: /turf/template_noop | /area/template_noop
+14,21: /turf/template_noop | /area/template_noop
+15,21: /turf/template_noop | /area/template_noop
+16,21: /turf/template_noop | /area/template_noop
+17,21: /turf/template_noop | /area/template_noop
+18,21: /turf/template_noop | /area/template_noop
+19,21: /turf/template_noop | /area/template_noop
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/template_noop | /area/template_noop
+3,20: /turf/template_noop | /area/template_noop
+4,20: /turf/template_noop | /area/template_noop
+5,20: /turf/template_noop | /area/template_noop
+13,20: /turf/template_noop | /area/template_noop
+14,20: /turf/template_noop | /area/template_noop
+15,20: /turf/template_noop | /area/template_noop
+16,20: /turf/template_noop | /area/template_noop
+17,20: /turf/template_noop | /area/template_noop
+18,20: /turf/template_noop | /area/template_noop
+19,20: /turf/template_noop | /area/template_noop
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/template_noop | /area/template_noop
+3,19: /turf/template_noop | /area/template_noop
+4,19: /turf/template_noop | /area/template_noop
+15,19: /turf/template_noop | /area/template_noop
+16,19: /turf/template_noop | /area/template_noop
+17,19: /turf/template_noop | /area/template_noop
+18,19: /turf/template_noop | /area/template_noop
+19,19: /turf/template_noop | /area/template_noop
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/template_noop | /area/template_noop
+3,18: /turf/template_noop | /area/template_noop
+8,18: /obj/structure/flora/rock/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+9,18: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+10,18: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+16,18: /turf/template_noop | /area/template_noop
+17,18: /turf/template_noop | /area/template_noop
+18,18: /turf/template_noop | /area/template_noop
+19,18: /turf/template_noop | /area/template_noop
+1,17: /turf/template_noop | /area/template_noop
+7,17: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+8,17: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+9,17: /obj/structure/flora/grass/green/style_random | /obj/effect/spawner/random/decoration/flower | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+10,17: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+11,17: /obj/structure/flora/rock/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+17,17: /turf/template_noop | /area/template_noop
+18,17: /turf/template_noop | /area/template_noop
+19,17: /turf/template_noop | /area/template_noop
+7,16: /obj/structure/flora/grass/both/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+8,16: /obj/effect/decal/cleanable/dirt | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+9,16: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+10,16: /obj/structure/flora/grass/brown/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+11,16: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+12,16: /obj/structure/table/glass | /obj/item/reagent_containers/cup/bottle/nutrient/ez{pixel_x = -5; pixel_y = 6} | /obj/item/reagent_containers/spray/pestspray{pixel_x = 8; pixel_y = 2} | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+19,16: /turf/template_noop | /area/template_noop
+6,15: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+7,15: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+8,15: /obj/structure/flora/grass/green/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+9,15: /obj/structure/flora/tree/jungle/style_6 | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+10,15: /obj/effect/decal/cleanable/dirt | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+11,15: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+12,15: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+13,15: /obj/machinery/hydroponics/soil | /obj/machinery/light/warm/directional/east | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+19,15: /turf/template_noop | /area/template_noop
+6,14: /obj/structure/flora/bush/snow/style_random | /obj/machinery/light/warm/directional/west | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+7,14: /obj/structure/flora/rock/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+8,14: /obj/structure/flora/grass/brown/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+9,14: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+10,14: /obj/structure/flora/grass/brown/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+11,14: /obj/structure/water_source/puddle | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+12,14: /obj/item/cultivator/rake{pixel_x = 6} | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+13,14: /obj/structure/flora/bush/flowers_br/style_random | /obj/machinery/hydroponics/soil | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+6,13: /obj/structure/flora/grass/both/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+7,13: /obj/structure/table/glass | /obj/item/reagent_containers/cup/watering_can/wood{pixel_x = 1; pixel_y = 4} | /obj/effect/spawner/random/food_or_drink/refreshing_beverage{pixel_x = 20; pixel_y = 11} | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+8,13: /obj/structure/table/glass | /obj/effect/spawner/random/food_or_drink/seed_rare | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+9,13: /obj/effect/decal/cleanable/dirt | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+10,13: /obj/structure/flora/bush/snow/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+11,13: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+12,13: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+13,13: /obj/machinery/hydroponics/soil | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+1,12: /turf/template_noop | /area/template_noop
+6,12: /obj/structure/flora/rock/pile/jungle/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+7,12: /obj/effect/decal/cleanable/generic | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+8,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+9,12: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+10,12: /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+11,12: /obj/structure/flora/grass/green/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+12,12: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/misc/grass | /area/ruin/space/has_grav/powered/botanical_haven
+1,11: /turf/template_noop | /area/template_noop
+8,11: /obj/item/kirbyplants/organic/plant21 | /obj/effect/turf_decal/siding/thinplating_new/terracotta/end{dir = 8} | /turf/open/floor/iron/terracotta/small | /area/ruin/space/has_grav/powered/botanical_haven
+9,11: /obj/effect/turf_decal/siding/thinplating_new/terracotta/corner{dir = 8} | /obj/effect/turf_decal/siding/thinplating_new/terracotta/corner | /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 1} | /turf/open/floor/iron/terracotta/small | /area/ruin/space/has_grav/powered/botanical_haven
+10,11: /obj/effect/turf_decal/siding/thinplating_new/terracotta | /obj/structure/chair/sofa/bench/left{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 1} | /turf/open/floor/iron/terracotta/small | /area/ruin/space/has_grav/powered/botanical_haven
+11,11: /obj/structure/chair/sofa/bench/right{dir = 1} | /obj/effect/turf_decal/siding/thinplating_new/terracotta/end{dir = 4} | /turf/open/floor/iron/terracotta/small | /area/ruin/space/has_grav/powered/botanical_haven
+1,10: /turf/template_noop | /area/template_noop
+2,10: /turf/template_noop | /area/template_noop
+7,10: /turf/closed/wall/rock | /area/ruin/space/has_grav/powered/botanical_haven
+8,10: /turf/closed/wall | /area/ruin/space/has_grav/powered/botanical_haven
+9,10: /obj/machinery/door/airlock/external/ruin | /obj/structure/fans/tiny | /turf/open/floor/iron/terracotta/small | /area/ruin/space/has_grav/powered/botanical_haven
+10,10: /turf/closed/wall | /area/ruin/space/has_grav/powered/botanical_haven
+11,10: /turf/closed/wall | /area/ruin/space/has_grav/powered/botanical_haven
+12,10: /turf/closed/wall/rock | /area/ruin/space/has_grav/powered/botanical_haven
+14,10: /turf/closed/wall/rock | /area/ruin/space/has_grav/powered/botanical_haven
+1,9: /turf/template_noop | /area/template_noop
+2,9: /turf/template_noop | /area/template_noop
+7,9: /turf/closed/wall/rock | /area/ruin/space/has_grav/powered/botanical_haven
+8,9: /obj/effect/turf_decal/sand | /obj/effect/turf_decal/stripes/asteroid/corner{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+9,9: /obj/effect/turf_decal/stripes/asteroid/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+10,9: /obj/effect/turf_decal/stripes/asteroid/corner{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+11,9: /obj/effect/turf_decal/sand | /obj/machinery/light/red/dim/directional/north | /obj/structure/closet/crate/hydroponics | /obj/item/storage/bag/plants/portaseeder | /obj/item/plant_analyzer | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+12,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+13,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+14,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+15,9: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+1,8: /turf/template_noop | /area/template_noop
+2,8: /turf/template_noop | /area/template_noop
+7,8: /turf/closed/wall/rust | /area/ruin/space/has_grav/powered/botanical_haven
+8,8: /obj/effect/turf_decal/stripes/asteroid/corner | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/red/dim/directional/south | /obj/item/kirbyplants/fern | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+9,8: /obj/effect/turf_decal/stripes/asteroid/line | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+10,8: /obj/effect/turf_decal/stripes/asteroid/corner{dir = 8} | /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+11,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+12,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+13,8: /obj/effect/turf_decal/sand | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+14,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+15,8: /turf/template_noop | /area/template_noop
+19,8: /turf/template_noop | /area/template_noop
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+3,7: /turf/template_noop | /area/template_noop
+7,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/botanical_haven
+8,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/botanical_haven
+9,7: /obj/structure/door_assembly/door_assembly_ext | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/botanical_haven
+10,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/botanical_haven
+11,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/powered/botanical_haven
+12,7: /turf/closed/wall/rock | /area/ruin/space/has_grav/powered/botanical_haven
+13,7: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+14,7: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+15,7: /turf/template_noop | /area/template_noop
+16,7: /turf/template_noop | /area/template_noop
+19,7: /turf/template_noop | /area/template_noop
+1,6: /turf/template_noop | /area/template_noop
+2,6: /turf/template_noop | /area/template_noop
+3,6: /turf/template_noop | /area/template_noop
+4,6: /turf/template_noop | /area/template_noop
+5,6: /turf/template_noop | /area/template_noop
+9,6: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+10,6: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+14,6: /turf/template_noop | /area/template_noop
+15,6: /turf/template_noop | /area/template_noop
+16,6: /turf/template_noop | /area/template_noop
+17,6: /turf/template_noop | /area/template_noop
+19,6: /turf/template_noop | /area/template_noop
+1,5: /turf/template_noop | /area/template_noop
+2,5: /turf/template_noop | /area/template_noop
+3,5: /turf/template_noop | /area/template_noop
+4,5: /turf/template_noop | /area/template_noop
+5,5: /turf/template_noop | /area/template_noop
+7,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+8,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+9,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+10,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+11,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+12,5: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+14,5: /turf/template_noop | /area/template_noop
+15,5: /turf/template_noop | /area/template_noop
+16,5: /turf/template_noop | /area/template_noop
+17,5: /turf/template_noop | /area/template_noop
+19,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+3,4: /turf/template_noop | /area/template_noop
+4,4: /turf/template_noop | /area/template_noop
+5,4: /turf/template_noop | /area/template_noop
+7,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+10,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+11,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+12,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+13,4: /turf/template_noop | /area/template_noop
+14,4: /turf/template_noop | /area/template_noop
+15,4: /turf/template_noop | /area/template_noop
+16,4: /turf/template_noop | /area/template_noop
+17,4: /turf/template_noop | /area/template_noop
+18,4: /turf/template_noop | /area/template_noop
+19,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/template_noop | /area/template_noop
+4,3: /turf/template_noop | /area/template_noop
+5,3: /turf/template_noop | /area/template_noop
+6,3: /turf/template_noop | /area/template_noop
+7,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+8,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+12,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+13,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+14,3: /turf/template_noop | /area/template_noop
+15,3: /turf/template_noop | /area/template_noop
+16,3: /turf/template_noop | /area/template_noop
+17,3: /turf/template_noop | /area/template_noop
+18,3: /turf/template_noop | /area/template_noop
+19,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /turf/template_noop | /area/template_noop
+5,2: /turf/template_noop | /area/template_noop
+6,2: /turf/template_noop | /area/template_noop
+7,2: /turf/template_noop | /area/template_noop
+8,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+11,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+12,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+13,2: /turf/template_noop | /area/template_noop
+14,2: /turf/template_noop | /area/template_noop
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/template_noop | /area/template_noop
+17,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /turf/template_noop | /area/template_noop
+6,1: /turf/template_noop | /area/template_noop
+7,1: /turf/template_noop | /area/template_noop
+8,1: /turf/template_noop | /area/template_noop
+9,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+10,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+11,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/powered/botanical_haven
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop

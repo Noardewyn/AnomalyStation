@@ -11,9 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (gaps AS1, D333): the timer assembly counting down on SSobj, its pulse with the triple beep at
 // its end, the repeat, its lights (one to three by the time left) and its holder overlay, its window ("Timer"). The suicide
-// (suicide_act starts the timer, manual_suicide kills when it runs out). The beep
-// line's chat icon (icon2html) is left out, as at the other icon2html sites (the chat icons, not-translated.md section 76).
-// The var block is generated (D111).
+// (suicide_act starts the timer, manual_suicide kills when it runs out). The var block is generated (D111).
 
 // tg: code/modules/assembly/timer.dm:1
 public partial class obj_item_assembly_timer : obj_item_assembly
@@ -91,8 +89,7 @@ public partial class obj_item_assembly_timer : obj_item_assembly
         if (Dm.truthy(secured) && next_activate <= world.time)
         {
             await pulse();
-            // [icon2html(src, hearers(src))]: the chat icons (section 76)
-            audible_message(span_infoplain(I18n.T("*beep* *beep* *beep*")), null, hearing_range);
+            audible_message(span_infoplain(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep* *beep* *beep*"))), null, hearing_range);
             foreach (mob hearing_mob in Dm.each<mob>(get_hearers_in_view(hearing_range, this)))
                 hearing_mob.playsound_local(get_turf(this), Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
         }

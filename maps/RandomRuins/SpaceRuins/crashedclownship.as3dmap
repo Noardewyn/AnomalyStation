@@ -1,0 +1,281 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/crashedclownship.dmm tg 1d99bd7f
+size 28 17 1
+chunk 32
+default /turf/closed/mineral/random | /area/ruin/space
+
+[chunk 1 1 1]
+1,17: /turf/template_noop | /area/template_noop
+4,17: /turf/template_noop | /area/template_noop
+5,17: /turf/template_noop | /area/template_noop
+6,17: /turf/template_noop | /area/template_noop
+7,17: /turf/template_noop | /area/template_noop
+8,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,17: /turf/template_noop | /area/template_noop
+15,17: /turf/template_noop | /area/template_noop
+16,17: /turf/template_noop | /area/template_noop
+17,17: /turf/template_noop | /area/template_noop
+18,17: /turf/template_noop | /area/template_noop
+19,17: /turf/template_noop | /area/template_noop
+20,17: /turf/template_noop | /area/template_noop
+21,17: /turf/template_noop | /area/template_noop
+22,17: /turf/template_noop | /area/template_noop
+23,17: /turf/template_noop | /area/template_noop
+24,17: /turf/template_noop | /area/template_noop
+25,17: /turf/template_noop | /area/template_noop
+26,17: /turf/template_noop | /area/template_noop
+27,17: /turf/template_noop | /area/template_noop
+28,17: /turf/template_noop | /area/template_noop
+5,16: /turf/template_noop | /area/template_noop
+6,16: /turf/template_noop | /area/template_noop
+12,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,16: /turf/template_noop | /area/template_noop
+18,16: /turf/template_noop | /area/template_noop
+19,16: /turf/template_noop | /area/template_noop
+20,16: /turf/template_noop | /area/template_noop
+21,16: /turf/template_noop | /area/template_noop
+22,16: /turf/template_noop | /area/template_noop
+23,16: /turf/template_noop | /area/template_noop
+24,16: /turf/template_noop | /area/template_noop
+25,16: /turf/template_noop | /area/template_noop
+26,16: /turf/template_noop | /area/template_noop
+27,16: /turf/template_noop | /area/template_noop
+28,16: /turf/template_noop | /area/template_noop
+12,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,15: /turf/template_noop | /area/template_noop
+17,15: /turf/template_noop | /area/template_noop
+18,15: /turf/template_noop | /area/template_noop
+19,15: /turf/template_noop | /area/template_noop
+20,15: /turf/template_noop | /area/template_noop
+21,15: /turf/template_noop | /area/template_noop
+22,15: /turf/template_noop | /area/template_noop
+23,15: /turf/template_noop | /area/template_noop
+24,15: /turf/template_noop | /area/template_noop
+25,15: /turf/template_noop | /area/template_noop
+26,15: /turf/template_noop | /area/template_noop
+27,15: /turf/template_noop | /area/template_noop
+28,15: /turf/template_noop | /area/template_noop
+1,14: /turf/template_noop | /area/template_noop
+16,14: /turf/template_noop | /area/template_noop
+17,14: /turf/template_noop | /area/template_noop
+18,14: /turf/template_noop | /area/template_noop
+19,14: /turf/template_noop | /area/template_noop
+20,14: /turf/template_noop | /area/template_noop
+21,14: /turf/template_noop | /area/template_noop
+22,14: /turf/template_noop | /area/template_noop
+23,14: /turf/template_noop | /area/template_noop
+24,14: /turf/template_noop | /area/template_noop
+25,14: /turf/template_noop | /area/template_noop
+26,14: /turf/template_noop | /area/template_noop
+27,14: /turf/template_noop | /area/template_noop
+28,14: /turf/template_noop | /area/template_noop
+1,13: /turf/template_noop | /area/template_noop
+14,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,13: /turf/template_noop | /area/template_noop
+17,13: /turf/template_noop | /area/template_noop
+18,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+19,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+20,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+21,13: /obj/machinery/door/airlock/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+22,13: /obj/machinery/door/airlock/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+23,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+24,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+25,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+26,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+27,13: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+28,13: /turf/template_noop | /area/template_noop
+1,12: /turf/template_noop | /area/template_noop
+2,12: /turf/template_noop | /area/template_noop
+15,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,12: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+17,12: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+18,12: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+19,12: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+20,12: /obj/effect/mob_spawn/corpse/human/clown | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+21,12: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+22,12: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+23,12: /obj/structure/closet/crate | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+24,12: /obj/structure/closet/crate | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+25,12: /obj/structure/closet/crate/preopen | /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+26,12: /obj/structure/closet/secure_closet{name = "clown locker"; req_access = list("theatre")} | /obj/item/clothing/shoes/clown_shoes/banana_shoes | /obj/item/gps/spaceruin | /obj/effect/spawner/random/maintenance/two | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+27,12: /obj/machinery/power/shuttle_engine/heater{color = "#FFFF00"; dir = 4} | /obj/structure/window/reinforced/spawner/directional/west{color = "#FFFF00"} | /turf/open/floor/plating/airless{color = "#FFFF00"} | /area/ruin/space/has_grav
+28,12: /obj/machinery/power/shuttle_engine/propulsion/left{color = "#FFFF00"; dir = 4} | /turf/template_noop | /area/ruin/space/has_grav
+1,11: /turf/template_noop | /area/template_noop
+2,11: /turf/template_noop | /area/template_noop
+3,11: /turf/template_noop | /area/template_noop
+16,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+17,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+18,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+19,11: /obj/item/shard{icon_state = "small"} | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+20,11: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+21,11: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+22,11: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+23,11: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+24,11: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+25,11: /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+26,11: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+27,11: /obj/machinery/power/shuttle_engine/heater{color = "#FFFF00"; dir = 4} | /obj/structure/window/reinforced/spawner/directional/west{color = "#FFFF00"} | /turf/open/floor/plating/airless{color = "#FFFF00"} | /area/ruin/space/has_grav
+28,11: /obj/machinery/power/shuttle_engine/propulsion/left{color = "#FFFF00"; dir = 4} | /turf/template_noop | /area/ruin/space/has_grav
+1,10: /turf/template_noop | /area/template_noop
+2,10: /turf/template_noop | /area/template_noop
+16,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+17,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+18,10: /obj/item/shard{icon_state = "medium"} | /obj/structure/chair{dir = 8} | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+19,10: /obj/effect/mob_spawn/corpse/human/clown{name = "Clown Pilot"} | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+20,10: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+21,10: /obj/item/paper/fluff/ruins/crashedclownship/true_nation | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+22,10: /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+23,10: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+24,10: /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+25,10: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+26,10: /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+27,10: /obj/machinery/power/shuttle_engine/heater{color = "#FFFF00"; dir = 4} | /obj/structure/window/reinforced/spawner/directional/west{color = "#FFFF00"} | /turf/open/floor/plating/airless{color = "#FFFF00"} | /area/ruin/space/has_grav
+28,10: /obj/machinery/power/shuttle_engine/propulsion/left{color = "#FFFF00"; dir = 4} | /turf/template_noop | /area/ruin/space/has_grav
+1,9: /turf/template_noop | /area/template_noop
+2,9: /turf/template_noop | /area/template_noop
+16,9: /obj/structure/grille{color = "#FFFF00"} | /obj/structure/window/reinforced/spawner/directional/south{color = "#FFFF00"} | /obj/structure/window/reinforced/spawner/directional/east{color = "#FFFF00"} | /obj/structure/window/reinforced/spawner/directional/west{color = "#FFFF00"} | /turf/open/floor/plating/airless{color = "#FFFF00"} | /area/ruin/space/has_grav
+17,9: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+18,9: /obj/item/shard | /obj/structure/chair{dir = 8} | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+19,9: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+20,9: /obj/item/shard{icon_state = "medium"} | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+21,9: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+22,9: /obj/effect/mob_spawn/corpse/human/clown | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+23,9: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+24,9: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+25,9: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+26,9: /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+27,9: /obj/machinery/power/shuttle_engine/heater{color = "#FFFF00"; dir = 4} | /obj/structure/window/reinforced/spawner/directional/west{color = "#FFFF00"} | /turf/open/floor/plating/airless{color = "#FFFF00"} | /area/ruin/space/has_grav
+28,9: /obj/machinery/power/shuttle_engine/propulsion/left{color = "#FFFF00"; dir = 4} | /turf/template_noop | /area/ruin/space/has_grav
+1,8: /turf/template_noop | /area/template_noop
+2,8: /turf/template_noop | /area/template_noop
+16,8: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+17,8: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+18,8: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+19,8: /obj/item/storage/bag/ore | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+20,8: /obj/item/pickaxe | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+21,8: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+22,8: /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+23,8: /obj/structure/closet/crate | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+24,8: /obj/structure/closet/crate | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+25,8: /obj/structure/closet/crate | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /obj/item/stack/ore/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+26,8: /obj/item/shovel | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+27,8: /obj/machinery/power/shuttle_engine/heater{color = "#FFFF00"; dir = 4} | /obj/structure/window/reinforced/spawner/directional/west{color = "#FFFF00"} | /turf/open/floor/plating/airless{color = "#FFFF00"} | /area/ruin/space/has_grav
+28,8: /obj/machinery/power/shuttle_engine/propulsion/left{color = "#FFFF00"; dir = 4} | /turf/template_noop | /area/ruin/space/has_grav
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+18,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+19,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+20,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+21,7: /obj/machinery/door/airlock/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+22,7: /obj/machinery/door/airlock/bananium | /turf/open/floor/mineral/bananium/airless | /area/ruin/space/has_grav
+23,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+24,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+25,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+26,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+27,7: /turf/closed/wall/mineral/bananium | /area/ruin/space/has_grav
+28,7: /turf/template_noop | /area/template_noop
+1,6: /turf/template_noop | /area/template_noop
+26,6: /turf/template_noop | /area/template_noop
+27,6: /turf/template_noop | /area/template_noop
+28,6: /turf/template_noop | /area/template_noop
+1,5: /turf/template_noop | /area/template_noop
+4,5: /turf/template_noop | /area/template_noop
+10,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,5: /turf/template_noop | /area/template_noop
+24,5: /turf/template_noop | /area/template_noop
+25,5: /turf/template_noop | /area/template_noop
+26,5: /turf/template_noop | /area/template_noop
+27,5: /turf/template_noop | /area/template_noop
+28,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+3,4: /turf/template_noop | /area/template_noop
+4,4: /turf/template_noop | /area/template_noop
+9,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,4: /turf/template_noop | /area/template_noop
+22,4: /turf/template_noop | /area/template_noop
+23,4: /turf/template_noop | /area/template_noop
+24,4: /turf/template_noop | /area/template_noop
+25,4: /turf/template_noop | /area/template_noop
+26,4: /turf/template_noop | /area/template_noop
+27,4: /turf/template_noop | /area/template_noop
+28,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/template_noop | /area/template_noop
+4,3: /turf/template_noop | /area/template_noop
+7,3: /turf/template_noop | /area/template_noop
+8,3: /turf/template_noop | /area/template_noop
+9,3: /turf/template_noop | /area/template_noop
+10,3: /turf/template_noop | /area/template_noop
+11,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,3: /turf/template_noop | /area/template_noop
+21,3: /turf/template_noop | /area/template_noop
+22,3: /turf/template_noop | /area/template_noop
+23,3: /turf/template_noop | /area/template_noop
+24,3: /turf/template_noop | /area/template_noop
+25,3: /turf/template_noop | /area/template_noop
+26,3: /turf/template_noop | /area/template_noop
+27,3: /turf/template_noop | /area/template_noop
+28,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /turf/template_noop | /area/template_noop
+6,2: /turf/template_noop | /area/template_noop
+7,2: /turf/template_noop | /area/template_noop
+8,2: /turf/template_noop | /area/template_noop
+9,2: /turf/template_noop | /area/template_noop
+10,2: /turf/template_noop | /area/template_noop
+11,2: /turf/template_noop | /area/template_noop
+12,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,2: /turf/template_noop | /area/template_noop
+21,2: /turf/template_noop | /area/template_noop
+22,2: /turf/template_noop | /area/template_noop
+23,2: /turf/template_noop | /area/template_noop
+24,2: /turf/template_noop | /area/template_noop
+25,2: /turf/template_noop | /area/template_noop
+26,2: /turf/template_noop | /area/template_noop
+27,2: /turf/template_noop | /area/template_noop
+28,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /turf/template_noop | /area/template_noop
+6,1: /turf/template_noop | /area/template_noop
+7,1: /turf/template_noop | /area/template_noop
+8,1: /turf/template_noop | /area/template_noop
+9,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+19,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop
+24,1: /turf/template_noop | /area/template_noop
+25,1: /turf/template_noop | /area/template_noop
+26,1: /turf/template_noop | /area/template_noop
+27,1: /turf/template_noop | /area/template_noop
+28,1: /turf/template_noop | /area/template_noop

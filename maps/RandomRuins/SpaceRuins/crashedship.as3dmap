@@ -1,0 +1,652 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/crashedship.dmm tg 1d99bd7f
+size 48 26 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+18,22: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+19,22: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+20,22: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+12,21: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+13,21: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+14,21: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+15,21: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+16,21: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+17,21: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/crashedship/aft
+18,21: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+19,21: /obj/effect/turf_decal/stripes/end{dir = 1} | /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /turf/open/floor/iron/textured_edge{dir = 1} | /area/ruin/space/has_grav/crashedship/aft
+20,21: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/crashedship/aft
+12,20: /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 9} | /obj/effect/turf_decal/trimline/brown/corner | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+13,20: /obj/machinery/porta_turret{dir = 8; installation = /obj/item/gun/energy/lasercannon} | /obj/effect/mapping_helpers/atom_injector/obj_flag{inject_flags = 1; target_type = /obj/machinery/porta_turret} | /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/brown/line | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+14,20: /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/brown/line | /obj/machinery/light/small/directional/south | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+15,20: /obj/machinery/porta_turret{dir = 8; installation = /obj/item/gun/energy/lasercannon} | /obj/effect/mapping_helpers/atom_injector/obj_flag{inject_flags = 1; target_type = /obj/machinery/porta_turret} | /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/brown/line | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+16,20: /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/brown/line | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+17,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+18,20: /obj/effect/turf_decal/delivery/white{color = "#52B4E9"} | /obj/structure/closet/emcloset/anchored | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/aft
+19,20: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/light/small/directional/east | /turf/open/floor/iron/textured | /area/ruin/space/has_grav/crashedship/aft
+20,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+23,20: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+28,20: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+29,20: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+30,20: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+31,20: /obj/item/stack/rods | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+32,20: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+12,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+13,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+14,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+15,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+16,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+17,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+18,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+19,19: /obj/effect/turf_decal/stripes/end | /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/iron/textured_edge | /area/ruin/space/has_grav/crashedship/aft
+20,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+21,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+22,19: /obj/item/shard | /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+24,19: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+25,19: /obj/structure/lattice/catwalk | /obj/item/shard{icon_state = "medium"} | /turf/template_noop | /area/space/nearstation
+26,19: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+27,19: /obj/item/shard | /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+28,19: /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 9} | /obj/effect/turf_decal/trimline/brown/corner | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+29,19: /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/brown/line | /obj/machinery/porta_turret{dir = 8; installation = /obj/item/gun/energy/lasercannon} | /obj/effect/mapping_helpers/atom_injector/obj_flag{inject_flags = 1; target_type = /obj/machinery/porta_turret} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+30,19: /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/brown/line | /obj/machinery/light/small/directional/east | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+31,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/fore
+32,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/fore
+11,18: /turf/template_noop | /area/space/nearstation
+12,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,18: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/crashedship/aft
+14,18: /obj/structure/reagent_dispensers/water_cooler | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/white/corner{dir = 8} | /area/ruin/space/has_grav/crashedship/aft
+15,18: /obj/machinery/light/broken/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+16,18: /obj/effect/turf_decal/siding/white{dir = 4} | /obj/item/kirbyplants/organic/plant21 | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+17,18: /obj/effect/turf_decal/delivery | /obj/machinery/power/apc/auto_name/directional/north | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/crashedship/aft
+18,18: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate/large | /obj/structure/fluff/broken_canister_frame | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/crashedship/aft
+19,18: /obj/effect/turf_decal/loading_area | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/crashedship/aft
+20,18: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/crate_abandoned | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/crashedship/aft
+21,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+22,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+23,18: /obj/structure/grille/broken | /obj/effect/decal/cleanable/glass | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+24,18: /obj/structure/lattice | /obj/item/shard{icon_state = "small"} | /turf/template_noop | /area/space
+25,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+26,18: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/midship
+27,18: /obj/structure/grille/broken | /obj/effect/decal/cleanable/glass | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+28,18: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+29,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+30,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+31,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/fore
+32,18: /obj/effect/turf_decal/trimline/white/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/white/line | /obj/machinery/computer{dir = 4} | /turf/open/floor/iron/airless{icon_state = "podfloor_dark"} | /area/ruin/space/has_grav/crashedship/fore
+11,17: /obj/machinery/power/shuttle_engine/large{dir = 8} | /turf/template_noop | /area/space/nearstation
+12,17: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,17: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/crashedship/aft
+14,17: /obj/structure/chair{dir = 4} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/white/corner{dir = 8} | /area/ruin/space/has_grav/crashedship/aft
+15,17: /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+16,17: /obj/effect/turf_decal/siding/white/corner{dir = 4} | /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+17,17: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/structure/cable | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+18,17: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+19,17: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+20,17: /obj/effect/turf_decal/siding/white{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+21,17: /obj/effect/turf_decal/siding/white/corner{dir = 1} | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron/edge{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+22,17: /obj/machinery/door/firedoor/closed | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/door/airlock/public/glass{name = "Entry Hall"} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/crashedship/aft
+23,17: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+24,17: /obj/effect/decal/cleanable/glass | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+25,17: /obj/machinery/light/broken/directional/north | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+26,17: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+27,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+28,17: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+29,17: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north{environ = 0} | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+30,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+31,17: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/firelock_frame | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space/has_grav/crashedship/fore
+32,17: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/fore
+9,16: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/crashedship/aft
+10,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+11,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+12,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+13,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+14,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+15,16: /obj/effect/turf_decal/trimline/neutral/line | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+16,16: /obj/effect/turf_decal/trimline/neutral/line | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+17,16: /obj/effect/turf_decal/trimline/neutral/filled/corner | /obj/effect/turf_decal/trimline/neutral/corner{dir = 8} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+18,16: /obj/effect/turf_decal/trimline/neutral/filled/warning | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+19,16: /obj/effect/turf_decal/trimline/neutral/filled/shrink_ccw | /obj/structure/cable | /obj/machinery/light/broken/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+20,16: /obj/effect/turf_decal/trimline/neutral/line | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+21,16: /obj/effect/turf_decal/trimline/neutral/filled/shrink_cw | /obj/structure/cable | /turf/open/floor/iron/edge{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+22,16: /obj/machinery/door/firedoor/closed | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/door/airlock/public/glass{name = "Entry Hall"} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/crashedship/aft
+23,16: /obj/effect/turf_decal/trimline/neutral/filled/line | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+24,16: /obj/effect/turf_decal/siding/blue/corner | /obj/effect/turf_decal/trimline/neutral/filled/line | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+25,16: /obj/effect/turf_decal/siding/blue | /obj/effect/turf_decal/trimline/neutral/filled/line | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+26,16: /obj/effect/turf_decal/siding/blue | /obj/effect/turf_decal/trimline/neutral/filled/line | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+27,16: /obj/effect/turf_decal/siding/blue | /obj/effect/turf_decal/trimline/neutral/filled/line | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+28,16: /obj/effect/turf_decal/siding/blue/corner{dir = 8} | /obj/effect/turf_decal/trimline/neutral/filled/shrink_ccw | /obj/structure/cable | /obj/machinery/light/broken/directional/south | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+29,16: /obj/effect/turf_decal/trimline/neutral/line | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+30,16: /obj/effect/turf_decal/trimline/neutral/filled/shrink_cw | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+31,16: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/door_assembly/door_assembly_com | /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space/has_grav/crashedship/fore
+32,16: /obj/machinery/power/apc/auto_name/directional/south | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/fore
+8,15: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,15: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/crashedship/aft
+10,15: /obj/effect/turf_decal/trimline/blue/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/blue/line | /obj/effect/spawner/random/structure/tank_holder | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/crashedship/aft
+11,15: /obj/effect/turf_decal/trimline/blue/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/blue/line | /obj/machinery/atmospherics/components/unary/portables_connector/layer4 | /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/crashedship/aft
+12,15: /obj/effect/turf_decal/trimline/blue/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/blue/line | /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/crashedship/aft
+13,15: /obj/effect/turf_decal/trimline/blue/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/blue/line | /obj/structure/closet/firecloset | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/crashedship/aft
+14,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+15,15: /obj/machinery/door/firedoor/closed | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/door/airlock/public/glass{name = "Entry Hall"} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/crashedship/aft
+16,15: /obj/machinery/door/firedoor/closed | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/door/airlock/public/glass{name = "Entry Hall"} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/crashedship/aft
+17,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+18,15: /obj/structure/table/reinforced | /obj/machinery/door/window/right | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/crashedship/aft
+19,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+20,15: /obj/machinery/door/airlock/security/glass{name = "Security Checkpoint"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/iron | /area/ruin/space/has_grav/crashedship/aft
+21,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+22,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+23,15: /obj/structure/door_assembly/door_assembly_mhatch | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+24,15: /obj/effect/spawner/random/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+25,15: /obj/structure/closet | /obj/item/dice/d6 | /obj/effect/turf_decal/tile/neutral/opposingcorners{dir = 1} | /turf/open/floor/iron/checker/airless | /area/ruin/space/has_grav/crashedship/midship
+26,15: /obj/structure/lattice | /obj/structure/disposalpipe/broken{dir = 4} | /turf/template_noop | /area/space
+27,15: /obj/machinery/disposal/bin | /obj/structure/disposalpipe/trunk{dir = 8} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+28,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+29,15: /obj/structure/cable | /obj/machinery/door/airlock/command{emergency = 1; name = "E.V.A. Storage"} | /obj/effect/mapping_helpers/airlock/access/all/command/eva | /turf/open/floor/iron/white/corner | /area/ruin/space/has_grav/crashedship/midship
+30,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+31,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+32,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/fore
+8,14: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,14: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/crashedship/aft
+10,14: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/crashedship/aft
+11,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /turf/open/floor/catwalk_floor | /area/ruin/space/has_grav/crashedship/aft
+12,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/item/gps/spaceruin | /turf/open/floor/catwalk_floor | /area/ruin/space/has_grav/crashedship/aft
+13,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/crashedship/aft
+14,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/machinery/door/airlock/grunge{name = "Emergency Supplies"} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/crashedship/aft
+15,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/side/airless{dir = 9} | /area/ruin/space/has_grav/crashedship/aft
+16,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/side/airless{dir = 5} | /area/ruin/space/has_grav/crashedship/aft
+17,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+18,14: /obj/item/chair | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron/dark/side/airless{dir = 1} | /area/ruin/space/has_grav/crashedship/aft
+19,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+20,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+21,14: /obj/structure/frame/machine | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+22,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+23,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+25,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+26,14: /obj/structure/girder/displaced | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+27,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+28,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+29,14: /obj/structure/cable | /obj/machinery/light/warm/directional/west | /turf/open/floor/iron/white/side{dir = 4} | /area/ruin/space/has_grav/crashedship/midship
+30,14: /obj/machinery/suit_storage_unit/open | /obj/effect/turf_decal/siding/thinplating_new/light{dir = 8} | /turf/open/floor/engine | /area/ruin/space/has_grav/crashedship/midship
+31,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+32,14: /obj/item/kirbyplants | /turf/open/floor/wood/tile | /area/ruin/space/has_grav/crashedship/fore
+8,13: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,13: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/engine/airless | /area/ruin/space/has_grav/crashedship/aft
+10,13: /obj/effect/turf_decal/trimline/blue/filled/warning | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/crashedship/aft
+11,13: /obj/effect/turf_decal/trimline/blue/filled/warning | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/structure/table | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /obj/effect/spawner/random/maintenance/two | /obj/machinery/light/small/broken/directional/south | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/crashedship/aft
+12,13: /obj/effect/turf_decal/trimline/blue/filled/warning | /obj/effect/turf_decal/trimline/blue/line{dir = 1} | /obj/structure/table | /obj/item/door_seal | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/crashedship/aft
+13,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+14,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+15,13: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/side/airless{dir = 8} | /area/ruin/space/has_grav/crashedship/aft
+16,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/side/airless{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+17,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+18,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,13: /obj/item/stack/ore/glass | /turf/template_noop | /area/space/nearstation
+20,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,13: /obj/item/stack/cable_coil/cut | /turf/template_noop | /area/space/nearstation
+22,13: /obj/item/stack/ore/glass | /turf/template_noop | /area/space/nearstation
+23,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+29,13: /obj/structure/cable | /turf/open/floor/iron/white/side{dir = 4} | /area/ruin/space/has_grav/crashedship/midship
+30,13: /obj/effect/turf_decal/siding/thinplating_new/light{dir = 8} | /obj/machinery/suit_storage_unit/standard_unit | /turf/open/floor/engine | /area/ruin/space/has_grav/crashedship/midship
+31,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+32,13: /obj/structure/table/wood | /obj/item/paper/fluff/ruins/crashedship/captains_log | /turf/open/floor/wood/tile | /area/ruin/space/has_grav/crashedship/fore
+8,12: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/crashedship/aft
+9,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+10,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+11,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+12,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+13,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+14,12: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/crashedship/aft
+15,12: /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/side/airless{dir = 8} | /area/ruin/space/has_grav/crashedship/aft
+16,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/structure/cable | /obj/machinery/light/broken/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+17,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+18,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,12: /obj/machinery/light/broken/directional/south | /obj/effect/turf_decal/trimline/red/filled/line | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark/side/airless | /area/ruin/space/has_grav/crashedship/aft
+20,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,12: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+23,12: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+24,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,12: /obj/item/stack/tile/wood | /turf/template_noop | /area/space/nearstation
+26,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,12: /obj/effect/spawner/random/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+28,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+29,12: /obj/structure/cable | /obj/machinery/door/airlock/command{emergency = 1; name = "Teleport Access"} | /obj/effect/mapping_helpers/airlock/access/all/command/teleporter | /turf/open/floor/iron/white/side{dir = 6} | /area/ruin/space/has_grav/crashedship/midship
+30,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+31,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+32,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+11,11: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+12,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,11: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+14,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+15,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+16,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+17,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+18,11: /obj/structure/door_assembly/door_assembly_mhatch | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+19,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+20,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+21,11: /obj/structure/girder/displaced | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+22,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+23,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,11: /obj/structure/girder/displaced | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+25,11: /obj/item/stack/cable_coil/cut | /turf/template_noop | /area/space/nearstation
+26,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,11: /obj/structure/door_assembly/door_assembly_com | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+28,11: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/effect/turf_decal/tile/neutral | /turf/open/floor/iron/dark/side/airless{dir = 9} | /area/ruin/space/has_grav/crashedship/midship
+29,11: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/effect/turf_decal/trimline/neutral/filled/end{dir = 1} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+30,11: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/light/cold/directional/north | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron/dark/side/airless{dir = 1} | /area/ruin/space/has_grav/crashedship/midship
+31,11: /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /turf/open/floor/iron/dark/side/airless{dir = 5} | /area/ruin/space/has_grav/crashedship/midship
+32,11: /obj/machinery/computer/teleporter{dir = 8} | /obj/effect/turf_decal/bot_white | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/crashedship/midship
+10,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+13,10: /obj/item/stack/ore/glass | /turf/template_noop | /area/space/nearstation
+14,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+16,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/side/airless{dir = 4} | /area/ruin/space/has_grav/crashedship/aft
+17,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+18,10: /obj/structure/lattice | /turf/template_noop | /area/space
+19,10: /obj/machinery/power/port_gen/pacman/super | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+20,10: /obj/effect/spawner/random/maintenance/four | /obj/structure/closet/crate | /obj/item/grenade/chem_grenade/smart_metal_foam | /obj/item/electronics/airlock | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+21,10: /obj/machinery/power/floodlight | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+22,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+23,10: /obj/item/stack/ore/glass | /turf/template_noop | /area/space/nearstation
+24,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,10: /obj/item/stack/tile/wood | /turf/template_noop | /area/space/nearstation
+27,10: /obj/effect/spawner/random/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+28,10: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /turf/open/floor/iron/dark/side/airless{dir = 8} | /area/ruin/space/has_grav/crashedship/midship
+29,10: /obj/effect/turf_decal/trimline/neutral/filled/line{dir = 8} | /obj/effect/turf_decal/trimline/neutral/filled/line{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+30,10: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+31,10: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 8} | /turf/open/floor/iron/dark/side/airless{dir = 4} | /area/ruin/space/has_grav/crashedship/midship
+32,10: /obj/machinery/teleport/station | /obj/effect/turf_decal/bot_white | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/crashedship/midship
+10,9: /obj/effect/decal/cleanable/glass | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+11,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+12,9: /obj/effect/spawner/random/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+13,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+16,9: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/template_noop | /area/space/nearstation
+17,9: /obj/structure/door_assembly/door_assembly_mhatch | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+18,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+19,9: /obj/structure/grille/broken | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+20,9: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+21,9: /obj/item/stack/cable_coil/cut | /turf/template_noop | /area/space/nearstation
+22,9: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+24,9: /obj/effect/spawner/random/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+25,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,9: /obj/effect/spawner/random/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+27,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+28,9: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron/dark/side/airless{dir = 10} | /area/ruin/space/has_grav/crashedship/midship
+29,9: /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /obj/effect/turf_decal/trimline/neutral/filled/end | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+30,9: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron/dark/side/airless | /area/ruin/space/has_grav/crashedship/midship
+31,9: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/effect/turf_decal/tile/neutral{dir = 1} | /turf/open/floor/iron/dark/side/airless{dir = 6} | /area/ruin/space/has_grav/crashedship/midship
+32,9: /obj/machinery/teleport/hub | /obj/effect/turf_decal/delivery/white | /obj/effect/turf_decal/tile/neutral/opposingcorners | /turf/open/floor/iron/dark/airless | /area/ruin/space/has_grav/crashedship/midship
+3,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+4,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+16,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,8: /obj/effect/spawner/random/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+18,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+19,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+20,8: /obj/effect/spawner/random/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+21,8: /obj/structure/lattice | /turf/template_noop | /area/space
+22,8: /obj/effect/spawner/random/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+23,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+26,8: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+27,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+28,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+29,8: /obj/machinery/door/airlock/command{emergency = 1; name = "Teleport Access"} | /obj/effect/mapping_helpers/airlock/access/all/command/teleporter | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+30,8: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/midship
+31,8: /obj/structure/grille/broken | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+32,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+2,7: /obj/item/stack/ore/glass | /turf/template_noop | /area/space/nearstation
+3,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+4,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+5,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+19,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,7: /obj/item/stack/ore/glass | /turf/template_noop | /area/space/nearstation
+23,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,7: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+25,7: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+26,7: /obj/effect/mob_spawn/corpse/human/laborer | /turf/template_noop | /area/space/nearstation
+27,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,7: /obj/item/light/tube/broken | /turf/template_noop | /area/space/nearstation
+29,7: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+30,7: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+31,7: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+32,7: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/door_assembly/door_assembly_med | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space/has_grav/crashedship/midship
+2,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+3,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+4,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+5,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+6,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+7,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+8,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+19,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/aft
+24,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,6: /obj/item/stack/ore/glass | /turf/template_noop | /area/space/nearstation
+27,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+29,6: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+30,6: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/midship
+31,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+32,6: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/firelock_frame | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/airless | /area/ruin/space/has_grav/crashedship/midship
+1,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+2,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+3,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+4,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+5,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+6,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+7,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+18,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+20,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+21,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/aft
+22,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/midship
+28,5: /obj/structure/grille/broken | /obj/effect/decal/cleanable/glass | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+29,5: /obj/structure/girder/displaced | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+30,5: /obj/structure/girder | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+31,5: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+32,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+3,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+4,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+5,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/small_asteroid
+18,4: /obj/structure/table | /obj/effect/turf_decal/trimline/yellow/filled/end{dir = 8} | /obj/item/screwdriver{pixel_x = 3; pixel_y = -4} | /obj/item/screwdriver{pixel_x = 3; pixel_y = 9} | /obj/item/screwdriver | /obj/item/paper/fluff/ruins/crashedship/scribbled{pixel_x = -7; pixel_y = 2} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/aft
+19,4: /obj/effect/turf_decal/trimline/yellow/filled/line | /obj/effect/turf_decal/trimline/yellow/filled/line{dir = 1} | /obj/structure/table | /obj/item/stock_parts/power_store/cell/lead | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/aft
+20,4: /obj/effect/turf_decal/trimline/yellow/filled/end{dir = 4} | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/aft
+21,4: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+26,4: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+28,4: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+29,4: /obj/effect/turf_decal/trimline/brown/filled/warning{dir = 10} | /obj/effect/turf_decal/trimline/brown/corner{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+30,4: /obj/effect/turf_decal/trimline/brown/filled/warning | /obj/effect/turf_decal/trimline/brown/line{dir = 1} | /obj/machinery/porta_turret{dir = 8; installation = /obj/item/gun/energy/lasercannon} | /obj/effect/mapping_helpers/atom_injector/obj_flag{inject_flags = 1; target_type = /obj/machinery/porta_turret} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+31,4: /obj/effect/turf_decal/trimline/brown/filled/warning | /obj/effect/turf_decal/trimline/brown/line{dir = 1} | /obj/machinery/light/small/directional/east | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/midship
+32,4: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+17,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,3: /obj/item/chair | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+19,3: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/aft
+20,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+32,3: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav/crashedship/midship
+
+[chunk 33 1 1]
+39,26: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,26: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,25: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,25: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,25: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,25: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,25: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,25: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,25: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,24: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,23: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,22: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,21: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,20: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+35,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,20: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,19: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/fore
+34,19: /obj/structure/grille/broken | /obj/item/shard | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/fore
+35,19: /obj/structure/lattice | /obj/item/shard{icon_state = "small"} | /turf/template_noop | /area/space/nearstation
+36,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,19: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,19: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,18: /obj/effect/turf_decal/trimline/white/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/white/line | /obj/structure/chair/office/light{dir = 8} | /obj/item/reagent_containers/cup/glass/bottle/beer/almost_empty{pixel_x = -13; pixel_y = 9} | /turf/open/floor/iron/airless{icon_state = "podfloor_dark"} | /area/ruin/space/has_grav/crashedship/fore
+34,18: /obj/effect/turf_decal/trimline/white/filled/warning{dir = 1} | /obj/effect/turf_decal/trimline/white/line | /obj/structure/frame/computer{anchored = 1; dir = 8} | /obj/item/shard{icon_state = "small"} | /turf/open/floor/iron/airless{icon_state = "podfloor_dark"} | /area/ruin/space/has_grav/crashedship/fore
+35,18: /obj/item/shard{icon_state = "medium"} | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/fore
+36,18: /obj/item/stack/ore/glass | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/fore
+37,18: /obj/item/stack/ore/diamond | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/fore
+38,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,18: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,18: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,17: /obj/item/reagent_containers/cup/glass/bottle/beer/almost_empty{pixel_x = 11; pixel_y = 12} | /obj/effect/decal/cleanable/blood/old | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/fore
+34,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/fore
+35,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/fore
+36,17: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/fore
+37,17: /obj/item/chair | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/fore
+38,17: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/fore
+39,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,17: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+46,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+47,17: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,16: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/crashedship/fore
+34,16: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/fore
+35,16: /obj/machinery/light/broken/directional/south | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/fore
+36,16: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/fore
+37,16: /obj/item/stack/ore/glass | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/fore
+38,16: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+39,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,16: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+46,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+47,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+48,16: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/fore
+34,15: /obj/machinery/door/airlock/command{name = "Captain's Office"} | /obj/effect/mapping_helpers/airlock/access/all/command/captain | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/crashedship/fore
+35,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/fore
+36,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/fore
+37,15: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+38,15: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+39,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,15: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+46,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+47,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+48,15: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,14: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/bamboo | /area/ruin/space/has_grav/crashedship/fore
+34,14: /turf/open/floor/bamboo | /area/ruin/space/has_grav/crashedship/fore
+35,14: /turf/open/floor/bamboo | /area/ruin/space/has_grav/crashedship/fore
+36,14: /turf/open/floor/bamboo | /area/ruin/space/has_grav/crashedship/fore
+37,14: /obj/structure/closet/mini_fridge/grimy | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/fore
+38,14: /obj/item/stack/ore/silver | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+39,14: /obj/item/stack/sheet/mineral/wood | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+40,14: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+41,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+46,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+47,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+48,14: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,13: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/bamboo | /area/ruin/space/has_grav/crashedship/fore
+34,13: /obj/effect/turf_decal/siding/wood{dir = 2} | /turf/open/floor/bamboo | /area/ruin/space/has_grav/crashedship/fore
+35,13: /obj/effect/turf_decal/siding/wood{dir = 2} | /turf/open/floor/bamboo | /area/ruin/space/has_grav/crashedship/fore
+36,13: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/fore
+37,13: /obj/item/stack/ore/glass | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+38,13: /obj/structure/grille/broken | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+39,13: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+40,13: /obj/item/pen/fountain | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+41,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,13: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+46,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+47,13: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+34,12: /obj/structure/table/wood | /obj/effect/spawner/random/decoration | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/crashedship/fore
+35,12: /obj/structure/table_frame/wood | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/crashedship/fore
+36,12: /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/fore
+37,12: /obj/effect/decal/cleanable/blood/old | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+38,12: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+39,12: /obj/item/stack/rods | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+40,12: /obj/item/stack/ore/gold | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+41,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,12: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,12: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+46,12: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+34,11: /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/crashedship/fore
+35,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/fore
+36,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood/parquet | /area/ruin/space/has_grav/crashedship/fore
+37,11: /obj/item/stack/ore/glass | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+38,11: /obj/item/bedsheet/yellow | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+39,11: /turf/closed/mineral/gibtonite | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,11: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,11: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,11: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+34,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,10: /obj/item/stack/ore/glass | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+36,10: /obj/item/stack/rods | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+37,10: /obj/effect/spawner/random/structure/girder | /turf/open/floor/plating | /area/ruin/space/has_grav/crashedship/fore
+38,10: /obj/item/stack/ore/silver | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+39,10: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+40,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,10: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+45,10: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+34,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,9: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+36,9: /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+37,9: /obj/item/stack/ore/gold | /turf/open/misc/asteroid | /area/ruin/space/has_grav/crashedship/fore
+38,9: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+39,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,9: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,9: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+34,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,8: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+36,8: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+37,8: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/fore
+38,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,8: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,8: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,8: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+44,8: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,7: /obj/item/stack/ore/silver | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,7: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,7: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+43,7: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,6: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,6: /turf/closed/mineral/random/high_chance | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,6: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+41,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+42,5: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+38,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+39,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+40,4: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space/has_grav/crashedship/midship
+34,3: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,3: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+36,3: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+37,3: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+33,2: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,2: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,2: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+34,1: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid
+35,1: /turf/closed/mineral/random | /area/ruin/space/has_grav/crashedship/big_asteroid

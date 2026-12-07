@@ -15,6 +15,31 @@ namespace Anomaly.Server.Tests.Client.Tgui;
 public class TguiKitTests
 {
     [Fact]
+    public void TeleportListFiltersEachEditAndSubmitsTheOriginalDestination()
+    {
+        const string data = """{"title":"Teleport","items":["Armory","Arrivals","Bridge","Cargo","Chapel","engineering annex","engineering foyer","Kitchen","Library","Medbay"]}""";
+        var sent = new Sent();
+        var windows = new TguiWindows { SendAct = (w, a, p) => sent.Acts.Add((w, a, p?.ToJson())) };
+        var states = new Dictionary<int, UiWindowState> { [1] = State(1, "ListInputWindow", data) };
+        windows.Sync(states, 1280, 720, 1);
+
+        foreach (var (query, count) in new[] { ("ENG", 2), ("engineering a", 1), ("missing", 0), ("", 10), ("eng", 2) })
+        {
+            ByKey(windows.Top.Content, "search").OnInput(query);
+            Assert.True(windows.Sync(states, 1280, 720, 1));
+            Assert.Equal(count, windows.Top.Content.Walk().Count(n => n.Kind == UiKind.Button && int.TryParse(n.Key, out _)));
+        }
+
+        UiNode choice = ByKey(windows.Top.Content, "1");
+        Assert.Equal("Engineering foyer", choice.Text);
+        choice.OnClick();
+        Assert.True(windows.Sync(states, 1280, 720, 1));
+        Assert.Empty(sent.Acts);
+        ByKey(windows.Top.Content, "search").OnEnter();
+        Assert.Equal((1, "submit", "{\"entry\":\"engineering foyer\"}"), Assert.Single(sent.Acts));
+    }
+
+    [Fact]
     public void WireControlsSendTheColorAndDisablePulsingACutWire()
     {
         var (_, tree, acts) = Render(Wires.Render, Json("{\"wires\":[{\"color\":\"red\",\"cut\":false},{\"color\":\"blue\",\"cut\":true}],\"status\":[\"The test light is on.\"]}"));

@@ -143,10 +143,7 @@ public partial class GameScene
             };
         Vector2? size = _options.WindowSizes.TryGetValue(place, out (int Width, int Height) s) ? new Vector2(s.Width, s.Height) : null;
         _chatWindow.SetGeometry(SavedShare(place), size);
-        if (place == ChatLobbyName || ChatTyping)
-            _chatWindow.Open();
-        else
-            _chatWindow.Close();
+        _chatWindow.SetPlaceOpen(place == ChatLobbyName || ChatTyping);
     }
 
     /// <summary>A window's saved top left (the options' <c>window.NAME</c>) as its share of the screen, or null.</summary>
@@ -174,7 +171,7 @@ public partial class GameScene
     {
         if (action != PlayAction.ChatWindow || _chatWindow == null)
             return false;
-        if (ChatWindowOpen)
+        if (ChatWindowOpen && !_chatWindow.InBar) // DV782: the bar's Chat stays
             _chatWindow.Close();
         else
         {
@@ -189,7 +186,7 @@ public partial class GameScene
     /// <summary>Esc with the window open and its input not focused: the window closes.</summary>
     private bool CloseChatWindow()
     {
-        if (!ChatWindowOpen)
+        if (!ChatWindowOpen || _chatWindow.InBar) // DV782: the bar's Chat stays
             return false;
         _chatWindow.Close();
         return true;

@@ -199,13 +199,14 @@ public sealed class FixtureModelTests
     }
 
     [Theory]
-    [InlineData("sink", "/obj/structure/sink", 1f)]
+    [InlineData("sink", "/obj/structure/sink", .999f)]
     [InlineData("sink_alt", "/obj/structure/sink/kitchen", 1f)]
-    [InlineData("shower", "/obj/machinery/shower", 1.98f)]
+    [InlineData("shower", "/obj/machinery/shower", 1.983f)]
     public void PlumbingFitsBelowTheWallAndItsRearFittingsStayInTheRoom(string state, string type, float top)
     {
         ModelEntry entry = Catalog.Find("icons/obj/watercloset.dmi", state)!;
-        Vector3[] mesh = Build(entry, entry.Parts["model"]).Positions;
+        // the fixture's own parts, without its water (drawn by the water shader) and the washbasin's waste pipe, which runs on into the wall
+        Vector3[] mesh = entry.Parts.Values.Where(p => p.Shader == null && p.Node != "Bent waste pipe").SelectMany(p => Build(entry, p).Positions).ToArray();
         var source = FakeMap.DefaultTypes();
         foreach (string direction in new[] { "north", "south", "east", "west" })
         {
@@ -217,8 +218,8 @@ public sealed class FixtureModelTests
             Vector3 rear = Vector3.Transform(-Vector3.UnitZ, rotation);
             Vector3 origin = new(placed.OffsetX, placed.Height, -placed.OffsetY);
             Vector3[] points = mesh.Select(p => origin + Vector3.Transform(p + entry.Offset, rotation)).ToArray();
-            // The wall face is one metre from the tile centre; leave 5 mm for the rear pipes.
-            Assert.InRange(points.Max(p => Vector3.Dot(p, rear)), .994f, .996f);
+            // The wall face is one metre from the tile centre: the rear fittings stand within 6 mm of it, at most on it.
+            Assert.InRange(points.Max(p => Vector3.Dot(p, rear)), .994f, 1.0f);
             Assert.InRange(points.Max(p => p.Y), top - .001f, top + .001f);
             Assert.All(points, p => Assert.True(p.Y >= 0f));
         }

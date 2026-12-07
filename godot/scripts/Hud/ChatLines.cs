@@ -98,6 +98,8 @@ public partial class ChatLines : Control
             // A long line wraps (at the larger size it would run past the width); the block of the newest line ends at y.
             List<Run> runs = Layout(font, line, chatWidth - 2 * padX, chatSize, lineHeight, ascent, out float height, out float inkWidth);
             float top = y + 20f * kc - gap - padY - height;
+            if (top - padY < ChatPlace.LinesTop(size.Y) && i < Lines.Count - 1) // whole messages only; the newest is always drawn
+                break;
             var linkColour = new Color(0.55f, 0.8f, 1f, line.Alpha);
             var outline = new Color(0, 0, 0, 0.85f * line.Alpha);
             var origin = new Vector2(ChatPlace.LinesLeft(kc) + padX, top);
@@ -124,13 +126,27 @@ public partial class ChatLines : Control
             }
             foreach (Run run in runs)
             {
+                if (run.Style.Hidden)
+                    continue;
+                if (run.Style.Image != null)
+                {
+                    // a picture of the line (icon2html): on the row's bottom, as tg's img.icon
+                    Vector2 picture = PictureSize(run.Style, SizeOf(chatSize, run.Style));
+                    if (ChatText.Pictures?.Invoke(run.Style.Image) is Texture2D texture)
+                        DrawTextureRect(texture, new Rect2(origin + new Vector2(run.At.X, run.Baseline - picture.Y + 3 * kc), picture), false, new Color(1, 1, 1, line.Alpha));
+                    continue;
+                }
                 if (ChatHighlighter.IsMarkBack(run.Style.Bg)) // chat.md 7.3: a highlighted word's faint background (an announcement's box draws its own)
                     DrawRect(new Rect2(origin + run.At, new Vector2(FaceOf(font, run.Style).GetStringSize(run.Text.TrimEnd(), HorizontalAlignment.Left, -1, SizeOf(chatSize, run.Style)).X, lineHeight * Math.Max(1f, run.Style.Scale))), ToColor(run.Style.Bg, line.Alpha));
                 Vector2 at = origin + new Vector2(run.At.X, run.Baseline);
                 Font face = FaceOf(font, run.Style);
                 Color colour = ToColor(run.Style.Rgba, line.Alpha); // M9: tg's chat colours (Shared/Play/ChatStyles)
+                if (run.Style.Effect is ChatStyles.Hypnocolor or ChatStyles.Phobia)
+                    colour = ToColor(ChatStyles.AnimatedColor(run.Style.Effect, Time.GetTicksMsec() / 1000.0), line.Alpha); // _Process redraws while lines show
                 int runSize = SizeOf(chatSize, run.Style);
-                DrawStringOutline(face, at, run.Text, HorizontalAlignment.Left, -1, runSize, Math.Max(1, (int)Math.Round(5 * kc)), outline);
+                // a glow (text-shadow: mansus, cyan) is an outline of its colour in the black one's place
+                DrawStringOutline(face, at, run.Text, HorizontalAlignment.Left, -1, runSize, Math.Max(1, (int)Math.Round((run.Style.Glow != 0 ? 7 : 5) * kc)),
+                    run.Style.Glow != 0 ? ToColor(run.Style.Glow, 0.6f * line.Alpha) : outline);
                 DrawString(face, at, run.Text, HorizontalAlignment.Left, -1, runSize, run.Href != null ? linkColour : colour);
                 if (run.Href == null)
                     continue;
@@ -273,6 +289,8 @@ public partial class ChatLines : Control
     // tg's bold and italic chat text: the chat font emboldened or slanted.
     private Font FaceOf(Font font, ChatStyle style)
     {
+        if (ChatText.OwnFace(style) is Font own)
+            return own; // the chat sheet's families (sans, papyrus, robot, the clown's) and code's monospace
         if (!style.Bold && !style.Italic)
             return font;
         _bold ??= new FontVariation { BaseFont = font, VariationEmbolden = 0.6f };
@@ -317,8 +335,16 @@ public partial class ChatLines : Control
                 ChatStyle style = line.StyleAt(start);
                 Font face = FaceOf(font, style);
                 int size = SizeOf(fontSize, style);
-                float w = face.GetStringSize(piece, HorizontalAlignment.Left, -1, size).X;
-                float inked = face.GetStringSize(piece.TrimEnd(), HorizontalAlignment.Left, -1, size).X;
+                if (style.Effect == ChatStyles.UpsideDown)
+                    piece = ChatStyles.TurnUpsideDown(piece.TrimEnd()) + piece.Substring(piece.TrimEnd().Length);
+                if (style.Separator && (start == 0 || !line.StyleAt(start - 1).Separator))
+                    piece = new string('\u2500', 6) + " " + piece;
+                if (style.Separator && (i >= text.Length || !line.StyleAt(i).Separator))
+                    piece = piece.TrimEnd() + " " + new string('\u2500', 6);
+                float w = style.Image != null ? PictureSize(style, size).X : face.GetStringSize(piece, HorizontalAlignment.Left, -1, size).X;
+                float inked = style.Image != null ? w : face.GetStringSize(piece.TrimEnd(), HorizontalAlignment.Left, -1, size).X;
+                if (style.Hidden)
+                    w = inked = 0;
                 if (x > 0 && x + inked > width)
                 {
                     EndRow();
@@ -341,6 +367,15 @@ public partial class ChatLines : Control
         height = yy;
         inkWidth = ink;
         return runs;
+    }
+
+    // A picture's size on a row: tg's img.icon is the font's height (at least 16 px) and as wide as its proportions say; another its own size.
+    private static Vector2 PictureSize(ChatStyle style, int size)
+    {
+        if (ChatText.Pictures?.Invoke(style.Image) is not Texture2D texture || texture.GetHeight() <= 0)
+            return Vector2.Zero;
+        float height = style.IconSized ? Math.Max(16, size) : texture.GetHeight();
+        return new Vector2(Math.Max(style.IconSized ? 16 : 1, height * texture.GetWidth() / texture.GetHeight()), height);
     }
 
     // D319: a smaller style (a translated line's original) is drawn smaller; a larger one (an OOC line, an announcement's title) larger, its row taller

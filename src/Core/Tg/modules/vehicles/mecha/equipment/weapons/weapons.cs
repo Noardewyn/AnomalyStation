@@ -175,7 +175,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_honker : obj_it
         if (!Dm.truthy(action_checks(target)))
             return null;
         playsound(chassis, Dm.resource("sound/items/airhorn/airhorn.ogg"), 100, TRUE);
-        to_chat(source, "<font color='red' size='5'>HONK</font>");
+        to_chat(source, Dm.text("[]<font color='red' size='5'>HONK</font>", icon2html(this, source)));
         DmList heard = hearers(6, chassis);
         Dm.remove(heard, chassis); // ohearers
         foreach (mob_living_carbon M in Dm.each<mob_living_carbon>(heard))
@@ -354,9 +354,9 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
         {
             harmful = Dm.truthy(harmful) ? 0 : 1;
             if (Dm.truthy(harmful))
-                to_chat(usr, span_warning(I18n.T("Lethal Fisting Enabled.")));
+                to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_warning(I18n.T("Lethal Fisting Enabled."))));
             else
-                to_chat(usr, span_warning(I18n.T("Lethal Fisting Disabled.")));
+                to_chat(usr, Dm.text("[][]", icon2html(this, usr), span_warning(I18n.T("Lethal Fisting Disabled."))));
             return TRUE;
         }
         return dot;
@@ -367,7 +367,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_ballistic_launc
     {
         object dot = await base.action(source, target, modifiers);
         if (Dm.truthy(dot))
-            to_chat(usr, "<font color='red' size='5'>HONK</font>");
+            to_chat(usr, Dm.text("[]<font color='red' size='5'>HONK</font>", icon2html(this, usr)));
         return dot;
     }
 
@@ -453,7 +453,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_weapon_paddy_claw : ob
                 return dot;
             await mobtarget.forceMove(secmech.cargo_hold);
             log_message(Dm.text("Loaded []. Cargo compartment capacity: []", mobtarget, secmech.cargo_hold.cargo_capacity - secmech.cargo_hold.contents.len), LOG_MECHA);
-            to_chat(source, span_notice(I18n.T("[] successfully loaded.", mobtarget)));
+            to_chat(source, Dm.text("[][]", icon2html(this, source), span_notice(I18n.T("[] successfully loaded.", mobtarget))));
             to_chat(mobtarget, span_warning(I18n.T("You have been moved into []. You can attempt to resist out if you wish.", secmech.cargo_hold)));
             if (Dm.truthy(autocuff) && iscarbon(target))
             {

@@ -1,0 +1,267 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/clericden.dmm tg 1d99bd7f
+size 19 18 1
+chunk 32
+default /turf/closed/mineral/random | /area/ruin/space
+
+[chunk 1 1 1]
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/template_noop | /area/template_noop
+3,18: /turf/template_noop | /area/template_noop
+4,18: /turf/template_noop | /area/template_noop
+5,18: /turf/template_noop | /area/template_noop
+6,18: /turf/template_noop | /area/template_noop
+7,18: /turf/template_noop | /area/template_noop
+8,18: /turf/template_noop | /area/template_noop
+9,18: /turf/template_noop | /area/template_noop
+10,18: /turf/template_noop | /area/template_noop
+11,18: /turf/template_noop | /area/template_noop
+12,18: /turf/template_noop | /area/template_noop
+13,18: /turf/template_noop | /area/template_noop
+14,18: /turf/template_noop | /area/template_noop
+15,18: /turf/template_noop | /area/template_noop
+16,18: /turf/template_noop | /area/template_noop
+17,18: /turf/template_noop | /area/template_noop
+19,18: /turf/template_noop | /area/template_noop
+1,17: /turf/template_noop | /area/template_noop
+2,17: /turf/template_noop | /area/template_noop
+3,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,17: /turf/template_noop | /area/template_noop
+8,17: /obj/item/stack/rods{amount = 2} | /obj/item/shard | /turf/open/misc/asteroid/airless | /area/ruin/space
+11,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,17: /turf/template_noop | /area/template_noop
+14,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,17: /turf/template_noop | /area/template_noop
+16,17: /turf/template_noop | /area/template_noop
+1,16: /turf/template_noop | /area/template_noop
+2,16: /turf/template_noop | /area/template_noop
+5,16: /turf/closed/wall | /area/ruin/space
+6,16: /turf/closed/wall/rust | /area/ruin/space
+7,16: /turf/closed/wall/rust | /area/ruin/space
+8,16: /obj/structure/grille/broken | /obj/structure/barricade/wooden/crude | /obj/structure/trap/cult | /obj/effect/decal/cleanable/glass | /turf/open/floor/plating/airless | /area/ruin/space
+9,16: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space
+10,16: /turf/closed/wall | /area/ruin/space
+11,16: /turf/closed/wall/rust | /area/ruin/space
+12,16: /turf/closed/wall/rust | /area/ruin/space
+15,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,16: /obj/item/ectoplasm | /turf/open/misc/asteroid/airless | /area/ruin/space
+17,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,16: /turf/template_noop | /area/template_noop
+1,15: /turf/template_noop | /area/template_noop
+2,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,15: /turf/closed/wall | /area/ruin/space
+6,15: /obj/structure/light_prism | /turf/open/floor/iron/dark/airless | /area/ruin/space
+7,15: /obj/effect/decal/cleanable/blood/drip | /turf/open/floor/plating/airless | /area/ruin/space
+8,15: /turf/open/floor/plating/airless | /area/ruin/space
+9,15: /turf/open/floor/plating/airless | /area/ruin/space
+10,15: /turf/open/floor/plating/airless | /area/ruin/space
+11,15: /obj/structure/light_prism | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,15: /turf/closed/wall/rust | /area/ruin/space
+15,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,15: /turf/template_noop | /area/template_noop
+19,15: /turf/template_noop | /area/template_noop
+1,14: /turf/template_noop | /area/template_noop
+2,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,14: /turf/closed/wall/rust | /area/ruin/space
+6,14: /obj/structure/closet/crate/coffin | /obj/item/gps/spaceruin | /turf/open/floor/iron/dark/airless | /area/ruin/space
+7,14: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+8,14: /obj/structure/table/wood/fancy | /obj/item/reagent_containers/cup/glass/bottle/holywater | /turf/open/floor/carpet/airless | /area/ruin/space
+9,14: /obj/structure/table/wood/fancy | /obj/item/melee/cleric_mace | /turf/open/floor/carpet/airless | /area/ruin/space
+10,14: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+11,14: /obj/structure/closet/crate/coffin | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,14: /turf/closed/wall | /area/ruin/space
+15,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,14: /turf/template_noop | /area/template_noop
+19,14: /turf/template_noop | /area/template_noop
+1,13: /turf/template_noop | /area/template_noop
+2,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,13: /turf/closed/wall | /area/ruin/space
+6,13: /turf/closed/wall/rust | /area/ruin/space
+7,13: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+8,13: /obj/effect/decal/cleanable/shreds | /turf/open/floor/carpet/airless | /area/ruin/space
+9,13: /obj/effect/decal/cleanable/shreds | /obj/effect/decal/remains/human | /obj/item/disk/design_disk/cleric_mace | /obj/structure/trap/cult | /turf/open/floor/carpet/airless | /area/ruin/space
+10,13: /obj/effect/decal/cleanable/shreds | /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+11,13: /turf/closed/wall | /area/ruin/space
+12,13: /turf/closed/wall | /area/ruin/space
+14,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,13: /turf/template_noop | /area/template_noop
+1,12: /turf/template_noop | /area/template_noop
+2,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,12: /turf/closed/wall/rust | /area/ruin/space
+6,12: /obj/structure/bonfire | /turf/open/floor/iron/dark/airless | /area/ruin/space
+7,12: /turf/open/floor/carpet/royalblue/airless | /area/ruin/space
+8,12: /turf/open/floor/carpet/airless | /area/ruin/space
+9,12: /obj/effect/decal/cleanable/blood/splatter | /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/shreds | /turf/open/floor/carpet/airless | /area/ruin/space
+10,12: /turf/open/floor/carpet/royalblue/airless | /area/ruin/space
+11,12: /obj/structure/bonfire | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,12: /turf/closed/wall/rust | /area/ruin/space
+15,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,12: /turf/template_noop | /area/template_noop
+1,11: /turf/template_noop | /area/template_noop
+2,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,11: /obj/effect/spawner/structure/window | /turf/open/floor/plating/airless | /area/ruin/space
+6,11: /turf/open/floor/plating/airless | /area/ruin/space
+7,11: /obj/effect/decal/cleanable/blood/drip | /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+8,11: /turf/open/floor/carpet/airless | /area/ruin/space
+9,11: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/carpet/airless | /area/ruin/space
+10,11: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+11,11: /obj/item/paper/fluff/ruins/clericsden/contact | /turf/open/floor/plating/airless | /area/ruin/space
+12,11: /obj/effect/spawner/structure/window | /obj/structure/barricade/wooden/crude | /turf/open/floor/plating/airless | /area/ruin/space
+15,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,11: /turf/template_noop | /area/template_noop
+1,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+2,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,10: /turf/closed/wall | /area/ruin/space
+6,10: /turf/closed/wall/rust | /area/ruin/space
+7,10: /obj/structure/table/wood | /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+8,10: /turf/open/floor/carpet/airless | /area/ruin/space
+9,10: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/carpet/airless | /area/ruin/space
+10,10: /obj/structure/table/wood | /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+11,10: /turf/closed/wall/rust | /area/ruin/space
+12,10: /turf/closed/wall | /area/ruin/space
+14,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,10: /mob/living/basic/construct/proteon | /turf/open/misc/asteroid/airless | /area/ruin/space
+18,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,10: /turf/template_noop | /area/template_noop
+2,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,9: /turf/closed/wall | /area/ruin/space
+6,9: /obj/structure/bonfire | /turf/open/floor/iron/dark/airless | /area/ruin/space
+7,9: /obj/structure/chair/wood{dir = 1} | /turf/open/floor/carpet/royalblue/airless | /area/ruin/space
+8,9: /obj/effect/decal/remains/human | /obj/structure/trap/cult | /turf/open/floor/carpet/airless | /area/ruin/space
+9,9: /obj/effect/decal/cleanable/blood/tracks | /mob/living/basic/construct/proteon/hostile | /turf/open/floor/carpet/airless | /area/ruin/space
+10,9: /obj/structure/chair/wood{dir = 1} | /turf/open/floor/carpet/royalblue/airless | /area/ruin/space
+11,9: /obj/structure/bonfire | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,9: /turf/closed/wall | /area/ruin/space
+15,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,9: /turf/template_noop | /area/template_noop
+1,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+2,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,8: /turf/closed/wall | /area/ruin/space
+6,8: /turf/open/floor/plating/airless | /area/ruin/space
+7,8: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+8,8: /turf/open/floor/carpet/airless | /area/ruin/space
+9,8: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/carpet/airless | /area/ruin/space
+10,8: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+11,8: /obj/item/flashlight/flare/torch | /turf/open/floor/plating/airless | /area/ruin/space
+12,8: /turf/closed/wall | /area/ruin/space
+14,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,8: /turf/template_noop | /area/template_noop
+1,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,7: /turf/closed/wall | /area/ruin/space
+6,7: /turf/closed/wall/rust | /area/ruin/space
+7,7: /obj/structure/table/wood | /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+8,7: /turf/open/floor/carpet/airless | /area/ruin/space
+9,7: /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/carpet/airless | /area/ruin/space
+10,7: /obj/structure/table/wood | /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+11,7: /turf/closed/wall/rust | /area/ruin/space
+12,7: /turf/closed/wall/rust | /area/ruin/space
+14,7: /obj/item/book/bible | /obj/effect/decal/cleanable/blood | /turf/open/misc/asteroid/airless | /area/ruin/space
+15,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,7: /turf/template_noop | /area/template_noop
+1,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+2,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,6: /turf/closed/wall | /area/ruin/space
+6,6: /turf/open/floor/plating/airless | /area/ruin/space
+7,6: /obj/structure/chair/wood{dir = 1} | /turf/open/floor/carpet/royalblue/airless | /area/ruin/space
+8,6: /turf/open/floor/carpet/airless | /area/ruin/space
+9,6: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/carpet/airless | /area/ruin/space
+10,6: /obj/structure/chair/wood{dir = 1} | /turf/open/floor/carpet/royalblue/airless | /area/ruin/space
+11,6: /turf/open/floor/plating/airless | /area/ruin/space
+12,6: /turf/closed/wall/rust | /area/ruin/space
+15,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,6: /turf/template_noop | /area/template_noop
+1,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+2,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,5: /turf/closed/wall | /area/ruin/space
+6,5: /obj/structure/rack | /obj/item/tank/internals/emergency_oxygen | /obj/item/clothing/mask/breath | /turf/open/floor/iron/dark/airless | /area/ruin/space
+7,5: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+8,5: /turf/open/floor/carpet/airless | /area/ruin/space
+9,5: /obj/effect/decal/cleanable/blood/tracks | /obj/structure/trap/cult | /turf/open/floor/carpet/airless | /area/ruin/space
+10,5: /turf/open/floor/carpet/royalblack/airless | /area/ruin/space
+11,5: /obj/structure/rack | /obj/item/tank/internals/emergency_oxygen | /obj/item/clothing/mask/breath | /turf/open/floor/iron/dark/airless | /area/ruin/space
+12,5: /turf/closed/wall | /area/ruin/space
+15,5: /obj/effect/decal/cleanable/blood/drip | /turf/open/misc/asteroid/airless | /area/ruin/space
+18,5: /turf/template_noop | /area/template_noop
+19,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+5,4: /turf/closed/wall/rust | /area/ruin/space
+6,4: /turf/closed/wall | /area/ruin/space
+7,4: /obj/structure/light_prism | /turf/open/floor/plating/airless | /area/ruin/space
+8,4: /obj/effect/decal/cleanable/blood/drip | /turf/open/floor/carpet/airless | /area/ruin/space
+9,4: /obj/effect/decal/cleanable/blood/footprints | /obj/effect/decal/cleanable/blood/tracks | /turf/open/floor/carpet/airless | /area/ruin/space
+10,4: /obj/structure/light_prism | /turf/open/floor/plating/airless | /area/ruin/space
+11,4: /turf/closed/wall/rust | /area/ruin/space
+12,4: /turf/closed/wall | /area/ruin/space
+15,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,4: /turf/template_noop | /area/template_noop
+19,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,3: /turf/closed/wall/rust | /area/ruin/space
+7,3: /turf/closed/wall/rust | /area/ruin/space
+8,3: /obj/machinery/door/airlock/wood | /turf/open/floor/plating/airless | /area/ruin/space
+9,3: /obj/effect/decal/cleanable/blood/tracks | /obj/machinery/door/airlock/wood | /turf/open/floor/plating/airless | /area/ruin/space
+10,3: /turf/closed/wall | /area/ruin/space
+11,3: /turf/closed/wall | /area/ruin/space
+14,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,3: /turf/template_noop | /area/template_noop
+18,3: /turf/template_noop | /area/template_noop
+19,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,2: /turf/closed/wall | /area/ruin/space
+8,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,2: /obj/effect/decal/remains/human | /obj/item/paper/fluff/ruins/clericsden/warning | /turf/open/misc/asteroid/airless | /area/ruin/space
+10,2: /turf/closed/wall/rust | /area/ruin/space
+13,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,2: /obj/effect/decal/cleanable/blood/drip | /turf/open/misc/asteroid/airless | /area/ruin/space
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/template_noop | /area/template_noop
+17,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /turf/template_noop | /area/template_noop
+6,1: /turf/template_noop | /area/template_noop
+7,1: /turf/template_noop | /area/template_noop
+8,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,1: /obj/effect/decal/cleanable/blood/drip | /turf/open/misc/asteroid/airless | /area/ruin/space
+10,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop

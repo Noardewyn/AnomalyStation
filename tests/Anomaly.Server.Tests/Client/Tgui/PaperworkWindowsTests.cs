@@ -33,7 +33,7 @@ public class PaperworkWindowsTests
         UiNode page = ByKey(tree, "page");
         Assert.Contains("<h1><b>Orders</b></h1>", page.TextValue);
         Assert.Contains("Buy <b>milk</b> and [___].", page.TextValue);
-        Assert.Contains("• one", page.TextValue);
+        Assert.Contains("<ul><li>one</li>", page.TextValue); // the page bullets or numbers the items (HtmlText.ToPage)
         Assert.Contains("color:#0000FF", page.TextValue);
         UiNode stamp = ByKey(tree, "stamp:0");
         Assert.Equal((PaperSheet.StampIcon, "paper_stamp-cap", 40.0, 60.0, 12.0), (stamp.DmIcon, stamp.DmIconState, stamp.PosX, stamp.PosY, stamp.Rotation));
@@ -79,6 +79,22 @@ public class PaperworkWindowsTests
         var (_, tree, _, _) = Render(PaperSheet.Render, "PaperSheet", json);
         Assert.Contains("[<span style=\"color:#000000;font-weight: bold;font-style: italic;\">Jane Doe</span>]", ByKey(tree, "page").TextValue);
         Assert.Equal("Fields <b>a</b> <i>b</i> “q”—[__]", PaperSheet.MarkdownToHtml("Fields **a** _b_ \"q\"---[__]").Replace("<p>", "").Replace("</p>", ""));
+    }
+
+    [Fact]
+    public void A_book_shows_its_html_as_lines_on_a_white_page()
+    {
+        // tg's hydroponics manual is one line of html (manuals.dm:15): its heading, paragraph and list items are lines apart
+        var (_, tree, _, _) = Render(MarkdownViewer.Render, "MarkdownViewer",
+            "{\"title\":\"The Human Harvest\",\"author\":\"Farmer John\",\"content\":\"<h3>Growing Humans</h3>Why grow humans?<p><ol><li>Find a dead person.</li><li>Take a blood sample.</li></ol>\"}");
+        UiNode page = ByKey(tree, "page");
+        Assert.Equal((UiKind.PaperPage, "#FFFFFF"), (page.Kind, page.Background));
+        Assert.Equal("Growing Humans\nWhy grow humans?\n1. Find a dead person.\n2. Take a blood sample.", Anomaly.Client.Shared.HtmlText.ToPlain(page.TextValue));
+        // the heading is bold and larger, and no text keeps the chat's light blue on the white page
+        var spans = new List<Anomaly.Client.Shared.ChatSpan>();
+        Anomaly.Client.Shared.HtmlText.ToPlain(page.TextValue, null, spans);
+        Assert.Contains(spans, s => s.Style.Bold && s.Style.Scale > 1f && s.Start == 0);
+        Assert.DoesNotContain(spans, s => s.Style.Rgba == Anomaly.Client.Shared.ChatStyles.Base.Rgba);
     }
 
     [Fact]

@@ -192,11 +192,11 @@ public partial class obj_cascade_portal : obj
                 span_hear(I18n.T("You hear a loud crack as a distortion passes through you.")));
 
             DmList arrival_turfs = get_area_turfs(typeof(area_centcom_central_command_areas_evacuation)) as DmList;
-            // GAP(lead): D108 loads no CentCom level (DV190: its docks are stand-ins in reservations), so its evacuation area has no
-            // turf, where tg's do-while below would pick forever: the living one stays where the rift is (the CentCom level, M10+)
+            // A world without the CentCom level (the test rooms, a maps folder without CentCom.dmm) has no evacuation turf, where
+            // tg's do-while below would pick forever: the living one stays where the rift is
             if (!Dm.truthy(length(arrival_turfs)))
             {
-                Dm.Deferred("code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160", "consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)");
+                Dm.Deferred("code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160", "consume: the rift's arrival at CentCom's evacuation area (no CentCom level in this world)");
                 return;
             }
             turf arrival_turf = null;

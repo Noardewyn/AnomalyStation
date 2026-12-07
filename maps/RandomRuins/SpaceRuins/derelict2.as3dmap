@@ -1,0 +1,124 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/derelict2.dmm tg 1d99bd7f
+size 17 17 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+8,17: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,17: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,17: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation
+8,16: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,16: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,16: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation
+8,15: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,15: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,15: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation
+8,14: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,14: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,14: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation
+7,13: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+8,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+9,13: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+11,13: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+6,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+7,12: /obj/machinery/light/small/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+8,12: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+9,12: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,12: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+11,12: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+12,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+5,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+6,11: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+7,11: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+8,11: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+9,11: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,11: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+11,11: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+12,11: /obj/machinery/light/small/directional/east | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+13,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+1,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+2,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+3,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+4,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+5,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+6,10: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+7,10: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+8,10: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+9,10: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,10: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+11,10: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+12,10: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+13,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+14,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+15,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+16,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+17,10: /obj/structure/window/reinforced/spawner/directional/south | /turf/template_noop | /area/space/nearstation
+1,9: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+2,9: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+3,9: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+4,9: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+5,9: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+6,9: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+7,9: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+8,9: /obj/structure/chair{dir = 4} | /obj/effect/decal/remains/human | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+9,9: /obj/structure/table | /obj/item/flashlight/flare/candle{pixel_y = 5} | /obj/item/plate{pixel_x = 10} | /obj/item/plate{pixel_x = -10} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,9: /obj/structure/chair{dir = 8} | /obj/effect/decal/remains/human | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+11,9: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+12,9: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+13,9: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+14,9: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+15,9: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+16,9: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+17,9: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+1,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+2,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+3,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+4,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+5,8: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+6,8: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+7,8: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+8,8: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+9,8: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,8: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+11,8: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+12,8: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+13,8: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+14,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+15,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+16,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+17,8: /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/space/nearstation
+5,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+6,7: /obj/machinery/light/small/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+7,7: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+8,7: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+9,7: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,7: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+11,7: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+12,7: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+13,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+6,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+7,6: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+8,6: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+9,6: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,6: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+11,6: /obj/machinery/light/small/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+12,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+7,5: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+8,5: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+9,5: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/dinner_for_two
+10,5: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+11,5: /turf/closed/wall | /area/ruin/space/has_grav/powered/dinner_for_two
+8,4: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,4: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,4: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation
+8,3: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,3: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,3: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation
+8,2: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,2: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,2: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation
+8,1: /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/space/nearstation
+9,1: /obj/machinery/door/airlock/external/ruin | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/dinner_for_two
+10,1: /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/space/nearstation

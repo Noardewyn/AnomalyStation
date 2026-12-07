@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Anomaly.Client.Hud;
 using Anomaly.Client.Shared;
@@ -9,7 +10,8 @@ namespace Anomaly.Client;
 // player has the actions; using one is tg's click on its action button.
 public partial class GameScene
 {
-    private readonly ActionSlots _actionSlots = new();
+    private readonly ActionSlots _upstreamSlots = new(), _dockedSlots = new() { PageLimit = ActionSlots.Pages };
+    private ActionSlots _actionSlots => _options.Hud.Layout == HudLayoutKind.Docked ? _dockedSlots : _upstreamSlots;
     private ActionsView _actionsView;
 
     // An open actions menu is a window of the player's: it frees the cursor while open (MouseOwner) and Esc closes it.
@@ -21,6 +23,9 @@ public partial class GameScene
         ui.AddChild(_actionsView);
         _actionsView.Use += UseAction;
     }
+
+    /// <summary>DV792: the PDA's own action (tg's /datum/action/item_action/toggle_computer_light, datums/actions/items/toggles.dm).</summary>
+    private const string PdaLightAction = "Toggle Flashlight";
 
     // tg's click on the action button (action_button/Click: the server checks it is the player's and usable)
     private void UseAction(long button)
@@ -48,6 +53,10 @@ public partial class GameScene
     private void UpdateActionSlots()
     {
         ReplicaWorld replica = _feed.Replica;
+        // DV792: the PDA's light (tg's toggle_computer_light, "Toggle Flashlight") takes slot 1 of page 1 when it comes, only in the docked layout:
+        // the upstream layout keeps its nine slots, filled in tg's order
+        bool docked = _options.Hud.Layout == HudLayoutKind.Docked;
+        _actionSlots.Reserved = docked ? replica.Actions?.Buttons.FirstOrDefault(b => b.Name == PdaLightAction).Button ?? 0 : 0;
         _actionSlots.Sync(ActionSlots.Drawable(replica.Actions, replica.Screen));
         _hudLayer.Actions = replica.Actions;
         _hudLayer.ActionSlots = _actionSlots;
@@ -60,6 +69,9 @@ public partial class GameScene
             return;
         Vector2 size = GetViewport().GetVisibleRect().Size;
         _actionsView.AllSlots = _options.Hud.ActionRow; // DV795
+        // DV792: the page control at the row's end
+        _actionsView.Pager = _hudLayer.ActionPager;
+        (_actionsView.EmptySlotArt, _actionsView.PagerUp, _actionsView.PagerDown) = _hudLayer.ActionRowArt;
         _actionsView.Frame(_feed.Replica, _dragTextures, _actionSlots, _hudLayer.ActionRow, _hudLayer.ActionCell, _hudLayer.ActionUnit,
             _options.HudMetricsAt(size.X, size.Y), _feed.Replica.Tick, now, _options);
     }

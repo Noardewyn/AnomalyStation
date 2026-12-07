@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps K1 (D327): the whole file: the Transform power, the flesh disguise items the changeling grows in its profile's slots
 // (reabsorbed by hand), the flesh ID with its security HUD job icon, and the changeling's disguise menu (select_dna, a radial
-// menu of its profiles' snapshots with the "Drop Flesh Disguise" choice; check_menu). The flesh ID's flattened picture in the chat
-// (getFlatIcon, icon2html) is the presentation's chat icons (not-translated.md 187). The var blocks are generated (D111).
+// menu of its profiles' snapshots with the "Drop Flesh Disguise" choice; check_menu). The var blocks are generated (D111).
 
 // tg: code/modules/antagonists/changeling/powers/transform.dm:1
 public partial class datum_action_changeling_transform : datum_action_changeling
@@ -257,16 +256,16 @@ public partial class obj_item_changeling_id : obj_item_changeling
     public override object get_id_examine_strings(mob user = null)
     {
         object dot = base.get_id_examine_strings(user);
-        // . += list("[icon2html(get_cached_flat_icon(), user, extra_classes = "hugeicon")]"): the ID's picture in the chat line
-        Dm.Deferred("code/modules/antagonists/changeling/powers/transform.dm:167", "get_id_examine_strings: icon2html of the flesh ID's flat icon (the 3D client's chat is text: the chat icons)");
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
         return dot;
     }
 
     // tg: code/modules/antagonists/changeling/powers/transform.dm:169
     public override object get_examine_icon(mob user = null)
     {
-        Dm.Deferred("code/modules/antagonists/changeling/powers/transform.dm:170", "get_examine_icon: icon2html of the flesh ID's flat icon (the 3D client's chat is text: the chat icons)");
-        return null;
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        return icon2html(this, user);
     }
 }
 

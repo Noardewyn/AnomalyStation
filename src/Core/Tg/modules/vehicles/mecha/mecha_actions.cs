@@ -340,7 +340,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module : 
             if (picked_item == null || !Dm.@in(picked_item, cargo_hold.contents))
                 return null;
 
-            to_chat(chassis.occupants, span_notice(I18n.T("You unload [].", picked_item)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(cargo_hold, chassis.occupants), span_notice(I18n.T("You unload [].", picked_item))));
             await picked_item.forceMove(cargo_hold.drop_location() as atom);
             if (picked_item == chassis.ore_box)
                 chassis.ore_box = null;
@@ -353,7 +353,7 @@ public partial class datum_action_vehicle_sealed_mecha_equipment_cargo_module : 
         if (cargo_hold.contents.Count != 0)
         {
             atom_movable first_item = cargo_hold.contents[1] as atom_movable;
-            to_chat(chassis.occupants, span_notice(I18n.T("You unload [].", first_item)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(cargo_hold, chassis.occupants), span_notice(I18n.T("You unload [].", first_item))));
             await first_item.forceMove(cargo_hold.drop_location() as atom);
             if (first_item == chassis.ore_box)
                 chassis.ore_box = null;

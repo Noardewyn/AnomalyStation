@@ -1243,9 +1243,9 @@ public partial class obj_machinery_vending_robotics : obj_machinery_vending
     }
 }
 
-// tg: code/modules/vending/runic_vendor.dm:4
-[DmPath("/obj/machinery/vending/runic_vendor"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_vending_runic_vendor : obj_machinery_vending
+// tg: code/modules/vending/runic_vendor.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/machinery/vending/runic_vendor")]
+public partial class obj_machinery_vending_runic_vendor
 {
     public float time_to_decay = 300; // tg: code/modules/vending/runic_vendor.dm:14
     public float pulse_distance = 2; // tg: code/modules/vending/runic_vendor.dm:16

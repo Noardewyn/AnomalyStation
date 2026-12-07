@@ -1,0 +1,396 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/derelict_construction.dmm tg 1d99bd7f
+size 25 27 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+12,27: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/space/nearstation
+13,27: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+14,27: /obj/structure/door_assembly/door_assembly_ext | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,27: /obj/structure/grille | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+16,27: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/space/nearstation
+12,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,26: /obj/structure/grille | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+14,26: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,26: /obj/structure/grille | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+16,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,25: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+6,25: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+7,25: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+8,25: /obj/structure/grille | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+9,25: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+12,25: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+13,25: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+14,25: /obj/machinery/door/airlock/external/ruin | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,25: /obj/structure/girder/displaced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+16,25: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+17,25: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+18,25: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+5,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,24: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+9,24: /obj/structure/girder/displaced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+10,24: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+11,24: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+12,24: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+13,24: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 4} | /obj/effect/turf_decal/siding/thinplating_new{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+14,24: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,24: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 8} | /obj/effect/turf_decal/siding/thinplating_new{dir = 8} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+16,24: /obj/item/wallframe/light_fixture | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+17,24: /obj/item/wallframe/noticeboard | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+18,24: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+19,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictconstruction
+20,24: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/ruin/space/has_grav/derelictconstruction
+6,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,23: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+10,23: /obj/structure/door_assembly/door_assembly_sec | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+11,23: /obj/item/stack/sheet/plasteel | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+12,23: /obj/item/stack/cable_coil/five | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+13,23: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 4} | /obj/effect/turf_decal/siding/thinplating_new{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+14,23: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,23: /obj/item/chair | /obj/effect/turf_decal/trimline/brown/filled/line{dir = 8} | /obj/effect/turf_decal/siding/thinplating_new{dir = 8} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+16,23: /obj/structure/closet/crate/engineering | /obj/item/wallframe/apc | /obj/item/circuitboard/computer/apc_control | /obj/item/wallframe/airalarm | /obj/item/electronics/airalarm | /obj/item/stack/sheet/plasteel | /obj/item/airlock_painter/decal | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+17,23: /obj/item/rcd_ammo{pixel_y = 8; pixel_x = -9} | /obj/item/rcd_ammo | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+18,23: /obj/item/shard | /obj/effect/decal/cleanable/glass | /obj/item/stack/rods/two | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+19,23: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+20,23: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/derelictconstruction
+5,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,22: /obj/structure/lattice | /mob/living/basic/trooper/pirate/ranged/space | /turf/template_noop | /area/space/nearstation
+7,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,22: /obj/structure/girder/displaced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+11,22: /obj/item/airlock_painter | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+12,22: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+13,22: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 4} | /obj/effect/turf_decal/siding/thinplating_new{dir = 4} | /obj/item/clothing/head/cone{pixel_y = 11; pixel_x = -8} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+14,22: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,22: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 8} | /obj/effect/turf_decal/siding/thinplating_new{dir = 8} | /obj/item/stack/sheet/glass | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+16,22: /obj/item/clothing/head/cone | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+17,22: /obj/item/storage/backpack/duffelbag/engineering | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+18,22: /obj/structure/table_frame | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+19,22: /obj/structure/grille | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+20,22: /mob/living/basic/trooper/pirate/melee/space | /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/derelictconstruction
+6,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,21: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+10,21: /obj/machinery/door/airlock | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+11,21: /obj/effect/turf_decal/loading_area{dir = 8} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+12,21: /obj/item/clothing/head/cone | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+13,21: /obj/effect/turf_decal/siding/thinplating_new{dir = 4} | /obj/effect/turf_decal/trimline/brown/filled/line{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+14,21: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,21: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 8} | /obj/effect/turf_decal/siding/thinplating_new{dir = 8} | /obj/item/stack/tile/catwalk_tile{amount = 5} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+16,21: /obj/item/airlock_painter/decal | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+17,21: /obj/item/wallframe/intercom | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+18,21: /obj/structure/reagent_dispensers/water_cooler | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+19,21: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+20,21: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/derelictconstruction
+5,20: /obj/structure/girder/displaced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+6,20: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+7,20: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+8,20: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+9,20: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+10,20: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+11,20: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+12,20: /obj/item/stack/sheet/plasteel | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+13,20: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 4} | /obj/effect/turf_decal/siding/thinplating_new{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+14,20: /obj/item/stack/cable_coil/cut | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,20: /obj/effect/turf_decal/trimline/brown/filled/line{dir = 8} | /obj/effect/turf_decal/siding/thinplating_new{dir = 8} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+16,20: /obj/item/stack/sheet/iron/ten | /obj/machinery/light/cold/directional/south | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+17,20: /turf/open/floor/iron/airless | /area/ruin/space/has_grav/derelictconstruction
+18,20: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+19,20: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+20,20: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/derelictconstruction
+6,19: /obj/structure/foamedmetal | /turf/open/floor/plating/foam | /area/ruin/space/has_grav/derelictconstruction
+7,19: /obj/structure/foamedmetal/iron | /obj/structure/foamedmetal | /turf/open/floor/plating/foam | /area/ruin/space/has_grav/derelictconstruction
+8,19: /turf/open/floor/plating/foam | /area/ruin/space/has_grav/derelictconstruction
+9,19: /mob/living/basic/mouse/gray | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+10,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+11,19: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+12,19: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+13,19: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+14,19: /obj/machinery/door/airlock/maintenance_hatch | /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+15,19: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+16,19: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+17,19: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+18,19: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+20,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,18: /turf/closed/mineral/asteroid | /area/ruin/space
+7,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+8,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+9,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+10,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+11,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+12,18: /obj/effect/decal/cleanable/blood/oil/slippery | /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/trash/caution_sign | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+13,18: /obj/effect/decal/cleanable/dirt | /obj/machinery/power/apc/auto_name/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+14,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+15,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+16,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+17,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+18,18: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictconstruction
+20,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,17: /turf/closed/mineral/asteroid | /area/ruin/space
+5,17: /turf/closed/mineral/asteroid | /area/ruin/space
+6,17: /turf/closed/mineral/asteroid | /area/ruin/space
+7,17: /turf/closed/mineral/asteroid | /area/ruin/space
+8,17: /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+9,17: /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+10,17: /obj/structure/cable | /obj/effect/decal/cleanable/dirt | /obj/structure/frame | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+11,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+12,17: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+13,17: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+14,17: /obj/machinery/door/airlock/maintenance_hatch | /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+15,17: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+16,17: /obj/machinery/portable_atmospherics/canister/air | /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+17,17: /obj/machinery/portable_atmospherics/scrubber | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+18,17: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+20,17: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,16: /turf/closed/mineral/asteroid | /area/ruin/space
+4,16: /turf/closed/mineral/asteroid | /area/ruin/space
+5,16: /turf/closed/mineral/asteroid | /area/ruin/space
+6,16: /turf/closed/mineral/asteroid | /area/ruin/space
+7,16: /turf/closed/mineral/asteroid | /area/ruin/space
+8,16: /obj/structure/frame | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+9,16: /obj/item/vending_refill/cigarette | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+10,16: /obj/effect/turf_decal/sand/plating | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+11,16: /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+12,16: /obj/structure/grille | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+13,16: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /obj/item/flashlight/lamp | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+14,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+15,16: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+16,16: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+17,16: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+18,16: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+19,16: /turf/closed/mineral/asteroid | /area/ruin/space
+20,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,15: /turf/closed/mineral/asteroid | /area/ruin/space
+4,15: /turf/closed/mineral/asteroid | /area/ruin/space
+5,15: /turf/closed/mineral/asteroid | /area/ruin/space
+6,15: /turf/closed/mineral/asteroid | /area/ruin/space
+7,15: /turf/closed/mineral/asteroid | /area/ruin/space
+8,15: /turf/closed/mineral/asteroid | /area/ruin/space
+9,15: /obj/effect/turf_decal/stripes/asteroid/corner{dir = 8} | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+10,15: /obj/structure/cable | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+11,15: /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+12,15: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+13,15: /obj/structure/table | /obj/effect/decal/cleanable/dirt | /obj/item/light/tube | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+14,15: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/office/light | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+15,15: /obj/structure/closet/firecloset | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+16,15: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+17,15: /turf/closed/mineral/asteroid | /area/ruin/space
+18,15: /turf/closed/mineral/asteroid | /area/ruin/space
+19,15: /turf/closed/mineral/asteroid | /area/ruin/space
+20,15: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+21,15: /turf/closed/mineral/asteroid | /area/ruin/space
+3,14: /turf/closed/mineral/asteroid | /area/ruin/space
+4,14: /turf/closed/mineral/asteroid | /area/ruin/space
+5,14: /turf/closed/mineral/asteroid | /area/ruin/space
+6,14: /turf/closed/mineral/asteroid | /area/ruin/space
+7,14: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/effect/spawner/random/contraband/narcotics | /obj/effect/spawner/random/contraband/narcotics | /obj/effect/spawner/random/maintenance/two | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+8,14: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/large | /obj/effect/spawner/random/entertainment/money_medium | /obj/effect/spawner/random/maintenance/two | /obj/effect/spawner/random/mod/maint | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictconstruction
+9,14: /obj/effect/turf_decal/stripes/asteroid/line{dir = 8} | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+10,14: /obj/structure/cable | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+11,14: /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+12,14: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+13,14: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+14,14: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+15,14: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+16,14: /turf/closed/wall | /area/ruin/space/has_grav/derelictconstruction
+17,14: /turf/closed/mineral/asteroid | /area/ruin/space
+18,14: /turf/closed/mineral/asteroid | /area/ruin/space
+19,14: /turf/closed/mineral/asteroid | /area/ruin/space
+20,14: /turf/closed/mineral/asteroid | /area/ruin/space
+21,14: /turf/closed/mineral/asteroid | /area/ruin/space
+22,14: /turf/closed/mineral/asteroid | /area/ruin/space
+3,13: /turf/closed/mineral/asteroid | /area/ruin/space
+4,13: /turf/closed/mineral/asteroid | /area/ruin/space
+5,13: /turf/closed/mineral/asteroid | /area/ruin/space
+6,13: /turf/closed/mineral/asteroid | /area/ruin/space
+7,13: /turf/closed/mineral/asteroid | /area/ruin/space
+8,13: /obj/effect/turf_decal/stripes/asteroid/line{dir = 1} | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+9,13: /obj/effect/turf_decal/stripes/asteroid/corner{dir = 1} | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+10,13: /obj/structure/cable | /obj/machinery/power/floodlight | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+11,13: /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+12,13: /turf/closed/mineral/asteroid | /area/ruin/space
+13,13: /turf/closed/mineral/asteroid | /area/ruin/space
+14,13: /turf/closed/mineral/asteroid | /area/ruin/space
+15,13: /turf/closed/mineral/asteroid | /area/ruin/space
+16,13: /turf/closed/mineral/asteroid | /area/ruin/space
+17,13: /turf/closed/mineral/asteroid | /area/ruin/space
+18,13: /turf/closed/mineral/asteroid | /area/ruin/space
+19,13: /turf/closed/mineral/asteroid | /area/ruin/space
+20,13: /turf/closed/mineral/asteroid | /area/ruin/space
+21,13: /turf/closed/mineral/asteroid | /area/ruin/space
+22,13: /turf/closed/mineral/asteroid | /area/ruin/space
+23,13: /turf/closed/mineral/asteroid | /area/ruin/space
+24,13: /turf/closed/mineral/asteroid | /area/ruin/space
+25,13: /turf/closed/mineral/asteroid | /area/ruin/space
+3,12: /turf/closed/mineral/asteroid | /area/ruin/space
+4,12: /turf/closed/mineral/asteroid | /area/ruin/space
+5,12: /turf/closed/mineral/asteroid | /area/ruin/space
+6,12: /turf/closed/mineral/asteroid | /area/ruin/space
+7,12: /turf/closed/mineral/asteroid | /area/ruin/space
+8,12: /turf/closed/mineral/asteroid | /area/ruin/space
+9,12: /obj/item/pickaxe/emergency | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+10,12: /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+11,12: /turf/closed/mineral/asteroid | /area/ruin/space
+12,12: /turf/closed/mineral/asteroid | /area/ruin/space
+13,12: /turf/closed/mineral/asteroid | /area/ruin/space
+14,12: /turf/closed/mineral/asteroid | /area/ruin/space
+15,12: /turf/closed/mineral/asteroid | /area/ruin/space
+16,12: /turf/closed/mineral/asteroid | /area/ruin/space
+17,12: /turf/closed/mineral/asteroid | /area/ruin/space
+18,12: /turf/closed/mineral/asteroid | /area/ruin/space
+19,12: /turf/closed/mineral/asteroid | /area/ruin/space
+20,12: /turf/closed/mineral/asteroid | /area/ruin/space
+21,12: /turf/closed/mineral/asteroid | /area/ruin/space
+22,12: /turf/closed/mineral/asteroid | /area/ruin/space
+23,12: /turf/closed/mineral/asteroid | /area/ruin/space
+24,12: /turf/closed/mineral/asteroid | /area/ruin/space
+1,11: /turf/closed/mineral/asteroid | /area/ruin/space
+2,11: /turf/closed/mineral/asteroid | /area/ruin/space
+3,11: /turf/closed/mineral/asteroid | /area/ruin/space
+4,11: /turf/closed/mineral/asteroid | /area/ruin/space
+5,11: /turf/closed/mineral/asteroid | /area/ruin/space
+6,11: /turf/closed/mineral/asteroid | /area/ruin/space
+7,11: /turf/closed/mineral/asteroid | /area/ruin/space
+8,11: /turf/closed/mineral/asteroid | /area/ruin/space
+9,11: /turf/closed/mineral/asteroid | /area/ruin/space
+10,11: /obj/item/stack/marker_beacon/ten | /turf/open/misc/asteroid | /area/ruin/space/has_grav/derelictconstruction
+11,11: /turf/closed/mineral/asteroid | /area/ruin/space
+12,11: /turf/closed/mineral/asteroid | /area/ruin/space
+13,11: /turf/closed/mineral/asteroid | /area/ruin/space
+14,11: /turf/closed/mineral/asteroid | /area/ruin/space
+15,11: /turf/closed/mineral/asteroid | /area/ruin/space
+16,11: /turf/closed/mineral/asteroid | /area/ruin/space
+17,11: /turf/closed/mineral/asteroid | /area/ruin/space
+18,11: /turf/closed/mineral/asteroid | /area/ruin/space
+19,11: /turf/closed/mineral/asteroid | /area/ruin/space
+20,11: /turf/closed/mineral/asteroid | /area/ruin/space
+21,11: /turf/closed/mineral/asteroid | /area/ruin/space
+22,11: /turf/closed/mineral/asteroid | /area/ruin/space
+2,10: /turf/closed/mineral/asteroid | /area/ruin/space
+3,10: /turf/closed/mineral/asteroid | /area/ruin/space
+4,10: /turf/closed/mineral/asteroid | /area/ruin/space
+5,10: /turf/closed/mineral/asteroid | /area/ruin/space
+6,10: /turf/closed/mineral/asteroid | /area/ruin/space
+7,10: /turf/closed/mineral/asteroid | /area/ruin/space
+8,10: /turf/closed/mineral/asteroid | /area/ruin/space
+9,10: /turf/closed/mineral/asteroid | /area/ruin/space
+10,10: /turf/closed/mineral/asteroid | /area/ruin/space
+11,10: /turf/closed/mineral/asteroid | /area/ruin/space
+12,10: /turf/closed/mineral/asteroid | /area/ruin/space
+13,10: /turf/closed/mineral/asteroid | /area/ruin/space
+14,10: /turf/closed/mineral/asteroid | /area/ruin/space
+15,10: /turf/closed/mineral/asteroid | /area/ruin/space
+16,10: /turf/closed/mineral/asteroid | /area/ruin/space
+17,10: /turf/closed/mineral/asteroid | /area/ruin/space
+18,10: /turf/closed/mineral/asteroid | /area/ruin/space
+19,10: /turf/closed/mineral/asteroid | /area/ruin/space
+20,10: /turf/closed/mineral/asteroid | /area/ruin/space
+21,10: /turf/closed/mineral/asteroid | /area/ruin/space
+4,9: /turf/closed/mineral/asteroid | /area/ruin/space
+5,9: /turf/closed/mineral/asteroid | /area/ruin/space
+6,9: /turf/closed/mineral/asteroid | /area/ruin/space
+7,9: /turf/closed/mineral/asteroid | /area/ruin/space
+8,9: /turf/closed/mineral/asteroid | /area/ruin/space
+9,9: /turf/closed/mineral/asteroid | /area/ruin/space
+10,9: /turf/closed/mineral/asteroid | /area/ruin/space
+11,9: /turf/closed/mineral/asteroid | /area/ruin/space
+12,9: /turf/closed/mineral/asteroid | /area/ruin/space
+13,9: /turf/closed/mineral/asteroid | /area/ruin/space
+14,9: /turf/closed/mineral/asteroid | /area/ruin/space
+15,9: /turf/closed/mineral/asteroid | /area/ruin/space
+16,9: /turf/closed/mineral/asteroid | /area/ruin/space
+17,9: /turf/closed/mineral/asteroid | /area/ruin/space
+18,9: /turf/closed/mineral/asteroid | /area/ruin/space
+19,9: /turf/closed/mineral/asteroid | /area/ruin/space
+20,9: /turf/closed/mineral/asteroid | /area/ruin/space
+21,9: /turf/closed/mineral/asteroid | /area/ruin/space
+5,8: /turf/closed/mineral/asteroid | /area/ruin/space
+6,8: /turf/closed/mineral/asteroid | /area/ruin/space
+7,8: /turf/closed/mineral/asteroid | /area/ruin/space
+8,8: /turf/closed/mineral/asteroid | /area/ruin/space
+9,8: /turf/closed/mineral/asteroid | /area/ruin/space
+10,8: /turf/closed/mineral/asteroid | /area/ruin/space
+11,8: /turf/closed/mineral/asteroid | /area/ruin/space
+12,8: /turf/closed/mineral/asteroid | /area/ruin/space
+13,8: /turf/closed/mineral/asteroid | /area/ruin/space
+14,8: /turf/closed/mineral/asteroid | /area/ruin/space
+15,8: /turf/closed/mineral/asteroid | /area/ruin/space
+16,8: /turf/closed/mineral/asteroid | /area/ruin/space
+17,8: /turf/closed/mineral/asteroid | /area/ruin/space
+18,8: /turf/closed/mineral/asteroid | /area/ruin/space
+19,8: /turf/closed/mineral/asteroid | /area/ruin/space
+20,8: /turf/closed/mineral/asteroid | /area/ruin/space
+5,7: /turf/closed/mineral/asteroid | /area/ruin/space
+6,7: /turf/closed/mineral/asteroid | /area/ruin/space
+7,7: /turf/closed/mineral/asteroid | /area/ruin/space
+8,7: /turf/closed/mineral/asteroid | /area/ruin/space
+9,7: /turf/closed/mineral/asteroid | /area/ruin/space
+10,7: /turf/closed/mineral/asteroid | /area/ruin/space
+11,7: /turf/closed/mineral/asteroid | /area/ruin/space
+12,7: /turf/closed/mineral/asteroid | /area/ruin/space
+13,7: /turf/closed/mineral/asteroid | /area/ruin/space
+14,7: /turf/closed/mineral/asteroid | /area/ruin/space
+15,7: /turf/closed/mineral/asteroid | /area/ruin/space
+16,7: /turf/closed/mineral/asteroid | /area/ruin/space
+17,7: /turf/closed/mineral/asteroid | /area/ruin/space
+18,7: /turf/closed/mineral/asteroid | /area/ruin/space
+19,7: /turf/closed/mineral/asteroid | /area/ruin/space
+4,6: /turf/closed/mineral/asteroid | /area/ruin/space
+5,6: /turf/closed/mineral/asteroid | /area/ruin/space
+6,6: /turf/closed/mineral/asteroid | /area/ruin/space
+7,6: /turf/closed/mineral/asteroid | /area/ruin/space
+8,6: /turf/closed/mineral/asteroid | /area/ruin/space
+9,6: /turf/closed/mineral/asteroid | /area/ruin/space
+10,6: /turf/closed/mineral/asteroid | /area/ruin/space
+11,6: /turf/closed/mineral/asteroid | /area/ruin/space
+12,6: /turf/closed/mineral/asteroid | /area/ruin/space
+13,6: /turf/closed/mineral/asteroid | /area/ruin/space
+14,6: /turf/closed/mineral/asteroid | /area/ruin/space
+15,6: /turf/closed/mineral/asteroid | /area/ruin/space
+16,6: /turf/closed/mineral/asteroid | /area/ruin/space
+17,6: /turf/closed/mineral/asteroid | /area/ruin/space
+4,5: /turf/closed/mineral/asteroid | /area/ruin/space
+5,5: /turf/closed/mineral/asteroid | /area/ruin/space
+6,5: /turf/closed/mineral/asteroid | /area/ruin/space
+7,5: /turf/closed/mineral/asteroid | /area/ruin/space
+8,5: /turf/closed/mineral/asteroid | /area/ruin/space
+9,5: /turf/closed/mineral/asteroid | /area/ruin/space
+10,5: /turf/closed/mineral/asteroid | /area/ruin/space
+11,5: /turf/closed/mineral/asteroid | /area/ruin/space
+12,5: /turf/closed/mineral/asteroid | /area/ruin/space
+13,5: /turf/closed/mineral/asteroid | /area/ruin/space
+14,5: /turf/closed/mineral/asteroid | /area/ruin/space
+15,5: /turf/closed/mineral/asteroid | /area/ruin/space
+5,4: /turf/closed/mineral/asteroid | /area/ruin/space
+6,4: /turf/closed/mineral/asteroid | /area/ruin/space
+7,4: /turf/closed/mineral/asteroid | /area/ruin/space
+8,4: /turf/closed/mineral/asteroid | /area/ruin/space
+9,4: /turf/closed/mineral/asteroid | /area/ruin/space
+10,4: /turf/closed/mineral/asteroid | /area/ruin/space
+11,4: /turf/closed/mineral/asteroid | /area/ruin/space
+12,4: /turf/closed/mineral/asteroid | /area/ruin/space
+13,4: /turf/closed/mineral/asteroid | /area/ruin/space
+14,4: /turf/closed/mineral/asteroid | /area/ruin/space
+7,3: /turf/closed/mineral/asteroid | /area/ruin/space
+8,3: /turf/closed/mineral/asteroid | /area/ruin/space
+9,3: /turf/closed/mineral/asteroid | /area/ruin/space
+10,3: /turf/closed/mineral/asteroid | /area/ruin/space
+11,3: /turf/closed/mineral/asteroid | /area/ruin/space
+12,3: /turf/closed/mineral/asteroid | /area/ruin/space
+13,3: /turf/closed/mineral/asteroid | /area/ruin/space
+14,3: /turf/closed/mineral/asteroid | /area/ruin/space
+19,3: /mob/living/basic/carp | /turf/template_noop | /area/template_noop
+8,2: /turf/closed/mineral/asteroid | /area/ruin/space
+9,2: /turf/closed/mineral/asteroid | /area/ruin/space
+10,2: /turf/closed/mineral/asteroid | /area/ruin/space
+11,2: /turf/closed/mineral/asteroid | /area/ruin/space
+12,2: /turf/closed/mineral/asteroid | /area/ruin/space
+13,2: /turf/closed/mineral/asteroid | /area/ruin/space
+2,1: /mob/living/basic/carp | /turf/template_noop | /area/template_noop
+9,1: /turf/closed/mineral/asteroid | /area/ruin/space
+10,1: /turf/closed/mineral/asteroid | /area/ruin/space
+11,1: /turf/closed/mineral/asteroid | /area/ruin/space

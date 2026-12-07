@@ -52,7 +52,7 @@ public partial class obj_vehicle_sealed_mecha_marauder : obj_vehicle_sealed_mech
 
         if (!Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_MECHA_MESSAGE)))
         {
-            to_chat(occupants, span_warning(I18n.T("Unable to move while in zoom mode!")));
+            to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_warning(I18n.T("Unable to move while in zoom mode!"))));
             timer_cooldown_start(COOLDOWN_MECHA_MESSAGE, 2 * SECONDS);
         }
         return FALSE;
@@ -134,7 +134,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_zoom : datum_action_
         maradeur.zoom_mode = Dm.truthy(maradeur.zoom_mode) ? 0 : 1;
         button_icon_state = Dm.text("mech_zoom_[]", Dm.truthy(maradeur.zoom_mode) ? "on" : "off");
         maradeur.log_message("Toggled zoom mode.", LOG_MECHA);
-        to_chat(owner, Dm.text("<font color='[]'>[]</font>", Dm.truthy(maradeur.zoom_mode) ? "blue" : "red", I18n.T("Zoom mode []abled.", Dm.truthy(maradeur.zoom_mode) ? "en" : "dis")));
+        to_chat(owner, Dm.text("[]<font color='[]'>[]</font>", icon2html(maradeur, owner), Dm.truthy(maradeur.zoom_mode) ? "blue" : "red", I18n.T("Zoom mode []abled.", Dm.truthy(maradeur.zoom_mode) ? "en" : "dis")));
         // owner.client.view_size.setTo(4.5) / resetToDefault(): a tile-map view size has no first-person counterpart; the mode's movement lock and sound stay
         if (Dm.truthy(maradeur.zoom_mode))
             Dm.output_to(owner, sound(Dm.resource("sound/vehicles/mecha/imag_enh.ogg"), volume: 50));

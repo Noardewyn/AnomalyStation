@@ -1,0 +1,147 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_arena.dmm tg 1d99bd7f
+size 11 22 1
+chunk 32
+default /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+
+[chunk 1 1 1]
+1,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+3,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+5,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+6,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+7,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+8,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+9,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+10,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,22: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,21: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,21: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+3,21: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+4,21: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+5,21: /obj/structure/closet/crate/necropolis/dragon | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+6,21: /obj/structure/closet/crate/necropolis/dragon | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+7,21: /obj/structure/closet/crate/necropolis/dragon | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+8,21: /obj/structure/closet/crate/necropolis/dragon | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+9,21: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+10,21: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+11,21: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,20: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,20: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,20: /obj/structure/fluff/drake_statue | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+5,20: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+6,20: /obj/structure/closet/crate/necropolis/dragon | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+7,20: /obj/structure/closet/crate/necropolis/dragon | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+8,20: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+9,20: /obj/structure/fluff/drake_statue | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+11,20: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,19: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,19: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,19: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+5,19: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+6,19: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+7,19: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+8,19: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+9,19: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,19: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,18: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,18: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,18: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,17: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,17: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,17: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,17: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,17: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,16: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,16: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,16: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+5,16: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+8,16: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,16: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,16: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,15: /obj/effect/forcefield/arena_shuttle_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+2,15: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,15: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,14: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,14: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,14: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,14: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,14: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,13: /obj/effect/forcefield/arena_shuttle_entrance | /obj/docking_port/mobile/emergency{name = "The Arena"} | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+2,13: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,13: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+5,13: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+8,13: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,13: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,13: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,12: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,12: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,12: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,11: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,11: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,11: /obj/structure/fluff/drake_statue | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+5,11: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+9,11: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,11: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,10: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,10: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,10: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+5,10: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+8,10: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,10: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,10: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,9: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,9: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,9: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,8: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,8: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,8: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+8,8: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+9,8: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,8: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,7: /obj/effect/forcefield/arena_shuttle_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+2,7: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,7: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+5,7: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+8,7: /obj/effect/landmark/shuttle_arena_safe | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,7: /obj/structure/closet/crate/necropolis/tendril | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,7: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,6: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,6: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,6: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,5: /obj/effect/forcefield/arena_shuttle_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+2,5: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,5: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,5: /obj/structure/fluff/drake_statue | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+11,5: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,4: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,4: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,4: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,3: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,3: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+3,3: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+10,3: /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+11,3: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,2: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+2,2: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+3,2: /obj/structure/healingfountain | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+4,2: /obj/structure/healingfountain | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+5,2: /obj/structure/healingfountain | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+6,2: /obj/machinery/computer/emergency_shuttle{dir = 1} | /turf/open/indestructible{icon_state = "cult"} | /area/shuttle/escape/arena
+7,2: /obj/structure/healingfountain | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+8,2: /obj/structure/healingfountain | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+9,2: /obj/structure/healingfountain | /turf/open/indestructible/necropolis/air | /area/shuttle/escape/arena
+10,2: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,2: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+3,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+4,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+5,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+6,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+7,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+8,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+9,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+10,1: /turf/closed/indestructible/necropolis | /area/shuttle/escape/arena
+11,1: /turf/template_noop | /area/template_noop

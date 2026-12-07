@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (M9 slice D: SSradio's device signals): the remote signaling device, its window ("Signaler"), its frequency and
 // code, its sync with another signaler and its cyborg, internal and low-range variants. Left out with a comment: the
-// beep line's chat icon (icon2html: the chat icons, as at the other icon2html sites) and the traitor mail's unwrap press (the
+// traitor mail's unwrap press (the
 // traitor mail, an antagonist's item: its signal never comes); the suicide (suicide_act, eating it, and
 // manual_suicide, the signal that kills the eater). The var blocks are generated (D111).
 
@@ -234,8 +234,7 @@ public partial class obj_item_assembly_signaler : obj_item_assembly
         last_receive_signal_log = (object)holder is obj_item_transfer_valve ? signal.logging_data : null;
 
         await pulse();
-        // [icon2html(src, hearers(src))]: the chat icons (as at the other icon2html sites, atom_examine.dm:202)
-        audible_message(span_infoplain(I18n.T("*beep* *beep* *beep*")), null, hearing_range);
+        audible_message(span_infoplain(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep* *beep* *beep*"))), null, hearing_range);
         foreach (mob hearing_mob in Dm.each<mob>(get_hearers_in_view(hearing_range, this)))
             hearing_mob.playsound_local(get_turf(this), Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
     }

@@ -1,0 +1,43 @@
+# The Discord bug report forum and its GitHub issues (.github/scripts/discord-bugs.js): new posts filed, replies and commands
+# taken, closes told in Discord. Every 5 minutes, GitHub's schedule allowing; by hand from Actions.
+# Only the schedule and a maintainer's manual run start it, never a pull request, so no outside code runs with its secrets.
+# It needs a Discord bot with the Message Content intent and View Channels, Read Message History, Send Messages in Threads and Add Reactions in
+# the forum; the secret DISCORD_BOT_TOKEN; the variables DISCORD_BUG_CHANNEL_ID (the forum), DISCORD_COMMAND_ROLE_IDS (the roles
+# that may use the team's commands, separated by commas) and, optionally, DISCORD_BUG_AFTER (posts up to this id are not filed).
+# Attachments stay in Discord; the issues link the post.
+name: Discord bug reports
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Two runs at once could file a post or take a command twice.
+concurrency:
+  group: discord-bugs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Noardewyn/AnomalyStation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Pinned to commits (v4, v7): a moved tag cannot change what runs with the bot's token.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: .github/scripts
+          lfs: false
+          persist-credentials: false
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_BUG_CHANNEL_ID: ${{ vars.DISCORD_BUG_CHANNEL_ID }}
+          DISCORD_BUG_AFTER: ${{ vars.DISCORD_BUG_AFTER }}
+          DISCORD_COMMAND_ROLE_IDS: ${{ vars.DISCORD_COMMAND_ROLE_IDS }}
+        with:
+          script: await require('./.github/scripts/discord-bugs.js').run({ github, context, core })

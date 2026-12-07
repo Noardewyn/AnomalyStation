@@ -1,0 +1,355 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_dep_srv.dmm tg 1d99bd7f
+size 15 28 1
+chunk 32
+default /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,28: /turf/template_noop | /area/template_noop
+2,28: /turf/template_noop | /area/template_noop
+3,28: /turf/template_noop | /area/template_noop
+6,28: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+7,28: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,28: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+9,28: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+10,28: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+13,28: /turf/template_noop | /area/template_noop
+14,28: /turf/template_noop | /area/template_noop
+15,28: /turf/template_noop | /area/template_noop
+1,27: /turf/template_noop | /area/template_noop
+3,27: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+4,27: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+5,27: /obj/machinery/computer/crew | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 9} | /turf/open/floor/iron/dark | /area/shuttle/escape
+6,27: /obj/structure/table/reinforced | /obj/machinery/recharger | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+7,27: /obj/machinery/computer/communications | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+8,27: /obj/machinery/computer/emergency_shuttle | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+9,27: /obj/machinery/computer/station_alert | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+10,27: /obj/structure/table/reinforced | /obj/machinery/cell_charger | /obj/item/stock_parts/power_store/cell/high | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+11,27: /obj/machinery/computer/records/security | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 5} | /turf/open/floor/iron/dark | /area/shuttle/escape
+13,27: /obj/machinery/door/airlock/external/ruin{name = "Emergency Recovery Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+15,27: /turf/template_noop | /area/template_noop
+1,26: /turf/template_noop | /area/template_noop
+2,26: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+3,26: /obj/machinery/suit_storage_unit/standard_unit | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/dark/textured | /area/shuttle/escape
+4,26: /obj/structure/extinguisher_cabinet/directional/north | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 9} | /turf/open/floor/iron/dark | /area/shuttle/escape
+5,26: /obj/structure/chair/office{dir = 1} | /obj/effect/turf_decal/trimline/dark_blue/filled/corner{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+6,26: /obj/structure/chair/office{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape
+7,26: /turf/open/floor/iron/dark | /area/shuttle/escape
+8,26: /obj/structure/chair/office{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+9,26: /turf/open/floor/iron/dark | /area/shuttle/escape
+10,26: /turf/open/floor/iron/dark | /area/shuttle/escape
+11,26: /obj/structure/chair/office{dir = 1} | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape
+13,26: /obj/machinery/light/small/directional/west | /turf/open/floor/plating | /area/shuttle/escape
+14,26: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+15,26: /turf/template_noop | /area/template_noop
+1,25: /turf/template_noop | /area/template_noop
+2,25: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+3,25: /obj/machinery/suit_storage_unit/standard_unit | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/iron/dark/textured | /area/shuttle/escape
+4,25: /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 10} | /turf/open/floor/iron/dark | /area/shuttle/escape
+5,25: /obj/machinery/light/directional/south | /obj/effect/turf_decal/trimline/dark_blue/filled/line | /turf/open/floor/iron/dark | /area/shuttle/escape
+6,25: /obj/item/radio/intercom/directional/south | /obj/machinery/camera/autoname/directional/south | /obj/effect/turf_decal/trimline/dark_blue/filled/line | /turf/open/floor/iron/dark | /area/shuttle/escape
+7,25: /obj/effect/turf_decal/trimline/dark_blue/filled/line | /turf/open/floor/iron/dark | /area/shuttle/escape
+8,25: /obj/effect/turf_decal/trimline/dark_blue/filled/line | /turf/open/floor/iron/dark | /area/shuttle/escape
+9,25: /obj/effect/turf_decal/trimline/dark_blue/filled/line | /turf/open/floor/iron/dark | /area/shuttle/escape
+10,25: /obj/machinery/wall_healer/free/directional/south{use_power = 0} | /obj/effect/turf_decal/trimline/dark_blue/filled/line | /turf/open/floor/iron/dark | /area/shuttle/escape
+11,25: /obj/machinery/light/directional/south | /obj/effect/turf_decal/trimline/dark_blue/filled/line{dir = 6} | /turf/open/floor/iron/dark | /area/shuttle/escape
+12,25: /obj/machinery/door/airlock/external/ruin{name = "Emergency Recovery Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/command/general | /turf/open/floor/iron/dark | /area/shuttle/escape
+13,25: /turf/open/floor/plating | /area/shuttle/escape
+14,25: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+15,25: /turf/template_noop | /area/template_noop
+3,24: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+4,24: /obj/effect/turf_decal/tile/dark_blue/fourcorners | /obj/effect/turf_decal/loading_area{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape
+5,24: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+7,24: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,24: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+9,24: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,23: /obj/structure/toilet | /obj/machinery/button/door/directional/west{id = "shuttletoilet"; name = "Lock Control"; normaldoorcontrol = 1; specialfunctions = 4} | /obj/machinery/light/small/directional/north | /turf/open/floor/iron/showroomfloor | /area/shuttle/escape
+4,23: /obj/machinery/door/airlock/command/glass{name = "Cockpit"} | /obj/effect/mapping_helpers/airlock/access/all/command/general | /obj/effect/turf_decal/tile/dark_blue/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+6,23: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/vending/boozeomat | /turf/open/floor/iron | /area/shuttle/escape
+7,23: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table | /obj/machinery/chem_dispenser/drinks/beer | /turf/open/floor/iron | /area/shuttle/escape
+8,23: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table | /obj/machinery/chem_dispenser/drinks | /turf/open/floor/iron | /area/shuttle/escape
+9,23: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table | /obj/machinery/reagentgrinder{pixel_x = 0; pixel_y = 3} | /turf/open/floor/iron | /area/shuttle/escape
+10,23: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/chem_master/condimaster{desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments."; name = "HoochMaster Deluxe"} | /obj/machinery/camera/autoname/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+12,23: /obj/effect/turf_decal/trimline/red/filled/line{dir = 9} | /obj/structure/reagent_dispensers/wall/peppertank/directional/west | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+13,23: /obj/structure/chair | /obj/effect/turf_decal/trimline/red/filled/line{dir = 1} | /obj/item/radio/intercom/directional/north | /obj/machinery/light/directional/north | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+14,23: /obj/structure/chair | /obj/effect/turf_decal/trimline/red/filled/line{dir = 5} | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+2,22: /obj/machinery/door/airlock/freezer{name = "Restroom"; id_tag = "shuttletoilet"} | /turf/open/floor/iron/showroomfloor | /area/shuttle/escape
+3,22: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+4,22: /obj/machinery/light/small/directional/west | /turf/open/floor/iron/grimy | /area/shuttle/escape
+5,22: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/door/airlock/public{name = "Bar"} | /obj/effect/mapping_helpers/airlock/access/any/service/bar | /turf/open/floor/iron | /area/shuttle/escape
+6,22: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/escape
+7,22: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/escape
+8,22: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/escape
+9,22: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/escape
+10,22: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/item/radio/intercom/directional/east | /obj/machinery/light/directional/east | /turf/open/floor/iron | /area/shuttle/escape
+12,22: /obj/effect/turf_decal/trimline/red/filled/line{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+13,22: /obj/structure/table | /obj/item/storage/cans/sixsoda | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+14,22: /obj/structure/table | /obj/item/storage/box/zipties{pixel_x = -8; pixel_y = 10} | /obj/effect/turf_decal/trimline/red/filled/line{dir = 4} | /obj/structure/extinguisher_cabinet/directional/east | /obj/machinery/recharger{pixel_x = 6; pixel_y = 3} | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+2,21: /obj/machinery/light/small/directional/west | /turf/open/floor/iron/showroomfloor | /area/shuttle/escape
+3,21: /obj/structure/sink/directional/south | /obj/structure/mirror/directional/north | /obj/structure/window/reinforced/tinted/spawner/directional/east | /turf/open/floor/iron/showroomfloor | /area/shuttle/escape
+4,21: /turf/open/floor/iron/grimy | /area/shuttle/escape
+6,21: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/spawner/random/food_or_drink/booze{spawn_loot_chance = 50; pixel_x = -4; pixel_y = 10} | /turf/open/floor/iron | /area/shuttle/escape
+7,21: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/spawner/random/food_or_drink/booze{spawn_loot_chance = 25; pixel_x = -2; pixel_y = 8} | /turf/open/floor/iron | /area/shuttle/escape
+8,21: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/spawner/random/food_or_drink/booze{spawn_loot_chance = 50; pixel_x = 1; pixel_y = 12} | /turf/open/floor/iron | /area/shuttle/escape
+9,21: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/spawner/random/food_or_drink/booze{spawn_loot_chance = 50; pixel_x = 1; pixel_y = 7} | /turf/open/floor/iron | /area/shuttle/escape
+10,21: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/spawner/random/food_or_drink/booze{spawn_loot_chance = 25; pixel_x = -2; pixel_y = 10} | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/iron | /area/shuttle/escape
+12,21: /obj/effect/turf_decal/trimline/red/filled/line{dir = 10} | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+13,21: /obj/structure/chair{dir = 1} | /obj/effect/turf_decal/trimline/red/filled/line | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+14,21: /obj/structure/chair{dir = 1} | /obj/effect/turf_decal/trimline/red/filled/line{dir = 6} | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+2,20: /obj/machinery/door/window/right/directional/north{name = "Shuttle Restroom"} | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/machinery/wall_healer/free/directional/west{use_power = 0} | /turf/open/floor/wood | /area/shuttle/escape
+3,20: /obj/structure/window/reinforced/tinted/spawner/directional/north | /obj/effect/turf_decal/siding/wood{dir = 5} | /turf/open/floor/wood | /area/shuttle/escape
+4,20: /obj/machinery/camera/autoname/directional/east | /turf/open/floor/iron/grimy | /area/shuttle/escape
+6,20: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+7,20: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+8,20: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+9,20: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+10,20: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood | /obj/structure/chair/stool/bar/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+11,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+12,20: /obj/effect/mapping_helpers/airlock/access/all/security/general | /obj/machinery/door/airlock/security/glass{name = "Brig"} | /turf/open/floor/iron/dark | /area/shuttle/escape/brig
+13,20: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+14,20: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,19: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/wood | /area/shuttle/escape
+2,19: /turf/open/floor/wood | /area/shuttle/escape
+3,19: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood | /area/shuttle/escape
+4,19: /turf/open/floor/iron/grimy | /area/shuttle/escape
+5,19: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/item/radio/intercom/directional/north | /turf/open/floor/wood/large | /area/shuttle/escape
+6,19: /obj/effect/turf_decal/siding/wood/corner | /turf/open/floor/wood/large | /area/shuttle/escape
+7,19: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/shuttle/escape
+8,19: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/shuttle/escape
+9,19: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/shuttle/escape
+10,19: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /turf/open/floor/wood/large | /area/shuttle/escape
+11,19: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/machinery/light/directional/north | /turf/open/floor/wood/large | /area/shuttle/escape
+12,19: /turf/open/floor/carpet/red | /area/shuttle/escape
+13,19: /obj/effect/turf_decal/siding/wood{dir = 9} | /turf/open/floor/wood | /area/shuttle/escape
+14,19: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/table/optable | /obj/machinery/vitals_reader/directional/east | /turf/open/floor/wood | /area/shuttle/escape
+1,18: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,18: /obj/effect/turf_decal/siding/wood/end{dir = 8} | /obj/structure/closet/emcloset/anchored | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+3,18: /obj/effect/turf_decal/siding/wood/end{dir = 4} | /obj/structure/closet/emcloset/anchored | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,18: /turf/open/floor/iron/grimy | /area/shuttle/escape
+5,18: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/large | /area/shuttle/escape
+6,18: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood/large | /area/shuttle/escape
+7,18: /obj/structure/chair/wood | /turf/open/floor/carpet/green | /area/shuttle/escape
+8,18: /obj/machinery/jukebox | /turf/open/floor/carpet/green | /area/shuttle/escape
+9,18: /obj/structure/chair/wood | /turf/open/floor/carpet/green | /area/shuttle/escape
+10,18: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/large | /area/shuttle/escape
+11,18: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood/large | /area/shuttle/escape
+12,18: /turf/open/floor/carpet/red | /area/shuttle/escape
+13,18: /obj/structure/table/wood | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/item/storage/medkit/surgery{pixel_x = 0; pixel_y = 2} | /turf/open/floor/wood | /area/shuttle/escape
+14,18: /obj/structure/table/wood | /obj/item/storage/medkit/advanced{pixel_x = 1; pixel_y = 5} | /turf/open/floor/wood | /area/shuttle/escape
+15,18: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,17: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/docking_port/mobile/emergency{name = "Service emergency shuttle"} | /turf/open/floor/wood | /area/shuttle/escape
+2,17: /turf/open/floor/wood | /area/shuttle/escape
+3,17: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood | /area/shuttle/escape
+4,17: /turf/open/floor/iron/grimy | /area/shuttle/escape
+5,17: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/machinery/light/directional/south | /turf/open/floor/wood/large | /area/shuttle/escape
+6,17: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/wood/large | /area/shuttle/escape
+7,17: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/large | /area/shuttle/escape
+8,17: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/large | /area/shuttle/escape
+9,17: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/large | /area/shuttle/escape
+10,17: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /turf/open/floor/wood/large | /area/shuttle/escape
+11,17: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/item/radio/intercom/directional/south | /turf/open/floor/wood/large | /area/shuttle/escape
+12,17: /turf/open/floor/carpet/red | /area/shuttle/escape
+13,17: /obj/structure/window/spawner/directional/south | /obj/structure/chair/sofa/left/brown{dir = 1} | /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood | /area/shuttle/escape
+14,17: /obj/structure/window/spawner/directional/south | /obj/structure/chair/sofa/right/brown{dir = 1} | /obj/machinery/camera/autoname/directional/east | /turf/open/floor/wood | /area/shuttle/escape
+2,16: /obj/structure/chair{dir = 4} | /turf/open/floor/wood | /area/shuttle/escape
+3,16: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood | /area/shuttle/escape
+4,16: /turf/open/floor/iron/grimy | /area/shuttle/escape
+6,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/chair/stool/bar/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+7,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/chair/stool/bar/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+8,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/chair/stool/bar/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+9,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/chair/stool/bar/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+10,16: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/chair/stool/bar/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+12,16: /turf/open/floor/carpet/red | /area/shuttle/escape
+13,16: /obj/structure/table/wood | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/spawner/random/food_or_drink/snack{pixel_x = 2; pixel_y = 3} | /turf/open/floor/wood | /area/shuttle/escape
+14,16: /obj/structure/table/wood | /obj/item/storage/toolbox/mechanical{pixel_x = 0; pixel_y = 3} | /obj/machinery/light/directional/east | /turf/open/floor/wood | /area/shuttle/escape
+1,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,15: /obj/effect/turf_decal/siding/wood | /obj/structure/window/spawner/directional/south | /obj/machinery/vending/coffee | /turf/open/floor/wood | /area/shuttle/escape
+3,15: /obj/structure/window/spawner/directional/south | /obj/effect/turf_decal/siding/wood{dir = 6} | /obj/machinery/vending/cigarette | /turf/open/floor/wood | /area/shuttle/escape
+4,15: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/iron/grimy | /area/shuttle/escape
+6,15: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = -4; pixel_y = 3} | /obj/item/reagent_containers/condiment/peppermill{pixel_x = 4; pixel_y = 3} | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+7,15: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/spawner/random/food_or_drink/snack{pixel_x = -2; pixel_y = 4} | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+8,15: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+9,15: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/spawner/random/food_or_drink/soup{pixel_x = 0; pixel_y = 4} | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+10,15: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+12,15: /turf/open/floor/carpet/red | /area/shuttle/escape
+13,15: /obj/effect/turf_decal/siding/wood | /obj/structure/window/spawner/directional/south | /obj/structure/chair/sofa/left/brown{dir = 1} | /obj/effect/turf_decal/siding/wood{dir = 10} | /turf/open/floor/wood | /area/shuttle/escape
+14,15: /obj/effect/turf_decal/siding/wood | /obj/structure/window/spawner/directional/south | /obj/structure/chair/sofa/right/brown{dir = 1} | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood | /area/shuttle/escape
+15,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,14: /obj/structure/chair/pew/left | /obj/machinery/light/directional/west | /turf/open/floor/iron/chapel{dir = 9} | /area/shuttle/escape
+3,14: /obj/structure/chair/pew/right | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/iron/chapel{dir = 5} | /area/shuttle/escape
+4,14: /turf/open/floor/iron/grimy | /area/shuttle/escape
+6,14: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/structure/closet/secure_closet/freezer/kitchen | /obj/machinery/camera/autoname/directional/west | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+7,14: /obj/effect/turf_decal/tile/bar{dir = 1} | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+8,14: /obj/effect/turf_decal/tile/bar{dir = 1} | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+9,14: /obj/effect/turf_decal/tile/bar{dir = 1} | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+10,14: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+11,14: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/door/airlock/public{name = "Kitchen"} | /obj/effect/mapping_helpers/airlock/access/any/service/kitchen | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+12,14: /turf/open/floor/carpet/red | /area/shuttle/escape
+13,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,13: /obj/structure/chair/pew/left | /turf/open/floor/iron/chapel{dir = 10} | /area/shuttle/escape
+3,13: /obj/structure/chair/pew/right | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/iron/chapel{dir = 6} | /area/shuttle/escape
+4,13: /turf/open/floor/iron/grimy | /area/shuttle/escape
+6,13: /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/structure/closet/secure_closet/freezer/fridge | /obj/item/radio/intercom/directional/west | /obj/machinery/light/directional/west | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+7,13: /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+8,13: /obj/structure/table | /obj/machinery/microwave | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+9,13: /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+10,13: /obj/effect/turf_decal/tile/bar | /obj/structure/closet/secure_closet/freezer/meat | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+12,13: /obj/machinery/camera/autoname/directional/west{pixel_x = 0; base_pixel_y = -23; pixel_y = -23} | /turf/open/floor/carpet/red | /area/shuttle/escape
+14,13: /obj/effect/turf_decal/trimline/purple/filled/end{dir = 1} | /obj/structure/mop_bucket/janitorialcart{dir = 4} | /obj/item/reagent_containers/spray/cleaner{pixel_x = 9; pixel_y = -5} | /obj/item/mop | /turf/open/floor/iron | /area/shuttle/escape
+15,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,12: /obj/structure/chair/pew/left | /obj/machinery/camera/autoname/directional/west | /turf/open/floor/iron/chapel{dir = 1} | /area/shuttle/escape
+3,12: /obj/structure/chair/pew/right | /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/iron/chapel{dir = 4} | /area/shuttle/escape
+4,12: /turf/open/floor/iron/grimy | /area/shuttle/escape
+6,12: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/oven/range | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+7,12: /obj/effect/turf_decal/tile/bar | /obj/machinery/griddle | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+8,12: /obj/effect/turf_decal/tile/bar | /obj/structure/table | /obj/item/food/dough{desc = "A piece of raw dough, that waited until shuttle arrive on shuttle and chef made out of this nice meal. It waited for hours, and look at the walking crew and waits for its time. If its was able to speak it would say something like: 'HEY! PAY ATTENTION TO ME!' But nobody cares about that dough and its just repose and rotting. If you paid your attention, please make burger out of this, or just throw at trash bin."} | /obj/item/kitchen/rollingpin | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+9,12: /obj/effect/turf_decal/tile/bar | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+10,12: /obj/effect/turf_decal/tile/bar | /obj/machinery/deepfryer | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/cafeteria | /area/shuttle/escape
+12,12: /obj/machinery/light/directional/west | /turf/open/floor/carpet/red | /area/shuttle/escape
+13,12: /obj/machinery/door/airlock{name = "Custodial Closet"} | /obj/effect/mapping_helpers/airlock/access/any/service/janitor | /turf/open/floor/iron | /area/shuttle/escape
+14,12: /obj/effect/turf_decal/trimline/purple/filled/end | /obj/item/grenade/chem_grenade/cleaner{pixel_x = 5; pixel_y = 12} | /obj/item/grenade/chem_grenade/cleaner{pixel_x = 13; pixel_y = 10} | /obj/item/grenade/chem_grenade/cleaner{pixel_x = 6; pixel_y = 6} | /obj/machinery/light/small/directional/south | /obj/machinery/camera/autoname/directional/east | /turf/open/floor/iron | /area/shuttle/escape
+1,11: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/iron/dark | /area/shuttle/escape
+2,11: /turf/open/floor/iron/chapel{dir = 8} | /area/shuttle/escape
+3,11: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/iron/chapel | /area/shuttle/escape
+4,11: /obj/effect/turf_decal/siding/wood | /obj/item/radio/intercom/directional/east | /turf/open/floor/iron/grimy | /area/shuttle/escape
+5,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+8,11: /obj/machinery/biogenerator{biomass = 100} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+9,11: /obj/structure/table/reinforced | /obj/machinery/door/window/right/directional/south{name = "Hydroponics Window"; req_access = list("hydroponics")} | /obj/machinery/door/window/left/directional/north{name = "Kitchen Window"; req_access = list("kitchen")} | /obj/structure/window/spawner/directional/west | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+10,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+11,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+12,11: /obj/effect/turf_decal/siding/wood | /obj/item/radio/intercom/directional/west | /turf/open/floor/carpet/red | /area/shuttle/escape
+13,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,10: /turf/open/floor/iron/chapel{dir = 9} | /area/shuttle/escape
+3,10: /obj/structure/table/wood | /obj/item/flashlight/lantern{pixel_y = 7} | /turf/open/floor/iron/chapel{dir = 5} | /area/shuttle/escape
+4,10: /obj/structure/altar | /turf/open/floor/iron/chapel{dir = 1} | /area/shuttle/escape
+5,10: /obj/structure/table/wood | /obj/item/book/bible | /turf/open/floor/iron/chapel{dir = 4} | /area/shuttle/escape
+7,10: /obj/machinery/seed_extractor | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/machinery/light/small/directional/west | /turf/open/floor/iron | /area/shuttle/escape
+8,10: /obj/structure/closet/crate/hydroponics | /obj/item/shovel/spade | /obj/item/wrench | /obj/item/reagent_containers/cup/watering_can | /obj/item/cultivator | /obj/item/wirecutters | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line | /turf/open/floor/iron | /area/shuttle/escape
+9,10: /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/iron | /area/shuttle/escape
+11,10: /obj/machinery/wall_healer/free/directional/west{use_power = 0} | /obj/machinery/skill_station | /turf/open/floor/wood | /area/shuttle/escape
+12,10: /turf/open/floor/wood | /area/shuttle/escape
+13,10: /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/wood | /area/shuttle/escape
+14,10: /obj/structure/chair/wood | /obj/machinery/light/small/directional/north | /turf/open/floor/wood | /area/shuttle/escape
+15,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,9: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/iron/dark | /area/shuttle/escape
+2,9: /turf/open/floor/iron/chapel{dir = 10} | /area/shuttle/escape
+3,9: /turf/open/floor/iron/chapel{dir = 6} | /area/shuttle/escape
+4,9: /turf/open/floor/iron/chapel{dir = 8} | /area/shuttle/escape
+5,9: /obj/machinery/light/small/directional/south | /turf/open/floor/iron/chapel | /area/shuttle/escape
+6,9: /obj/machinery/door/airlock/hydroponics/glass{name = "Hydroponics"} | /obj/effect/mapping_helpers/airlock/access/any/service/hydroponics | /turf/open/floor/iron | /area/shuttle/escape
+7,9: /turf/open/floor/iron | /area/shuttle/escape
+8,9: /turf/open/floor/iron | /area/shuttle/escape
+9,9: /turf/open/floor/iron | /area/shuttle/escape
+10,9: /obj/machinery/door/airlock/hydroponics/glass{name = "Hydroponics"} | /obj/effect/mapping_helpers/airlock/access/any/service/hydroponics | /turf/open/floor/iron | /area/shuttle/escape
+11,9: /obj/machinery/light/small/directional/south | /turf/open/floor/wood | /area/shuttle/escape
+12,9: /turf/open/floor/wood | /area/shuttle/escape
+13,9: /obj/structure/bookcase/random/fiction | /turf/open/floor/wood | /area/shuttle/escape
+14,9: /obj/structure/bookcase/random/adult | /turf/open/floor/wood | /area/shuttle/escape
+15,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+3,8: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,8: /obj/machinery/light/directional/east | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+5,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+7,8: /obj/machinery/vending/hydronutrients | /obj/structure/window/spawner/directional/south | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line{dir = 9} | /turf/open/floor/iron | /area/shuttle/escape
+8,8: /obj/machinery/door/window/right/directional/south{name = "Hydroponics Room"; req_access = list("hydroponics")} | /obj/effect/turf_decal/arrows | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/shuttle/escape
+9,8: /obj/machinery/vending/hydroseeds | /obj/structure/window/spawner/directional/south | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/machinery/light/small/directional/east | /turf/open/floor/iron | /area/shuttle/escape
+10,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+11,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+12,8: /turf/open/floor/wood | /area/shuttle/escape
+13,8: /turf/open/floor/wood | /area/shuttle/escape
+14,8: /turf/open/floor/wood | /area/shuttle/escape
+1,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,7: /obj/structure/closet/crate/coffin | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron/dark | /area/shuttle/escape
+3,7: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,7: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/structure/closet/crate/bin | /turf/open/floor/iron/dark | /area/shuttle/escape
+6,7: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/green/opposingcorners{dir = 1} | /obj/structure/sink/directional/east | /obj/effect/turf_decal/box/corners | /turf/open/floor/iron | /area/shuttle/escape
+7,7: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/green{dir = 4} | /obj/machinery/duct | /turf/open/floor/iron | /area/shuttle/escape
+8,7: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/green{dir = 4} | /obj/machinery/duct | /turf/open/floor/iron | /area/shuttle/escape
+9,7: /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/green{dir = 4} | /obj/machinery/duct | /turf/open/floor/iron | /area/shuttle/escape
+10,7: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/effect/turf_decal/tile/green{dir = 4} | /obj/structure/reagent_dispensers/plumbed | /obj/effect/turf_decal/box/corners{dir = 8} | /obj/machinery/light/directional/north | /turf/open/floor/iron | /area/shuttle/escape
+12,7: /obj/machinery/light/directional/west | /turf/open/floor/wood | /area/shuttle/escape
+13,7: /obj/structure/table/wood | /obj/item/taperecorder | /obj/item/tape | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/wood | /area/shuttle/escape
+14,7: /obj/machinery/door/window/right/directional/north{name = "Library Desk Door"; req_access = list("library")} | /turf/open/floor/wood | /area/shuttle/escape
+15,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,6: /obj/structure/closet/crate/coffin | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/machinery/door/window/left/directional/east{name = "Coffins Storage"; req_access = list("chapel_office")} | /turf/open/floor/iron/dark | /area/shuttle/escape
+3,6: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,6: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/structure/table | /obj/item/food/grown/flower/poppy | /obj/item/food/grown/flower/poppy | /obj/item/food/grown/flower/poppy{pixel_x = 4; pixel_y = 7} | /obj/item/food/grown/flower/poppy{pixel_x = -5; pixel_y = 2} | /obj/item/food/grown/flower/poppy{pixel_x = 6; pixel_y = -3} | /obj/item/food/grown/flower/poppy{pixel_x = -6; pixel_y = -9} | /turf/open/floor/iron/dark | /area/shuttle/escape
+5,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,6: /obj/machinery/hydroponics/constructable | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/green{dir = 8} | /obj/effect/turf_decal/box/corners | /obj/effect/turf_decal/box/corners{dir = 4} | /turf/open/floor/iron | /area/shuttle/escape
+7,6: /turf/open/floor/iron | /area/shuttle/escape
+8,6: /obj/structure/reagent_dispensers/watertank/high | /obj/item/reagent_containers/cup/watering_can | /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/turf_decal/box | /turf/open/floor/iron | /area/shuttle/escape
+9,6: /turf/open/floor/iron | /area/shuttle/escape
+10,6: /obj/machinery/hydroponics/constructable | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/green{dir = 4} | /obj/effect/turf_decal/box/corners{dir = 1} | /obj/effect/turf_decal/box/corners{dir = 8} | /turf/open/floor/iron | /area/shuttle/escape
+11,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+12,6: /turf/open/floor/wood | /area/shuttle/escape
+13,6: /obj/structure/table/wood | /obj/machinery/computer/libraryconsole/bookmanagement{dir = 4} | /turf/open/floor/wood | /area/shuttle/escape
+14,6: /obj/structure/chair/office{dir = 8} | /turf/open/floor/wood | /area/shuttle/escape
+15,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,5: /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/structure/closet/crate/coffin | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/iron/dark | /area/shuttle/escape
+3,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,5: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/structure/table | /obj/item/food/grown/flower/poppy/lily{pixel_x = 6; pixel_y = 6} | /obj/item/food/grown/flower/poppy/geranium{pixel_x = -3; pixel_y = -2} | /turf/open/floor/iron/dark | /area/shuttle/escape
+5,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+6,5: /obj/machinery/hydroponics/constructable | /obj/effect/turf_decal/tile/blue{dir = 1} | /obj/effect/turf_decal/tile/green{dir = 8} | /obj/effect/turf_decal/box/corners | /obj/effect/turf_decal/box/corners{dir = 4} | /turf/open/floor/iron | /area/shuttle/escape
+7,5: /turf/open/floor/iron | /area/shuttle/escape
+8,5: /obj/machinery/hydroponics/constructable | /obj/effect/turf_decal/box | /turf/open/floor/iron | /area/shuttle/escape
+9,5: /turf/open/floor/iron | /area/shuttle/escape
+10,5: /obj/machinery/hydroponics/constructable | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/green{dir = 4} | /obj/effect/turf_decal/box/corners{dir = 1} | /obj/effect/turf_decal/box/corners{dir = 8} | /turf/open/floor/iron | /area/shuttle/escape
+11,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+12,5: /obj/structure/chair/stool/directional/south | /turf/open/floor/wood | /area/shuttle/escape
+13,5: /obj/structure/table/wood | /obj/item/paper_bin | /obj/item/pen | /turf/open/floor/wood | /area/shuttle/escape
+14,5: /turf/open/floor/wood | /area/shuttle/escape
+1,4: /obj/machinery/door/poddoor/massdriver_chapel | /obj/machinery/atmos_shield_gen/active | /obj/machinery/atmos_shield_gen/active{dir = 1} | /turf/open/floor/plating | /area/shuttle/escape
+2,4: /obj/machinery/mass_driver{dir = 8; id = "shuttlechapelgun"} | /obj/machinery/door/window/left/directional/east{name = "Mass Driver"; req_access = list("chapel_office")} | /turf/open/floor/plating | /area/shuttle/escape
+3,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/machinery/computer/pod/old/mass_driver_controller{pixel_x = -27; pixel_y = -28; id = "shuttlechapelgun"} | /turf/open/floor/iron/dark | /area/shuttle/escape
+4,4: /obj/effect/turf_decal/tile/neutral/fourcorners | /obj/structure/table | /obj/item/food/grown/flower/harebell{pixel_x = 7; pixel_y = 8} | /obj/item/food/grown/flower/harebell{pixel_x = -7; pixel_y = 9} | /obj/item/food/grown/flower/harebell{pixel_x = 7; pixel_y = 0} | /obj/item/food/grown/flower/harebell{pixel_x = 0; pixel_y = 4} | /obj/item/food/grown/flower/harebell{pixel_x = -3; pixel_y = -1} | /obj/machinery/camera/autoname/directional/east | /turf/open/floor/iron/dark | /area/shuttle/escape
+6,4: /obj/effect/turf_decal/tile/blue/opposingcorners | /obj/effect/turf_decal/tile/green{dir = 8} | /obj/effect/turf_decal/box/corners{dir = 4} | /obj/machinery/hydroponics/constructable | /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+7,4: /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/green{dir = 8} | /turf/open/floor/iron | /area/shuttle/escape
+8,4: /obj/machinery/hydroponics/constructable | /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/green{dir = 8} | /obj/effect/turf_decal/box/corners{dir = 4} | /obj/effect/turf_decal/box/corners{dir = 1} | /turf/open/floor/iron | /area/shuttle/escape
+9,4: /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/green{dir = 8} | /turf/open/floor/iron | /area/shuttle/escape
+10,4: /obj/effect/turf_decal/tile/blue | /obj/effect/turf_decal/tile/green/opposingcorners{dir = 1} | /obj/effect/turf_decal/box/corners{dir = 1} | /obj/machinery/hydroponics/constructable | /obj/machinery/camera/autoname/directional/south | /turf/open/floor/iron | /area/shuttle/escape
+12,4: /obj/structure/easel | /obj/item/canvas/nineteen_nineteen | /obj/item/canvas/twentythree_nineteen | /obj/item/canvas/twentythree_twentythree | /turf/open/floor/wood | /area/shuttle/escape
+13,4: /obj/structure/table/wood | /obj/item/toy/crayon/spraycan{pixel_x = -7; pixel_y = 14} | /obj/item/flashlight/lamp/green{pixel_x = 1; pixel_y = 5} | /turf/open/floor/wood | /area/shuttle/escape
+14,4: /obj/machinery/libraryscanner | /obj/machinery/camera/autoname/directional/south | /turf/open/floor/wood | /area/shuttle/escape
+1,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+3,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+4,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+7,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+9,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+12,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+13,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+15,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+1,2: /turf/closed/wall/r_wall/plastitanium/nodiagonal | /area/shuttle/escape
+2,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+3,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,2: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+7,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+8,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,2: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+11,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+12,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+13,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+14,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+15,2: /turf/closed/wall/r_wall/plastitanium/nodiagonal | /area/shuttle/escape
+1,1: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+2,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+3,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,1: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+7,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+8,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,1: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+11,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+12,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+13,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+14,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+15,1: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape

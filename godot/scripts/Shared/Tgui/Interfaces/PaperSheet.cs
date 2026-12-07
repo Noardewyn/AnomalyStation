@@ -347,10 +347,10 @@ public static class PaperSheet
                 FlushParagraph();
                 bool ordered = Ordered.IsMatch(line);
                 int number = ordered ? int.Parse(Ordered.Match(line).Groups[1].Value, CultureInfo.InvariantCulture) : 1;
-                html.Append(ordered ? "<ol>" : "<ul>");
+                html.Append(!ordered ? "<ul>" : number == 1 ? "<ol>" : $"<ol start=\"{number}\">"); // marked's list; the page numbers its items
                 while (i < lines.Length && (m = ordered ? Ordered.Match(lines[i]) : Bullet.Match(lines[i])).Success)
                 {
-                    html.Append("<li>").Append(ordered ? number++ + ". " : "• ").Append(Inline(m.Groups[2].Value)).Append("</li>");
+                    html.Append("<li>").Append(Inline(m.Groups[2].Value)).Append("</li>");
                     i++;
                 }
                 html.Append(ordered ? "</ol>" : "</ul>");
@@ -360,11 +360,10 @@ public static class PaperSheet
             i++;
         }
         FlushParagraph();
-        return Regex.Replace(html.ToString(), @"<\s*hr\s*/?\s*>", RuleHtml, RegexOptions.IgnoreCase);
+        return html.ToString();
     }
 
-    // a rule as the chat's text draws it: a line of its own
-    private const string RuleHtml = "<br>────────────────────<br>";
+    private const string RuleHtml = "<hr>";
 
     private static readonly Regex Tag = new(@"<[^>]*>", RegexOptions.Compiled);
 

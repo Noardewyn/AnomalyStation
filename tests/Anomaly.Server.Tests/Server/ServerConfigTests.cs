@@ -264,4 +264,40 @@ public class ServerConfigTests
         Assert.Contains("--hash-every", ServerConfig.Usage);
         Assert.Contains("--replay", ServerConfig.Usage);
     }
+
+    [Fact]
+    public void TheNetworkTimeoutIsReadAndAppliedWhileTheServerRuns()
+    {
+        Assert.Equal(60, Parse(new[] { "--ticks", "1" }).NetworkTimeoutSeconds);
+        Assert.Equal(90, Parse(new[] { "--ticks", "1" }, "NETWORK_TIMEOUT 90\n").NetworkTimeoutSeconds);
+        Assert.Contains("--network-timeout", Error(new[] { "--network-timeout", "500" }));
+
+        string file = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(file, "NETWORK_TIMEOUT 30\n");
+            string[] args = { "--config", file, "--realtime" };
+            ServerConfig config = ServerConfig.Parse(args, File.ReadAllText, out string error);
+            Assert.True(config != null, error);
+            var transport = new Anomaly.Net.LiteNetServerTransport(disconnectTimeoutMs: config.NetworkTimeoutSeconds * 1000);
+            var log = new StringWriter();
+            using var watch = new ConfigWatch(args, config, transport, log, TimeSpan.FromHours(1));
+
+            File.WriteAllText(file, "NETWORK_TIMEOUT 45\n");
+            File.SetLastWriteTimeUtc(file, DateTime.UtcNow.AddMinutes(1));
+            watch.Check();
+            Assert.Equal(45000, transport.DisconnectTimeoutMs);
+            Assert.Contains("NETWORK_TIMEOUT is now 45 s", log.ToString());
+
+            File.WriteAllText(file, "NETWORK_TIMEOUT oops\n"); // a bad edit keeps the running value
+            File.SetLastWriteTimeUtc(file, DateTime.UtcNow.AddMinutes(2));
+            watch.Check();
+            Assert.Equal(45000, transport.DisconnectTimeoutMs);
+            Assert.Contains("was not applied", log.ToString());
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
 }

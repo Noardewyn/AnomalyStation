@@ -777,9 +777,9 @@ public partial class obj_effect_spawner_structure_window_hollow : obj_effect_spa
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:38
-[DmPath("/obj/effect/spawner/structure/window/hollow/end"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_end : obj_effect_spawner_structure_window_hollow
+// tg: code/game/objects/effects/spawners/structure.dm:38 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/end")]
+public partial class obj_effect_spawner_structure_window_hollow_end
 {
     // tg: code/game/objects/effects/spawners/structure.dm:38
     public obj_effect_spawner_structure_window_hollow_end()
@@ -788,9 +788,9 @@ public partial class obj_effect_spawner_structure_window_hollow_end : obj_effect
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:53
-[DmPath("/obj/effect/spawner/structure/window/hollow/middle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_middle : obj_effect_spawner_structure_window_hollow
+// tg: code/game/objects/effects/spawners/structure.dm:53 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/middle")]
+public partial class obj_effect_spawner_structure_window_hollow_middle
 {
     // tg: code/game/objects/effects/spawners/structure.dm:53
     public obj_effect_spawner_structure_window_hollow_middle()
@@ -799,9 +799,9 @@ public partial class obj_effect_spawner_structure_window_hollow_middle : obj_eff
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:64
-[DmPath("/obj/effect/spawner/structure/window/hollow/directional"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_directional : obj_effect_spawner_structure_window_hollow
+// tg: code/game/objects/effects/spawners/structure.dm:64 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/directional")]
+public partial class obj_effect_spawner_structure_window_hollow_directional
 {
     // tg: code/game/objects/effects/spawners/structure.dm:64
     public obj_effect_spawner_structure_window_hollow_directional()
@@ -829,9 +829,9 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced : obj
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:99
-[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/end"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_reinforced_end : obj_effect_spawner_structure_window_hollow_reinforced
+// tg: code/game/objects/effects/spawners/structure.dm:99 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/end")]
+public partial class obj_effect_spawner_structure_window_hollow_reinforced_end
 {
     // tg: code/game/objects/effects/spawners/structure.dm:99
     public obj_effect_spawner_structure_window_hollow_reinforced_end()
@@ -840,9 +840,9 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced_end :
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:114
-[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/middle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_reinforced_middle : obj_effect_spawner_structure_window_hollow_reinforced
+// tg: code/game/objects/effects/spawners/structure.dm:114 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/middle")]
+public partial class obj_effect_spawner_structure_window_hollow_reinforced_middle
 {
     // tg: code/game/objects/effects/spawners/structure.dm:114
     public obj_effect_spawner_structure_window_hollow_reinforced_middle()
@@ -851,9 +851,9 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced_middl
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:125
-[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/directional"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_reinforced_directional : obj_effect_spawner_structure_window_hollow_reinforced
+// tg: code/game/objects/effects/spawners/structure.dm:125 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/directional")]
+public partial class obj_effect_spawner_structure_window_hollow_reinforced_directional
 {
     // tg: code/game/objects/effects/spawners/structure.dm:125
     public obj_effect_spawner_structure_window_hollow_reinforced_directional()
@@ -881,9 +881,9 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasm
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:386
-[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/plasma/end"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasma_end : obj_effect_spawner_structure_window_hollow_reinforced_plasma
+// tg: code/game/objects/effects/spawners/structure.dm:386 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/plasma/end")]
+public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasma_end
 {
     // tg: code/game/objects/effects/spawners/structure.dm:386
     public obj_effect_spawner_structure_window_hollow_reinforced_plasma_end()
@@ -892,9 +892,9 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasm
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:401
-[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/plasma/middle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasma_middle : obj_effect_spawner_structure_window_hollow_reinforced_plasma
+// tg: code/game/objects/effects/spawners/structure.dm:401 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/plasma/middle")]
+public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasma_middle
 {
     // tg: code/game/objects/effects/spawners/structure.dm:401
     public obj_effect_spawner_structure_window_hollow_reinforced_plasma_middle()
@@ -903,9 +903,9 @@ public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasm
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:412
-[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/plasma/directional"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasma_directional : obj_effect_spawner_structure_window_hollow_reinforced_plasma
+// tg: code/game/objects/effects/spawners/structure.dm:412 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/reinforced/plasma/directional")]
+public partial class obj_effect_spawner_structure_window_hollow_reinforced_plasma_directional
 {
     // tg: code/game/objects/effects/spawners/structure.dm:412
     public obj_effect_spawner_structure_window_hollow_reinforced_plasma_directional()
@@ -933,9 +933,9 @@ public partial class obj_effect_spawner_structure_window_hollow_titanium : obj_e
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:186
-[DmPath("/obj/effect/spawner/structure/window/hollow/titanium/end"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_titanium_end : obj_effect_spawner_structure_window_hollow_titanium
+// tg: code/game/objects/effects/spawners/structure.dm:186 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/titanium/end")]
+public partial class obj_effect_spawner_structure_window_hollow_titanium_end
 {
     // tg: code/game/objects/effects/spawners/structure.dm:186
     public obj_effect_spawner_structure_window_hollow_titanium_end()
@@ -944,9 +944,9 @@ public partial class obj_effect_spawner_structure_window_hollow_titanium_end : o
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:201
-[DmPath("/obj/effect/spawner/structure/window/hollow/titanium/middle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_titanium_middle : obj_effect_spawner_structure_window_hollow_titanium
+// tg: code/game/objects/effects/spawners/structure.dm:201 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/titanium/middle")]
+public partial class obj_effect_spawner_structure_window_hollow_titanium_middle
 {
     // tg: code/game/objects/effects/spawners/structure.dm:201
     public obj_effect_spawner_structure_window_hollow_titanium_middle()
@@ -955,9 +955,9 @@ public partial class obj_effect_spawner_structure_window_hollow_titanium_middle 
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:212
-[DmPath("/obj/effect/spawner/structure/window/hollow/titanium/directional"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_titanium_directional : obj_effect_spawner_structure_window_hollow_titanium
+// tg: code/game/objects/effects/spawners/structure.dm:212 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/titanium/directional")]
+public partial class obj_effect_spawner_structure_window_hollow_titanium_directional
 {
     // tg: code/game/objects/effects/spawners/structure.dm:212
     public obj_effect_spawner_structure_window_hollow_titanium_directional()
@@ -985,9 +985,9 @@ public partial class obj_effect_spawner_structure_window_hollow_survival_pod : o
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:263
-[DmPath("/obj/effect/spawner/structure/window/hollow/survival_pod/end"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_survival_pod_end : obj_effect_spawner_structure_window_hollow_survival_pod
+// tg: code/game/objects/effects/spawners/structure.dm:263 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/survival_pod/end")]
+public partial class obj_effect_spawner_structure_window_hollow_survival_pod_end
 {
     // tg: code/game/objects/effects/spawners/structure.dm:263
     public obj_effect_spawner_structure_window_hollow_survival_pod_end()
@@ -996,9 +996,9 @@ public partial class obj_effect_spawner_structure_window_hollow_survival_pod_end
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:278
-[DmPath("/obj/effect/spawner/structure/window/hollow/survival_pod/middle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_survival_pod_middle : obj_effect_spawner_structure_window_hollow_survival_pod
+// tg: code/game/objects/effects/spawners/structure.dm:278 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/survival_pod/middle")]
+public partial class obj_effect_spawner_structure_window_hollow_survival_pod_middle
 {
     // tg: code/game/objects/effects/spawners/structure.dm:278
     public obj_effect_spawner_structure_window_hollow_survival_pod_middle()
@@ -1007,9 +1007,9 @@ public partial class obj_effect_spawner_structure_window_hollow_survival_pod_mid
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:289
-[DmPath("/obj/effect/spawner/structure/window/hollow/survival_pod/directional"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_survival_pod_directional : obj_effect_spawner_structure_window_hollow_survival_pod
+// tg: code/game/objects/effects/spawners/structure.dm:289 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/survival_pod/directional")]
+public partial class obj_effect_spawner_structure_window_hollow_survival_pod_directional
 {
     // tg: code/game/objects/effects/spawners/structure.dm:289
     public obj_effect_spawner_structure_window_hollow_survival_pod_directional()
@@ -1037,9 +1037,9 @@ public partial class obj_effect_spawner_structure_window_hollow_plasma : obj_eff
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:325
-[DmPath("/obj/effect/spawner/structure/window/hollow/plasma/end"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_plasma_end : obj_effect_spawner_structure_window_hollow_plasma
+// tg: code/game/objects/effects/spawners/structure.dm:325 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/plasma/end")]
+public partial class obj_effect_spawner_structure_window_hollow_plasma_end
 {
     // tg: code/game/objects/effects/spawners/structure.dm:325
     public obj_effect_spawner_structure_window_hollow_plasma_end()
@@ -1048,9 +1048,9 @@ public partial class obj_effect_spawner_structure_window_hollow_plasma_end : obj
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:340
-[DmPath("/obj/effect/spawner/structure/window/hollow/plasma/middle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_plasma_middle : obj_effect_spawner_structure_window_hollow_plasma
+// tg: code/game/objects/effects/spawners/structure.dm:340 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/plasma/middle")]
+public partial class obj_effect_spawner_structure_window_hollow_plasma_middle
 {
     // tg: code/game/objects/effects/spawners/structure.dm:340
     public obj_effect_spawner_structure_window_hollow_plasma_middle()
@@ -1059,9 +1059,9 @@ public partial class obj_effect_spawner_structure_window_hollow_plasma_middle : 
     }
 }
 
-// tg: code/game/objects/effects/spawners/structure.dm:351
-[DmPath("/obj/effect/spawner/structure/window/hollow/plasma/directional"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_structure_window_hollow_plasma_directional : obj_effect_spawner_structure_window_hollow_plasma
+// tg: code/game/objects/effects/spawners/structure.dm:351 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/structure/window/hollow/plasma/directional")]
+public partial class obj_effect_spawner_structure_window_hollow_plasma_directional
 {
     // tg: code/game/objects/effects/spawners/structure.dm:351
     public obj_effect_spawner_structure_window_hollow_plasma_directional()
@@ -6935,9 +6935,9 @@ public partial class obj_effect_spawner_random_big_anomaly : obj_effect_spawner_
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:14
-[DmPath("/obj/effect/spawner/random/environmentally_safe_anomaly"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_random_environmentally_safe_anomaly : obj_effect_spawner_random
+// tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:14 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/random/environmentally_safe_anomaly")]
+public partial class obj_effect_spawner_random_environmentally_safe_anomaly
 {
     public float anchor_anomaly = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:24
 
@@ -6957,7 +6957,7 @@ public partial class obj_effect_spawner_random_environmentally_safe_anomaly : ob
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:33
-[DmPath("/obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/environmentally_safe_anomaly/bioscramblerless"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_environmentally_safe_anomaly_bioscramblerless : obj_effect_spawner_random_environmentally_safe_anomaly
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:33
@@ -6975,7 +6975,7 @@ public partial class obj_effect_spawner_random_environmentally_safe_anomaly_bios
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:41
-[DmPath("/obj/effect/spawner/random/environmentally_safe_anomaly/immobile"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/random/environmentally_safe_anomaly/immobile"), DmGeneratedOnly]
 public partial class obj_effect_spawner_random_environmentally_safe_anomaly_immobile : obj_effect_spawner_random_environmentally_safe_anomaly
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/anomalyresearch.dm:41

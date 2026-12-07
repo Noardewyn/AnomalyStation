@@ -563,3 +563,97 @@ public sealed partial class TgState
     internal object turf_open_lava_smooth_bitmask_smooth__siderite_group;
     internal object turf_open_lava_smooth_bitmask_smooth__shale_group;
 }
+
+// tg: code/game/turfs/open/lava.dm:449
+public partial class turf_open_lava_plasma : turf_open_lava
+{
+    // tg: code/game/turfs/open/lava.dm:464
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_reagent_scoopable_atom), typeof(datum_reagent_toxin_plasma)));
+        return dot;
+    }
+
+    // tg: code/game/turfs/open/lava.dm:468
+    public override bool do_burn(atom_movable burn_target = null, float seconds_per_tick = 1)
+    {
+        if (!isliving(burn_target))
+            return false;
+
+        var burn_living = (mob_living)burn_target;
+        float need_mob_update = 0;
+        // This is from plasma, so it should obey plasma biotype requirements
+        need_mob_update += Dm.num(Waiting.NoSleep(burn_living.adjust_tox_loss(15, updating_health: FALSE, required_biotype: MOB_ORGANIC)));
+        need_mob_update += Dm.num(Waiting.NoSleep(burn_living.adjust_fire_loss(25, updating_health: FALSE)));
+        if (need_mob_update != 0)
+            Waiting.NoSleep(burn_living.updatehealth());
+
+        if (QDELETED(burn_living)
+            || !ishuman(burn_living)
+            || HAS_TRAIT(burn_living, TRAIT_NODISMEMBER)
+            || HAS_TRAIT(burn_living, TRAIT_NO_PLASMA_TRANSFORM)
+            || SPT_PROB(65, seconds_per_tick))
+            return true;
+
+        var burn_human = (mob_living_carbon_human)burn_living;
+
+        DmList immune_parts = Dm.list(); // Parts we can't transform because they're not organic or can't be dismembered
+        DmList transform_parts = Dm.list(); // Parts we want to transform
+
+        foreach (obj_item_bodypart burn_limb in Dm.each<obj_item_bodypart>(burn_human.get_bodyparts()))
+        {
+            if (!Dm.truthy(IS_ORGANIC_LIMB(burn_limb)) || !Dm.truthy(burn_limb.can_dismember__proc()))
+            {
+                Dm.append(ref immune_parts, burn_limb);
+                continue;
+            }
+            if (Dm.eq(burn_limb.limb_id, SPECIES_PLASMAMAN))
+                continue;
+            Dm.append(ref transform_parts, burn_limb);
+        }
+
+        if (Dm.num(length(transform_parts)) != 0)
+        {
+            var burn_limb = (obj_item_bodypart)pick_n_take(transform_parts);
+            Waiting.NoSleep(burn_human.emote("scream"));
+            obj_item_bodypart plasmalimb = null;
+            switch (burn_limb.body_zone as string) //get plasmaman limb to swap in
+            {
+                case BODY_ZONE_L_ARM:
+                    plasmalimb = Dm.@new<obj_item_bodypart_arm_left_plasmaman>();
+                    break;
+                case BODY_ZONE_R_ARM:
+                    plasmalimb = Dm.@new<obj_item_bodypart_arm_right_plasmaman>();
+                    break;
+                case BODY_ZONE_L_LEG:
+                    plasmalimb = Dm.@new<obj_item_bodypart_leg_left_plasmaman>();
+                    break;
+                case BODY_ZONE_R_LEG:
+                    plasmalimb = Dm.@new<obj_item_bodypart_leg_right_plasmaman>();
+                    break;
+                case BODY_ZONE_CHEST:
+                    plasmalimb = Dm.@new<obj_item_bodypart_chest_plasmaman>();
+                    break;
+                case BODY_ZONE_HEAD:
+                    plasmalimb = Dm.@new<obj_item_bodypart_head_plasmaman>();
+                    break;
+            }
+
+            Waiting.NoSleep(burn_human.del_and_replace_bodypart(plasmalimb, special: TRUE));
+            Waiting.NoSleep(burn_human.update_body_parts());
+            Waiting.NoSleep(burn_human.emote("scream"));
+            burn_human.visible_message(span_warning(I18n.T("[]'s [] melts down to the bone!", burn_human, burn_limb.plaintext_zone)),
+                span_userdanger(I18n.T("You scream out in pain as your [] melts down to the bone, held together only by strands of purple fungus!", burn_limb.plaintext_zone)));
+        }
+
+        // If all of your limbs are plasma then congrats: you are plasma man
+        if (Dm.num(length(immune_parts)) != 0 || Dm.num(length(transform_parts)) != 0)
+            return true;
+        burn_human.ignite_mob();
+        burn_human.set_species(typeof(datum_species_plasmaman));
+        burn_human.visible_message(span_warning(I18n.T("[] bursts into flame as the last of [] body is coated in fungus!", burn_human, burn_human.p_their())),
+            span_userdanger(I18n.T("Your senses numb as what remains of your flesh sloughs off, revealing the plasma-encrusted bone beneath!")));
+        return true;
+    }
+}

@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Syndicate package A2 (D316): the whole file (the traitor: the uplink and its sales, the objectives with the job's and the ending one,
 // the employer and its flavor, the code words heard highlighted, the AntagInfoTraitor window, the round-end report with the
-// telecrystals spent and the purchases, the preview outfit). The report's badass icon (icon2html) is a deferred leaf with the chat
-// icons; the contractor's report reads X1's hub (null until the contract kit). The var blocks are generated.
+// telecrystals spent and the purchases, the preview outfit).
+// The contractor's report reads X1's hub (null until the contract kit). The var blocks are generated.
 
 // tg: code/modules/antagonists/traitor/datum_traitor.dm:2-4  #define FLAVOR_FACTION_SYNDICATE "syndicate", FLAVOR_FACTION_NANOTRASEN
 // "nanotrasen" (file-local, #undef at :347)
@@ -350,9 +350,8 @@ public partial class datum_antagonist_traitor : datum_antagonist
             string uplink_text = Dm.text("(used [] TC) []", used_telecrystals, purchases);
             if (Dm.eq(used_telecrystals, 0) && traitor_won)
             {
-                // var/static/icon/badass = icon('icons/ui/antags/badass.dmi', "badass"); uplink_text += "<BIG>[icon2html(badass, world)]</BIG>":
-                // the badass picture in the report (icon2html, the chat icons)
-                Dm.Deferred("code/modules/antagonists/traitor/datum_traitor.dm:277", "roundend_report: icon2html of the badass icon, a traitor who won with no TC spent (the chat icons)");
+                object badass = icon(Dm.resource("icons/ui/antags/badass.dmi"), "badass");
+                uplink_text += Dm.text("<BIG>[]</BIG>", icon2html(badass, world));
             }
             Dm.append(result, uplink_text);
         }

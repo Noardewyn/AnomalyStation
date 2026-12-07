@@ -641,9 +641,9 @@ public partial class datum_controller_subsystem_processing_newplayer_info : datu
     }
 }
 
-// tg: code/controllers/subsystem/processing/personality.dm:2
-[DmPath("/datum/controller/subsystem/processing/personalities"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_processing_personalities : datum_controller_subsystem_processing
+// tg: code/controllers/subsystem/processing/personality.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/processing/personalities"), DmInert]
+public partial class datum_controller_subsystem_processing_personalities
 {
     public DmList personalities_by_type; // tg: code/controllers/subsystem/processing/personality.dm:8
     public DmList personalities_by_key; // tg: code/controllers/subsystem/processing/personality.dm:10

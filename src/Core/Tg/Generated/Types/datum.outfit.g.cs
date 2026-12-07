@@ -4182,9 +4182,9 @@ public partial class datum_outfit_ctf_medisim_blue : datum_outfit_ctf_medisim
     }
 }
 
-// tg: code/modules/clothing/outfits/ert.dm:2
-[DmPath("/datum/outfit/centcom"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom : datum_outfit
+// tg: code/modules/clothing/outfits/ert.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom")]
+public partial class datum_outfit_centcom
 {
     // tg: code/modules/clothing/outfits/ert.dm:2
     public datum_outfit_centcom()
@@ -4193,9 +4193,9 @@ public partial class datum_outfit_centcom : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/ert.dm:11
-[DmPath("/datum/outfit/centcom/ert"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_ert : datum_outfit_centcom
+// tg: code/modules/clothing/outfits/ert.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/ert")]
+public partial class datum_outfit_centcom_ert
 {
     public Type additional_radio; // tg: code/modules/clothing/outfits/ert.dm:18
 
@@ -4212,7 +4212,7 @@ public partial class datum_outfit_centcom_ert : datum_outfit_centcom
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:39
-[DmPath("/datum/outfit/centcom/ert/commander"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/commander"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_commander : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:39
@@ -4239,7 +4239,7 @@ public partial class datum_outfit_centcom_ert_commander : datum_outfit_centcom_e
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:55
-[DmPath("/datum/outfit/centcom/ert/commander/alert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/commander/alert"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_commander_alert : datum_outfit_centcom_ert_commander
 {
     // tg: code/modules/clothing/outfits/ert.dm:55
@@ -4261,7 +4261,7 @@ public partial class datum_outfit_centcom_ert_commander_alert : datum_outfit_cen
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:188
-[DmPath("/datum/outfit/centcom/ert/commander/inquisitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/commander/inquisitor"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_commander_inquisitor : datum_outfit_centcom_ert_commander
 {
     // tg: code/modules/clothing/outfits/ert.dm:188
@@ -4281,7 +4281,7 @@ public partial class datum_outfit_centcom_ert_commander_inquisitor : datum_outfi
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:415
-[DmPath("/datum/outfit/centcom/ert/commander/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/commander/party"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_commander_party : datum_outfit_centcom_ert_commander
 {
     // tg: code/modules/clothing/outfits/ert.dm:415
@@ -4307,7 +4307,7 @@ public partial class datum_outfit_centcom_ert_commander_party : datum_outfit_cen
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:67
-[DmPath("/datum/outfit/centcom/ert/security"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/security"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_security : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:67
@@ -4333,7 +4333,7 @@ public partial class datum_outfit_centcom_ert_security : datum_outfit_centcom_er
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:83
-[DmPath("/datum/outfit/centcom/ert/security/alert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/security/alert"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_security_alert : datum_outfit_centcom_ert_security
 {
     // tg: code/modules/clothing/outfits/ert.dm:83
@@ -4352,7 +4352,7 @@ public partial class datum_outfit_centcom_ert_security_alert : datum_outfit_cent
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:195
-[DmPath("/datum/outfit/centcom/ert/security/inquisitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/security/inquisitor"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_security_inquisitor : datum_outfit_centcom_ert_security
 {
     // tg: code/modules/clothing/outfits/ert.dm:195
@@ -4371,7 +4371,7 @@ public partial class datum_outfit_centcom_ert_security_inquisitor : datum_outfit
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:367
-[DmPath("/datum/outfit/centcom/ert/security/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/security/party"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_security_party : datum_outfit_centcom_ert_security
 {
     // tg: code/modules/clothing/outfits/ert.dm:367
@@ -4396,7 +4396,7 @@ public partial class datum_outfit_centcom_ert_security_party : datum_outfit_cent
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:92
-[DmPath("/datum/outfit/centcom/ert/medic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/medic"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_medic : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:92
@@ -4424,7 +4424,7 @@ public partial class datum_outfit_centcom_ert_medic : datum_outfit_centcom_ert
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:113
-[DmPath("/datum/outfit/centcom/ert/medic/alert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/medic/alert"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_medic_alert : datum_outfit_centcom_ert_medic
 {
     // tg: code/modules/clothing/outfits/ert.dm:113
@@ -4443,7 +4443,7 @@ public partial class datum_outfit_centcom_ert_medic_alert : datum_outfit_centcom
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:205
-[DmPath("/datum/outfit/centcom/ert/medic/inquisitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/medic/inquisitor"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_medic_inquisitor : datum_outfit_centcom_ert_medic
 {
     // tg: code/modules/clothing/outfits/ert.dm:205
@@ -4462,7 +4462,7 @@ public partial class datum_outfit_centcom_ert_medic_inquisitor : datum_outfit_ce
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:125
-[DmPath("/datum/outfit/centcom/ert/engineer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/engineer"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_engineer : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:125
@@ -4489,7 +4489,7 @@ public partial class datum_outfit_centcom_ert_engineer : datum_outfit_centcom_er
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:145
-[DmPath("/datum/outfit/centcom/ert/engineer/alert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/engineer/alert"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_engineer_alert : datum_outfit_centcom_ert_engineer
 {
     // tg: code/modules/clothing/outfits/ert.dm:145
@@ -4507,7 +4507,7 @@ public partial class datum_outfit_centcom_ert_engineer_alert : datum_outfit_cent
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:382
-[DmPath("/datum/outfit/centcom/ert/engineer/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/engineer/party"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_engineer_party : datum_outfit_centcom_ert_engineer
 {
     // tg: code/modules/clothing/outfits/ert.dm:382
@@ -4532,7 +4532,7 @@ public partial class datum_outfit_centcom_ert_engineer_party : datum_outfit_cent
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:216
-[DmPath("/datum/outfit/centcom/ert/chaplain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/chaplain"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_chaplain : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:216
@@ -4557,7 +4557,7 @@ public partial class datum_outfit_centcom_ert_chaplain : datum_outfit_centcom_er
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:230
-[DmPath("/datum/outfit/centcom/ert/chaplain/inquisitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/chaplain/inquisitor"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_chaplain_inquisitor : datum_outfit_centcom_ert_chaplain
 {
     // tg: code/modules/clothing/outfits/ert.dm:230
@@ -4577,7 +4577,7 @@ public partial class datum_outfit_centcom_ert_chaplain_inquisitor : datum_outfit
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:240
-[DmPath("/datum/outfit/centcom/ert/janitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/janitor"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_janitor : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:240
@@ -4604,7 +4604,7 @@ public partial class datum_outfit_centcom_ert_janitor : datum_outfit_centcom_ert
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:260
-[DmPath("/datum/outfit/centcom/ert/janitor/heavy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/janitor/heavy"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_janitor_heavy : datum_outfit_centcom_ert_janitor
 {
     // tg: code/modules/clothing/outfits/ert.dm:260
@@ -4624,7 +4624,7 @@ public partial class datum_outfit_centcom_ert_janitor_heavy : datum_outfit_centc
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:348
-[DmPath("/datum/outfit/centcom/ert/janitor/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/janitor/party"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_janitor_party : datum_outfit_centcom_ert_janitor
 {
     // tg: code/modules/clothing/outfits/ert.dm:348
@@ -4651,9 +4651,9 @@ public partial class datum_outfit_centcom_ert_janitor_party : datum_outfit_centc
     }
 }
 
-// tg: code/modules/clothing/outfits/ert.dm:271
-[DmPath("/datum/outfit/centcom/ert/clown"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_ert_clown : datum_outfit_centcom_ert
+// tg: code/modules/clothing/outfits/ert.dm:271 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/ert/clown")]
+public partial class datum_outfit_centcom_ert_clown
 {
     // tg: code/modules/clothing/outfits/ert.dm:271
     public datum_outfit_centcom_ert_clown()
@@ -4680,7 +4680,7 @@ public partial class datum_outfit_centcom_ert_clown : datum_outfit_centcom_ert
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:401
-[DmPath("/datum/outfit/centcom/ert/clown/party"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/clown/party"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_clown_party : datum_outfit_centcom_ert_clown
 {
     // tg: code/modules/clothing/outfits/ert.dm:401
@@ -4704,7 +4704,7 @@ public partial class datum_outfit_centcom_ert_clown_party : datum_outfit_centcom
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:492
-[DmPath("/datum/outfit/centcom/ert/marine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/marine"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_marine : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:492
@@ -4728,7 +4728,7 @@ public partial class datum_outfit_centcom_ert_marine : datum_outfit_centcom_ert
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:509
-[DmPath("/datum/outfit/centcom/ert/marine/security"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/marine/security"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_marine_security : datum_outfit_centcom_ert_marine
 {
     // tg: code/modules/clothing/outfits/ert.dm:509
@@ -4745,7 +4745,7 @@ public partial class datum_outfit_centcom_ert_marine_security : datum_outfit_cen
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:519
-[DmPath("/datum/outfit/centcom/ert/marine/medic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/marine/medic"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_marine_medic : datum_outfit_centcom_ert_marine
 {
     // tg: code/modules/clothing/outfits/ert.dm:519
@@ -4774,7 +4774,7 @@ public partial class datum_outfit_centcom_ert_marine_medic : datum_outfit_centco
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:540
-[DmPath("/datum/outfit/centcom/ert/marine/engineer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/marine/engineer"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_marine_engineer : datum_outfit_centcom_ert_marine
 {
     // tg: code/modules/clothing/outfits/ert.dm:540
@@ -4802,7 +4802,7 @@ public partial class datum_outfit_centcom_ert_marine_engineer : datum_outfit_cen
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:587
-[DmPath("/datum/outfit/centcom/ert/medical_commander"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/medical_commander"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_medical_commander : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:587
@@ -4834,7 +4834,7 @@ public partial class datum_outfit_centcom_ert_medical_commander : datum_outfit_c
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:612
-[DmPath("/datum/outfit/centcom/ert/medical_technician"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/ert/medical_technician"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_ert_medical_technician : datum_outfit_centcom_ert
 {
     // tg: code/modules/clothing/outfits/ert.dm:612
@@ -4864,9 +4864,9 @@ public partial class datum_outfit_centcom_ert_medical_technician : datum_outfit_
     }
 }
 
-// tg: code/modules/clothing/outfits/ert.dm:155
-[DmPath("/datum/outfit/centcom/centcom_official"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_centcom_official : datum_outfit_centcom
+// tg: code/modules/clothing/outfits/ert.dm:155 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/centcom_official")]
+public partial class datum_outfit_centcom_centcom_official
 {
     // tg: code/modules/clothing/outfits/ert.dm:155
     public datum_outfit_centcom_centcom_official()
@@ -4895,9 +4895,9 @@ public partial class datum_outfit_centcom_centcom_official : datum_outfit_centco
     }
 }
 
-// tg: code/modules/clothing/outfits/ert.dm:297
-[DmPath("/datum/outfit/centcom/centcom_intern"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_centcom_intern : datum_outfit_centcom
+// tg: code/modules/clothing/outfits/ert.dm:297 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/centcom_intern")]
+public partial class datum_outfit_centcom_centcom_intern
 {
     // tg: code/modules/clothing/outfits/ert.dm:297
     public datum_outfit_centcom_centcom_intern()
@@ -4920,7 +4920,7 @@ public partial class datum_outfit_centcom_centcom_intern : datum_outfit_centcom
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:324
-[DmPath("/datum/outfit/centcom/centcom_intern/unarmed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/centcom_intern/unarmed"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_centcom_intern_unarmed : datum_outfit_centcom_centcom_intern
 {
     // tg: code/modules/clothing/outfits/ert.dm:324
@@ -4935,7 +4935,7 @@ public partial class datum_outfit_centcom_centcom_intern_unarmed : datum_outfit_
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:332
-[DmPath("/datum/outfit/centcom/centcom_intern/leader"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/centcom_intern/leader"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_centcom_intern_leader : datum_outfit_centcom_centcom_intern
 {
     // tg: code/modules/clothing/outfits/ert.dm:332
@@ -4951,7 +4951,7 @@ public partial class datum_outfit_centcom_centcom_intern_leader : datum_outfit_c
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:341
-[DmPath("/datum/outfit/centcom/centcom_intern/leader/unarmed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/centcom_intern/leader/unarmed"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_centcom_intern_leader_unarmed : datum_outfit_centcom_centcom_intern_leader
 {
     // tg: code/modules/clothing/outfits/ert.dm:341
@@ -4964,9 +4964,9 @@ public partial class datum_outfit_centcom_centcom_intern_leader_unarmed : datum_
     }
 }
 
-// tg: code/modules/clothing/outfits/ert.dm:431
-[DmPath("/datum/outfit/centcom/death_commando"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_death_commando : datum_outfit_centcom
+// tg: code/modules/clothing/outfits/ert.dm:431 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/death_commando")]
+public partial class datum_outfit_centcom_death_commando
 {
     // tg: code/modules/clothing/outfits/ert.dm:431
     public datum_outfit_centcom_death_commando()
@@ -4996,9 +4996,9 @@ public partial class datum_outfit_centcom_death_commando : datum_outfit_centcom
     }
 }
 
-// tg: code/modules/clothing/outfits/ert.dm:475
-[DmPath("/datum/outfit/centcom/death_commando/officer"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_centcom_death_commando_officer : datum_outfit_centcom_death_commando
+// tg: code/modules/clothing/outfits/ert.dm:475 (the var block of a hand-written class)
+[DmPath("/datum/outfit/centcom/death_commando/officer")]
+public partial class datum_outfit_centcom_death_commando_officer
 {
     // tg: code/modules/clothing/outfits/ert.dm:475
     public datum_outfit_centcom_death_commando_officer()
@@ -5010,7 +5010,7 @@ public partial class datum_outfit_centcom_death_commando_officer : datum_outfit_
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:556
-[DmPath("/datum/outfit/centcom/militia"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/militia"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_militia : datum_outfit_centcom
 {
     // tg: code/modules/clothing/outfits/ert.dm:556
@@ -5041,7 +5041,7 @@ public partial class datum_outfit_centcom_militia : datum_outfit_centcom
 }
 
 // tg: code/modules/clothing/outfits/ert.dm:578
-[DmPath("/datum/outfit/centcom/militia/general"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/centcom/militia/general"), DmGeneratedOnly]
 public partial class datum_outfit_centcom_militia_general : datum_outfit_centcom_militia
 {
     // tg: code/modules/clothing/outfits/ert.dm:578
@@ -6076,9 +6076,8 @@ public partial class datum_outfit_cult_cutout : datum_outfit
     }
 }
 
-// tg: code/modules/clothing/outfits/standard.dm:291
-[DmPath("/datum/outfit/wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_wizard : datum_outfit
+// tg: code/modules/clothing/outfits/standard.dm:291 (the var block of a hand-written class)
+public partial class datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:291
     public datum_outfit_wizard()
@@ -6122,7 +6121,7 @@ public partial class datum_outfit_wizard_bookless : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:322
-[DmPath("/datum/outfit/wizard/apprentice"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/apprentice"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_apprentice : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:322
@@ -6143,7 +6142,7 @@ public partial class datum_outfit_wizard_apprentice : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:330
-[DmPath("/datum/outfit/wizard/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/red"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_red : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:330
@@ -6156,7 +6155,7 @@ public partial class datum_outfit_wizard_red : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:336
-[DmPath("/datum/outfit/wizard/weeb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/weeb"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_weeb : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:336
@@ -6170,7 +6169,7 @@ public partial class datum_outfit_wizard_weeb : datum_outfit_wizard
 }
 
 // tg: code/modules/clothing/outfits/standard.dm:343
-[DmPath("/datum/outfit/wizard/academy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/wizard/academy"), DmGeneratedOnly]
 public partial class datum_outfit_wizard_academy : datum_outfit_wizard
 {
     // tg: code/modules/clothing/outfits/standard.dm:343
@@ -9789,9 +9788,9 @@ public partial class datum_outfit_snowsyndie : datum_outfit
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:305
-[DmPath("/datum/outfit/syndicatespace"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_syndicatespace : datum_outfit
+// tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:305 (the var block of a hand-written class)
+[DmPath("/datum/outfit/syndicatespace")]
+public partial class datum_outfit_syndicatespace
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:305
     public datum_outfit_syndicatespace()
@@ -9815,7 +9814,7 @@ public partial class datum_outfit_syndicatespace : datum_outfit
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:320
-[DmPath("/datum/outfit/syndicatespace/syndicrew"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/syndicatespace/syndicrew"), DmGeneratedOnly]
 public partial class datum_outfit_syndicatespace_syndicrew : datum_outfit_syndicatespace
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:320
@@ -9830,7 +9829,7 @@ public partial class datum_outfit_syndicatespace_syndicrew : datum_outfit_syndic
 }
 
 // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:327
-[DmPath("/datum/outfit/syndicatespace/syndicaptain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/outfit/syndicatespace/syndicaptain"), DmGeneratedOnly]
 public partial class datum_outfit_syndicatespace_syndicaptain : datum_outfit_syndicatespace
 {
     // tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:327

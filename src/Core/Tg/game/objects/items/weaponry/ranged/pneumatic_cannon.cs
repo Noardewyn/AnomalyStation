@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (syndicate G4b, D316: the pie cannon; the pneumatic cannons come with it). The var blocks are generated (D111):
-// `tank` holds the tank object (types tool, ObjectHoldingVars). The chat icons of the examine lines (icon2html) are left out
-// (chat icons, not-translated section 76).
+// `tank` holds the tank object (types tool, ObjectHoldingVars).
 
 // tg: code/game/objects/items/weaponry/ranged/pneumatic_cannon.dm:14
 public partial class obj_item_pneumatic_cannon : obj_item
@@ -99,20 +98,20 @@ public partial class obj_item_pneumatic_cannon : obj_item
         if (Dm.truthy(selfcharge))
         {
             if (Dm.truthy(length(loadedItems)))
-                Dm.append(ref @out, span_info(I18n.T("It has [] [] loaded.", length(loadedItems), Dm.initial(charge_type, (atom p) => p.name))));
+                Dm.append(ref @out, span_info(Dm.text("[] []", icon2html(pick(loadedItems), user), I18n.T("It has [] [] loaded.", length(loadedItems), Dm.initial(charge_type, (atom p) => p.name)))));
         }
         else
         {
             foreach (obj_item I in Dm.each<obj_item>(loadedItems))
             {
-                Dm.append(ref @out, span_info(I18n.T("It has \\a [] loaded.", I)));
+                Dm.append(ref @out, span_info(Dm.text("[] []", icon2html(I, user), I18n.T("It has \\a [] loaded.", I))));
                 CHECK_TICK();
             }
         }
         if (!Dm.truthy(length(loadedItems)))
             Dm.append(ref @out, span_info(I18n.T("The chamber has nothing loaded.")));
         if (tank != null)
-            Dm.append(ref @out, span_notice(I18n.T("It has \\a [] mounted onto it. It could be removed with a <b>screwdriver</b>.", tank)));
+            Dm.append(ref @out, span_notice(Dm.text("[] []", icon2html(tank, user), I18n.T("It has \\a [] mounted onto it. It could be removed with a <b>screwdriver</b>.", tank))));
         if (needs_air == TRUE)
             Dm.append(ref dot, span_notice(I18n.T("Use a <b>wrench</b> to change the pressure level. Current output level is <b>[]</b>.", pressure_setting_to_text(pressure_setting))));
         Dm.append(ref dot, @out.Join("\n"));

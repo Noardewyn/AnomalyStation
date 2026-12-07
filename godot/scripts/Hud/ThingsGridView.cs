@@ -58,6 +58,12 @@ public partial class ThingsGridView : Control
         return new Color((float)r, (float)g, (float)b, alpha);
     }
 
+    /// <summary>The chips of the footer: the primary and secondary click's mouse buttons (null: none bound; the owner sets them from the player's bindings).</summary>
+    public string PrimaryKey { get; set; } = "LMB";
+
+    /// <summary>See <see cref="PrimaryKey"/>.</summary>
+    public string SecondaryKey { get; set; } = "RMB";
+
     public override void _Draw()
     {
         if (Layout is not ThingsGridLayout l)
@@ -125,8 +131,10 @@ public partial class ThingsGridView : Control
         }
         float x = p.Left + 12f * s, chipY = f.Top + 37f * s;
         int chipSize = Px(11f * s);
-        foreach ((string key, string what) in new[] { ("LMB", "click it"), ("RMB", "its wheel"), ("Esc", "close") })
+        foreach ((string key, string what) in new[] { (PrimaryKey, "click it"), (SecondaryKey, "its wheel"), ("Esc", "close") })
         {
+            if (key == null)
+                continue; // that click has no mouse button bound
             float w = Mathf.Max(18f * s, _bold.GetStringSize(key, HorizontalAlignment.Left, -1, chipSize).X + 10f * s);
             _box.BgColor = C(t.Control);
             _box.BorderColor = C(t.Border);
@@ -155,7 +163,7 @@ public partial class ThingsGridView : Control
     // an item's own sprite, its icon square centred on the point at `scale` screen pixels per sprite pixel (32 at 720 lines in a cell of 46)
     private void DrawPicture(TableRef appearance, Vector2 at, float scale, double seconds)
     {
-        if (appearance.IsNone || _replica == null || _textures == null || !_textures.TryCompose(_replica, appearance, 2, seconds, out ComposedAppearance composed) || composed.Texture == null)
+        if (appearance.IsNone || _replica == null || _textures == null || !_textures.TryCompose(_replica, appearance, 2, seconds, out ComposedAppearance composed, rootOffset: false) || composed.Texture == null)
             return;
         float left = at.X - 16f * scale - composed.OriginX * scale;
         float bottom = at.Y + 16f * scale + composed.OriginY * scale;

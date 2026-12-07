@@ -93,8 +93,10 @@ public class HouseholdH1Tests
         Use(r, bob, sink);
         Assert.True(feed.Any("You start washing your hands..."));
         Assert.Contains(r.Sounds.Heard, h => h.File?.Contains("sink-faucet") == true);
+        Assert.Contains("sink-water", Overlays(r, sink)); // DV1000: the tap runs while Bob washes
         r.Step(4 * Second + 5);
         Assert.True(feed.Any("You wash your hands using"));
+        Assert.DoesNotContain("sink-water", Overlays(r, sink));
         r.In(() => Assert.Equal(0f, bob.blood_in_hands));
         Assert.InRange(Volume(r, sink), 94.9f, 96f); // five units gone, the reclaimer refilling since
 

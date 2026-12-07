@@ -23,6 +23,6 @@ public static class Browser
         string html = string.Concat(data.Get("html")?.Items.Select(piece => piece.Text) ?? Enumerable.Empty<string>());
         double width = data.Get("width")?.Number ?? 0, height = data.Get("height")?.Number ?? 0;
         return context.Window((width > 0 ? width : 500) + ChromeWidth, (height > 0 ? height : 400) + ChromeHeight, null,
-            new UiNode(UiKind.Html) { TextValue = Hidden.Replace(html, ""), OnInput = context.Topic });
+            new UiNode(UiKind.Html) { Fill = true, TextValue = Hidden.Replace(html, ""), OnInput = context.Topic });
     }
 }

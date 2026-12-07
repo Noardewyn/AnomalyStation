@@ -46,26 +46,6 @@ public class ComputerFrameTests
     private static T Take<T>(AudioRoom r, int x = 5, int y = 4) where T : obj_item => On<T>(r, x, y).First();
 
     [Fact]
-    public void AnInertConsoleTakenApartWithAScrewdriverLeavesItsFrameAndBoard()
-    {
-        var (r, bob) = Room(7103);
-        // the experimental cloner's console is inert (D112): its Initialize, which makes the board (_machinery.dm:179), never ran (the
-        // launchpad console was the example until the anomaly lab's pads were ported, the teleporter console until gaps TP1 made it
-        // live, the station alert console until E6, the library console until the library's machines were ported)
-        var console = Place<obj_machinery_computer_experimental_cloner>(r);
-        r.Step(Second);
-        Assert.True(r.In(() => InertSeam.IsInert(console)));
-        Hold<obj_item_screwdriver>(r, bob);
-        Click(r, bob, console, Left, 3);
-        Assert.True(r.In(() => QDELETED(console)), string.Join("\n", r.Room.RuntimeText));
-        var frame = Assert.Single(On<obj_structure_frame_computer>(r));
-        Assert.Equal(FRAME_COMPUTER_STATE_GLASSED, State(r, frame));
-        Assert.IsType<obj_item_circuitboard_computer_experimental_cloner>(r.In(() => frame.circuit_value));
-        Assert.Same(r.In(() => frame.circuit_value), r.In(() => Dm.each(frame.contents).Single()));
-        r.AssertNoRuntimes();
-    }
-
-    [Fact]
     public void APowerMonitorIsTakenApartWithAScrewdriverAndBuiltBackStageByStageIntoAWorkingConsole()
     {
         var (r, bob) = Room(7101);

@@ -1073,8 +1073,19 @@ public partial class turf : atom
     // tg: code/game/turfs/turf.dm:666
     public virtual object photograph(float? limit = null)
     {
-        Dm.NotTranslated("code/game/turfs/turf.dm:666", "photograph: image overlays of photographs are not in the core version (ROADMAP section 4)");
-        return null;
+        limit ??= 20;
+        var picture = image();
+        Dm.combine(ref picture.overlays, appearance);
+        foreach (var visible in Dm.each<atom>(contents))
+        {
+            if (Dm.truthy(visible.invisibility))
+                continue;
+            Dm.combine(ref picture.overlays, visible.appearance);
+            if (!Dm.truthy(limit))
+                return picture;
+            limit--;
+        }
+        return picture;
     }
 
     // tg: code/game/turfs/turf.dm:680
@@ -1123,19 +1134,22 @@ public static partial class GlobalProcs
             vomit.create_reagents(chemicals_lost);
 
         await belly_reagents.trans_to(vomit, chemicals_lost, transferred_by: owner);
+        await FloorPuddle.KeepOnFloor(vomit.loc as atom, (datum_reagents)vomit.reagents, owner); // DEVIATION(DV964): the purged share joins the tile's floor puddle; off a solid floor it stays in the decal as in tg.
         // Clear the stomach of anything even not food
+        ((datum_reagents)vomit.reagents).maximum_volume += belly_reagents.total_volume; // DEVIATION(DV965): room in the decal for what the clear moves there instead of deleting it.
         foreach (datum_reagent reagent in Dm.each_cast<datum_reagent>(belly_reagents.reagent_list.Copy()))
         {
             if (!Dm.truthy(belly.food_reagents[reagent.type]))
             {
-                await belly_reagents.remove_reagent(reagent.type, min(Dm.num(reagent.volume), 10));
+                await belly_reagents.trans_to(vomit, min(Dm.num(reagent.volume), 10), target_id: reagent.type, transferred_by: owner); // DEVIATION(DV965): moved into the decal instead of deleted.
                 continue;
             }
 
             float bit_vol = Dm.num(reagent.volume) - Dm.num(belly.food_reagents[reagent.type]);
             if (bit_vol > 0)
-                await belly_reagents.remove_reagent(reagent.type, min(bit_vol, 10));
+                await belly_reagents.trans_to(vomit, min(bit_vol, 10), target_id: reagent.type, transferred_by: owner); // DEVIATION(DV965): moved into the decal instead of deleted.
         }
+        await FloorPuddle.KeepOnFloor(vomit.loc as atom, (datum_reagents)vomit.reagents, owner); // DEVIATION(DV965): what the clear moved joins the puddle as DV964's share does.
     }
 }
 

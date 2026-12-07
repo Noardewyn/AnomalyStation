@@ -20748,9 +20748,9 @@ public partial class obj_item_food_pie_cream_nostun : obj_item_food_pie_cream
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:49
-[DmPath("/obj/item/food/pie/cream/magical"), DmGeneratedOnly, DmInert]
-public partial class obj_item_food_pie_cream_magical : obj_item_food_pie_cream { }
+// tg: code/modules/projectiles/guns/magic/wands/wand_prank.dm:49 (the var block of a hand-written class)
+[DmPath("/obj/item/food/pie/cream/magical")]
+public partial class obj_item_food_pie_cream_magical { }
 
 // tg: code/modules/food_and_drinks/food/pie.dm:90
 [DmPath("/obj/item/food/pie/berryclafoutis"), DmGeneratedOnly]

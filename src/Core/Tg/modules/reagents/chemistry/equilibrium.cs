@@ -444,8 +444,8 @@ public partial class datum_equilibrium : datum
         //Give a chance of sounds
         if (prob(5) && !HAS_TRAIT(holder.my_atom, TRAIT_SILENT_REACTIONS))
         {
-            Dm.Deferred("code/modules/reagents/chemistry/equilibrium.dm:383", "react_timestep: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)");
-            holder.my_atom.audible_message(span_notice(Dm.text(" []", reaction.mix_message)));
+            // tg's viewers(DEFAULT_MESSAGE_RANGE, src) has the reagents datum for its center, which is no atom: the container is the center here
+            holder.my_atom.audible_message(span_notice(Dm.text("[] []", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), reaction.mix_message)));
             if (Dm.truthy(reaction.mix_sound))
                 playsound(get_turf(holder.my_atom), reaction.mix_sound, 80, TRUE);
         }

@@ -407,9 +407,9 @@ public partial class datum_achievement_report : datum
     public object award_location; // tg: code/__HELPERS/roundend.dm:762
 }
 
-// tg: code/__HELPERS/shuttle.dm:5
-[DmPath("/datum/shuttle_frame"), DmGeneratedOnly, DmInert]
-public partial class datum_shuttle_frame : datum
+// tg: code/__HELPERS/shuttle.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_frame")]
+public partial class datum_shuttle_frame
 {
     public DmList turfs; // tg: code/__HELPERS/shuttle.dm:5
     public DmList possibly_valid_changing_turfs; // tg: code/__HELPERS/shuttle.dm:8
@@ -4263,9 +4263,8 @@ public partial class datum_dynamic_ruleset_roundstart_heretic : datum_dynamic_ru
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:148
-[DmPath("/datum/dynamic_ruleset/roundstart/wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_wizard : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:148 (the var block of a hand-written class)
+public partial class datum_dynamic_ruleset_roundstart_wizard
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:148
     public datum_dynamic_ruleset_roundstart_wizard()
@@ -5704,9 +5703,9 @@ public partial class datum_closet_teleport_controller
 [DmPath("/datum/closet_teleport_controller/eigenstates")]
 public partial class datum_closet_teleport_controller_eigenstates { }
 
-// tg: code/datums/ert.dm:3
-[DmPath("/datum/ert"), DmGeneratedOnly, DmInert]
-public partial class datum_ert : datum
+// tg: code/datums/ert.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/ert")]
+public partial class datum_ert
 {
     public Type team = typeof(datum_team_ert); // tg: code/datums/ert.dm:3
     public float opendoors = 1; // tg: code/datums/ert.dm:5
@@ -5734,7 +5733,7 @@ public partial class datum_ert : datum
 }
 
 // tg: code/datums/ert.dm:40
-[DmPath("/datum/ert/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/blue"), DmGeneratedOnly]
 public partial class datum_ert_blue : datum_ert
 {
     // tg: code/datums/ert.dm:40
@@ -5746,7 +5745,7 @@ public partial class datum_ert_blue : datum_ert
 }
 
 // tg: code/datums/ert.dm:44
-[DmPath("/datum/ert/amber"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/amber"), DmGeneratedOnly]
 public partial class datum_ert_amber : datum_ert
 {
     // tg: code/datums/ert.dm:44
@@ -5757,7 +5756,7 @@ public partial class datum_ert_amber : datum_ert
 }
 
 // tg: code/datums/ert.dm:47
-[DmPath("/datum/ert/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/red"), DmGeneratedOnly]
 public partial class datum_ert_red : datum_ert
 {
     // tg: code/datums/ert.dm:47
@@ -5776,7 +5775,7 @@ public partial class datum_ert_red : datum_ert
 }
 
 // tg: code/datums/ert.dm:52
-[DmPath("/datum/ert/deathsquad"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/deathsquad"), DmGeneratedOnly]
 public partial class datum_ert_deathsquad : datum_ert
 {
     // tg: code/datums/ert.dm:53
@@ -5798,7 +5797,7 @@ public partial class datum_ert_deathsquad : datum_ert
 }
 
 // tg: code/datums/ert.dm:60
-[DmPath("/datum/ert/marine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/marine"), DmGeneratedOnly]
 public partial class datum_ert_marine : datum_ert
 {
     // tg: code/datums/ert.dm:60
@@ -5818,9 +5817,9 @@ public partial class datum_ert_marine : datum_ert
     }
 }
 
-// tg: code/datums/ert.dm:67
-[DmPath("/datum/ert/centcom_official"), DmGeneratedOnly, DmInert]
-public partial class datum_ert_centcom_official : datum_ert
+// tg: code/datums/ert.dm:67 (the var block of a hand-written class)
+[DmPath("/datum/ert/centcom_official")]
+public partial class datum_ert_centcom_official
 {
     // tg: code/datums/ert.dm:67
     public datum_ert_centcom_official()
@@ -5844,7 +5843,7 @@ public partial class datum_ert_centcom_official : datum_ert
 }
 
 // tg: code/datums/ert.dm:81
-[DmPath("/datum/ert/inquisition"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/inquisition"), DmGeneratedOnly]
 public partial class datum_ert_inquisition : datum_ert
 {
     // tg: code/datums/ert.dm:82
@@ -5865,7 +5864,7 @@ public partial class datum_ert_inquisition : datum_ert
 }
 
 // tg: code/datums/ert.dm:88
-[DmPath("/datum/ert/janitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/janitor"), DmGeneratedOnly]
 public partial class datum_ert_janitor : datum_ert
 {
     // tg: code/datums/ert.dm:89
@@ -5888,7 +5887,7 @@ public partial class datum_ert_janitor : datum_ert
 }
 
 // tg: code/datums/ert.dm:97
-[DmPath("/datum/ert/intern"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/intern"), DmGeneratedOnly]
 public partial class datum_ert_intern : datum_ert
 {
     // tg: code/datums/ert.dm:98
@@ -5912,7 +5911,7 @@ public partial class datum_ert_intern : datum_ert
 }
 
 // tg: code/datums/ert.dm:107
-[DmPath("/datum/ert/intern/unarmed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/intern/unarmed"), DmGeneratedOnly]
 public partial class datum_ert_intern_unarmed : datum_ert_intern
 {
     // tg: code/datums/ert.dm:108
@@ -5931,7 +5930,7 @@ public partial class datum_ert_intern_unarmed : datum_ert_intern
 }
 
 // tg: code/datums/ert.dm:112
-[DmPath("/datum/ert/erp"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/erp"), DmGeneratedOnly]
 public partial class datum_ert_erp : datum_ert
 {
     // tg: code/datums/ert.dm:113
@@ -5954,7 +5953,7 @@ public partial class datum_ert_erp : datum_ert
 }
 
 // tg: code/datums/ert.dm:121
-[DmPath("/datum/ert/bounty_hunters"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/bounty_hunters"), DmGeneratedOnly]
 public partial class datum_ert_bounty_hunters : datum_ert
 {
     // tg: code/datums/ert.dm:122
@@ -5979,7 +5978,7 @@ public partial class datum_ert_bounty_hunters : datum_ert
 }
 
 // tg: code/datums/ert.dm:132
-[DmPath("/datum/ert/militia"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/militia"), DmGeneratedOnly]
 public partial class datum_ert_militia : datum_ert
 {
     // tg: code/datums/ert.dm:133
@@ -6003,7 +6002,7 @@ public partial class datum_ert_militia : datum_ert
 }
 
 // tg: code/datums/ert.dm:142
-[DmPath("/datum/ert/medical"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/medical"), DmGeneratedOnly]
 public partial class datum_ert_medical : datum_ert
 {
     // tg: code/datums/ert.dm:142
@@ -11979,9 +11978,9 @@ public partial class datum_pet_command_idle
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:243
-[DmPath("/datum/pet_command/idle/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_idle_minebot : datum_pet_command_idle { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:243 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/idle/minebot")]
+public partial class datum_pet_command_idle_minebot { }
 
 // tg: code/datums/components/pet_commands/pet_commands_basic.dm:25 (the var block of a hand-written class)
 [DmPath("/datum/pet_command/free")]
@@ -12004,9 +12003,9 @@ public partial class datum_pet_command_free
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:172
-[DmPath("/datum/pet_command/free/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_free_minebot : datum_pet_command_free { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:172 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/free/minebot")]
+public partial class datum_pet_command_free_minebot { }
 
 // tg: code/datums/components/pet_commands/pet_commands_basic.dm:43 (the var block of a hand-written class)
 [DmPath("/datum/pet_command/follow")]
@@ -12141,9 +12140,9 @@ public partial class datum_pet_command_untargeted_ability
     public object ability_key; // tg: code/datums/components/pet_commands/pet_commands_basic.dm:127
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:30
-[DmPath("/datum/pet_command/untargeted_ability/blood_rain"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_untargeted_ability_blood_rain : datum_pet_command_untargeted_ability
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/untargeted_ability/blood_rain")]
+public partial class datum_pet_command_untargeted_ability_blood_rain
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:30
     public datum_pet_command_untargeted_ability_blood_rain()
@@ -12163,9 +12162,9 @@ public partial class datum_pet_command_untargeted_ability_blood_rain : datum_pet
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:41
-[DmPath("/datum/pet_command/untargeted_ability/summon_toad"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_untargeted_ability_summon_toad : datum_pet_command_untargeted_ability
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:41 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/untargeted_ability/summon_toad")]
+public partial class datum_pet_command_untargeted_ability_summon_toad
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:41
     public datum_pet_command_untargeted_ability_summon_toad()
@@ -12301,9 +12300,9 @@ public partial class datum_pet_command_attack_star_gazer : datum_pet_command_att
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:232
-[DmPath("/datum/pet_command/attack/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_attack_minebot : datum_pet_command_attack
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:232 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/attack/minebot")]
+public partial class datum_pet_command_attack_minebot
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:232
     public datum_pet_command_attack_minebot()
@@ -12457,9 +12456,9 @@ public partial class datum_pet_command_use_ability_flop : datum_pet_command_use_
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:19
-[DmPath("/datum/pet_command/use_ability/bubble"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_use_ability_bubble : datum_pet_command_use_ability
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/use_ability/bubble")]
+public partial class datum_pet_command_use_ability_bubble
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:19
     public datum_pet_command_use_ability_bubble()
@@ -12608,9 +12607,9 @@ public partial class datum_pet_command_protect_owner
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:249
-[DmPath("/datum/pet_command/protect_owner/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_protect_owner_minebot : datum_pet_command_protect_owner { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:249 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/protect_owner/minebot")]
+public partial class datum_pet_command_protect_owner_minebot { }
 
 // tg: code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_actions.dm:194
 [DmPath("/datum/pet_command/protect_owner/glockroach"), DmGeneratedOnly]
@@ -12797,9 +12796,9 @@ public partial class datum_pet_command_mine_walls
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:177
-[DmPath("/datum/pet_command/automate_mining"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_automate_mining : datum_pet_command
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:177 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/automate_mining")]
+public partial class datum_pet_command_automate_mining
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:177
     public datum_pet_command_automate_mining()
@@ -12818,9 +12817,9 @@ public partial class datum_pet_command_automate_mining : datum_pet_command
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:194
-[DmPath("/datum/pet_command/minebot_ability"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_minebot_ability : datum_pet_command
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:194 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/minebot_ability")]
+public partial class datum_pet_command_minebot_ability
 {
     public object ability_key; // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:198
 
@@ -12833,9 +12832,9 @@ public partial class datum_pet_command_minebot_ability : datum_pet_command
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:208
-[DmPath("/datum/pet_command/minebot_ability/light"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_minebot_ability_light : datum_pet_command_minebot_ability
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:208 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/minebot_ability/light")]
+public partial class datum_pet_command_minebot_ability_light
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:208
     public datum_pet_command_minebot_ability_light()
@@ -12854,9 +12853,9 @@ public partial class datum_pet_command_minebot_ability_light : datum_pet_command
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:218
-[DmPath("/datum/pet_command/minebot_ability/dump"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_minebot_ability_dump : datum_pet_command_minebot_ability
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:218 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/minebot_ability/dump")]
+public partial class datum_pet_command_minebot_ability_dump
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:218
     public datum_pet_command_minebot_ability_dump()
@@ -19012,9 +19011,9 @@ public partial class datum_generecipe_rock_absorber : datum_generecipe
     }
 }
 
-// tg: code/datums/personality/_personality.dm:15
-[DmPath("/datum/personality"), DmGeneratedOnly, DmInert]
-public partial class datum_personality : datum
+// tg: code/datums/personality/_personality.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/personality")]
+public partial class datum_personality
 {
     public object name; // tg: code/datums/personality/_personality.dm:15
     public object desc; // tg: code/datums/personality/_personality.dm:19
@@ -19154,7 +19153,7 @@ public partial class datum_personality_pessimistic : datum_personality
 }
 
 // tg: code/datums/personality/reaction_generic.dm:92
-[DmPath("/datum/personality/whimsical"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/whimsical"), DmGeneratedOnly]
 public partial class datum_personality_whimsical : datum_personality
 {
     // tg: code/datums/personality/reaction_generic.dm:92
@@ -19168,7 +19167,7 @@ public partial class datum_personality_whimsical : datum_personality
 }
 
 // tg: code/datums/personality/reaction_generic.dm:98
-[DmPath("/datum/personality/snob"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/snob"), DmGeneratedOnly]
 public partial class datum_personality_snob : datum_personality
 {
     // tg: code/datums/personality/reaction_generic.dm:98
@@ -19183,7 +19182,7 @@ public partial class datum_personality_snob : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_animals.dm:2
-[DmPath("/datum/personality/animal_friend"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/animal_friend"), DmGeneratedOnly]
 public partial class datum_personality_animal_friend : datum_personality
 {
     // tg: code/datums/personality/reaction_to_animals.dm:2
@@ -19205,7 +19204,7 @@ public partial class datum_personality_animal_friend : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_animals.dm:10
-[DmPath("/datum/personality/cat_fan"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/cat_fan"), DmGeneratedOnly]
 public partial class datum_personality_cat_fan : datum_personality
 {
     // tg: code/datums/personality/reaction_to_animals.dm:10
@@ -19227,7 +19226,7 @@ public partial class datum_personality_cat_fan : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_animals.dm:18
-[DmPath("/datum/personality/dog_fan"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/dog_fan"), DmGeneratedOnly]
 public partial class datum_personality_dog_fan : datum_personality
 {
     // tg: code/datums/personality/reaction_to_animals.dm:18
@@ -19249,7 +19248,7 @@ public partial class datum_personality_dog_fan : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_animals.dm:26
-[DmPath("/datum/personality/animal_disliker"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/animal_disliker"), DmGeneratedOnly]
 public partial class datum_personality_animal_disliker : datum_personality
 {
     // tg: code/datums/personality/reaction_to_animals.dm:26
@@ -19270,7 +19269,7 @@ public partial class datum_personality_animal_disliker : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_art.dm:2
-[DmPath("/datum/personality/creative"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/creative"), DmGeneratedOnly]
 public partial class datum_personality_creative : datum_personality
 {
     // tg: code/datums/personality/reaction_to_art.dm:2
@@ -19291,7 +19290,7 @@ public partial class datum_personality_creative : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_art.dm:9
-[DmPath("/datum/personality/unimaginative"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/unimaginative"), DmGeneratedOnly]
 public partial class datum_personality_unimaginative : datum_personality
 {
     // tg: code/datums/personality/reaction_to_art.dm:9
@@ -19312,7 +19311,7 @@ public partial class datum_personality_unimaginative : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_fear.dm:2
-[DmPath("/datum/personality/brave"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/brave"), DmGeneratedOnly]
 public partial class datum_personality_brave : datum_personality
 {
     // tg: code/datums/personality/reaction_to_fear.dm:2
@@ -19333,7 +19332,7 @@ public partial class datum_personality_brave : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_fear.dm:9
-[DmPath("/datum/personality/cowardly"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/cowardly"), DmGeneratedOnly]
 public partial class datum_personality_cowardly : datum_personality
 {
     // tg: code/datums/personality/reaction_to_fear.dm:9
@@ -19354,7 +19353,7 @@ public partial class datum_personality_cowardly : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_food.dm:2
-[DmPath("/datum/personality/ascetic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/ascetic"), DmGeneratedOnly]
 public partial class datum_personality_ascetic : datum_personality
 {
     // tg: code/datums/personality/reaction_to_food.dm:2
@@ -19376,7 +19375,7 @@ public partial class datum_personality_ascetic : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_food.dm:10
-[DmPath("/datum/personality/gourmand"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/gourmand"), DmGeneratedOnly]
 public partial class datum_personality_gourmand : datum_personality
 {
     // tg: code/datums/personality/reaction_to_food.dm:10
@@ -19398,7 +19397,7 @@ public partial class datum_personality_gourmand : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_food.dm:18
-[DmPath("/datum/personality/teetotal"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/teetotal"), DmGeneratedOnly]
 public partial class datum_personality_teetotal : datum_personality
 {
     // tg: code/datums/personality/reaction_to_food.dm:18
@@ -19419,7 +19418,7 @@ public partial class datum_personality_teetotal : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_food.dm:25
-[DmPath("/datum/personality/bibulous"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/bibulous"), DmGeneratedOnly]
 public partial class datum_personality_bibulous : datum_personality
 {
     // tg: code/datums/personality/reaction_to_food.dm:25
@@ -19440,7 +19439,7 @@ public partial class datum_personality_bibulous : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_groups.dm:2
-[DmPath("/datum/personality/introvert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/introvert"), DmGeneratedOnly]
 public partial class datum_personality_introvert : datum_personality
 {
     // tg: code/datums/personality/reaction_to_groups.dm:2
@@ -19462,7 +19461,7 @@ public partial class datum_personality_introvert : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_groups.dm:11
-[DmPath("/datum/personality/extrovert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/extrovert"), DmGeneratedOnly]
 public partial class datum_personality_extrovert : datum_personality
 {
     // tg: code/datums/personality/reaction_to_groups.dm:11
@@ -19613,7 +19612,7 @@ public partial class datum_personality_nt_disillusioned : datum_personality_nt
 }
 
 // tg: code/datums/personality/reaction_to_others.dm:2
-[DmPath("/datum/personality/callous"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/callous"), DmGeneratedOnly]
 public partial class datum_personality_callous : datum_personality
 {
     // tg: code/datums/personality/reaction_to_others.dm:2
@@ -19635,7 +19634,7 @@ public partial class datum_personality_callous : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_others.dm:10
-[DmPath("/datum/personality/compassionate"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/compassionate"), DmGeneratedOnly]
 public partial class datum_personality_compassionate : datum_personality
 {
     // tg: code/datums/personality/reaction_to_others.dm:10
@@ -19657,7 +19656,7 @@ public partial class datum_personality_compassionate : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_others.dm:18
-[DmPath("/datum/personality/empathetic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/empathetic"), DmGeneratedOnly]
 public partial class datum_personality_empathetic : datum_personality
 {
     // tg: code/datums/personality/reaction_to_others.dm:18
@@ -19679,7 +19678,7 @@ public partial class datum_personality_empathetic : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_others.dm:26
-[DmPath("/datum/personality/misanthropic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/misanthropic"), DmGeneratedOnly]
 public partial class datum_personality_misanthropic : datum_personality
 {
     // tg: code/datums/personality/reaction_to_others.dm:26
@@ -19716,7 +19715,7 @@ public partial class datum_personality_aloof : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_recreation.dm:2
-[DmPath("/datum/personality/gambler"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/gambler"), DmGeneratedOnly]
 public partial class datum_personality_gambler : datum_personality
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:2
@@ -19790,7 +19789,7 @@ public partial class datum_personality_slacking_diligent : datum_personality_sla
 }
 
 // tg: code/datums/personality/reaction_to_recreation.dm:75
-[DmPath("/datum/personality/industrious"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/industrious"), DmGeneratedOnly]
 public partial class datum_personality_industrious : datum_personality
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:75
@@ -19811,7 +19810,7 @@ public partial class datum_personality_industrious : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_recreation.dm:82
-[DmPath("/datum/personality/athletic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/athletic"), DmGeneratedOnly]
 public partial class datum_personality_athletic : datum_personality
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:82
@@ -19833,7 +19832,7 @@ public partial class datum_personality_athletic : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_recreation.dm:90
-[DmPath("/datum/personality/erudite"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/erudite"), DmGeneratedOnly]
 public partial class datum_personality_erudite : datum_personality
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:90
@@ -19854,7 +19853,7 @@ public partial class datum_personality_erudite : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_recreation.dm:97
-[DmPath("/datum/personality/uneducated"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/uneducated"), DmGeneratedOnly]
 public partial class datum_personality_uneducated : datum_personality
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:97
@@ -19875,7 +19874,7 @@ public partial class datum_personality_uneducated : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_recreation.dm:104
-[DmPath("/datum/personality/spiritual"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/spiritual"), DmGeneratedOnly]
 public partial class datum_personality_spiritual : datum_personality
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:104
@@ -20115,9 +20114,9 @@ public partial class datum_proximity_monitor_advanced_demoraliser
     public datum_demoralise_moods moods; // tg: code/modules/antagonists/traitor/components/demoraliser.dm:9
 }
 
-// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:10
-[DmPath("/datum/proximity_monitor/advanced/shuttle_construction_visualizer"), DmGeneratedOnly, DmInert]
-public partial class datum_proximity_monitor_advanced_shuttle_construction_visualizer : datum_proximity_monitor_advanced
+// tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/proximity_monitor/advanced/shuttle_construction_visualizer")]
+public partial class datum_proximity_monitor_advanced_shuttle_construction_visualizer
 {
     public mob user; // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:11
     public DmList image_holders; // tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:12
@@ -20137,9 +20136,9 @@ public partial class datum_proximity_monitor_advanced_shuttle_construction_visua
     }
 }
 
-// tg: code/modules/antagonists/heretic/influences.dm:286
-[DmPath("/datum/proximity_monitor/influence_monitor"), DmGeneratedOnly, DmInert]
-public partial class datum_proximity_monitor_influence_monitor : datum_proximity_monitor
+// tg: code/modules/antagonists/heretic/influences.dm:286 (the var block of a hand-written class)
+[DmPath("/datum/proximity_monitor/influence_monitor")]
+public partial class datum_proximity_monitor_influence_monitor
 {
     public float xray_cooldown = 0; // tg: code/modules/antagonists/heretic/influences.dm:286
 }
@@ -25916,16 +25915,16 @@ public partial class datum_infuser_entry_plants
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7
-[DmPath("/datum/experimental_cloner_fuckup"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup : datum
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup")]
+public partial class datum_experimental_cloner_fuckup
 {
     public object weight; // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:7
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23
-[DmPath("/datum/experimental_cloner_fuckup/felinise"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_felinise : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/felinise")]
+public partial class datum_experimental_cloner_fuckup_felinise
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:23
     public datum_experimental_cloner_fuckup_felinise()
@@ -25934,9 +25933,9 @@ public partial class datum_experimental_cloner_fuckup_felinise : datum_experimen
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42
-[DmPath("/datum/experimental_cloner_fuckup/bald"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_bald : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/bald")]
+public partial class datum_experimental_cloner_fuckup_bald
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:42
     public datum_experimental_cloner_fuckup_bald()
@@ -25945,9 +25944,9 @@ public partial class datum_experimental_cloner_fuckup_bald : datum_experimental_
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59
-[DmPath("/datum/experimental_cloner_fuckup/brain_trauma"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_brain_trauma : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/brain_trauma")]
+public partial class datum_experimental_cloner_fuckup_brain_trauma
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:59
     public datum_experimental_cloner_fuckup_brain_trauma()
@@ -25956,9 +25955,9 @@ public partial class datum_experimental_cloner_fuckup_brain_trauma : datum_exper
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69
-[DmPath("/datum/experimental_cloner_fuckup/scramble"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_scramble : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/scramble")]
+public partial class datum_experimental_cloner_fuckup_scramble
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:69
     public datum_experimental_cloner_fuckup_scramble()
@@ -25967,9 +25966,9 @@ public partial class datum_experimental_cloner_fuckup_scramble : datum_experimen
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82
-[DmPath("/datum/experimental_cloner_fuckup/mutate"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_mutate : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/mutate")]
+public partial class datum_experimental_cloner_fuckup_mutate
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:82
     public datum_experimental_cloner_fuckup_mutate()
@@ -25978,9 +25977,9 @@ public partial class datum_experimental_cloner_fuckup_mutate : datum_experimenta
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95
-[DmPath("/datum/experimental_cloner_fuckup/lively_flesh"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_lively_flesh : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/lively_flesh")]
+public partial class datum_experimental_cloner_fuckup_lively_flesh
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:95
     public datum_experimental_cloner_fuckup_lively_flesh()
@@ -25989,9 +25988,9 @@ public partial class datum_experimental_cloner_fuckup_lively_flesh : datum_exper
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120
-[DmPath("/datum/experimental_cloner_fuckup/fly_mishap"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_fly_mishap : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/fly_mishap")]
+public partial class datum_experimental_cloner_fuckup_fly_mishap
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:120
     public datum_experimental_cloner_fuckup_fly_mishap()
@@ -26000,9 +25999,9 @@ public partial class datum_experimental_cloner_fuckup_fly_mishap : datum_experim
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127
-[DmPath("/datum/experimental_cloner_fuckup/monkey"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_monkey : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/monkey")]
+public partial class datum_experimental_cloner_fuckup_monkey
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:127
     public datum_experimental_cloner_fuckup_monkey()
@@ -26011,9 +26010,9 @@ public partial class datum_experimental_cloner_fuckup_monkey : datum_experimenta
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137
-[DmPath("/datum/experimental_cloner_fuckup/skeletised"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_skeletised : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/skeletised")]
+public partial class datum_experimental_cloner_fuckup_skeletised
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:137
     public datum_experimental_cloner_fuckup_skeletised()
@@ -26023,7 +26022,7 @@ public partial class datum_experimental_cloner_fuckup_skeletised : datum_experim
 }
 
 // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:149
-[DmPath("/datum/experimental_cloner_fuckup/psykerize"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/experimental_cloner_fuckup/psykerize"), DmGeneratedOnly]
 public partial class datum_experimental_cloner_fuckup_psykerize : datum_experimental_cloner_fuckup
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:149
@@ -26033,9 +26032,9 @@ public partial class datum_experimental_cloner_fuckup_psykerize : datum_experime
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156
-[DmPath("/datum/experimental_cloner_fuckup/total_failure"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloner_fuckup_total_failure : datum_experimental_cloner_fuckup
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloner_fuckup/total_failure")]
+public partial class datum_experimental_cloner_fuckup_total_failure
 {
     // tg: code/game/machinery/experimental_cloner/experimental_cloner_fuckup.dm:156
     public datum_experimental_cloner_fuckup_total_failure()
@@ -26044,9 +26043,9 @@ public partial class datum_experimental_cloner_fuckup_total_failure : datum_expe
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4
-[DmPath("/datum/experimental_cloning_record"), DmGeneratedOnly, DmInert]
-public partial class datum_experimental_cloning_record : datum
+// tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/experimental_cloning_record")]
+public partial class datum_experimental_cloning_record
 {
     public object name; // tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:4
     public datum_dna dna; // tg: code/game/machinery/experimental_cloner/experimental_cloning_record.dm:6
@@ -28393,9 +28392,9 @@ public partial class datum_team_revolution
     }
 }
 
-// tg: code/modules/antagonists/separatist/separatist.dm:2
-[DmPath("/datum/team/nation"), DmGeneratedOnly, DmInert]
-public partial class datum_team_nation : datum_team
+// tg: code/modules/antagonists/separatist/separatist.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/team/nation")]
+public partial class datum_team_nation
 {
     public DmList potential_recruits; // tg: code/modules/antagonists/separatist/separatist.dm:5
     public datum_job_department department; // tg: code/modules/antagonists/separatist/separatist.dm:7
@@ -29030,9 +29029,9 @@ public partial class datum_admin_help_ui_handler
 [DmPath("/datum/triple_ai_controller"), DmGeneratedOnly, DmInert]
 public partial class datum_triple_ai_controller : datum { }
 
-// tg: code/modules/admin/verbs/anonymousnames.dm:42
-[DmPath("/datum/anonymous_theme"), DmGeneratedOnly, DmInert]
-public partial class datum_anonymous_theme : datum
+// tg: code/modules/admin/verbs/anonymousnames.dm:42 (the var block of a hand-written class)
+[DmPath("/datum/anonymous_theme")]
+public partial class datum_anonymous_theme
 {
     public string name = "Randomized Names"; // tg: code/modules/admin/verbs/anonymousnames.dm:42
     public object extras_prompt; // tg: code/modules/admin/verbs/anonymousnames.dm:44
@@ -29050,9 +29049,9 @@ public partial class datum_anonymous_theme_employees : datum_anonymous_theme
     }
 }
 
-// tg: code/modules/admin/verbs/anonymousnames.dm:170
-[DmPath("/datum/anonymous_theme/wizards"), DmGeneratedOnly, DmInert]
-public partial class datum_anonymous_theme_wizards : datum_anonymous_theme
+// tg: code/modules/admin/verbs/anonymousnames.dm:170 (the var block of a hand-written class)
+[DmPath("/datum/anonymous_theme/wizards")]
+public partial class datum_anonymous_theme_wizards
 {
     // tg: code/modules/admin/verbs/anonymousnames.dm:170
     public datum_anonymous_theme_wizards()
@@ -32552,15 +32551,15 @@ public partial class datum_syndicate_contract
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:6
-[DmPath("/datum/grand_side_effect"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect : datum
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect")]
+public partial class datum_grand_side_effect
 {
     public float @abstract = 1; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:6
 }
 
 // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:30
-[DmPath("/datum/grand_side_effect/spell"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/grand_side_effect/spell"), DmGeneratedOnly]
 public partial class datum_grand_side_effect_spell : datum_grand_side_effect
 {
     public object spell_path; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:30
@@ -32568,9 +32567,9 @@ public partial class datum_grand_side_effect_spell : datum_grand_side_effect
     public object sound; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:34
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:38
-[DmPath("/datum/grand_side_effect/scramble_turfs"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_scramble_turfs : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/scramble_turfs")]
+public partial class datum_grand_side_effect_scramble_turfs
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:38
     public datum_grand_side_effect_scramble_turfs()
@@ -32579,9 +32578,9 @@ public partial class datum_grand_side_effect_scramble_turfs : datum_grand_side_e
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:50
-[DmPath("/datum/grand_side_effect/transmogrify_area"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_transmogrify_area : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:50 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/transmogrify_area")]
+public partial class datum_grand_side_effect_transmogrify_area
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:50
     public datum_grand_side_effect_transmogrify_area()
@@ -32590,9 +32589,9 @@ public partial class datum_grand_side_effect_transmogrify_area : datum_grand_sid
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:86
-[DmPath("/datum/grand_side_effect/create_anomalies"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_create_anomalies : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:86 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/create_anomalies")]
+public partial class datum_grand_side_effect_create_anomalies
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:86
     public datum_grand_side_effect_create_anomalies()
@@ -32601,9 +32600,9 @@ public partial class datum_grand_side_effect_create_anomalies : datum_grand_side
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:121
-[DmPath("/datum/grand_side_effect/emp"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_emp : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:121 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/emp")]
+public partial class datum_grand_side_effect_emp
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:121
     public datum_grand_side_effect_emp()
@@ -32612,9 +32611,9 @@ public partial class datum_grand_side_effect_emp : datum_grand_side_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:130
-[DmPath("/datum/grand_side_effect/translocate"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_translocate : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:130 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/translocate")]
+public partial class datum_grand_side_effect_translocate
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:130
     public datum_grand_side_effect_translocate()
@@ -32623,9 +32622,9 @@ public partial class datum_grand_side_effect_translocate : datum_grand_side_effe
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:169
-[DmPath("/datum/grand_side_effect/slippery"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_slippery : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:169 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/slippery")]
+public partial class datum_grand_side_effect_slippery
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:169
     public datum_grand_side_effect_slippery()
@@ -32634,9 +32633,9 @@ public partial class datum_grand_side_effect_slippery : datum_grand_side_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:181
-[DmPath("/datum/grand_side_effect/summon_crewmate"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_summon_crewmate : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:181 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/summon_crewmate")]
+public partial class datum_grand_side_effect_summon_crewmate
 {
     public datum_weakref victim; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:183
 
@@ -32647,9 +32646,9 @@ public partial class datum_grand_side_effect_summon_crewmate : datum_grand_side_
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:245
-[DmPath("/datum/grand_side_effect/smoke"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_smoke : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:245 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/smoke")]
+public partial class datum_grand_side_effect_smoke
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:245
     public datum_grand_side_effect_smoke()
@@ -32658,9 +32657,9 @@ public partial class datum_grand_side_effect_smoke : datum_grand_side_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:279
-[DmPath("/datum/grand_side_effect/gore"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_gore : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:279 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/gore")]
+public partial class datum_grand_side_effect_gore
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:279
     public datum_grand_side_effect_gore()
@@ -32669,9 +32668,9 @@ public partial class datum_grand_side_effect_gore : datum_grand_side_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:293
-[DmPath("/datum/grand_side_effect/create_food"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_create_food : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:293 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/create_food")]
+public partial class datum_grand_side_effect_create_food
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:293
     public datum_grand_side_effect_create_food()
@@ -32680,9 +32679,9 @@ public partial class datum_grand_side_effect_create_food : datum_grand_side_effe
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:350
-[DmPath("/datum/grand_side_effect/spawn_delayed_mobs"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_spawn_delayed_mobs : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:350 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/spawn_delayed_mobs")]
+public partial class datum_grand_side_effect_spawn_delayed_mobs
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:350
     public datum_grand_side_effect_spawn_delayed_mobs()
@@ -32691,9 +32690,9 @@ public partial class datum_grand_side_effect_spawn_delayed_mobs : datum_grand_si
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:405
-[DmPath("/datum/grand_side_effect/orchestra"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_side_effect_orchestra : datum_grand_side_effect
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:405 (the var block of a hand-written class)
+[DmPath("/datum/grand_side_effect/orchestra")]
+public partial class datum_grand_side_effect_orchestra
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:405
     public datum_grand_side_effect_orchestra()
@@ -32702,9 +32701,9 @@ public partial class datum_grand_side_effect_orchestra : datum_grand_side_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:6
-[DmPath("/datum/grand_finale"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale : datum
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale")]
+public partial class datum_grand_finale
 {
     public object name; // tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:6
     public object desc; // tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:8
@@ -32716,9 +32715,9 @@ public partial class datum_grand_finale : datum
     public object glow_colour; // tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:20
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/all_access.dm:3
-[DmPath("/datum/grand_finale/all_access"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_all_access : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/all_access.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/all_access")]
+public partial class datum_grand_finale_all_access
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/all_access.dm:3
     public datum_grand_finale_all_access()
@@ -32730,9 +32729,9 @@ public partial class datum_grand_finale_all_access : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/armageddon.dm:7
-[DmPath("/datum/grand_finale/armageddon"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_armageddon : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/armageddon.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/armageddon")]
+public partial class datum_grand_finale_armageddon
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/armageddon.dm:7
     public datum_grand_finale_armageddon()
@@ -32748,9 +32747,9 @@ public partial class datum_grand_finale_armageddon : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/captaincy.dm:3
-[DmPath("/datum/grand_finale/usurp"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_usurp : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/captaincy.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/usurp")]
+public partial class datum_grand_finale_usurp
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/captaincy.dm:3
     public datum_grand_finale_usurp()
@@ -32762,9 +32761,9 @@ public partial class datum_grand_finale_usurp : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/cheese.dm:8
-[DmPath("/datum/grand_finale/cheese"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_cheese : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/cheese.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/cheese")]
+public partial class datum_grand_finale_cheese
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/cheese.dm:8
     public datum_grand_finale_cheese()
@@ -32774,9 +32773,9 @@ public partial class datum_grand_finale_cheese : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/clown.dm:3
-[DmPath("/datum/grand_finale/clown"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_clown : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/clown.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/clown")]
+public partial class datum_grand_finale_clown
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/clown.dm:3
     public datum_grand_finale_clown()
@@ -32789,9 +32788,9 @@ public partial class datum_grand_finale_clown : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:81
-[DmPath("/datum/grand_finale/magic"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_magic : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:81 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/magic")]
+public partial class datum_grand_finale_magic
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/grand_ritual_finale.dm:81
     public datum_grand_finale_magic()
@@ -32803,9 +32802,9 @@ public partial class datum_grand_finale_magic : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:11
-[DmPath("/datum/grand_finale/immortality"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_immortality : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/immortality")]
+public partial class datum_grand_finale_immortality
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:11
     public datum_grand_finale_immortality()
@@ -32819,9 +32818,9 @@ public partial class datum_grand_finale_immortality : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/midas.dm:3
-[DmPath("/datum/grand_finale/midas"), DmGeneratedOnly, DmInert]
-public partial class datum_grand_finale_midas : datum_grand_finale
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/midas.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/grand_finale/midas")]
+public partial class datum_grand_finale_midas
 {
     public datum_dimension_theme chosen_theme; // tg: code/modules/antagonists/wizard/grand_ritual/finales/midas.dm:14
 
@@ -32836,9 +32835,9 @@ public partial class datum_grand_finale_midas : datum_grand_finale
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:79
-[DmPath("/datum/human_appearance_profile"), DmGeneratedOnly, DmInert]
-public partial class datum_human_appearance_profile : datum
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:79 (the var block of a hand-written class)
+[DmPath("/datum/human_appearance_profile")]
+public partial class datum_human_appearance_profile
 {
     public string name = "human"; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:79
     public datum_dna dna; // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:81
@@ -40298,16 +40297,16 @@ public partial class datum_spacevine_mutation_radioactive
     }
 }
 
-// tg: code/modules/events/wizard/embeddies.dm:46
-[DmPath("/datum/global_funny_embedding"), DmGeneratedOnly, DmInert]
-public partial class datum_global_funny_embedding : datum
+// tg: code/modules/events/wizard/embeddies.dm:46 (the var block of a hand-written class)
+[DmPath("/datum/global_funny_embedding")]
+public partial class datum_global_funny_embedding
 {
     public Type embed_type = typeof(datum_embedding_global_funny); // tg: code/modules/events/wizard/embeddies.dm:46
     public string prefix = "error"; // tg: code/modules/events/wizard/embeddies.dm:47
 }
 
 // tg: code/modules/events/wizard/embeddies.dm:90
-[DmPath("/datum/global_funny_embedding/pointy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/global_funny_embedding/pointy"), DmGeneratedOnly]
 public partial class datum_global_funny_embedding_pointy : datum_global_funny_embedding
 {
     // tg: code/modules/events/wizard/embeddies.dm:90
@@ -40318,7 +40317,7 @@ public partial class datum_global_funny_embedding_pointy : datum_global_funny_em
 }
 
 // tg: code/modules/events/wizard/embeddies.dm:94
-[DmPath("/datum/global_funny_embedding/sticky"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/global_funny_embedding/sticky"), DmGeneratedOnly]
 public partial class datum_global_funny_embedding_sticky : datum_global_funny_embedding
 {
     // tg: code/modules/events/wizard/embeddies.dm:94
@@ -40329,13 +40328,13 @@ public partial class datum_global_funny_embedding_sticky : datum_global_funny_em
     }
 }
 
-// tg: code/modules/events/wizard/rpgloot.dm:72
-[DmPath("/datum/rpgloot_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_rpgloot_controller : datum { }
+// tg: code/modules/events/wizard/rpgloot.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/rpgloot_controller")]
+public partial class datum_rpgloot_controller { }
 
-// tg: code/modules/events/wizard/rpgtitles.dm:19
-[DmPath("/datum/rpgtitle_controller"), DmGeneratedOnly, DmInert]
-public partial class datum_rpgtitle_controller : datum { }
+// tg: code/modules/events/wizard/rpgtitles.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/rpgtitle_controller")]
+public partial class datum_rpgtitle_controller { }
 
 // tg: code/modules/explorer_drone/adventure.dm:67 (the var block of a hand-written class)
 [DmPath("/datum/adventure_db_entry")]
@@ -48701,9 +48700,9 @@ public partial class datum_space_level
     }
 }
 
-// tg: code/modules/mapping/space_management/space_transition.dm:27
-[DmPath("/datum/space_transition_point"), DmGeneratedOnly, DmInert]
-public partial class datum_space_transition_point : datum
+// tg: code/modules/mapping/space_management/space_transition.dm:27 (the var block of a hand-written class)
+[DmPath("/datum/space_transition_point")]
+public partial class datum_space_transition_point
 {
     public DmList neigbours; // tg: code/modules/mapping/space_management/space_transition.dm:27
     public object x; // tg: code/modules/mapping/space_management/space_transition.dm:28
@@ -55730,31 +55729,31 @@ public partial class datum_cell_tracker
     }
 }
 
-// tg: code/modules/spells/spell_types/right_and_wrong.dm:302
-[DmPath("/datum/summon_things_controller"), DmGeneratedOnly, DmInert]
+// tg: code/modules/spells/spell_types/right_and_wrong.dm:302 (the var block of a hand-written class)
+[DmPath("/datum/summon_things_controller")]
 public partial class datum_summon_things_controller : datum
 {
     public float survivor_probability = 0; // tg: code/modules/spells/spell_types/right_and_wrong.dm:302
 }
 
-// tg: code/modules/spells/spell_types/right_and_wrong.dm:348
-[DmPath("/datum/summon_things_controller/item"), DmGeneratedOnly, DmInert]
+// tg: code/modules/spells/spell_types/right_and_wrong.dm:348 (the var block of a hand-written class)
+[DmPath("/datum/summon_things_controller/item")]
 public partial class datum_summon_things_controller_item : datum_summon_things_controller
 {
     public object give_proc_path; // tg: code/modules/spells/spell_types/right_and_wrong.dm:348
     public float num_to_give_to_latejoiners = 0; // tg: code/modules/spells/spell_types/right_and_wrong.dm:350
 }
 
-// tg: code/modules/spells/spell_types/right_and_wrong.dm:371
-[DmPath("/datum/summon_things_controller/spellbook_entry"), DmGeneratedOnly, DmInert]
+// tg: code/modules/spells/spell_types/right_and_wrong.dm:371 (the var block of a hand-written class)
+[DmPath("/datum/summon_things_controller/spellbook_entry")]
 public partial class datum_summon_things_controller_spellbook_entry : datum_summon_things_controller
 {
     public datum_spellbook_entry used_entry; // tg: code/modules/spells/spell_types/right_and_wrong.dm:371
 }
 
-// tg: code/modules/spells/spell_types/tower_of_babel.dm:5
-[DmPath("/datum/tower_of_babel"), DmGeneratedOnly, DmInert]
-public partial class datum_tower_of_babel : datum { }
+// tg: code/modules/spells/spell_types/tower_of_babel.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/tower_of_babel")]
+public partial class datum_tower_of_babel { }
 
 // tg: code/modules/sprite_editing/workspace.dm:2 (the var block of a hand-written class)
 [DmPath("/datum/sprite_editor_workspace")]

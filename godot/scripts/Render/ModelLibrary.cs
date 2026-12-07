@@ -425,14 +425,18 @@ public sealed class ModelLibrary
     private static ShaderMaterial ShaderMaterialOf(ModelPart spec, System.Numerics.Vector4 colour)
     {
         bool field = spec.Shader == ModelPart.FieldShader;
+        bool water = spec.Shader is ModelPart.WaterShader or ModelPart.SwirlShader;
         var m = new ShaderMaterial
         {
-            Shader = GD.Load<Shader>(field ? "res://shaders/prop_field.gdshader" : spec.Shader == ModelPart.NozzleShader ? "res://shaders/prop_nozzle.gdshader" : "res://shaders/prop_crystal.gdshader"),
-            RenderPriority = field ? 1 : 0, // the field is blended over the crystal it holds
+            Shader = GD.Load<Shader>(field ? "res://shaders/prop_field.gdshader" : spec.Shader == ModelPart.NozzleShader ? "res://shaders/prop_nozzle.gdshader"
+                : water ? "res://shaders/prop_water.gdshader" : "res://shaders/prop_crystal.gdshader"),
+            RenderPriority = field || water ? 1 : 0, // the field is blended over the crystal it holds; water over the basin it runs in
         };
         m.SetShaderParameter("tint", new Vector3(colour.X, colour.Y, colour.Z));
-        if (field)
+        if (field || water)
             m.SetShaderParameter("opacity", colour.W);
+        if (water)
+            m.SetShaderParameter("swirl", spec.Shader == ModelPart.SwirlShader);
         if (spec.Halo is System.Numerics.Vector3 halo)
             m.SetShaderParameter("halo", new Vector3(Linear(halo.X), Linear(halo.Y), Linear(halo.Z)));
         var seconds = new float[ModelPart.MaxPulse];
@@ -625,7 +629,17 @@ public sealed class ModelLibrary
         if (data.PickBoxes != null)
             _pickBoxes[mesh] = data.PickBoxes;
         if (spec.Shader != null)
+        {
             _materials[mesh] = ShaderMaterialOf(spec, spec.Color is System.Numerics.Vector3 c ? new System.Numerics.Vector4(Linear(c.X), Linear(c.Y), Linear(c.Z), color.W) : color);
+            if (spec.Shader is ModelPart.WaterShader or ModelPart.SwirlShader && data.Positions.Length > 0)
+            {
+                // the water's bounds, so the drops fade in under the tap and the rings and the swirl centre on the piece
+                var min = new Vector3(data.Positions.Min(v => v.X), data.Positions.Min(v => v.Y), data.Positions.Min(v => v.Z));
+                var max = new Vector3(data.Positions.Max(v => v.X), data.Positions.Max(v => v.Y), data.Positions.Max(v => v.Z));
+                ((ShaderMaterial)_materials[mesh]).SetShaderParameter("box_min", min);
+                ((ShaderMaterial)_materials[mesh]).SetShaderParameter("box_max", max);
+            }
+        }
         if (spec.Shader == ModelPart.CrystalShader)
             _hulls[mesh] = ToMesh(new ModelMeshData
             {

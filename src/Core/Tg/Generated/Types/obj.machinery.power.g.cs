@@ -1056,9 +1056,9 @@ public partial class obj_machinery_power_smes_magical
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:128
-[DmPath("/obj/machinery/power/smes/magical/cybersun"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_power_smes_magical_cybersun : obj_machinery_power_smes_magical
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:128 (the var block of a hand-written class)
+[DmPath("/obj/machinery/power/smes/magical/cybersun")]
+public partial class obj_machinery_power_smes_magical_cybersun
 {
     public float donk_ai_slave = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:131
 
@@ -1716,9 +1716,9 @@ public partial class obj_machinery_power_emitter_ctf : obj_machinery_power_emitt
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:7
-[DmPath("/obj/machinery/power/emitter/energycannon"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_power_emitter_energycannon : obj_machinery_power_emitter
+// tg: code/modules/shuttle/misc/special.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/machinery/power/emitter/energycannon")]
+public partial class obj_machinery_power_emitter_energycannon
 {
     // tg: code/modules/shuttle/misc/special.dm:7
     public obj_machinery_power_emitter_energycannon()
@@ -1738,9 +1738,9 @@ public partial class obj_machinery_power_emitter_energycannon : obj_machinery_po
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:27
-[DmPath("/obj/machinery/power/emitter/energycannon/magical"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_power_emitter_energycannon_magical : obj_machinery_power_emitter_energycannon
+// tg: code/modules/shuttle/misc/special.dm:27 (the var block of a hand-written class)
+[DmPath("/obj/machinery/power/emitter/energycannon/magical")]
+public partial class obj_machinery_power_emitter_energycannon_magical
 {
     public DmList active_tables; // tg: code/modules/shuttle/misc/special.dm:36
     public float tables_required = 2; // tg: code/modules/shuttle/misc/special.dm:37

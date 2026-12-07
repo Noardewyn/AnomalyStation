@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The runed metal wall and the rusted wall (Lavaland's cult altar, greed and pride ruins, the fountain hall, the envy ruin
-// and the shoe factory), and the living meat wall (its meat material). The var blocks are generated.
+// The runed metal wall, the rusted wall and the rusted reinforced wall (Lavaland's cult altar, greed and pride ruins, the fountain hall,
+// the envy ruin, the shoe factory and the space ruins), and the living meat wall (its meat material). The var blocks are generated.
 
 // tg: code/game/turfs/closed/wall/misc_walls.dm:2
 public partial class turf_closed_wall_mineral_cult : turf_closed_wall_mineral
@@ -34,6 +34,18 @@ public partial class turf_closed_wall_mineral_cult : turf_closed_wall_mineral
 public partial class turf_closed_wall_rust : turf_closed_wall
 {
     // tg: code/game/turfs/closed/wall/misc_walls.dm:49
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_rust)));
+        return dot;
+    }
+}
+
+// tg: code/game/turfs/closed/wall/misc_walls.dm:60
+public partial class turf_closed_wall_r_wall_rust : turf_closed_wall_r_wall
+{
+    // tg: code/game/turfs/closed/wall/misc_walls.dm:65
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);

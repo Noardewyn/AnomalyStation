@@ -1,0 +1,1901 @@
+anomaly-map 1
+source _maps/templates/the_arena.dmm tg 1d99bd7f
+size 63 46 1
+chunk 32
+default /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+
+[chunk 1 1 1]
+1,32: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,32: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/blood/gibs/down | /obj/effect/decal/cleanable/blood/tracks{pixel_y = 16} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+3,32: /obj/structure/stone_tile/surrounding/cracked{dir = 1} | /turf/open/water | /area/shuttle/shuttle_arena
+4,32: /obj/structure/stone_tile/surrounding/cracked{dir = 8} | /turf/open/water | /area/shuttle/shuttle_arena
+5,32: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+6,32: /obj/structure/stone_tile/slab | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+7,32: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 10; pixel_y = 16} | /obj/effect/decal/cleanable/blood/splatter | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+8,32: /obj/structure/stone_tile/surrounding_tile/burnt{dir = 8} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+9,32: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+10,32: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+11,32: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+12,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+13,32: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+14,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+15,32: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+16,32: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+17,32: /obj/structure/fluff/big_chain{pixel_x = -12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+26,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+27,32: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+28,32: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+29,32: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,32: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,32: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,32: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,31: /obj/structure/stone_tile/slab/cracked | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+3,31: /obj/structure/stone_tile/surrounding_tile{dir = 1} | /obj/structure/stone_tile/center/burnt{pixel_x = 7; pixel_y = -11} | /turf/open/water | /area/shuttle/shuttle_arena
+4,31: /obj/structure/stone_tile/surrounding/cracked | /turf/open/water | /area/shuttle/shuttle_arena
+5,31: /obj/structure/stone_tile/slab | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+6,31: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+10,31: /obj/structure/stone_tile/block{dir = 8} | /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+11,31: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+12,31: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+13,31: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+14,31: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+15,31: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+16,31: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+17,31: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+18,31: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+20,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+22,31: /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+23,31: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+24,31: /obj/structure/fluff/big_chain{pixel_x = -12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+25,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,31: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,31: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,31: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,31: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,30: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,30: /obj/structure/stone_tile/slab | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+3,30: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+4,30: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/blood/old{icon_state = "hitsplatter3"} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+5,30: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+6,30: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+8,30: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 9} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+9,30: /obj/structure/stone_tile/slab/cracked | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+12,30: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+13,30: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+14,30: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+15,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+16,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+17,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+18,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+19,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+20,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+21,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+22,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+23,30: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+24,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,30: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,30: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,30: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,30: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+3,29: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+4,29: /obj/structure/stone_tile/slab/burnt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+5,29: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+6,29: /obj/structure/stone_tile/surrounding/cracked{dir = 1} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+8,29: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+13,29: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+14,29: /obj/structure/stone_tile/block | /obj/structure/fluff/big_chain{pixel_x = -12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+15,29: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+16,29: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+17,29: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+18,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+19,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+20,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+21,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+22,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+23,29: /obj/effect/gibspawner/human | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+24,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+25,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+26,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+28,29: /obj/structure/bonfire/prelit | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+29,29: /obj/effect/decal/cleanable/blood/old{icon_state = "floor6-old"; pixel_x = -13; pixel_y = 7} | /obj/structure/fluff/big_chain{pixel_x = -12} | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,29: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,29: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,29: /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,28: /turf/template_noop | /area/template_noop
+2,28: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+3,28: /obj/structure/stone_tile/surrounding_tile | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+8,28: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+9,28: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+10,28: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+16,28: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+17,28: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+18,28: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+19,28: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+20,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+21,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+22,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+23,28: /obj/effect/decal/cleanable/blood/old{icon_state = "gib5-old"; pixel_y = 9} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+24,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+25,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+26,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+27,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+28,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,28: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,28: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,27: /turf/template_noop | /area/template_noop
+2,27: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+4,27: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+5,27: /obj/structure/stone_tile/burnt{dir = 4} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+6,27: /obj/structure/stone_tile/slab/burnt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+8,27: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+9,27: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+10,27: /obj/structure/stone_tile/surrounding_tile | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+17,27: /obj/structure/stone_tile/surrounding_tile/burnt{dir = 8} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+18,27: /obj/structure/stone_tile/surrounding/burnt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+19,27: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+20,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+21,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+22,27: /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+23,27: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+24,27: /obj/structure/fluff/big_chain{pixel_x = -12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+25,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+26,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+27,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+28,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,27: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,27: /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,27: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,27: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,26: /turf/template_noop | /area/template_noop
+2,26: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+3,26: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+5,26: /obj/structure/stone_tile/slab | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+6,26: /obj/structure/stone_tile/surrounding_tile | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+8,26: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 9} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+9,26: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+11,26: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+13,26: /obj/structure/stone_tile/surrounding/cracked{dir = 8} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+14,26: /obj/structure/stone_tile/slab/cracked | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+17,26: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+18,26: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+19,26: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+20,26: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+26,26: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+27,26: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+28,26: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,26: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,26: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,26: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,26: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,25: /turf/template_noop | /area/template_noop
+2,25: /turf/template_noop | /area/template_noop
+3,25: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+6,25: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 6} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+11,25: /obj/structure/stone_tile/block/burnt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+17,25: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+18,25: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+19,25: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+20,25: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+27,25: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+28,25: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,25: /obj/structure/fluff/big_chain{pixel_x = -12} | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,25: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,25: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,25: /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,24: /turf/template_noop | /area/template_noop
+2,24: /turf/template_noop | /area/template_noop
+3,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+4,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+6,24: /obj/structure/stone_tile/slab/cracked | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+7,24: /obj/structure/stone_tile/surrounding_tile/cracked{dir = 10} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+9,24: /obj/structure/stone_tile/slab | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+13,24: /obj/structure/stone_tile/slab/burnt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+14,24: /obj/structure/stone_tile/surrounding_tile | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+16,24: /obj/structure/stone_tile/block{dir = 1} | /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+17,24: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+18,24: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+19,24: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+20,24: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,24: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,24: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,24: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,24: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,23: /turf/template_noop | /area/template_noop
+2,23: /turf/template_noop | /area/template_noop
+3,23: /turf/template_noop | /area/template_noop
+4,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+11,23: /obj/structure/stone_tile/slab/cracked | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+13,23: /obj/structure/stone_tile/surrounding_tile/burnt{dir = 8} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+15,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+16,23: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+17,23: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+18,23: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+19,23: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+23,23: /obj/effect/landmark/shuttle_arena_entrance | /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+28,23: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,23: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,23: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,22: /turf/template_noop | /area/template_noop
+2,22: /turf/template_noop | /area/template_noop
+3,22: /turf/template_noop | /area/template_noop
+4,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+5,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+6,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+7,22: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+8,22: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+13,22: /obj/structure/stone_tile/slab/burnt | /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+14,22: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+15,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+16,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+17,22: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+18,22: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+27,22: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+28,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,22: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,22: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,22: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,21: /turf/template_noop | /area/template_noop
+2,21: /turf/template_noop | /area/template_noop
+3,21: /turf/template_noop | /area/template_noop
+4,21: /turf/template_noop | /area/template_noop
+5,21: /turf/template_noop | /area/template_noop
+6,21: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+7,21: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,21: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+9,21: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+10,21: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+13,21: /obj/structure/stone_tile/block{dir = 8} | /obj/effect/landmark/shuttle_arena_entrance | /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+14,21: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+15,21: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+16,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+17,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+18,21: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+19,21: /obj/structure/fluff/big_chain{pixel_x = -12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+27,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+28,21: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+29,21: /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+30,21: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,20: /turf/template_noop | /area/template_noop
+2,20: /turf/template_noop | /area/template_noop
+3,20: /turf/template_noop | /area/template_noop
+4,20: /turf/template_noop | /area/template_noop
+5,20: /turf/template_noop | /area/template_noop
+6,20: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+7,20: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,20: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,20: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+10,20: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+11,20: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+12,20: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+13,20: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+14,20: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+15,20: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+16,20: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+17,20: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+18,20: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,20: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/template_noop | /area/template_noop
+3,19: /turf/template_noop | /area/template_noop
+4,19: /turf/template_noop | /area/template_noop
+5,19: /turf/template_noop | /area/template_noop
+6,19: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+7,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+11,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+12,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+13,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+14,19: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+15,19: /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+16,19: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+17,19: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+28,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/template_noop | /area/template_noop
+3,18: /turf/template_noop | /area/template_noop
+4,18: /turf/template_noop | /area/template_noop
+5,18: /turf/template_noop | /area/template_noop
+6,18: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+7,18: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+8,18: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,18: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,18: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+28,18: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+31,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,17: /turf/template_noop | /area/template_noop
+2,17: /turf/template_noop | /area/template_noop
+3,17: /turf/template_noop | /area/template_noop
+4,17: /turf/template_noop | /area/template_noop
+5,17: /turf/template_noop | /area/template_noop
+6,17: /turf/template_noop | /area/template_noop
+7,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+8,17: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,17: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,17: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+22,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,17: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+28,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,17: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+32,17: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+1,16: /turf/template_noop | /area/template_noop
+2,16: /turf/template_noop | /area/template_noop
+3,16: /turf/template_noop | /area/template_noop
+4,16: /turf/template_noop | /area/template_noop
+5,16: /turf/template_noop | /area/template_noop
+6,16: /turf/template_noop | /area/template_noop
+7,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+8,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+9,16: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+21,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+22,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+1,15: /turf/template_noop | /area/template_noop
+2,15: /turf/template_noop | /area/template_noop
+3,15: /turf/template_noop | /area/template_noop
+4,15: /turf/template_noop | /area/template_noop
+5,15: /turf/template_noop | /area/template_noop
+6,15: /turf/template_noop | /area/template_noop
+7,15: /turf/template_noop | /area/template_noop
+8,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+13,15: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+17,15: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+20,15: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+21,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,15: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+29,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+30,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+32,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+1,14: /turf/template_noop | /area/template_noop
+2,14: /turf/template_noop | /area/template_noop
+3,14: /turf/template_noop | /area/template_noop
+4,14: /turf/template_noop | /area/template_noop
+5,14: /turf/template_noop | /area/template_noop
+6,14: /turf/template_noop | /area/template_noop
+7,14: /turf/template_noop | /area/template_noop
+8,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+9,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+20,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+21,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+30,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+31,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+32,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+1,13: /turf/template_noop | /area/template_noop
+2,13: /turf/template_noop | /area/template_noop
+3,13: /turf/template_noop | /area/template_noop
+4,13: /turf/template_noop | /area/template_noop
+5,13: /turf/template_noop | /area/template_noop
+6,13: /turf/template_noop | /area/template_noop
+7,13: /turf/template_noop | /area/template_noop
+8,13: /turf/template_noop | /area/template_noop
+9,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+15,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+20,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+1,12: /turf/template_noop | /area/template_noop
+2,12: /turf/template_noop | /area/template_noop
+3,12: /turf/template_noop | /area/template_noop
+4,12: /turf/template_noop | /area/template_noop
+5,12: /turf/template_noop | /area/template_noop
+6,12: /turf/template_noop | /area/template_noop
+7,12: /turf/template_noop | /area/template_noop
+8,12: /turf/template_noop | /area/template_noop
+9,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+10,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+15,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+16,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,12: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+27,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+1,11: /turf/template_noop | /area/template_noop
+2,11: /turf/template_noop | /area/template_noop
+3,11: /turf/template_noop | /area/template_noop
+4,11: /turf/template_noop | /area/template_noop
+5,11: /turf/template_noop | /area/template_noop
+6,11: /turf/template_noop | /area/template_noop
+7,11: /turf/template_noop | /area/template_noop
+8,11: /turf/template_noop | /area/template_noop
+9,11: /turf/template_noop | /area/template_noop
+10,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+16,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+30,11: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+1,10: /turf/template_noop | /area/template_noop
+2,10: /turf/template_noop | /area/template_noop
+3,10: /turf/template_noop | /area/template_noop
+4,10: /turf/template_noop | /area/template_noop
+5,10: /turf/template_noop | /area/template_noop
+6,10: /turf/template_noop | /area/template_noop
+7,10: /turf/template_noop | /area/template_noop
+8,10: /turf/template_noop | /area/template_noop
+9,10: /turf/template_noop | /area/template_noop
+10,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+21,10: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+25,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+26,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,10: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+1,9: /turf/template_noop | /area/template_noop
+2,9: /turf/template_noop | /area/template_noop
+3,9: /turf/template_noop | /area/template_noop
+4,9: /turf/template_noop | /area/template_noop
+5,9: /turf/template_noop | /area/template_noop
+6,9: /turf/template_noop | /area/template_noop
+7,9: /turf/template_noop | /area/template_noop
+8,9: /turf/template_noop | /area/template_noop
+9,9: /turf/template_noop | /area/template_noop
+10,9: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+11,9: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+14,9: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+27,9: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+32,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+1,8: /turf/template_noop | /area/template_noop
+2,8: /turf/template_noop | /area/template_noop
+3,8: /turf/template_noop | /area/template_noop
+4,8: /turf/template_noop | /area/template_noop
+5,8: /turf/template_noop | /area/template_noop
+6,8: /turf/template_noop | /area/template_noop
+7,8: /turf/template_noop | /area/template_noop
+8,8: /turf/template_noop | /area/template_noop
+9,8: /turf/template_noop | /area/template_noop
+10,8: /turf/template_noop | /area/template_noop
+11,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+26,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+31,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+32,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+3,7: /turf/template_noop | /area/template_noop
+4,7: /turf/template_noop | /area/template_noop
+5,7: /turf/template_noop | /area/template_noop
+6,7: /turf/template_noop | /area/template_noop
+7,7: /turf/template_noop | /area/template_noop
+8,7: /turf/template_noop | /area/template_noop
+9,7: /turf/template_noop | /area/template_noop
+10,7: /turf/template_noop | /area/template_noop
+11,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+12,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+16,7: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+17,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+24,7: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+29,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+30,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+31,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+32,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+1,6: /turf/template_noop | /area/template_noop
+2,6: /turf/template_noop | /area/template_noop
+3,6: /turf/template_noop | /area/template_noop
+4,6: /turf/template_noop | /area/template_noop
+5,6: /turf/template_noop | /area/template_noop
+6,6: /turf/template_noop | /area/template_noop
+7,6: /turf/template_noop | /area/template_noop
+8,6: /turf/template_noop | /area/template_noop
+9,6: /turf/template_noop | /area/template_noop
+10,6: /turf/template_noop | /area/template_noop
+11,6: /turf/template_noop | /area/template_noop
+12,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+30,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+31,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+32,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+1,5: /turf/template_noop | /area/template_noop
+2,5: /turf/template_noop | /area/template_noop
+3,5: /turf/template_noop | /area/template_noop
+4,5: /turf/template_noop | /area/template_noop
+5,5: /turf/template_noop | /area/template_noop
+6,5: /turf/template_noop | /area/template_noop
+7,5: /turf/template_noop | /area/template_noop
+8,5: /turf/template_noop | /area/template_noop
+9,5: /turf/template_noop | /area/template_noop
+10,5: /turf/template_noop | /area/template_noop
+11,5: /turf/template_noop | /area/template_noop
+12,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+13,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,5: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+29,5: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+30,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+31,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+32,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+3,4: /turf/template_noop | /area/template_noop
+4,4: /turf/template_noop | /area/template_noop
+5,4: /turf/template_noop | /area/template_noop
+6,4: /turf/template_noop | /area/template_noop
+7,4: /turf/template_noop | /area/template_noop
+8,4: /turf/template_noop | /area/template_noop
+9,4: /turf/template_noop | /area/template_noop
+10,4: /turf/template_noop | /area/template_noop
+11,4: /turf/template_noop | /area/template_noop
+12,4: /turf/template_noop | /area/template_noop
+13,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+14,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+15,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+19,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+21,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+30,4: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+31,4: /turf/template_noop | /area/template_noop
+32,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/template_noop | /area/template_noop
+4,3: /turf/template_noop | /area/template_noop
+5,3: /turf/template_noop | /area/template_noop
+6,3: /turf/template_noop | /area/template_noop
+7,3: /turf/template_noop | /area/template_noop
+8,3: /turf/template_noop | /area/template_noop
+9,3: /turf/template_noop | /area/template_noop
+10,3: /turf/template_noop | /area/template_noop
+11,3: /turf/template_noop | /area/template_noop
+12,3: /turf/template_noop | /area/template_noop
+13,3: /turf/template_noop | /area/template_noop
+14,3: /turf/template_noop | /area/template_noop
+15,3: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+16,3: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,3: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+26,3: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,3: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,3: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,3: /turf/template_noop | /area/template_noop
+30,3: /turf/template_noop | /area/template_noop
+31,3: /turf/template_noop | /area/template_noop
+32,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /turf/template_noop | /area/template_noop
+5,2: /turf/template_noop | /area/template_noop
+6,2: /turf/template_noop | /area/template_noop
+7,2: /turf/template_noop | /area/template_noop
+8,2: /turf/template_noop | /area/template_noop
+9,2: /turf/template_noop | /area/template_noop
+10,2: /turf/template_noop | /area/template_noop
+11,2: /turf/template_noop | /area/template_noop
+12,2: /turf/template_noop | /area/template_noop
+13,2: /turf/template_noop | /area/template_noop
+14,2: /turf/template_noop | /area/template_noop
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,2: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+18,2: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+20,2: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+22,2: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,2: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+24,2: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,2: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+26,2: /turf/template_noop | /area/template_noop
+27,2: /turf/template_noop | /area/template_noop
+28,2: /turf/template_noop | /area/template_noop
+29,2: /turf/template_noop | /area/template_noop
+30,2: /turf/template_noop | /area/template_noop
+31,2: /turf/template_noop | /area/template_noop
+32,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /turf/template_noop | /area/template_noop
+6,1: /turf/template_noop | /area/template_noop
+7,1: /turf/template_noop | /area/template_noop
+8,1: /turf/template_noop | /area/template_noop
+9,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+19,1: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+20,1: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+21,1: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+22,1: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,1: /turf/template_noop | /area/template_noop
+24,1: /turf/template_noop | /area/template_noop
+25,1: /turf/template_noop | /area/template_noop
+26,1: /turf/template_noop | /area/template_noop
+27,1: /turf/template_noop | /area/template_noop
+28,1: /turf/template_noop | /area/template_noop
+29,1: /turf/template_noop | /area/template_noop
+30,1: /turf/template_noop | /area/template_noop
+31,1: /turf/template_noop | /area/template_noop
+32,1: /turf/template_noop | /area/template_noop
+
+[chunk 33 1 1]
+34,32: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+39,32: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+40,32: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+41,32: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+42,32: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,32: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,32: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+53,32: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,32: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,32: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+56,32: /turf/template_noop | /area/template_noop
+57,32: /turf/template_noop | /area/template_noop
+58,32: /turf/template_noop | /area/template_noop
+59,32: /turf/template_noop | /area/template_noop
+60,32: /turf/template_noop | /area/template_noop
+61,32: /turf/template_noop | /area/template_noop
+62,32: /turf/template_noop | /area/template_noop
+63,32: /turf/template_noop | /area/template_noop
+33,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+38,31: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+39,31: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+40,31: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+41,31: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+55,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+56,31: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,31: /turf/template_noop | /area/template_noop
+58,31: /turf/template_noop | /area/template_noop
+59,31: /turf/template_noop | /area/template_noop
+60,31: /turf/template_noop | /area/template_noop
+61,31: /turf/template_noop | /area/template_noop
+62,31: /turf/template_noop | /area/template_noop
+63,31: /turf/template_noop | /area/template_noop
+36,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+37,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+38,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+39,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+40,30: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+50,30: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,30: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,30: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+56,30: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,30: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+58,30: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+59,30: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,30: /turf/template_noop | /area/template_noop
+61,30: /turf/template_noop | /area/template_noop
+62,30: /turf/template_noop | /area/template_noop
+63,30: /turf/template_noop | /area/template_noop
+33,29: /obj/structure/bonfire/prelit | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+34,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+36,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+37,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+38,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+39,29: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,29: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+49,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+56,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+59,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,29: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,29: /turf/template_noop | /area/template_noop
+62,29: /turf/template_noop | /area/template_noop
+63,29: /turf/template_noop | /area/template_noop
+33,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+34,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+36,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+37,28: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,28: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+49,28: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,28: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,28: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,28: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,28: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,28: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+62,28: /turf/template_noop | /area/template_noop
+63,28: /turf/template_noop | /area/template_noop
+33,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+34,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+36,27: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+53,27: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+54,27: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+59,27: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+61,27: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+62,27: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,27: /turf/template_noop | /area/template_noop
+33,26: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+34,26: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,26: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+49,26: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,26: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,26: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+56,26: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,26: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+62,26: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,26: /turf/template_noop | /area/template_noop
+42,25: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+48,25: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+49,25: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,25: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+56,25: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,25: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+58,25: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,25: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+62,25: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,25: /turf/template_noop | /area/template_noop
+36,24: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+43,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+44,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+45,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+49,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+62,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,24: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+33,23: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+43,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+44,23: /obj/item/toy/plush/lizard_plushie/green{name = "Watches-The-Wall"} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+45,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+58,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,23: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+33,22: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+34,22: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+41,22: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+43,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+44,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+45,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,22: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+52,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,22: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,21: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+41,21: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+52,21: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,21: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+57,21: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,21: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,21: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+62,21: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,21: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+47,20: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+52,20: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,20: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,20: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,20: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+35,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+44,19: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+45,19: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,19: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+35,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+36,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+43,18: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+44,18: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,18: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+57,18: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,18: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+63,18: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+42,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+43,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+46,17: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+52,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+58,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,17: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+62,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,17: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+33,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,16: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+41,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+42,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+47,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+48,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+58,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+59,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+62,16: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,16: /turf/template_noop | /area/template_noop
+33,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+40,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+43,15: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+46,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+47,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+62,15: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+63,15: /turf/template_noop | /area/template_noop
+40,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+45,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+46,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,14: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+58,14: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+60,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,14: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+62,14: /turf/template_noop | /area/template_noop
+63,14: /turf/template_noop | /area/template_noop
+44,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+45,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,13: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+57,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,13: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,13: /turf/template_noop | /area/template_noop
+62,13: /turf/template_noop | /area/template_noop
+63,13: /turf/template_noop | /area/template_noop
+37,12: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+43,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+44,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+49,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+58,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+59,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,12: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,12: /turf/template_noop | /area/template_noop
+62,12: /turf/template_noop | /area/template_noop
+63,12: /turf/template_noop | /area/template_noop
+49,11: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+50,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,11: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,11: /turf/template_noop | /area/template_noop
+62,11: /turf/template_noop | /area/template_noop
+63,11: /turf/template_noop | /area/template_noop
+34,10: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,10: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+36,10: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+37,10: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+38,10: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+39,10: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+40,10: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+52,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,10: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+59,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,10: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+61,10: /turf/template_noop | /area/template_noop
+62,10: /turf/template_noop | /area/template_noop
+63,10: /turf/template_noop | /area/template_noop
+33,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+34,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+36,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+37,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+38,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+39,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+40,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+41,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+42,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,9: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+52,9: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+58,9: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+59,9: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+60,9: /turf/template_noop | /area/template_noop
+61,9: /turf/template_noop | /area/template_noop
+62,9: /turf/template_noop | /area/template_noop
+63,9: /turf/template_noop | /area/template_noop
+33,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+34,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+36,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+37,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+38,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+39,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+40,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+41,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+42,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,8: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+50,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+55,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+56,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+57,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+58,8: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+59,8: /turf/template_noop | /area/template_noop
+60,8: /turf/template_noop | /area/template_noop
+61,8: /turf/template_noop | /area/template_noop
+62,8: /turf/template_noop | /area/template_noop
+63,8: /turf/template_noop | /area/template_noop
+33,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+34,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+36,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+37,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+38,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+39,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+40,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+42,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+48,7: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+49,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,7: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,7: /turf/template_noop | /area/template_noop
+52,7: /turf/template_noop | /area/template_noop
+53,7: /turf/template_noop | /area/template_noop
+54,7: /turf/template_noop | /area/template_noop
+55,7: /turf/template_noop | /area/template_noop
+56,7: /turf/template_noop | /area/template_noop
+57,7: /turf/template_noop | /area/template_noop
+58,7: /turf/template_noop | /area/template_noop
+59,7: /turf/template_noop | /area/template_noop
+60,7: /turf/template_noop | /area/template_noop
+61,7: /turf/template_noop | /area/template_noop
+62,7: /turf/template_noop | /area/template_noop
+63,7: /turf/template_noop | /area/template_noop
+33,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+34,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+35,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+37,6: /turf/template_noop | /area/template_noop
+38,6: /turf/template_noop | /area/template_noop
+39,6: /turf/template_noop | /area/template_noop
+40,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+42,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+43,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,6: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+48,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+49,6: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,6: /turf/template_noop | /area/template_noop
+51,6: /turf/template_noop | /area/template_noop
+52,6: /turf/template_noop | /area/template_noop
+53,6: /turf/template_noop | /area/template_noop
+54,6: /turf/template_noop | /area/template_noop
+55,6: /turf/template_noop | /area/template_noop
+56,6: /turf/template_noop | /area/template_noop
+57,6: /turf/template_noop | /area/template_noop
+58,6: /turf/template_noop | /area/template_noop
+59,6: /turf/template_noop | /area/template_noop
+60,6: /turf/template_noop | /area/template_noop
+61,6: /turf/template_noop | /area/template_noop
+62,6: /turf/template_noop | /area/template_noop
+63,6: /turf/template_noop | /area/template_noop
+33,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+35,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,5: /turf/template_noop | /area/template_noop
+37,5: /turf/template_noop | /area/template_noop
+38,5: /turf/template_noop | /area/template_noop
+39,5: /turf/template_noop | /area/template_noop
+40,5: /turf/template_noop | /area/template_noop
+41,5: /turf/template_noop | /area/template_noop
+42,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+43,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+44,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+45,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+46,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+47,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+48,5: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+49,5: /turf/template_noop | /area/template_noop
+50,5: /turf/template_noop | /area/template_noop
+51,5: /turf/template_noop | /area/template_noop
+52,5: /turf/template_noop | /area/template_noop
+53,5: /turf/template_noop | /area/template_noop
+54,5: /turf/template_noop | /area/template_noop
+55,5: /turf/template_noop | /area/template_noop
+56,5: /turf/template_noop | /area/template_noop
+57,5: /turf/template_noop | /area/template_noop
+58,5: /turf/template_noop | /area/template_noop
+59,5: /turf/template_noop | /area/template_noop
+60,5: /turf/template_noop | /area/template_noop
+61,5: /turf/template_noop | /area/template_noop
+62,5: /turf/template_noop | /area/template_noop
+63,5: /turf/template_noop | /area/template_noop
+33,4: /turf/template_noop | /area/template_noop
+34,4: /turf/template_noop | /area/template_noop
+35,4: /turf/template_noop | /area/template_noop
+36,4: /turf/template_noop | /area/template_noop
+37,4: /turf/template_noop | /area/template_noop
+38,4: /turf/template_noop | /area/template_noop
+39,4: /turf/template_noop | /area/template_noop
+40,4: /turf/template_noop | /area/template_noop
+41,4: /turf/template_noop | /area/template_noop
+42,4: /turf/template_noop | /area/template_noop
+43,4: /turf/template_noop | /area/template_noop
+44,4: /turf/template_noop | /area/template_noop
+45,4: /turf/template_noop | /area/template_noop
+46,4: /turf/template_noop | /area/template_noop
+47,4: /turf/template_noop | /area/template_noop
+48,4: /turf/template_noop | /area/template_noop
+49,4: /turf/template_noop | /area/template_noop
+50,4: /turf/template_noop | /area/template_noop
+51,4: /turf/template_noop | /area/template_noop
+52,4: /turf/template_noop | /area/template_noop
+53,4: /turf/template_noop | /area/template_noop
+54,4: /turf/template_noop | /area/template_noop
+55,4: /turf/template_noop | /area/template_noop
+56,4: /turf/template_noop | /area/template_noop
+57,4: /turf/template_noop | /area/template_noop
+58,4: /turf/template_noop | /area/template_noop
+59,4: /turf/template_noop | /area/template_noop
+60,4: /turf/template_noop | /area/template_noop
+61,4: /turf/template_noop | /area/template_noop
+62,4: /turf/template_noop | /area/template_noop
+63,4: /turf/template_noop | /area/template_noop
+33,3: /turf/template_noop | /area/template_noop
+34,3: /turf/template_noop | /area/template_noop
+35,3: /turf/template_noop | /area/template_noop
+36,3: /turf/template_noop | /area/template_noop
+37,3: /turf/template_noop | /area/template_noop
+38,3: /turf/template_noop | /area/template_noop
+39,3: /turf/template_noop | /area/template_noop
+40,3: /turf/template_noop | /area/template_noop
+41,3: /turf/template_noop | /area/template_noop
+42,3: /turf/template_noop | /area/template_noop
+43,3: /turf/template_noop | /area/template_noop
+44,3: /turf/template_noop | /area/template_noop
+45,3: /turf/template_noop | /area/template_noop
+46,3: /turf/template_noop | /area/template_noop
+47,3: /turf/template_noop | /area/template_noop
+48,3: /turf/template_noop | /area/template_noop
+49,3: /turf/template_noop | /area/template_noop
+50,3: /turf/template_noop | /area/template_noop
+51,3: /turf/template_noop | /area/template_noop
+52,3: /turf/template_noop | /area/template_noop
+53,3: /turf/template_noop | /area/template_noop
+54,3: /turf/template_noop | /area/template_noop
+55,3: /turf/template_noop | /area/template_noop
+56,3: /turf/template_noop | /area/template_noop
+57,3: /turf/template_noop | /area/template_noop
+58,3: /turf/template_noop | /area/template_noop
+59,3: /turf/template_noop | /area/template_noop
+60,3: /turf/template_noop | /area/template_noop
+61,3: /turf/template_noop | /area/template_noop
+62,3: /turf/template_noop | /area/template_noop
+63,3: /turf/template_noop | /area/template_noop
+33,2: /turf/template_noop | /area/template_noop
+34,2: /turf/template_noop | /area/template_noop
+35,2: /turf/template_noop | /area/template_noop
+36,2: /turf/template_noop | /area/template_noop
+37,2: /turf/template_noop | /area/template_noop
+38,2: /turf/template_noop | /area/template_noop
+39,2: /turf/template_noop | /area/template_noop
+40,2: /turf/template_noop | /area/template_noop
+41,2: /turf/template_noop | /area/template_noop
+42,2: /turf/template_noop | /area/template_noop
+43,2: /turf/template_noop | /area/template_noop
+44,2: /turf/template_noop | /area/template_noop
+45,2: /turf/template_noop | /area/template_noop
+46,2: /turf/template_noop | /area/template_noop
+47,2: /turf/template_noop | /area/template_noop
+48,2: /turf/template_noop | /area/template_noop
+49,2: /turf/template_noop | /area/template_noop
+50,2: /turf/template_noop | /area/template_noop
+51,2: /turf/template_noop | /area/template_noop
+52,2: /turf/template_noop | /area/template_noop
+53,2: /turf/template_noop | /area/template_noop
+54,2: /turf/template_noop | /area/template_noop
+55,2: /turf/template_noop | /area/template_noop
+56,2: /turf/template_noop | /area/template_noop
+57,2: /turf/template_noop | /area/template_noop
+58,2: /turf/template_noop | /area/template_noop
+59,2: /turf/template_noop | /area/template_noop
+60,2: /turf/template_noop | /area/template_noop
+61,2: /turf/template_noop | /area/template_noop
+62,2: /turf/template_noop | /area/template_noop
+63,2: /turf/template_noop | /area/template_noop
+33,1: /turf/template_noop | /area/template_noop
+34,1: /turf/template_noop | /area/template_noop
+35,1: /turf/template_noop | /area/template_noop
+36,1: /turf/template_noop | /area/template_noop
+37,1: /turf/template_noop | /area/template_noop
+38,1: /turf/template_noop | /area/template_noop
+39,1: /turf/template_noop | /area/template_noop
+40,1: /turf/template_noop | /area/template_noop
+41,1: /turf/template_noop | /area/template_noop
+42,1: /turf/template_noop | /area/template_noop
+43,1: /turf/template_noop | /area/template_noop
+44,1: /turf/template_noop | /area/template_noop
+45,1: /turf/template_noop | /area/template_noop
+46,1: /turf/template_noop | /area/template_noop
+47,1: /turf/template_noop | /area/template_noop
+48,1: /turf/template_noop | /area/template_noop
+49,1: /turf/template_noop | /area/template_noop
+50,1: /turf/template_noop | /area/template_noop
+51,1: /turf/template_noop | /area/template_noop
+52,1: /turf/template_noop | /area/template_noop
+53,1: /turf/template_noop | /area/template_noop
+54,1: /turf/template_noop | /area/template_noop
+55,1: /turf/template_noop | /area/template_noop
+56,1: /turf/template_noop | /area/template_noop
+57,1: /turf/template_noop | /area/template_noop
+58,1: /turf/template_noop | /area/template_noop
+59,1: /turf/template_noop | /area/template_noop
+60,1: /turf/template_noop | /area/template_noop
+61,1: /turf/template_noop | /area/template_noop
+62,1: /turf/template_noop | /area/template_noop
+63,1: /turf/template_noop | /area/template_noop
+
+[chunk 1 33 1]
+1,46: /turf/template_noop | /area/template_noop
+2,46: /turf/template_noop | /area/template_noop
+3,46: /turf/template_noop | /area/template_noop
+4,46: /turf/template_noop | /area/template_noop
+5,46: /turf/template_noop | /area/template_noop
+6,46: /turf/template_noop | /area/template_noop
+7,46: /turf/template_noop | /area/template_noop
+8,46: /turf/template_noop | /area/template_noop
+9,46: /turf/template_noop | /area/template_noop
+10,46: /turf/template_noop | /area/template_noop
+11,46: /turf/template_noop | /area/template_noop
+12,46: /turf/template_noop | /area/template_noop
+13,46: /turf/template_noop | /area/template_noop
+14,46: /turf/template_noop | /area/template_noop
+15,46: /turf/template_noop | /area/template_noop
+16,46: /turf/template_noop | /area/template_noop
+17,46: /turf/template_noop | /area/template_noop
+18,46: /turf/template_noop | /area/template_noop
+19,46: /turf/template_noop | /area/template_noop
+20,46: /turf/template_noop | /area/template_noop
+21,46: /turf/template_noop | /area/template_noop
+22,46: /turf/template_noop | /area/template_noop
+23,46: /turf/template_noop | /area/template_noop
+24,46: /turf/template_noop | /area/template_noop
+25,46: /turf/template_noop | /area/template_noop
+26,46: /turf/template_noop | /area/template_noop
+27,46: /turf/template_noop | /area/template_noop
+28,46: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,46: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+30,46: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+31,46: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+32,46: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+1,45: /turf/template_noop | /area/template_noop
+2,45: /turf/template_noop | /area/template_noop
+3,45: /turf/template_noop | /area/template_noop
+4,45: /turf/template_noop | /area/template_noop
+5,45: /turf/template_noop | /area/template_noop
+6,45: /turf/template_noop | /area/template_noop
+7,45: /turf/template_noop | /area/template_noop
+8,45: /turf/template_noop | /area/template_noop
+9,45: /turf/template_noop | /area/template_noop
+10,45: /turf/template_noop | /area/template_noop
+11,45: /turf/template_noop | /area/template_noop
+12,45: /turf/template_noop | /area/template_noop
+13,45: /turf/template_noop | /area/template_noop
+14,45: /turf/template_noop | /area/template_noop
+15,45: /turf/template_noop | /area/template_noop
+16,45: /turf/template_noop | /area/template_noop
+17,45: /turf/template_noop | /area/template_noop
+18,45: /turf/template_noop | /area/template_noop
+19,45: /turf/template_noop | /area/template_noop
+20,45: /turf/template_noop | /area/template_noop
+21,45: /turf/template_noop | /area/template_noop
+22,45: /turf/template_noop | /area/template_noop
+23,45: /turf/template_noop | /area/template_noop
+24,45: /turf/template_noop | /area/template_noop
+25,45: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+26,45: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,45: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,45: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,45: /obj/effect/forcefield/arena_shuttle | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+30,45: /obj/effect/forcefield/arena_shuttle | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+31,45: /obj/effect/forcefield/arena_shuttle | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+32,45: /obj/effect/forcefield/arena_shuttle | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+1,44: /turf/template_noop | /area/template_noop
+2,44: /turf/template_noop | /area/template_noop
+3,44: /turf/template_noop | /area/template_noop
+4,44: /turf/template_noop | /area/template_noop
+5,44: /turf/template_noop | /area/template_noop
+6,44: /turf/template_noop | /area/template_noop
+7,44: /turf/template_noop | /area/template_noop
+8,44: /turf/template_noop | /area/template_noop
+9,44: /turf/template_noop | /area/template_noop
+10,44: /turf/template_noop | /area/template_noop
+11,44: /turf/template_noop | /area/template_noop
+12,44: /turf/template_noop | /area/template_noop
+13,44: /turf/template_noop | /area/template_noop
+14,44: /turf/template_noop | /area/template_noop
+15,44: /turf/template_noop | /area/template_noop
+16,44: /turf/template_noop | /area/template_noop
+17,44: /turf/template_noop | /area/template_noop
+18,44: /turf/template_noop | /area/template_noop
+19,44: /turf/template_noop | /area/template_noop
+20,44: /turf/template_noop | /area/template_noop
+21,44: /turf/template_noop | /area/template_noop
+22,44: /turf/template_noop | /area/template_noop
+23,44: /turf/template_noop | /area/template_noop
+24,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+26,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,44: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,44: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,44: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,44: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,43: /turf/template_noop | /area/template_noop
+2,43: /turf/template_noop | /area/template_noop
+3,43: /turf/template_noop | /area/template_noop
+4,43: /turf/template_noop | /area/template_noop
+5,43: /turf/template_noop | /area/template_noop
+6,43: /turf/template_noop | /area/template_noop
+7,43: /turf/template_noop | /area/template_noop
+8,43: /turf/template_noop | /area/template_noop
+9,43: /turf/template_noop | /area/template_noop
+10,43: /turf/template_noop | /area/template_noop
+11,43: /turf/template_noop | /area/template_noop
+12,43: /turf/template_noop | /area/template_noop
+13,43: /turf/template_noop | /area/template_noop
+14,43: /turf/template_noop | /area/template_noop
+15,43: /turf/template_noop | /area/template_noop
+16,43: /turf/template_noop | /area/template_noop
+17,43: /turf/template_noop | /area/template_noop
+18,43: /turf/template_noop | /area/template_noop
+19,43: /turf/template_noop | /area/template_noop
+20,43: /turf/template_noop | /area/template_noop
+21,43: /turf/template_noop | /area/template_noop
+22,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+24,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+26,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,43: /obj/structure/fluff/big_chain | /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,43: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,43: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,43: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,43: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,42: /turf/template_noop | /area/template_noop
+2,42: /turf/template_noop | /area/template_noop
+3,42: /turf/template_noop | /area/template_noop
+4,42: /turf/template_noop | /area/template_noop
+5,42: /turf/template_noop | /area/template_noop
+6,42: /turf/template_noop | /area/template_noop
+7,42: /turf/template_noop | /area/template_noop
+8,42: /turf/template_noop | /area/template_noop
+9,42: /turf/template_noop | /area/template_noop
+10,42: /turf/template_noop | /area/template_noop
+11,42: /turf/template_noop | /area/template_noop
+12,42: /turf/template_noop | /area/template_noop
+13,42: /turf/template_noop | /area/template_noop
+14,42: /turf/template_noop | /area/template_noop
+15,42: /turf/template_noop | /area/template_noop
+16,42: /turf/template_noop | /area/template_noop
+17,42: /turf/template_noop | /area/template_noop
+18,42: /turf/template_noop | /area/template_noop
+19,42: /turf/template_noop | /area/template_noop
+20,42: /turf/template_noop | /area/template_noop
+21,42: /turf/template_noop | /area/template_noop
+22,42: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,42: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+27,42: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+28,42: /obj/structure/bonfire/prelit | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+29,42: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,42: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,42: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,42: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,41: /turf/template_noop | /area/template_noop
+2,41: /turf/template_noop | /area/template_noop
+3,41: /turf/template_noop | /area/template_noop
+4,41: /turf/template_noop | /area/template_noop
+5,41: /turf/template_noop | /area/template_noop
+6,41: /turf/template_noop | /area/template_noop
+7,41: /turf/template_noop | /area/template_noop
+8,41: /turf/template_noop | /area/template_noop
+9,41: /turf/template_noop | /area/template_noop
+10,41: /turf/template_noop | /area/template_noop
+11,41: /turf/template_noop | /area/template_noop
+12,41: /turf/template_noop | /area/template_noop
+13,41: /turf/template_noop | /area/template_noop
+14,41: /turf/template_noop | /area/template_noop
+15,41: /turf/template_noop | /area/template_noop
+16,41: /turf/template_noop | /area/template_noop
+17,41: /turf/template_noop | /area/template_noop
+18,41: /turf/template_noop | /area/template_noop
+19,41: /turf/template_noop | /area/template_noop
+20,41: /turf/template_noop | /area/template_noop
+21,41: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+22,41: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,41: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+26,41: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,41: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,41: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,41: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,41: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,40: /turf/template_noop | /area/template_noop
+2,40: /turf/template_noop | /area/template_noop
+3,40: /turf/template_noop | /area/template_noop
+4,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+5,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+6,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+7,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+8,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+9,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+10,40: /turf/template_noop | /area/template_noop
+11,40: /turf/template_noop | /area/template_noop
+12,40: /turf/template_noop | /area/template_noop
+13,40: /turf/template_noop | /area/template_noop
+14,40: /turf/template_noop | /area/template_noop
+15,40: /turf/template_noop | /area/template_noop
+16,40: /turf/template_noop | /area/template_noop
+17,40: /turf/template_noop | /area/template_noop
+18,40: /turf/template_noop | /area/template_noop
+19,40: /turf/template_noop | /area/template_noop
+20,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+21,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+22,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,40: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,40: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,40: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,40: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,39: /turf/template_noop | /area/template_noop
+2,39: /turf/template_noop | /area/template_noop
+3,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+4,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+5,39: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+6,39: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+7,39: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,39: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+10,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+11,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+12,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+13,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+14,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+15,39: /turf/template_noop | /area/template_noop
+16,39: /turf/template_noop | /area/template_noop
+17,39: /turf/template_noop | /area/template_noop
+18,39: /turf/template_noop | /area/template_noop
+19,39: /turf/template_noop | /area/template_noop
+20,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,39: /obj/effect/landmark/shuttle_arena_entrance | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+25,39: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,39: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,39: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,39: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,39: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,38: /turf/template_noop | /area/template_noop
+2,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+3,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+4,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+5,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+6,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+7,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+14,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+15,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+16,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,38: /turf/template_noop | /area/template_noop
+18,38: /turf/template_noop | /area/template_noop
+19,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+20,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+23,38: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,38: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,38: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,38: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,38: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,37: /turf/template_noop | /area/template_noop
+2,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+3,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+4,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+5,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+6,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+7,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+14,37: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+16,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+17,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+18,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+19,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+22,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+27,37: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+28,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,37: /obj/effect/landmark/shuttle_arena_entrance | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,37: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,37: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,37: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,36: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,36: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+3,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+4,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+5,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+6,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+7,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+25,36: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+26,36: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+28,36: /obj/structure/bonfire/prelit | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+29,36: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,36: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,36: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,36: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,35: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+3,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+4,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+5,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+6,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+7,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+17,35: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+24,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+25,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,35: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,35: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,34: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+3,34: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+4,34: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+5,34: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+6,34: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+7,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+8,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+9,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+10,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+11,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+13,34: /obj/structure/fluff/big_chain{pixel_x = 12} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+14,34: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+21,34: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+22,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+25,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+28,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+29,34: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,34: /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+1,33: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+2,33: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/blood/gibs/up | /obj/effect/decal/cleanable/blood/gibs/old{pixel_y = -10} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+3,33: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+4,33: /obj/structure/stone_tile/slab | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+5,33: /obj/structure/stone_tile/slab/cracked | /obj/effect/landmark/shuttle_arena_entrance | /obj/effect/decal/cleanable/dirt | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+6,33: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+7,33: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+8,33: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+9,33: /turf/closed/indestructible/riveted/boss | /area/shuttle/shuttle_arena
+10,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+11,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+12,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+13,33: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+14,33: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+15,33: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+24,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+29,33: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+30,33: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+31,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+32,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+
+[chunk 33 33 1]
+33,46: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,46: /turf/template_noop | /area/template_noop
+35,46: /turf/template_noop | /area/template_noop
+36,46: /turf/template_noop | /area/template_noop
+37,46: /turf/template_noop | /area/template_noop
+38,46: /turf/template_noop | /area/template_noop
+39,46: /turf/template_noop | /area/template_noop
+40,46: /turf/template_noop | /area/template_noop
+41,46: /turf/template_noop | /area/template_noop
+42,46: /turf/template_noop | /area/template_noop
+43,46: /turf/template_noop | /area/template_noop
+44,46: /turf/template_noop | /area/template_noop
+45,46: /turf/template_noop | /area/template_noop
+46,46: /turf/template_noop | /area/template_noop
+47,46: /turf/template_noop | /area/template_noop
+48,46: /turf/template_noop | /area/template_noop
+49,46: /turf/template_noop | /area/template_noop
+50,46: /turf/template_noop | /area/template_noop
+51,46: /turf/template_noop | /area/template_noop
+52,46: /turf/template_noop | /area/template_noop
+53,46: /turf/template_noop | /area/template_noop
+54,46: /turf/template_noop | /area/template_noop
+55,46: /turf/template_noop | /area/template_noop
+56,46: /turf/template_noop | /area/template_noop
+57,46: /turf/template_noop | /area/template_noop
+58,46: /turf/template_noop | /area/template_noop
+59,46: /turf/template_noop | /area/template_noop
+60,46: /turf/template_noop | /area/template_noop
+61,46: /turf/template_noop | /area/template_noop
+62,46: /turf/template_noop | /area/template_noop
+63,46: /turf/template_noop | /area/template_noop
+33,45: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,45: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+35,45: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,45: /turf/template_noop | /area/template_noop
+37,45: /turf/template_noop | /area/template_noop
+38,45: /turf/template_noop | /area/template_noop
+39,45: /turf/template_noop | /area/template_noop
+40,45: /turf/template_noop | /area/template_noop
+41,45: /turf/template_noop | /area/template_noop
+42,45: /turf/template_noop | /area/template_noop
+43,45: /turf/template_noop | /area/template_noop
+44,45: /turf/template_noop | /area/template_noop
+45,45: /turf/template_noop | /area/template_noop
+46,45: /turf/template_noop | /area/template_noop
+47,45: /turf/template_noop | /area/template_noop
+48,45: /turf/template_noop | /area/template_noop
+49,45: /turf/template_noop | /area/template_noop
+50,45: /turf/template_noop | /area/template_noop
+51,45: /turf/template_noop | /area/template_noop
+52,45: /turf/template_noop | /area/template_noop
+53,45: /turf/template_noop | /area/template_noop
+54,45: /turf/template_noop | /area/template_noop
+55,45: /turf/template_noop | /area/template_noop
+56,45: /turf/template_noop | /area/template_noop
+57,45: /turf/template_noop | /area/template_noop
+58,45: /turf/template_noop | /area/template_noop
+59,45: /turf/template_noop | /area/template_noop
+60,45: /turf/template_noop | /area/template_noop
+61,45: /turf/template_noop | /area/template_noop
+62,45: /turf/template_noop | /area/template_noop
+63,45: /turf/template_noop | /area/template_noop
+33,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+35,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,44: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+37,44: /turf/template_noop | /area/template_noop
+38,44: /turf/template_noop | /area/template_noop
+39,44: /turf/template_noop | /area/template_noop
+40,44: /turf/template_noop | /area/template_noop
+41,44: /turf/template_noop | /area/template_noop
+42,44: /turf/template_noop | /area/template_noop
+43,44: /turf/template_noop | /area/template_noop
+44,44: /turf/template_noop | /area/template_noop
+45,44: /turf/template_noop | /area/template_noop
+46,44: /turf/template_noop | /area/template_noop
+47,44: /turf/template_noop | /area/template_noop
+48,44: /turf/template_noop | /area/template_noop
+49,44: /turf/template_noop | /area/template_noop
+50,44: /turf/template_noop | /area/template_noop
+51,44: /turf/template_noop | /area/template_noop
+52,44: /turf/template_noop | /area/template_noop
+53,44: /turf/template_noop | /area/template_noop
+54,44: /turf/template_noop | /area/template_noop
+55,44: /turf/template_noop | /area/template_noop
+56,44: /turf/template_noop | /area/template_noop
+57,44: /turf/template_noop | /area/template_noop
+58,44: /turf/template_noop | /area/template_noop
+59,44: /turf/template_noop | /area/template_noop
+60,44: /turf/template_noop | /area/template_noop
+61,44: /turf/template_noop | /area/template_noop
+62,44: /turf/template_noop | /area/template_noop
+63,44: /turf/template_noop | /area/template_noop
+33,43: /obj/structure/fluff/big_chain | /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+35,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+37,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+38,43: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+39,43: /turf/template_noop | /area/template_noop
+40,43: /turf/template_noop | /area/template_noop
+41,43: /turf/template_noop | /area/template_noop
+42,43: /turf/template_noop | /area/template_noop
+43,43: /turf/template_noop | /area/template_noop
+44,43: /turf/template_noop | /area/template_noop
+45,43: /turf/template_noop | /area/template_noop
+46,43: /turf/template_noop | /area/template_noop
+47,43: /turf/template_noop | /area/template_noop
+48,43: /turf/template_noop | /area/template_noop
+49,43: /turf/template_noop | /area/template_noop
+50,43: /turf/template_noop | /area/template_noop
+51,43: /turf/template_noop | /area/template_noop
+52,43: /turf/template_noop | /area/template_noop
+53,43: /turf/template_noop | /area/template_noop
+54,43: /turf/template_noop | /area/template_noop
+55,43: /turf/template_noop | /area/template_noop
+56,43: /turf/template_noop | /area/template_noop
+57,43: /turf/template_noop | /area/template_noop
+58,43: /turf/template_noop | /area/template_noop
+59,43: /turf/template_noop | /area/template_noop
+60,43: /turf/template_noop | /area/template_noop
+61,43: /turf/template_noop | /area/template_noop
+62,43: /turf/template_noop | /area/template_noop
+63,43: /turf/template_noop | /area/template_noop
+33,42: /obj/structure/bonfire/prelit | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+38,42: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+39,42: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+40,42: /turf/template_noop | /area/template_noop
+41,42: /turf/template_noop | /area/template_noop
+42,42: /turf/template_noop | /area/template_noop
+43,42: /turf/template_noop | /area/template_noop
+44,42: /turf/template_noop | /area/template_noop
+45,42: /turf/template_noop | /area/template_noop
+46,42: /turf/template_noop | /area/template_noop
+47,42: /turf/template_noop | /area/template_noop
+48,42: /turf/template_noop | /area/template_noop
+49,42: /turf/template_noop | /area/template_noop
+50,42: /turf/template_noop | /area/template_noop
+51,42: /turf/template_noop | /area/template_noop
+52,42: /turf/template_noop | /area/template_noop
+53,42: /turf/template_noop | /area/template_noop
+54,42: /turf/template_noop | /area/template_noop
+55,42: /turf/template_noop | /area/template_noop
+56,42: /turf/template_noop | /area/template_noop
+57,42: /turf/template_noop | /area/template_noop
+58,42: /turf/template_noop | /area/template_noop
+59,42: /turf/template_noop | /area/template_noop
+60,42: /turf/template_noop | /area/template_noop
+61,42: /turf/template_noop | /area/template_noop
+62,42: /turf/template_noop | /area/template_noop
+63,42: /turf/template_noop | /area/template_noop
+33,41: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+35,41: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+36,41: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+39,41: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+40,41: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,41: /turf/template_noop | /area/template_noop
+42,41: /turf/template_noop | /area/template_noop
+43,41: /turf/template_noop | /area/template_noop
+44,41: /turf/template_noop | /area/template_noop
+45,41: /turf/template_noop | /area/template_noop
+46,41: /turf/template_noop | /area/template_noop
+47,41: /turf/template_noop | /area/template_noop
+48,41: /turf/template_noop | /area/template_noop
+49,41: /turf/template_noop | /area/template_noop
+50,41: /turf/template_noop | /area/template_noop
+51,41: /turf/template_noop | /area/template_noop
+52,41: /turf/template_noop | /area/template_noop
+53,41: /turf/template_noop | /area/template_noop
+54,41: /turf/template_noop | /area/template_noop
+55,41: /turf/template_noop | /area/template_noop
+56,41: /turf/template_noop | /area/template_noop
+57,41: /turf/template_noop | /area/template_noop
+58,41: /turf/template_noop | /area/template_noop
+59,41: /turf/template_noop | /area/template_noop
+60,41: /turf/template_noop | /area/template_noop
+61,41: /turf/template_noop | /area/template_noop
+62,41: /turf/template_noop | /area/template_noop
+63,41: /turf/template_noop | /area/template_noop
+33,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+36,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+37,40: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+39,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+40,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,40: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+42,40: /turf/template_noop | /area/template_noop
+43,40: /turf/template_noop | /area/template_noop
+44,40: /turf/template_noop | /area/template_noop
+45,40: /turf/template_noop | /area/template_noop
+46,40: /turf/template_noop | /area/template_noop
+47,40: /turf/template_noop | /area/template_noop
+48,40: /turf/template_noop | /area/template_noop
+49,40: /turf/template_noop | /area/template_noop
+50,40: /turf/template_noop | /area/template_noop
+51,40: /turf/template_noop | /area/template_noop
+52,40: /turf/template_noop | /area/template_noop
+53,40: /turf/template_noop | /area/template_noop
+54,40: /turf/template_noop | /area/template_noop
+55,40: /turf/template_noop | /area/template_noop
+56,40: /turf/template_noop | /area/template_noop
+57,40: /turf/template_noop | /area/template_noop
+58,40: /turf/template_noop | /area/template_noop
+59,40: /turf/template_noop | /area/template_noop
+60,40: /turf/template_noop | /area/template_noop
+61,40: /turf/template_noop | /area/template_noop
+62,40: /turf/template_noop | /area/template_noop
+63,40: /turf/template_noop | /area/template_noop
+36,39: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+37,39: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+39,39: /obj/effect/decal/cleanable/blood/old | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+40,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+42,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+43,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+44,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+45,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+46,39: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+47,39: /turf/template_noop | /area/template_noop
+48,39: /turf/template_noop | /area/template_noop
+49,39: /turf/template_noop | /area/template_noop
+50,39: /turf/template_noop | /area/template_noop
+51,39: /turf/template_noop | /area/template_noop
+52,39: /turf/template_noop | /area/template_noop
+53,39: /turf/template_noop | /area/template_noop
+54,39: /turf/template_noop | /area/template_noop
+55,39: /turf/template_noop | /area/template_noop
+56,39: /turf/template_noop | /area/template_noop
+57,39: /turf/template_noop | /area/template_noop
+58,39: /turf/template_noop | /area/template_noop
+59,39: /turf/template_noop | /area/template_noop
+60,39: /turf/template_noop | /area/template_noop
+61,39: /turf/template_noop | /area/template_noop
+62,39: /turf/template_noop | /area/template_noop
+63,39: /turf/template_noop | /area/template_noop
+34,38: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+37,38: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+40,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+42,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,38: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+47,38: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+48,38: /turf/template_noop | /area/template_noop
+49,38: /turf/template_noop | /area/template_noop
+50,38: /turf/template_noop | /area/template_noop
+51,38: /turf/template_noop | /area/template_noop
+52,38: /turf/template_noop | /area/template_noop
+53,38: /turf/template_noop | /area/template_noop
+54,38: /turf/template_noop | /area/template_noop
+55,38: /turf/template_noop | /area/template_noop
+56,38: /turf/template_noop | /area/template_noop
+57,38: /turf/template_noop | /area/template_noop
+58,38: /turf/template_noop | /area/template_noop
+59,38: /turf/template_noop | /area/template_noop
+60,38: /turf/template_noop | /area/template_noop
+61,38: /turf/template_noop | /area/template_noop
+62,38: /turf/template_noop | /area/template_noop
+63,38: /turf/template_noop | /area/template_noop
+33,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+34,37: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+36,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+39,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+40,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+42,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,37: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+48,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+49,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,37: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,37: /turf/template_noop | /area/template_noop
+52,37: /turf/template_noop | /area/template_noop
+53,37: /turf/template_noop | /area/template_noop
+54,37: /turf/template_noop | /area/template_noop
+55,37: /turf/template_noop | /area/template_noop
+56,37: /turf/template_noop | /area/template_noop
+57,37: /turf/template_noop | /area/template_noop
+58,37: /turf/template_noop | /area/template_noop
+59,37: /turf/template_noop | /area/template_noop
+60,37: /turf/template_noop | /area/template_noop
+61,37: /turf/template_noop | /area/template_noop
+62,37: /turf/template_noop | /area/template_noop
+63,37: /turf/template_noop | /area/template_noop
+33,36: /obj/structure/bonfire/prelit | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+34,36: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+40,36: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,36: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+42,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+48,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+49,36: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+50,36: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,36: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,36: /turf/template_noop | /area/template_noop
+53,36: /turf/template_noop | /area/template_noop
+54,36: /turf/template_noop | /area/template_noop
+55,36: /turf/template_noop | /area/template_noop
+56,36: /turf/template_noop | /area/template_noop
+57,36: /turf/template_noop | /area/template_noop
+58,36: /turf/template_noop | /area/template_noop
+59,36: /turf/template_noop | /area/template_noop
+60,36: /turf/template_noop | /area/template_noop
+61,36: /turf/template_noop | /area/template_noop
+62,36: /turf/template_noop | /area/template_noop
+63,36: /turf/template_noop | /area/template_noop
+34,35: /turf/open/floor/stone | /area/shuttle/shuttle_arena
+35,35: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+40,35: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+42,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,35: /obj/item/toy/plush/lizard_plushie/green{name = "Watches-The-Carnage"} | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+45,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+48,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+49,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+50,35: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+51,35: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,35: /turf/template_noop | /area/template_noop
+53,35: /turf/template_noop | /area/template_noop
+54,35: /turf/template_noop | /area/template_noop
+55,35: /turf/template_noop | /area/template_noop
+56,35: /turf/template_noop | /area/template_noop
+57,35: /turf/template_noop | /area/template_noop
+58,35: /turf/template_noop | /area/template_noop
+59,35: /turf/template_noop | /area/template_noop
+60,35: /turf/template_noop | /area/template_noop
+61,35: /turf/template_noop | /area/template_noop
+62,35: /turf/template_noop | /area/template_noop
+63,35: /turf/template_noop | /area/template_noop
+33,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+35,34: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+36,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+39,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+41,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+42,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+48,34: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+49,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+50,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+51,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,34: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,34: /turf/template_noop | /area/template_noop
+54,34: /turf/template_noop | /area/template_noop
+55,34: /turf/template_noop | /area/template_noop
+56,34: /turf/template_noop | /area/template_noop
+57,34: /turf/template_noop | /area/template_noop
+58,34: /turf/template_noop | /area/template_noop
+59,34: /turf/template_noop | /area/template_noop
+60,34: /turf/template_noop | /area/template_noop
+61,34: /turf/template_noop | /area/template_noop
+62,34: /turf/template_noop | /area/template_noop
+63,34: /turf/template_noop | /area/template_noop
+34,33: /obj/effect/decal/cleanable/dirt | /turf/open/floor/stone | /area/shuttle/shuttle_arena
+36,33: /obj/effect/landmark/shuttle_arena_entrance | /turf/open/indestructible/necropolis/air | /area/shuttle/shuttle_arena
+40,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+41,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+42,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+43,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+44,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+45,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+46,33: /turf/open/lava/smooth | /area/shuttle/shuttle_arena
+47,33: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+48,33: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+49,33: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+52,33: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+53,33: /turf/closed/indestructible/necropolis | /area/shuttle/shuttle_arena
+54,33: /turf/template_noop | /area/template_noop
+55,33: /turf/template_noop | /area/template_noop
+56,33: /turf/template_noop | /area/template_noop
+57,33: /turf/template_noop | /area/template_noop
+58,33: /turf/template_noop | /area/template_noop
+59,33: /turf/template_noop | /area/template_noop
+60,33: /turf/template_noop | /area/template_noop
+61,33: /turf/template_noop | /area/template_noop
+62,33: /turf/template_noop | /area/template_noop
+63,33: /turf/template_noop | /area/template_noop

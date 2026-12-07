@@ -26,7 +26,7 @@ public static class GuidebookGenerated
     public static bool IsGenerated(GuidebookPageInfo info) => info.Group == Group;
 
     /// <summary>A preset's name as the guidebook and Settings show it (DV720).</summary>
-    public static string PresetName(ControlPreset preset) => preset == ControlPreset.ClassicTg ? "Classic tg" : "SS14-style";
+    public static string PresetName(ControlPreset preset) => preset switch { ControlPreset.ClassicTg => "Classic tg", ControlPreset.Ss14 => "SS14 faithful", _ => "SS14-style" };
 
     /// <summary>
     /// The controls page: every action (in the Settings window's order and words) and the keys <paramref name="bindings"/> give it, under the

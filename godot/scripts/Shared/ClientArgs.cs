@@ -85,10 +85,6 @@ public sealed class ClientArgs
 
     public CameraMode? Camera { get; private set; }
 
-
-    /// <summary><c>--camera=freelook</c>: the third-person free look (F5): the mob walks and faces apart from the camera.</summary>
-    public bool CameraFreeLook { get; private set; }
-
     /// <summary>The starting yaw in degrees (Godot's convention, 0 faces north, +90 west); null: the default.</summary>
     public double? YawDegrees { get; private set; }
 
@@ -368,8 +364,7 @@ public sealed class ClientArgs
                 {
                     case "first": Camera = CameraMode.FirstPerson; break;
                     case "free": Camera = CameraMode.Free; break;
-                    case "orbit": Camera = CameraMode.Orbit; break;
-                    case "freelook": Camera = CameraMode.Orbit; CameraFreeLook = true; break;
+                    case "orbit" or "freelook": Camera = CameraMode.Orbit; break; // the third person is always the free look
                     default: Errors.Add($"{original}: expected first, free, orbit or freelook"); break;
                 }
                 break;

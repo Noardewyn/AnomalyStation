@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.Globalization;
 using System.IO;
+using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Text.Json;
@@ -85,7 +86,7 @@ public sealed partial class ServerHost
             return;
         }
         if (_config.BugReportWebhook != null)
-            LastBugReportPost = PostBugReport(_config.BugReportWebhook, Dm.text("Bug report from [] (round [], []): []", s.Key, round, SSmapping.current_map?.map_name ?? "no map", report.Title), text, image);
+            LastBugReportPost = PostBugReport(_config.BugReportWebhook, Dm.text("Bug report from [] (round [], []): []", s.Key, round, SSmapping.current_map?.map_name ?? "no map", report.Title), report.Title, text, image);
         to_chat(s.Client, span_notice("Your bug report was sent. Thank you!"));
     }
 
@@ -162,22 +163,38 @@ public sealed partial class ServerHost
         }
     }
 
-    // Discord's execute webhook: payload_json and the files as multipart (no mentions, whatever the title says).
-    private Task PostBugReport(string url, string content, string text, byte[] image)
+    // Discord's execute webhook: payload_json and the files as multipart (no mentions, whatever the title says). A forum channel
+    // takes a post only with its title (thread_name) and makes a post per report; a text channel refuses thread_name with a 400, so
+    // the report goes again without it.
+    private Task PostBugReport(string url, string content, string title, string text, byte[] image)
     {
         TextWriter err = _err;
+        string threadName = string.IsNullOrWhiteSpace(title) ? "Bug report" : title.Length > 100 ? title[..100] : title; // Discord's limit
         return Task.Run(async () =>
         {
             try
             {
-                using var form = new MultipartFormDataContent();
-                form.Add(new StringContent(JsonSerializer.Serialize(new { content, allowed_mentions = new { parse = Array.Empty<string>() } }), Encoding.UTF8, "application/json"), "payload_json");
-                form.Add(new ByteArrayContent(Encoding.UTF8.GetBytes(text)), "files[0]", "report.txt");
-                if (image != null)
-                    form.Add(new ByteArrayContent(image), "files[1]", "screenshot.webp");
-                using HttpResponseMessage response = await WebhookHttp.PostAsync(url, form).ConfigureAwait(false);
-                if (!response.IsSuccessStatusCode)
-                    err.WriteLine("bug report webhook: HTTP " + (int)response.StatusCode);
+                async Task<HttpResponseMessage> Post(string thread)
+                {
+                    using var form = new MultipartFormDataContent();
+                    object payload = thread == null
+                        ? new { content, allowed_mentions = new { parse = Array.Empty<string>() } }
+                        : new { content, thread_name = thread, allowed_mentions = new { parse = Array.Empty<string>() } };
+                    form.Add(new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"), "payload_json");
+                    form.Add(new ByteArrayContent(Encoding.UTF8.GetBytes(text)), "files[0]", "report.txt");
+                    if (image != null)
+                        form.Add(new ByteArrayContent(image), "files[1]", "screenshot.webp");
+                    return await WebhookHttp.PostAsync(url, form).ConfigureAwait(false);
+                }
+                HttpResponseMessage response = await Post(threadName).ConfigureAwait(false);
+                if (response.StatusCode == HttpStatusCode.BadRequest)
+                {
+                    response.Dispose();
+                    response = await Post(null).ConfigureAwait(false);
+                }
+                using (response)
+                    if (!response.IsSuccessStatusCode)
+                        err.WriteLine("bug report webhook: HTTP " + (int)response.StatusCode);
             }
             catch (Exception e) when (e is HttpRequestException or TaskCanceledException or InvalidOperationException)
             {

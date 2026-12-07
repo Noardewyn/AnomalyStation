@@ -1,0 +1,1298 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/film_studio.dmm tg 1d99bd7f
+size 60 60 1
+chunk 32
+default /turf/open/space/basic | /area/space/nearstation
+
+[chunk 1 1 1]
+3,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,32: /obj/structure/dresser | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+5,32: /obj/structure/table/wood | /obj/item/flashlight/lamp{pixel_x = -5; pixel_y = 2} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+6,32: /obj/structure/bed | /obj/effect/mob_spawn/ghost_role/human/actor{dir = 8} | /obj/effect/spawner/random/bedsheet | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+7,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,32: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,32: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+11,32: /obj/item/kirbyplants/random | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+12,32: /obj/structure/chair/stool/bar/directional/north{pixel_y = 12} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+13,32: /obj/structure/chair/stool/bar/directional/east{pixel_x = 8} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+14,32: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table | /obj/item/rag | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = 5; pixel_y = -2} | /obj/effect/turf_decal/siding/dark_green{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+15,32: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/dark_green{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+16,32: /obj/machinery/chem_dispenser/drinks/fullupgrade{dir = 8; pixel_y = 0; pixel_x = -16} | /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,32: /obj/structure/chair/sofa/corp/corner{dir = 4} | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_corner | /area/ruin/space/has_grav/film_studio/stage
+18,32: /obj/structure/chair/sofa/corp/left | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_half | /area/ruin/space/has_grav/film_studio/stage
+19,32: /obj/structure/table | /obj/item/reagent_containers/cup/glass/mug/nanotrasen{pixel_x = 4; pixel_y = 8} | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_half | /area/ruin/space/has_grav/film_studio/stage
+20,32: /obj/effect/turf_decal/siding/dark{dir = 8} | /obj/machinery/light/directional/north | /turf/open/floor/iron/white/smooth_half | /area/ruin/space/has_grav/film_studio/stage
+21,32: /obj/structure/table/reinforced/rglass | /obj/item/flashlight/lamp | /turf/open/floor/iron/white/smooth_half | /area/ruin/space/has_grav/film_studio/stage
+22,32: /turf/open/floor/iron/white/smooth_half | /area/ruin/space/has_grav/film_studio/stage
+23,32: /obj/machinery/button/door/directional/north{pixel_x = -10; id = "stage_one"} | /turf/open/floor/iron/white/smooth_corner{dir = 8} | /area/ruin/space/has_grav/film_studio/stage
+24,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,32: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+26,32: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+27,32: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+28,32: /obj/machinery/light/directional/north | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+29,32: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+30,32: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+31,32: /obj/machinery/button/door/directional/north{pixel_x = 10; id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+32,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,31: /obj/structure/closet/secure_closet/personal/cabinet | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+5,31: /obj/structure/chair/stool/directional/south | /obj/machinery/light/small/directional/south | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+6,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+7,31: /obj/machinery/door/airlock/material{name = "Cabin 2"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+8,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,31: /obj/machinery/door/airlock/glass{name = "Canteen"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+11,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+12,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/vomit/old | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+13,31: /obj/structure/chair/stool/bar/directional/east{pixel_x = 8} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+14,31: /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/dark_green{dir = 10} | /obj/item/toy/cards/deck{pixel_x = -5; pixel_y = 3} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+15,31: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/dark_green{dir = 6} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+16,31: /obj/machinery/vending/boozeomat | /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,31: /obj/structure/chair/sofa/corp/right{dir = 4} | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_half{dir = 8} | /area/ruin/space/has_grav/film_studio/stage
+18,31: /obj/effect/turf_decal/box | /obj/machinery/holopad | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+19,31: /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+20,31: /obj/effect/turf_decal/siding/dark{dir = 8} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+21,31: /obj/structure/table/reinforced/rglass | /obj/item/radio/intercom{broadcasting = 1; dir = 8; freerange = 1; listening = 0; name = "Radio Station Broadcast Channel"} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+22,31: /obj/structure/chair/office/light | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+23,31: /turf/open/floor/iron/white/smooth_half{dir = 8} | /area/ruin/space/has_grav/film_studio/stage
+24,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,31: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+26,31: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+27,31: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+28,31: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+29,31: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+30,31: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+31,31: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+32,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,30: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/west | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,30: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+11,30: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+12,30: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+13,30: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+14,30: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+15,30: /obj/structure/sign/poster/random/directional/east | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+16,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,30: /obj/structure/table | /obj/item/reagent_containers/cup/glass/mug/nanotrasen{pixel_x = -8; pixel_y = 8} | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_half{dir = 8} | /area/ruin/space/has_grav/film_studio/stage
+18,30: /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+19,30: /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+20,30: /obj/effect/turf_decal/siding/dark{dir = 8} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+21,30: /obj/structure/table/reinforced/rglass | /obj/item/phone{desc = "Supposedly a direct line to Nanotrasen Central Command. It's not even plugged in."; pixel_x = 6; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/mug/britcup{pixel_x = -5} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/film_studio/stage
+22,30: /obj/structure/table/reinforced/rglass | /obj/item/clipboard | /obj/item/paper | /obj/item/pen/fountain | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+23,30: /turf/open/floor/iron/white/smooth_half{dir = 8} | /area/ruin/space/has_grav/film_studio/stage
+24,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,30: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+26,30: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+27,30: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+28,30: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+29,30: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+30,30: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+31,30: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+32,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,29: /obj/structure/dresser | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+5,29: /obj/structure/table/wood | /obj/item/flashlight/lamp{pixel_x = -5; pixel_y = 2} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+6,29: /obj/structure/bed | /obj/effect/mob_spawn/ghost_role/human/actor{dir = 8} | /obj/effect/spawner/random/bedsheet | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+7,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,29: /obj/machinery/light/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,29: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,29: /obj/effect/spawner/structure/window | /obj/structure/curtain/cloth | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/dorms
+11,29: /obj/effect/turf_decal/siding/dark_green | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+12,29: /obj/effect/turf_decal/siding/dark_green | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+13,29: /obj/effect/turf_decal/siding/dark_green | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+14,29: /obj/structure/window/spawner/directional/west | /obj/structure/chair/comfy/brown{dir = 4} | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+15,29: /obj/effect/turf_decal/tile/dark/full | /obj/machinery/light/directional/east | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+16,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,29: /obj/structure/railing/corner/end/flip | /obj/effect/turf_decal/siding/dark{dir = 1} | /turf/open/floor/iron/white/smooth_half{dir = 8} | /area/ruin/space/has_grav/film_studio/stage
+18,29: /obj/effect/turf_decal/siding/dark{dir = 1} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+19,29: /obj/structure/railing/corner/end | /obj/effect/turf_decal/siding/dark{dir = 1} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+20,29: /obj/effect/turf_decal/siding/dark/corner{dir = 1} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+21,29: /obj/structure/railing/corner/end/flip | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+22,29: /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+23,29: /obj/structure/railing/corner/end | /turf/open/floor/iron/white/smooth_half{dir = 8} | /area/ruin/space/has_grav/film_studio/stage
+24,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,29: /obj/effect/turf_decal/siding/wood | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+26,29: /obj/structure/railing/corner/end{color = "#683d21"} | /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+27,29: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+28,29: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+29,29: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+30,29: /obj/structure/railing/corner/end/flip{color = "#683d21"} | /obj/effect/turf_decal/siding/wood/corner | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+31,29: /obj/effect/turf_decal/siding/wood | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+32,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,28: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,28: /obj/structure/closet/secure_closet/personal/cabinet | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+5,28: /obj/structure/chair/stool/directional/south | /obj/machinery/light/small/directional/south | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+6,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+7,28: /obj/machinery/door/airlock/material{name = "Cabin 1"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+8,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,28: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,28: /obj/effect/spawner/structure/window | /obj/structure/curtain/cloth | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/dorms
+11,28: /obj/structure/chair/sofa/left/maroon{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+12,28: /obj/structure/table | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+13,28: /obj/structure/chair/sofa/right/maroon{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+14,28: /obj/structure/window/spawner/directional/west | /obj/structure/chair/comfy/brown{dir = 4} | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+15,28: /obj/structure/sign/warning/yes_smoking/circle/directional/east | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+16,28: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,28: /obj/structure/railing{dir = 6} | /obj/machinery/light/dim/directional/west | /obj/structure/hedge | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/film_studio/stage
+18,28: /obj/structure/fake_stairs/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+19,28: /obj/structure/railing{dir = 10} | /obj/structure/hedge | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/film_studio/stage
+20,28: /obj/structure/railing | /obj/structure/hedge | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/film_studio/stage
+21,28: /obj/structure/railing{dir = 6} | /obj/structure/hedge | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/film_studio/stage
+22,28: /obj/structure/fake_stairs/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+23,28: /obj/structure/railing{dir = 10} | /obj/machinery/light/dim/directional/east | /obj/structure/hedge | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/film_studio/stage
+24,28: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,28: /obj/structure/fake_stairs/wood/directional/north | /obj/machinery/light/dim/directional/west | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+26,28: /obj/effect/turf_decal/siding/wood{dir = 10} | /obj/structure/railing{color = "#683d21"; dir = 10} | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+27,28: /obj/effect/turf_decal/siding/wood | /obj/structure/railing{color = "#683d21"} | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+28,28: /obj/effect/turf_decal/siding/wood | /obj/structure/railing{color = "#683d21"} | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+29,28: /obj/effect/turf_decal/siding/wood | /obj/structure/railing{color = "#683d21"} | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+30,28: /obj/effect/turf_decal/siding/wood{dir = 6} | /obj/structure/railing{color = "#683d21"; dir = 6} | /obj/structure/curtain/cloth/fancy | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+31,28: /obj/structure/fake_stairs/wood/directional/north | /obj/machinery/light/dim/directional/east | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+32,28: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,27: /obj/machinery/newscaster/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,27: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,27: /obj/effect/spawner/structure/window | /obj/structure/curtain/cloth | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/dorms
+11,27: /obj/structure/chair/sofa/right/maroon{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+12,27: /obj/structure/table | /obj/item/storage/box/donkpockets | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+13,27: /obj/structure/chair/sofa/left/maroon{dir = 8} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+14,27: /obj/structure/window/spawner/directional/west | /obj/machinery/jukebox/no_access | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+15,27: /obj/machinery/vending/cigarette | /obj/effect/turf_decal/tile/dark/full | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+16,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,27: /obj/effect/turf_decal/siding/thinplating/light{dir = 4} | /obj/structure/chair/stool/directional/north | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+18,27: /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+19,27: /obj/effect/turf_decal/siding/thinplating/light{dir = 8} | /obj/structure/chair/stool/directional/north | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+20,27: /obj/structure/chair/stool/directional/north | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+21,27: /obj/effect/turf_decal/siding/thinplating/light{dir = 4} | /obj/structure/chair/stool/directional/north | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+22,27: /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+23,27: /obj/effect/turf_decal/siding/thinplating/light{dir = 8} | /obj/structure/chair/stool/directional/north | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+24,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,27: /obj/effect/turf_decal/siding/wood{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+26,27: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/sofa/bench/left{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+27,27: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/sofa/bench{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+28,27: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/sofa/bench{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+29,27: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/sofa/bench{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+30,27: /obj/effect/turf_decal/siding/wood | /obj/structure/chair/sofa/bench/right{dir = 1} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+31,27: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+32,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,26: /obj/structure/rack | /obj/item/clothing/suit/caution{pixel_x = -2} | /obj/item/clothing/suit/caution{pixel_x = 7} | /obj/item/clothing/suit/hazardvest{pixel_x = -5} | /obj/item/clothing/head/soft/purple{pixel_x = 5; pixel_y = 6} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/dorms
+5,26: /obj/structure/rack | /obj/item/mop{pixel_x = -4} | /obj/item/reagent_containers/cup/bucket{pixel_x = 4; pixel_y = -7} | /obj/machinery/light/small/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/dorms
+6,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,26: /obj/structure/table | /obj/item/reagent_containers/cup/glass/coffee{pixel_x = -7; pixel_y = -1} | /obj/item/paper_bin{pixel_x = 5} | /obj/item/pen{pixel_x = 5} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+8,26: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,26: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+11,26: /obj/effect/spawner/structure/window | /obj/structure/curtain/cloth | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/dorms
+12,26: /obj/effect/spawner/structure/window | /obj/structure/curtain/cloth | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/dorms
+13,26: /obj/effect/spawner/structure/window | /obj/structure/curtain/cloth | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/dorms
+14,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+15,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+16,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,26: /obj/effect/turf_decal/siding/thinplating/light{dir = 4} | /obj/structure/chair/stool/directional/north | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_one"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+18,26: /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_one"} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+19,26: /obj/effect/turf_decal/siding/thinplating/light{dir = 8} | /obj/structure/chair/stool/directional/north | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_one"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+20,26: /obj/structure/chair/stool/directional/north | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_one"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+21,26: /obj/effect/turf_decal/siding/thinplating/light{dir = 4} | /obj/structure/chair/stool/directional/north | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_one"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+22,26: /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_one"} | /turf/open/floor/iron/white/smooth_large | /area/ruin/space/has_grav/film_studio/stage
+23,26: /obj/effect/turf_decal/siding/thinplating/light{dir = 8} | /obj/structure/chair/stool/directional/north | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_one"} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/stage
+24,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,26: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+26,26: /obj/structure/chair/sofa/bench/left{dir = 1} | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+27,26: /obj/structure/chair/sofa/bench{dir = 1} | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+28,26: /obj/structure/chair/sofa/bench{dir = 1} | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+29,26: /obj/structure/chair/sofa/bench{dir = 1} | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+30,26: /obj/structure/chair/sofa/bench/right{dir = 1} | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+31,26: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_two"} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/stage
+32,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,25: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,25: /obj/structure/mop_bucket/janitorialcart{dir = 4} | /obj/effect/turf_decal/bot | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/dorms
+5,25: /obj/effect/turf_decal/stripes{dir = 9} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/dorms
+6,25: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,25: /obj/structure/table | /obj/item/modular_computer/laptop | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+8,25: /obj/structure/chair/stool/bar/directional/west{pixel_x = -10} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+11,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+12,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+13,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+14,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+15,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+16,25: /obj/machinery/door/airlock/glass{name = "Shooting Room"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+17,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+18,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+19,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+20,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+21,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+22,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+23,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+24,25: /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/extinguisher_cabinet/directional/north | /obj/machinery/button/door/directional/north{pixel_x = -10; id = "stage_one"} | /obj/machinery/button/door/directional/north{pixel_x = 10; id = "stage_two"} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+25,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+26,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+27,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+28,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+29,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+30,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+31,25: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+32,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/door/airlock/glass{name = "Shooting Room"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/stage
+3,24: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,24: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,24: /obj/machinery/door/airlock/maintenance{name = "Custodial Closet"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+6,24: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,24: /obj/machinery/vending/snack | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+8,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+11,24: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+12,24: /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+13,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+14,24: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+15,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+16,24: /obj/machinery/door/airlock/glass{name = "Shooting Room"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+17,24: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+18,24: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+19,24: /obj/effect/turf_decal/box | /obj/effect/turf_decal/board_number/one{pixel_y = 12; pixel_x = -1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+20,24: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+21,24: /obj/item/clothing/head/beret/frenchberet{pixel_x = 15} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+22,24: /obj/structure/chair{dir = 1} | /obj/structure/fluff/beach_umbrella{pixel_x = -27} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+23,24: /obj/item/megaphone{pixel_x = -8; pixel_y = 2} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+24,24: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+25,24: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+26,24: /obj/effect/turf_decal/box | /obj/effect/turf_decal/board_number/two{pixel_y = 12; pixel_x = -1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+27,24: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+28,24: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+29,24: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+30,24: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+31,24: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+32,24: /obj/machinery/door/airlock/glass{name = "Shooting Room"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/stage
+3,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,23: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/machinery/washing_machine | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+5,23: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+6,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,23: /obj/item/kirbyplants/random | /obj/structure/sign/departments/restroom/directional/south | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+8,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+9,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,23: /obj/structure/sign/warning/electric_shock | /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+11,23: /obj/structure/cable | /obj/machinery/door/airlock/maintenance{name = "Generator Room"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+12,23: /obj/structure/sign/warning/electric_shock | /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+13,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+14,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+15,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+16,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+18,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+19,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+20,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+21,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+22,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+23,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+24,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+25,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+26,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+27,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+28,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+29,23: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+30,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+31,23: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+32,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,22: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/machinery/washing_machine | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+5,22: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/effect/turf_decal/siding/blue/corner | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+6,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,22: /obj/machinery/door/airlock{name = "Restrooms"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+9,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,22: /obj/structure/cable | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+11,22: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+12,22: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+13,22: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+14,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+15,22: /obj/effect/turf_decal/box | /obj/machinery/atmospherics/components/unary/portables_connector/layer4{dir = 8} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+16,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,22: /obj/structure/railing/corner/end{dir = 1} | /obj/effect/turf_decal/siding/thinplating | /obj/effect/turf_decal/siding/thinplating/corner{dir = 4} | /obj/effect/turf_decal/arrows{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+18,22: /obj/structure/railing{dir = 1} | /obj/effect/turf_decal/siding/thinplating | /obj/effect/turf_decal/siding/thinplating{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+19,22: /obj/structure/railing{dir = 1} | /obj/effect/turf_decal/siding/thinplating | /obj/effect/turf_decal/siding/thinplating{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+20,22: /obj/structure/railing{dir = 1} | /obj/effect/turf_decal/siding/thinplating | /obj/effect/turf_decal/siding/thinplating{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+21,22: /obj/structure/railing{dir = 1} | /obj/effect/turf_decal/siding/thinplating | /obj/effect/turf_decal/siding/thinplating{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+22,22: /obj/structure/railing{dir = 1} | /obj/effect/turf_decal/siding/thinplating | /obj/effect/turf_decal/siding/thinplating{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+23,22: /obj/structure/railing/corner/end{dir = 8} | /obj/effect/turf_decal/siding/thinplating/corner{dir = 8} | /obj/effect/turf_decal/siding/thinplating/corner{dir = 1} | /obj/effect/turf_decal/loading_area{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+24,22: /obj/effect/turf_decal/stripes/corner | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+25,22: /obj/effect/turf_decal/stripes | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+26,22: /obj/effect/turf_decal/stripes | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+27,22: /obj/effect/turf_decal/stripes | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+28,22: /obj/structure/table | /obj/effect/turf_decal/stripes/end{pixel_x = 1; dir = 1} | /obj/item/weldingtool/hugetank{pixel_x = 7} | /obj/item/clothing/head/utility/welding{pixel_x = -8} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+29,22: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+30,22: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+31,22: /obj/effect/turf_decal/stripes/end{pixel_x = 1; dir = 1} | /obj/machinery/vending/tool{all_products_free = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+32,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,21: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/machinery/washing_machine | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+5,21: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+6,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+7,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/directional/south | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+8,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+9,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,21: /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,21: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,21: /obj/structure/closet/crate{name = "set building crate"} | /obj/item/stack/sheet/mineral/plasma/thirty | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,21: /obj/structure/table/reinforced | /obj/item/storage/toolbox/electrical | /obj/item/multitool | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+14,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+15,21: /obj/effect/turf_decal/box | /obj/structure/sign/warning/no_smoking/directional/east | /obj/machinery/atmospherics/components/unary/portables_connector/layer4{dir = 8} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+16,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,21: /obj/machinery/vending/coffee | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+18,21: /obj/machinery/vending/cola/sodie | /obj/machinery/newscaster/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+19,21: /obj/structure/table | /obj/item/reagent_containers/cup/glass/coffee/no_lid{pixel_x = -9; pixel_y = 6} | /obj/item/reagent_containers/cup/glass/coffee/no_lid{pixel_x = -9} | /obj/item/reagent_containers/cup/glass/coffee/no_lid{pixel_y = 6; pixel_x = 9} | /obj/item/reagent_containers/cup/glass/coffee/no_lid{pixel_y = 6} | /obj/item/reagent_containers/cup/glass/coffee/no_lid{pixel_x = 9} | /obj/item/reagent_containers/cup/glass/coffee/no_lid{pixel_x = -9} | /obj/item/reagent_containers/cup/glass/coffee/no_lid | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+20,21: /obj/structure/table | /obj/machinery/coffeemaker | /obj/machinery/airalarm/directional/south | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+21,21: /obj/structure/table | /obj/item/storage/fancy/donut_box | /obj/machinery/light/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+22,21: /obj/structure/table | /obj/item/pizzabox/margherita | /obj/item/pizzabox/mushroom{pixel_y = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+23,21: /obj/effect/turf_decal/siding/thinplating{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+24,21: /obj/effect/turf_decal/stripes{dir = 4} | /obj/structure/tank_holder/extinguisher | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+25,21: /obj/structure/reagent_dispensers/fueltank/large | /obj/effect/turf_decal/bot | /obj/structure/sign/clock/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+26,21: /obj/structure/closet/crate{name = "set building crate"} | /obj/effect/turf_decal/bot | /obj/item/stack/sheet/mineral/wood/fifty{pixel_x = -10} | /obj/item/stack/sheet/mineral/wood/fifty{pixel_x = -3} | /obj/item/stack/sheet/mineral/titanium{amount = 25; pixel_x = 7} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+27,21: /obj/item/stack/sheet/glass/fifty{pixel_x = -3} | /obj/item/stack/sheet/glass/fifty{pixel_x = 3} | /obj/structure/closet/crate{name = "set building crate"} | /obj/effect/turf_decal/bot | /obj/item/stack/sheet/iron/fifty{pixel_x = 5} | /obj/item/stack/sheet/iron/fifty | /obj/machinery/light/directional/south | /obj/structure/sign/calendar/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+28,21: /obj/structure/table | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/item/stack/cable_coil/thirty | /obj/item/stack/cable_coil/thirty{pixel_x = 4} | /obj/machinery/cell_charger | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+29,21: /obj/structure/table | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /obj/item/storage/toolbox/electrical{pixel_x = -3} | /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/south | /obj/effect/mapping_helpers/apc/unlocked | /obj/machinery/cell_charger | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+30,21: /obj/structure/table | /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/item/storage/toolbox/mechanical{pixel_y = 6} | /obj/item/storage/toolbox/mechanical | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+31,21: /obj/structure/table | /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/item/clothing/suit/hazardvest | /obj/item/clothing/suit/hazardvest{pixel_x = -3} | /obj/item/clothing/head/utility/hardhat | /obj/item/clothing/head/utility/hardhat{pixel_x = 5} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/stage
+32,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+3,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,20: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/machinery/light/directional/west | /obj/machinery/washing_machine | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+5,20: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+6,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+7,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+9,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,20: /obj/machinery/light/dim/directional/west | /obj/structure/cable | /obj/machinery/power/smes/full | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,20: /obj/machinery/power/terminal{dir = 8} | /obj/structure/cable/multilayer/connected | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,20: /obj/effect/turf_decal/bot | /obj/machinery/power/port_gen/pacman/pre_loaded | /obj/structure/cable/layer1 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,20: /obj/structure/table/reinforced | /obj/machinery/cell_charger | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+14,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+15,20: /obj/effect/turf_decal/box | /obj/machinery/light/dim/directional/east | /obj/machinery/atmospherics/components/unary/portables_connector/layer4{dir = 8} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+16,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+18,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+19,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+20,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+21,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+22,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+23,20: /obj/machinery/door/airlock/glass{name = "Backstage"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+24,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+25,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+26,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+27,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+28,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+29,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+30,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+31,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+32,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+3,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,19: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/structure/table | /obj/structure/bedsheetbin | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+5,19: /obj/effect/turf_decal/tile/blue/opposingcorners{dir = 1} | /obj/structure/closet/crate/trashcart/laundry | /obj/effect/turf_decal/siding/blue{dir = 4} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/film_studio/dorms
+6,19: /obj/structure/urinal/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+7,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,19: /obj/structure/sink/directional/east | /obj/structure/mirror/directional/west | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+9,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,19: /obj/structure/cable | /obj/machinery/power/smes/full | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,19: /obj/machinery/power/terminal{dir = 8} | /obj/structure/cable/multilayer/connected | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,19: /obj/effect/turf_decal/bot | /obj/machinery/power/port_gen/pacman/pre_loaded | /obj/structure/cable/layer1 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,19: /obj/effect/turf_decal/bot | /obj/machinery/portable_atmospherics/canister/air | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+14,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+15,19: /obj/structure/rack | /obj/item/pipe_dispenser{pixel_x = -1; pixel_y = 7} | /obj/effect/turf_decal/bot | /obj/item/pipe_dispenser | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+16,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,19: /obj/machinery/vending/autodrobe | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+18,19: /obj/machinery/vending/clothing | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+19,19: /obj/structure/dresser | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+20,19: /obj/structure/mannequin/plastic | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+21,19: /obj/structure/mannequin/plastic | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+22,19: /obj/structure/reagent_dispensers/water_cooler | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+23,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+24,19: /obj/structure/railing{dir = 4} | /obj/structure/hedge | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+25,19: /obj/effect/turf_decal/siding/brown{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/backstage
+26,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/backstage
+27,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/backstage
+28,19: /obj/machinery/door/airlock/maintenance{name = "Canned Audience Closet"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/backstage
+29,19: /obj/effect/turf_decal/stripes | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/backstage
+30,19: /obj/effect/turf_decal/stripes | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/backstage
+31,19: /obj/effect/turf_decal/stripes | /obj/machinery/light/small/directional/east | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/backstage
+32,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+3,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,18: /obj/structure/urinal/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+7,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,18: /obj/structure/sink/directional/east | /obj/structure/mirror/directional/west | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/small/directional/east | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+9,18: /obj/structure/cable/layer1 | /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,18: /obj/structure/cable | /obj/machinery/power/smes/full | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,18: /obj/machinery/power/terminal{dir = 8} | /obj/structure/cable/multilayer/connected | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,18: /obj/effect/turf_decal/bot | /obj/machinery/power/port_gen/pacman/pre_loaded | /obj/structure/cable/layer1 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+14,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio
+15,18: /obj/effect/turf_decal/bot | /obj/machinery/pipedispenser/disposal | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+16,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,18: /obj/structure/table/wood | /obj/structure/mirror/directional/west | /obj/item/gun/energy/laser/chameleon | /obj/item/gun/energy/laser/chameleon{pixel_y = 2} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+18,18: /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+19,18: /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+20,18: /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+21,18: /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+22,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+23,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+24,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+25,18: /obj/effect/turf_decal/siding/brown{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/backstage
+26,18: /obj/effect/turf_decal/bot | /obj/structure/rack | /obj/item/camera_film | /obj/item/camera | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/backstage
+27,18: /obj/effect/turf_decal/bot | /obj/machinery/light/directional/east | /obj/structure/table | /obj/item/broadcast_camera/film_studio | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/backstage
+28,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+29,18: /obj/structure/closet/crate/freezer | /obj/effect/mob_spawn/corpse/human | /obj/effect/mob_spawn/corpse/human | /obj/effect/mob_spawn/corpse/human | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/backstage
+30,18: /obj/structure/closet/crate/freezer | /obj/effect/mob_spawn/corpse/human | /obj/effect/mob_spawn/corpse/human | /obj/effect/mob_spawn/corpse/human | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/backstage
+31,18: /obj/structure/closet/crate/freezer | /obj/effect/mob_spawn/corpse/human | /obj/effect/mob_spawn/corpse/human | /obj/effect/mob_spawn/corpse/human | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/backstage
+32,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+3,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,17: /obj/structure/toilet{pixel_y = 8; dir = 4} | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+5,17: /obj/machinery/door/airlock/material{name = "Unit 2"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+6,17: /obj/structure/urinal/directional/east | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+7,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,17: /obj/structure/sink/directional/east | /obj/structure/mirror/directional/west | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+9,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,17: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,17: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,17: /obj/structure/cable/layer1 | /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+14,17: /obj/machinery/atmospherics/components/tank/air/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+15,17: /obj/machinery/atmospherics/components/tank/air/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+16,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,17: /obj/structure/table/wood | /obj/structure/mirror/directional/west | /obj/item/laser_pointer | /obj/item/laser_pointer{pixel_x = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+18,17: /obj/structure/chair/wood/wings{dir = 8} | /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+19,17: /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+20,17: /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+21,17: /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+22,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet | /area/ruin/space/has_grav/film_studio/backstage
+23,17: /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+24,17: /obj/structure/railing{dir = 4} | /obj/structure/hedge | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+25,17: /obj/effect/turf_decal/siding/brown{dir = 8} | /obj/structure/closet/emcloset | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/backstage
+26,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+27,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+28,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+29,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+30,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+31,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+32,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+3,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,16: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+7,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,16: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+9,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,16: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,16: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,16: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+14,16: /obj/machinery/atmospherics/components/tank/air/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+15,16: /obj/machinery/atmospherics/components/tank/air/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+16,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,16: /obj/structure/table/wood | /obj/item/storage/crayons | /obj/item/lipstick | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+18,16: /obj/structure/table/wood | /obj/item/storage/fancy/cigarettes/cigpack_robust | /obj/item/lighter{pixel_x = -3; pixel_y = -7} | /obj/structure/sign/poster/random/directional/south | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+19,16: /obj/machinery/rnd/production/circuit_imprinter/offstation | /obj/effect/turf_decal/box | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+20,16: /obj/machinery/autolathe{name = "Universal Prop Fabricator"} | /obj/effect/turf_decal/box | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+21,16: /obj/machinery/light/directional/south | /obj/effect/turf_decal/bot | /obj/structure/closet/crate{name = "set building crate"} | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/sheet/glass/fifty | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+22,16: /obj/structure/closet/crate/wooden/toy | /obj/item/clothing/head/wig/natural | /obj/item/clothing/head/wig/natural{pixel_x = 8} | /obj/item/clothing/head/wig/natural{pixel_x = -6} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /obj/effect/turf_decal/bot | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+23,16: /obj/item/kirbyplants/random | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/backstage
+24,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+25,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+26,16: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+3,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,15: /obj/structure/toilet{pixel_y = 8; dir = 4} | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+5,15: /obj/machinery/door/airlock/material{name = "Unit 1"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+6,15: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+7,15: /obj/machinery/light/directional/north | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+8,15: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/film_studio/dorms
+9,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,15: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /obj/machinery/light/small/red/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,15: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,15: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+14,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+15,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+16,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+17,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+18,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+19,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+20,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+21,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+22,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+23,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+24,15: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/backstage
+3,14: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,14: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,14: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,14: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,14: /obj/machinery/door/airlock/material{name = "Washroom 1"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+8,14: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+9,14: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,14: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,14: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,14: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+13,14: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+5,13: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,13: /obj/effect/turf_decal/box | /obj/structure/curtain | /obj/machinery/shower/directional/east | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+7,13: /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+8,13: /obj/effect/turf_decal/box | /obj/structure/curtain | /obj/machinery/shower/directional/west | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+9,13: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,13: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+11,13: /obj/structure/cable/layer1 | /obj/machinery/power/rtg/advanced{cable_layer = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio
+12,13: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+13,13: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+5,12: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,12: /obj/effect/turf_decal/box | /obj/structure/curtain | /obj/machinery/shower/directional/east | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+7,12: /obj/item/soap | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+8,12: /obj/effect/turf_decal/box | /obj/structure/curtain | /obj/machinery/shower/directional/west | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+9,12: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+10,12: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+11,12: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+12,12: /turf/closed/wall | /area/ruin/space/has_grav/film_studio
+5,11: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,11: /obj/effect/turf_decal/box | /obj/structure/curtain | /obj/machinery/shower/directional/east | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+7,11: /obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6/directional/south | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+8,11: /obj/effect/turf_decal/box | /obj/structure/curtain | /obj/machinery/shower/directional/west | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/film_studio/dorms
+9,11: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,10: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,10: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,10: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,10: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+9,10: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+
+[chunk 33 1 1]
+33,32: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,32: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,32: /obj/structure/chair/stool/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+36,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+37,32: /obj/structure/bookcase/random/fiction | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+38,32: /obj/structure/bookcase/random/fiction | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+39,32: /obj/structure/bookcase/random/fiction | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+40,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+41,32: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,32: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,32: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,32: /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+46,32: /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+47,32: /turf/open/floor/iron/corner{dir = 4} | /area/ruin/space/has_grav/film_studio/starboard
+48,32: /obj/structure/chair/sofa/bench/right | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/iron/half | /area/ruin/space/has_grav/film_studio/starboard
+49,32: /obj/structure/chair/sofa/bench/left | /turf/open/floor/iron/corner{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+50,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+51,32: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,31: /obj/item/bedsheet/patriot | /obj/item/clothing/under/misc/patriotsuit | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,31: /obj/structure/chair/stool/directional/east | /obj/machinery/light/dim/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,31: /obj/structure/table/wood/poker | /obj/item/toy/cards/deck/syndicate | /obj/effect/spawner/random/entertainment/money_medium | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+36,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+37,31: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/machinery/power/apc/auto_name/directional/west | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+38,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+39,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+40,31: /obj/machinery/door/airlock/centcom{name = "Director Room"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+41,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,31: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,31: /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,31: /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+46,31: /obj/machinery/light/floor | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+47,31: /obj/effect/turf_decal/siding/dark_blue/corner | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+48,31: /obj/effect/turf_decal/siding/dark_blue | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+49,31: /obj/effect/turf_decal/siding/dark_blue | /turf/open/floor/iron/corner{dir = 4} | /area/ruin/space/has_grav/film_studio/starboard
+50,31: /obj/structure/closet/emcloset | /obj/effect/turf_decal/siding/dark_blue/corner{dir = 8} | /turf/open/floor/iron/corner{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+51,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+52,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+53,31: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+34,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+35,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+36,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+37,30: /obj/structure/noticeboard/directional/west | /obj/item/paper/fluff/ruins/film_studio/director_note | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+38,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+39,30: /obj/structure/chair/office/light | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+40,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+41,30: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,30: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,30: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,30: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,30: /obj/structure/table/reinforced | /obj/item/storage/box/papersack | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+46,30: /obj/machinery/computer/old | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+47,30: /obj/structure/table/reinforced | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+48,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+49,30: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+50,30: /obj/effect/turf_decal/siding/dark_blue{dir = 8} | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+51,30: /obj/machinery/door/airlock/external/glass/ruin | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+52,30: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/starboard
+53,30: /obj/machinery/door/airlock/external/glass/ruin | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/starboard
+33,29: /obj/effect/turf_decal/siding/thinplating_new/terracotta/corner | /obj/structure/bookcase/random/fiction | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/director
+34,29: /obj/effect/turf_decal/siding/thinplating_new/terracotta | /obj/structure/closet/secure_closet/personal/cabinet | /obj/item/clothing/under/suit/red | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/director
+35,29: /obj/effect/turf_decal/siding/thinplating_new/terracotta | /obj/structure/dresser | /obj/machinery/light/directional/north | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/director
+36,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+37,29: /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 1} | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+38,29: /obj/structure/table/wood | /obj/item/folder | /obj/item/pen{pixel_x = -6; pixel_y = 5} | /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+39,29: /obj/structure/table/wood | /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 1} | /obj/machinery/computer/libraryconsole | /obj/machinery/light/directional/east | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+40,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+41,29: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,29: /obj/machinery/light/directional/east | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,29: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,29: /obj/machinery/door/window/left/directional/west | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+46,29: /obj/structure/chair/office{dir = 1} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+47,29: /obj/structure/table/reinforced | /obj/item/flashlight/lamp{pixel_x = -5; pixel_y = 6} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+48,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+49,29: /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+50,29: /obj/structure/chair/sofa/bench/right{dir = 8} | /obj/machinery/light/directional/east | /obj/effect/turf_decal/siding/dark_blue{dir = 8} | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+51,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+52,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+53,29: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,28: /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 4} | /obj/item/book/random | /obj/structure/table/wood | /obj/item/flashlight/lamp/green{pixel_x = -7; pixel_y = 14} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/director
+34,28: /obj/structure/chair/comfy/black{dir = 8} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+35,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+36,28: /obj/machinery/door/airlock/centcom{name = "Director Quarters"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/director
+37,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+38,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+39,28: /obj/structure/chair/office/light{dir = 1} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+40,28: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+41,28: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,28: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,28: /obj/machinery/door/airlock/public/glass{name = "Lobby"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+44,28: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,28: /obj/structure/filingcabinet/white | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+46,28: /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+47,28: /obj/structure/table/reinforced | /obj/machinery/door/window/left/directional/east | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+48,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+49,28: /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+50,28: /obj/structure/chair/sofa/bench{dir = 8} | /obj/effect/turf_decal/siding/dark_blue{dir = 8} | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+51,28: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/starboard
+33,27: /obj/effect/turf_decal/siding/thinplating_new/terracotta/corner{dir = 4} | /obj/structure/bookcase/random/fiction | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/director
+34,27: /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/director
+35,27: /obj/effect/turf_decal/siding/thinplating_new/terracotta{dir = 1} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /obj/structure/bed{dir = 8} | /obj/effect/mob_spawn/ghost_role/human/director{dir = 8} | /obj/effect/spawner/random/bedsheet | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/director
+36,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+37,27: /obj/machinery/photocopier/prebuilt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+38,27: /obj/structure/table/wood | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = 9; pixel_y = -4} | /obj/item/reagent_containers/cup/glass/bottle/wine/unlabeled{pixel_y = 8; pixel_x = -9} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_x = -9; pixel_y = -4} | /obj/item/reagent_containers/cup/glass/bottle/wine/unlabeled{pixel_y = 8; pixel_x = 1} | /obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{pixel_y = -4} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+39,27: /obj/structure/filingcabinet/chestdrawer{pixel_y = 2} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/film_studio/director
+40,27: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+41,27: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/sign/poster/random/directional/west | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/door/airlock/public/glass{name = "Lobby"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+44,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,27: /obj/structure/filingcabinet/white | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+46,27: /obj/structure/chair/office{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+47,27: /obj/structure/table/reinforced | /obj/item/clipboard{pixel_x = 2; pixel_y = 3} | /obj/item/paper{pixel_y = 3; pixel_x = 2} | /obj/item/reagent_containers/cup/glass/mug/coco{pixel_x = -10; pixel_y = -2} | /obj/machinery/door/window/elevator/right/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+48,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+49,27: /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+50,27: /obj/structure/chair/sofa/bench{dir = 8} | /obj/effect/turf_decal/siding/dark_blue{dir = 8} | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+51,27: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/starboard
+33,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+34,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+35,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+36,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+37,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+38,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+39,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+40,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+41,26: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,26: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,26: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,26: /obj/machinery/door/window/right/directional/west | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+46,26: /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+47,26: /obj/machinery/computer/terminal{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+48,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+49,26: /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+50,26: /obj/structure/chair/sofa/bench/left{dir = 8} | /obj/machinery/light/directional/east | /obj/effect/turf_decal/siding/dark_blue{dir = 8} | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+51,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+52,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+53,26: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+34,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+35,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+36,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+37,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/directional/north | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+38,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+39,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+40,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+41,25: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,25: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,25: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,25: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,25: /obj/structure/table/reinforced | /obj/structure/window/reinforced/spawner/directional/south | /obj/machinery/light/floor | /obj/item/paper_bin | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+46,25: /obj/structure/table/reinforced | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/modular_computer/laptop/preset/civilian | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+47,25: /obj/structure/table/reinforced | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/storage/box/papersack | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/film_studio/starboard
+48,25: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+49,25: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/carpet/stellar | /area/ruin/space/has_grav/film_studio/starboard
+50,25: /obj/effect/turf_decal/siding/dark_blue{dir = 8} | /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+51,25: /obj/machinery/door/airlock/external/glass/ruin | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+52,25: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/starboard
+53,25: /obj/machinery/door/airlock/external/glass/ruin | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/starboard
+33,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+34,24: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+35,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+36,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+37,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+38,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+39,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+40,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+41,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,24: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,24: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,24: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,24: /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+46,24: /obj/machinery/light/floor | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+47,24: /obj/effect/turf_decal/siding/dark_blue/corner{dir = 4} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+48,24: /obj/effect/turf_decal/siding/dark_blue{dir = 1} | /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+49,24: /obj/effect/turf_decal/siding/dark_blue{dir = 1} | /turf/open/floor/iron/corner | /area/ruin/space/has_grav/film_studio/starboard
+50,24: /obj/structure/closet/firecloset/full | /obj/effect/turf_decal/siding/dark_blue/corner{dir = 1} | /turf/open/floor/iron/corner{dir = 1} | /area/ruin/space/has_grav/film_studio/starboard
+51,24: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+52,24: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+53,24: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+34,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+35,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+36,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+37,23: /obj/machinery/door/airlock/centcom{name = "Radio Room"} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+38,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+39,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+40,23: /obj/structure/window/reinforced/survival_pod/spawner/directional/north | /obj/structure/rack | /obj/item/reagent_containers/spray/cleaner | /obj/item/healthanalyzer{pixel_y = -5} | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+41,23: /obj/machinery/door/window/survival_pod/left/directional/north | /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 8} | /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+42,23: /obj/structure/window/reinforced/survival_pod/spawner/directional/north | /obj/structure/rack | /obj/item/tank/internals/anesthetic | /obj/item/clothing/mask/breath/medical | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+43,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,23: /turf/open/floor/iron/half{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+45,23: /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+46,23: /turf/open/floor/iron/large | /area/ruin/space/has_grav/film_studio/starboard
+47,23: /turf/open/floor/iron/corner | /area/ruin/space/has_grav/film_studio/starboard
+48,23: /obj/structure/chair/sofa/bench/left{dir = 1} | /obj/structure/sign/poster/random/directional/south | /turf/open/floor/iron/half | /area/ruin/space/has_grav/film_studio/starboard
+49,23: /obj/structure/chair/sofa/bench/right{dir = 1} | /turf/open/floor/iron/corner{dir = 1} | /area/ruin/space/has_grav/film_studio/starboard
+50,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+51,23: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,22: /obj/structure/table | /obj/item/food/sandwich/blt{pixel_y = 5} | /obj/item/reagent_containers/cup/glass/mug/britcup{pixel_x = -4; pixel_y = -1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+34,22: /obj/structure/reagent_dispensers/water_cooler | /turf/open/floor/iron/dark/smooth_edge | /area/ruin/space/has_grav/film_studio/starboard
+35,22: /obj/machinery/light/directional/north | /turf/open/floor/iron/dark/smooth_edge | /area/ruin/space/has_grav/film_studio/starboard
+36,22: /obj/structure/sign/poster/random/directional/north | /turf/open/floor/iron/dark/smooth_edge | /area/ruin/space/has_grav/film_studio/starboard
+37,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark/smooth_edge | /area/ruin/space/has_grav/film_studio/starboard
+38,22: /obj/item/kirbyplants/random | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+39,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+40,22: /obj/item/surgery_tray/full | /obj/structure/table/glass | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+41,22: /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 8} | /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+42,22: /obj/structure/bed/medical/anchored{dir = 4} | /obj/structure/curtain | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+43,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,22: /obj/item/kirbyplants/random | /turf/open/floor/iron/corner{dir = 4} | /area/ruin/space/has_grav/film_studio/starboard
+45,22: /obj/structure/hedge | /turf/open/floor/iron/half | /area/ruin/space/has_grav/film_studio/starboard
+46,22: /obj/structure/hedge | /turf/open/floor/iron/half | /area/ruin/space/has_grav/film_studio/starboard
+47,22: /obj/item/kirbyplants/random | /turf/open/floor/iron/corner{dir = 1} | /area/ruin/space/has_grav/film_studio/starboard
+48,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+49,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+50,22: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+51,22: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+52,22: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+53,22: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+54,22: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+55,22: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+56,22: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/burgundy | /turf/open/space/basic | /area/ruin/space
+33,21: /turf/open/floor/iron/dark/smooth_edge{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+34,21: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+35,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+36,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+37,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+38,21: /obj/structure/closet/crate/bin | /turf/open/floor/iron/dark/smooth_edge{dir = 4} | /area/ruin/space/has_grav/film_studio/starboard
+39,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+40,21: /obj/structure/table/glass | /obj/item/storage/box/masks{pixel_y = 6} | /obj/item/storage/box/gloves | /obj/item/stack/medical/bone_gel{pixel_x = 10; pixel_y = 2} | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+41,21: /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 8} | /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 4} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+42,21: /obj/machinery/iv_drip | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+43,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+45,21: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/starboard
+46,21: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/starboard
+47,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+48,21: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,20: /obj/machinery/fax{fax_name = "Radio Station"; name = "Radio Station Fax Machine"} | /obj/structure/table/reinforced/plastitaniumglass | /obj/machinery/newscaster/directional/west | /turf/open/floor/iron/dark/smooth_edge{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+34,20: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+35,20: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+36,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+37,20: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/starboard
+38,20: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/starboard
+39,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+40,20: /obj/item/storage/medkit/ancient | /obj/structure/table/glass | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+41,20: /obj/structure/closet/crate/freezer/blood | /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 8} | /obj/effect/turf_decal/trimline/dark_blue/arrow_ccw{dir = 4} | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/white/textured | /area/ruin/space/has_grav/film_studio/starboard
+42,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+43,20: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,19: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/flashlight/lamp{pixel_x = -6; pixel_y = 11} | /obj/item/paper_bin{pixel_x = 7} | /obj/item/radio{pixel_x = -6} | /turf/open/floor/iron/dark/smooth_edge{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+34,19: /obj/structure/chair/office/light | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+35,19: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+36,19: /obj/machinery/door/airlock/centcom | /turf/open/floor/circuit/green/telecomms/mainframe | /area/ruin/space/has_grav/film_studio/starboard
+37,19: /turf/open/floor/circuit/green/telecomms/mainframe | /area/ruin/space/has_grav/film_studio/starboard
+38,19: /obj/machinery/telecomms/relay/preset/ruskie{use_power = 0} | /turf/open/floor/circuit/green/telecomms/mainframe | /area/ruin/space/has_grav/film_studio/starboard
+39,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+40,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+41,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+42,19: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,18: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/clipboard | /obj/item/paper/fluff/ruins/djstation | /obj/item/pen | /obj/structure/sign/poster/random/directional/south | /turf/open/floor/iron/dark/smooth_edge{dir = 4} | /area/ruin/space/has_grav/film_studio/starboard
+34,18: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/radio/intercom{broadcasting = 1; dir = 8; freerange = 1; listening = 0; name = "Radio Station Broadcast Channel"} | /obj/machinery/light/directional/south | /turf/open/floor/iron/dark/smooth_edge{dir = 1} | /area/ruin/space/has_grav/film_studio/starboard
+35,18: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/radio/intercom{dir = 8; freerange = 1; name = "Radio Station Local Listening Channel"} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+36,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+37,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+38,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+39,18: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+34,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+35,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+36,17: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+
+[chunk 1 33 1]
+27,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+28,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+29,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+30,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+31,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+32,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+25,55: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+26,55: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+27,55: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+25,54: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+25,53: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+25,52: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+25,51: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+25,50: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+30,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+31,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+32,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+25,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+26,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+27,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+28,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+29,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+30,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+31,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+32,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+25,48: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+30,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+31,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+32,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+24,47: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+25,47: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+21,46: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+22,46: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+23,46: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+24,46: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+29,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+30,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+31,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+32,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+20,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+21,45: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+24,45: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+25,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+26,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+27,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+28,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+29,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+30,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+31,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+32,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+11,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+13,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+14,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+15,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+16,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+17,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+18,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+19,44: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+20,44: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+24,44: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+29,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+30,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+31,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+32,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+11,43: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,43: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+13,43: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+14,43: /obj/effect/spawner/random/trash | /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+15,43: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+16,43: /obj/structure/broken_flooring/side/directional/east | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+17,43: /obj/effect/spawner/random/trash | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+18,43: /obj/structure/broken_flooring/singular | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+19,43: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+24,43: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+25,43: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+11,42: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,42: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+13,42: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+14,42: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+15,42: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+16,42: /obj/structure/broken_flooring/side/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+17,42: /obj/structure/broken_flooring/singular{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+18,42: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+19,42: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+25,42: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+11,41: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,41: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+13,41: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+14,41: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+15,41: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+16,41: /obj/structure/broken_flooring/side/directional/east | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+17,41: /obj/structure/broken_flooring/singular{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+18,41: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+19,41: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+25,41: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+11,40: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,40: /obj/effect/spawner/random/trash | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+13,40: /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+14,40: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+15,40: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+16,40: /obj/structure/broken_flooring/side/directional/east | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+17,40: /obj/structure/broken_flooring/side/directional/east{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+18,40: /obj/structure/broken_flooring/side/directional/east{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+19,40: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+25,40: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+11,39: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,39: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+13,39: /obj/item/light/tube{pixel_x = 13} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+14,39: /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/structure/floodlight_frame/completed | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+15,39: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+16,39: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+17,39: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+18,39: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+19,39: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+25,39: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+32,39: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+11,38: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,38: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+13,38: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+14,38: /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+15,38: /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+16,38: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+17,38: /obj/effect/spawner/random/trash | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+18,38: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+19,38: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+20,38: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+21,38: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+22,38: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+23,38: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+24,38: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+25,38: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+26,38: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+27,38: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+28,38: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+29,38: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+30,38: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+31,38: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+32,38: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+7,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+9,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+10,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+11,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+12,37: /obj/effect/spawner/random/trash | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_three"} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+13,37: /obj/effect/mapping_helpers/broken_floor | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_three"} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+14,37: /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_three"} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+15,37: /obj/effect/mapping_helpers/broken_floor | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_three"} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+16,37: /obj/effect/mapping_helpers/broken_floor | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_three"} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+17,37: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/dirt/dust | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_three"} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+18,37: /obj/effect/spawner/random/trash | /obj/effect/mapping_helpers/broken_floor | /obj/machinery/door/poddoor/shutters/preopen/deconstructed{id = "stage_three"} | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/solars
+19,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+20,37: /obj/structure/chair/sofa/bench/left{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+21,37: /obj/structure/table | /obj/effect/spawner/random/trash/food_packaging | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+22,37: /obj/structure/table | /obj/item/reagent_containers/cup/soda_cans/cola{pixel_x = -6} | /obj/item/light/tube{pixel_x = 13} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+23,37: /obj/structure/table | /obj/item/reagent_containers/cup/soda_cans/cola{pixel_x = 3; pixel_y = 5} | /obj/item/pai_card | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+24,37: /obj/structure/table | /obj/item/reagent_containers/cup/soda_cans/cola{pixel_x = 14} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+25,37: /obj/structure/chair/sofa/bench/right{dir = 8} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+26,37: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+32,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+3,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,36: /obj/structure/closet/emcloset | /obj/effect/turf_decal/siding/dark | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+9,36: /obj/structure/closet/crate/bin | /obj/effect/turf_decal/siding/dark | /obj/machinery/light/directional/north | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/dorms
+10,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+11,36: /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+12,36: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+13,36: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+14,36: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+15,36: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+16,36: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+17,36: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+18,36: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/button/door/directional/east{id = "stage_three"} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+19,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+20,36: /obj/structure/chair/sofa/bench/right{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+21,36: /obj/structure/chair/sofa/bench/left{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+22,36: /obj/structure/chair/sofa/bench{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+23,36: /obj/structure/chair/sofa/bench{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+24,36: /obj/structure/chair/sofa/bench/right{dir = 1} | /obj/effect/spawner/random/trash/mess | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+25,36: /obj/structure/chair/sofa/bench/left{dir = 8} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+26,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+27,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+28,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+29,36: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+30,36: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+31,36: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+32,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+3,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,35: /obj/structure/dresser | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+5,35: /obj/structure/table/wood | /obj/item/flashlight/lamp{pixel_x = -5; pixel_y = 2} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+6,35: /obj/structure/bed | /obj/effect/mob_spawn/ghost_role/human/actor{dir = 8} | /obj/effect/spawner/random/bedsheet | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+7,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,35: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,35: /obj/machinery/door/airlock/maintenance | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+11,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+12,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+13,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+14,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+15,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+16,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+17,35: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+18,35: /obj/effect/turf_decal/box | /obj/effect/turf_decal/board_number/three{pixel_y = 11} | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+19,35: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /obj/machinery/light/dim/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+20,35: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+21,35: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+22,35: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+23,35: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+24,35: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+25,35: /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+26,35: /obj/effect/turf_decal/bot | /obj/structure/reagent_dispensers/watertank | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+27,35: /obj/effect/turf_decal/bot | /obj/structure/rack | /obj/item/vending_refill/clothing | /obj/item/vending_refill/clothing{pixel_y = -4; pixel_x = -3} | /obj/item/vending_refill/autodrobe | /obj/item/vending_refill/autodrobe{pixel_y = -5} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+28,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+29,35: /obj/structure/closet/crate/trashcart/filled | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+30,35: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /obj/structure/closet | /obj/item/storage/box/lights/tubes | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+31,35: /obj/effect/spawner/random/structure/crate_abandoned | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+32,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+3,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,34: /obj/structure/closet/secure_closet/personal/cabinet | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+5,34: /obj/structure/chair/stool/directional/south | /obj/machinery/light/small/directional/south | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+6,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+7,34: /obj/machinery/door/airlock/material{name = "Cabin 3"} | /obj/effect/mapping_helpers/airlock/access/all/away | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/wood | /area/ruin/space/has_grav/film_studio/dorms
+8,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+11,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+12,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+13,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+14,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+15,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+16,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+18,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+19,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+20,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+21,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+22,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+23,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+24,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+25,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+26,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+27,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+28,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /obj/machinery/light/dim/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+29,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+30,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+31,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+32,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+3,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+4,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+5,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+6,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+7,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+8,33: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+9,33: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/sign/poster/random/directional/east | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+10,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+11,33: /obj/structure/table | /obj/structure/showcase/machinery/microwave | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+12,33: /obj/structure/table | /obj/structure/noticeboard/directional/north | /obj/item/paper/fluff/ruins/film_studio | /obj/item/paper/fluff/ruins/film_studio/layoff | /obj/item/storage/box/donkpockets | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+13,33: /obj/structure/chair/stool/bar/directional/east{pixel_x = 8} | /obj/machinery/light/directional/north | /obj/machinery/digital_clock/directional/north | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/film_studio/dorms
+14,33: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/structure/table | /obj/effect/turf_decal/siding/dark_green{dir = 8} | /obj/machinery/computer/security/telescreen/entertainment/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+15,33: /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/dark_green{dir = 4} | /obj/structure/sink/kitchen/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/dorms
+16,33: /obj/machinery/chem_dispenser/drinks/beer/fullupgrade{dir = 8; pixel_y = 0; pixel_x = -16} | /turf/closed/wall | /area/ruin/space/has_grav/film_studio/dorms
+17,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+18,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+19,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+20,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+21,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+22,33: /obj/item/radio/intercom{dir = 8; freerange = 1; name = "Radio Station Local Listening Channel"} | /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+23,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+24,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+25,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+26,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+27,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+28,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+29,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+30,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+31,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+32,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/stage
+
+[chunk 33 33 1]
+33,56: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+34,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+35,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+36,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+37,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+38,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+39,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+40,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+41,56: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+42,56: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+34,55: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+42,55: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+43,55: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+34,54: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+43,54: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+34,53: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+43,53: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+34,52: /obj/structure/cable | /obj/machinery/power/tracker | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+43,52: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+34,51: /obj/structure/railing{dir = 8} | /obj/structure/railing{dir = 4} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+43,51: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+33,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+34,50: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+35,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+36,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+37,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+38,50: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+43,50: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+33,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+34,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+35,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+36,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+37,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+38,49: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+39,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+40,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+41,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+42,49: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+43,49: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+33,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+34,48: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+35,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+36,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+37,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+38,48: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+43,48: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+34,47: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+43,47: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+34,46: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+35,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+36,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+37,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+38,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+39,46: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+43,46: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+34,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+35,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+36,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+37,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+38,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+39,45: /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+40,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+41,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+42,45: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+43,45: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+33,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+34,44: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+35,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+36,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+37,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+38,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+39,44: /obj/machinery/power/solar | /obj/structure/cable | /turf/open/floor/iron/solarpanel/airless | /area/ruin/space
+43,44: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+34,43: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+43,43: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/open/space/basic | /area/ruin/space
+34,42: /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /obj/structure/cable | /turf/open/floor/catwalk_floor/airless | /area/ruin/space
+43,42: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,41: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,41: /obj/machinery/door/airlock/external{name = "Solar Maintenance"} | /obj/effect/mapping_helpers/airlock/unres | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,41: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+43,41: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,40: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,40: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,40: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+43,40: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,39: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,39: /obj/structure/cable | /obj/machinery/door/airlock/external{name = "Solar Maintenance"} | /obj/effect/mapping_helpers/airlock/unres | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,39: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+36,39: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+37,39: /obj/structure/lattice | /turf/open/space/basic | /area/space/nearstation
+38,39: /obj/structure/lattice | /turf/open/space/basic | /area/space/nearstation
+39,39: /obj/structure/lattice | /turf/open/space/basic | /area/space/nearstation
+40,39: /obj/structure/lattice | /turf/open/space/basic | /area/space/nearstation
+41,39: /obj/structure/lattice | /turf/open/space/basic | /area/space/nearstation
+42,39: /obj/structure/lattice | /turf/open/space/basic | /area/space/nearstation
+43,39: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,38: /obj/machinery/power/solar_control{name = "Starboard Bow Solar Control"} | /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/west | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,38: /obj/structure/cable | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,38: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+36,38: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+43,38: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,37: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,37: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,37: /obj/machinery/power/terminal | /obj/structure/cable | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+36,37: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+43,37: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+33,36: /obj/machinery/light/floor | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,36: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,36: /obj/structure/cable | /obj/machinery/power/smes/full | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+36,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+40,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+41,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+42,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+43,36: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+34,35: /obj/machinery/door/airlock/maintenance{name = "Auxillary Solars"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+36,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+37,35: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+38,35: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/solars
+39,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+40,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+41,35: /obj/structure/closet/firecloset/full | /obj/effect/turf_decal/siding/dark | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+42,35: /obj/structure/closet/crate/bin | /obj/effect/turf_decal/siding/dark | /obj/machinery/light/directional/north | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/film_studio/starboard
+43,35: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+34,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+36,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+37,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt/dust | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+38,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/dim/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+39,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+40,34: /obj/machinery/door/airlock/maintenance | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+41,34: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,34: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+45,34: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/starboard
+46,34: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/film_studio/starboard
+47,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+48,34: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+33,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+34,33: /obj/machinery/door/airlock/maintenance | /obj/effect/mapping_helpers/airlock/access/all/away | /turf/open/floor/plating | /area/ruin/space/has_grav/film_studio/solars
+35,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/solars
+36,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+37,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+38,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+39,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+40,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/director
+41,33: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/catwalk_floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+42,33: /turf/open/floor/iron | /area/ruin/space/has_grav/film_studio/starboard
+43,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+44,33: /obj/item/kirbyplants/random | /turf/open/floor/iron/corner | /area/ruin/space/has_grav/film_studio/starboard
+45,33: /obj/structure/hedge | /turf/open/floor/iron/half | /area/ruin/space/has_grav/film_studio/starboard
+46,33: /obj/structure/hedge | /turf/open/floor/iron/half | /area/ruin/space/has_grav/film_studio/starboard
+47,33: /obj/item/kirbyplants/random | /turf/open/floor/iron/corner{dir = 8} | /area/ruin/space/has_grav/film_studio/starboard
+48,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+49,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+50,33: /turf/closed/wall | /area/ruin/space/has_grav/film_studio/starboard
+51,33: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+52,33: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+53,33: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+54,33: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+55,33: /obj/structure/lattice | /turf/open/space/basic | /area/ruin/space
+56,33: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/teal | /turf/open/space/basic | /area/ruin/space

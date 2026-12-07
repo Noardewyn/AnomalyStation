@@ -876,9 +876,9 @@ public partial class obj_machinery_button_door_incinerator_vent_syndicatelava_au
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:141
-[DmPath("/obj/machinery/button/door/invisible_tripwire"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_button_door_invisible_tripwire : obj_machinery_button_door
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:141 (the var block of a hand-written class)
+[DmPath("/obj/machinery/button/door/invisible_tripwire")]
+public partial class obj_machinery_button_door_invisible_tripwire
 {
     public float donk_ai_slave = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:147
     public float multiuse = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:149
@@ -899,9 +899,9 @@ public partial class obj_machinery_button_door_invisible_tripwire : obj_machiner
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210
-[DmPath("/obj/machinery/button/door/selfdestructs"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_button_door_selfdestructs : obj_machinery_button_door
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210 (the var block of a hand-written class)
+[DmPath("/obj/machinery/button/door/selfdestructs")]
+public partial class obj_machinery_button_door_selfdestructs
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm:210
     public obj_machinery_button_door_selfdestructs()
@@ -4150,9 +4150,9 @@ public partial class obj_machinery_scanner_gate_preset_guns : obj_machinery_scan
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:215
-[DmPath("/obj/machinery/scanner_gate/luxury_shuttle"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_scanner_gate
+// tg: code/modules/shuttle/misc/special.dm:215 (the var block of a hand-written class)
+[DmPath("/obj/machinery/scanner_gate/luxury_shuttle")]
+public partial class obj_machinery_scanner_gate_luxury_shuttle
 {
     public float? threshold = 500; // tg: code/modules/shuttle/misc/special.dm:221
     public DmList payees; // tg: code/modules/shuttle/misc/special.dm:224
@@ -6395,9 +6395,9 @@ public partial class obj_machinery_camera_motion_directional_west : obj_machiner
     }
 }
 
-// tg: code/game/machinery/camera/motion.dm:65
-[DmPath("/obj/machinery/camera/motion/thunderdome"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_camera_motion_thunderdome : obj_machinery_camera_motion
+// tg: code/game/machinery/camera/motion.dm:65 (the var block of a hand-written class)
+[DmPath("/obj/machinery/camera/motion/thunderdome")]
+public partial class obj_machinery_camera_motion_thunderdome
 {
     // tg: code/game/machinery/camera/motion.dm:65
     public obj_machinery_camera_motion_thunderdome()
@@ -7224,9 +7224,9 @@ public partial class obj_machinery_airlock_controller_incinerator_syndicatelava 
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:6
-[DmPath("/obj/machinery/experimental_cloner"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_experimental_cloner : obj_machinery
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/machinery/experimental_cloner")]
+public partial class obj_machinery_experimental_cloner
 {
     public float evil_chance = 2; // tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:16
     public float running = 0; // tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:18
@@ -7251,9 +7251,9 @@ public partial class obj_machinery_experimental_cloner : obj_machinery
     }
 }
 
-// tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:3
-[DmPath("/obj/machinery/experimental_cloner_scanner"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_experimental_cloner_scanner : obj_machinery
+// tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/experimental_cloner_scanner")]
+public partial class obj_machinery_experimental_cloner_scanner
 {
     public float locked = 0; // tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:16
     public float scanning = 0; // tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:18
@@ -8970,9 +8970,9 @@ public partial class obj_machinery_puzzle_button_directional_west : obj_machiner
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80
-[DmPath("/obj/machinery/puzzle/button/meatderelict"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_puzzle_button_meatderelict : obj_machinery_puzzle_button
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80 (the var block of a hand-written class)
+[DmPath("/obj/machinery/puzzle/button/meatderelict")]
+public partial class obj_machinery_puzzle_button_meatderelict
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meatderelict.dm:80
     public obj_machinery_puzzle_button_meatderelict()
@@ -12850,31 +12850,13 @@ public partial class obj_machinery_skill_station
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2
-[DmPath("/obj/machinery/mod_installer"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_mod_installer : obj_machinery
+// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/obj/machinery/mod_installer")]
+public partial class obj_machinery_mod_installer
 {
     public float? busy = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:15
     public object busy_icon_state; // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:16
-    public Type mod_unit = typeof(obj_item_mod_control_pre_equipped_prototype); // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:18
     public float message_cooldown = 0; // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:20
-
-    // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_mod.dm:2
-    public obj_machinery_mod_installer()
-    {
-        name = "modular outerwear device installator";
-        desc = "An ancient machine that mounts a MOD unit onto the occupant.";
-        icon = Dm.resource("icons/obj/machines/mod_installer.dmi");
-        icon_state = "mod_installer";
-        base_icon_state = "mod_installer";
-        layer = 3.3f;
-        use_power = 1;
-        anchored = 1;
-        density = 1;
-        obj_flags = 512;
-        idle_power_usage = 50;
-        active_power_usage = 300;
-    }
 }
 
 // tg: code/modules/research/rdmachines.dm:6 (the var block of a hand-written class)
@@ -12923,9 +12905,9 @@ public partial class obj_machinery_rnd_server
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2
-[DmPath("/obj/machinery/rnd/server/oldstation"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_rnd_server_oldstation : obj_machinery_rnd_server
+// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/rnd/server/oldstation")]
+public partial class obj_machinery_rnd_server_oldstation
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:2
     public obj_machinery_rnd_server_oldstation()
@@ -16155,26 +16137,9 @@ public partial class obj_machinery_shuttle_manipulator : obj_machinery
     }
 }
 
-// tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2
-[DmPath("/obj/machinery/spaceship_navigation_beacon"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
-{
-    public float locked = 0; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:10
-    public float automatic_message_cooldown = 3000; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:12
-    public object next_automatic_message_time; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:14
-    public Type radio; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:16
-
-    // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2
-    public obj_machinery_spaceship_navigation_beacon()
-    {
-        name = "radio navigation gigabeacon";
-        desc = "A device that constantly transmits its position over several different commonly used maritime navigation frequencies. Used to create shuttle navigation waypoints in unexplored or undeveloped areas.";
-        icon = Dm.resource("icons/obj/machines/navigation_beacon.dmi");
-        icon_state = "beacon_active";
-        base_icon_state = "beacon";
-        density = 1;
-    }
-}
+// tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/obj/machinery/spaceship_navigation_beacon")]
+public partial class obj_machinery_spaceship_navigation_beacon { }
 
 // tg: code/modules/vehicles/mecha/mech_bay.dm:2 (the var block of a hand-written class)
 [DmPath("/obj/machinery/mech_bay_recharge_port")]

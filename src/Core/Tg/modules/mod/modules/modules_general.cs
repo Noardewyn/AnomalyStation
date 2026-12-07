@@ -1009,9 +1009,7 @@ public partial class obj_item_mod_module_fishing_glove : obj_item_mod_module
         object dot = await base.examine(user, __extra);
         Dm.append(ref dot, span_info(I18n.T("You can [] the modsuit gloves to open the fishing rod interface once attached and activated.", EXAMINE_HINT(I18n.T("right-click")))));
         if (equipped != null)
-            // [icon2html(equipped, user)]: the rod's picture in the chat line; the 3D client's chat is text (chat icons, M10+), so the rod's
-            // name stands in for it
-            Dm.append(ref dot, span_info(I18n.T("it has a [] installed. [] to remove it.", equipped, EXAMINE_HINT(I18n.T("Right-Click")))));
+            Dm.append(ref dot, span_info(I18n.T("it has a [] installed. [] to remove it.", icon2html(equipped, user), EXAMINE_HINT(I18n.T("Right-Click")))));
         return dot;
     }
 

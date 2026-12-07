@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // reacting beam) drawn from it (or its holder) along its dir up to the first turf that blocks it, visible or invisible, rebuilt
 // when it moves, turns, is secured, toggled, attached or dropped and when the turf at the beam's end clears or changes; a
 // dense or thrown thing crossing the beam pulses it with the triple beep (a three-second cooldown); its rotation, its holder
-// overlay and its window ("InfraredEmitter"). The beep line's chat icon (icon2html) is left out, as at the other icon2html
-// sites (the chat icons, not-translated.md section 76). The var block is generated (D111).
+// overlay and its window ("InfraredEmitter"). The var block is generated (D111).
 
 // tg: code/modules/assembly/infrared.dm:1
 public partial class obj_item_assembly_infra : obj_item_assembly
@@ -199,9 +198,8 @@ public partial class obj_item_assembly_infra : obj_item_assembly
             return;
 
         await pulse();
-        // [icon2html(src, hearers(holder || src))]: the chat icons (section 76)
         audible_message(
-            message: span_infoplain(I18n.T("*beep* *beep* *beep*")),
+            message: span_infoplain(Dm.text("[] []", icon2html(this, hearers((object)holder ?? this)), I18n.T("*beep* *beep* *beep*"))),
             hearing_distance: hearing_range);
         playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE, extrarange: hearing_range - SOUND_RANGE + 1, falloff_distance: hearing_range);
         // COOLDOWN_START(src, next_activate, 3 SECONDS) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))

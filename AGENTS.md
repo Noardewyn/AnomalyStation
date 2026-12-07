@@ -2,6 +2,8 @@
 
 These are persistent user requirements for modelling and revising station assets.
 
+- Exclude statues from 3D modelling. Keep their original sprite representation.
+
 - Use Blender MCP for all modelling and model revisions. If it is unavailable,
   stop model work and report that the connection must be restored; do not substitute
   background Blender, CLI or another modelling interface.

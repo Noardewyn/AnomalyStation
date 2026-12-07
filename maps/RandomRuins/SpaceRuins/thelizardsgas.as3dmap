@@ -1,0 +1,307 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/thelizardsgas.dmm tg 1d99bd7f
+size 25 25 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+18,24: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+19,24: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+20,24: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+7,23: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+8,23: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+9,23: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+10,23: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+18,23: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+19,23: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,23: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,23: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+4,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+5,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+6,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+7,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+8,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+9,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+10,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+11,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+12,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+13,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+14,22: /obj/structure/disposalpipe/trunk | /obj/structure/disposaloutlet{dir = 1} | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+15,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+16,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+17,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+18,22: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+19,22: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,22: /obj/structure/table/wood | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,22: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,22: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+3,21: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,21: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+5,21: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+6,21: /obj/structure/closet/crate/secure/gear | /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+7,21: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+8,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+9,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+10,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+11,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+12,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+13,21: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+14,21: /obj/structure/disposalpipe/segment | /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+15,21: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+16,21: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+17,21: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+18,21: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+19,21: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,21: /obj/structure/table/wood | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,21: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,21: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+3,20: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,20: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+5,20: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+6,20: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+7,20: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+8,20: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+9,20: /obj/machinery/light/small/directional/west | /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+10,20: /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+11,20: /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 4} | /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+12,20: /obj/machinery/atmospherics/pipe/smart/simple/green/visible{dir = 4} | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+13,20: /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 8} | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+14,20: /obj/structure/disposalpipe/segment | /obj/structure/tank_dispenser/oxygen | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+15,20: /obj/structure/sign/warning/electric_shock/directional/north | /obj/machinery/suit_storage_unit/standard_unit | /obj/machinery/power/terminal{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+16,20: /obj/machinery/power/smes{charge = 4e+007; output_level = 0} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+17,20: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+18,20: /obj/structure/closet{desc = "Why leave the chairs in a locker?"; name = "CHAIRS"} | /obj/item/chair/plastic | /obj/item/chair/plastic | /obj/item/chair/plastic | /obj/item/chair/plastic | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+19,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,20: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+3,19: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,19: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+5,19: /obj/structure/closet/crate/secure/freezer{desc = "There's a reason why this is behind the counter. Do not sell to minors."; locked = 0; name = "The GOOD Stuff"} | /obj/machinery/power/apc/auto_name/directional/north{coverlocked = 0; start_charge = 60} | /obj/effect/mapping_helpers/apc/unlocked | /obj/structure/cable | /obj/item/paper/fluff/spaceruins/lizardsgas/memorandum | /obj/effect/spawner/random/contraband/cannabis/lizardsgas | /obj/effect/spawner/random/contraband/cannabis/lizardsgas | /obj/effect/spawner/random/contraband/cannabis/lizardsgas | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/dark/smooth_corner | /area/ruin/space/has_grav/thelizardsgas
+6,19: /obj/machinery/airalarm/directional/north{locked = 0} | /turf/open/floor/iron/dark/smooth_edge{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+7,19: /obj/structure/sign/poster/fluff/lizards_gas_payment/directional/north | /turf/open/floor/iron/dark/smooth_corner{dir = 8} | /area/ruin/space/has_grav/thelizardsgas
+8,19: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+9,19: /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+10,19: /obj/machinery/air_sensor{chamber_id = "lizardgas"} | /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+11,19: /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+12,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+13,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/small/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+14,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment{dir = 5} | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+15,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+16,19: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment{dir = 10} | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+17,19: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+18,19: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+19,19: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,19: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+21,19: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+22,19: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,18: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,18: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+5,18: /obj/machinery/button/door/directional/west{desc = "After all, what's more important than making sure you get what you're due?"; name = "Criminal Shutters"} | /obj/structure/cable | /turf/open/floor/iron/dark/smooth_edge{dir = 8} | /area/ruin/space/has_grav/thelizardsgas
+6,18: /obj/structure/chair/stool/bar/directional/south | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/thelizardsgas
+7,18: /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("lizardgas"="Plasma Supply"); dir = 8} | /turf/open/floor/iron/dark/smooth_edge{dir = 4} | /area/ruin/space/has_grav/thelizardsgas
+8,18: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+9,18: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored | /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+10,18: /obj/item/toy/plush/lizard_plushie/space/green{desc = "How the fuck did he get in there?!"; name = "Zingo"} | /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+11,18: /turf/open/floor/engine/plasma{initial_gas_mix = "plasma=35000;TEMP=293.15"} | /area/ruin/space/has_grav/thelizardsgas
+12,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+13,18: /obj/machinery/portable_atmospherics/canister/air | /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer4{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+14,18: /obj/structure/rack | /obj/item/analyzer | /obj/item/crowbar/red | /obj/item/flashlight | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+15,18: /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer2{dir = 4} | /obj/machinery/portable_atmospherics/scrubber | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+16,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/disposalpipe/segment | /obj/structure/cable | /obj/structure/sign/poster/fluff/lizards_gas_power/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+17,18: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+18,18: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+19,18: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+20,18: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+21,18: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+22,18: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,17: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,17: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+5,17: /obj/machinery/door/window/left/directional/south | /obj/structure/cable | /turf/open/floor/iron/dark/smooth_corner{dir = 4} | /area/ruin/space/has_grav/thelizardsgas
+6,17: /obj/structure/table/reinforced | /turf/open/floor/iron/dark/smooth_edge | /area/ruin/space/has_grav/thelizardsgas
+7,17: /obj/structure/table/reinforced | /obj/item/gps/spaceruin | /turf/open/floor/iron/dark/smooth_corner{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+8,17: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+9,17: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+10,17: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+11,17: /obj/effect/spawner/structure/window/reinforced/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+12,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/thelizardsgas
+13,17: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+14,17: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+15,17: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+16,17: /obj/machinery/door/airlock/hatch | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/disposalpipe/segment | /obj/structure/cable | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+17,17: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+18,17: /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /obj/structure/closet/secure_closet/freezer/empty/open | /turf/open/floor/iron/white/corner | /area/ruin/space/has_grav/thelizardsgas
+19,17: /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /obj/effect/spawner/random/food_or_drink/refreshing_beverage | /obj/structure/closet/secure_closet/freezer/empty/open | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+20,17: /obj/effect/spawner/random/food_or_drink/booze | /obj/effect/spawner/random/food_or_drink/booze | /obj/effect/spawner/random/food_or_drink/booze | /obj/structure/closet/secure_closet/freezer/empty/open | /turf/open/floor/iron/white/corner{dir = 8} | /area/ruin/space/has_grav/thelizardsgas
+21,17: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+22,17: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,16: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,16: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+5,16: /obj/structure/cable | /turf/open/floor/iron/white/corner | /area/ruin/space/has_grav/thelizardsgas
+6,16: /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+7,16: /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+8,16: /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+9,16: /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden | /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+10,16: /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+11,16: /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+12,16: /obj/structure/cable | /obj/structure/sign/warning/fire/directional/north | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+13,16: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/seed | /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+14,16: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/donkpockets | /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+15,16: /obj/structure/rack | /obj/item/clothing/shoes/cowboy/lizard{desc = "You can hear a faint hissing from inside the boots."} | /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+16,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/disposalpipe/segment{dir = 5} | /obj/structure/cable | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+17,16: /obj/machinery/disposal/bin | /obj/structure/disposalpipe/trunk{dir = 8} | /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/thelizardsgas
+18,16: /obj/effect/turf_decal/tile/dark{dir = 1} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+19,16: /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+20,16: /turf/open/floor/iron/white/side{dir = 8} | /area/ruin/space/has_grav/thelizardsgas
+21,16: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+22,16: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,15: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,15: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+5,15: /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/thelizardsgas
+6,15: /obj/effect/turf_decal/tile/dark{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+7,15: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack/lizard | /obj/effect/spawner/random/food_or_drink/snack/lizard | /obj/effect/spawner/random/food_or_drink/snack/lizard | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+8,15: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack/lizard | /obj/effect/spawner/random/food_or_drink/snack/lizard | /obj/effect/spawner/random/food_or_drink/snack/lizard | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+9,15: /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+10,15: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+11,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+12,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+13,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+14,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+15,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+16,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+17,15: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+18,15: /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+19,15: /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+20,15: /turf/open/floor/iron/white/side{dir = 8} | /area/ruin/space/has_grav/thelizardsgas
+21,15: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+22,15: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,14: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,14: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+5,14: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+6,14: /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/thelizardsgas
+7,14: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+8,14: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+9,14: /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden | /obj/effect/turf_decal/tile/dark{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+10,14: /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+11,14: /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+12,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+13,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+14,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+15,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+16,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+17,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+18,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+19,14: /obj/structure/rack | /obj/effect/spawner/random/food_or_drink/snack | /obj/effect/spawner/random/food_or_drink/snack | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+20,14: /turf/open/floor/iron/white/side{dir = 8} | /area/ruin/space/has_grav/thelizardsgas
+21,14: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+22,14: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,13: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+4,13: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+5,13: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+6,13: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+7,13: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+8,13: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+9,13: /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden | /obj/structure/sign/poster/fluff/lizards_gas_payment/directional/west | /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/thelizardsgas
+10,13: /obj/machinery/light/directional/south | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+11,13: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+12,13: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+13,13: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+14,13: /mob/living/basic/lizard/space{desc = "How are you ALIVE?!"; name = "Blarpo"} | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+15,13: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+16,13: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+17,13: /obj/machinery/light/directional/south | /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+18,13: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+19,13: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+20,13: /turf/open/floor/iron/white/corner{dir = 1} | /area/ruin/space/has_grav/thelizardsgas
+21,13: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+22,13: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,12: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+4,12: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+5,12: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+6,12: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+7,12: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+8,12: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+9,12: /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden | /obj/machinery/door/airlock/external/glass | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/machinery/door/poddoor/shutters/preopen{name = "Criminal Shutters"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+10,12: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+11,12: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{name = "Criminal Shutters"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+12,12: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{name = "Criminal Shutters"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+13,12: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{name = "Criminal Shutters"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+14,12: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{name = "Criminal Shutters"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+15,12: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{name = "Criminal Shutters"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+16,12: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/shutters/preopen{name = "Criminal Shutters"} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/thelizardsgas
+17,12: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+18,12: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+19,12: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+20,12: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+21,12: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+22,12: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,11: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+4,11: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+5,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+6,11: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+7,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+8,11: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+9,11: /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden | /obj/structure/sign/warning/vacuum/directional/east | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+10,11: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+17,11: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+18,11: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+19,11: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+20,11: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+21,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+3,10: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+4,10: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+5,10: /obj/effect/spawner/random/structure/billboard/lizardsgas | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+6,10: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+7,10: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+8,10: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+9,10: /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden | /obj/machinery/door/airlock/external/glass | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/thelizardsgas
+10,10: /turf/closed/wall | /area/ruin/space/has_grav/thelizardsgas
+17,10: /obj/structure/flora/rock/pile/style_random | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+18,10: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+19,10: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+20,10: /obj/structure/flora/rock | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,10: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,10: /turf/closed/mineral | /area/ruin/space/has_grav/thelizardsgas
+3,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+4,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+5,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+6,9: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+7,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+8,9: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+9,9: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+10,9: /obj/structure/sign/warning/no_smoking/directional/north{desc = "An incredibly bad idea."} | /turf/template_noop | /area/space/nearstation
+17,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+18,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+19,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,9: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,9: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+9,8: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+17,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+18,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+19,8: /obj/effect/spawner/random/structure/billboard/roadsigns | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+6,7: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/unary/portables_connector{dir = 4} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+7,7: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/binary/pump/off{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+8,7: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+9,7: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/hidden | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+10,7: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+11,7: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/binary/pump/off{dir = 4} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+12,7: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/unary/portables_connector{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+18,7: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+19,7: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+20,7: /obj/structure/marker_beacon/burgundy | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+21,7: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+22,7: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/thelizardsgas
+9,6: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+9,5: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+6,4: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/unary/portables_connector{dir = 4} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+7,4: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/binary/pump/off{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+8,4: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+9,4: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/hidden | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+10,4: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/smart/simple/yellow/hidden{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+11,4: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/binary/pump/off{dir = 4} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas
+12,4: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/unary/portables_connector{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/thelizardsgas

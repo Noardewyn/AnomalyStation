@@ -1,0 +1,467 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/clownplanet.dmm tg 1d99bd7f
+size 24 24 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+10,24: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,24: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+12,24: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+13,24: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+14,24: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+15,24: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+7,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+8,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+9,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+10,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,23: /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+12,23: /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+13,23: /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+14,23: /obj/structure/flora/rock/pile/style_random | /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+15,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+16,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+17,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+18,23: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+5,22: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+6,22: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+7,22: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+8,22: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,22: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+10,22: /obj/structure/sign/warning/directional/south | /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+11,22: /obj/structure/flora/rock/pile/style_random | /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+12,22: /turf/open/floor/engine | /area/ruin/space/has_grav/powered/clownplanet
+13,22: /mob/living/basic/clown/clownhulk/destroyer | /turf/open/floor/engine | /area/ruin/space/has_grav/powered/clownplanet
+14,22: /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+15,22: /obj/structure/sign/warning/directional/south | /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+16,22: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+17,22: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,22: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+19,22: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+20,22: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,21: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+5,21: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+6,21: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,21: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,21: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,21: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+10,21: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+11,21: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+12,21: /turf/open/floor/engine | /area/ruin/space/has_grav/powered/clownplanet
+13,21: /turf/open/floor/engine | /area/ruin/space/has_grav/powered/clownplanet
+14,21: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+15,21: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+16,21: /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+17,21: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,21: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,21: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,21: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+21,21: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,20: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,20: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+5,20: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,20: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,20: /obj/structure/flora/bush/pale/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,20: /obj/effect/turf_decal/stripes/corner{dir = 4} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,20: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+10,20: /obj/structure/flora/rock/pile/style_random | /obj/effect/turf_decal/stripes/line{dir = 5} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+11,20: /obj/structure/sign/warning/xeno_mining | /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+12,20: /obj/structure/mineral_door/sandstone | /obj/structure/barricade/wooden/crude | /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+13,20: /obj/structure/mineral_door/sandstone | /obj/structure/barricade/wooden/crude | /turf/open/floor/bronze | /area/ruin/space/has_grav/powered/clownplanet
+14,20: /obj/structure/sign/warning/xeno_mining | /turf/closed/wall/mineral/sandstone | /area/ruin/space/has_grav/powered/clownplanet
+15,20: /obj/structure/flora/rock/pile/style_random | /obj/effect/turf_decal/stripes/line{dir = 9} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,20: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+17,20: /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,20: /obj/structure/flora/bush/reed/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,20: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,20: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,20: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+22,20: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,19: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,19: /obj/machinery/hydroponics/soil | /obj/item/seeds/banana | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,19: /obj/structure/flora/bush/lavendergrass/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,19: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,19: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,19: /obj/structure/flora/bush/grassy/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,19: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+10,19: /obj/effect/turf_decal/stripes/corner{dir = 4} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+11,19: /obj/structure/flora/bush/flowers_pp/style_random | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+12,19: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+13,19: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+14,19: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+15,19: /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,19: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+17,19: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,19: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,19: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,19: /obj/structure/flora/bush/flowers_pp/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,19: /obj/machinery/hydroponics/soil | /obj/item/seeds/banana | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,19: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,18: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,18: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,18: /obj/structure/water_source/puddle | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,18: /obj/machinery/hydroponics/soil | /obj/item/seeds/banana | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,18: /obj/structure/flora/bush/lavendergrass/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+10,18: /obj/structure/flora/bush/pale/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+11,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+12,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+13,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+14,18: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+15,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+17,18: /obj/structure/flora/bush/lavendergrass/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,18: /obj/structure/flora/bush/grassy/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,18: /obj/machinery/hydroponics/soil | /obj/item/seeds/banana | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,18: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,18: /obj/structure/water_source/puddle | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,18: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+23,18: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,17: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,17: /obj/machinery/hydroponics/soil | /obj/item/seeds/banana | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+4,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,17: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+10,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+11,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+12,17: /obj/structure/flora/bush/reed/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+13,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+14,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+15,17: /obj/structure/flora/bush/flowers_pp/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+17,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,17: /obj/structure/flora/bush/pale/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,17: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,17: /obj/machinery/hydroponics/soil | /obj/item/seeds/banana | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+23,17: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,16: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+4,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,16: /obj/structure/flora/bush/flowers_pp/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,16: /obj/effect/turf_decal/stripes/corner | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,16: /obj/structure/flora/bush/lavendergrass/style_random | /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+10,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+11,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+12,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+13,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+14,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+15,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,16: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+17,16: /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,16: /obj/structure/flora/bush/reed/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,16: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+23,16: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+1,15: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,15: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,15: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+4,15: /obj/effect/turf_decal/stripes/corner | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,15: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,15: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,15: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,15: /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+10,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+11,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+12,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+13,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+14,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+15,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+16,15: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+17,15: /obj/effect/turf_decal/stripes/line{dir = 10} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,15: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,15: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,15: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,15: /obj/structure/flora/bush/lavendergrass/style_random | /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,15: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+23,15: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+24,15: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+1,14: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,14: /obj/structure/flora/rock/style_random | /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+3,14: /obj/structure/flora/bush/reed/style_random | /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+4,14: /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+6,14: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+7,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+8,14: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+9,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+10,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+11,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+12,14: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+13,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+14,14: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+15,14: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+16,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+17,14: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+18,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+19,14: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+20,14: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+21,14: /obj/effect/turf_decal/stripes/line{dir = 10} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,14: /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+23,14: /obj/structure/flora/rock/style_random | /obj/effect/turf_decal/stripes/line | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+24,14: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+1,13: /obj/machinery/door/airlock/bananium | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/clownplanet
+2,13: /obj/item/assembly/mousetrap/armed | /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+3,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+4,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+5,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+6,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+7,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+8,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+9,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+10,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+11,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+12,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+13,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+14,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+15,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+16,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+17,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+18,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+19,13: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+20,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+21,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+22,13: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+23,13: /obj/item/assembly/mousetrap/armed | /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+24,13: /obj/machinery/door/airlock/bananium | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/clownplanet
+1,12: /obj/machinery/door/airlock/bananium | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/clownplanet
+2,12: /obj/item/assembly/mousetrap/armed | /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+3,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+4,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+5,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+6,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+7,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+8,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+9,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+10,12: /obj/structure/flora/tree/jungle/style_random | /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+11,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+12,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+13,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+14,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+15,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+16,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+17,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+18,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+19,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+20,12: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+21,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+22,12: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+23,12: /obj/item/assembly/mousetrap/armed | /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+24,12: /obj/machinery/door/airlock/bananium | /turf/open/floor/grass | /area/ruin/space/has_grav/powered/clownplanet
+1,11: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,11: /obj/structure/flora/rock/style_random | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+3,11: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+4,11: /obj/effect/turf_decal/stripes/line{dir = 5} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+6,11: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+7,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+8,11: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+9,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+10,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+11,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+12,11: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+13,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+14,11: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+15,11: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+16,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+17,11: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+18,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+19,11: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+20,11: /turf/open/floor/mineral/bananium | /area/ruin/space/has_grav/powered/clownplanet
+21,11: /obj/effect/turf_decal/stripes/line{dir = 9} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,11: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+23,11: /obj/structure/flora/rock/style_random | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+24,11: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+1,10: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,10: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,10: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+4,10: /obj/effect/turf_decal/stripes/corner{dir = 4} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,10: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,10: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,10: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,10: /obj/effect/turf_decal/stripes/line{dir = 5} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+10,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+11,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+12,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+13,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+14,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+15,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+16,10: /turf/open/floor/iron/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+17,10: /obj/effect/turf_decal/stripes/line{dir = 9} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,10: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,10: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,10: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,10: /obj/structure/flora/bush/flowers_yw/style_random | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,10: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+23,10: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+24,10: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,9: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,9: /obj/machinery/vending/cigarette | /obj/effect/turf_decal/stripes/white/box | /turf/open/floor/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+4,9: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,9: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+6,9: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+7,9: /obj/structure/flora/bush/sunny/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+8,9: /obj/effect/turf_decal/stripes/corner{dir = 4} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+10,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+11,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+12,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+13,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+14,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+15,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,9: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+17,9: /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,9: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,9: /obj/structure/flora/bush/sunny/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,9: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,9: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,9: /obj/machinery/vending/coffee | /obj/effect/turf_decal/stripes/white/box | /turf/open/floor/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+23,9: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,8: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,8: /obj/effect/spawner/random/vending/colavend | /obj/effect/turf_decal/stripes/white/box | /turf/open/floor/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+4,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,8: /turf/closed/wall/mineral/wood/nonmetal | /area/ruin/space/has_grav/powered/clownplanet
+6,8: /obj/structure/mineral_door/wood | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/wood | /area/ruin/space/has_grav/powered/clownplanet
+7,8: /turf/closed/wall/mineral/wood/nonmetal | /area/ruin/space/has_grav/powered/clownplanet
+8,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+9,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+10,8: /obj/structure/flora/bush/flowers_br/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+11,8: /obj/structure/signpost{teleports = 1} | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+12,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+13,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+14,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+15,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,8: /obj/structure/flora/bush/flowers_yw/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+17,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+18,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+19,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+20,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+21,8: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,8: /obj/effect/spawner/random/vending/snackvend | /obj/effect/turf_decal/stripes/white/box | /turf/open/floor/bluespace | /area/ruin/space/has_grav/powered/clownplanet
+23,8: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+2,7: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,7: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,7: /obj/structure/flora/rock/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+5,7: /turf/closed/wall/mineral/wood/nonmetal | /area/ruin/space/has_grav/powered/clownplanet
+6,7: /obj/item/bedsheet/clown | /obj/structure/bed | /obj/effect/mob_spawn/corpse/human/clown | /turf/open/floor/wood | /area/ruin/space/has_grav/powered/clownplanet
+7,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+8,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+9,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+10,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+12,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+13,7: /obj/structure/flora/bush/grassy/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+14,7: /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+15,7: /obj/structure/flora/bush/pointy/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+16,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+17,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+18,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+19,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+20,7: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+21,7: /obj/structure/flora/rock/style_random | /turf/open/floor/grass{color = "#1eff00"} | /area/ruin/space/has_grav/powered/clownplanet
+22,7: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+23,7: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,6: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+5,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+6,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+7,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+8,6: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+9,6: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+10,6: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+11,6: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+12,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+13,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+14,6: /obj/structure/barricade/wooden | /obj/structure/barricade/wooden/crude | /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+15,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+16,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+17,6: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+18,6: /obj/item/shovel | /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+19,6: /obj/effect/mob_spawn/corpse/human/clown | /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+20,6: /turf/closed/mineral/bananium{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+21,6: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+22,6: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+3,5: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,5: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+5,5: /turf/closed/mineral/bananium{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+6,5: /obj/item/gps/spaceruin | /obj/item/pickaxe | /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+7,5: /obj/effect/mob_spawn/corpse/human/clown | /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+8,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+9,5: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+10,5: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+12,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+13,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+14,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+15,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+16,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+17,5: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+18,5: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+19,5: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+20,5: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+21,5: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+22,5: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+4,4: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+5,4: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+6,4: /turf/closed/mineral/bananium{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+7,4: /turf/closed/mineral/bananium{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+8,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+9,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+10,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+12,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+13,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+14,4: /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+15,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+16,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+17,4: /turf/closed/mineral/bananium{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+18,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+19,4: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+20,4: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+21,4: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+5,3: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+6,3: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+7,3: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+8,3: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+9,3: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+10,3: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,3: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+12,3: /turf/closed/mineral/bananium{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+13,3: /obj/item/flashlight/lamp/bananalamp | /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+14,3: /obj/effect/mob_spawn/corpse/human/clown | /turf/open/misc/asteroid | /area/ruin/space/has_grav/powered/clownplanet
+15,3: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+16,3: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+17,3: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+18,3: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+19,3: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+20,3: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+7,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+8,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+9,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+10,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,2: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+12,2: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+13,2: /turf/closed/mineral/bananium{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+14,2: /turf/closed/mineral{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+15,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+16,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+17,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+18,2: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+10,1: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+11,1: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+12,1: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+13,1: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+14,1: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet
+15,1: /turf/closed/indestructible/rock{color = "#de1d1d"} | /area/ruin/space/has_grav/powered/clownplanet

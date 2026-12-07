@@ -160,7 +160,7 @@ public class GuidebookFormattingTests
         Assert.Equal(1, counts[GuidebookDefect.EmptyHeading]);
         Assert.Equal(1, counts[GuidebookDefect.EmptySection]);
         // the picture wider than the page; the list in a cell is drawn as bullet lines, which fit
-        Assert.Equal(new[] { "1 columns at least 900 px" }, found.Where(f => f.Kind == GuidebookDefect.WideTable).Select(f => f.Detail.Split(':')[0]));
+        Assert.Equal(new[] { "1 columns at least 1800 px" }, found.Where(f => f.Kind == GuidebookDefect.WideTable).Select(f => f.Detail.Split(':')[0]));
         Assert.Equal(1, counts[GuidebookDefect.MissingImage]);
         Assert.Equal(new[] { "Nowhere" }, found.Where(f => f.Kind == GuidebookDefect.DeadLink).Select(f => f.Detail));
         Assert.Equal(new[] { "Good#No_such_words" }, found.Where(f => f.Kind == GuidebookDefect.MissingAnchor).Select(f => f.Detail));

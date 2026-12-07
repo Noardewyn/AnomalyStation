@@ -58,7 +58,7 @@ public sealed class LiteNetServerTransport : IServerTransport
     private byte[] _serverFull;
 
     /// <param name="maxPendingRequests">Requests waiting for an answer at once; more are rejected (<see cref="Limits.MaxPendingConnectionRequests"/>).</param>
-    /// <param name="disconnectTimeoutMs">LiteNetLib's <c>DisconnectTimeout</c>: 15 s, not the library's 5 s, so a Wi-Fi hiccup or a client hitch does not end the session.</param>
+    /// <param name="disconnectTimeoutMs">LiteNetLib's <c>DisconnectTimeout</c> (<see cref="Limits.DisconnectTimeoutMs"/>), so a Wi-Fi hiccup or a client hitch does not end the session.</param>
     public LiteNetServerTransport(int maxPendingRequests = Limits.MaxPendingConnectionRequests, int disconnectTimeoutMs = Limits.DisconnectTimeoutMs)
     {
         MaxPendingRequests = maxPendingRequests;
@@ -73,7 +73,19 @@ public sealed class LiteNetServerTransport : IServerTransport
     /// </summary>
     public int MaxPendingRequests { get; }
 
-    public int DisconnectTimeoutMs { get; }
+    /// <summary>LiteNetLib's <c>DisconnectTimeout</c>; settable from any thread while the server runs (the peers read it on each update).</summary>
+    public int DisconnectTimeoutMs
+    {
+        get => _disconnectTimeoutMs;
+        set
+        {
+            _disconnectTimeoutMs = value;
+            if (_manager is { } manager)
+                manager.DisconnectTimeout = value;
+        }
+    }
+
+    private volatile int _disconnectTimeoutMs;
 
     public int Port => _port;
 

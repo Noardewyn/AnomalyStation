@@ -14,11 +14,6 @@ the client draws meanwhile.
   `fancy_table`, and the rest the table types name as `base_icon_state`). The metal table's model (`furniture/metal_table`) turned
   on its side would serve the metal tables. Not needed: every kind is drawn by its own table's single-table model tipped onto its side (the catalog's `"tip"`, the owner, 2026-11-17).
 
-- **The shower's falling water** (gaps H1, `structures/shower.dm:203`, tg's `water` overlay of `icons/obj/watercloset.dmi`, four
-  animated frames): a stream of water from the wall shower's head (`station_props/bathroom/wall_shower.glb`, its head at 1.94 m) to the
-  floor, drawn while the shower runs. Meanwhile the client draws two planes crossing under the head with tg's first water frame
-  (`shower_water.glb`, made by `tools/models/make_shower_water.py`), not animated and not tinted by the shower's reagents.
-
 - **Curtains** (gaps ST2, `structures/curtains.dm`, `icons/obj/watercloset.dmi` and the
   subtypes' icons): the shower curtain (`bathroom-open`, `bathroom-closed`, see-through when shut and tinted by its `color`), the bounty, cloth
   and fancy curtains (`bounty-*`, `cloth-*`, `cur_fancy-*`) drawn and open, opaque when shut; the theatre's mechanical curtains are the
@@ -652,9 +647,6 @@ models.
 - **Maintenance oddities** (gaps ST5, `structures/maintenance.dm`, `icons/obj/structures.dmi` states `moisture_trap`, `steam_vent`,
   `steam_vent_off`; `icons/obj/antags/cult/structures.dmi` states `altar`, `altar_off` with the `altar_pants1` to `_3` overlays): the
   moisture trap, the floor steam vent and the pants altar with its pants taking shape. Meanwhile tg's sprites.
-- **Fences** (gaps ST5, `structures/fence.dm`, `icons/obj/fence.dmi` states `straight`, `straight_cut2`, `straight_cut3`, `end`,
-  `corner`, `post`, `door_closed`, `door_opened`): a chain link fence section, cut open in two sizes, and its door. Meanwhile tg's
-  sprites.
 - **Gun lockers** (gaps ST5, `structures/guncase.dm`, `icons/obj/storage/closet.dmi` states `shotguncase`, `ecase`, `wt550case`
   with their `_open` and `_door` overlays and the gun overlays `shotgun`, `ecase`, `wt550`): a tall locker with its guns standing in
   a row. Meanwhile tg's sprites.
@@ -1395,3 +1387,35 @@ The null rod's forms (leftovers LO11, `jobs/job_types/chaplain/chaplain_nullrod.
   scythe with a pale green edge, conjured from the arm.
 - **The psychic forcefield** (`effects/forcefields.dm:90`, `icons/effects/effects.dmi` `psychic`): a translucent violet wall of
   psychic energy, one tile wide, that fades in ten seconds.
+
+## The off-station shuttles' fittings
+What the whiteship and the emergency catalogue's odd shuttles bring (`shuttle/misc/`), drawn as tg's 2D sprites until their models exist:
+- **Navigation gigabeacon** (`spaceship_navigation_beacon.dm`, `icons/obj/machines/navigation_beacon.dmi` `beacon_active`,
+  `beacon_locked`, folded `beacon_folded`): a waist-high beacon machine with its locked and active lights, and the folded case a
+  player carries and deploys.
+- **Shuttle remote** (`shuttle_remote.dm`, `icons/obj/devices/remote.dmi` `shuttleremote`): the handheld remote that sends a
+  linked shuttle home or away.
+- **Wabbajack statue and altars** (`special.dm:30`, `icons/obj/machines/magic_emitter.dmi` `wabbajack_statue` with its open-eyed
+  state; the altars of the Wabbajack shuttle): the statue that fires bolts of change at the passengers, eyes shut and open.
+- **Energy cannon** (`special.dm:9`, `icons/obj/machines/engine/singularity.dmi`): the emitter-like cannon mounted on its shuttle.
+- **The luxury shuttle's ticket field** (`special.dm`, the luxury gate and its scan line): a doorway-wide field that scans and
+  charges each passenger.
+- **The hammer and sickle** (`special.dm:395`, `icons/effects/96x96.dmi` `communist`): a 3x3-tile floor decal that turns slowly.
+- **The bardrone** (`special.dm`, the Bar shuttle's drone bartender): drawn as tg's drone sprite.
+
+## The space ruins' machines and creatures
+What the space ruins' code brings (`spaceruin_code/`, `space_fauna/meteor_heart/`), drawn as tg's 2D sprites until their models exist:
+- **The comms buoy's telecomms set** (`commsbuoy.dm`): the receiver dish, the processor, the broadcaster and the satellite dish
+  of the ruin's small relay.
+- **The meteor heart** (`meteor_heart.dm`, `icons/mob/simple/meteor_heart.dmi`): a huge organic mound, calm and aggravated, with
+  its thrusting spines (`spine_traps.dm`: idle, emerging, stabbing, sinking) and the chasing spikes.
+- **The meat derelict's fittings** (`meatderelict.dm`): the meat blockade, the overcharged SMES that throws lightning, the
+  lockdown panel and the danger-skinned puzzle door.
+- **The ruins' lore terminal** (`computer/terminal.dm`): a wall terminal that shows its stored messages.
+- **The eyesnatcher** (`garbagetruck.dm`): the handheld tool that pulls a victim's eyes.
+- **The caravan's experimental tools** (`caravanambush.dm`): the red wrench, screwdriver, wirecutters and crowbar.
+- **The ruin defenders** (`basic/ruin_defender/`): the living floor tile (hidden and attacking), the flesh limbs (arms, legs) and
+  the mass of flesh, the mad piano (calm and aggressive), the Cybersun AI core with its wreck, and its lightning telegraphs.
+- **The experimental cloner** (`machinery/experimental_cloner/`): the cloning pod, the scanner and the console.
+- **The minebot** (`basic/minebots/`): the drone with its colour overlays, its rocket, landmine and shield overlays, the remote
+  control and the upgrade chips.

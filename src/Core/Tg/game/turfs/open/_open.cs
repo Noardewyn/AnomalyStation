@@ -241,9 +241,7 @@ public partial class turf_open : turf
                 object article = Dm.initial(sole, (obj_item_clothing_shoes p) => p.article);
                 if (!Dm.truthy(article))
                     article = Dm.eq(Dm.initial(sole, (obj_item_clothing_shoes p) => p.gender), PLURAL) ? "Some" : "A";
-                // [icon2html(initial(sole.icon), user, initial(sole.icon_state))]: the shoe's picture in the chat line (chat icons)
-                Dm.Deferred("code/game/turfs/open/_open.dm:143", "examine: icon2html of the shoe, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)");
-                Dm.append(ref dot, Dm.text("[] [] <b>[]</b>.", "", article, Dm.initial(sole, (obj_item_clothing_shoes p) => p.name)));
+                Dm.append(ref dot, Dm.text("[] [] <b>[]</b>.", icon2html(Dm.initial(sole, (obj_item_clothing_shoes p) => p.icon), user, Dm.initial(sole, (obj_item_clothing_shoes p) => p.icon_state)), article, Dm.initial(sole, (obj_item_clothing_shoes p) => p.name)));
             }
 
             foreach (object species in Dm.each(footprint_species_types))
@@ -1142,7 +1140,7 @@ public partial class turf_open : turf
             playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
             obj_structure_lattice new_lattice = Dm.@new<obj_structure_lattice>(this);
             if (istype(used_rods, typeof(obj_item_stack_rods_shuttle)) && !istype(loc, typeof(area_shuttle)))
-                Dm.NotTranslated("code/game/turfs/open/_open.dm:647", "build_with_rods: new_lattice.AddElement(/datum/element/shuttle_construction_lattice) (shuttle construction, M10+)");
+                await new_lattice.AddElement(typeof(datum_element_shuttle_construction_lattice));
         }
         else
             to_chat(user, span_warning(I18n.T("You need one rod to build a lattice.")));
@@ -1168,7 +1166,7 @@ public partial class turf_open : turf
         playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
         turf_open_floor_plating new_plating = await place_on_top(typeof(turf_open_floor_plating), flags: CHANGETURF_INHERIT_AIR) as turf_open_floor_plating;
         if (istype(loc ?? new_plating?.loc, typeof(area_shuttle))) // TURF-IDENTITY: tg's loc is the new plating's area
-            Dm.NotTranslated("code/game/turfs/open/_open.dm:664", "build_with_floor_tiles: new_plating.insert_baseturf(turf_type = /turf/baseturf_skipover/shuttle) (shuttle construction, M10+)");
+            await new_plating.insert_baseturf(turf_type: typeof(turf_baseturf_skipover_shuttle));
         if (Dm.truthy(lattice))
             qdel(lattice);
         else

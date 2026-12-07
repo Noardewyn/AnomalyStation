@@ -1,0 +1,289 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_dep_sup.dmm tg 1d99bd7f
+size 13 26 1
+chunk 32
+default /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,26: /turf/template_noop | /area/template_noop
+6,26: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+7,26: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,26: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+13,26: /turf/template_noop | /area/template_noop
+1,25: /turf/template_noop | /area/template_noop
+2,25: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+3,25: /obj/machinery/light/small/directional/north | /turf/open/floor/mineral/plastitanium/pod/redlight | /area/shuttle/escape/brig
+4,25: /obj/structure/chair{dir = 8} | /obj/item/radio/intercom/prison/directional/north | /turf/open/floor/mineral/plastitanium/pod/redlight | /area/shuttle/escape/brig
+6,25: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+7,25: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,25: /obj/item/kirbyplants/random | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,25: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+10,25: /obj/structure/tank_holder/oxygen/yellow | /turf/open/floor/wood | /area/shuttle/escape
+11,25: /obj/machinery/suit_storage_unit/industrial{helmet_type = /obj/item/clothing/head/helmet/space/eva; mask_type = /obj/item/clothing/mask/breath; suit_type = /obj/item/clothing/suit/space/eva} | /obj/machinery/light/small/directional/north | /turf/open/floor/wood | /area/shuttle/escape
+12,25: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+13,25: /turf/template_noop | /area/template_noop
+2,24: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+3,24: /obj/machinery/door/window/brigdoor/security/cell/left/directional/south{name = "Shuttle Holding Cell"} | /turf/open/floor/mineral/plastitanium/pod/redlight | /area/shuttle/escape/brig
+4,24: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/chair{dir = 8} | /turf/open/floor/mineral/plastitanium/pod/redlight | /area/shuttle/escape/brig
+6,24: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/item/radio/intercom/directional/west | /obj/machinery/light/directional/west | /obj/machinery/camera/autoname/directional/west | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+7,24: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,24: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,24: /obj/effect/turf_decal/siding/wood/corner | /obj/machinery/door/airlock/public/glass{name = "Cockpit"} | /obj/effect/mapping_helpers/airlock/access/all/command/general | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,24: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood | /area/shuttle/escape
+11,24: /obj/effect/turf_decal/siding/wood | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/wood | /area/shuttle/escape
+12,24: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+2,23: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,23: /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,23: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+6,23: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/stripes/line | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+7,23: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,23: /obj/structure/closet/crate/bin | /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,23: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+10,23: /obj/effect/turf_decal/siding/wood/corner | /obj/effect/spawner/random/food_or_drink/keg | /turf/open/floor/wood/large | /area/shuttle/escape
+11,23: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/shuttle/escape
+12,23: /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/machinery/computer/communications{dir = 8} | /turf/open/floor/wood/large | /area/shuttle/escape
+1,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,22: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,22: /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,22: /obj/structure/table | /obj/item/melee/baton/security | /obj/structure/extinguisher_cabinet/directional/east | /obj/machinery/light/directional/east | /obj/machinery/camera/autoname/directional/east | /obj/machinery/recharger{pixel_x = 0; pixel_y = 2} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+7,22: /obj/machinery/door/airlock/public/glass{name = "Cockpit"} | /obj/effect/mapping_helpers/airlock/access/any/command/general | /obj/effect/mapping_helpers/airlock/access/any/supply/general | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,22: /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/table/wood | /obj/item/reagent_containers/cup/glass/drinkingglass{pixel_x = -7; pixel_y = 9} | /obj/item/reagent_containers/cup/glass/drinkingglass{pixel_x = 8; pixel_y = 10} | /obj/item/reagent_containers/cup/glass/drinkingglass{pixel_x = 0; pixel_y = -1} | /obj/item/radio/intercom/directional/west | /obj/machinery/light/directional/west | /turf/open/floor/wood/large | /area/shuttle/escape
+11,22: /obj/structure/chair/comfy/brown | /obj/item/binoculars | /obj/machinery/conveyor_switch{id = "shuttle_load"; pixel_x = 15; pixel_y = -1} | /turf/open/floor/carpet/orange | /area/shuttle/escape
+12,22: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/machinery/computer/emergency_shuttle{dir = 8} | /turf/open/floor/wood/large | /area/shuttle/escape
+13,22: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,21: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/item/radio/intercom/directional/west | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,21: /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,21: /obj/structure/table | /obj/item/book/manual/wiki/security_space_law{pixel_x = 6; pixel_y = 16} | /obj/item/storage/box/handcuffs{pixel_x = -5; pixel_y = 10} | /obj/item/stock_parts/power_store/cell/high/empty{pixel_x = 4; pixel_y = 0} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+6,21: /obj/structure/statue/gold/qm | /obj/effect/turf_decal/tile/yellow/diagonal_edge | /obj/effect/turf_decal/tile/brown/diagonal_centre | /obj/effect/turf_decal/siding/yellow | /obj/structure/railing | /obj/machinery/status_display/evac/directional/west | /turf/open/floor/iron/diagonal | /area/shuttle/escape
+7,21: /obj/effect/turf_decal/tile/yellow/diagonal_edge | /obj/effect/turf_decal/tile/brown/diagonal_centre | /obj/effect/turf_decal/siding/yellow | /obj/structure/railing/corner | /obj/structure/railing/corner{dir = 8} | /turf/open/floor/iron/diagonal | /area/shuttle/escape
+8,21: /obj/effect/turf_decal/tile/yellow/diagonal_edge | /obj/effect/turf_decal/tile/brown/diagonal_centre | /obj/effect/turf_decal/siding/yellow | /obj/structure/railing | /obj/item/kirbyplants/organic/plant13 | /obj/machinery/status_display/ai/directional/east | /turf/open/floor/iron/diagonal | /area/shuttle/escape
+10,21: /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /obj/structure/table/wood | /obj/item/gun/ballistic/rocketlauncher{name = "\improper Dud Bazooka"; spawnwithmagazine = 0; accepted_magazine_type = null; pixel_x = -8; pixel_y = 5} | /turf/open/floor/wood/large | /area/shuttle/escape
+11,21: /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/large | /area/shuttle/escape
+12,21: /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/machinery/computer/station_alert{dir = 8} | /turf/open/floor/wood/large | /area/shuttle/escape
+3,20: /obj/machinery/door/airlock/public/glass{name = "Emergency Shuttle Brig"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+5,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,20: /obj/effect/spawner/random/vending/colavend | /obj/machinery/light/small/directional/west | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+7,20: /obj/structure/fake_stairs/directional/north | /obj/structure/railing{dir = 4} | /obj/structure/railing{dir = 8} | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+8,20: /obj/effect/spawner/random/vending/snackvend | /obj/machinery/light/small/directional/east | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+9,20: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+10,20: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+11,20: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+12,20: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,19: /obj/structure/sign/nanotrasen/directional/west | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,19: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,19: /obj/item/radio/intercom/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,19: /obj/machinery/light/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,19: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,19: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,19: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,19: /obj/structure/extinguisher_cabinet/directional/north | /obj/machinery/light/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,19: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,19: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,19: /obj/structure/sign/nanotrasen/directional/east | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+1,18: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,18: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,18: /obj/effect/turf_decal/stripes/full | /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 5} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,18: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 4} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,18: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 4} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,18: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 4} | /obj/effect/turf_decal/stripes/full | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,18: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 4} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,18: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 4} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,18: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 4} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,18: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 4} | /obj/effect/turf_decal/stripes/full | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,18: /obj/effect/turf_decal/stripes/full | /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 6} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,18: /obj/machinery/camera/autoname/directional/east | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+1,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,17: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,17: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,17: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,17: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,17: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,17: /obj/machinery/conveyor_switch{id = "shuttle_load"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,17: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,17: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,17: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,17: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,17: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+13,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,16: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/docking_port/mobile/emergency{name = "Cargo emergency shuttle"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,16: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,16: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,16: /obj/effect/turf_decal/loading_area{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,16: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,16: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/chair_maintenance | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,16: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,16: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,16: /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/structure/closet/crate/internals | /obj/effect/turf_decal/bot | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,16: /obj/effect/turf_decal/loading_area{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,16: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,16: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+2,15: /obj/item/radio/intercom/directional/west | /obj/machinery/light/directional/west | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,15: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,15: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,15: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /obj/effect/spawner/random/structure/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,15: /obj/machinery/light/directional/east | /obj/machinery/status_display/ai/directional/east | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+1,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,14: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,14: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,14: /obj/effect/turf_decal/loading_area{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,14: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,14: /obj/effect/turf_decal/bot | /obj/structure/closet/crate/medical | /obj/item/defibrillator/loaded | /obj/effect/spawner/surgery_tray/full | /obj/item/storage/medkit/o2{pixel_x = 6; pixel_y = 6} | /obj/item/storage/medkit/toxin{pixel_x = 3; pixel_y = 3} | /obj/item/storage/medkit/fire | /obj/item/storage/medkit/brute{pixel_x = -3; pixel_y = -3} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,14: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,14: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,14: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/maintenance | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,14: /obj/effect/turf_decal/loading_area{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,14: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,14: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+13,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,13: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,13: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,13: /obj/effect/turf_decal/loading_area{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,13: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/chair_maintenance | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,13: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,13: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,13: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,13: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,13: /obj/effect/turf_decal/loading_area{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,13: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,13: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+13,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,12: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,12: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,12: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,12: /obj/effect/turf_decal/loading_area{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,12: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/maintenance | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,12: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,12: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,12: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/chair_maintenance{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,12: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,12: /obj/effect/turf_decal/loading_area{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,12: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,12: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+13,12: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,11: /obj/machinery/light/directional/west | /obj/machinery/status_display/evac/directional/west | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,11: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,11: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,11: /obj/item/radio/intercom/directional/east | /obj/machinery/light/directional/east | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+1,10: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,10: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,10: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,10: /obj/effect/turf_decal/loading_area{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,10: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,10: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,10: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,10: /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/structure/closet/crate/internals | /obj/effect/turf_decal/bot | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,10: /obj/effect/turf_decal/bot | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,10: /obj/effect/turf_decal/loading_area{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,10: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,10: /obj/machinery/camera/autoname/directional/east | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+1,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,9: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,9: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 1} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,9: /obj/machinery/conveyor_switch{id = "shuttle_load"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,9: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,9: /obj/machinery/conveyor/auto{id = "shuttle_load"} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,9: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+13,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+1,8: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,8: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,8: /obj/effect/turf_decal/stripes/full | /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 9} | /obj/effect/spawner/random/structure/closet_empty/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,8: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 8} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,8: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 8} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,8: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 8} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,8: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 8} | /obj/effect/turf_decal/stripes/full | /obj/effect/spawner/random/structure/crate | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,8: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 8} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,8: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 8} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,8: /obj/machinery/conveyor/auto{id = "shuttle_load"; dir = 8} | /obj/effect/turf_decal/stripes/full | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,8: /obj/effect/turf_decal/stripes/full | /obj/machinery/conveyor/auto{armor_type = /datum/armor/immune; dir = 10; id = "shuttle_load"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,8: /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+2,7: /obj/structure/sign/nanotrasen/directional/west | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+3,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,7: /obj/machinery/light/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,7: /obj/effect/turf_decal/stripes/line | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,7: /obj/effect/turf_decal/stripes/line | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,7: /obj/effect/turf_decal/stripes/line | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,7: /obj/machinery/light/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,7: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,7: /obj/structure/sign/nanotrasen/directional/east | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+2,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+3,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+4,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+5,6: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,6: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/suit_storage_unit/mining | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+7,6: /obj/structure/tank_dispenser/oxygen | /obj/item/radio/intercom/directional/south | /obj/machinery/light/floor | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+8,6: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/suit_storage_unit/mining/eva | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+9,6: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+11,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+12,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+2,5: /turf/open/lava/smooth | /area/shuttle/escape
+3,5: /turf/open/lava/smooth | /area/shuttle/escape
+4,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+5,5: /obj/machinery/atmos_shield_gen/active{dir = 4} | /obj/machinery/atmos_shield_gen/active{dir = 8} | /obj/machinery/door/airlock/public/glass{name = "Mining Room"} | /obj/effect/mapping_helpers/airlock/access/all/supply/mining | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+8,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+9,5: /obj/machinery/door/airlock/public/glass{name = "Delivery Room"} | /obj/effect/mapping_helpers/airlock/access/all/supply/general | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+11,5: /turf/open/floor/engine | /area/shuttle/escape
+12,5: /turf/open/floor/engine | /area/shuttle/escape
+2,4: /turf/open/lava/smooth | /area/shuttle/escape
+3,4: /turf/open/lava/smooth | /area/shuttle/escape
+4,4: /obj/structure/marker_beacon/burgundy | /obj/structure/railing/wooden_fence{dir = 4} | /turf/open/misc/asteroid/basalt/lava | /area/shuttle/escape
+5,4: /obj/structure/flora/ash/cacti | /turf/open/misc/asteroid/basalt/lava | /area/shuttle/escape
+6,4: /obj/structure/flora/ash/fireblossom | /turf/open/misc/hay/lavaland | /area/shuttle/escape
+8,4: /obj/machinery/computer/cargo/express{dir = 4} | /obj/item/supplypod_beacon | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/extinguisher_cabinet/directional/west | /obj/machinery/light/directional/west | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+9,4: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,4: /obj/machinery/door/window/brigdoor/left/directional/east{req_access = list("cargo"); name = "Delivery Pen"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,4: /turf/open/floor/engine | /area/shuttle/escape
+12,4: /obj/machinery/light/floor | /turf/open/floor/engine | /area/shuttle/escape
+2,3: /turf/open/lava/smooth | /area/shuttle/escape
+3,3: /obj/structure/flora/ash/stem_shroom | /turf/open/misc/asteroid/basalt/lava | /area/shuttle/escape
+4,3: /obj/structure/railing/wooden_fence{dir = 4} | /turf/open/misc/asteroid/basalt/lava | /area/shuttle/escape
+5,3: /obj/effect/spawner/random/lavaland_mob/raptor | /turf/open/misc/hay/lavaland | /area/shuttle/escape
+6,3: /obj/structure/ore_container/food_trough/raptor_trough | /turf/open/misc/hay/lavaland | /area/shuttle/escape
+8,3: /obj/machinery/autolathe | /obj/effect/turf_decal/stripes/line | /obj/item/radio/intercom/directional/west | /obj/machinery/camera/autoname/directional/west | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+9,3: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,3: /obj/item/kirbyplants/random | /obj/structure/window/reinforced/plasma/spawner/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,3: /turf/open/floor/engine | /area/shuttle/escape
+12,3: /turf/open/floor/engine | /area/shuttle/escape
+4,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+7,2: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+8,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+3,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+7,1: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+8,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+11,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+12,1: /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape
+13,1: /turf/template_noop | /area/template_noop

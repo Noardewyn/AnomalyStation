@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M4a P5 (the lead): the card and ID card procs of P5's list (docs/ai/specs/m4a-ownership.md): the access and wildcard
 // procs, the equip and drop paths that give a worn or held card's access to its holder (COMSIG_MOB_RETRIEVE_ACCESS), the
 // label, the advanced card's overlays (the trim's department and job icons), the context tips. The bank account, the
-// holopay and money procs came with the economy (gaps P4a, D327); the chat icons (icon2html, getFlatIcon) are M9; the chameleon card came with
+// holopay and money procs came with the economy (gaps P4a, D327); the chameleon card came with
 // the syndicate campaign G1b (D316), the cardboard card comes after the core version; the prisoner and plainclothes cards are gaps J4.
 
 /*
@@ -299,16 +299,16 @@ public partial class obj_item_card_id : obj_item_card
     public override object get_id_examine_strings(mob user = null)
     {
         object dot = base.get_id_examine_strings(user);
-        // . += list("[icon2html(get_cached_flat_icon(), user, extra_classes = "hugeicon")]"): the card's picture in the chat line
-        Dm.Deferred("code/game/objects/items/cards_ids.dm:271", "get_id_examine_strings: icon2html of the card's flat icon (the 3D client's chat is text: the chat icons)");
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
         return dot;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:273
     public override object get_examine_icon(mob user = null)
     {
-        Dm.Deferred("code/game/objects/items/cards_ids.dm:274", "get_examine_icon: icon2html of the card's flat icon (the 3D client's chat is text: the chat icons)");
-        return null;
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        return icon2html(this, user);
     }
 
     /**
@@ -675,9 +675,7 @@ public partial class obj_item_card_id : obj_item_card
             object minor = null;
             if (Dm.truthy(registered_name) && Dm.truthy(registered_age) && registered_age < AGE_MINOR)
                 minor = I18n.T(" <b>(MINOR)</b>");
-            // GAP(lead): icon2html(src, viewers(user)) (__HELPERS/icons.dm), the card's picture in the chat line, is not
-            // declared (chat icons, M9); the line names the card without it.
-            user.visible_message(span_notice(I18n.T("[] shows you: [][].", user, name, minor)), span_notice(I18n.T("You show \\the [][].", name, minor)));
+            user.visible_message(span_notice(I18n.T("[] shows you: [] [][].", user, icon2html(this, viewers(user)), name, minor)), span_notice(I18n.T("You show \\the [][].", name, minor)));
         }
         // tg: code/game/objects/items/cards_ids.dm:571
         add_fingerprint(user);
@@ -2228,9 +2226,7 @@ public partial class obj_item_card_cardboard : obj_item_card
     {
         if (!Dm.truthy(await Adjacent(user)))
             return null;
-        // tg's icon2html(src, viewers(user)) puts the card's picture in the chat line: the 3D client's chat is text, so the line
-        // keeps only the card's name
-        user.visible_message(span_notice(I18n.T("[] shows you: [].", user, name)), span_notice(I18n.T("You show \\the [].", name)));
+        user.visible_message(span_notice(I18n.T("[] shows you: [] [].", user, icon2html(this, viewers(user)), name)), span_notice(I18n.T("You show \\the [].", name)));
         add_fingerprint(user);
         return null;
     }
@@ -2280,16 +2276,16 @@ public partial class obj_item_card_cardboard : obj_item_card
     public override object get_id_examine_strings(mob user = null)
     {
         object dot = base.get_id_examine_strings(user);
-        // . += list("[icon2html(get_cached_flat_icon(), user, extra_classes = "hugeicon")]"): the card's picture in the chat line
-        Dm.Deferred("code/game/objects/items/cards_ids.dm:2193", "get_id_examine_strings: icon2html of the cardboard card's flat icon (the 3D client's chat is text: the chat icons)");
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
         return dot;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:2195
     public override object get_examine_icon(mob user = null)
     {
-        Dm.Deferred("code/game/objects/items/cards_ids.dm:2196", "get_examine_icon: icon2html of the cardboard card's flat icon (the 3D client's chat is text: the chat icons)");
-        return null;
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        return icon2html(this, user);
     }
 
     // tg: code/game/objects/items/cards_ids.dm:2198

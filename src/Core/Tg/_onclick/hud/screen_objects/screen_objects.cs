@@ -248,9 +248,8 @@ public partial class atom_movable_screen_mov_intent : atom_movable_screen
     {
         if (!(user is mob_living))
             return;
-        // user.toggle_move_intent() (:550): GAP(P1, modules/mob/mob_movement.cs): /mob/proc/toggle_move_intent is not
-        // declared in this branch (the walk/run keybinding reaches tg's toggle through ClientSeam.ToggleMoveIntent).
-        Dm.NotTranslated("code/_onclick/hud/screen_objects/screen_objects.dm:550", "toggle: /mob/proc/toggle_move_intent (P1's mob_movement)");
+        // tg: code/_onclick/hud/screen_objects/screen_objects.dm:550
+        await user.toggle_move_intent();
     }
 }
 
@@ -795,6 +794,34 @@ public partial class atom_movable_screen_drop : atom_movable_screen
     {
         if (!IS_UNCONSCIOUS_OR_CRIT(usr))
             await usr.dropItemToGround(usr.get_active_held_item() as obj_item);
+        return null;
+    }
+}
+
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:415
+public partial class atom_movable_screen_floor_changer : atom_movable_screen
+{
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:423
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        var user = get_mob() as mob_living;
+        if (!Dm.eq(usr, user))
+            return null;
+
+        DmList modifiers = params2list(@params);
+        object mouse_position = text2num(LAZYACCESS(modifiers, Dm.truthy(vertical) ? ICON_Y : ICON_X));
+        // DEVIATION(DV793): the alternate look-only action depends on the unported living vertical camera procs.
+        if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)) && isliving(user))
+        {
+            to_chat(user, span_notice(I18n.T("Looking through another floor is unavailable.")));
+            return null;
+        }
+        if (Dm.num(mouse_position) > 16)
+        {
+            await hud.mymob.up();
+            return null;
+        }
+        await hud.mymob.down();
         return null;
     }
 }

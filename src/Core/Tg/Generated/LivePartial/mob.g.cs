@@ -68,19 +68,6 @@ public partial class mob_living_basic_bot_medbot
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:259
-public partial class mob_living_basic_mimic_copy
-{
-    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:304
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> animate_atom_living(mob_living owner = null)
-    {
-        Dm.Deferred("code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:304", "animate_atom_living: the staff of animation (magic projectiles) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/mob/dead/observer/observer.dm:7
 public partial class mob_dead_observer
 {

@@ -31,7 +31,7 @@ public partial class EscMenu : Control
     public Func<float> WindowScale;
     /// <summary>Sends a bug report (<c>PlaySession.BugReport</c>); false when nothing was sent.</summary>
     public Func<BugReportMessage, bool> SendBugReport;
-    /// <summary>The client's lines of a bug report: its version, OS, GPU, preset and window.</summary>
+    /// <summary>The client's lines of a bug report: its version, the machine, the preset, the window and the view.</summary>
     public Func<string> ClientInfo;
 
     private Func<string, bool, AudioStream> _streams;
@@ -139,6 +139,24 @@ public partial class EscMenu : Control
         Visible = true;
         Play(_oneShot, "sound/misc/escape_menu/esc_open.ogg", false);
         Act?.Invoke("opened", null);
+    }
+
+    /// <summary>The menu's "Create Admin Ticket" by key: the same act, only while the server says the player may (the entry is greyed out otherwise). Returns whether it was sent.</summary>
+    public bool CreateTicket()
+    {
+        if (!(_data.Get("canAdminHelp")?.Truthy ?? false))
+            return false;
+        Act?.Invoke("create_ticket", null);
+        return true;
+    }
+
+    /// <summary>The menu's "Character" entry by key: the same act, once the server's init has come (the entry is greyed out before). Returns whether it was sent.</summary>
+    public bool OpenCharacter()
+    {
+        if (Field("stationName") == null)
+            return false;
+        Act?.Invoke("character", null);
+        return true;
     }
 
     public void Close()

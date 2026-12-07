@@ -120,7 +120,7 @@ public static class DetectiveBoard
             {
                 Key = "look-" + evidence_ref,
                 Icon = evidence.Str("type") == "photo" ? "image" : "file-lines",
-                Text = evidence.Str("type") == "photo" ? "Photo" : evidence.Str("text"),
+                Text = evidence.Str("type") == "photo" ? "Photo" : HtmlText.ToPlain(evidence.Str("text")),
                 Fluid = true,
                 OnClick = () => c.Act("look_evidence", ("case_ref", case_ref), ("evidence_ref", evidence_ref)),
             }),

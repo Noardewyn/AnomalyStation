@@ -2787,9 +2787,9 @@ public partial class obj_effect_temp_visual_void_conduit_opening : obj_effect_te
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:342
-[DmPath("/obj/effect/temp_visual/teleporting_tornado"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_teleporting_tornado : obj_effect_temp_visual
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:342 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/teleporting_tornado")]
+public partial class obj_effect_temp_visual_teleporting_tornado
 {
     public obj_item_warp_whistle whistle; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:353
     public DmList pickedup_mobs; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:355
@@ -2835,9 +2835,9 @@ public partial class obj_effect_temp_visual_teleport_flux : obj_effect_temp_visu
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:295
-[DmPath("/obj/effect/temp_visual/wizard_rune"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_wizard_rune : obj_effect_temp_visual
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:295 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/wizard_rune")]
+public partial class obj_effect_temp_visual_wizard_rune
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:295
     public obj_effect_temp_visual_wizard_rune()
@@ -2855,7 +2855,7 @@ public partial class obj_effect_temp_visual_wizard_rune : obj_effect_temp_visual
 }
 
 // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:313
-[DmPath("/obj/effect/temp_visual/wizard_rune/drawing"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/wizard_rune/drawing"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_wizard_rune_drawing : obj_effect_temp_visual_wizard_rune
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:313
@@ -2867,7 +2867,7 @@ public partial class obj_effect_temp_visual_wizard_rune_drawing : obj_effect_tem
 }
 
 // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:323
-[DmPath("/obj/effect/temp_visual/wizard_rune/drawing/cheese"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/wizard_rune/drawing/cheese"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_wizard_rune_drawing_cheese : obj_effect_temp_visual_wizard_rune_drawing
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:323
@@ -2878,7 +2878,7 @@ public partial class obj_effect_temp_visual_wizard_rune_drawing_cheese : obj_eff
 }
 
 // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:318
-[DmPath("/obj/effect/temp_visual/wizard_rune/failed"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/wizard_rune/failed"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_wizard_rune_failed : obj_effect_temp_visual_wizard_rune
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:318
@@ -2890,7 +2890,7 @@ public partial class obj_effect_temp_visual_wizard_rune_failed : obj_effect_temp
 }
 
 // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:327
-[DmPath("/obj/effect/temp_visual/wizard_rune/failed/cheese"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/temp_visual/wizard_rune/failed/cheese"), DmGeneratedOnly]
 public partial class obj_effect_temp_visual_wizard_rune_failed_cheese : obj_effect_temp_visual_wizard_rune_failed
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_ritual.dm:327
@@ -2900,9 +2900,9 @@ public partial class obj_effect_temp_visual_wizard_rune_failed_cheese : obj_effe
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:391
-[DmPath("/obj/effect/temp_visual/delayed_mob_portal"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_delayed_mob_portal : obj_effect_temp_visual
+// tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:391 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/delayed_mob_portal")]
+public partial class obj_effect_temp_visual_delayed_mob_portal
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:391
     public obj_effect_temp_visual_delayed_mob_portal()
@@ -2911,9 +2911,9 @@ public partial class obj_effect_temp_visual_delayed_mob_portal : obj_effect_temp
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:244
-[DmPath("/obj/effect/temp_visual/immortality_blast"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_immortality_blast : obj_effect_temp_visual
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:244 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/immortality_blast")]
+public partial class obj_effect_temp_visual_immortality_blast
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:244
     public obj_effect_temp_visual_immortality_blast()
@@ -2928,9 +2928,9 @@ public partial class obj_effect_temp_visual_immortality_blast : obj_effect_temp_
     }
 }
 
-// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:261
-[DmPath("/obj/effect/temp_visual/immortality_pulse"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_immortality_pulse : obj_effect_temp_visual
+// tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:261 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/immortality_pulse")]
+public partial class obj_effect_temp_visual_immortality_pulse
 {
     // tg: code/modules/antagonists/wizard/grand_ritual/finales/immortality.dm:261
     public obj_effect_temp_visual_immortality_pulse()
@@ -3209,9 +3209,9 @@ public partial class obj_effect_temp_visual_slippery_ice
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:40
-[DmPath("/obj/effect/temp_visual/leaper_projectile_impact"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_leaper_projectile_impact : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:40 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/leaper_projectile_impact")]
+public partial class obj_effect_temp_visual_leaper_projectile_impact
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:40
     public obj_effect_temp_visual_leaper_projectile_impact()
@@ -3224,9 +3224,9 @@ public partial class obj_effect_temp_visual_leaper_projectile_impact : obj_effec
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:156
-[DmPath("/obj/effect/temp_visual/blood_drop_rising"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_blood_drop_rising : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:156 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/blood_drop_rising")]
+public partial class obj_effect_temp_visual_blood_drop_rising
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:156
     public obj_effect_temp_visual_blood_drop_rising()
@@ -3239,9 +3239,9 @@ public partial class obj_effect_temp_visual_blood_drop_rising : obj_effect_temp_
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:167
-[DmPath("/obj/effect/temp_visual/blood_drop_falling"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_blood_drop_falling : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:167 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/blood_drop_falling")]
+public partial class obj_effect_temp_visual_blood_drop_falling
 {
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:167
     public obj_effect_temp_visual_blood_drop_falling()
@@ -3495,9 +3495,9 @@ public partial class obj_effect_temp_visual_emerging_ground_spike_tendril_chaser
     public obj_effect_temp_visual_effect_trail_tendril_chaser spawner; // tg: code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:289
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:131
-[DmPath("/obj/effect/temp_visual/rising_rocket"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_rising_rocket : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:131 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/rising_rocket")]
+public partial class obj_effect_temp_visual_rising_rocket
 {
     // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:131
     public obj_effect_temp_visual_rising_rocket()
@@ -3510,9 +3510,9 @@ public partial class obj_effect_temp_visual_rising_rocket : obj_effect_temp_visu
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:143
-[DmPath("/obj/effect/temp_visual/falling_rocket"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_falling_rocket : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:143 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/falling_rocket")]
+public partial class obj_effect_temp_visual_falling_rocket
 {
     public float explosion_radius = 2; // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:150
     public float explosion_damage = 100; // tg: code/modules/mob/living/basic/minebots/minebot_abilities.dm:152
@@ -3546,9 +3546,9 @@ public partial class obj_effect_temp_visual_minebot_target : obj_effect_temp_vis
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91
-[DmPath("/obj/effect/temp_visual/cybersun_ai_core_death"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_cybersun_ai_core_death : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/cybersun_ai_core_death")]
+public partial class obj_effect_temp_visual_cybersun_ai_core_death
 {
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:91
     public obj_effect_temp_visual_cybersun_ai_core_death()
@@ -3559,9 +3559,9 @@ public partial class obj_effect_temp_visual_cybersun_ai_core_death : obj_effect_
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:143
-[DmPath("/obj/effect/temp_visual/lightning_strike"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_lightning_strike : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:143 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/lightning_strike")]
+public partial class obj_effect_temp_visual_lightning_strike
 {
     public float zap_damage = 26; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:149
     public DmList damage_blacklist_typecache; // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:151
@@ -3584,9 +3584,9 @@ public partial class obj_effect_temp_visual_lightning_strike : obj_effect_temp_v
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173
-[DmPath("/obj/effect/temp_visual/lightning_strike_zap"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_lightning_strike_zap : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/lightning_strike_zap")]
+public partial class obj_effect_temp_visual_lightning_strike_zap
 {
     // tg: code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:173
     public obj_effect_temp_visual_lightning_strike_zap()
@@ -3646,9 +3646,9 @@ public partial class obj_effect_temp_visual_lesser_carp_rift_dissipating
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:90
-[DmPath("/obj/effect/temp_visual/meteor_heart_death"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_meteor_heart_death : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:90 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/meteor_heart_death")]
+public partial class obj_effect_temp_visual_meteor_heart_death
 {
     public datum_looping_sound_heartbeat soundloop; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart.dm:96
 
@@ -3663,9 +3663,9 @@ public partial class obj_effect_temp_visual_meteor_heart_death : obj_effect_temp
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:50
-[DmPath("/obj/effect/temp_visual/thrusting_spines"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_thrusting_spines : obj_effect_temp_visual
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:50 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/thrusting_spines")]
+public partial class obj_effect_temp_visual_thrusting_spines
 {
     public float? active = 0; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:55
     public float impale_damage = 10; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/spine_traps.dm:57

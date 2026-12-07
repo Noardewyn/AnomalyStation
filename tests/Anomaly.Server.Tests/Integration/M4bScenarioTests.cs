@@ -296,7 +296,12 @@ public class M4bScenarioTests
         double sirenNear = TgVolume(30, Distance(At(w, me).X, At(w, me).Y, DoorX, DoorY));
         Assert.All(sirenP, e => Assert.True(e.Muffle > 0, "a siren heard in the thin air is muffled"));
         Assert.All(sirenP, e => Assert.InRange(e.Volume, HalfUnits(sirenNear * (1 - e.Muffle / 255.0)) - 1, HalfUnits(sirenNear * (1 - e.Muffle / 255.0)) + 1));
-        Assert.Contains(sirenP, e => e.Muffle == 255 && e.Volume == 0);
+        // the siren is a sound token (sound_token.dm): one play, then updates on its channel. The vacuum silences it, no volume and
+        // full muffle; once the vacuum knocks the engineer out, set_stat's TRAIT_DEAF has the token mute it for him (sound_token.dm:156)
+        List<SoundEvent> sirenChannel = earP.Heard.Where(h => h.Tick >= breached && h.E.Channel == sirenP[0].Channel).Select(h => h.E).ToList();
+        Log("engineer", sirenChannel.Skip(1));
+        bool deaf = In(w, () => HAS_TRAIT(me, Defines.TRAIT_DEAF));
+        Assert.Contains(sirenChannel, e => e.Muffle == 255 && (deaf ? e.Kind == SoundKind.Update && e.Mute : e.Volume == 0));
 
         // ---- 3. The engineer suffocates and the low pressure hurts him; his HUD shows it.
         float oxy = In(w, () => Dm.num(me.get_oxy_loss())), brute = In(w, () => Dm.num(me.get_brute_loss()));
@@ -486,9 +491,14 @@ public class M4bScenarioTests
                 return;
             }
             (int X, int Y) me2 = At(w, other);
-            (int X, int Y) burning = In(w, () => Dm.each_cast<obj_effect_hotspot>(SSair.hotspots).Select(h => ((int)h.x, (int)h.y))
-                .OrderBy(c => Distance(c.Item1, c.Item2, me2.X, me2.Y)).First());
-            Assert.True(q.Session.Click(new ClickTarget(TargetKind.Turf, 0, burning.X, burning.Y, 1), ClickButton.Left, ClickModifiers.None));
+            // only a hotspot within tg's view range (7 tiles): the server refuses a click farther out, so a hotspot burning
+            // elsewhere on the station at the same time would be a spray counted that never happens
+            (int X, int Y)? burning = In(w, () => Dm.each_cast<obj_effect_hotspot>(SSair.hotspots).Select(h => ((int)h.x, (int)h.y))
+                .Where(c => Math.Max(Math.Abs(c.Item1 - me2.X), Math.Abs(c.Item2 - me2.Y)) <= 7)
+                .OrderBy(c => Distance(c.Item1, c.Item2, me2.X, me2.Y)).Select(c => ((int X, int Y)?)c).FirstOrDefault());
+            if (burning is not { } target)
+                return;
+            Assert.True(q.Session.Click(new ClickTarget(TargetKind.Turf, 0, target.X, target.Y, 1), ClickButton.Left, ClickModifiers.None));
             sprays++;
         }
 
@@ -513,6 +523,11 @@ public class M4bScenarioTests
         Assert.Equal(0, SeenHotspots(w, replicaQ)); // the hotspots go from the listener's client too
         int wet = Math.Min(sprays, 20); // a click on an empty extinguisher sprays nothing and is silent
         Assert.Equal(100f - 5f * wet, waterAtOut, 0.01f); // each spray: five puffs of one unit (extinguisher.dm:330)
+        // The last spray can put the fire out: the loop above then ends in the tick the server plays its sound, before the
+        // listener's client has received it. Whether that happens depends on where SSair's fire ticks fall, so give the
+        // sound up to a second to arrive.
+        for (int t = 0; t < Second && earQ.Plays(SpraySound, fired).Count < wet; t++)
+            w.Run(1);
         List<SoundEvent> spraySounds = earQ.Plays(SpraySound, fired);
         Log("listener", spraySounds.Take(2));
         Assert.Equal(wet, spraySounds.Count); // extinguisher.dm:301 playsound(src.loc, 'sound/effects/extinguish.ogg', 75, TRUE, -3)

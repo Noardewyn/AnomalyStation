@@ -1941,9 +1941,9 @@ public partial class obj_effect_mapping_helpers_atom_injector_component_injector
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:801
-[DmPath("/obj/effect/mapping_helpers/atom_injector/element_injector"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_atom_injector_element_injector : obj_effect_mapping_helpers_atom_injector
+// tg: code/modules/mapping/mapping_helpers.dm:801 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/atom_injector/element_injector")]
+public partial class obj_effect_mapping_helpers_atom_injector_element_injector
 {
     public Type element_type; // tg: code/modules/mapping/mapping_helpers.dm:804
     public DmList element_args; // tg: code/modules/mapping/mapping_helpers.dm:806
@@ -2164,9 +2164,9 @@ public partial class obj_effect_mapping_helpers_burnt_floor
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1298
-[DmPath("/obj/effect/mapping_helpers/broken_machine"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_broken_machine : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1298 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/broken_machine")]
+public partial class obj_effect_mapping_helpers_broken_machine
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1298
     public obj_effect_mapping_helpers_broken_machine()

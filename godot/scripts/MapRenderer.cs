@@ -799,9 +799,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         ModelEntry variant = _models.Catalog.FindVisualVariant(_replica.ResolveResource(entry.Icon), record.SeenState, ModelOverlayStates(record, entry), state);
         if (variant == null)
             return false;
+        bool shown = record.VisualOverlays.ContainsValue(state);
         record.VisualOverlays[visualId] = state;
-        if (variant != record.Model)
-            Rebuild(record); // a second visual of the same state (pressed again while it shows) is drawn by the model already there
+        // a second visual of the same state (pressed again while it shows) is drawn by the model already there; a part of this model drawn with the
+        // visual's state (a toilet's flush) needs the model built again
+        if (variant != record.Model || !shown)
+            Rebuild(record);
         return true;
     }
 
@@ -849,7 +852,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     // A visual (NetField.VisHost) is drawn on its host by the entity layer, never batched: one present at the join (the cryo cell's occupant, M8x) was planned as a prop of its own.
     // DV416: a thing in free motion or resting off its tile's middle is drawn where its motion puts it, not planned on its tile
-    private static bool IsStaticCandidate(ReplicaEntity e) => !e.IsVisual && e.State.Flight.IsNone && StaticPropRule.IsCandidate(e.TypePath, e.HasPos);
+    private static bool IsStaticCandidate(ReplicaEntity e, bool inFlight = false)
+        => !e.IsVisual && (inFlight || e.State.Flight.IsNone) && StaticPropRule.IsCandidate(e.TypePath, e.HasPos);
 
     private PlanEntity ToPlan(ReplicaEntity e)
     {
@@ -870,7 +874,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     public bool OnSpawned(ReplicaEntity entity)
     {
-        if (_atlas == null || !IsStaticCandidate(entity))
+        // DV416: a thing that appears in flight (a table's frame thrown out of the table a blast broke) is the batch's when a model draws it, carried
+        // along the flight by Scan as a thrown model is; a picture is the entity layer's from the start (the end of this method)
+        if (_atlas == null || !IsStaticCandidate(entity, inFlight: true))
             return false;
         // DV916: a blob tile is the carpet's; the core, a node, a factory and a resource blob also stand as their sprite on it
         if (_carpet != null && _carpet.Track(entity))
@@ -906,7 +912,13 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             RedrawBorderWindowsAround(p.X, p.Y, p.Z, except: entity.Id);
         if (placed.Kind == PlacedKind.Piece && placed.Shape == RenderKind.Table)
             ReplaceOnTable((p.X, p.Y, p.Z), entity.Id);
-        return Claim(_records[entity.Id], misses);
+        StaticRecord record = _records[entity.Id];
+        if (!Claim(record, misses))
+            return false;
+        if (entity.State.Flight.IsNone || record.Model != null || _awaitingIcons.Contains(record))
+            return true;
+        RemoveRecord(record);
+        return false;
     }
 
     // An entity whose picture could not be composed (its icon is missing) is not the batch's: the layer draws it as a node with its placeholder,
@@ -1924,7 +1936,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Transform = onDesk ? DeskTransform(origin, yaw, parts[0].Mesh)
                     : lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
-                    record.IsDoor ? record.Door.Open : byState ? record.ClosetOpen : 0f),
+                    record.IsDoor ? record.Door.Open : byState || hinged ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader)
                 Custom = new Color(picture % 2048, picture / 2048, 0, shaded ? 2 : 1),
                 Mesh = mesh,
@@ -2561,7 +2573,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     if (!_carried.Contains(record) || StaticPropRule.HasMoved(record.Cell, s.X, s.Y, s.Z))
                         Carry(record, s);
                 }
-                else
+                else if (!_awaitingIcons.Contains(record)) // (one whose model's textures still decode waits for them)
                     (moved ??= new List<StaticRecord>()).Add(record);
                 continue;
             }
@@ -2947,6 +2959,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>True when a 3D model draws the static thing (its way to face is the model's turn; a picture's is one of its sides).</summary>
     public bool DrawnByModel(long entityId) => _records.TryGetValue(entityId, out StaticRecord record) && (record.Model != null || record.ModelOverride != null);
 
+    /// <summary>The third-person camera stops short of the cell: a wall, a full-tile window, a closed opaque door; outside the map too.</summary>
+    public bool StopsCamera(int x, int y, int z) => IsClosedAt(x, y, z) || _plan != null && _plan.Index.Windows.Contains((x, y, z)) || _replica == null || _replica.IsOpaque(x, y, z);
+
     /// <summary>D325: true when a level stands on level <paramref name="z"/>.</summary>
     public bool LevelAbove(int z) => _replica != null && z >= 1 && z < _levels && _replica.IsLinkedBelow(z + 1);
 
@@ -3062,8 +3077,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     // 2026-10-14: they could not be aimed at, clicked or deleted).
                     if (_textures != null && _tables != null && _textures.TryGet(_tables, Look(record), p.Dir, 0, out ComposedRaster flat, out _))
                     {
-                        SpriteRect rect = SpriteRect.OfFlat(flat.Image.Width, flat.Image.Height, flat.OriginX, flat.OriginY).Times(p.Scale);
-                        into.Add(PickShape.FlatPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, cx + p.OffsetX, cy + p.OffsetY, p.Height + 0.004, rect, flat.Image, flat.OriginX, flat.OriginY));
+                        _replica.TryGetAppearance(record.Entity?.State.Appearance ?? p.Appearance, out AppearanceEntry floorLook);
+                        into.Add(PickShape.FloorDecal(p, cx, cy, flat, record.Entity?.TypePath, floorLook));
                     }
                     break;
                 default:

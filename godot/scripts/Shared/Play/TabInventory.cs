@@ -290,32 +290,45 @@ public static class TabInventory
     }
 
     /// <summary>
-    /// What the HUD pick gets for the own sprite: only its 32 x 32 icon square of the composed <paramref name="picture"/> (its icon square's lower left
-    /// corner at <paramref name="originX"/>, <paramref name="originY"/>), as a raster of that square alone, since the panel draws the sprite cut to
-    /// that square. Reported over the sprite's square with origin (0, 0), a point outside the square is no click on the sprite, and inside it the icon
-    /// pixel is that of the pixel drawn there (a picture larger than the square, a big hat or a long held item, is never clamped to its edge). Pixels
-    /// of the square the picture does not cover are transparent. Null without a picture.
+    /// Where the whole composed <paramref name="picture"/> (its icon square's lower left corner at <paramref name="originX"/>,
+    /// <paramref name="originY"/>) is drawn for the sprite's <paramref name="square"/>, so every opaque pixel of it stands inside the square: as
+    /// <see cref="ScreenLoc.FitIcon"/> places it where it already does, moved by whole tg pixels where its opaque pixels reach past the square (a
+    /// species set higher or lower in its icon, a hat), and made smaller only where they are larger than the square (a whole number of screen pixels
+    /// per tg pixel while that is at least 1). <see cref="ScreenLoc.FitIcon"/>'s place for a picture with no opaque pixel.
     /// </summary>
-    public static Raster SpritePick(Raster picture, int originX, int originY)
+    public static HudRect FitWhole(in HudRect square, Raster picture, int originX, int originY)
     {
-        if (picture == null)
-            return null;
-        const int side = AppearanceCompositor.DefaultIconSize;
-        var square = new Raster(side, side);
-        for (int iy = 1; iy <= side; iy++)
-        {
-            int fromBottom = originY + iy - 1;
-            if (fromBottom < 0 || fromBottom >= picture.Height)
-                continue;
-            int from = (picture.Height - 1 - fromBottom) * picture.Width, to = (side - iy) * side;
-            for (int ix = 1; ix <= side; ix++)
+        HudRect icon = ScreenLoc.FitIcon(square, picture.Width, picture.Height, originX, originY);
+        // the opaque pixels' bounds: columns from the left, rows from the top of the picture
+        int left = int.MaxValue, right = -1, top = int.MaxValue, bottom = -1;
+        for (int row = 0; row < picture.Height; row++)
+            for (int col = 0; col < picture.Width; col++)
             {
-                int col = originX + ix - 1;
-                if (col >= 0 && col < picture.Width)
-                    Array.Copy(picture.Pixels, (from + col) * 4, square.Pixels, (to + ix - 1) * 4, 4);
+                if (picture.Pixels[(row * picture.Width + col) * 4 + 3] < BillboardMath.PickAlpha)
+                    continue;
+                (left, right, top, bottom) = (Math.Min(left, col), Math.Max(right, col), Math.Min(top, row), Math.Max(bottom, row));
             }
-        }
-        return square;
+        if (right < 0)
+            return icon;
+        float k = icon.Width / picture.Width, w = right - left + 1, h = bottom - top + 1;
+        float fit = Math.Min(k, Math.Min(square.Width / w, square.Height / h));
+        if (fit < k)
+            k = fit >= 1f ? MathF.Floor(fit) : fit;
+        // the picture at scale k centred on the square's centre as FitIcon centres it, then moved by whole tg pixels until its opaque pixels are inside
+        float x = MathF.Round(square.Left + square.Width / 2f - (originX + 16f) * k), y = MathF.Round(square.Bottom - square.Height / 2f - (picture.Height - originY - 16f) * k);
+        float shiftX = Shift(x + left * k, x + (right + 1) * k, square.Left, square.Right, k);
+        float shiftY = Shift(y + top * k, y + (bottom + 1) * k, square.Top, square.Bottom, k);
+        return new HudRect(x + shiftX, y + shiftY, picture.Width * k, picture.Height * k);
+    }
+
+    // How far a span from `low` to `high` moves to stand between `min` and `max`, in whole steps of `step` where it fits after them.
+    private static float Shift(float low, float high, float min, float max, float step)
+    {
+        if (low < min)
+            return Math.Min(MathF.Ceiling((min - low) / step) * step, max - high);
+        if (high > max)
+            return Math.Max(-MathF.Ceiling((high - max) / step) * step, min - low);
+        return 0f;
     }
 
     /// <summary>

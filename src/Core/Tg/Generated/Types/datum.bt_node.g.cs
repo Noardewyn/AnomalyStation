@@ -180,9 +180,9 @@ public partial class datum_bt_node_ai_behavior_befriend_target
     public float forget_target = 1; // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/befriend_target.dm:5
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:135
-[DmPath("/datum/bt_node/ai_behavior/befriend_target/check_ally"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_befriend_target_check_ally : datum_bt_node_ai_behavior_befriend_target { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:135 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/befriend_target/check_ally")]
+public partial class datum_bt_node_ai_behavior_befriend_target_check_ally { }
 
 // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/call_reinforcements.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/bt_node/ai_behavior/call_reinforcements")]
@@ -1283,9 +1283,9 @@ public partial class datum_bt_node_ai_behavior_find_mineral_wall
 [DmPath("/datum/bt_node/ai_behavior/find_mineral_wall/mook")]
 public partial class datum_bt_node_ai_behavior_find_mineral_wall_mook { }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:33
-[DmPath("/datum/bt_node/ai_behavior/find_mineral_wall/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_find_mineral_wall_minebot : datum_bt_node_ai_behavior_find_mineral_wall { }
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:33 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/find_mineral_wall/minebot")]
+public partial class datum_bt_node_ai_behavior_find_mineral_wall_minebot { }
 
 // tg: code/datums/ai/generic_behaviors/mine_walls.dm:35 (the var block of a hand-written class)
 [DmPath("/datum/bt_node/ai_behavior/mine_wall")]
@@ -2261,9 +2261,9 @@ public partial class datum_bt_node_ai_behavior_find_deposit_position
     public string destination_key = "BB_deposit_position"; // tg: code/modules/mob/living/basic/lavaland/mook/mook_bt.dm:79
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:43
-[DmPath("/datum/bt_node/ai_behavior/minebot_mine_turf"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_minebot_mine_turf : datum_bt_node_ai_behavior
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:43 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/minebot_mine_turf")]
+public partial class datum_bt_node_ai_behavior_minebot_mine_turf
 {
     public string target_key = "target_mineral_turf"; // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:44
 
@@ -2274,9 +2274,9 @@ public partial class datum_bt_node_ai_behavior_minebot_mine_turf : datum_bt_node
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:73
-[DmPath("/datum/bt_node/ai_behavior/send_sos_message"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_send_sos_message : datum_bt_node_ai_behavior
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:73 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/send_sos_message")]
+public partial class datum_bt_node_ai_behavior_send_sos_message
 {
     public string target_key = "nearby_dead_miner"; // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:74
 
@@ -2287,9 +2287,9 @@ public partial class datum_bt_node_ai_behavior_send_sos_message : datum_bt_node_
     }
 }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:96
-[DmPath("/datum/bt_node/ai_behavior/repair_drone"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_repair_drone : datum_bt_node_ai_behavior
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:96 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/repair_drone")]
+public partial class datum_bt_node_ai_behavior_repair_drone
 {
     public string target_key = "defend_drone"; // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:96
     public float repair_threshold = 0.75f; // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:97
@@ -2299,9 +2299,9 @@ public partial class datum_bt_node_ai_behavior_repair_drone : datum_bt_node_ai_b
 [DmPath("/datum/bt_node/ai_behavior/collect_ore"), DmGeneratedOnly]
 public partial class datum_bt_node_ai_behavior_collect_ore : datum_bt_node_ai_behavior { }
 
-// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:116
-[DmPath("/datum/bt_node/ai_behavior/collect_ore/minebot"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_collect_ore_minebot : datum_bt_node_ai_behavior_collect_ore
+// tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:116 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/collect_ore/minebot")]
+public partial class datum_bt_node_ai_behavior_collect_ore_minebot
 {
     public string target_key = "BB_ore_target"; // tg: code/modules/mob/living/basic/minebots/minebot_ai.dm:116
 }
@@ -2557,9 +2557,9 @@ public partial class datum_bt_node_ai_behavior_relay_message
     public float length_of_message = 4; // tg: code/modules/mob/living/basic/space_fauna/hivebot/hivebot_behavior.dm:12
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11
-[DmPath("/datum/bt_node/ai_behavior/meteor_heart_deaggro"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_meteor_heart_deaggro : datum_bt_node_ai_behavior
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/meteor_heart_deaggro")]
+public partial class datum_bt_node_ai_behavior_meteor_heart_deaggro
 {
     public float deaggro_delay = 100; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:11
     public object timerid; // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_heart_ai.dm:12

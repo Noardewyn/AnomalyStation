@@ -1,0 +1,702 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/cyborg_mothership.dmm tg 1d99bd7f
+size 50 50 1
+chunk 32
+default /turf/template_noop | /area/space
+
+[chunk 1 1 1]
+6,32: /turf/closed/mineral/random | /area/space
+7,32: /turf/closed/mineral/random | /area/space
+8,32: /mob/living/basic/hivebot | /turf/open/misc/asteroid/airless | /area/space
+9,32: /turf/closed/mineral/random | /area/space
+10,32: /turf/closed/mineral/random | /area/space
+11,32: /turf/closed/mineral/random/high_chance | /area/space
+12,32: /turf/closed/mineral/random/high_chance | /area/space
+13,32: /turf/closed/mineral/random | /area/space
+14,32: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+27,32: /obj/docking_port/stationary/cyborg_mothership | /turf/template_noop | /area/space
+6,31: /turf/closed/mineral/random | /area/space
+7,31: /turf/closed/mineral/random | /area/space
+8,31: /turf/open/misc/asteroid/airless | /area/space
+9,31: /turf/closed/mineral/random | /area/space
+10,31: /turf/closed/mineral/random | /area/space
+11,31: /turf/closed/mineral/random/high_chance | /area/space
+12,31: /turf/closed/mineral/random/high_chance | /area/space
+13,31: /turf/closed/mineral/random | /area/space
+14,31: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+6,30: /turf/closed/mineral/random | /area/space
+7,30: /obj/structure/ore_box | /turf/open/misc/asteroid/airless | /area/space
+8,30: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+9,30: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+10,30: /turf/closed/mineral/random | /area/space
+11,30: /turf/closed/mineral/random | /area/space
+12,30: /turf/closed/mineral/random | /area/space
+13,30: /turf/closed/mineral/random | /area/space
+14,30: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+6,29: /turf/closed/mineral/random | /area/space
+7,29: /obj/effect/decal/remains/human | /turf/open/misc/asteroid/airless | /area/space
+8,29: /obj/item/pickaxe | /turf/open/misc/asteroid/airless | /area/space
+9,29: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+10,29: /turf/closed/mineral/random | /area/space
+11,29: /turf/closed/mineral/random | /area/space
+12,29: /turf/closed/mineral/random | /area/space
+13,29: /turf/closed/mineral/random | /area/space
+14,29: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+6,28: /turf/closed/mineral/random/high_chance | /area/space
+7,28: /turf/open/misc/asteroid/airless | /area/space
+8,28: /obj/effect/spawner/random/trash/grime | /turf/open/misc/asteroid/airless | /area/space
+9,28: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+10,28: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+11,28: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+12,28: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+13,28: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+14,28: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/gibs/robot_debris/old | /turf/open/misc/asteroid/airless | /area/space
+8,27: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+9,27: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+10,27: /turf/open/misc/asteroid/airless | /area/space
+11,27: /turf/closed/mineral/random | /area/space
+12,27: /turf/closed/mineral/random | /area/space
+13,27: /turf/closed/mineral/random | /area/space
+10,26: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+11,26: /turf/closed/mineral/random | /area/space
+12,26: /turf/closed/mineral/random | /area/space
+13,26: /turf/closed/mineral/random | /area/space
+14,26: /turf/closed/mineral/random | /area/space
+15,26: /turf/closed/mineral/random | /area/space
+10,25: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+11,25: /turf/closed/mineral/random | /area/space
+12,25: /turf/closed/mineral/random | /area/space
+10,24: /turf/open/misc/asteroid/airless | /area/space
+11,24: /turf/closed/mineral/random | /area/space
+12,24: /turf/closed/mineral/random | /area/space
+7,23: /turf/closed/mineral/random | /area/space
+8,23: /turf/closed/mineral/random | /area/space
+10,23: /obj/item/bodypart/arm/right/robot | /turf/open/misc/asteroid/airless | /area/space
+11,23: /turf/closed/mineral/random | /area/space
+12,23: /turf/closed/mineral/random | /area/space
+8,22: /turf/closed/mineral/random | /area/space
+9,22: /turf/closed/mineral/random | /area/space
+10,22: /turf/open/misc/asteroid/airless | /area/space
+11,22: /turf/closed/mineral/random | /area/space
+12,22: /turf/closed/mineral/random | /area/space
+13,22: /turf/closed/mineral/random | /area/space
+14,22: /turf/closed/mineral/random/high_chance | /area/space
+7,21: /turf/closed/mineral/random | /area/space
+8,21: /turf/closed/mineral/random | /area/space
+9,21: /turf/closed/mineral/random | /area/space
+10,21: /turf/open/misc/asteroid/airless | /area/space
+11,21: /turf/closed/mineral/random | /area/space
+12,21: /turf/closed/mineral/random | /area/space
+6,20: /turf/closed/mineral/random | /area/space
+7,20: /turf/closed/mineral/random | /area/space
+8,20: /turf/closed/mineral/random | /area/space
+9,20: /turf/closed/mineral/random | /area/space
+10,20: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid/airless | /area/space
+11,20: /turf/closed/mineral/random | /area/space
+5,19: /turf/closed/mineral/random | /area/space
+8,19: /turf/closed/mineral/random/high_chance | /area/space
+9,19: /turf/closed/mineral/random/high_chance | /area/space
+10,19: /turf/closed/mineral/random/high_chance | /area/space
+11,19: /turf/closed/mineral/random | /area/space
+12,19: /turf/closed/mineral/random | /area/space
+13,19: /turf/closed/mineral/random | /area/space
+14,19: /turf/closed/mineral/random | /area/space
+9,18: /turf/closed/mineral/random/high_chance | /area/space
+10,18: /turf/closed/mineral/random | /area/space
+11,18: /turf/closed/mineral/random | /area/space
+12,18: /turf/closed/mineral/random | /area/space
+13,18: /turf/closed/mineral/random | /area/space
+14,18: /turf/closed/mineral/random | /area/space
+12,17: /turf/closed/mineral/random | /area/space
+13,17: /turf/closed/mineral/random | /area/space
+11,16: /turf/closed/mineral/random | /area/space
+12,16: /turf/closed/mineral/random | /area/space
+13,16: /turf/closed/mineral/random | /area/space
+14,16: /turf/closed/mineral/random | /area/space
+15,16: /turf/closed/mineral/random | /area/space
+11,15: /turf/closed/mineral/random | /area/space
+12,15: /turf/closed/mineral/random | /area/space
+13,15: /turf/closed/mineral/random | /area/space
+14,15: /turf/closed/mineral/random | /area/space
+15,15: /turf/closed/mineral/random | /area/space
+16,15: /turf/closed/mineral/random/high_chance | /area/space
+10,14: /turf/closed/mineral/random/high_chance | /area/space
+11,14: /turf/closed/mineral/random | /area/space
+12,14: /turf/closed/mineral/random | /area/space
+13,14: /turf/closed/mineral/random | /area/space
+14,14: /turf/closed/mineral/random | /area/space
+11,13: /turf/closed/mineral/random | /area/space
+12,13: /turf/closed/mineral/random | /area/space
+13,13: /turf/closed/mineral/random | /area/space
+14,13: /turf/closed/mineral/random | /area/space
+10,12: /turf/closed/mineral/random/high_chance | /area/space
+11,12: /turf/closed/mineral/random | /area/space
+12,12: /turf/closed/mineral/random | /area/space
+13,12: /turf/closed/mineral/random | /area/space
+14,12: /turf/closed/mineral/random | /area/space
+15,12: /turf/closed/mineral/random | /area/space
+9,11: /turf/closed/mineral/random | /area/space
+10,11: /turf/closed/mineral/random | /area/space
+11,11: /turf/closed/mineral/random | /area/space
+12,11: /turf/closed/mineral/random | /area/space
+9,10: /turf/closed/mineral/random/high_chance | /area/space
+11,10: /turf/closed/mineral/random | /area/space
+12,10: /turf/closed/mineral/random | /area/space
+13,10: /turf/closed/mineral/random/high_chance | /area/space
+
+[chunk 33 1 1]
+38,32: /turf/closed/mineral/random | /area/space
+39,32: /turf/closed/mineral/random | /area/space
+40,32: /turf/closed/mineral/random/high_chance | /area/space
+41,32: /turf/closed/mineral/random/high_chance | /area/space
+42,32: /turf/closed/mineral/random | /area/space
+43,32: /turf/open/misc/asteroid/airless | /area/space
+44,32: /turf/open/misc/asteroid/airless | /area/space
+45,32: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid/airless | /area/space
+46,32: /turf/closed/mineral/random | /area/space
+47,32: /turf/closed/mineral/random/high_chance | /area/space
+38,31: /turf/closed/mineral/random | /area/space
+39,31: /turf/closed/mineral/random | /area/space
+40,31: /turf/closed/mineral/random | /area/space
+41,31: /turf/closed/mineral/random | /area/space
+42,31: /turf/closed/mineral/random | /area/space
+43,31: /turf/open/misc/asteroid/airless | /area/space
+44,31: /turf/closed/mineral/random | /area/space
+45,31: /turf/closed/mineral/random | /area/space
+46,31: /turf/closed/mineral/random/high_chance | /area/space
+40,30: /turf/closed/mineral/random | /area/space
+41,30: /turf/closed/mineral/random | /area/space
+42,30: /turf/closed/mineral/random | /area/space
+43,30: /obj/item/bodypart/leg/left/robot | /turf/open/misc/asteroid/airless | /area/space
+44,30: /turf/closed/mineral/random | /area/space
+45,30: /turf/closed/mineral/random | /area/space
+46,30: /turf/closed/mineral/random | /area/space
+47,30: /turf/closed/mineral/random/high_chance | /area/space
+42,29: /turf/closed/mineral/random | /area/space
+43,29: /mob/living/basic/hivebot/range | /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+44,29: /turf/closed/mineral/random | /area/space
+45,29: /turf/closed/mineral/random | /area/space
+46,29: /turf/closed/mineral/random | /area/space
+47,29: /turf/closed/mineral/random/high_chance | /area/space
+43,28: /turf/open/misc/asteroid/airless | /area/space
+44,28: /turf/closed/mineral/random | /area/space
+46,28: /turf/closed/mineral/random | /area/space
+47,28: /turf/closed/mineral/random/high_chance | /area/space
+48,28: /turf/closed/mineral/random/high_chance | /area/space
+49,28: /turf/closed/mineral/random | /area/space
+43,27: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+44,27: /turf/closed/mineral/random/high_chance | /area/space
+46,27: /turf/closed/mineral/random | /area/space
+47,27: /turf/closed/mineral/random/high_chance | /area/space
+48,27: /turf/closed/mineral/random | /area/space
+49,27: /turf/closed/mineral/random | /area/space
+43,26: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+44,26: /turf/closed/mineral/random/high_chance | /area/space
+45,26: /turf/open/misc/asteroid/airless | /area/space
+46,26: /turf/closed/mineral/random | /area/space
+47,26: /turf/closed/mineral/random/high_chance | /area/space
+48,26: /turf/closed/mineral/random/high_chance | /area/space
+49,26: /turf/closed/mineral/random | /area/space
+44,25: /turf/closed/mineral/random/high_chance | /area/space
+45,25: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+46,25: /turf/closed/mineral/random | /area/space
+47,25: /turf/closed/mineral/random | /area/space
+48,25: /turf/closed/mineral/random | /area/space
+49,25: /turf/closed/mineral/random | /area/space
+43,24: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+44,24: /turf/open/misc/asteroid/airless | /area/space
+45,24: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+46,24: /turf/closed/mineral/random | /area/space
+47,24: /turf/closed/mineral/random | /area/space
+48,24: /turf/closed/mineral/random | /area/space
+45,23: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+46,23: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+47,23: /turf/closed/mineral/random | /area/space
+45,22: /turf/closed/mineral/random | /area/space
+
+[chunk 1 33 1]
+23,48: /turf/closed/mineral/random | /area/space
+22,47: /turf/closed/mineral/random | /area/space
+23,47: /turf/closed/mineral/random | /area/space
+24,47: /turf/closed/mineral/random | /area/space
+25,47: /turf/closed/mineral/random | /area/space
+28,47: /turf/closed/mineral/random | /area/space
+29,47: /turf/closed/mineral/random | /area/space
+30,47: /turf/closed/mineral/random | /area/space
+19,46: /obj/item/assembly/flash/cyborg | /turf/open/misc/asteroid/airless | /area/space
+20,46: /turf/closed/mineral/random | /area/space
+21,46: /turf/closed/mineral/random | /area/space
+22,46: /turf/closed/mineral/random | /area/space
+23,46: /turf/closed/mineral/random | /area/space
+24,46: /turf/closed/mineral/random | /area/space
+25,46: /turf/closed/mineral/random | /area/space
+26,46: /turf/closed/mineral/random | /area/space
+27,46: /turf/closed/mineral/random | /area/space
+28,46: /turf/closed/mineral/random | /area/space
+29,46: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid/airless | /area/space
+30,46: /turf/open/misc/asteroid/airless | /area/space
+7,45: /turf/closed/mineral/random | /area/space
+8,45: /turf/closed/mineral/random | /area/space
+9,45: /turf/closed/mineral/random | /area/space
+10,45: /turf/closed/mineral/random | /area/space
+11,45: /turf/closed/mineral/random | /area/space
+12,45: /turf/closed/mineral/random | /area/space
+13,45: /turf/closed/mineral/random | /area/space
+14,45: /turf/closed/mineral/random | /area/space
+15,45: /turf/closed/mineral/random | /area/space
+17,45: /turf/closed/mineral/random | /area/space
+18,45: /turf/closed/mineral/random | /area/space
+19,45: /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+20,45: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+21,45: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+22,45: /obj/item/bodypart/head/robot | /turf/open/misc/asteroid/airless | /area/space
+23,45: /obj/effect/decal/cleanable/blood/gibs/robot_debris/up | /turf/open/misc/asteroid/airless | /area/space
+24,45: /turf/open/misc/asteroid/airless | /area/space
+25,45: /turf/open/misc/asteroid/airless | /area/space
+26,45: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+27,45: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+28,45: /turf/open/misc/asteroid/airless | /area/space
+29,45: /turf/open/misc/asteroid/airless | /area/space
+6,44: /turf/closed/mineral/random | /area/space
+7,44: /turf/closed/mineral/random | /area/space
+8,44: /turf/closed/mineral/random | /area/space
+9,44: /turf/closed/mineral/random | /area/space
+10,44: /turf/open/misc/asteroid/airless | /area/space
+11,44: /mob/living/basic/hivebot/mechanic | /turf/open/misc/asteroid/airless | /area/space
+12,44: /turf/closed/mineral/random | /area/space
+13,44: /turf/closed/mineral/random | /area/space
+14,44: /turf/closed/mineral/random | /area/space
+15,44: /turf/closed/mineral/random | /area/space
+16,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+17,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+18,44: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+19,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+20,44: /obj/item/assembly/flash/cyborg | /turf/open/misc/asteroid/airless | /area/space
+21,44: /turf/closed/mineral/random | /area/space
+22,44: /turf/closed/mineral/random | /area/space
+23,44: /turf/closed/mineral/random/high_chance | /area/space
+24,44: /turf/closed/mineral/random | /area/space
+25,44: /turf/open/misc/asteroid/airless | /area/space
+26,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+27,44: /obj/effect/decal/cleanable/blood/gibs/robot_debris/down | /turf/open/misc/asteroid/airless | /area/space
+28,44: /obj/item/robot_suit{name = "Destroyed Unit-577"} | /turf/open/misc/asteroid/airless | /area/space
+29,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+30,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+31,44: /turf/open/misc/asteroid/airless | /area/space
+32,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+6,43: /turf/closed/mineral/random | /area/space
+7,43: /turf/closed/mineral/random | /area/space
+8,43: /obj/effect/spawner/random/entertainment/plushie_delux | /turf/open/misc/asteroid/airless | /area/space
+9,43: /obj/effect/spawner/random/structure/barricade | /turf/open/misc/asteroid/airless | /area/space
+10,43: /turf/open/misc/asteroid/airless | /area/space
+11,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+12,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+13,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+14,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+15,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+16,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+17,43: /turf/open/misc/asteroid/airless | /area/space
+18,43: /turf/closed/mineral/random | /area/space
+19,43: /turf/closed/mineral/random | /area/space
+20,43: /turf/closed/mineral/random | /area/space
+21,43: /turf/closed/mineral/random | /area/space
+22,43: /turf/closed/mineral/random/high_chance | /area/space
+23,43: /turf/closed/mineral/random/high_chance | /area/space
+24,43: /turf/closed/mineral/random | /area/space
+25,43: /turf/open/misc/asteroid/airless | /area/space
+26,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+27,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+28,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+29,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+30,43: /turf/open/misc/asteroid/airless | /area/space
+31,43: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+32,43: /obj/item/bodypart/chest/robot | /turf/open/misc/asteroid/airless | /area/space
+5,42: /turf/closed/mineral/random | /area/space
+6,42: /turf/closed/mineral/random | /area/space
+7,42: /turf/closed/mineral/random | /area/space
+8,42: /obj/effect/spawner/random/decoration/glowstick | /turf/open/misc/asteroid/airless | /area/space
+9,42: /obj/effect/spawner/random/structure/barricade | /turf/open/misc/asteroid/airless | /area/space
+10,42: /turf/closed/mineral/random | /area/space
+11,42: /turf/closed/mineral/random | /area/space
+12,42: /turf/closed/mineral/random | /area/space
+13,42: /turf/open/misc/asteroid/airless | /area/space
+14,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+15,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+16,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+17,42: /turf/closed/mineral/random | /area/space
+18,42: /turf/closed/mineral/random | /area/space
+19,42: /turf/closed/mineral/random | /area/space
+20,42: /turf/closed/mineral/random | /area/space
+21,42: /turf/closed/mineral/random/high_chance | /area/space
+22,42: /turf/closed/mineral/random/high_chance | /area/space
+23,42: /turf/closed/mineral/random | /area/space
+24,42: /turf/closed/mineral/random | /area/space
+25,42: /turf/closed/mineral/random | /area/space
+26,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+27,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+28,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+29,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+30,42: /turf/closed/mineral/random | /area/space
+31,42: /turf/closed/mineral/random | /area/space
+32,42: /turf/open/misc/asteroid/airless | /area/space
+5,41: /turf/closed/mineral/random | /area/space
+6,41: /turf/closed/mineral/random/high_chance | /area/space
+7,41: /turf/closed/mineral/random | /area/space
+8,41: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid/airless | /area/space
+9,41: /turf/closed/mineral/random | /area/space
+10,41: /turf/closed/mineral/random | /area/space
+11,41: /turf/closed/mineral/random/high_chance | /area/space
+12,41: /turf/closed/mineral/random/high_chance | /area/space
+13,41: /obj/item/bodypart/arm/left/robot | /turf/open/misc/asteroid/airless | /area/space
+14,41: /turf/closed/mineral/random | /area/space
+15,41: /turf/closed/mineral/random | /area/space
+16,41: /turf/closed/mineral/random | /area/space
+17,41: /turf/closed/mineral/random | /area/space
+18,41: /turf/closed/mineral/random | /area/space
+19,41: /turf/closed/mineral/random/high_chance | /area/space
+20,41: /turf/closed/mineral/random/high_chance | /area/space
+21,41: /turf/closed/mineral/random/high_chance | /area/space
+22,41: /turf/closed/mineral/random/high_chance | /area/space
+23,41: /turf/closed/mineral/random/high_chance | /area/space
+24,41: /turf/closed/mineral/random | /area/space
+25,41: /turf/closed/mineral/random | /area/space
+26,41: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+27,41: /obj/item/pickaxe | /turf/open/misc/asteroid/airless | /area/space
+28,41: /turf/open/misc/asteroid/airless | /area/space
+29,41: /obj/structure/ore_box | /turf/open/misc/asteroid/airless | /area/space
+30,41: /turf/closed/mineral/random | /area/space
+31,41: /turf/closed/mineral/random | /area/space
+32,41: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+5,40: /turf/closed/mineral/random | /area/space
+6,40: /turf/closed/mineral/random/high_chance | /area/space
+7,40: /turf/closed/mineral/random | /area/space
+8,40: /turf/open/misc/asteroid/airless | /area/space
+9,40: /turf/open/misc/asteroid/airless | /area/space
+10,40: /turf/closed/mineral/random | /area/space
+11,40: /turf/closed/mineral/random | /area/space
+12,40: /turf/closed/mineral/random | /area/space
+13,40: /obj/effect/decal/cleanable/blood/splatter/oil | /obj/effect/decal/cleanable/blood/oil{pixel_x = 8; pixel_y = 15} | /turf/open/misc/asteroid/airless | /area/space
+14,40: /turf/closed/mineral/random/high_chance | /area/space
+15,40: /turf/closed/mineral/random/high_chance | /area/space
+16,40: /turf/closed/mineral/random/high_chance | /area/space
+17,40: /turf/closed/mineral/random/high_chance | /area/space
+18,40: /turf/closed/mineral/random | /area/space
+19,40: /turf/closed/mineral/random | /area/space
+20,40: /turf/closed/mineral/random/high_chance | /area/space
+21,40: /turf/closed/mineral/random/high_chance | /area/space
+22,40: /turf/closed/mineral/random | /area/space
+23,40: /turf/closed/mineral/random | /area/space
+24,40: /turf/closed/mineral/random | /area/space
+25,40: /turf/closed/mineral/random | /area/space
+26,40: /obj/item/brain_processor/organic | /turf/open/misc/asteroid/airless | /area/space
+27,40: /mob/living/basic/hivebot/strong | /turf/open/misc/asteroid/airless | /area/space
+28,40: /obj/effect/spawner/random/trash/garbage | /turf/open/misc/asteroid/airless | /area/space
+29,40: /obj/item/shovel | /turf/open/misc/asteroid/airless | /area/space
+30,40: /turf/closed/mineral/random | /area/space
+31,40: /turf/closed/mineral/random | /area/space
+32,40: /turf/closed/mineral/random | /area/space
+5,39: /turf/closed/mineral/random | /area/space
+6,39: /turf/closed/mineral/random | /area/space
+7,39: /turf/closed/mineral/random | /area/space
+8,39: /turf/closed/mineral/random | /area/space
+9,39: /turf/open/misc/asteroid/airless | /area/space
+10,39: /turf/open/misc/asteroid/airless | /area/space
+11,39: /turf/open/misc/asteroid/airless | /area/space
+12,39: /turf/closed/mineral/random | /area/space
+13,39: /turf/open/misc/asteroid/airless | /area/space
+14,39: /turf/closed/mineral/random | /area/space
+15,39: /turf/closed/mineral/random | /area/space
+16,39: /turf/closed/mineral/random/high_chance | /area/space
+17,39: /turf/closed/mineral/random/high_chance | /area/space
+18,39: /turf/closed/mineral/random/high_chance | /area/space
+19,39: /turf/closed/mineral/random | /area/space
+20,39: /turf/closed/mineral/random | /area/space
+21,39: /turf/closed/mineral/random/high_chance | /area/space
+22,39: /turf/closed/mineral/random | /area/space
+23,39: /turf/closed/mineral/random | /area/space
+24,39: /turf/open/misc/asteroid/airless | /area/space
+25,39: /turf/open/misc/asteroid/airless | /area/space
+26,39: /turf/open/misc/asteroid/airless | /area/space
+27,39: /obj/effect/spawner/random/decoration/glowstick | /turf/open/misc/asteroid/airless | /area/space
+28,39: /turf/open/misc/asteroid/airless | /area/space
+29,39: /turf/closed/mineral/random | /area/space
+30,39: /turf/closed/mineral/random | /area/space
+31,39: /turf/closed/mineral/random | /area/space
+32,39: /turf/closed/mineral/random/high_chance | /area/space
+6,38: /turf/closed/mineral/random | /area/space
+7,38: /turf/closed/mineral/random/high_chance | /area/space
+8,38: /turf/closed/mineral/random | /area/space
+9,38: /turf/closed/mineral/random | /area/space
+10,38: /turf/closed/mineral/random | /area/space
+11,38: /turf/open/misc/asteroid/airless | /area/space
+12,38: /turf/open/misc/asteroid/airless | /area/space
+13,38: /turf/open/misc/asteroid/airless | /area/space
+14,38: /turf/closed/mineral/random | /area/space
+15,38: /turf/closed/mineral/random | /area/space
+16,38: /turf/closed/mineral/random/high_chance | /area/space
+17,38: /turf/closed/mineral/random | /area/space
+18,38: /turf/closed/mineral/random/high_chance | /area/space
+19,38: /turf/closed/mineral/random/high_chance | /area/space
+20,38: /turf/closed/mineral/random | /area/space
+21,38: /turf/closed/mineral/random | /area/space
+22,38: /turf/closed/mineral/random | /area/space
+23,38: /turf/closed/mineral/random | /area/space
+24,38: /turf/open/misc/asteroid/airless | /area/space
+25,38: /turf/open/misc/asteroid/airless | /area/space
+26,38: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+27,38: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+28,38: /turf/open/misc/asteroid/airless | /area/space
+29,38: /turf/open/misc/asteroid/airless | /area/space
+30,38: /turf/open/misc/asteroid/airless | /area/space
+31,38: /turf/closed/mineral/random | /area/space
+32,38: /turf/closed/mineral/random/high_chance | /area/space
+6,37: /turf/closed/mineral/random | /area/space
+7,37: /turf/closed/mineral/random/high_chance | /area/space
+8,37: /turf/closed/mineral/random/high_chance | /area/space
+9,37: /turf/closed/mineral/random/high_chance | /area/space
+10,37: /turf/closed/mineral/random | /area/space
+11,37: /turf/closed/mineral/random | /area/space
+12,37: /turf/closed/mineral/random | /area/space
+13,37: /turf/open/misc/asteroid/airless | /area/space
+14,37: /mob/living/basic/hivebot | /turf/open/misc/asteroid/airless | /area/space
+15,37: /turf/closed/mineral/random | /area/space
+16,37: /turf/closed/mineral/random/high_chance | /area/space
+17,37: /turf/closed/mineral/random/high_chance | /area/space
+18,37: /turf/closed/mineral/random/high_chance | /area/space
+19,37: /turf/closed/mineral/random/high_chance | /area/space
+20,37: /turf/closed/mineral/random/high_chance | /area/space
+21,37: /turf/closed/mineral/random | /area/space
+22,37: /turf/closed/mineral/random | /area/space
+23,37: /turf/closed/mineral/random | /area/space
+24,37: /turf/open/misc/asteroid/airless | /area/space
+25,37: /turf/closed/mineral/random | /area/space
+26,37: /turf/open/misc/asteroid/airless | /area/space
+27,37: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+28,37: /turf/open/misc/asteroid/airless | /area/space
+29,37: /turf/closed/mineral/random | /area/space
+30,37: /turf/open/misc/asteroid/airless | /area/space
+31,37: /turf/closed/mineral/random | /area/space
+32,37: /turf/closed/mineral/random | /area/space
+6,36: /turf/closed/mineral/random | /area/space
+7,36: /turf/closed/mineral/random | /area/space
+8,36: /turf/closed/mineral/random | /area/space
+9,36: /turf/closed/mineral/random | /area/space
+10,36: /turf/closed/mineral/random | /area/space
+11,36: /turf/closed/mineral/random | /area/space
+12,36: /turf/closed/mineral/random | /area/space
+13,36: /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+14,36: /turf/open/misc/asteroid/airless | /area/space
+15,36: /turf/closed/mineral/random | /area/space
+16,36: /turf/closed/mineral/random/high_chance | /area/space
+17,36: /turf/closed/mineral/random | /area/space
+18,36: /turf/closed/mineral/random | /area/space
+19,36: /turf/closed/mineral/random/high_chance | /area/space
+20,36: /turf/closed/mineral/random | /area/space
+21,36: /turf/closed/mineral/random | /area/space
+22,36: /turf/closed/mineral/random | /area/space
+23,36: /turf/closed/mineral/random | /area/space
+32,36: /turf/closed/mineral/random | /area/space
+7,35: /turf/closed/mineral/random | /area/space
+8,35: /turf/open/misc/asteroid/airless | /area/space
+9,35: /turf/open/misc/asteroid/airless | /area/space
+10,35: /turf/open/misc/asteroid/airless | /area/space
+11,35: /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid/airless | /area/space
+12,35: /turf/closed/mineral/random | /area/space
+13,35: /turf/closed/mineral/random | /area/space
+14,35: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+15,35: /turf/closed/mineral/random | /area/space
+16,35: /turf/closed/mineral/random | /area/space
+17,35: /turf/closed/mineral/random | /area/space
+18,35: /turf/closed/mineral/random | /area/space
+19,35: /turf/closed/mineral/random | /area/space
+20,35: /turf/closed/mineral/random | /area/space
+8,34: /turf/open/misc/asteroid/airless | /area/space
+9,34: /turf/closed/mineral/random | /area/space
+10,34: /turf/closed/mineral/random | /area/space
+11,34: /turf/closed/mineral/random | /area/space
+12,34: /turf/closed/mineral/random | /area/space
+13,34: /turf/closed/mineral/random | /area/space
+14,34: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+6,33: /turf/closed/mineral/random | /area/space
+7,33: /turf/closed/mineral/random | /area/space
+8,33: /turf/open/misc/asteroid/airless | /area/space
+9,33: /turf/closed/mineral/random | /area/space
+10,33: /turf/closed/mineral/random | /area/space
+11,33: /turf/closed/mineral/random | /area/space
+12,33: /turf/closed/mineral/random | /area/space
+13,33: /turf/closed/mineral/random | /area/space
+14,33: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+
+[chunk 33 33 1]
+37,46: /turf/closed/mineral/random | /area/space
+38,46: /turf/closed/mineral/random | /area/space
+39,46: /turf/closed/mineral/random | /area/space
+40,46: /turf/closed/mineral/random | /area/space
+41,46: /turf/closed/mineral/random | /area/space
+42,46: /turf/closed/mineral/random | /area/space
+43,46: /turf/closed/mineral/random | /area/space
+35,45: /turf/closed/mineral/random | /area/space
+36,45: /turf/closed/mineral/random | /area/space
+37,45: /turf/closed/mineral/random | /area/space
+38,45: /turf/closed/mineral/random | /area/space
+39,45: /turf/closed/mineral/random | /area/space
+40,45: /obj/structure/spacevine | /obj/effect/spawner/random/maintenance | /turf/open/misc/asteroid/airless | /area/space
+42,45: /turf/closed/mineral/random | /area/space
+33,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+34,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+35,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+36,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+37,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+38,44: /turf/open/misc/asteroid/airless | /area/space
+39,44: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+40,44: /turf/open/misc/asteroid/airless | /area/space
+33,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+34,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+35,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+36,43: /turf/open/misc/asteroid/airless | /area/space
+37,43: /obj/item/stack/cable_coil/cut | /turf/open/misc/asteroid/airless | /area/space
+38,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+39,43: /turf/open/misc/asteroid/airless | /area/space
+40,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+42,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+44,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+45,43: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+33,42: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+34,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+35,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+36,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+37,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+38,42: /obj/structure/spacevine | /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+39,42: /turf/open/misc/asteroid/airless | /area/space
+40,42: /turf/open/misc/asteroid/airless | /area/space
+41,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+42,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+43,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+44,42: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+45,42: /turf/closed/mineral/random | /area/space
+46,42: /turf/closed/mineral/random | /area/space
+33,41: /turf/open/misc/asteroid/airless | /area/space
+34,41: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+35,41: /obj/item/stack/cable_coil/cut | /turf/open/misc/asteroid/airless | /area/space
+36,41: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+37,41: /obj/structure/spacevine | /obj/item/stack/cable_coil/cut | /turf/open/misc/asteroid/airless | /area/space
+38,41: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+39,41: /turf/open/misc/asteroid/airless | /area/space
+40,41: /turf/open/misc/asteroid/airless | /area/space
+41,41: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+42,41: /turf/closed/mineral/random | /area/space
+43,41: /turf/closed/mineral/random | /area/space
+44,41: /turf/closed/mineral/random | /area/space
+45,41: /turf/closed/mineral/random | /area/space
+46,41: /turf/closed/mineral/random | /area/space
+47,41: /turf/closed/mineral/random | /area/space
+33,40: /turf/closed/mineral/random | /area/space
+34,40: /turf/closed/mineral/random | /area/space
+35,40: /turf/open/misc/asteroid/airless | /area/space
+36,40: /obj/structure/spacevine | /obj/item/stack/cable_coil/cut | /turf/open/misc/asteroid/airless | /area/space
+37,40: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+38,40: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+39,40: /obj/item/stack/cable_coil/cut | /turf/open/misc/asteroid/airless | /area/space
+40,40: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+41,40: /turf/closed/mineral/random | /area/space
+42,40: /turf/closed/mineral/random | /area/space
+43,40: /turf/closed/mineral/random | /area/space
+44,40: /turf/closed/mineral/random/high_chance | /area/space
+45,40: /turf/closed/mineral/random | /area/space
+46,40: /turf/closed/mineral/random | /area/space
+47,40: /turf/closed/mineral/random | /area/space
+48,40: /turf/closed/mineral/random | /area/space
+33,39: /turf/closed/mineral/random/high_chance | /area/space
+34,39: /turf/closed/mineral/random | /area/space
+35,39: /turf/open/misc/asteroid/airless | /area/space
+36,39: /turf/open/misc/asteroid/airless | /area/space
+37,39: /mob/living/basic/hivebot/range | /turf/open/misc/asteroid/airless | /area/space
+38,39: /turf/open/misc/asteroid/airless | /area/space
+39,39: /obj/structure/spacevine | /turf/open/misc/asteroid/airless | /area/space
+40,39: /turf/open/misc/asteroid/airless | /area/space
+41,39: /turf/open/misc/asteroid/airless | /area/space
+42,39: /obj/item/stock_parts/power_store/cell/high/empty | /turf/open/misc/asteroid/airless | /area/space
+43,39: /turf/closed/mineral/random | /area/space
+44,39: /turf/closed/mineral/random | /area/space
+45,39: /turf/closed/mineral/random | /area/space
+46,39: /turf/closed/mineral/random/high_chance | /area/space
+47,39: /turf/closed/mineral/random | /area/space
+48,39: /turf/closed/mineral/random | /area/space
+33,38: /turf/closed/mineral/random/high_chance | /area/space
+34,38: /turf/closed/mineral/random | /area/space
+35,38: /turf/closed/mineral/random | /area/space
+36,38: /turf/closed/mineral/random | /area/space
+37,38: /turf/closed/mineral/random | /area/space
+38,38: /turf/closed/mineral/random | /area/space
+39,38: /turf/closed/mineral/random | /area/space
+40,38: /turf/closed/mineral/random | /area/space
+41,38: /turf/closed/mineral/random | /area/space
+42,38: /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+43,38: /turf/closed/mineral/random/high_chance | /area/space
+44,38: /turf/closed/mineral/random | /area/space
+45,38: /turf/closed/mineral/random | /area/space
+46,38: /turf/closed/mineral/random | /area/space
+47,38: /turf/closed/mineral/random | /area/space
+48,38: /turf/closed/mineral/random | /area/space
+33,37: /turf/closed/mineral/random | /area/space
+34,37: /turf/closed/mineral/random | /area/space
+35,37: /turf/closed/mineral/random/high_chance | /area/space
+36,37: /turf/closed/mineral/random/high_chance | /area/space
+37,37: /turf/closed/mineral/random/high_chance | /area/space
+38,37: /turf/closed/mineral/random | /area/space
+39,37: /turf/closed/mineral/random/high_chance | /area/space
+40,37: /turf/closed/mineral/random/high_chance | /area/space
+41,37: /turf/closed/mineral/random/high_chance | /area/space
+42,37: /obj/effect/decal/cleanable/blood/gibs/robot_debris | /turf/open/misc/asteroid/airless | /area/space
+43,37: /turf/closed/mineral/random | /area/space
+44,37: /turf/closed/mineral/random/high_chance | /area/space
+45,37: /turf/closed/mineral/random | /area/space
+46,37: /turf/closed/mineral/random/high_chance | /area/space
+47,37: /turf/closed/mineral/random | /area/space
+33,36: /turf/closed/mineral/random | /area/space
+34,36: /turf/closed/mineral/random | /area/space
+35,36: /turf/closed/mineral/random | /area/space
+36,36: /turf/closed/mineral/random | /area/space
+37,36: /turf/closed/mineral/random | /area/space
+38,36: /turf/closed/mineral/random | /area/space
+39,36: /turf/closed/mineral/random | /area/space
+40,36: /turf/closed/mineral/random/high_chance | /area/space
+41,36: /turf/closed/mineral/random | /area/space
+42,36: /turf/open/misc/asteroid/airless | /area/space
+43,36: /turf/closed/mineral/random/high_chance | /area/space
+44,36: /turf/closed/mineral/random/high_chance | /area/space
+45,36: /turf/closed/mineral/random | /area/space
+46,36: /turf/closed/mineral/random | /area/space
+47,36: /turf/closed/mineral/random | /area/space
+34,35: /turf/closed/mineral/random | /area/space
+35,35: /turf/closed/mineral/random | /area/space
+38,35: /turf/closed/mineral/random | /area/space
+39,35: /turf/closed/mineral/random | /area/space
+40,35: /turf/closed/mineral/random | /area/space
+41,35: /turf/closed/mineral/random | /area/space
+42,35: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+43,35: /turf/open/misc/asteroid/airless | /area/space
+44,35: /obj/item/bodypart/leg/right/robot | /turf/open/misc/asteroid/airless | /area/space
+45,35: /turf/closed/mineral/random | /area/space
+46,35: /turf/closed/mineral/random | /area/space
+47,35: /turf/closed/mineral/random | /area/space
+38,34: /turf/closed/mineral/random | /area/space
+39,34: /turf/closed/mineral/random | /area/space
+40,34: /turf/closed/mineral/random/high_chance | /area/space
+41,34: /turf/closed/mineral/random/high_chance | /area/space
+42,34: /turf/closed/mineral/random/high_chance | /area/space
+43,34: /turf/closed/mineral/random | /area/space
+44,34: /turf/open/misc/asteroid/airless | /area/space
+45,34: /turf/open/misc/asteroid/airless | /area/space
+46,34: /turf/closed/mineral/random | /area/space
+47,34: /turf/closed/mineral/random | /area/space
+38,33: /turf/closed/mineral/random | /area/space
+39,33: /turf/closed/mineral/random | /area/space
+40,33: /turf/closed/mineral/random/high_chance | /area/space
+41,33: /turf/closed/mineral/random/high_chance | /area/space
+42,33: /turf/closed/mineral/random/high_chance | /area/space
+43,33: /turf/closed/mineral/random | /area/space
+44,33: /obj/effect/decal/cleanable/blood/oil | /turf/open/misc/asteroid/airless | /area/space
+45,33: /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/misc/asteroid/airless | /area/space
+46,33: /turf/closed/mineral/random | /area/space
+47,33: /turf/closed/mineral/random | /area/space

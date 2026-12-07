@@ -89,7 +89,8 @@ public partial class client : datum
         if (!Dm.truthy(msg))
             return;
 
-        // tg: :55  msg = emoji_parse(msg): the chat emojis (not-translated.md section 70); the text is kept as typed
+        // tg: :55
+        msg = emoji_parse(msg);
 
         if (Dm.truthy(SSticker.HasRoundStarted()) && (Dm.@in(Dm.textchar(msg, 1), Dm.list(".", ";", ":", "#")) || Dm.truthy(findtext_char(msg, "say", 1, 5))))
         {
@@ -120,9 +121,13 @@ public partial class client : datum
         mob.log_talk(raw_msg, LOG_OOC);
 
         object keyname = key;
-        // tg: :77-93  the key's tags (prefs.hearted's heart, gaps R5, and the BYOND member badge of prefs.unlock_content with
-        // MEMBER_PUBLIC) drawn from the chat spritesheet (sheet.icon_tag): the chat icons (not-translated.md 70, the owner: later); the
-        // member's OOC colour: the preferences read as defaults (DV161)
+        // tg: :77-93  the key's tags: the heart of a commended player (prefs.hearted, client_procs.dm adjust_heart), the emoji set's
+        // picture in place of the chat sheet's "emoji-heart" (DV937); the BYOND member badge (prefs.unlock_content with MEMBER_PUBLIC) and
+        // the member's OOC colour need a BYOND membership, which no player of the port has
+        string key_prefix = "";
+        if (Dm.truthy(prefs?.hearted))
+            key_prefix = Dm.text("<span style='vertical-align: text-top; padding-right: 0.2em'>[]</span>", icon2html(EMOJI_SET, world, "heart", extra_classes: "emoji"));
+        keyname = Dm.text("[][]", key_prefix, keyname);
 
         //The linkify span classes and linkify=TRUE below make ooc text get clickable chat href links if you pass in something resembling a url
         foreach (client receiver in Dm.each<client>(GLOB.clients))

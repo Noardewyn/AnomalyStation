@@ -1909,20 +1909,6 @@ public partial class mob_living : mob
             stamina.icon_state = "stamina_full";
     }
 
-    // tg: code/modules/mob/living/living.dm:1489
-    public virtual async DmTask<object> wabbajack(object what_to_randomize = null, float? change_flags = null)
-    {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:1489", "wabbajack: the polymorph into a random mob, with the wizard's staff of change (D333)");
-        return default;
-    }
-
-    // tg: code/modules/mob/living/living.dm:1757
-    public virtual async DmTask on_wabbajacked(mob_living new_mob = null)
-    {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:1757", "on_wabbajacked: the polymorph into a random mob, with the wizard's staff of change (D333)");
-    }
-
-    //Callback proc to tone down spam from multiple sizzling frying oil dipping.
     // tg: code/modules/mob/living/living.dm:1771  (gaps RG1: the hot cooking oil's splash)
     public virtual void unfry_mob()
     {

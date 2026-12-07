@@ -593,8 +593,7 @@ public partial class obj_item_tank : obj_item
     // tg: code/game/objects/items/tanks/tanks.dm:448
     public override object receive_signal(datum_signal signal = null) //This is mainly called by the sensor through sense() to the holder, and from the holder to here.
     {
-        // [icon2html(src, hearers(src))]: the chat icons (section 76)
-        audible_message(span_warning(I18n.T("*beep* *beep* *beep*")));
+        audible_message(span_warning(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep* *beep* *beep*"))));
         playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(ignite)), 1 * SECONDS, file: "code/game/objects/items/tanks/tanks.dm", line: 451);
         return null;

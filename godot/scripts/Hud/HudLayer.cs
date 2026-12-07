@@ -110,8 +110,8 @@ void fragment() {
     private readonly List<Item> _wornSlots = new(); // slice 4A: tg's worn slots, in the character panel under Tab
     private TabInventoryLayout _panel; // slice 4A: the chat column and the character panel under Tab on the human HUD
     private readonly List<HudRect> _tgDrawn = new(); // tg's entries still drawn under Tab, which the Tab inventory keeps clear of
-    private ComposedRaster _spriteRaster; // slice 4A: the own sprite's last picture, and its icon square as the HUD pick gets it (TabInventory.SpritePick)
-    private Anomaly.Client.Shared.Icons.Raster _spritePick, _spriteShown; // the pick's square of that picture; the one this frame (null: no sprite drawn)
+    private ComposedRaster _spriteShown; // slice 4A: the own sprite's picture this frame, as the HUD pick gets it (null: no sprite drawn)
+    private HudRect _spriteAt; // where that whole picture is drawn (TabInventory.FitWhole)
     private TableRef _spriteLook; // the appearance it was composed from, and its zone map (made once per appearance)
     private BodyZoneMap _spriteMap;
     private TableRef _spriteMapLook;
@@ -163,12 +163,16 @@ void fragment() {
     /// </summary>
     public long CompactStorage { get; set; }
 
+    /// <summary>DV809: whether the compact container view is drawn this frame (its storage is listed and has a panel).</summary>
+    public bool CompactShown => _compact != null;
+
     /// <summary>DV809: how far right of the screen's middle the crosshair drawn now reaches (<c>Crosshair.Extent</c>); the compact view stays under it.</summary>
     public float CrosshairReach { get; set; }
 
     /// <summary>DV809: whether the screen has room for the compact view this frame (<see cref="StorageColumn.CompactRoom"/>) on the human HUD.</summary>
     public bool CompactRoom { get; private set; }
 
+    private List<StoragePanel> _allPanels = new();
     private StoragePanel _compact;
     private long _compactSeen;
     private float _scroll; // kept while Tab stays on, back to the top on each opening
@@ -290,6 +294,23 @@ void fragment() {
     /// <summary>Whether the HUD is the human HUD (tg's inventory toggle is on the screen): the hands, the slots and the Tab inventory are ours.</summary>
     public bool HumanHud => _humanHud;
 
+    internal bool CanDock => _humanHud && _root.Visible && !InventoryOpen && CompactStorage == 0;
+
+    internal float DockActionBottom => _actionRow.Length > 0 ? _actionRow[0].Bottom : 0f;
+
+    internal float DockBottom
+    {
+        get
+        {
+            float top = Math.Min(_hands.Left.Top, Math.Min(_hands.Right.Top, _hands.Hotbar.Top));
+            if (_hands.ExtraLeft.Width > 0f)
+                top = Math.Min(top, _hands.ExtraLeft.Top);
+            if (_hands.ExtraRight.Width > 0f)
+                top = Math.Min(top, _hands.ExtraRight.Top);
+            return top;
+        }
+    }
+
     /// <summary>Slice 4A: where the chat window is docked under Tab (<see cref="TabInventory.ChatDock"/>); null: at its own place.</summary>
     public HudRect? ChatDock { get; private set; }
 
@@ -321,7 +342,10 @@ void fragment() {
 
     // the role an item is drawn in this frame: the hands, the bottom slots and the alerts only on the human HUD, tg's right-column indicators
     // only with its full vitals stack (slices D and E); section 15: an action button or palette object is never re-placed as anything else
-    private LiveHudRole RoleNow(Item item) => IsActionEntry(item) ? LiveHudRole.Tg : LiveHud.Placed(item.Role, _humanHud, _layout.Vitals);
+    private LiveHudRole RoleNow(Item item) => IsActionEntry(item) || _keyPlaces.ContainsKey(item.Entry.Id) ? LiveHudRole.Tg : LiveHud.Placed(item.Role, _humanHud, _layout.Vitals); // DV788
+
+    /// <summary>DV786: the pointer is inside the window (false: the view's middle stands for it).</summary>
+    public bool PointerAvailable { get; set; } = true;
 
     private static bool IsHand(LiveHudRole role) => role is LiveHudRole.LeftHand or LiveHudRole.RightHand;
 
@@ -345,6 +369,20 @@ void fragment() {
 
     /// <summary>The screen entries drawn.</summary>
     public int ItemCount => _items.Count;
+
+    /// <summary>Whether the HUD has tg's walk/run button (a living mob's), which the held walk key (<see cref="WalkHoldPairing"/>) needs.</summary>
+    public bool HasWalkButton
+    {
+        get
+        {
+            foreach (Item item in _items.Values)
+            {
+                if (item.Role == LiveHudRole.MoveIntent)
+                    return true;
+            }
+            return false;
+        }
+    }
 
     /// <summary>True when the screen entry <paramref name="id"/> draws the health doll (its appearance holds the doll's zones): a drop on it is a drop on the own mob (the owner, 2026-10-15).</summary>
     public bool IsDoll(long id) => _items.TryGetValue(id, out Item item) && item.Zones.Count > 0;
@@ -429,6 +467,7 @@ void fragment() {
 
     public override void _ExitTree()
     {
+        ViewMiddle = null; // DV786: no docked view without this HUD
         if (_replica != null)
         {
             _replica.ScreenEntryChanged -= OnChanged;
@@ -443,19 +482,21 @@ void fragment() {
     /// <inheritdoc />
     public void Collect(List<HudDrawn> bottomToTop)
     {
+        if (_root.Visible && Dock != null) // DV782: the bar under everything on it, ours: a click or a drop there is on the HUD, never the world
+            bottomToTop.Add(new HudDrawn(DockPanelId, Dock.Bar, null, 0, 0));
         if (_view.Hands.Shown) // the belt hotbar's mode: the belt's cells are ours, a click on one is its press (PlaySession.Click)
             LiveHud.BeltDrawn(_hands, bottomToTop, hidden: !_root.Visible);
         if (_root.Visible) // slice 4B-2: the storage panels' backings and cells, ours, cut at the column's edges
             StorageColumn.Drawn(_column, bottomToTop);
         if (_root.Visible) // slice 4D-1: the strip panel's backing, sprite, slots and X, ours, cut at the panel
             StripView.Drawn(_strip, bottomToTop);
-        // slice 4A: the own sprite under the slots' cells, on the pixels drawn of it: its icon square alone (TabInventory.SpritePick; a transparent
-        // pixel, or a part of a larger picture cut off at the square, is no click on it)
+        // slice 4A: the own sprite under the slots' cells, on the pixels drawn of it (a transparent pixel is no click on it); FitWhole keeps every
+        // opaque pixel inside the sprite's square
         if (_root.Visible && _panel.Shown && _spriteShown != null)
-            bottomToTop.Add(new HudDrawn(TabInventory.SpriteId, _panel.Sprite, _spriteShown, 0, 0));
+            bottomToTop.Add(new HudDrawn(TabInventory.SpriteId, _spriteAt, _spriteShown.Image, _spriteShown.OriginX, _spriteShown.OriginY));
         foreach (Item item in _order)
         {
-            if (!item.Container.Visible || !item.HasSpec && ActionSlotOf(item) == 0 || item.Hidden || !LiveHud.Shown(RoleNow(item), CursorMode) && RoleNow(item) != LiveHudRole.WornSlot)
+            if (!item.Container.Visible || !item.HasSpec && ActionSlotOf(item) == 0 || item.Hidden || !LiveHud.Shown(RoleNow(item), CursorMode, Dock != null) && RoleNow(item) != LiveHudRole.WornSlot)
                 continue;
             if (RoleNow(item) == LiveHudRole.WornSlot) // slice 4A: the panel's cell is tg's slot for clicks, drags and its tooltip (DV789: or the worn block's)
             {
@@ -474,12 +515,13 @@ void fragment() {
                 if (item.Cell < _chips.Count) // slice D: the whole chip is tg's alert
                     bottomToTop.Add(LiveHud.AlertDrawn(item.Entry.Id, _chips[item.Cell]));
             }
+            else if (RoleNow(item) == LiveHudRole.CombatToggle && Dock != null) // DV782: the toggle's whole cell in the Status row
+                bottomToTop.Add(new HudDrawn(item.Entry.Id, Dock.Combat, null, 0, 0));
             else if (IsHand(RoleNow(item)))
             {
                 // slice C: the drawn box is tg's hand box for clicks and drags, the held item's own pixels in its picture square the item's
                 HudRect box = item.Role == LiveHudRole.LeftHand ? _hands.Left : _hands.Right;
-                bottomToTop.Add(new HudDrawn(item.Entry.Id, box, null, 0, 0));
-                bottomToTop.Add(new HudDrawn(item.Entry.Id, LiveHud.HandPicture(box, _hands.Unit), null, 0, 0, HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow)));
+                LiveHud.SlotCellDrawn(box, _hands.Unit, item.Entry.Id, HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow), bottomToTop);
             }
             else if (RoleNow(item) == LiveHudRole.BarSlot && item.Cell >= 1)
             {
@@ -494,7 +536,8 @@ void fragment() {
             else if (item.Whole != null && item.Whole.Visible && item.Whole.Texture != null && item.Fullscreen == false)
                 // Version 12: the item in a hand or a slot (the entry's vis_contents child) is hit on its own pixels before the slot.
                 bottomToTop.Add(new HudDrawn(item.Entry.Id, item.LastRect, HudPictures.RasterOf(item.Whole.Texture), item.OriginX, item.OriginY,
-                    HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow)));
+                    HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow),
+                    _keyPlaces.TryGetValue(item.Entry.Id, out var drawn) && drawn.Split ? drawn.Place.Left + drawn.Place.Width / 2f : null));
         }
         if (_root.Visible && _worn.Tab.Width > 0f) // DV789: the worn tab over everything, ours (GameScene opens or closes the block)
             bottomToTop.Add(new HudDrawn(WornBlock.TabId, _worn.Tab, null, 0, 0));
@@ -633,12 +676,9 @@ void fragment() {
         }
         _zoneStates.Clear();
         _zoneRects.Clear();
-        // section 15: the top-left row of action slots, cells of the bar's size, laid out before the entries are placed in it
-        ActionUnit = UiTokens.ActionsUnit(metrics);
-        ActionCell = MathF.Round(UiTokens.HotbarSlot * ActionUnit);
-        _actionRow = ActionsMenu.Row(ActionCell, ActionUnit);
         UpdateLiveHud(metrics);
-        MeasureAlertColumn(metrics);
+        PlaceKeyButtons();
+        MeasureAlertColumn(ViewMetrics(metrics)); // DV785
         UpdateSlotStrip(metrics);
         int total = 0;
         foreach (Item item in _order)
@@ -693,11 +733,14 @@ void fragment() {
     // its view draws, and where what stands left of them must end.
     private void UpdateLiveHud(in HudMetrics metrics)
     {
-        bool doll = false, human = false;
+        bool doll = false, human = false, thirdHand = false, fourthHand = false;
         Item left = null, right = null, active = null;
         _wornSlots.Clear();
         Array.Clear(_barSlots);
         _alerts.Clear();
+        _dockVitals.Clear();
+        _dockKeys.Clear();
+        bool floorSquare = false; // DV793: the theme draws only the vertical floor changer
         (DollEntry, CollapsedToggle, ExpandedToggle) = (0, 0, 0);
         bool combat = false;
         foreach (Item item in _order)
@@ -706,6 +749,17 @@ void fragment() {
                 continue;
             if (item.Analyze)
                 Analyze(item);
+            if (item.Role is LiveHudRole.Doll or LiveHudRole.Health or LiveHudRole.Mood or LiveHudRole.Stamina or LiveHudRole.CombatToggle)
+            {
+                if (item.Role == LiveHudRole.Doll || LiveHud.IndicatorShown(_replica, item.Entry, StateExists))
+                    _dockVitals.Add(item.Role);
+            }
+            if (DockKeyOf(item) is TgKeyButton dockKey)
+            {
+                _dockKeys.Add(dockKey);
+                if (dockKey == TgKeyButton.FloorChanger)
+                    floorSquare = WideFloorPicture(item) is null && LiveHud.SlotArt(_replica, item.Entry) is not (_, "floor_change");
+            }
             switch (item.Role)
             {
                 case LiveHudRole.CombatToggle:
@@ -736,10 +790,13 @@ void fragment() {
                         _barSlots[item.Cell - 1] = item;
                     break;
             }
-            // the active hand, whichever (a third or fourth hand stays at tg's place): the one with tg's active overlay
+            thirdHand |= item.Entry.HandIndex == 3;
+            fourthHand |= item.Entry.HandIndex == 4;
+            // the active hand, whichever: the one with tg's active overlay
             if (active == null && item.Entry.HandIndex > 0 && LiveHud.IsActiveHand(_replica, item.Entry))
                 active = item;
         }
+        _floorSquare = floorSquare;
         _dollShown = doll;
         _humanHud = human;
         (_left, _right) = (left, right);
@@ -747,7 +804,12 @@ void fragment() {
         HeldItem = active == null ? 0 : InventoryRules.ItemIn(active.Entry);
         CombatOn = combat;
         UpdateInventoryState();
-        _layout = LiveHud.Layout(metrics, human);
+        // section 15: the top-left row of action slots, cells of the bar's size, laid out before the entries are placed in it
+        ActionUnit = UiTokens.ActionsUnit(metrics);
+        ActionCell = MathF.Round(UiTokens.HotbarSlot * ActionUnit);
+        UpdateDock(metrics);
+        _actionRow = Dock != null ? HudFrame.ActionGrid(Dock.Actions, ActionCell, ActionUnit) : ActionsMenu.Row(ActionCell, ActionUnit);
+        _layout = Dock?.Vitals ?? LiveHud.Layout(metrics, human); // DV785: the docked Status row
         // slice D: on the human HUD tg's alerts are chips by the vitals, in tg's order, and with the full stack slice E's status chips (hunger,
         // stamina, internals, suit cell, any other entry of tg's right status column, sleep) follow them while tg draws them
         foreach (Item item in _order)
@@ -762,7 +824,8 @@ void fragment() {
         _alerts.Sort((a, b) => Order(a) != Order(b) ? Order(a).CompareTo(Order(b)) : a.Entry.Id.CompareTo(b.Entry.Id));
         for (int i = 0; i < _alerts.Count; i++)
             _alerts[i].Cell = i;
-        _chips = LiveHud.AlertStack(metrics, _alerts.Count, _layout);
+        _chips = Dock != null ? HudFrame.ChipRow(Dock, _alerts.Count) : LiveHud.AlertStack(metrics, _alerts.Count, _layout); // DV785: in rows under the docked row
+        _chipsShown = _alerts.Count;
         _view.ShowAlerts(_chips);
         bool leftActive = active != null && active == left, rightActive = active != null && active == right;
         // package 3: the held item's name leads the hint strip (the server's names of the items in the own hands)
@@ -770,14 +833,15 @@ void fragment() {
         bool selfDrag = SelfDrag && !CursorMode;
         string heldName = selfDrag ? Shared.SelfDrag.HintName : leftActive ? Hotbar?.LeftHand : rightActive ? Hotbar?.RightHand : null;
         float named = 0f, hint = human && (selfDrag || _options.HeldStrip) ? HintNatural(UiTokens.BarUnit(metrics), heldName, selfDrag, out named) : 0f;
-        _hands = LiveHud.Hands(metrics, leftActive, rightActive, human ? _layout : default, hint, named, CursorMode, _options.Hud.Hands, _options.Hud.StorageSlots); // DV780
-        _worn = _options.Hud.WornTab && human && !InventoryOpen && _root.Visible ? WornBlock.Places(metrics, _options.Hud.WornOpen) : default; // DV789
-        _view.WornTab = WornTabPicture();
+        _hands = LiveHud.Hands(metrics, leftActive, rightActive, human ? (Dock == null ? _layout : LiveHud.Layout(metrics, true)) : default, hint, named, CursorMode,
+            Dock == null ? _options.Hud.HandBoxSize(metrics.BeltHotbar) : _options.Hud.HandsShown, Dock == null ? _options.Hud.StorageSlots : _options.Hud.DockStorageSlots,
+            Dock?.HandsRoom ?? default, Dock == null || _options.Hud.BeltCellsShown, human && thirdHand, human && fourthHand); // DV780, DV1013
         UpdatePanel(metrics, human);
         UpdateColumn(metrics, human);
         UpdateStrip();
-        PanelLeftEdge = doll ? LiveHud.LeftOfVitals(_layout, metrics) : float.PositiveInfinity;
-        if (_chips.Count > 0) // slice D: the prompts end before alert chips left of the vitals too
+        _view.WornTab = WornTabPicture();
+        PanelLeftEdge = Dock != null ? Dock.World.Right : doll ? LiveHud.LeftOfVitals(_layout, metrics) : float.PositiveInfinity; // DV785: the prompts end at the view's edge
+        if (_chips.Count > 0 && Dock == null) // slice D: the prompts end before alert chips left of the vitals too
             PanelLeftEdge = Math.Min(PanelLeftEdge, LiveHud.LeftOfAlerts(_chips, metrics));
         LiveHudView.HandsScene scene = _view.Hands;
         scene.Shown = human && (left != null || right != null);
@@ -835,15 +899,12 @@ void fragment() {
         IReadOnlyList<CarriedStorage> storages = Storages?.Storages ?? Array.Empty<CarriedStorage>();
         _beltItems = StorageColumn.BeltOnBar(Hotbar); // the belt hotbar's mode: which belt items the bar shows (null with the slot keys)
         _belt = _beltItems == null ? 0 : Storages?.At(StoragePlace.Belt)?.Entity ?? 0;
-        _panels = StorageColumn.Panels(storages, _beltItems);
+        _panels = _allPanels = StorageColumn.Panels(storages, _beltItems, CompactStorage);
         // DV809: the compact view's panel alone is this frame's column, so a pick's panel index names it
-        CompactStorage = CompactContainer.Kept(CompactStorage, _panels, _humanHud);
-        _compact = CompactContainer.Shown(CompactStorage, InventoryOpen) ? _panels.Find(p => p.Storage == CompactStorage) : null;
+        CompactStorage = CompactContainer.Kept(CompactStorage, _allPanels, _humanHud);
+        _compact = CompactContainer.Shown(CompactStorage, InventoryOpen) ? _allPanels.Find(p => p.Storage == CompactStorage) : null;
         if (_compact != null)
-        {
-            _panels.Clear();
-            _panels.Add(_compact);
-        }
+            _panels = new List<StoragePanel> { _compact };
         _nearby = _humanHud && InventoryOpen ? NearbyItems.Of(_replica) : _nearby.Count == 0 ? _nearby : new List<StorageItem>();
         _blink = InventoryRules.Blinking(Storages, _lastNow);
         _over = DragOver.IsSet ? PlaceOf(DragOver) : default;
@@ -866,8 +927,8 @@ void fragment() {
     {
         LiveHudView.ColumnView view = _view.Column;
         // DV809: the compact view's place, measured each frame from the crosshair and the chips drawn now
-        HudRect compactBounds = human && _options.Hud.Containers == ContainerView.Compact ? CompactContainer.Bounds(metrics, _hands, CrosshairReach, _chips) : default;
-        CompactRoom = compactBounds.Width > 0f && StorageColumn.CompactRoom(compactBounds, LiveHud.BarCell(_hands, 1).Width, _hands.Unit);
+        HudRect compactBounds = human ? CompactBounds(metrics) : default;
+        CompactRoom = human && StorageColumn.CompactRoom(compactBounds, LiveHud.CellSide(_hands), _hands.Unit);
         bool compact = human && _compact != null;
         if (!human || !InventoryOpen && (!compact || _compact.Storage != _compactSeen)) // DV809: each compact opening starts at the top too
             (_scroll, _otherScroll, _stripScroll, ScrollToPlace) = (0f, 0f, 0f, null);
@@ -891,11 +952,11 @@ void fragment() {
             return;
         }
         float unit = _hands.Unit;
-        _column = compact ? StorageColumn.Compact(compactBounds, LiveHud.BarCell(_hands, 1).Width, unit, _compact, _scroll)
-            : StorageColumn.Layout(_panel.Column, LiveHud.BarCell(_hands, 1).Width, unit, _panels, _scroll, _nearby.Count, _otherScroll, _stripScroll);
+        _column = compact ? StorageColumn.Compact(compactBounds, LiveHud.CellSide(_hands), unit, _compact, _scroll)
+            : StorageColumn.Layout(_panel.Column, LiveHud.CellSide(_hands), unit, _panels, _scroll, _nearby.Count, _otherScroll, _stripScroll);
         // slice 4E: the open-backpack or open-belt key's panel brought into view on its first frame (none when that storage has no panel)
         if (ScrollToPlace is StoragePlace wanted && StorageColumn.ScrollTo(_column, _panels, wanted) is float to && to != _column.Scroll)
-            _column = StorageColumn.Layout(_panel.Column, LiveHud.BarCell(_hands, 1).Width, unit, _panels, to, _nearby.Count, _otherScroll, _stripScroll);
+            _column = StorageColumn.Layout(_panel.Column, LiveHud.CellSide(_hands), unit, _panels, to, _nearby.Count, _otherScroll, _stripScroll);
         ScrollToPlace = null;
         (_scroll, _otherScroll, _stripScroll) = (_column.Scroll, _column.PinnedScroll, _column.Strip?.Scroll ?? 0f);
         _styled.Clear();
@@ -1007,7 +1068,7 @@ void fragment() {
                 cell.Art.Add(new LiveHudView.Picture(blank, new Rect2(art.Left, art.Top, art.Width, art.Height), LiveHud.SlotTint(_replica, null)));
             cell.Pictures.Clear();
             cell.Overlays.Clear();
-            if (item.Entity == 0 || item.Appearance.IsNone || !_textures.TryCompose(_replica, item.Appearance, 2, _lastNow, out ComposedAppearance composed))
+            if (item.Entity == 0 || item.Appearance.IsNone || !_textures.TryCompose(_replica, item.Appearance, 2, _lastNow, out ComposedAppearance composed, rootOffset: kind != InvKind.Nearby))
                 continue;
             HudRect pic = LiveHud.ChildPicture(square, composed.PixelWidth, composed.PixelHeight, composed.OriginX, composed.OriginY);
             cell.Pictures.Add(new LiveHudView.Picture(composed.Texture, new Rect2(pic.Left, pic.Top, pic.Width, pic.Height)));
@@ -1047,7 +1108,7 @@ void fragment() {
     }
 
     // Slice 4A: under Tab on the human HUD the chat column and the character panel (TabInventory.Layout), clear of tg's entries still drawn there;
-    // the panel's cells for tg's worn slots on the screen, and the own sprite facing the viewer as the game draws the body, clipped to its square.
+    // the panel's cells for tg's worn slots on the screen, and the own sprite facing the viewer as the game draws the body, fitted whole inside its square.
     private void UpdatePanel(in HudMetrics metrics, bool human)
     {
         _panel = default;
@@ -1073,11 +1134,11 @@ void fragment() {
             {
                 // slice 4D-1: the strip view: the storages in the middle column, the strip panel at the right, no character panel
                 _stripShown = Strip;
-                _strip = StripView.Layout(_panel.Middle, _panel.Column, _panel.Both, LiveHud.BarCell(_hands, 1).Width, TabInventory.FirstScale(metrics), _hands.Unit, Strip);
+                _strip = StripView.Layout(_panel.Middle, _panel.Column, _panel.Both, LiveHud.CellSide(_hands), TabInventory.FirstScale(metrics), _hands.Unit, Strip);
                 _panel = _panel with { Sprite = default, SpriteScale = 0, Cells = null, Column = _strip.Storages };
             }
         }
-        ChatDock = TabInventory.ChatDock(InventoryOpen, human, _panel);
+        ChatDock = TabInventory.ChatDock(InventoryOpen, human, _panel) ?? Dock?.Chat; // DV782: the docked bar's Chat section
         _panelCells.Clear();
         // section 16: tg's slot picture fills the cell, the worn item stays in the cell's picture square (where the HUD pick finds it); DV789: with
         // the panel closed, the worn block's slots
@@ -1105,27 +1166,23 @@ void fragment() {
             _view.ShowPanel(_panelCells, _panelCells.Count > 0 ? _hands.Unit : 0f, null, default, default, default);
             return;
         }
-        if (SquarePicture(_replica.OwnEntity, _panel.Sprite, out TableRef look, out ComposedRaster raster, out Texture2D sprite, out Rect2 shown, out Rect2 source))
-        {
-            _spriteLook = look;
-            if (!ReferenceEquals(_spriteRaster?.Image, raster.Image)) // the pick's square, made once per picture (the compositor keeps its pictures)
-                (_spriteRaster, _spritePick) = (raster, TabInventory.SpritePick(raster.Image, raster.OriginX, raster.OriginY));
-            _spriteShown = _spritePick;
-        }
+        if (SquarePicture(_replica.OwnEntity, _panel.Sprite, out TableRef look, out ComposedRaster raster, out Texture2D sprite, out Rect2 shown, out Rect2 source, out HudRect spriteAt))
+            (_spriteLook, _spriteShown, _spriteAt) = (look, raster, spriteAt);
         _view.ShowPanel(_panelCells, _panel.CellUnit, sprite, shown, source, _panel.Backing);
     }
 
-    // Slice 4A: an entity's picture facing south, as the game draws the body, fitted to `square` as its icon square and cut at it (a picture larger than
-    // the square, a big hat or a lying body's turned corners, never covers a cell): the texture (null where nothing of it is inside) and the part of it
-    // drawn where; false without a picture. Slice 4D-1: the strip target's sprite too.
-    private bool SquarePicture(long entity, HudRect square, out TableRef look, out ComposedRaster raster, out Texture2D texture, out Rect2 shown, out Rect2 source)
+    // Slice 4A: an entity's picture facing south, as the game draws the body, fitted whole inside `square` (TabInventory.FitWhole: a picture set
+    // high in its icon, a big hat or a lying body's turned corners, is moved or made smaller, never cut, and never covers a cell): the texture (null
+    // where nothing of it is inside), the part of it drawn where, and where the whole picture stands (`fittedAt`); false without a picture. Slice
+    // 4D-1: the strip target's sprite too.
+    private bool SquarePicture(long entity, HudRect square, out TableRef look, out ComposedRaster raster, out Texture2D texture, out Rect2 shown, out Rect2 source, out HudRect fittedAt)
     {
-        (look, raster, texture, shown, source) = (TableRef.None, null, null, default, default);
+        (look, raster, texture, shown, source, fittedAt) = (TableRef.None, null, null, default, default, default);
         if (_textures is not AppearanceTextures real || entity == 0 || !_replica.TryGet(entity, out ReplicaEntity e) || e.State.Appearance.IsNone
             || !real.TryGet(real.TablesOf(_replica), e.State.Appearance, ByondDir.South, _lastNow, out raster, out GodotPicture picture) || raster.Image == null)
             return false;
         look = e.State.Appearance;
-        HudRect fitted = ScreenLoc.FitIcon(square, raster.Image.Width, raster.Image.Height, raster.OriginX, raster.OriginY);
+        HudRect fitted = fittedAt = TabInventory.FitWhole(square, raster.Image, raster.OriginX, raster.OriginY);
         var whole = new Rect2(fitted.Left, fitted.Top, fitted.Width, fitted.Height);
         shown = whole.Intersection(new Rect2(square.Left, square.Top, square.Width, square.Height));
         float k = fitted.Width / raster.Image.Width;
@@ -1151,7 +1208,7 @@ void fragment() {
         LiveHudView.StripScene scene = _stripScene;
         float unit = _hands.Unit;
         (scene.Panel, scene.Title, scene.Close, scene.TitleText, scene.Unit) = (_strip.Panel, _strip.Title, _strip.Close, _stripShown.Title, unit);
-        SquarePicture(StripTarget, _strip.Sprite, out _, out _, out scene.Sprite, out scene.SpriteAt, out scene.SpriteFrom);
+        SquarePicture(StripTarget, _strip.Sprite, out _, out _, out scene.Sprite, out scene.SpriteAt, out scene.SpriteFrom, out _);
         _styled.Clear();
         foreach (Item slot in _barSlots)
         {
@@ -1352,7 +1409,7 @@ void fragment() {
                 shown.Pictures.Add(new LiveHudView.Picture(composed.Texture, new Rect2(at.Left, at.Top, at.Width, at.Height)));
             }
             MaptextNode text = _cellTexts[cell - 1] ??= NewCellText(cell);
-            if (real == null || look.Picture.IsNone)
+            if (real == null || look.Picture.IsNone || rect.Width <= 0f) // DV791: no text on a belt cell a condensed row leaves out
                 text.Visible = false;
             else
             {
@@ -1425,7 +1482,10 @@ void fragment() {
     public void ForgetArt()
     {
         StatePictures.Clear();
+        _repairedKeyPictures.Clear();
         _itemIcons.Clear();
+        foreach (Item item in _order)
+            item.ArtKnown = false;
     }
 
     // An icon state's first picture facing south (a slot's picture is one frame, one direction), made once; null while its icon file is loading or
@@ -1506,6 +1566,12 @@ void fragment() {
             fullscreen = false;
             return ScreenLoc.FitIcon(_actionRow[actionSlot - 1], width, height, originX, originY);
         }
+        HudRect extraHand = _hands.AdditionalHand(item.Entry.HandIndex);
+        if (extraHand.Width > 0f)
+        {
+            fullscreen = false;
+            return ScreenLoc.FitIcon(extraHand, width, height, originX, originY);
+        }
         if (item.Role == LiveHudRole.Doll)
         {
             fullscreen = false;
@@ -1521,18 +1587,45 @@ void fragment() {
             fullscreen = false;
             return ScreenLoc.FitIcon(vital, width, height, originX, originY);
         }
-        if (_humanHud && LiveHud.CornerSquare(RoleNow(item), metrics, _layout) is HudRect corner) // the bottom-right group: combat, run/walk, pull; the Tab row
+        if (_keyPlaces.TryGetValue(item.Entry.Id, out var key)) // DV788: tg's key button in the docked row, its drawn part on its place
         {
             fullscreen = false;
-            return ScreenLoc.FitIcon(corner, width, height, originX, originY);
+            return HudFrame.KeyPicture(key.Place, key.Art, width, height, originX, originY);
+        }
+        if (Dock != null && LiveHud.QuarterButton(RoleNow(item)))
+        {
+            fullscreen = false;
+            return ScreenLoc.FitIcon(Dock.UtilitySquare(RoleNow(item)), width, height, originX, originY);
+        }
+        if (RoleNow(item) == LiveHudRole.ZoneSelector && Dock != null) // DV793: tg's zone selector against the bar, its icon pixels kept for the pick
+        {
+            fullscreen = false;
+            return ScreenLoc.FitIcon(Dock.ZoneSelector, width, height, originX, originY);
+        }
+        if (RoleNow(item) == LiveHudRole.CombatToggle && Dock != null) // DV782: tg's combat toggle a cell at the docked Status row's end
+        {
+            fullscreen = false;
+            return ScreenLoc.FitIcon(Dock.Combat, width, height, originX, originY);
+        }
+        // DV786: docked, what tg anchors to the screen stands on the view (its own corner of it), placed on the view's width and moved to it
+        HudMetrics view = ViewMetrics(metrics);
+        if (_humanHud && LiveHud.CornerSquare(RoleNow(item), view, _layout) is HudRect corner) // the bottom-right group: combat, run/walk, pull; the Tab row
+        {
+            fullscreen = false;
+            return ScreenLoc.FitIcon(corner with { Left = corner.Left + ViewLeft }, width, height, originX, originY);
         }
         int slot = ScreenLoc.AlertSlot(item.Spec);
+        HudRect placed;
         if (slot == 0 || width >= HudMetrics.GridTiles * 32)
-            return ScreenLoc.Place(item.Spec, metrics, width, height, originX, originY, out fullscreen);
-        fullscreen = false;
-        HudRect icon = ScreenLoc.PlaceAlert(slot, _alertSlots, metrics, _alertFloor);
-        float k = icon.Width / HudMetrics.IconPixels;
-        return new HudRect(icon.Left - originX * k, icon.Bottom - (height - originY) * k, width * k, height * k);
+            placed = ScreenLoc.Place(item.Spec, view, width, height, originX, originY, out fullscreen);
+        else
+        {
+            fullscreen = false;
+            HudRect icon = ScreenLoc.PlaceAlert(slot, _alertSlots, view, _alertFloor);
+            float k = icon.Width / HudMetrics.IconPixels;
+            placed = new HudRect(icon.Left - originX * k, icon.Bottom - (height - originY) * k, width * k, height * k);
+        }
+        return fullscreen || ViewLeft == 0f ? placed : placed with { Left = placed.Left + ViewLeft };
     }
 
     // Section 11: a chip's visible art, found again only when the entry's icon, icon state, overlays, underlays or outline change (or the tables
@@ -1601,7 +1694,7 @@ void fragment() {
         // the column ends a gap left of the vitals (ui-overhaul.md 6)
         float right = _dollShown ? Math.Min(LiveHud.LeftOfVitals(_layout, metrics), LiveHud.LeftOfAlerts(_chips, metrics)) : left - 6f; // slice D: before alert chips left of them
         _labels.Position = new Vector2(right - _labels.Size.X, _dollShown ? _layout.Doll.Top : top);
-        if (_dollShown) // the prompts beside the crosshair end before the labels too
+        if (_dollShown && Dock == null) // the prompts beside the crosshair end before the labels too (DV785: not with the docked Status row)
         {
             float textWidth = _labels.GetThemeFont("font").GetMultilineStringSize(lines, HorizontalAlignment.Right, -1, fontSize).X;
             PanelLeftEdge = Math.Min(PanelLeftEdge, right - textWidth - UiTokens.DollPanelGap * UiTokens.Unit(metrics));
@@ -1626,7 +1719,7 @@ void fragment() {
         // slice E: an entry drawn as a chip draws nothing while it has none (tg fading its hunger bar out: the chip follows the fade's target)
         // slice 4A: a worn slot only in its cell of the character panel (none without the panel, or for a slot the panel does not show)
         // DV789: the worn block's slots in first person too
-        item.Container.Visible = (LiveHud.Shown(RoleNow(item), CursorMode) || RoleNow(item) == LiveHudRole.WornSlot) && !(RoleNow(item) == LiveHudRole.Alert && item.Cell >= _chips.Count)
+        item.Container.Visible = (LiveHud.Shown(RoleNow(item), CursorMode, Dock != null) || RoleNow(item) == LiveHudRole.WornSlot) && !(RoleNow(item) == LiveHudRole.Alert && item.Cell >= _chips.Count)
             && !(RoleNow(item) == LiveHudRole.WornSlot && WornRect(item).Width <= 0f);
         if (!item.Container.Visible)
             return;
@@ -1686,7 +1779,7 @@ void fragment() {
             if (item.Whole != null) item.Whole.Visible = false;
             item.Scanner ??= new MultitoolIndicator();
             if (item.Scanner.GetParent() == null) item.Container.AddChild(item.Scanner);
-            Vector2 center = Input.MouseMode == Input.MouseModeEnum.Captured ? GetViewport().GetVisibleRect().Size / 2 : GetViewport().GetMousePosition();
+            Vector2 center = !PointerAvailable || Input.MouseMode == Input.MouseModeEnum.Captured ? ViewCentre(GetViewport()) : GetViewport().GetMousePosition(); // DV786
             uint rgba = arrow.Rgba;
             item.Scanner.Set(center, ApcIndicator.Angle(Affine.FromMatrix(arrow.Transform), CameraBearing()),
                 new Color(((rgba >> 24) & 255) / 255f, ((rgba >> 16) & 255) / 255f, ((rgba >> 8) & 255) / 255f), metrics.TextScale);
@@ -1736,7 +1829,8 @@ void fragment() {
             float side = Math.Min(metrics.Width, metrics.Height);
             rect = new HudRect((metrics.Width - side) / 2f, (metrics.Height - side) / 2f, side, side);
         }
-        Apply(item.Whole, composed.Texture, rect);
+        Texture2D displayedTexture = _keyPlaces.TryGetValue(item.Entry.Id, out var key) && key.Picture != null ? key.Picture : composed.Texture;
+        Apply(item.Whole, displayedTexture, rect);
         HudLook moved = playing ? LiveHud.ChipLook(RoleNow(item), HudLook.Of(look, pixelScale), item.Role) : HudLook.None; // slice D: a chip's picture stays in it
         if (playing)
         {
@@ -1838,6 +1932,9 @@ void fragment() {
             : role == LiveHudRole.Alert && item.Cell < _chips.Count ? LiveHud.AlertPicture(_chips[item.Cell])
             : role == LiveHudRole.WornSlot && !_panel.Shown ? LiveHud.HandPicture(WornRect(item), WornUnit(item)) // DV789: the worn block's slot
             : LiveHud.VitalSquare(role, _layout) ?? LiveHud.MaptextSquare(role, _hands, _panel, item.Cell);
+        HudRect extraHand = _hands.AdditionalHand(item.Entry.HandIndex);
+        if (extraHand.Width > 0f)
+            square = extraHand;
         HudRect tile = square ?? Place(item, metrics, 32, 32, 0, 0, out _);
         item.Text.Modulate = item.Whole != null && !IsHand(role) ? item.Whole.Modulate : Colors.White;
         item.Text.SetText(renderer, real, _replica, shown, new Vector2(tile.Left + moved.MoveX, tile.Top + tile.Height + moved.MoveY), square is HudRect s ? s.Width / 32f : metrics.PixelScale);

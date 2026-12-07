@@ -253,8 +253,7 @@ public partial class obj_item_clothing_head_fedora_inspector_hat : obj_item_clot
         {
             object found_phrase = phrases_by_regex[found_regex];
             obj_item found_item = items_by_regex[found_regex] as obj_item;
-            // icon2html(found_item, user): the chat icons (section 76)
-            dot.Add(span_notice(I18n.T("You can remove [] by saying <b>\"[] []\"</b>!", found_item, prefix, found_phrase)));
+            dot.Add(span_notice(Dm.text("[] []", icon2html(found_item, user), I18n.T("You can remove [] by saying <b>\"[] []\"</b>!", found_item, prefix, found_phrase))));
         }
         return dot;
     }

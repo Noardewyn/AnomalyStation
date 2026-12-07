@@ -1,0 +1,810 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/forgottenship.dmm tg 1d99bd7f
+size 46 45 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+7,32: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,32: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,32: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,32: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,32: /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,32: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,32: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,32: /obj/machinery/power/smes | /obj/structure/cable | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,32: /obj/item/stack/sheet/mineral/uranium{amount = 15} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,32: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 6} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,32: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,32: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 10} | /obj/item/wrench | /mob/living/basic/trooper/nanotrasen/ranged/assault | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,32: /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer2 | /obj/machinery/portable_atmospherics/scrubber{anchored = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,32: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,32: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,32: /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,32: /obj/machinery/atmospherics/components/unary/vent_pump | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,32: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,32: /obj/structure/cable | /obj/machinery/light/directional/west | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,32: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,32: /obj/structure/table/reinforced | /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,32: /obj/structure/table/reinforced | /obj/machinery/atmospherics/components/unary/vent_pump | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,32: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,32: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,32: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,32: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,31: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,31: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,31: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,31: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,31: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,31: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,31: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,31: /obj/machinery/power/terminal{dir = 1} | /obj/structure/cable | /obj/item/paper/fluff/ruins/forgottenship/powerissues | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,31: /obj/machinery/atmospherics/components/unary/vent_pump{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,31: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 5} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,31: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/light/floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,31: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,31: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,31: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,31: /obj/structure/table/reinforced | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,31: /obj/structure/table/reinforced | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,31: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /mob/living/basic/trooper/nanotrasen/ranged/elite | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,31: /obj/machinery/door/airlock/grunge{name = "Bridge"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,30: /obj/machinery/power/shuttle_engine/huge{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,30: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,30: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,30: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,30: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/stack/ore/plasma{amount = 19} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,30: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,30: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,30: /obj/machinery/power/port_gen/pacman/super{anchored = 1} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,30: /mob/living/basic/trooper/nanotrasen/ranged/assault | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,30: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,30: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,30: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,30: /obj/machinery/atmospherics/components/tank/air{dir = 8} | /obj/machinery/light/directional/east | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,30: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,30: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,30: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,30: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,30: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,30: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,30: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,30: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,30: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,30: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,30: /obj/machinery/camera/xray/directional/east{c_tag = "Conference room"; network = list("fsc"); screen_loc = ""} | /obj/machinery/light/directional/east | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,30: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,30: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,29: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,29: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/effect/spawner/random/maintenance | /obj/effect/spawner/random/maintenance | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,29: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,29: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,29: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,29: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,29: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,29: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,29: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,29: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,29: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,29: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,29: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,29: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,28: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,28: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,28: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,28: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,28: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,28: /obj/structure/table/reinforced | /obj/item/assembly/prox_sensor | /obj/item/assembly/prox_sensor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,28: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/crowbar/red | /obj/item/ammo_box/magazine/m9mm | /obj/item/ammo_box/magazine/m9mm | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,28: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,28: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,28: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/crowbar/red | /obj/item/ammo_box/magazine/m9mm | /obj/item/ammo_box/magazine/m9mm | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,28: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,28: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,28: /obj/structure/sink/directional/south | /obj/structure/mirror/directional/west | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,28: /obj/structure/sink/directional/south | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,28: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,28: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,28: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,28: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,28: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,28: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,28: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,28: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,28: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,28: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,27: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,27: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,27: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,27: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,27: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,27: /obj/structure/chair/comfy{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,27: /obj/effect/mob_spawn/ghost_role/human/syndicatespace | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,27: /obj/effect/mob_spawn/ghost_role/human/syndicatespace | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,27: /obj/structure/chair/comfy{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,27: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,27: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,27: /obj/machinery/light/directional/south | /mob/living/basic/trooper/nanotrasen/ranged/assault | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,27: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,27: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,27: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,27: /obj/structure/sign/warning/vacuum/external/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,27: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,27: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,27: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/ammo_box/c9mm | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,26: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,26: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,26: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,26: /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,26: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/iron/dark/side{dir = 1} | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,26: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/iron/dark/side{dir = 1} | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,26: /obj/structure/cable | /obj/machinery/door/airlock/external/ruin{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,25: /obj/machinery/power/shuttle_engine/huge{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,25: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,25: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,25: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/effect/spawner/random/clothing/costume | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,25: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/crowbar/red | /obj/item/ammo_box/magazine/m9mm | /obj/item/ammo_box/magazine/m9mm | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,25: /obj/structure/chair/comfy | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,25: /obj/structure/chair/comfy | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,25: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/crowbar/red | /obj/item/ammo_box/magazine/m9mm | /obj/item/ammo_box/magazine/m9mm | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,25: /obj/structure/toilet{dir = 1} | /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,25: /obj/machinery/shower/directional/north | /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,25: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,25: /obj/structure/table/reinforced | /obj/machinery/light/directional/east | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,24: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,24: /obj/effect/mob_spawn/ghost_role/human/syndicatespace | /obj/machinery/light/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,24: /obj/structure/table/reinforced | /obj/item/paper/fluff/ruins/forgottenship/missionobj | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,24: /obj/structure/table/reinforced | /obj/item/ammo_box/c9mm | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,24: /obj/effect/mob_spawn/ghost_role/human/syndicatespace | /obj/machinery/light/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,24: /obj/machinery/suit_storage_unit/syndicate{helmet_type = /obj/item/clothing/head/helmet/space/syndicate/black; suit_type = /obj/item/clothing/suit/space/syndicate/black} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,24: /obj/machinery/suit_storage_unit/syndicate{helmet_type = /obj/item/clothing/head/helmet/space/syndicate/black; suit_type = /obj/item/clothing/suit/space/syndicate/black} | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,24: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,24: /obj/machinery/suit_storage_unit/syndicate{helmet_type = /obj/item/clothing/head/helmet/space/syndicate/black; suit_type = /obj/item/clothing/suit/space/syndicate/black} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,24: /obj/structure/tank_dispenser/oxygen | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,23: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,23: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,23: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,23: /obj/structure/cable | /obj/structure/fans/tiny | /obj/machinery/door/airlock/external/ruin{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,23: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,22: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+27,21: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+27,20: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+17,19: /turf/template_noop | /area/ruin/space
+18,19: /turf/template_noop | /area/ruin/space
+19,19: /turf/template_noop | /area/ruin/space
+20,19: /turf/template_noop | /area/ruin/space
+21,19: /turf/template_noop | /area/ruin/space
+22,19: /turf/template_noop | /area/ruin/space
+23,19: /turf/template_noop | /area/ruin/space
+27,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+16,18: /turf/template_noop | /area/ruin/space
+17,18: /turf/template_noop | /area/ruin/space
+18,18: /turf/closed/mineral/random | /area/ruin/space
+19,18: /turf/closed/mineral/random | /area/ruin/space
+20,18: /turf/template_noop | /area/ruin/space
+21,18: /turf/closed/mineral/random | /area/ruin/space
+22,18: /turf/closed/mineral/random | /area/ruin/space
+23,18: /turf/template_noop | /area/ruin/space
+24,18: /turf/template_noop | /area/ruin/space
+25,18: /turf/template_noop | /area/ruin/space
+27,18: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+29,18: /turf/template_noop | /area/ruin/space
+30,18: /turf/template_noop | /area/ruin/space
+31,18: /turf/template_noop | /area/ruin/space
+15,17: /turf/template_noop | /area/ruin/space
+16,17: /turf/template_noop | /area/ruin/space
+17,17: /turf/closed/mineral/random | /area/ruin/space
+18,17: /turf/closed/mineral/random | /area/ruin/space
+19,17: /turf/closed/mineral/random/high_chance | /area/ruin/space
+20,17: /turf/closed/mineral/random | /area/ruin/space
+21,17: /turf/closed/mineral/random | /area/ruin/space
+22,17: /turf/closed/mineral/random | /area/ruin/space
+23,17: /turf/closed/mineral/random | /area/ruin/space
+24,17: /turf/closed/mineral/random | /area/ruin/space
+25,17: /turf/template_noop | /area/ruin/space
+26,17: /turf/template_noop | /area/ruin/space
+27,17: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space
+28,17: /turf/template_noop | /area/ruin/space
+29,17: /turf/template_noop | /area/ruin/space
+30,17: /turf/closed/mineral/random | /area/ruin/space
+31,17: /turf/template_noop | /area/ruin/space
+32,17: /turf/template_noop | /area/ruin/space
+14,16: /turf/template_noop | /area/ruin/space
+15,16: /turf/template_noop | /area/ruin/space
+16,16: /turf/closed/mineral/random | /area/ruin/space
+17,16: /turf/closed/mineral/random | /area/ruin/space
+18,16: /turf/closed/mineral/random | /area/ruin/space
+19,16: /turf/closed/mineral/random | /area/ruin/space
+20,16: /turf/closed/mineral/random | /area/ruin/space
+21,16: /turf/closed/mineral/random | /area/ruin/space
+22,16: /turf/closed/mineral/random/high_chance | /area/ruin/space
+23,16: /turf/closed/mineral/random | /area/ruin/space
+24,16: /turf/closed/mineral/random | /area/ruin/space
+25,16: /turf/closed/mineral/random | /area/ruin/space
+26,16: /turf/template_noop | /area/ruin/space
+27,16: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/ruin/space
+28,16: /turf/template_noop | /area/ruin/space
+29,16: /turf/closed/mineral/random | /area/ruin/space
+30,16: /turf/closed/mineral/random | /area/ruin/space
+31,16: /turf/closed/mineral/random | /area/ruin/space
+32,16: /turf/template_noop | /area/ruin/space
+4,15: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+5,15: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+14,15: /turf/template_noop | /area/ruin/space
+15,15: /turf/closed/mineral/random | /area/ruin/space
+16,15: /turf/closed/mineral/random | /area/ruin/space
+17,15: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+18,15: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+19,15: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+20,15: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+21,15: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+22,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+23,15: /obj/structure/sign/poster/contraband/c20r | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+24,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+25,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+26,15: /obj/structure/sign/poster/contraband/tools | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+27,15: /obj/machinery/door/airlock/external/ruin{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/structure/cable | /obj/structure/fans/tiny | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+28,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+29,15: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+30,15: /turf/closed/mineral/random | /area/ruin/space
+31,15: /turf/closed/mineral/random | /area/ruin/space
+32,15: /turf/closed/mineral/random/high_chance | /area/ruin/space
+4,14: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+5,14: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+6,14: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+13,14: /turf/template_noop | /area/ruin/space
+14,14: /turf/template_noop | /area/ruin/space
+15,14: /turf/closed/mineral/random | /area/ruin/space
+16,14: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+17,14: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+18,14: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/sheet/plasteel/twenty | /obj/item/stack/sheet/mineral/plastitanium{amount = 50} | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/rods/fifty | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+19,14: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/melee/energy/sword/saber/red | /obj/machinery/light/directional/north | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+20,14: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/language_manual/codespeak_manual/unlimited | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+21,14: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+22,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+23,14: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+24,14: /obj/machinery/camera/xray{c_tag = "Cargo pod"; dir = 9; network = list("fsci"); screen_loc = ""} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+25,14: /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/no_charge | /obj/effect/mapping_helpers/apc/syndicate_access | /obj/structure/cable | /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/circuitboard/machine/circuit_imprinter/offstation | /obj/item/circuitboard/machine/protolathe/offstation | /obj/item/stack/sheet/iron/twenty | /obj/item/stack/sheet/glass{amount = 10} | /obj/item/stack/cable_coil | /obj/item/circuitboard/computer/rdconsole/unlocked | /obj/item/storage/box/stockparts/deluxe | /obj/item/storage/box/stockparts/deluxe | /obj/item/storage/box/beakers | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+26,14: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/mining_scanner | /obj/item/pickaxe/drill | /obj/item/storage/bag/ore | /obj/item/storage/bag/ore | /obj/item/pickaxe/drill | /obj/item/mining_scanner | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+27,14: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+28,14: /obj/item/storage/toolbox/mechanical | /obj/item/storage/toolbox/mechanical | /obj/item/storage/toolbox/electrical | /obj/item/clothing/glasses/welding | /obj/item/clothing/glasses/welding | /obj/item/clothing/glasses/welding | /obj/structure/closet/crate/secure/engineering{req_access = list("syndicate")} | /obj/structure/sign/departments/cargo/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+29,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+30,14: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+31,14: /turf/closed/mineral/random | /area/ruin/space
+32,14: /turf/closed/mineral/random | /area/ruin/space
+5,13: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+6,13: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+13,13: /turf/template_noop | /area/ruin/space
+14,13: /turf/closed/mineral/random | /area/ruin/space
+15,13: /turf/closed/mineral/random | /area/ruin/space
+16,13: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+17,13: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/clothing/head/helmet/space/syndicate/black/engie | /obj/item/clothing/suit/space/syndicate/black/engie | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+18,13: /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+19,13: /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+20,13: /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+21,13: /obj/machinery/door/password/voice/sfc{password = null} | /obj/structure/fans/tiny | /obj/machinery/door/airlock/grunge{desc = "Vault airlock preventing air from going out."; name = "Syndicate Vault Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+22,13: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+23,13: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+24,13: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+25,13: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+26,13: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+27,13: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+28,13: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+29,13: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/toy/sword | /obj/item/toy/balloon/syndicate | /obj/machinery/light/directional/east | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+30,13: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+31,13: /turf/closed/mineral/random | /area/ruin/space
+32,13: /turf/closed/mineral/random | /area/ruin/space
+13,12: /turf/template_noop | /area/ruin/space
+14,12: /turf/closed/mineral/random/high_chance | /area/ruin/space
+15,12: /turf/closed/mineral/random | /area/ruin/space
+16,12: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+17,12: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/clothing/head/helmet/space/syndicate/black/engie | /obj/item/clothing/suit/space/syndicate/black/engie | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+18,12: /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+19,12: /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+20,12: /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+21,12: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+22,12: /obj/machinery/ore_silo | /obj/machinery/light/directional/west | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+23,12: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+24,12: /obj/machinery/mineral/ore_redemption{name = "Syndicate ore redemption machine"; ore_multiplier = 4; req_access = list("syndicate")} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+25,12: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+26,12: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+27,12: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+28,12: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+29,12: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/switchblade | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+30,12: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+31,12: /turf/closed/mineral/random/high_chance | /area/ruin/space
+32,12: /turf/closed/mineral/random | /area/ruin/space
+13,11: /turf/template_noop | /area/ruin/space
+14,11: /turf/closed/mineral/random | /area/ruin/space
+15,11: /turf/closed/mineral/random | /area/ruin/space
+16,11: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+17,11: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+18,11: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/stack/sheet/mineral/titanium{amount = 40} | /obj/item/stack/sheet/mineral/uranium{amount = 15} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+19,11: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/stack/sheet/mineral/gold{amount = 30} | /obj/item/stack/sheet/mineral/silver{amount = 30} | /obj/machinery/light/directional/south | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+20,11: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/disk/surgery/forgottenship | /turf/open/floor/mineral/plastitanium/pod/dark | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+21,11: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+22,11: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+23,11: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+24,11: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+25,11: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+26,11: /obj/structure/closet/crate/medical | /obj/item/stack/medical/bruise_pack{amount = 12} | /obj/item/stack/medical/ointment{amount = 12} | /obj/item/healthanalyzer/advanced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+27,11: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/toy/nuke | /obj/item/clothing/under/chameleon | /obj/item/modular_computer/pda/chameleon | /obj/item/clothing/mask/chameleon | /obj/item/card/id/advanced/chameleon | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+28,11: /obj/structure/closet/crate/solarpanel_small | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+29,11: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+30,11: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+31,11: /turf/closed/mineral/random | /area/ruin/space
+32,11: /turf/closed/mineral/random | /area/ruin/space
+13,10: /turf/template_noop | /area/ruin/space
+14,10: /turf/template_noop | /area/ruin/space
+15,10: /turf/closed/mineral/random | /area/ruin/space
+16,10: /turf/closed/mineral/random | /area/ruin/space
+17,10: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+18,10: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+19,10: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+20,10: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+21,10: /turf/closed/indestructible/syndicate | /area/ruin/space/has_grav/powered/syndicate_forgotten_vault
+22,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+23,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+24,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+25,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+26,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+27,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+28,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+29,10: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_cargopod
+30,10: /turf/closed/mineral/random | /area/ruin/space
+31,10: /turf/closed/mineral/random | /area/ruin/space
+32,10: /turf/closed/mineral/random | /area/ruin/space
+14,9: /turf/template_noop | /area/ruin/space
+15,9: /turf/template_noop | /area/ruin/space
+16,9: /turf/closed/mineral/random | /area/ruin/space
+17,9: /turf/closed/mineral/random | /area/ruin/space
+18,9: /turf/closed/mineral/random | /area/ruin/space
+19,9: /turf/closed/mineral/random | /area/ruin/space
+20,9: /turf/closed/mineral/random | /area/ruin/space
+21,9: /turf/closed/mineral/random | /area/ruin/space
+22,9: /turf/closed/mineral/random | /area/ruin/space
+23,9: /turf/closed/mineral/random | /area/ruin/space
+24,9: /turf/closed/mineral/random | /area/ruin/space
+25,9: /turf/closed/mineral | /area/ruin/space
+26,9: /turf/closed/mineral/random/high_chance | /area/ruin/space
+27,9: /turf/closed/mineral/random | /area/ruin/space
+28,9: /turf/closed/mineral/random | /area/ruin/space
+29,9: /turf/closed/mineral/random | /area/ruin/space
+30,9: /turf/closed/mineral/random | /area/ruin/space
+31,9: /turf/closed/mineral/random | /area/ruin/space
+32,9: /turf/template_noop | /area/ruin/space
+15,8: /turf/template_noop | /area/ruin/space
+16,8: /turf/template_noop | /area/ruin/space
+17,8: /turf/template_noop | /area/ruin/space
+18,8: /turf/template_noop | /area/ruin/space
+19,8: /turf/closed/mineral/random/high_chance | /area/ruin/space
+20,8: /turf/closed/mineral/random | /area/ruin/space
+21,8: /turf/closed/mineral/random | /area/ruin/space
+22,8: /turf/closed/mineral/random | /area/ruin/space
+23,8: /turf/closed/mineral/random | /area/ruin/space
+24,8: /turf/template_noop | /area/ruin/space
+25,8: /turf/closed/mineral/random | /area/ruin/space
+26,8: /turf/closed/mineral/random | /area/ruin/space
+27,8: /turf/closed/mineral/random | /area/ruin/space
+28,8: /turf/closed/mineral/random | /area/ruin/space
+29,8: /turf/closed/mineral/random | /area/ruin/space
+30,8: /turf/closed/mineral/random/high_chance | /area/ruin/space
+31,8: /turf/template_noop | /area/ruin/space
+32,8: /turf/template_noop | /area/ruin/space
+18,7: /turf/template_noop | /area/ruin/space
+19,7: /turf/template_noop | /area/ruin/space
+20,7: /turf/template_noop | /area/ruin/space
+21,7: /turf/closed/mineral/random | /area/ruin/space
+22,7: /turf/closed/mineral/random | /area/ruin/space
+23,7: /turf/template_noop | /area/ruin/space
+24,7: /turf/template_noop | /area/ruin/space
+25,7: /turf/closed/mineral/random | /area/ruin/space
+26,7: /turf/closed/mineral/random | /area/ruin/space
+27,7: /turf/template_noop | /area/ruin/space
+28,7: /turf/template_noop | /area/ruin/space
+29,7: /turf/template_noop | /area/ruin/space
+30,7: /turf/template_noop | /area/ruin/space
+31,7: /turf/template_noop | /area/ruin/space
+20,6: /turf/template_noop | /area/ruin/space
+21,6: /turf/template_noop | /area/ruin/space
+22,6: /turf/closed/mineral/random | /area/ruin/space
+23,6: /turf/template_noop | /area/ruin/space
+24,6: /turf/template_noop | /area/ruin/space
+25,6: /turf/closed/mineral/random | /area/ruin/space
+26,6: /turf/template_noop | /area/ruin/space
+27,6: /turf/template_noop | /area/ruin/space
+9,5: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+21,5: /turf/template_noop | /area/ruin/space
+22,5: /turf/template_noop | /area/ruin/space
+23,5: /turf/template_noop | /area/ruin/space
+24,5: /turf/template_noop | /area/ruin/space
+25,5: /turf/template_noop | /area/ruin/space
+26,5: /turf/template_noop | /area/ruin/space
+9,4: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+10,4: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+9,3: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+10,3: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+10,2: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+
+[chunk 33 1 1]
+33,32: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,32: /obj/machinery/atmospherics/components/unary/vent_pump | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,32: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,32: /obj/machinery/computer/camera_advanced/syndie{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,32: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,32: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,32: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 9} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,31: /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,31: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,31: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,31: /obj/structure/table/reinforced | /obj/machinery/button/door{id = "fslockdown"; name = "Window shutters"; req_access = list("syndicate")} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,31: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,30: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,30: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,30: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,30: /obj/machinery/computer/crew/syndie{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,30: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,30: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,30: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,29: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,29: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,29: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,29: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,29: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,29: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,29: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,28: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,28: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,28: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,28: /obj/machinery/computer/atmos_alert{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,28: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,28: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,28: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,27: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,27: /obj/machinery/light/directional/south | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,27: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,27: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,27: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,27: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,27: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,26: /obj/machinery/door/window/left/directional/north{name = "Spare Equipment"; req_access = list("syndicate")} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,26: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,26: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,25: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/clothing/under/syndicate/combat | /obj/item/clothing/gloves/combat | /obj/item/clothing/shoes/combat | /obj/item/clothing/mask/gas/syndicate | /obj/item/clothing/under/syndicate/skirt | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,25: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,25: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/clothing/head/hats/hos/beret/syndicate | /obj/item/clothing/suit/armor/vest/capcarapace/syndicate | /obj/item/clothing/mask/gas/syndicate | /obj/item/clothing/under/syndicate | /obj/item/clothing/under/syndicate/skirt | /obj/item/clothing/gloves/combat | /obj/item/clothing/shoes/combat | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,25: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,24: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/clothing/under/syndicate/combat | /obj/item/clothing/gloves/combat | /obj/item/clothing/shoes/combat | /obj/item/clothing/mask/gas/syndicate | /obj/item/clothing/under/syndicate/skirt | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,24: /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,24: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,23: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,23: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+42,20: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+43,20: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+41,19: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+42,19: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+43,19: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+44,19: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+42,18: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+43,18: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+43,17: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+33,16: /turf/template_noop | /area/ruin/space
+33,15: /turf/template_noop | /area/ruin/space
+33,14: /turf/template_noop | /area/ruin/space
+33,13: /turf/template_noop | /area/ruin/space
+33,12: /turf/template_noop | /area/ruin/space
+33,11: /turf/template_noop | /area/ruin/space
+33,10: /turf/template_noop | /area/ruin/space
+39,10: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+40,10: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+33,9: /turf/template_noop | /area/ruin/space
+39,9: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+40,9: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+38,8: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+39,8: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+40,8: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+39,7: /turf/closed/mineral/random/high_chance | /area/space/nearstation
+
+[chunk 1 33 1]
+11,39: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,39: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,39: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,39: /obj/structure/fans/tiny | /obj/machinery/door/airlock/external/ruin{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,39: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,38: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,38: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,38: /obj/structure/table/reinforced | /obj/machinery/light/small/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,38: /obj/structure/displaycase{req_access = list("syndicate"); start_showpiece_type = /obj/item/gun/ballistic/automatic/pistol/deagle/camo} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,38: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/coin/antagtoken | /obj/item/encryptionkey/syndicate | /obj/item/encryptionkey/syndicate | /obj/item/encryptionkey/syndicate | /obj/item/dnainjector/thermal | /obj/item/storage/box/firingpins/syndicate | /obj/item/storage/box/firingpins/syndicate | /obj/machinery/light/small/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,38: /obj/item/ai_module/law/core/full/cybersun | /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,38: /obj/structure/bodycontainer/crematorium{id = "fscremate"} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,38: /obj/machinery/light/small/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,38: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,38: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,38: /obj/machinery/recharge_station | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,37: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,37: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,37: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,37: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/effect/spawner/random/food_or_drink/donkpockets | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,37: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,37: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,37: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,37: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,37: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,37: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,37: /obj/structure/filingcabinet | /obj/machinery/door/window/left/directional/west{name = "Syndicate Interior Door"; req_access = list("syndicate")} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,37: /obj/machinery/computer/operating | /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,37: /obj/structure/table/optable | /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,37: /obj/item/storage/backpack/duffelbag/syndie/surgery | /obj/structure/table/reinforced | /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,37: /obj/machinery/button/crematorium{id = "fscremate"; pixel_x = -32} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,37: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,37: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,37: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,37: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,37: /obj/structure/table/reinforced | /obj/machinery/light/directional/east | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,36: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,36: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,36: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,36: /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,36: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,36: /obj/machinery/door/airlock/grunge{name = "Captain's Room"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/machinery/door/poddoor{id = "fscaproom"; name = "Captain's Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,36: /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,36: /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,36: /obj/machinery/camera/xray{c_tag = "Medbay"; dir = 6; network = list("fsci"); screen_loc = ""} | /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,36: /obj/machinery/door/airlock/external/ruin{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,36: /obj/structure/sign/poster/contraband/syndicate_recruitment | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+7,35: /obj/machinery/power/shuttle_engine/huge{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+8,35: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,35: /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,35: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,35: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,35: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,35: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,35: /obj/effect/mob_spawn/ghost_role/human/syndicatespace/captain | /obj/machinery/light/directional/west | /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,35: /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,35: /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,35: /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,35: /obj/structure/chair/comfy/black | /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,35: /obj/structure/table/reinforced | /obj/machinery/button/door{id = "fscaproom"; name = "Room shutters control"; req_access = list("syndicate")} | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,35: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,35: /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,35: /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,35: /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,35: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,35: /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/no_charge | /obj/effect/mapping_helpers/apc/syndicate_access | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,35: /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/syndicate_access | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,35: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,35: /obj/structure/sign/warning/vacuum/external/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,35: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,35: /obj/machinery/vending/cigarette/syndicate | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,35: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,35: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/effect/spawner/random/contraband/armory | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,34: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,34: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,34: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,34: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,34: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,34: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/crowbar/red | /obj/item/ammo_box/magazine/m9mm_aps | /obj/item/ammo_box/magazine/m9mm_aps | /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,34: /obj/machinery/light/directional/south | /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,34: /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,34: /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,34: /obj/structure/table/reinforced | /obj/item/paper | /obj/item/pen | /obj/machinery/light/directional/south | /obj/machinery/computer/security/telescreen/forgotten_ship/sci/directional/south | /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,34: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,34: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,34: /obj/machinery/vending/medical/syndicate/cybersun | /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,34: /obj/machinery/stasis | /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,34: /turf/open/floor/plastic | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,34: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,34: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,34: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,34: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,34: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,34: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,34: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,34: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,34: /obj/structure/closet/syndicate{anchored = 1; desc = "A basic closet for all your villainous needs."; locked = 1; name = "Closet"; req_access = list("syndicate"); secure = 1} | /obj/item/ammo_box/c9mm | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+9,33: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/template_noop | /area/ruin/space/has_grav/syndicate_forgotten_ship
+10,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+11,33: /obj/structure/closet/crate/secure/gear{req_access = list("syndicate")} | /obj/item/stack/ore/diamond{amount = 3} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+12,33: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+13,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+14,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+15,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+16,33: /obj/machinery/door/airlock/grunge{name = "Captain's Room"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/machinery/door/poddoor{id = "fscaproom"; name = "Captain's Blast Door"; state_open = 1} | /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+17,33: /obj/machinery/door/airlock/grunge{name = "Captain's Room"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /obj/machinery/door/poddoor{id = "fscaproom"; name = "Captain's Blast Door"; state_open = 1} | /turf/open/floor/carpet/royalblack | /area/ruin/space/has_grav/syndicate_forgotten_ship
+18,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+19,33: /obj/structure/sign/poster/contraband/syndicate_pistol | /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+20,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+21,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+22,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+23,33: /obj/machinery/door/airlock/grunge{name = "Syndicate Ship Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/syndicate/general | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+24,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+25,33: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+26,33: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+27,33: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+28,33: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+29,33: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+30,33: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+31,33: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+32,33: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+
+[chunk 33 33 1]
+33,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,39: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,39: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,38: /obj/machinery/turretid{control_area = "/area/ruin/space/has_grav/syndicate_forgotten_ship"; enabled = 0; lethal = 1; name = "Ship turret control panel"; pixel_y = 32; req_access = list("syndicate"); dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,38: /obj/machinery/light/small/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,38: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,37: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,37: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,37: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,37: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,36: /obj/machinery/door/window/left/directional/south{name = "Control Room"; req_access = list("syndicate")} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,36: /turf/closed/wall/r_wall/plastitanium/syndicate | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,36: /obj/machinery/porta_turret/syndicate/energy{dir = 4; name = "Syndicate Ship Turret"; on = 0; shot_delay = 10} | /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,35: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,35: /obj/machinery/light/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,35: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,35: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,35: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,35: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,35: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,34: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,34: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,34: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,34: /obj/machinery/computer/security{desc = "Used to access interrogation room camera."; dir = 8; name = "Ship cameras console"; network = list("fsc","fsci"); screen_loc = ""} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,34: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,34: /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,34: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship
+33,33: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+34,33: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+35,33: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+36,33: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+37,33: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+38,33: /obj/structure/table/reinforced | /obj/item/toy/plush/nukeplushie | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/syndicate_forgotten_ship
+39,33: /obj/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "fslockdown"; name = "Ship Blast Door"; state_open = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/syndicate_forgotten_ship

@@ -147,11 +147,10 @@ Dm.Deferred	253	code/modules/power/apc/apc_appearance.dm:59	C	DV12: emissives ar
 Dm.Deferred	254	code/modules/power/apc/apc_appearance.dm:61	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the environment light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:106	
 Dm.Deferred	256	code/modules/power/lighting/light.dm:194	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(overlay_icon, base_state, src, alpha), the fixture's emissive glow (DEVIATION DV12)	src/Core/Tg/modules/power/lighting/light.cs:205	
 Dm.Deferred	257	code/modules/power/supermatter/supermatter.dm:367	B	2: interface: achievements (SSachievements and its window; allowed by D359)		process_atmos: the theoretical_limits achievement of the engineers who turned a cascade around (achievements, M10+)	src/Core/Tg/modules/power/supermatter/supermatter.cs:274	
-Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	B	3: offstation: the CentCom level (D108)		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
+Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	C	a guard: live where CentCom loads (D299); the Deferred fires only in a world without the CentCom level		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
 Dm.Deferred	259	code/modules/power/singularity/narsie.dm:131	B	2: admin: view variables		vv_get_dropdown: the roundender's entry in the view variables panel (admin tooling, M10+)	src/Core/Tg/modules/power/singularity/narsie.cs:159	
 Dm.Deferred	260	code/modules/power/singularity/narsie.dm:153	B	4: antag: cult constructs		attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)	src/Core/Tg/modules/power/singularity/narsie.cs:188	
 Dm.Deferred	261	code/modules/mapping/reader.dm:526	C	unreachable: the reader gets TGM from the converter		_dmm_load: unreachable, the engine reader gives the TGM shape (DMM syntax is the converter's)	src/Core/Tg/modules/mapping/reader.cs:618	
-Dm.Deferred	262	code/modules/mapping/space_management/space_transition.dm:8	B	3: offstation: the space levels' transition grid		set_neigbours: the space transition grid comes with the space levels (D108: the station level only in M3)	src/Core/Tg/modules/mapping/space_management/space_transition.cs:34	
 Dm.Deferred	263	code/modules/wiremod/core/integrated_circuit.dm:778	C	BYOND's ftp download to the client		attempt_save_to: the circuit's JSON download to the admin's client (BYOND's ftp; the console's load-circuit takes the JSON back)	src/Core/Tg/modules/wiremod/core/integrated_circuit.cs:926	
 Dm.Deferred	264	code/modules/mapping/space_management/traits.dm:5	C	the host-built rooms have no map traits (a test seam)		level_trait: a world without SSmapping's z-levels (the host-built rooms) reads no DEFAULT_MAP_TRAITS: its levels have no trait (the compiled-in CentCom level is not loade	src/Core/Tg/modules/mapping/space_management/traits.cs:40	
 Dm.Deferred	265	code/modules/wiremod/core/admin_panel.dm:58	B	2: admin: follow		ui_act follow_circuit: the admins' follow (admin_follow, D275)	src/Core/Tg/modules/wiremod/core/admin_panel.cs:113	
@@ -211,7 +210,6 @@ Dm.Deferred	353	code/modules/mapfluff/ruins/lavalandruin_elephantgraveyard.dm:15
 Dm.Deferred	356	code/modules/tgui_input/say_modal/speech.dm:46	B	2: admin: asay		delegate_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/tgui_input/say_modal/speech.cs:81	
 Dm.Deferred	357	code/modules/mining/lavaland/ash_flora.dm:219	C	DV12: emissives are the client's lighting (D24)		update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)	src/Core/Tg/modules/mining/lavaland/ash_flora.cs:182	
 Dm.Deferred	358	code/modules/mining/boulder_processing/boulder.dm:36	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the sisyphus_awarder component (the achievements are not ported)	src/Core/Tg/modules/mining/boulder_processing/boulder.cs:28	
-Dm.Deferred	360	code/modules/mining/equipment/mineral_scanner.dm:80	B	3: offstation: Lavaland's ore vents (the scanner ping)		mineral_scan_pulse: the ore vents' overlays and the radar ping (Lavaland's ore vents, not in the plan)	src/Core/Tg/modules/mining/equipment/mineral_scanner.cs:95	
 Dm.Deferred	361	code/modules/mining/equipment/miningradio.dm:13	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the radio (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/miningradio.cs:22	
 Dm.Deferred	362	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:117	
 Dm.Deferred	363	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:173	
@@ -677,7 +675,6 @@ not-translated s1	line 98	code/controllers/subsystem/mapping.dm:113	SITE	the reg
 not-translated s1	line 100	code/game/turfs/change_turf.dm:198	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 101	code/game/turfs/change_turf.dm:203	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 102	code/modules/mapping/reader.dm:526	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 103	code/modules/mapping/space_management/space_transition.dm:8	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 104	code/modules/mob/living/living.dm:187	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 105	code/modules/client/client_procs.dm:937	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 106	code/modules/client/client_procs.dm:939	SITE	the register row of a current Dm.Deferred site				
@@ -818,7 +815,6 @@ not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: hereti
 not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive overlay (no emissive plane)				
 not-translated s33		`code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:13`, `blob/structures	B	4: antag: blob; bicycle inert (ridden vehicles and the nuke are live)				
 not-translated s33		`code/modules/power/singularity/field_generator.dm:179`	B	4: antag: blob (field generator blob_act)				
-not-translated s33		`code/modules/shuttle/misc/special.dm:6-25`	B	3: offstation: special emergency shuttles (energycannon inert, wabbajack statue)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
 not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:367`, `:577`	SITE	supermatter.dm:367 site (achievement, ghost alert)				
@@ -889,7 +885,6 @@ not-translated s57		`modules/atmospherics/machinery/components/unary_devices/cry
 not-translated s59		`code/modules/mob/living/ventcrawling.dm:139-171`	SITE	ventcrawling.dm:139 site (pipe vision)				
 not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
 not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:374`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			beds_chairs/chair.dm:335,:374; godot/scripts/EntityLayer.cs	
-not-translated s62		`modules/mining/equipment/survival_pod.dm:203`	B	3: offstation: Lavaland (survival pod stasis unit, no map places it)				
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	
@@ -975,7 +970,6 @@ not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable
 not-translated s94		`mining_weather_monitor.dm:77`, `:303`	SITE	mining_weather_monitor.dm:77 site (GPS, ghost notice)				
 not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`,	SITE	_manufacturing.dm:76, gravity.dm:109, mining_weather_monitor.dm:24 sites (emissive DV12)				
 not-translated s95		`code/game/turfs/open/_open.dm:143`	SITE	_open.dm:143 site (icon2html)				
-not-translated s96		`code/modules/plumbing/plumbers/pumps.dm`, `code/game/objects/items/plunger.dm`	B	3: offstation: Lavaland geysers (inert); the plunger is live				
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
 not-translated s97		`code/game/objects/items/cards_ids.dm:271`, `:274`	SITE	cards_ids.dm:271, :274 sites (icon2html)				
 not-translated s98		`code/modules/lootpanel/search_object.dm:72`	SITE	search_object.dm:72 site (costly_icon2html)				
@@ -1059,8 +1053,6 @@ not-translated s114		`code/game/objects/items/devices/scanners/sequence_scanner.
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
 not-translated s114		not translated, not starting items proper	B	3: quirks (family heirloom; the heirloom items are live)				
-not-translated s115		`minerals.dm:392` the random rocks, `:74` spread_vein, `ore_generation.dm`	B	3: offstation: Lavaland/mining levels (ore generation)				
-not-translated s115		`vent_mining/ore_vent.dm`, `mineral_scanner.dm:80`	SITE	mineral_scanner.dm:80 site (ore vent ping)				
 not-translated s115		`parry.dm`, `kinetic_accelerator.dm:217`	SITE	kinetic_accelerator.dm:217 site (mining parry)				
 not-translated s115		`minerals.dm` gibtonite's overlays on the rock, `flick_overlay_view`	SITE	minerals.dm:1263 site (gibtonite overlays not drawn on the rock model)				
 not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: beacons' and radio's emissive glow				
@@ -1166,8 +1158,7 @@ not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)
 not-translated s137		portable_turret.dm:532	B	4: antag: blob				
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
-not-translated s134		2 emag_act procs of inert machines: the fat sucker (fat_sucker.dm:204) and the luxury shuttle's scanner gate (shuttle/misc/special.dm:255)	A	recounted by LO23: of the 54, every type but five is live now; these two machines are portable whole (their emag acts come with them)	emag acts		fat_sucker.dm, shuttle/misc/special.dm:255; (generated)	
-not-translated s134		the magical energy cannon's emag_act (shuttle/misc/special.dm:69)	B	4: antag: the wizard (the wizard's shuttle cannon)	emag acts	recounted by LO23; the sleeper's emag_act is LO27's (sleepers.dm), the clown car's is the PORT-CHECKLIST/types clown car row	shuttle/misc/special.dm:69; (generated)	
+not-translated s134		the fat sucker's emag_act (fat_sucker.dm:204)	A	recounted by LO23: of the 54, every type but five is live now; the machine is portable whole (its emag act comes with it); the luxury shuttle's scanner gate's came with shuttle/misc/special.cs	emag acts		fat_sucker.dm; (generated)	
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s134		(client)	B	2: interface: the client's icon compositing (an open client bug, not a tg leftover: a just-picked chameleon look drawn as nothing for a moment under an EMP; needs a real-client repro)	chameleon client		godot/scripts/Shared/Icons/	
 not-translated s138		syndicate_contract.dm:256	SITE					
@@ -1263,7 +1254,6 @@ not-translated s178		events/earthquake.dm /datum/event_admin_setup/set_location/
 not-translated s178		events/earthquake.dm:179	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_storm/portal_storm_narsie	B	4: antag: cult (constructs)				
 not-translated s179		events/stray_cargo.dm, shuttle_catastrophe.dm, shuttle_loan_event.dm /datum/even	B	2: admin verbs (forced event options)				
-not-translated s179		shuttle_catastrophe.dm:44-48	B	3: offstation: shuttles (Scrapheap modular maps, Arena level; D356 left the Arena for later)				
 not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucination.dm, wisdomcow.dm /	B	2: admin verbs (forced event options)				
 not-translated s180		events/heart_attack.dm:72	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				
@@ -1319,9 +1309,6 @@ not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja
 not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
 not-translated s200		communications.dm:122-135	B	4: antag: nukies' battlecruiser				
 not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja				
-not-translated s200		_maps/shuttles/emergency/emergency_scrapheap.dmm, emergency.dm:287-301	B	3: offstation: shuttles (the Scrapheap's modular maps; gaps SH1, D359)				
-not-translated s200		_maps/shuttles/emergency/emergency_arena.dmm, emergency.dm:168-193	B	3: offstation: shuttles (the Arena's maps, DV188; allowed by D359)				
-not-translated s200		_maps/shuttles/emergency/emergency_pod.dmm, emergency_cramped.dmm	B	2: admin shuttle manipulator				
 not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antags (wizard's wabbajack, zombies, blob); the chaplain's null rod core				
 not-translated s200		pray.dm:58-60, :82-83	B	2: admin preferences (comms notification sound)				
 not-translated s202		projectile/magic.dm:31-490, :529-623	B	4: antags: wizard, cult (magic bolts)				
@@ -1454,7 +1441,7 @@ not-translated s241		antagonists/abductor/machinery/experiment.dm:26, antagonist
 not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models.md (the lizard's 3D body)				
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
-not-translated s236		_maps/RandomRuins/SpaceRuins/abandonedzoo.dmm, dragoontomb.dmm, shuttles/emergen	B	3: offstation: space ruins and emergency shuttles (gaps SH1, D359)				
+not-translated s236		_maps/RandomRuins/SpaceRuins/abandonedzoo.dmm, dragoontomb.dmm, shuttles/emergen	B	3: offstation: emergency shuttles (gaps SH1, D359)				
 not-translated s236		goldgrub.dm:151	SITE					
 not-translated s236		clever_girl.dm:17	SITE					
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				
@@ -1501,7 +1488,7 @@ not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, ca
 not-translated s240		spawners/message_in_a_bottle.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
 not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps (step triggers)				
-not-translated s240		mission_code/Cabin.dm:89-140, shuttle/misc/special.dm but :175-211	B	3: offstation: away missions (cabin), special shuttles (gaps SH1, D359)				
+not-translated s240		mission_code/Cabin.dm:89-140	B	3: offstation: away missions (cabin)				
 not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)				
 not-translated s246		job_types/cook.dm:56, bartender.dm:38	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				

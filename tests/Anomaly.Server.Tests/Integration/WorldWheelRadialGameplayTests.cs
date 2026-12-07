@@ -78,9 +78,12 @@ public class WorldWheelRadialGameplayTests
 
         (ContextHintsMessage hints, List<RadialEntry> wheel) = Wheel(w, alice, grinder);
         // tg's context (reagentgrinder.dm:50) names the empty hand's right click "Remove beaker" and leaves its left click unnamed
-        RadialEntry left = Assert.Single(wheel, e => e.Label == "Left click");
+        // the unnamed left click comes as an entry that is no click; the wheel shows it as Use on the left click
+        Assert.Equal(ContextHintAction.Extra, Assert.Single(hints.Hints, h => h.Label == "Left click").Action);
+        Assert.DoesNotContain(wheel, e => e.Label == "Left click");
+        RadialEntry left = Assert.Single(wheel, e => e.Label == "Use");
+        Assert.Equal((RadialKind.Hint, ClickButton.Left, ClickModifiers.None), (left.Kind, left.Button, left.Modifiers));
         RadialEntry right = Assert.Single(wheel, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Right && e.Modifiers == ClickModifiers.None);
-        Assert.Equal(RadialKind.Extra, left.Kind);
         Assert.Equal("Remove beaker", right.Label);
         Assert.DoesNotContain(wheel, e => e.Label == "Right click"); // tg's line, no plain twin
         AssertOneEntryEach(wheel);
@@ -89,7 +92,7 @@ public class WorldWheelRadialGameplayTests
 
         // Left click: tg's left click on the grinder, its ui_interact's radial (grind, juice, eject), nothing picked for her
         Assert.Null(alice.Session.Replica.TopRadial);
-        Assert.True(alice.Session.ContextPick(On(grinder), left.Label));
+        Assert.True(alice.Session.Click(On(grinder), left.Button, left.Modifiers));
         w.Run(Second);
         RadialMenuMessage menu = alice.Session.Replica.TopRadial;
         Assert.NotNull(menu);

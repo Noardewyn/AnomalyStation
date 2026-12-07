@@ -225,12 +225,8 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/footsteps.dm:220  #define SHOULD_ATOM_DISABLE_FOOTSTEPS(source)
     public static bool SHOULD_ATOM_DISABLE_FOOTSTEPS(atom_movable source)
     {
-        // GAP(lead): SSlag_switch (controllers/subsystem/lag_switch.dm, the lag switch measures of admins) is not declared;
-        // SSlag_switch__gap stands in for it (rules 2.5), read as null: no measure is on, as in a round without admin lag
-        // measures (as mob_lists.dm:74 in modules/mob/mob_lists.cs).
-        datum SSlag_switch__gap = null;
         return false
-            || (Dm.truthy((Dm.get_var_or_null(SSlag_switch__gap, "measures") as DmList)?[DISABLE_FOOTSTEPS]) && !HAS_TRAIT(source, TRAIT_BYPASS_MEASURES))
+            || (lag_switch_measure(DISABLE_FOOTSTEPS) && !HAS_TRAIT(source, TRAIT_BYPASS_MEASURES))
             || Dm.truthy(CHECK_MOVE_LOOP_FLAGS(source, MOVEMENT_LOOP_OUTSIDE_CONTROL))
             || source.moving_diagonally == SECOND_DIAG_STEP
             || Dm.truthy(Dm.bitand(source.movement_type, Dm.bitor(VENTCRAWLING, FLYING)))

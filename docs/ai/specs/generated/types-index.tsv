@@ -3547,15 +3547,15 @@ proc	/datum/controller/subsystem/ipintel	add_intel_to_database	code/controllers/
 proc	/datum/controller/subsystem/ipintel	fetch_cached_ip_intel	code/controllers/subsystem/ipintel.dm:135	address	no	-	proc root
 proc	/datum/controller/subsystem/ipintel	is_exempt	code/controllers/subsystem/ipintel.dm:169	player	no	-	proc root
 proc	/datum/controller/subsystem/ipintel	is_whitelisted	code/controllers/subsystem/ipintel.dm:182	ckey	no	-	proc root
-type	/datum/controller/subsystem/lag_switch	/datum/controller/subsystem	code/controllers/subsystem/lag_switch.dm:3	inert	datum_controller_subsystem_lag_switch	0	0
-proc	/datum/controller/subsystem/lag_switch	New	code/controllers/subsystem/lag_switch.dm:2		no	-	proc
-proc	/datum/controller/subsystem/lag_switch	Initialize	code/controllers/subsystem/lag_switch.dm:19		no	-	proc
-proc	/datum/controller/subsystem/lag_switch	client_connected	code/controllers/subsystem/lag_switch.dm:29	source,connected	no	-	proc root
-proc	/datum/controller/subsystem/lag_switch	toggle_auto_enable	code/controllers/subsystem/lag_switch.dm:41		no	-	proc root
-proc	/datum/controller/subsystem/lag_switch	cancel_auto_enable_in_progress	code/controllers/subsystem/lag_switch.dm:49		no	-	proc root
-proc	/datum/controller/subsystem/lag_switch	change_slowmode_cooldown	code/controllers/subsystem/lag_switch.dm:58	length	no	-	proc root
-proc	/datum/controller/subsystem/lag_switch	set_measure	code/controllers/subsystem/lag_switch.dm:76	measure_key,state	no	-	proc root
-proc	/datum/controller/subsystem/lag_switch	set_all_measures	code/controllers/subsystem/lag_switch.dm:133	state,automatic	no	-	proc root
+type	/datum/controller/subsystem/lag_switch	/datum/controller/subsystem	code/controllers/subsystem/lag_switch.dm:3	live	datum_controller_subsystem_lag_switch	1	0
+proc	/datum/controller/subsystem/lag_switch	New	code/controllers/subsystem/lag_switch.dm:2		yes	full	proc
+proc	/datum/controller/subsystem/lag_switch	Initialize	code/controllers/subsystem/lag_switch.dm:19		yes	full	proc
+proc	/datum/controller/subsystem/lag_switch	client_connected	code/controllers/subsystem/lag_switch.dm:29	source,connected	yes	full	proc root
+proc	/datum/controller/subsystem/lag_switch	toggle_auto_enable	code/controllers/subsystem/lag_switch.dm:41		yes	full	proc root
+proc	/datum/controller/subsystem/lag_switch	cancel_auto_enable_in_progress	code/controllers/subsystem/lag_switch.dm:49		yes	full	proc root
+proc	/datum/controller/subsystem/lag_switch	change_slowmode_cooldown	code/controllers/subsystem/lag_switch.dm:58	length	yes	full	proc root
+proc	/datum/controller/subsystem/lag_switch	set_measure	code/controllers/subsystem/lag_switch.dm:76	measure_key,state	yes	full	proc root
+proc	/datum/controller/subsystem/lag_switch	set_all_measures	code/controllers/subsystem/lag_switch.dm:133	state,automatic	yes	full	proc root
 type	/datum/controller/subsystem/library	/datum/controller/subsystem	code/controllers/subsystem/library.dm:3	live	datum_controller_subsystem_library	1	0
 proc	/datum/controller/subsystem/library	New	code/controllers/subsystem/library.dm:2		yes	full	proc
 proc	/datum/controller/subsystem/library	Initialize	code/controllers/subsystem/library.dm:25		yes	full	proc
@@ -4536,8 +4536,8 @@ type	/datum/admin_verb/list_signalers	/datum/admin_verb	code/modules/admin/admin
 proc	/datum/admin_verb/list_signalers	__avd_do_verb	code/modules/admin/admin_verbs.dm:132	user,structured_args	no	-	proc
 type	/datum/admin_verb/list_law_changes	/datum/admin_verb	code/modules/admin/admin_verbs.dm:136	live	datum_admin_verb_list_law_changes	1	0
 proc	/datum/admin_verb/list_law_changes	__avd_do_verb	code/modules/admin/admin_verbs.dm:136	user,structured_args	yes	full	proc
-type	/datum/admin_verb/show_manifest	/datum/admin_verb	code/modules/admin/admin_verbs.dm:140	inert	datum_admin_verb_show_manifest	0	0
-proc	/datum/admin_verb/show_manifest	__avd_do_verb	code/modules/admin/admin_verbs.dm:140	user,structured_args	no	-	proc
+type	/datum/admin_verb/show_manifest	/datum/admin_verb	code/modules/admin/admin_verbs.dm:140	live	datum_admin_verb_show_manifest	1	0
+proc	/datum/admin_verb/show_manifest	__avd_do_verb	code/modules/admin/admin_verbs.dm:140	user,structured_args	yes	full	proc
 type	/datum/admin_verb/list_dna	/datum/admin_verb	code/modules/admin/admin_verbs.dm:144	inert	datum_admin_verb_list_dna	0	0
 proc	/datum/admin_verb/list_dna	__avd_do_verb	code/modules/admin/admin_verbs.dm:144	user,structured_args	no	-	proc
 type	/datum/admin_verb/list_fingerprints	/datum/admin_verb	code/modules/admin/admin_verbs.dm:148	inert	datum_admin_verb_list_fingerprints	0	0
@@ -4546,8 +4546,8 @@ type	/datum/admin_verb/ban_panel	/datum/admin_verb	code/modules/admin/admin_verb
 proc	/datum/admin_verb/ban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:152	user,structured_args	no	-	proc
 type	/datum/admin_verb/unban_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:156	inert	datum_admin_verb_unban_panel	0	0
 proc	/datum/admin_verb/unban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:156	user,structured_args	no	-	proc
-type	/datum/admin_verb/game_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:160	inert	datum_admin_verb_game_panel	0	0
-proc	/datum/admin_verb/game_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:160	user,structured_args	no	-	proc
+type	/datum/admin_verb/game_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:160	live	datum_admin_verb_game_panel	1	0
+proc	/datum/admin_verb/game_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:160	user,structured_args	yes	full	proc
 type	/datum/admin_verb/poll_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:164	inert	datum_admin_verb_poll_panel	0	0
 proc	/datum/admin_verb/poll_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:164	user,structured_args	no	-	proc
 type	/datum/admin_verb/stealth	/datum/admin_verb	code/modules/admin/admin_verbs.dm:201	inert	datum_admin_verb_stealth	0	0
@@ -4709,8 +4709,8 @@ type	/datum/admin_verb/show_occupants_player_panel	/datum/admin_verb	code/module
 proc	/datum/admin_verb/show_occupants_player_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:155	user,structured_args	yes	full	proc
 type	/datum/admin_verb/respawn_character	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:249	live	datum_admin_verb_respawn_character	1	0
 proc	/datum/admin_verb/respawn_character	__avd_do_verb	code/modules/admin/verbs/admingame.dm:249	user,structured_args	yes	full	proc
-type	/datum/admin_verb/manage_job_slots	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:351	inert	datum_admin_verb_manage_job_slots	0	0
-proc	/datum/admin_verb/manage_job_slots	__avd_do_verb	code/modules/admin/verbs/admingame.dm:351	user,structured_args	no	-	proc
+type	/datum/admin_verb/manage_job_slots	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:351	live	datum_admin_verb_manage_job_slots	1	0
+proc	/datum/admin_verb/manage_job_slots	__avd_do_verb	code/modules/admin/verbs/admingame.dm:351	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_view_range	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:395	inert	datum_admin_verb_toggle_view_range	0	0
 proc	/datum/admin_verb/toggle_view_range	__avd_do_verb	code/modules/admin/verbs/admingame.dm:395	user,structured_args	no	-	proc
 type	/datum/admin_verb/combo_hud	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:404	live	datum_admin_verb_combo_hud	1	0
@@ -4719,8 +4719,8 @@ type	/datum/admin_verb/show_traitor_panel	/datum/admin_verb	code/modules/admin/v
 proc	/datum/admin_verb/show_traitor_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:450	user,structured_args	yes	full	proc
 type	/datum/admin_verb/show_skill_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:462	live	datum_admin_verb_show_skill_panel	1	0
 proc	/datum/admin_verb/show_skill_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:462	user,structured_args	yes	full	proc
-type	/datum/admin_verb/lag_switch_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:473	inert	datum_admin_verb_lag_switch_panel	0	0
-proc	/datum/admin_verb/lag_switch_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:473	user,structured_args	no	-	proc
+type	/datum/admin_verb/lag_switch_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:473	live	datum_admin_verb_lag_switch_panel	1	0
+proc	/datum/admin_verb/lag_switch_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:473	user,structured_args	yes	full	proc
 type	/datum/admin_verb/spawn_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:497	live	datum_admin_verb_spawn_panel	1	0
 proc	/datum/admin_verb/spawn_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:497	user,structured_args	yes	full	proc
 type	/datum/admin_verb/jump_to_area	/datum/admin_verb	code/modules/admin/verbs/adminjump.dm:1	live	datum_admin_verb_jump_to_area	1	0
@@ -4904,8 +4904,8 @@ type	/datum/admin_verb/get_server_logs	/datum/admin_verb	code/modules/admin/verb
 proc	/datum/admin_verb/get_server_logs	__avd_do_verb	code/modules/admin/verbs/getlogs.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/get_current_logs	/datum/admin_verb	code/modules/admin/verbs/getlogs.dm:4	inert	datum_admin_verb_get_current_logs	0	0
 proc	/datum/admin_verb/get_current_logs	__avd_do_verb	code/modules/admin/verbs/getlogs.dm:4	user,structured_args	no	-	proc
-type	/datum/admin_verb/ghost_pool_protection	/datum/admin_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	inert	datum_admin_verb_ghost_pool_protection	0	0
-proc	/datum/admin_verb/ghost_pool_protection	__avd_do_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	user,structured_args	no	-	proc
+type	/datum/admin_verb/ghost_pool_protection	/datum/admin_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	live	datum_admin_verb_ghost_pool_protection	1	0
+proc	/datum/admin_verb/ghost_pool_protection	__avd_do_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/upload_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	inert	datum_admin_verb_upload_jukebox_music	0	0
 proc	/datum/admin_verb/upload_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/browse_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	inert	datum_admin_verb_browse_jukebox_music	0	0
@@ -4962,18 +4962,18 @@ type	/datum/admin_verb/admin_change_map	/datum/admin_verb	code/modules/admin/ver
 proc	/datum/admin_verb/admin_change_map	__avd_do_verb	code/modules/admin/verbs/maprotation.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/admin_revert_map	/datum/admin_verb	code/modules/admin/verbs/maprotation.dm:118	inert	datum_admin_verb_admin_revert_map	0	0
 proc	/datum/admin_verb/admin_revert_map	__avd_do_verb	code/modules/admin/verbs/maprotation.dm:118	user,structured_args	no	-	proc
-type	/datum/admin_verb/panic_bunker	/datum/admin_verb	code/modules/admin/verbs/panicbunker.dm:1	inert	datum_admin_verb_panic_bunker	0	0
-proc	/datum/admin_verb/panic_bunker	__avd_do_verb	code/modules/admin/verbs/panicbunker.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_interviews	/datum/admin_verb	code/modules/admin/verbs/panicbunker.dm:27	inert	datum_admin_verb_toggle_interviews	0	0
-proc	/datum/admin_verb/toggle_interviews	__avd_do_verb	code/modules/admin/verbs/panicbunker.dm:27	user,structured_args	no	-	proc
+type	/datum/admin_verb/panic_bunker	/datum/admin_verb	code/modules/admin/verbs/panicbunker.dm:1	live	datum_admin_verb_panic_bunker	1	0
+proc	/datum/admin_verb/panic_bunker	__avd_do_verb	code/modules/admin/verbs/panicbunker.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_interviews	/datum/admin_verb	code/modules/admin/verbs/panicbunker.dm:27	live	datum_admin_verb_toggle_interviews	1	0
+proc	/datum/admin_verb/toggle_interviews	__avd_do_verb	code/modules/admin/verbs/panicbunker.dm:27	user,structured_args	yes	full	proc
 type	/datum/admin_verb/player_ticket_history	/datum/admin_verb	code/modules/admin/verbs/player_ticket_history.dm:22	inert	datum_admin_verb_player_ticket_history	0	0
 proc	/datum/admin_verb/player_ticket_history	__avd_do_verb	code/modules/admin/verbs/player_ticket_history.dm:22	user,structured_args	no	-	proc
-type	/datum/admin_verb/play_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:6	inert	datum_admin_verb_play_sound	0	0
-proc	/datum/admin_verb/play_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:6	user,structured_args	no	-	proc
-type	/datum/admin_verb/play_local_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:43	inert	datum_admin_verb_play_local_sound	0	0
-proc	/datum/admin_verb/play_local_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:43	user,structured_args	no	-	proc
-type	/datum/admin_verb/play_direct_mob_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:51	inert	datum_admin_verb_play_direct_mob_sound	0	0
-proc	/datum/admin_verb/play_direct_mob_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:51	user,structured_args	no	-	proc
+type	/datum/admin_verb/play_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:6	live	datum_admin_verb_play_sound	1	0
+proc	/datum/admin_verb/play_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:6	user,structured_args	yes	full	proc
+type	/datum/admin_verb/play_local_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:43	live	datum_admin_verb_play_local_sound	1	0
+proc	/datum/admin_verb/play_local_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:43	user,structured_args	yes	full	proc
+type	/datum/admin_verb/play_direct_mob_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:51	live	datum_admin_verb_play_direct_mob_sound	1	0
+proc	/datum/admin_verb/play_direct_mob_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:51	user,structured_args	yes	full	proc
 type	/datum/admin_verb/play_web_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:189	inert	datum_admin_verb_play_web_sound	0	0
 proc	/datum/admin_verb/play_web_sound	__avd_check_should_exist	code/modules/admin/verbs/playsound.dm:186		no	-	proc
 proc	/datum/admin_verb/play_web_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:189	user,structured_args	no	-	proc
@@ -4995,38 +4995,38 @@ type	/datum/admin_verb/secrets	/datum/admin_verb	code/modules/admin/verbs/secret
 proc	/datum/admin_verb/secrets	__avd_do_verb	code/modules/admin/verbs/secrets.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/select_equipment	/datum/admin_verb	code/modules/admin/verbs/selectequipment.dm:1	live	datum_admin_verb_select_equipment	1	0
 proc	/datum/admin_verb/select_equipment	__avd_do_verb	code/modules/admin/verbs/selectequipment.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/toggle_random_events	/datum/admin_verb	code/modules/admin/verbs/server.dm:3	inert	datum_admin_verb_toggle_random_events	0	0
-proc	/datum/admin_verb/toggle_random_events	__avd_do_verb	code/modules/admin/verbs/server.dm:3	user,structured_args	no	-	proc
+type	/datum/admin_verb/toggle_random_events	/datum/admin_verb	code/modules/admin/verbs/server.dm:3	live	datum_admin_verb_toggle_random_events	1	0
+proc	/datum/admin_verb/toggle_random_events	__avd_do_verb	code/modules/admin/verbs/server.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_hub	/datum/admin_verb	code/modules/admin/verbs/server.dm:9	inert	datum_admin_verb_toggle_hub	0	0
 proc	/datum/admin_verb/toggle_hub	__avd_do_verb	code/modules/admin/verbs/server.dm:9	user,structured_args	no	-	proc
-type	/datum/admin_verb/restart	/datum/admin_verb	code/modules/admin/verbs/server.dm:25	inert	datum_admin_verb_restart	0	0
-proc	/datum/admin_verb/restart	__avd_do_verb	code/modules/admin/verbs/server.dm:25	user,structured_args	no	-	proc
-type	/datum/admin_verb/cancel_reboot	/datum/admin_verb	code/modules/admin/verbs/server.dm:78	inert	datum_admin_verb_cancel_reboot	0	0
-proc	/datum/admin_verb/cancel_reboot	__avd_do_verb	code/modules/admin/verbs/server.dm:78	user,structured_args	no	-	proc
-type	/datum/admin_verb/end_round	/datum/admin_verb	code/modules/admin/verbs/server.dm:84	inert	datum_admin_verb_end_round	0	0
-proc	/datum/admin_verb/end_round	__avd_do_verb	code/modules/admin/verbs/server.dm:84	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_ooc	/datum/admin_verb	code/modules/admin/verbs/server.dm:91	inert	datum_admin_verb_toggle_ooc	0	0
-proc	/datum/admin_verb/toggle_ooc	__avd_do_verb	code/modules/admin/verbs/server.dm:91	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_ooc_dead	/datum/admin_verb	code/modules/admin/verbs/server.dm:97	inert	datum_admin_verb_toggle_ooc_dead	0	0
-proc	/datum/admin_verb/toggle_ooc_dead	__avd_do_verb	code/modules/admin/verbs/server.dm:97	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_vote_dead	/datum/admin_verb	code/modules/admin/verbs/server.dm:103	inert	datum_admin_verb_toggle_vote_dead	0	0
-proc	/datum/admin_verb/toggle_vote_dead	__avd_do_verb	code/modules/admin/verbs/server.dm:103	user,structured_args	no	-	proc
-type	/datum/admin_verb/start_now	/datum/admin_verb	code/modules/admin/verbs/server.dm:106	inert	datum_admin_verb_start_now	0	0
-proc	/datum/admin_verb/start_now	__avd_do_verb	code/modules/admin/verbs/server.dm:106	user,structured_args	no	-	proc
-type	/datum/admin_verb/delay_round_end	/datum/admin_verb	code/modules/admin/verbs/server.dm:133	inert	datum_admin_verb_delay_round_end	0	0
-proc	/datum/admin_verb/delay_round_end	__avd_do_verb	code/modules/admin/verbs/server.dm:133	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_enter	/datum/admin_verb	code/modules/admin/verbs/server.dm:156	inert	datum_admin_verb_toggle_enter	0	0
-proc	/datum/admin_verb/toggle_enter	__avd_do_verb	code/modules/admin/verbs/server.dm:156	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_ai	/datum/admin_verb	code/modules/admin/verbs/server.dm:164	inert	datum_admin_verb_toggle_ai	0	0
-proc	/datum/admin_verb/toggle_ai	__avd_do_verb	code/modules/admin/verbs/server.dm:164	user,structured_args	no	-	proc
-type	/datum/admin_verb/toggle_respawn	/datum/admin_verb	code/modules/admin/verbs/server.dm:175	inert	datum_admin_verb_toggle_respawn	0	0
-proc	/datum/admin_verb/toggle_respawn	__avd_do_verb	code/modules/admin/verbs/server.dm:175	user,structured_args	no	-	proc
-type	/datum/admin_verb/delay	/datum/admin_verb	code/modules/admin/verbs/server.dm:212	inert	datum_admin_verb_delay	0	0
-proc	/datum/admin_verb/delay	__avd_do_verb	code/modules/admin/verbs/server.dm:212	user,structured_args	no	-	proc
+type	/datum/admin_verb/restart	/datum/admin_verb	code/modules/admin/verbs/server.dm:25	live	datum_admin_verb_restart	1	0
+proc	/datum/admin_verb/restart	__avd_do_verb	code/modules/admin/verbs/server.dm:25	user,structured_args	yes	full	proc
+type	/datum/admin_verb/cancel_reboot	/datum/admin_verb	code/modules/admin/verbs/server.dm:78	live	datum_admin_verb_cancel_reboot	1	0
+proc	/datum/admin_verb/cancel_reboot	__avd_do_verb	code/modules/admin/verbs/server.dm:78	user,structured_args	yes	full	proc
+type	/datum/admin_verb/end_round	/datum/admin_verb	code/modules/admin/verbs/server.dm:84	live	datum_admin_verb_end_round	1	0
+proc	/datum/admin_verb/end_round	__avd_do_verb	code/modules/admin/verbs/server.dm:84	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_ooc	/datum/admin_verb	code/modules/admin/verbs/server.dm:91	live	datum_admin_verb_toggle_ooc	1	0
+proc	/datum/admin_verb/toggle_ooc	__avd_do_verb	code/modules/admin/verbs/server.dm:91	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_ooc_dead	/datum/admin_verb	code/modules/admin/verbs/server.dm:97	live	datum_admin_verb_toggle_ooc_dead	1	0
+proc	/datum/admin_verb/toggle_ooc_dead	__avd_do_verb	code/modules/admin/verbs/server.dm:97	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_vote_dead	/datum/admin_verb	code/modules/admin/verbs/server.dm:103	live	datum_admin_verb_toggle_vote_dead	1	0
+proc	/datum/admin_verb/toggle_vote_dead	__avd_do_verb	code/modules/admin/verbs/server.dm:103	user,structured_args	yes	full	proc
+type	/datum/admin_verb/start_now	/datum/admin_verb	code/modules/admin/verbs/server.dm:106	live	datum_admin_verb_start_now	1	0
+proc	/datum/admin_verb/start_now	__avd_do_verb	code/modules/admin/verbs/server.dm:106	user,structured_args	yes	full	proc
+type	/datum/admin_verb/delay_round_end	/datum/admin_verb	code/modules/admin/verbs/server.dm:133	live	datum_admin_verb_delay_round_end	1	0
+proc	/datum/admin_verb/delay_round_end	__avd_do_verb	code/modules/admin/verbs/server.dm:133	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_enter	/datum/admin_verb	code/modules/admin/verbs/server.dm:156	live	datum_admin_verb_toggle_enter	1	0
+proc	/datum/admin_verb/toggle_enter	__avd_do_verb	code/modules/admin/verbs/server.dm:156	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_ai	/datum/admin_verb	code/modules/admin/verbs/server.dm:164	live	datum_admin_verb_toggle_ai	1	0
+proc	/datum/admin_verb/toggle_ai	__avd_do_verb	code/modules/admin/verbs/server.dm:164	user,structured_args	yes	full	proc
+type	/datum/admin_verb/toggle_respawn	/datum/admin_verb	code/modules/admin/verbs/server.dm:175	live	datum_admin_verb_toggle_respawn	1	0
+proc	/datum/admin_verb/toggle_respawn	__avd_do_verb	code/modules/admin/verbs/server.dm:175	user,structured_args	yes	full	proc
+type	/datum/admin_verb/delay	/datum/admin_verb	code/modules/admin/verbs/server.dm:212	live	datum_admin_verb_delay	1	0
+proc	/datum/admin_verb/delay	__avd_do_verb	code/modules/admin/verbs/server.dm:212	user,structured_args	yes	full	proc
 type	/datum/admin_verb/set_admin_notice	/datum/admin_verb	code/modules/admin/verbs/server.dm:230	live	datum_admin_verb_set_admin_notice	1	0
 proc	/datum/admin_verb/set_admin_notice	__avd_do_verb	code/modules/admin/verbs/server.dm:230	user,structured_args	yes	full	proc
-type	/datum/admin_verb/toggle_guests	/datum/admin_verb	code/modules/admin/verbs/server.dm:251	inert	datum_admin_verb_toggle_guests	0	0
-proc	/datum/admin_verb/toggle_guests	__avd_do_verb	code/modules/admin/verbs/server.dm:251	user,structured_args	no	-	proc
+type	/datum/admin_verb/toggle_guests	/datum/admin_verb	code/modules/admin/verbs/server.dm:251	live	datum_admin_verb_toggle_guests	1	0
+proc	/datum/admin_verb/toggle_guests	__avd_do_verb	code/modules/admin/verbs/server.dm:251	user,structured_args	yes	full	proc
 type	/datum/admin_verb/spawn_obj_as_mob	/datum/admin_verb	code/modules/admin/verbs/spawnobjasmob.dm:1	live	datum_admin_verb_spawn_obj_as_mob	1	0
 proc	/datum/admin_verb/spawn_obj_as_mob	__avd_do_verb	code/modules/admin/verbs/spawnobjasmob.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/sprite_auditor	/datum/admin_verb	code/modules/admin/verbs/sprite_auditor.dm:38	inert	datum_admin_verb_sprite_auditor	0	0
@@ -33225,7 +33225,7 @@ type	/datum/sound_effect/assoc/snore_female	/datum/sound_effect/assoc	code/game/
 type	/datum/sound_effect/assoc/snore_male	/datum/sound_effect/assoc	code/game/sound/sound_keys/sound_keys_assoc.dm:27	live	datum_sound_effect_assoc_snore_male	0	0
 type	/datum/sound_effect/assoc/cat_meow	/datum/sound_effect/assoc	code/game/sound/sound_keys/sound_keys_assoc.dm:38	live	datum_sound_effect_assoc_cat_meow	0	0
 type	/datum/admins	/datum	code/modules/admin/holder2.dm:13	base	datum_admins	1	0
-proc	/datum/admins	Game	code/modules/admin/admin.dm:18		no	-	proc root
+proc	/datum/admins	Game	code/modules/admin/admin.dm:18		yes	full	proc root
 proc	/datum/admins	cmd_ghost_drag	code/modules/admin/admin.dm:131	frommob,tomob	no	-	proc root
 proc	/datum/admins	message_pda	code/modules/admin/admin_pda_message.dm:6		yes	full	proc root
 proc	/datum/admins	open_centcom_bans	code/modules/admin/centcom.dm:2	ckey	no	-	proc root
@@ -33300,7 +33300,7 @@ proc	/datum/admins	Topic	code/modules/admin/topic.dm:14	href,href_list	yes	full	
 proc	/datum/admins	cmd_show_exp_panel	code/modules/admin/verbs/admin.dm:69	client_to_check	no	-	proc root
 proc	/datum/admins	toggle_exempt_status	code/modules/admin/verbs/admin.dm:81	C	no	-	proc root
 proc	/datum/admins	modify_traits	code/modules/admin/verbs/admin.dm:104	D	no	-	proc root
-proc	/datum/admins	manage_free_slots	code/modules/admin/verbs/admingame.dm:355		no	-	proc root
+proc	/datum/admins	manage_free_slots	code/modules/admin/verbs/admingame.dm:355		yes	full	proc root
 proc	/datum/admins	modify_goals	code/modules/admin/verbs/debug.dm:497		no	-	proc root
 proc	/datum/admins	makeERTTemplateModified	code/modules/admin/verbs/ert.dm:9	settings	yes	full	proc root
 proc	/datum/admins	equipAntagOnDummy	code/modules/admin/verbs/ert.dm:27	mannequin,antag	no	-	proc root
@@ -33311,7 +33311,7 @@ proc	/datum/admins	list_signalers	code/modules/admin/verbs/list_exposer.dm:12		n
 proc	/datum/admins	list_law_changes	code/modules/admin/verbs/list_exposer.dm:21		yes	full	proc root
 proc	/datum/admins	list_dna	code/modules/admin/verbs/list_exposer.dm:33		no	-	proc root
 proc	/datum/admins	list_fingerprints	code/modules/admin/verbs/list_exposer.dm:46		no	-	proc root
-proc	/datum/admins	show_manifest	code/modules/admin/verbs/list_exposer.dm:59		no	-	proc root
+proc	/datum/admins	show_manifest	code/modules/admin/verbs/list_exposer.dm:59		yes	full	proc root
 proc	/datum/admins	output_ai_laws	code/modules/admin/verbs/list_exposer.dm:65		yes	full	proc root
 proc	/datum/admins	handle_marked_del	code/modules/admin/view_variables/mark_datum.dm:17	source	yes	full	proc root
 type	/datum/fax_panel_interface	/datum	code/modules/admin/admin_fax_panel.dm:8	live	datum_fax_panel_interface	1	0
@@ -33794,13 +33794,13 @@ proc	/datum/mc_dependency_ui	ui_interact	code/modules/admin/verbs/debug.dm:940	u
 proc	/datum/mc_dependency_ui	ui_state	code/modules/admin/verbs/debug.dm:947	user	no	-	proc
 proc	/datum/mc_dependency_ui	ui_data	code/modules/admin/verbs/debug.dm:950	user	no	-	proc
 proc	/datum/mc_dependency_ui	ui_assets	code/modules/admin/verbs/debug.dm:969	user	no	-	proc
-type	/datum/ghost_pool_menu	/datum	code/modules/admin/verbs/ghost_pool_protection.dm:8	inert	datum_ghost_pool_menu	0	0
-proc	/datum/ghost_pool_menu	New	code/modules/admin/verbs/ghost_pool_protection.dm:23	user	no	-	proc
-proc	/datum/ghost_pool_menu	ui_state	code/modules/admin/verbs/ghost_pool_protection.dm:32	user	no	-	proc
-proc	/datum/ghost_pool_menu	ui_close	code/modules/admin/verbs/ghost_pool_protection.dm:35		no	-	proc
-proc	/datum/ghost_pool_menu	ui_interact	code/modules/admin/verbs/ghost_pool_protection.dm:38	user,ui	no	-	proc
-proc	/datum/ghost_pool_menu	ui_data	code/modules/admin/verbs/ghost_pool_protection.dm:44	user	no	-	proc
-proc	/datum/ghost_pool_menu	ui_act	code/modules/admin/verbs/ghost_pool_protection.dm:53	action,params,ui,state	no	-	proc
+type	/datum/ghost_pool_menu	/datum	code/modules/admin/verbs/ghost_pool_protection.dm:8	live	datum_ghost_pool_menu	1	0
+proc	/datum/ghost_pool_menu	New	code/modules/admin/verbs/ghost_pool_protection.dm:23	user	yes	full	proc
+proc	/datum/ghost_pool_menu	ui_state	code/modules/admin/verbs/ghost_pool_protection.dm:32	user	yes	full	proc
+proc	/datum/ghost_pool_menu	ui_close	code/modules/admin/verbs/ghost_pool_protection.dm:35		yes	full	proc
+proc	/datum/ghost_pool_menu	ui_interact	code/modules/admin/verbs/ghost_pool_protection.dm:38	user,ui	yes	full	proc
+proc	/datum/ghost_pool_menu	ui_data	code/modules/admin/verbs/ghost_pool_protection.dm:44	user	yes	full	proc
+proc	/datum/ghost_pool_menu	ui_act	code/modules/admin/verbs/ghost_pool_protection.dm:53	action,params,ui,state	yes	full	proc
 type	/datum/highlander_controller	/datum	code/modules/admin/verbs/highlander_datum.dm:10	inert	datum_highlander_controller	0	0
 proc	/datum/highlander_controller	New	code/modules/admin/verbs/highlander_datum.dm:10		no	-	proc
 proc	/datum/highlander_controller	Destroy	code/modules/admin/verbs/highlander_datum.dm:41	force	no	-	proc

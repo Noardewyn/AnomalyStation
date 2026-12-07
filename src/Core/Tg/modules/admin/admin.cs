@@ -41,6 +41,37 @@ public static partial class GlobalProcs
 [DmPath("/datum/admins")]
 public partial class datum_admins : datum
 {
+    // tg: code/modules/admin/admin.dm:18
+    public virtual void Game(mob user = null)
+    {
+        user ??= usr;
+        if (!Dm.truthy(check_rights(0)))
+            return;
+
+        string dat = "";
+        dat += Dm.text("<a href='byond://?_src_=holder;[];gamemode_panel=1'>Dynamic Panel</a><BR>", HrefToken());
+        dat += "<hr/>";
+
+        dat += Dm.text("<a href='byond://?_src_=holder;[];spawn_panel=1'>Spawn Panel</a><br>", HrefToken());
+
+        if (marked_datum is atom)
+            dat += Dm.text("<a href='byond://?_src_=holder;[];dupe_marked_datum=1'>Duplicate Marked Datum</a><br>", HrefToken());
+
+        var browser = Dm.@new<datum_browser>(user, "admin2", "Game Panel", 240, 280);
+        browser.set_content(dat);
+        browser.open();
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:160  ADMIN_VERB(game_panel, R_ADMIN, "Game Panel", "Look at the state of the game.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_game_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.holder.Game(user.mob);
+        // BLACKBOX_LOG_ADMIN_VERB("Game Panel"): the blackbox (not translated)
+        await DmTask.CompletedTask;
+    }
 }
 
 // tg: code/modules/admin/admin.dm:38  ADMIN_VERB(spawn_atom, R_SPAWN, "Spawn", "Spawn an atom.", ADMIN_CATEGORY_DEBUG)

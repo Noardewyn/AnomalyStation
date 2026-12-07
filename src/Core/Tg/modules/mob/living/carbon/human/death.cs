@@ -78,9 +78,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
         // death's blackbox entry and logs are admin tooling (M10).
         Dm.Deferred("code/modules/mob/living/carbon/human/death.dm:33", "death: the blackbox entry and the death logs (admins, M10+)");
         to_chat(this, span_warning(I18n.T("You have died. Barring complete bodyloss, you can in most cases be revived by other players. If you do not wish to be brought back, use the \"Do Not Resuscitate\" button at the bottom of your screen.")));
-        // :44-45  if(SSlag_switch.measures[DISABLE_DEAD_KEYLOOP] && !client?.holder) to_chat(src, ...ghost movement disabled...)
-        // GAP(lead): SSlag_switch is not declared; ghosts are M10.
-        Dm.Deferred("code/modules/mob/living/carbon/human/death.dm:44", "death: the lag switch notice about ghost movement (ghosts, M10+)");
+        if (lag_switch_measure(DISABLE_DEAD_KEYLOOP) && client?.holder == null)
+            to_chat(this, span_warning(I18n.T("Ghost movement is currently disabled by admins. To leave your body use the Ghost verb.")));
         return dot;
     }
 }

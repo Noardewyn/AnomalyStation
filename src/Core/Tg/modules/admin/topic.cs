@@ -70,6 +70,214 @@ public partial class datum_admins : datum
         else if (Dm.truthy(href_list["gamemode_panel"]))
             await dynamic_panel(usr);
 
+        // tg: code/modules/admin/topic.dm:740  the Manage Job Slots page's links
+        else if (Dm.truthy(href_list["addjobslot"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            object Add = href_list["addjobslot"];
+
+            foreach (datum_job job in Dm.each_cast<datum_job>(SSjob.joinable_occupations))
+            {
+                if (Dm.eq(job.title, Add))
+                {
+                    job.total_positions += 1;
+                    log_job_debug(Dm.text("[] added a slot to []", key_name(usr), job.title));
+                    break;
+                }
+            }
+
+            await manage_free_slots(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:755
+        else if (Dm.truthy(href_list["customjobslot"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            object Add = href_list["customjobslot"];
+
+            foreach (datum_job job in Dm.each_cast<datum_job>(SSjob.joinable_occupations))
+            {
+                if (Dm.eq(job.title, Add))
+                {
+                    // input(usr, "How many job slots do you want?", "Add job slots") as num|null: any number, as BYOND's input() takes
+                    object newslots = await tgui_input_number(usr, "How many job slots do you want?", "Add job slots", null, 1000000000, -1000000000, round_value: FALSE);
+                    if (newslots != null)
+                    {
+                        to_chat(owner, Dm.text("Job slots for [] set to []", job.title, newslots), confidential: TRUE);
+                        job.total_positions = Dm.num(newslots);
+                        log_job_debug(Dm.text("[] set the job cap for [] to []", key_name(usr), job.title, newslots));
+                        break;
+                    }
+                }
+            }
+
+            await manage_free_slots(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:773
+        else if (Dm.truthy(href_list["removejobslot"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            object Remove = href_list["removejobslot"];
+
+            foreach (datum_job job in Dm.each_cast<datum_job>(SSjob.joinable_occupations))
+            {
+                if (Dm.eq(job.title, Remove) && job.total_positions - job.current_positions > 0)
+                {
+                    job.total_positions -= 1;
+                    log_job_debug(Dm.text("[] removed a slot from []", key_name(usr), job.title));
+                    break;
+                }
+            }
+
+            await manage_free_slots(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:787
+        else if (Dm.truthy(href_list["unlimitjobslot"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            object Unlimit = href_list["unlimitjobslot"];
+
+            foreach (datum_job job in Dm.each_cast<datum_job>(SSjob.joinable_occupations))
+            {
+                if (Dm.eq(job.title, Unlimit))
+                {
+                    job.total_positions = -1;
+                    log_job_debug(Dm.text("[] removed the limit from []", key_name(usr), job.title));
+                    break;
+                }
+            }
+
+            await manage_free_slots(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:801
+        else if (Dm.truthy(href_list["limitjobslot"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            object Limit = href_list["limitjobslot"];
+
+            foreach (datum_job job in Dm.each_cast<datum_job>(SSjob.joinable_occupations))
+            {
+                if (Dm.eq(job.title, Limit))
+                {
+                    job.total_positions = job.current_positions;
+                    log_job_debug(Dm.text("[] set the limit for [] to []", key_name(usr), job.title, job.total_positions));
+                    break;
+                }
+            }
+
+            await manage_free_slots(usr);
+        }
+
+        // tg: code/modules/admin/topic.dm:1002  the Game Panel's links
+        else if (Dm.truthy(href_list["spawn_panel"]))
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_spawn_panel));
+
+        else if (Dm.truthy(href_list["dupe_marked_datum"]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return null;
+            return await duplicate_object(marked_datum as atom, get_turf(usr));
+        }
+
+        // tg: code/modules/admin/topic.dm:1060  the Lag Switches page's links
+        else if (Dm.truthy(href_list["change_lag_switch"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            if (SSlag_switch == null)
+                return null;
+
+            switch (Dm.str(href_list["change_lag_switch"]))
+            {
+                case "ALL_ON":
+                    SSlag_switch.set_all_measures(TRUE);
+                    log_admin(Dm.text("[] turned all Lag Switch measures ON.", key_name(usr)));
+                    message_admins(Dm.text("[] turned all Lag Switch measures ON.", key_name_admin(usr)));
+                    break;
+                case "ALL_OFF":
+                    SSlag_switch.set_all_measures(FALSE);
+                    log_admin(Dm.text("[] turned all Lag Switch measures OFF.", key_name(usr)));
+                    message_admins(Dm.text("[] turned all Lag Switch measures OFF.", key_name_admin(usr)));
+                    break;
+                default:
+                {
+                    float switch_index = Dm.num(Dm.text2num(href_list["change_lag_switch"]));
+                    if (!Dm.truthy(SSlag_switch.set_measure(switch_index, SSlag_switch.measure(switch_index) ? FALSE : TRUE)))
+                        to_chat(this, span_danger("Something went wrong when trying to toggle that Lag Switch. Check runtimes for more info."), confidential: TRUE);
+                    else
+                    {
+                        log_admin(Dm.text("[] turned a Lag Switch measure at index ([]) []", key_name(usr), switch_index, SSlag_switch.measure(switch_index) ? "ON" : "OFF"));
+                        message_admins(Dm.text("[] turned a Lag Switch measure []", key_name_admin(usr), SSlag_switch.measure(switch_index) ? "ON" : "OFF"));
+                    }
+                    break;
+                }
+            }
+
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_lag_switch_panel));
+        }
+
+        // tg: code/modules/admin/topic.dm:1083
+        else if (Dm.truthy(href_list["change_lag_switch_option"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            if (SSlag_switch == null)
+                return null;
+
+            switch (Dm.str(href_list["change_lag_switch_option"]))
+            {
+                case "CANCEL":
+                    if (Dm.truthy(SSlag_switch.cancel_auto_enable_in_progress()))
+                    {
+                        log_admin(Dm.text("[] canceled the automatic Lag Switch activation in progress.", key_name(usr)));
+                        message_admins(Dm.text("[] canceled the automatic Lag Switch activation in progress.", key_name_admin(usr)));
+                    }
+                    return null; // return here to avoid (re)rendering the panel for this case
+                case "TOGGLE_AUTO":
+                    SSlag_switch.toggle_auto_enable();
+                    log_admin(Dm.text("[] toggled automatic Lag Switch activation [].", key_name(usr), Dm.truthy(SSlag_switch.auto_switch) ? "ON" : "OFF"));
+                    message_admins(Dm.text("[] toggled automatic Lag Switch activation [].", key_name_admin(usr), Dm.truthy(SSlag_switch.auto_switch) ? "ON" : "OFF"));
+                    break;
+                case "NUM":
+                {
+                    object new_num = await tgui_input_number(usr, "Enter new threshold value:", "Num", null, 1000000000, -1000000000, round_value: FALSE);
+                    if (new_num != null)
+                    {
+                        SSlag_switch.trigger_pop = Dm.num(new_num);
+                        log_admin(Dm.text("[] set the Lag Switch automatic trigger pop to [].", key_name(usr), new_num));
+                        message_admins(Dm.text("[] set the Lag Switch automatic trigger pop to [].", key_name_admin(usr), new_num));
+                    }
+                    break;
+                }
+                case "SLOWCOOL":
+                {
+                    object new_num = await tgui_input_number(usr, "Enter new cooldown in seconds:", "Num", null, 1000000000, -1000000000, round_value: FALSE);
+                    if (new_num != null)
+                    {
+                        SSlag_switch.change_slowmode_cooldown(new_num);
+                        log_admin(Dm.text("[] set the Lag Switch slowmode cooldown to [] seconds.", key_name(usr), new_num));
+                        message_admins(Dm.text("[] set the Lag Switch slowmode cooldown to [] seconds.", key_name_admin(usr), new_num));
+                    }
+                    break;
+                }
+            }
+
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_lag_switch_panel));
+        }
+
         // tg: code/modules/admin/topic.dm:940 (syndicate package A1: Check Antagonists' Show Objective link)
         else if (Dm.truthy(href_list["traitor"]))
         {
@@ -632,9 +840,11 @@ public partial class datum_admins : datum
             if (!Dm.truthy(check_rights(R_SOUND)))
                 return null;
 
-            // input("", "Select a sound file") as null|sound, then the play_direct_mob_sound verb (playsound.dm:51): the sound file picker
-            // and the direct sound verb are not ported (the client has no file upload to the server)
-            Dm.Deferred("code/modules/admin/topic.dm:906", "playsoundto: the sound file prompt and the play_direct_mob_sound verb (playsound.dm:51)");
+            var M = Dm.locate_ref(href_list["playsoundto"]) as mob;
+            // input("", "Select a sound file") as null|sound (DEVIATION(DV1011): one of the game's own sounds)
+            object S = await pick_game_sound(usr, "", "Select a sound file");
+            if (Dm.truthy(S))
+                await SSadmin_verbs.dynamic_invoke_verb(usr.client, typeof(datum_admin_verb_play_direct_mob_sound), S, M);
         }
 
         // tg: code/modules/admin/topic.dm:910

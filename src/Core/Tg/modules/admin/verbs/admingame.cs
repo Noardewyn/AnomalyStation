@@ -404,3 +404,101 @@ public partial class datum_admin_verb_spawn_panel : datum_admin_verb
         // BLACKBOX_LOG_ADMIN_VERB("Spawn Panel"): the blackbox (not translated)
     }
 }
+
+// tg: code/modules/admin/verbs/admingame.dm:351  ADMIN_VERB(manage_job_slots, R_ADMIN, "Manage Job Slots", "Manage the number of available job slots.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_manage_job_slots : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await user.holder.manage_free_slots(user.mob);
+        // BLACKBOX_LOG_ADMIN_VERB("Manage Job Slots"): the blackbox (not translated)
+    }
+}
+
+public partial class datum_admins
+{
+    // tg: code/modules/admin/verbs/admingame.dm:355  (the admin to show the page to is passed: tg's usr)
+    public virtual async DmTask manage_free_slots(mob user = null)
+    {
+        user ??= usr;
+        if (!Dm.truthy(check_rights()))
+            return;
+        var browser = Dm.@new<datum_browser>(user, "jobmanagement", "Manage Free Slots", 520);
+        DmList dat = Dm.list();
+        float count = 0;
+
+        if (!Dm.truthy(SSjob.initialized))
+        {
+            await tgui_alert(user, "You cannot manage jobs before the job subsystem is initialized!");
+            return;
+        }
+
+        if (lag_switch_measure(DISABLE_NON_OBSJOBS))
+            Dm.append(dat, "<div class='notice red' style='font-size: 125%'>Lag Switch \"Disable non-observer late joining\" is ON. Only Observers may join!</div>");
+
+        Dm.append(dat, "<table>");
+
+        foreach (datum_job job in Dm.each_cast<datum_job>(SSjob.joinable_occupations))
+        {
+            count++;
+            string J_title = html_encode(job.title);
+            string J_opPos = html_encode(job.total_positions - (job.total_positions - job.current_positions));
+            string J_totPos = html_encode(job.total_positions);
+            Dm.append(dat, Dm.text("<tr><td>[]:</td> <td>[]/[]", J_title, J_opPos, job.total_positions < 0 ? " (unlimited)" : J_totPos));
+
+            Dm.append(dat, "</td>");
+            Dm.append(dat, "<td>");
+            if (job.total_positions >= 0)
+            {
+                Dm.append(dat, Dm.text("<A href='byond://?_src_=holder;[];customjobslot=[]'>Custom</A> | ", HrefToken(), job.title));
+                Dm.append(dat, Dm.text("<A href='byond://?_src_=holder;[];addjobslot=[]'>Add 1</A> | ", HrefToken(), job.title));
+                if (job.total_positions > job.current_positions)
+                    Dm.append(dat, Dm.text("<A href='byond://?_src_=holder;[];removejobslot=[]'>Remove</A> | ", HrefToken(), job.title));
+                else
+                    Dm.append(dat, "Remove | ");
+                Dm.append(dat, Dm.text("<A href='byond://?_src_=holder;[];unlimitjobslot=[]'>Unlimit</A></td>", HrefToken(), job.title));
+            }
+            else
+                Dm.append(dat, Dm.text("<A href='byond://?_src_=holder;[];limitjobslot=[]'>Limit</A></td>", HrefToken(), job.title));
+        }
+
+        browser.height = Dm.min(100 + count * 20, 650);
+        browser.set_content(dat.Join(""));
+        browser.open();
+    }
+}
+
+// tg: code/modules/admin/verbs/admingame.dm:473  ADMIN_VERB(lag_switch_panel, R_ADMIN, "Show Lag Switches", "Display the controls for drastic lag mitigation.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_lag_switch_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (SSlag_switch == null || !Dm.truthy(SSlag_switch.initialized))
+        {
+            to_chat(user, span_notice("The Lag Switch subsystem has not yet been initialized."));
+            return;
+        }
+        string on_off(float measure_key) => SSlag_switch.measure(measure_key) ? "On" : "Off";
+        string token = HrefToken();
+        DmList dat = Dm.list("<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><title>Lag Switches</title></head><body><h2><B>Lag (Reduction) Switches</B></h2>");
+        Dm.append(dat, Dm.text("Automatic Trigger: <a href='byond://?_src_=holder;[];change_lag_switch_option=TOGGLE_AUTO'><b>[]</b></a><br/>", token, Dm.truthy(SSlag_switch.auto_switch) ? "On" : "Off"));
+        Dm.append(dat, Dm.text("Population Threshold: <a href='byond://?_src_=holder;[];change_lag_switch_option=NUM'><b>[]</b></a><br/>", token, SSlag_switch.trigger_pop));
+        Dm.append(dat, Dm.text("Slowmode Cooldown (toggle On/Off below): <a href='byond://?_src_=holder;[];change_lag_switch_option=SLOWCOOL'><b>[] seconds</b></a><br/>", token, SSlag_switch.slowmode_cooldown / 10));
+        Dm.append(dat, Dm.text("<br/><b>SET ALL MEASURES: <a href='byond://?_src_=holder;[];change_lag_switch=ALL_ON'>ON</a> | <a href='byond://?_src_=holder;[];change_lag_switch=ALL_OFF'>OFF</a></b><br/>", token, token));
+        Dm.append(dat, Dm.text("<br/>Disable ghosts zoom and t-ray verbs (except staff): <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a><br/>", token, DISABLE_GHOST_ZOOM_TRAY, on_off(DISABLE_GHOST_ZOOM_TRAY)));
+        Dm.append(dat, Dm.text("Disable late joining: <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a><br/>", token, DISABLE_NON_OBSJOBS, on_off(DISABLE_NON_OBSJOBS)));
+        Dm.append(dat, "<br/>============! MAD GHOSTS ZONE !============<br/>");
+        Dm.append(dat, Dm.text("Disable deadmob keyLoop (except staff, informs dchat): <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a><br/>", token, DISABLE_DEAD_KEYLOOP, on_off(DISABLE_DEAD_KEYLOOP)));
+        Dm.append(dat, "==========================================<br/>");
+        Dm.append(dat, "<br/><b>Measures below can be bypassed with a <abbr title='TRAIT_BYPASS_MEASURES'><u>special trait</u></abbr></b><br/>");
+        Dm.append(dat, Dm.text("Slowmode say verb (informs world): <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a><br/>", token, SLOWMODE_SAY, on_off(SLOWMODE_SAY)));
+        Dm.append(dat, Dm.text("Disable runechat: <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a> - <span style='font-size:80%'>trait applies to speaker</span><br/>", token, DISABLE_RUNECHAT, on_off(DISABLE_RUNECHAT)));
+        Dm.append(dat, Dm.text("Disable dead runechat: <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a> - <span style='font-size:80%'>trait applies to speaker</span><br/>", token, DISABLE_DEAD_RUNECHAT, on_off(DISABLE_DEAD_RUNECHAT)));
+        Dm.append(dat, Dm.text("Disable examine icons: <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a> - <span style='font-size:80%'>trait applies to examiner</span><br/>", token, DISABLE_USR_ICON2HTML, on_off(DISABLE_USR_ICON2HTML)));
+        Dm.append(dat, Dm.text("Disable parallax: <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a> - <span style='font-size:80%'>trait applies to character</span><br />", token, DISABLE_PARALLAX, on_off(DISABLE_PARALLAX)));
+        Dm.append(dat, Dm.text("Disable footsteps: <a href='byond://?_src_=holder;[];change_lag_switch=[]'><b>[]</b></a> - <span style='font-size:80%'>trait applies to character</span><br />", token, DISABLE_FOOTSTEPS, on_off(DISABLE_FOOTSTEPS)));
+        Dm.append(dat, "</body></html>");
+        ClientSeam.Browse(user, dat.Join(""), "window=lag_switch_panel;size=420x480"); // user << browse(...)
+        await DmTask.CompletedTask;
+    }
+}

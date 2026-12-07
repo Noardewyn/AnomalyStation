@@ -350,6 +350,7 @@ public static class TguiInterfaces
         ["BorgPanel"] = BorgPanel.Render, // the admin's Borg Panel
         ["AdminPDA"] = AdminPDA.Render, // the admin's Send PDA Message window
         ["AdminFax"] = AdminFax.Render, // the admin's Fax Panel
+        ["GhostPoolProtection"] = GhostPoolProtection.Render, // the admin's Ghost Pool Protection
         ["SelectEquipment"] = SelectEquipment.Render, // the admin's Select Equipment
         ["OutfitManager"] = OutfitManager.Render, // the admin's custom outfit list
         ["OutfitEditor"] = OutfitEditor.Render, // the admin's outfit editor

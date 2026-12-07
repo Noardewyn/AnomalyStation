@@ -4861,7 +4861,7 @@ AD6's second slice made Summon ERT with the response team's antagonist datums, t
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/cargo/centcom_podlauncher.dm` (the sound buttons) | uploading a custom fall, land, open or leave sound: the button clears a set sound and tells the admin | the pod launcher | none (no file upload) | `modules/cargo/centcom_podlauncher.cs` |
-| `code/modules/cargo/centcom_podlauncher.dm` (Game Panel, Build Mode) | the two buttons that open other admin tools tell the admin they are not ported | the pod launcher | AD8 and the build mode pass | `modules/cargo/centcom_podlauncher.cs` |
+| `code/modules/cargo/centcom_podlauncher.dm` (Build Mode) | the button that opens build mode tells the admin it is not ported (the Game Panel button opens the Game Panel) | the pod launcher | the build mode pass | `modules/cargo/centcom_podlauncher.cs` |
 | `code/modules/admin/verbs/ert.dm:20-64` | the preview picture of the response team's outfit in the settings | Summon ERT | none (one prompt per setting) | `modules/admin/verbs/ert.cs` |
 
 ## 289. The silicon and communication admin tools (D362 AD7, D369)
@@ -4872,3 +4872,17 @@ AD7 made the Law Panel, List Law Changes and Check AI Laws, the Borg Panel, the 
 |---|---|---|---|---|
 | `code/modules/admin/verbs/admin_newscaster.dm:72`, `:96` | `browse_rsc` of the wanted issue's and the stories' photos: the window gets the names and no picture, as the newscaster machine's | the admin newscaster | the newscaster's photo pass | `modules/admin/verbs/admin_newscaster.cs` |
 | `code/modules/paperwork/fax.dm:366` | `GLOB.requests.fax_request`, the Requests Manager's record of a fax to CentCom | a fax sent to CentCom | AD9 | `modules/paperwork/fax.cs` |
+
+## 290. The server and round admin tools (D362 AD8, D369)
+
+AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switches, the panic bunker verbs, ghost pool protection, the admin sound verbs and Show Manifest live. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/server.dm:11` | Toggle Hub: `world.update_hub_visibility` | the verb | none (no BYOND hub) | `modules/admin/verbs/server.cs` |
+| `code/modules/admin/verbs/server.dm:23` | Reboot World's TGS options and `TriggerRoundEndTgsEvent` | Reboot World | none (no TGS) | `modules/admin/verbs/server.cs` |
+| `code/modules/admin/verbs/admingame.dm:395` | Change View Range | the verb | none (the client view is a 3D camera) | `modules/admin/verbs/admingame.cs` |
+| `code/modules/admin/verbs/playsound.dm` (`play_web_sound`, `web_sound`) | Play Internet Sound | the verb | none (needs yt-dlp) | `modules/admin/verbs/playsound.cs` |
+| `code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`) | Set Round End Sound: the round end plays no sound yet | the verb | the round end sound pass | `modules/admin/verbs/playsound.cs` |
+| `code/modules/admin/verbs/panicbunker.dm` | the panic bunker's connection check: the flags change, but a new player is not refused (it needs the living time database) | a connecting player | the database pass | `modules/admin/verbs/panicbunker.cs` |
+| `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |

@@ -94,7 +94,8 @@ public partial class mob_dead_new_player : mob_dead
         }
 
         object less_input_message = "";
-        // tg: :78-79  SSlag_switch.measures[DISABLE_DEAD_KEYLOOP]'s notice: the lag switch is not declared (its measures are off)
+        if (lag_switch_measure(DISABLE_DEAD_KEYLOOP))
+            less_input_message = I18n.T(" - Notice: Observer freelook is currently disabled.");
         // Don't convert this to tgui please, it's way too important
         // DEVIATION(DV199): BYOND's alert() is tgui's alert window here (the client has no BYOND alert)
         object this_is_like_playing_right = await tgui_alert(usr, I18n.T("Are you sure you wish to observe? You will not be able to play this round![]", less_input_message), I18n.T("Observe"), Dm.list(I18n.T("Yes"), I18n.T("No")));

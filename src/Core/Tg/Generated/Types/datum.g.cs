@@ -29140,9 +29140,9 @@ public partial class datum_command_report_menu
 [DmPath("/datum/mc_dependency_ui"), DmGeneratedOnly, DmInert]
 public partial class datum_mc_dependency_ui : datum { }
 
-// tg: code/modules/admin/verbs/ghost_pool_protection.dm:8
-[DmPath("/datum/ghost_pool_menu"), DmGeneratedOnly, DmInert]
-public partial class datum_ghost_pool_menu : datum
+// tg: code/modules/admin/verbs/ghost_pool_protection.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/ghost_pool_menu")]
+public partial class datum_ghost_pool_menu
 {
     public client holder; // tg: code/modules/admin/verbs/ghost_pool_protection.dm:8
     public float new_role_flags = 16777215; // tg: code/modules/admin/verbs/ghost_pool_protection.dm:11

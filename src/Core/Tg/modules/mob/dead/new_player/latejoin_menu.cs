@@ -86,8 +86,7 @@ public partial class datum_latejoin_menu : datum
         mob_dead_new_player owner = user as mob_dead_new_player;
         DmList departments = Dm.list();
         DmList data = Dm.list(
-            // GAP(lead): SSlag_switch (controllers/subsystem/lag_switch.dm) is not declared; its measures are off by default
-            Dm.kv("disable_jobs_for_non_observers", FALSE),
+            Dm.kv("disable_jobs_for_non_observers", lag_switch_measure(DISABLE_NON_OBSJOBS) ? TRUE : FALSE),
             Dm.kv("round_duration", DisplayTimeText(Dm.world.time - SSticker.round_start_time, round_seconds_to: 1)),
             Dm.kv("departments", departments));
         if (SSshuttle.emergency != null)
@@ -218,7 +217,11 @@ public partial class datum_latejoin_menu : datum
                 return TRUE;
             }
 
-            // if(SSlag_switch.measures[DISABLE_NON_OBSJOBS]): GAP(lead), SSlag_switch is not declared; its measures are off by default
+            if (lag_switch_measure(DISABLE_NON_OBSJOBS))
+            {
+                await tgui_alert(owner, I18n.T("There is an administrative lock on entering the game for non-observers!"), "Oh No!");
+                return TRUE;
+            }
 
             //Determines Relevent Population Cap
             object relevant_cap;

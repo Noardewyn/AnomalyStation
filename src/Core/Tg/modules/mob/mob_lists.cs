@@ -9,9 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The procs reached only by a mob with a client (Login and Logout, M1) keep the reads the port cannot make yet as
-// Dm.NotTranslated with a GAP: SSlag_switch (controllers/subsystem/lag_switch.dm), for a dead player. The observer's (the ghosts,
-// 2026-10-16) read the lag switch's default (its measures off). Syndicate A1: add_to_current_living_antags.
+// Syndicate A1: add_to_current_living_antags.
 
 // tg: code/modules/mob/mob_lists.dm:1
 public partial class mob : atom_movable
@@ -118,11 +116,7 @@ public partial class mob : atom_movable
     public virtual void add_to_current_dead_players()
     {
         Dm.combine(ref GLOB.dead_player_list, this);
-        // GAP(lead): SSlag_switch (controllers/subsystem/lag_switch.dm, the lag switch measures of admins) is not declared;
-        // SSlag_switch__gap stands in for it (rules 2.5), read as null: no measure is on, as in a round without admin lag
-        // measures (M2 P2: dead humans with a client reach this since their damage kills them).
-        datum SSlag_switch__gap = null;
-        if (!Dm.truthy((Dm.get_var_or_null(SSlag_switch__gap, "measures") as DmList)?[DISABLE_DEAD_KEYLOOP]) || Dm.truthy(client.holder))
+        if (!lag_switch_measure(DISABLE_DEAD_KEYLOOP) || Dm.truthy(client.holder))
             Dm.combine(ref GLOB.keyloop_list, this);
         else
             Dm.remove(ref GLOB.keyloop_list, this);
@@ -184,10 +178,8 @@ public partial class mob_dead_observer : mob_dead
     // tg: code/modules/mob/mob_lists.dm:79
     public override void add_to_current_dead_players()
     {
-        // tg: :80  if(!SSlag_switch.measures[DISABLE_DEAD_KEYLOOP] || client?.holder) // observers can move
-        // GAP(lead): SSlag_switch (controllers/subsystem/lag_switch.dm, the lag switch, M10) is not declared; its measures are
-        // off by default, so the test is TRUE (as death.cs and observer.cs read it).
-        Dm.combine(ref GLOB.keyloop_list, this);
+        if (!lag_switch_measure(DISABLE_DEAD_KEYLOOP) || Dm.truthy(client?.holder)) // observers can move
+            Dm.combine(ref GLOB.keyloop_list, this);
         if (Dm.truthy(started_as_observer))
         {
             Dm.combine(ref GLOB.current_observers_list, this);

@@ -163,7 +163,8 @@ public partial class mob : atom_movable
     public virtual void create_chat_message(atom_movable speaker = null, object message_language = null, object raw_message = null, DmList spans = null, float? runechat_flags = null, DmList message_mods = null)
     {
         runechat_flags ??= NONE;
-        // tg: :323  SSlag_switch.measures[DISABLE_RUNECHAT]: the lag switch is the admin tools (M10), never on
+        if (lag_switch_measure(DISABLE_RUNECHAT) && !HAS_TRAIT(speaker, TRAIT_BYPASS_MEASURES))
+            return;
         if (HAS_TRAIT(speaker, TRAIT_RUNECHAT_HIDDEN))
             return;
         // Ensure the list we are using, if present, is a copy so we don't modify the list provided to us

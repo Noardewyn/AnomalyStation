@@ -449,11 +449,8 @@ public partial class mob_dead_observer : mob_dead
         SStgui.on_transfer(this, mind.current); // Transfer NanoUIs.
         if (mind.current.stat == DEAD)
         {
-            // tg: :378-379  if(... && SSlag_switch.measures[DISABLE_DEAD_KEYLOOP] && !client.holder) to_chat(src, span_warning("To
-            // leave your body again use the 'Ghost verb' (in the command bar)."))
-            // GAP(lead): SSlag_switch (controllers/subsystem/lag_switch.dm) is not declared; its measures are off by default, so
-            // the test is FALSE (as death.cs).
-            Dm.Deferred("code/modules/mob/dead/observer/observer.dm:378", "reenter_corpse: the lag switch's disabled dead keyloop notice (SSlag_switch, M10+)");
+            if (lag_switch_measure(DISABLE_DEAD_KEYLOOP) && client.holder == null)
+                to_chat(this, span_warning(I18n.T("To leave your body again use the 'Ghost verb' (in the command bar).")));
         }
         mind.current.PossessByPlayer(key);
         mind.current.client.init_verbs();

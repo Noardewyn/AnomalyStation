@@ -296,10 +296,11 @@ public partial class mob_living : mob
             {
                 deadchat_broadcast(I18n.T(" has died at <b>[]</b>.", get_area_name(death_turf)), Dm.text("<b>[]</b>", mind.name), follow_target: this, turf_target: death_turf, message_type: DEADCHAT_DEATHRATTLE);
             }
-            // tg: :242-244  if(SSlag_switch.measures[DISABLE_DEAD_KEYLOOP] && !client?.holder) { to_chat(...); ghostize(TRUE) }
-            // GAP(lead): SSlag_switch (controllers/subsystem/lag_switch.dm) is not declared; its measures are off by default,
-            // so the test is FALSE (ghosts are M10).
-            Dm.Deferred("code/modules/mob/living/death.dm:242", "death: the lag switch's disabled dead keyloop (SSlag_switch, M10+)");
+            if (lag_switch_measure(DISABLE_DEAD_KEYLOOP) && client?.holder == null)
+            {
+                to_chat(this, span_deadsay(span_big(I18n.T("Observer freelook is disabled.\nPlease use Orbit, Teleport, and Jump to look around."))));
+                ghostize(TRUE);
+            }
         }
         set_disgust(0);
         // DM passes a second argument (0); /mob/living/proc/SetSleeping declares one parameter, so it is dropped (rules 7.3).

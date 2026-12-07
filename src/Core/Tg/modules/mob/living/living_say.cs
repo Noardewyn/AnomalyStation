@@ -216,7 +216,15 @@ public partial class mob_living : mob
         if (HAS_TRAIT(this, TRAIT_FORCE_WHISPER))
             message_mods[WHISPER_MODE] = MODE_WHISPER;
 
-        // tg: :156-160  the lag switch's slowmode (SSlag_switch.measures[SLOWMODE_SAY]): the admin tools (M10), never on
+        if (client != null && lag_switch_measure(SLOWMODE_SAY) && !HAS_TRAIT(this, TRAIT_BYPASS_MEASURES) && !Dm.truthy(forced) && this == usr)
+        {
+            if (!(client.say_slowmode <= Dm.world.time)) // COOLDOWN_FINISHED(client, say_slowmode)
+            {
+                to_chat(this, span_warning(I18n.T("Message not sent due to slowmode. Please wait [] seconds between messages.\n\"[]\"", SSlag_switch.slowmode_cooldown / 10, message)));
+                return null;
+            }
+            client.say_slowmode = Dm.num(Dm.world.time) + SSlag_switch.slowmode_cooldown; // COOLDOWN_START(client, say_slowmode, SSlag_switch.slowmode_cooldown)
+        }
 
         if (!Dm.truthy(await try_speak(original_message, ignore_spam, forced, filterproof)))
             return null;
@@ -620,8 +628,7 @@ public partial class mob_living : mob
         {
             if (M.client != null)
             {
-                // tg: :465  || (SSlag_switch.measures[DISABLE_RUNECHAT] && ...): the lag switch is the admin tools (M10), never on
-                if (!Dm.truthy(safe_read_pref(M.client, typeof(datum_preference_toggle_enable_runechat))))
+                if (!Dm.truthy(safe_read_pref(M.client, typeof(datum_preference_toggle_enable_runechat))) || (lag_switch_measure(DISABLE_RUNECHAT) && !HAS_TRAIT(this, TRAIT_BYPASS_MEASURES)))
                     Dm.append(ref speech_bubble_recipients, M.client);
             }
         }

@@ -15,9 +15,8 @@ namespace Anomaly.Core.Tg;
 // /client/verb calls of the mob; QUEUE_OR_CALL_VERB_FOR(VERB_CALLBACK(...), SSspeech_controller) queues the speech for the next tick
 // when a verb runs during BYOND's map send, else calls it: the port's verbs run in the host's command phase, so it is a detached
 // call (as ClientSeam.Topic's). The IC word filters (is_ic_filtered, is_soft_ic_filtered) read config/word_filter.toml, which the
-// port has none of: tg's filters then match nothing, so their branches are left out with a comment. Admin mutes, bans and the lag
-// switch's slowmode are the admin tools (M10): none is ever set, so their checks pass. Dead chat (say_dead) is the ghosts beyond
-// D151's scope (not-translated.md section 16).
+// port has none of: tg's filters then match nothing, so their branches are left out with a comment. The lag switch's slowmode is
+// read from SSlag_switch, here and in say_dead.
 
 public partial class datum_controller_global_vars
 {
@@ -214,7 +213,15 @@ public partial class mob : atom_movable
                 return null;
             }
 
-            // tg: :133-137  SSlag_switch's SLOWMODE_SAY: the lag switch is not declared (its measures are off)
+            if (lag_switch_measure(SLOWMODE_SAY) && !HAS_TRAIT(this, TRAIT_BYPASS_MEASURES) && this == usr)
+            {
+                if (!(client.say_slowmode <= Dm.world.time)) // COOLDOWN_FINISHED(client, say_slowmode)
+                {
+                    to_chat(this, span_warning(I18n.T("Message not sent due to slowmode. Please wait [] seconds between messages.\n\"[]\"", SSlag_switch.slowmode_cooldown / 10, message)));
+                    return null;
+                }
+                client.say_slowmode = Dm.num(Dm.world.time) + SSlag_switch.slowmode_cooldown; // COOLDOWN_START(client, say_slowmode, SSlag_switch.slowmode_cooldown)
+            }
 
             if (Dm.truthy(client.handle_spam_prevention(message, MUTE_DEADCHAT)))
                 return null;

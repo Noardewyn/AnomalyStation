@@ -850,8 +850,7 @@ public static partial class GlobalProcs
                 to_chat(M, message, avoid_highlighting: Dm.eq(speaker_key, M.key) ? TRUE : FALSE);
 
             // Ghost runechat
-            // tg: :308  (!SSlag_switch.measures[DISABLE_DEAD_RUNECHAT] || HAS_TRAIT(M, TRAIT_BYPASS_MEASURES)): the lag switch is not declared (its measures are off)
-            if (Dm.truthy(original_message) && (Dm.truthy(Dm.bitand(@override, SEE_DEADCHAT_NORMAL)) || Dm.num(M.see_invisible) >= Dm.num(follow_target.invisibility)) && Dm.truthy(M.runechat_prefs_check(M)))
+            if (Dm.truthy(original_message) && (Dm.truthy(Dm.bitand(@override, SEE_DEADCHAT_NORMAL)) || Dm.num(M.see_invisible) >= Dm.num(follow_target.invisibility)) && (!lag_switch_measure(DISABLE_DEAD_RUNECHAT) || HAS_TRAIT(M, TRAIT_BYPASS_MEASURES)) && Dm.truthy(M.runechat_prefs_check(M)))
                 M.create_chat_message(follow_target, typeof(datum_language_common), original_message, Dm.list(SPAN_ITALICS));
         }
     }

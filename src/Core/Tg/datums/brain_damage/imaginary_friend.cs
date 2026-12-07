@@ -356,8 +356,7 @@ public partial class mob_eye_imaginary_friend : mob_eye
         DmList speech_bubble_recipients = Dm.list();
         foreach (mob user in Dm.each_cast<mob>(Dm.add(group, this))) // Add ourselves back in
         {
-            // SSlag_switch.measures[DISABLE_RUNECHAT]: the lag switch is the admin tools (M10), never on (as chatmessage.cs)
-            if (Dm.truthy(safe_read_pref(user.client, typeof(datum_preference_toggle_enable_runechat))))
+            if (Dm.truthy(safe_read_pref(user.client, typeof(datum_preference_toggle_enable_runechat))) || (lag_switch_measure(DISABLE_RUNECHAT) && !HAS_TRAIT(this, TRAIT_BYPASS_MEASURES)))
                 Dm.append(speech_bubble_recipients, user.client);
         }
 

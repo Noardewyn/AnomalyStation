@@ -521,7 +521,8 @@ public static partial class GlobalProcs
         moving ??= FALSE;
         if (!truthy(thing))
             return null;
-        // SSlag_switch.measures[DISABLE_USR_ICON2HTML]: the lag switch is the admin tools, never on
+        if (lag_switch_measure(DISABLE_USR_ICON2HTML) && usr != null && !HAS_TRAIT(usr, TRAIT_BYPASS_MEASURES))
+            return null;
         if (!truthy(target))
             return null;
         if (target is DmList targets && targets.Count == 0)

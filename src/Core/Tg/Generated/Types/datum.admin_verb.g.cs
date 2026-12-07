@@ -502,9 +502,9 @@ public partial class datum_admin_verb_list_law_changes
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:140
-[DmPath("/datum/admin_verb/show_manifest"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_show_manifest : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:140 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/show_manifest")]
+public partial class datum_admin_verb_show_manifest
 {
     // tg: code/modules/admin/admin_verbs.dm:140
     public datum_admin_verb_show_manifest()
@@ -577,9 +577,9 @@ public partial class datum_admin_verb_unban_panel : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:160
-[DmPath("/datum/admin_verb/game_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_game_panel : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:160 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/game_panel")]
+public partial class datum_admin_verb_game_panel
 {
     // tg: code/modules/admin/admin_verbs.dm:160
     public datum_admin_verb_game_panel()
@@ -1792,9 +1792,9 @@ public partial class datum_admin_verb_respawn_character
     }
 }
 
-// tg: code/modules/admin/verbs/admingame.dm:351
-[DmPath("/datum/admin_verb/manage_job_slots"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_manage_job_slots : datum_admin_verb
+// tg: code/modules/admin/verbs/admingame.dm:351 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/manage_job_slots")]
+public partial class datum_admin_verb_manage_job_slots
 {
     // tg: code/modules/admin/verbs/admingame.dm:351
     public datum_admin_verb_manage_job_slots()
@@ -1867,9 +1867,9 @@ public partial class datum_admin_verb_show_skill_panel
     }
 }
 
-// tg: code/modules/admin/verbs/admingame.dm:473
-[DmPath("/datum/admin_verb/lag_switch_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_lag_switch_panel : datum_admin_verb
+// tg: code/modules/admin/verbs/admingame.dm:473 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/lag_switch_panel")]
+public partial class datum_admin_verb_lag_switch_panel
 {
     // tg: code/modules/admin/verbs/admingame.dm:473
     public datum_admin_verb_lag_switch_panel()
@@ -3249,9 +3249,9 @@ public partial class datum_admin_verb_get_current_logs : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/ghost_pool_protection.dm:3
-[DmPath("/datum/admin_verb/ghost_pool_protection"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_ghost_pool_protection : datum_admin_verb
+// tg: code/modules/admin/verbs/ghost_pool_protection.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/ghost_pool_protection")]
+public partial class datum_admin_verb_ghost_pool_protection
 {
     // tg: code/modules/admin/verbs/ghost_pool_protection.dm:3
     public datum_admin_verb_ghost_pool_protection()
@@ -3702,9 +3702,9 @@ public partial class datum_admin_verb_admin_revert_map : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/panicbunker.dm:1
-[DmPath("/datum/admin_verb/panic_bunker"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_panic_bunker : datum_admin_verb
+// tg: code/modules/admin/verbs/panicbunker.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/panic_bunker")]
+public partial class datum_admin_verb_panic_bunker
 {
     // tg: code/modules/admin/verbs/panicbunker.dm:1
     public datum_admin_verb_panic_bunker()
@@ -3717,9 +3717,9 @@ public partial class datum_admin_verb_panic_bunker : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/panicbunker.dm:27
-[DmPath("/datum/admin_verb/toggle_interviews"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_interviews : datum_admin_verb
+// tg: code/modules/admin/verbs/panicbunker.dm:27 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_interviews")]
+public partial class datum_admin_verb_toggle_interviews
 {
     // tg: code/modules/admin/verbs/panicbunker.dm:27
     public datum_admin_verb_toggle_interviews()
@@ -3747,9 +3747,9 @@ public partial class datum_admin_verb_player_ticket_history : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/playsound.dm:6
-[DmPath("/datum/admin_verb/play_sound"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_play_sound : datum_admin_verb
+// tg: code/modules/admin/verbs/playsound.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/play_sound")]
+public partial class datum_admin_verb_play_sound
 {
     // tg: code/modules/admin/verbs/playsound.dm:6
     public datum_admin_verb_play_sound()
@@ -3762,9 +3762,9 @@ public partial class datum_admin_verb_play_sound : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/playsound.dm:43
-[DmPath("/datum/admin_verb/play_local_sound"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_play_local_sound : datum_admin_verb
+// tg: code/modules/admin/verbs/playsound.dm:43 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/play_local_sound")]
+public partial class datum_admin_verb_play_local_sound
 {
     // tg: code/modules/admin/verbs/playsound.dm:43
     public datum_admin_verb_play_local_sound()
@@ -3777,9 +3777,9 @@ public partial class datum_admin_verb_play_local_sound : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/playsound.dm:51
-[DmPath("/datum/admin_verb/play_direct_mob_sound"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_play_direct_mob_sound : datum_admin_verb
+// tg: code/modules/admin/verbs/playsound.dm:51 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/play_direct_mob_sound")]
+public partial class datum_admin_verb_play_direct_mob_sound
 {
     // tg: code/modules/admin/verbs/playsound.dm:51
     public datum_admin_verb_play_direct_mob_sound()
@@ -3942,9 +3942,9 @@ public partial class datum_admin_verb_select_equipment
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:3
-[DmPath("/datum/admin_verb/toggle_random_events"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_random_events : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_random_events")]
+public partial class datum_admin_verb_toggle_random_events
 {
     // tg: code/modules/admin/verbs/server.dm:3
     public datum_admin_verb_toggle_random_events()
@@ -3972,9 +3972,9 @@ public partial class datum_admin_verb_toggle_hub : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:25
-[DmPath("/datum/admin_verb/restart"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_restart : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:25 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/restart")]
+public partial class datum_admin_verb_restart
 {
     // tg: code/modules/admin/verbs/server.dm:25
     public datum_admin_verb_restart()
@@ -3987,9 +3987,9 @@ public partial class datum_admin_verb_restart : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:78
-[DmPath("/datum/admin_verb/cancel_reboot"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_cancel_reboot : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:78 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/cancel_reboot")]
+public partial class datum_admin_verb_cancel_reboot
 {
     // tg: code/modules/admin/verbs/server.dm:78
     public datum_admin_verb_cancel_reboot()
@@ -4002,9 +4002,9 @@ public partial class datum_admin_verb_cancel_reboot : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:84
-[DmPath("/datum/admin_verb/end_round"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_end_round : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:84 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/end_round")]
+public partial class datum_admin_verb_end_round
 {
     // tg: code/modules/admin/verbs/server.dm:84
     public datum_admin_verb_end_round()
@@ -4017,9 +4017,9 @@ public partial class datum_admin_verb_end_round : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:91
-[DmPath("/datum/admin_verb/toggle_ooc"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_ooc : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_ooc")]
+public partial class datum_admin_verb_toggle_ooc
 {
     // tg: code/modules/admin/verbs/server.dm:91
     public datum_admin_verb_toggle_ooc()
@@ -4032,9 +4032,9 @@ public partial class datum_admin_verb_toggle_ooc : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:97
-[DmPath("/datum/admin_verb/toggle_ooc_dead"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_ooc_dead : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:97 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_ooc_dead")]
+public partial class datum_admin_verb_toggle_ooc_dead
 {
     // tg: code/modules/admin/verbs/server.dm:97
     public datum_admin_verb_toggle_ooc_dead()
@@ -4047,9 +4047,9 @@ public partial class datum_admin_verb_toggle_ooc_dead : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:103
-[DmPath("/datum/admin_verb/toggle_vote_dead"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_vote_dead : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:103 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_vote_dead")]
+public partial class datum_admin_verb_toggle_vote_dead
 {
     // tg: code/modules/admin/verbs/server.dm:103
     public datum_admin_verb_toggle_vote_dead()
@@ -4062,9 +4062,9 @@ public partial class datum_admin_verb_toggle_vote_dead : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:106
-[DmPath("/datum/admin_verb/start_now"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_start_now : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:106 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/start_now")]
+public partial class datum_admin_verb_start_now
 {
     // tg: code/modules/admin/verbs/server.dm:106
     public datum_admin_verb_start_now()
@@ -4077,9 +4077,9 @@ public partial class datum_admin_verb_start_now : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:133
-[DmPath("/datum/admin_verb/delay_round_end"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_delay_round_end : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:133 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/delay_round_end")]
+public partial class datum_admin_verb_delay_round_end
 {
     // tg: code/modules/admin/verbs/server.dm:133
     public datum_admin_verb_delay_round_end()
@@ -4092,9 +4092,9 @@ public partial class datum_admin_verb_delay_round_end : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:156
-[DmPath("/datum/admin_verb/toggle_enter"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_enter : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:156 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_enter")]
+public partial class datum_admin_verb_toggle_enter
 {
     // tg: code/modules/admin/verbs/server.dm:156
     public datum_admin_verb_toggle_enter()
@@ -4107,9 +4107,9 @@ public partial class datum_admin_verb_toggle_enter : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:164
-[DmPath("/datum/admin_verb/toggle_ai"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_ai : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:164 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_ai")]
+public partial class datum_admin_verb_toggle_ai
 {
     // tg: code/modules/admin/verbs/server.dm:164
     public datum_admin_verb_toggle_ai()
@@ -4122,9 +4122,9 @@ public partial class datum_admin_verb_toggle_ai : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:175
-[DmPath("/datum/admin_verb/toggle_respawn"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_respawn : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:175 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_respawn")]
+public partial class datum_admin_verb_toggle_respawn
 {
     // tg: code/modules/admin/verbs/server.dm:175
     public datum_admin_verb_toggle_respawn()
@@ -4137,9 +4137,9 @@ public partial class datum_admin_verb_toggle_respawn : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:212
-[DmPath("/datum/admin_verb/delay"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_delay : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:212 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/delay")]
+public partial class datum_admin_verb_delay
 {
     // tg: code/modules/admin/verbs/server.dm:212
     public datum_admin_verb_delay()
@@ -4167,9 +4167,9 @@ public partial class datum_admin_verb_set_admin_notice
     }
 }
 
-// tg: code/modules/admin/verbs/server.dm:251
-[DmPath("/datum/admin_verb/toggle_guests"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_toggle_guests : datum_admin_verb
+// tg: code/modules/admin/verbs/server.dm:251 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/toggle_guests")]
+public partial class datum_admin_verb_toggle_guests
 {
     // tg: code/modules/admin/verbs/server.dm:251
     public datum_admin_verb_toggle_guests()

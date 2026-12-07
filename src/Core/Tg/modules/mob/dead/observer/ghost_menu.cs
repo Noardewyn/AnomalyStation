@@ -12,8 +12,7 @@ namespace Anomaly.Core.Tg;
 
 // Silicons SI6 (D326): the whole ghost_menu.dm, the ghosts' settings window (tgui's GhostMenu), where a ghost signs up as a pAI.
 // DEVIATION(DV390): the extra view distance (a 2D client's wider view, client.view_size, which the port's client has not got) has no
-// first-person meaning: the action changes nothing and the client's window leaves the control out. SSlag_switch is not declared
-// (as footsteps.cs): no measure is on.
+// first-person meaning: the action changes nothing and the client's window leaves the control out.
 
 // tg: code/modules/mob/dead/observer/ghost_menu.dm:1
 public partial class datum_controller_global_vars : datum_controller
@@ -32,8 +31,8 @@ public partial class datum_controller_global_vars : datum_controller
 // tg: code/modules/mob/dead/observer/ghost_menu.dm:3
 public partial class datum_ghost_menu : datum
 {
-    // SSlag_switch.measures[DISABLE_GHOST_ZOOM_TRAY] && !user.client?.holder: no lag switch measure is on (see the file comment)
-    private static bool zoom_tray_disabled(mob user) => false;
+    // SSlag_switch.measures[DISABLE_GHOST_ZOOM_TRAY] && !user.client?.holder
+    private static bool zoom_tray_disabled(mob user) => lag_switch_measure(DISABLE_GHOST_ZOOM_TRAY) && user.client?.holder == null;
 
     // tg: code/modules/mob/dead/observer/ghost_menu.dm:5
     public override object ui_state(mob user = null) => GLOB.observer_state;

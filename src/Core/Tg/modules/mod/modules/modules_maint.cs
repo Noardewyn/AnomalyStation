@@ -458,9 +458,7 @@ public partial class obj_item_mod_module_atrocinator : obj_item_mod_module
             return;
         }
 
-        // GAP(lead): SSlag_switch (controllers/subsystem/lag_switch.dm, the lag switch measures of admins) is not declared;
-        // its measures are off (as footsteps.cs), so only `forced` stops the step sound here
-        if (Dm.truthy(forced))
+        if (Dm.truthy(forced) || (lag_switch_measure(DISABLE_FOOTSTEPS) && !HAS_TRAIT(source, TRAIT_BYPASS_MEASURES)))
             return;
 
         if (!Dm.truthy(step_count % 2))

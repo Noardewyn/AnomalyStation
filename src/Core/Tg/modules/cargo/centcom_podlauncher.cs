@@ -244,8 +244,8 @@ public partial class datum_centcom_podlauncher : datum
         {
             ////////////////////////////UTILITIES//////////////////
             case "gamePanel":
-                Dm.Deferred("code/modules/cargo/centcom_podlauncher.dm:191", "gamePanel: the Game Panel is not translated");
-                to_chat(holder.mob, span_warning("The Game Panel is not available yet."));
+                holder.holder?.Game(holder.mob);
+                // BLACKBOX_LOG_ADMIN_VERB("Game Panel"): the blackbox (not translated)
                 return TRUE;
             case "buildMode":
                 Dm.Deferred("code/modules/cargo/centcom_podlauncher.dm:194", "buildMode: build mode is not translated");

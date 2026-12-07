@@ -1239,9 +1239,9 @@ public partial class datum_controller_subsystem_ipintel : datum_controller_subsy
     }
 }
 
-// tg: code/controllers/subsystem/lag_switch.dm:3
-[DmPath("/datum/controller/subsystem/lag_switch"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_lag_switch : datum_controller_subsystem
+// tg: code/controllers/subsystem/lag_switch.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/lag_switch")]
+public partial class datum_controller_subsystem_lag_switch
 {
     public float auto_switch = 0; // tg: code/controllers/subsystem/lag_switch.dm:7
     public float trigger_pop = 1E+31f; // tg: code/controllers/subsystem/lag_switch.dm:9

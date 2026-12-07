@@ -887,7 +887,7 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
             // Confirming good hits, the nuke hit the station
             else
             {
-                // SSlag_switch.set_measure(DISABLE_NON_OBSJOBS, TRUE): the lag switch is not declared (its measures are off)
+                SSlag_switch?.set_measure(DISABLE_NON_OBSJOBS, TRUE);
                 detonation_status = DETONATION_HIT_STATION;
                 GLOB.station_was_nuked = TRUE;
             }

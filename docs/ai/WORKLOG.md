@@ -12,6 +12,26 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD8 (the server and round tools)
+
+- **Done**: the Game Panel (`admin.dm` `Game()` with its Spawn Panel and Duplicate Marked Datum links), the `server.dm` verbs
+  (random events, Reboot World and Cancel Reboot, End Round, OOC, dead OOC and dead vote, Start Now, Delay Round End, Toggle
+  Entering, AI, Respawn, Delay Pre-Game, Guests), Manage Job Slots, SSlag_switch as a subsystem with its panel and its measures
+  (late join lock, slowmode in say and dead say, runechat, the dead keyloop with the ghost seam reading it, ghost zoom and t-ray,
+  footsteps, examine icons), the panic bunker and interview verbs, ghost pool protection with its window, Play Global, Local and
+  Direct Mob Sound with the Player Panel's link, Show Manifest. The pod launcher's Game Panel button opens it.
+- **Deferred** (section 290): Toggle Hub, Reboot World's TGS options, Change View Range, Play Internet Sound, Set Round End Sound,
+  the panic bunker's connection check, the parallax measure. DV1011 (the sound picker, the direct mob sound's volume, the ghost
+  zoom measure without a view reset).
+- **Unchecked**: the windows were not opened in the real client; Start Now's and Reboot World's confirm prompts (tests are
+  localhost); the lag switch's automatic trigger on a population; the late join lock on a server without the lobby (test rooms
+  join players directly). The multi-z debug map's two elevator tests once logged a NullReferenceException at boot in a mixed
+  class run; alone and in the same run repeated they pass.
+- **Review** (opus; the first attempt returned no review and was run again): no security finding. The dead keyloop measure did
+  not stop ghosts, which the locomotion seam moves outside SSinput's keyloop (the seam now reads the list while it is on); new
+  player-visible lines were not marked for translation; the footstep and examine icon measures still read a stand-in (now the
+  subsystem); a null admin datum in the pod launcher's Game Panel act; tests that claimed more than they asserted.
+
 ## 2026-12-07 — D369: slice AD7 (silicons and communications)
 
 - **Done**: `lawpanel.dm`, List Law Changes and Check AI Laws (`list_law_changes`, `output_ai_laws`, also behind the two Secrets

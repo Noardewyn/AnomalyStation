@@ -73,12 +73,25 @@ function fakes() {
   const d = {
     posts: new Map(), threads: [], members: { team: ['R1'], player: ['R9'] }, said: [], reacted: new Set(),
   };
-  const g = { issues: [], comments: [], nextNumber: 1 };
+  const g = { issues: [], comments: [], nextNumber: 1, files: new Map() };
+  d.cdn = new Map(); // attachment name -> its bytes
   const json = (body, status = 200) => ({ ok: status < 300, status, json: async () => body, text: async () => JSON.stringify(body) });
   global.fetch = async (url, options = {}) => {
+    let m;
+    if ((m = url.match(/^https:\/\/cdn\.discordapp\.com\/a\/(.+)$/)))
+      return { ok: true, status: 200, arrayBuffer: async () => d.cdn.get(m[1]) };
+    if ((m = url.match(/^https:\/\/api\.github\.com\/repos\/o\/files\/contents\/(.+)$/))) {
+      assert.strictEqual(options.headers.Authorization, 'Bearer files-token');
+      if (options.method === 'PUT') {
+        if (g.files.has(m[1]))
+          return json({}, 422);
+        g.files.set(m[1], Buffer.from(JSON.parse(options.body).content, 'base64'));
+        return json({ content: { download_url: 'https://raw.example/' + m[1] } }, 201);
+      }
+      return json({ download_url: 'https://raw.example/' + m[1] });
+    }
     const path = url.replace('https://discord.com/api/v10', '');
     const method = options.method || 'GET';
-    let m;
     if (path === '/users/@me')
       return json({ id: 'bot' });
     if (path === '/channels/F')
@@ -200,4 +213,55 @@ test('run: a post older than a day is filed without a word, its replies still ta
   assert.strictEqual(d.said.length, 0);
   assert.ok(g.comments.some(c => c.startsWith('New replies') && c.includes('both kinds of wheelchair')));
   assert.strictEqual(readMarker(g.issues[0].body, 'synced'), '150');
+});
+
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
+const EXE = Buffer.from('MZ\x90\x00 this program cannot be run in DOS mode', 'latin1');
+
+test('only files whose first bytes match their kind are copied', () => {
+  assert.strictEqual(bugs.fileKind('shot.PNG', PNG), 'image');
+  assert.strictEqual(bugs.fileKind('shot.png', EXE), null);
+  assert.strictEqual(bugs.fileKind('tool.exe', EXE), null);
+  assert.strictEqual(bugs.fileKind('noext', PNG), null);
+  assert.strictEqual(bugs.fileKind('a.jpg', Buffer.from([0xff, 0xd8, 0xff, 0xe0])), 'image');
+  assert.strictEqual(bugs.fileKind('a.webp', Buffer.from('RIFF\x10\x00\x00\x00WEBPVP8 ', 'latin1')), 'image');
+  assert.strictEqual(bugs.fileKind('a.mp4', Buffer.from('\x00\x00\x00\x18ftypmp42', 'latin1')), 'video');
+  assert.strictEqual(bugs.fileKind('client.log', Buffer.from('line one\nline two\n')), 'text');
+  assert.strictEqual(bugs.fileKind('client.log', EXE.subarray(0, 4)), null);
+  assert.strictEqual(bugs.storedPath('5', '7', 0, '../My shot (1).png'), '5/7-0-.._My_shot__1_.png');
+  assert.strictEqual(bugs.filesMarkdown([{ name: 'a [b].png', url: 'U1', kind: 'image' }, { name: 'v.mp4', url: 'U2', kind: 'video' }]), '![a b.png](U1)\n[v.mp4](U2)');
+});
+
+test('run: attachments go to the files repository and into the issue, earlier issues get theirs later', async () => {
+  Object.assign(process.env, { DISCORD_BOT_TOKEN: 'x', DISCORD_BUG_CHANNEL_ID: 'F', DISCORD_BUG_AFTER: '', DISCORD_COMMAND_ROLE_IDS: 'R1', DISCORD_FILES_REPO: '', DISCORD_FILES_TOKEN: '' });
+  const { d, g, post, run } = fakes();
+  const file = (name, size = 12) => ({ filename: name, size, url: 'https://cdn.discordapp.com/a/' + name });
+  d.cdn.set('old.png', PNG);
+  d.posts.set('100', [post('100', { id: 'player' }, 'An old report with a picture', { attachments: [file('old.png')] })]);
+  d.threads.push({ id: '100', parent_id: 'F', name: 'Old', last_message_id: '100' });
+  await run(); // no files repository yet: filed with the names only
+  assert.ok(!g.issues[0].body.includes('![') && readMarker(g.issues[0].body, 'files') === null);
+
+  Object.assign(process.env, { DISCORD_FILES_REPO: 'o/files', DISCORD_FILES_TOKEN: 'files-token' });
+  d.cdn.set('shot.png', PNG).set('fake.png', EXE).set('tool.exe', EXE).set('reply.png', PNG);
+  const P = fresh(0);
+  d.posts.set(P, [post(P, { id: 'player' }, 'The door is stuck', { attachments: [file('shot.png'), file('fake.png'), file('tool.exe'), file('huge.png', 30e6)] })]);
+  d.threads.push({ id: P, parent_id: 'F', name: 'Door', last_message_id: P });
+  await run();
+  const issue = g.issues[1];
+  assert.ok(issue.body.includes(`![shot.png](https://raw.example/${P}/${P}-0-shot.png)`));
+  assert.ok(!issue.body.includes('](https://raw.example/' + P + '/' + P + '-1') && !issue.body.includes('tool.exe]('));
+  assert.deepStrictEqual([...g.files.keys()].sort(), [`${P}/${P}-0-shot.png`, `100/100-0-old.png`].sort());
+  assert.strictEqual(readMarker(issue.body, 'files'), 'copied');
+  assert.ok(g.comments.some(c => c === 'Attachments of the Discord post:\n\n![old.png](https://raw.example/100/100-0-old.png)'));
+  assert.strictEqual(readMarker(g.issues[0].body, 'files'), 'copied');
+
+  const R = fresh(20);
+  d.posts.get(P).push(post(R, { id: 'player' }, '', { attachments: [file('reply.png')] }));
+  d.threads[1].last_message_id = R;
+  await run();
+  assert.ok(g.comments.some(c => c.startsWith('New replies') && c.includes(`![reply.png](https://raw.example/${P}/${R}-0-reply.png)`)));
+  await run(); // nothing copied twice
+  assert.strictEqual(g.files.size, 3);
+  Object.assign(process.env, { DISCORD_FILES_REPO: '', DISCORD_FILES_TOKEN: '' });
 });

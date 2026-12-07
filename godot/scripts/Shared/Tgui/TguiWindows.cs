@@ -339,6 +339,12 @@ public static class TguiInterfaces
         ["ViewTags"] = ViewTags.Render, // the admin's View Tags window
         ["PlayerPanel"] = PlayerPanel.Render, // the admin's individual player panel window
         ["PlayersPanel"] = PlayersPanel.Render, // the admin's Player Panel list window
+        ["SpawnPanel"] = SpawnPanel.Render, // the admin's Spawn Panel
+        ["SpawnSearch"] = SpawnSearch.Render, // the admin's Spawn Atom search
+        ["BeakerPanel"] = BeakerPanel.Render, // the admin's reagent container spawner
+        ["SelectEquipment"] = SelectEquipment.Render, // the admin's Select Equipment
+        ["OutfitManager"] = OutfitManager.Render, // the admin's custom outfit list
+        ["OutfitEditor"] = OutfitEditor.Render, // the admin's outfit editor
         ["SentienceFunBalloon"] = SentienceFunBalloon.Render, // the admins' sentience fun balloon (a shuttle's balloon, an admin's spawn)
         ["Terminal"] = Terminal.Render, // the space ruins' lore terminals
         ["VaultController"] = VaultController.Render, // the derelict vault's controller

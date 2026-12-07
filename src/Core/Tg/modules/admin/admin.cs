@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: message_admins and relay_msg_admins (logging and chat: to_chat to GLOB.admins, which the Master, the timers and the
 // boot code reach), the [DmPath] of /datum/admins (the type the /client var block names, client_defines.dm:43) and the spawn verbs
-// (Spawn, PodSpawn, Spawn Cargo); the admin panels and the other tools of admin.dm come in the campaign's slices.
+// (Spawn with its search window, PodSpawn, Spawn Cargo); the admin panels and the other tools of admin.dm come in the campaign's slices.
 
 public static partial class GlobalProcs
 {
@@ -69,9 +69,15 @@ public partial class datum_admin_verb_spawn_atom : datum_admin_verb
 
         if (!Dm.truthy(chosen_path))
         {
-            // the Spawn Panel window (spawn_menu.dm) is not ported
-            Dm.Deferred("code/modules/admin/admin.dm:50", "Spawn: with no single type matching the text, tg opens the Spawn Panel (user.holder.spawn_menu); nothing is spawned here");
-            to_chat(user, span_warning(Dm.truthy(structured_args["object"]) ? "No single type matches that text." : "Type a type path: the Spawn Panel is not ported."));
+            datum_spawn_menu menu = user.holder.spawn_menu;
+            if (menu == null)
+            {
+                menu = Dm.@new<datum_spawn_menu>();
+                user.holder.spawn_menu = menu;
+            }
+            menu.init_value = @object;
+            await menu.ui_interact(user.mob);
+            // BLACKBOX_LOG_ADMIN_VERB("Spawn Atom"): the blackbox (not translated)
             return;
         }
 

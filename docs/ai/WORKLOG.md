@@ -12,6 +12,20 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD5b (the spawning windows)
+
+- **Done**: `spawn_panel/` (the Spawn Panel with precise mode through `click_intercept`), `spawn_menu.dm` (Spawn Search, which Spawn
+  now opens when its text matches no single type), `beakerpanel.dm`, `selectequipment.dm`, `outfit_manager.dm`, `outfit_editor.dm`,
+  `outfits.dm`, and `outfit.dm`'s `get_json_data`, `copy_from` and `load_from`; their six tgui windows in the client.
+- **Deferred** (section 286): saving an outfit to a file, loading one from a file (pasted JSON instead), the Spawn Panel's icon upload
+  (a typed path), the Game Panel link (AD8), the admin hotkeys. DV1004 (the type search on the server), DV1005 (item icons instead of
+  the dummy picture; the windows' types and slots checked).
+- **Review** (opus): a pasted outfit's item counts ran `equip`'s loop unbounded (now numbers within the spawn cap); Spawn Search's
+  regex mode could backtrack over every type (now linear-time matching) and both search windows rescanned every type each tgui tick
+  (now only on an act); Spawn Search's spawn took any type; a refused grenade left its first beakers behind; a non-living mob's size
+  threw. Tests added: clearing a slot, the pasted json with contents and implants, the acts of open windows after a deadmin.
+- **Unchecked**: the six windows were not opened in the real client; precise mode's click path has no test.
+
 ## 2026-12-07 — D369: slice AD5a (the spawning verbs)
 
 - **Done**: `admin.dm`'s Spawn, PodSpawn and Spawn Cargo; `spawnobjasmob.dm`; `admin_verbs.dm`'s Give/Remove Mob Action, Give/Remove

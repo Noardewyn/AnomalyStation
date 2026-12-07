@@ -388,3 +388,19 @@ public partial class datum_admin_verb_show_occupants_player_panel : datum_admin_
         }
     }
 }
+
+// tg: code/modules/admin/verbs/admingame.dm:497  ADMIN_VERB(spawn_panel, R_SPAWN, "Spawn Panel", "Spawn Panel (TGUI).", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_spawn_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        datum_spawnpanel panel = user.holder.spawn_panel;
+        if (panel == null)
+        {
+            panel = Dm.@new<datum_spawnpanel>();
+            user.holder.spawn_panel = panel;
+        }
+        await panel.ui_interact(user.mob);
+        // BLACKBOX_LOG_ADMIN_VERB("Spawn Panel"): the blackbox (not translated)
+    }
+}

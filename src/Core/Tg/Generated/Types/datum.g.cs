@@ -28088,18 +28088,18 @@ public partial class datum_known_alts : datum
     public float cache_cooldown = 0; // tg: code/modules/admin/known_alts.dm:5
 }
 
-// tg: code/modules/admin/outfit_editor.dm:8
-[DmPath("/datum/outfit_editor"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_editor : datum
+// tg: code/modules/admin/outfit_editor.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/outfit_editor"), DmInert]
+public partial class datum_outfit_editor
 {
     public client owner; // tg: code/modules/admin/outfit_editor.dm:8
     public object dummy_key; // tg: code/modules/admin/outfit_editor.dm:10
     public datum_outfit drip; // tg: code/modules/admin/outfit_editor.dm:12
 }
 
-// tg: code/modules/admin/outfit_manager.dm:7
-[DmPath("/datum/outfit_manager"), DmGeneratedOnly, DmInert]
-public partial class datum_outfit_manager : datum { }
+// tg: code/modules/admin/outfit_manager.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/outfit_manager")]
+public partial class datum_outfit_manager { }
 
 // tg: code/modules/admin/painting_manager.dm:8
 [DmPath("/datum/paintings_manager"), DmGeneratedOnly, DmInert]
@@ -28158,9 +28158,9 @@ public partial class datum_skill_panel
     public client holder; // tg: code/modules/admin/skill_panel.dm:3
 }
 
-// tg: code/modules/admin/spawn_menu.dm:3
-[DmPath("/datum/spawn_menu"), DmGeneratedOnly, DmInert]
-public partial class datum_spawn_menu : datum
+// tg: code/modules/admin/spawn_menu.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/spawn_menu")]
+public partial class datum_spawn_menu
 {
     public float regex_search = 0; // tg: code/modules/admin/spawn_menu.dm:3
     public float name_search = 1; // tg: code/modules/admin/spawn_menu.dm:5
@@ -28906,9 +28906,9 @@ public partial class datum_smite_supply_pod_quick
     }
 }
 
-// tg: code/modules/admin/spawn_panel/spawn_panel.dm:23
-[DmPath("/datum/spawnpanel"), DmGeneratedOnly, DmInert]
-public partial class datum_spawnpanel : datum
+// tg: code/modules/admin/spawn_panel/spawn_panel.dm:23 (the var block of a hand-written class)
+[DmPath("/datum/spawnpanel")]
+public partial class datum_spawnpanel
 {
     public string where_target_type = "Current location"; // tg: code/modules/admin/spawn_panel/spawn_panel.dm:23
     public atom selected_atom; // tg: code/modules/admin/spawn_panel/spawn_panel.dm:25
@@ -29084,9 +29084,9 @@ public partial class datum_anonymous_theme_station : datum_anonymous_theme
     }
 }
 
-// tg: code/modules/admin/verbs/beakerpanel.dm:3
-[DmPath("/datum/beaker_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_beaker_panel : datum { }
+// tg: code/modules/admin/verbs/beakerpanel.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/beaker_panel")]
+public partial class datum_beaker_panel { }
 
 // tg: code/modules/admin/verbs/borgpanel.dm:7
 [DmPath("/datum/borgpanel"), DmGeneratedOnly, DmInert]
@@ -29245,9 +29245,9 @@ public partial class datum_everyone_is_an_antag_controller : datum
     public object keep_generic_objecives; // tg: code/modules/admin/verbs/secrets.dm:781
 }
 
-// tg: code/modules/admin/verbs/selectequipment.dm:19
-[DmPath("/datum/select_equipment"), DmGeneratedOnly, DmInert]
-public partial class datum_select_equipment : datum
+// tg: code/modules/admin/verbs/selectequipment.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/select_equipment"), DmInert]
+public partial class datum_select_equipment
 {
     public client user; // tg: code/modules/admin/verbs/selectequipment.dm:19
     public mob target_mob; // tg: code/modules/admin/verbs/selectequipment.dm:20

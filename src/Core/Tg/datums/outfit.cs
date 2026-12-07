@@ -532,29 +532,138 @@ public partial class datum_outfit : datum
         return preload;
     }
 
+    /// Return a json list of this outfit
     // tg: code/datums/outfit.dm:408
     public virtual object get_json_data()
     {
-        Dm.NotTranslated("code/datums/outfit.dm:408", "get_json_data: M4a P5 (skeleton)");
-        return default;
+        DmList dot = Dm.list();
+        dot["outfit_type"] = type;
+        dot["name"] = name;
+        dot["uniform"] = uniform;
+        dot["suit"] = suit;
+        dot["back"] = back;
+        dot["belt"] = belt;
+        dot["gloves"] = gloves;
+        dot["shoes"] = shoes;
+        dot["head"] = head;
+        dot["mask"] = mask;
+        dot["neck"] = neck;
+        dot["ears"] = ears;
+        dot["glasses"] = glasses;
+        dot["id"] = id;
+        dot["id_trim"] = id_trim;
+        dot["l_pocket"] = l_pocket;
+        dot["r_pocket"] = r_pocket;
+        dot["suit_store"] = suit_store;
+        dot["r_hand"] = r_hand;
+        dot["l_hand"] = l_hand;
+        dot["internals_slot"] = internals_slot;
+        dot["backpack_contents"] = backpack_contents;
+        dot["belt_contents"] = belt_contents;
+        dot["box"] = box;
+        dot["implants"] = implants;
+        dot["accessory"] = accessory;
+        return dot;
     }
 
+    /// Copy most vars from another outfit to this one
     // tg: code/datums/outfit.dm:438
     public virtual void copy_from(datum_outfit target = null)
     {
-        Dm.NotTranslated("code/datums/outfit.dm:438", "copy_from: M4a P5 (skeleton)");
+        name = target.name;
+        uniform = target.uniform;
+        suit = target.suit;
+        back = target.back;
+        belt = target.belt;
+        gloves = target.gloves;
+        shoes = target.shoes;
+        head = target.head;
+        mask = target.mask;
+        neck = target.neck;
+        ears = target.ears;
+        glasses = target.glasses;
+        id = target.id;
+        id_trim = target.id_trim;
+        l_pocket = target.l_pocket;
+        r_pocket = target.r_pocket;
+        suit_store = target.suit_store;
+        r_hand = target.r_hand;
+        l_hand = target.l_hand;
+        internals_slot = target.internals_slot;
+        backpack_contents = target.backpack_contents;
+        belt_contents = target.belt_contents;
+        box = target.box;
+        implants = target.implants;
+        accessory = target.accessory;
     }
 
+    /// Prompt the passed in mob client to download this outfit as a json blob
     // tg: code/datums/outfit.dm:466
     public virtual void save_to_file(mob admin = null)
     {
-        Dm.NotTranslated("code/datums/outfit.dm:466", "save_to_file: M4a P5 (skeleton)");
+        // DEVIATION: BYOND's ftp() download of a file to the admin's computer has no counterpart in the client; the json is made as tg
+        // makes it and the admin is told where it ends (nowhere)
+        string json = json_encode(get_json_data());
+        Dm.Deferred("code/datums/outfit.dm:466", "save_to_file: the outfit's json is made, the file download to the admin's client (ftp) is not translated");
+        to_chat(admin, span_warning(Dm.text("The client cannot download files: the outfit \"[]\" was not saved to a file.", name)));
     }
 
+    /// Create an outfit datum from a list of json data
     // tg: code/datums/outfit.dm:476
     public virtual object load_from(DmList outfit_data = null)
     {
-        Dm.NotTranslated("code/datums/outfit.dm:476", "load_from: M4a P5 (skeleton)");
-        return default;
+        //This could probably use more strict validation
+        name = Dm.str(outfit_data["name"]);
+        uniform = path_of(outfit_data["uniform"]);
+        suit = path_of(outfit_data["suit"]);
+        back = path_of(outfit_data["back"]);
+        belt = path_of(outfit_data["belt"]);
+        gloves = path_of(outfit_data["gloves"]);
+        shoes = path_of(outfit_data["shoes"]);
+        head = path_of(outfit_data["head"]);
+        mask = path_of(outfit_data["mask"]);
+        neck = path_of(outfit_data["neck"]);
+        ears = path_of(outfit_data["ears"]);
+        glasses = path_of(outfit_data["glasses"]);
+        id = path_of(outfit_data["id"]);
+        id_trim = path_of(outfit_data["id_trim"]);
+        l_pocket = path_of(outfit_data["l_pocket"]);
+        r_pocket = path_of(outfit_data["r_pocket"]);
+        suit_store = path_of(outfit_data["suit_store"]);
+        r_hand = path_of(outfit_data["r_hand"]);
+        l_hand = path_of(outfit_data["l_hand"]);
+        internals_slot = outfit_data["internals_slot"];
+        DmList backpack = outfit_data["backpack_contents"] as DmList;
+        backpack_contents = Dm.list();
+        foreach (object item in Dm.each(backpack))
+        {
+            Type itype = path_of(item);
+            if (itype != null)
+                backpack_contents[itype] = loaded_count(backpack[item]);
+        }
+        DmList beltpack = outfit_data["belt_contents"] as DmList;
+        belt_contents = Dm.list();
+        foreach (object item in Dm.each(beltpack))
+        {
+            Type itype = path_of(item);
+            if (itype != null)
+                belt_contents[itype] = loaded_count(beltpack[item]);
+        }
+        box = path_of(outfit_data["box"]);
+        // equip() makes that many of each: a count from pasted text is kept to a number within the admin spawn cap
+        static object loaded_count(object count) => isnum(count) ? clamp(Dm.num(count), 1, ADMIN_SPAWN_CAP) : 1;
+        DmList impl = outfit_data["implants"] as DmList;
+        implants = Dm.list();
+        foreach (object I in Dm.each(impl))
+        {
+            Type imptype = path_of(I);
+            if (imptype != null)
+                implants.Add(imptype);
+        }
+        accessory = path_of(outfit_data["accessory"]);
+        return TRUE;
     }
+
+    // text2path of a json value: a path text gives its type, anything else (null, a number) none
+    private static Type path_of(object value) => value is string text ? text2path(text) : null;
 }

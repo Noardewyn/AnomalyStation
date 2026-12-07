@@ -4828,6 +4828,18 @@ AD5's spawning slice made Spawn, PodSpawn, Spawn Cargo (`admin.dm:38-99`), Spawn
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/admin.dm:50` | Spawn with no single type matching its text opens the Spawn Panel (`/datum/spawn_menu`, `user.holder.spawn_menu`); here the admin is told no single type matches and nothing is spawned (`Dm.Deferred`) | Spawn typed without an exact type | AD5b (the Spawn Panel and Search windows) | `modules/admin/admin.cs` |
 | `code/datums/browser.dm:448` | `present_pref_like_picker`, the one settings window Spawn Object-Mob uses: replaced by one tgui prompt per setting (DV1003) | Spawn Object-Mob | none (the prompts stand in) | `modules/admin/verbs/spawnobjasmob.cs` |
 | `code/datums/ai/basic_mobs/admin_ai_templates.dm:140` | the Hostile Ranged template's firing sound is picked from an uploaded file (`input() as null|sound`); the projectile keeps its own sound (`Dm.Deferred`) | the Hostile Ranged templates, "Select a firing sound effect? Yes" | AD13 (the jukebox upload's file dialog) | `datums/ai/basic_mobs/admin_ai_templates.cs` |
+
+## 286. The admin spawning windows (D362 AD5, D369)
+
+AD5's window slice made the Spawn Panel and Spawn Search, the Beaker Panel, Select Equipment and the Outfit Manager and Editor live (with `outfit.dm`'s JSON procs and Spawn's fallback to Spawn Search). What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/datums/outfit.dm:466` | `save_to_file` sends the outfit's JSON to the admin with `ftp()`: there is no file transfer to the client, so the admin is told nothing was saved (`Dm.Deferred`) | Outfit Manager, Save | none (needs a client download) | `datums/outfit.cs` |
+| `code/modules/admin/outfits.dm:14` | `load_outfit` reads an uploaded file (`input() as file`); here the JSON is pasted into a multiline prompt (DV1004) | Outfit Manager, Load | none (the prompt stands in) | `modules/admin/outfits.cs` |
+| `code/modules/admin/spawn_panel/spawn_panel.dm:78` | "Select new icon file" uploads an icon; here a typed icon path, checked against the client's icon-state table (DV1004) | Spawn Panel, advanced settings | none | `modules/admin/spawn_panel/spawn_panel.cs` |
+| `code/modules/admin/spawn_panel/spawn_panel.dm` | the `winset` of the map's right-click in precise mode, and the settings tg keeps in the browser's storage between openings | Spawn Panel, precise mode | none | `modules/admin/spawn_panel/spawn_panel.cs` |
+| `code/modules/admin/topic.dm:1002` | the Game Panel's `spawn_panel` link | the Game Panel | AD8 (the Game Panel) | `modules/admin/topic.cs` |
+| `code/modules/admin/spawn_panel/admin_hotkeys.dm` | the admin hotkeys that open the Spawn Panel, and Spawn Search's Alt+R/N/F | keyboard | the keybindings pass | none |

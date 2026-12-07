@@ -2587,7 +2587,7 @@ proc	/datum/controller/global_vars	InitGlobalprotected_admins	code/modules/admin
 proc	/datum/controller/global_vars	InitGlobalhref_token	code/modules/admin/holder2.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhref_token	code/modules/admin/holder2.dm:7		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalknown_alts	code/modules/admin/known_alts.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalcustom_outfits	code/modules/admin/outfits.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalcustom_outfits	code/modules/admin/outfits.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpermission_action_types	code/modules/admin/permissionedit.dm:8		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsdql2_queries	code/modules/admin/verbs/SDQL2/SDQL_2.dm:308		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsdql2_vv_statobj	code/modules/admin/verbs/SDQL2/SDQL_2.dm:309		no	-	proc root
@@ -4626,8 +4626,8 @@ type	/datum/admin_verb/force_event	/datum/admin_verb	code/modules/admin/force_ev
 proc	/datum/admin_verb/force_event	__avd_do_verb	code/modules/admin/force_event.dm:2	user,structured_args	no	-	proc
 type	/datum/admin_verb/known_alts_panel	/datum/admin_verb	code/modules/admin/known_alts.dm:184	inert	datum_admin_verb_known_alts_panel	0	0
 proc	/datum/admin_verb/known_alts_panel	__avd_do_verb	code/modules/admin/known_alts.dm:184	user,structured_args	no	-	proc
-type	/datum/admin_verb/outfit_manager	/datum/admin_verb	code/modules/admin/outfit_manager.dm:1	inert	datum_admin_verb_outfit_manager	0	0
-proc	/datum/admin_verb/outfit_manager	__avd_do_verb	code/modules/admin/outfit_manager.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/outfit_manager	/datum/admin_verb	code/modules/admin/outfit_manager.dm:1	live	datum_admin_verb_outfit_manager	1	0
+proc	/datum/admin_verb/outfit_manager	__avd_do_verb	code/modules/admin/outfit_manager.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/painting_manager	/datum/admin_verb	code/modules/admin/painting_manager.dm:1	inert	datum_admin_verb_painting_manager	0	0
 proc	/datum/admin_verb/painting_manager	__avd_do_verb	code/modules/admin/painting_manager.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/edit_admin_permissions	/datum/admin_verb	code/modules/admin/permissionedit.dm:2	inert	datum_admin_verb_edit_admin_permissions	0	0
@@ -4721,8 +4721,8 @@ type	/datum/admin_verb/show_skill_panel	/datum/admin_verb	code/modules/admin/ver
 proc	/datum/admin_verb/show_skill_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:462	user,structured_args	yes	full	proc
 type	/datum/admin_verb/lag_switch_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:473	inert	datum_admin_verb_lag_switch_panel	0	0
 proc	/datum/admin_verb/lag_switch_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:473	user,structured_args	no	-	proc
-type	/datum/admin_verb/spawn_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:497	inert	datum_admin_verb_spawn_panel	0	0
-proc	/datum/admin_verb/spawn_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:497	user,structured_args	no	-	proc
+type	/datum/admin_verb/spawn_panel	/datum/admin_verb	code/modules/admin/verbs/admingame.dm:497	live	datum_admin_verb_spawn_panel	1	0
+proc	/datum/admin_verb/spawn_panel	__avd_do_verb	code/modules/admin/verbs/admingame.dm:497	user,structured_args	yes	full	proc
 type	/datum/admin_verb/jump_to_area	/datum/admin_verb	code/modules/admin/verbs/adminjump.dm:1	live	datum_admin_verb_jump_to_area	1	0
 proc	/datum/admin_verb/jump_to_area	__avd_do_verb	code/modules/admin/verbs/adminjump.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/jump_to_turf	/datum/admin_verb	code/modules/admin/verbs/adminjump.dm:21	live	datum_admin_verb_jump_to_turf	1	0
@@ -4769,8 +4769,8 @@ type	/datum/admin_verb/atmos_debug	/datum/admin_verb	code/modules/admin/verbs/at
 proc	/datum/admin_verb/atmos_debug	__avd_do_verb	code/modules/admin/verbs/atmosdebug.dm:2	user,structured_args	no	-	proc
 type	/datum/admin_verb/power_debug	/datum/admin_verb	code/modules/admin/verbs/atmosdebug.dm:23	inert	datum_admin_verb_power_debug	0	0
 proc	/datum/admin_verb/power_debug	__avd_do_verb	code/modules/admin/verbs/atmosdebug.dm:24	user,structured_args	no	-	proc
-type	/datum/admin_verb/beaker_panel	/datum/admin_verb	code/modules/admin/verbs/beakerpanel.dm:91	inert	datum_admin_verb_beaker_panel	0	0
-proc	/datum/admin_verb/beaker_panel	__avd_do_verb	code/modules/admin/verbs/beakerpanel.dm:91	user,structured_args	no	-	proc
+type	/datum/admin_verb/beaker_panel	/datum/admin_verb	code/modules/admin/verbs/beakerpanel.dm:91	live	datum_admin_verb_beaker_panel	1	0
+proc	/datum/admin_verb/beaker_panel	__avd_do_verb	code/modules/admin/verbs/beakerpanel.dm:91	user,structured_args	yes	full	proc
 type	/datum/admin_verb/borg_panel	/datum/admin_verb	code/modules/admin/verbs/borgpanel.dm:1	inert	datum_admin_verb_borg_panel	0	0
 proc	/datum/admin_verb/borg_panel	__avd_do_verb	code/modules/admin/verbs/borgpanel.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/cinematic	/datum/admin_verb	code/modules/admin/verbs/cinematic.dm:1	inert	datum_admin_verb_cinematic	0	0
@@ -4993,8 +4993,8 @@ type	/datum/admin_verb/requests	/datum/admin_verb	code/modules/admin/verbs/reque
 proc	/datum/admin_verb/requests	__avd_do_verb	code/modules/admin/verbs/requests.dm:2	user,structured_args	no	-	proc
 type	/datum/admin_verb/secrets	/datum/admin_verb	code/modules/admin/verbs/secrets.dm:3	live	datum_admin_verb_secrets	1	0
 proc	/datum/admin_verb/secrets	__avd_do_verb	code/modules/admin/verbs/secrets.dm:3	user,structured_args	yes	full	proc
-type	/datum/admin_verb/select_equipment	/datum/admin_verb	code/modules/admin/verbs/selectequipment.dm:1	inert	datum_admin_verb_select_equipment	0	0
-proc	/datum/admin_verb/select_equipment	__avd_do_verb	code/modules/admin/verbs/selectequipment.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/select_equipment	/datum/admin_verb	code/modules/admin/verbs/selectequipment.dm:1	live	datum_admin_verb_select_equipment	1	0
+proc	/datum/admin_verb/select_equipment	__avd_do_verb	code/modules/admin/verbs/selectequipment.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_random_events	/datum/admin_verb	code/modules/admin/verbs/server.dm:3	inert	datum_admin_verb_toggle_random_events	0	0
 proc	/datum/admin_verb/toggle_random_events	__avd_do_verb	code/modules/admin/verbs/server.dm:3	user,structured_args	no	-	proc
 type	/datum/admin_verb/toggle_hub	/datum/admin_verb	code/modules/admin/verbs/server.dm:9	inert	datum_admin_verb_toggle_hub	0	0
@@ -10889,10 +10889,10 @@ proc	/datum/outfit	equip	code/datums/outfit.dm:178	user,visuals_only	yes	partial
 proc	/datum/outfit	apply_fingerprints	code/datums/outfit.dm:314	user	yes	full	proc root
 proc	/datum/outfit	get_chameleon_disguise_info	code/datums/outfit.dm:356		yes	full	proc root
 proc	/datum/outfit	get_types_to_preload	code/datums/outfit.dm:365		yes	full	proc root
-proc	/datum/outfit	get_json_data	code/datums/outfit.dm:408		yes	skeleton	proc root
-proc	/datum/outfit	copy_from	code/datums/outfit.dm:438	target	yes	skeleton	proc root
-proc	/datum/outfit	save_to_file	code/datums/outfit.dm:466	admin	yes	skeleton	proc root
-proc	/datum/outfit	load_from	code/datums/outfit.dm:476	outfit_data	yes	skeleton	proc root
+proc	/datum/outfit	get_json_data	code/datums/outfit.dm:408		yes	full	proc root
+proc	/datum/outfit	copy_from	code/datums/outfit.dm:438	target	yes	full	proc root
+proc	/datum/outfit	save_to_file	code/datums/outfit.dm:466	admin	yes	full	proc root
+proc	/datum/outfit	load_from	code/datums/outfit.dm:476	outfit_data	yes	full	proc root
 proc	/datum/outfit	vv_get_dropdown	code/datums/outfit.dm:520		no	-	proc
 proc	/datum/outfit	vv_do_topic	code/datums/outfit.dm:525	href_list	no	-	proc
 type	/datum/outfit/syndicate_monkey	/datum/outfit	code/modules/antagonists/_common/antag_spawner.dm:452	live	datum_outfit_syndicate_monkey	0	0
@@ -33253,9 +33253,9 @@ proc	/datum/admins	rank_flags	code/modules/admin/holder2.dm:428		yes	full	proc r
 proc	/datum/admins	can_edit_rights_flags	code/modules/admin/holder2.dm:437		yes	full	proc root
 proc	/datum/admins	try_give_profiling	code/modules/admin/holder2.dm:445		no	-	proc root
 proc	/datum/admins	vv_edit_var	code/modules/admin/holder2.dm:458	var_name,var_value	yes	full	proc
-proc	/datum/admins	save_outfit	code/modules/admin/outfits.dm:4	admin,O	no	-	proc root
-proc	/datum/admins	delete_outfit	code/modules/admin/outfits.dm:8	admin,O	no	-	proc root
-proc	/datum/admins	load_outfit	code/modules/admin/outfits.dm:14	admin	no	-	proc root
+proc	/datum/admins	save_outfit	code/modules/admin/outfits.dm:4	admin,O	yes	full	proc root
+proc	/datum/admins	delete_outfit	code/modules/admin/outfits.dm:8	admin,O	yes	full	proc root
+proc	/datum/admins	load_outfit	code/modules/admin/outfits.dm:14	admin	yes	full	proc root
 proc	/datum/admins	edit_admin_permissions	code/modules/admin/permissionedit.dm:18	action,log_target,log_actor,log_operation,log_page	no	-	proc root
 proc	/datum/admins	edit_rights_topic	code/modules/admin/permissionedit.dm:386	href_list	no	-	proc root
 proc	/datum/admins	add_admin	code/modules/admin/permissionedit.dm:472	admin_ckey,admin_key,use_db	no	-	proc root
@@ -33402,26 +33402,26 @@ type	/datum/known_alts	/datum	code/modules/admin/known_alts.dm:4	inert	datum_kno
 proc	/datum/known_alts	Topic	code/modules/admin/known_alts.dm:7	href,href_list	no	-	proc
 proc	/datum/known_alts	load_known_alts	code/modules/admin/known_alts.dm:129		no	-	proc root
 proc	/datum/known_alts	show_panel	code/modules/admin/known_alts.dm:160	client	no	-	proc root
-type	/datum/outfit_editor	/datum	code/modules/admin/outfit_editor.dm:8	inert	datum_outfit_editor	0	0
-proc	/datum/outfit_editor	New	code/modules/admin/outfit_editor.dm:14	user,target	no	-	proc
-proc	/datum/outfit_editor	ui_state	code/modules/admin/outfit_editor.dm:26	user	no	-	proc
-proc	/datum/outfit_editor	ui_status	code/modules/admin/outfit_editor.dm:29	user,state	no	-	proc
-proc	/datum/outfit_editor	ui_close	code/modules/admin/outfit_editor.dm:34	user	no	-	proc
+type	/datum/outfit_editor	/datum	code/modules/admin/outfit_editor.dm:8	inert	datum_outfit_editor	1	0
+proc	/datum/outfit_editor	New	code/modules/admin/outfit_editor.dm:14	user,target	yes	full	proc
+proc	/datum/outfit_editor	ui_state	code/modules/admin/outfit_editor.dm:26	user	yes	full	proc
+proc	/datum/outfit_editor	ui_status	code/modules/admin/outfit_editor.dm:29	user,state	yes	full	proc
+proc	/datum/outfit_editor	ui_close	code/modules/admin/outfit_editor.dm:34	user	yes	full	proc
 proc	/datum/outfit_editor	init_dummy	code/modules/admin/outfit_editor.dm:38		no	-	proc root
-proc	/datum/outfit_editor	ui_interact	code/modules/admin/outfit_editor.dm:43	user,ui	no	-	proc
-proc	/datum/outfit_editor	entry	code/modules/admin/outfit_editor.dm:50	data	no	-	proc root
-proc	/datum/outfit_editor	serialize_outfit	code/modules/admin/outfit_editor.dm:63		no	-	proc root
-proc	/datum/outfit_editor	ui_data	code/modules/admin/outfit_editor.dm:70	user	no	-	proc
-proc	/datum/outfit_editor	ui_act	code/modules/admin/outfit_editor.dm:89	action,params,ui,state	no	-	proc
-proc	/datum/outfit_editor	set_item	code/modules/admin/outfit_editor.dm:118	slot,choice	no	-	proc root
-proc	/datum/outfit_editor	choose_any_item	code/modules/admin/outfit_editor.dm:132	slot	no	-	proc root
-proc	/datum/outfit_editor	choose_item	code/modules/admin/outfit_editor.dm:144	slot	no	-	proc root
-type	/datum/outfit_manager	/datum	code/modules/admin/outfit_manager.dm:7	inert	datum_outfit_manager	0	0
-proc	/datum/outfit_manager	ui_state	code/modules/admin/outfit_manager.dm:7	user	no	-	proc
-proc	/datum/outfit_manager	ui_interact	code/modules/admin/outfit_manager.dm:10	user,ui	no	-	proc
-proc	/datum/outfit_manager	entry	code/modules/admin/outfit_manager.dm:16	outfit	no	-	proc root
-proc	/datum/outfit_manager	ui_data	code/modules/admin/outfit_manager.dm:26	user	no	-	proc
-proc	/datum/outfit_manager	ui_act	code/modules/admin/outfit_manager.dm:36	action,params,ui,state	no	-	proc
+proc	/datum/outfit_editor	ui_interact	code/modules/admin/outfit_editor.dm:43	user,ui	yes	full	proc
+proc	/datum/outfit_editor	entry	code/modules/admin/outfit_editor.dm:50	data	yes	full	proc root
+proc	/datum/outfit_editor	serialize_outfit	code/modules/admin/outfit_editor.dm:63		yes	full	proc root
+proc	/datum/outfit_editor	ui_data	code/modules/admin/outfit_editor.dm:70	user	yes	full	proc
+proc	/datum/outfit_editor	ui_act	code/modules/admin/outfit_editor.dm:89	action,params,ui,state	yes	full	proc
+proc	/datum/outfit_editor	set_item	code/modules/admin/outfit_editor.dm:118	slot,choice	yes	full	proc root
+proc	/datum/outfit_editor	choose_any_item	code/modules/admin/outfit_editor.dm:132	slot	yes	full	proc root
+proc	/datum/outfit_editor	choose_item	code/modules/admin/outfit_editor.dm:144	slot	yes	full	proc root
+type	/datum/outfit_manager	/datum	code/modules/admin/outfit_manager.dm:7	live	datum_outfit_manager	1	0
+proc	/datum/outfit_manager	ui_state	code/modules/admin/outfit_manager.dm:7	user	yes	full	proc
+proc	/datum/outfit_manager	ui_interact	code/modules/admin/outfit_manager.dm:10	user,ui	yes	full	proc
+proc	/datum/outfit_manager	entry	code/modules/admin/outfit_manager.dm:16	outfit	yes	full	proc root
+proc	/datum/outfit_manager	ui_data	code/modules/admin/outfit_manager.dm:26	user	yes	full	proc
+proc	/datum/outfit_manager	ui_act	code/modules/admin/outfit_manager.dm:36	action,params,ui,state	yes	full	proc
 type	/datum/paintings_manager	/datum	code/modules/admin/painting_manager.dm:8	inert	datum_paintings_manager	0	0
 proc	/datum/paintings_manager	ui_state	code/modules/admin/painting_manager.dm:8	user	no	-	proc
 proc	/datum/paintings_manager	ui_interact	code/modules/admin/painting_manager.dm:11	user,ui	no	-	proc
@@ -33446,12 +33446,12 @@ proc	/datum/skill_panel	ui_state	code/modules/admin/skill_panel.dm:14	user	yes	f
 proc	/datum/skill_panel	ui_interact	code/modules/admin/skill_panel.dm:17	user,ui	yes	full	proc
 proc	/datum/skill_panel	ui_data	code/modules/admin/skill_panel.dm:23	user	yes	full	proc
 proc	/datum/skill_panel	ui_act	code/modules/admin/skill_panel.dm:38	action,params,ui,state	yes	full	proc
-type	/datum/spawn_menu	/datum	code/modules/admin/spawn_menu.dm:3	inert	datum_spawn_menu	0	0
-proc	/datum/spawn_menu	ui_interact	code/modules/admin/spawn_menu.dm:13	user,ui	no	-	proc
-proc	/datum/spawn_menu	ui_state	code/modules/admin/spawn_menu.dm:19	user	no	-	proc
-proc	/datum/spawn_menu	ui_act	code/modules/admin/spawn_menu.dm:22	action,params,ui	no	-	proc
-proc	/datum/spawn_menu	ui_data	code/modules/admin/spawn_menu.dm:64	user	no	-	proc
-proc	/datum/spawn_menu	ui_assets	code/modules/admin/spawn_menu.dm:73	user	no	-	proc
+type	/datum/spawn_menu	/datum	code/modules/admin/spawn_menu.dm:3	live	datum_spawn_menu	1	0
+proc	/datum/spawn_menu	ui_interact	code/modules/admin/spawn_menu.dm:13	user,ui	yes	full	proc
+proc	/datum/spawn_menu	ui_state	code/modules/admin/spawn_menu.dm:19	user	yes	full	proc
+proc	/datum/spawn_menu	ui_act	code/modules/admin/spawn_menu.dm:22	action,params,ui	yes	full	proc
+proc	/datum/spawn_menu	ui_data	code/modules/admin/spawn_menu.dm:64	user	yes	full	proc
+proc	/datum/spawn_menu	ui_assets	code/modules/admin/spawn_menu.dm:73	user	yes	full	proc
 type	/datum/admin_message	/datum	code/modules/admin/sql_message_system.dm:635	live	datum_admin_message	0	0
 type	/datum/team	/datum	code/modules/antagonists/_common/antag_team.dm:6	live	datum_team	1	0
 proc	/datum/team	admin_rename	code/modules/admin/team_panel.dm:44	user	yes	full	proc root
@@ -33659,17 +33659,17 @@ proc	/datum/smite/supply_pod	effect	code/modules/admin/smites/supply_pod.dm:10	u
 type	/datum/smite/supply_pod_quick	/datum/smite	code/modules/admin/smites/supply_pod_quick.dm:6	live	datum_smite_supply_pod_quick	1	0
 proc	/datum/smite/supply_pod_quick	configure	code/modules/admin/smites/supply_pod_quick.dm:11	user	yes	full	proc
 proc	/datum/smite/supply_pod_quick	effect	code/modules/admin/smites/supply_pod_quick.dm:35	user,target	yes	full	proc
-type	/datum/spawnpanel	/datum	code/modules/admin/spawn_panel/spawn_panel.dm:23	inert	datum_spawnpanel	0	0
-proc	/datum/spawnpanel	spawn_atom	code/modules/admin/spawn_panel/spawn_handling.dm:16	spawn_params,user	no	-	proc root
-proc	/datum/spawnpanel	New	code/modules/admin/spawn_panel/spawn_panel.dm:51		no	-	proc
-proc	/datum/spawnpanel	ui_interact	code/modules/admin/spawn_panel/spawn_panel.dm:55	user,ui	no	-	proc
-proc	/datum/spawnpanel	ui_close	code/modules/admin/spawn_panel/spawn_panel.dm:61	user	no	-	proc
-proc	/datum/spawnpanel	ui_state	code/modules/admin/spawn_panel/spawn_panel.dm:66	user	no	-	proc
-proc	/datum/spawnpanel	ui_act	code/modules/admin/spawn_panel/spawn_panel.dm:69	action,params,ui	no	-	proc
-proc	/datum/spawnpanel	toggle_precise_mode	code/modules/admin/spawn_panel/spawn_panel.dm:181	precise_type	no	-	proc root
-proc	/datum/spawnpanel	InterceptClickOn	code/modules/admin/spawn_panel/spawn_panel.dm:206	user,params,target	no	-	proc root
-proc	/datum/spawnpanel	ui_data	code/modules/admin/spawn_panel/spawn_panel.dm:266	user	no	-	proc
-proc	/datum/spawnpanel	ui_assets	code/modules/admin/spawn_panel/spawn_panel.dm:281	user	no	-	proc
+type	/datum/spawnpanel	/datum	code/modules/admin/spawn_panel/spawn_panel.dm:23	live	datum_spawnpanel	1	0
+proc	/datum/spawnpanel	spawn_atom	code/modules/admin/spawn_panel/spawn_handling.dm:16	spawn_params,user	yes	full	proc root
+proc	/datum/spawnpanel	New	code/modules/admin/spawn_panel/spawn_panel.dm:51		yes	full	proc
+proc	/datum/spawnpanel	ui_interact	code/modules/admin/spawn_panel/spawn_panel.dm:55	user,ui	yes	full	proc
+proc	/datum/spawnpanel	ui_close	code/modules/admin/spawn_panel/spawn_panel.dm:61	user	yes	full	proc
+proc	/datum/spawnpanel	ui_state	code/modules/admin/spawn_panel/spawn_panel.dm:66	user	yes	full	proc
+proc	/datum/spawnpanel	ui_act	code/modules/admin/spawn_panel/spawn_panel.dm:69	action,params,ui	yes	full	proc
+proc	/datum/spawnpanel	toggle_precise_mode	code/modules/admin/spawn_panel/spawn_panel.dm:181	precise_type	yes	full	proc root
+proc	/datum/spawnpanel	InterceptClickOn	code/modules/admin/spawn_panel/spawn_panel.dm:206	user,params,target	yes	full	proc root
+proc	/datum/spawnpanel	ui_data	code/modules/admin/spawn_panel/spawn_panel.dm:266	user	yes	full	proc
+proc	/datum/spawnpanel	ui_assets	code/modules/admin/spawn_panel/spawn_panel.dm:281	user	yes	full	proc
 type	/datum/newspanel	/datum	code/modules/admin/verbs/admin_newscaster.dm:7	inert	datum_newspanel	0	0
 proc	/datum/newspanel	ui_state	code/modules/admin/verbs/admin_newscaster.dm:31	user	no	-	proc
 proc	/datum/newspanel	ui_interact	code/modules/admin/verbs/admin_newscaster.dm:34	user,ui	no	-	proc
@@ -33758,16 +33758,16 @@ proc	/datum/anonymous_theme/station	theme_extras	code/modules/admin/verbs/anonym
 proc	/datum/anonymous_theme/station	announce_to_all_players	code/modules/admin/verbs/anonymousnames.dm:220		no	-	proc
 proc	/datum/anonymous_theme/station	anonymous_name	code/modules/admin/verbs/anonymousnames.dm:223	target	no	-	proc
 proc	/datum/anonymous_theme/station	anonymous_ai_name	code/modules/admin/verbs/anonymousnames.dm:226	is_ai	no	-	proc
-type	/datum/beaker_panel	/datum	code/modules/admin/verbs/beakerpanel.dm:3	inert	datum_beaker_panel	0	0
-proc	/datum/beaker_panel	ui_state	code/modules/admin/verbs/beakerpanel.dm:3	user	no	-	proc
-proc	/datum/beaker_panel	ui_close	code/modules/admin/verbs/beakerpanel.dm:6		no	-	proc
-proc	/datum/beaker_panel	ui_interact	code/modules/admin/verbs/beakerpanel.dm:9	user,ui	no	-	proc
-proc	/datum/beaker_panel	ui_act	code/modules/admin/verbs/beakerpanel.dm:15	action,params,ui,state	no	-	proc
-proc	/datum/beaker_panel	ui_static_data	code/modules/admin/verbs/beakerpanel.dm:34	user	no	-	proc
-proc	/datum/beaker_panel	spawn_container_from_data	code/modules/admin/verbs/beakerpanel.dm:52	user,spawn_info	no	-	proc root
-proc	/datum/beaker_panel	spawn_container	code/modules/admin/verbs/beakerpanel.dm:60	user,container_type,container_reagents	no	-	proc root
-proc	/datum/beaker_panel	spawn_grenade_from_data	code/modules/admin/verbs/beakerpanel.dm:68	user,all_spawn_info,grenade_info	no	-	proc root
-proc	/datum/beaker_panel	spawn_grenade	code/modules/admin/verbs/beakerpanel.dm:75	user,beakers,grenade_info	no	-	proc root
+type	/datum/beaker_panel	/datum	code/modules/admin/verbs/beakerpanel.dm:3	live	datum_beaker_panel	1	0
+proc	/datum/beaker_panel	ui_state	code/modules/admin/verbs/beakerpanel.dm:3	user	yes	full	proc
+proc	/datum/beaker_panel	ui_close	code/modules/admin/verbs/beakerpanel.dm:6		yes	full	proc
+proc	/datum/beaker_panel	ui_interact	code/modules/admin/verbs/beakerpanel.dm:9	user,ui	yes	full	proc
+proc	/datum/beaker_panel	ui_act	code/modules/admin/verbs/beakerpanel.dm:15	action,params,ui,state	yes	full	proc
+proc	/datum/beaker_panel	ui_static_data	code/modules/admin/verbs/beakerpanel.dm:34	user	yes	full	proc
+proc	/datum/beaker_panel	spawn_container_from_data	code/modules/admin/verbs/beakerpanel.dm:52	user,spawn_info	yes	full	proc root
+proc	/datum/beaker_panel	spawn_container	code/modules/admin/verbs/beakerpanel.dm:60	user,container_type,container_reagents	yes	full	proc root
+proc	/datum/beaker_panel	spawn_grenade_from_data	code/modules/admin/verbs/beakerpanel.dm:68	user,all_spawn_info,grenade_info	yes	full	proc root
+proc	/datum/beaker_panel	spawn_grenade	code/modules/admin/verbs/beakerpanel.dm:75	user,beakers,grenade_info	yes	full	proc root
 type	/datum/borgpanel	/datum	code/modules/admin/verbs/borgpanel.dm:7	inert	datum_borgpanel	0	0
 proc	/datum/borgpanel	New	code/modules/admin/verbs/borgpanel.dm:10	to_user,to_borg	no	-	proc
 proc	/datum/borgpanel	ui_state	code/modules/admin/verbs/borgpanel.dm:19	user	no	-	proc
@@ -33871,20 +33871,20 @@ proc	/datum/everyone_is_an_antag_controller	Destroy	code/modules/admin/verbs/sec
 proc	/datum/everyone_is_an_antag_controller	assign_admin_objective_and_antag	code/modules/admin/verbs/secrets.dm:794	player,antag_datum	no	-	proc root
 proc	/datum/everyone_is_an_antag_controller	make_antag_delay	code/modules/admin/verbs/secrets.dm:801	source,player	no	-	proc root
 proc	/datum/everyone_is_an_antag_controller	make_antag	code/modules/admin/verbs/secrets.dm:806	source,player	no	-	proc root
-type	/datum/select_equipment	/datum	code/modules/admin/verbs/selectequipment.dm:19	inert	datum_select_equipment	0	0
-proc	/datum/select_equipment	New	code/modules/admin/verbs/selectequipment.dm:37	_user,target	no	-	proc
-proc	/datum/select_equipment	ui_interact	code/modules/admin/verbs/selectequipment.dm:45	user,ui	no	-	proc
-proc	/datum/select_equipment	ui_state	code/modules/admin/verbs/selectequipment.dm:52	user	no	-	proc
-proc	/datum/select_equipment	ui_status	code/modules/admin/verbs/selectequipment.dm:55	user,state	no	-	proc
-proc	/datum/select_equipment	ui_close	code/modules/admin/verbs/selectequipment.dm:60	user	no	-	proc
+type	/datum/select_equipment	/datum	code/modules/admin/verbs/selectequipment.dm:19	inert	datum_select_equipment	1	0
+proc	/datum/select_equipment	New	code/modules/admin/verbs/selectequipment.dm:37	_user,target	yes	full	proc
+proc	/datum/select_equipment	ui_interact	code/modules/admin/verbs/selectequipment.dm:45	user,ui	yes	full	proc
+proc	/datum/select_equipment	ui_state	code/modules/admin/verbs/selectequipment.dm:52	user	yes	full	proc
+proc	/datum/select_equipment	ui_status	code/modules/admin/verbs/selectequipment.dm:55	user,state	yes	full	proc
+proc	/datum/select_equipment	ui_close	code/modules/admin/verbs/selectequipment.dm:60	user	yes	full	proc
 proc	/datum/select_equipment	init_dummy	code/modules/admin/verbs/selectequipment.dm:64		no	-	proc root
-proc	/datum/select_equipment	outfit_entry	code/modules/admin/verbs/selectequipment.dm:89	category,identifier,name,priority,custom_entry	no	-	proc root
-proc	/datum/select_equipment	make_outfit_entries	code/modules/admin/verbs/selectequipment.dm:94	category,outfit_list	no	-	proc root
-proc	/datum/select_equipment	make_custom_outfit_entries	code/modules/admin/verbs/selectequipment.dm:102	outfit_list	no	-	proc root
-proc	/datum/select_equipment	ui_data	code/modules/admin/verbs/selectequipment.dm:108	user	no	-	proc
-proc	/datum/select_equipment	ui_static_data	code/modules/admin/verbs/selectequipment.dm:137	user	no	-	proc
-proc	/datum/select_equipment	resolve_outfit	code/modules/admin/verbs/selectequipment.dm:150	text	no	-	proc root
-proc	/datum/select_equipment	ui_act	code/modules/admin/verbs/selectequipment.dm:162	action,params,ui,state	no	-	proc
+proc	/datum/select_equipment	outfit_entry	code/modules/admin/verbs/selectequipment.dm:89	category,identifier,name,priority,custom_entry	yes	full	proc root
+proc	/datum/select_equipment	make_outfit_entries	code/modules/admin/verbs/selectequipment.dm:94	category,outfit_list	yes	full	proc root
+proc	/datum/select_equipment	make_custom_outfit_entries	code/modules/admin/verbs/selectequipment.dm:102	outfit_list	yes	full	proc root
+proc	/datum/select_equipment	ui_data	code/modules/admin/verbs/selectequipment.dm:108	user	yes	full	proc
+proc	/datum/select_equipment	ui_static_data	code/modules/admin/verbs/selectequipment.dm:137	user	yes	full	proc
+proc	/datum/select_equipment	resolve_outfit	code/modules/admin/verbs/selectequipment.dm:150	text	yes	full	proc root
+proc	/datum/select_equipment	ui_act	code/modules/admin/verbs/selectequipment.dm:162	action,params,ui,state	yes	full	proc
 type	/datum/sprite_auditor	/datum	code/modules/admin/verbs/sprite_auditor.dm:5	inert	datum_sprite_auditor	0	0
 proc	/datum/sprite_auditor	add_entry	code/modules/admin/verbs/sprite_auditor.dm:7	created_icon,author	no	-	proc root
 proc	/datum/sprite_auditor	ui_interact	code/modules/admin/verbs/sprite_auditor.dm:18	user,ui	no	-	proc
@@ -111105,7 +111105,7 @@ proc	/client	get_callproc_args	code/modules/admin/callproc/callproc.dm:259		no	-
 proc	/client	get_callproc_returnval	code/modules/admin/callproc/callproc.dm:278	returnval,procname	no	-	proc root
 proc	/client	__avd_force_event	code/modules/admin/force_event.dm:2		no	-	proc root
 proc	/client	__avd_known_alts_panel	code/modules/admin/known_alts.dm:184		no	-	proc root
-proc	/client	open_outfit_editor	code/modules/admin/outfit_editor.dm:2	target	no	-	proc root
+proc	/client	open_outfit_editor	code/modules/admin/outfit_editor.dm:2	target	yes	full	proc root
 proc	/client	__avd_outfit_manager	code/modules/admin/outfit_manager.dm:1		no	-	proc root
 proc	/client	__avd_painting_manager	code/modules/admin/painting_manager.dm:1		no	-	proc root
 proc	/client	__avd_edit_admin_permissions	code/modules/admin/permissionedit.dm:2		no	-	proc root
@@ -111324,7 +111324,7 @@ proc	/client	__avd_reestablish_db_connection	code/modules/admin/verbs/reestablis
 proc	/client	__avd_requests	code/modules/admin/verbs/requests.dm:2		no	-	proc root
 proc	/client	__avd_secrets	code/modules/admin/verbs/secrets.dm:3		no	-	proc root
 proc	/client	__avd_select_equipment	code/modules/admin/verbs/selectequipment.dm:1	__context_target	no	-	proc root
-proc	/client	admin_apply_outfit	code/modules/admin/verbs/selectequipment.dm:204	target,dresscode	no	-	proc root
+proc	/client	admin_apply_outfit	code/modules/admin/verbs/selectequipment.dm:204	target,dresscode	yes	full	proc root
 proc	/client	__avd_toggle_random_events	code/modules/admin/verbs/server.dm:3		no	-	proc root
 proc	/client	__avd_toggle_hub	code/modules/admin/verbs/server.dm:9		no	-	proc root
 proc	/client	__avd_restart	code/modules/admin/verbs/server.dm:25		no	-	proc root

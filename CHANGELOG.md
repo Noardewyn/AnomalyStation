@@ -20,6 +20,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's smites and fun verbs: the Smite list, Gib, Dust, EMP, Explosion, (DynEx) bombs, Polymorph All, Mass Zombie, Mass Modify Traits, Mob Worm.
 - Polyjuice past its cycle polymorphs the drinker into a random creature, as in tg.
 - Admins get tg's spawning verbs: Spawn, PodSpawn, Spawn Cargo, Spawn Object-Mob, Give Spell/Action/Disease/AI Controller, Manipulate Organs.
+- Admins get tg's spawning windows: the Spawn Panel and Spawn Search, the Beaker Panel, Select Equipment, the Outfit Manager and Editor.
 
 ### Fixed
 

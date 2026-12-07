@@ -1177,9 +1177,9 @@ public partial class datum_admin_verb_known_alts_panel : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/outfit_manager.dm:1
-[DmPath("/datum/admin_verb/outfit_manager"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_outfit_manager : datum_admin_verb
+// tg: code/modules/admin/outfit_manager.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/outfit_manager")]
+public partial class datum_admin_verb_outfit_manager
 {
     // tg: code/modules/admin/outfit_manager.dm:1
     public datum_admin_verb_outfit_manager()
@@ -1882,9 +1882,9 @@ public partial class datum_admin_verb_lag_switch_panel : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/admingame.dm:497
-[DmPath("/datum/admin_verb/spawn_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_spawn_panel : datum_admin_verb
+// tg: code/modules/admin/verbs/admingame.dm:497 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/spawn_panel")]
+public partial class datum_admin_verb_spawn_panel
 {
     // tg: code/modules/admin/verbs/admingame.dm:497
     public datum_admin_verb_spawn_panel()
@@ -2244,9 +2244,9 @@ public partial class datum_admin_verb_power_debug : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/beakerpanel.dm:91
-[DmPath("/datum/admin_verb/beaker_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_beaker_panel : datum_admin_verb
+// tg: code/modules/admin/verbs/beakerpanel.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/beaker_panel")]
+public partial class datum_admin_verb_beaker_panel
 {
     // tg: code/modules/admin/verbs/beakerpanel.dm:91
     public datum_admin_verb_beaker_panel()
@@ -3927,9 +3927,9 @@ public partial class datum_admin_verb_secrets
     }
 }
 
-// tg: code/modules/admin/verbs/selectequipment.dm:1
-[DmPath("/datum/admin_verb/select_equipment"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_select_equipment : datum_admin_verb
+// tg: code/modules/admin/verbs/selectequipment.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/select_equipment")]
+public partial class datum_admin_verb_select_equipment
 {
     // tg: code/modules/admin/verbs/selectequipment.dm:1
     public datum_admin_verb_select_equipment()

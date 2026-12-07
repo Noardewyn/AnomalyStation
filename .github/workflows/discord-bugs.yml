@@ -4,8 +4,6 @@
 # It needs a Discord bot with the Message Content intent and View Channels, Read Message History, Send Messages in Threads and Add Reactions in
 # the forum; the secret DISCORD_BOT_TOKEN; the variables DISCORD_BUG_CHANNEL_ID (the forum), DISCORD_COMMAND_ROLE_IDS (the roles
 # that may use the team's commands, separated by commas) and, optionally, DISCORD_BUG_AFTER (posts up to this id are not filed).
-# For attachments in the issues: the variable DISCORD_FILES_REPO (owner/name of a public repository with a first commit) and the
-# secret DISCORD_FILES_TOKEN (a fine-grained token for that repository only, Contents read and write).
 name: Discord bug reports
 
 on:
@@ -14,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # gh uploads an issue's attachments only with push access; the script pushes nothing
   issues: write
 
 # Two runs at once could file a post or take a command twice.
@@ -40,7 +38,6 @@ jobs:
           DISCORD_BUG_CHANNEL_ID: ${{ vars.DISCORD_BUG_CHANNEL_ID }}
           DISCORD_BUG_AFTER: ${{ vars.DISCORD_BUG_AFTER }}
           DISCORD_COMMAND_ROLE_IDS: ${{ vars.DISCORD_COMMAND_ROLE_IDS }}
-          DISCORD_FILES_REPO: ${{ vars.DISCORD_FILES_REPO }}
-          DISCORD_FILES_TOKEN: ${{ secrets.DISCORD_FILES_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         with:
           script: await require('./.github/scripts/discord-bugs.js').run({ github, context, core })

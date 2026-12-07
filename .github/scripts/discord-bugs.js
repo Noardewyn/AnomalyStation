@@ -4,13 +4,19 @@
 // - replies in a filed post become issue comments, but for short ones without attachments ("+1", "same");
 // - a reply that is a command (COMMANDS below) from a member with one of the roles in DISCORD_COMMAND_ROLE_IDS changes the issue;
 // - an issue closed or reopened on GitHub (a merged pull request, by hand or by a command) is told in its post, and a closed one has the bot's ✅ on the post.
-// - with DISCORD_FILES_REPO and DISCORD_FILES_TOKEN set, the pictures, videos and text logs attached in the post and its replies are
-//   copied to that public repository and shown in the issue (Discord's own file links expire, and GitHub's API cannot attach files);
-//   issues filed before that get theirs a few at a time.
+// - the pictures and videos attached in the post and its replies are uploaded to the issue with `gh ... --attach` (Discord's own
+//   file links expire, and GitHub's REST API cannot attach files), text logs go in as text; issues filed before that get theirs a
+//   few at a time.
 // Discord text is untrusted: it only ever goes into fenced blocks, never into markdown, a command line or a URL; the issue number a
 // command acts on is the one the bot filed for that post, never one taken from the text. Only files whose first bytes match their
-// kind are copied, so the bot cannot be used to publish programs under the project's name. The state lives in hidden markers in the
-// issue bodies (the post's id, the last reply synced, the state last told in Discord, the files copied), so nothing is kept elsewhere.
+// kind are uploaded, so the bot cannot be used to publish programs under the project's name. The state lives in hidden markers in
+// the issue bodies (the post's id, the last reply synced, the state last told in Discord, the files given), so nothing is kept
+// elsewhere.
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { execFile } = require('child_process');
 
 const API = 'https://discord.com/api/v10';
 const LABEL = 'from-discord';
@@ -20,7 +26,8 @@ const MIN_REPLY = 20; // a shorter reply without attachments stays in Discord
 const FRESH_MS = 24 * 60 * 60 * 1000; // a newer post gets the bot's answer when it is filed
 const DONE = '✅';
 const MAX_FILE = 25 * 1024 * 1024; // a bigger attachment stays in Discord only
-const MAX_BACKFILL = 5; // issues filed before the files repository, given their attachments per run
+const MAX_LOG = 20000; // characters of an attached text log shown in the issue
+const MAX_BACKFILL = 5; // issues filed before attachments were uploaded, given theirs per run
 const FILE_KINDS = { png: 'image', jpg: 'image', jpeg: 'image', gif: 'image', webp: 'image', mp4: 'video', mov: 'video', webm: 'video', txt: 'text', log: 'text' };
 const PRIORITIES = ['critical', 'high', 'normal', 'low'];
 const CLOSE_REASONS = { fixed: 'completed', notplanned: 'not_planned', duplicate: 'not_planned' };
@@ -121,7 +128,7 @@ function attachmentNames(message) {
   return (message.attachments || []).map(a => plain(a.filename)).join(', ');
 }
 
-// What an attachment is by its name, if its first bytes agree; null for anything else (it is not copied).
+// What an attachment is by its name, if its first bytes agree; null for anything else (it is not uploaded).
 function fileKind(name, bytes) {
   const ext = (name.match(/\.(\w+)$/) || [])[1]?.toLowerCase();
   const kind = FILE_KINDS[ext];
@@ -141,14 +148,21 @@ function fileKind(name, bytes) {
   return kind && ok() ? kind : null;
 }
 
-// Where an attachment is kept in the files repository: under its post, named by its message and place, in safe characters.
-function storedPath(postId, messageId, index, filename) {
-  return `${postId}/${messageId}-${index}-${filename.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80)}`;
+// A downloaded attachment's file name: its message and place, then its own name in safe characters.
+function localName(messageId, index, filename) {
+  return `${messageId}-${index}-${filename.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80)}`;
 }
 
-// Copied files in an issue: pictures shown, the rest linked.
-function filesMarkdown(files) {
-  return files.map(f => (f.kind === 'image' ? `![${plain(f.name)}](${f.url})` : `[${plain(f.name)}](${f.url})`)).join('\n');
+// Attachments in a comment: a picture or a video by its local file (gh rewrites the reference to the uploaded file; a video alone in
+// its paragraph becomes a player), a text log as text. Without the upload, the pictures and videos are only named.
+function filesMarkdown(files, uploaded) {
+  return files.map(f => {
+    if (f.kind === 'text')
+      return `**${plain(f.name)}**\n\n${fence(f.text)}`;
+    if (!uploaded)
+      return `${plain(f.name)} (in Discord)`;
+    return f.kind === 'image' ? `![${plain(f.name)}](./${f.file})` : `![](./${f.file})`;
+  }).join('\n\n');
 }
 
 function reasonText(stateReason) {
@@ -160,14 +174,12 @@ function issueTitle(post) {
   return title.length > 120 ? title.slice(0, 117) + '...' : title;
 }
 
-// first: the post's first message (null when it was deleted); tagNames: the forum's tag ids to names; copied: its attachments in
-// the files repository, or null when there is none (they are given later, MAX_BACKFILL).
-function issueBody(post, first, link, tagNames, reportText, copied = null) {
+// first: the post's first message (null when it was deleted); tagNames: the forum's tag ids to names. Its attachments follow as the
+// issue's first comment.
+function issueBody(post, first, link, tagNames, reportText) {
   const who = !first ? 'an unknown author' : first.webhook_id ? 'the in-game bug report form' : displayName(first);
   const tags = (post.applied_tags || []).map(id => plain(tagNames.get(id))).filter(Boolean).join(', ') || 'none';
   let body = `Reported in Discord by ${who}: ${link}\n\nTags: ${tags}\n\nAttachments: ${(first && attachmentNames(first)) || 'none'}\n\n`;
-  if (copied?.length)
-    body += filesMarkdown(copied) + '\n\n';
   if (first?.content)
     body += `**Message**\n\n${fence(first.content)}\n\n`;
   if (reportText)
@@ -175,19 +187,19 @@ function issueBody(post, first, link, tagNames, reportText, copied = null) {
   if (body.length > MAX_TEXT)
     body = body.slice(0, MAX_TEXT) + '\n\n(cut: the full report is in Discord)\n';
   return `${body}<!-- discord-post: ${post.id} -->\n<!-- discord-synced: ${post.id} -->\n<!-- discord-state: open -->\n`
-    + (copied ? '<!-- discord-files: copied -->\n' : '');
+    + '<!-- discord-files: given -->\n';
 }
 
-// The replies of one run as one comment, each in its own block; r.copied: its attachments in the files repository.
-function repliesComment(replies, link) {
+// The replies of one run as one comment, each in its own block with its attachments (r.files, filesMarkdown).
+function repliesComment(replies, link, uploaded) {
   let text = `New replies in Discord (${link}):\n\n`;
   for (const r of replies) {
     const files = attachmentNames(r);
     text += `**${displayName(r)}**${files ? ` (attachments: ${files})` : ''}\n\n`;
     if (r.content)
       text += fence(r.content) + '\n\n';
-    if (r.copied?.length)
-      text += filesMarkdown(r.copied) + '\n\n';
+    if (r.files?.length)
+      text += filesMarkdown(r.files, uploaded) + '\n\n';
   }
   return text.length > MAX_TEXT ? text.slice(0, MAX_TEXT) + '\n\n(cut: read the rest in Discord)\n' : text;
 }
@@ -237,12 +249,10 @@ async function reportText(first) {
   return response.ok ? (await response.text()).slice(0, MAX_TEXT) : null;
 }
 
-// A message's attachments copied to the files repository (files: { repo, token }, null when there is none): pictures, videos and
-// text logs whose first bytes match their kind, up to MAX_FILE. report.txt is in the issue as text already.
-async function copyAttachments(files, message, postId, core) {
-  if (!files)
-    return null;
-  const copied = [];
+// A message's attachments downloaded into dir: pictures and videos whose first bytes match their kind, up to MAX_FILE, and text
+// logs read as text. report.txt is in the issue already.
+async function downloadAttachments(message, dir, core) {
+  const files = [];
   for (const [index, a] of (message?.attachments || []).entries()) {
     if (a.filename === 'report.txt' || a.size > MAX_FILE || !/^https:\/\/(cdn|media)\.discordapp\.(com|net)\//.test(a.url))
       continue;
@@ -253,31 +263,24 @@ async function copyAttachments(files, message, postId, core) {
     }
     const bytes = Buffer.from(await response.arrayBuffer());
     const kind = fileKind(a.filename, bytes);
-    const url = kind && await storeFile(files, storedPath(postId, message.id, index, a.filename), bytes, core);
-    if (url)
-      copied.push({ name: a.filename, url, kind });
+    if (kind === 'text')
+      files.push({ name: a.filename, kind, text: bytes.toString('utf8').slice(0, MAX_LOG) });
+    else if (kind) {
+      const file = localName(message.id, index, a.filename);
+      fs.writeFileSync(path.join(dir, file), bytes);
+      files.push({ name: a.filename, kind, file });
+    }
   }
-  return copied;
+  return files;
 }
 
-// A file put into the files repository; its raw link, or null (told as a warning) when it could not be stored.
-async function storeFile(files, path, bytes, core) {
-  const api = `https://api.github.com/repos/${files.repo}/contents/${path}`;
-  const headers = { Authorization: `Bearer ${files.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'discord-bugs' };
-  let response = await fetch(api, {
-    method: 'PUT', headers, body: JSON.stringify({ message: `Attachment of Discord post ${path.split('/')[0]}`, content: bytes.toString('base64') }),
-  });
-  if (response.status === 422) // stored by an earlier run that stopped half way
-    response = await fetch(api, { headers });
-  if (!response.ok) {
-    core.warning(`files repository, ${path}: HTTP ${response.status}`);
-    return null;
-  }
-  const json = await response.json();
-  return (json.content ?? json).download_url ?? null;
+// gh in dir with the workflow's token (GH_TOKEN); what it prints.
+function runGh(args, dir) {
+  return new Promise((resolve, reject) => execFile('gh', args, { cwd: dir, env: process.env }, (error, stdout, stderr) =>
+    (error ? reject(new Error(`gh ${args.slice(0, 2).join(' ')}: ${stderr || error.message}`)) : resolve(stdout))));
 }
 
-async function run({ github, context, core }) {
+async function run({ github, context, core, gh = runGh }) {
   const token = process.env.DISCORD_BOT_TOKEN;
   const forumId = process.env.DISCORD_BUG_CHANNEL_ID;
   if (!token || !forumId)
@@ -285,8 +288,24 @@ async function run({ github, context, core }) {
   const after = process.env.DISCORD_BUG_AFTER || '0';
   const teamRoles = new Set((process.env.DISCORD_COMMAND_ROLE_IDS || '').split(',').map(s => s.trim()).filter(Boolean));
   const repo = context.repo;
-  const files = process.env.DISCORD_FILES_REPO && process.env.DISCORD_FILES_TOKEN
-    ? { repo: process.env.DISCORD_FILES_REPO, token: process.env.DISCORD_FILES_TOKEN } : null;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'discord-bugs-'));
+
+  // A comment whose attachments (files, downloaded into dir) are uploaded with it by gh; build(uploaded) makes its text. When the
+  // upload fails, the comment goes without the pictures and videos, which are named instead.
+  async function commentWithFiles(number, files, build) {
+    if (files.some(f => f.kind !== 'text')) {
+      const bodyFile = path.join(dir, `comment-${number}-${Date.now()}.md`);
+      fs.writeFileSync(bodyFile, build(true));
+      const attach = files.filter(f => f.kind !== 'text').flatMap(f => ['--attach', `./${f.file}`]);
+      try {
+        await gh(['issue', 'comment', String(number), '--repo', `${repo.owner}/${repo.repo}`, '--body-file', bodyFile, ...attach], dir);
+        return;
+      } catch (e) {
+        core.warning(`attachments of issue #${number} not uploaded: ${e.message}`);
+      }
+    }
+    await github.rest.issues.createComment({ ...repo, issue_number: number, body: build(false) });
+  }
 
   const bot = await discord(token, 'GET', '/users/@me');
   const forum = await discord(token, 'GET', `/channels/${forumId}`);
@@ -320,10 +339,13 @@ async function run({ github, context, core }) {
     const { data: issue } = await github.rest.issues.create({
       ...repo,
       title: issueTitle(post),
-      body: issueBody(post, first, postLink(post.id), tagNames, await reportText(first), await copyAttachments(files, first, post.id, core)),
+      body: issueBody(post, first, postLink(post.id), tagNames, await reportText(first)),
       labels: ['bug', LABEL],
     });
     issueOfPost.set(post.id, issue);
+    const files = await downloadAttachments(first, dir, core);
+    if (files.length)
+      await commentWithFiles(issue.number, files, uploaded => `Attachments of the Discord post:\n\n${filesMarkdown(files, uploaded)}`);
     // An older post (the forum's reports from before the bot) is filed without a word, so its followers get no notification.
     const said = Date.now() - postTime(post.id) < FRESH_MS
       && await say(token, post.id, `Reported as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
@@ -351,7 +373,7 @@ async function run({ github, context, core }) {
       const plan = command && planCommand(command);
       if (!plan) {
         if (isMeaningfulReply(message))
-          replies.push({ ...message, copied: await copyAttachments(files, message, thread.id, core) });
+          replies.push({ ...message, files: await downloadAttachments(message, dir, core) });
         continue;
       }
       let answer;
@@ -366,7 +388,7 @@ async function run({ github, context, core }) {
         last = said;
     }
     if (replies.length)
-      await github.rest.issues.createComment({ ...repo, issue_number: issue.number, body: repliesComment(replies, postLink(thread.id)) });
+      await commentWithFiles(issue.number, replies.flatMap(r => r.files), uploaded => repliesComment(replies, postLink(thread.id), uploaded));
     issue.body = writeMarker(issue.body, 'synced', last);
     await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
   }
@@ -436,24 +458,24 @@ async function run({ github, context, core }) {
     await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
   }
 
-  // 4. Issues filed before the files repository was set up get their post's attachments, a few per run.
+  // 4. Issues filed before attachments were uploaded get their post's, a few per run.
   let backfilled = 0;
-  for (const [postId, issue] of files ? issueOfPost : []) {
+  for (const [postId, issue] of issueOfPost) {
     if (backfilled >= MAX_BACKFILL)
       break;
     if (readMarker(issue.body, 'files'))
       continue;
     backfilled++;
-    const first = await discord(token, 'GET', `/channels/${postId}/messages/${postId}`, null, true);
-    const copied = await copyAttachments(files, first, postId, core);
-    if (copied.length)
-      await github.rest.issues.createComment({ ...repo, issue_number: issue.number, body: `Attachments of the Discord post:\n\n${filesMarkdown(copied)}` });
-    issue.body = writeMarker(issue.body, 'files', 'copied');
+    const files = await downloadAttachments(await discord(token, 'GET', `/channels/${postId}/messages/${postId}`, null, true), dir, core);
+    if (files.length)
+      await commentWithFiles(issue.number, files, uploaded => `Attachments of the Discord post:\n\n${filesMarkdown(files, uploaded)}`);
+    issue.body = writeMarker(issue.body, 'files', 'given');
     await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
   }
+  fs.rmSync(dir, { recursive: true, force: true });
   core.info(`${posts.length} new post(s)`);
 }
 
 module.exports = {
-  run, fence, readMarker, writeMarker, postTime, fileKind, storedPath, filesMarkdown, newPosts, parseCommand, planCommand, isMeaningfulReply, issueTitle, issueBody, repliesComment,
+  run, fence, readMarker, writeMarker, postTime, fileKind, localName, filesMarkdown, newPosts, parseCommand, planCommand, isMeaningfulReply, issueTitle, issueBody, repliesComment,
 };

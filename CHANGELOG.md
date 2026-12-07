@@ -7,6 +7,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Changed
+
+- In-game bug reports can go to a Discord forum channel, one post per report titled by the report.
+- Bug reports also carry the CPU, memory, graphics driver, FPS and where the camera was looking.
+
 ## [1.23.1-pre-alpha] - 2026-12-06
 
 ### Fixed

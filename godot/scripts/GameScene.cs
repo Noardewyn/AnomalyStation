@@ -478,8 +478,7 @@ public partial class GameScene : Node3D
         _escMenu.Vote = () => _session?.Topic(HtmlText.VoteCommand); // DV364
         _escMenu.WindowScale = () => _options.WindowScaleFor(GetViewport().GetVisibleRect().Size.Y);
         _escMenu.SendBugReport = report => _session?.BugReport(report) == true;
-        _escMenu.ClientInfo = () => $"Version: {BuildInfo.Display}\nOS: {OS.GetName()} {OS.GetVersion()}\nGPU: {RenderingServer.GetVideoAdapterName()} ({RenderingServer.GetVideoAdapterVendor()}, {RenderingServer.GetVideoAdapterApiVersion()})"
-            + $"\nPreset: {_appliedQuality}\nWindow: {DisplayServer.WindowGetSize()}";
+        _escMenu.ClientInfo = BugReportClientInfo;
         _cursorHint = new Label { MouseFilter = Control.MouseFilterEnum.Ignore, Visible = false, HorizontalAlignment = HorizontalAlignment.Center };
         _cursorHint.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.CenterTop);
         _cursorHint.GrowHorizontal = Control.GrowDirection.Both; // centred on the screen as its text grows
@@ -490,6 +489,28 @@ public partial class GameScene : Node3D
         _lobbyCorner = _escMenu.LobbyCorner();
         _lobbyCorner.Visible = false;
         layer.AddChild(_lobbyCorner);
+    }
+
+    // A bug report's client lines: the build, the machine, and the view as the arguments --camera and --view take it, so the
+    // report's frame can be looked at again (the Esc menu stops the camera, so it is the view the screenshot shows).
+    private string BugReportClientInfo()
+    {
+        string[] driver = OS.GetVideoAdapterDriverInfo();
+        long memory = OS.GetMemoryInfo()["physical"].AsInt64();
+        string view = "none";
+        if (_rig.Camera != null)
+        {
+            Vector3 eye = _rig.Camera.GlobalPosition;
+            view = string.Create(CultureInfo.InvariantCulture,
+                $"{_rig.Mode}, --view {eye.X / TileSpace.TileSize + 0.5f:0.00},{-eye.Z / TileSpace.TileSize + 0.5f:0.00},{eye.Y:0.00},{Mathf.RadToDeg(_rig.Yaw):0.0},{Mathf.RadToDeg(_rig.Pitch):0.0}");
+        }
+        return string.Create(CultureInfo.InvariantCulture,
+            $"Version: {BuildInfo.Display}\nOS: {OS.GetName()} {OS.GetVersion()}\nCPU: {OS.GetProcessorName()} ({OS.GetProcessorCount()} threads)\n"
+            + $"RAM: {(memory > 0 ? $"{memory / (1024.0 * 1024 * 1024):0.0} GB" : "unknown")}\n"
+            + $"GPU: {RenderingServer.GetVideoAdapterName()} ({RenderingServer.GetVideoAdapterVendor()}, {RenderingServer.GetVideoAdapterApiVersion()}, driver {(driver.Length > 1 ? driver[1] : "unknown")})\n"
+            + $"Renderer: {RenderingServer.GetCurrentRenderingDriverName()}, {RenderingServer.GetCurrentRenderingMethod()}\n"
+            + $"FPS: {Engine.GetFramesPerSecond():0}, screen {DisplayServer.ScreenGetRefreshRate():0} Hz\n"
+            + $"Preset: {_appliedQuality}\nWindow: {DisplayServer.WindowGetSize()}\nView: {view}");
     }
 
     private Control _lobbyCorner; // D283: the lobby's Change Log, Bug Report and Exit

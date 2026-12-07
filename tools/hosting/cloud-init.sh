@@ -11,6 +11,7 @@ GITHUB_TOKEN=''                  # fine-grained: this repository only, Contents 
 REPO='Noardewyn/AnomalyStation'
 TAG=''                           # a release such as v1.1.13-pre-alpha; empty: the newest one
 ADMINS=''                        # lines for config/admins.txt, one admin a line: 'YourName = Host'
+BUG_REPORT_WEBHOOK_URL=''        # the Discord webhook for the Esc menu's bug reports (docs/hosting.md: Settings); empty: none
 
 # an asset with "|" takes the first name a release has: releases before D347 named the server Ss3d-server-linux-x64.zip
 assets='AnomalyStation-server-linux-x64.zip|Ss3d-server-linux-x64.zip install-server.sh'
@@ -52,8 +53,9 @@ fi
 echo "cloud-init: installing $REPO $tag"
 sh "$work/install-server.sh" "$work/server.zip" $manifest
 
-if [ -n "$ADMINS" ]; then
-    printf '\n%s\n' "$ADMINS" >> /opt/anomaly/config/admins.txt
+[ -z "$ADMINS" ] || printf '\n%s\n' "$ADMINS" >> /opt/anomaly/config/admins.txt
+[ -z "$BUG_REPORT_WEBHOOK_URL" ] || printf '\nBUG_REPORT_WEBHOOK_URL %s\n' "$BUG_REPORT_WEBHOOK_URL" >> /opt/anomaly/config/server.txt
+if [ -n "$ADMINS$BUG_REPORT_WEBHOOK_URL" ]; then
     systemctl restart anomaly
 fi
 echo "cloud-init: OK, $tag runs (journalctl -u anomaly -f: \"joins open\" when players can join)"

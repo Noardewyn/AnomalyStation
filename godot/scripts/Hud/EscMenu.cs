@@ -31,7 +31,7 @@ public partial class EscMenu : Control
     public Func<float> WindowScale;
     /// <summary>Sends a bug report (<c>PlaySession.BugReport</c>); false when nothing was sent.</summary>
     public Func<BugReportMessage, bool> SendBugReport;
-    /// <summary>The client's lines of a bug report: its version, OS, GPU, preset and window.</summary>
+    /// <summary>The client's lines of a bug report: its version, the machine, the preset, the window and the view.</summary>
     public Func<string> ClientInfo;
 
     private Func<string, bool, AudioStream> _streams;

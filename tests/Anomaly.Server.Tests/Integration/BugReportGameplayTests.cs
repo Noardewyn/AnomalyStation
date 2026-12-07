@@ -10,7 +10,8 @@ namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
 /// M10x slice G5 (D282, DV206): the Esc menu's bug report through the real server. A report with a screenshot is saved as
-/// DATE/ROUND-1/ (report.txt with the key and the tile the host filled in, screenshot.webp) and posted to the webhook with both files;
+/// DATE/ROUND-1/ (report.txt with the key and the tile the host filled in, screenshot.webp) and posted to the webhook with both files,
+/// first as a forum post titled by the report and, when the channel refuses that, as a plain message;
 /// the same key's next report within 2 minutes is refused with the wait at its first part, its other parts skipped without a strike; another player's report whose image is no WebP is kept
 /// without it.
 /// </summary>
@@ -23,16 +24,18 @@ public class BugReportGameplayTests
         using var listener = new HttpListener();
         listener.Prefixes.Add("http://127.0.0.1:7792/hook/");
         listener.Start();
-        Task<string> received = Task.Run(async () =>
+        // The first post is refused as a text channel refuses a post title (thread_name); the second is taken.
+        async Task<string> Receive(int status)
         {
             HttpListenerContext context = await listener.GetContextAsync();
             using var reader = new StreamReader(context.Request.InputStream, Encoding.Latin1);
             string body = await reader.ReadToEndAsync();
             string head = context.Request.HttpMethod + " " + context.Request.ContentType; // read before Close, which disposes the request
-            context.Response.StatusCode = 204;
+            context.Response.StatusCode = status;
             context.Response.Close();
             return head + "\n" + body;
-        });
+        }
+        Task<(string, string)> received = Task.Run(async () => (await Receive(400), await Receive(204)));
         try
         {
             using var w = new RealHeadlessWorld(config: new ServerConfig
@@ -59,7 +62,9 @@ public class BugReportGameplayTests
             Assert.Contains("2. Click", text);
             Assert.Equal(ProtocolV53Tests.TinyWebP, File.ReadAllBytes(Path.Combine(report, "screenshot.webp")));
             await w.Host.LastBugReportPost.WaitAsync(TimeSpan.FromSeconds(20)); // the webhook post finished
-            string posted = await received.WaitAsync(TimeSpan.FromSeconds(5));
+            (string forum, string posted) = await received.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.Contains("\"thread_name\":\"Door stuck\"", forum);
+            Assert.DoesNotContain("thread_name", posted);
             Assert.StartsWith("POST multipart/form-data", posted);
             Assert.Contains("Bug report from Alice", posted);
             Assert.Contains("filename=report.txt", posted);

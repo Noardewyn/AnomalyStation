@@ -171,7 +171,8 @@ PERSISTENCE_SAVES data/persistence
 #LOGS data/logs
 
 ## M10x slice G5: the Esc menu's bug reports, saved as DATE/ROUND-N/ (report.txt and screenshot.webp) in this folder, and posted with
-## the screenshot to a Discord webhook when one is set (Server Settings > Integrations > Webhooks).
+## the screenshot to a Discord webhook when one is set (the channel's Edit Channel > Integrations > Webhooks). In a forum channel each
+## report is a post titled by the report; in a text channel, a message.
 BUG_REPORTS data/bug_reports
 #BUG_REPORT_WEBHOOK_URL https://discord.com/api/webhooks/...
 

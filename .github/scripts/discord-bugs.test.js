@@ -137,7 +137,7 @@ test('run: files a post, takes replies and commands by role, tells closes and re
   await run();
   assert.strictEqual(g.issues.length, 1);
   assert.ok(g.issues[0].body.includes('in-game bug report form') && g.issues[0].body.includes('Tags: Crash'));
-  assert.ok(d.said[0].startsWith('Tracked as GitHub issue #1'));
+  assert.ok(d.said[0].startsWith('Reported as GitHub issue #1'));
   await run(); // nothing new: no second issue, nothing said
   assert.strictEqual(g.issues.length, 1);
   assert.strictEqual(d.said.length, 1);

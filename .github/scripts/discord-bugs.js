@@ -224,7 +224,7 @@ async function run({ github, context, core }) {
       ...repo, title: issueTitle(post), body: issueBody(post, first, postLink(post.id), tagNames, await reportText(first)), labels: ['bug', LABEL],
     });
     issueOfPost.set(post.id, issue);
-    const said = await say(token, post.id, `Tracked as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
+    const said = await say(token, post.id, `Reported as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
     if (said)
       issue.body = writeMarker(issue.body, 'synced', said);
     await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });

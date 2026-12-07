@@ -171,7 +171,7 @@ test('run: files a post, takes replies and commands by role, tells closes and re
   await run();
   assert.strictEqual(g.issues.length, 1);
   assert.ok(g.issues[0].body.includes('in-game bug report form') && g.issues[0].body.includes('Tags: Crash'));
-  assert.ok(d.said[0].startsWith('Reported as GitHub issue #1'));
+  assert.ok(d.said[0].startsWith('🐞 Reported as GitHub issue **#1**'));
   await run(); // nothing new: no second issue, nothing said
   assert.strictEqual(g.issues.length, 1);
   assert.strictEqual(d.said.length, 1);
@@ -192,7 +192,7 @@ test('run: files a post, takes replies and commands by role, tells closes and re
   const replies = g.comments.filter(c => c.startsWith('New replies'));
   assert.strictEqual(replies.length, 1);
   assert.ok(replies[0].includes('Crashes for me too') && !replies[0].includes('+1'));
-  assert.deepStrictEqual(d.said.slice(1), ['Closed issue #1: fixed.', 'Only the bug team can use `!reopen`.', 'Issue #1 has priority high now.']);
+  assert.deepStrictEqual(d.said.slice(1), ['✅ Closed issue **#1**: fixed.', '🔒 Only the bug team can use `!reopen`.', '🟠 Issue **#1** has priority **high** now.']);
   assert.strictEqual(readMarker(issue.body, 'state'), 'closed');
 
   await run(); // the close was the bot's own: nothing more to tell
@@ -200,14 +200,14 @@ test('run: files a post, takes replies and commands by role, tells closes and re
 
   Object.assign(issue, { state: 'open', state_reason: 'reopened' }); // reopened on GitHub
   await run();
-  assert.strictEqual(d.said[4], 'GitHub issue #1 was reopened. <U>');
+  assert.strictEqual(d.said[4], '🔄 GitHub issue **#1** was reopened.\n<U>');
   assert.ok(!d.reacted.has(P));
   await run();
   assert.strictEqual(d.said.length, 5);
 
   Object.assign(issue, { state: 'closed', state_reason: 'completed' }); // a merged pull request
   await run();
-  assert.strictEqual(d.said[5], 'GitHub issue #1 was closed: fixed. <U>');
+  assert.strictEqual(d.said[5], '✅ GitHub issue **#1** was closed: fixed.\n<U>');
   assert.ok(d.reacted.has(P));
 });
 
@@ -294,4 +294,12 @@ test('run: attachments are uploaded with the comment, earlier issues get theirs 
   await run();
   assert.strictEqual(readMarker(later.body, 'files'), 'given');
   assert.ok(g.comments.at(-1).includes(`![later.png](https://uploaded/${Q}-0-later.png)`));
+});
+
+test('the bot\'s messages: !status a line each, icons by state and priority', () => {
+  const open = { number: 7, state: 'open', html_url: 'U', labels: [{ name: 'bug' }, { name: 'from-discord' }, { name: 'priority: high' }, { name: 'graphics' }] };
+  assert.strictEqual(bugs.statusText(open, [{ number: 9, merged: false, state: 'open' }]),
+    '📋 Issue **#7** is 🟢 open\nPriority: 🟠 high\nLabels: graphics\nPull requests: 🔀 #9 (open)\n<U>');
+  const closed = { number: 7, state: 'closed', state_reason: 'not_planned', html_url: 'U', labels: ['bug'] };
+  assert.strictEqual(bugs.statusText(closed, []), '📋 Issue **#7** is 🚫 closed: not planned\nPriority: ⚪ not set\nPull requests: none\n<U>');
 });

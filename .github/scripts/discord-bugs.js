@@ -31,8 +31,20 @@ const MAX_BACKFILL = 5; // issues filed before attachments were uploaded, given 
 const FILE_KINDS = { png: 'image', jpg: 'image', jpeg: 'image', gif: 'image', webp: 'image', mp4: 'video', mov: 'video', webm: 'video', txt: 'text', log: 'text' };
 const PRIORITIES = ['critical', 'high', 'normal', 'low'];
 const CLOSE_REASONS = { fixed: 'completed', notplanned: 'not_planned', duplicate: 'not_planned' };
-const HELP = 'Commands: `!status`; for the bug team: `!close [fixed|notplanned|duplicate #N] [comment]`, `!reopen [comment]`, '
-  + '`!priority critical|high|normal|low`, `!note <text>`.';
+// How the bot's messages in Discord look: an icon first, then the issue and what happened.
+const PRIORITY_ICONS = { critical: '🔴', high: '🟠', normal: '🟡', low: '🔵' };
+const CLOSE_ICONS = { fixed: '✅', notplanned: '🚫', duplicate: '🔁' };
+const HELP = [
+  '📋 **Commands**, written as a reply in the post:',
+  '- `!status`: the issue\'s state, priority and pull requests',
+  '- `!help`: this list',
+  '🛠️ **For the bug team:**',
+  '- `!close [fixed|notplanned|duplicate #N] [comment]`: close the issue',
+  '- `!reopen [comment]`: open it again',
+  '- `!priority critical|high|normal|low`: set its priority',
+  '- `!note <text>`: add a note to the issue',
+].join('\n');
+const HINT = '-# 📋 `!status` · `!help` · for the bug team: `!close` · `!reopen` · `!priority` · `!note`';
 
 // ---- pure parts (discord-bugs.test.js) ----
 
@@ -165,8 +177,28 @@ function filesMarkdown(files, uploaded) {
   }).join('\n\n');
 }
 
+// GitHub's reason a closed issue was closed, as the bot's close reasons (CLOSE_ICONS).
+function closeReason(stateReason) {
+  return stateReason === 'not_planned' ? 'notplanned' : stateReason === 'duplicate' ? 'duplicate' : 'fixed';
+}
+
 function reasonText(stateReason) {
-  return stateReason === 'not_planned' ? 'not planned' : stateReason === 'duplicate' ? 'duplicate' : 'fixed';
+  return { fixed: 'fixed', notplanned: 'not planned', duplicate: 'duplicate' }[closeReason(stateReason)];
+}
+
+// The !status answer: the state, the priority, the other labels and the pull requests, a line each.
+function statusText(issue, prs) {
+  const labels = issue.labels.map(l => (typeof l === 'string' ? l : l.name));
+  const level = labels.find(l => l.startsWith('priority: '))?.slice('priority: '.length);
+  const others = labels.filter(l => l !== LABEL && l !== 'bug' && !l.startsWith('priority: '));
+  const state = issue.state === 'open' ? '🟢 open' : `${CLOSE_ICONS[closeReason(issue.state_reason)]} closed: ${reasonText(issue.state_reason)}`;
+  return [
+    `📋 Issue **#${issue.number}** is ${state}`,
+    `Priority: ${level in PRIORITY_ICONS ? `${PRIORITY_ICONS[level]} ${level}` : '⚪ not set'}`,
+    ...(others.length ? [`Labels: ${others.join(', ')}`] : []),
+    `Pull requests: ${prs.length ? prs.map(pr => `🔀 #${pr.number} (${pr.merged ? 'merged' : pr.state})`).join(', ') : 'none'}`,
+    `<${issue.html_url}>`,
+  ].join('\n');
 }
 
 function issueTitle(post) {
@@ -361,7 +393,7 @@ async function run({ github, context, core, gh = runGh }) {
     issueOfPost.set(post.id, issue);
     // An older post (the forum's reports from before the bot) is filed without a word, so its followers get no notification.
     const said = Date.now() - postTime(post.id) < FRESH_MS
-      && await say(token, post.id, `Reported as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
+      && await say(token, post.id, `🐞 Reported as GitHub issue **#${issue.number}**: <${issue.html_url}>\n${HINT}`);
     if (said) {
       issue.body = writeMarker(issue.body, 'synced', said);
       await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
@@ -393,9 +425,9 @@ async function run({ github, context, core, gh = runGh }) {
       }
       let answer;
       if (plan.error)
-        answer = plan.error;
+        answer = `⚠️ ${plan.error}`;
       else if (plan.team && !(await isTeam(message)))
-        answer = `Only the bug team can use \`!${command.name}\`.`;
+        answer = `🔒 Only the bug team can use \`!${command.name}\`.`;
       else
         answer = await apply(plan, issue, message);
       const said = await say(token, thread.id, answer, message.id);
@@ -417,12 +449,10 @@ async function run({ github, context, core, gh = runGh }) {
         return HELP;
       case 'status': {
         const { data: now } = await github.rest.issues.get({ ...repo, issue_number: number });
-        const labels = now.labels.map(l => (typeof l === 'string' ? l : l.name)).filter(l => l !== LABEL && l !== 'bug');
         const prs = (await github.paginate(github.rest.issues.listEventsForTimeline, { ...repo, issue_number: number, per_page: 100 }))
           .filter(e => e.event === 'cross-referenced' && e.source?.issue?.pull_request)
-          .map(e => `#${e.source.issue.number} (${e.source.issue.pull_request.merged_at ? 'merged' : e.source.issue.state})`);
-        const state = now.state === 'open' ? 'open' : `closed (${reasonText(now.state_reason)})`;
-        return `Issue #${number} is ${state}. Labels: ${labels.join(', ') || 'none'}. Pull requests: ${prs.join(', ') || 'none'}. <${now.html_url}>`;
+          .map(e => ({ number: e.source.issue.number, merged: !!e.source.issue.pull_request.merged_at, state: e.source.issue.state }));
+        return statusText(now, prs);
       }
       case 'close': {
         const why = plan.reason === 'duplicate' ? `Duplicate of #${plan.duplicateOf}` : plan.reason === 'notplanned' ? 'not planned' : 'fixed';
@@ -433,7 +463,7 @@ async function run({ github, context, core, gh = runGh }) {
         Object.assign(issue, { state: 'closed', state_reason: CLOSE_REASONS[plan.reason] }); // so step 3 has nothing to tell
         issue.body = writeMarker(issue.body, 'state', 'closed');
         await markClosed(token, readMarker(issue.body, 'post'), true);
-        return `Closed issue #${number}: ${why}.`;
+        return `${CLOSE_ICONS[plan.reason]} Closed issue **#${number}**: ${plan.reason === 'duplicate' ? `duplicate of #${plan.duplicateOf}` : why}.`;
       }
       case 'reopen':
         await github.rest.issues.createComment({ ...repo, issue_number: number, body: `Reopened from Discord by **${who}**.${note(plan.comment)}` });
@@ -441,18 +471,18 @@ async function run({ github, context, core, gh = runGh }) {
         Object.assign(issue, { state: 'open', state_reason: 'reopened' });
         issue.body = writeMarker(issue.body, 'state', 'open');
         await markClosed(token, readMarker(issue.body, 'post'), false);
-        return `Reopened issue #${number}.`;
+        return `🔄 Reopened issue **#${number}**.`;
       case 'priority': {
         const old = issue.labels.map(l => (typeof l === 'string' ? l : l.name)).filter(l => l.startsWith('priority: '));
         for (const label of old)
           await github.rest.issues.removeLabel({ ...repo, issue_number: number, name: label });
         await github.rest.issues.addLabels({ ...repo, issue_number: number, labels: [`priority: ${plan.level}`] });
         issue.labels = issue.labels.filter(l => !old.includes(typeof l === 'string' ? l : l.name)).concat([{ name: `priority: ${plan.level}` }]);
-        return `Issue #${number} has priority ${plan.level} now.`;
+        return `${PRIORITY_ICONS[plan.level]} Issue **#${number}** has priority **${plan.level}** now.`;
       }
       case 'note':
         await github.rest.issues.createComment({ ...repo, issue_number: number, body: `Note from Discord by **${who}**:${note(plan.comment)}` });
-        return `Added the note to issue #${number}.`;
+        return `📝 Added the note to issue **#${number}**.`;
     }
     return HELP;
   }
@@ -463,8 +493,8 @@ async function run({ github, context, core, gh = runGh }) {
     if (!told || told === issue.state)
       continue;
     const text = issue.state === 'closed'
-      ? `GitHub issue #${issue.number} was closed: ${reasonText(issue.state_reason)}. <${issue.html_url}>`
-      : `GitHub issue #${issue.number} was reopened. <${issue.html_url}>`;
+      ? `${CLOSE_ICONS[closeReason(issue.state_reason)]} GitHub issue **#${issue.number}** was closed: ${reasonText(issue.state_reason)}.\n<${issue.html_url}>`
+      : `🔄 GitHub issue **#${issue.number}** was reopened.\n<${issue.html_url}>`;
     const said = await say(token, postId, text);
     await markClosed(token, postId, issue.state === 'closed');
     issue.body = writeMarker(issue.body, 'state', issue.state);
@@ -489,5 +519,5 @@ async function run({ github, context, core, gh = runGh }) {
 }
 
 module.exports = {
-  run, fence, readMarker, writeMarker, postTime, fileKind, localName, filesMarkdown, newPosts, parseCommand, planCommand, isMeaningfulReply, issueTitle, issueBody, repliesComment,
+  run, fence, readMarker, writeMarker, postTime, statusText, fileKind, localName, filesMarkdown, newPosts, parseCommand, planCommand, isMeaningfulReply, issueTitle, issueBody, repliesComment,
 };

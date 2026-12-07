@@ -12,6 +12,25 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-07 — D369: slice AD9 (investigation)
+
+- **Done**: Investigate, View Round Logs (the log holder's verb and window), List Bombers, Signalers, DNA and Fingerprints, the
+  Requests Manager (`request.dm`, `request_manager.dm`) with the prayers, CentCom, Syndicate and nuke code requests and the faxes
+  to CentCom going through it (the fax's paper is held by its request now), the client login and logout hooks, the individual
+  logging panel, the Policy Panel, the Trophy Manager and the Paintings Manager. The `topic.dm` links CentComReply,
+  SyndicateReply, set_selfdestruct_code, adminmoreinfo, adminspawncookie and individuallog, and `ADMIN_FULLMONTY` with its links,
+  now also in the adminhelp lines and an admin's examine of a ghost. The LogViewer, RequestManager, Policypanel,
+  TrophyAdminPanel and PaintingAdminPanel windows in the client.
+- **Deferred** (section 291): notes, memos and the watchlist (the database), the request manager's PLAY (internet sound), the
+  trophies' load and save between rounds, the interviews' hooks. DV1012 (the windows' bounded data, the trophy path, the
+  managers deleted on close, two client layouts).
+- **Unchecked**: the windows were not opened in the real client.
+- **Review** (opus): no security finding. The individual logging panel took no default source and type (tg's `LOGSRC_CKEY`,
+  `INDIVIDUAL_ATTACK_LOG`), so three of its entry points showed no entries, and its test only checked the links; the reply test
+  passed on either outcome (now with a headset and the message the player hears); the Requests Manager window lacked tg's admin
+  theme; line citations off in `request_manager.cs` and the two managers, whose `ui_close` cited tg code that is not there; the
+  reply links dropped a ref that is no mob instead of letting the proc refuse it.
+
 ## 2026-12-07 — D369: slice AD8 (the server and round tools)
 
 - **Done**: the Game Panel (`admin.dm` `Game()` with its Spawn Panel and Duplicate Marked Datum links), the `server.dm` verbs

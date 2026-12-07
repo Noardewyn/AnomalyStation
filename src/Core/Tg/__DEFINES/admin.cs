@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M6 slice 1: a misplaced blood trail's mapping log names its place): the readable coordinates of an atom
 // (COORD, AREACOORD, Admin_Coordinates_Readable, Safe_COORD_Location); the admin links ADMIN_QUE, ADMIN_FLW, ADMIN_LOOKUP,
-// ADMIN_LOOKUPFLW, ADMIN_JMP, ADMIN_COORDJMP and ADMIN_VERBOSEJMP (silicons SI1, D326: the law rack's admin messages). The
-// other admin defines are numbers and links of the admin panel, generated or not yet used.
+// ADMIN_LOOKUPFLW, ADMIN_JMP, ADMIN_COORDJMP and ADMIN_VERBOSEJMP (D326: the law rack's admin messages); the links of
+// the player-name macro ADMIN_FULLMONTY. The other admin defines are numbers and links of the admin panel, generated or not yet used.
 
 public static partial class GlobalProcs
 {
@@ -34,6 +34,33 @@ public static partial class GlobalProcs
 
     // tg: code/__DEFINES/admin.dm:57  (gaps A1)
     public static string ADMIN_SYNDICATE_REPLY(object user) => Dm.text("(<a href='byond://?_src_=holder;[];SyndicateReply=[]'>RPLY</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
+    // tg: code/__DEFINES/admin.dm:50
+    public static string ADMIN_PP(object user) => Dm.text("(<a href='byond://?_src_=holder;[];adminplayeropts=[]'>PP</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
+    // tg: code/__DEFINES/admin.dm:52
+    public static string ADMIN_SM(object user) => Dm.text("(<a href='byond://?_src_=holder;[];subtlemessage=[]'>SM</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
+    // tg: code/__DEFINES/admin.dm:53
+    public static string ADMIN_TP(object user) => Dm.text("(<a href='byond://?_src_=holder;[];traitor=[]'>TP</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
+    // tg: code/__DEFINES/admin.dm:56
+    public static string ADMIN_CENTCOM_REPLY(object user) => Dm.text("(<a href='byond://?_src_=holder;[];CentComReply=[]'>RPLY</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
+    // tg: code/__DEFINES/admin.dm:58
+    public static string ADMIN_SC(object user) => Dm.text("(<a href='byond://?_src_=holder;[];adminspawncookie=[]'>SC</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
+    // tg: code/__DEFINES/admin.dm:62
+    public static string ADMIN_SET_SD_CODE => Dm.text("(<a href='byond://?_src_=holder;[];set_selfdestruct_code=1'>SETCODE</a>)", HrefToken(forceGlobal: TRUE));
+
+    // tg: code/__DEFINES/admin.dm:70
+    public static string ADMIN_INDIVIDUALLOG(object user) => Dm.text("(<a href='byond://?_src_=holder;[];individuallog=[]'>LOGS</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
+
+    // tg: code/__DEFINES/admin.dm:63
+    public static string ADMIN_FULLMONTY_NONAME(object user) => Dm.text("[] [] [] [] [] [] [] []", ADMIN_QUE(user), ADMIN_PP(user), ADMIN_VV(user), ADMIN_SM(user), ADMIN_FLW(user), ADMIN_TP(user), ADMIN_INDIVIDUALLOG(user), ADMIN_SMITE(user));
+
+    // tg: code/__DEFINES/admin.dm:64
+    public static string ADMIN_FULLMONTY(object user) => Dm.text("[] []", key_name_admin(user), ADMIN_FULLMONTY_NONAME(user));
 
     // tg: code/__DEFINES/admin.dm:59  (gaps A1)
     public static string ADMIN_SMITE(object user) => Dm.text("(<a href='byond://?_src_=holder;[];adminsmite=[]'>SMITE</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));

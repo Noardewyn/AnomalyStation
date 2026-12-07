@@ -4871,7 +4871,6 @@ AD7 made the Law Panel, List Law Changes and Check AI Laws, the Borg Panel, the 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/verbs/admin_newscaster.dm:72`, `:96` | `browse_rsc` of the wanted issue's and the stories' photos: the window gets the names and no picture, as the newscaster machine's | the admin newscaster | the newscaster's photo pass | `modules/admin/verbs/admin_newscaster.cs` |
-| `code/modules/paperwork/fax.dm:366` | `GLOB.requests.fax_request`, the Requests Manager's record of a fax to CentCom | a fax sent to CentCom | AD9 | `modules/paperwork/fax.cs` |
 
 ## 290. The server and round admin tools (D362 AD8, D369)
 
@@ -4886,3 +4885,14 @@ AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switch
 | `code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`) | Set Round End Sound: the round end plays no sound yet | the verb | the round end sound pass | `modules/admin/verbs/playsound.cs` |
 | `code/modules/admin/verbs/panicbunker.dm` | the panic bunker's connection check: the flags change, but a new player is not refused (it needs the living time database) | a connecting player | the database pass | `modules/admin/verbs/panicbunker.cs` |
 | `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |
+
+## 291. The investigation admin tools (D362 AD9, D369)
+
+AD9 made Investigate, View Round Logs, List Bombers, Signalers, DNA and Fingerprints, the Requests Manager (prayers, CentCom, Syndicate and nuke code requests, faxes to CentCom), the individual logging panel, the Policy Panel, the Trophy Manager and the Paintings Manager live. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/admin_investigate.dm:56` | notes, memos and the watchlist (`browse_messages`): the entry tells the admin it needs the database | Investigate | AD13 (the SQL-backed panels) | `modules/admin/admin_investigate.cs` |
+| `code/modules/requests/request_manager.dm:249` | the PLAY act of an internet sound request (`web_sound`), and the Request Internet Sound verb | the Requests Manager | AD13 (Play Internet Sound) | `modules/requests/request_manager.cs` |
+| `code/controllers/subsystem/persistence/trophies.dm` | `load_trophies`, `set_up_trophies`, `collect_trophies`: no trophy is loaded or saved between rounds | the round start and end | the persistence pass | `controllers/subsystem/persistence/trophies.cs` |
+| `code/modules/client/client_procs.dm:289`, `:633` | the interviews' login and logout hooks | a client's login and logout | the panic bunker's database pass | `modules/client/client_procs.cs` |

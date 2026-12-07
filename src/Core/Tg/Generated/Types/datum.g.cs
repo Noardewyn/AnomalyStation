@@ -4757,14 +4757,9 @@ public partial class datum_move_loop_smooth_move
 [DmPath("/datum/move_manager"), DmInert]
 public partial class datum_move_manager { }
 
-// tg: code/controllers/subsystem/persistence/trophies.dm:4
-[DmPath("/datum/trophy_data"), DmGeneratedOnly, DmInert]
-public partial class datum_trophy_data : datum
-{
-    public Type path; // tg: code/controllers/subsystem/persistence/trophies.dm:4
-    public object message; // tg: code/controllers/subsystem/persistence/trophies.dm:6
-    public object placer_key; // tg: code/controllers/subsystem/persistence/trophies.dm:8
-}
+// tg: code/controllers/subsystem/persistence/trophies.dm:4 (the vars the hand-written class does not declare)
+[DmPath("/datum/trophy_data")]
+public partial class datum_trophy_data { }
 
 // tg: code/datums/alarm.dm:100 (the var block of a hand-written class)
 [DmPath("/datum/alarm_listener")]
@@ -28101,9 +28096,9 @@ public partial class datum_outfit_editor
 [DmPath("/datum/outfit_manager")]
 public partial class datum_outfit_manager { }
 
-// tg: code/modules/admin/painting_manager.dm:8
-[DmPath("/datum/paintings_manager"), DmGeneratedOnly, DmInert]
-public partial class datum_paintings_manager : datum { }
+// tg: code/modules/admin/painting_manager.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/paintings_manager")]
+public partial class datum_paintings_manager { }
 
 // tg: code/modules/admin/poll_management.dm:9
 [DmPath("/datum/poll_question"), DmGeneratedOnly, DmInert]
@@ -28445,9 +28440,9 @@ public partial class datum_team_xeno_captive
     }
 }
 
-// tg: code/modules/admin/trophy_manager.dm:8
-[DmPath("/datum/trophy_manager"), DmGeneratedOnly, DmInert]
-public partial class datum_trophy_manager : datum { }
+// tg: code/modules/admin/trophy_manager.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/trophy_manager")]
+public partial class datum_trophy_manager { }
 
 // tg: code/modules/admin/smites/_smite.dm:4 (the var block of a hand-written class)
 [DmPath("/datum/smite")]
@@ -29223,9 +29218,9 @@ public partial class datum_ticket_history_holder : datum
     }
 }
 
-// tg: code/modules/admin/verbs/policy_panel.dm:13
-[DmPath("/datum/policy_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_policy_panel : datum { }
+// tg: code/modules/admin/verbs/policy_panel.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/policy_panel")]
+public partial class datum_policy_panel { }
 
 // tg: code/modules/admin/verbs/secrets.dm:9 (the var block of a hand-written class)
 [DmPath("/datum/secrets_menu")]
@@ -52020,35 +52015,13 @@ public partial class datum_sparring_match
     public float flubs = 2; // tg: code/modules/religion/sparring/sparring_datum.dm:17
 }
 
-// tg: code/modules/requests/request.dm:8
-[DmPath("/datum/request"), DmGeneratedOnly, DmInert]
-public partial class datum_request : datum
-{
-    public Type id; // tg: code/modules/requests/request.dm:8
-    public object req_type; // tg: code/modules/requests/request.dm:12
-    public client owner; // tg: code/modules/requests/request.dm:14
-    public object owner_ckey; // tg: code/modules/requests/request.dm:16
-    public object owner_name; // tg: code/modules/requests/request.dm:18
-    public object message; // tg: code/modules/requests/request.dm:20
-    public object additional_information; // tg: code/modules/requests/request.dm:22
-    public object timestamp; // tg: code/modules/requests/request.dm:24
-}
+// tg: code/modules/requests/request.dm:8 (the vars the hand-written class does not declare)
+[DmPath("/datum/request")]
+public partial class datum_request { }
 
-// tg: code/modules/requests/request_manager.dm:24
-[DmPath("/datum/request_manager"), DmGeneratedOnly, DmInert]
-public partial class datum_request_manager : datum
-{
-    public DmList requests; // tg: code/modules/requests/request_manager.dm:24
-    public DmList requests_by_id; // tg: code/modules/requests/request_manager.dm:26
-
-    // tg: code/modules/requests/request_manager.dm:24
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        requests = Dm.list(); // tg: code/modules/requests/request_manager.dm:24
-        requests_by_id = Dm.list(); // tg: code/modules/requests/request_manager.dm:26
-    }
-}
+// tg: code/modules/requests/request_manager.dm:24 (the vars the hand-written class does not declare)
+[DmPath("/datum/request_manager")]
+public partial class datum_request_manager { }
 
 // tg: code/modules/research/experimentor/experiments.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/experimentor_result_handler")]

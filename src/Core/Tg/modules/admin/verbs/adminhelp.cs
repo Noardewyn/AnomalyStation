@@ -398,9 +398,7 @@ public partial class datum_admin_help : datum
     {
         if (!Dm.truthy(ref_src))
             ref_src = Dm.text("[]", REF(this));
-        // ADMIN_FULLMONTY_NONAME(initiator.mob): the admin panels' links (player panel, view variables, subtle message, follow, smite;
-        // not translated): the console's commands take the key
-        string dot = "";
+        string dot = ADMIN_FULLMONTY_NONAME(initiator.mob);
         dot += Dm.text(" (<A href='byond://?_src_=holder;[];showmessageckey=[]'>NOTES</A>)", HrefToken(), initiator.ckey);
         if (Dm.eq(state, AHELP_ACTIVE))
         {

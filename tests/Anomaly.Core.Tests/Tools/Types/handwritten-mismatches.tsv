@@ -21,6 +21,7 @@
 /datum/job_department	abstract_type	override	code/modules/jobs/departments/departments.dm:3	/datum/job_department	/datum
 /datum/language/common	syllables	init	code/modules/language/common.dm:27	list(list("a", "ai", "an", "ang", "ao", "ba", "bai", "ban", "bang", "bao", "b...	null
 /datum/language/common	mutual_understanding	init	code/modules/language/common.dm:65	list(/datum/language/beachbum = 33, /datum/language/uncommon = 20)	null
+/datum/request	id	decl	code/modules/requests/request.dm:8	null	0
 /obj/item/clothing/under	armor_type	override	code/modules/clothing/under/_under.dm:11	/datum/armor/clothing_under	/datum/armor/none
 /obj/item/mecha_parts/mecha_equipment/radio	custom_materials	init	code/modules/vehicles/mecha/equipment/tools/radio.dm:7	list(/datum/material/iron = 250)	null
 /obj/item/assembly	custom_materials	init	code/modules/assembly/assembly.dm:9	list(/datum/material/iron = 10)	null

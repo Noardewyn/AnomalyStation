@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M9 slice A): the pray verb, called by the say window's Pray channel (tgui_say's delegate_speech) as the speech verbs are
-// (mob_say.cs). M10x slice A: the prayer's type, its signal and the admins' boxed message, without the requests manager
-// and the admins' links. M10 slice G5: message_centcom and message_syndicate (the communications console); gaps CM1: nuke_request.
+// The whole file but the BLACKBOX_LOG_ADMIN_VERB line: the pray verb, called by the say window's Pray channel (tgui_say's delegate_speech) as
+// the speech verbs are (mob_say.cs), and the communications console's message_centcom, message_syndicate and nuke_request.
 
 public partial class mob : atom_movable
 {
@@ -61,9 +60,10 @@ public partial class mob : atom_movable
             SSdcs._SendSignal(COMSIG_GLOB_SEND_PRAYER, Dm.list(SSdcs, this, message, prayer_type, cross, deities));
 
         object msg_tmp = message;
-        // tg: :41  GLOB.requests.pray(src.client, message, src.job == JOB_CHAPLAIN): the requests manager (the admin panels, M10+)
-        // tg: :42  ADMIN_FULLMONTY(src) and ADMIN_SC(src): the admins' links (M10+), as message_centcom's: key_name_admin names the one who prays
-        message = span_adminnotice(Dm.text("[]<b><font color=[]>[][]: </font>[]:</b> []", icon2html(cross, GLOB.admins), GLOB.prayer_type_to_font_color[prayer_type], prayer_type, Dm.truthy(Dm.length(deities)) ? Dm.text(" (to [])", english_list(deities)) : "", key_name_admin(this), span_linkify(Dm.str(message))));
+        // tg: :41
+        GLOB.requests.pray(client, message, Dm.eq(job, JOB_CHAPLAIN));
+        // tg: :42
+        message = span_adminnotice(Dm.text("[]<b><font color=[]>[][]: </font>[] []:</b> []", icon2html(cross, GLOB.admins), GLOB.prayer_type_to_font_color[prayer_type], prayer_type, Dm.truthy(Dm.length(deities)) ? Dm.text(" (to [])", english_list(deities)) : "", ADMIN_FULLMONTY(this), ADMIN_SC(this), span_linkify(Dm.str(message))));
         message = custom_boxed_message(GLOB.prayer_type_to_message_box[prayer_type] as string, message);
         foreach (client C in Dm.each<client>(GLOB.admins))
         {
@@ -88,15 +88,26 @@ public partial class mob : atom_movable
 
 public static partial class GlobalProcs
 {
+    // tg: code/modules/admin/verbs/pray.dm:58-60 and :70-72  the comms_notification preference's sound for each admin
+    private static void notify_comms_staff()
+    {
+        foreach (client staff in Dm.each<client>(GLOB.admins))
+        {
+            if (Dm.truthy(staff?.prefs?.read_preference(typeof(datum_preference_toggle_comms_notification))))
+                Dm.output_to(staff, sound(Dm.resource("sound/misc/server-ready.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
+        }
+    }
+
     /// Used by communications consoles to message CentCom
     // tg: code/modules/admin/verbs/pray.dm:54
     public static void message_centcom(object text = null, mob sender = null)
     {
         object msg = copytext_char(sanitize(text), 1, MAX_MESSAGE_LEN);
-        // tg: :56  GLOB.requests.message_centcom(sender.client, msg): the requests manager (the admin tools, M10+)
-        // tg: ADMIN_FULLMONTY(sender) and ADMIN_CENTCOM_REPLY(sender): the admins' links (M10+); key_name_admin names the sender
-        msg = span_adminnotice(Dm.text("<b><font color=orange>CENTCOM:</font>[]:</b> []", key_name_admin(sender), msg));
-        // tg: :58-60  the comms_notification preference's sound for each admin: the admins' preferences (M10+)
+        // tg: :56
+        GLOB.requests.message_centcom(sender.client, msg);
+        msg = span_adminnotice(Dm.text("<b><font color=orange>CENTCOM:</font>[] []:</b> []", ADMIN_FULLMONTY(sender), ADMIN_CENTCOM_REPLY(sender), msg));
+        // tg: :58
+        notify_comms_staff();
         to_chat(GLOB.admins, msg, type: MESSAGE_TYPE_PRAYER, confidential: TRUE);
         foreach (obj_machinery_computer_communications console in Dm.each<obj_machinery_computer_communications>(GLOB.shuttle_caller_list))
             console.override_cooldown();
@@ -107,8 +118,10 @@ public static partial class GlobalProcs
     public static void message_syndicate(object text = null, mob sender = null)
     {
         object msg = copytext_char(sanitize(text), 1, MAX_MESSAGE_LEN);
-        // tg: :68  GLOB.requests.message_syndicate(sender.client, msg): the requests manager (the admin tools, M10+)
-        msg = span_adminnotice(Dm.text("<b><font color=crimson>SYNDICATE:</font>[]:</b> []", key_name_admin(sender), msg));
+        // tg: :68
+        GLOB.requests.message_syndicate(sender.client, msg);
+        msg = span_adminnotice(Dm.text("<b><font color=crimson>SYNDICATE:</font>[] []:</b> []", ADMIN_FULLMONTY(sender), ADMIN_SYNDICATE_REPLY(sender), msg));
+        notify_comms_staff();
         to_chat(GLOB.admins, msg, type: MESSAGE_TYPE_PRAYER, confidential: TRUE);
         foreach (obj_machinery_computer_communications console in Dm.each<obj_machinery_computer_communications>(GLOB.shuttle_caller_list))
             console.override_cooldown();
@@ -119,10 +132,9 @@ public static partial class GlobalProcs
     public static void nuke_request(object text = null, mob sender = null)
     {
         object msg = copytext_char(sanitize(text), 1, MAX_MESSAGE_LEN);
-        // tg: :80  GLOB.requests.nuke_request(sender.client, msg): the requests manager (the admin tools, M10+)
-        // tg: ADMIN_FULLMONTY(sender), ADMIN_CENTCOM_REPLY(sender) and ADMIN_SET_SD_CODE: the admins' links (M10+); key_name_admin names
-        // the sender
-        msg = span_adminnotice(Dm.text("<b><font color=orange>NUKE CODE REQUEST:</font>[]:</b> []", key_name_admin(sender), msg));
+        // tg: :80
+        GLOB.requests.nuke_request(sender.client, msg);
+        msg = span_adminnotice(Dm.text("<b><font color=orange>NUKE CODE REQUEST:</font>[] [] []:</b> []", ADMIN_FULLMONTY(sender), ADMIN_CENTCOM_REPLY(sender), ADMIN_SET_SD_CODE, msg));
         foreach (client staff in Dm.each<client>(GLOB.admins))
             Dm.output_to(staff, sound(Dm.resource("sound/misc/server-ready.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         to_chat(GLOB.admins, msg, type: MESSAGE_TYPE_PRAYER, confidential: TRUE);

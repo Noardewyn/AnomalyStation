@@ -793,6 +793,159 @@ public partial class datum_admins : datum
             return null;
         }
 
+        // tg: code/modules/admin/topic.dm:858
+        else if (Dm.truthy(href_list["CentComReply"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            await usr.client.admin_headset_message(Dm.locate_ref(href_list["CentComReply"]) as mob, RADIO_CHANNEL_CENTCOM); // a ref that is no mob gets the proc's own refusal, as in tg
+        }
+
+        // tg: code/modules/admin/topic.dm:865
+        else if (Dm.truthy(href_list["SyndicateReply"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            await usr.client.admin_headset_message(Dm.locate_ref(href_list["SyndicateReply"]) as mob, RADIO_CHANNEL_SYNDICATE);
+        }
+
+        // tg: code/modules/admin/topic.dm:1031
+        else if (Dm.truthy(href_list["set_selfdestruct_code"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            string code = random_nukecode();
+            foreach (obj_machinery_nuclearbomb_selfdestruct SD in Dm.each<obj_machinery_nuclearbomb_selfdestruct>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_nuclearbomb_selfdestruct))))
+                SD.r_code = code;
+            message_admins(Dm.text("[] has set the self-destruct code to \"[]\".", key_name_admin(usr), code));
+        }
+
+        // tg: code/modules/admin/topic.dm:665
+        else if (Dm.truthy(href_list["adminmoreinfo"]))
+        {
+            var subject = Dm.locate_ref(href_list["adminmoreinfo"]) as mob;
+            if (subject == null || !Dm.@in(subject, GLOB.mob_list))
+            {
+                to_chat(usr, "This can only be used on instances of type /mob.", confidential: TRUE);
+                return null;
+            }
+
+            string location_description = "";
+            string special_role_description = "";
+            string health_description = "";
+            string gender_description = "";
+            turf position = get_turf(subject);
+
+            //Location
+            if (isturf(position))
+            {
+                if (isarea(position.loc))
+                    location_description = Dm.text("[] [], [], [] in area <b>[]</b>", subject.loc == position ? "at coordinates" : Dm.text("in [] at coordinates", position.loc), position.x, position.y, position.z, position.loc);
+                else
+                    location_description = Dm.text("[] [], [], []", subject.loc == position ? "at coordinates" : Dm.text("in [] at coordinates", subject.loc), position.x, position.y, position.z);
+            }
+
+            //Job + antagonist
+            if (subject.mind != null)
+            {
+                special_role_description = Dm.text("Role: <b>[]</b>; Antagonist: <font color='red'><b>", subject.mind.assigned_role?.title);
+
+                if (Dm.truthy(subject.mind.antag_datums))
+                {
+                    int iterable = 0;
+                    foreach (datum_antagonist role in Dm.each_cast<datum_antagonist>(subject.mind.antag_datums))
+                    {
+                        special_role_description += Dm.text("[]", role.name);
+                        iterable++;
+                        if (iterable != length(subject.mind.antag_datums))
+                            special_role_description += ", ";
+                    }
+                    special_role_description += "</b></font>";
+                }
+                else
+                    special_role_description += "None</b></font>";
+            }
+            else
+                special_role_description = "Role: <i>Mind datum missing</i> Antagonist: <i>Mind datum missing</i>";
+
+            //Health
+            if (isliving(subject))
+            {
+                var lifer = (mob_living)subject;
+                string status = null;
+                switch ((int)Dm.num(subject.stat))
+                {
+                    case STABLE:
+                        status = "Alive";
+                        break;
+                    case SOFT_CRIT:
+                        status = "<font color='orange'><b>Critical</b></font>";
+                        break;
+                    case HARD_CRIT:
+                        status = "<font color='orange'><b>Unconscious</b></font>";
+                        break;
+                    case DEAD:
+                        status = "<font color='red'><b>Dead</b></font>";
+                        break;
+                }
+                health_description = Dm.text("Status: []", status);
+                health_description += Dm.text("<br>Brute: [] - Burn: [] - Toxin: [] - Suffocation: []", lifer.get_brute_loss(), lifer.get_fire_loss(), lifer.get_tox_loss(), lifer.get_oxy_loss());
+                health_description += Dm.text("<br>Brain: [] - Stamina: []", lifer.get_organ_loss(ORGAN_SLOT_BRAIN), lifer.get_stamina_loss());
+            }
+            else
+                health_description = "This mob type has no health to speak of.";
+
+            //Gender
+            if (Dm.eq(subject.gender, MALE) || Dm.eq(subject.gender, FEMALE) || Dm.eq(subject.gender, PLURAL))
+                gender_description = Dm.text("[]", subject.gender);
+            else
+                gender_description = Dm.text("<font color='red'><b>[]</b></font>", subject.gender);
+
+            //Full Output
+            string exportable_text = Dm.text("[]<br>", span_bold(Dm.text("Info about []:", subject.name)));
+            exportable_text += Dm.text("Key - []<br>", span_bold(Dm.str(subject.key)));
+            exportable_text += Dm.text("Mob Type - []<br>", subject.GetType());
+            exportable_text += Dm.text("Gender - []<br>", gender_description);
+            exportable_text += Dm.text("[]<br>", health_description);
+            exportable_text += Dm.text("Name: [] - Real Name: [] - Mind Name: []<br>", span_bold(Dm.str(subject.name)), subject.real_name, subject.mind != null ? Dm.text("[]", subject.mind.name) : "");
+            exportable_text += Dm.text("Location is []<br>", location_description);
+            exportable_text += Dm.text("[]<br>", special_role_description);
+            exportable_text += ADMIN_FULLMONTY_NONAME(subject);
+
+            to_chat(owner, boxed_message(exportable_text), confidential: TRUE);
+        }
+
+        // tg: code/modules/admin/topic.dm:816
+        else if (Dm.truthy(href_list["adminspawncookie"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN | R_FUN)))
+                return null;
+
+            if (Dm.locate_ref(href_list["adminspawncookie"]) is not mob_living_carbon_human H)
+            {
+                to_chat(usr, "This can only be used on instances of type /mob/living/carbon/human.", confidential: TRUE);
+                return null;
+            }
+            var new_item = Dm.@new((Type)((datum_species)H.dna.species).species_cookie, H) as obj_item;
+            if (Dm.truthy(await H.put_in_hands(new_item)))
+                await H.update_held_items();
+            else
+            {
+                qdel(new_item);
+                log_admin(Dm.text("[] has their hands full, so they did not receive their [], spawned by [].", key_name(H), new_item.name, key_name(owner)));
+                message_admins(Dm.text("[] has their hands full, so they did not receive their [], spawned by [].", key_name(H), new_item.name, key_name(owner)));
+                return null;
+            }
+
+            log_admin(Dm.text("[] got their [], spawned by [].", key_name(H), new_item, key_name(owner)));
+            message_admins(Dm.text("[] got their [], spawned by [].", key_name(H), new_item, key_name(owner)));
+            // SSblackbox.record_feedback("amount", "admin_cookies_spawned", 1): the blackbox (not translated)
+            to_chat(H, span_adminnotice(Dm.text("Your prayers have been answered!! You received the <b>best []!</b>", new_item.name)), confidential: TRUE);
+            Dm.output_to(H, sound(Dm.resource("sound/effects/pray_chaplain.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
+        }
+
         // tg: code/modules/admin/topic.dm:872
         else if (Dm.truthy(href_list["HeadsetMessage"]))
         {
@@ -860,8 +1013,7 @@ public partial class datum_admins : datum
                 return null;
             }
 
-            // show_individual_logging_panel(M, href_list["log_src"], href_list["log_type"]): the individual logging page (individual_logging.dm:1)
-            Dm.Deferred("code/modules/admin/topic.dm:918", "individuallog: show_individual_logging_panel, the individual logging page (individual_logging.dm:1)");
+            await show_individual_logging_panel(M, href_list["log_src"], href_list["log_type"], usr);
         }
 
         // tg: code/modules/admin/topic.dm:920
@@ -932,7 +1084,8 @@ public partial class datum_admins : datum
             if (!Dm.truthy(check_rights(R_ADMIN)))
                 return null;
 
-            if (Dm.locate_ref(href_list["show_paper"]) is not obj_item_paper paper_to_show)
+            // only a paper marked for the admins (a fax request's, the Fax Panel's) can be named: the ref is the page's text
+            if (Dm.locate_ref(href_list["show_paper"]) is not obj_item_paper paper_to_show || !Dm.truthy(paper_to_show.request_state))
                 return null;
             await paper_to_show.ui_interact(usr);
         }
@@ -947,7 +1100,7 @@ public partial class datum_admins : datum
             {
                 if (!Dm.eq(FAX.fax_id, href_list["destination"]))
                     continue;
-                if (Dm.locate_ref(href_list["print_fax"]) is obj_item paper_to_print)
+                if (Dm.locate_ref(href_list["print_fax"]) is obj_item_paper paper_to_print && Dm.truthy(paper_to_print.request_state))
                     await FAX.receive(paper_to_print, href_list["sender_name"]);
                 return null;
             }

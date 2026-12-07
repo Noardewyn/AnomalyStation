@@ -351,6 +351,11 @@ public static class TguiInterfaces
         ["AdminPDA"] = AdminPDA.Render, // the admin's Send PDA Message window
         ["AdminFax"] = AdminFax.Render, // the admin's Fax Panel
         ["GhostPoolProtection"] = GhostPoolProtection.Render, // the admin's Ghost Pool Protection
+        ["LogViewer"] = LogViewer.Render, // the admin's View Round Logs
+        ["RequestManager"] = RequestManager.Render, // the admin's Requests Manager
+        ["Policypanel"] = Policypanel.Render, // the admin's Policy Panel
+        ["TrophyAdminPanel"] = TrophyAdminPanel.Render, // the admin's Trophy Manager
+        ["PaintingAdminPanel"] = PaintingAdminPanel.Render, // the admin's Paintings Manager
         ["SelectEquipment"] = SelectEquipment.Render, // the admin's Select Equipment
         ["OutfitManager"] = OutfitManager.Render, // the admin's custom outfit list
         ["OutfitEditor"] = OutfitEditor.Render, // the admin's outfit editor

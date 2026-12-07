@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file, gaps S3 (D298). A fax sent to CentCom or the Syndicate
-// leaves the machine as tg's does; the admins' request manager and their notification of it are Deferred leaves (admin tooling). A
+// The whole file. A fax sent to CentCom or the Syndicate
+// leaves the machine as tg's does, with its request record in the Requests Manager that holds the paper. A
 // forced fax to an area without a fax machine drops one in a supply pod (gaps P4d). The var blocks are generated; the type-level static
 // type lists are in the TgState part below.
 
@@ -391,16 +391,20 @@ public partial class obj_machinery_fax : obj_machinery
 
                 history_add("Send", @params["name"]);
 
-                // GLOB.requests.fax_request(...): the requests manager is not ported; the admins' FAX REQUEST message is.
-                // DEVIATION(DV1010): ADMIN_FULLMONTY is the lookup and follow links, and the admins' comms notification sound is not played.
-                Dm.Deferred("code/modules/paperwork/fax.dm:366", "ui_act: send_special's requests manager entry and the admins' comms notification sound");
-                Dm.append(ref GLOB.fax_request_papers, fax_paper); // what keeps the paper alive for the SHOW and PRINT links, as tg's request record does
+                // tg: :366  the request record holds the paper (the SHOW and PRINT links and acts find it there while it is in nullspace)
+                GLOB.requests.fax_request(usr.client, Dm.text("sent a fax message from []/[] to []", fax_name, fax_id, @params["name"]),
+                    Dm.list(Dm.kv("paper", fax_paper), Dm.kv("destination_id", @params["id"]), Dm.kv("sender_name", fax_name)));
                 to_chat(GLOB.admins,
                     type: MESSAGE_TYPE_PRAYER,
                     html: span_adminnotice(Dm.text("[]<b><font color=green>FAX REQUEST: </font>[]:</b> [] [] []", icon2html(this.icon, GLOB.admins),
-                        ADMIN_LOOKUPFLW(usr), span_linkify(Dm.text("sent a fax message from []/[][] to []", fax_name, fax_id, ADMIN_FLW(this), html_encode(@params["name"]))),
+                        ADMIN_FULLMONTY(usr), span_linkify(Dm.text("sent a fax message from []/[][] to []", fax_name, fax_id, ADMIN_FLW(this), html_encode(@params["name"]))),
                         ADMIN_SHOW_PAPER(fax_paper), ADMIN_PRINT_FAX(fax_paper, fax_name, @params["id"]))),
                     confidential: TRUE);
+                foreach (client staff in Dm.each<client>(GLOB.admins))
+                {
+                    if (Dm.truthy(staff?.prefs?.read_preference(typeof(datum_preference_toggle_comms_notification))))
+                        Dm.output_to(staff, sound(Dm.resource("sound/misc/server-ready.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
+                }
 
                 if (Dm.truthy(GLOB.fax_autoprinting))
                 {
@@ -858,11 +862,4 @@ public sealed partial class TgState
         typeof(obj_item_holochip),
         typeof(obj_item_stack_spacecash),
         typeof(obj_item_throwing_star));
-}
-
-public partial class datum_controller_global_vars
-{
-    // Stands in for the paper that tg's GLOB.requests.fax_request record holds (fax.dm:366) until the Requests Manager is ported:
-    // a fax sent to CentCom is in nullspace, and without a holder it would be collected before an admin clicks SHOW or PRINT.
-    public DmList fax_request_papers = Dm.list();
 }

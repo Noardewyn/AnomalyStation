@@ -174,8 +174,9 @@ public partial class client : datum
         set_right_click_menu_mode(TRUE);
 
         GLOB.ahelp_tickets.ClientLogin(this); // tg: :288 (M10x slice G6)
-        // tg: :289-290  GLOB.interviews.client_login(src); GLOB.requests.client_login(src)
-        Dm.Deferred("code/modules/client/client_procs.dm:288", "client/New: the interviews and requests of the player (admin tooling, M10+)");
+        // tg: :289-290  GLOB.interviews.client_login(src): the interviews are not translated
+        Dm.Deferred("code/modules/client/client_procs.dm:289", "client/New: the interviews of the player (the panic bunker's interview queue)");
+        GLOB.requests.client_login(this);
         //preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
         // tg: :292
         prefs = GLOB.preferences_datums[ckey] as datum_preferences;
@@ -548,9 +549,9 @@ public partial class client : datum
 
         log_access(Dm.text("Logout: []", key_name(this)));
         GLOB.ahelp_tickets.ClientLogout(this); // tg: :633 (M10x slice G6)
-        // tg: :634-636  GLOB.interviews.client_logout(src);
-        // GLOB.requests.client_logout(src); SSserver_maint.UpdateHubStatus()
-        Dm.Deferred("code/modules/client/client_procs.dm:633", "client/Destroy: the interviews and requests of the player (admin tooling, M10+) and SSserver_maint's hub status (the BYOND hub, not ported)");
+        // tg: :634-636  GLOB.interviews.client_logout(src): the interviews are not translated; SSserver_maint.UpdateHubStatus(): the BYOND hub
+        Dm.Deferred("code/modules/client/client_procs.dm:633", "client/Destroy: the interviews of the player and SSserver_maint's hub status (the BYOND hub, not ported)");
+        GLOB.requests.client_logout(this);
         if (Dm.truthy(credits))
             QDEL_LIST(credits);
         if (Dm.truthy(holder))

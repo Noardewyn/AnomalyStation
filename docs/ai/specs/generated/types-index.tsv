@@ -865,7 +865,7 @@ proc	/	icon_transformer_from_list	code/modules/asset_cache/spritesheet/batched/u
 proc	/	iconstate2appearance	code/controllers/subsystem/overlays.dm:29	icon,iconstate	yes	full	global
 proc	/	immerse_player	code/modules/admin/verbs/admin.dm:246	target,toggle,remove	no	-	global
 proc	/	inLineOfSight	code/__HELPERS/spatial_info.dm:253	X1,Y1,X2,Y2,Z,PX1,PY1,PX2,PY2	yes	full	global
-proc	/	individual_logging_panel_link	code/modules/admin/verbs/individual_logging.dm:72	M,log_type,log_src,label,selected_src,selected_type	no	-	global
+proc	/	individual_logging_panel_link	code/modules/admin/verbs/individual_logging.dm:72	M,log_type,log_src,label,selected_src,selected_type	yes	full	global
 proc	/	init_Exports	code/_globalvars/lists/cargo.dm:23		yes	full	global
 proc	/	init_ai_status_display_options	code/modules/mob/living/silicon/ai/_preferences.dm:66		yes	full	global
 proc	/	init_air_alarm_modes	code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:5		yes	full	global
@@ -1406,7 +1406,7 @@ proc	/	shell_url_scrub	code/__HELPERS/shell.dm:46	url	no	-	global
 proc	/	should_border_obj_smooth	code/__HELPERS/icon_smoothing.dm:122	border_obj,target,direction	yes	full	global
 proc	/	should_visual_organ_apply_to	code/modules/surgery/organs/external/_visual_organs.dm:52	organpath,target	yes	full	global
 proc	/	show_blueprints	code/modules/clothing/glasses/engine_goggles.dm:189	viewer,range,duration	yes	skeleton	global
-proc	/	show_individual_logging_panel	code/modules/admin/verbs/individual_logging.dm:1	M,source,type	no	-	global
+proc	/	show_individual_logging_panel	code/modules/admin/verbs/individual_logging.dm:1	M,source,type	yes	full	global
 proc	/	show_radial_menu	code/_onclick/hud/screen_objects/radial.dm:398	user,anchor,choices,uniqueid,radius,custom_check,require_near,tooltips,no_repeat_close,radial_slice_icon,autopick_single_option,button_animation_flags,click_on_hover,user_space,check_delay,display_close_button,radial_menu_offset	yes	full	global
 proc	/	show_radial_menu_persistent	code/_onclick/hud/screen_objects/radial_persistent.dm:65	user,anchor,choices,select_proc,uniqueid,radius,tooltips,radial_slice_icon,custom_check	yes	full	global
 proc	/	shuffle	code/__HELPERS/_lists.dm:688	inserted_list	yes	full	global
@@ -2861,7 +2861,7 @@ proc	/datum/controller/global_vars	InitGlobalglass_style_singletons	code/modules
 proc	/datum/controller/global_vars	InitGlobaladdictions	code/modules/reagents/withdrawal/_addiction.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalconveyors_by_id	code/modules/recycling/conveyor.dm:9		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaldisposals_animals_spawned	code/modules/recycling/disposal/bin.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalrequests	code/modules/requests/request_manager.dm:14		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalrequests	code/modules/requests/request_manager.dm:14		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalgizmo_words	code/modules/research/gizmo/gizmo_voice.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstock_part_datums_per_object	code/modules/research/stock_parts/stock_part_datum.dm:37		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstock_part_datums	code/modules/research/stock_parts/stock_part_datum.dm:40		yes	full	proc root
@@ -4295,7 +4295,7 @@ proc	/datum/controller/subsystem/persistence	load_prisoner_tattoos	code/controll
 proc	/datum/controller/subsystem/persistence	save_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:26		no	-	proc root
 proc	/datum/controller/subsystem/persistence	update_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:45	json	no	-	proc root
 proc	/datum/controller/subsystem/persistence	load_trophies	code/controllers/subsystem/persistence/trophies.dm:11		no	-	proc root
-proc	/datum/controller/subsystem/persistence	trophy_ui_data	code/controllers/subsystem/persistence/trophies.dm:52		no	-	proc root
+proc	/datum/controller/subsystem/persistence	trophy_ui_data	code/controllers/subsystem/persistence/trophies.dm:52		yes	full	proc root
 proc	/datum/controller/subsystem/persistence	set_up_trophies	code/controllers/subsystem/persistence/trophies.dm:63		no	-	proc root
 proc	/datum/controller/subsystem/persistence	collect_trophies	code/controllers/subsystem/persistence/trophies.dm:88		no	-	proc root
 proc	/datum/controller/subsystem/persistence	remove_duplicate_trophies	code/controllers/subsystem/persistence/trophies.dm:106	trophies	no	-	proc root
@@ -4514,8 +4514,8 @@ type	/datum/admin_verb/create_or_modify_area	/datum/admin_verb	code/modules/admi
 proc	/datum/admin_verb/create_or_modify_area	__avd_do_verb	code/modules/admin/admin.dm:111	user,structured_args	no	-	proc
 type	/datum/admin_verb/fax_panel	/datum/admin_verb	code/modules/admin/admin_fax_panel.dm:1	live	datum_admin_verb_fax_panel	1	0
 proc	/datum/admin_verb/fax_panel	__avd_do_verb	code/modules/admin/admin_fax_panel.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/investigate_show	/datum/admin_verb	code/modules/admin/admin_investigate.dm:15	inert	datum_admin_verb_investigate_show	0	0
-proc	/datum/admin_verb/investigate_show	__avd_do_verb	code/modules/admin/admin_investigate.dm:15	user,structured_args	no	-	proc
+type	/datum/admin_verb/investigate_show	/datum/admin_verb	code/modules/admin/admin_investigate.dm:15	live	datum_admin_verb_investigate_show	1	0
+proc	/datum/admin_verb/investigate_show	__avd_do_verb	code/modules/admin/admin_investigate.dm:15	user,structured_args	yes	full	proc
 type	/datum/admin_verb/message_pda	/datum/admin_verb	code/modules/admin/admin_pda_message.dm:2	live	datum_admin_verb_message_pda	1	0
 proc	/datum/admin_verb/message_pda	__avd_do_verb	code/modules/admin/admin_pda_message.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/admin_verb_panel	/datum/admin_verb	code/modules/admin/admin_verb_panel.dm:1	live	datum_admin_verb_admin_verb_panel	1	0
@@ -4530,18 +4530,18 @@ type	/datum/admin_verb/toggle_admin_esp	/datum/admin_verb	code/modules/admin/adm
 proc	/datum/admin_verb/toggle_admin_esp	__avd_do_verb	code/modules/admin/admin_verbs.dm:94	user,structured_args	no	-	proc
 type	/datum/admin_verb/check_antagonists	/datum/admin_verb	code/modules/admin/admin_verbs.dm:121	live	datum_admin_verb_check_antagonists	1	0
 proc	/datum/admin_verb/check_antagonists	__avd_do_verb	code/modules/admin/admin_verbs.dm:121	user,structured_args	yes	full	proc
-type	/datum/admin_verb/list_bombers	/datum/admin_verb	code/modules/admin/admin_verbs.dm:128	inert	datum_admin_verb_list_bombers	0	0
-proc	/datum/admin_verb/list_bombers	__avd_do_verb	code/modules/admin/admin_verbs.dm:128	user,structured_args	no	-	proc
-type	/datum/admin_verb/list_signalers	/datum/admin_verb	code/modules/admin/admin_verbs.dm:132	inert	datum_admin_verb_list_signalers	0	0
-proc	/datum/admin_verb/list_signalers	__avd_do_verb	code/modules/admin/admin_verbs.dm:132	user,structured_args	no	-	proc
+type	/datum/admin_verb/list_bombers	/datum/admin_verb	code/modules/admin/admin_verbs.dm:128	live	datum_admin_verb_list_bombers	1	0
+proc	/datum/admin_verb/list_bombers	__avd_do_verb	code/modules/admin/admin_verbs.dm:128	user,structured_args	yes	full	proc
+type	/datum/admin_verb/list_signalers	/datum/admin_verb	code/modules/admin/admin_verbs.dm:132	live	datum_admin_verb_list_signalers	1	0
+proc	/datum/admin_verb/list_signalers	__avd_do_verb	code/modules/admin/admin_verbs.dm:132	user,structured_args	yes	full	proc
 type	/datum/admin_verb/list_law_changes	/datum/admin_verb	code/modules/admin/admin_verbs.dm:136	live	datum_admin_verb_list_law_changes	1	0
 proc	/datum/admin_verb/list_law_changes	__avd_do_verb	code/modules/admin/admin_verbs.dm:136	user,structured_args	yes	full	proc
 type	/datum/admin_verb/show_manifest	/datum/admin_verb	code/modules/admin/admin_verbs.dm:140	live	datum_admin_verb_show_manifest	1	0
 proc	/datum/admin_verb/show_manifest	__avd_do_verb	code/modules/admin/admin_verbs.dm:140	user,structured_args	yes	full	proc
-type	/datum/admin_verb/list_dna	/datum/admin_verb	code/modules/admin/admin_verbs.dm:144	inert	datum_admin_verb_list_dna	0	0
-proc	/datum/admin_verb/list_dna	__avd_do_verb	code/modules/admin/admin_verbs.dm:144	user,structured_args	no	-	proc
-type	/datum/admin_verb/list_fingerprints	/datum/admin_verb	code/modules/admin/admin_verbs.dm:148	inert	datum_admin_verb_list_fingerprints	0	0
-proc	/datum/admin_verb/list_fingerprints	__avd_do_verb	code/modules/admin/admin_verbs.dm:148	user,structured_args	no	-	proc
+type	/datum/admin_verb/list_dna	/datum/admin_verb	code/modules/admin/admin_verbs.dm:144	live	datum_admin_verb_list_dna	1	0
+proc	/datum/admin_verb/list_dna	__avd_do_verb	code/modules/admin/admin_verbs.dm:144	user,structured_args	yes	full	proc
+type	/datum/admin_verb/list_fingerprints	/datum/admin_verb	code/modules/admin/admin_verbs.dm:148	live	datum_admin_verb_list_fingerprints	1	0
+proc	/datum/admin_verb/list_fingerprints	__avd_do_verb	code/modules/admin/admin_verbs.dm:148	user,structured_args	yes	full	proc
 type	/datum/admin_verb/ban_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:152	inert	datum_admin_verb_ban_panel	0	0
 proc	/datum/admin_verb/ban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:152	user,structured_args	no	-	proc
 type	/datum/admin_verb/unban_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:156	inert	datum_admin_verb_unban_panel	0	0
@@ -4628,16 +4628,16 @@ type	/datum/admin_verb/known_alts_panel	/datum/admin_verb	code/modules/admin/kno
 proc	/datum/admin_verb/known_alts_panel	__avd_do_verb	code/modules/admin/known_alts.dm:184	user,structured_args	no	-	proc
 type	/datum/admin_verb/outfit_manager	/datum/admin_verb	code/modules/admin/outfit_manager.dm:1	live	datum_admin_verb_outfit_manager	1	0
 proc	/datum/admin_verb/outfit_manager	__avd_do_verb	code/modules/admin/outfit_manager.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/painting_manager	/datum/admin_verb	code/modules/admin/painting_manager.dm:1	inert	datum_admin_verb_painting_manager	0	0
-proc	/datum/admin_verb/painting_manager	__avd_do_verb	code/modules/admin/painting_manager.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/painting_manager	/datum/admin_verb	code/modules/admin/painting_manager.dm:1	live	datum_admin_verb_painting_manager	1	0
+proc	/datum/admin_verb/painting_manager	__avd_do_verb	code/modules/admin/painting_manager.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/edit_admin_permissions	/datum/admin_verb	code/modules/admin/permissionedit.dm:2	inert	datum_admin_verb_edit_admin_permissions	0	0
 proc	/datum/admin_verb/edit_admin_permissions	__avd_do_verb	code/modules/admin/permissionedit.dm:2	user,structured_args	no	-	proc
 type	/datum/admin_verb/panel_sticky_ban	/datum/admin_verb	code/modules/admin/stickyban.dm:484	inert	datum_admin_verb_panel_sticky_ban	0	0
 proc	/datum/admin_verb/panel_sticky_ban	__avd_do_verb	code/modules/admin/stickyban.dm:484	user,structured_args	no	-	proc
 type	/datum/admin_verb/display_tags	/datum/admin_verb	code/modules/admin/tag.dm:55	live	datum_admin_verb_display_tags	1	0
 proc	/datum/admin_verb/display_tags	__avd_do_verb	code/modules/admin/tag.dm:55	user,structured_args	yes	full	proc
-type	/datum/admin_verb/trophy_manager	/datum/admin_verb	code/modules/admin/trophy_manager.dm:1	inert	datum_admin_verb_trophy_manager	0	0
-proc	/datum/admin_verb/trophy_manager	__avd_do_verb	code/modules/admin/trophy_manager.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/trophy_manager	/datum/admin_verb	code/modules/admin/trophy_manager.dm:1	live	datum_admin_verb_trophy_manager	1	0
+proc	/datum/admin_verb/trophy_manager	__avd_do_verb	code/modules/admin/trophy_manager.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/whitelist_player	/datum/admin_verb	code/modules/admin/whitelist.dm:22	inert	datum_admin_verb_whitelist_player	0	0
 proc	/datum/admin_verb/whitelist_player	__avd_do_verb	code/modules/admin/whitelist.dm:22	user,structured_args	no	-	proc
 proc	/datum/admin_verb/whitelist_player	__avd_check_should_exist	code/modules/admin/whitelist.dm:38		no	-	proc
@@ -4981,16 +4981,16 @@ type	/datum/admin_verb/set_round_end_sound	/datum/admin_verb	code/modules/admin/
 proc	/datum/admin_verb/set_round_end_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:207	user,structured_args	no	-	proc
 type	/datum/admin_verb/stop_sounds	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:219	live	datum_admin_verb_stop_sounds	1	0
 proc	/datum/admin_verb/stop_sounds	__avd_do_verb	code/modules/admin/verbs/playsound.dm:219	user,structured_args	yes	full	proc
-type	/datum/admin_verb/policy_panel	/datum/admin_verb	code/modules/admin/verbs/policy_panel.dm:1	inert	datum_admin_verb_policy_panel	0	0
-proc	/datum/admin_verb/policy_panel	__avd_do_verb	code/modules/admin/verbs/policy_panel.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/policy_panel	/datum/admin_verb	code/modules/admin/verbs/policy_panel.dm:1	live	datum_admin_verb_policy_panel	1	0
+proc	/datum/admin_verb/policy_panel	__avd_do_verb	code/modules/admin/verbs/policy_panel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/possess	/datum/admin_verb	code/modules/admin/verbs/possess.dm:2	inert	datum_admin_verb_possess	0	0
 proc	/datum/admin_verb/possess	__avd_do_verb	code/modules/admin/verbs/possess.dm:2	user,structured_args	no	-	proc
 type	/datum/admin_verb/release	/datum/admin_verb	code/modules/admin/verbs/possess.dm:20	inert	datum_admin_verb_release	0	0
 proc	/datum/admin_verb/release	__avd_do_verb	code/modules/admin/verbs/possess.dm:20	user,structured_args	no	-	proc
 type	/datum/admin_verb/reestablish_db_connection	/datum/admin_verb	code/modules/admin/verbs/reestablish_db_connection.dm:1	inert	datum_admin_verb_reestablish_db_connection	0	0
 proc	/datum/admin_verb/reestablish_db_connection	__avd_do_verb	code/modules/admin/verbs/reestablish_db_connection.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/requests	/datum/admin_verb	code/modules/admin/verbs/requests.dm:2	inert	datum_admin_verb_requests	0	0
-proc	/datum/admin_verb/requests	__avd_do_verb	code/modules/admin/verbs/requests.dm:2	user,structured_args	no	-	proc
+type	/datum/admin_verb/requests	/datum/admin_verb	code/modules/admin/verbs/requests.dm:2	live	datum_admin_verb_requests	1	0
+proc	/datum/admin_verb/requests	__avd_do_verb	code/modules/admin/verbs/requests.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/secrets	/datum/admin_verb	code/modules/admin/verbs/secrets.dm:3	live	datum_admin_verb_secrets	1	0
 proc	/datum/admin_verb/secrets	__avd_do_verb	code/modules/admin/verbs/secrets.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/select_equipment	/datum/admin_verb	code/modules/admin/verbs/selectequipment.dm:1	live	datum_admin_verb_select_equipment	1	0
@@ -5055,8 +5055,8 @@ type	/datum/admin_verb/fishing_calculator	/datum/admin_verb	code/modules/fishing
 proc	/datum/admin_verb/fishing_calculator	__avd_do_verb	code/modules/fishing/admin.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_lobby_transparency	/datum/admin_verb	code/modules/lobby_menu/lobby_menu.dm:25	inert	datum_admin_verb_toggle_lobby_transparency	0	0
 proc	/datum/admin_verb/toggle_lobby_transparency	__avd_do_verb	code/modules/lobby_menu/lobby_menu.dm:25	user,structured_args	no	-	proc
-type	/datum/admin_verb/log_viewer_new	/datum/admin_verb	code/modules/logging/log_holder.dm:35	inert	datum_admin_verb_log_viewer_new	0	0
-proc	/datum/admin_verb/log_viewer_new	__avd_do_verb	code/modules/logging/log_holder.dm:35	user,structured_args	no	-	proc
+type	/datum/admin_verb/log_viewer_new	/datum/admin_verb	code/modules/logging/log_holder.dm:35	live	datum_admin_verb_log_viewer_new	1	0
+proc	/datum/admin_verb/log_viewer_new	__avd_do_verb	code/modules/logging/log_holder.dm:35	user,structured_args	yes	full	proc
 type	/datum/admin_verb/makepAI	/datum/admin_verb	code/modules/pai/debug.dm:1	inert	datum_admin_verb_makepAI	0	0
 proc	/datum/admin_verb/makepAI	__avd_do_verb	code/modules/pai/debug.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/debug_nature_map_generator	/datum/admin_verb	code/modules/procedural_mapping/mapGenerator.dm:139	inert	datum_admin_verb_debug_nature_map_generator	0	0
@@ -9863,9 +9863,9 @@ proc	/datum/move_manager	move_disposals	code/controllers/subsystem/movement/move
 proc	/datum/move_manager	smooth_move	code/controllers/subsystem/movement/movement_types.dm:1003	moving,angle,delay,timeout,subsystem,priority,flags,extra_info	yes	full	proc root
 proc	/datum/move_manager	add_to_loop	code/datums/move_manager.dm:28	thing_to_add,subsystem,loop_type,priority,flags,extra_info	yes	full	proc root
 proc	/datum/move_manager	processing_on	code/datums/move_manager.dm:37	packet_owner,subsystem	yes	full	proc root
-type	/datum/trophy_data	/datum	code/controllers/subsystem/persistence/trophies.dm:4	inert	datum_trophy_data	0	0
-proc	/datum/trophy_data	load_from_json	code/controllers/subsystem/persistence/trophies.dm:38	json_data	no	-	proc root
-proc	/datum/trophy_data	to_json	code/controllers/subsystem/persistence/trophies.dm:43		no	-	proc root
+type	/datum/trophy_data	/datum	code/controllers/subsystem/persistence/trophies.dm:4	live	datum_trophy_data	1	0
+proc	/datum/trophy_data	load_from_json	code/controllers/subsystem/persistence/trophies.dm:38	json_data	yes	full	proc root
+proc	/datum/trophy_data	to_json	code/controllers/subsystem/persistence/trophies.dm:43		yes	full	proc root
 type	/datum/alarm_handler	/datum	code/datums/alarm.dm:17	base	datum_alarm_handler	1	0
 proc	/datum/alarm_handler	New	code/datums/alarm.dm:21	source_atom	yes	full	proc
 proc	/datum/alarm_handler	Destroy	code/datums/alarm.dm:29		yes	full	proc
@@ -33306,11 +33306,11 @@ proc	/datum/admins	makeERTTemplateModified	code/modules/admin/verbs/ert.dm:9	set
 proc	/datum/admins	equipAntagOnDummy	code/modules/admin/verbs/ert.dm:27	mannequin,antag	no	-	proc root
 proc	/datum/admins	makeERTPreviewIcon	code/modules/admin/verbs/ert.dm:34	settings	no	-	proc root
 proc	/datum/admins	make_emergency_response_team	code/modules/admin/verbs/ert.dm:74	ertemplate	yes	full	proc root
-proc	/datum/admins	list_bombers	code/modules/admin/verbs/list_exposer.dm:3		no	-	proc root
-proc	/datum/admins	list_signalers	code/modules/admin/verbs/list_exposer.dm:12		no	-	proc root
+proc	/datum/admins	list_bombers	code/modules/admin/verbs/list_exposer.dm:3		yes	full	proc root
+proc	/datum/admins	list_signalers	code/modules/admin/verbs/list_exposer.dm:12		yes	full	proc root
 proc	/datum/admins	list_law_changes	code/modules/admin/verbs/list_exposer.dm:21		yes	full	proc root
-proc	/datum/admins	list_dna	code/modules/admin/verbs/list_exposer.dm:33		no	-	proc root
-proc	/datum/admins	list_fingerprints	code/modules/admin/verbs/list_exposer.dm:46		no	-	proc root
+proc	/datum/admins	list_dna	code/modules/admin/verbs/list_exposer.dm:33		yes	full	proc root
+proc	/datum/admins	list_fingerprints	code/modules/admin/verbs/list_exposer.dm:46		yes	full	proc root
 proc	/datum/admins	show_manifest	code/modules/admin/verbs/list_exposer.dm:59		yes	full	proc root
 proc	/datum/admins	output_ai_laws	code/modules/admin/verbs/list_exposer.dm:65		yes	full	proc root
 proc	/datum/admins	handle_marked_del	code/modules/admin/view_variables/mark_datum.dm:17	source	yes	full	proc root
@@ -33422,12 +33422,12 @@ proc	/datum/outfit_manager	ui_interact	code/modules/admin/outfit_manager.dm:10	u
 proc	/datum/outfit_manager	entry	code/modules/admin/outfit_manager.dm:16	outfit	yes	full	proc root
 proc	/datum/outfit_manager	ui_data	code/modules/admin/outfit_manager.dm:26	user	yes	full	proc
 proc	/datum/outfit_manager	ui_act	code/modules/admin/outfit_manager.dm:36	action,params,ui,state	yes	full	proc
-type	/datum/paintings_manager	/datum	code/modules/admin/painting_manager.dm:8	inert	datum_paintings_manager	0	0
-proc	/datum/paintings_manager	ui_state	code/modules/admin/painting_manager.dm:8	user	no	-	proc
-proc	/datum/paintings_manager	ui_interact	code/modules/admin/painting_manager.dm:11	user,ui	no	-	proc
-proc	/datum/paintings_manager	ui_assets	code/modules/admin/painting_manager.dm:17	user	no	-	proc
-proc	/datum/paintings_manager	ui_data	code/modules/admin/painting_manager.dm:22	user	no	-	proc
-proc	/datum/paintings_manager	ui_act	code/modules/admin/painting_manager.dm:26	action,params,ui,state	no	-	proc
+type	/datum/paintings_manager	/datum	code/modules/admin/painting_manager.dm:8	live	datum_paintings_manager	1	0
+proc	/datum/paintings_manager	ui_state	code/modules/admin/painting_manager.dm:8	user	yes	full	proc
+proc	/datum/paintings_manager	ui_interact	code/modules/admin/painting_manager.dm:11	user,ui	yes	full	proc
+proc	/datum/paintings_manager	ui_assets	code/modules/admin/painting_manager.dm:17	user	yes	full	proc
+proc	/datum/paintings_manager	ui_data	code/modules/admin/painting_manager.dm:22	user	yes	full	proc
+proc	/datum/paintings_manager	ui_act	code/modules/admin/painting_manager.dm:26	action,params,ui,state	yes	full	proc
 type	/datum/poll_question	/datum	code/modules/admin/poll_management.dm:9	inert	datum_poll_question	0	0
 proc	/datum/poll_question	New	code/modules/admin/poll_management.dm:324	id,polltype,starttime,endtime,question,subtitle,adminonly,multiplechoiceoptions,dontshow,allow_revoting,vote_count,creator,future,dbload	no	-	proc
 proc	/datum/poll_question	Destroy	code/modules/admin/poll_management.dm:341		no	-	proc
@@ -33561,11 +33561,11 @@ proc	/datum/team/xeno	roundend_report	code/modules/antagonists/xeno/xeno.dm:12		
 type	/datum/team/xeno/captive	/datum/team/xeno	code/modules/antagonists/xeno/xeno.dm:102	live	datum_team_xeno_captive	1	0
 proc	/datum/team/xeno/captive	roundend_report	code/modules/antagonists/xeno/xeno.dm:106		yes	full	proc
 proc	/datum/team/xeno/captive	check_captivity	code/modules/antagonists/xeno/xeno.dm:144	captive_alien	yes	full	proc root
-type	/datum/trophy_manager	/datum	code/modules/admin/trophy_manager.dm:8	inert	datum_trophy_manager	0	0
-proc	/datum/trophy_manager	ui_state	code/modules/admin/trophy_manager.dm:8	user	no	-	proc
-proc	/datum/trophy_manager	ui_interact	code/modules/admin/trophy_manager.dm:11	user,ui	no	-	proc
-proc	/datum/trophy_manager	ui_data	code/modules/admin/trophy_manager.dm:17	user	no	-	proc
-proc	/datum/trophy_manager	ui_act	code/modules/admin/trophy_manager.dm:22	action,params,ui,state	no	-	proc
+type	/datum/trophy_manager	/datum	code/modules/admin/trophy_manager.dm:8	live	datum_trophy_manager	1	0
+proc	/datum/trophy_manager	ui_state	code/modules/admin/trophy_manager.dm:8	user	yes	full	proc
+proc	/datum/trophy_manager	ui_interact	code/modules/admin/trophy_manager.dm:11	user,ui	yes	full	proc
+proc	/datum/trophy_manager	ui_data	code/modules/admin/trophy_manager.dm:17	user	yes	full	proc
+proc	/datum/trophy_manager	ui_act	code/modules/admin/trophy_manager.dm:22	action,params,ui,state	yes	full	proc
 type	/datum/smite	/datum	code/modules/admin/smites/_smite.dm:4	live	datum_smite	1	0
 proc	/datum/smite	configure	code/modules/admin/smites/_smite.dm:13	user	yes	full	proc root
 proc	/datum/smite	do_effect	code/modules/admin/smites/_smite.dm:16	user,target	yes	full	proc root
@@ -33853,11 +33853,11 @@ proc	/datum/ticket_history_holder	ui_state	code/modules/admin/verbs/player_ticke
 proc	/datum/ticket_history_holder	ui_static_data	code/modules/admin/verbs/player_ticket_history.dm:120	user	no	-	proc
 proc	/datum/ticket_history_holder	ui_act	code/modules/admin/verbs/player_ticket_history.dm:161	action,params,ui,state	no	-	proc
 proc	/datum/ticket_history_holder	ui_interact	code/modules/admin/verbs/player_ticket_history.dm:185	user,ui	no	-	proc
-type	/datum/policy_panel	/datum	code/modules/admin/verbs/policy_panel.dm:13	inert	datum_policy_panel	0	0
-proc	/datum/policy_panel	ui_interact	code/modules/admin/verbs/policy_panel.dm:13	user,ui	no	-	proc
-proc	/datum/policy_panel	ui_state	code/modules/admin/verbs/policy_panel.dm:19	user	no	-	proc
-proc	/datum/policy_panel	ui_close	code/modules/admin/verbs/policy_panel.dm:22	user	no	-	proc
-proc	/datum/policy_panel	ui_static_data	code/modules/admin/verbs/policy_panel.dm:25	user	no	-	proc
+type	/datum/policy_panel	/datum	code/modules/admin/verbs/policy_panel.dm:13	live	datum_policy_panel	1	0
+proc	/datum/policy_panel	ui_interact	code/modules/admin/verbs/policy_panel.dm:13	user,ui	yes	full	proc
+proc	/datum/policy_panel	ui_state	code/modules/admin/verbs/policy_panel.dm:19	user	yes	full	proc
+proc	/datum/policy_panel	ui_close	code/modules/admin/verbs/policy_panel.dm:22	user	yes	full	proc
+proc	/datum/policy_panel	ui_static_data	code/modules/admin/verbs/policy_panel.dm:25	user	yes	full	proc
 type	/datum/secrets_menu	/datum	code/modules/admin/verbs/secrets.dm:9	live	datum_secrets_menu	1	0
 proc	/datum/secrets_menu	New	code/modules/admin/verbs/secrets.dm:13	user	yes	full	proc
 proc	/datum/secrets_menu	ui_state	code/modules/admin/verbs/secrets.dm:24	user	yes	full	proc
@@ -44091,12 +44091,12 @@ proc	/datum/log_holder	vv_edit_var	code/modules/logging/log_holder.dm:33	var_nam
 proc	/datum/log_holder	CanProcCall	code/modules/logging/log_holder.dm:33	procname	no	-	proc
 proc	/datum/log_holder	Read	code/modules/logging/log_holder.dm:33	savefile	no	-	proc
 proc	/datum/log_holder	Write	code/modules/logging/log_holder.dm:33	savefile	no	-	proc
-proc	/datum/log_holder	ui_interact	code/modules/logging/log_holder.dm:38	user,ui	no	-	proc
-proc	/datum/log_holder	ui_state	code/modules/logging/log_holder.dm:45	user	no	-	proc
-proc	/datum/log_holder	ui_static_data	code/modules/logging/log_holder.dm:48	user	no	-	proc
-proc	/datum/log_holder	ui_data	code/modules/logging/log_holder.dm:68	user	no	-	proc
+proc	/datum/log_holder	ui_interact	code/modules/logging/log_holder.dm:38	user,ui	yes	full	proc
+proc	/datum/log_holder	ui_state	code/modules/logging/log_holder.dm:45	user	yes	full	proc
+proc	/datum/log_holder	ui_static_data	code/modules/logging/log_holder.dm:48	user	yes	full	proc
+proc	/datum/log_holder	ui_data	code/modules/logging/log_holder.dm:68	user	yes	full	proc
 proc	/datum/log_holder	cache_ui_data	code/modules/logging/log_holder.dm:73		yes	full	proc root
-proc	/datum/log_holder	ui_act	code/modules/logging/log_holder.dm:99	action,params,ui,state	no	-	proc
+proc	/datum/log_holder	ui_act	code/modules/logging/log_holder.dm:99	action,params,ui,state	yes	full	proc
 proc	/datum/log_holder	init_logging	code/modules/logging/log_holder.dm:113		yes	full	proc root
 proc	/datum/log_holder	shutdown_logging	code/modules/logging/log_holder.dm:158		yes	full	proc root
 proc	/datum/log_holder	assemble_log_category_tree	code/modules/logging/log_holder.dm:164		yes	full	proc root
@@ -46927,23 +46927,23 @@ proc	/datum/sparring_match	cleanup_sparring_match	code/modules/religion/sparring
 proc	/datum/sparring_match	end_match	code/modules/religion/sparring/sparring_datum.dm:246	winner,loser,violation_victory	yes	full	proc root
 proc	/datum/sparring_match	win	code/modules/religion/sparring/sparring_datum.dm:260	winner,loser,violation_victory	yes	full	proc root
 proc	/datum/sparring_match	lose	code/modules/religion/sparring/sparring_datum.dm:276	loser,winner	yes	full	proc root
-type	/datum/request	/datum	code/modules/requests/request.dm:8	inert	datum_request	0	0
-proc	/datum/request	New	code/modules/requests/request.dm:26	requestee,type,request,additional_info	no	-	proc
-type	/datum/request_manager	/datum	code/modules/requests/request_manager.dm:24	inert	datum_request_manager	0	0
-proc	/datum/request_manager	Destroy	code/modules/requests/request_manager.dm:28	force	no	-	proc
-proc	/datum/request_manager	client_login	code/modules/requests/request_manager.dm:39	C	no	-	proc root
-proc	/datum/request_manager	client_logout	code/modules/requests/request_manager.dm:52	C	no	-	proc root
-proc	/datum/request_manager	pray	code/modules/requests/request_manager.dm:66	C,message,is_chaplain	no	-	proc root
-proc	/datum/request_manager	message_centcom	code/modules/requests/request_manager.dm:79	C,message	no	-	proc root
-proc	/datum/request_manager	message_syndicate	code/modules/requests/request_manager.dm:89	C,message	no	-	proc root
-proc	/datum/request_manager	nuke_request	code/modules/requests/request_manager.dm:99	C,message	no	-	proc root
-proc	/datum/request_manager	fax_request	code/modules/requests/request_manager.dm:109	requester,message,additional_info	no	-	proc root
-proc	/datum/request_manager	music_request	code/modules/requests/request_manager.dm:120	requester,message	no	-	proc root
-proc	/datum/request_manager	request_for_client	code/modules/requests/request_manager.dm:131	C,type,message,additional_info	no	-	proc root
-proc	/datum/request_manager	ui_interact	code/modules/requests/request_manager.dm:139	user,ui	no	-	proc
-proc	/datum/request_manager	ui_state	code/modules/requests/request_manager.dm:145	user	no	-	proc
-proc	/datum/request_manager	ui_act	code/modules/requests/request_manager.dm:148	action,params,ui,state	no	-	proc
-proc	/datum/request_manager	ui_data	code/modules/requests/request_manager.dm:260	user	no	-	proc
+type	/datum/request	/datum	code/modules/requests/request.dm:8	live	datum_request	1	0
+proc	/datum/request	New	code/modules/requests/request.dm:26	requestee,type,request,additional_info	yes	full	proc
+type	/datum/request_manager	/datum	code/modules/requests/request_manager.dm:24	live	datum_request_manager	1	0
+proc	/datum/request_manager	Destroy	code/modules/requests/request_manager.dm:28	force	yes	full	proc
+proc	/datum/request_manager	client_login	code/modules/requests/request_manager.dm:39	C	yes	full	proc root
+proc	/datum/request_manager	client_logout	code/modules/requests/request_manager.dm:52	C	yes	full	proc root
+proc	/datum/request_manager	pray	code/modules/requests/request_manager.dm:66	C,message,is_chaplain	yes	full	proc root
+proc	/datum/request_manager	message_centcom	code/modules/requests/request_manager.dm:79	C,message	yes	full	proc root
+proc	/datum/request_manager	message_syndicate	code/modules/requests/request_manager.dm:89	C,message	yes	full	proc root
+proc	/datum/request_manager	nuke_request	code/modules/requests/request_manager.dm:99	C,message	yes	full	proc root
+proc	/datum/request_manager	fax_request	code/modules/requests/request_manager.dm:109	requester,message,additional_info	yes	full	proc root
+proc	/datum/request_manager	music_request	code/modules/requests/request_manager.dm:120	requester,message	yes	full	proc root
+proc	/datum/request_manager	request_for_client	code/modules/requests/request_manager.dm:131	C,type,message,additional_info	yes	full	proc root
+proc	/datum/request_manager	ui_interact	code/modules/requests/request_manager.dm:139	user,ui	yes	full	proc
+proc	/datum/request_manager	ui_state	code/modules/requests/request_manager.dm:145	user	yes	full	proc
+proc	/datum/request_manager	ui_act	code/modules/requests/request_manager.dm:148	action,params,ui,state	yes	full	proc
+proc	/datum/request_manager	ui_data	code/modules/requests/request_manager.dm:260	user	yes	full	proc
 type	/datum/experimentor_result_handler	/datum	code/modules/research/experimentor/experiments.dm:3	live	datum_experimentor_result_handler	1	0
 proc	/datum/experimentor_result_handler	execute	code/modules/research/experimentor/experiments.dm:19	machine,exp_on	yes	full	proc root
 proc	/datum/experimentor_result_handler	handle_critical	code/modules/research/experimentor/experiments.dm:30	machine,exp_on	yes	full	proc root

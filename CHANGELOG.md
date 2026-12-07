@@ -25,6 +25,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's Summon ERT, shuttle verbs, the Shuttle Manipulator and the CentCom supply pod launcher with its Supply Pod smite.
 - Admins get tg's Law Panel, Borg Panel, PDA messages, Fax Panel and the CentCom newscaster; faxes sent to CentCom reach the admins.
 - Admins get tg's Game Panel, server verbs, Manage Job Slots, lag switches, panic bunker, ghost pool protection and the admin sound verbs.
+- Admins get tg's Requests Manager for prayers, CentCom messages and faxes, Investigate, the round log viewer, and the policy, trophy and painting panels.
 
 ### Fixed
 

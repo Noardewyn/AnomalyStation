@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/logging/log_holder.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -9,11 +10,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: everything translated except the admin log viewer: ADMIN_VERB(log_viewer_new) (:35, admin verbs, rules 13) and the
-// tgui procs ui_interact, ui_state, ui_static_data, ui_data and ui_act (:38-111), not declared because their /datum roots
-// in tgui are not translated (rules 13); cache_ui_data, which only they call, is translated. GENERAL_PROTECT_DATUM
-// (/datum/log_holder) (:33, __DEFINES/_protect.dm:3) adds the VV and savefile guards can_vv_get, vv_edit_var,
-// CanProcCall, Read and Write: not translated (VV and savefiles, rules 13; their roots are not declared).
+// PARTIAL: everything translated except GENERAL_PROTECT_DATUM (/datum/log_holder) (:33, __DEFINES/_protect.dm:3), which adds the VV and
+// savefile guards can_vv_get, vv_edit_var, CanProcCall, Read and Write: not translated (VV and savefiles, rules 13; their roots are not
+// declared). The admin log viewer (the View Round Logs verb and the tgui procs) is the whole of :35-111. DEVIATION(DV1012): the window gets the
+// newest LOG_VIEWER_ENTRIES entries of each category and LOG_VIEWER_TOTAL_ENTRIES in all, not every cached entry: a window's data has a
+// wire cap (Limits.MaxUiValues) and a window over it is dropped; each category's entry_count still counts them all.
 
 // tg: code/modules/logging/log_holder.dm:1  GLOBAL_REAL(logger, /datum/log_holder)
 public sealed partial class TgState
@@ -112,10 +113,88 @@ public partial class datum_log_holder : datum
     private static ref DmList assemble_log_category_tree__category_tree => ref TgState.Current.datum_log_holder__assemble_log_category_tree__category_tree;
     private static ref object get_recovery_file_for__cache => ref TgState.Current.datum_log_holder__get_recovery_file_for__cache;
 
+    /// <summary>The newest entries of one category the viewer's window gets.</summary>
+    private const int LOG_VIEWER_ENTRIES = 100;
+
+    /// <summary>The most entries the viewer's window gets in all.</summary>
+    private const int LOG_VIEWER_TOTAL_ENTRIES = 3000;
+
+    // tg: code/modules/logging/log_holder.dm:35  ADMIN_VERB(log_viewer_new, R_ADMIN, "View Round Logs", ...): the verb's body
+    // (the verb class is in this file's end)
+
+    // tg: code/modules/logging/log_holder.dm:38
+    public override async DmTask<object> ui_interact(mob user = null, datum_tgui ui = null, params object[] __extra)
+    {
+        ui = await SStgui.try_update_ui(user, this, ui) as datum_tgui;
+        if (ui == null)
+        {
+            ui = Dm.@new<datum_tgui>(user, this, "LogViewer");
+            ui.set_autoupdate(FALSE);
+            await ui.open();
+        }
+        return null;
+    }
+
+    // tg: code/modules/logging/log_holder.dm:45
+    public override object ui_state(mob user = null) => ADMIN_STATE(R_ADMIN);
+
+    // tg: code/modules/logging/log_holder.dm:48
+    public override async DmTask<object> ui_static_data(mob user = null)
+    {
+        await DmTask.CompletedTask;
+        DmList data = Dm.list(Dm.kv("round_id", GLOB.round_id), Dm.kv("logging_start_timestamp", logging_start_timestamp));
+
+        DmList tree = Dm.list();
+        data["tree"] = tree;
+        DmList enabled_categories = Dm.list();
+        foreach (object enabled in Dm.each(log_categories))
+            enabled_categories.Add(enabled);
+        tree["enabled"] = enabled_categories;
+
+        DmList disabled_categories = Dm.list();
+        foreach (object disabled in Dm.each(this.disabled_categories))
+            disabled_categories.Add(disabled);
+        tree["disabled"] = disabled_categories;
+
+        return data;
+    }
+
+    // tg: code/modules/logging/log_holder.dm:67
+    public override async DmTask<object> ui_data(mob user = null)
+    {
+        await DmTask.CompletedTask;
+        if (!Dm.truthy(last_data_update) || (world.time - last_data_update) > LOG_UPDATE_TIMEOUT)
+            cache_ui_data();
+        return data_cache;
+    }
+
+    // tg: code/modules/logging/log_holder.dm:98
+    public override async DmTask<object> ui_act(object action = null, DmList @params = null, datum_tgui ui = null, datum_ui_state state = null)
+    {
+        object dot = await base.ui_act(action, @params, ui, state);
+        if (Dm.truthy(dot))
+            return dot;
+        if (!Dm.truthy(check_rights_for(ui.user.client, R_ADMIN)))
+            return null;
+
+        switch (Dm.str(action))
+        {
+            case "refresh":
+                cache_ui_data();
+                SStgui.update_uis(this);
+                return TRUE;
+            default:
+                stack_trace(Dm.text("unknown ui_act action [] for []", action, GetType()), "code/modules/logging/log_holder.dm", 108);
+                break;
+        }
+        return null;
+    }
+
     // tg: code/modules/logging/log_holder.dm:73
     public virtual void cache_ui_data()
     {
         DmList category_map = Dm.list();
+        int sent = 0;
         foreach (object category__it in Dm.each(log_categories))
         {
             object category = category__it;
@@ -123,8 +202,14 @@ public partial class datum_log_holder : datum
             DmList category_data = Dm.list();
 
             DmList entries = Dm.list();
-            foreach (datum_log_entry entry in Dm.each_cast<datum_log_entry>(((datum_log_category)category).entries))
+            DmList all_entries = ((datum_log_category)category).entries;
+            int first = Math.Max(0, (int)length(all_entries) - LOG_VIEWER_ENTRIES);
+            int index = 0;
+            foreach (datum_log_entry entry in Dm.each_cast<datum_log_entry>(all_entries))
             {
+                if (index++ < first || sent >= LOG_VIEWER_TOTAL_ENTRIES)
+                    continue;
+                sent++;
                 Dm.append(ref entries, Dm.list(Dm.list(
                     Dm.kv("id", entry.id),
                     Dm.kv("message", entry.message),
@@ -471,5 +556,14 @@ public partial class datum_log_holder : datum
         }
 
         return jsonified_list;
+    }
+}
+
+// tg: code/modules/logging/log_holder.dm:35  ADMIN_VERB(log_viewer_new, R_ADMIN, "View Round Logs", "View the rounds logs.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_log_viewer_new : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await logger.ui_interact(user.mob);
     }
 }

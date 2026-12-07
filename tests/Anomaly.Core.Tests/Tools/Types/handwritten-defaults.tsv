@@ -651,6 +651,9 @@
 /datum/timedevent	bucket_joined	decl	code/controllers/subsystem/timer.dm:387	{"K":"num","N":0}
 /datum/timedevent	bucket_pos	decl	code/controllers/subsystem/timer.dm:389	{"K":"num","N":-1}
 /datum/move_loop	controller	decl	code/controllers/subsystem/movement/movement_types.dm:6	{"K":"null","N":0}
+/datum/trophy_data	path	decl	code/controllers/subsystem/persistence/trophies.dm:4	{"K":"null","N":0}
+/datum/trophy_data	message	decl	code/controllers/subsystem/persistence/trophies.dm:6	{"K":"null","N":0}
+/datum/trophy_data	placer_key	decl	code/controllers/subsystem/persistence/trophies.dm:8	{"K":"null","N":0}
 /datum/alarm_handler	sent_alarms	decl	code/datums/alarm.dm:17	{"K":"null","N":0}
 /datum/alarm_handler	source_atom	decl	code/datums/alarm.dm:19	{"K":"null","N":0}
 /datum/callback	object	decl	code/datums/callback.dm:46	{"K":"str","N":0,"S":"some_magic_bullshit"}
@@ -1882,6 +1885,16 @@
 /datum/equilibrium	reaction	decl	code/modules/reagents/chemistry/equilibrium.dm:15	{"K":"null","N":0}
 /datum/sparring_match	chaplain	decl	code/modules/religion/sparring/sparring_datum.dm:3	{"K":"null","N":0}
 /datum/sparring_match	arena_condition	decl	code/modules/religion/sparring/sparring_datum.dm:9	{"K":"null","N":0}
+/datum/request	id	decl	code/modules/requests/request.dm:8	{"K":"null","N":0}
+/datum/request	req_type	decl	code/modules/requests/request.dm:12	{"K":"null","N":0}
+/datum/request	owner	decl	code/modules/requests/request.dm:14	{"K":"null","N":0}
+/datum/request	owner_ckey	decl	code/modules/requests/request.dm:16	{"K":"null","N":0}
+/datum/request	owner_name	decl	code/modules/requests/request.dm:18	{"K":"null","N":0}
+/datum/request	message	decl	code/modules/requests/request.dm:20	{"K":"null","N":0}
+/datum/request	additional_information	decl	code/modules/requests/request.dm:22	{"K":"null","N":0}
+/datum/request	timestamp	decl	code/modules/requests/request.dm:24	{"K":"null","N":0}
+/datum/request_manager	requests	init	code/modules/requests/request_manager.dm:24	{"K":"list","N":0,"L":[]}
+/datum/request_manager	requests_by_id	init	code/modules/requests/request_manager.dm:26	{"K":"list","N":0,"L":[]}
 /datum/tgui_window	id	decl	code/modules/tgui/tgui_window.dm:7	{"K":"null","N":0}
 /datum/tgui_alert	choice	decl	code/modules/tgui_input/alert.dm:57	{"K":"null","N":0}
 /datum/tgui_color_picker	choice	decl	code/modules/tgui_input/color.dm:43	{"K":"null","N":0}

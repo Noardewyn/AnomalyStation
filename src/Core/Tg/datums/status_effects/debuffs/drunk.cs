@@ -5,6 +5,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
@@ -93,7 +94,11 @@ public partial class datum_status_effect_inebriated : datum_status_effect
         // Every tick, the drunk value decrases by
         // 4% the current drunk_value + 0.01
         // (until it reaches 0 and terminates)
-        await set_drunk_value(drunk_value - (0.01f + drunk_value * 0.04f));
+        // DEVIATION(DV931): a stout (dwarven) liver slows the decay to a quarter, and further in a strong drink's afterglow (liver_dwarf.cs)
+        if (HAS_STOUT_LIVER(owner))
+            await set_drunk_value(drunk_value - (STOUT_DECAY_FLAT + drunk_value * STOUT_DECAY_RATE) / STOUT_DECAY_DIVISOR(owner));
+        else
+            await set_drunk_value(drunk_value - (0.01f + drunk_value * 0.04f));
         if (QDELETED(this))
             return null;
 
@@ -190,6 +195,13 @@ public partial class datum_status_effect_inebriated_drunk : datum_status_effect_
         if (istype(gun, typeof(obj_item_gun_grenadelauncher)) || istype(gun, typeof(obj_item_gun_ballistic_revolver_grenadelauncher)))
             return;
         DmList spread = (DmList)bonus_spread_values;
+        // DEVIATION(DV931): a stout (dwarven) liver's owner shoots straight below Tier 3 and with a flat 8 degrees from it
+        if (HAS_STOUT_LIVER(owner))
+        {
+            if (drunk_value >= STOUT_TIER_3)
+                spread[MAX_BONUS_SPREAD_INDEX] = Dm.num(spread[MAX_BONUS_SPREAD_INDEX]) + STOUT_TIER_3_SPREAD;
+            return;
+        }
         spread[MAX_BONUS_SPREAD_INDEX] = Dm.num(spread[MAX_BONUS_SPREAD_INDEX]) + (drunk_value * 0.5f);
     }
 
@@ -226,6 +238,15 @@ public partial class datum_status_effect_inebriated_drunk : datum_status_effect_
     // tg: code/datums/status_effects/debuffs/drunk.dm:165
     public override async DmTask on_tick_effects()
     {
+        // DEVIATION(DV931): a stout (dwarven) liver keeps only the slurring of tg's drunk side effects; its Ancestral Coma
+        // (liver_dwarf.cs) takes the place of the blackout
+        if (HAS_STOUT_LIVER(owner))
+        {
+            if (drunk_value >= 16)
+                await owner.adjust_timed_status_effect(4 * SECONDS, typeof(datum_status_effect_speech_slurring_drunk), max_duration: 20 * SECONDS);
+            return;
+        }
+
         // Handle the Ballmer Peak.
         // If our owner is a scientist (has the trait "TRAIT_SCIENTIST_LIVER"), there's a 5% chance
         // that they'll say one of the special "ballmer message" lines, depending their drunk-ness level.

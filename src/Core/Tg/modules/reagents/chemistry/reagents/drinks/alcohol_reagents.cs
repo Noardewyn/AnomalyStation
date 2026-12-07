@@ -77,6 +77,10 @@ public partial class datum_reagent_consumable_ethanol : datum_reagent_consumable
             foreach (object enemy in Dm.each(controller?.blackboard[BB_MONKEY_ENEMIES]))
                 controller.add_blackboard_key_assoc(BB_MONKEY_ENEMIES, enemy, MONKEY_ANGERED_HATRED_AMOUNT * (boozepwr / 100) * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick));
 
+            // DEVIATION(DV931): a stout (dwarven) liver gets drunk slower (its decay is slower too, drunk.cs), and a drink stronger than ale rises
+            // no faster than ale (DwarfDefines.STOUT_GAIN_POWER; its strength shows in the afterglow, liver_dwarf.cs)
+            if (booze_power > 0 && DwarfDefines.HAS_STOUT_LIVER(drinker))
+                booze_power *= DwarfDefines.STOUT_DRUNK_GAIN * DwarfDefines.STOUT_GAIN_POWER(boozepwr) / boozepwr;
             // Volume, power, and server alcohol rate effect how quickly one gets drunk
             await drinker.adjust_drunk_effect(1 * sqrt(Dm.num(volume)) * booze_power * ALCOHOL_RATE * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick));
             if (boozepwr > 0)

@@ -57,7 +57,7 @@ test('the body and comments: plain names, fenced text, markers even when cut', (
   const tags = new Map([['t1', 'Crash'], ['t2', '[x](http://evil)']]);
   const first = { content: '@someone hi', author: { username: 'p', global_name: '@Bob <b>' }, attachments: [{ filename: '@x](y).png' }] };
   const body = issueBody({ id: '99', applied_tags: ['t1', 't2', 'gone'] }, first, 'L', tags, 'Title: x');
-  assert.ok(body.includes('Discord user Bob b') && body.includes('Tags: Crash, xhttpevil') && body.includes('xy.png'));
+  assert.ok(body.includes('Reported in Discord by Bob b: L') && body.includes('Tags: Crash, xhttpevil') && body.includes('xy.png'));
   assert.ok(body.includes('```text\n@someone hi\n```') && body.includes('```text\nTitle: x\n```'));
   assert.deepStrictEqual(['post', 'synced', 'state'].map(m => readMarker(body, m)), ['99', '99', 'open']);
   assert.ok(issueBody({ id: '1' }, { webhook_id: 'w', attachments: [] }, 'L', tags, null).includes('in-game bug report form'));
@@ -137,7 +137,7 @@ test('run: files a post, takes replies and commands by role, tells closes and re
   await run();
   assert.strictEqual(g.issues.length, 1);
   assert.ok(g.issues[0].body.includes('in-game bug report form') && g.issues[0].body.includes('Tags: Crash'));
-  assert.ok(d.said[0].startsWith('Filed as GitHub issue #1'));
+  assert.ok(d.said[0].startsWith('Tracked as GitHub issue #1'));
   await run(); // nothing new: no second issue, nothing said
   assert.strictEqual(g.issues.length, 1);
   assert.strictEqual(d.said.length, 1);

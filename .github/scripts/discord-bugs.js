@@ -118,9 +118,9 @@ function issueTitle(post) {
 
 // first: the post's first message (null when it was deleted); tagNames: the forum's tag ids to names.
 function issueBody(post, first, link, tagNames, reportText) {
-  const who = !first ? 'a Discord post' : first.webhook_id ? 'the in-game bug report form' : `Discord user ${displayName(first)}`;
+  const who = !first ? 'an unknown author' : first.webhook_id ? 'the in-game bug report form' : displayName(first);
   const tags = (post.applied_tags || []).map(id => plain(tagNames.get(id))).filter(Boolean).join(', ') || 'none';
-  let body = `Filed from ${who} in Discord: ${link}\n\nTags: ${tags}\n\nAttachments (see them in Discord): ${(first && attachmentNames(first)) || 'none'}\n\n`;
+  let body = `Reported in Discord by ${who}: ${link}\n\nTags: ${tags}\n\nAttachments (see them in Discord): ${(first && attachmentNames(first)) || 'none'}\n\n`;
   if (first?.content)
     body += `**Message**\n\n${fence(first.content)}\n\n`;
   if (reportText)
@@ -224,7 +224,7 @@ async function run({ github, context, core }) {
       ...repo, title: issueTitle(post), body: issueBody(post, first, postLink(post.id), tagNames, await reportText(first)), labels: ['bug', LABEL],
     });
     issueOfPost.set(post.id, issue);
-    const said = await say(token, post.id, `Filed as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
+    const said = await say(token, post.id, `Tracked as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
     if (said)
       issue.body = writeMarker(issue.body, 'synced', said);
     await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });

@@ -1,9 +1,9 @@
 // The Discord bug report forum and its GitHub issues, run every few minutes by .github/workflows/discord-bugs.yml:
 // - a new post (the server's in-game reports from BUG_REPORT_WEBHOOK_URL, or a player's own) becomes an issue, and the bot answers
-//   in the post with its link;
+//   in the post with its link (a post older than a day is filed without an answer);
 // - replies in a filed post become issue comments, but for short ones without attachments ("+1", "same");
 // - a reply that is a command (COMMANDS below) from a member with one of the roles in DISCORD_COMMAND_ROLE_IDS changes the issue;
-// - an issue closed or reopened on GitHub (a merged pull request, by hand or by a command) is told in its post.
+// - an issue closed or reopened on GitHub (a merged pull request, by hand or by a command) is told in its post, and a closed one has the bot's ✅ on the post.
 // Discord text is untrusted: it only ever goes into fenced blocks, never into markdown, a command line or a URL; the issue number a
 // command acts on is the one the bot filed for that post, never one taken from the text. The state lives in hidden markers in the
 // issue bodies (the post's id, the last reply synced, the state last told in Discord), so nothing is kept anywhere else.
@@ -13,6 +13,8 @@ const LABEL = 'from-discord';
 const MAX_TEXT = 60000; // GitHub's issue body and comment limit is 65536 characters
 const MAX_NEW_ISSUES = 10; // per run, against a flood of posts
 const MIN_REPLY = 20; // a shorter reply without attachments stays in Discord
+const FRESH_MS = 24 * 60 * 60 * 1000; // a newer post gets the bot's answer when it is filed
+const DONE = '✅';
 const PRIORITIES = ['critical', 'high', 'normal', 'low'];
 const CLOSE_REASONS = { fixed: 'completed', notplanned: 'not_planned', duplicate: 'not_planned' };
 const HELP = 'Commands: `!status`; for the bug team: `!close [fixed|notplanned|duplicate #N] [comment]`, `!reopen [comment]`, '
@@ -39,6 +41,11 @@ function writeMarker(body, name, value) {
 }
 
 const newer = (a, b) => BigInt(a) > BigInt(b);
+
+// When a Discord id was made: its top bits are milliseconds since 2015 (Discord's snowflakes).
+function postTime(id) {
+  return Number((BigInt(id) >> 22n) + 1420070400000n);
+}
 const byId = (a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1);
 
 // The forum's posts not filed yet, oldest first: the active and archived lists overlap while a post is being archived.
@@ -164,6 +171,11 @@ async function discord(token, method, path, body, allowMissing = false) {
   }
 }
 
+// The ✅ on a post's first message while its issue is closed; nothing when the bot may not react there (no Add Reactions).
+async function markClosed(token, postId, closed) {
+  await discord(token, closed ? 'PUT' : 'DELETE', `/channels/${postId}/messages/${postId}/reactions/${encodeURIComponent(DONE)}/@me`, null, true);
+}
+
 // A message in a post, mentioning nobody whatever it says; its id, or null when the post is gone or locked.
 async function say(token, postId, content, replyTo) {
   const message = await discord(token, 'POST', `/channels/${postId}/messages`, {
@@ -224,11 +236,14 @@ async function run({ github, context, core }) {
       ...repo, title: issueTitle(post), body: issueBody(post, first, postLink(post.id), tagNames, await reportText(first)), labels: ['bug', LABEL],
     });
     issueOfPost.set(post.id, issue);
-    const said = await say(token, post.id, `Reported as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
-    if (said)
+    // An older post (the forum's reports from before the bot) is filed without a word, so its followers get no notification.
+    const said = Date.now() - postTime(post.id) < FRESH_MS
+      && await say(token, post.id, `Reported as GitHub issue #${issue.number}: <${issue.html_url}>. ${HELP}`);
+    if (said) {
       issue.body = writeMarker(issue.body, 'synced', said);
-    await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
-    core.info(`post ${post.id} -> issue #${issue.number}`);
+      await github.rest.issues.update({ ...repo, issue_number: issue.number, body: issue.body });
+    }
+    core.info(`post ${post.id} -> issue #${issue.number}${said ? '' : ' (no answer in the post)'}`);
   }
 
   // 2. Replies and commands in filed posts.
@@ -292,6 +307,7 @@ async function run({ github, context, core }) {
         await github.rest.issues.update({ ...repo, issue_number: number, state: 'closed', state_reason: CLOSE_REASONS[plan.reason] });
         Object.assign(issue, { state: 'closed', state_reason: CLOSE_REASONS[plan.reason] }); // so step 3 has nothing to tell
         issue.body = writeMarker(issue.body, 'state', 'closed');
+        await markClosed(token, readMarker(issue.body, 'post'), true);
         return `Closed issue #${number}: ${why}.`;
       }
       case 'reopen':
@@ -299,6 +315,7 @@ async function run({ github, context, core }) {
         await github.rest.issues.update({ ...repo, issue_number: number, state: 'open' });
         Object.assign(issue, { state: 'open', state_reason: 'reopened' });
         issue.body = writeMarker(issue.body, 'state', 'open');
+        await markClosed(token, readMarker(issue.body, 'post'), false);
         return `Reopened issue #${number}.`;
       case 'priority': {
         const old = issue.labels.map(l => (typeof l === 'string' ? l : l.name)).filter(l => l.startsWith('priority: '));
@@ -324,6 +341,7 @@ async function run({ github, context, core }) {
       ? `GitHub issue #${issue.number} was closed: ${reasonText(issue.state_reason)}. <${issue.html_url}>`
       : `GitHub issue #${issue.number} was reopened. <${issue.html_url}>`;
     const said = await say(token, postId, text);
+    await markClosed(token, postId, issue.state === 'closed');
     issue.body = writeMarker(issue.body, 'state', issue.state);
     if (said && newer(said, readMarker(issue.body, 'synced') || '0'))
       issue.body = writeMarker(issue.body, 'synced', said);
@@ -333,5 +351,5 @@ async function run({ github, context, core }) {
 }
 
 module.exports = {
-  run, fence, readMarker, writeMarker, newPosts, parseCommand, planCommand, isMeaningfulReply, issueTitle, issueBody, repliesComment,
+  run, fence, readMarker, writeMarker, postTime, newPosts, parseCommand, planCommand, isMeaningfulReply, issueTitle, issueBody, repliesComment,
 };

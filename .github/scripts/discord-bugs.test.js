@@ -71,7 +71,7 @@ test('the body and comments: plain names, fenced text, markers even when cut', (
 
 function fakes() {
   const d = {
-    posts: new Map(), threads: [], members: { team: ['R1'], player: ['R9'] }, said: [],
+    posts: new Map(), threads: [], members: { team: ['R1'], player: ['R9'] }, said: [], reacted: new Set(),
   };
   const g = { issues: [], comments: [], nextNumber: 1 };
   const json = (body, status = 200) => ({ ok: status < 300, status, json: async () => body, text: async () => JSON.stringify(body) });
@@ -89,6 +89,10 @@ function fakes() {
       return json({ threads: [] });
     if ((m = path.match(/^\/guilds\/G\/members\/(\w+)$/)))
       return d.members[m[1]] ? json({ roles: d.members[m[1]] }) : json({}, 404);
+    if ((m = path.match(/^\/channels\/(\w+)\/messages\/(\w+)\/reactions\/[^/]+\/@me$/))) {
+      d.reacted[method === 'PUT' ? 'add' : 'delete'](m[2]);
+      return json(null, 204);
+    }
     if ((m = path.match(/^\/channels\/(\w+)\/messages\/(\w+)$/)))
       return json(d.posts.get(m[1])[0]);
     if ((m = path.match(/^\/channels\/(\w+)\/messages\?after=(\w+)/)))
@@ -128,11 +132,20 @@ function fakes() {
   return { d, g, github, post, run: () => bugs.run({ github, context: { repo: { owner: 'o', repo: 'r' } }, core: { info() {} } }) };
 }
 
+// Ids as Discord makes them now: the milliseconds since 2015 in the top bits, n counting on from there.
+const fresh = n => String(((BigInt(Date.now()) - 1420070400000n) << 22n) + BigInt(n));
+
+test('postTime reads the time out of an id', () => {
+  assert.ok(Math.abs(bugs.postTime(fresh(0)) - Date.now()) < 1000);
+  assert.strictEqual(bugs.postTime('0'), 1420070400000);
+});
+
 test('run: files a post, takes replies and commands by role, tells closes and reopens once', async () => {
   Object.assign(process.env, { DISCORD_BOT_TOKEN: 'x', DISCORD_BUG_CHANNEL_ID: 'F', DISCORD_BUG_AFTER: '', DISCORD_COMMAND_ROLE_IDS: 'R1, R2' });
   const { d, g, post, run } = fakes();
-  d.posts.set('100', [post('100', { id: 'w', bot: true }, 'Bug report from Alice (round 1, Meta): Door stuck', { webhook_id: 'w' })]);
-  d.threads.push({ id: '100', parent_id: 'F', name: 'Door stuck', last_message_id: '100', applied_tags: ['t1'] });
+  const P = fresh(0);
+  d.posts.set(P, [post(P, { id: 'w', bot: true }, 'Bug report from Alice (round 1, Meta): Door stuck', { webhook_id: 'w' })]);
+  d.threads.push({ id: P, parent_id: 'F', name: 'Door stuck', last_message_id: P, applied_tags: ['t1'] });
 
   await run();
   assert.strictEqual(g.issues.length, 1);
@@ -142,16 +155,17 @@ test('run: files a post, takes replies and commands by role, tells closes and re
   assert.strictEqual(g.issues.length, 1);
   assert.strictEqual(d.said.length, 1);
 
-  d.posts.get('100').push(
-    post('111', { id: 'player' }, '+1'),
-    post('112', { id: 'team' }, '!close fixed in 1.24'),
-    post('113', { id: 'player' }, 'Crashes for me too on AMD after the map loads'),
-    post('114', { id: 'player' }, '!reopen'),
-    post('115', { id: 'team' }, '!priority high'));
-  d.threads[0].last_message_id = '115';
+  d.posts.get(P).push(
+    post(fresh(11), { id: 'player' }, '+1'),
+    post(fresh(12), { id: 'team' }, '!close fixed in 1.24'),
+    post(fresh(13), { id: 'player' }, 'Crashes for me too on AMD after the map loads'),
+    post(fresh(14), { id: 'player' }, '!reopen'),
+    post(fresh(15), { id: 'team' }, '!priority high'));
+  d.threads[0].last_message_id = fresh(15);
   await run();
   const issue = g.issues[0];
   assert.deepStrictEqual([issue.state, issue.state_reason], ['closed', 'completed']);
+  assert.ok(d.reacted.has(P));
   assert.ok(issue.labels.some(l => l.name === 'priority: high'));
   assert.ok(g.comments.some(c => c.startsWith('Closed from Discord by **team**: fixed.') && c.includes('```text\nin 1.24\n```')));
   const replies = g.comments.filter(c => c.startsWith('New replies'));
@@ -166,6 +180,24 @@ test('run: files a post, takes replies and commands by role, tells closes and re
   Object.assign(issue, { state: 'open', state_reason: 'reopened' }); // reopened on GitHub
   await run();
   assert.strictEqual(d.said[4], 'GitHub issue #1 was reopened. <U>');
+  assert.ok(!d.reacted.has(P));
   await run();
   assert.strictEqual(d.said.length, 5);
+
+  Object.assign(issue, { state: 'closed', state_reason: 'completed' }); // a merged pull request
+  await run();
+  assert.strictEqual(d.said[5], 'GitHub issue #1 was closed: fixed. <U>');
+  assert.ok(d.reacted.has(P));
+});
+
+test('run: a post older than a day is filed without a word, its replies still taken', async () => {
+  Object.assign(process.env, { DISCORD_BOT_TOKEN: 'x', DISCORD_BUG_CHANNEL_ID: 'F', DISCORD_BUG_AFTER: '', DISCORD_COMMAND_ROLE_IDS: 'R1' });
+  const { d, g, post, run } = fakes();
+  d.posts.set('100', [post('100', { id: 'player' }, 'Wheelchairs do not move'), post('150', { id: 'player' }, 'Same on Meta, both kinds of wheelchair')]);
+  d.threads.push({ id: '100', parent_id: 'F', name: 'Wheelchairs', last_message_id: '150' });
+  await run();
+  assert.strictEqual(g.issues.length, 1);
+  assert.strictEqual(d.said.length, 0);
+  assert.ok(g.comments.some(c => c.startsWith('New replies') && c.includes('both kinds of wheelchair')));
+  assert.strictEqual(readMarker(g.issues[0].body, 'synced'), '150');
 });

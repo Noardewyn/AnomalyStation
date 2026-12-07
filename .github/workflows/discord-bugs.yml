@@ -1,7 +1,7 @@
 # The Discord bug report forum and its GitHub issues (.github/scripts/discord-bugs.js): new posts filed, replies and commands
 # taken, closes told in Discord. Every 5 minutes, GitHub's schedule allowing; by hand from Actions.
 # Only the schedule and a maintainer's manual run start it, never a pull request, so no outside code runs with its secrets.
-# It needs a Discord bot with the Message Content intent and View Channels, Read Message History and Send Messages in Threads in
+# It needs a Discord bot with the Message Content intent and View Channels, Read Message History, Send Messages in Threads and Add Reactions in
 # the forum; the secret DISCORD_BOT_TOKEN; the variables DISCORD_BUG_CHANNEL_ID (the forum), DISCORD_COMMAND_ROLE_IDS (the roles
 # that may use the team's commands, separated by commas) and, optionally, DISCORD_BUG_AFTER (posts up to this id are not filed).
 name: Discord bug reports

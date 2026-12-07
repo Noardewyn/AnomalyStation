@@ -64,7 +64,7 @@ proc	/	___callbackvarset	code/__HELPERS/varset_callback.dm:8	list_or_datum,var_n
 proc	/	__check_serialization_semver	code/__HELPERS/logging/_logging.dm:18	wanted,actual	no	-	global
 proc	/	__detect_auxtools	code/__HELPERS/auxtools.dm:4	library	no	-	global
 proc	/	__detect_rust_g	code/__DEFINES/rust_g.dm:21		no	-	global
-proc	/	__gvb_togglebuildmode	code/modules/buildmode/buildmode.dm:173	structured_args	no	-	global
+proc	/	__gvb_togglebuildmode	code/modules/buildmode/buildmode.dm:173	structured_args	yes	full	global
 proc	/	__replace_message_emphasis	code/game/say.dm:301	match,group1,group2	yes	full	global
 proc	/	_abs	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:3	A	no	-	global
 proc	/	_add_memory_in_range	code/__HELPERS/memory_helpers.dm:19	source,range,memory_args	yes	full	global
@@ -1521,7 +1521,7 @@ proc	/	toggle_dooc	code/modules/client/verbs/ooc.dm:141	toggle	yes	full	global
 proc	/	toggle_id_ctf	code/modules/capture_the_flag/ctf_game.dm:481	user,activated_id,automated,unload,ctf_area	no	-	global
 proc	/	toggle_message_secrecy	code/modules/admin/sql_message_system.dm:326	message_id	no	-	global
 proc	/	toggle_ooc	code/modules/client/verbs/ooc.dm:131	toggle	yes	full	global
-proc	/	togglebuildmode	code/modules/buildmode/buildmode.dm:173		no	-	global
+proc	/	togglebuildmode	code/modules/buildmode/buildmode.dm:173		yes	full	global
 proc	/	tool_behaviour_name	code/__HELPERS/names.dm:333	tool_behaviour	yes	full	global
 proc	/	transcribe_mat_value_as_sheet	code/game/atom/atom_materials.dm:645	value	yes	full	global
 proc	/	trim	code/__HELPERS/text.dm:368	text,max_length	yes	full	global
@@ -4584,8 +4584,8 @@ type	/datum/admin_verb/give_disease	/datum/admin_verb	code/modules/admin/admin_v
 proc	/datum/admin_verb/give_disease	__avd_do_verb	code/modules/admin/admin_verbs.dm:489	user,structured_args	yes	full	proc
 type	/datum/admin_verb/object_say	/datum/admin_verb	code/modules/admin/admin_verbs.dm:499	live	datum_admin_verb_object_say	1	0
 proc	/datum/admin_verb/object_say	__avd_do_verb	code/modules/admin/admin_verbs.dm:499	user,structured_args	yes	full	proc
-type	/datum/admin_verb/build_mode_self	/datum/admin_verb	code/modules/admin/admin_verbs.dm:509	inert	datum_admin_verb_build_mode_self	0	0
-proc	/datum/admin_verb/build_mode_self	__avd_do_verb	code/modules/admin/admin_verbs.dm:509	user,structured_args	no	-	proc
+type	/datum/admin_verb/build_mode_self	/datum/admin_verb	code/modules/admin/admin_verbs.dm:509	live	datum_admin_verb_build_mode_self	1	0
+proc	/datum/admin_verb/build_mode_self	__avd_do_verb	code/modules/admin/admin_verbs.dm:509	user,structured_args	yes	full	proc
 type	/datum/admin_verb/check_ai_laws	/datum/admin_verb	code/modules/admin/admin_verbs.dm:513	live	datum_admin_verb_check_ai_laws	1	0
 proc	/datum/admin_verb/check_ai_laws	__avd_do_verb	code/modules/admin/admin_verbs.dm:513	user,structured_args	yes	full	proc
 type	/datum/admin_verb/manage_sect	/datum/admin_verb	code/modules/admin/admin_verbs.dm:516	inert	datum_admin_verb_manage_sect	0	0
@@ -39290,109 +39290,109 @@ type	/datum/modular_mob_segment/venus_trap	/datum/modular_mob_segment	code/modul
 type	/datum/modular_mob_segment/xenos	/datum/modular_mob_segment	code/modules/bitrunning/virtual_domain/modular_mob_segment.dm:194	live	datum_modular_mob_segment_xenos	0	0
 type	/datum/modular_mob_segment/deer	/datum/modular_mob_segment	code/modules/bitrunning/virtual_domain/modular_mob_segment.dm:202	live	datum_modular_mob_segment_deer	0	0
 type	/datum/modular_mob_segment/revolutionary	/datum/modular_mob_segment	code/modules/bitrunning/virtual_domain/modular_mob_segment.dm:209	live	datum_modular_mob_segment_revolutionary	0	0
-type	/datum/buildmode_mode	/datum	code/modules/buildmode/bm_mode.dm:7	inert	datum_buildmode_mode	0	0
-proc	/datum/buildmode_mode	New	code/modules/buildmode/bm_mode.dm:17	BM	no	-	proc
-proc	/datum/buildmode_mode	Destroy	code/modules/buildmode/bm_mode.dm:22		no	-	proc
-proc	/datum/buildmode_mode	enter_mode	code/modules/buildmode/bm_mode.dm:29	BM	no	-	proc root
-proc	/datum/buildmode_mode	exit_mode	code/modules/buildmode/bm_mode.dm:32	BM	no	-	proc root
-proc	/datum/buildmode_mode	get_button_iconstate	code/modules/buildmode/bm_mode.dm:35		no	-	proc root
-proc	/datum/buildmode_mode	show_help	code/modules/buildmode/bm_mode.dm:38	c	no	-	proc root
-proc	/datum/buildmode_mode	change_settings	code/modules/buildmode/bm_mode.dm:41	c	no	-	proc root
-proc	/datum/buildmode_mode	Reset	code/modules/buildmode/bm_mode.dm:45		no	-	proc root
-proc	/datum/buildmode_mode	select_tile	code/modules/buildmode/bm_mode.dm:48	T,corner_to_select	no	-	proc root
-proc	/datum/buildmode_mode	highlight_region	code/modules/buildmode/bm_mode.dm:63	region	no	-	proc root
-proc	/datum/buildmode_mode	deselect_region	code/modules/buildmode/bm_mode.dm:71		no	-	proc root
-proc	/datum/buildmode_mode	handle_click	code/modules/buildmode/bm_mode.dm:77	c,params,object	no	-	proc root
-proc	/datum/buildmode_mode	handle_selected_area	code/modules/buildmode/bm_mode.dm:95	c,params	no	-	proc root
-type	/datum/buildmode_mode/advanced	/datum/buildmode_mode	code/modules/buildmode/submodes/advanced.dm:2	inert	datum_buildmode_mode_advanced	0	0
-proc	/datum/buildmode_mode/advanced	show_help	code/modules/buildmode/submodes/advanced.dm:5	builder	no	-	proc
-proc	/datum/buildmode_mode/advanced	change_settings	code/modules/buildmode/submodes/advanced.dm:15	c	no	-	proc
-proc	/datum/buildmode_mode/advanced	handle_click	code/modules/buildmode/submodes/advanced.dm:29	c,params,object	no	-	proc
-type	/datum/buildmode_mode/area_edit	/datum/buildmode_mode	code/modules/buildmode/submodes/area_edit.dm:2	inert	datum_buildmode_mode_area_edit	0	0
-proc	/datum/buildmode_mode/area_edit	New	code/modules/buildmode/submodes/area_edit.dm:7		no	-	proc
-proc	/datum/buildmode_mode/area_edit	show_help	code/modules/buildmode/submodes/area_edit.dm:11	builder	no	-	proc
-proc	/datum/buildmode_mode/area_edit	enter_mode	code/modules/buildmode/submodes/area_edit.dm:19	BM	no	-	proc
-proc	/datum/buildmode_mode/area_edit	exit_mode	code/modules/buildmode/submodes/area_edit.dm:22	BM	no	-	proc
-proc	/datum/buildmode_mode/area_edit	Destroy	code/modules/buildmode/submodes/area_edit.dm:27		no	-	proc
-proc	/datum/buildmode_mode/area_edit	change_settings	code/modules/buildmode/submodes/area_edit.dm:32	c	no	-	proc
-proc	/datum/buildmode_mode/area_edit	handle_click	code/modules/buildmode/submodes/area_edit.dm:47	c,params,object	no	-	proc
-proc	/datum/buildmode_mode/area_edit	handle_selected_area	code/modules/buildmode/submodes/area_edit.dm:66	c,params	no	-	proc
-type	/datum/buildmode_mode/basic	/datum/buildmode_mode	code/modules/buildmode/submodes/basic.dm:2	inert	datum_buildmode_mode_basic	0	0
-proc	/datum/buildmode_mode/basic	show_help	code/modules/buildmode/submodes/basic.dm:4	builder	no	-	proc
-proc	/datum/buildmode_mode/basic	handle_click	code/modules/buildmode/submodes/basic.dm:14	c,params,object	no	-	proc
-type	/datum/buildmode_mode/boom	/datum/buildmode_mode	code/modules/buildmode/submodes/boom.dm:8	inert	datum_buildmode_mode_boom	0	0
-proc	/datum/buildmode_mode/boom	show_help	code/modules/buildmode/submodes/boom.dm:18	builder	no	-	proc
-proc	/datum/buildmode_mode/boom	change_settings	code/modules/buildmode/submodes/boom.dm:25	c	no	-	proc
-proc	/datum/buildmode_mode/boom	handle_click	code/modules/buildmode/submodes/boom.dm:31	c,params,object	no	-	proc
-type	/datum/buildmode_mode/copy	/datum/buildmode_mode	code/modules/buildmode/submodes/copy.dm:2	inert	datum_buildmode_mode_copy	0	0
-proc	/datum/buildmode_mode/copy	Destroy	code/modules/buildmode/submodes/copy.dm:5		no	-	proc
-proc	/datum/buildmode_mode/copy	show_help	code/modules/buildmode/submodes/copy.dm:9	builder	no	-	proc
-proc	/datum/buildmode_mode/copy	handle_click	code/modules/buildmode/submodes/copy.dm:15	c,params,object	no	-	proc
-type	/datum/buildmode_mode/delete	/datum/buildmode_mode	code/modules/buildmode/submodes/delete.dm:2	inert	datum_buildmode_mode_delete	0	0
-proc	/datum/buildmode_mode/delete	show_help	code/modules/buildmode/submodes/delete.dm:4	builder	no	-	proc
-proc	/datum/buildmode_mode/delete	handle_click	code/modules/buildmode/submodes/delete.dm:10	c,params,object	no	-	proc
-type	/datum/buildmode_mode/fill	/datum/buildmode_mode	code/modules/buildmode/submodes/fill.dm:4	inert	datum_buildmode_mode_fill	0	0
-proc	/datum/buildmode_mode/fill	show_help	code/modules/buildmode/submodes/fill.dm:9	builder	no	-	proc
-proc	/datum/buildmode_mode/fill	change_settings	code/modules/buildmode/submodes/fill.dm:16	c	no	-	proc
-proc	/datum/buildmode_mode/fill	handle_click	code/modules/buildmode/submodes/fill.dm:31	c,params,object	no	-	proc
-proc	/datum/buildmode_mode/fill	handle_selected_area	code/modules/buildmode/submodes/fill.dm:38	c,params	no	-	proc
+type	/datum/buildmode_mode	/datum	code/modules/buildmode/bm_mode.dm:7	live	datum_buildmode_mode	1	0
+proc	/datum/buildmode_mode	New	code/modules/buildmode/bm_mode.dm:17	BM	yes	full	proc
+proc	/datum/buildmode_mode	Destroy	code/modules/buildmode/bm_mode.dm:22		yes	full	proc
+proc	/datum/buildmode_mode	enter_mode	code/modules/buildmode/bm_mode.dm:29	BM	yes	full	proc root
+proc	/datum/buildmode_mode	exit_mode	code/modules/buildmode/bm_mode.dm:32	BM	yes	full	proc root
+proc	/datum/buildmode_mode	get_button_iconstate	code/modules/buildmode/bm_mode.dm:35		yes	full	proc root
+proc	/datum/buildmode_mode	show_help	code/modules/buildmode/bm_mode.dm:38	c	yes	full	proc root
+proc	/datum/buildmode_mode	change_settings	code/modules/buildmode/bm_mode.dm:41	c	yes	full	proc root
+proc	/datum/buildmode_mode	Reset	code/modules/buildmode/bm_mode.dm:45		yes	full	proc root
+proc	/datum/buildmode_mode	select_tile	code/modules/buildmode/bm_mode.dm:48	T,corner_to_select	yes	full	proc root
+proc	/datum/buildmode_mode	highlight_region	code/modules/buildmode/bm_mode.dm:63	region	yes	full	proc root
+proc	/datum/buildmode_mode	deselect_region	code/modules/buildmode/bm_mode.dm:71		yes	full	proc root
+proc	/datum/buildmode_mode	handle_click	code/modules/buildmode/bm_mode.dm:77	c,params,object	yes	full	proc root
+proc	/datum/buildmode_mode	handle_selected_area	code/modules/buildmode/bm_mode.dm:95	c,params	yes	full	proc root
+type	/datum/buildmode_mode/advanced	/datum/buildmode_mode	code/modules/buildmode/submodes/advanced.dm:2	live	datum_buildmode_mode_advanced	1	0
+proc	/datum/buildmode_mode/advanced	show_help	code/modules/buildmode/submodes/advanced.dm:5	builder	yes	full	proc
+proc	/datum/buildmode_mode/advanced	change_settings	code/modules/buildmode/submodes/advanced.dm:15	c	yes	full	proc
+proc	/datum/buildmode_mode/advanced	handle_click	code/modules/buildmode/submodes/advanced.dm:29	c,params,object	yes	full	proc
+type	/datum/buildmode_mode/area_edit	/datum/buildmode_mode	code/modules/buildmode/submodes/area_edit.dm:2	live	datum_buildmode_mode_area_edit	1	0
+proc	/datum/buildmode_mode/area_edit	New	code/modules/buildmode/submodes/area_edit.dm:7		yes	full	proc
+proc	/datum/buildmode_mode/area_edit	show_help	code/modules/buildmode/submodes/area_edit.dm:11	builder	yes	full	proc
+proc	/datum/buildmode_mode/area_edit	enter_mode	code/modules/buildmode/submodes/area_edit.dm:19	BM	yes	full	proc
+proc	/datum/buildmode_mode/area_edit	exit_mode	code/modules/buildmode/submodes/area_edit.dm:22	BM	yes	full	proc
+proc	/datum/buildmode_mode/area_edit	Destroy	code/modules/buildmode/submodes/area_edit.dm:27		yes	full	proc
+proc	/datum/buildmode_mode/area_edit	change_settings	code/modules/buildmode/submodes/area_edit.dm:32	c	yes	full	proc
+proc	/datum/buildmode_mode/area_edit	handle_click	code/modules/buildmode/submodes/area_edit.dm:47	c,params,object	yes	full	proc
+proc	/datum/buildmode_mode/area_edit	handle_selected_area	code/modules/buildmode/submodes/area_edit.dm:66	c,params	yes	full	proc
+type	/datum/buildmode_mode/basic	/datum/buildmode_mode	code/modules/buildmode/submodes/basic.dm:2	live	datum_buildmode_mode_basic	1	0
+proc	/datum/buildmode_mode/basic	show_help	code/modules/buildmode/submodes/basic.dm:4	builder	yes	full	proc
+proc	/datum/buildmode_mode/basic	handle_click	code/modules/buildmode/submodes/basic.dm:14	c,params,object	yes	full	proc
+type	/datum/buildmode_mode/boom	/datum/buildmode_mode	code/modules/buildmode/submodes/boom.dm:8	live	datum_buildmode_mode_boom	1	0
+proc	/datum/buildmode_mode/boom	show_help	code/modules/buildmode/submodes/boom.dm:18	builder	yes	full	proc
+proc	/datum/buildmode_mode/boom	change_settings	code/modules/buildmode/submodes/boom.dm:25	c	yes	full	proc
+proc	/datum/buildmode_mode/boom	handle_click	code/modules/buildmode/submodes/boom.dm:31	c,params,object	yes	full	proc
+type	/datum/buildmode_mode/copy	/datum/buildmode_mode	code/modules/buildmode/submodes/copy.dm:2	live	datum_buildmode_mode_copy	1	0
+proc	/datum/buildmode_mode/copy	Destroy	code/modules/buildmode/submodes/copy.dm:5		yes	full	proc
+proc	/datum/buildmode_mode/copy	show_help	code/modules/buildmode/submodes/copy.dm:9	builder	yes	full	proc
+proc	/datum/buildmode_mode/copy	handle_click	code/modules/buildmode/submodes/copy.dm:15	c,params,object	yes	full	proc
+type	/datum/buildmode_mode/delete	/datum/buildmode_mode	code/modules/buildmode/submodes/delete.dm:2	live	datum_buildmode_mode_delete	1	0
+proc	/datum/buildmode_mode/delete	show_help	code/modules/buildmode/submodes/delete.dm:4	builder	yes	full	proc
+proc	/datum/buildmode_mode/delete	handle_click	code/modules/buildmode/submodes/delete.dm:10	c,params,object	yes	full	proc
+type	/datum/buildmode_mode/fill	/datum/buildmode_mode	code/modules/buildmode/submodes/fill.dm:4	live	datum_buildmode_mode_fill	1	0
+proc	/datum/buildmode_mode/fill	show_help	code/modules/buildmode/submodes/fill.dm:9	builder	yes	full	proc
+proc	/datum/buildmode_mode/fill	change_settings	code/modules/buildmode/submodes/fill.dm:16	c	yes	full	proc
+proc	/datum/buildmode_mode/fill	handle_click	code/modules/buildmode/submodes/fill.dm:31	c,params,object	yes	full	proc
+proc	/datum/buildmode_mode/fill	handle_selected_area	code/modules/buildmode/submodes/fill.dm:38	c,params	yes	full	proc
 type	/datum/buildmode_mode/map_export	/datum/buildmode_mode	code/modules/buildmode/submodes/map_export.dm:2	inert	datum_buildmode_mode_map_export	0	0
 proc	/datum/buildmode_mode/map_export	change_settings	code/modules/buildmode/submodes/map_export.dm:9	builder	no	-	proc
 proc	/datum/buildmode_mode/map_export	show_help	code/modules/buildmode/submodes/map_export.dm:25	builder	no	-	proc
 proc	/datum/buildmode_mode/map_export	handle_selected_area	code/modules/buildmode/submodes/map_export.dm:31	builder,params	no	-	proc
-type	/datum/buildmode_mode/mapgen	/datum/buildmode_mode	code/modules/buildmode/submodes/mapgen.dm:2	inert	datum_buildmode_mode_mapgen	0	0
-proc	/datum/buildmode_mode/mapgen	show_help	code/modules/buildmode/submodes/mapgen.dm:7	builder	no	-	proc
-proc	/datum/buildmode_mode/mapgen	change_settings	code/modules/buildmode/submodes/mapgen.dm:13	c	no	-	proc
-proc	/datum/buildmode_mode/mapgen	handle_click	code/modules/buildmode/submodes/mapgen.dm:26	c,params,object	no	-	proc
-proc	/datum/buildmode_mode/mapgen	handle_selected_area	code/modules/buildmode/submodes/mapgen.dm:33	c,params	no	-	proc
-type	/datum/buildmode_mode/outfit	/datum/buildmode_mode	code/modules/buildmode/submodes/outfit.dm:2	inert	datum_buildmode_mode_outfit	0	0
-proc	/datum/buildmode_mode/outfit	Destroy	code/modules/buildmode/submodes/outfit.dm:5		no	-	proc
-proc	/datum/buildmode_mode/outfit	show_help	code/modules/buildmode/submodes/outfit.dm:9	builder	no	-	proc
-proc	/datum/buildmode_mode/outfit	Reset	code/modules/buildmode/submodes/outfit.dm:16		no	-	proc
-proc	/datum/buildmode_mode/outfit	change_settings	code/modules/buildmode/submodes/outfit.dm:20	c	no	-	proc
-proc	/datum/buildmode_mode/outfit	handle_click	code/modules/buildmode/submodes/outfit.dm:23	c,params,object	no	-	proc
+type	/datum/buildmode_mode/mapgen	/datum/buildmode_mode	code/modules/buildmode/submodes/mapgen.dm:2	live	datum_buildmode_mode_mapgen	1	0
+proc	/datum/buildmode_mode/mapgen	show_help	code/modules/buildmode/submodes/mapgen.dm:7	builder	yes	full	proc
+proc	/datum/buildmode_mode/mapgen	change_settings	code/modules/buildmode/submodes/mapgen.dm:13	c	yes	full	proc
+proc	/datum/buildmode_mode/mapgen	handle_click	code/modules/buildmode/submodes/mapgen.dm:26	c,params,object	yes	full	proc
+proc	/datum/buildmode_mode/mapgen	handle_selected_area	code/modules/buildmode/submodes/mapgen.dm:33	c,params	yes	full	proc
+type	/datum/buildmode_mode/outfit	/datum/buildmode_mode	code/modules/buildmode/submodes/outfit.dm:2	live	datum_buildmode_mode_outfit	1	0
+proc	/datum/buildmode_mode/outfit	Destroy	code/modules/buildmode/submodes/outfit.dm:5		yes	full	proc
+proc	/datum/buildmode_mode/outfit	show_help	code/modules/buildmode/submodes/outfit.dm:9	builder	yes	full	proc
+proc	/datum/buildmode_mode/outfit	Reset	code/modules/buildmode/submodes/outfit.dm:16		yes	full	proc
+proc	/datum/buildmode_mode/outfit	change_settings	code/modules/buildmode/submodes/outfit.dm:20	c	yes	full	proc
+proc	/datum/buildmode_mode/outfit	handle_click	code/modules/buildmode/submodes/outfit.dm:23	c,params,object	yes	full	proc
 type	/datum/buildmode_mode/proccall	/datum/buildmode_mode	code/modules/buildmode/submodes/proccall.dm:2	inert	datum_buildmode_mode_proccall	0	0
 proc	/datum/buildmode_mode/proccall	show_help	code/modules/buildmode/submodes/proccall.dm:8	builder	no	-	proc
 proc	/datum/buildmode_mode/proccall	change_settings	code/modules/buildmode/submodes/proccall.dm:14	target_client	no	-	proc
 proc	/datum/buildmode_mode/proccall	handle_click	code/modules/buildmode/submodes/proccall.dm:26	target_client,params,object	no	-	proc
-type	/datum/buildmode_mode/smite	/datum/buildmode_mode	code/modules/buildmode/submodes/smite.dm:2	inert	datum_buildmode_mode_smite	0	0
-proc	/datum/buildmode_mode/smite	Destroy	code/modules/buildmode/submodes/smite.dm:5		no	-	proc
-proc	/datum/buildmode_mode/smite	show_help	code/modules/buildmode/submodes/smite.dm:9	builder	no	-	proc
-proc	/datum/buildmode_mode/smite	change_settings	code/modules/buildmode/submodes/smite.dm:15	user	no	-	proc
-proc	/datum/buildmode_mode/smite	handle_click	code/modules/buildmode/submodes/smite.dm:24	user,params,object	no	-	proc
-type	/datum/buildmode_mode/throwing	/datum/buildmode_mode	code/modules/buildmode/submodes/throwing.dm:2	inert	datum_buildmode_mode_throwing	0	0
-proc	/datum/buildmode_mode/throwing	Destroy	code/modules/buildmode/submodes/throwing.dm:6		no	-	proc
-proc	/datum/buildmode_mode/throwing	show_help	code/modules/buildmode/submodes/throwing.dm:10	builder	no	-	proc
-proc	/datum/buildmode_mode/throwing	handle_click	code/modules/buildmode/submodes/throwing.dm:16	c,params,object	no	-	proc
-type	/datum/buildmode_mode/tweakcomps	/datum/buildmode_mode	code/modules/buildmode/submodes/tweakcomps.dm:2	inert	datum_buildmode_mode_tweakcomps	0	0
-proc	/datum/buildmode_mode/tweakcomps	show_help	code/modules/buildmode/submodes/tweakcomps.dm:6	builder	no	-	proc
-proc	/datum/buildmode_mode/tweakcomps	change_settings	code/modules/buildmode/submodes/tweakcomps.dm:12	target_client	no	-	proc
-proc	/datum/buildmode_mode/tweakcomps	handle_click	code/modules/buildmode/submodes/tweakcomps.dm:21	target_client,params,object	no	-	proc
-type	/datum/buildmode_mode/varedit	/datum/buildmode_mode	code/modules/buildmode/submodes/variable_edit.dm:2	inert	datum_buildmode_mode_varedit	0	0
-proc	/datum/buildmode_mode/varedit	Destroy	code/modules/buildmode/submodes/variable_edit.dm:7		no	-	proc
-proc	/datum/buildmode_mode/varedit	show_help	code/modules/buildmode/submodes/variable_edit.dm:12	builder	no	-	proc
-proc	/datum/buildmode_mode/varedit	Reset	code/modules/buildmode/submodes/variable_edit.dm:19		no	-	proc
-proc	/datum/buildmode_mode/varedit	change_settings	code/modules/buildmode/submodes/variable_edit.dm:24	c	no	-	proc
-proc	/datum/buildmode_mode/varedit	handle_click	code/modules/buildmode/submodes/variable_edit.dm:37	c,params,object	no	-	proc
-type	/datum/buildmode	/datum	code/modules/buildmode/buildmode.dm:6	inert	datum_buildmode	0	0
-proc	/datum/buildmode	New	code/modules/buildmode/buildmode.dm:28	c	no	-	proc
-proc	/datum/buildmode	quit	code/modules/buildmode/buildmode.dm:40		no	-	proc root
-proc	/datum/buildmode	Destroy	code/modules/buildmode/buildmode.dm:47		no	-	proc
-proc	/datum/buildmode	post_login	code/modules/buildmode/buildmode.dm:61		no	-	proc root
-proc	/datum/buildmode	create_buttons	code/modules/buildmode/buildmode.dm:71		no	-	proc root
-proc	/datum/buildmode	build_options_grid	code/modules/buildmode/buildmode.dm:86	elements,buttonslist,buttontype	no	-	proc root
-proc	/datum/buildmode	close_switchstates	code/modules/buildmode/buildmode.dm:97		no	-	proc root
-proc	/datum/buildmode	toggle_modeswitch	code/modules/buildmode/buildmode.dm:104		no	-	proc root
-proc	/datum/buildmode	open_modeswitch	code/modules/buildmode/buildmode.dm:111		no	-	proc root
-proc	/datum/buildmode	close_modeswitch	code/modules/buildmode/buildmode.dm:115		no	-	proc root
-proc	/datum/buildmode	toggle_dirswitch	code/modules/buildmode/buildmode.dm:119		no	-	proc root
-proc	/datum/buildmode	open_dirswitch	code/modules/buildmode/buildmode.dm:126		no	-	proc root
-proc	/datum/buildmode	close_dirswitch	code/modules/buildmode/buildmode.dm:130		no	-	proc root
-proc	/datum/buildmode	preview_selected_item	code/modules/buildmode/buildmode.dm:134	typepath	no	-	proc root
-proc	/datum/buildmode	close_preview	code/modules/buildmode/buildmode.dm:148		no	-	proc root
-proc	/datum/buildmode	change_mode	code/modules/buildmode/buildmode.dm:154	newmode	no	-	proc root
-proc	/datum/buildmode	change_dir	code/modules/buildmode/buildmode.dm:163	newdir	no	-	proc root
-proc	/datum/buildmode	InterceptClickOn	code/modules/buildmode/buildmode.dm:169	user,params,object	no	-	proc root
+type	/datum/buildmode_mode/smite	/datum/buildmode_mode	code/modules/buildmode/submodes/smite.dm:2	live	datum_buildmode_mode_smite	1	0
+proc	/datum/buildmode_mode/smite	Destroy	code/modules/buildmode/submodes/smite.dm:5		yes	full	proc
+proc	/datum/buildmode_mode/smite	show_help	code/modules/buildmode/submodes/smite.dm:9	builder	yes	full	proc
+proc	/datum/buildmode_mode/smite	change_settings	code/modules/buildmode/submodes/smite.dm:15	user	yes	full	proc
+proc	/datum/buildmode_mode/smite	handle_click	code/modules/buildmode/submodes/smite.dm:24	user,params,object	yes	full	proc
+type	/datum/buildmode_mode/throwing	/datum/buildmode_mode	code/modules/buildmode/submodes/throwing.dm:2	live	datum_buildmode_mode_throwing	1	0
+proc	/datum/buildmode_mode/throwing	Destroy	code/modules/buildmode/submodes/throwing.dm:6		yes	full	proc
+proc	/datum/buildmode_mode/throwing	show_help	code/modules/buildmode/submodes/throwing.dm:10	builder	yes	full	proc
+proc	/datum/buildmode_mode/throwing	handle_click	code/modules/buildmode/submodes/throwing.dm:16	c,params,object	yes	full	proc
+type	/datum/buildmode_mode/tweakcomps	/datum/buildmode_mode	code/modules/buildmode/submodes/tweakcomps.dm:2	live	datum_buildmode_mode_tweakcomps	1	0
+proc	/datum/buildmode_mode/tweakcomps	show_help	code/modules/buildmode/submodes/tweakcomps.dm:6	builder	yes	full	proc
+proc	/datum/buildmode_mode/tweakcomps	change_settings	code/modules/buildmode/submodes/tweakcomps.dm:12	target_client	yes	full	proc
+proc	/datum/buildmode_mode/tweakcomps	handle_click	code/modules/buildmode/submodes/tweakcomps.dm:21	target_client,params,object	yes	full	proc
+type	/datum/buildmode_mode/varedit	/datum/buildmode_mode	code/modules/buildmode/submodes/variable_edit.dm:2	live	datum_buildmode_mode_varedit	1	0
+proc	/datum/buildmode_mode/varedit	Destroy	code/modules/buildmode/submodes/variable_edit.dm:7		yes	full	proc
+proc	/datum/buildmode_mode/varedit	show_help	code/modules/buildmode/submodes/variable_edit.dm:12	builder	yes	full	proc
+proc	/datum/buildmode_mode/varedit	Reset	code/modules/buildmode/submodes/variable_edit.dm:19		yes	full	proc
+proc	/datum/buildmode_mode/varedit	change_settings	code/modules/buildmode/submodes/variable_edit.dm:24	c	yes	full	proc
+proc	/datum/buildmode_mode/varedit	handle_click	code/modules/buildmode/submodes/variable_edit.dm:37	c,params,object	yes	full	proc
+type	/datum/buildmode	/datum	code/modules/buildmode/buildmode.dm:6	live	datum_buildmode	1	0
+proc	/datum/buildmode	New	code/modules/buildmode/buildmode.dm:28	c	yes	full	proc
+proc	/datum/buildmode	quit	code/modules/buildmode/buildmode.dm:40		yes	full	proc root
+proc	/datum/buildmode	Destroy	code/modules/buildmode/buildmode.dm:47		yes	full	proc
+proc	/datum/buildmode	post_login	code/modules/buildmode/buildmode.dm:61		yes	full	proc root
+proc	/datum/buildmode	create_buttons	code/modules/buildmode/buildmode.dm:71		yes	full	proc root
+proc	/datum/buildmode	build_options_grid	code/modules/buildmode/buildmode.dm:86	elements,buttonslist,buttontype	yes	full	proc root
+proc	/datum/buildmode	close_switchstates	code/modules/buildmode/buildmode.dm:97		yes	full	proc root
+proc	/datum/buildmode	toggle_modeswitch	code/modules/buildmode/buildmode.dm:104		yes	full	proc root
+proc	/datum/buildmode	open_modeswitch	code/modules/buildmode/buildmode.dm:111		yes	full	proc root
+proc	/datum/buildmode	close_modeswitch	code/modules/buildmode/buildmode.dm:115		yes	full	proc root
+proc	/datum/buildmode	toggle_dirswitch	code/modules/buildmode/buildmode.dm:119		yes	full	proc root
+proc	/datum/buildmode	open_dirswitch	code/modules/buildmode/buildmode.dm:126		yes	full	proc root
+proc	/datum/buildmode	close_dirswitch	code/modules/buildmode/buildmode.dm:130		yes	full	proc root
+proc	/datum/buildmode	preview_selected_item	code/modules/buildmode/buildmode.dm:134	typepath	yes	full	proc root
+proc	/datum/buildmode	close_preview	code/modules/buildmode/buildmode.dm:148		yes	full	proc root
+proc	/datum/buildmode	change_mode	code/modules/buildmode/buildmode.dm:154	newmode	yes	full	proc root
+proc	/datum/buildmode	change_dir	code/modules/buildmode/buildmode.dm:163	newdir	yes	full	proc root
+proc	/datum/buildmode	InterceptClickOn	code/modules/buildmode/buildmode.dm:169	user,params,object	yes	full	proc root
 type	/datum/ctf_controller	/datum	code/modules/capture_the_flag/ctf_controller.dm:7	inert	datum_ctf_controller	0	0
 proc	/datum/ctf_controller	New	code/modules/capture_the_flag/ctf_controller.dm:27	game_id	no	-	proc
 proc	/datum/ctf_controller	Destroy	code/modules/capture_the_flag/ctf_controller.dm:32	force	no	-	proc
@@ -50859,26 +50859,26 @@ proc	/atom/movable/screen/navigate_arrow	end_effect	code/modules/antagonists/her
 type	/atom/movable/screen/moon_health	/atom/movable/screen	code/modules/antagonists/heretic/items/heretic_armor.dm:804	inert	atom_movable_screen_moon_health	0	0
 proc	/atom/movable/screen/moon_health	Initialize	code/modules/antagonists/heretic/items/heretic_armor.dm:810	mapload,hud_owner	no	-	proc
 proc	/atom/movable/screen/moon_health	update_health	code/modules/antagonists/heretic/items/heretic_armor.dm:822	brain,damage_amount,maximum,required_organ_flag	no	-	proc root
-type	/atom/movable/screen/buildmode	/atom/movable/screen	code/modules/buildmode/buttons.dm:2	inert	atom_movable_screen_buildmode	0	0
-proc	/atom/movable/screen/buildmode	New	code/modules/buildmode/buttons.dm:8	bld	no	-	proc
-proc	/atom/movable/screen/buildmode	Destroy	code/modules/buildmode/buttons.dm:12		no	-	proc
-type	/atom/movable/screen/buildmode/mode	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:17	inert	atom_movable_screen_buildmode_mode	0	0
-proc	/atom/movable/screen/buildmode/mode	Click	code/modules/buildmode/buttons.dm:21	location,control,params	no	-	proc
-proc	/atom/movable/screen/buildmode/mode	update_icon_state	code/modules/buildmode/buttons.dm:31		no	-	proc
-type	/atom/movable/screen/buildmode/help	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:36	inert	atom_movable_screen_buildmode_help	0	0
-proc	/atom/movable/screen/buildmode/help	Click	code/modules/buildmode/buttons.dm:40	location,control,params	no	-	proc
-type	/atom/movable/screen/buildmode/bdir	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:45	inert	atom_movable_screen_buildmode_bdir	0	0
-proc	/atom/movable/screen/buildmode/bdir	update_icon_state	code/modules/buildmode/buttons.dm:49		no	-	proc
-proc	/atom/movable/screen/buildmode/bdir	Click	code/modules/buildmode/buttons.dm:53		no	-	proc
-type	/atom/movable/screen/buildmode/modeswitch	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:60	inert	atom_movable_screen_buildmode_modeswitch	0	0
-proc	/atom/movable/screen/buildmode/modeswitch	New	code/modules/buildmode/buttons.dm:62	bld,mt	no	-	proc
-proc	/atom/movable/screen/buildmode/modeswitch	Click	code/modules/buildmode/buttons.dm:68		no	-	proc
-type	/atom/movable/screen/buildmode/dirswitch	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:74	inert	atom_movable_screen_buildmode_dirswitch	0	0
-proc	/atom/movable/screen/buildmode/dirswitch	New	code/modules/buildmode/buttons.dm:76	bld,dir	no	-	proc
-proc	/atom/movable/screen/buildmode/dirswitch	Click	code/modules/buildmode/buttons.dm:81		no	-	proc
-type	/atom/movable/screen/buildmode/quit	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:86	inert	atom_movable_screen_buildmode_quit	0	0
-proc	/atom/movable/screen/buildmode/quit	Click	code/modules/buildmode/buttons.dm:90		no	-	proc
-type	/atom/movable/screen/buildmode/preview_item	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:95	inert	atom_movable_screen_buildmode_preview_item	0	0
+type	/atom/movable/screen/buildmode	/atom/movable/screen	code/modules/buildmode/buttons.dm:2	live	atom_movable_screen_buildmode	1	0
+proc	/atom/movable/screen/buildmode	New	code/modules/buildmode/buttons.dm:8	bld	yes	full	proc
+proc	/atom/movable/screen/buildmode	Destroy	code/modules/buildmode/buttons.dm:12		yes	full	proc
+type	/atom/movable/screen/buildmode/mode	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:17	live	atom_movable_screen_buildmode_mode	1	0
+proc	/atom/movable/screen/buildmode/mode	Click	code/modules/buildmode/buttons.dm:21	location,control,params	yes	full	proc
+proc	/atom/movable/screen/buildmode/mode	update_icon_state	code/modules/buildmode/buttons.dm:31		yes	full	proc
+type	/atom/movable/screen/buildmode/help	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:36	live	atom_movable_screen_buildmode_help	1	0
+proc	/atom/movable/screen/buildmode/help	Click	code/modules/buildmode/buttons.dm:40	location,control,params	yes	full	proc
+type	/atom/movable/screen/buildmode/bdir	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:45	live	atom_movable_screen_buildmode_bdir	1	0
+proc	/atom/movable/screen/buildmode/bdir	update_icon_state	code/modules/buildmode/buttons.dm:49		yes	full	proc
+proc	/atom/movable/screen/buildmode/bdir	Click	code/modules/buildmode/buttons.dm:53		yes	full	proc
+type	/atom/movable/screen/buildmode/modeswitch	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:60	live	atom_movable_screen_buildmode_modeswitch	1	0
+proc	/atom/movable/screen/buildmode/modeswitch	New	code/modules/buildmode/buttons.dm:62	bld,mt	yes	full	proc
+proc	/atom/movable/screen/buildmode/modeswitch	Click	code/modules/buildmode/buttons.dm:68		yes	full	proc
+type	/atom/movable/screen/buildmode/dirswitch	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:74	live	atom_movable_screen_buildmode_dirswitch	1	0
+proc	/atom/movable/screen/buildmode/dirswitch	New	code/modules/buildmode/buttons.dm:76	bld,dir	yes	full	proc
+proc	/atom/movable/screen/buildmode/dirswitch	Click	code/modules/buildmode/buttons.dm:81		yes	full	proc
+type	/atom/movable/screen/buildmode/quit	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:86	live	atom_movable_screen_buildmode_quit	1	0
+proc	/atom/movable/screen/buildmode/quit	Click	code/modules/buildmode/buttons.dm:90		yes	full	proc
+type	/atom/movable/screen/buildmode/preview_item	/atom/movable/screen/buildmode	code/modules/buildmode/buttons.dm:95	live	atom_movable_screen_buildmode_preview_item	1	0
 type	/atom/movable/screen/fishing_hud	/atom/movable/screen	code/modules/fishing/fishing_minigame.dm:803	live	atom_movable_screen_fishing_hud	1	0
 proc	/atom/movable/screen/fishing_hud	prepare_minigame	code/modules/fishing/fishing_minigame.dm:815	challenge	yes	full	proc root
 proc	/atom/movable/screen/fishing_hud	Destroy	code/modules/fishing/fishing_minigame.dm:826		yes	full	proc
@@ -111225,7 +111225,7 @@ proc	/client	__avd_cmd_admin_areatest	code/modules/admin/verbs/debug.dm:215		no	
 proc	/client	__avd_cmd_admin_areatest_station	code/modules/admin/verbs/debug.dm:408		no	-	proc root
 proc	/client	__avd_cmd_admin_areatest_station_no_maintenance	code/modules/admin/verbs/debug.dm:412		no	-	proc root
 proc	/client	__avd_cmd_admin_areatest_all	code/modules/admin/verbs/debug.dm:416		no	-	proc root
-proc	/client	robust_dress_shop	code/modules/admin/verbs/debug.dm:419		no	-	proc root
+proc	/client	robust_dress_shop	code/modules/admin/verbs/debug.dm:419		yes	full	proc root
 proc	/client	__avd_cmd_admin_rejuvenate	code/modules/admin/verbs/debug.dm:470	__context_target	no	-	proc root
 proc	/client	__avd_cmd_admin_delete	code/modules/admin/verbs/debug.dm:483	__context_target	no	-	proc root
 proc	/client	__avd_cmd_check_contents	code/modules/admin/verbs/debug.dm:487	__context_target	no	-	proc root

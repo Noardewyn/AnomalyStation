@@ -862,9 +862,9 @@ public partial class datum_admin_verb_object_say
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:509
-[DmPath("/datum/admin_verb/build_mode_self"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_build_mode_self : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:509 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/build_mode_self")]
+public partial class datum_admin_verb_build_mode_self
 {
     // tg: code/modules/admin/admin_verbs.dm:509
     public datum_admin_verb_build_mode_self()

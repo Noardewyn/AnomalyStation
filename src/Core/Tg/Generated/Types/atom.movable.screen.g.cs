@@ -6588,9 +6588,9 @@ public partial class atom_movable_screen_moon_health : atom_movable_screen
     }
 }
 
-// tg: code/modules/buildmode/buttons.dm:2
-[DmPath("/atom/movable/screen/buildmode"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode : atom_movable_screen
+// tg: code/modules/buildmode/buttons.dm:2 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/buildmode")]
+public partial class atom_movable_screen_buildmode
 {
     public datum_buildmode bd; // tg: code/modules/buildmode/buttons.dm:4
 
@@ -6603,9 +6603,9 @@ public partial class atom_movable_screen_buildmode : atom_movable_screen
     }
 }
 
-// tg: code/modules/buildmode/buttons.dm:17
-[DmPath("/atom/movable/screen/buildmode/mode"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode_mode : atom_movable_screen_buildmode
+// tg: code/modules/buildmode/buttons.dm:17 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/buildmode/mode")]
+public partial class atom_movable_screen_buildmode_mode
 {
     // tg: code/modules/buildmode/buttons.dm:17
     public atom_movable_screen_buildmode_mode()
@@ -6616,9 +6616,9 @@ public partial class atom_movable_screen_buildmode_mode : atom_movable_screen_bu
     }
 }
 
-// tg: code/modules/buildmode/buttons.dm:36
-[DmPath("/atom/movable/screen/buildmode/help"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode_help : atom_movable_screen_buildmode
+// tg: code/modules/buildmode/buttons.dm:36 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/buildmode/help")]
+public partial class atom_movable_screen_buildmode_help
 {
     // tg: code/modules/buildmode/buttons.dm:36
     public atom_movable_screen_buildmode_help()
@@ -6629,9 +6629,9 @@ public partial class atom_movable_screen_buildmode_help : atom_movable_screen_bu
     }
 }
 
-// tg: code/modules/buildmode/buttons.dm:45
-[DmPath("/atom/movable/screen/buildmode/bdir"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode_bdir : atom_movable_screen_buildmode
+// tg: code/modules/buildmode/buttons.dm:45 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/buildmode/bdir")]
+public partial class atom_movable_screen_buildmode_bdir
 {
     // tg: code/modules/buildmode/buttons.dm:45
     public atom_movable_screen_buildmode_bdir()
@@ -6642,16 +6642,13 @@ public partial class atom_movable_screen_buildmode_bdir : atom_movable_screen_bu
     }
 }
 
-// tg: code/modules/buildmode/buttons.dm:60
-[DmPath("/atom/movable/screen/buildmode/modeswitch"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode_modeswitch : atom_movable_screen_buildmode
-{
-    public datum_buildmode_mode modetype; // tg: code/modules/buildmode/buttons.dm:60
-}
+// tg: code/modules/buildmode/buttons.dm:60 (the vars the hand-written class does not declare)
+[DmPath("/atom/movable/screen/buildmode/modeswitch")]
+public partial class atom_movable_screen_buildmode_modeswitch { }
 
-// tg: code/modules/buildmode/buttons.dm:74
-[DmPath("/atom/movable/screen/buildmode/dirswitch"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode_dirswitch : atom_movable_screen_buildmode
+// tg: code/modules/buildmode/buttons.dm:74 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/buildmode/dirswitch")]
+public partial class atom_movable_screen_buildmode_dirswitch
 {
     // tg: code/modules/buildmode/buttons.dm:74
     public atom_movable_screen_buildmode_dirswitch()
@@ -6660,9 +6657,9 @@ public partial class atom_movable_screen_buildmode_dirswitch : atom_movable_scre
     }
 }
 
-// tg: code/modules/buildmode/buttons.dm:86
-[DmPath("/atom/movable/screen/buildmode/quit"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode_quit : atom_movable_screen_buildmode
+// tg: code/modules/buildmode/buttons.dm:86 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/buildmode/quit")]
+public partial class atom_movable_screen_buildmode_quit
 {
     // tg: code/modules/buildmode/buttons.dm:86
     public atom_movable_screen_buildmode_quit()
@@ -6673,9 +6670,9 @@ public partial class atom_movable_screen_buildmode_quit : atom_movable_screen_bu
     }
 }
 
-// tg: code/modules/buildmode/buttons.dm:95
-[DmPath("/atom/movable/screen/buildmode/preview_item"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_buildmode_preview_item : atom_movable_screen_buildmode
+// tg: code/modules/buildmode/buttons.dm:95 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/buildmode/preview_item")]
+public partial class atom_movable_screen_buildmode_preview_item
 {
     // tg: code/modules/buildmode/buttons.dm:95
     public atom_movable_screen_buildmode_preview_item()

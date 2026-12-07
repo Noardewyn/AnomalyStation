@@ -248,9 +248,15 @@ public partial class datum_centcom_podlauncher : datum
                 // BLACKBOX_LOG_ADMIN_VERB("Game Panel"): the blackbox (not translated)
                 return TRUE;
             case "buildMode":
-                Dm.Deferred("code/modules/cargo/centcom_podlauncher.dm:194", "buildMode: build mode is not translated");
-                to_chat(holder.mob, span_warning("Build Mode is not available yet."));
+            {
+                mob holder_mob = holder.mob;
+                if (holder_mob != null && ((int)Dm.num(holder.holder?.rank_flags()) & R_BUILD) != 0)
+                {
+                    togglebuildmode(holder_mob);
+                    // BLACKBOX_LOG_ADMIN_VERB("Toggle Build Mode"): the blackbox (not translated)
+                }
                 return TRUE;
+            }
             case "loadDataFromPreset":
             {
                 if (@params["payload"] is DmList savedData)

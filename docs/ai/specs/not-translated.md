@@ -4861,7 +4861,6 @@ AD6's second slice made Summon ERT with the response team's antagonist datums, t
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/cargo/centcom_podlauncher.dm` (the sound buttons) | uploading a custom fall, land, open or leave sound: the button clears a set sound and tells the admin | the pod launcher | none (no file upload) | `modules/cargo/centcom_podlauncher.cs` |
-| `code/modules/cargo/centcom_podlauncher.dm` (Build Mode) | the button that opens build mode tells the admin it is not ported (the Game Panel button opens the Game Panel) | the pod launcher | the build mode pass | `modules/cargo/centcom_podlauncher.cs` |
 | `code/modules/admin/verbs/ert.dm:20-64` | the preview picture of the response team's outfit in the settings | Summon ERT | none (one prompt per setting) | `modules/admin/verbs/ert.cs` |
 
 ## 289. The silicon and communication admin tools (D362 AD7, D369)
@@ -4896,3 +4895,14 @@ AD9 made Investigate, View Round Logs, List Bombers, Signalers, DNA and Fingerpr
 | `code/modules/requests/request_manager.dm:249` | the PLAY act of an internet sound request (`web_sound`), and the Request Internet Sound verb | the Requests Manager | AD13 (Play Internet Sound) | `modules/requests/request_manager.cs` |
 | `code/controllers/subsystem/persistence/trophies.dm` | `load_trophies`, `set_up_trophies`, `collect_trophies`: no trophy is loaded or saved between rounds | the round start and end | the persistence pass | `controllers/subsystem/persistence/trophies.cs` |
 | `code/modules/client/client_procs.dm:289`, `:633` | the interviews' login and logout hooks | a client's login and logout | the panic bunker's database pass | `modules/client/client_procs.cs` |
+
+## 292. Build mode (D362 AD10, D369)
+
+AD10 made build mode live: the verb, the View Variables entry, the pod launcher's button, the screen buttons and the basic, advanced, fill, area edit, copy, delete, throwing, variable edit, boom, smite, outfit, tweakcomps and map generation modes. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/buildmode/submodes/proccall.dm` | the proc call mode: it is listed in the mode grid as not ported | the mode switch | AD13 (Advanced ProcCall) | `modules/buildmode/bm_mode.cs` |
+| `code/modules/buildmode/submodes/map_export.dm` | the map export mode (it writes BYOND `.dmm`; the port's maps are `.as3dmap`) | the mode switch | none | `modules/buildmode/bm_mode.cs` |
+| `code/modules/buildmode/submodes/mapgen.dm:16` | the map generators other than the cave generator (not translated), and the station map reload check | the map generation mode | the procedural mapping pass | `modules/buildmode/submodes/mapgen.cs` |
+| `code/modules/buildmode/submodes/area_edit.dm` | the tint over the selected area: an image on an area does not reach the client | the area edit mode | none (images are drawn on turfs and movables) | `modules/buildmode/submodes/area_edit.cs` |

@@ -1894,7 +1894,11 @@ public partial class mob : atom_movable
             Dm.Deferred("code/modules/mob/mob.dm:1402", "VV_HK_GIB: the gib_them verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
 
         if (Dm.truthy(href_list[VV_HK_BUILDMODE]))
-            Dm.Deferred("code/modules/mob/mob.dm:1405", "VV_HK_BUILDMODE: togglebuildmode (build mode) comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_BUILD)))
+                return null;
+            togglebuildmode(this);
+        }
 
         if (Dm.truthy(href_list[VV_HK_DROP_ALL]))
             Dm.Deferred("code/modules/mob/mob.dm:1410", "VV_HK_DROP_ALL: the drop_everything verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");

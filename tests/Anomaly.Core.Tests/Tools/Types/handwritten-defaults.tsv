@@ -1514,6 +1514,8 @@
 /datum/round_event/scrubber_overflow	forced_reagent_type	decl	code/modules/events/scrubber_overflow.dm:21	{"K":"null","N":0}
 /datum/round_event/scrubber_overflow	announce_when	override	code/modules/events/scrubber_overflow.dm:12	{"K":"num","N":1}
 /datum/round_event/scrubber_overflow	start_when	override	code/modules/events/scrubber_overflow.dm:13	{"K":"num","N":5}
+/datum/buildmode_mode/outfit	dressuptime	decl	code/modules/buildmode/submodes/outfit.dm:3	{"K":"null","N":0}
+/datum/buildmode_mode/outfit	key	override	code/modules/buildmode/submodes/outfit.dm:2	{"K":"str","N":0,"S":"outfit"}
 /datum/bounty/reagent	required_volume	decl	code/modules/cargo/bounties/reagent.dm:2	{"K":"num","N":10}
 /datum/bounty/reagent	shipped_volume	decl	code/modules/cargo/bounties/reagent.dm:3	{"K":"num","N":0}
 /datum/bounty/reagent	wanted_reagent	decl	code/modules/cargo/bounties/reagent.dm:4	{"K":"null","N":0}
@@ -2180,6 +2182,7 @@
 /atom/movable/screen/healthdoll/human	mouse_over_pointer	override	code/_onclick/hud/screen_objects/screen_objects.dm:954	{"K":"num","N":7}
 /atom/movable/screen/healthdoll_limb	screen_loc	override	code/_onclick/hud/screen_objects/screen_objects.dm:1041	{"K":"str","N":0,"S":"EAST-1:28,CENTER-1:15"}
 /atom/movable/screen/healthdoll_limb	vis_flags	override	code/_onclick/hud/screen_objects/screen_objects.dm:1042	{"K":"num","N":48}
+/atom/movable/screen/buildmode/modeswitch	modetype	decl	code/modules/buildmode/buttons.dm:60	{"K":"null","N":0}
 /atom/movable/virtualspeaker	job	decl	code/game/say.dm:405	{"K":"null","N":0}
 /atom/movable/virtualspeaker	source	decl	code/game/say.dm:406	{"K":"null","N":0}
 /atom/movable/virtualspeaker	radio	decl	code/game/say.dm:407	{"K":"null","N":0}

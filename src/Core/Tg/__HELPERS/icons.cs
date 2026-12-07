@@ -383,7 +383,8 @@ public static partial class GlobalProcs
 {
     /// Fikou's fix for making toast alerts look nice - resets offsets, transforms to fit
     // tg: code/__HELPERS/icons.dm:1326
-    public static object get_small_overlay(atom source = null)
+    // (a mutable appearance is a source too: build mode's item preview passes the appearance of a typepath)
+    public static object get_small_overlay(object source = null)
     {
         mutable_appearance alert_overlay = Dm.@new<mutable_appearance>(source);
         alert_overlay.pixel_x = 0;
@@ -392,7 +393,7 @@ public static partial class GlobalProcs
         alert_overlay.pixel_w = 0;
 
         float scale = 1;
-        DmList icon_dimensions = get_icon_dimensions(source.icon);
+        DmList icon_dimensions = get_icon_dimensions((source as IDmAppearance)?.icon);
         float width = Dm.num(icon_dimensions["width"]);
         float height = Dm.num(icon_dimensions["height"]);
 

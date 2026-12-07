@@ -9,8 +9,82 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only Rejuvenate and Check Contents; the rest of the debug verbs come with the debug slice.
+// PARTIAL: only Rejuvenate, Check Contents and the quick dress shop (robust_dress_shop, which build mode's outfit submode asks); the rest of the debug verbs come with the debug slice.
 // BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).
+
+// tg: code/modules/admin/verbs/debug.dm:419
+public partial class client
+{
+    /// The quick dress shop: the outfit to dress someone in, as "Naked", an outfit type or a custom outfit (null when cancelled).
+    // tg: code/modules/admin/verbs/debug.dm:419
+    public virtual async DmTask<object> robust_dress_shop()
+    {
+        DmList baseoutfits = Dm.list("Naked", "Custom", "As Job...", "As Plasmaman...");
+        DmList outfits = Dm.list();
+        DmList paths = Dm.sub(Dm.sub(subtypesof(typeof(datum_outfit)), typesof(typeof(datum_outfit_job))), typesof(typeof(datum_outfit_plasmaman))) as DmList;
+
+        foreach (Type path in Dm.each<Type>(paths))
+        {
+            if (Attribute.IsDefined(path, typeof(DmGeneratedOnlyAttribute), inherit: false))
+                continue; // a stand-in type has no translated equip procs
+            outfits[Dm.str(Dm.initial(path, (datum_outfit O) => O.name))] = path; //not much to initalize here but whatever
+        }
+
+        object dresscode = await tgui_input_list(usr, "Select outfit", "Robust quick dress shop", Dm.add(baseoutfits, sort_list(outfits, "/proc/" + nameof(cmp_typepaths_asc))) as DmList);
+        if (dresscode == null)
+            return null;
+
+        if (outfits[dresscode] != null)
+            dresscode = outfits[dresscode];
+
+        if (Dm.eq(dresscode, "As Job..."))
+        {
+            DmList job_paths = subtypesof(typeof(datum_outfit_job));
+            DmList job_outfits = Dm.list();
+            foreach (Type path in Dm.each<Type>(job_paths))
+            {
+                if (Attribute.IsDefined(path, typeof(DmGeneratedOnlyAttribute), inherit: false))
+                    continue; // a stand-in type has no translated equip procs
+                job_outfits[Dm.str(Dm.initial(path, (datum_outfit O) => O.name))] = path;
+            }
+
+            dresscode = await tgui_input_list(usr, "Select job equipment", "Robust quick dress shop", sort_list(job_outfits, "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+            dresscode = job_outfits[dresscode];
+            if (dresscode == null)
+                return null;
+        }
+
+        if (Dm.eq(dresscode, "As Plasmaman..."))
+        {
+            DmList plasmaman_paths = typesof(typeof(datum_outfit_plasmaman));
+            DmList plasmaman_outfits = Dm.list();
+            foreach (Type path in Dm.each<Type>(plasmaman_paths))
+            {
+                if (Attribute.IsDefined(path, typeof(DmGeneratedOnlyAttribute), inherit: false))
+                    continue; // a stand-in type has no translated equip procs
+                plasmaman_outfits[Dm.str(Dm.initial(path, (datum_outfit O) => O.name))] = path;
+            }
+
+            dresscode = await tgui_input_list(usr, "Select plasmeme equipment", "Robust quick dress shop", sort_list(plasmaman_outfits, "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+            dresscode = plasmaman_outfits[dresscode];
+            if (dresscode == null)
+                return null;
+        }
+
+        if (Dm.eq(dresscode, "Custom"))
+        {
+            DmList custom_names = Dm.list();
+            foreach (datum_outfit D in Dm.each_cast<datum_outfit>(GLOB.custom_outfits))
+                custom_names[D.name] = D;
+            object selected_name = await tgui_input_list(usr, "Select outfit", "Robust quick dress shop", sort_list(custom_names, "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+            dresscode = custom_names[selected_name];
+            if (dresscode == null)
+                return null;
+        }
+
+        return dresscode;
+    }
+}
 
 // tg: code/modules/admin/verbs/debug.dm:470  ADMIN_VERB_ONLY_CONTEXT_MENU(cmd_admin_rejuvenate, R_ADMIN, "Rejuvenate", /mob/living)
 public partial class datum_admin_verb_cmd_admin_rejuvenate : datum_admin_verb

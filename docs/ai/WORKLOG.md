@@ -12,6 +12,23 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD10 (build mode)
+
+- **Done**: `modules/buildmode` (buildmode, bm_mode, buttons) with the basic, advanced, fill, area edit, copy, delete, throwing,
+  variable edit, boom, smite, outfit, tweakcomps and map generation modes; the Build Mode verb, the View Variables entry and the
+  pod launcher's button reach it; deadmin ends it. `client.robust_dress_shop` (the outfit picker, without generated-only
+  outfits). No new client code: the buttons are screen objects and the settings use the prompt windows.
+- **Deferred** (section 292): the proc call and map export modes, the map generators but the cave generator, the area tint.
+  DV1013 (rights at each click and after each confirm, buildable types only, region and range bounds, the image cap, the grids'
+  pixel offsets).
+- **Unchecked**: nothing opened in the real client: the screen buttons' drawing and clicking, the corner previews, and whether
+  the client sends ctrl and alt with a left click on a world thing (the server and the tests carry them). The quick dress shop
+  of `topic.dm`'s simplemake=human is still deferred though the picker exists now.
+- **Review** (opus): no security finding. Quitting with a corner selected left the selection images on the client (the mode was
+  deleted after the holder was cleared); the fill-delete called AfterChange on the replaced turf objects (TURF-IDENTITY); nothing
+  was re-checked after a prompt, so a mode switch or quit during one threw and a confirm answered after a deadmin still filled or
+  deleted; the refusal of build mode went to the target mob instead of the admin; tests claimed more than they asserted.
+
 ## 2026-12-07 — D369: slice AD9 (investigation)
 
 - **Done**: Investigate, View Round Logs (the log holder's verb and window), List Bombers, Signalers, DNA and Fingerprints, the

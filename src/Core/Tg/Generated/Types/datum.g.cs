@@ -36315,9 +36315,9 @@ public partial class datum_modular_mob_segment_revolutionary : datum_modular_mob
     }
 }
 
-// tg: code/modules/buildmode/bm_mode.dm:7
-[DmPath("/datum/buildmode_mode"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode : datum
+// tg: code/modules/buildmode/bm_mode.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode")]
+public partial class datum_buildmode_mode
 {
     public string key = "oops"; // tg: code/modules/buildmode/bm_mode.dm:7
     public datum_buildmode BM; // tg: code/modules/buildmode/bm_mode.dm:9
@@ -36327,9 +36327,9 @@ public partial class datum_buildmode_mode : datum
     public turf cornerB; // tg: code/modules/buildmode/bm_mode.dm:15
 }
 
-// tg: code/modules/buildmode/submodes/advanced.dm:2
-[DmPath("/datum/buildmode_mode/advanced"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_advanced : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/advanced.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/advanced")]
+public partial class datum_buildmode_mode_advanced
 {
     public object objholder; // tg: code/modules/buildmode/submodes/advanced.dm:3
 
@@ -36340,9 +36340,9 @@ public partial class datum_buildmode_mode_advanced : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/area_edit.dm:2
-[DmPath("/datum/buildmode_mode/area_edit"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_area_edit : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/area_edit.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/area_edit")]
+public partial class datum_buildmode_mode_area_edit
 {
     public area storedarea; // tg: code/modules/buildmode/submodes/area_edit.dm:4
     public image areaimage; // tg: code/modules/buildmode/submodes/area_edit.dm:5
@@ -36355,9 +36355,9 @@ public partial class datum_buildmode_mode_area_edit : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/basic.dm:2
-[DmPath("/datum/buildmode_mode/basic"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_basic : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/basic.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/basic")]
+public partial class datum_buildmode_mode_basic
 {
     // tg: code/modules/buildmode/submodes/basic.dm:2
     public datum_buildmode_mode_basic()
@@ -36366,9 +36366,9 @@ public partial class datum_buildmode_mode_basic : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/boom.dm:8
-[DmPath("/datum/buildmode_mode/boom"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_boom : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/boom.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/boom")]
+public partial class datum_buildmode_mode_boom
 {
     public DmList explosions; // tg: code/modules/buildmode/submodes/boom.dm:10
 
@@ -36386,9 +36386,9 @@ public partial class datum_buildmode_mode_boom : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/copy.dm:2
-[DmPath("/datum/buildmode_mode/copy"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_copy : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/copy.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/copy")]
+public partial class datum_buildmode_mode_copy
 {
     public atom_movable stored; // tg: code/modules/buildmode/submodes/copy.dm:3
 
@@ -36399,9 +36399,9 @@ public partial class datum_buildmode_mode_copy : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/delete.dm:2
-[DmPath("/datum/buildmode_mode/delete"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_delete : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/delete.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/delete")]
+public partial class datum_buildmode_mode_delete
 {
     // tg: code/modules/buildmode/submodes/delete.dm:2
     public datum_buildmode_mode_delete()
@@ -36410,9 +36410,9 @@ public partial class datum_buildmode_mode_delete : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/fill.dm:4
-[DmPath("/datum/buildmode_mode/fill"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_fill : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/fill.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/fill")]
+public partial class datum_buildmode_mode_fill
 {
     public object objholder; // tg: code/modules/buildmode/submodes/fill.dm:7
 
@@ -36439,9 +36439,9 @@ public partial class datum_buildmode_mode_map_export : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/mapgen.dm:2
-[DmPath("/datum/buildmode_mode/mapgen"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_mapgen : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/mapgen.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/mapgen")]
+public partial class datum_buildmode_mode_mapgen
 {
     public object generator_path; // tg: code/modules/buildmode/submodes/mapgen.dm:5
 
@@ -36453,18 +36453,9 @@ public partial class datum_buildmode_mode_mapgen : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/outfit.dm:2
-[DmPath("/datum/buildmode_mode/outfit"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_outfit : datum_buildmode_mode
-{
-    public datum_outfit dressuptime; // tg: code/modules/buildmode/submodes/outfit.dm:3
-
-    // tg: code/modules/buildmode/submodes/outfit.dm:2
-    public datum_buildmode_mode_outfit()
-    {
-        key = "outfit";
-    }
-}
+// tg: code/modules/buildmode/submodes/outfit.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/datum/buildmode_mode/outfit")]
+public partial class datum_buildmode_mode_outfit { }
 
 // tg: code/modules/buildmode/submodes/proccall.dm:2
 [DmPath("/datum/buildmode_mode/proccall"), DmGeneratedOnly, DmInert]
@@ -36480,9 +36471,9 @@ public partial class datum_buildmode_mode_proccall : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/smite.dm:2
-[DmPath("/datum/buildmode_mode/smite"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_smite : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/smite.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/smite")]
+public partial class datum_buildmode_mode_smite
 {
     public datum_smite selected_smite; // tg: code/modules/buildmode/submodes/smite.dm:3
 
@@ -36493,9 +36484,9 @@ public partial class datum_buildmode_mode_smite : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/throwing.dm:2
-[DmPath("/datum/buildmode_mode/throwing"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_throwing : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/throwing.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/throwing")]
+public partial class datum_buildmode_mode_throwing
 {
     public atom_movable throw_atom; // tg: code/modules/buildmode/submodes/throwing.dm:4
 
@@ -36506,9 +36497,9 @@ public partial class datum_buildmode_mode_throwing : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/tweakcomps.dm:2
-[DmPath("/datum/buildmode_mode/tweakcomps"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_tweakcomps : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/tweakcomps.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/tweakcomps")]
+public partial class datum_buildmode_mode_tweakcomps
 {
     public object rating; // tg: code/modules/buildmode/submodes/tweakcomps.dm:4
 
@@ -36519,9 +36510,9 @@ public partial class datum_buildmode_mode_tweakcomps : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/submodes/variable_edit.dm:2
-[DmPath("/datum/buildmode_mode/varedit"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/variable_edit.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/varedit")]
+public partial class datum_buildmode_mode_varedit
 {
     public object varholder; // tg: code/modules/buildmode/submodes/variable_edit.dm:4
     public object valueholder; // tg: code/modules/buildmode/submodes/variable_edit.dm:5
@@ -36533,9 +36524,9 @@ public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
     }
 }
 
-// tg: code/modules/buildmode/buildmode.dm:6
-[DmPath("/datum/buildmode"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode : datum
+// tg: code/modules/buildmode/buildmode.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/buildmode")]
+public partial class datum_buildmode
 {
     public float build_dir = 2; // tg: code/modules/buildmode/buildmode.dm:6
     public datum_buildmode_mode mode; // tg: code/modules/buildmode/buildmode.dm:7

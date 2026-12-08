@@ -182,7 +182,7 @@ public sealed class DragModel
     /// Whether a cursor-mode press released as a click (not a drag) is sent as a click: on a HUD entry always (as before drag and drop); on a
     /// world thing or cell under the pointer only with Ctrl held (pulling: tg's ctrl-click, <c>CtrlClickOn</c>, pulls the thing under the
     /// pointer as it does under the crosshair). A plain click on the world in cursor mode stays nothing (the mouse is over the HUD there),
-    /// except through a camera eye (<paramref name="worldClicks"/>: the AI's, which has no crosshair to click with; the owner, 2026-11-14).
+    /// except where <paramref name="worldClicks"/> lets the pointer click the world (a camera eye, the overmind, the open Tab inventory, D369).
     /// </summary>
     public static bool ClickIsSent(in DragRelease release, bool worldClicks = false)
         => release.Source.Kind == TargetKind.Screen

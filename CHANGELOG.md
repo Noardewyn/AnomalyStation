@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- With the inventory open, clicking the world uses your held item on it: put produce into a machine or open a door without closing the inventory.
 - Graphite Ember now uses its own HUD artwork for hands, slots and buttons.
 - Added the Wizard: a host can queue it from the Dynamic panel; illustrated spellbook, apprentices, magical events and the Grand Ritual.
 - Added a Docked HUD option (Settings, Interface, HUD layout): a side bar with resizable map, Status and chat panes, status shortcuts and belt cells.

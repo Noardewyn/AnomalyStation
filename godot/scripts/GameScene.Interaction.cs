@@ -45,6 +45,10 @@ public partial class GameScene
     // DV694: the inventory overlay (the inventory key), shown only while the cursor is free on the human HUD; Tab alone frees the cursor
     private bool _inventoryOpen;
     private bool InventoryShown => _inventoryOpen && _mouse.CursorMode && _hudLayer?.HumanHud == true;
+
+    // Whether a cursor-mode click off the HUD clicks the world under the pointer, as BYOND's mouse does: through a camera eye (the AI's),
+    // the overmind's (DV917), and with the Tab inventory open (D369: put a thing into a machine, open a door without closing the inventory).
+    private bool PointerClicksWorld => _cameraEye || _session.Overmind || InventoryShown;
     // DV694: the open sticky wheel is the inventory's right-click wheel on an item (_radialTarget), centred at the pointer; on the active hand's item
     private bool _inventoryMenu, _inventoryMenuHand;
     private bool _inventoryMenuWorld; // ui-overhaul.md 18: that wheel is the world wheel of an item lying in the world (the "Things here" grid's, the Nearby panel's)
@@ -850,12 +854,11 @@ public partial class GameScene
         if (_mouse.CursorMode)
         {
             PickHit hud = _hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y);
-            // Off the HUD a click in cursor mode is nothing, so nothing is shot or hit while the mouse is free for the HUD (the owner,
-            // 2026-11-13; interaction.md 4.4); the Pull key ctrl-clicks the world pick there (DV422)
+            // Off the HUD a click in cursor mode is nothing, so nothing is shot or hit while the mouse is free for the HUD (interaction.md 4.4);
+            // the Pull key ctrl-clicks the world pick there (DV422)
             if (!hud.IsHit)
             {
-                // the owner (2026-11-14): through a camera eye (the AI's) the pointer clicks the world, as BYOND's mouse does; the overmind's too (DV917)
-                PickHit world = _cameraEye || _session.Overmind ? PointerWorldPick(_rig.Camera, out _) : default;
+                PickHit world = PointerClicksWorld ? PointerWorldPick(_rig.Camera, out _) : default;
                 if (world.IsHit)
                     SendClick(ClickTarget.Of(world), button, modifiers);
                 return;
@@ -1140,7 +1143,7 @@ public partial class GameScene
         switch (outcome)
         {
             case DragOutcome.Click:
-                if (DragModel.ClickIsSent(release, _cameraEye || _session.Overmind)) // DV917: the overmind clicks the world with the pointer too
+                if (DragModel.ClickIsSent(release, PointerClicksWorld))
                     SendClick(DragModel.SelfCtrlClickOnDoll(release.Source, release.Modifiers, _hudLayer.IsDoll, _feed.OwnEntity,
                         release.Source.Kind == TargetKind.Screen ? _hudLayer.DollZoneAt(release.Source.Id, release.Source.IconX, release.Source.IconY) : AimZone.None), release.Button, release.Modifiers);
                 break;

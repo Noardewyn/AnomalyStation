@@ -12,8 +12,7 @@ namespace Anomaly.Core.Tg;
 // DEVIATION(DV217): BYOND's input() and alert() prompts are tgui's (text, multiline text, number, list, color and alert); a text
 // prompt keeps the text as typed (encode FALSE, as BYOND's input), a number prompt takes any value up to SHORT_REAL_LIMIT either
 // way. DEVIATION(DV912): the bitfield editor (input_bitfield, browser.dm: an HTML checkbox page) is the number prompt. Not
-// translated: picking a file or an icon (BYOND's upload dialog, rules 13: the class is cancelled). Deferred: a proc call's return
-// value (callproc_blocking, AD13) and the color matrix editor (color_matrix_editor.dm, a tgui window of its own).
+// translated: picking a file or an icon (BYOND's upload dialog, rules 13: the class is cancelled). Deferred: the color matrix editor (color_matrix_editor.dm, a tgui window of its own).
 
 public partial class client
 {
@@ -286,9 +285,17 @@ public partial class client
                 break;
 
             case VV_PROCCALL_RETVAL:
-                Dm.Deferred("code/modules/admin/view_variables/get_variables.dm:240", "a proc call's return value (callproc_blocking) comes with the proc call consoles (AD13)");
-                dot["class"] = null;
-                return dot;
+            {
+                DmList get_retval = Dm.list();
+                await callproc_blocking(get_retval);
+                dot["value"] = get_retval.Count > 0 ? get_retval[1] : null; //should have been set in proccall!
+                if (dot["value"] == null)
+                {
+                    dot["class"] = null;
+                    return dot;
+                }
+                break;
+            }
 
             case VV_NEW_ATOM:
             {

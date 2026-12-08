@@ -236,16 +236,16 @@ public sealed class AdminBuildModeGameplayTests : IDisposable
             long[] ids = In(w, () => buttons.Select(b => b.dm_id).ToArray());
             Assert.Equal(4, boss.Session.Replica.Screen.Values.Count(e => ids.Contains(e.Id)));
 
-            // the mode button opens the grid of modes (13 are translated: proccall and map export are not), a second click closes it
+            // the mode button opens the grid of modes (14 are translated: map export is not), a second click closes it
             Click(w, boss, Screen(w, buttons[0]));
             int modes = In(w, () => (int)Dm.length(bm.modeswitch_buttons));
-            Assert.Equal(13, modes);
+            Assert.Equal(14, modes);
             Assert.All(In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).ToList()), b => Assert.True(In(w, () => Dm.@in(b, admin.screen))));
-            Assert.DoesNotContain(In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).Select(b => b.name).ToList()), n => n is "proccall" or "mapexport");
+            Assert.DoesNotContain(In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).Select(b => b.name).ToList()), n => n is "mapexport");
             Assert.Contains("fill", In(w, () => Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).Select(b => b.name).ToList()));
-            // the two submodes that are not translated are listed as deferred
+            // the submode that is not translated is listed as deferred
             IReadOnlyList<string> deferred = In(w, () => DmWorldState.Of(w.World).DeferredSites);
-            Assert.Contains("code/modules/buildmode/submodes/proccall.dm:2", deferred);
+            Assert.DoesNotContain("code/modules/buildmode/submodes/proccall.dm:2", deferred);
             Assert.Contains("code/modules/buildmode/submodes/map_export.dm:2", deferred);
             // the first button of the grid is a tile and a half below the corner, as tg's offsets
             Assert.Equal("NORTH:-48,WEST:16", In(w, () => (Dm.each_cast<atom_movable_screen_buildmode_modeswitch>(bm.modeswitch_buttons).First()).screen_loc));

@@ -65,7 +65,7 @@ public partial class datum_log_category : datum
         entries = Dm.list();
     }
 
-    // tg: GENERAL_PROTECT_DATUM(/datum/log_category) (:36): the VV and savefile guards are not translated (rules 13).
+    // tg: GENERAL_PROTECT_DATUM(/datum/log_category) (:36): can_vv_get, vv_edit_var and CanProcCall are at the end of the file; Read and Write are not translated (savefiles, rules 13).
 
     /// Add an entry to this category. It is very important that any data you provide doesn't hold references to anything!
     // tg: code/modules/logging/log_category.dm:39
@@ -111,4 +111,17 @@ public partial class datum_log_category : datum
 
         entry.write_entry_to_file(get_output_file(entry));
     }
+}
+
+// tg: code/modules/logging/log_category.dm:36  GENERAL_PROTECT_DATUM(/datum/log_category)
+public partial class datum_log_category
+{
+    // tg: code/__DEFINES/_protect.dm:4
+    public override object can_vv_get(object var_name = null) => FALSE;
+
+    // tg: code/__DEFINES/_protect.dm:7
+    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null) => DmTask<object>.FromResult(FALSE);
+
+    // tg: code/__DEFINES/_protect.dm:10 (WrapAdminProcCall asks it before an admin's proc call)
+    public override object CanProcCall(object procname = null) => FALSE;
 }

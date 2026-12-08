@@ -6,6 +6,7 @@ internal sealed partial class Generator
 {
     public const string TypeOrderPath = "src/Core/Tg/Generated/TypeOrder.g.cs";
     public const string IndexPath = "docs/ai/specs/generated/types-index.tsv";
+    public const string ProcNamesPath = "src/Core/Tg/Generated/DmProcNames.g.cs";
 
     /// <summary>
     /// TypeOrder.g.cs from OpenDream's object tree (types-converter.md 3.10): tools/coloring's encoding, plus each type's
@@ -137,5 +138,52 @@ public static partial class TypeOrder
             }
         }
         outputs.Files[IndexPath] = sb.ToString();
+        EmitProcNames(outputs);
+    }
+
+    /// <summary>
+    /// DmProcNames.g.cs: the names of the procs tg really defines, which is all an admin's call by name may reach (a function-like
+    /// macro is translated as a public static method, but tg's call() cannot reach a macro): the global procs, and per type the
+    /// procs and verbs first defined at it (an override is on the ancestor that defines it).
+    /// </summary>
+    private void EmitProcNames(Outputs outputs)
+    {
+        const string Q = "\"\"\"";
+        var sb = new StringBuilder();
+        sb.Append(Header("the names of the procs and verbs tg defines, for an admin's proc call"));
+        sb.Append(@"using System.Collections.Frozen;
+using System.Linq;
+
+namespace Anomaly.Core.Tg;
+
+/// <summary>
+/// The procs tg defines: <see cref=""Global""/> the global procs, <see cref=""ByType""/> per DM type path the names of the procs and
+/// verbs first defined at that type, so the procs of a type are the union along its parent chain (<see cref=""TypeOrder""/>).
+/// Method: tools/Anomaly.Tools.Types.
+/// </summary>
+public static class DmProcNames
+{
+    public static readonly FrozenSet<string> Global = Globals().Split('\n').ToFrozenSet(StringComparer.Ordinal);
+
+    public static readonly FrozenDictionary<string, FrozenSet<string>> ByType = Types().Split('\n')
+        .Select(line => line.Split(' '))
+        .ToFrozenDictionary(f => f[0], f => f.Skip(1).ToFrozenSet(StringComparer.Ordinal), StringComparer.Ordinal);
+
+    // One name per line.
+    private static string Globals() => " + Q + "\n");
+        foreach (string g in _model.GlobalProcs.Select(p => p.Name).Distinct(StringComparer.Ordinal).OrderBy(x => x, StringComparer.Ordinal))
+            sb.Append(g).Append('\n');
+        sb.Length--;
+        sb.Append("\n" + Q + ";\n\n    // One type per line: its path, then the names first defined at it, separated by spaces.\n    private static string Types() => " + Q + "\n");
+        foreach (Node n in _preorder)
+        {
+            string[] names = _procStates[n].Where(x => !x.Proc.Override).Select(x => x.Proc.Name).Distinct(StringComparer.Ordinal)
+                .OrderBy(x => x, StringComparer.Ordinal).ToArray();
+            if (names.Length > 0)
+                sb.Append(n.Path).Append(' ').Append(string.Join(' ', names)).Append('\n');
+        }
+        sb.Length--;
+        sb.Append("\n" + Q + ";\n}\n");
+        outputs.Files[ProcNamesPath] = sb.ToString();
     }
 }

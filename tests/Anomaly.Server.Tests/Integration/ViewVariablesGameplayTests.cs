@@ -314,4 +314,61 @@ public sealed class ViewVariablesGameplayTests : IDisposable
         Assert.Empty(Window(boss, "ViewTags").Merged.Get("tags").Items);
         Assert.Equal(0, In(w, () => Dm.length(((client)GlobalProcs.GLOB.directory["boss"]).holder.tagged_datums)));
     }
+
+    [Fact]
+    public void Closing_the_mass_removal_confirmation_removes_nothing()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Run(Second);
+        obj_item crowbar = In(w, () => Dm.@new<obj_item_crowbar>(w.MobOf(boss).loc));
+        string crowbarRef = In(w, () => Dm.@ref(crowbar));
+        boss.Session.DevCommand("admin-verb debug_variables #" + In(w, () => crowbar.dm_id));
+        w.Run(Second / 2);
+
+        void StartMassRemoval()
+        {
+            Assert.True(boss.Session.UiAct(Vv(boss, crowbarRef).Window, "option", UiValue.ObjectOf(("key", UiValue.Of(Defines.VV_HK_MASS_REMOVECOMPONENT)))));
+            w.Run(Second / 2);
+            Assert.True(boss.Session.UiAct(Window(boss, "ListInputWindow").Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of("/datum/element/connect_loc")))));
+            w.Run(Second / 2);
+            if (Window(boss, "AlertModal")?.Merged.Get("title").Text == "Type detection")
+            {
+                Assert.True(boss.Session.UiAct(Window(boss, "AlertModal").Window, "choose", UiValue.ObjectOf(("choice", UiValue.Of("Strictly this type")))));
+                w.Run(Second / 2);
+            }
+            Assert.Equal("Mass Remove Confirmation", Window(boss, "AlertModal")?.Merged.Get("title").Text);
+        }
+
+        // a closed confirmation is no "Yes": the element's arguments are never asked
+        StartMassRemoval();
+        Assert.True(boss.Session.UiClose(Window(boss, "AlertModal").Window));
+        w.Run(Second);
+        Assert.Null(Window(boss, "NumberInputModal"));
+        Assert.Null(Window(boss, "AlertModal"));
+
+        // "Yes" goes on to the arguments
+        StartMassRemoval();
+        Assert.True(boss.Session.UiAct(Window(boss, "AlertModal").Window, "choose", UiValue.ObjectOf(("choice", UiValue.Of("Yes")))));
+        w.Run(Second);
+        Assert.NotNull(Window(boss, "NumberInputModal"));
+    }
+
+    [Fact]
+    public void The_log_and_savefile_datums_tg_protects_cannot_be_viewed_or_edited()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        w.Join("Boss");
+        w.Run(Second);
+        using (w.World.Enter())
+        {
+            foreach (datum d in new datum[] { GlobalProcs.logger, Dm.@new<datum_json_savefile>(), Dm.@new<datum_log_category>(), Dm.@new<datum_log_entry>() })
+            {
+                Assert.Equal(Dm.FALSE, d.can_vv_get("tag"));
+                Assert.Equal(Dm.FALSE, d.CanProcCall("Destroy"));
+                Assert.Equal(Dm.FALSE, Waiting.NoSleep(d.vv_edit_var("tag", "forged")));
+                Assert.Null(d.tag);
+            }
+        }
+    }
 }

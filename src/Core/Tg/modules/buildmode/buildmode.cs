@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. The buttons are screen objects of the admin's client, drawn by the client's HUD at their screen_loc, so the mode and direction
 // lists are the same grids of buttons as tg's; the grid's offsets are given in pixels (the client's screen_loc has whole tiles and pixels).
-// proccall and map_export (the submodes that are not translated) are left out of the mode grid.
+// map_export (the submode that is not translated) is left out of the mode grid.
 // DEVIATION(DV1041): a build mode of a client that no longer has R_BUILD (a deadmin, a reloaded rank) ends at its next click, and
 // togglebuildmode does nothing for a mob whose client has not R_BUILD (tg gives build mode to any mob the View Variables dropdown names).
 
@@ -124,7 +124,7 @@ public partial class datum_buildmode : datum
         float pos_idx = 0;
         foreach (object thing in Dm.each(elements))
         {
-            // the submodes that are not translated (proccall, map_export) have no button
+            // the submodes that are not translated (map_export) have no button
             if (thing is Type mode_type && Attribute.IsDefined(mode_type, typeof(DmGeneratedOnlyAttribute), inherit: false))
             {
                 string file = (Dm.str(DmTypes.PathOf(mode_type)) ?? "").Split('/')[^1];

@@ -152,8 +152,13 @@ public partial class datum_callback : datum
         }
         if (Dm.truthy(Dm.bitand(datum_flags, DF_VAR_EDITED)))
         {
-            Dm.NotTranslated("code/datums/callback.dm:113", "Invoke: the DF_VAR_EDITED admin proc-call branch (HandleUserlessProcCall, WrapAdminProcCall) is admin tooling");
-            return null;
+            try
+            {
+                if ((usr == null || usr != GLOB.AdminProcCallHandler) && !(usr != null && Dm.truthy(usr.client?.ckey))) //This happens when a timer or the MC invokes a callback
+                    return await HandleUserlessProcCall(usr, @object, @delegate, calling_arguments);
+                return await WrapAdminProcCall(@object, @delegate, calling_arguments);
+            }
+            catch (Exception e) { World.Current.ReportRuntime(e); return null; } // isolation boundary (translation-rules.md 9.2)
         }
         if (Dm.eq(@object, GLOBAL_PROC))
         {
@@ -211,8 +216,13 @@ public partial class datum_callback : datum
         }
         if (Dm.truthy(Dm.bitand(datum_flags, DF_VAR_EDITED)))
         {
-            Dm.NotTranslated("code/datums/callback.dm:150", "InvokeAsync: the DF_VAR_EDITED admin proc-call branch (HandleUserlessProcCall, WrapAdminProcCall) is admin tooling");
-            return null;
+            try
+            {
+                if ((usr == null || usr != GLOB.AdminProcCallHandler) && !(usr != null && Dm.truthy(usr.client?.ckey))) //This happens when a timer or the MC invokes a callback
+                    return await HandleUserlessProcCall(usr, @object, @delegate, calling_arguments);
+                return await WrapAdminProcCall(@object, @delegate, calling_arguments);
+            }
+            catch (Exception e) { World.Current.ReportRuntime(e); return null; } // isolation boundary (translation-rules.md 9.2)
         }
         if (Dm.eq(@object, GLOBAL_PROC))
         {

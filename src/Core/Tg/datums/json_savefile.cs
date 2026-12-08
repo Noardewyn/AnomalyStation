@@ -94,3 +94,16 @@ public partial class datum_json_savefile : datum
             rustg_file_write(Dm.json_encode(tree, JSON_PRETTY_PRINT), path);
     }
 }
+
+// tg: code/datums/json_savefile.dm:14  GENERAL_PROTECT_DATUM(/datum/json_savefile)
+public partial class datum_json_savefile
+{
+    // tg: code/__DEFINES/_protect.dm:4
+    public override object can_vv_get(object var_name = null) => FALSE;
+
+    // tg: code/__DEFINES/_protect.dm:7
+    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null) => DmTask<object>.FromResult(FALSE);
+
+    // tg: code/__DEFINES/_protect.dm:10 (WrapAdminProcCall asks it before an admin's proc call)
+    public override object CanProcCall(object procname = null) => FALSE;
+}

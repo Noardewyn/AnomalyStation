@@ -68,7 +68,7 @@ public partial class datum_log_entry : datum
     // tg: code/modules/logging/log_entry.dm:35
     public DmList semver_store;
 
-    // tg: GENERAL_PROTECT_DATUM(/datum/log_entry) (:37): the VV and savefile guards are not translated (rules 13).
+    // tg: GENERAL_PROTECT_DATUM(/datum/log_entry) (:37): can_vv_get, vv_edit_var and CanProcCall are at the end of the file; Read and Write are not translated (savefiles, rules 13).
 
     // The proc-level statics of the CHECK_AND_TRY_FILE_ERROR_RECOVERY expansions (rules 10.6).
     private static ref float write_entry_to_file__in_error_recovery => ref TgState.Current.datum_log_entry__write_entry_to_file__in_error_recovery;
@@ -210,4 +210,17 @@ public partial class datum_log_entry : datum
         else
             WRITE_LOG(file, Dm.text("[]", to_readable_text(format: FALSE)));
     }
+}
+
+// tg: code/modules/logging/log_entry.dm:37  GENERAL_PROTECT_DATUM(/datum/log_entry)
+public partial class datum_log_entry
+{
+    // tg: code/__DEFINES/_protect.dm:4
+    public override object can_vv_get(object var_name = null) => FALSE;
+
+    // tg: code/__DEFINES/_protect.dm:7
+    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null) => DmTask<object>.FromResult(FALSE);
+
+    // tg: code/__DEFINES/_protect.dm:10 (WrapAdminProcCall asks it before an admin's proc call)
+    public override object CanProcCall(object procname = null) => FALSE;
 }

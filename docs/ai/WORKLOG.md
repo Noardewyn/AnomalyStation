@@ -12,6 +12,26 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD13a (Advanced ProcCall)
+
+- **Done**: all of `callproc.dm` but `HandleUserlessSDQL` (deferred to SDQL2): the proc call handler mob, Advanced ProcCall,
+  Atom ProcCall, `WrapAdminProcCall` with its re-entry guard, the argument and return value prompts; View Variables' Call Proc
+  and Add/Remove Component and Element; build mode's proc call mode (14 of its 15 modes now); callbacks edited in View
+  Variables go through `HandleUserlessProcCall`; `alert_to_permissions_elevation_attempt` and the configuration's proc call
+  guards are live; `datum.CanProcCall` and tg's protected types (armor, the log datums, `json_savefile`, which also refuse View
+  Variables now). The types tool emits `Generated/DmProcNames.g.cs`, tg's global procs and each type's procs: a proc call
+  reaches only those (DV1052). The handler mob is made on the first userless call, not at global init (DV1053): the quick run
+  showed a mob made before the subsystems breaks the toy worlds and shifts every mob's number.
+- **Deferred**: `HandleUserlessSDQL` (AD13b), the wiremod proc call component.
+- **Unchecked**: nothing opened in the real client (the prompts are the existing windows). A called proc that never returns
+  holds the call open and blocks other admins' calls, as in tg. `AdminDebugGameplayTests.Spawn_ruin...` failed once more in a
+  filtered run (`SSmapping.used_turfs` 1 instead of 0): the test now checks only the reservations held before the wipe.
+- **Review** (opus, security): tg's macros are translated as public static methods, so `rustg_file_append` and `WRITE_LOG`
+  were callable as global procs: an R_DEBUG admin could append to `config/admins.txt` and reload the admins as Host (fixed by
+  the generated allow-list of tg's procs, tested); a path-form name (`x/Del`) passed tg's name guards and echoed markup to the
+  admins; closing the mass removal's confirmation removed anyway; the log and save datums lacked tg's View Variables guards.
+  Found before any commit.
+
 ## 2026-12-08 — D369: slice AD12 (the debug windows)
 
 - **Done**: the light debugger's Spawn Light action with the LightSpawn window, the LightController window (also from View

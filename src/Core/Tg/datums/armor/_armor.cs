@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // (GLOB.armor_by_type), get_armor_by_type, and the datum's tag, Destroy, get_rating and get_rating_list. M5 slice 1 (atom
 // integrity): the armour arithmetic (generate_new_with_modifiers, _multipliers, _specific, add_other_armor,
 // subtract_other_armor, has_any_armor, the /datum/armor/immune overrides, armor_to_protection_class and _name). Not
-// declared: the admin procs vv_edit_var :58, can_vv_mark :61, vv_get_dropdown :64 and CanProcCall :68 (admin variable
-// editing and proc calls, M10). The var blocks are generated.
+// declared: can_vv_mark :61 and vv_get_dropdown :64 (the VV dropdown); vv_edit_var :58 and CanProcCall :68 are at the end of the file. The var blocks are generated.
 
 /// Assosciative list of type -> armor. Used to ensure we always hold a reference to default armor datums
 // tg: code/datums/armor/_armor.dm:2
@@ -346,4 +345,10 @@ public partial class datum_armor
     {
         return DmTask<object>.FromResult(FALSE);
     }
+}
+
+public partial class datum_armor
+{
+    // tg: code/datums/armor/_armor.dm:68
+    public override object CanProcCall(object procname = null) => FALSE;
 }

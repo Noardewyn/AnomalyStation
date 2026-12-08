@@ -79,7 +79,7 @@ public partial class datum_config_entry : datum
     {
         if (Dm.truthy(Dm.bitand(protection, CONFIG_ENTRY_LOCKED)) && Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/controllers/configuration/config_entry.dm:41", "set_default: log_admin_private of an admin proc call on a locked entry (admin logging, M10+)");
+            log_admin_private(Dm.text("[] attempted to reset locked config entry [] to its default", key_name(usr), type));
             return;
         }
         if (islist(@default))
@@ -100,7 +100,7 @@ public partial class datum_config_entry : datum
         object dot = null;
         dot = Dm.num(!(Dm.truthy(Dm.bitand(protection, CONFIG_ENTRY_LOCKED)) && Dm.truthy(IsAdminAdvancedProcCall())));
         if (!Dm.truthy(dot))
-            Dm.NotTranslated("code/controllers/configuration/config_entry.dm:76", "VASProcCallGuard: log_admin_private of an admin proc call on a locked entry (admin logging, M10+)");
+            log_admin_private(Dm.text("[] attempted to set locked config entry [] to '[]'", key_name(usr), type, str_val));
         return dot;
     }
 

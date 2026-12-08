@@ -4017,7 +4017,7 @@ under it runtimes (the connection attaches connect_loc to itself); the speech re
 equipment action's design has no category. The sound emitter's backwards playback is DV603. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `wiremod/components/admin/proccall.dm` | the proc call component and its ProcCallMenu window: an admin's circuit calls any proc (`WrapAdminProcCall`, `HandleUserlessProcCall`, the admin proc-call machinery, not ported) | an admin circuit | the admin tools (D275) | (inert) |
+| `wiremod/components/admin/proccall.dm` | the proc call component and its ProcCallMenu window: an admin's circuit calls any proc (`WrapAdminProcCall` and `HandleUserlessProcCall` are ported; the component itself is not) | an admin circuit | the admin tools (D275) | (inert) |
 | `wiremod/components/admin/sdql.dm` | the SDQL component: an admin's circuit runs an SDQL2 query (SDQL2 is not ported) | an admin circuit | the admin tools (D275) | (inert) |
 | `wiremod/shell/airlock.dm:43` (`isAdminGhostAI`) | an admin ghost or AI opens a circuit airlock: the port's admin ghost check is a GAP, false | an admin ghost | the admin tools | `modules/wiremod/shell/airlock.cs` |
 | the shells' 3D models | the bot, money bot, drone, server, dispenser, scanner, keyboard, gun, undertile and wallmount shells keep tg's sprites; the circuit scanner gate is drawn by the scanner gate's model (required-models.md) | the shells | the models | `godot/assets/models/models.json` |
@@ -4901,7 +4901,6 @@ AD10 made build mode live: the verb, the View Variables entry, the pod launcher'
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/buildmode/submodes/proccall.dm` | the proc call mode: it is listed in the mode grid as not ported | the mode switch | AD13 (Advanced ProcCall) | `modules/buildmode/bm_mode.cs` |
 | `code/modules/buildmode/submodes/map_export.dm` | the map export mode (it writes BYOND `.dmm`; the port's maps are `.as3dmap`) | the mode switch | none | `modules/buildmode/bm_mode.cs` |
 | `code/modules/buildmode/submodes/mapgen.dm:16` | the map generators other than the cave generator (not translated), and the station map reload check | the map generation mode | the procedural mapping pass | `modules/buildmode/submodes/mapgen.cs` |
 | `code/modules/buildmode/submodes/area_edit.dm` | the tint over the selected area: an image on an area does not reach the client | the area edit mode | none (images are drawn on turfs and movables) | `modules/buildmode/submodes/area_edit.cs` |

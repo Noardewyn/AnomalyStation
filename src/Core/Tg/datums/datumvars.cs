@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but CanProcCall (the proc call verbs, AD13). VV's HTML is data for the client's View Variables window (DV912):
+// The whole file. VV's HTML is data for the client's View Variables window (DV912):
 // vv_get_var returns a row, VV_DROPDOWN_OPTION adds a (href key, name) pair.
 
 public partial class datum_controller_global_vars
@@ -60,6 +60,9 @@ public partial class datum
         }
         return debug_variable(var_name, Dm.get_var(this, Dm.str(var_name)), 0, this);
     }
+
+    // tg: code/datums/datumvars.dm:1
+    public virtual object CanProcCall(object procname = null) => TRUE;
 
     // tg: code/datums/datumvars.dm:28
     public virtual object can_vv_mark() => TRUE;

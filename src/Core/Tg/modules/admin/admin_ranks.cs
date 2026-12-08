@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M10 slice I (D275): the admin ranks of tg's text files (config/admin_ranks.txt, config/admins.txt, which the host writes into the
 // world's file seam). DEVIATION(DV193): the port's admins are tg's legacy system: the database's admin and rank tables
 // (sync_ranks_with_db, sync_admins_with_db, the backup json) are not ported, SQL is rules 13; the admin proc call guards
-// (IsAdminAdvancedProcCall) stay, and their alert is the proc call verbs' (not ported).
+// (IsAdminAdvancedProcCall) stay (the proc call verbs are in callproc.cs).
 
 public partial class datum_controller_global_vars
 {
@@ -78,7 +78,12 @@ public partial class datum_admin_rank : datum
         object init_edit_rights = __extra.Length > 4 ? __extra[4] : null;
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/admin_ranks.dm:23", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
+            if (Dm.eq(name, "NoRank")) //only del if this is a true creation (and not just a New() proc call), other wise trialmins/coders could abuse this to deadmin other admins
+            {
+                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), this), 0, file: "code/modules/admin/admin_ranks.dm", line: 25); // QDEL_IN(src, 0), inline (rules 11.1 (f))
+                throw Dm.CRASH("Admin proc call creation of admin datum", "code/modules/admin/admin_ranks.dm", 26);
+            }
             return;
         }
         name = init_name as string;
@@ -110,7 +115,7 @@ public partial class datum_admin_rank : datum
     {
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/admin_ranks.dm:47", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
             return QDEL_HINT_LETMELIVE;
         }
         return base.Destroy(force);
@@ -122,7 +127,7 @@ public partial class datum_admin_rank : datum
     {
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/admin_ranks.dm:65", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
             return;
         }
         DmList keywords = splittext(group, " ");
@@ -316,14 +321,14 @@ public partial class datum_admin_rank
     // tg: code/modules/admin/admin_ranks.dm:54
     public override object allow_mark_datum()
     {
-        Dm.Deferred("code/modules/admin/admin_ranks.dm:54", "alert_to_permissions_elevation_attempt (the admin proc call verbs, AD13)");
+        alert_to_permissions_elevation_attempt(usr);
         return FALSE;
     }
 
     // tg: code/modules/admin/admin_ranks.dm:58
     public override object can_vv_mark()
     {
-        Dm.Deferred("code/modules/admin/admin_ranks.dm:58", "alert_to_permissions_elevation_attempt (the admin proc call verbs, AD13)");
+        alert_to_permissions_elevation_attempt(usr);
         return FALSE;
     }
 }

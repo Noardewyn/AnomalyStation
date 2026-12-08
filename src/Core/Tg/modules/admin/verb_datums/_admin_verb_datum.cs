@@ -30,8 +30,8 @@ public partial class datum_admin_verb : datum
         return FALSE;
     }
 
-    // tg: code/__DEFINES/_protect.dm:10 (BYOND calls it before an admin's proc call; the port has no proc call verbs yet)
-    public virtual object CanProcCall(object procname = null) => FALSE;
+    // tg: code/__DEFINES/_protect.dm:10 (WrapAdminProcCall asks it before an admin's proc call)
+    public override object CanProcCall(object procname = null) => FALSE;
 
     // tg: code/__DEFINES/_protect.dm:13  del(src): a savefile load (BYOND's savefiles, rules 13)
     public virtual void Read(object savefile = null) => Dm.NotTranslated("code/__DEFINES/_protect.dm:14", "Read: BYOND's savefile load of a protected datum (savefiles, rules 13)");

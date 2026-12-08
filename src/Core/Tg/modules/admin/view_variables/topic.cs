@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The href_list comes from the client's View Variables window (datum_vv_panel.ui_act, DV912). Deferred: the component and
-// element links and Call Proc need the proc call's argument prompt (callproc, AD13).
+// The href_list comes from the client's View Variables window (datum_vv_panel.ui_act, DV912). The component and element lists offer
+// only the types translated from tg (not the generated stand-ins), and the picked one must be in the list.
 
 public partial class client
 {
@@ -259,8 +259,121 @@ public partial class client
             await usr.client.mark_datum(target as datum);
         if (Dm.truthy(href_list[VV_HK_TAG]))
             usr.client.tag_datum(target as datum);
-        if (Dm.truthy(href_list[VV_HK_ADDCOMPONENT]) || Dm.truthy(href_list[VV_HK_REMOVECOMPONENT]) || Dm.truthy(href_list[VV_HK_MASS_REMOVECOMPONENT]))
-            Dm.Deferred("code/modules/admin/view_variables/topic_basic.dm:55", "adding and removing components and elements: their argument prompt is the proc call's (get_callproc_args, AD13)");
+        if (Dm.truthy(href_list[VV_HK_ADDCOMPONENT]))
+        {
+            if (!Dm.truthy(check_rights(NONE)))
+                return;
+            DmList names = Dm.list();
+            DmList componentsubtypes = sort_list(offered_types(typeof(datum_component)), "/proc/" + nameof(cmp_typepaths_asc)) as DmList;
+            Dm.append(ref names, "---Components---");
+            Dm.append(ref names, componentsubtypes);
+            Dm.append(ref names, "---Elements---");
+            Dm.append(ref names, sort_list(offered_types(typeof(datum_element)), "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+
+            object result = await tgui_input_list(usr, "Choose a component/element to add", "Add Component", names);
+            if (result == null)
+                return;
+            if (usr == null || Dm.eq(result, "---Components---") || Dm.eq(result, "---Elements---") || !Dm.@in(result, names))
+                return;
+
+            if (QDELETED(target as datum))
+            {
+                to_chat(usr, "That thing doesn't exist anymore!", confidential: TRUE);
+                return;
+            }
+
+            object add_source = null;
+            if (result is Type comp_path && ispath(comp_path, typeof(datum_component)))
+            {
+                if (Dm.eq(Dm.initial(comp_path, (datum_component c) => c.dupe_mode), COMPONENT_DUPE_SOURCES))
+                {
+                    add_source = await tgui_input_text(usr, "Enter a source for the component", "Add Component", "ADMIN-ABUSE");
+                    if (add_source == null)
+                        return;
+                }
+            }
+
+            DmList lst = await get_callproc_args();
+            if (lst == null || !Dm.truthy(check_rights(NONE)) || QDELETED(target as datum))
+                return;
+
+            string datumname = "error";
+            lst.Insert(1, result);
+            if (Dm.@in(result, componentsubtypes))
+            {
+                datumname = "component";
+                await ((datum)target)._AddComponent(lst, add_source);
+            }
+            else
+            {
+                datumname = "element";
+                await ((datum)target)._AddElement(lst);
+            }
+            log_admin(Dm.text("[] has added [] [] to [].", key_name(usr), result, datumname, key_name(target)));
+            message_admins(span_notice(Dm.text("[] has added [] [] to [].", key_name_admin(usr), result, datumname, key_name_admin(target))));
+        }
+        if (Dm.truthy(href_list[VV_HK_REMOVECOMPONENT]) || Dm.truthy(href_list[VV_HK_MASS_REMOVECOMPONENT]))
+        {
+            if (!Dm.truthy(check_rights(NONE)))
+                return;
+            bool mass_remove = Dm.truthy(href_list[VV_HK_MASS_REMOVECOMPONENT]);
+            datum removing = target as datum;
+            if (removing == null)
+                return;
+            DmList components = removing._datum_components != null ? removing._datum_components.Copy() : Dm.list();
+            DmList names = Dm.list();
+            Dm.append(ref names, "---Components---");
+            if (Dm.truthy(length(components)))
+                Dm.append(ref names, sort_list(components, "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+            Dm.append(ref names, "---Elements---");
+            // We have to list every element here because there is no way to know what element is on this object without doing some sort of hack.
+            Dm.append(ref names, sort_list(offered_types(typeof(datum_element)), "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+            object path = await tgui_input_list(usr, "Choose a component/element to remove. All elements listed here may not be on the datum.", "Remove element", names);
+            if (path == null)
+                return;
+            if (usr == null || Dm.eq(path, "---Components---") || Dm.eq(path, "---Elements---") || !Dm.@in(path, names))
+                return;
+            if (QDELETED(removing))
+            {
+                to_chat(usr, "That thing doesn't exist anymore!", confidential: TRUE);
+                return;
+            }
+            DmList targets_to_remove_from = Dm.list(removing);
+            if (mass_remove)
+            {
+                object method = await vv_subtype_prompt(removing.type);
+                targets_to_remove_from = get_all_of_type(removing.type, method);
+
+                // a closed or timed-out alert answers null: only a "Yes" goes on
+                if (!Dm.eq(await tgui_alert(usr, Dm.text("Are you sure you want to mass-delete [] on []?", path, removing.type), "Mass Remove Confirmation", Dm.list("Yes", "No")), "Yes"))
+                    return;
+                if (!Dm.truthy(check_rights(NONE)))
+                    return;
+            }
+
+            // tg asks the element's arguments again for each datum and removes from the dropdown's datum in every round; one prompt, then each datum
+            DmList element_args = null;
+            if (ispath(path, typeof(datum_element)))
+            {
+                element_args = await get_callproc_args() ?? Dm.list();
+                element_args.Insert(1, path);
+                if (!Dm.truthy(check_rights(NONE)))
+                    return;
+            }
+            foreach (datum target_to_remove_from in Dm.each_cast<datum>(targets_to_remove_from))
+            {
+                if (element_args != null)
+                    target_to_remove_from._RemoveElement(element_args.Copy());
+                else
+                {
+                    DmList components_actual = target_to_remove_from.GetComponents(path) as DmList;
+                    foreach (datum_component to_delete in Dm.each_cast<datum_component>(components_actual))
+                        qdel(to_delete);
+                }
+            }
+
+            message_admins(span_notice(Dm.text("[] has [] removed [] component from [].", key_name_admin(usr), mass_remove ? "mass" : "", path, mass_remove ? removing.type : key_name_admin(target))));
+        }
         if (Dm.truthy(href_list[VV_HK_MODIFY_GREYSCALE]))
         {
             if (!Dm.truthy(check_rights(NONE)))
@@ -270,7 +383,7 @@ public partial class client
         }
 
         if (Dm.truthy(href_list[VV_HK_CALLPROC]))
-            Dm.Deferred("code/modules/admin/view_variables/topic_basic.dm:144", "Call Proc (the call_proc_datum verb, callproc.dm) comes with the proc call consoles (AD13)");
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_call_proc_datum), target);
     }
 
     //LISTS - CAN NOT DO VV_DO_TOPIC BECAUSE LISTS AREN'T DATUMS :(
@@ -332,5 +445,20 @@ public partial class client
                 message_admins(Dm.text("[] modified list's contents: SHUFFLE", key_name_admin(this)));
             }
         }
+    }
+}
+
+public static partial class GlobalProcs
+{
+    /// The subtypes of a base type that are translated from tg (the generated stand-ins have no procs): what View Variables offers to add or remove.
+    internal static DmList offered_types(Type basetype)
+    {
+        DmList dot = Dm.list();
+        foreach (Type subtype in Dm.each<Type>(subtypesof(basetype)))
+        {
+            if (!Attribute.IsDefined(subtype, typeof(DmGeneratedOnlyAttribute), inherit: false))
+                Dm.append(dot, subtype);
+        }
+        return dot;
     }
 }

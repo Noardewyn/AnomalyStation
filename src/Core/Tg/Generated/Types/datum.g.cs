@@ -36457,9 +36457,9 @@ public partial class datum_buildmode_mode_mapgen
 [DmPath("/datum/buildmode_mode/outfit")]
 public partial class datum_buildmode_mode_outfit { }
 
-// tg: code/modules/buildmode/submodes/proccall.dm:2
-[DmPath("/datum/buildmode_mode/proccall"), DmGeneratedOnly, DmInert]
-public partial class datum_buildmode_mode_proccall : datum_buildmode_mode
+// tg: code/modules/buildmode/submodes/proccall.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/buildmode_mode/proccall")]
+public partial class datum_buildmode_mode_proccall
 {
     public object proc_name; // tg: code/modules/buildmode/submodes/proccall.dm:4
     public DmList proc_args; // tg: code/modules/buildmode/submodes/proccall.dm:6

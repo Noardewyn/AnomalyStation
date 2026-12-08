@@ -455,7 +455,7 @@ public partial class datum_controller_configuration : datum_controller
             throw Dm.CRASH(Dm.text("Missing config entry for []!", entry_type), "code/controllers/configuration/configuration.dm", 308);
         if (Dm.truthy(Dm.bitand(((datum_config_entry)E).protection, CONFIG_ENTRY_HIDDEN)) && Dm.truthy(IsAdminAdvancedProcCall()) && Dm.eq(GLOB.LastAdminCalledProc, "Get") && Dm.eq(GLOB.LastAdminCalledTargetRef, Dm.text("[]", REF(this))))
         {
-            Dm.NotTranslated("code/controllers/configuration/configuration.dm:310", "Get: log_admin_private of an admin proc call reading a hidden entry (admin logging, M10+)");
+            log_admin_private(Dm.text("Config access of [] attempted by []", entry_type, key_name(usr)));
             return null;
         }
         return ((datum_config_entry)E).config_entry_value;
@@ -473,7 +473,7 @@ public partial class datum_controller_configuration : datum_controller
             throw Dm.CRASH(Dm.text("Missing config entry for []!", entry_type), "code/controllers/configuration/configuration.dm", 321);
         if (Dm.truthy(Dm.bitand(((datum_config_entry)E).protection, CONFIG_ENTRY_LOCKED)) && Dm.truthy(IsAdminAdvancedProcCall()) && Dm.eq(GLOB.LastAdminCalledProc, "Set") && Dm.eq(GLOB.LastAdminCalledTargetRef, Dm.text("[]", REF(this))))
         {
-            Dm.NotTranslated("code/controllers/configuration/configuration.dm:323", "Set: log_admin_private of an admin proc call writing a locked entry (admin logging, M10+)");
+            log_admin_private(Dm.text("Config rewrite of [] to [] attempted by []", entry_type, new_val, key_name(usr)));
             return null;
         }
         return await ((datum_config_entry)E).ValidateAndSet(Dm.text("[]", new_val));

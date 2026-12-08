@@ -26,8 +26,8 @@ proc	/	GetColors	code/__HELPERS/icons.dm:369	hex	yes	full	global
 proc	/	GetTgsStealthKey	code/modules/admin/verbs/adminpm.dm:719		no	-	global
 proc	/	Gibberish	code/modules/mob/mob_helpers.dm:144	text,replace_characters,chance	yes	full	global
 proc	/	GrayScale	code/__HELPERS/icons.dm:349	rgb	yes	full	global
-proc	/	HandleUserlessProcCall	code/modules/admin/callproc/callproc.dm:66	user,target,procname,arguments	no	-	global
-proc	/	HandleUserlessSDQL	code/modules/admin/callproc/callproc.dm:84	user,query_text	no	-	global
+proc	/	HandleUserlessProcCall	code/modules/admin/callproc/callproc.dm:66	user,target,procname,arguments	yes	full	global
+proc	/	HandleUserlessSDQL	code/modules/admin/callproc/callproc.dm:84	user,query_text	yes	full	global
 proc	/	HeapPathWeightCompare	code/__HELPERS/paths/jps.dm:57	a,b	yes	full	global
 proc	/	HrefToken	code/modules/admin/holder2.dm:515	forceGlobal	yes	full	global
 proc	/	HrefTokenFormField	code/modules/admin/holder2.dm:518	forceGlobal	no	-	global
@@ -50,7 +50,7 @@ proc	/	SolveQuadratic	code/__DEFINES/maths.dm:114	a,b,c	yes	full	global
 proc	/	TgsPm	code/modules/admin/verbs/adminpm.dm:589	target,message,sender	no	-	global
 proc	/	TopicHandlers	code/datums/world_topic.dm:3		no	-	global
 proc	/	WEAKREF	code/datums/weakrefs.dm:3	input	yes	full	global
-proc	/	WrapAdminProcCall	code/modules/admin/callproc/callproc.dm:182	target,procname,arguments	no	-	global
+proc	/	WrapAdminProcCall	code/modules/admin/callproc/callproc.dm:182	target,procname,arguments	yes	full	global
 proc	/	_LOWER_TEXT	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:92	T	no	-	global
 proc	/	_REGEX_QUOTE	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:171	text	no	-	global
 proc	/	_REGEX_QUOTE_REPLACEMENT	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:174	text	no	-	global
@@ -194,7 +194,7 @@ proc	/	admin_ticket_log	code/modules/admin/verbs/adminhelp.dm:842	what,message,p
 proc	/	adminscrub	code/__HELPERS/text.dm:53	text,limit	yes	full	global
 proc	/	age2agedescription	code/__HELPERS/mobs.dm:157	age	no	-	global
 proc	/	ai_eye_turf_in_view	code/datums/emotes.dm:484	eye,target_turf	yes	full	global
-proc	/	alert_to_permissions_elevation_attempt	code/__HELPERS/admin.dm:6	user	no	-	global
+proc	/	alert_to_permissions_elevation_attempt	code/__HELPERS/admin.dm:6	user	yes	full	global
 proc	/	all_junctions_of_dir	code/__HELPERS/icon_smoothing.dm:382	dir	yes	full	global
 proc	/	alone_in_area	code/__HELPERS/spatial_info.dm:500	the_area,must_be_alone,check_type	no	-	global
 proc	/	alpha_mask_filter	code/__HELPERS/filters.dm:176	x,y,icon,render_source,flags	yes	full	global
@@ -1751,7 +1751,7 @@ proc	/datum	remove_filter	code/datums/datum.dm:503	name_or_names,update	yes	full
 proc	/datum	clear_filters	code/datums/datum.dm:523		yes	full	proc root
 proc	/datum	selfdelete	code/datums/datum.dm:531		yes	full	proc root
 proc	/datum	dump_harddel_info	code/datums/datum.dm:538		yes	full	proc root
-proc	/datum	CanProcCall	code/datums/datumvars.dm:1	procname	no	-	proc root
+proc	/datum	CanProcCall	code/datums/datumvars.dm:1	procname	yes	full	proc root
 proc	/datum	can_vv_get	code/datums/datumvars.dm:8	var_name	yes	full	proc root
 proc	/datum	vv_edit_var	code/datums/datumvars.dm:16	var_name,var_value	yes	full	proc root
 proc	/datum	vv_get_var	code/datums/datumvars.dm:23	var_name	yes	full	proc root
@@ -2567,8 +2567,8 @@ proc	/datum/controller/global_vars	InitGlobaladmin_ranks	code/modules/admin/admi
 proc	/datum/controller/global_vars	InitGlobalprotected_ranks	code/modules/admin/admin_ranks.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalprotected_ranks	code/modules/admin/admin_ranks.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalantag_prototypes	code/modules/admin/antag_panel.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalAdminProcCallHandler	code/modules/admin/callproc/callproc.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalAdminProcCallHandler	code/modules/admin/callproc/callproc.dm:3		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalAdminProcCallHandler	code/modules/admin/callproc/callproc.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalAdminProcCallHandler	code/modules/admin/callproc/callproc.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalAdminProcCaller	code/modules/admin/callproc/callproc.dm:170		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalAdminProcCaller	code/modules/admin/callproc/callproc.dm:171		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalAdminProcCallCount	code/modules/admin/callproc/callproc.dm:172		yes	full	proc root
@@ -4354,8 +4354,8 @@ proc	/datum/controller/configuration	LoadEntries	code/controllers/configuration/
 proc	/datum/controller/configuration	can_vv_get	code/controllers/configuration/configuration.dm:290	var_name	no	-	proc
 proc	/datum/controller/configuration	vv_edit_var	code/controllers/configuration/configuration.dm:293	var_name,var_value	yes	full	proc
 proc	/datum/controller/configuration	stat_entry	code/controllers/configuration/configuration.dm:297	msg	yes	skeleton	proc
-proc	/datum/controller/configuration	Get	code/controllers/configuration/configuration.dm:301	entry_type	yes	partial	proc root
-proc	/datum/controller/configuration	Set	code/controllers/configuration/configuration.dm:314	entry_type,new_val	yes	partial	proc root
+proc	/datum/controller/configuration	Get	code/controllers/configuration/configuration.dm:301	entry_type	yes	full	proc root
+proc	/datum/controller/configuration	Set	code/controllers/configuration/configuration.dm:314	entry_type,new_val	yes	full	proc root
 proc	/datum/controller/configuration	LoadMOTD	code/controllers/configuration/configuration.dm:327		yes	deferred	proc root
 proc	/datum/controller/configuration	LoadPolicy	code/controllers/configuration/configuration.dm:366		yes	full	proc root
 proc	/datum/controller/configuration	loadmaplist	code/controllers/configuration/configuration.dm:378	filename	yes	deferred	proc root
@@ -4641,10 +4641,10 @@ proc	/datum/admin_verb/trophy_manager	__avd_do_verb	code/modules/admin/trophy_ma
 type	/datum/admin_verb/whitelist_player	/datum/admin_verb	code/modules/admin/whitelist.dm:22	inert	datum_admin_verb_whitelist_player	0	0
 proc	/datum/admin_verb/whitelist_player	__avd_do_verb	code/modules/admin/whitelist.dm:22	user,structured_args	no	-	proc
 proc	/datum/admin_verb/whitelist_player	__avd_check_should_exist	code/modules/admin/whitelist.dm:38		no	-	proc
-type	/datum/admin_verb/advanced_proc_call	/datum/admin_verb	code/modules/admin/callproc/callproc.dm:95	inert	datum_admin_verb_advanced_proc_call	0	0
-proc	/datum/admin_verb/advanced_proc_call	__avd_do_verb	code/modules/admin/callproc/callproc.dm:95	user,structured_args	no	-	proc
-type	/datum/admin_verb/call_proc_datum	/datum/admin_verb	code/modules/admin/callproc/callproc.dm:233	inert	datum_admin_verb_call_proc_datum	0	0
-proc	/datum/admin_verb/call_proc_datum	__avd_do_verb	code/modules/admin/callproc/callproc.dm:233	user,structured_args	no	-	proc
+type	/datum/admin_verb/advanced_proc_call	/datum/admin_verb	code/modules/admin/callproc/callproc.dm:95	live	datum_admin_verb_advanced_proc_call	1	0
+proc	/datum/admin_verb/advanced_proc_call	__avd_do_verb	code/modules/admin/callproc/callproc.dm:95	user,structured_args	yes	full	proc
+type	/datum/admin_verb/call_proc_datum	/datum/admin_verb	code/modules/admin/callproc/callproc.dm:233	live	datum_admin_verb_call_proc_datum	1	0
+proc	/datum/admin_verb/call_proc_datum	__avd_do_verb	code/modules/admin/callproc/callproc.dm:233	user,structured_args	yes	full	proc
 type	/datum/admin_verb/show_tip	/datum/admin_verb	code/modules/admin/verbs/admin.dm:1	live	datum_admin_verb_show_tip	1	0
 proc	/datum/admin_verb/show_tip	__avd_do_verb	code/modules/admin/verbs/admin.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/announce	/datum/admin_verb	code/modules/admin/verbs/admin.dm:19	live	datum_admin_verb_announce	1	0
@@ -8967,10 +8967,10 @@ proc	/datum/screen_object_holder	on_parent_qdel	code/_onclick/hud/screen_objects
 type	/datum/config_entry	/datum	code/controllers/configuration/config_entry.dm:3	base	datum_config_entry	1	0
 proc	/datum/config_entry	New	code/controllers/configuration/config_entry.dm:25		yes	full	proc
 proc	/datum/config_entry	Destroy	code/controllers/configuration/config_entry.dm:32		yes	full	proc
-proc	/datum/config_entry	set_default	code/controllers/configuration/config_entry.dm:39		yes	partial	proc root
+proc	/datum/config_entry	set_default	code/controllers/configuration/config_entry.dm:39		yes	full	proc root
 proc	/datum/config_entry	can_vv_get	code/controllers/configuration/config_entry.dm:52	var_name	no	-	proc
 proc	/datum/config_entry	vv_edit_var	code/controllers/configuration/config_entry.dm:57	var_name,var_value	yes	full	proc
-proc	/datum/config_entry	VASProcCallGuard	code/controllers/configuration/config_entry.dm:73	str_val	yes	partial	proc root
+proc	/datum/config_entry	VASProcCallGuard	code/controllers/configuration/config_entry.dm:73	str_val	yes	full	proc root
 proc	/datum/config_entry	ValidateAndSet	code/controllers/configuration/config_entry.dm:78	str_val	yes	full	proc root
 proc	/datum/config_entry	ValidateListEntry	code/controllers/configuration/config_entry.dm:82	key_name,key_value	yes	full	proc root
 proc	/datum/config_entry	DeprecationUpdate	code/controllers/configuration/config_entry.dm:85	value	yes	full	proc root
@@ -9932,7 +9932,7 @@ proc	/datum/browser/modal/pref_like_picker	Topic	code/datums/browser.dm:400	href
 type	/datum/callback	/datum	code/datums/callback.dm:46	base	datum_callback	1	0
 proc	/datum/callback	New	code/datums/callback.dm:62	thingtocall,proctocall	yes	full	proc
 proc	/datum/callback	Destroy	code/datums/callback.dm:79	force	yes	full	proc
-proc	/datum/callback	Invoke	code/datums/callback.dm:94		yes	partial	proc root
+proc	/datum/callback	Invoke	code/datums/callback.dm:94		yes	full	proc root
 proc	/datum/callback	InvokeAsync	code/datums/callback.dm:129		yes	full	proc root
 proc	/datum/callback	ref_search_details	code/modules/admin/view_variables/reference_tracking.dm:277		no	-	proc
 type	/datum/callback/verb_callback	/datum/callback	code/datums/verb_callbacks.dm:5	base	datum_callback_verb_callback	1	0
@@ -10714,9 +10714,9 @@ proc	/datum/json_database	save	code/datums/json_database.dm:105		no	-	proc root
 proc	/datum/json_database	load_backup	code/datums/json_database.dm:119	scenario	no	-	proc root
 proc	/datum/json_database	vv_edit_var	code/datums/json_database.dm:133	var_name,var_value	no	-	proc
 type	/datum/json_savefile	/datum	code/datums/json_savefile.dm:7	inert	datum_json_savefile	1	0
-proc	/datum/json_savefile	can_vv_get	code/datums/json_savefile.dm:14	var_name	no	-	proc
-proc	/datum/json_savefile	vv_edit_var	code/datums/json_savefile.dm:14	var_name,var_value	no	-	proc
-proc	/datum/json_savefile	CanProcCall	code/datums/json_savefile.dm:14	procname	no	-	proc
+proc	/datum/json_savefile	can_vv_get	code/datums/json_savefile.dm:14	var_name	yes	full	proc
+proc	/datum/json_savefile	vv_edit_var	code/datums/json_savefile.dm:14	var_name,var_value	yes	full	proc
+proc	/datum/json_savefile	CanProcCall	code/datums/json_savefile.dm:14	procname	yes	full	proc
 proc	/datum/json_savefile	Read	code/datums/json_savefile.dm:14	savefile	no	-	proc
 proc	/datum/json_savefile	Write	code/datums/json_savefile.dm:14	savefile	no	-	proc
 proc	/datum/json_savefile	New	code/datums/json_savefile.dm:16	path	yes	full	proc
@@ -14413,7 +14413,7 @@ proc	/datum/armor	GenerateTag	code/datums/armor/_armor.dm:54		yes	full	proc
 proc	/datum/armor	vv_edit_var	code/datums/armor/_armor.dm:58	var_name,var_value	yes	full	proc
 proc	/datum/armor	can_vv_mark	code/datums/armor/_armor.dm:61		no	-	proc
 proc	/datum/armor	vv_get_dropdown	code/datums/armor/_armor.dm:64		no	-	proc
-proc	/datum/armor	CanProcCall	code/datums/armor/_armor.dm:68	procname	no	-	proc
+proc	/datum/armor	CanProcCall	code/datums/armor/_armor.dm:68	procname	yes	full	proc
 proc	/datum/armor	generate_new_with_modifiers	code/datums/armor/_armor.dm:72	modifiers	yes	full	proc root
 proc	/datum/armor	generate_new_with_multipliers	code/datums/armor/_armor.dm:95	multipliers	yes	full	proc root
 proc	/datum/armor	generate_new_with_specific	code/datums/armor/_armor.dm:118	values	yes	full	proc root
@@ -33233,13 +33233,13 @@ proc	/datum/admins	check_centcom_permabans	code/modules/admin/centcom.dm:66	ckey
 proc	/datum/admins	build_antag_listing	code/modules/admin/check_antagonists.dm:51		yes	full	proc root
 proc	/datum/admins	check_antagonists	code/modules/admin/check_antagonists.dm:93		yes	full	proc root
 proc	/datum/admins	forceEvent	code/modules/admin/force_event.dm:6		yes	full	proc root
-proc	/datum/admins	New	code/modules/admin/holder2.dm:56	ranks,ckey,force_active,protected	yes	partial	proc
+proc	/datum/admins	New	code/modules/admin/holder2.dm:56	ranks,ckey,force_active,protected	yes	full	proc
 proc	/datum/admins	Destroy	code/modules/admin/holder2.dm:82		no	-	proc
 proc	/datum/admins	can_vv_get	code/modules/admin/holder2.dm:89	var_name	yes	full	proc
-proc	/datum/admins	activate	code/modules/admin/holder2.dm:94		yes	partial	proc root
-proc	/datum/admins	deactivate	code/modules/admin/holder2.dm:107		yes	partial	proc root
+proc	/datum/admins	activate	code/modules/admin/holder2.dm:94		yes	full	proc root
+proc	/datum/admins	deactivate	code/modules/admin/holder2.dm:107		yes	full	proc root
 proc	/datum/admins	associate	code/modules/admin/holder2.dm:127	client	yes	partial	proc root
-proc	/datum/admins	disassociate	code/modules/admin/holder2.dm:170		yes	partial	proc root
+proc	/datum/admins	disassociate	code/modules/admin/holder2.dm:170		yes	full	proc root
 proc	/datum/admins	feedback_link	code/modules/admin/holder2.dm:181		no	-	proc root
 proc	/datum/admins	check_for_rights	code/modules/admin/holder2.dm:212	rights_required	yes	full	proc root
 proc	/datum/admins	check_if_greater_rights_than_holder	code/modules/admin/holder2.dm:217	other	yes	full	proc root
@@ -33327,12 +33327,12 @@ proc	/datum/admin_pda_panel	ui_state	code/modules/admin/admin_pda_message.dm:26	
 proc	/datum/admin_pda_panel	ui_static_data	code/modules/admin/admin_pda_message.dm:29	user	yes	full	proc
 proc	/datum/admin_pda_panel	ui_act	code/modules/admin/admin_pda_message.dm:41	action,params,ui,state	yes	full	proc
 type	/datum/admin_rank	/datum	code/modules/admin/admin_ranks.dm:9	live	datum_admin_rank	1	0
-proc	/datum/admin_rank	New	code/modules/admin/admin_ranks.dm:21	init_name,init_source,init_rights,init_exclude_rights,init_edit_rights	yes	partial	proc
-proc	/datum/admin_rank	Destroy	code/modules/admin/admin_ranks.dm:45		yes	partial	proc
+proc	/datum/admin_rank	New	code/modules/admin/admin_ranks.dm:21	init_name,init_source,init_rights,init_exclude_rights,init_edit_rights	yes	full	proc
+proc	/datum/admin_rank	Destroy	code/modules/admin/admin_ranks.dm:45		yes	full	proc
 proc	/datum/admin_rank	vv_edit_var	code/modules/admin/admin_ranks.dm:51	var_name,var_value	yes	full	proc
-proc	/datum/admin_rank	allow_mark_datum	code/modules/admin/admin_ranks.dm:54		yes	deferred	proc
-proc	/datum/admin_rank	can_vv_mark	code/modules/admin/admin_ranks.dm:58		yes	deferred	proc
-proc	/datum/admin_rank	process_keyword	code/modules/admin/admin_ranks.dm:63	group,group_count,previous_rank	yes	partial	proc root
+proc	/datum/admin_rank	allow_mark_datum	code/modules/admin/admin_ranks.dm:54		yes	full	proc
+proc	/datum/admin_rank	can_vv_mark	code/modules/admin/admin_ranks.dm:58		yes	full	proc
+proc	/datum/admin_rank	process_keyword	code/modules/admin/admin_ranks.dm:63	group,group_count,previous_rank	yes	full	proc root
 proc	/datum/admin_rank	pretty_print_source	code/modules/admin/admin_ranks.dm:124		stub	deferred	proc root
 type	/datum/admin_verb_panel	/datum	code/modules/admin/admin_verb_panel.dm:13	base	datum_admin_verb_panel	1	0
 proc	/datum/admin_verb_panel	New	code/modules/admin/admin_verb_panel.dm:16	user	yes	full	proc
@@ -39351,10 +39351,10 @@ proc	/datum/buildmode_mode/outfit	show_help	code/modules/buildmode/submodes/outf
 proc	/datum/buildmode_mode/outfit	Reset	code/modules/buildmode/submodes/outfit.dm:16		yes	full	proc
 proc	/datum/buildmode_mode/outfit	change_settings	code/modules/buildmode/submodes/outfit.dm:20	c	yes	full	proc
 proc	/datum/buildmode_mode/outfit	handle_click	code/modules/buildmode/submodes/outfit.dm:23	c,params,object	yes	full	proc
-type	/datum/buildmode_mode/proccall	/datum/buildmode_mode	code/modules/buildmode/submodes/proccall.dm:2	inert	datum_buildmode_mode_proccall	0	0
-proc	/datum/buildmode_mode/proccall	show_help	code/modules/buildmode/submodes/proccall.dm:8	builder	no	-	proc
-proc	/datum/buildmode_mode/proccall	change_settings	code/modules/buildmode/submodes/proccall.dm:14	target_client	no	-	proc
-proc	/datum/buildmode_mode/proccall	handle_click	code/modules/buildmode/submodes/proccall.dm:26	target_client,params,object	no	-	proc
+type	/datum/buildmode_mode/proccall	/datum/buildmode_mode	code/modules/buildmode/submodes/proccall.dm:2	live	datum_buildmode_mode_proccall	1	0
+proc	/datum/buildmode_mode/proccall	show_help	code/modules/buildmode/submodes/proccall.dm:8	builder	yes	full	proc
+proc	/datum/buildmode_mode/proccall	change_settings	code/modules/buildmode/submodes/proccall.dm:14	target_client	yes	full	proc
+proc	/datum/buildmode_mode/proccall	handle_click	code/modules/buildmode/submodes/proccall.dm:26	target_client,params,object	yes	full	proc
 type	/datum/buildmode_mode/smite	/datum/buildmode_mode	code/modules/buildmode/submodes/smite.dm:2	live	datum_buildmode_mode_smite	1	0
 proc	/datum/buildmode_mode/smite	Destroy	code/modules/buildmode/submodes/smite.dm:5		yes	full	proc
 proc	/datum/buildmode_mode/smite	show_help	code/modules/buildmode/submodes/smite.dm:9	builder	yes	full	proc
@@ -43998,9 +43998,9 @@ proc	/datum/lobby_menu	check_new_polls	code/modules/lobby_menu/lobby_menu.dm:270
 proc	/datum/lobby_menu	send_update	code/modules/lobby_menu/lobby_menu.dm:305	data	yes	full	proc root
 proc	/datum/lobby_menu	on_message	code/modules/lobby_menu/lobby_menu.dm:308	type,payload,href_list	yes	partial	proc root
 type	/datum/log_category	/datum	code/modules/logging/log_category.dm:4	base	datum_log_category	1	0
-proc	/datum/log_category	can_vv_get	code/modules/logging/log_category.dm:36	var_name	no	-	proc
-proc	/datum/log_category	vv_edit_var	code/modules/logging/log_category.dm:36	var_name,var_value	no	-	proc
-proc	/datum/log_category	CanProcCall	code/modules/logging/log_category.dm:36	procname	no	-	proc
+proc	/datum/log_category	can_vv_get	code/modules/logging/log_category.dm:36	var_name	yes	full	proc
+proc	/datum/log_category	vv_edit_var	code/modules/logging/log_category.dm:36	var_name,var_value	yes	full	proc
+proc	/datum/log_category	CanProcCall	code/modules/logging/log_category.dm:36	procname	yes	full	proc
 proc	/datum/log_category	Read	code/modules/logging/log_category.dm:36	savefile	no	-	proc
 proc	/datum/log_category	Write	code/modules/logging/log_category.dm:36	savefile	no	-	proc
 proc	/datum/log_category	create_entry	code/modules/logging/log_category.dm:39	message,data,semver_store	yes	full	proc root
@@ -44073,9 +44073,9 @@ type	/datum/log_category/uplink_changeling	/datum/log_category	code/modules/logg
 type	/datum/log_category/uplink_spell	/datum/log_category	code/modules/logging/categories/log_category_uplink.dm:21	base	datum_log_category_uplink_spell	1	0
 type	/datum/log_category/uplink_spy	/datum/log_category	code/modules/logging/categories/log_category_uplink.dm:26	base	datum_log_category_uplink_spy	1	0
 type	/datum/log_entry	/datum	code/modules/logging/log_entry.dm:13	base	datum_log_entry	1	0
-proc	/datum/log_entry	can_vv_get	code/modules/logging/log_entry.dm:37	var_name	no	-	proc
-proc	/datum/log_entry	vv_edit_var	code/modules/logging/log_entry.dm:37	var_name,var_value	no	-	proc
-proc	/datum/log_entry	CanProcCall	code/modules/logging/log_entry.dm:37	procname	no	-	proc
+proc	/datum/log_entry	can_vv_get	code/modules/logging/log_entry.dm:37	var_name	yes	full	proc
+proc	/datum/log_entry	vv_edit_var	code/modules/logging/log_entry.dm:37	var_name,var_value	yes	full	proc
+proc	/datum/log_entry	CanProcCall	code/modules/logging/log_entry.dm:37	procname	yes	full	proc
 proc	/datum/log_entry	Read	code/modules/logging/log_entry.dm:37	savefile	no	-	proc
 proc	/datum/log_entry	Write	code/modules/logging/log_entry.dm:37	savefile	no	-	proc
 proc	/datum/log_entry	New	code/modules/logging/log_entry.dm:39	timestamp,category,message,flags,data,semver_store	yes	full	proc
@@ -44086,9 +44086,9 @@ proc	/datum/log_entry	to_json_text	code/modules/logging/log_entry.dm:83		yes	ful
 proc	/datum/log_entry	write_entry_to_file	code/modules/logging/log_entry.dm:114	file	yes	full	proc root
 proc	/datum/log_entry	write_readable_entry_to_file	code/modules/logging/log_entry.dm:119	file,format_internally	yes	full	proc root
 type	/datum/log_holder	/datum	code/modules/logging/log_holder.dm:7	base	datum_log_holder	1	0
-proc	/datum/log_holder	can_vv_get	code/modules/logging/log_holder.dm:33	var_name	no	-	proc
-proc	/datum/log_holder	vv_edit_var	code/modules/logging/log_holder.dm:33	var_name,var_value	no	-	proc
-proc	/datum/log_holder	CanProcCall	code/modules/logging/log_holder.dm:33	procname	no	-	proc
+proc	/datum/log_holder	can_vv_get	code/modules/logging/log_holder.dm:33	var_name	yes	full	proc
+proc	/datum/log_holder	vv_edit_var	code/modules/logging/log_holder.dm:33	var_name,var_value	yes	full	proc
+proc	/datum/log_holder	CanProcCall	code/modules/logging/log_holder.dm:33	procname	yes	full	proc
 proc	/datum/log_holder	Read	code/modules/logging/log_holder.dm:33	savefile	no	-	proc
 proc	/datum/log_holder	Write	code/modules/logging/log_holder.dm:33	savefile	no	-	proc
 proc	/datum/log_holder	ui_interact	code/modules/logging/log_holder.dm:38	user,ui	yes	full	proc
@@ -56557,13 +56557,13 @@ proc	/mob/eye/imaginary_friend/dream_projection	stop_projection	code/modules/rel
 proc	/mob/eye/imaginary_friend/dream_projection	__gvb_stop_projection	code/modules/religion/dreams/dream_projection.dm:171	structured_args	yes	full	proc root
 proc	/mob/eye/imaginary_friend/dream_projection	attach_to_owner	code/modules/religion/dreams/dream_projection.dm:175	imaginary_friend_owner	yes	full	proc
 type	/mob/proccall_handler	/mob	code/modules/admin/callproc/callproc.dm:9	base	mob_proccall_handler	1	0
-proc	/mob/proccall_handler	add_caller	code/modules/admin/callproc/callproc.dm:18	caller_name	no	-	proc root
-proc	/mob/proccall_handler	remove_caller	code/modules/admin/callproc/callproc.dm:23	caller_name	no	-	proc root
-proc	/mob/proccall_handler	Initialize	code/modules/admin/callproc/callproc.dm:27	mapload	no	-	proc
+proc	/mob/proccall_handler	add_caller	code/modules/admin/callproc/callproc.dm:18	caller_name	yes	full	proc root
+proc	/mob/proccall_handler	remove_caller	code/modules/admin/callproc/callproc.dm:23	caller_name	yes	full	proc root
+proc	/mob/proccall_handler	Initialize	code/modules/admin/callproc/callproc.dm:27	mapload	yes	full	proc
 proc	/mob/proccall_handler	vv_edit_var	code/modules/admin/callproc/callproc.dm:33	var_name,var_value	yes	full	proc
-proc	/mob/proccall_handler	vv_do_topic	code/modules/admin/callproc/callproc.dm:38	href_list	no	-	proc
-proc	/mob/proccall_handler	CanProcCall	code/modules/admin/callproc/callproc.dm:43	procname	no	-	proc
-proc	/mob/proccall_handler	Destroy	code/modules/admin/callproc/callproc.dm:49	force	no	-	proc
+proc	/mob/proccall_handler	vv_do_topic	code/modules/admin/callproc/callproc.dm:38	href_list	yes	full	proc
+proc	/mob/proccall_handler	CanProcCall	code/modules/admin/callproc/callproc.dm:43	procname	yes	full	proc
+proc	/mob/proccall_handler	Destroy	code/modules/admin/callproc/callproc.dm:49	force	yes	full	proc
 type	/obj	/atom/movable	code/game/objects/objs.dm:3	base	obj	1	1
 proc	/obj	set_bounds	code/__HELPERS/icons.dm:1277		yes	full	proc root
 proc	/obj	attackby	code/_onclick/item_attack.dm:177	attacking_item,user,modifiers,attack_modifiers	yes	full	proc
@@ -110975,7 +110975,7 @@ type	/area/deathmatch	/area	code/modules/deathmatch/deathmatch_mapping.dm:2	live
 type	/area/deathmatch/fullbright	/area/deathmatch	code/modules/deathmatch/deathmatch_mapping.dm:8	live	area_deathmatch_fullbright	0	0
 type	/area/template_noop	/area	code/modules/mapping/preloader.dm:36	base	area_template_noop	1	0
 type	/client	/datum	code/modules/admin/verbs/adminhelp.dm:2	base	client	1	0
-proc	/client	CanProcCall	code/__DEFINES/admin_verb.dm:1	procname	no	-	proc
+proc	/client	CanProcCall	code/__DEFINES/admin_verb.dm:1	procname	yes	full	proc
 proc	/client	browse_files	code/__HELPERS/files.dm:8	root_type,max_iterations,valid_extensions	no	-	proc root
 proc	/client	file_spam_check	code/__HELPERS/files.dm:62		no	-	proc root
 proc	/client	__avd_debug_hallucination_weighted_list_per_type	code/__HELPERS/hallucinations.dm:172		no	-	proc root
@@ -111099,10 +111099,10 @@ proc	/client	__avd_open_event_logger	code/modules/admin/admin_verbs.dm:776		no	-
 proc	/client	__avd_view_behavior_tree	code/modules/admin/admin_verbs.dm:779		no	-	proc root
 proc	/client	__avd_new_blackmarket_item	code/modules/admin/admin_verbs.dm:782		no	-	proc root
 proc	/client	__avd_advanced_proc_call	code/modules/admin/callproc/callproc.dm:95		no	-	proc root
-proc	/client	callproc_blocking	code/modules/admin/callproc/callproc.dm:98	get_retval	no	-	proc root
+proc	/client	callproc_blocking	code/modules/admin/callproc/callproc.dm:98	get_retval	yes	full	proc root
 proc	/client	__avd_call_proc_datum	code/modules/admin/callproc/callproc.dm:233	__context_target	no	-	proc root
-proc	/client	get_callproc_args	code/modules/admin/callproc/callproc.dm:259		no	-	proc root
-proc	/client	get_callproc_returnval	code/modules/admin/callproc/callproc.dm:278	returnval,procname	no	-	proc root
+proc	/client	get_callproc_args	code/modules/admin/callproc/callproc.dm:259		yes	full	proc root
+proc	/client	get_callproc_returnval	code/modules/admin/callproc/callproc.dm:278	returnval,procname	yes	full	proc root
 proc	/client	__avd_force_event	code/modules/admin/force_event.dm:2		no	-	proc root
 proc	/client	__avd_known_alts_panel	code/modules/admin/known_alts.dm:184		no	-	proc root
 proc	/client	open_outfit_editor	code/modules/admin/outfit_editor.dm:2	target	yes	full	proc root

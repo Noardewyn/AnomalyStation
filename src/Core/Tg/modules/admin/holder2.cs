@@ -84,7 +84,12 @@ public partial class datum_admins : datum
         object @protected = __extra.Length > 3 ? __extra[3] : null;
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/holder2.dm:58", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
+            if (!Dm.truthy(target)) //only del if this is a true creation (and not just a New() proc call), other wise trialmins/coders could abuse this to deadmin other admins
+            {
+                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), this), 0, file: "code/modules/admin/holder2.dm", line: 60); // QDEL_IN(src, 0), inline (rules 11.1 (f))
+                throw Dm.CRASH("Admin proc call creation of admin datum", "code/modules/admin/holder2.dm", 61);
+            }
             return;
         }
         if (!Dm.truthy(ckey))
@@ -116,7 +121,7 @@ public partial class datum_admins : datum
     {
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/holder2.dm:96", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
             return;
         }
         Dm.remove(ref GLOB.deadmins, target);
@@ -132,7 +137,7 @@ public partial class datum_admins : datum
     {
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/holder2.dm:109", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
             return;
         }
         GLOB.deadmins[target] = this;
@@ -157,7 +162,7 @@ public partial class datum_admins : datum
     {
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/holder2.dm:129", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
             return;
         }
 
@@ -206,7 +211,7 @@ public partial class datum_admins : datum
     {
         if (Dm.truthy(IsAdminAdvancedProcCall()))
         {
-            Dm.NotTranslated("code/modules/admin/holder2.dm:172", "alert_to_permissions_elevation_attempt (the admin proc call verbs, not ported)");
+            alert_to_permissions_elevation_attempt(usr);
             return;
         }
         if (owner != null)

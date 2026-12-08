@@ -120,6 +120,17 @@ public static partial class Dm
     /// <summary>DM <c>text2path(T)</c> (BYOND ref <c>/proc/text2path</c>): the typepath named by T, or null.</summary>
     public static Type text2path(string T) => string.IsNullOrWhiteSpace(T) ? null : DmTypes.FromPath(T);
 
+    /// <summary>
+    /// The class that declares the method a call by name (<see cref="Call"/>) of <paramref name="proc"/> on <paramref name="receiver"/> would run (a null
+    /// or text receiver, or a global proc path, means a global proc), or null when it resolves to none. For code that must tell the procs
+    /// translated from tg from the other public members of a DM class (an admin's proc call).
+    /// </summary>
+    public static Type proc_owner(object receiver, string proc)
+    {
+        DmBinder.Target target = DmBinder.Resolve(receiver, proc);
+        return target == DmBinder.Target.Missing ? null : target.Method.DeclaringType;
+    }
+
     /// <summary>DM <c>hascall(Object, ProcName)</c> (BYOND ref <c>/proc/hascall</c>): whether the object has a proc of that name.</summary>
     public static bool hascall(object Object, string ProcName)
     {

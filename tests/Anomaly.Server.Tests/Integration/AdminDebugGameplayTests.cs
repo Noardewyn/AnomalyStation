@@ -877,12 +877,29 @@ public sealed class AdminDebugGameplayTests : IDisposable
 
         // Clear Dynamic Turf Reservations on a map world: the reservation levels (the shuttles' transit space) are handed back and the world goes on
         int runtimes = Runtimes(w);
+        // the reservations held before the wipe; the world may make new ones while it runs on (a shuttle's transit space)
+        var heldBefore = In(w, () =>
+        {
+            var used = (DmList)SSmapping.used_turfs;
+            var held = new HashSet<object>(ReferenceEqualityComparer.Instance);
+            for (int i = 1; i <= used.len; i++)
+                held.Add(used[used[(float)i]]);
+            return held;
+        });
         Verb(w, boss, "clear_turf_reservations");
         Choose(w, boss, "YES");
         w.Run(10 * Second);
         Assert.True(Heard(chat, "Clearing dynamic reservation space."), Titles(w, boss));
         Assert.Equal(Dm.FALSE, In(w, () => SSmapping.clearing_reserved_turfs));
-        Assert.Equal(0, In(w, () => (int)((DmList)SSmapping.used_turfs).len));
+        Assert.Equal(0, In(w, () =>
+        {
+            var used = (DmList)SSmapping.used_turfs;
+            int stillHeld = 0;
+            for (int i = 1; i <= used.len; i++)
+                if (heldBefore.Contains(used[used[(float)i]]))
+                    stillHeld++;
+            return stillHeld;
+        })); // every reservation held before the wipe was handed back
         Assert.Equal(runtimes, Runtimes(w));
         Assert.True(Heard(chat, "<span class='name'>" + name + "</span>")); // Jump to Ruin tells the ruin's name too
     }

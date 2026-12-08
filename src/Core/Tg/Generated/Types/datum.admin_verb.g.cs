@@ -1282,9 +1282,9 @@ public partial class datum_admin_verb_whitelist_player : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/callproc/callproc.dm:95
-[DmPath("/datum/admin_verb/advanced_proc_call"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_advanced_proc_call : datum_admin_verb
+// tg: code/modules/admin/callproc/callproc.dm:95 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/advanced_proc_call")]
+public partial class datum_admin_verb_advanced_proc_call
 {
     // tg: code/modules/admin/callproc/callproc.dm:95
     public datum_admin_verb_advanced_proc_call()
@@ -1297,9 +1297,9 @@ public partial class datum_admin_verb_advanced_proc_call : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/callproc/callproc.dm:233
-[DmPath("/datum/admin_verb/call_proc_datum"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_call_proc_datum : datum_admin_verb
+// tg: code/modules/admin/callproc/callproc.dm:233 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/call_proc_datum")]
+public partial class datum_admin_verb_call_proc_datum
 {
     // tg: code/modules/admin/callproc/callproc.dm:233
     public datum_admin_verb_call_proc_datum()

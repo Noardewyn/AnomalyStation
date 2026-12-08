@@ -10,9 +10,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: everything translated except GENERAL_PROTECT_DATUM (/datum/log_holder) (:33, __DEFINES/_protect.dm:3), which adds the VV and
-// savefile guards can_vv_get, vv_edit_var, CanProcCall, Read and Write: not translated (VV and savefiles, rules 13; their roots are not
-// declared). The admin log viewer (the View Round Logs verb and the tgui procs) is the whole of :35-111. DEVIATION(DV1040): the window gets the
+// PARTIAL: everything translated except GENERAL_PROTECT_DATUM (/datum/log_holder) (:33, __DEFINES/_protect.dm:3), which adds the guards
+// can_vv_get, vv_edit_var and CanProcCall (at the end of the file); Read and Write are not translated (savefiles, rules 13).
+// The admin log viewer (the View Round Logs verb and the tgui procs) is the whole of :35-111. DEVIATION(DV1040): the window gets the
 // newest LOG_VIEWER_ENTRIES entries of each category and LOG_VIEWER_TOTAL_ENTRIES in all, not every cached entry: a window's data has a
 // wire cap (Limits.MaxUiValues) and a window over it is dropped; each category's entry_count still counts them all.
 
@@ -566,4 +566,17 @@ public partial class datum_admin_verb_log_viewer_new : datum_admin_verb
     {
         await logger.ui_interact(user.mob);
     }
+}
+
+// tg: code/modules/logging/log_holder.dm:33  GENERAL_PROTECT_DATUM(/datum/log_holder)
+public partial class datum_log_holder
+{
+    // tg: code/__DEFINES/_protect.dm:4
+    public override object can_vv_get(object var_name = null) => FALSE;
+
+    // tg: code/__DEFINES/_protect.dm:7
+    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null) => DmTask<object>.FromResult(FALSE);
+
+    // tg: code/__DEFINES/_protect.dm:10 (WrapAdminProcCall asks it before an admin's proc call)
+    public override object CanProcCall(object procname = null) => FALSE;
 }

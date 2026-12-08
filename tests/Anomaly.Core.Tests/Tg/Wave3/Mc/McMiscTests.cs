@@ -327,7 +327,7 @@ public class McMiscTests
     }
 
     [Fact]
-    public void WithTheOverviewFastUpdateTheLoopCallsTheDeferredUiRefreshEachIteration()
+    public void WithTheOverviewFastUpdateTheLoopRefreshesTheUiWithoutADeferredLeaf()
     {
         var w = new McWorld();
         int before; // the configuration's deferred leaves (TgTestGenesis loads it): not the MC's
@@ -340,8 +340,9 @@ public class McMiscTests
         w.Step(5);
         using (w.World.Enter())
         {
-            Assert.Equal(before + 6, DmWorldState.Current.DeferredCount);
-            Assert.Contains("code/controllers/master.dm:251", DmWorldState.Current.DeferredSites);
+            // the refresh is SStgui.update_uis now: no deferred leaf is reached
+            Assert.Equal(before, DmWorldState.Current.DeferredCount);
+            Assert.DoesNotContain("code/controllers/master.dm:251", DmWorldState.Current.DeferredSites);
         }
         Assert.Empty(w.DmRuntimes);
     }

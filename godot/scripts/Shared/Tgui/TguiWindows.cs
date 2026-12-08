@@ -342,6 +342,10 @@ public static class TguiInterfaces
         ["SpawnPanel"] = SpawnPanel.Render, // the admin's Spawn Panel
         ["SpawnSearch"] = SpawnSearch.Render, // the admin's Spawn Atom search
         ["BeakerPanel"] = BeakerPanel.Render, // the admin's reagent container spawner
+        ["ControllerOverview"] = ControllerOverview.Render, // the admin's Master Controller overview
+        ["MCDependencyDebug"] = MCDependencyDebug.Render, // the admin's subsystem dependency graph
+        ["AtmosControlPanel"] = AtmosControlPanel.Render, // the admin's SSair control panel
+        ["BehaviorTreeViewer"] = BehaviorTreeViewer.Render, // the admin's AI behavior tree viewer
         ["ForceEvent"] = ForceEvent.Render, // the admin's Trigger Event window
         ["CommandReport"] = CommandReport.Render, // the admin's Create Command Report window
         ["ShuttleManipulator"] = ShuttleManipulator.Render, // the admin's Shuttle Manipulator window

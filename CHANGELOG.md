@@ -27,6 +27,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's Game Panel, server verbs, Manage Job Slots, lag switches, panic bunker, ghost pool protection and the admin sound verbs.
 - Admins get tg's Requests Manager for prayers, CentCom messages and faxes, Investigate, the round log viewer, and the policy, trophy and painting panels.
 - Admins get tg's build mode: on-screen buttons and click modes to build, fill, copy, delete, throw, edit variables, explode, smite and dress.
+- Admins get tg's debug verbs: Del-All, air status, Test Areas, Spawn Ruin, View Runtimes, the Controller Overview, Atmos Control Panel and Behavior Tree Viewer.
 
 ### Fixed
 

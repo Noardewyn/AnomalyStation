@@ -8230,9 +8230,9 @@ public partial class datum_achievement_admin_panel : datum
     public DmList orphaned_keys; // tg: code/datums/achievements/admin_panel.dm:3
 }
 
-// tg: code/datums/ai/bt_viewer.dm:5
-[DmPath("/datum/bt_viewer"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_viewer : datum
+// tg: code/datums/ai/bt_viewer.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/bt_viewer")]
+public partial class datum_bt_viewer
 {
     public datum_ai_controller viewing_controller; // tg: code/datums/ai/bt_viewer.dm:5
     public mob viewing_mob; // tg: code/datums/ai/bt_viewer.dm:7
@@ -29131,9 +29131,9 @@ public partial class datum_command_report_menu
     }
 }
 
-// tg: code/modules/admin/verbs/debug.dm:940
-[DmPath("/datum/mc_dependency_ui"), DmGeneratedOnly, DmInert]
-public partial class datum_mc_dependency_ui : datum { }
+// tg: code/modules/admin/verbs/debug.dm:940 (the var block of a hand-written class)
+[DmPath("/datum/mc_dependency_ui")]
+public partial class datum_mc_dependency_ui { }
 
 // tg: code/modules/admin/verbs/ghost_pool_protection.dm:8 (the var block of a hand-written class)
 [DmPath("/datum/ghost_pool_menu")]
@@ -39700,16 +39700,16 @@ public partial class datum_emote_panel
     }
 }
 
-// tg: code/modules/error_handler/error_viewer.dm:25
-[DmPath("/datum/error_viewer"), DmGeneratedOnly, DmInert]
-public partial class datum_error_viewer : datum
+// tg: code/modules/error_handler/error_viewer.dm:25 (the var block of a hand-written class)
+[DmPath("/datum/error_viewer")]
+public partial class datum_error_viewer
 {
     public string name = ""; // tg: code/modules/error_handler/error_viewer.dm:25
 }
 
-// tg: code/modules/error_handler/error_viewer.dm:77
-[DmPath("/datum/error_viewer/error_cache"), DmGeneratedOnly, DmInert]
-public partial class datum_error_viewer_error_cache : datum_error_viewer
+// tg: code/modules/error_handler/error_viewer.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/error_viewer/error_cache")]
+public partial class datum_error_viewer_error_cache
 {
     public DmList errors; // tg: code/modules/error_handler/error_viewer.dm:77
     public DmList error_sources; // tg: code/modules/error_handler/error_viewer.dm:78
@@ -39725,9 +39725,9 @@ public partial class datum_error_viewer_error_cache : datum_error_viewer
     }
 }
 
-// tg: code/modules/error_handler/error_viewer.dm:129
-[DmPath("/datum/error_viewer/error_source"), DmGeneratedOnly, DmInert]
-public partial class datum_error_viewer_error_source : datum_error_viewer
+// tg: code/modules/error_handler/error_viewer.dm:129 (the var block of a hand-written class)
+[DmPath("/datum/error_viewer/error_source")]
+public partial class datum_error_viewer_error_source
 {
     public DmList errors; // tg: code/modules/error_handler/error_viewer.dm:129
     public float next_message_at = 0; // tg: code/modules/error_handler/error_viewer.dm:130
@@ -39740,9 +39740,9 @@ public partial class datum_error_viewer_error_source : datum_error_viewer
     }
 }
 
-// tg: code/modules/error_handler/error_viewer.dm:150
-[DmPath("/datum/error_viewer/error_entry"), DmGeneratedOnly, DmInert]
-public partial class datum_error_viewer_error_entry : datum_error_viewer
+// tg: code/modules/error_handler/error_viewer.dm:150 (the var block of a hand-written class)
+[DmPath("/datum/error_viewer/error_entry")]
+public partial class datum_error_viewer_error_entry
 {
     public datum_error_viewer_error_source error_source; // tg: code/modules/error_handler/error_viewer.dm:150
     public exception exc; // tg: code/modules/error_handler/error_viewer.dm:151

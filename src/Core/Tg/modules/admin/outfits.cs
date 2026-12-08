@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file: the admins' custom outfits (the Outfit Manager and Editor, Select Equipment). Saving an outfit to a file and loading
-// one from a file are not BYOND's file transfer here (DV1004): the load takes the json text pasted into a prompt, the save is deferred
+// one from a file are not BYOND's file transfer here (DV1032): the load takes the json text pasted into a prompt, the save is deferred
 // (datum_outfit.save_to_file).
 
 public partial class datum_controller_global_vars

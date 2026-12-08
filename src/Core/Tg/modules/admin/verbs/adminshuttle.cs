@@ -35,7 +35,7 @@ public partial class datum_admin_verb_change_shuttle_events : datum_admin_verb
 
         foreach (Type event_type in Dm.each_cast<Type>(subtypesof(typeof(datum_shuttle_event)) as DmList))
         {
-            // DEVIATION(DV1009): inert events have no live behaviour to offer
+            // DEVIATION(DV1037): inert events have no live behaviour to offer
             if (Attribute.IsDefined(event_type, typeof(DmInertAttribute), inherit: false))
                 continue; // an event whose code is not translated would run its parent's
             options[(Dm.@in(event_type, active) ? "(Remove)" : "(Add)") + Dm.str(Dm.initial(event_type, (datum_shuttle_event e) => e.name))] = event_type;

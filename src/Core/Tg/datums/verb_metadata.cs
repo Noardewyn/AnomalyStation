@@ -45,7 +45,7 @@ public partial class datum_verb_arg_metadata : datum
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_MESSAGE)))
             return await tgui_input_text(user, name, verb_name, multiline: TRUE);
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_SOUND)))
-            return await pick_game_sound(user, name, verb_name); // as null|sound (DEVIATION(DV1011): one of the game's own sounds)
+            return await pick_game_sound(user, name, verb_name); // as null|sound (DEVIATION(DV1039): one of the game's own sounds)
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_TYPEPATH)))
         {
             if (!Dm.truthy(type_path))

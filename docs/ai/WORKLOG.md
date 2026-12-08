@@ -12,6 +12,26 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD11a (the debug verbs)
+
+- **Done**: the rest of `debug.dm` (Debug-Game, Air Status, Make Cyborg, Del-All and its forced kinds, Make Powernets, Grant
+  Full Access, Assume and Give Direct Control, the Test Areas verbs, Modify Goals, the mob lists and logs, Debug HUDs, Jump to
+  and Spawn Ruin, Clear Dynamic Turf Reservations, View Runtimes, Pump Random Event, Reload Configuration, the timer, MC
+  dependency, powernet run and count verbs), `diagnostics.dm`, `atmosdebug.dm`, `controllers/admin.dm` (Restart and Debug
+  Controller), the Controller Overview, the Atmos Control Panel, the Behavior Tree Viewer. The port now records its runtimes
+  (`RuntimeLog`, installed by `world.New`). SSmapping's reservation wipes, which were skeletons that threw, are translated.
+  Client windows: ControllerOverview, MCDependencyDebug, AtmosControlPanel, BehaviorTreeViewer.
+- **Deferred** (section 293): the BYOND-only verbs, Set Server FPS, Restart of Master, the Atmos panel's overlays. DV1042 (the
+  bounded runtime log), DV1043 (the rest).
+- **Unchecked**: none of the four windows opened in the real client; the Atmos panel's group list is empty in the toy world
+  (only the client render is tested). The whole-world loops (Del-All, the counts, Check Power, Test Areas) run in one tick
+  because `CHECK_TICK` does not yield (DV33): a stall on a large map is possible. An empty transit dock makes the reservation
+  wipe runtime and wait 10 s, as in tg.
+- **Review** (opus): the runtime log keyed every runtime raised inside the shim on the shim's line, so the per-source cap hid
+  them all; nothing was re-checked after a prompt (a deadmin during Del-All's confirm still deleted); Radio Report removed null
+  instead of the dead weakref; the error cache rebuilt its datums on each open, breaking open links and putting a wall-clock
+  time into the state hash; three tests asserted less than they claimed and the deadmin tests never reached `ui_act`.
+
 ## 2026-12-08 — D369: slice AD10 (build mode)
 
 - **Done**: `modules/buildmode` (buildmode, bm_mode, buttons) with the basic, advanced, fill, area edit, copy, delete, throwing,
@@ -19,7 +39,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   pod launcher's button reach it; deadmin ends it. `client.robust_dress_shop` (the outfit picker, without generated-only
   outfits). No new client code: the buttons are screen objects and the settings use the prompt windows.
 - **Deferred** (section 292): the proc call and map export modes, the map generators but the cave generator, the area tint.
-  DV1013 (rights at each click and after each confirm, buildable types only, region and range bounds, the image cap, the grids'
+  DV1041 (rights at each click and after each confirm, buildable types only, region and range bounds, the image cap, the grids'
   pixel offsets).
 - **Unchecked**: nothing opened in the real client: the screen buttons' drawing and clicking, the corner previews, and whether
   the client sends ctrl and alt with a left click on a world thing (the server and the tests carry them). The quick dress shop
@@ -39,7 +59,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   now also in the adminhelp lines and an admin's examine of a ghost. The LogViewer, RequestManager, Policypanel,
   TrophyAdminPanel and PaintingAdminPanel windows in the client.
 - **Deferred** (section 291): notes, memos and the watchlist (the database), the request manager's PLAY (internet sound), the
-  trophies' load and save between rounds, the interviews' hooks. DV1012 (the windows' bounded data, the trophy path, the
+  trophies' load and save between rounds, the interviews' hooks. DV1040 (the windows' bounded data, the trophy path, the
   managers deleted on close, two client layouts).
 - **Unchecked**: the windows were not opened in the real client.
 - **Review** (opus): no security finding. The individual logging panel took no default source and type (tg's `LOGSRC_CKEY`,
@@ -57,7 +77,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   footsteps, examine icons), the panic bunker and interview verbs, ghost pool protection with its window, Play Global, Local and
   Direct Mob Sound with the Player Panel's link, Show Manifest. The pod launcher's Game Panel button opens it.
 - **Deferred** (section 290): Toggle Hub, Reboot World's TGS options, Change View Range, Play Internet Sound, Set Round End Sound,
-  the panic bunker's connection check, the parallax measure. DV1011 (the sound picker, the direct mob sound's volume, the ghost
+  the panic bunker's connection check, the parallax measure. DV1039 (the sound picker, the direct mob sound's volume, the ghost
   zoom measure without a view reset).
 - **Unchecked**: the windows were not opened in the real client; Start Now's and Reboot World's confirm prompts (tests are
   localhost); the lag switch's automatic trigger on a population; the late join lock on a server without the lobby (test rooms
@@ -74,7 +94,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   buttons), `borgpanel.dm` with the Player Panel's BP link, `admin_pda_message.dm`, `admin_fax_panel.dm`, `admin_newscaster.dm`
   (in the newscaster's own window), the fax's FAX REQUEST message to the admins with its SHOW and PRINT links. The Lawpanel,
   BorgPanel, AdminPDA and AdminFax windows in the client.
-- **Deferred** (section 289): the newscaster photos, the Requests Manager's fax record (AD9). DV1010 (the panels' checks, the
+- **Deferred** (section 289): the newscaster photos, the Requests Manager's fax record (AD9). DV1038 (the panels' checks, the
   censor act's two names, the fax request's links).
 - **Unchecked**: the windows were not opened in the real client; the Fax Panel's Follow.
 - **Review** (opus): no blocker. A fax request's paper had no holder once the Requests Manager was deferred, so SHOW and PRINT
@@ -89,8 +109,8 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   (Change Shuttle Events, Call, Cancel, Disable, Enable, Hostile Environment), SSshuttle's Shuttle Manipulator window,
   `centcom_podlauncher.dm` with click targeting through `click_intercept`, the Supply Pod smite, `duplicate_object`. The
   ShuttleManipulator and CentcomPodLauncher windows in the client.
-- **Deferred** (section 288): the launcher's sound uploads, its Game Panel and Build Mode buttons, the ERT outfit preview. DV1007
-  (ERT settings one prompt at a time), DV1008 (the launcher's map view, presets and bounds), DV1009 (the manipulator's load flag,
+- **Deferred** (section 288): the launcher's sound uploads, its Game Panel and Build Mode buttons, the ERT outfit preview. DV1035
+  (ERT settings one prompt at a time), DV1036 (the launcher's map view, presets and bounds), DV1037 (the manipulator's load flag,
   inert shuttle events, `duplicate_object`).
 - **Unchecked**: the manipulator's load, preview and replace (no docks on the test map); ERT's custom shuttle and briefing officer;
   reverse, burst and clone launches; the windows were not opened in the real client. A launcher click lands only on a turf the
@@ -106,7 +126,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   `commandreport.dm` and Change Command Name; the rest of `adminevents.dm`; the weather verbs; Cinematic; `secrets.dm` with every
   button whose system is translated. The ForceEvent, CommandReport and Secrets windows in the client.
 - **Deferred** (section 287): the Secrets buttons of untranslated systems, the setups of 19 events (they run with defaults), the
-  report's uploaded sound; Summon ERT, the shuttle tools and the pod launcher are AD6b. DV1006.
+  report's uploaded sound; Summon ERT, the shuttle tools and the pod launcher are AD6b. DV1034.
 - **Unchecked**: Toggle Nuke, Add Custom AI Law and Cinematic have no gameplay test (no nuke or law rack on the test map); the windows
   were not opened in the real client. The types tool gives `anomaly_ectoplasm`'s untyped `chosen_effect` the type `Type`.
 - **Review** (opus): no blocker. Cinematic offered the two cult cinematics whose `play_cinematic` is not translated (now left out);
@@ -119,7 +139,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   now opens when its text matches no single type), `beakerpanel.dm`, `selectequipment.dm`, `outfit_manager.dm`, `outfit_editor.dm`,
   `outfits.dm`, and `outfit.dm`'s `get_json_data`, `copy_from` and `load_from`; their six tgui windows in the client.
 - **Deferred** (section 286): saving an outfit to a file, loading one from a file (pasted JSON instead), the Spawn Panel's icon upload
-  (a typed path), the Game Panel link (AD8), the admin hotkeys. DV1004 (the type search on the server), DV1005 (item icons instead of
+  (a typed path), the Game Panel link (AD8), the admin hotkeys. DV1032 (the type search on the server), DV1033 (item icons instead of
   the dummy picture; the windows' types and slots checked).
 - **Review** (opus): a pasted outfit's item counts ran `equip`'s loop unbounded (now numbers within the spawn cap); Spawn Search's
   regex mode could backtrack over every type (now linear-time matching) and both search windows rescanned every type each tgui tick
@@ -133,7 +153,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   Spell, Give Disease, Give AI Controller (with `admin_ai_templates`); `manipulate_organs.dm`; the mob and carbon View Variables hooks
   that open them. The console takes a free-text type argument for the Spawn verbs (`path*:3`).
 - **Deferred** (section 285): Spawn with no single match opens the Spawn Panel in tg (AD5b); the Hostile Ranged template's sound
-  upload; Spawn Object-Mob's settings window is one prompt per setting (DV1003, with the inert types left out of the pick lists).
+  upload; Spawn Object-Mob's settings window is one prompt per setting (DV1031, with the inert types left out of the pick lists).
 - **Review** (opus): Spawn Object-Mob's type and ckey settings were free text, and a non-ID type for Access threw after the object
   was made (now tg's type picker and the client list); Spawn's message with no text; a dead console condition; the rights test now
   also sends the moderator's View Variables hooks and checks the host's opens its prompt.
@@ -150,7 +170,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   polyjuice now calls it as tg does, and the Lepton's unlock works).
 - **Deferred** (not-translated section 284): Hitsplat and Stackout (the hitsplat component), Fully Immerse (manual breathing and
   blinking), Puzzgrid, Supply Pod (the CentCom pod launcher, AD6; Supply Pod (Quick) works), Become Object's
-  `transformation_animation`. The inert smites stay off the list (DV1002).
+  `transformation_animation`. The inert smites stay off the list (DV1030).
 - **Review** (opus): Dock Pay's prompt was bounded at 0-10000, so it could never give money (now the unbounded admin number
   prompt); a cancelled Berforate still immobilized; the worm's icon skipped simple animals; two test asserts checked nothing (now a
   lobby test toggles the random-names flag both ways, and a moderator gets Mass Zombie Infection's prompt).

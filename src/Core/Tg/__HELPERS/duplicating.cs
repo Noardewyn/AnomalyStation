@@ -65,7 +65,7 @@ public static partial class GlobalProcs
             {
                 Dm.set_var(made_copy, Dm.str(atom_vars), var_value);
             }
-            // DEVIATION(DV1009): the engine's read-only vars (dm_id and the like) are not copied
+            // DEVIATION(DV1037): the engine's read-only vars (dm_id and the like) are not copied
             catch (DmRuntimeException e) when (e.Message.Contains("read-only", StringComparison.Ordinal))
             {
                 // an engine var (the object's id) that DM cannot assign

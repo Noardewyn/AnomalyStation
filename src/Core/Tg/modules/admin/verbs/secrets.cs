@@ -82,7 +82,7 @@ public partial class datum_secrets_menu : datum
             return dot;
         if (!Dm.truthy(check_rights(R_ADMIN))) // tg's (action != "admin_log" || action != "show_admins") is always true
             return dot;
-        // DEVIATION(DV1006): the rights of the fun and debug buttons are read at the click, not when the window was opened (an admin who lost
+        // DEVIATION(DV1034): the rights of the fun and debug buttons are read at the click, not when the window was opened (an admin who lost
         // R_FUN since keeps a window whose is_funmin was true)
         bool funmin = Dm.truthy(check_rights(R_FUN, FALSE));
         bool debugger = Dm.truthy(check_rights(R_DEBUG, FALSE));

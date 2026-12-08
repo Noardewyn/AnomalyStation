@@ -7,7 +7,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Ported from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/RequestManager.tsx, the admin's Requests Manager: the prayers,
 // CentCom and Syndicate messages, nuke code requests and faxes of the round, with a search, a type filter, the Auto-print Faxes switch and
 // the row of admin buttons (PP, VV, SM, FLW, TP, LOGS, SMITE, RPLY and the buttons of the request's type) of a player still connected.
-// DEVIATION(DV1012): the filter panel is a collapsible list of check boxes (its floating panel has no counterpart), and the row's buttons are
+// DEVIATION(DV1040): the filter panel is a collapsible list of check boxes (its floating panel has no counterpart), and the row's buttons are
 // always shown (the page shows them on hover).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 

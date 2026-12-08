@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1006): the event is found by its exact type among SSevents.control (tg's locate(type) in list also takes a subtype
+// The whole file. DEVIATION(DV1034): the event is found by its exact type among SSevents.control (tg's locate(type) in list also takes a subtype
 // of the path the client sent).
 
 // tg: code/modules/admin/force_event.dm:1  ADMIN_VERB(force_event, R_FUN, "Trigger Event", ...)

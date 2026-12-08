@@ -4812,7 +4812,7 @@ AD4 made tg's smites (`smites/*`, `_globalvars/admin.dm`), the fun verbs (`admin
 adminsmite panel link live, and translated what they stand on: `wabbajack` and `on_wabbajacked` (`living.dm:1489`, `:1757`, section 266's and
 the staff of change's rows no longer wait for them), `/datum/component/mob_chain`, `/datum/status_effect/spotlight_light`,
 `/datum/blood_type/clown`, `_globalvars/traits/admin_tooling.dm`. A smite whose system is not translated stays an inert type and `init_smites`
-leaves it out of the Smite list (DV1002); those are:
+leaves it out of the Smite list (DV1030); those are:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
@@ -4828,7 +4828,7 @@ AD5's spawning slice made Spawn, PodSpawn, Spawn Cargo (`admin.dm:38-99`), Spawn
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/datums/browser.dm:448` | `present_pref_like_picker`, the one settings window Spawn Object-Mob uses: replaced by one tgui prompt per setting (DV1003) | Spawn Object-Mob | none (the prompts stand in) | `modules/admin/verbs/spawnobjasmob.cs` |
+| `code/datums/browser.dm:448` | `present_pref_like_picker`, the one settings window Spawn Object-Mob uses: replaced by one tgui prompt per setting (DV1031) | Spawn Object-Mob | none (the prompts stand in) | `modules/admin/verbs/spawnobjasmob.cs` |
 | `code/datums/ai/basic_mobs/admin_ai_templates.dm:140` | the Hostile Ranged template's firing sound is picked from an uploaded file (`input() as null|sound`); the projectile keeps its own sound (`Dm.Deferred`) | the Hostile Ranged templates, "Select a firing sound effect? Yes" | AD13 (the jukebox upload's file dialog) | `datums/ai/basic_mobs/admin_ai_templates.cs` |
 
 ## 286. The admin spawning windows (D362 AD5, D369)
@@ -4838,8 +4838,8 @@ AD5's window slice made the Spawn Panel and Spawn Search, the Beaker Panel, Sele
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/datums/outfit.dm:466` | `save_to_file` sends the outfit's JSON to the admin with `ftp()`: there is no file transfer to the client, so the admin is told nothing was saved (`Dm.Deferred`) | Outfit Manager, Save | none (needs a client download) | `datums/outfit.cs` |
-| `code/modules/admin/outfits.dm:14` | `load_outfit` reads an uploaded file (`input() as file`); here the JSON is pasted into a multiline prompt (DV1004) | Outfit Manager, Load | none (the prompt stands in) | `modules/admin/outfits.cs` |
-| `code/modules/admin/spawn_panel/spawn_panel.dm:78` | "Select new icon file" uploads an icon; here a typed icon path, checked against the client's icon-state table (DV1004) | Spawn Panel, advanced settings | none | `modules/admin/spawn_panel/spawn_panel.cs` |
+| `code/modules/admin/outfits.dm:14` | `load_outfit` reads an uploaded file (`input() as file`); here the JSON is pasted into a multiline prompt (DV1032) | Outfit Manager, Load | none (the prompt stands in) | `modules/admin/outfits.cs` |
+| `code/modules/admin/spawn_panel/spawn_panel.dm:78` | "Select new icon file" uploads an icon; here a typed icon path, checked against the client's icon-state table (DV1032) | Spawn Panel, advanced settings | none | `modules/admin/spawn_panel/spawn_panel.cs` |
 | `code/modules/admin/spawn_panel/spawn_panel.dm` | the `winset` of the map's right-click in precise mode, and the settings tg keeps in the browser's storage between openings | Spawn Panel, precise mode | none | `modules/admin/spawn_panel/spawn_panel.cs` |
 | `code/modules/admin/topic.dm:1002` | the Game Panel's `spawn_panel` link | the Game Panel | AD8 (the Game Panel) | `modules/admin/topic.cs` |
 | `code/modules/admin/spawn_panel/admin_hotkeys.dm` | the admin hotkeys that open the Spawn Panel, and Spawn Search's Alt+R/N/F | keyboard | the keybindings pass | none |
@@ -4906,3 +4906,21 @@ AD10 made build mode live: the verb, the View Variables entry, the pod launcher'
 | `code/modules/buildmode/submodes/map_export.dm` | the map export mode (it writes BYOND `.dmm`; the port's maps are `.as3dmap`) | the mode switch | none | `modules/buildmode/bm_mode.cs` |
 | `code/modules/buildmode/submodes/mapgen.dm:16` | the map generators other than the cave generator (not translated), and the station map reload check | the map generation mode | the procedural mapping pass | `modules/buildmode/submodes/mapgen.cs` |
 | `code/modules/buildmode/submodes/area_edit.dm` | the tint over the selected area: an image on an area does not reach the client | the area edit mode | none (images are drawn on turfs and movables) | `modules/buildmode/submodes/area_edit.cs` |
+
+## 293. The debug admin tools (D362 AD11, D369)
+
+AD11a made tg's debug verbs live (`debug.dm`, `diagnostics.dm`, `atmosdebug.dm`, `controllers/admin.dm`), with the Controller Overview, the MC dependency graph, the Atmos Control Panel, the Behavior Tree Viewer and View Runtimes. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/debug.dm:574` | Edit/Debug Planes (BYOND render planes) | the verb answers it cannot run | none | `modules/admin/verbs/debug.cs` |
+| `code/modules/admin/verbs/debug.dm:569` | Colorblind Testing (tgui ColorBlindTester, client color matrices) | the verb answers it cannot run | AD12 | `modules/admin/verbs/debug.cs` |
+| `code/modules/admin/verbs/debug.dm:676` | Toggle Pathfind Testing (draws on client images) | the verb answers it cannot run | AD12 | `modules/admin/verbs/debug.cs` |
+| `code/modules/admin/verbs/debug.dm:658` | Unload CTF (CTF is not ported; tg's "cannot be unloaded" answer is shown) | the verb | the CTF port | `modules/admin/verbs/debug.cs` |
+| `code/modules/admin/verbs/debug.dm:661`, `:698`, `:772`, `:783`, `:724-748`, `:1052` | Run Empty Query, Toggle Medal Disable, Re-establish TTS, Allow Browser Inspect, the line profiling verbs, Export Save as Dev Preferences | the verbs answer they cannot run | AD13 (the SQL panels) or none | `modules/admin/verbs/debug.cs` |
+| `code/modules/admin/verbs/debug.dm:561` | Display Overlay Log (SSoverlays keeps no statistics) | the verb answers it cannot run | none | `modules/admin/verbs/debug.cs` |
+| `code/modules/admin/verbs/debug.dm:840`, `:902`, `:926` | Debug Worn Item Sprites, Run Tracy Now, Toggle Tracy Next Round | not offered (tg's own exist check) | none | `modules/admin/verbs/debug.cs` |
+| `code/modules/admin/verbs/diagnostics.dm:75` | Toggle CDN | the verb answers it cannot run | none | `modules/admin/verbs/diagnostics.cs` |
+| `code/modules/admin/verbs/fps.dm:2` | Set Server FPS (the port's tick rate is fixed) | the verb answers it cannot run | none | `modules/admin/verbs/fps.cs` |
+| `code/controllers/admin.dm:47` | Restart Controller "Master" (`Master.Recover` not translated) | the verb refuses | none | `controllers/admin.cs` |
+| `code/controllers/subsystem/air.dm` (ui) | the Atmos Control Panel's Personal View and Display overlays (`display_turfs` is deferred), max share | the panel's toggles | AD12 | `controllers/subsystem/air.cs` |

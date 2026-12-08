@@ -1371,7 +1371,7 @@ public partial class datum_controller_subsystem_shuttle
                     }
                     finally
                     {
-                        shuttle_loading = FALSE; // DEVIATION(DV1009): tg leaves it set when the load runtimes, and the window stays dead until the round restarts
+                        shuttle_loading = FALSE; // DEVIATION(DV1037): tg leaves it set when the load runtimes, and the window stays dead until the round restarts
                     }
                 }
                 break;

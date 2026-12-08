@@ -161,7 +161,7 @@ public static partial class GlobalProcs
         DmList smites = Dm.list();
         foreach (Type smite_path in Dm.each_cast<Type>(subtypesof(typeof(datum_smite))))
         {
-            // DEVIATION(DV1002): a smite whose system is not translated yet (an inert type) is not offered
+            // DEVIATION(DV1030): a smite whose system is not translated yet (an inert type) is not offered
             if (Attribute.IsDefined(smite_path, typeof(DmInertAttribute), inherit: false))
                 continue;
             smites[Dm.initial(smite_path, "name")] = smite_path;

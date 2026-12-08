@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1013): the typed path must be a buildable atom type, and the region is held to BUILDMODE_REGION_MAX tiles
+// The whole file. DEVIATION(DV1041): the typed path must be a buildable atom type, and the region is held to BUILDMODE_REGION_MAX tiles
 // (tg only asks for a confirmation above 150, FILL_WARNING_MIN); both the fill and its deletion refuse a larger one.
 
 // tg: code/modules/buildmode/submodes/fill.dm:4

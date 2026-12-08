@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1010): what the window sends is checked (the names are text within a length limit, the paper's text has a length
+// The whole file. DEVIATION(DV1038): what the window sends is checked (the names are text within a length limit, the paper's text has a length
 // limit, the stamp's place and angle are numbers within the sheet), the stamp objects made to read their pictures are deleted, and a fax
 // panel act needs the right still. The stamp's class is its icon state (the stamp sprite sheet's class name, DV44).
 

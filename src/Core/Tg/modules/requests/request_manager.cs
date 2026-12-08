@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the PLAY act (REQUEST_INTERNET_SOUND's web_sound: the internet sound player is not translated). DEVIATION(DV1012):
+// The whole file but the PLAY act (REQUEST_INTERNET_SOUND's web_sound: the internet sound player is not translated). DEVIATION(DV1040):
 // the window gets the newest REQUEST_VIEW_LIMIT requests, in the order they were made (a window's data has a wire cap, and a window over
 // it is dropped), the request's additional information (a fax's paper) is not sent, an act whose id names no request says so (tg
 // throws), and an act on a player who has left says so (tg runs it on null).

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1013): an edit asks what View Variables' edit asks (the R_VAREDIT right, can_vv_get, the locked variables'
+// The whole file. DEVIATION(DV1041): an edit asks what View Variables' edit asks (the R_VAREDIT right, can_vv_get, the locked variables'
 // rights) at each click: tg's mode checked only the variable's name when it was chosen, so a build admin could edit anything.
 
 // tg: code/modules/buildmode/submodes/variable_edit.dm:1

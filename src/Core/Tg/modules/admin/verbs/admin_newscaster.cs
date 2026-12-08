@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the photos (no picture here has an image to show or to attach, as the newscaster machine's, D104). DEVIATION(DV1010):
+// The whole file but the photos (no picture here has an image to show or to attach, as the newscaster machine's, D104). DEVIATION(DV1038):
 // the censor-author button sends "authorCensor" where tg's panel waits for "author_censor", so the panel takes both; the channel's name and
 // description and the comment's text from the window are text within the lengths the newscaster machine takes, a comment needs a message
 // chosen, and an act needs the admin's right still.

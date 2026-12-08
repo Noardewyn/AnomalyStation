@@ -13,7 +13,7 @@ public static partial class GlobalProcs
 {
     /// The mob abilities by their menu name ("Name (/type)"), as give_mob_action and the ability templates list them.
     // tg: code/modules/admin/admin_verbs.dm:353  the static actions_by_name (and the copies in admin_ai_templates.dm:199, :264)
-    // DEVIATION(DV1003): the types whose system is not translated (inert types) are left out.
+    // DEVIATION(DV1031): the types whose system is not translated (inert types) are left out.
     public static DmList admin_mob_actions_by_name()
     {
         DmList actions_by_name = Dm.list();

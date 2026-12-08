@@ -1042,6 +1042,128 @@ public partial class turf_open : turf
     }
 }
 
+// tg: code/controllers/subsystem/air.dm:850  the admin atmos control panel (ui_state, ui_interact, ui_data, ui_act)
+// DEVIATION(DV1043): the window lists at most ATMOS_PANEL_GROUPS excited groups (a window's data has a wire cap; the sizes above are of
+// every group), and the display toggles (Personal View, Display all, a group's Display) set the flags tg sets without drawing the
+// coloured overlays on the tiles (display_turfs is a deferred leaf: the 3D client has no client images to draw them with).
+public partial class datum_controller_subsystem_air
+{
+    private const int ATMOS_PANEL_GROUPS = 800;
+
+    // tg: code/controllers/subsystem/air.dm:850
+    public override object ui_state(mob user = null)
+    {
+        return ADMIN_STATE(R_DEBUG);
+    }
+
+    // tg: code/controllers/subsystem/air.dm:853
+    public override async DmTask<object> ui_interact(mob user = null, datum_tgui ui = null, params object[] __extra)
+    {
+        ui = await SStgui.try_update_ui(user, this, ui) as datum_tgui;
+        if (ui == null)
+        {
+            ui = Dm.@new<datum_tgui>(user, this, "AtmosControlPanel");
+            ui.set_autoupdate(FALSE);
+            await ui.open();
+        }
+        return null;
+    }
+
+    // tg: code/controllers/subsystem/air.dm:861
+    public override async DmTask<object> ui_data(mob user = null)
+    {
+        DmList data = Dm.list();
+        data["excited_groups"] = Dm.list();
+        float listed = 0;
+        foreach (datum_excited_group group in Dm.each<datum_excited_group>(excited_groups))
+        {
+            if (listed >= ATMOS_PANEL_GROUPS)
+                break;
+            if (group.turf_list.len == 0)
+                continue;
+            var T = group.turf_list[1] as turf;
+            var target = get_area(T) as area;
+            float max = 0;
+            // TRACK_MAX_SHARE is undefined in production: no max share is tracked
+            Dm.append_at(data, "excited_groups", Dm.list(Dm.list(
+                Dm.kv("jump_to", REF(T)), //Just go to the first turf
+                Dm.kv("group", REF(group)),
+                Dm.kv("area", target.name),
+                Dm.kv("breakdown", group.breakdown_cooldown),
+                Dm.kv("dismantle", group.dismantle_cooldown),
+                Dm.kv("size", group.turf_list.len),
+                Dm.kv("should_show", group.should_display),
+                Dm.kv("max_share", max))));
+            listed++;
+        }
+        data["active_size"] = active_turfs.len;
+        data["hotspots_size"] = hotspots.len;
+        data["excited_size"] = excited_groups.len;
+        data["conducting_size"] = active_super_conductivity.len;
+        data["frozen"] = can_fire;
+        data["show_all"] = display_all_groups;
+        data["fire_count"] = times_fired;
+        data["display_max"] = FALSE;
+        data["showing_user"] = user.hud_used?.atmos_debug_overlays ?? FALSE;
+        await DmTask.CompletedTask;
+        return data;
+    }
+
+    // tg: code/controllers/subsystem/air.dm:896
+    public override async DmTask<object> ui_act(object action = null, DmList @params = null, datum_tgui ui = null, datum_ui_state state = null)
+    {
+        object dot = await base.ui_act(action, @params, ui, state);
+        mob user = ui.user;
+        if (Dm.truthy(dot) || !Dm.truthy(check_rights_for(user.client, R_DEBUG)))
+            return dot;
+        switch (Dm.str(action))
+        {
+            case "move-to-target":
+            {
+                var target = Dm.locate_ref(@params["spot"]) as turf;
+                if (target == null)
+                    return null;
+                await user.forceMove(target);
+                break;
+            }
+            case "toggle-freeze":
+                can_fire = Dm.truthy(can_fire) ? FALSE : TRUE;
+                return TRUE;
+            case "toggle_show_group":
+            {
+                var group = Dm.locate_ref(@params["group"]) as datum_excited_group;
+                if (group == null || !Dm.@in(group, excited_groups))
+                    return null;
+                group.should_display = Dm.truthy(group.should_display) ? FALSE : TRUE;
+                if (Dm.truthy(display_all_groups))
+                    return TRUE;
+                if (Dm.truthy(group.should_display))
+                    group.display_turfs();
+                else
+                    group.hide_turfs();
+                return TRUE;
+            }
+            case "toggle_show_all":
+                display_all_groups = Dm.truthy(display_all_groups) ? FALSE : TRUE;
+                foreach (datum_excited_group group in Dm.each<datum_excited_group>(excited_groups))
+                {
+                    if (Dm.truthy(display_all_groups))
+                        group.display_turfs();
+                    else if (!Dm.truthy(group.should_display)) //Don't flicker yeah?
+                        group.hide_turfs();
+                }
+                return TRUE;
+            case "toggle_user_display":
+                if (user.hud_used == null)
+                    return null;
+                user.hud_used.atmos_debug_overlays = Dm.truthy(user.hud_used.atmos_debug_overlays) ? FALSE : TRUE;
+                // user.client.images += GLOB.colored_images: the 3D client has no client images
+                return TRUE;
+        }
+        return null;
+    }
+}
+
 // tg: code/controllers/subsystem/air.dm:707
 [DmPath("/turf/open/space")]
 public partial class turf_open_space : turf_open

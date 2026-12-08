@@ -11,7 +11,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1010): what the window sends is checked (the model and the upgrade must be a real model or upgrade type that the
+// The whole file. DEVIATION(DV1038): what the window sends is checked (the model and the upgrade must be a real model or upgrade type that the
 // window lists, the radio channel one of the default channels, the AI one in the AI list), each act checks the admin's rights
 // again, the upgrade list hides the upgrades of other models, and a borg with no cell is refused the charge prompt where tg throws. The type lists the window shows are made once, when it opens.
 

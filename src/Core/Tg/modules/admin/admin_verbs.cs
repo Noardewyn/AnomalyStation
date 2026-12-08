@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: add_admin_verbs, remove_admin_verbs, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
+// PARTIAL: add_admin_verbs, remove_admin_verbs, Atmos Control Panel, View Behavior Tree, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
 // slices (docs/ai/specs/admin.md). control_freak is BYOND's skin and macro lock (rules 13).
 
 public partial class client
@@ -346,7 +346,7 @@ public partial class datum_admin_verb_give_spell : datum_admin_verb
         DmList spell_list = Dm.list();
         foreach (Type to_add in Dm.each<Type>(subtypesof(typeof(datum_action_cooldown_spell))))
         {
-            // DEVIATION(DV1003): the types whose system is not translated (inert types) are left out
+            // DEVIATION(DV1031): the types whose system is not translated (inert types) are left out
             if (InertSeam.IsInertType(to_add))
                 continue;
             string spell_name = Dm.str(Dm.initial(to_add, nameof(datum_action.name)));
@@ -431,7 +431,7 @@ public partial class datum_admin_verb_give_disease : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         var victim = structured_args["victim"] as mob_living;
-        // DEVIATION(DV1003): the types whose system is not translated (inert types) are left out
+        // DEVIATION(DV1031): the types whose system is not translated (inert types) are left out
         DmList diseases = Dm.list();
         foreach (Type disease_type in Dm.each<Type>(SSdisease.diseases))
         {
@@ -469,5 +469,14 @@ public partial class datum_admin_verb_give_ai_controller : datum_admin_verb
         object chosen_type = controllers_by_name[chosen];
         var using_template = Dm.@new((Type)chosen_type) as datum_admin_ai_template;
         await using_template.apply(my_guy, user);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:317  ADMIN_VERB(atmos_control, R_DEBUG|R_SERVER, "Atmos Control Panel", "Open the atmospherics control panel.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_atmos_control : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await SSair.ui_interact(user.mob);
     }
 }

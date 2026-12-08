@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1013): the typed path must be a buildable atom type (buildable_type): tg takes any typepath text and `new`s it, which
+// The whole file. DEVIATION(DV1041): the typed path must be a buildable atom type (buildable_type): tg takes any typepath text and `new`s it, which
 // a path of a datum or a type that is only a stand-in would throw on.
 
 // tg: code/modules/buildmode/submodes/advanced.dm:1

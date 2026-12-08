@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1006): input_bitfield (an HTML checkbox page) is the number prompt of the flags' sum, as View Variables'
+// The whole file. DEVIATION(DV1034): input_bitfield (an HTML checkbox page) is the number prompt of the flags' sum, as View Variables'
 // bitfield editor. The pick lists are keyed by the path text (a typepath in a list the window shows is its text). BLACKBOX_LOG_ADMIN_VERB:
 // the blackbox (not translated).
 

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1013): the rating is held to 0..BUILDMODE_MAX_RATING (tg takes any number the admin types).
+// The whole file. DEVIATION(DV1041): the rating is held to 0..BUILDMODE_MAX_RATING (tg takes any number the admin types).
 
 // tg: code/modules/buildmode/submodes/tweakcomps.dm:1
 public partial class datum_buildmode_mode_tweakcomps : datum_buildmode_mode

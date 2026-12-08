@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1013): a range is held to BOOM_MAX_RANGE (the mode explodes with ignorecap, and a typed range of a million would
+// The whole file. DEVIATION(DV1041): a range is held to BOOM_MAX_RANGE (the mode explodes with ignorecap, and a typed range of a million would
 // not end). tg's click passes the "flash" and "flames" ranges to explosion() in the order of its flame_range and flash_range parameters, so the
 // "flash" range sets the flames and the "flames" range the flash; the call is as tg's.
 

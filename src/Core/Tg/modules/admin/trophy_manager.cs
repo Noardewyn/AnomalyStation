@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file; the trophies it lists are the ones in SSpersistence's saved_trophies (see trophies.cs). DEVIATION(DV1012): the edited
+// The whole file; the trophies it lists are the ones in SSpersistence's saved_trophies (see trophies.cs). DEVIATION(DV1040): the edited
 // path must be an item type (a trophy case shows items; tg takes any type that exists), the message and path prompts are bounded.
 
 // tg: code/modules/admin/trophy_manager.dm:1  ADMIN_VERB(trophy_manager, R_ADMIN, "Trophy Manager", "View all trophies.", ADMIN_CATEGORY_MAIN)
@@ -29,7 +29,7 @@ public partial class datum_trophy_manager : datum
     // tg: code/modules/admin/trophy_manager.dm:8
     public override object ui_state(mob user = null) => ADMIN_STATE(R_ADMIN);
 
-    // DEVIATION(DV1012): closing the window deletes the manager (tg has no ui_close and leaves it)
+    // DEVIATION(DV1040): closing the window deletes the manager (tg has no ui_close and leaves it)
     public override void ui_close(mob user = null)
     {
         qdel(this);

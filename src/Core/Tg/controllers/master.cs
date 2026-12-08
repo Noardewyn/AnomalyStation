@@ -223,13 +223,138 @@ public partial class datum_controller_master : datum_controller
         log_world("Shutdown complete");
     }
 
-    // tg: code/controllers/master.dm:146  ADMIN_VERB(cmd_controller_view_ui, ...): not declared, verbs are translated with
-    // the player command layer (rules 7.10).
-    // tg: code/controllers/master.dm:149-237  ui_status, ui_interact, ui_close, ui_data, ui_act: not declared, the tgui
-    // procs of /datum are not translated (rules 13).
+    // tg: code/controllers/master.dm:149
+    public override async DmTask<object> ui_status(mob user = null, datum_ui_state state = null)
+    {
+        if (!Dm.truthy(user.client?.holder?.check_for_rights(R_SERVER | R_DEBUG)))
+            return UI_CLOSE;
+        await DmTask.CompletedTask;
+        return UI_INTERACTIVE;
+    }
 
-    // tg: code/controllers/master.dm:239  (set waitfor = FALSE; a plain method: with the tgui update deferred its body
-    // cannot sleep, waiting-model.md 5.4)
+    // tg: code/controllers/master.dm:154
+    public override async DmTask<object> ui_interact(mob user = null, datum_tgui ui = null, params object[] __extra)
+    {
+        ui = await SStgui.try_update_ui(user, this, ui) as datum_tgui;
+        if (ui == null)
+        {
+            ui = Dm.@new<datum_tgui>(user, this, "ControllerOverview");
+            await ui.open();
+            use_rolling_usage = TRUE;
+        }
+        return null;
+    }
+
+    // tg: code/controllers/master.dm:161
+    public override void ui_close(mob user = null)
+    {
+        bool valid_found = false;
+        foreach (datum_tgui open_ui in Dm.each_cast<datum_tgui>(open_uis))
+        {
+            if (open_ui.user == user)
+                continue;
+            valid_found = true;
+        }
+        if (!valid_found)
+            use_rolling_usage = FALSE;
+        base.ui_close(user);
+    }
+
+    // tg: code/controllers/master.dm:171
+    public override async DmTask<object> ui_data(mob user = null)
+    {
+        DmList data = Dm.list();
+
+        DmList subsystem_data = Dm.list();
+        foreach (datum_controller_subsystem subsystem in Dm.each_cast<datum_controller_subsystem>(subsystems))
+        {
+            DmList rolling_usage = subsystem.rolling_usage;
+            subsystem.prune_rolling_usage();
+
+            // Then we sum
+            float sum = 0;
+            for (float i = 2, i__end = length(rolling_usage); i <= i__end; i += 2)
+                sum += Dm.num(rolling_usage[i]);
+            float average = sum / DS2TICKS(rolling_usage_length);
+
+            Dm.append(ref subsystem_data, Dm.list(Dm.list(
+                Dm.kv("name", subsystem.name),
+                Dm.kv("ref", REF(subsystem)),
+                Dm.kv("init_order", subsystem.init_order),
+                Dm.kv("last_fire", subsystem.last_fire),
+                Dm.kv("next_fire", subsystem.next_fire),
+                Dm.kv("can_fire", subsystem.can_fire),
+                Dm.kv("doesnt_fire", Dm.truthy(Dm.bitand(subsystem.ss_flags, SS_NO_FIRE)) ? TRUE : FALSE),
+                Dm.kv("cost_ms", subsystem.cost),
+                Dm.kv("tick_usage", subsystem.tick_usage),
+                Dm.kv("usage_per_tick", average),
+                Dm.kv("overtime", subsystem.tick_overrun),
+                Dm.kv("initialized", subsystem.initialized),
+                Dm.kv("initialization_failure_message", subsystem.initialization_failure_message))));
+        }
+        data["subsystems"] = subsystem_data;
+        data["world_time"] = world.time;
+        data["map_cpu"] = 0; // world.map_cpu: BYOND's map thread load, which the world does not have
+        data["fast_update"] = overview_fast_update;
+        data["rolling_length"] = rolling_usage_length;
+
+        await DmTask.CompletedTask;
+        return data;
+    }
+
+    /// The longest average the overview takes, in seconds (a longer one keeps every fire of every subsystem for that long).
+    private const float MAX_ROLLING_USAGE_SECONDS = 300;
+
+    // tg: code/controllers/master.dm:208
+    public override async DmTask<object> ui_act(object action = null, DmList @params = null, datum_tgui ui = null, datum_ui_state state = null)
+    {
+        object dot = await base.ui_act(action, @params, ui, state);
+        if (Dm.truthy(dot))
+            return TRUE;
+
+        // the window is closed for a user without the rights, and a click after a deadmin comes from a window that is closing
+        if (!Dm.truthy(ui.user.client?.holder?.check_for_rights(R_SERVER | R_DEBUG)))
+            return null;
+
+        switch (Dm.str(action))
+        {
+            case "toggle_fast_update":
+                overview_fast_update = Dm.truthy(overview_fast_update) ? FALSE : TRUE;
+                return TRUE;
+
+            case "set_rolling_length":
+            {
+                float length = Dm.num(text2num(@params["rolling_length"]));
+                if (!Dm.truthy(length) || length < 0 || float.IsNaN(length))
+                    return null;
+                rolling_usage_length = MathF.Min(length, MAX_ROLLING_USAGE_SECONDS) * SECONDS;
+                return TRUE;
+            }
+
+            case "view_variables":
+            {
+                if (!Dm.truthy(check_rights_for(ui.user.client, R_DEBUG)))
+                {
+                    message_admins(Dm.text("[] tried to view master controller variables while having improper rights, this is potentially a malicious exploit and worth noting.", key_name(ui.user)));
+                    return null; // tg goes on to the view (the verb has R_SERVER|R_DEBUG): refused without R_DEBUG, as the debugger itself requires it
+                }
+
+                var subsystem = Dm.locate_ref(@params["ref"]) as datum_controller_subsystem;
+                if (subsystem == null || !Dm.@in(subsystem, subsystems))
+                {
+                    to_chat(ui.user, span_warning("Failed to locate subsystem."));
+                    return null;
+                }
+
+                await ui.user.client.debug_variables(subsystem);
+                return TRUE;
+            }
+        }
+        return null;
+    }
+
+    // tg: code/controllers/master.dm:239  (set waitfor = FALSE; a plain method: its body never sleeps, so it needs no
+    // waitfor wrapper, waiting-model.md 5.4)
     [DmPrivate]
     public virtual void check_and_perform_fast_update()
     {
@@ -239,7 +364,7 @@ public partial class datum_controller_master : datum_controller
         if (Dm.truthy(check_and_perform_fast_update__already_updating))
             return;
         check_and_perform_fast_update__already_updating = TRUE;
-        Dm.Deferred("code/controllers/master.dm:251", "SStgui.update_uis(src): the MC overview UI (tgui, M10+); nothing in M0 sets overview_fast_update");
+        SStgui?.update_uis(this); // a world without the tgui subsystem has no windows to refresh
         check_and_perform_fast_update__already_updating = FALSE;
     }
 
@@ -1278,5 +1403,14 @@ public static partial class GlobalProcs
             return 1;
         }
         catch (Exception e) { World.Current.ReportRuntime(e); return dot; } // DM: a runtime ends only this proc and returns '.'
+    }
+}
+
+// tg: code/controllers/master.dm:146  ADMIN_VERB(cmd_controller_view_ui, R_SERVER|R_DEBUG, "Controller Overview", "View the current states of the Subsystem Controllers.", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_cmd_controller_view_ui : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await Master.ui_interact(user.mob);
     }
 }

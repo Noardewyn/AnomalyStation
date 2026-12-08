@@ -164,6 +164,7 @@ public static partial class GlobalProcs
     // tg: code/game/world.dm:128
     public static async DmTask New(this DmWorld world)
     {
+        RuntimeLog.Install(World.Current); // the runtime viewer's records (error_handler.dm world/Error)
         log_world(Dm.text("World loaded at []!", server_timestamp()));
 
         // First possible sleep()

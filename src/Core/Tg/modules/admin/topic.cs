@@ -822,6 +822,54 @@ public partial class datum_admins : datum
             message_admins(Dm.text("[] has set the self-destruct code to \"[]\".", key_name_admin(usr), code));
         }
 
+        // tg: code/modules/admin/topic.dm:1040
+        else if (Dm.truthy(href_list["add_station_goal"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            DmList type_choices = typesof(typeof(datum_station_goal));
+            for (int i = (int)length(type_choices); i >= 1; i--)
+                if (Attribute.IsDefined((Type)type_choices[i], typeof(DmGeneratedOnlyAttribute), inherit: false))
+                    type_choices.Cut(i, i + 1); // a stand-in type has no translated goal
+            object picked = await tgui_input_list(usr, "Choose goal type", "Station Goal", type_choices);
+            if (!Dm.truthy(picked) || !Dm.@in(picked, type_choices) || !AdminVerbGuard.still_allowed(usr?.client, R_ADMIN))
+                return null;
+            var G = await Dm.new_async((Type)picked) as datum_station_goal;
+            if (Dm.eq(picked, typeof(datum_station_goal)))
+            {
+                object newname = await tgui_input_text(usr, "Enter goal name:", "Station Goal");
+                if (!Dm.truthy(newname))
+                    return null;
+                G.name = Dm.str(newname);
+                object description = await tgui_input_text(usr, "Enter CentCom message contents:", "Station Goal", multiline: TRUE);
+                if (!Dm.truthy(description))
+                    return null;
+                if (!AdminVerbGuard.still_allowed(usr?.client, R_ADMIN))
+                    return null;
+                G.report_message = Dm.str(description);
+            }
+            message_admins(Dm.text("[] created \"[]\" station goal.", key_name(usr), G.name));
+            modify_goals();
+        }
+
+        // tg: code/modules/admin/topic.dm:1112
+        else if (Dm.truthy(href_list["viewruntime"]))
+        {
+            if (!Dm.truthy(check_rights(R_DEBUG)))
+                return null; // the viewer shows the code's stack: the right of the verb that opens it
+            var error_viewer = Dm.locate_ref(href_list["viewruntime"]) as datum_error_viewer;
+            if (error_viewer == null)
+            {
+                to_chat(usr, span_warning("That runtime viewer no longer exists."), confidential: TRUE);
+                return null;
+            }
+
+            if (Dm.truthy(href_list["viewruntime_backto"]))
+                error_viewer.show_to(owner, Dm.locate_ref(href_list["viewruntime_backto"]) as datum_error_viewer, href_list["viewruntime_linear"]);
+            else
+                error_viewer.show_to(owner, null, href_list["viewruntime_linear"]);
+        }
+
         // tg: code/modules/admin/topic.dm:665
         else if (Dm.truthy(href_list["adminmoreinfo"]))
         {
@@ -994,7 +1042,7 @@ public partial class datum_admins : datum
                 return null;
 
             var M = Dm.locate_ref(href_list["playsoundto"]) as mob;
-            // input("", "Select a sound file") as null|sound (DEVIATION(DV1011): one of the game's own sounds)
+            // input("", "Select a sound file") as null|sound (DEVIATION(DV1039): one of the game's own sounds)
             object S = await pick_game_sound(usr, "", "Select a sound file");
             if (Dm.truthy(S))
                 await SSadmin_verbs.dynamic_invoke_verb(usr.client, typeof(datum_admin_verb_play_direct_mob_sound), S, M);

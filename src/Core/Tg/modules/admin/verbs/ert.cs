@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file except the preview picture (makeERTPreviewIcon and equipAntagOnDummy: the settings window's picture of the team). DEVIATION(DV1007):
+// The whole file except the preview picture (makeERTPreviewIcon and equipAntagOnDummy: the settings window's picture of the team). DEVIATION(DV1035):
 // present_pref_like_picker (one settings window) becomes one tgui prompt per setting in the window's order, as Spawn Object-Mob's does;
 // the settings a template sets (makeERTTemplateModified) are applied as soon as the template is chosen. The experienced leader is the
 // most experienced of the volunteers by living playtime (tg sorts the volunteers by their mob references and picks among the first

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file. The buttons are screen objects of the admin's client; a click on one reaches its Click (the client sends the screen object's
-// id with the mouse button), and each one first asks the build mode whether its client may still build (DEVIATION(DV1013)).
+// id with the mouse button), and each one first asks the build mode whether its client may still build (DEVIATION(DV1041)).
 
 // tg: code/modules/buildmode/buttons.dm:1
 public partial class atom_movable_screen_buildmode : atom_movable_screen

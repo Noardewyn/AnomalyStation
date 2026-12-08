@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file. The submodes' base: the click hook and the two-corner region selection that fill, area edit and the map generator share.
-// DEVIATION(DV1013): the region a mode works on is bounded (BUILDMODE_REGION_MAX tiles, tg has only a confirmation above 150) and the
+// DEVIATION(DV1041): the region a mode works on is bounded (BUILDMODE_REGION_MAX tiles, tg has only a confirmation above 150) and the
 // highlight shows at most BUILDMODE_PREVIEW_MAX tiles (the client holds a few hundred private images).
 
 // tg: code/modules/buildmode/bm_mode.dm:7

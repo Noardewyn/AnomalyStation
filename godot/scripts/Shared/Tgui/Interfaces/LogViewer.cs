@@ -6,7 +6,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 // Ported from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/LogViewer.tsx, the admin's View Round Logs: a refresh button, the
 // bar of log categories (None, All, and each enabled category, with a search), and the category viewer: its entries as collapsibles (the
-// entry's message, its semver and its data as JSON), with a search by text or RegEx and a case switch. DEVIATION(DV1012): the entries shown are
+// entry's message, its semver and its data as JSON), with a search by text or RegEx and a case switch. DEVIATION(DV1040): the entries shown are
 // the first MaxRows that match (a category of a thousand entries is a thousand collapsibles); the server sends the newest entries only.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 

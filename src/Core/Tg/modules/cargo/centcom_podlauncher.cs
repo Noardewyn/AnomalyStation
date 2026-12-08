@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // The whole file except: GLOBAL_DATUM_INIT(podlauncher) (an unused launcher made without a user at boot; its only job was filling the
 // static style lists, which each launcher fills for itself here); the sound files an admin uploads for the pod (a file from the admin's
 // computer: the buttons reset a set sound, and say so when asked for a new one); the Game Panel and Build Mode buttons (those windows are
-// not translated). DEVIATION(DV1008): createOrderedArea reads the bay's own z level (tg locates z 1), and takes the bounding box of the bay's turfs
+// not translated). DEVIATION(DV1036): createOrderedArea reads the bay's own z level (tg locates z 1), and takes the bounding box of the bay's turfs
 // where tg's else-if chain could miss a corner; the window sends the REF of an atom to look from (the 3D client draws a map view from
 // an entity, not from a camera's turfs). What the window sends is checked and what an admin types is bounded: tg trusts both, and a
 // forged tab, bay, style, timer, or a huge range, delay or magnitude would break or hang the server.

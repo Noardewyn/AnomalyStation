@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/mob/living/living.dm:1489
 public partial class mob_living
 {
-    // DEVIATION(DV1002): a random form whose type is inert (its procs are not translated yet) is left out of the pick.
+    // DEVIATION(DV1030): a random form whose type is inert (its procs are not translated yet) is left out of the pick.
     public virtual async DmTask<object> wabbajack(object what_to_randomize = null, float? change_flags = null)
     {
         var kind = what_to_randomize;
@@ -235,7 +235,7 @@ public partial class mob_living
         return body;
     }
 
-    // wabbajack's random forms leave out the inert types (DV1002)
+    // wabbajack's random forms leave out the inert types (DV1030)
     private static Type wabbajack_pick(DmList types)
     {
         var live = Dm.list();

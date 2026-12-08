@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // The whole file. The buttons are screen objects of the admin's client, drawn by the client's HUD at their screen_loc, so the mode and direction
 // lists are the same grids of buttons as tg's; the grid's offsets are given in pixels (the client's screen_loc has whole tiles and pixels).
 // proccall and map_export (the submodes that are not translated) are left out of the mode grid.
-// DEVIATION(DV1013): a build mode of a client that no longer has R_BUILD (a deadmin, a reloaded rank) ends at its next click, and
+// DEVIATION(DV1041): a build mode of a client that no longer has R_BUILD (a deadmin, a reloaded rank) ends at its next click, and
 // togglebuildmode does nothing for a mob whose client has not R_BUILD (tg gives build mode to any mob the View Variables dropdown names).
 
 // tg: code/modules/buildmode/buildmode.dm:6

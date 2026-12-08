@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: everything translated except GENERAL_PROTECT_DATUM (/datum/log_holder) (:33, __DEFINES/_protect.dm:3), which adds the VV and
 // savefile guards can_vv_get, vv_edit_var, CanProcCall, Read and Write: not translated (VV and savefiles, rules 13; their roots are not
-// declared). The admin log viewer (the View Round Logs verb and the tgui procs) is the whole of :35-111. DEVIATION(DV1012): the window gets the
+// declared). The admin log viewer (the View Round Logs verb and the tgui procs) is the whole of :35-111. DEVIATION(DV1040): the window gets the
 // newest LOG_VIEWER_ENTRIES entries of each category and LOG_VIEWER_TOTAL_ENTRIES in all, not every cached entry: a window's data has a
 // wire cap (Limits.MaxUiValues) and a window over it is dropped; each category's entry_count still counts them all.
 

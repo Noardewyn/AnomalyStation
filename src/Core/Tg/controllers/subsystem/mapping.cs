@@ -442,13 +442,43 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
     // tg: code/controllers/subsystem/mapping.dm:317
     public virtual async DmTask wipe_reservations(float? wipe_safety_delay = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mapping.dm:317", "wipe_reservations: M3 P2 (skeleton)");
+        wipe_safety_delay ??= 100;
+        if (Dm.truthy(clearing_reserved_turfs) || !Dm.truthy(initialized)) //in either case this is just not needed.
+            return;
+        clearing_reserved_turfs = TRUE;
+        SSshuttle.transit_requesters.Cut();
+        message_admins("Clearing dynamic reservation space.");
+        DmList in_transit = Dm.list();
+        foreach (object i in Dm.each(SSshuttle.transit_docking_ports))
+        {
+            var T = i as obj_docking_port_stationary_transit;
+            if (T == null)
+                continue;
+            in_transit[T] = T.get_docked();
+        }
+        float go_ahead = world.time + wipe_safety_delay.Value;
+        if (Dm.truthy(in_transit.len))
+            message_admins(Dm.text("Shuttles in transit detected. Attempting to fast travel. Timeout is [] seconds.", wipe_safety_delay.Value / 10));
+        DmList cleared = Dm.list();
+        foreach (object i in Dm.each(in_transit))
+            Waiting.Detach(safety_clear_transit_dock(i as obj_docking_port_stationary_transit, in_transit[i] as obj_docking_port_mobile, cleared)); // INVOKE_ASYNC
+        // UNTIL((go_ahead < world.time) || (cleared.len == in_transit.len)) (__DEFINES/_helpers.dm), expanded inline
+        while (!(go_ahead < world.time || cleared.len == in_transit.len))
+            await stoplag();
+        await do_wipe_turf_reservations();
+        clearing_reserved_turfs = FALSE;
     }
 
     // tg: code/controllers/subsystem/mapping.dm:339
     public virtual async DmTask safety_clear_transit_dock(obj_docking_port_stationary_transit T = null, obj_docking_port_mobile M = null, DmList returning = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mapping.dm:339", "safety_clear_transit_dock: M3 P2 (skeleton)");
+        M.setTimer(0);
+        object error = await M.initiate_docking(M.destination, M.preferred_direction);
+        if (!Dm.truthy(error))
+        {
+            Dm.append(ref returning, M);
+            qdel(T, TRUE);
+        }
     }
 
     // tg: code/controllers/subsystem/mapping.dm:354
@@ -977,9 +1007,30 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
     }
 
     // tg: code/controllers/subsystem/mapping.dm:710
+    //DO NOT CALL THIS PROC DIRECTLY, CALL wipe_reservations().
+    [DmPrivate]
     public virtual async DmTask do_wipe_turf_reservations()
     {
-        Dm.NotTranslated("code/controllers/subsystem/mapping.dm:710", "do_wipe_turf_reservations: M3 P2 (skeleton)");
+        // UNTIL(initialized) (__DEFINES/_helpers.dm), expanded inline: this proc is for AFTER init, before init turf reservations won't even exist and using this will likely break things.
+        while (!Dm.truthy(initialized))
+            await stoplag();
+        foreach (object i in Dm.each(turf_reservations))
+        {
+            var TR = i as datum_turf_reservation;
+            if (!QDELETED(TR))
+                qdel(TR, TRUE);
+        }
+        UNSETEMPTY(ref turf_reservations);
+        DmList clearing = Dm.list();
+        foreach (object l in Dm.each(unused_turfs)) //unused_turfs is an assoc list by z = list(turfs)
+        {
+            if (islist(unused_turfs[l]))
+                Dm.combine(ref clearing, unused_turfs[l]);
+        }
+        Dm.combine(ref clearing, used_turfs); //used turfs is an associative list, BUT, reserve_turfs() can still handle it. If the code above works properly, this won't even be needed as the turfs would be freed already.
+        unused_turfs.Cut();
+        used_turfs.Cut();
+        await reserve_turfs(clearing, @await: TRUE);
     }
 
     // tg: code/controllers/subsystem/mapping.dm:728

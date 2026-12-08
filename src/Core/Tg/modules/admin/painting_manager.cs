@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1012): a painting's picture is the runtime resource the window names by md5 (portrait_assets, as the
+// The whole file. DEVIATION(DV1040): a painting's picture is the runtime resource the window names by md5 (portrait_assets, as the
 // portrait picker's), the window gets the newest PAINTINGS_VIEW_LIMIT paintings (a window's data has a wire cap, and a window over it is
 // dropped), the admin data is rebuilt after each edit so the window shows it (tg builds it when the paintings are saved), the title and
 // author prompts and the new tag are bounded as the prompts are (tg takes MAX_NAME_LEN there), and the paintings' PNGs are deleted by the
@@ -35,7 +35,7 @@ public partial class datum_paintings_manager : datum
     // tg: code/modules/admin/painting_manager.dm:8
     public override object ui_state(mob user = null) => ADMIN_STATE(R_ADMIN);
 
-    // DEVIATION(DV1012): closing the window deletes the manager (tg has no ui_close and leaves it)
+    // DEVIATION(DV1040): closing the window deletes the manager (tg has no ui_close and leaves it)
     public override void ui_close(mob user = null)
     {
         qdel(this);

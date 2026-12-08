@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Play Global Sound, Play Local Sound, Play Direct Mob Sound and Stop All Playing Sounds. Not translated: Play Internet Sound (it needs
 // yt-dlp), its web_sound proc and cooldown, and Set Round End Sound (the port's round end does not play the sound).
-// DEVIATION(DV1011): the sound an admin plays is one of the game's own sound files, picked by its path (tg: input as sound, a file the
+// DEVIATION(DV1039): the sound an admin plays is one of the game's own sound files, picked by its path (tg: input as sound, a file the
 // admin uploads from their computer, which the client cannot do); the prompt searches the files the server knows (SSsounds.all_sounds).
 
 // tg: code/modules/admin/verbs/playsound.dm:219  ADMIN_VERB(stop_sounds, R_NONE, "Stop All Playing Sounds", "Stops all playing sounds for EVERYONE.", ADMIN_CATEGORY_DEBUG)

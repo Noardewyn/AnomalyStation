@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // tg: code/modules/admin/verbs/manipulate_organs.dm:3  ADMIN_VERB(manipulate_organs, R_DEBUG, "Manipulate Organs", ...)
-// DEVIATION(DV1003): the type lists leave out the types whose system is not translated (inert types).
+// DEVIATION(DV1031): the type lists leave out the types whose system is not translated (inert types).
 public partial class datum_admin_verb_manipulate_organs : datum_admin_verb
 {
     public override void __avd_register_args()

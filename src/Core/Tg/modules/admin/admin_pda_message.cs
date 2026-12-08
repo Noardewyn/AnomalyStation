@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1010): the sender's name and job and the message must be text within a length limit (tg takes any value), and the
+// The whole file. DEVIATION(DV1038): the sender's name and job and the message must be text within a length limit (tg takes any value), and the
 // panel's acts stop for an admin who lost the right.
 
 // tg: code/modules/admin/admin_pda_message.dm:1  ADMIN_VERB(message_pda, R_ADMIN, "PDA Message", ...)

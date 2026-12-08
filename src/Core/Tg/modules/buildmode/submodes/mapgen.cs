@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. The generators that are not translated (every one of procedural_mapping's mapGenerators/ but the cave generator) are left out of
 // the list, and with them the reload_station_map check of tg's click (GLOB.reloading_map, a generator that is not translated).
-// DEVIATION(DV1013): the region is held to BUILDMODE_REGION_MAX tiles.
+// DEVIATION(DV1041): the region is held to BUILDMODE_REGION_MAX tiles.
 
 // tg: code/modules/buildmode/submodes/mapgen.dm:1
 public partial class datum_buildmode_mode_mapgen : datum_buildmode_mode

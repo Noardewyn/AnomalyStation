@@ -102,11 +102,11 @@ public static partial class LocomotionSeam
     // The parameters of a ghost's capsule: client/Move's own checks for a mob that is not living (mob_movement.dm:55-61) that
     // can be read without sending its signal; the gate's signal is asked at each crossing. The lag switch's dead keyloop
     // measure takes ghosts out of SSinput's keyloop_list (lag_switch.dm:88-97); this path moves ghosts outside keyLoop, so
-    // it reads the list itself while the measure is on.
+    // it reads the list itself for a ghost while the measure is on.
     private static MotionParams ParamsOf(mob ghost)
     {
         bool canMove = ghost.client != null && ghost.loc != null && !HAS_TRAIT(ghost, TRAIT_NO_TRANSFORM)
-            && (!lag_switch_measure(DISABLE_DEAD_KEYLOOP) || Dm.@in(ghost, GLOB.keyloop_list));
+            && (ghost is not mob_dead_observer || !lag_switch_measure(DISABLE_DEAD_KEYLOOP) || Dm.@in(ghost, GLOB.keyloop_list));
         return new MotionParams(GhostTilesPerTick, MotionMath.DefaultRadius, canMove, 1, NoClip: true);
     }
 

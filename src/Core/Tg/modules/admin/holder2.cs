@@ -211,7 +211,7 @@ public partial class datum_admins : datum
         }
         if (owner != null)
         {
-            // DEVIATION(DV1013): an admin who loses the admin datum loses build mode (tg leaves its click hook on the client)
+            // DEVIATION(DV1041): an admin who loses the admin datum loses build mode (tg leaves its click hook on the client)
             if (owner.click_intercept is datum_buildmode build_mode)
                 build_mode.quit();
             Dm.remove(ref GLOB.admins, owner);

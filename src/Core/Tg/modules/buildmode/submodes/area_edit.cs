@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. DEVIATION(DV1013): areaimage (the yellow tint tg puts over the whole area being painted) is kept as tg keeps it but is not given
+// The whole file. DEVIATION(DV1041): areaimage (the yellow tint tg puts over the whole area being painted) is kept as tg keeps it but is not given
 // to the client: an image whose loc is an area has nowhere to be drawn (the client draws images on turfs and on things). The typed area path
 // must be an area type of the port, and the region is held to BUILDMODE_REGION_MAX tiles.
 

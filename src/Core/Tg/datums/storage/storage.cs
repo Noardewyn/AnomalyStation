@@ -93,7 +93,16 @@ public partial class datum_storage : datum
             return;
 
         Dm.combine(ref inited.item_flags, IN_STORAGE);
+        reset_stored_offset(inited);
         RegisterSignal(inited, COMSIG_MOUSEDROPPED_ONTO, nameof(mousedrop_receive));
+    }
+
+    // DEVIATION(DV1031): a stored item drops its random scatter (produce, seed packets), as tg's hands and worn slots do
+    // (inventory.dm:192, inventory_slot.dm:65), so every storage cell draws it the same
+    private static void reset_stored_offset(obj_item item)
+    {
+        item.pixel_x = item.base_pixel_x;
+        item.pixel_y = item.base_pixel_y;
     }
 
     /// Automatically ran on all object insertions: flag marking and view refreshing.
@@ -104,6 +113,7 @@ public partial class datum_storage : datum
             return;
 
         Dm.combine(ref arrived.item_flags, IN_STORAGE);
+        reset_stored_offset(arrived);
         arrived.on_enter_storage(this);
         RegisterSignal(arrived, COMSIG_MOUSEDROPPED_ONTO, nameof(mousedrop_receive));
         if (Dm.truthy(arrived._listen_lookup?[COMSIG_ITEM_STORED]))

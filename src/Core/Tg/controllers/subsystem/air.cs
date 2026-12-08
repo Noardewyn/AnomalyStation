@@ -875,9 +875,8 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
     // tg: code/controllers/subsystem/air.dm:728
     public virtual void setup_turf_visuals()
     {
-        // GLOB.colored_turfs and GLOB.colored_images: the colored overlays of the excited groups' debug display (the admin
-        // atmos control panel, M10); nothing shows them (display_turfs is a deferred leaf).
-        Dm.Deferred("code/controllers/subsystem/air.dm:728", "setup_turf_visuals: the excited groups' debug overlays (the admin atmos control panel, M10+)");
+        // GLOB.colored_turfs and GLOB.colored_images (an invisible overlay object and its image for each colour and plane offset): the excited
+        // groups' debug display makes an image for each tile it shows when it shows it (AtmosDebugOverlays, LINDA_turf_tile.cs), so nothing is made here.
     }
 
     /**
@@ -1044,8 +1043,8 @@ public partial class turf_open : turf
 
 // tg: code/controllers/subsystem/air.dm:850  the admin atmos control panel (ui_state, ui_interact, ui_data, ui_act)
 // DEVIATION(DV1043): the window lists at most ATMOS_PANEL_GROUPS excited groups (a window's data has a wire cap; the sizes above are of
-// every group), and the display toggles (Personal View, Display all, a group's Display) set the flags tg sets without drawing the
-// coloured overlays on the tiles (display_turfs is a deferred leaf: the 3D client has no client images to draw them with).
+// every group), and the display toggles (Personal View, Display all, a group's Display) draw the groups' tiles as images in the client of the
+// admin who has the Personal View (AtmosDebugOverlays, DEVIATION(DV1050)).
 public partial class datum_controller_subsystem_air
 {
     private const int ATMOS_PANEL_GROUPS = 800;
@@ -1157,7 +1156,8 @@ public partial class datum_controller_subsystem_air
                 if (user.hud_used == null)
                     return null;
                 user.hud_used.atmos_debug_overlays = Dm.truthy(user.hud_used.atmos_debug_overlays) ? FALSE : TRUE;
-                // user.client.images += GLOB.colored_images: the 3D client has no client images
+                if (user.client != null)
+                    AtmosDebugOverlays.SetViewer(user.client, Dm.truthy(user.hud_used.atmos_debug_overlays));
                 return TRUE;
         }
         return null;

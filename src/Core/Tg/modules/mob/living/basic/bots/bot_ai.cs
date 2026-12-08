@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines (the admin event logger, section 104) (gaps package C3).
+// The whole file.
 
 // tg: code/modules/mob/living/basic/bots/bot_ai.dm:26
 public partial class datum_targeting_strategy_basic_bot : datum_targeting_strategy_basic
@@ -147,12 +147,20 @@ public partial class datum_ai_controller_basic_controller_bot : datum_ai_control
         minimum_distance ??= 0;
         if (Dm.truthy(await can_reach_target(target as atom, distance, minimum_distance)))
         {
+            if (EVLOG_ON(this))
+                EVLOG_MAPTEXT(this, EVLOG_CATEGORY_AI_TARGETING, Dm.text("[] has selected [] as a target for blackboard key []!", pawn, target, key), get_turf(target as atom), Dm.text("Target: []", target));
+            if (EVLOG_ON(this))
+                EVLOG_LINES(this, EVLOG_CATEGORY_AI_TARGETING, "Line to target", get_turf(pawn), get_turf(target as atom));
             set_blackboard_key(key, target);
             return TRUE;
         }
         if (Dm.truthy(bypass_add_to_blacklist))
             return FALSE;
         object final_duration = Dm.truthy(duration) ? duration : blackboard[BB_UNREACHABLE_LIST_COOLDOWN];
+        if (EVLOG_ON(this))
+            EVLOG_MAPTEXT(this, EVLOG_CATEGORY_AI_TARGETING, Dm.text("[] has added [] to its targetting blacklist!", pawn, target), get_turf(target as atom), Dm.text("Target: []", target));
+        if (EVLOG_ON(this))
+            EVLOG_LINES(this, EVLOG_CATEGORY_AI_TARGETING, "Line to target", get_turf(pawn), get_turf(target as atom));
         add_to_blacklist(target as atom, final_duration);
         return FALSE;
     }

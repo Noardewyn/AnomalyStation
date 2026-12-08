@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/atmospherics/environmental/LINDA_turf_tile.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -841,22 +842,36 @@ public partial class datum_excited_group : datum
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545
     public virtual void display_turfs()
     {
-        // The colored overlays of GLOB.colored_turfs (setup_turf_visuals) are the admin atmos control panel's debug display;
-        // should_display and SSair.display_all_groups are set only from that panel (ui_act, M10), so no group shows.
-        Dm.Deferred("code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545", "display_turfs: the excited groups' debug overlays (the admin atmos control panel, M10+)");
+        alloc_display_id();
+        List<client> viewers = AtmosDebugOverlays.Viewers();
+        foreach (turf_open display in Dm.each_cast<turf_open>(turf_list))
+            AtmosDebugOverlays.Show(display, display_id, viewers);
     }
 
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555
     public virtual void hide_turfs()
     {
-        Dm.Deferred("code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555", "hide_turfs: the excited groups' debug overlays (the admin atmos control panel, M10+)");
+        foreach (turf_open display in Dm.each_cast<turf_open>(turf_list))
+            AtmosDebugOverlays.Hide(display);
         display_id = 0;
     }
 
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562
     public virtual void display_turf(turf thing = null)
     {
-        Dm.Deferred("code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562", "display_turf: the excited groups' debug overlays (the admin atmos control panel, M10+)");
+        alloc_display_id();
+        AtmosDebugOverlays.Show(thing, display_id);
+    }
+
+    // the colour index of a group that was not shown before (the first lines of display_turfs and display_turf)
+    private void alloc_display_id()
+    {
+        if (display_id == 0) //Hasn't been shown before
+        {
+            wrapping_id = wrapping_id % AtmosDebugOverlays.Colors.Length;
+            wrapping_id++; //We do this after because lists index at 1
+            display_id = wrapping_id;
+        }
     }
 }
 
@@ -1062,4 +1077,77 @@ public partial class turf_closed : turf
             return FALSE;
         return base.consider_superconductivity(starting);
     }
+}
+
+/// <summary>
+/// The excited groups' debug display. tg puts an invisible overlay object in the vis_contents of each tile of a shown group, and the admins who turned on
+/// their Personal View see an image of each such object coloured by the group; the port puts one image on each tile (the 3D client draws a private
+/// image by tile) into the client.images of those admins. DEVIATION(DV1050): at most MaxImages tiles show at once (a client takes at most 512 images).
+/// </summary>
+internal static class AtmosDebugOverlays
+{
+    // tg: code/_globalvars/lists/color.dm:1  GLOB.contrast_colors
+    public static readonly System.Collections.Immutable.ImmutableArray<string> Colors = System.Collections.Immutable.ImmutableArray.Create(COLOR_BLACK, COLOR_DARK_CYAN, COLOR_RED, COLOR_TAN_ORANGE, COLOR_VIOLET);
+
+    public const int MaxImages = 480;
+
+    // tg: code/controllers/subsystem/air.dm:728  the tiles' images by tile
+    public static void Show(turf where, float colorIndex, List<client> viewers = null)
+    {
+        TgState state = TgState.Current;
+        Hide(where);
+        if (where == null || state.atmos_debug_images.Count >= MaxImages)
+            return;
+        image shiny = Dm.image(Dm.resource("icons/effects/effects.dmi"), where, "atmos_top");
+        SET_PLANE_EXPLICIT(shiny, HIGH_GAME_PLANE, where);
+        shiny.color = Colors[(int)((colorIndex - 1) % Colors.Length)];
+        state.atmos_debug_images[where] = shiny;
+        foreach (client viewer in viewers ?? Viewers())
+        {
+            Dm.append(viewer.images, shiny);
+            state.atmos_debug_clients.Add(viewer);
+        }
+    }
+
+    /// The images leave every client that was sent them, whatever mob the client has now (the images stay on a client across a mob change).
+    public static void Hide(turf where)
+    {
+        TgState state = TgState.Current;
+        if (where == null || !state.atmos_debug_images.Remove(where, out image shiny))
+            return;
+        foreach (client viewer in state.atmos_debug_clients)
+            Dm.remove(viewer.images, shiny);
+    }
+
+    /// An admin's Personal View: the images of the shown tiles in, or out of, the client.
+    public static void SetViewer(client viewer, bool on)
+    {
+        TgState state = TgState.Current;
+        foreach (image shiny in state.atmos_debug_images.Values)
+        {
+            if (on)
+                Dm.append(viewer.images, shiny);
+            else
+                Dm.remove(viewer.images, shiny);
+        }
+        if (on)
+            state.atmos_debug_clients.Add(viewer);
+        else
+            state.atmos_debug_clients.Remove(viewer);
+    }
+
+    /// A client that leaves is not kept in the set of the clients that were sent the images.
+    public static void ClientLogout(client leaving) => TgState.Current.atmos_debug_clients.Remove(leaving);
+
+    public static List<client> Viewers()
+        => Dm.each_cast<client>(GLOB.clients).Where(c => Dm.truthy(c.mob?.hud_used?.atmos_debug_overlays)).ToList();
+}
+
+public sealed partial class TgState
+{
+    // the shown tiles' debug images (AtmosDebugOverlays)
+    internal readonly Dictionary<turf, image> atmos_debug_images = new();
+
+    // the clients that were sent those images (a client keeps them when its mob changes, so the hud flag cannot say who has them)
+    internal readonly HashSet<client> atmos_debug_clients = new();
 }

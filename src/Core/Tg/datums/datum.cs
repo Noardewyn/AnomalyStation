@@ -365,6 +365,7 @@ public partial class datum
     {
         if (!(isatom(this) || isimage(this))) throw Dm.CRASH(assertion_message("code/datums/datum.dm", 375, "isatom(src) || isimage(src)"), "code/datums/datum.dm", 375);
         var atom_cast = (atom)this; // filters only work with images or atoms.
+        LAZYINITLIST(ref filter_cache); // DEVIATION: tg runtimes on the Cut below when filter_data was set whole and no cache exists yet (null.Cut()); the port makes the list
         if (Dm.truthy(start_index))
             filter_cache.Cut(Dm.num(start_index));
         else

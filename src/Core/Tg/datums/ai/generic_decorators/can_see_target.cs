@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG line (gaps package C1).
+// The whole file.
 
 /**
  * Gates child on a blackboard key holding a visible, non-deleted atom.
@@ -26,6 +26,8 @@ public partial class datum_bt_node_decorator_can_see_target : datum_bt_node_deco
         atom target = controller.blackboard[key] as atom;
         if (QDELETED(target) || !Dm.truthy(can_see(controller.pawn, target, range)))
         {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_DECISIONMAKING, Dm.text("[] can_see_target([]): target lost", controller.pawn, key));
             controller.clear_blackboard_key(key);
             return FALSE;
         }

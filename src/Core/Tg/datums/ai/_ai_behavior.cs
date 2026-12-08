@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines (the admin event logger, as movement_types.cs) (gaps package C1). The var block is generated.
+// The whole file. The var block is generated.
 
 /// Base type for AI behavior leaf nodes in the behavior tree system.
 /// setup() is called once on first activation, perform() each tick while running.
@@ -63,7 +63,13 @@ public partial class datum_bt_node_ai_behavior : datum_bt_node
         if (!Dm.truthy(running))
         {
             if (!Dm.truthy(Waiting.NoSleep(setup(controller))))
+            {
+                if (EVLOG_ON(controller))
+                    EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] []: setup() failed", controller.pawn, type));
                 return BT_FAILURE;
+            }
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] starting []", controller.pawn, type));
             running = TRUE;
         }
 
@@ -73,12 +79,16 @@ public partial class datum_bt_node_ai_behavior : datum_bt_node
             next_perform_time = world.time + Dm.num(get_cooldown(controller));
         if (Dm.truthy(Dm.bitand(process_flags, AI_BEHAVIOR_SUCCEEDED)))
         {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] []: succeeded", controller.pawn, type));
             failed_last_perform = FALSE;
             Waiting.NoSleep(finish_action(controller, TRUE));
             return BT_SUCCESS;
         }
         if (Dm.truthy(Dm.bitand(process_flags, AI_BEHAVIOR_FAILED)))
         {
+            if (EVLOG_ON(controller))
+                EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_BEHAVIORS, Dm.text("[] []: failed", controller.pawn, type));
             failed_last_perform = TRUE;
             Waiting.NoSleep(finish_action(controller, FALSE));
             return BT_FAILURE;

@@ -1102,9 +1102,9 @@ public partial class datum_admin_verb_clear_smart_asset_cache : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:776
-[DmPath("/datum/admin_verb/open_event_logger"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_open_event_logger : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:776 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/open_event_logger")]
+public partial class datum_admin_verb_open_event_logger
 {
     // tg: code/modules/admin/admin_verbs.dm:776
     public datum_admin_verb_open_event_logger()

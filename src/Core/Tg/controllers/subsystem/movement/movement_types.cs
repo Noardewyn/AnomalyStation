@@ -9,14 +9,13 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M4b slice 1: the zero-gravity drift): the template /datum/move_loop (:1-196), /datum/move_manager/proc/stop_looping
-// (:174) and the smooth move (:985-1076, the drift's loop) translated; M4b slice 3 (a slip's slide, the force_move
-// component): /datum/move_loop/has_target (:247-275) and move_towards with its helpers move_towards and home_onto (:673-831);
-// M4b, the extinguisher: /datum/move_loop/has_target/move_towards_budget (:833-845); M4b, the extinguisher, and M4c slice 6
-// (the effect systems' particles, effect_system.dm:106): move and force_move_dir with /datum/move_loop/move and
-// /datum/move_loop/move/force (:195-245); M6 slice 5 (the gibs' streak): /datum/move_loop/has_target/dist_bound and move_to (:562-625). The other loops (force_move, jps, move_away, the conveyors and the rest) come with their users. The EVLOG_TEXT and EVLOG_PATH lines are the admin event logger's
-// (__DEFINES/event_logger.dm: GLOB.event_logger, which runs only while an admin records, M10): their condition is false,
-// so they are left out at the site.
+// PARTIAL: the template /datum/move_loop (:1-196), /datum/move_manager/proc/stop_looping (:174) and the smooth move (:985-1076, the
+// zero-gravity drift's loop) translated; /datum/move_loop/has_target (:247-275) and move_towards with its helpers move_towards and home_onto
+// (:673-831) for a slip's slide and the force_move component; /datum/move_loop/has_target/move_towards_budget (:833-845) for the extinguisher;
+// move and force_move_dir with /datum/move_loop/move and /datum/move_loop/move/force (:195-245) for the effect systems' particles
+// (effect_system.dm:106); /datum/move_loop/has_target/dist_bound and move_to (:562-625) for the gibs' streak. The other loops (force_move, jps,
+// move_away, the conveyors and the rest) come with their users.
+// The EVLOG_TEXT and EVLOG_PATH lines are the admin event logger's (event_logger.cs): the ones that build an argument are behind EVLOG_ON, a flag test while nothing records.
 
 ///Template class of the movement datums, handles the timing portion of the loops
 // tg: code/controllers/subsystem/movement/movement_types.dm:2  (the other vars are generated, D111)
@@ -102,7 +101,7 @@ public partial class datum_move_loop : datum
     {
         // SHOULD_CALL_PARENT(TRUE) is dropped (rules 7.9)
         Dm.mask(ref status, Dm.bitnot(MOVELOOP_STATUS_RUNNING));
-        // EVLOG_TEXT(moving, EVLOG_CATEGORY_MOVELOOPS, "Moveloop stopped"): the admin event logger (file header)
+        EVLOG_TEXT(moving, EVLOG_CATEGORY_MOVELOOPS, "Moveloop stopped");
         if (Dm.truthy(_listen_lookup?[COMSIG_MOVELOOP_STOP]))
             _SendSignal(COMSIG_MOVELOOP_STOP, Dm.list(this));
     }
@@ -184,7 +183,9 @@ public partial class datum_move_loop : datum
             object direction = get_dir(old_loc, moving.loc);
             if (Dm.truthy(moving._listen_lookup?[COMSIG_MOVABLE_MOVED_FROM_LOOP]))
                 moving._SendSignal(COMSIG_MOVABLE_MOVED_FROM_LOOP, Dm.list(moving, this, old_dir, direction));
-            // if(result) EVLOG_PATH(moving, EVLOG_CATEGORY_MOVELOOPS, ...): the admin event logger (file header)
+            // this runs every step of every loop: the text and the list are built only for a logged mover
+            if (Dm.truthy(result) && EVLOG_ON(moving))
+                EVLOG_PATH(moving, EVLOG_CATEGORY_MOVELOOPS, Dm.text("Moved using []", this), Dm.list(old_loc, moving.loc));
         }
         if (owner != null)
             owner.processing_move_loop_flags = NONE;
@@ -958,7 +959,8 @@ public partial class datum_move_loop_has_target_jps : datum_move_loop_has_target
     {
         movement_path = path;
         is_pathing = FALSE;
-        // if(moving) EVLOG_PATH(...): the admin event logger (file header)
+        if (moving != null)
+            EVLOG_PATH(moving, EVLOG_CATEGORY_JPS, "Planned AI path", movement_path);
         if (Dm.truthy(_listen_lookup?[COMSIG_MOVELOOP_JPS_FINISHED_PATHING]))
             _SendSignal(COMSIG_MOVELOOP_JPS_FINISHED_PATHING, Dm.list(this, path));
     }
@@ -972,6 +974,7 @@ public partial class datum_move_loop_has_target_jps : datum_move_loop_has_target
                 return MOVELOOP_NOT_READY;
             else
             {
+                EVLOG_TEXT(moving, EVLOG_CATEGORY_JPS, "Path recalculating due to lack of path");
                 Waiting.DetachSync(() => recalculate_path());
                 return MOVELOOP_FAILURE;
             }
@@ -1001,6 +1004,7 @@ public partial class datum_move_loop_has_target_jps : datum_move_loop_has_target
     // tg: code/controllers/subsystem/movement/movement_types.dm:473
     public virtual object handle_move_attempt_failure()
     {
+        EVLOG_TEXT(moving, EVLOG_CATEGORY_MOVELOOPS, "Path recalculating due to obstruction");
         Waiting.DetachSync(() => recalculate_path());
         return MOVELOOP_FAILURE;
     }
@@ -1073,6 +1077,7 @@ public partial class datum_move_loop_has_target_jps_frustrations : datum_move_lo
         if (current_frustrations >= Dm.num(maximum_frustrations))
         {
             current_frustrations = 0;
+            EVLOG_TEXT(moving, EVLOG_CATEGORY_MOVELOOPS, "Path recalculating due to obstruction");
             Waiting.DetachSync(() => recalculate_path());
             return MOVELOOP_FAILURE;
         }

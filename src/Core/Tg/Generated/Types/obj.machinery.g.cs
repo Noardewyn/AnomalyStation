@@ -15616,9 +15616,9 @@ public partial class obj_machinery_chem_master_condimaster
     }
 }
 
-// tg: code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:28
-[DmPath("/obj/machinery/chem_recipe_debug"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_chem_recipe_debug : obj_machinery
+// tg: code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/machinery/chem_recipe_debug")]
+public partial class obj_machinery_chem_recipe_debug
 {
     public float forced_temp = 300; // tg: code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:36
     public float temp_mode = 0; // tg: code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:38

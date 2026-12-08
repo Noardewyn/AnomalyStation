@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/game/atom/atom_vv.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -39,6 +40,9 @@ public partial class atom
         VV_DROPDOWN_OPTION(dotList, VV_HK_ARMOR_MOD, "Modify Armor");
         if (Dm.truthy(greyscale_colors))
             VV_DROPDOWN_OPTION(dotList, VV_HK_MODIFY_GREYSCALE, "Modify greyscale colors");
+        // the port's way to the light debug mode's edit button (a vis_contents object has no click in the 3D client)
+        if (HAS_TRAIT(this, TRAIT_LIGHTING_DEBUGGED))
+            VV_DROPDOWN_OPTION(dotList, "edit_light_controller", "Light Controller");
         return dot;
     }
 
@@ -210,7 +214,15 @@ public partial class atom
         }
 
         if (Dm.truthy(href_list[VV_HK_EDIT_FILTERS]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:186", "VV_HK_EDIT_FILTERS: the filter editor window comes with the admin tools' later slices");
+            if (usr.client != null)
+                await usr.client.open_filter_editor(this);
+
+        if (Dm.truthy(href_list["edit_light_controller"]) && Dm.truthy(check_rights_for(usr.client, R_DEBUG)))
+        {
+            var edit = Dm.each(vis_contents).OfType<atom_movable_screen_light_button_edit>().FirstOrDefault();
+            if (edit != null)
+                await edit.ui_interact(usr);
+        }
 
         if (Dm.truthy(href_list[VV_HK_EDIT_COLOR_MATRIX]))
             Dm.Deferred("code/game/atom/atom_vv.dm:189", "VV_HK_EDIT_COLOR_MATRIX: the color matrix editor window comes with the admin tools' later slices");

@@ -12,6 +12,25 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD12 (the debug windows)
+
+- **Done**: the light debugger's Spawn Light action with the LightSpawn window, the LightController window (also from View
+  Variables), the toggle, edit and move buttons on debugged lights; Colorblind Testing (the matrix on the game plane
+  controller); the Event Logger (`modules/admin/event_logger`, the EVLOG hooks in the move loops, AI behaviours, decorators,
+  targeting and bots, SSpathfinder's path images); Filterrific (View Variables' Edit Filters; `update_filters` no longer
+  crashes on a null cache); the Chem Recipe Debug machine; Toggle Pathfind Testing (JPS Test); the Atmos Control Panel's tile
+  display. Client windows: EventLogger, LightSpawn (with LightController), ColorBlindTester, Filterrific, ChemRecipeDebug.
+- **Deferred** (section 295): the light glow overlay, some EVLOG lines of the bot, targeting and monkey AI, the colourblind
+  plane, Filterrific's icon picker and matrix resize, the Pathmap Test, the appearance and plane debuggers. DV1045-DV1051.
+- **Unchecked**: nothing opened in the real client: the five windows, the light buttons in `vis_contents` (the client probably
+  cannot click them: View Variables opens the controller), the tile images of the atmos, path and event displays, the colour
+  matrix on the real view. `AdminDebugGameplayTests.Spawn_ruin...` failed once (expected 0, actual 2) in a filtered run and
+  passed alone and in the next run: not investigated.
+- **Review** (opus): the EVLOG helpers built their text and lists on every call (each move-loop step) though nothing recorded;
+  the Event Logger's cap counted events while an AI event carries a whole tree and blackboard, so tracking an AI mob dropped the
+  window, and later tracks got nothing; the path test's and the atmos display's images stayed on the client after the mode or
+  the mob ended; package codes in rewritten comments; "0" refused as a number; Spawn Light given to every connecting player.
+
 ## 2026-12-08 — D369: slice AD11b (the mapping verbs, AGhost)
 
 - **Done**: `mapping.dm` behind Enable/Disable Mapping Verbs (camera and intercom range displays, Camera Report, map reports,

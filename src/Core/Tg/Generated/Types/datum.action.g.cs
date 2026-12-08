@@ -335,9 +335,9 @@ public partial class datum_action_push_weights
     }
 }
 
-// tg: code/modules/admin/verbs/light_debug.dm:339
-[DmPath("/datum/action/spawn_light"), DmGeneratedOnly, DmInert]
-public partial class datum_action_spawn_light : datum_action
+// tg: code/modules/admin/verbs/light_debug.dm:339 (the var block of a hand-written class)
+[DmPath("/datum/action/spawn_light")]
+public partial class datum_action_spawn_light
 {
     // tg: code/modules/admin/verbs/light_debug.dm:339
     public datum_action_spawn_light()

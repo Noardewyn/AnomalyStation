@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C1) but the admin event logger (EVLOG_*, the evlogging signal handlers and on_evlog_event_added, live-partial rows, as movement_types.cs).
+// The whole file but the EVLOG_* lines that the other files carry (the admin event logger, event_logger.cs).
 // The compiled .bt.json files are embedded in this assembly (BehaviorTrees/, tools/build-behavior-trees.sh) where tg reads them from build/behavior_trees/ (DV251).
 
 /*
@@ -398,7 +398,8 @@ public partial class datum_ai_controller : datum
         RegisterSignal(pawn, COMSIG_MOB_STATCHANGE, nameof(on_stat_changed));
         RegisterSignal(pawn, COMSIG_MOB_LOGIN, nameof(on_sentience_gained));
         RegisterSignal(pawn, COMSIG_QDELETING, nameof(on_pawn_qdeleted));
-        // COMSIG_EVLOGGING_ENABLED, COMSIG_EVLOGGING_DISABLED: the admin event logger (file header)
+        RegisterSignal(pawn, COMSIG_EVLOGGING_ENABLED, nameof(on_pawn_evlogging_enabled));
+        RegisterSignal(pawn, COMSIG_EVLOGGING_DISABLED, nameof(on_pawn_evlogging_disabled));
 
         our_cells = Dm.@new<datum_cell_tracker>(interesting_dist, interesting_dist, 1);
         await set_new_cells();
@@ -626,7 +627,7 @@ public partial class datum_ai_controller : datum
             _SendSignal(COMSIG_AI_CONTROLLER_UNPOSSESSED_PAWN, Dm.list(this));
         await reset_bt_tick_states();
         await set_ai_status(AI_STATUS_OFF);
-        UnregisterSignal(pawn, Dm.list(COMSIG_MOVABLE_Z_CHANGED, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT, COMSIG_MOB_STATCHANGE, COMSIG_QDELETING));
+        UnregisterSignal(pawn, Dm.list(COMSIG_MOVABLE_Z_CHANGED, COMSIG_MOB_LOGIN, COMSIG_MOB_LOGOUT, COMSIG_MOB_STATCHANGE, COMSIG_QDELETING, COMSIG_EVLOGGING_ENABLED, COMSIG_EVLOGGING_DISABLED));
         clear_able_to_run();
         if (Dm.truthy(movement.moving_controllers[this]))
             movement.stop_moving_towards(this);
@@ -1340,4 +1341,93 @@ public static class BehaviorTreeFiles
 public sealed partial class TgState
 {
     internal readonly System.Collections.Generic.Dictionary<string, string> behavior_tree_texts = new();
+}
+
+// The admin event logger's hooks of the controller.
+public partial class datum_ai_controller
+{
+    /// When the pawn gets DF_EVLOGGING, propagate it to this controller too.
+    // tg: code/datums/ai/_ai_controller.dm:1039
+    [SignalHandler]
+    public virtual void on_pawn_evlogging_enabled(datum source = null)
+    {
+        enable_evlogging(pawn);
+    }
+
+    /// When the pawn gets DF_EVLOGGING disabled, propagate it to this controller too.
+    // tg: code/datums/ai/_ai_controller.dm:1044
+    [SignalHandler]
+    public virtual void on_pawn_evlogging_disabled(datum source = null)
+    {
+        disable_evlogging();
+    }
+
+    ///Register for an event being added so we can update track info
+    // tg: code/datums/ai/_ai_controller.dm:1049
+    public override void enable_evlogging(datum display_on = null)
+    {
+        base.enable_evlogging(display_on);
+        RegisterSignal(this, COMSIG_EVLOG_EVENT_ADDED, nameof(on_evlog_event_added));
+    }
+
+    ///Unregister the evlog event added event, as we're no longer updating track info
+    // tg: code/datums/ai/_ai_controller.dm:1054
+    public override void disable_evlogging()
+    {
+        base.disable_evlogging();
+        UnregisterSignal(this, COMSIG_EVLOG_EVENT_ADDED);
+    }
+
+    /// Called whenever an event is logged for this controller. Attaches a snapshot of current behaviors and blackboard state to the event via track_info.
+    // tg: code/datums/ai/_ai_controller.dm:1060
+    [SignalHandler]
+    public virtual void on_evlog_event_added(datum source = null, datum_event_logger_track track = null, DmList event_data = null)
+    {
+        DmList track_info = Dm.list();
+
+        // Build full tree state view showing all nodes with status markers
+        DmList tree_lines = Dm.list();
+        foreach (datum_bt_node root_node in Dm.each_cast<datum_bt_node>(behavior_nodes))
+            root_node.append_full_tree_state(tree_lines, "");
+        EVLOG_TRACK_INFO_ENTRY(track_info, "Behaviors", "Full Tree State", Dm.truthy(length(tree_lines)) ? jointext(tree_lines, "\n") : "(none)");
+
+        // Add execution context section
+        string active_node_label = "(none)";
+        if (Dm.truthy(active_execution_index))
+        {
+            foreach (datum_bt_node root_node in Dm.each_cast<datum_bt_node>(behavior_nodes))
+            {
+                var found = root_node.find_by_index(active_execution_index) as datum_bt_node;
+                if (found != null)
+                {
+                    active_node_label = Dm.str(found.label);
+                    break;
+                }
+            }
+        }
+        EVLOG_TRACK_INFO_ENTRY(track_info, "Execution Context", "Active Execution Index", Dm.text("[] ([])", active_execution_index, active_node_label));
+        EVLOG_TRACK_INFO_ENTRY(track_info, "Execution Context", "AI Status", ai_status);
+        EVLOG_TRACK_INFO_ENTRY(track_info, "Execution Context", "Able to Run", Dm.truthy(able_to_run) ? "TRUE" : "FALSE");
+
+        // Blackboard snapshot
+        foreach (object blackboard_key_name in Dm.each(blackboard))
+        {
+            object blackboard_value = blackboard[blackboard_key_name];
+            string value_string;
+            if (blackboard_value is atom)
+                value_string = Dm.text("[]", blackboard_value);
+            else if (islist(blackboard_value))
+            {
+                var blackboard_list = (DmList)blackboard_value;
+                value_string = Dm.truthy(length(blackboard_list)) ? Dm.str(jointext(blackboard_list, "\n")) : "Empty List";
+            }
+            else if (blackboard_value == null)
+                value_string = "null";
+            else // I think I covered all cases?
+                value_string = Dm.text("[]", blackboard_value);
+            EVLOG_TRACK_INFO_ENTRY(track_info, "Blackboard", blackboard_key_name, value_string);
+        }
+
+        event_data["track_info"] = track_info;
+    }
 }

@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 216 rows over 126 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 213 rows over 123 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -29,8 +29,6 @@ internal static partial class UndeclaredOverrides
     {
         (typeof(atom_movable_screen_movable), "mouse_drop_dragged"), // /atom/movable/screen/movable (tg: code/_onclick/hud/screen_objects/movable_screen_objects.dm:23)
         (typeof(atom_movable_screen_movable_action_button), "mouse_drop_dragged"), // /atom/movable/screen/movable/action_button (tg: code/_onclick/hud/screen_objects/action_button.dm:108)
-        (typeof(atom_movable_screen_light_button), "mouse_drop_dragged"), // /atom/movable/screen/light_button (tg: code/modules/admin/verbs/light_debug.dm:132)
-        (typeof(atom_movable_screen_light_button_move), "mouse_drop_dragged"), // /atom/movable/screen/light_button/move (tg: code/modules/admin/verbs/light_debug.dm:332)
         (typeof(atom_movable_lighting_object), "ex_act"), // /atom/movable/lighting_object (tg: code/modules/lighting/lighting_object.dm:122)
         (typeof(atom_movable_lighting_object), "wash"), // /atom/movable/lighting_object (tg: code/modules/lighting/lighting_object.dm:138)
         (typeof(atom_movable_render_step), "ex_act"), // /atom/movable/render_step (tg: code/modules/visuals/render_steps.dm:26)
@@ -195,7 +193,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_machinery_ctf_spawner), "item_interaction"), // /obj/machinery/ctf/spawner (tg: code/modules/capture_the_flag/ctf_game.dm:171)
         (typeof(obj_machinery_ctf_control_point), "attack_hand"), // /obj/machinery/ctf/control_point (tg: code/modules/capture_the_flag/ctf_game.dm:379)
         (typeof(obj_machinery_ctf_control_point), "item_interaction"), // /obj/machinery/ctf/control_point (tg: code/modules/capture_the_flag/ctf_game.dm:375)
-        (typeof(obj_machinery_chem_recipe_debug), "item_interaction"), // /obj/machinery/chem_recipe_debug (tg: code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:116)
         (typeof(obj_effect), "attackby"), // /obj/effect (tg: code/game/objects/effects/effects.dm:13)
         (typeof(obj_effect_bump_teleporter), "singularity_act"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:26)
         (typeof(obj_effect_bump_teleporter), "singularity_pull"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:29)

@@ -4935,3 +4935,16 @@ AD11b made tg's `mapping.dm` verbs live, with Map Template - Place, Load/Jump La
 | `code/modules/admin/verbs/map_template_loadverb.dm:41` | Map Template - Upload (a client's `.dmm` file), and `check_for_errors`' map reports | the verb answers it cannot run | none | `modules/admin/verbs/map_template_loadverb.cs` |
 | `code/controllers/subsystem/mapping.dm:614` | Load Away Mission's "Custom" (a client file), and the away-mission maps themselves | the verb's list | the away missions (group 3) | `controllers/subsystem/mapping.cs` |
 | `code/modules/admin/verbs/light_debug.dm:15` | the light debug's in-world toggle, edit and move buttons, Spawn Light with its LightSpawn and LightController windows, the glow overlay, the client-connect hook | Toggle Light Debug | AD12 | `modules/admin/verbs/light_debug.cs` |
+
+## 295. The debug windows (D362 AD12, D369)
+
+AD12 made the light debugger's windows and buttons, Colorblind Testing, the Event Logger, Filterrific, the Chem Recipe Debug machine, Toggle Pathfind Testing and the Atmos Control Panel's tile display live. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/light_debug.dm:53-58`, `:76-80` | the glow overlay of a debugged light and its render target | Toggle Light Debug | none (the 3D client lights the world itself) | `modules/admin/verbs/light_debug.cs` |
+| `code/datums/ai/basic_mobs/basic_subtrees/bot_subtrees.dm:49`, `:67`, `:160-187`; `code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:119-120`; `code/datums/ai/monkey/monkey_bt_nodes.dm:211-212`; the cleanbot, honkbot and medbot AI | the Event Logger lines of these behaviours (the helpers exist) | an admin logging those mobs | the next AI pass | the matching `datums/ai` files |
+| `code/modules/admin/verbs/color_blind_test.dm:56-61` | the colourblind plane master and the parallax blend reset | Colorblind Testing | none | `modules/admin/verbs/color_blind_test.cs` |
+| `code/modules/admin/view_variables/filterrific.dm:92` | the icon file picker and the matrix resize | Filterrific | none | `modules/admin/view_variables/filterrific.cs` |
+| `code/modules/admin/verbs/path_debugger.dm:182-251` | the Pathmap Test (`get_sssp`, path maps) | Toggle Pathfind Testing | the pathfinding maps | `modules/admin/verbs/path_debugger.cs` |
+| `code/modules/admin/verbs/appearance_debugger/`, `plane_debugger.dm` | the appearance and plane master debuggers (BYOND's renderer) | the verbs answer they cannot run | none | `modules/admin/verbs/debug.cs` |

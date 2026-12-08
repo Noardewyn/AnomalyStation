@@ -623,7 +623,7 @@ proc	/	generate_icon_with_head_accessory	code/modules/client/preferences/species
 proc	/	generate_ion_law	code/modules/events/ion_storm.dm:60		yes	full	global
 proc	/	generate_items_inside	code/__HELPERS/atoms.dm:306	items_list,where_to	yes	full	global
 proc	/	generate_lazy_template_map	code/__HELPERS/lazy_templates.dm:8		yes	full	global
-proc	/	generate_light_types	code/_globalvars/lighting.dm:6		no	-	global
+proc	/	generate_light_types	code/_globalvars/lighting.dm:6		yes	full	global
 proc	/	generate_lizard_side_shot	code/modules/client/preferences/species_features/lizard.dm:1	sprite_accessory,key,include_snout	yes	full	global
 proc	/	generate_map_list_from_directory	code/modules/awaymissions/zlevel.dm:104	directory	no	-	global
 proc	/	generate_number_strings	code/__HELPERS/names.dm:398		yes	full	global
@@ -965,7 +965,7 @@ proc	/	is_within_radio_jammer_range	code/game/objects/items/devices/traitordevic
 proc	/	ishumanbasic	code/__HELPERS/mobs.dm:196	target	yes	full	global
 proc	/	islinked	code/modules/mob/living/silicon/silicon.dm:197	bot,ai	yes	full	global
 proc	/	iso_to_weekday	code/__HELPERS/time.dm:45	ddd	yes	full	global
-proc	/	isolate_light	code/modules/admin/verbs/light_debug.dm:288	source,delay	no	-	global
+proc	/	isolate_light	code/modules/admin/verbs/light_debug.dm:288	source,delay	yes	full	global
 proc	/	isvineimmune	code/modules/events/space_vines/vine_controller.dm:162	target	yes	full	global
 proc	/	join_admin_ranks	code/modules/admin/admin_ranks.dm:237	ranks	yes	full	global
 proc	/	json_deserialize_datum	code/datums/datum.dm:256	jsonlist,options,target_type,strict_target_type	yes	skeleton	global
@@ -1286,7 +1286,7 @@ proc	/	rename_area	code/__HELPERS/areas.dm:314	area_to_rename,new_name	yes	full	
 proc	/	render_stats	code/__HELPERS/stat_tracking.dm:2	stats,user,sort	no	-	global
 proc	/	reorder_pixels	code/__HELPERS/icons.dm:1443	icon_width,icon_height,grid_width,grid_height,frames	no	-	global
 proc	/	repeat_string	code/__HELPERS/text.dm:448	times,string	yes	full	global
-proc	/	repopulate_lights	code/modules/admin/verbs/light_debug.dm:320	sources	no	-	global
+proc	/	repopulate_lights	code/modules/admin/verbs/light_debug.dm:320	sources	yes	full	global
 proc	/	request_decoration_colors	code/__HELPERS/events.dm:88	thing_to_color,pattern,skip_station_trait	yes	full	global
 proc	/	request_z_pillar	code/datums/elements/turf_transparency.dm:13	x,y,z	no	-	global
 proc	/	require_area_resort	code/__HELPERS/areas.dm:211		yes	full	global
@@ -1767,8 +1767,8 @@ proc	/datum	RegisterSignals	code/datums/signals.dm:56	target,signal_types,procty
 proc	/datum	UnregisterSignal	code/datums/signals.dm:71	target,sig_type_or_types	yes	full	proc root
 proc	/datum	_SendSignal	code/datums/signals.dm:113	sigtype,arguments	yes	full	proc root
 proc	/datum	create_weakref	code/datums/weakrefs.dm:12		yes	full	proc root
-proc	/datum	enable_evlogging	code/modules/admin/event_logger.dm:5	display_on	no	-	proc root
-proc	/datum	disable_evlogging	code/modules/admin/event_logger.dm:14		no	-	proc root
+proc	/datum	enable_evlogging	code/modules/admin/event_logger.dm:5	display_on	yes	full	proc root
+proc	/datum	disable_evlogging	code/modules/admin/event_logger.dm:14		yes	full	proc root
 proc	/datum	debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:115	name,level,owner,sanitize,display_flags	yes	full	proc root
 proc	/datum	allow_mark_datum	code/modules/admin/view_variables/mark_datum.dm:23		yes	full	proc root
 proc	/datum	ref_search_details	code/modules/admin/view_variables/reference_tracking.dm:274		no	-	proc root
@@ -1995,7 +1995,7 @@ proc	/datum/controller/global_vars	InitGlobalalias_mutations	code/_globalvars/ge
 proc	/datum/controller/global_vars	InitGlobaladmin_readable_planes	code/_globalvars/layers.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_readable_layers	code/_globalvars/layers.dm:57		no	-	proc root
 proc	/datum/controller/global_vars	InitGloballight_debug_enabled	code/_globalvars/lighting.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGloballight_types	code/_globalvars/lighting.dm:4		no	-	proc root
+proc	/datum/controller/global_vars	InitGloballight_types	code/_globalvars/lighting.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcommendations	code/_globalvars/lists/achievements.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalachievement_categories	code/_globalvars/lists/achievements.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalachievement_sounds	code/_globalvars/lists/achievements.dm:5		no	-	proc root
@@ -2579,7 +2579,7 @@ proc	/datum/controller/global_vars	InitGlobalLastAdminCalledTarget	code/modules/
 proc	/datum/controller/global_vars	InitGlobalLastAdminCalledTarget	code/modules/admin/callproc/callproc.dm:177		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalLastAdminCalledProc	code/modules/admin/callproc/callproc.dm:178		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalLastAdminCalledProc	code/modules/admin/callproc/callproc.dm:179		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalevent_logger	code/modules/admin/event_logger.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalevent_logger	code/modules/admin/event_logger.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_datums	code/modules/admin/holder2.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_datums	code/modules/admin/holder2.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalprotected_admins	code/modules/admin/holder2.dm:3		yes	full	proc root
@@ -3124,7 +3124,7 @@ proc	/datum/controller/subsystem/air	setup_allturfs	code/controllers/subsystem/a
 proc	/datum/controller/subsystem/air	log_active_turfs	code/controllers/subsystem/air.dm:619		yes	deferred	proc root
 proc	/datum/controller/subsystem/air	setup_atmos_machinery	code/controllers/subsystem/air.dm:710		yes	full	proc root
 proc	/datum/controller/subsystem/air	setup_pipenets	code/controllers/subsystem/air.dm:718		yes	full	proc root
-proc	/datum/controller/subsystem/air	setup_turf_visuals	code/controllers/subsystem/air.dm:728		yes	deferred	proc root
+proc	/datum/controller/subsystem/air	setup_turf_visuals	code/controllers/subsystem/air.dm:728		yes	full	proc root
 proc	/datum/controller/subsystem/air	setup_template_machinery	code/controllers/subsystem/air.dm:741	atmos_machines	yes	full	proc root
 proc	/datum/controller/subsystem/air	get_init_dirs	code/controllers/subsystem/air.dm:757	type,dir,init_dir	yes	full	proc root
 proc	/datum/controller/subsystem/air	generate_atmos	code/controllers/subsystem/air.dm:772		yes	full	proc root
@@ -3218,7 +3218,7 @@ proc	/datum/controller/subsystem/processing/dcs	GetElement	code/controllers/subs
 proc	/datum/controller/subsystem/processing/dcs	GetIdFromArguments	code/controllers/subsystem/dcs.dm:56	arguments	yes	full	proc root
 proc	/datum/controller/subsystem/processing/dcs	add_to_arguments_that_are_lists	code/controllers/subsystem/dcs.dm:96	argument,element_type	yes	full	proc root
 proc	/datum/controller/subsystem/processing/dcs	rotate_decals	code/datums/elements/decals/_decal.dm:18	source,old_dir,new_dir	yes	full	proc root
-proc	/datum/controller/subsystem/processing/dcs	on_client_connect	code/modules/admin/verbs/light_debug.dm:27	source,new_lad	no	-	proc root
+proc	/datum/controller/subsystem/processing/dcs	on_client_connect	code/modules/admin/verbs/light_debug.dm:27	source,new_lad	yes	full	proc root
 type	/datum/controller/subsystem/processing/mood	/datum/controller/subsystem/processing	code/controllers/subsystem/moods.dm:2	live	datum_controller_subsystem_processing_mood	1	0
 proc	/datum/controller/subsystem/processing/mood	New	code/controllers/subsystem/moods.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/processing/mood	fire	code/controllers/subsystem/moods.dm:1		yes	full	proc
@@ -3743,9 +3743,9 @@ proc	/datum/controller/subsystem/pathfinder	build_map	code/controllers/subsystem
 proc	/datum/controller/subsystem/pathfinder	can_pass_build_map	code/controllers/subsystem/pathfinder.dm:141	pass_info,source,max_distance,simulated_only,exclude,on_finish	stub	deferred	proc root
 proc	/datum/controller/subsystem/pathfinder	run_pathfind	code/controllers/subsystem/pathfinder.dm:151	run	yes	full	proc root
 proc	/datum/controller/subsystem/pathfinder	get_valid_map	code/controllers/subsystem/pathfinder.dm:158	pass_info,target,simulated_only,exclude,age,min_range,include_building	stub	deferred	proc root
-proc	/datum/controller/subsystem/pathfinder	render_path_arrow	code/controllers/subsystem/pathfinder.dm:186	draw,direction	stub	deferred	proc root
-proc	/datum/controller/subsystem/pathfinder	render_path_images	code/controllers/subsystem/pathfinder.dm:192	draw_list	stub	deferred	proc root
-proc	/datum/controller/subsystem/pathfinder	render_path_images_full	code/controllers/subsystem/pathfinder.dm:203	draw_list	stub	deferred	proc root
+proc	/datum/controller/subsystem/pathfinder	render_path_arrow	code/controllers/subsystem/pathfinder.dm:186	draw,direction	yes	full	proc root
+proc	/datum/controller/subsystem/pathfinder	render_path_images	code/controllers/subsystem/pathfinder.dm:192	draw_list	yes	full	proc root
+proc	/datum/controller/subsystem/pathfinder	render_path_images_full	code/controllers/subsystem/pathfinder.dm:203	draw_list	yes	full	proc root
 proc	/datum/controller/subsystem/pathfinder	get_valid_maps	code/controllers/subsystem/pathfinder.dm:220	pass_info,target,simulated_only,exclude,age,min_range,include_building	stub	deferred	proc root
 type	/datum/controller/subsystem/persistent_paintings	/datum/controller/subsystem	code/controllers/subsystem/persistent_paintings.dm:122	live	datum_controller_subsystem_persistent_paintings	1	0
 proc	/datum/controller/subsystem/persistent_paintings	New	code/controllers/subsystem/persistent_paintings.dm:121		yes	full	proc
@@ -4616,8 +4616,8 @@ type	/datum/admin_verb/clear_legacy_asset_cache	/datum/admin_verb	code/modules/a
 proc	/datum/admin_verb/clear_legacy_asset_cache	__avd_do_verb	code/modules/admin/admin_verbs.dm:753	user,structured_args	no	-	proc
 type	/datum/admin_verb/clear_smart_asset_cache	/datum/admin_verb	code/modules/admin/admin_verbs.dm:766	inert	datum_admin_verb_clear_smart_asset_cache	0	0
 proc	/datum/admin_verb/clear_smart_asset_cache	__avd_do_verb	code/modules/admin/admin_verbs.dm:766	user,structured_args	no	-	proc
-type	/datum/admin_verb/open_event_logger	/datum/admin_verb	code/modules/admin/admin_verbs.dm:776	inert	datum_admin_verb_open_event_logger	0	0
-proc	/datum/admin_verb/open_event_logger	__avd_do_verb	code/modules/admin/admin_verbs.dm:776	user,structured_args	no	-	proc
+type	/datum/admin_verb/open_event_logger	/datum/admin_verb	code/modules/admin/admin_verbs.dm:776	live	datum_admin_verb_open_event_logger	1	0
+proc	/datum/admin_verb/open_event_logger	__avd_do_verb	code/modules/admin/admin_verbs.dm:776	user,structured_args	yes	full	proc
 type	/datum/admin_verb/view_behavior_tree	/datum/admin_verb	code/modules/admin/admin_verbs.dm:779	live	datum_admin_verb_view_behavior_tree	1	0
 proc	/datum/admin_verb/view_behavior_tree	__avd_do_verb	code/modules/admin/admin_verbs.dm:779	user,structured_args	yes	full	proc
 type	/datum/admin_verb/new_blackmarket_item	/datum/admin_verb	code/modules/admin/admin_verbs.dm:782	inert	datum_admin_verb_new_blackmarket_item	0	0
@@ -5418,28 +5418,28 @@ type	/datum/action/innate/construction/place_structure/fan	/datum/action/innate/
 proc	/datum/action/innate/construction/place_structure/fan	after_place	code/game/objects/structures/construction_console/construction_actions.dm:115	placed_structure,remaining	yes	full	proc
 type	/datum/action/innate/construction/place_structure/turret	/datum/action/innate/construction/place_structure	code/game/objects/structures/construction_console/construction_actions.dm:119	live	datum_action_innate_construction_place_structure_turret	1	0
 proc	/datum/action/innate/construction/place_structure/turret	after_place	code/game/objects/structures/construction_console/construction_actions.dm:125	placed_structure,remaining	yes	full	proc
-type	/datum/action/innate/path_debug	/datum/action/innate	code/modules/admin/verbs/path_debugger.dm:46	inert	datum_action_innate_path_debug	0	0
-proc	/datum/action/innate/path_debug	Activate	code/modules/admin/verbs/path_debugger.dm:48		no	-	proc
-proc	/datum/action/innate/path_debug	Deactivate	code/modules/admin/verbs/path_debugger.dm:53		no	-	proc
-proc	/datum/action/innate/path_debug	clicked_somethin	code/modules/admin/verbs/path_debugger.dm:59	source,clicked,modifiers	no	-	proc root
-proc	/datum/action/innate/path_debug	left_clicked	code/modules/admin/verbs/path_debugger.dm:77	clicked_on	no	-	proc root
-proc	/datum/action/innate/path_debug	right_clicked	code/modules/admin/verbs/path_debugger.dm:80	clicked_on	no	-	proc root
-proc	/datum/action/innate/path_debug	update_visuals	code/modules/admin/verbs/path_debugger.dm:83		no	-	proc root
-proc	/datum/action/innate/path_debug	clear_visuals	code/modules/admin/verbs/path_debugger.dm:88		no	-	proc root
-proc	/datum/action/innate/path_debug	build_visuals	code/modules/admin/verbs/path_debugger.dm:92		no	-	proc root
-proc	/datum/action/innate/path_debug	path_ready	code/modules/admin/verbs/path_debugger.dm:95		no	-	proc root
-proc	/datum/action/innate/path_debug	pathfind	code/modules/admin/verbs/path_debugger.dm:98		no	-	proc root
-proc	/datum/action/innate/path_debug	run_the_path	code/modules/admin/verbs/path_debugger.dm:102	middle_man	no	-	proc root
-proc	/datum/action/innate/path_debug	render_path	code/modules/admin/verbs/path_debugger.dm:105	draw_list	no	-	proc root
-proc	/datum/action/innate/path_debug	render_turf	code/modules/admin/verbs/path_debugger.dm:108	draw,direction	no	-	proc root
-type	/datum/action/innate/path_debug/jps	/datum/action/innate/path_debug	code/modules/admin/verbs/path_debugger.dm:112	inert	datum_action_innate_path_debug_jps	0	0
-proc	/datum/action/innate/path_debug/jps	Activate	code/modules/admin/verbs/path_debugger.dm:127		no	-	proc
-proc	/datum/action/innate/path_debug/jps	Deactivate	code/modules/admin/verbs/path_debugger.dm:146		no	-	proc
-proc	/datum/action/innate/path_debug/jps	left_clicked	code/modules/admin/verbs/path_debugger.dm:152	clicked_on	no	-	proc
-proc	/datum/action/innate/path_debug/jps	right_clicked	code/modules/admin/verbs/path_debugger.dm:156	clicked_on	no	-	proc
-proc	/datum/action/innate/path_debug/jps	build_visuals	code/modules/admin/verbs/path_debugger.dm:160		no	-	proc
-proc	/datum/action/innate/path_debug/jps	path_ready	code/modules/admin/verbs/path_debugger.dm:173		no	-	proc
-proc	/datum/action/innate/path_debug/jps	run_the_path	code/modules/admin/verbs/path_debugger.dm:176	middle_man	no	-	proc
+type	/datum/action/innate/path_debug	/datum/action/innate	code/modules/admin/verbs/path_debugger.dm:46	live	datum_action_innate_path_debug	1	0
+proc	/datum/action/innate/path_debug	Activate	code/modules/admin/verbs/path_debugger.dm:48		yes	full	proc
+proc	/datum/action/innate/path_debug	Deactivate	code/modules/admin/verbs/path_debugger.dm:53		yes	full	proc
+proc	/datum/action/innate/path_debug	clicked_somethin	code/modules/admin/verbs/path_debugger.dm:59	source,clicked,modifiers	yes	full	proc root
+proc	/datum/action/innate/path_debug	left_clicked	code/modules/admin/verbs/path_debugger.dm:77	clicked_on	yes	full	proc root
+proc	/datum/action/innate/path_debug	right_clicked	code/modules/admin/verbs/path_debugger.dm:80	clicked_on	yes	full	proc root
+proc	/datum/action/innate/path_debug	update_visuals	code/modules/admin/verbs/path_debugger.dm:83		yes	full	proc root
+proc	/datum/action/innate/path_debug	clear_visuals	code/modules/admin/verbs/path_debugger.dm:88		yes	full	proc root
+proc	/datum/action/innate/path_debug	build_visuals	code/modules/admin/verbs/path_debugger.dm:92		yes	full	proc root
+proc	/datum/action/innate/path_debug	path_ready	code/modules/admin/verbs/path_debugger.dm:95		yes	full	proc root
+proc	/datum/action/innate/path_debug	pathfind	code/modules/admin/verbs/path_debugger.dm:98		yes	full	proc root
+proc	/datum/action/innate/path_debug	run_the_path	code/modules/admin/verbs/path_debugger.dm:102	middle_man	yes	full	proc root
+proc	/datum/action/innate/path_debug	render_path	code/modules/admin/verbs/path_debugger.dm:105	draw_list	yes	full	proc root
+proc	/datum/action/innate/path_debug	render_turf	code/modules/admin/verbs/path_debugger.dm:108	draw,direction	yes	full	proc root
+type	/datum/action/innate/path_debug/jps	/datum/action/innate/path_debug	code/modules/admin/verbs/path_debugger.dm:112	live	datum_action_innate_path_debug_jps	1	0
+proc	/datum/action/innate/path_debug/jps	Activate	code/modules/admin/verbs/path_debugger.dm:127		yes	full	proc
+proc	/datum/action/innate/path_debug/jps	Deactivate	code/modules/admin/verbs/path_debugger.dm:146		yes	full	proc
+proc	/datum/action/innate/path_debug/jps	left_clicked	code/modules/admin/verbs/path_debugger.dm:152	clicked_on	yes	full	proc
+proc	/datum/action/innate/path_debug/jps	right_clicked	code/modules/admin/verbs/path_debugger.dm:156	clicked_on	yes	full	proc
+proc	/datum/action/innate/path_debug/jps	build_visuals	code/modules/admin/verbs/path_debugger.dm:160		yes	full	proc
+proc	/datum/action/innate/path_debug/jps	path_ready	code/modules/admin/verbs/path_debugger.dm:173		yes	full	proc
+proc	/datum/action/innate/path_debug/jps	run_the_path	code/modules/admin/verbs/path_debugger.dm:176	middle_man	yes	full	proc
 type	/datum/action/innate/path_debug/sssp	/datum/action/innate/path_debug	code/modules/admin/verbs/path_debugger.dm:182	inert	datum_action_innate_path_debug_sssp	0	0
 proc	/datum/action/innate/path_debug/sssp	Activate	code/modules/admin/verbs/path_debugger.dm:196		no	-	proc
 proc	/datum/action/innate/path_debug/sssp	Deactivate	code/modules/admin/verbs/path_debugger.dm:206		no	-	proc
@@ -7864,18 +7864,18 @@ proc	/datum/action/turret_quit	Trigger	code/game/machinery/porta_turret/portable
 type	/datum/action/push_weights	/datum/action	code/game/objects/structures/gym/weight_machine_action.dm:6	live	datum_action_push_weights	1	0
 proc	/datum/action/push_weights	IsAvailable	code/game/objects/structures/gym/weight_machine_action.dm:13	feedback	yes	full	proc
 proc	/datum/action/push_weights	Trigger	code/game/objects/structures/gym/weight_machine_action.dm:18	clicker,trigger_flags	yes	full	proc
-type	/datum/action/spawn_light	/datum/action	code/modules/admin/verbs/light_debug.dm:339	inert	datum_action_spawn_light	0	0
-proc	/datum/action/spawn_light	New	code/modules/admin/verbs/light_debug.dm:344	Target	no	-	proc
-proc	/datum/action/spawn_light	debug_disabled	code/modules/admin/verbs/light_debug.dm:348		no	-	proc root
-proc	/datum/action/spawn_light	Grant	code/modules/admin/verbs/light_debug.dm:352	grant_to	no	-	proc
-proc	/datum/action/spawn_light	move_action	code/modules/admin/verbs/light_debug.dm:356	source,new_mob	no	-	proc root
-proc	/datum/action/spawn_light	Trigger	code/modules/admin/verbs/light_debug.dm:360	clicker,trigger_flags	no	-	proc
-proc	/datum/action/spawn_light	ui_state	code/modules/admin/verbs/light_debug.dm:366	user	no	-	proc
-proc	/datum/action/spawn_light	ui_interact	code/modules/admin/verbs/light_debug.dm:369	user,ui	no	-	proc
-proc	/datum/action/spawn_light	ui_assets	code/modules/admin/verbs/light_debug.dm:375	user	no	-	proc
-proc	/datum/action/spawn_light	ui_data	code/modules/admin/verbs/light_debug.dm:378		no	-	proc
-proc	/datum/action/spawn_light	ui_static_data	code/modules/admin/verbs/light_debug.dm:382	user	no	-	proc
-proc	/datum/action/spawn_light	ui_act	code/modules/admin/verbs/light_debug.dm:410	action,params,ui,state	no	-	proc
+type	/datum/action/spawn_light	/datum/action	code/modules/admin/verbs/light_debug.dm:339	live	datum_action_spawn_light	1	0
+proc	/datum/action/spawn_light	New	code/modules/admin/verbs/light_debug.dm:344	Target	yes	full	proc
+proc	/datum/action/spawn_light	debug_disabled	code/modules/admin/verbs/light_debug.dm:348		yes	full	proc root
+proc	/datum/action/spawn_light	Grant	code/modules/admin/verbs/light_debug.dm:352	grant_to	yes	full	proc
+proc	/datum/action/spawn_light	move_action	code/modules/admin/verbs/light_debug.dm:356	source,new_mob	yes	full	proc root
+proc	/datum/action/spawn_light	Trigger	code/modules/admin/verbs/light_debug.dm:360	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/spawn_light	ui_state	code/modules/admin/verbs/light_debug.dm:366	user	yes	full	proc
+proc	/datum/action/spawn_light	ui_interact	code/modules/admin/verbs/light_debug.dm:369	user,ui	yes	full	proc
+proc	/datum/action/spawn_light	ui_assets	code/modules/admin/verbs/light_debug.dm:375	user	yes	full	proc
+proc	/datum/action/spawn_light	ui_data	code/modules/admin/verbs/light_debug.dm:378		yes	full	proc
+proc	/datum/action/spawn_light	ui_static_data	code/modules/admin/verbs/light_debug.dm:382	user	yes	full	proc
+proc	/datum/action/spawn_light	ui_act	code/modules/admin/verbs/light_debug.dm:410	action,params,ui,state	yes	full	proc
 type	/datum/action/antag_info	/datum/action	code/modules/antagonists/_common/antag_datum.dm:152	live	datum_action_antag_info	1	0
 proc	/datum/action/antag_info	New	code/modules/antagonists/_common/antag_datum.dm:156	Target	yes	full	proc
 proc	/datum/action/antag_info	Trigger	code/modules/antagonists/_common/antag_datum.dm:160	clicker,trigger_flags	yes	full	proc
@@ -8513,27 +8513,27 @@ proc	/datum/sort_instance	mergeLo	code/__HELPERS/sorts/sort_instance.dm:369	base
 proc	/datum/sort_instance	mergeHi	code/__HELPERS/sorts/sort_instance.dm:472	base1,len1,base2,len2	yes	full	proc root
 proc	/datum/sort_instance	mergeSort	code/__HELPERS/sorts/sort_instance.dm:573	start,end	yes	full	proc root
 proc	/datum/sort_instance	mergeAt2	code/__HELPERS/sorts/sort_instance.dm:617	i	yes	full	proc root
-type	/datum/light_template	/datum	code/_globalvars/lighting.dm:18	inert	datum_light_template	0	0
-proc	/datum/light_template	New	code/_globalvars/lighting.dm:43		no	-	proc
-proc	/datum/light_template	create	code/_globalvars/lighting.dm:48	location,direction	no	-	proc root
-type	/datum/light_template/read_light	/datum/light_template	code/_globalvars/lighting.dm:59	inert	datum_light_template_read_light	0	0
-proc	/datum/light_template/read_light	New	code/_globalvars/lighting.dm:63		no	-	proc
-type	/datum/light_template/read_light/standard_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:75	inert	datum_light_template_read_light_standard_bar	0	0
-type	/datum/light_template/read_light/warm_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:80	inert	datum_light_template_read_light_warm_bar	0	0
-type	/datum/light_template/read_light/dimwarm_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:85	inert	datum_light_template_read_light_dimwarm_bar	0	0
-type	/datum/light_template/read_light/cold_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:90	inert	datum_light_template_read_light_cold_bar	0	0
-type	/datum/light_template/read_light/dimcold_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:95	inert	datum_light_template_read_light_dimcold_bar	0	0
-type	/datum/light_template/read_light/red_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:100	inert	datum_light_template_read_light_red_bar	0	0
-type	/datum/light_template/read_light/dimred_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:105	inert	datum_light_template_read_light_dimred_bar	0	0
-type	/datum/light_template/read_light/blacklight_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:110	inert	datum_light_template_read_light_blacklight_bar	0	0
-type	/datum/light_template/read_light/dim_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:115	inert	datum_light_template_read_light_dim_bar	0	0
-type	/datum/light_template/read_light/very_dim_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:120	inert	datum_light_template_read_light_very_dim_bar	0	0
-type	/datum/light_template/read_light/standard_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:125	inert	datum_light_template_read_light_standard_bulb	0	0
-type	/datum/light_template/read_light/dim_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:130	inert	datum_light_template_read_light_dim_bulb	0	0
-type	/datum/light_template/read_light/red_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:135	inert	datum_light_template_read_light_red_bulb	0	0
-type	/datum/light_template/read_light/dimred_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:140	inert	datum_light_template_read_light_dimred_bulb	0	0
-type	/datum/light_template/read_light/blacklight_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:145	inert	datum_light_template_read_light_blacklight_bulb	0	0
-type	/datum/light_template/read_light/standard_floor	/datum/light_template/read_light	code/_globalvars/lighting.dm:150	inert	datum_light_template_read_light_standard_floor	0	0
+type	/datum/light_template	/datum	code/_globalvars/lighting.dm:18	live	datum_light_template	1	0
+proc	/datum/light_template	New	code/_globalvars/lighting.dm:43		yes	full	proc
+proc	/datum/light_template	create	code/_globalvars/lighting.dm:48	location,direction	yes	full	proc root
+type	/datum/light_template/read_light	/datum/light_template	code/_globalvars/lighting.dm:59	live	datum_light_template_read_light	1	0
+proc	/datum/light_template/read_light	New	code/_globalvars/lighting.dm:63		yes	full	proc
+type	/datum/light_template/read_light/standard_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:75	live	datum_light_template_read_light_standard_bar	0	0
+type	/datum/light_template/read_light/warm_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:80	live	datum_light_template_read_light_warm_bar	0	0
+type	/datum/light_template/read_light/dimwarm_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:85	live	datum_light_template_read_light_dimwarm_bar	0	0
+type	/datum/light_template/read_light/cold_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:90	live	datum_light_template_read_light_cold_bar	0	0
+type	/datum/light_template/read_light/dimcold_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:95	live	datum_light_template_read_light_dimcold_bar	0	0
+type	/datum/light_template/read_light/red_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:100	live	datum_light_template_read_light_red_bar	0	0
+type	/datum/light_template/read_light/dimred_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:105	live	datum_light_template_read_light_dimred_bar	0	0
+type	/datum/light_template/read_light/blacklight_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:110	live	datum_light_template_read_light_blacklight_bar	0	0
+type	/datum/light_template/read_light/dim_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:115	live	datum_light_template_read_light_dim_bar	0	0
+type	/datum/light_template/read_light/very_dim_bar	/datum/light_template/read_light	code/_globalvars/lighting.dm:120	live	datum_light_template_read_light_very_dim_bar	0	0
+type	/datum/light_template/read_light/standard_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:125	live	datum_light_template_read_light_standard_bulb	0	0
+type	/datum/light_template/read_light/dim_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:130	live	datum_light_template_read_light_dim_bulb	0	0
+type	/datum/light_template/read_light/red_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:135	live	datum_light_template_read_light_red_bulb	0	0
+type	/datum/light_template/read_light/dimred_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:140	live	datum_light_template_read_light_dimred_bulb	0	0
+type	/datum/light_template/read_light/blacklight_bulb	/datum/light_template/read_light	code/_globalvars/lighting.dm:145	live	datum_light_template_read_light_blacklight_bulb	0	0
+type	/datum/light_template/read_light/standard_floor	/datum/light_template/read_light	code/_globalvars/lighting.dm:150	live	datum_light_template_read_light_standard_floor	0	0
 type	/datum/pipe_info	/datum	code/_globalvars/pipe_info.dm:4	live	datum_pipe_info	1	0
 proc	/datum/pipe_info	get_preview	code/_globalvars/pipe_info.dm:23	selected_dir,selected	yes	full	proc root
 type	/datum/pipe_info/meter	/datum/pipe_info	code/_globalvars/pipe_info.dm:70	live	datum_pipe_info_meter	0	0
@@ -16172,11 +16172,11 @@ proc	/datum/ai_controller	clear_blackboard_key	code/datums/ai/_ai_controller.dm:
 proc	/datum/ai_controller	remove_thing_from_blackboard_key	code/datums/ai/_ai_controller.dm:960	key,thing	yes	full	proc root
 proc	/datum/ai_controller	remove_from_blackboard_lazylist_key	code/datums/ai/_ai_controller.dm:989	key,thing	yes	full	proc root
 proc	/datum/ai_controller	sig_remove_from_blackboard	code/datums/ai/_ai_controller.dm:1002	source	yes	full	proc root
-proc	/datum/ai_controller	on_pawn_evlogging_enabled	code/datums/ai/_ai_controller.dm:1039	source	stub	deferred	proc root
-proc	/datum/ai_controller	on_pawn_evlogging_disabled	code/datums/ai/_ai_controller.dm:1044	source	stub	deferred	proc root
-proc	/datum/ai_controller	enable_evlogging	code/datums/ai/_ai_controller.dm:1049		stub	deferred	proc
-proc	/datum/ai_controller	disable_evlogging	code/datums/ai/_ai_controller.dm:1054		stub	deferred	proc
-proc	/datum/ai_controller	on_evlog_event_added	code/datums/ai/_ai_controller.dm:1060	source,track,event_data	stub	deferred	proc root
+proc	/datum/ai_controller	on_pawn_evlogging_enabled	code/datums/ai/_ai_controller.dm:1039	source	yes	full	proc root
+proc	/datum/ai_controller	on_pawn_evlogging_disabled	code/datums/ai/_ai_controller.dm:1044	source	yes	full	proc root
+proc	/datum/ai_controller	enable_evlogging	code/datums/ai/_ai_controller.dm:1049		yes	full	proc
+proc	/datum/ai_controller	disable_evlogging	code/datums/ai/_ai_controller.dm:1054		yes	full	proc
+proc	/datum/ai_controller	on_evlog_event_added	code/datums/ai/_ai_controller.dm:1060	source,track,event_data	yes	full	proc root
 proc	/datum/ai_controller	on_tamed	code/datums/ai/basic_mobs/base_basic_controller.dm:63	source,new_friend	yes	full	proc root
 proc	/datum/ai_controller	on_untamed	code/datums/ai/basic_mobs/base_basic_controller.dm:71	source,old_friend	yes	full	proc root
 proc	/datum/ai_controller	on_master_tame	code/datums/ai/basic_mobs/base_basic_controller.dm:75	master,master_new_friend	yes	full	proc root
@@ -33343,37 +33343,37 @@ proc	/datum/admin_verb_panel	ui_static_data	code/modules/admin/admin_verb_panel.
 proc	/datum/admin_verb_panel	ui_data	code/modules/admin/admin_verb_panel.dm:71	user	yes	full	proc
 proc	/datum/admin_verb_panel	build_target_list	code/modules/admin/admin_verb_panel.dm:76		yes	full	proc root
 proc	/datum/admin_verb_panel	ui_act	code/modules/admin/admin_verb_panel.dm:116	action,params,ui,state	yes	full	proc
-type	/datum/event_logger_track	/datum	code/modules/admin/event_logger.dm:25	inert	datum_event_logger_track	0	0
-proc	/datum/event_logger_track	New	code/modules/admin/event_logger.dm:33	track_ref,track_name,info_data	no	-	proc
-proc	/datum/event_logger_track	Destroy	code/modules/admin/event_logger.dm:38		no	-	proc
-type	/datum/event_logger	/datum	code/modules/admin/event_logger.dm:46	inert	datum_event_logger	0	0
-proc	/datum/event_logger	Destroy	code/modules/admin/event_logger.dm:74		no	-	proc
-proc	/datum/event_logger	start	code/modules/admin/event_logger.dm:83		no	-	proc root
-proc	/datum/event_logger	stop	code/modules/admin/event_logger.dm:90		no	-	proc root
-proc	/datum/event_logger	toggle_pick_target	code/modules/admin/event_logger.dm:94	user	no	-	proc root
-proc	/datum/event_logger	on_pick_target_click	code/modules/admin/event_logger.dm:102	source,clicked,modifiers	no	-	proc root
-proc	/datum/event_logger	_end_pick_target	code/modules/admin/event_logger.dm:109		no	-	proc root
-proc	/datum/event_logger	add_track	code/modules/admin/event_logger.dm:116	ref_string,track_name,info_data	no	-	proc root
-proc	/datum/event_logger	_add_event	code/modules/admin/event_logger.dm:122	source,event_data	no	-	proc root
-proc	/datum/event_logger	log_event_text	code/modules/admin/event_logger.dm:160	source,category,info_string	no	-	proc root
-proc	/datum/event_logger	log_event_location	code/modules/admin/event_logger.dm:168	source,category,info_string,T	no	-	proc root
-proc	/datum/event_logger	log_event_turfs	code/modules/admin/event_logger.dm:179	source,category,info_string,turfs	no	-	proc root
-proc	/datum/event_logger	log_event_lines	code/modules/admin/event_logger.dm:191	source,category,info_string,A,B	no	-	proc root
-proc	/datum/event_logger	log_event_path	code/modules/admin/event_logger.dm:205	source,category,info_string,turfs	no	-	proc root
-proc	/datum/event_logger	log_event_maptext	code/modules/admin/event_logger.dm:217	source,category,info_string,T,text_string	no	-	proc root
-proc	/datum/event_logger	_clear_user_overlays	code/modules/admin/event_logger.dm:229	user	no	-	proc root
-proc	/datum/event_logger	_clear_all_overlays	code/modules/admin/event_logger.dm:237		no	-	proc root
-proc	/datum/event_logger	_apply_event_overlays	code/modules/admin/event_logger.dm:242	user,events_to_show	no	-	proc root
-proc	/datum/event_logger	_make_line_images	code/modules/admin/event_logger.dm:300	turf_A,turf_B,color	no	-	proc root
-proc	/datum/event_logger	_make_tile_image	code/modules/admin/event_logger.dm:360	selected_turf,icon_state,color,alpha_fraction	no	-	proc root
-proc	/datum/event_logger	get_category_color	code/modules/admin/event_logger.dm:368	category	no	-	proc root
-proc	/datum/event_logger	clear	code/modules/admin/event_logger.dm:372		no	-	proc root
-proc	/datum/event_logger	ui_assets	code/modules/admin/event_logger.dm:387	user	no	-	proc
-proc	/datum/event_logger	ui_interact	code/modules/admin/event_logger.dm:392	user,ui	no	-	proc
-proc	/datum/event_logger	ui_close	code/modules/admin/event_logger.dm:398	user	no	-	proc
-proc	/datum/event_logger	ui_state	code/modules/admin/event_logger.dm:404	user	no	-	proc
-proc	/datum/event_logger	ui_data	code/modules/admin/event_logger.dm:407	user	no	-	proc
-proc	/datum/event_logger	ui_act	code/modules/admin/event_logger.dm:442	action,params,ui,state	no	-	proc
+type	/datum/event_logger_track	/datum	code/modules/admin/event_logger.dm:25	live	datum_event_logger_track	1	0
+proc	/datum/event_logger_track	New	code/modules/admin/event_logger.dm:33	track_ref,track_name,info_data	yes	full	proc
+proc	/datum/event_logger_track	Destroy	code/modules/admin/event_logger.dm:38		yes	full	proc
+type	/datum/event_logger	/datum	code/modules/admin/event_logger.dm:46	live	datum_event_logger	1	0
+proc	/datum/event_logger	Destroy	code/modules/admin/event_logger.dm:74		yes	full	proc
+proc	/datum/event_logger	start	code/modules/admin/event_logger.dm:83		yes	full	proc root
+proc	/datum/event_logger	stop	code/modules/admin/event_logger.dm:90		yes	full	proc root
+proc	/datum/event_logger	toggle_pick_target	code/modules/admin/event_logger.dm:94	user	yes	full	proc root
+proc	/datum/event_logger	on_pick_target_click	code/modules/admin/event_logger.dm:102	source,clicked,modifiers	yes	full	proc root
+proc	/datum/event_logger	_end_pick_target	code/modules/admin/event_logger.dm:109		yes	full	proc root
+proc	/datum/event_logger	add_track	code/modules/admin/event_logger.dm:116	ref_string,track_name,info_data	yes	full	proc root
+proc	/datum/event_logger	_add_event	code/modules/admin/event_logger.dm:122	source,event_data	yes	full	proc root
+proc	/datum/event_logger	log_event_text	code/modules/admin/event_logger.dm:160	source,category,info_string	yes	full	proc root
+proc	/datum/event_logger	log_event_location	code/modules/admin/event_logger.dm:168	source,category,info_string,T	yes	full	proc root
+proc	/datum/event_logger	log_event_turfs	code/modules/admin/event_logger.dm:179	source,category,info_string,turfs	yes	full	proc root
+proc	/datum/event_logger	log_event_lines	code/modules/admin/event_logger.dm:191	source,category,info_string,A,B	yes	full	proc root
+proc	/datum/event_logger	log_event_path	code/modules/admin/event_logger.dm:205	source,category,info_string,turfs	yes	full	proc root
+proc	/datum/event_logger	log_event_maptext	code/modules/admin/event_logger.dm:217	source,category,info_string,T,text_string	yes	full	proc root
+proc	/datum/event_logger	_clear_user_overlays	code/modules/admin/event_logger.dm:229	user	yes	full	proc root
+proc	/datum/event_logger	_clear_all_overlays	code/modules/admin/event_logger.dm:237		yes	full	proc root
+proc	/datum/event_logger	_apply_event_overlays	code/modules/admin/event_logger.dm:242	user,events_to_show	yes	full	proc root
+proc	/datum/event_logger	_make_line_images	code/modules/admin/event_logger.dm:300	turf_A,turf_B,color	yes	full	proc root
+proc	/datum/event_logger	_make_tile_image	code/modules/admin/event_logger.dm:360	selected_turf,icon_state,color,alpha_fraction	yes	full	proc root
+proc	/datum/event_logger	get_category_color	code/modules/admin/event_logger.dm:368	category	yes	full	proc root
+proc	/datum/event_logger	clear	code/modules/admin/event_logger.dm:372		yes	full	proc root
+proc	/datum/event_logger	ui_assets	code/modules/admin/event_logger.dm:387	user	yes	full	proc
+proc	/datum/event_logger	ui_interact	code/modules/admin/event_logger.dm:392	user,ui	yes	full	proc
+proc	/datum/event_logger	ui_close	code/modules/admin/event_logger.dm:398	user	yes	full	proc
+proc	/datum/event_logger	ui_state	code/modules/admin/event_logger.dm:404	user	yes	full	proc
+proc	/datum/event_logger	ui_data	code/modules/admin/event_logger.dm:407	user	yes	full	proc
+proc	/datum/event_logger	ui_act	code/modules/admin/event_logger.dm:442	action,params,ui,state	yes	full	proc
 type	/datum/force_event	/datum	code/modules/admin/force_event.dm:16	live	datum_force_event	1	0
 proc	/datum/force_event	ui_interact	code/modules/admin/force_event.dm:16	user,ui	yes	full	proc
 proc	/datum/force_event	ui_state	code/modules/admin/force_event.dm:22	user	yes	full	proc
@@ -33774,12 +33774,12 @@ proc	/datum/borgpanel	ui_state	code/modules/admin/verbs/borgpanel.dm:19	user	yes
 proc	/datum/borgpanel	ui_interact	code/modules/admin/verbs/borgpanel.dm:22	user,ui	yes	full	proc
 proc	/datum/borgpanel	ui_data	code/modules/admin/verbs/borgpanel.dm:28	user	yes	full	proc
 proc	/datum/borgpanel	ui_act	code/modules/admin/verbs/borgpanel.dm:68	action,params,ui,state	yes	full	proc
-type	/datum/colorblind_tester	/datum	code/modules/admin/verbs/color_blind_test.dm:11	inert	datum_colorblind_tester	0	0
-proc	/datum/colorblind_tester	ui_state	code/modules/admin/verbs/color_blind_test.dm:25	user	no	-	proc
-proc	/datum/colorblind_tester	ui_interact	code/modules/admin/verbs/color_blind_test.dm:28	user,ui	no	-	proc
-proc	/datum/colorblind_tester	ui_data	code/modules/admin/verbs/color_blind_test.dm:34		no	-	proc
-proc	/datum/colorblind_tester	ui_act	code/modules/admin/verbs/color_blind_test.dm:40	action,params,ui,state	no	-	proc
-proc	/datum/colorblind_tester	set_selected_type	code/modules/admin/verbs/color_blind_test.dm:57	selected,remove_from	no	-	proc root
+type	/datum/colorblind_tester	/datum	code/modules/admin/verbs/color_blind_test.dm:11	live	datum_colorblind_tester	1	0
+proc	/datum/colorblind_tester	ui_state	code/modules/admin/verbs/color_blind_test.dm:25	user	yes	full	proc
+proc	/datum/colorblind_tester	ui_interact	code/modules/admin/verbs/color_blind_test.dm:28	user,ui	yes	full	proc
+proc	/datum/colorblind_tester	ui_data	code/modules/admin/verbs/color_blind_test.dm:34		yes	full	proc
+proc	/datum/colorblind_tester	ui_act	code/modules/admin/verbs/color_blind_test.dm:40	action,params,ui,state	yes	full	proc
+proc	/datum/colorblind_tester	set_selected_type	code/modules/admin/verbs/color_blind_test.dm:57	selected,remove_from	yes	full	proc root
 type	/datum/command_report_menu	/datum	code/modules/admin/verbs/commandreport.dm:28	live	datum_command_report_menu	1	0
 proc	/datum/command_report_menu	New	code/modules/admin/verbs/commandreport.dm:48	user	yes	full	proc
 proc	/datum/command_report_menu	ui_state	code/modules/admin/verbs/commandreport.dm:54	user	yes	full	proc
@@ -33815,12 +33815,12 @@ proc	/datum/law_panel	edit_law_text_helper	code/modules/admin/verbs/lawpanel.dm:
 proc	/datum/law_panel	remove_law_helper	code/modules/admin/verbs/lawpanel.dm:117	user,borgo,lawtype,law	yes	full	proc root
 proc	/datum/law_panel	ui_act	code/modules/admin/verbs/lawpanel.dm:135	action,params,ui,state	yes	full	proc
 proc	/datum/law_panel	ui_data	code/modules/admin/verbs/lawpanel.dm:190	user	yes	full	proc
-type	/datum/pathfind_debug	/datum	code/modules/admin/verbs/path_debugger.dm:7	inert	datum_pathfind_debug	0	0
-proc	/datum/pathfind_debug	New	code/modules/admin/verbs/path_debugger.dm:11	owner	no	-	proc
-proc	/datum/pathfind_debug	Destroy	code/modules/admin/verbs/path_debugger.dm:15	force	no	-	proc
-proc	/datum/pathfind_debug	hook_client	code/modules/admin/verbs/path_debugger.dm:20		no	-	proc root
-proc	/datum/pathfind_debug	on_logout	code/modules/admin/verbs/path_debugger.dm:31	logging_out	no	-	proc root
-proc	/datum/pathfind_debug	on_login	code/modules/admin/verbs/path_debugger.dm:40	logging_in	no	-	proc root
+type	/datum/pathfind_debug	/datum	code/modules/admin/verbs/path_debugger.dm:7	live	datum_pathfind_debug	1	0
+proc	/datum/pathfind_debug	New	code/modules/admin/verbs/path_debugger.dm:11	owner	yes	full	proc
+proc	/datum/pathfind_debug	Destroy	code/modules/admin/verbs/path_debugger.dm:15	force	yes	full	proc
+proc	/datum/pathfind_debug	hook_client	code/modules/admin/verbs/path_debugger.dm:20		yes	full	proc root
+proc	/datum/pathfind_debug	on_logout	code/modules/admin/verbs/path_debugger.dm:31	logging_out	yes	full	proc root
+proc	/datum/pathfind_debug	on_login	code/modules/admin/verbs/path_debugger.dm:40	logging_in	yes	full	proc root
 type	/datum/plane_master_debug	/datum	code/modules/admin/verbs/plane_debugger.dm:3	inert	datum_plane_master_debug	0	0
 proc	/datum/plane_master_debug	New	code/modules/admin/verbs/plane_debugger.dm:19	owner	no	-	proc
 proc	/datum/plane_master_debug	Destroy	code/modules/admin/verbs/plane_debugger.dm:22		no	-	proc
@@ -33979,13 +33979,13 @@ proc	/datum/color_matrix_editor	ui_act	code/modules/admin/view_variables/color_m
 proc	/datum/color_matrix_editor	ui_close	code/modules/admin/view_variables/color_matrix_editor.dm:67	user	no	-	proc
 proc	/datum/color_matrix_editor	on_confirm	code/modules/admin/view_variables/color_matrix_editor.dm:71		no	-	proc root
 proc	/datum/color_matrix_editor	wait	code/modules/admin/view_variables/color_matrix_editor.dm:76		no	-	proc root
-type	/datum/filter_editor	/datum	code/modules/admin/view_variables/filterrific.dm:2	inert	datum_filter_editor	0	0
-proc	/datum/filter_editor	New	code/modules/admin/view_variables/filterrific.dm:4	target	no	-	proc
-proc	/datum/filter_editor	ui_state	code/modules/admin/view_variables/filterrific.dm:7	user	no	-	proc
-proc	/datum/filter_editor	ui_interact	code/modules/admin/view_variables/filterrific.dm:10	user,ui	no	-	proc
-proc	/datum/filter_editor	ui_static_data	code/modules/admin/view_variables/filterrific.dm:16	user	no	-	proc
-proc	/datum/filter_editor	ui_data	code/modules/admin/view_variables/filterrific.dm:21		no	-	proc
-proc	/datum/filter_editor	ui_act	code/modules/admin/view_variables/filterrific.dm:34	action,params,ui,state	no	-	proc
+type	/datum/filter_editor	/datum	code/modules/admin/view_variables/filterrific.dm:2	live	datum_filter_editor	1	0
+proc	/datum/filter_editor	New	code/modules/admin/view_variables/filterrific.dm:4	target	yes	full	proc
+proc	/datum/filter_editor	ui_state	code/modules/admin/view_variables/filterrific.dm:7	user	yes	full	proc
+proc	/datum/filter_editor	ui_interact	code/modules/admin/view_variables/filterrific.dm:10	user,ui	yes	full	proc
+proc	/datum/filter_editor	ui_static_data	code/modules/admin/view_variables/filterrific.dm:16	user	yes	full	proc
+proc	/datum/filter_editor	ui_data	code/modules/admin/view_variables/filterrific.dm:21		yes	full	proc
+proc	/datum/filter_editor	ui_act	code/modules/admin/view_variables/filterrific.dm:34	action,params,ui,state	yes	full	proc
 type	/datum/nobody_wants_to_learn_matrix_math	/datum	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:11	inert	datum_nobody_wants_to_learn_matrix_math	0	0
 proc	/datum/nobody_wants_to_learn_matrix_math	New	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:14	target	no	-	proc
 proc	/datum/nobody_wants_to_learn_matrix_math	Destroy	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:18	force	no	-	proc
@@ -37447,9 +37447,9 @@ proc	/datum/excited_group	reset_cooldowns	code/modules/atmospherics/environmenta
 proc	/datum/excited_group	self_breakdown	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:469	roundstart,poke_turfs	yes	full	proc root
 proc	/datum/excited_group	dismantle	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:524		yes	full	proc root
 proc	/datum/excited_group	garbage_collect	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:535		yes	full	proc root
-proc	/datum/excited_group	display_turfs	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545		yes	deferred	proc root
-proc	/datum/excited_group	hide_turfs	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555		yes	deferred	proc root
-proc	/datum/excited_group	display_turf	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562	thing	yes	deferred	proc root
+proc	/datum/excited_group	display_turfs	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545		yes	full	proc root
+proc	/datum/excited_group	hide_turfs	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555		yes	full	proc root
+proc	/datum/excited_group	display_turf	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562	thing	yes	full	proc root
 type	/datum/gas_mixture	/datum	code/modules/atmospherics/gasmixtures/gas_mixture.dm:11	base	datum_gas_mixture	1	0
 proc	/datum/gas_mixture	New	code/modules/atmospherics/gasmixtures/gas_mixture.dm:33	volume	yes	full	proc
 proc	/datum/gas_mixture	assert_gas	code/modules/atmospherics/gasmixtures/gas_mixture.dm:47	gas_id	yes	full	proc root
@@ -50827,31 +50827,31 @@ type	/atom/movable/screen/style_meter_background	/atom/movable/screen	code/datum
 type	/atom/movable/screen/style_meter	/atom/movable/screen	code/datums/components/style/style_meter.dm:173	live	atom_movable_screen_style_meter	0	0
 type	/atom/movable/screen/multitool_arrow	/atom/movable/screen	code/game/objects/items/devices/multitool.dm:109	live	atom_movable_screen_multitool_arrow	1	0
 proc	/atom/movable/screen/multitool_arrow	Destroy	code/game/objects/items/devices/multitool.dm:115		yes	full	proc
-type	/atom/movable/screen/light_button	/atom/movable/screen	code/modules/admin/verbs/light_debug.dm:88	inert	atom_movable_screen_light_button	0	0
-proc	/atom/movable/screen/light_button	Initialize	code/modules/admin/verbs/light_debug.dm:94	mapload	no	-	proc
-proc	/atom/movable/screen/light_button	attach_to	code/modules/admin/verbs/light_debug.dm:98	new_owner	no	-	proc root
-proc	/atom/movable/screen/light_button	delete_self	code/modules/admin/verbs/light_debug.dm:109	source	no	-	proc root
-proc	/atom/movable/screen/light_button	MouseDrag	code/modules/admin/verbs/light_debug.dm:116	over_object,src_location,over_location,src_control,over_control,params	no	-	proc
-proc	/atom/movable/screen/light_button	mouse_drop_dragged	code/modules/admin/verbs/light_debug.dm:132	over,user,src_location,over_location,params	no	-	proc
-proc	/atom/movable/screen/light_button	MouseEntered	code/modules/admin/verbs/light_debug.dm:135	location,control,params	no	-	proc
-proc	/atom/movable/screen/light_button	MouseExited	code/modules/admin/verbs/light_debug.dm:139	location,control,params	no	-	proc
-type	/atom/movable/screen/light_button/toggle	/atom/movable/screen/light_button	code/modules/admin/verbs/light_debug.dm:144	inert	atom_movable_screen_light_button_toggle	0	0
-proc	/atom/movable/screen/light_button/toggle	attach_to	code/modules/admin/verbs/light_debug.dm:148	new_owner	no	-	proc
-proc	/atom/movable/screen/light_button/toggle	Click	code/modules/admin/verbs/light_debug.dm:155	location,control,params	no	-	proc
-proc	/atom/movable/screen/light_button/toggle	on_changed	code/modules/admin/verbs/light_debug.dm:164		no	-	proc root
-proc	/atom/movable/screen/light_button/toggle	update_icon_state	code/modules/admin/verbs/light_debug.dm:168		no	-	proc
-type	/atom/movable/screen/light_button/edit	/atom/movable/screen/light_button	code/modules/admin/verbs/light_debug.dm:176	inert	atom_movable_screen_light_button_edit	0	0
-proc	/atom/movable/screen/light_button/edit	attach_to	code/modules/admin/verbs/light_debug.dm:180	new_owner	no	-	proc
-proc	/atom/movable/screen/light_button/edit	Click	code/modules/admin/verbs/light_debug.dm:184	location,control,params	no	-	proc
-proc	/atom/movable/screen/light_button/edit	ui_state	code/modules/admin/verbs/light_debug.dm:188	user	no	-	proc
-proc	/atom/movable/screen/light_button/edit	can_interact	code/modules/admin/verbs/light_debug.dm:191		no	-	proc
-proc	/atom/movable/screen/light_button/edit	ui_interact	code/modules/admin/verbs/light_debug.dm:194	user,ui	no	-	proc
-proc	/atom/movable/screen/light_button/edit	ui_assets	code/modules/admin/verbs/light_debug.dm:200	user	no	-	proc
-proc	/atom/movable/screen/light_button/edit	ui_data	code/modules/admin/verbs/light_debug.dm:203		no	-	proc
-proc	/atom/movable/screen/light_button/edit	ui_static_data	code/modules/admin/verbs/light_debug.dm:220	user	no	-	proc
-proc	/atom/movable/screen/light_button/edit	ui_act	code/modules/admin/verbs/light_debug.dm:248	action,params,ui,state	no	-	proc
-type	/atom/movable/screen/light_button/move	/atom/movable/screen/light_button	code/modules/admin/verbs/light_debug.dm:327	inert	atom_movable_screen_light_button_move	0	0
-proc	/atom/movable/screen/light_button/move	mouse_drop_dragged	code/modules/admin/verbs/light_debug.dm:332	over_object	no	-	proc
+type	/atom/movable/screen/light_button	/atom/movable/screen	code/modules/admin/verbs/light_debug.dm:88	live	atom_movable_screen_light_button	1	0
+proc	/atom/movable/screen/light_button	Initialize	code/modules/admin/verbs/light_debug.dm:94	mapload	yes	full	proc
+proc	/atom/movable/screen/light_button	attach_to	code/modules/admin/verbs/light_debug.dm:98	new_owner	yes	full	proc root
+proc	/atom/movable/screen/light_button	delete_self	code/modules/admin/verbs/light_debug.dm:109	source	yes	full	proc root
+proc	/atom/movable/screen/light_button	MouseDrag	code/modules/admin/verbs/light_debug.dm:116	over_object,src_location,over_location,src_control,over_control,params	yes	full	proc
+proc	/atom/movable/screen/light_button	mouse_drop_dragged	code/modules/admin/verbs/light_debug.dm:132	over,user,src_location,over_location,params	yes	full	proc
+proc	/atom/movable/screen/light_button	MouseEntered	code/modules/admin/verbs/light_debug.dm:135	location,control,params	yes	full	proc
+proc	/atom/movable/screen/light_button	MouseExited	code/modules/admin/verbs/light_debug.dm:139	location,control,params	yes	full	proc
+type	/atom/movable/screen/light_button/toggle	/atom/movable/screen/light_button	code/modules/admin/verbs/light_debug.dm:144	live	atom_movable_screen_light_button_toggle	1	0
+proc	/atom/movable/screen/light_button/toggle	attach_to	code/modules/admin/verbs/light_debug.dm:148	new_owner	yes	full	proc
+proc	/atom/movable/screen/light_button/toggle	Click	code/modules/admin/verbs/light_debug.dm:155	location,control,params	yes	full	proc
+proc	/atom/movable/screen/light_button/toggle	on_changed	code/modules/admin/verbs/light_debug.dm:164		yes	full	proc root
+proc	/atom/movable/screen/light_button/toggle	update_icon_state	code/modules/admin/verbs/light_debug.dm:168		yes	full	proc
+type	/atom/movable/screen/light_button/edit	/atom/movable/screen/light_button	code/modules/admin/verbs/light_debug.dm:176	live	atom_movable_screen_light_button_edit	1	0
+proc	/atom/movable/screen/light_button/edit	attach_to	code/modules/admin/verbs/light_debug.dm:180	new_owner	yes	full	proc
+proc	/atom/movable/screen/light_button/edit	Click	code/modules/admin/verbs/light_debug.dm:184	location,control,params	yes	full	proc
+proc	/atom/movable/screen/light_button/edit	ui_state	code/modules/admin/verbs/light_debug.dm:188	user	yes	full	proc
+proc	/atom/movable/screen/light_button/edit	can_interact	code/modules/admin/verbs/light_debug.dm:191		yes	full	proc
+proc	/atom/movable/screen/light_button/edit	ui_interact	code/modules/admin/verbs/light_debug.dm:194	user,ui	yes	full	proc
+proc	/atom/movable/screen/light_button/edit	ui_assets	code/modules/admin/verbs/light_debug.dm:200	user	yes	full	proc
+proc	/atom/movable/screen/light_button/edit	ui_data	code/modules/admin/verbs/light_debug.dm:203		yes	full	proc
+proc	/atom/movable/screen/light_button/edit	ui_static_data	code/modules/admin/verbs/light_debug.dm:220	user	yes	full	proc
+proc	/atom/movable/screen/light_button/edit	ui_act	code/modules/admin/verbs/light_debug.dm:248	action,params,ui,state	yes	full	proc
+type	/atom/movable/screen/light_button/move	/atom/movable/screen/light_button	code/modules/admin/verbs/light_debug.dm:327	live	atom_movable_screen_light_button_move	1	0
+proc	/atom/movable/screen/light_button/move	mouse_drop_dragged	code/modules/admin/verbs/light_debug.dm:332	over_object	yes	full	proc
 type	/atom/movable/screen/navigate_arrow	/atom/movable/screen	code/modules/antagonists/heretic/heretic_living_heart.dm:275	inert	atom_movable_screen_navigate_arrow	0	0
 proc	/atom/movable/screen/navigate_arrow	start_effect	code/modules/antagonists/heretic/heretic_living_heart.dm:283	tracked_turf,arrow_color	no	-	proc root
 proc	/atom/movable/screen/navigate_arrow	Destroy	code/modules/antagonists/heretic/heretic_living_heart.dm:290		no	-	proc
@@ -93807,22 +93807,22 @@ proc	/obj/machinery/chem_master	ui_act	code/modules/reagents/chemistry/machinery
 proc	/obj/machinery/chem_master	create_containers	code/modules/reagents/chemistry/machinery/chem_master.dm:552	user,item_count,item_name,volume_in_each,chosen_container	yes	full	proc root
 type	/obj/machinery/chem_master/condimaster	/obj/machinery/chem_master	code/modules/reagents/chemistry/machinery/chem_master.dm:586	live	obj_machinery_chem_master_condimaster	1	1
 proc	/obj/machinery/chem_master/condimaster	load_printable_containers	code/modules/reagents/chemistry/machinery/chem_master.dm:590		yes	full	proc
-type	/obj/machinery/chem_recipe_debug	/obj/machinery	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:28	inert	obj_machinery_chem_recipe_debug	0	0
-proc	/obj/machinery/chem_recipe_debug	Initialize	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:70	mapload	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	Destroy	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:83		no	-	proc
-proc	/obj/machinery/chem_recipe_debug	add_context	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:91	source,context,held_item,user	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	examine	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:104	user	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	Exited	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:111	gone,direction	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	item_interaction	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:116	user,held_item,modifiers	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	extract_reaction_name	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:135	reaction	no	-	proc root
-proc	/obj/machinery/chem_recipe_debug	decode_target_temperature	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:145		no	-	proc root
-proc	/obj/machinery/chem_recipe_debug	adjust_environment	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:170	seconds_per_tick	no	-	proc root
-proc	/obj/machinery/chem_recipe_debug	process	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:186	seconds_per_tick	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	on_reaction_step	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:195	holder,num_reactions,seconds_per_tick	no	-	proc root
-proc	/obj/machinery/chem_recipe_debug	decode_var	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:210	variable	no	-	proc root
-proc	/obj/machinery/chem_recipe_debug	ui_interact	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:239	user,ui	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	ui_data	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:245	user	no	-	proc
-proc	/obj/machinery/chem_recipe_debug	ui_act	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:367	action,params,ui,state	no	-	proc
+type	/obj/machinery/chem_recipe_debug	/obj/machinery	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:28	live	obj_machinery_chem_recipe_debug	1	0
+proc	/obj/machinery/chem_recipe_debug	Initialize	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:70	mapload	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	Destroy	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:83		yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	add_context	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:91	source,context,held_item,user	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	examine	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:104	user	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	Exited	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:111	gone,direction	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	item_interaction	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:116	user,held_item,modifiers	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	extract_reaction_name	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:135	reaction	yes	full	proc root
+proc	/obj/machinery/chem_recipe_debug	decode_target_temperature	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:145		yes	full	proc root
+proc	/obj/machinery/chem_recipe_debug	adjust_environment	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:170	seconds_per_tick	yes	full	proc root
+proc	/obj/machinery/chem_recipe_debug	process	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:186	seconds_per_tick	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	on_reaction_step	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:195	holder,num_reactions,seconds_per_tick	yes	full	proc root
+proc	/obj/machinery/chem_recipe_debug	decode_var	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:210	variable	yes	full	proc root
+proc	/obj/machinery/chem_recipe_debug	ui_interact	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:239	user,ui	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	ui_data	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:245	user	yes	full	proc
+proc	/obj/machinery/chem_recipe_debug	ui_act	code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:367	action,params,ui,state	yes	full	proc
 type	/obj/machinery/reagentgrinder	/obj/machinery	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:3	live	obj_machinery_reagentgrinder	1	1
 proc	/obj/machinery/reagentgrinder	Initialize	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:23	mapload	yes	full	proc
 proc	/obj/machinery/reagentgrinder	Destroy	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:34		yes	full	proc
@@ -111416,7 +111416,7 @@ proc	/client	get_award_status	code/modules/client/client_procs.dm:1117	achieveme
 proc	/client	adjust_heart	code/modules/client/client_procs.dm:1121	duration	yes	full	proc root
 proc	/client	init_verbs	code/modules/client/client_procs.dm:1131		yes	deferred	proc root
 proc	/client	check_panel_loaded	code/modules/client/client_procs.dm:1164		no	-	proc root
-proc	/client	open_filter_editor	code/modules/client/client_procs.dm:1169	in_atom	no	-	proc root
+proc	/client	open_filter_editor	code/modules/client/client_procs.dm:1169	in_atom	yes	full	proc root
 proc	/client	open_particle_editor	code/modules/client/client_procs.dm:1175	in_atom	no	-	proc root
 proc	/client	set_right_click_menu_mode	code/modules/client/client_procs.dm:1180	shift_only	yes	deferred	proc root
 proc	/client	update_ambience_pref	code/modules/client/client_procs.dm:1190	value	yes	full	proc root

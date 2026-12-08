@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The JPS queue (gaps package C1, the AI). Left as rows: the path maps (swarmed_pathfind, build_map and their cache, sssp.dm), which only tg's admin path debugger reaches at this snapshot, and the
-// debug arrows (render_path_*, admin tooling).
+// The JPS queue (the AI) and the debug arrows (render_path_*: the admin event logger and the path debugger draw them as images).
+// Left as rows: the path maps (swarmed_pathfind, build_map and their cache, sssp.dm), which only tg's admin path debugger reaches at this snapshot.
 
 /// Queues and manages JPS pathfinding steps
 // tg: code/controllers/subsystem/pathfinder.dm:2 SUBSYSTEM_DEF(pathfinder)
@@ -40,6 +40,50 @@ public partial class datum_controller_subsystem_pathfinder : datum_controller_su
     {
         space_type_cache = typecacheof(typeof(turf_open_space)) as DmList;
         return SS_INIT_SUCCESS;
+    }
+
+    /// Builds a single directional arrow image for a path step visualization
+    // tg: code/controllers/subsystem/pathfinder.dm:186
+    public virtual image render_path_arrow(turf draw = null, object direction = null)
+    {
+        image arrow = Dm.image(Dm.resource("icons/turf/debug.dmi"), draw, "arrow", PATH_ARROW_DEBUG_LAYER, direction);
+        SET_PLANE_EXPLICIT(arrow, BALLOON_CHAT_PLANE, draw);
+        return arrow;
+    }
+
+    ///Renders a full path of arrows, showing the direction taken from each tile.
+    // tg: code/controllers/subsystem/pathfinder.dm:192
+    public virtual DmList render_path_images(DmList draw_list = null)
+    {
+        DmList turf_images = Dm.list();
+        if (!Dm.truthy(length(draw_list)))
+            return turf_images;
+        for (float i = 1; i <= length(draw_list) - 1; i++)
+        {
+            var T = draw_list[i] as turf;
+            var next = draw_list[i + 1] as turf;
+            Dm.append(ref turf_images, render_path_arrow(T, get_dir(T, next)));
+        }
+        return turf_images;
+    }
+
+    /// Renders a full path visualisation: start marker, directional arrows along the path, end marker.
+    // tg: code/controllers/subsystem/pathfinder.dm:203
+    public virtual DmList render_path_images_full(DmList draw_list = null)
+    {
+        DmList turf_images = Dm.list();
+        if (!Dm.truthy(length(draw_list)))
+            return turf_images;
+        var first = draw_list[1] as turf;
+        image start = Dm.image(Dm.resource("icons/turf/debug.dmi"), first, "start", PATH_DEBUG_LAYER);
+        SET_PLANE_EXPLICIT(start, BALLOON_CHAT_PLANE, first);
+        Dm.append(ref turf_images, start);
+        Dm.append(ref turf_images, render_path_images(draw_list));
+        var last = draw_list[length(draw_list)] as turf;
+        image end = Dm.image(Dm.resource("icons/turf/debug.dmi"), last, "end", PATH_DEBUG_LAYER);
+        SET_PLANE_EXPLICIT(end, BALLOON_CHAT_PLANE, last);
+        Dm.append(ref turf_images, end);
+        return turf_images;
     }
 
     // tg: code/controllers/subsystem/pathfinder.dm:20

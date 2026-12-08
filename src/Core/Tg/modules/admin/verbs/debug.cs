@@ -883,18 +883,6 @@ public partial class datum_admin_verb_init_log : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/debug.dm:569  ADMIN_VERB(debug_color_test, R_DEBUG, "Colorblind Testing", ...)
-public partial class datum_admin_verb_debug_color_test : datum_admin_verb
-{
-    public override async DmTask __avd_do_verb(client user, DmList structured_args)
-    {
-        // the colorblind tester filters the client's screen (colour matrices on the plane masters): the 3D view has no plane masters
-        Dm.Deferred("code/modules/admin/verbs/debug.dm:570", "Colorblind Testing: the colorblind tester window, a colour filter on the client's view");
-        to_chat(user, span_warning("Colorblind Testing needs a colour filter on the client's view, which this game does not have yet."), confidential: TRUE);
-        await DmTask.CompletedTask;
-    }
-}
-
 // tg: code/modules/admin/verbs/debug.dm:574  ADMIN_VERB(debug_plane_masters, R_DEBUG, "Edit/Debug Planes", ...)
 public partial class datum_admin_verb_debug_plane_masters : datum_admin_verb
 {
@@ -1043,18 +1031,6 @@ public partial class datum_admin_verb_run_empty_query : datum_admin_verb
         // it stresses BYOND's database connection pool with empty queries: the round database is the server's SQLite (D76)
         Dm.Deferred("code/modules/admin/verbs/debug.dm:662", "Run Empty Query: a stress test of BYOND's database connection pool");
         to_chat(user, span_warning("Run Empty Query tests BYOND's database connection pool: this game has none."), confidential: TRUE);
-        await DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/admin/verbs/debug.dm:676  ADMIN_VERB(test_pathfinding, R_DEBUG, "Toggle Pathfind Testing", ...)
-public partial class datum_admin_verb_test_pathfinding : datum_admin_verb
-{
-    public override async DmTask __avd_do_verb(client user, DmList structured_args)
-    {
-        // the pathfind_debug actions draw the found paths as client images, which the 3D client does not have
-        Dm.Deferred("code/modules/admin/verbs/debug.dm:677", "Toggle Pathfind Testing: the pathfind_debug actions (path_debugger.dm) draw on the client's images");
-        to_chat(user, span_warning("Pathfind Testing draws the paths on the client's images, which this game does not have yet."), confidential: TRUE);
         await DmTask.CompletedTask;
     }
 }

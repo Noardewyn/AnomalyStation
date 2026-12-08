@@ -427,9 +427,9 @@ public partial class datum_action_innate_construction_place_structure_turret
     }
 }
 
-// tg: code/modules/admin/verbs/path_debugger.dm:46
-[DmPath("/datum/action/innate/path_debug"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_path_debug : datum_action_innate
+// tg: code/modules/admin/verbs/path_debugger.dm:46 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/path_debug")]
+public partial class datum_action_innate_path_debug
 {
     public DmList display_images; // tg: code/modules/admin/verbs/path_debugger.dm:46
 
@@ -441,9 +441,9 @@ public partial class datum_action_innate_path_debug : datum_action_innate
     }
 }
 
-// tg: code/modules/admin/verbs/path_debugger.dm:112
-[DmPath("/datum/action/innate/path_debug/jps"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_path_debug_jps : datum_action_innate_path_debug
+// tg: code/modules/admin/verbs/path_debugger.dm:112 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/path_debug/jps")]
+public partial class datum_action_innate_path_debug_jps
 {
     public turf source_turf; // tg: code/modules/admin/verbs/path_debugger.dm:117
     public turf target_turf; // tg: code/modules/admin/verbs/path_debugger.dm:118

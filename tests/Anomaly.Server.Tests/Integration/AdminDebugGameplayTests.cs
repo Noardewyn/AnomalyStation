@@ -897,15 +897,13 @@ public sealed class AdminDebugGameplayTests : IDisposable
             float fps = In(w, () => Dm.world.fps);
             foreach (string verb in new[]
             {
-                "set_server_fps", "debug_color_test", "debug_plane_masters", "test_pathfinding", "display_overlay_log", "toggle_cdn", "run_empty_query",
+                "set_server_fps", "debug_plane_masters", "display_overlay_log", "toggle_cdn", "run_empty_query",
                 "toggle_medal_disable", "reestablish_tts_connection", "allow_browser_inspect", "start_line_profiling", "stop_line_profiling", "show_line_profiling",
                 "export_save_to_dev_preference", "unload_ctf",
             })
                 Verb(w, boss, verb);
             Assert.True(Heard(chat, "fixed 20 frames-per-second"));
-            Assert.True(Heard(chat, "Colorblind Testing needs"));
             Assert.True(Heard(chat, "Plane masters are"));
-            Assert.True(Heard(chat, "Pathfind Testing draws"));
             Assert.True(Heard(chat, "keeps no statistics"));
             Assert.True(Heard(chat, "CDN asset transport"));
             Assert.True(Heard(chat, "no medal hub"));

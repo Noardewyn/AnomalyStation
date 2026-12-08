@@ -74,33 +74,6 @@ public partial class datum_controller_subsystem_pathfinder
         Dm.Deferred("code/controllers/subsystem/pathfinder.dm:220", "get_valid_maps: the path maps (sssp.dm) (M10+)");
         return default;
     }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:186
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object render_path_arrow(turf draw = null, object direction = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:186", "render_path_arrow: the path debugger's arrows (admin tooling) (M10+)");
-        return default;
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:192
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object render_path_images(DmList draw_list = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:192", "render_path_images: the path debugger's arrows (admin tooling) (M10+)");
-        return default;
-    }
-
-    // tg: code/controllers/subsystem/pathfinder.dm:203
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object render_path_images_full(DmList draw_list = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:203", "render_path_images_full: the path debugger's arrows (admin tooling) (M10+)");
-        return default;
-    }
 }
 
 // tg: code/controllers/subsystem/shuttle.dm:13
@@ -178,50 +151,6 @@ public partial class datum_can_pass_info
     {
         Dm.Deferred("code/__HELPERS/paths/path.dm:371", "compare_against: only the path maps read it (sssp.dm, tg's admin path debugger at this snapshot) (M10+)");
         return default;
-    }
-}
-
-// tg: code/datums/ai/_ai_controller.dm:9
-public partial class datum_ai_controller
-{
-    // tg: code/datums/ai/_ai_controller.dm:1060
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void on_evlog_event_added(datum source = null, datum_event_logger_track track = null, DmList event_data = null)
-    {
-        Dm.Deferred("code/datums/ai/_ai_controller.dm:1060", "on_evlog_event_added: the admin event logger (EVLOG_*, admin tooling) (M10+)");
-    }
-
-    // tg: code/datums/ai/_ai_controller.dm:1039
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void on_pawn_evlogging_enabled(datum source = null)
-    {
-        Dm.Deferred("code/datums/ai/_ai_controller.dm:1039", "on_pawn_evlogging_enabled: the admin event logger (EVLOG_*, admin tooling) (M10+)");
-    }
-
-    // tg: code/datums/ai/_ai_controller.dm:1044
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void on_pawn_evlogging_disabled(datum source = null)
-    {
-        Dm.Deferred("code/datums/ai/_ai_controller.dm:1044", "on_pawn_evlogging_disabled: the admin event logger (EVLOG_*, admin tooling) (M10+)");
-    }
-
-    // tg: code/datums/ai/_ai_controller.dm:1049
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void enable_evlogging(datum display_on = null)
-    {
-        Dm.Deferred("code/datums/ai/_ai_controller.dm:1049", "enable_evlogging: the admin event logger (EVLOG_*, admin tooling) (M10+)");
-    }
-
-    // tg: code/datums/ai/_ai_controller.dm:1054
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void disable_evlogging()
-    {
-        Dm.Deferred("code/datums/ai/_ai_controller.dm:1054", "disable_evlogging: the admin event logger (EVLOG_*, admin tooling) (M10+)");
     }
 }
 

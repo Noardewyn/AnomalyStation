@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines (the admin event logger, as movement_types.cs) (gaps package C1). vision_range is hand-declared: a number or a blackboard key.
+// The whole file. vision_range is hand-declared: a number or a blackboard key.
 
 public static partial class GlobalProcs
 {
@@ -161,6 +161,11 @@ public partial class datum_bt_node_ai_behavior_acquire_target : datum_bt_node_ai
             clear_stale_target(controller, current_target);
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         }
+
+        if (EVLOG_ON(controller))
+            EVLOG_MAPTEXT(controller, EVLOG_CATEGORY_AI_TARGETING, Dm.text("[] has selected [] as a target for blackboard key []! Behavior: []", controller.pawn, target, target_key, this), get_turf(target), Dm.text("Target: []", target));
+        if (EVLOG_ON(controller))
+            EVLOG_LINES(controller, EVLOG_CATEGORY_AI_TARGETING, "Line to target", get_turf(controller.pawn), get_turf(target));
 
         if (target != current_target)
             controller.set_blackboard_key(target_key, target);

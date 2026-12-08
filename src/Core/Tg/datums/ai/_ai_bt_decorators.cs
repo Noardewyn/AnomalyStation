@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the EVLOG lines of on_observed_change (the admin event logger, as movement_types.cs) (gaps package C1). The var block is generated.
+// The whole file. The var block is generated.
 
 /**
  * Base decorator node. Wraps a single child with a condition check.
@@ -223,14 +223,22 @@ public partial class datum_bt_node_decorator : datum_bt_node
         {
             float active = controller.active_execution_index;
             if (!Dm.truthy(execution_index) || (active >= execution_index && active <= last_execution_index))
+            {
+                if (EVLOG_ON(controller))
+                    EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_DECISIONMAKING, Dm.text("[] []: ABORT_SELF on key=[]  condition lost, replanning", controller.pawn, type, key));
                 await controller.cancel_current_plan();
+            }
         }
 
         if (condition_result && Dm.truthy(Dm.bitand(observer_abort, BT_ABORT_LOWER_PRIORITY)))
         {
             float active = controller.active_execution_index;
             if (!Dm.truthy(execution_index) || !Dm.truthy(active) || active > last_execution_index)
+            {
+                if (EVLOG_ON(controller))
+                    EVLOG_TEXT(controller, EVLOG_CATEGORY_AI_DECISIONMAKING, Dm.text("[] []: ABORT_LOWER on key=[]  condition gained, replanning", controller.pawn, type, key));
                 await controller.cancel_current_plan();
+            }
         }
     }
 

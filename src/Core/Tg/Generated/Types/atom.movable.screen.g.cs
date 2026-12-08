@@ -6500,9 +6500,9 @@ public partial class atom_movable_screen_multitool_arrow
     }
 }
 
-// tg: code/modules/admin/verbs/light_debug.dm:88
-[DmPath("/atom/movable/screen/light_button"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_light_button : atom_movable_screen
+// tg: code/modules/admin/verbs/light_debug.dm:88 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/light_button")]
+public partial class atom_movable_screen_light_button
 {
     public datum_weakref last_hovored_ref; // tg: code/modules/admin/verbs/light_debug.dm:92
 
@@ -6516,9 +6516,9 @@ public partial class atom_movable_screen_light_button : atom_movable_screen
     }
 }
 
-// tg: code/modules/admin/verbs/light_debug.dm:144
-[DmPath("/atom/movable/screen/light_button/toggle"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_light_button_toggle : atom_movable_screen_light_button
+// tg: code/modules/admin/verbs/light_debug.dm:144 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/light_button/toggle")]
+public partial class atom_movable_screen_light_button_toggle
 {
     // tg: code/modules/admin/verbs/light_debug.dm:144
     public atom_movable_screen_light_button_toggle()
@@ -6529,9 +6529,9 @@ public partial class atom_movable_screen_light_button_toggle : atom_movable_scre
     }
 }
 
-// tg: code/modules/admin/verbs/light_debug.dm:176
-[DmPath("/atom/movable/screen/light_button/edit"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_light_button_edit : atom_movable_screen_light_button
+// tg: code/modules/admin/verbs/light_debug.dm:176 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/light_button/edit")]
+public partial class atom_movable_screen_light_button_edit
 {
     // tg: code/modules/admin/verbs/light_debug.dm:176
     public atom_movable_screen_light_button_edit()
@@ -6542,9 +6542,9 @@ public partial class atom_movable_screen_light_button_edit : atom_movable_screen
     }
 }
 
-// tg: code/modules/admin/verbs/light_debug.dm:327
-[DmPath("/atom/movable/screen/light_button/move"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_light_button_move : atom_movable_screen_light_button
+// tg: code/modules/admin/verbs/light_debug.dm:327 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/light_button/move")]
+public partial class atom_movable_screen_light_button_move
 {
     // tg: code/modules/admin/verbs/light_debug.dm:327
     public atom_movable_screen_light_button_move()

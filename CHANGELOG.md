@@ -29,6 +29,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's build mode: on-screen buttons and click modes to build, fill, copy, delete, throw, edit variables, explode, smite and dress.
 - Admins get tg's debug verbs: Del-All, air status, Test Areas, Spawn Ruin, View Runtimes, the Controller Overview, Atmos Control Panel and Behavior Tree Viewer.
 - Admins get tg's AGhost and mapping verbs: camera and intercom ranges, map reports, counts, Debug Z-Levels, map templates, Fix Air, Tweak Component Ratings, light debug.
+- Admins get tg's debug windows: Spawn Light and the light controller, colour-blind test, Event Logger, Filterrific, chem recipe tester, path test.
 
 ### Fixed
 

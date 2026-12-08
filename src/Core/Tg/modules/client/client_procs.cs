@@ -541,6 +541,7 @@ public partial class client : datum
         }
 
         Dm.remove(ref GLOB.clients, this);
+        AtmosDebugOverlays.ClientLogout(this);
         Dm.remove(ref GLOB.directory, ckey);
         if (Dm.truthy(persistent_client))
             persistent_client.set_client(null);

@@ -1980,9 +1980,9 @@ public partial class datum_path_map : datum
     }
 }
 
-// tg: code/_globalvars/lighting.dm:18
-[DmPath("/datum/light_template"), DmGeneratedOnly, DmInert]
-public partial class datum_light_template : datum
+// tg: code/_globalvars/lighting.dm:18 (the var block of a hand-written class)
+[DmPath("/datum/light_template")]
+public partial class datum_light_template
 {
     public string name = ""; // tg: code/_globalvars/lighting.dm:18
     public string desc = ""; // tg: code/_globalvars/lighting.dm:20
@@ -1998,9 +1998,9 @@ public partial class datum_light_template : datum
     public Type ignore_type = typeof(datum_light_template); // tg: code/_globalvars/lighting.dm:41
 }
 
-// tg: code/_globalvars/lighting.dm:59
-[DmPath("/datum/light_template/read_light"), DmGeneratedOnly, DmInert]
-public partial class datum_light_template_read_light : datum_light_template
+// tg: code/_globalvars/lighting.dm:59 (the var block of a hand-written class)
+[DmPath("/datum/light_template/read_light")]
+public partial class datum_light_template_read_light
 {
     public Type path_to_read; // tg: code/_globalvars/lighting.dm:61
 
@@ -2012,7 +2012,7 @@ public partial class datum_light_template_read_light : datum_light_template
 }
 
 // tg: code/_globalvars/lighting.dm:75
-[DmPath("/datum/light_template/read_light/standard_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/standard_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_standard_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:75
@@ -2025,7 +2025,7 @@ public partial class datum_light_template_read_light_standard_bar : datum_light_
 }
 
 // tg: code/_globalvars/lighting.dm:80
-[DmPath("/datum/light_template/read_light/warm_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/warm_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_warm_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:80
@@ -2038,7 +2038,7 @@ public partial class datum_light_template_read_light_warm_bar : datum_light_temp
 }
 
 // tg: code/_globalvars/lighting.dm:85
-[DmPath("/datum/light_template/read_light/dimwarm_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/dimwarm_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_dimwarm_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:85
@@ -2051,7 +2051,7 @@ public partial class datum_light_template_read_light_dimwarm_bar : datum_light_t
 }
 
 // tg: code/_globalvars/lighting.dm:90
-[DmPath("/datum/light_template/read_light/cold_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/cold_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_cold_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:90
@@ -2064,7 +2064,7 @@ public partial class datum_light_template_read_light_cold_bar : datum_light_temp
 }
 
 // tg: code/_globalvars/lighting.dm:95
-[DmPath("/datum/light_template/read_light/dimcold_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/dimcold_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_dimcold_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:95
@@ -2077,7 +2077,7 @@ public partial class datum_light_template_read_light_dimcold_bar : datum_light_t
 }
 
 // tg: code/_globalvars/lighting.dm:100
-[DmPath("/datum/light_template/read_light/red_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/red_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_red_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:100
@@ -2090,7 +2090,7 @@ public partial class datum_light_template_read_light_red_bar : datum_light_templ
 }
 
 // tg: code/_globalvars/lighting.dm:105
-[DmPath("/datum/light_template/read_light/dimred_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/dimred_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_dimred_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:105
@@ -2103,7 +2103,7 @@ public partial class datum_light_template_read_light_dimred_bar : datum_light_te
 }
 
 // tg: code/_globalvars/lighting.dm:110
-[DmPath("/datum/light_template/read_light/blacklight_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/blacklight_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_blacklight_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:110
@@ -2116,7 +2116,7 @@ public partial class datum_light_template_read_light_blacklight_bar : datum_ligh
 }
 
 // tg: code/_globalvars/lighting.dm:115
-[DmPath("/datum/light_template/read_light/dim_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/dim_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_dim_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:115
@@ -2129,7 +2129,7 @@ public partial class datum_light_template_read_light_dim_bar : datum_light_templ
 }
 
 // tg: code/_globalvars/lighting.dm:120
-[DmPath("/datum/light_template/read_light/very_dim_bar"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/very_dim_bar"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_very_dim_bar : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:120
@@ -2142,7 +2142,7 @@ public partial class datum_light_template_read_light_very_dim_bar : datum_light_
 }
 
 // tg: code/_globalvars/lighting.dm:125
-[DmPath("/datum/light_template/read_light/standard_bulb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/standard_bulb"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_standard_bulb : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:125
@@ -2155,7 +2155,7 @@ public partial class datum_light_template_read_light_standard_bulb : datum_light
 }
 
 // tg: code/_globalvars/lighting.dm:130
-[DmPath("/datum/light_template/read_light/dim_bulb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/dim_bulb"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_dim_bulb : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:130
@@ -2168,7 +2168,7 @@ public partial class datum_light_template_read_light_dim_bulb : datum_light_temp
 }
 
 // tg: code/_globalvars/lighting.dm:135
-[DmPath("/datum/light_template/read_light/red_bulb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/red_bulb"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_red_bulb : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:135
@@ -2181,7 +2181,7 @@ public partial class datum_light_template_read_light_red_bulb : datum_light_temp
 }
 
 // tg: code/_globalvars/lighting.dm:140
-[DmPath("/datum/light_template/read_light/dimred_bulb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/dimred_bulb"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_dimred_bulb : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:140
@@ -2194,7 +2194,7 @@ public partial class datum_light_template_read_light_dimred_bulb : datum_light_t
 }
 
 // tg: code/_globalvars/lighting.dm:145
-[DmPath("/datum/light_template/read_light/blacklight_bulb"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/blacklight_bulb"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_blacklight_bulb : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:145
@@ -2207,7 +2207,7 @@ public partial class datum_light_template_read_light_blacklight_bulb : datum_lig
 }
 
 // tg: code/_globalvars/lighting.dm:150
-[DmPath("/datum/light_template/read_light/standard_floor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/light_template/read_light/standard_floor"), DmGeneratedOnly]
 public partial class datum_light_template_read_light_standard_floor : datum_light_template_read_light
 {
     // tg: code/_globalvars/lighting.dm:150
@@ -27997,9 +27997,9 @@ public partial class datum_admin_verb_panel
     public object selected_verb_type; // tg: code/modules/admin/admin_verb_panel.dm:14
 }
 
-// tg: code/modules/admin/event_logger.dm:25
-[DmPath("/datum/event_logger_track"), DmGeneratedOnly, DmInert]
-public partial class datum_event_logger_track : datum
+// tg: code/modules/admin/event_logger.dm:25 (the var block of a hand-written class)
+[DmPath("/datum/event_logger_track")]
+public partial class datum_event_logger_track
 {
     public object name; // tg: code/modules/admin/event_logger.dm:25
     public object @ref; // tg: code/modules/admin/event_logger.dm:27
@@ -28015,9 +28015,9 @@ public partial class datum_event_logger_track : datum
     }
 }
 
-// tg: code/modules/admin/event_logger.dm:46
-[DmPath("/datum/event_logger"), DmGeneratedOnly, DmInert]
-public partial class datum_event_logger : datum
+// tg: code/modules/admin/event_logger.dm:46 (the var block of a hand-written class)
+[DmPath("/datum/event_logger")]
+public partial class datum_event_logger
 {
     public float running = 0; // tg: code/modules/admin/event_logger.dm:46
     public object time_start; // tg: code/modules/admin/event_logger.dm:48
@@ -29091,9 +29091,9 @@ public partial class datum_borgpanel
     public object user; // tg: code/modules/admin/verbs/borgpanel.dm:8
 }
 
-// tg: code/modules/admin/verbs/color_blind_test.dm:11
-[DmPath("/datum/colorblind_tester"), DmGeneratedOnly, DmInert]
-public partial class datum_colorblind_tester : datum
+// tg: code/modules/admin/verbs/color_blind_test.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/colorblind_tester")]
+public partial class datum_colorblind_tester
 {
     public DmList color_matrixes; // tg: code/modules/admin/verbs/color_blind_test.dm:11
     public DmList descriptions; // tg: code/modules/admin/verbs/color_blind_test.dm:17
@@ -29151,9 +29151,9 @@ public partial class datum_highlander_controller : datum { }
 [DmPath("/datum/law_panel")]
 public partial class datum_law_panel { }
 
-// tg: code/modules/admin/verbs/path_debugger.dm:7
-[DmPath("/datum/pathfind_debug"), DmGeneratedOnly, DmInert]
-public partial class datum_pathfind_debug : datum
+// tg: code/modules/admin/verbs/path_debugger.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/pathfind_debug")]
+public partial class datum_pathfind_debug
 {
     public datum_admins owner; // tg: code/modules/admin/verbs/path_debugger.dm:7
     public datum_action_innate_path_debug_jps jps_debug; // tg: code/modules/admin/verbs/path_debugger.dm:8
@@ -29338,9 +29338,9 @@ public partial class datum_color_matrix_editor : datum
     public object closed; // tg: code/modules/admin/view_variables/color_matrix_editor.dm:6
 }
 
-// tg: code/modules/admin/view_variables/filterrific.dm:2
-[DmPath("/datum/filter_editor"), DmGeneratedOnly, DmInert]
-public partial class datum_filter_editor : datum
+// tg: code/modules/admin/view_variables/filterrific.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/filter_editor")]
+public partial class datum_filter_editor
 {
     public atom target; // tg: code/modules/admin/view_variables/filterrific.dm:2
 }

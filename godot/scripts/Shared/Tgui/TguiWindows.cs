@@ -346,6 +346,12 @@ public static class TguiInterfaces
         ["MCDependencyDebug"] = MCDependencyDebug.Render, // the admin's subsystem dependency graph
         ["AtmosControlPanel"] = AtmosControlPanel.Render, // the admin's SSair control panel
         ["BehaviorTreeViewer"] = BehaviorTreeViewer.Render, // the admin's AI behavior tree viewer
+        ["EventLogger"] = EventLogger.Render, // the admin's event logger
+        ["LightSpawn"] = LightSpawn.Render, // the admin's Spawn Light window
+        ["LightController"] = LightController.Render, // the admin's light controller window
+        ["ColorBlindTester"] = ColorBlindTester.Render, // the admin's colour blindness test
+        ["Filterrific"] = Filterrific.Render, // the admin's atom filter editor
+        ["ChemRecipeDebug"] = ChemRecipeDebug.Render, // the admin's chemical reaction tester
         ["ForceEvent"] = ForceEvent.Render, // the admin's Trigger Event window
         ["CommandReport"] = CommandReport.Render, // the admin's Create Command Report window
         ["ShuttleManipulator"] = ShuttleManipulator.Render, // the admin's Shuttle Manipulator window

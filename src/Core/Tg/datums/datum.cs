@@ -189,7 +189,10 @@ public partial class datum
         _clear_signal_refs();
         //END: ECS SHIT
 
-        // tg: #ifndef DISABLE_DREAMLUAU ... #endif not translated (inactive in production)
+        // tg: #ifndef DISABLE_DREAMLUAU: the Lua states' userdata for this datum stand for nothing from now on (the vars list and the
+        // datum itself; the port has no vars list, the lists of an atom are plain C# objects that a script keeps alive)
+        if (!Dm.truthy(Dm.bitand(datum_flags, DF_STATIC_OBJECT)))
+            DreamLuau.clear_ref_userdata(this);
 
         return QDEL_HINT_QUEUE;
     }

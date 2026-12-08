@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Anomaly.Core.Luau</RootNamespace>
+    <AssemblyName>Anomaly.Core.Luau</AssemblyName>
+    <!-- The binding calls Luau's C API through function pointers and raw buffers (docs: native/luau). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Luau's VM and compiler as one native library per platform (tools/luau builds them). They are copied to the output of
+         every project that references this one, in the runtimes/<rid>/native layout NativeLibrary resolution looks in, and to
+         the publish folder. -->
+    <None Include="..\..\..\native\luau\win-x64\luau.dll" Condition="Exists('..\..\..\native\luau\win-x64\luau.dll')">
+      <Link>runtimes\win-x64\native\luau.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Pack>false</Pack>
+    </None>
+    <None Include="..\..\..\native\luau\linux-x64\libluau.so" Condition="Exists('..\..\..\native\luau\linux-x64\libluau.so')">
+      <Link>runtimes\linux-x64\native\libluau.so</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Pack>false</Pack>
+    </None>
+  </ItemGroup>
+</Project>

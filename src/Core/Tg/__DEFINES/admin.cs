@@ -65,6 +65,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/admin.dm:59  (gaps A1)
     public static string ADMIN_SMITE(object user) => Dm.text("(<a href='byond://?_src_=holder;[];adminsmite=[]'>SMITE</a>)", HrefToken(forceGlobal: TRUE), AdminLinkRef(user));
 
+    // tg: code/__DEFINES/admin.dm:73  (the Lua editor's link to the code of a log entry)
+    public static string ADMIN_LUAVIEW_CHUNK(object state, object log_index) => Dm.text("(<a href='byond://?_src_=holder;[];lua_state=[];log_index=[]'>VIEW CODE</a>)", HrefToken(forceGlobal: TRUE), REF(state), log_index);
+
     // tg: code/__DEFINES/admin.dm:51  (gaps A1b)
     public static string ADMIN_VV(object atom) => Dm.text("(<a href='byond://?_src_=vars;[];Vars=[]'>VV</a>)", HrefToken(forceGlobal: TRUE), REF(atom));
 

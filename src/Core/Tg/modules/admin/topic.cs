@@ -1048,6 +1048,30 @@ public partial class datum_admins : datum
                 await SSadmin_verbs.dynamic_invoke_verb(usr.client, typeof(datum_admin_verb_play_direct_mob_sound), S, M);
         }
 
+        // tg: code/modules/admin/topic.dm:1396  the VIEW CODE link of a Lua editor message: the editor on that state, at the chunk of the log entry
+        else if (Dm.truthy(href_list["lua_state"]))
+        {
+            if (!Dm.truthy(check_rights(R_DEBUG)))
+                return null;
+            var state_to_view = Dm.locate_ref(href_list["lua_state"]) as datum_lua_state;
+            if (state_to_view == null || QDELETED(state_to_view))
+                return null;
+            var editor = Dm.@new<datum_lua_editor>(state_to_view);
+            object log_index = href_list["log_index"];
+            if (Dm.truthy(log_index))
+                log_index = text2num(log_index);
+            if (Dm.isnum(log_index) && Dm.num(log_index) >= 1 && Dm.num(log_index) <= state_to_view.log.len)
+            {
+                DmList log_entry = state_to_view.log[log_index] as DmList;
+                if (Dm.truthy(log_entry["chunk"]))
+                {
+                    editor.force_view_chunk = log_entry["chunk"];
+                    editor.force_modal = "viewChunk";
+                }
+            }
+            await editor.ui_interact(usr);
+        }
+
         // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211  the statclick lines of a query in the stat panel (halt or run, delete, the list of all) as the links
         // of the line that starts it (the port has no stat panel), for the admins with the debug right
         else if (Dm.truthy(href_list["sdql2"]))

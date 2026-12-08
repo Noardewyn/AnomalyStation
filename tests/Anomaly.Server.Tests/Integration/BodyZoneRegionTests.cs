@@ -45,7 +45,9 @@ public class BodyZoneRegionTests(ITestOutputHelper output)
                 Assert.True(BodyZoneMap.LimbOf(zone(x, y)) == top(x, y), $"dir {dir} at {x},{y}: {zone(x, y)} where {top(x, y)} is drawn on top");
             HashSet<(int, int)> eyes = Where(zone, AimZone.Eyes), mouth = Where(zone, AimZone.Mouth), groin = Where(zone, AimZone.Groin);
             // the groin, in every frame: the chest's lowest four rows, tg's rows 10 to 13, wherever the chest is on top
-            Assert.Equal(Square(1, 32, TgGroinBottom, TgGroinTop).Where(p => top(p.Item1, p.Item2) == AimZone.Chest).ToHashSet(), groin);
+            // (a torso sprite may reach one row lower than tg's doll, as a male one's crotch pixel does: the four rows follow the chest's lowest row)
+            int chestBottom = Square(1, 32, 1, 32).Where(p => top(p.Item1, p.Item2) == AimZone.Chest).Min(p => p.Item2);
+            Assert.Equal(Square(1, 32, chestBottom, chestBottom + TgGroinTop - TgGroinBottom).Where(p => top(p.Item1, p.Item2) == AimZone.Chest).ToHashSet(), groin);
             if (dir is 1 or 2) // seen from the front or behind, tg's doll's columns too (from the side the hips reach either side of the arm)
                 Assert.All(groin, p => Assert.InRange(p.Item1, TgGroinLeft, TgGroinRight));
             switch (dir)

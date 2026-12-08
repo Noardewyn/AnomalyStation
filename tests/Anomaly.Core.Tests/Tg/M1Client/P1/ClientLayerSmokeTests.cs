@@ -73,6 +73,8 @@ public class ClientLayerSmokeTests
     public void SSinputAndSSverbManagerAreLiveSubsystemsAndAClientGetsTgsDefaultMovementKeys()
     {
         var room = new ClientRoom();
+        // the Master offsets each ticker's first fire by a random tick or two (master.dm:599-603), so give them a few
+        room.Step(6);
         room.In(() =>
         {
             Assert.True(Dm.truthy(SSinput.initialized));

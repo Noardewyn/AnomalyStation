@@ -352,6 +352,5 @@ public class SmokeListHelperTests
         using var w = new SmokeListsWorld();
         Assert.Throws<DmNotTranslatedException>(() => GlobalProcs.coords2turf(NewList(1f, 1f, 1f)));
         Assert.Throws<DmNotTranslatedException>(() => GlobalProcs.get_element_by_var(Dm.list(), "x", 1f));
-        Assert.Throws<DmNotTranslatedException>(() => GlobalProcs.kvpify_list(Dm.list()));
     }
 }

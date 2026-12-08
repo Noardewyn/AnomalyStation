@@ -4957,3 +4957,15 @@ AD13b made tg's SDQL2 queries live (the verb, the parser, the query datum, the w
 | `code/controllers/subsystem/statpanel.dm:143`, `code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211-1236` | the SDQL2 stat panel tab, `generate_stat` and the statclick objects (links in chat stand in, DV1054) | a running query | the stat panel | `modules/admin/verbs/SDQL2/SDQL_2.cs` |
 | `code/modules/admin/chat_commands.dm:99` | the TGS `sdql` chat command | TGS chat | TGS | (inert) |
 | `code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm` | `_link`, `_output`, `_winset`, `_winget`, `_animate_filter`, `_walk`, `_walk_away`, `_walk_rand`, `_walk_to`, `_walk_towards` (DV1055) | a query calling them | none | `modules/admin/verbs/SDQL2/SDQL_2_wrappers.cs` |
+
+## 297. The Lua editor (D362 AD13, D369, D370)
+
+AD13c made tg's Lua editor live on a native Luau build (SSlua, the Lua states, the editor window, tg's `lua/` library). What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/lua/lua_editor.dm:142`, `:171` | Open and Upload and Run, the file dialogs (DV1058) | the editor's File menu | the client's file input | `modules/admin/verbs/lua/lua_editor.cs` |
+| `code/controllers/subsystem/lua.dm:140-160` | `log_involved_runtime`, a runtime's Lua context in the runtime log | a runtime inside a proc a script called | none | `controllers/subsystem/lua.cs` |
+| `code/controllers/subsystem/garbage.dm:355` | the hard-delete clear of a datum's Lua references | `del()` | the hard delete | `controllers/subsystem/garbage.cs` |
+| `code/game/world.dm:519` | resetting the execution limit on a tick rate change | changing `tick_lag` | none (the tick rate is constant) | `game/world.cs` |
+| dreamluau `pointer.read`, `pointer.write`, static appearances | reading and writing through pointers (DV1057) | a script | none | `Infrastructure/DreamLuau/DreamLuauState.cs` |

@@ -350,6 +350,7 @@ public static class TguiInterfaces
         ["LightSpawn"] = LightSpawn.Render, // the admin's Spawn Light window
         ["LightController"] = LightController.Render, // the admin's light controller window
         ["ColorBlindTester"] = ColorBlindTester.Render, // the admin's colour blindness test
+        ["LuaEditor"] = LuaEditor.Render, // the admin's Lua editor
         ["Filterrific"] = Filterrific.Render, // the admin's atom filter editor
         ["ChemRecipeDebug"] = ChemRecipeDebug.Render, // the admin's chemical reaction tester
         ["ForceEvent"] = ForceEvent.Render, // the admin's Trigger Event window

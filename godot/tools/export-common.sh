@@ -101,6 +101,9 @@ copy_client_data() {
     cp -R "$tg/strings" "$1/tgstation/strings"
     rm -f "$1/tgstation/strings/cas_black.txt" "$1/tgstation/strings/cas_white.txt" # D343: CC BY-NC-SA 2.0, never mounted
     cp "$tg/config/blanks.json" "$tg/config/silicon_laws.txt" "$tg/config/robot_voices.json" "$tg/config/admin_nicknames.json" "$1/tgstation/config/"
+    # the Lua modules a script requires (the world mounts them like the strings)
+    mkdir -p "$1/tgstation/lua"
+    cp "$tg/lua/SS13.lua" "$tg/lua/SS13_base.lua" "$tg/lua/handler_group.lua" "$tg/lua/state.lua" "$tg/lua/timer.lua" "$1/tgstation/lua/"
     : > "$1/tgstation/tgstation.dme"
 }
 

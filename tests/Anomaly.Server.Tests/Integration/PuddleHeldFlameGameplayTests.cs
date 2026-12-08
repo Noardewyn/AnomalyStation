@@ -77,15 +77,17 @@ public class PuddleHeldFlameGameplayTests
         {
             heat = Dm.num(welder.get_temperature());
             before = Holder(puddle).chem_temp;
+            // The puddle's own SSobj step (DV955) fires every two seconds, wherever the master's first-fire offsets put it; held off
+            // here so the reading is tg's heating step alone.
+            STOP_PROCESSING(SSobj, puddle);
         }
         Assert.True(b.Player.Session.Click(On(puddle), ClickButton.Left, ClickModifiers.None));
         w.Run(2);
         using (w.World.Enter())
         {
-            float expected = MathF.Round(before + (heat - before) * 0.02f);
+            float expected = MathF.Floor(before + (heat - before) * 0.02f); // DM's round(A) drops the fraction
             _output.WriteLine($"welder at {heat} K: puddle {before} K -> {Holder(puddle).chem_temp} K (tg's step: {expected} K)");
-            // Within a degree: DV955 keeps moving the liquid toward the room's air between the reading and the click.
-            Assert.InRange(Holder(puddle).chem_temp, expected - 1, expected + 1);
+            Assert.Equal(expected, Holder(puddle).chem_temp, 0.01);
         }
         w.Run(Second);
         _output.WriteLine("balloons: " + string.Join(" | ", balloons));

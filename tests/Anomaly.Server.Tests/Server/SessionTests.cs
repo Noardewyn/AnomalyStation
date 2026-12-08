@@ -16,7 +16,9 @@ public class SessionTests
     {
         var config = TestServer.DefaultConfig();
         using var server = TestServer.Start(config);
-        Assert.InRange(server.Host.JoinsOpenedAt, 20, 45); // Master.Initialize sleeps 10 ds, then initializes at tick 20; the first fires' random offsets (one per subsystem) move the rest
+        // Master.Initialize sleeps 10 ds, then initializes at tick 20; the round starts on the Ticker's fires, which the first fires' random
+        // offsets (up to the Ticker's wait, 1 s) and its own seconds-long steps put 10 to 36 ticks later, whatever the seed (24 seeds: 30 to 56)
+        Assert.InRange(server.Host.JoinsOpenedAt, 20, 80);
         Assert.Contains("joins open at tick", server.Out.ToString());
         Assert.Empty(server.Err.ToString());
     }

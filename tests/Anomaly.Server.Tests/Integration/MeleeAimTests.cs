@@ -194,7 +194,9 @@ public class MeleeAimTests(ITestOutputHelper output)
         Assert.True(alice.Session.Click(new ClickTarget(TargetKind.Entity, bobMob.dm_id, 0, 0, 0, 16, 27, AimZone.Eyes), ClickButton.Left, ClickModifiers.None));
         w.Run(20);
         Assert.Equal(BODY_ZONE_PRECISE_EYES, In(w, () => aliceMob.zone_selected));
-        Assert.InRange(In(w, () => Dm.num(eyes.damage)), 2f, 4f); // eyestab.dm: apply_organ_damage(rand(2, 4))
+        // eyestab.dm: apply_organ_damage(rand(2, 4)); the eyes' own healing (organ on_life: healing_factor * maxHealth * 2 s, at most 0.25 with the
+        // owner's satiety, _organ.dm:195-198) may take one Life step off it within the second waited
+        Assert.InRange(In(w, () => Dm.num(eyes.damage)), 2f - 0.25f, 4f);
     }
 
     private static T In<T>(RealHeadlessWorld w, Func<T> f)

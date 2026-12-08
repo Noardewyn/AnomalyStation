@@ -12,6 +12,23 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD13c (the Lua editor)
+
+- **Done**: Luau 0.749 built natively (`tools/luau/`: a pinned, hash-checked fetch; CMake and Visual Studio on Windows, g++ in
+  WSL on Linux; `native/luau/` holds the two libraries and Luau's license; a small C shim exports `anomaly_free` and a
+  GC-safe timeout interrupt). `src/Core/Luau/` binds it; `Infrastructure/DreamLuau/` reimplements dreamluau from tg's README
+  (DV1057). SSlua, the Lua states, `_wrappers.dm`, `helpers.dm`, the Lua Editor verb and its tgui window; tg's `lua/` library
+  ships with the server and runs unchanged.
+- **Deferred**: not-translated section 297 (the file dialogs, `log_involved_runtime`, pointers).
+- **Unchecked**: nothing opened in the real client; the Linux library is smoke-tested in WSL only, never under the server's
+  tests; it needs glibc 2.38 or newer. Every script step goes through a managed interrupt, so loop-heavy scripts are slower than
+  raw Luau (not measured).
+- **Review** (opus, security and native safety): the timeout fallback installed `lua_error` as the interrupt, which the GC also
+  calls, so an error could be raised from C# host code (a longjmp across managed frames or an abort); killing or resuming a
+  task another task was running freed its live stack; host pushes over Luau's string and table bounds raised from callbacks and
+  bypassed the memory limit; the memory limit was on before `lua_resume`'s protected region; port-callable procs widened Advanced
+  ProcCall and SDQL2. All fixed and tested; the native libraries were rebuilt with the shim.
+
 ## 2026-12-08 — D369: slice AD13b (SDQL2)
 
 - **Done**: all of `SDQL_2.dm`, `SDQL_2_parser.dm` and `SDQL_2_wrappers.dm` but the stat panel and the client wrappers: the SDQL2

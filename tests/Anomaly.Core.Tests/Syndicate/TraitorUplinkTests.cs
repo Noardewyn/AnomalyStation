@@ -166,7 +166,9 @@ public class TraitorUplinkTests
 
         // buying C-4: 1 TC, the kaching, the C-4 in his free hand, the purchase in the log
         Act(r, bob, windowId, "buy", ("path", "/datum/uplink_item/explosives/c4"));
-        JsonElement after = Data(r, bob, out _);
+        // the uplink's own update: the traitor info window refreshes on its own and may have sent the newest message
+        r.Step(4);
+        JsonElement after = LastUpdate(Take(bob).Where(o => o.WindowId == windowId).ToList(), out _).GetProperty("data");
         Assert.Equal(19, after.GetProperty("telecrystals").GetDouble());
         Assert.Equal(1, after.GetProperty("purchased_items").GetDouble());
         Assert.Contains(r.In(() => Dm.each<object>(bob.held_items).ToList()), o => o is obj_item_grenade_c4);

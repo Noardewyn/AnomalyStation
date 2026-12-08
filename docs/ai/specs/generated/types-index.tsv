@@ -179,8 +179,8 @@ proc	/	add_image_to_clients	code/__HELPERS/game.dm:87	image_to_remove,show_to	ye
 proc	/	add_item_to_steal	code/game/gamemodes/objective_items.dm:3	source,type	yes	full	global
 proc	/	add_keybinding	code/_globalvars/lists/keybindings.dm:11	instance	no	-	global
 proc	/	add_leading	code/__HELPERS/text.dm:324	text,count,char	yes	full	global
-proc	/	add_lua_editor_variants	code/__HELPERS/_lists.dm:1236	values,variants,visited,path	yes	skeleton	global
-proc	/	add_lua_return_value_variants	code/__HELPERS/_lists.dm:1286	values,variants	yes	skeleton	global
+proc	/	add_lua_editor_variants	code/__HELPERS/_lists.dm:1236	values,variants,visited,path	yes	full	global
+proc	/	add_lua_return_value_variants	code/__HELPERS/_lists.dm:1286	values,variants	yes	full	global
 proc	/	add_messenger	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:9	messenger	yes	full	global
 proc	/	add_minimap_blip	code/modules/minimap/_minimap.dm:6	object,tag,icon_state,icon,large,layer	no	-	global
 proc	/	add_personality_mood_to_viewers	code/__HELPERS/mobs.dm:727	source,mood_key,personality_to_mood,range	yes	full	global
@@ -461,7 +461,7 @@ proc	/	deconstruct_block	code/datums/dna/dna.dm:674	value,values,blocksize	yes	f
 proc	/	deep_compare_list	code/__HELPERS/_lists.dm:1150	list_1,list_2	yes	full	global
 proc	/	deep_copy_list	code/__HELPERS/_lists.dm:892	inserted_list	yes	full	global
 proc	/	deep_copy_list_alt	code/__HELPERS/_lists.dm:911	inserted_list	yes	full	global
-proc	/	deep_copy_without_cycles	code/__HELPERS/_lists.dm:1298	values,visited	yes	skeleton	global
+proc	/	deep_copy_without_cycles	code/__HELPERS/_lists.dm:1298	values,visited	yes	full	global
 proc	/	default_starlight_color	code/game/turfs/open/space/space.dm:5		yes	full	global
 proc	/	default_starlight_power	code/game/turfs/open/space/space.dm:17		yes	full	global
 proc	/	default_starlight_range	code/game/turfs/open/space/space.dm:11		yes	full	global
@@ -975,7 +975,7 @@ proc	/	key_name_admin	code/__HELPERS/logging/_logging.dm:243	whom,include_name	y
 proc	/	key_name_and_tag	code/__HELPERS/logging/_logging.dm:246	whom,include_link,include_name	yes	full	global
 proc	/	keywords_lookup	code/modules/admin/verbs/adminhelp.dm:962	msg,external	yes	full	global
 proc	/	kick_clients_in_lobby	code/modules/admin/admin.dm:117	message,kick_only_afk	yes	full	global
-proc	/	kvpify_list	code/__HELPERS/_lists.dm:1120	target_list,depth,visited	yes	skeleton	global
+proc	/	kvpify_list	code/__HELPERS/_lists.dm:1120	target_list,depth,visited	yes	full	global
 proc	/	last_name	code/__HELPERS/names.dm:385	given_name	yes	full	global
 proc	/	lavaland_equipment_pressure_check	code/__HELPERS/game.dm:249	turf_to_check	yes	full	global
 proc	/	lawid_to_type	code/datums/ai_laws/ai_laws.dm:105	lawid	yes	full	global
@@ -1199,7 +1199,7 @@ proc	/	prefix_zeros_to_number	code/__HELPERS/maths.dm:246	number,max_zeros	no	-	
 proc	/	prepare_canvas_from_file	code/modules/modular_computers/file_system/programs/file_browser.dm:39	canvas,image_file,computer,width,height,x,y	yes	full	global
 proc	/	prepare_explosion_turfs	code/controllers/subsystem/explosions.dm:590	range,epicenter,protect_epicenter,explosion_direction,explosion_arc	yes	full	global
 proc	/	prepare_infuser_entries	code/game/machinery/dna_infuser/infuser_entry.dm:5		yes	full	global
-proc	/	prepare_lua_editor_list	code/__HELPERS/_lists.dm:1063	target_list,visited	yes	skeleton	global
+proc	/	prepare_lua_editor_list	code/__HELPERS/_lists.dm:1063	target_list,visited	yes	full	global
 proc	/	prepare_photo_from_file	code/modules/modular_computers/file_system/programs/file_browser.dm:66	photo,image_file,computer,width,height,x,y	yes	full	global
 proc	/	prepare_screentip_context_icons	code/datums/screentips/screentips.dm:6		yes	full	global
 proc	/	present_picker	code/datums/browser.dm:323	user,message,title,button_1,button_2,button_3,steal_focus,timeout,values,input_type,width,height,slide_color	no	-	global
@@ -1589,7 +1589,7 @@ proc	/	warning	code/__HELPERS/logging/_logging.dm:3	msg	yes	full	global
 proc	/	wave_filter	code/__HELPERS/filters.dm:328	x,y,size,offset,flags	yes	full	global
 proc	/	weakref_filter_list	code/__HELPERS/weakref.dm:5	things,refs	yes	full	global
 proc	/	weakref_filter_list_reverse	code/__HELPERS/weakref.dm:26	things,refs	yes	full	global
-proc	/	weakrefify_list	code/__HELPERS/_lists.dm:1179	target_list,visited	yes	skeleton	global
+proc	/	weakrefify_list	code/__HELPERS/_lists.dm:1179	target_list,visited	yes	full	global
 proc	/	wear_female_version	code/modules/mob/living/carbon/human/human_update_icons.dm:440	icon_state,icon_file_path,icon,type,greyscale_colors,bodyshape	yes	deferred	global
 proc	/	web_sound	code/modules/admin/verbs/playsound.dm:70	user,input,credit	no	-	global
 proc	/	weekday_to_iso	code/__HELPERS/time.dm:27	ddd	yes	full	global
@@ -5031,8 +5031,8 @@ type	/datum/admin_verb/spawn_obj_as_mob	/datum/admin_verb	code/modules/admin/ver
 proc	/datum/admin_verb/spawn_obj_as_mob	__avd_do_verb	code/modules/admin/verbs/spawnobjasmob.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/sprite_auditor	/datum/admin_verb	code/modules/admin/verbs/sprite_auditor.dm:38	inert	datum_admin_verb_sprite_auditor	0	0
 proc	/datum/admin_verb/sprite_auditor	__avd_do_verb	code/modules/admin/verbs/sprite_auditor.dm:38	user,structured_args	no	-	proc
-type	/datum/admin_verb/lua_editor	/datum/admin_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	inert	datum_admin_verb_lua_editor	0	0
-proc	/datum/admin_verb/lua_editor	__avd_do_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	user,structured_args	no	-	proc
+type	/datum/admin_verb/lua_editor	/datum/admin_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	live	datum_admin_verb_lua_editor	1	0
+proc	/datum/admin_verb/lua_editor	__avd_do_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	user,structured_args	yes	full	proc
 type	/datum/admin_verb/sdql2_query	/datum/admin_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	live	datum_admin_verb_sdql2_query	1	0
 proc	/datum/admin_verb/sdql2_query	__avd_do_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	user,structured_args	yes	full	proc
 type	/datum/admin_verb/mark_datum	/datum/admin_verb	code/modules/admin/view_variables/mark_datum.dm:13	live	datum_admin_verb_mark_datum	1	0

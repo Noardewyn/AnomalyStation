@@ -30,5 +30,7 @@
     <ProjectReference Include="..\Kernel\Anomaly.Core.Kernel.csproj" />
     <!-- M2: the motion core (the locomotion bridge in Infrastructure/Locomotion steps capsules with it). -->
     <ProjectReference Include="..\Motion\Anomaly.Core.Motion.csproj" />
+    <!-- The admin Lua editor's Luau binding and its native libraries. -->
+    <ProjectReference Include="..\Luau\Anomaly.Core.Luau.csproj" />
   </ItemGroup>
 </Project>

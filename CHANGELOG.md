@@ -32,6 +32,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's debug windows: Spawn Light and the light controller, colour-blind test, Event Logger, Filterrific, chem recipe tester, path test.
 - Admins get tg's Advanced ProcCall, Atom ProcCall, View Variables' Call Proc and Add/Remove Component, and build mode's proc call mode.
 - Admins get tg's SDQL2 queries (SELECT, UPDATE, CALL, DELETE over the world), with halt, run and delete links in chat.
+- Admins get tg's Lua editor: Luau scripts that react to signals, run on timers and call tg's procs, with tg's SS13 library.
 
 ### Fixed
 

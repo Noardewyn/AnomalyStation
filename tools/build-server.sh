@@ -9,7 +9,8 @@
 # (server.txt with REALTIME on, BIND_ADDRESS 0.0.0.0 and MAP metastation, a LAN or internet server: players' dev commands are then off unless DEV_COMMANDS 1
 # or an admin types them; tg's admins.txt and admin_ranks.txt, where the host names the admins; tg's dynamic.toml), maps/,
 # godot/assets/models/models.json, godot/assets/tg/sound/index.json, CHANGELOG.md (the changelog window), and tgstation/strings/ with tgstation/config/blanks.json, silicon_laws.txt, robot_voices.json and admin_nicknames.json
-# (tg's name lists and the two config files, TgStrings; tgstation.dme marks the folder).
+# (tg's name lists and the two config files, TgStrings; tgstation.dme marks the folder) and tgstation/lua/ (the admin Lua editor's library).
+# The Luau library of the Lua editor (runtimes/<rid>/native/) comes with the publish for win-x64 and linux-x64; a server for another platform has no Lua editor.
 # run-server.cmd (Windows) and run-server.sh (macOS, Linux) start it from its folder; their arguments go to the server (--map metastation, --port 7778, ...).
 set -eu
 
@@ -42,6 +43,10 @@ rm -f "$out"/*.pdb
 exe=Anomaly.Server
 case "$rid" in win-*) exe=Anomaly.Server.exe ;; esac
 test -s "$out/$exe" || { echo "build-server: $exe is missing from $out" >&2; exit 1; }
+case "$rid" in
+    win-x64) test -s "$out/runtimes/win-x64/native/luau.dll" || { echo "build-server: runtimes/win-x64/native/luau.dll is missing from $out" >&2; exit 1; } ;;
+    linux-x64) test -s "$out/runtimes/linux-x64/native/libluau.so" || { echo "build-server: runtimes/linux-x64/native/libluau.so is missing from $out" >&2; exit 1; } ;;
+esac
 
 echo "== the server's data"
 mkdir -p "$out/config" "$out/godot/assets/models" "$out/godot/assets/tg/sound" "$out/tgstation"
@@ -58,6 +63,9 @@ rm -f "$out/tgstation/strings/cas_black.txt" "$out/tgstation/strings/cas_white.t
 # the two tg config files TgStrings mounts with the strings (the photocopier's forms, the custom AI law board's default laws)
 mkdir -p "$out/tgstation/config"
 cp "$tg/config/blanks.json" "$tg/config/silicon_laws.txt" "$tg/config/robot_voices.json" "$tg/config/admin_nicknames.json" "$out/tgstation/config/"
+# the Lua modules a script requires (the world mounts them like the strings)
+mkdir -p "$out/tgstation/lua"
+cp "$tg/lua/SS13.lua" "$tg/lua/SS13_base.lua" "$tg/lua/handler_group.lua" "$tg/lua/state.lua" "$tg/lua/timer.lua" "$out/tgstation/lua/"
 : > "$out/tgstation/tgstation.dme"
 
 # cmd misreads a batch file with bare LF line ends (%~dp0 among others): CRLF.

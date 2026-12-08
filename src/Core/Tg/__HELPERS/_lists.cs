@@ -1581,8 +1581,78 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/_lists.dm:1063
     public static object prepare_lua_editor_list(DmList target_list = null, DmList visited = null)
     {
-        Dm.NotTranslated("code/__HELPERS/_lists.dm:1063", "prepare_lua_editor_list: a helper of the Lua editor only (modules/admin/verbs/lua; the DREAMLUAU admin scripting is not ported, rules 1.7, 13); it also needs CHECK_TICK (the MC) and compares ref() of any value, which the port's ref() rejects for text and numbers (object-model.md section 3)");
-        return default;
+        if (!Dm.truthy(visited))
+            visited = Dm.list();
+        DmList ret = Dm.list();
+        visited[target_list] = ret;
+        DmList duplicate_keys = Dm.list();
+        for (float i = 1, i__end = target_list.len; i <= i__end; i++)
+        {
+            object key = target_list[i];
+            object new_key = key;
+            if (isweakref(key))
+            {
+                datum_weakref @ref = key as datum_weakref;
+                new_key = Dm.truthy(@ref.resolve()) ? @ref.resolve() : "null weakref";
+            }
+            else if (Dm.eq(key, world))
+            {
+                new_key = world.name;
+            }
+            else if (is_lua_global_ref(key))
+            {
+                new_key = "global";
+            }
+            else if (islist(key))
+            {
+                if (Dm.truthy(visited[key]))
+                    new_key = visited[key];
+                else
+                    new_key = prepare_lua_editor_list(key as DmList, visited);
+            }
+            object value = null;
+            if (key != null && !isnum(key))
+                value = target_list[key];
+            if (isweakref(value))
+            {
+                datum_weakref @ref = value as datum_weakref;
+                value = Dm.truthy(@ref.resolve()) ? @ref.resolve() : "null weakref";
+            }
+            if (Dm.eq(value, world))
+            {
+                value = "world";
+            }
+            else if (is_lua_global_ref(value))
+            {
+                value = "global";
+            }
+            else if (islist(value))
+            {
+                if (Dm.truthy(visited[value]))
+                    value = visited[value];
+                else
+                    value = prepare_lua_editor_list(value as DmList, visited);
+            }
+            DmList to_add = Dm.list();
+            if (value != null)
+            {
+                object final_key = new_key;
+                while (Dm.truthy(duplicate_keys[final_key]))
+                {
+                    duplicate_keys[new_key] = Dm.num(duplicate_keys[new_key]) + 1;
+                    final_key = Dm.text("[] ([])", new_key, duplicate_keys[new_key]);
+                }
+                duplicate_keys[final_key] = 1;
+                to_add[final_key] = value;
+            }
+            else
+            {
+                to_add.Add(Dm.list(new_key));
+            }
+            ret.Add(to_add);
+            // CHECK_TICK: the port's tick usage is virtual (DV33), so the loop never yields
+        }
+        return ret;
     }
 
     /**
@@ -1594,8 +1664,38 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/_lists.dm:1120
     public static object kvpify_list(DmList target_list = null, float? depth = null, DmList visited = null)
     {
-        Dm.NotTranslated("code/__HELPERS/_lists.dm:1120", "kvpify_list: a helper of the Lua editor only (modules/admin/verbs/lua, not ported: rules 1.7, 13); it also needs CHECK_TICK (__DEFINES/_tick.dm, the MC of the controller wave)");
-        return default;
+        depth ??= INFINITY;
+        if (!Dm.truthy(visited))
+            visited = Dm.list();
+        DmList ret = Dm.list();
+        visited[target_list] = ret;
+        for (float i = 1, i__end = target_list.len; i <= i__end; i++)
+        {
+            object key = target_list[i];
+            object new_key = key;
+            if (islist(key) && Dm.truthy(depth))
+            {
+                if (Dm.truthy(visited[key]))
+                    new_key = visited[key];
+                else
+                    new_key = kvpify_list(key as DmList, depth - 1, visited);
+            }
+            object value = null;
+            if (key != null && !isnum(key))
+                value = target_list[key];
+            if (islist(value) && Dm.truthy(depth))
+            {
+                if (Dm.truthy(visited[value]))
+                    value = visited[value];
+                else
+                    value = kvpify_list(value as DmList, depth - 1, visited);
+            }
+            if (value != null)
+                ret.Add(Dm.list(Dm.list(Dm.kv("key", new_key), Dm.kv("value", value))));
+            else
+                ret.Add(Dm.list(Dm.list(Dm.kv("key", i), Dm.kv("value", new_key))));
+        }
+        return ret;
     }
 
     /// Compares 2 lists, returns TRUE if they are the same
@@ -1646,8 +1746,46 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/_lists.dm:1179
     public static object weakrefify_list(DmList target_list = null, DmList visited = null)
     {
-        Dm.NotTranslated("code/__HELPERS/_lists.dm:1179", "weakrefify_list: a helper of the Lua state only (modules/admin/verbs/lua, not ported: rules 1.7, 13); it also needs CHECK_TICK (the MC of the controller wave)");
-        return default;
+        if (!Dm.truthy(visited))
+            visited = Dm.list();
+        DmList ret = Dm.list();
+        visited[target_list] = ret;
+        for (float i = 1, i__end = target_list.len; i <= i__end; i++)
+        {
+            object key = target_list[i];
+            object new_key = key;
+            if (isdatum(key))
+            {
+                new_key = WEAKREF(key as datum);
+            }
+            else if (islist(key))
+            {
+                if (Dm.truthy(visited.Find(key)))
+                    new_key = visited[key];
+                else
+                    new_key = weakrefify_list(key as DmList, visited);
+            }
+            object value = null;
+            if (key != null && !isnum(key))
+                value = target_list[key];
+            if (isdatum(value))
+            {
+                value = WEAKREF(value as datum);
+            }
+            else if (islist(value))
+            {
+                if (Dm.truthy(visited[value]))
+                    value = visited[value];
+                else
+                    value = weakrefify_list(value as DmList, visited);
+            }
+            DmList to_add = Dm.list(new_key);
+            if (value != null)
+                to_add[new_key] = value;
+            ret.Add(to_add);
+            // CHECK_TICK: the port's tick usage is virtual (DV33), so the loop never yields
+        }
+        return ret;
     }
 
     /// Runtimes if the passed in list is not sorted
@@ -1685,20 +1823,157 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/_lists.dm:1236
     public static void add_lua_editor_variants(DmList values = null, DmList variants = null, DmList visited = null, string path = null)
     {
-        Dm.NotTranslated("code/__HELPERS/_lists.dm:1236", "add_lua_editor_variants: a helper of the Lua state only (modules/admin/verbs/lua, not ported: rules 1.7, 13); it also needs CHECK_TICK (the MC) and compares ref() of any value, which the port's ref() rejects for text and numbers (object-model.md section 3)");
+        path ??= "";
+        if (!islist(visited))
+        {
+            visited = Dm.list();
+            visited[values] = "[]";
+        }
+        if (!islist(values) || !islist(variants))
+            return;
+        if (values.len != variants.len)
+            throw Dm.CRASH("values and variants must be the same length", "code/__HELPERS/_lists.dm", 1243);
+        for (float i = 1, i__end = variants.len; i <= i__end; i++)
+        {
+            object pair_object = variants[i];
+            bool pair_modified = false;
+            if (pair_object == null)
+                pair_object = Dm.list("key", "value");
+            DmList pair = pair_object as DmList;
+            object key = values[i];
+            if (islist(key))
+            {
+                if (Dm.truthy(visited[key]))
+                {
+                    pair["key"] = Dm.list("cycle", visited[key]);
+                }
+                else
+                {
+                    DmList key_variants = pair["key"] as DmList;
+                    string new_path = path + Dm.text("\\[[], \"key\"\\],", i);
+                    visited[key] = new_path;
+                    add_lua_editor_variants(key as DmList, key_variants, visited, new_path);
+                    visited.Remove(key);
+                    pair["key"] = Dm.list("list", key_variants);
+                }
+                pair_modified = true;
+            }
+            else if (isdatum(key) || Dm.eq(key, world) || is_lua_global_ref(key))
+            {
+                pair["key"] = Dm.list("ref", lua_editor_ref(key));
+                pair_modified = true;
+            }
+            object value = null;
+            if (key != null && !isnum(key))
+                value = values[key];
+            if (islist(value))
+            {
+                if (Dm.truthy(visited[value]))
+                {
+                    pair["value"] = Dm.list("cycle", visited[value]);
+                }
+                else
+                {
+                    DmList value_variants = pair["value"] as DmList;
+                    string new_path = path + Dm.text("\\[[], \"value\"\\],", i);
+                    visited[value] = new_path;
+                    add_lua_editor_variants(value as DmList, value_variants, visited, new_path);
+                    visited.Remove(value);
+                    pair["value"] = Dm.list("list", value_variants);
+                }
+                pair_modified = true;
+            }
+            else if (isdatum(value) || Dm.eq(value, world) || is_lua_global_ref(value))
+            {
+                pair["value"] = Dm.list("ref", lua_editor_ref(value));
+                pair_modified = true;
+            }
+            if (pair_modified && !Dm.eq(pair, variants[i]))
+                variants[i] = pair;
+            // CHECK_TICK: the port's tick usage is virtual (DV33), so the loop never yields
+        }
     }
+
+    /// <summary>tg's <c>ref(thing)</c> of a datum, the world or the global holder, as the Lua editor shows it (REF has no text or number form in the port).</summary>
+    public static string lua_editor_ref(object thing) => is_lua_global_ref(thing) ? "[0xe000001]" : Dm.str(REF(thing));
+
+    /// <summary>tg's <c>ref(thing) == "\[0xe000001\]"</c>: whether the value is the global holder a Lua state calls <c>dm.global_vars</c>.</summary>
+    public static bool is_lua_global_ref(object thing) => thing is LuaGlobalRef;
 
     // tg: code/__HELPERS/_lists.dm:1286
     public static void add_lua_return_value_variants(DmList values = null, DmList variants = null)
     {
-        Dm.NotTranslated("code/__HELPERS/_lists.dm:1286", "add_lua_return_value_variants: a helper of the Lua state only (modules/admin/verbs/lua, not ported: rules 1.7, 13); it compares ref() of any value, which the port's ref() rejects for text and numbers (object-model.md section 3)");
+        if (!islist(values) || !islist(variants))
+            return;
+        if (values.len != variants.len)
+            throw Dm.CRASH("values and variants must be the same length", "code/__HELPERS/_lists.dm", 1290);
+        for (float i = 1, i__end = values.len; i <= i__end; i++)
+        {
+            object value = values[i];
+            if (islist(value))
+                add_lua_editor_variants(value as DmList, variants[i] as DmList);
+            else if (isdatum(value) || Dm.eq(value, world) || is_lua_global_ref(value))
+                variants[i] = Dm.list("ref", lua_editor_ref(value));
+        }
     }
 
     // tg: code/__HELPERS/_lists.dm:1298
     public static object deep_copy_without_cycles(object values = null, DmList visited = null)
     {
-        Dm.NotTranslated("code/__HELPERS/_lists.dm:1298", "deep_copy_without_cycles: a helper of the Lua editor only (modules/admin/verbs/lua, not ported: rules 1.7, 13); it also needs CHECK_TICK (__DEFINES/_tick.dm, the MC of the controller wave)");
-        return default;
+        if (!islist(visited))
+            visited = Dm.list();
+        if (!islist(values))
+            return values;
+        DmList source = values as DmList;
+        DmList ret = Dm.list();
+        float cycle_count = 0;
+        visited[source] = TRUE;
+        for (float i = 1, i__end = source.len; i <= i__end; i++)
+        {
+            object key = source[i];
+            object out_key = key;
+            if (islist(key))
+            {
+                if (Dm.truthy(visited[key]))
+                {
+                    do
+                    {
+                        out_key = Dm.text("\\[cyclical reference[]\\]",Dm.truthy(cycle_count) ? " (i)" : "");
+                        cycle_count++;
+                    }
+                    while (Dm.truthy(source.Find(out_key)));
+                }
+                else
+                {
+                    visited[key] = TRUE;
+                    out_key = deep_copy_without_cycles(key, visited);
+                    visited.Remove(key);
+                }
+            }
+            object value = null;
+            if (key != null && !isnum(key))
+                value = source[key];
+            object out_value = value;
+            if (islist(value))
+            {
+                if (Dm.truthy(visited[value]))
+                {
+                    out_value = "[cyclical reference]";
+                }
+                else
+                {
+                    visited[value] = TRUE;
+                    out_value = deep_copy_without_cycles(value, visited);
+                    visited.Remove(value);
+                }
+            }
+            DmList to_add = Dm.list(out_key);
+            if (out_value != null)
+                to_add[out_key] = out_value;
+            ret.Add(to_add);
+            // CHECK_TICK: the port's tick usage is virtual (DV33), so the loop never yields
+        }
+        return ret;
     }
 
     /**
@@ -1720,23 +1995,23 @@ public static partial class GlobalProcs
             if (!islist(variants))
                 continue;
             object key = return_values[i];
-            if (Dm.truthy(((DmList)pair)["key"]))
+            if (Dm.truthy((pair as DmList)?["key"]))
             {
-                if (!islist(((DmList)pair)["key"]))
+                if (!islist((pair as DmList)?["key"]))
                 {
                     return_values[i] = null;
                     continue;
                 }
-                remove_non_dm_variants(key as DmList, ((DmList)pair)["key"] as DmList, visited);
+                remove_non_dm_variants(key as DmList, (pair as DmList)?["key"] as DmList, visited);
             }
-            if (Dm.truthy(((DmList)pair)["value"]))
+            if (Dm.truthy((pair as DmList)?["value"]))
             {
-                if (!islist(((DmList)pair)["value"]))
+                if (!islist((pair as DmList)?["value"]))
                 {
                     return_values[key] = null;
                     continue;
                 }
-                remove_non_dm_variants(return_values[key] as DmList, ((DmList)pair)["value"] as DmList, visited);
+                remove_non_dm_variants(return_values[key] as DmList, (pair as DmList)?["value"] as DmList, visited);
             }
         }
     }

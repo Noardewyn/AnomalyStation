@@ -52,11 +52,13 @@ public class WallSlideGameplayTests(ITestOutputHelper output)
             Waiting.NoSleep(me.forceMove(locate(6, 10, 1)));
         }
         w.Run(Second);
-        // the network's latency draws come in send order, so the join's messages (they grow with every window and type the port adds)
-        // would move which frames arrive late: the schedule is pinned from here
-        w.Network.Reseed(5);
+        // the network's latency draws come in send order, so the number of messages sent so far (the join's, and every tick's snapshot,
+        // which moves with whatever the world does in a tick) would move which frames arrive late: the schedule is pinned before every tick
+        // below, so a tick's draws depend on the tick alone. Only some schedules keep a varying latency to one
+        // correction a key change; a late first frame that is stood in for k ticks costs k corrections.
         var before = p.Counters;
         var trace = new List<string>();
+        int legNo = 0;
         double east = -Math.PI / 2;
         // the view turned from east toward north by the angle; W runs into the wall at that angle, then W+A and W+D press it diagonally
         (MoveKeys Keys, double Yaw, int Ticks)[] legs =
@@ -71,8 +73,10 @@ public class WallSlideGameplayTests(ITestOutputHelper output)
         {
             p.Keys = keys;
             p.Yaw = yaw;
+            legNo++;
             for (int t = 0; t < ticks; t++)
             {
+                w.Network.Reseed(5UL * 1000003UL + (ulong)(legNo * 1000 + t));
                 w.Run(1);
                 MotionState s = w.ServerState(p);
                 MotionState c = p.Session.Prediction.Predicted;

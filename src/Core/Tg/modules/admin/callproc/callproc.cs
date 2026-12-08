@@ -167,7 +167,7 @@ public static class AdminProcs
         if (!IsValidName(plain))
             return false;
         bool global = receiver == null || receiver is string || name.TrimStart().StartsWith("/proc/", StringComparison.Ordinal);
-        if (global ? !DmProcNames.Global.Contains(plain) : !DefinedOnChain(receiver.GetType(), plain))
+        if (global ? !DmProcNames.Global.Contains(plain) : !DefinedOnChain(receiver.GetType(), plain) && !PortProc(receiver.GetType(), plain))
             return false;
         string ns = Dm.proc_owner(global ? null : receiver, plain)?.Namespace;
         return ns == "Anomaly.Core.Tg" || (ns != null && ns.StartsWith("Anomaly.Core.Tg.", StringComparison.Ordinal));
@@ -190,6 +190,31 @@ public static class AdminProcs
                     return true;
             }
             return false;
+        }
+        return false;
+    }
+
+    // DEVIATION(DV1061): tg compiles the Lua editor's types only with dreamluau, so tg's list of procs lacks the procs of the three types
+    // the Lua library calls (the state, the editor, the subsystem). Their [DmCallable] procs are the ones reachable by name, and only on
+    // those types: no other port type opens its methods to a call by name. Computed once from the types alone.
+    private static readonly FrozenDictionary<Type, FrozenSet<string>> s_luaProcs = new[]
+    {
+        typeof(datum_lua_state), typeof(datum_lua_editor), typeof(datum_controller_subsystem_lua),
+    }.ToFrozenDictionary(t => t, t => t.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+        .Where(m => m.IsDefined(typeof(DmCallableAttribute), inherit: false) && !m.Name.StartsWith("dm_", StringComparison.Ordinal) && !m.Name.Contains("__", StringComparison.Ordinal))
+        .Select(m => m.Name)
+        .ToFrozenSet(StringComparer.Ordinal));
+
+    // Whether the name is a [DmCallable] proc of the Lua type that is the receiver's type or its parent, stopping at the first type tg lists.
+    private static bool PortProc(Type type, string plain)
+    {
+        for (Type t = type; t != null; t = t.BaseType)
+        {
+            if (s_luaProcs.TryGetValue(t, out FrozenSet<string> names))
+                return names.Contains(plain);
+            string path = t.GetCustomAttribute<DmPathAttribute>(inherit: false)?.Path;
+            if (path != null && s_typeIndex.ContainsKey(path))
+                return false;
         }
         return false;
     }

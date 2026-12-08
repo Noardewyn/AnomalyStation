@@ -4212,9 +4212,9 @@ public partial class datum_admin_verb_sprite_auditor : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/lua/lua_editor.dm:285
-[DmPath("/datum/admin_verb/lua_editor"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_lua_editor : datum_admin_verb
+// tg: code/modules/admin/verbs/lua/lua_editor.dm:285 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/lua_editor")]
+public partial class datum_admin_verb_lua_editor
 {
     // tg: code/modules/admin/verbs/lua/lua_editor.dm:285
     public datum_admin_verb_lua_editor()

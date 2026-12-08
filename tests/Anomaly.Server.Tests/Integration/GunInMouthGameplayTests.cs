@@ -137,7 +137,10 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         Assert.Contains(r.BobTexts, t => t.Contains($"{r.A} points", StringComparison.Ordinal) && t.Contains("at your head, ready to pull the trigger...", StringComparison.Ordinal));
         Assert.Equal(1f, In(w, () => r.Gun.fire_cd));
         float head = Burn(w, r.BobMob, BODY_ZONE_HEAD); // the head now (the ordinary shot's burn)
-        w.Run(10 * Second); // 11 seconds in
+        // tg's do_after scales its delay by the user's action slowdown (timed_actions.dm:50), which a good mood lowers (sanity_component): the
+        // 12 seconds are 12 * that; stop half a second short of the end
+        float slowdown = In(w, () => Dm.num(r.AliceMob.cached_multiplicative_actions_slowdown));
+        w.Run((int)MathF.Round(12 * Second * slowdown) - Second - Second / 2);
         Assert.Equal(head, Burn(w, r.BobMob, BODY_ZONE_HEAD));
         Assert.DoesNotContain(r.AliceTexts, t => t.Contains("pulls the trigger", StringComparison.Ordinal));
 

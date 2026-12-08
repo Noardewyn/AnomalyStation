@@ -151,6 +151,10 @@ public sealed partial class ServerHost
                 _realtimeStart = DmWorldState.Of(World).RealtimeStart + World.Time;
         }
 
+        // The old world's Lua states hold native memory the collector does not see.
+        if (!_config.Empty)
+            DreamLuau.CloseAll(World);
+
         // The host's state of the old world.
         _queue.Clear();
         _due.Clear();

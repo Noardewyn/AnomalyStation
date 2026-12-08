@@ -154,7 +154,9 @@ public static class TgStrings
         // the voice gizmos' words (research/gizmo/gizmo_voice.dm:2, GLOBAL_LIST_INIT through world.file2list)
         "strings/gizmo_words.txt",
         // the title screen turf's splashes (turfs/closed/indestructible.dm:97, through strings(): SPLASH_FILE)
-        "strings/splashes.json"
+        "strings/splashes.json",
+        // the admin Lua editor's library (SSlua's scripts require these; DreamLuauHost.ModuleSource reads them from the world's files)
+        "lua/SS13.lua", "lua/SS13_base.lua", "lua/handler_group.lua", "lua/state.lua", "lua/timer.lua"
     ).AddRange(GeneticsFiles).AddRange(CardFiles).AddRange(AdventureFiles);
 
 

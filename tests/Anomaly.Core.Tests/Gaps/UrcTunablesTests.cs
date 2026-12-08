@@ -254,7 +254,7 @@ public class UrcTunablesTests
             Urc("puddle.big_icon_units", "40");
             var p = Puddle(4, (typeof(datum_reagent_consumable_orangejuice), 30));
             Waiting.NoSleep(p.update_puddle());
-            Assert.Equal("hitsplatter1", p.icon_state);
+            Assert.Equal("floor7", p.icon_state);
 
             Urc("reset", "puddle.big_icon_units");
             Waiting.NoSleep(p.update_puddle());

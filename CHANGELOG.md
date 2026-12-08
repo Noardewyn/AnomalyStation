@@ -17,6 +17,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Small spilled-liquid puddles no longer twitch with a looping splash animation; they lie still on the floor.
 - Produce, seed packets and other items in a bag or storage look the same in every cell instead of each sitting at a random offset.
 - Drifting off the station's edge into the next space level no longer stops you dead on arrival; the drift carries on as in tg.
 - The bitrunning, mining and kitchen order consoles show their list of goods under the tabs and fit their window.

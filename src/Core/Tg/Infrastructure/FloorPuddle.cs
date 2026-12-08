@@ -530,7 +530,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
         name = "puddle";
         desc = "A shallow patch of spilled liquid.";
         icon = Dm.resource("icons/effects/blood.dmi"); // tg has no liquid puddle sprite; the splatter is tinted by its contents
-        icon_state = "hitsplatter1";
+        icon_state = "floor7"; // a still splatter: tg's hitsplatter states animate a droplet in flight
         mouse_opacity = MOUSE_OPACITY_ICON;
     }
 
@@ -703,7 +703,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
             qdel(this);
             return;
         }
-        icon_state = pool.total_volume >= UrcTunables.PuddleBigIconUnits.Value ? "floor1" : "hitsplatter1";
+        icon_state = pool.total_volume >= UrcTunables.PuddleBigIconUnits.Value ? "floor1" : "floor7";
         color = mix_color_from_reagents(pool.reagent_list);
         update_appearance();
     }

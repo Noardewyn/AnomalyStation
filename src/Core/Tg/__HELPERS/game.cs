@@ -162,6 +162,7 @@ public static partial class GlobalProcs
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(steady_image_expire), C, source, images), Math.Max(duration, SSobj.wait + 5), TIMER_CLIENT_TIME, file: "code/__HELPERS/game.dm", line: 106);
     }
 
+    [DmCallable]
     public static void steady_image_expire(client C, string source, DmList images)
     {
         if (C == null || !C.dm_steady_images.TryGetValue(source, out DmList current) || !ReferenceEquals(current, images))

@@ -183,6 +183,7 @@ public static class MapEditSeam
 internal class MapEditListener : datum
 {
     [SignalHandler]
+    [DmCallable]
     public virtual object on_atom_initialized(datum source = null, object created = null)
     {
         // DEVIATION(DV504): tg hides a landmark from everyone (INVISIBILITY_ABSTRACT); the map editor shows it where the map has it, and hides

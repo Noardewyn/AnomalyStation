@@ -149,6 +149,7 @@ public partial class datum_controller_subsystem_pai : datum_controller_subsystem
     }
 
     // tg: code/controllers/subsystem/pai.dm:109  VARSET_CALLBACK(src, submit_spam, FALSE)
+    [DmCallable]
     public virtual void reset_submit_spam() => submit_spam = FALSE;
 
     /**

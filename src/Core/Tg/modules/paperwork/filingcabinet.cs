@@ -174,6 +174,7 @@ public partial class obj_structure_filingcabinet : obj_structure
     }
 
     /// VARSET_CALLBACK(src, icon_state, value)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for this var.
+    [DmCallable]
     public virtual void icon_state__varset(object var_value = null)
     {
         icon_state = var_value as string;

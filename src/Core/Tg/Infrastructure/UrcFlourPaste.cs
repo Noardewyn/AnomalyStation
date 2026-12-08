@@ -99,6 +99,7 @@ public partial class datum_component_urc_paste_coat : datum_component
         return null;
     }
 
+    [DmCallable]
     public void start_timer()
     {
         if (timer != null)
@@ -106,6 +107,7 @@ public partial class datum_component_urc_paste_coat : datum_component
         timer = _addtimer(Dm.@new<datum_callback>(this, nameof(wear_off)), UrcTunables.PasteStickySeconds.Value * SECONDS, TIMER_STOPPABLE);
     }
 
+    [DmCallable]
     public void wear_off()
     {
         var item = (obj_item)parent;

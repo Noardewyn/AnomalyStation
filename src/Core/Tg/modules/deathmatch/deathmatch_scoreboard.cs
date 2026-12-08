@@ -69,6 +69,7 @@ public partial class datum_deathmatch_scoreboard : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual void on_mob_created(datum source = null, mob created = null)
     {
         if (created is mob_living living)
@@ -76,6 +77,7 @@ public partial class datum_deathmatch_scoreboard : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual void on_mob_gone(datum source = null)
     {
         if (source is mob_living living)
@@ -84,6 +86,7 @@ public partial class datum_deathmatch_scoreboard : datum
 
     // A projectile's hit: its firer (atom_act's bullet_act sends it before the damage).
     [SignalHandler]
+    [DmCallable]
     public virtual void on_bullet_act(atom source = null, obj_projectile proj = null)
     {
         if (source is mob_living living && AttackerCkey(proj?.firer) is string ckey)
@@ -92,6 +95,7 @@ public partial class datum_deathmatch_scoreboard : datum
 
     // Any damage: tg's lastattackerckey of a melee or unarmed hit, set just before; taken and cleared, so a later fall or fire is no hit.
     [SignalHandler]
+    [DmCallable]
     public virtual void on_damage(mob_living source = null)
     {
         if (source == null || source.lastattackerckey is not string ckey || ckey.Length == 0)
@@ -102,6 +106,7 @@ public partial class datum_deathmatch_scoreboard : datum
 
     // An explosion: the player behind it hits every mob in its reach (the blast's ex_acts come later, in SSexplosions' fire).
     [SignalHandler]
+    [DmCallable]
     public virtual void on_explosion(datum source = null, turf epicenter = null, object devastation_range = null, object heavy_impact_range = null, object light_impact_range = null,
         object took = null, object orig_dev_range = null, object orig_heavy_range = null, object orig_light_range = null, object explosion_cause = null)
     {
@@ -117,6 +122,7 @@ public partial class datum_deathmatch_scoreboard : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual void on_death(datum source = null, mob dead = null, object gibbed = null)
     {
         if (dead is not mob_living victim || PlayerCkey(victim) is not string ckey)

@@ -111,6 +111,7 @@ public partial class obj_item_assembly_control_transport_call_button : obj_item_
     }
 
     // VARSET_CALLBACK(src, cooldown, FALSE)'s target (tg: code/modules/transport/tram/tram_machinery.dm:77)
+    [DmCallable]
     public virtual void cooldown_varset() => cooldown = FALSE;
 }
 

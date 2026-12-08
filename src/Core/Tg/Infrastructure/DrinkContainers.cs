@@ -42,15 +42,18 @@ public partial class obj_item_reagent_containers_cup
     }
 
     [SignalHandler]
+    [DmCallable]
     public void on_drink_fire(atom source = null, object exposed_temperature = null, object exposed_volume = null)
         => Waiting.NoSleep(UrcBurn.TryLight(this, null, null));
 
     [SignalHandler]
+    [DmCallable]
     public object on_drink_flame_used(atom source = null, mob_living user = null, obj_item tool = null, DmList modifiers = null)
         => Waiting.NoSleep(UrcBurn.TryLight(this, user, tool)) ? ITEM_INTERACT_SUCCESS : NONE;
 
     // DEVIATION(DV961): open drinkware and vessels boil off as tg's plasma does (toxin_reagents.dm:130); capped or unopened ones stay shut.
     [SignalHandler]
+    [DmCallable]
     public void on_boil_temp_change(datum_reagents _holder = null, object old_temp = null)
     {
         var holder = (datum_reagents)reagents;

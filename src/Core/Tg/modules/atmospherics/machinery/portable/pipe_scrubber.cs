@@ -36,6 +36,7 @@ public partial class obj_machinery_portable_atmospherics_pipe_scrubber : obj_mac
     // deconstructed with a truthy disassembled. The slot's disassembled is a number (rules Appendix A), so this adapter
     // passes TRUE for the source.
     [SignalHandler]
+    [DmCallable]
     public virtual object deconstruct__signal(datum source = null, object extra = null)
     {
         Waiting.NoSleep(deconstruct(Dm.truthy(source) ? TRUE : FALSE));

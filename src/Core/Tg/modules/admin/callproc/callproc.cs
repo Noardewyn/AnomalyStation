@@ -12,7 +12,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but HandleUserlessSDQL (SDQL2 is not translated: it leaves a deferral). DEVIATION(DV1052): the dynamic call reaches
+// The whole file. DEVIATION(DV1052): the dynamic call reaches
 // only the procs translated from tg (AdminProcs), a proc that throws is reported to the admin and leaves the call counters balanced,
 // the argument count and the returned text are bounded.
 
@@ -325,12 +325,23 @@ public static partial class GlobalProcs
      * * query_text - the query text
      */
     // tg: code/modules/admin/callproc/callproc.dm:84
-    public static object HandleUserlessSDQL(object user = null, object query_text = null)
+    public static async DmTask<object> HandleUserlessSDQL(object user = null, object query_text = null)
     {
         if (Dm.truthy(IsAdminAdvancedProcCall()))
             return null;
-        Dm.Deferred("code/modules/admin/callproc/callproc.dm:91", "HandleUserlessSDQL: world.SDQL2_query (SDQL2 is not translated)");
-        return null;
+        mob_proccall_handler handler = GLOB.AdminProcCallHandler ??= Dm.@new<mob_proccall_handler>();
+        handler.add_caller(user);
+        mob lastusr = usr;
+        usr = handler;
+        try
+        {
+            return await Dm.world.SDQL2_query(query_text, user, user);
+        }
+        finally
+        {
+            usr = lastusr;
+            handler.remove_caller(user);
+        }
     }
 
     /// Wrapper for proccalls where the datum is flagged as vareditted

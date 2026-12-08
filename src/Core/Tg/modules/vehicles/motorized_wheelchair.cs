@@ -110,6 +110,7 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
     }
 
     // tg: code/modules/vehicles/motorized_wheelchair.dm:85  VARSET_CALLBACK(src, canmove, TRUE)
+    [DmCallable]
     public virtual void restore_canmove() => canmove = TRUE;
 
     // tg: code/modules/vehicles/motorized_wheelchair.dm:94

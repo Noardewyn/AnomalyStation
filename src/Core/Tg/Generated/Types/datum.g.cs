@@ -29278,9 +29278,9 @@ public partial class datum_appearance_debugger : datum
     public float update_warning = 0; // tg: code/modules/admin/verbs/appearance_debugger/appearance_debugger.dm:25
 }
 
-// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:312
-[DmPath("/datum/sdql2_query"), DmGeneratedOnly, DmInert]
-public partial class datum_sdql2_query : datum
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:312 (the vars the hand-written class does not declare)
+[DmPath("/datum/sdql2_query")]
+public partial class datum_sdql2_query
 {
     public DmList query_tree; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:312
     public float? state = 1; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:313
@@ -29296,16 +29296,14 @@ public partial class datum_sdql2_query : datum
     public object show_next_to_key; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:328
     public DmList select_refs; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:330
     public DmList select_text; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:331
-    public DmList obj_count_all; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:334
-    public DmList obj_count_eligible; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:335
     public object obj_count_finished; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:336
     public obj_effect_statclick_SDQL2_delete delete_click; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:339
     public obj_effect_statclick_SDQL2_action action_click; // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:340
 }
 
-// tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:69
-[DmPath("/datum/sdql_parser"), DmGeneratedOnly, DmInert]
-public partial class datum_sdql_parser : datum
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/sdql_parser")]
+public partial class datum_sdql_parser
 {
     public object query_type; // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:69
     public float error = 0; // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:70

@@ -95,6 +95,7 @@ public partial class obj_item_assembly_control : obj_item_assembly
 
     /// VARSET_CALLBACK(src, cooldown, value)'s target (see the GAP(lead) in the header): ___callbackvarset's datum branch
     /// (varset_callback.dm:8-23) for this var.
+    [DmCallable]
     public virtual void cooldown__varset(object var_value = null)
     {
         cooldown = Dm.num(var_value);

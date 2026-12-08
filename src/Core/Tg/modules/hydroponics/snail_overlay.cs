@@ -32,6 +32,7 @@ public partial class obj_effect_overlay_vis_effect_snail : obj_effect_overlay_vi
     }
 
     /// VARSET_CALLBACK(src, is_waddling, FALSE)'s target: ___callbackvarset's datum branch for this var.
+    [DmCallable]
     public virtual void is_waddling__varset(object var_value = null)
     {
         is_waddling = Dm.num(var_value);

@@ -318,6 +318,7 @@ internal class ToyListener : datum
 
     // The arguments are the ones the signals carry (docs/ai/specs/move-chain.md 3a, 3c, 3d, and do_after in timed_actions.dm).
     [SignalHandler]
+    [DmCallable]
     public virtual object on_pre_move(datum source = null, object newloc = null)
     {
         Scenario.Record("pre_move", $"{ToyScenario.Where(((atom_movable)source).loc)} -> {ToyScenario.Where(newloc)}");
@@ -325,6 +326,7 @@ internal class ToyListener : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual object on_moved(datum source = null, object old_loc = null, object movement_dir = null, object forced = null, object old_locs = null, object momentum_change = null)
     {
         Scenario.Record("moved", $"{ToyScenario.Where(old_loc)} -> {ToyScenario.Where(((atom_movable)source).loc)} dir {ToyScenario.DirText(movement_dir)}");
@@ -332,6 +334,7 @@ internal class ToyListener : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual object on_bump(datum source = null, object bumped = null)
     {
         Scenario.Record("bump", $"{ToyScenario.Where(bumped)} from {ToyScenario.Where(((atom_movable)source).loc)}");
@@ -339,6 +342,7 @@ internal class ToyListener : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual object on_do_after_began(datum source = null)
     {
         Scenario.Record("do_after_began", $"#{Scenario.NextBegan()}");
@@ -346,6 +350,7 @@ internal class ToyListener : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual object on_do_after_ended(datum source = null)
     {
         Scenario.Record("do_after_ended", $"#{Scenario.NextEnded()}");

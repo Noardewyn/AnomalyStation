@@ -138,6 +138,7 @@ public partial class obj_vehicle_sealed_mecha_durand : obj_vehicle_sealed_mecha
     }
 
     // tg: code/modules/vehicles/mecha/combat/durand.dm:119  VARSET_CALLBACK(src, switching, FALSE)
+    [DmCallable]
     public virtual void switching_done() => switching = FALSE;
 
     // tg: code/modules/vehicles/mecha/combat/durand.dm:121

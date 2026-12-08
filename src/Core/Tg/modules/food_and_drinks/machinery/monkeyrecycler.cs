@@ -132,6 +132,7 @@ public partial class obj_machinery_monkey_recycler : obj_machinery
     }
 
     /// VARSET_CALLBACK(src, pixel_x, base_pixel_x)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for this var.
+    [DmCallable]
     public virtual void pixel_x__varset(object var_value = null)
     {
         pixel_x = Dm.num(var_value);

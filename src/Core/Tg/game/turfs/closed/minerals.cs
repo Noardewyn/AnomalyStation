@@ -206,6 +206,7 @@ public partial class turf_closed_mineral : turf_closed
     public float next_mining_strike;
 
     /// DEVIATION(DV348): the tool's extra check, each tick of the dig: on the beat the digger swings, the tool sounds and the rock cracks on the digger's side.
+    [DmCallable]
     public virtual object mining_strike(mob_living user = null, obj_item tool = null, float strike_delay = 0)
     {
         if (Dm.num(world.time) < next_mining_strike)

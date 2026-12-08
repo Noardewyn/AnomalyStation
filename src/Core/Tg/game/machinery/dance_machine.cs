@@ -616,6 +616,7 @@ public partial class mob : atom_movable
 public partial class atom
 {
     /// VARSET_CALLBACK(dancer, transform, initial_matrix)'s target (dance2 above): ___callbackvarset's datum branch for this var.
+    [DmCallable]
     public virtual void transform__varset(object var_value = null)
     {
         transform = var_value;

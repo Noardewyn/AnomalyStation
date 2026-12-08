@@ -127,6 +127,7 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
     }
 
     // VARSET_CALLBACK(src, speed, ...) (__HELPERS/varset_callback.dm:3): ___callbackvarset is not declared (as powernet.cs's flickering__varset)
+    [DmCallable]
     public virtual void speed__varset(object value = null)
     {
         speed = Dm.num(value);

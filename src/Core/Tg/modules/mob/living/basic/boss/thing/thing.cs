@@ -353,6 +353,7 @@ public partial class obj_structure_thing_boss_phase_depleter : obj_structure
     }
 
     // tg: code/__HELPERS/varset_callback.dm:3  VARSET_CALLBACK(src, icon_state, value)
+    [DmCallable]
     public virtual void icon_state__varset(object value = null) => icon_state = value as string;
 }
 

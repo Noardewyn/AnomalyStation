@@ -323,6 +323,7 @@ public partial class obj_item_pai_card : obj_item
     }
 
     // tg: code/modules/pai/card.dm:258  VARSET_CALLBACK(src, request_spam, FALSE)
+    [DmCallable]
     public virtual void reset_request_spam() => request_spam = FALSE;
 
     /**

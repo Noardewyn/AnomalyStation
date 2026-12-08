@@ -144,6 +144,7 @@ public partial class obj_machinery_porta_turret_cover : obj_machinery
 public partial class obj_machinery_porta_turret
 {
     // tg: portable_turret_cover.dm:97  VARSET_CALLBACK(parent_turret, on, TRUE)
+    [DmCallable]
     public virtual void varset_on_true() => on = TRUE;
 }
 

@@ -242,6 +242,7 @@ public partial class datum_martial_art_cqc : datum_martial_art
     }
 
     // tg: code/datums/martial/cqc.dm:197  VARSET_CALLBACK(src, restraining_mob, null)
+    [DmCallable]
     public virtual void clear_restraining_mob() => restraining_mob = null;
 
     // tg: code/datums/martial/cqc.dm:200

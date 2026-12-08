@@ -192,18 +192,21 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
     }
 
     [SignalHandler]
+    [DmCallable]
     public void on_pile_temp_change(datum_reagents _holder = null, object old_temp = null) => FloorPuddle.Boil((datum_reagents)reagents, this, onFloor: true);
 
     private object update_timer;
 
     /// <summary>Whatever changed the holder (a landing, a scoop, a reaction), the pile settles once afterwards.</summary>
     [SignalHandler]
+    [DmCallable]
     public void on_pile_changed(datum_reagents heap)
     {
         if (update_timer == null && !QDELETED(this))
             update_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(update_pile)), 0);
     }
 
+    [DmCallable]
     public async DmTask update_pile()
     {
         if (QDELETED(this))
@@ -260,6 +263,7 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
     }
 
     [SignalHandler]
+    [DmCallable]
     public object on_flame_used(atom source = null, mob_living user = null, obj_item tool = null, DmList modifiers = null)
         => Waiting.NoSleep(UrcBurn.TryLight(this, user, tool)) ? ITEM_INTERACT_SUCCESS : NONE;
 

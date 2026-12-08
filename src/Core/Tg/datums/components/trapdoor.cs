@@ -592,6 +592,7 @@ public partial class obj_item_trapdoor_remote : obj_item
     }
 
     /// VARSET_CALLBACK(src, icon_state, value)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for the icon state.
+    [DmCallable]
     public virtual void icon_state__varset(object value = null)
     {
         icon_state = value as string;

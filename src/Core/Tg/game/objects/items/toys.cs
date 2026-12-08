@@ -905,6 +905,7 @@ public partial class obj_item_toy_talking : obj_item_toy
     }
 
     // tg: code/__HELPERS/varset_callback.dm:3  VARSET_CALLBACK(src, cooldown, value)
+    [DmCallable]
     public virtual void cooldown__varset(object var_value = null) => cooldown = Dm.num(var_value);
 
     // tg: code/game/objects/items/toys.dm:921
@@ -1193,6 +1194,7 @@ public partial class obj_item_toy_toy_xeno : obj_item_toy
     }
 
     // tg: code/__HELPERS/varset_callback.dm:3  VARSET_CALLBACK(src, icon_state, value)
+    [DmCallable]
     public virtual void icon_state__varset(object var_value = null) => icon_state = var_value as string;
 }
 

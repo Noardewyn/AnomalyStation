@@ -541,6 +541,7 @@ public partial class obj_item_taperecorder : obj_item
 
     /// VARSET_CALLBACK(src, canprint, TRUE)'s target (taperecorder.dm:357): ___callbackvarset's datum branch (varset_callback.dm:8-23)
     /// for this var (___callbackvarset is not declared, the GAP(lead) of modules/assembly/doorcontrol.cs).
+    [DmCallable]
     public virtual void canprint__varset(object var_value)
     {
         canprint = Dm.num(var_value);

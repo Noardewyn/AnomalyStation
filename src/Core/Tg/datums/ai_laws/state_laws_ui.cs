@@ -199,5 +199,6 @@ public partial class datum_state_laws_ui : datum
     }
 
     // tg: state_laws_ui.dm:128  VARSET_CALLBACK(src, locked, FALSE)
+    [DmCallable]
     public virtual void reset_locked() => locked = FALSE;
 }

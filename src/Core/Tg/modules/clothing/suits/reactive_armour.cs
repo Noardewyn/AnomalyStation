@@ -149,6 +149,7 @@ public partial class obj_item_clothing_suit_armor_reactive : obj_item_clothing_s
     }
 
     // tg: code/__HELPERS/varset_callback.dm:3  VARSET_CALLBACK(src, bad_effect, value)
+    [DmCallable]
     public virtual void bad_effect__varset(object var_value = null) => bad_effect = Dm.num(var_value);
 }
 
@@ -277,6 +278,7 @@ public partial class obj_item_clothing_suit_armor_reactive_stealth : obj_item_cl
 
     /// VARSET_CALLBACK(attacker, alpha, initial(attacker.alpha))'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23)
     /// for the alpha.
+    [DmCallable]
     public virtual void alpha__varset(atom_movable target, object var_value)
     {
         if (!QDELETED(target))

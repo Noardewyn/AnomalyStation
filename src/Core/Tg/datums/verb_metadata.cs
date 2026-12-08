@@ -32,6 +32,9 @@ public partial class datum_verb_metadata : datum
 // tg: code/datums/verb_metadata.dm:16
 public partial class datum_verb_arg_metadata : datum
 {
+    /// The longest text a message argument of a verb may be (tg has no limit; SDQL2's query text is the longest one known).
+    public const int MAX_VERB_MESSAGE_LENGTH = 16384;
+
     // tg: code/datums/verb_metadata.dm:24
     public virtual async DmTask<object> prompt(client user = null, object verb_name = null)
     {
@@ -43,7 +46,7 @@ public partial class datum_verb_arg_metadata : datum
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_TEXT)))
             return await tgui_input_text(user, name, verb_name);
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_MESSAGE)))
-            return await tgui_input_text(user, name, verb_name, multiline: TRUE);
+            return await tgui_input_text(user, name, verb_name, max_length: MAX_VERB_MESSAGE_LENGTH, multiline: TRUE);
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_SOUND)))
             return await pick_game_sound(user, name, verb_name); // as null|sound (DEVIATION(DV1039): one of the game's own sounds)
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_TYPEPATH)))

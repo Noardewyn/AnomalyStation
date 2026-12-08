@@ -124,6 +124,7 @@ public partial class datum_component_urc_rot : datum_component
         _addtimer(Dm.@new<datum_callback>(this, nameof(burp)), rand(low, max(low, UrcTunables.MiasmaBurpMaxSeconds.Value)) * SECONDS);
     }
 
+    [DmCallable]
     public async DmTask burp()
     {
         schedule();

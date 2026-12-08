@@ -12,6 +12,22 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD13b (SDQL2)
+
+- **Done**: all of `SDQL_2.dm`, `SDQL_2_parser.dm` and `SDQL_2_wrappers.dm` but the stat panel and the client wrappers: the SDQL2
+  Query verb, the tokenizer and parser, `datum_sdql2_query` with its options, `HandleUserlessSDQL` (a no-op, as tg's guard makes
+  it). The query yields as it works and halts when its admin loses R_DEBUG (DV1054); HALT, RUN, DELETE and VIEW ALL links in
+  chat stand in for the stat panel. Calls by name now bind only tg's procs or `[DmCallable]` port callbacks (DV1056): 89 port
+  callbacks and signal handlers carry the attribute.
+- **Deferred**: not-translated section 296 (the stat panel, the TGS chat command, the client wrappers); the wiremod component.
+- **Unchecked**: nothing opened in the real client. A port callback whose name is built at run time, or that no test reaches,
+  and lacks `[DmCallable]` now fails as an undefined proc. A CALL query after its admin aghosts hits tg's "no ckey" crash.
+- **Review** (opus, security): signals, timers and callbacks stored any name, so `RegisterSignal(src, 'x', '/proc/rustg_file_write')`
+  then `_SendSignal` wrote `admins.txt` past the ProcCall allow-list (also through Advanced ProcCall); fixed at the binder,
+  tested. Also: a stale token in `SDQL_var` broke `{0x..}.x` and `(expr).x`; aghosting halted queries; uncapped output and query
+  counts; the text was logged before its length check; clients were selectable and deletable; the userless queries ran where
+  tg's do not. `AdminProcCallGameplayTests`' refused-target test was flaky: its armour datum was unheld and collected.
+
 ## 2026-12-08 — D369: slice AD13a (Advanced ProcCall)
 
 - **Done**: all of `callproc.dm` but `HandleUserlessSDQL` (deferred to SDQL2): the proc call handler mob, Advanced ProcCall,

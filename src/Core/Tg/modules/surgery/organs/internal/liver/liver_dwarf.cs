@@ -242,6 +242,7 @@ public partial class obj_item_organ_liver_dwarf : obj_item_organ_liver
 
     /// <summary>The Belly Slosh: a brute or burn hit of 5 or more pauses the brute and burn heal for 6 seconds.</summary>
     [SignalHandler]
+    [DmCallable]
     public virtual void on_owner_damaged(datum source = null, object damage = null, object damagetype = null, params object[] __extra)
     {
         if ((Dm.eq(damagetype, BRUTE) || Dm.eq(damagetype, BURN)) && Dm.num(damage) >= SloshDamage)

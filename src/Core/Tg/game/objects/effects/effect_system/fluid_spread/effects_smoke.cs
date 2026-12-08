@@ -189,6 +189,7 @@ public sealed partial class TgState
 public partial class mob_living
 {
     /// VARSET_CALLBACK(smoker, smoke_delay, FALSE)'s target (the GAP(lead) of modules/assembly/doorcontrol.cs): ___callbackvarset's datum branch for this var.
+    [DmCallable]
     public virtual void smoke_delay__varset(object var_value = null)
     {
         smoke_delay = Dm.num(var_value);

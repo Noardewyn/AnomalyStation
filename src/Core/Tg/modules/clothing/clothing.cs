@@ -723,6 +723,7 @@ public partial class obj_item_clothing : obj_item
     }
 
     /// VARSET_CALLBACK(src, is_laundered, FALSE)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for the var.
+    [DmCallable]
     public virtual void is_laundered__varset(object var_value)
     {
         is_laundered = Dm.num(var_value);

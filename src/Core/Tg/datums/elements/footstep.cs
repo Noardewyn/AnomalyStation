@@ -321,6 +321,7 @@ public partial class datum_element_footstep : datum_element
     // DEVIATION(DV233): the owner (2026-10-31): a walk that stops lands its last step. prepare_step sounds every other stride, so a
     // count left odd is a foot still in the air: the stop plays that stride as a step; an even count has just sounded and stays quiet.
     [SignalHandler]
+    [DmCallable]
     public virtual void capsule_halt(mob_living source = null)
     {
         if (Dm.num(steps_for_living[source]) % 2 == 0)

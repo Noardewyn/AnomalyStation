@@ -119,9 +119,11 @@ public partial class obj_item_healthanalyzer_rad_laser : obj_item_healthanalyzer
     }
 
     // tg: code/game/objects/items/devices/traitordevices.dm:95  VARSET_CALLBACK(src, used, FALSE) (___callbackvarset is not declared: GAP(lead))
+    [DmCallable]
     public virtual void cooldown_varset_used() => used = FALSE;
 
     // tg: code/game/objects/items/devices/traitordevices.dm:96  VARSET_CALLBACK(src, icon_state, "health")
+    [DmCallable]
     public virtual void cooldown_varset_icon_state() => icon_state = "health";
 
     // tg: code/game/objects/items/devices/traitordevices.dm:105

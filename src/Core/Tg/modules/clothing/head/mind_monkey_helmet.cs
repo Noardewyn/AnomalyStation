@@ -138,6 +138,7 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
     }
 
     /// VARSET_CALLBACK(src, particle_path, null)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for the var.
+    [DmCallable]
     public virtual void particle_path__varset(object var_value)
     {
         particle_path = var_value as Type;

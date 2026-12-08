@@ -37,6 +37,7 @@ public partial class mob_living
     /// a living mob with a free hand (<see cref="dm_has_free_hand"/>). tg's do_after itself ends it when either moves, the user is incapacitated or
     /// his active hand's item changes, and when either is deleted.
     /// </summary>
+    [DmCallable]
     public virtual object turn_over_checks(mob user = null)
     {
         if (user is not mob_living actor || QDELETED(actor) || actor == this || !dm_can_be_turned_over || !dm_has_free_hand(actor))

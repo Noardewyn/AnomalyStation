@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10x slice G6: the admin help's links): CheckAdminHref and the holder's Topic as far as its first keys, the tickets' (ahelp,
 // ahelp_tickets); syndicate A1 (D316): the antagonist tools' keys (traitor, check_teams, team_command); syndicate A3: gamemode_panel;
-// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D362): del_tag, show_tags, mark_datum. Not translated: every other key
+// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D362): del_tag, show_tags, mark_datum; the SDQL2 query links (sdql2: halt, run, delete, vv). Not translated: every other key
 // (the other admin panels' links).
 
 // tg: code/modules/admin/holder2.dm:12
@@ -1046,6 +1046,40 @@ public partial class datum_admins : datum
             object S = await pick_game_sound(usr, "", "Select a sound file");
             if (Dm.truthy(S))
                 await SSadmin_verbs.dynamic_invoke_verb(usr.client, typeof(datum_admin_verb_play_direct_mob_sound), S, M);
+        }
+
+        // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211  the statclick lines of a query in the stat panel (halt or run, delete, the list of all) as the links
+        // of the line that starts it (the port has no stat panel), for the admins with the debug right
+        else if (Dm.truthy(href_list["sdql2"]))
+        {
+            if (!Dm.truthy(check_rights(R_DEBUG)))
+                return null;
+
+            if (Dm.eq(href_list["sdql2"], "vv"))
+            {
+                await usr.client.debug_variables(GLOB.sdql2_queries);
+                return null;
+            }
+
+            var query = Dm.locate_ref(href_list["sdql2_query"]) as datum_sdql2_query;
+            if (query == null || QDELETED(query) || !Dm.truthy(query.allow_admin_interact))
+            {
+                to_chat(usr, "That SDQL query is gone.", confidential: TRUE);
+                return null;
+            }
+
+            switch (Dm.str(href_list["sdql2"]))
+            {
+                case "halt":
+                    query.admin_halt(usr);
+                    break;
+                case "run":
+                    query.admin_run(usr);
+                    break;
+                case "delete":
+                    query.admin_del(usr);
+                    break;
+            }
         }
 
         // tg: code/modules/admin/topic.dm:910

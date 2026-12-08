@@ -31,6 +31,7 @@ public partial class mob_living_silicon_ai
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual object toggle_meson_vision(datum source = null, datum_action triggered = null)
     {
         dm_meson_action.active = Dm.truthy(dm_meson_action.active) ? FALSE : TRUE;

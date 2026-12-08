@@ -458,6 +458,7 @@ public sealed partial class TgState
 public partial class obj_machinery_hydroponics : obj_machinery
 {
     /// VARSET_CALLBACK(hydro, recent_bee_visit, FALSE)'s target (the GAP(lead) of modules/assembly/doorcontrol.cs): ___callbackvarset's datum branch for this var.
+    [DmCallable]
     public virtual void recent_bee_visit__varset(object var_value = null)
     {
         recent_bee_visit = Dm.num(var_value);

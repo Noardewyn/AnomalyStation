@@ -195,6 +195,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     }
 
     // tg: code/modules/pai/shell.dm:74, :76 and :122  VARSET_CALLBACK(src, holochassis_ready, TRUE)
+    [DmCallable]
     public virtual void set_holochassis_ready() => holochassis_ready = TRUE;
 
     /**

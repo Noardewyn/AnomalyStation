@@ -42,18 +42,18 @@ proc	/	Recreate_MC	code/controllers/master.dm:256		yes	full	global
 proc	/	RotateHue	code/__HELPERS/icons.dm:334	rgb,angle	no	-	global
 proc	/	RoundDiagBar	code/game/data_huds.dm:355	value	yes	full	global
 proc	/	RoundHealth	code/game/data_huds.dm:107	M	yes	full	global
-proc	/	SDQL2_tokenize	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1103	query_text	no	-	global
-proc	/	SDQL_parse	code/modules/admin/verbs/SDQL2/SDQL_2.dm:951	query_list	no	-	global
-proc	/	SDQL_testout	code/modules/admin/verbs/SDQL2/SDQL_2.dm:986	query_tree,indent	no	-	global
+proc	/	SDQL2_tokenize	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1103	query_text	yes	full	global
+proc	/	SDQL_parse	code/modules/admin/verbs/SDQL2/SDQL_2.dm:951	query_list	yes	full	global
+proc	/	SDQL_testout	code/modules/admin/verbs/SDQL2/SDQL_2.dm:986	query_tree,indent	yes	full	global
 proc	/	SetViruses	code/datums/diseases/advance/advance.dm:392	R,data	yes	full	global
 proc	/	SolveQuadratic	code/__DEFINES/maths.dm:114	a,b,c	yes	full	global
 proc	/	TgsPm	code/modules/admin/verbs/adminpm.dm:589	target,message,sender	no	-	global
 proc	/	TopicHandlers	code/datums/world_topic.dm:3		no	-	global
 proc	/	WEAKREF	code/datums/weakrefs.dm:3	input	yes	full	global
 proc	/	WrapAdminProcCall	code/modules/admin/callproc/callproc.dm:182	target,procname,arguments	yes	full	global
-proc	/	_LOWER_TEXT	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:92	T	no	-	global
-proc	/	_REGEX_QUOTE	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:171	text	no	-	global
-proc	/	_REGEX_QUOTE_REPLACEMENT	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:174	text	no	-	global
+proc	/	_LOWER_TEXT	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:92	T	yes	full	global
+proc	/	_REGEX_QUOTE	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:171	text	yes	full	global
+proc	/	_REGEX_QUOTE_REPLACEMENT	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:174	text	yes	full	global
 proc	/	___TraitAdd	code/__HELPERS/traits.dm:5	target,trait,source	yes	full	global
 proc	/	___TraitRemove	code/__HELPERS/traits.dm:20	target,trait,source	yes	full	global
 proc	/	______qdel_list_wrapper	code/__HELPERS/qdel.dm:3	L	yes	full	global
@@ -66,108 +66,108 @@ proc	/	__detect_auxtools	code/__HELPERS/auxtools.dm:4	library	no	-	global
 proc	/	__detect_rust_g	code/__DEFINES/rust_g.dm:21		no	-	global
 proc	/	__gvb_togglebuildmode	code/modules/buildmode/buildmode.dm:173	structured_args	yes	full	global
 proc	/	__replace_message_emphasis	code/game/say.dm:301	match,group1,group2	yes	full	global
-proc	/	_abs	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:3	A	no	-	global
+proc	/	_abs	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:3	A	yes	full	global
 proc	/	_add_memory_in_range	code/__HELPERS/memory_helpers.dm:19	source,range,memory_args	yes	full	global
-proc	/	_add_trait	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:268	thing,trait,source	no	-	global
+proc	/	_add_trait	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:268	thing,trait,source	yes	full	global
 proc	/	_addtimer	code/controllers/subsystem/timer.dm:611	callback,wait,flags,timer_subsystem,file,line	yes	full	global
 proc	/	_alert_drones	code/modules/mob/living/basic/drone/drone_say.dm:11	msg,dead_can_hear,source,faction_checked_mob,exact_faction_match	yes	full	global
-proc	/	_animate	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:6	target,set_vars,time,loop,easing,flags	no	-	global
-proc	/	_animate_filter	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:302	target,filter_index,set_vars,time,loop,easing,flags	no	-	global
-proc	/	_arccos	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:12	A	no	-	global
-proc	/	_arcsin	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:15	A	no	-	global
-proc	/	_ascii2text	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:18	A	no	-	global
-proc	/	_block	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:21	Start,End	no	-	global
-proc	/	_ceil	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:315	a	no	-	global
-proc	/	_ckey	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:24	Key	no	-	global
-proc	/	_ckeyEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:27	Key	no	-	global
-proc	/	_copytext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:30	T,Start,End	no	-	global
-proc	/	_cos	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:33	X	no	-	global
+proc	/	_animate	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:6	target,set_vars,time,loop,easing,flags	yes	full	global
+proc	/	_animate_filter	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:302	target,filter_index,set_vars,time,loop,easing,flags	yes	deferred	global
+proc	/	_arccos	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:12	A	yes	full	global
+proc	/	_arcsin	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:15	A	yes	full	global
+proc	/	_ascii2text	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:18	A	yes	full	global
+proc	/	_block	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:21	Start,End	yes	full	global
+proc	/	_ceil	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:315	a	yes	full	global
+proc	/	_ckey	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:24	Key	yes	full	global
+proc	/	_ckeyEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:27	Key	yes	full	global
+proc	/	_copytext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:30	T,Start,End	yes	full	global
+proc	/	_cos	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:33	X	yes	full	global
 proc	/	_debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:35	name,value,level,owner,sanitize,display_flags	yes	full	global
 proc	/	_export_loop	code/modules/cargo/exports.dm:81	exported_atom,apply_elastic,dry_run,external_report,export_markets	yes	full	global
-proc	/	_findtext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:36	Haystack,Needle,Start,End	no	-	global
-proc	/	_findtextEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:39	Haystack,Needle,Start,End	no	-	global
-proc	/	_flick	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:42	Icon,Object	no	-	global
-proc	/	_floor	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:312	a	no	-	global
-proc	/	_generator	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:292	type,A,B,rand	no	-	global
-proc	/	_get_dir	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:45	Loc1,Loc2	no	-	global
-proc	/	_get_dist	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:48	Loc1,Loc2	no	-	global
-proc	/	_get_step	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:51	Ref,Dir	no	-	global
+proc	/	_findtext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:36	Haystack,Needle,Start,End	yes	full	global
+proc	/	_findtextEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:39	Haystack,Needle,Start,End	yes	full	global
+proc	/	_flick	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:42	Icon,Object	yes	full	global
+proc	/	_floor	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:312	a	yes	full	global
+proc	/	_generator	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:292	type,A,B,rand	yes	full	global
+proc	/	_get_dir	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:45	Loc1,Loc2	yes	full	global
+proc	/	_get_dist	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:48	Loc1,Loc2	yes	full	global
+proc	/	_get_step	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:51	Ref,Dir	yes	full	global
 proc	/	_has_trait	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:265	thing,trait	yes	full	global
-proc	/	_hascall	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:54	object,procname	no	-	global
-proc	/	_hearers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:57	Depth,Center	no	-	global
-proc	/	_html_decode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:326	text	no	-	global
-proc	/	_html_encode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:323	text	no	-	global
-proc	/	_image	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:60	icon,loc,icon_state,layer,dir	no	-	global
-proc	/	_is_type_in_typecache	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:309	thing_to_check,typecache	no	-	global
-proc	/	_ispath	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:66	path,type	no	-	global
-proc	/	_istype	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:63	object,type	no	-	global
-proc	/	_length	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:71	E	no	-	global
-proc	/	_link	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:74	thing,url	no	-	global
-proc	/	_list_add	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:198	L	no	-	global
-proc	/	_list_copy	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:203	L,Start,End	no	-	global
-proc	/	_list_cut	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:206	L,Start,End	no	-	global
-proc	/	_list_find	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:209	L,Elem,Start,End	no	-	global
-proc	/	_list_get	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:226	L,key	no	-	global
-proc	/	_list_insert	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:212	L,Index,Item	no	-	global
-proc	/	_list_join	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:215	L,Glue,Start,End	no	-	global
-proc	/	_list_numerical_add	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:229	L,key,num	no	-	global
-proc	/	_list_remove	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:218	L	no	-	global
-proc	/	_list_set	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:223	L,key,value	no	-	global
-proc	/	_list_swap	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:232	L,Index1,Index2	no	-	global
-proc	/	_locate	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:77	X,Y,Z	no	-	global
-proc	/	_log	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:86	X,Y	no	-	global
+proc	/	_hascall	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:54	object,procname	yes	full	global
+proc	/	_hearers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:57	Depth,Center	yes	full	global
+proc	/	_html_decode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:326	text	yes	full	global
+proc	/	_html_encode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:323	text	yes	full	global
+proc	/	_image	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:60	icon,loc,icon_state,layer,dir	yes	full	global
+proc	/	_is_type_in_typecache	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:309	thing_to_check,typecache	yes	full	global
+proc	/	_ispath	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:66	path,type	yes	full	global
+proc	/	_istype	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:63	object,type	yes	full	global
+proc	/	_length	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:71	E	yes	full	global
+proc	/	_link	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:74	thing,url	yes	deferred	global
+proc	/	_list_add	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:198	L	yes	full	global
+proc	/	_list_copy	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:203	L,Start,End	yes	full	global
+proc	/	_list_cut	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:206	L,Start,End	yes	full	global
+proc	/	_list_find	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:209	L,Elem,Start,End	yes	full	global
+proc	/	_list_get	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:226	L,key	yes	full	global
+proc	/	_list_insert	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:212	L,Index,Item	yes	full	global
+proc	/	_list_join	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:215	L,Glue,Start,End	yes	full	global
+proc	/	_list_numerical_add	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:229	L,key,num	yes	full	global
+proc	/	_list_remove	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:218	L	yes	full	global
+proc	/	_list_set	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:223	L,key,value	yes	full	global
+proc	/	_list_swap	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:232	L,Index1,Index2	yes	full	global
+proc	/	_locate	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:77	X,Y,Z	yes	full	global
+proc	/	_log	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:86	X,Y	yes	full	global
 proc	/	_malf_ai_undo_lockdown	code/modules/antagonists/malf_ai/malf_ai_modules.dm:429		yes	full	global
-proc	/	_matrix	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:95	a,b,c,d,e,f	no	-	global
-proc	/	_max	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:98		no	-	global
-proc	/	_md5	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:101	T	no	-	global
-proc	/	_min	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:104		no	-	global
-proc	/	_new	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:107	type,arguments	no	-	global
-proc	/	_num2text	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:119	N,SigFig	no	-	global
-proc	/	_ohearers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:125	Dist,Center	no	-	global
-proc	/	_orange	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:128	Dist,Center	no	-	global
-proc	/	_output	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:131	thing,msg,control	no	-	global
-proc	/	_oview	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:134	Dist,Center	no	-	global
-proc	/	_oviewers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:137	Dist,Center	no	-	global
-proc	/	_params2list	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:140	Params	no	-	global
-proc	/	_pick	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:143		no	-	global
-proc	/	_pick_list	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:153	pick_from	no	-	global
-proc	/	_prob	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:156	P	no	-	global
+proc	/	_matrix	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:95	a,b,c,d,e,f	yes	full	global
+proc	/	_max	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:98		yes	full	global
+proc	/	_md5	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:101	T	yes	full	global
+proc	/	_min	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:104		yes	full	global
+proc	/	_new	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:107	type,arguments	yes	full	global
+proc	/	_num2text	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:119	N,SigFig	yes	full	global
+proc	/	_ohearers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:125	Dist,Center	yes	full	global
+proc	/	_orange	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:128	Dist,Center	yes	full	global
+proc	/	_output	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:131	thing,msg,control	yes	deferred	global
+proc	/	_oview	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:134	Dist,Center	yes	full	global
+proc	/	_oviewers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:137	Dist,Center	yes	full	global
+proc	/	_params2list	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:140	Params	yes	full	global
+proc	/	_pick	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:143		yes	full	global
+proc	/	_pick_list	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:153	pick_from	yes	full	global
+proc	/	_prob	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:156	P	yes	full	global
 proc	/	_queue_verb	code/controllers/subsystem/verb_manager.dm:58	incoming_callback,tick_check,subsystem_to_use	yes	full	global
-proc	/	_rand	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:159	L,H	no	-	global
-proc	/	_range	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:162	Dist,Center	no	-	global
-proc	/	_rect_turfs	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:165	H_Radius,V_Radius,Center	no	-	global
-proc	/	_regex	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:168	pattern,flags	no	-	global
-proc	/	_remove_trait	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:271	thing,trait,source	no	-	global
-proc	/	_replacetext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:177	Haystack,Needle,Replacement,Start,End	no	-	global
-proc	/	_replacetextEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:180	Haystack,Needle,Replacement,Start,End	no	-	global
-proc	/	_rgb	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:183	R,G,B	no	-	global
-proc	/	_rgba	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:186	R,G,B,A	no	-	global
-proc	/	_roll	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:189	dice	no	-	global
-proc	/	_round	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:192	A,B	no	-	global
+proc	/	_rand	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:159	L,H	yes	full	global
+proc	/	_range	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:162	Dist,Center	yes	full	global
+proc	/	_rect_turfs	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:165	H_Radius,V_Radius,Center	yes	full	global
+proc	/	_regex	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:168	pattern,flags	yes	full	global
+proc	/	_remove_trait	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:271	thing,trait,source	yes	full	global
+proc	/	_replacetext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:177	Haystack,Needle,Replacement,Start,End	yes	full	global
+proc	/	_replacetextEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:180	Haystack,Needle,Replacement,Start,End	yes	full	global
+proc	/	_rgb	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:183	R,G,B	yes	full	global
+proc	/	_rgba	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:186	R,G,B,A	yes	full	global
+proc	/	_roll	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:189	dice	yes	full	global
+proc	/	_round	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:192	A,B	yes	full	global
 proc	/	_save_map	code/modules/buildmode/submodes/map_export.dm:59	cornerA,cornerB,save_flag,shuttle_flag	no	-	global
-proc	/	_sin	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:195	X	no	-	global
+proc	/	_sin	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:195	X	yes	full	global
 proc	/	_stack_trace	code/__HELPERS/stack_trace.dm:3	message,file,line	yes	full	global
 proc	/	_step	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:250	ref,dir	yes	full	global
 proc	/	_step_away	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:262	ref,trg,max	yes	full	global
-proc	/	_step_rand	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:253	ref	no	-	global
-proc	/	_step_to	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:256	ref,trg,min	no	-	global
+proc	/	_step_rand	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:253	ref	yes	full	global
+proc	/	_step_to	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:256	ref,trg,min	yes	full	global
 proc	/	_step_towards	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:259	ref,trg	yes	full	global
-proc	/	_text2num	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:122	T	no	-	global
-proc	/	_text2path	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:280	text	no	-	global
-proc	/	_turn	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:283	dir,angle	no	-	global
-proc	/	_typesof	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:318	a,subtypes_only	no	-	global
-proc	/	_uppertext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:89	T	no	-	global
-proc	/	_url_decode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:332	text	no	-	global
-proc	/	_url_encode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:329	text	no	-	global
-proc	/	_view	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:286	Dist,Center	no	-	global
-proc	/	_viewers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:289	Dist,Center	no	-	global
-proc	/	_walk	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:235	ref,dir,lag	no	-	global
-proc	/	_walk_away	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:244	ref,trg,max,lag	no	-	global
-proc	/	_walk_rand	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:247	ref,lag	no	-	global
-proc	/	_walk_to	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:241	ref,trg,min,lag	no	-	global
-proc	/	_walk_towards	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:238	ref,trg,lag	no	-	global
-proc	/	_winget	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:277	player,control_id,params	no	-	global
-proc	/	_winset	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:274	player,control_id,params	no	-	global
+proc	/	_text2num	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:122	T	yes	full	global
+proc	/	_text2path	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:280	text	yes	full	global
+proc	/	_turn	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:283	dir,angle	yes	full	global
+proc	/	_typesof	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:318	a,subtypes_only	yes	full	global
+proc	/	_uppertext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:89	T	yes	full	global
+proc	/	_url_decode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:332	text	yes	full	global
+proc	/	_url_encode	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:329	text	yes	full	global
+proc	/	_view	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:286	Dist,Center	yes	full	global
+proc	/	_viewers	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:289	Dist,Center	yes	full	global
+proc	/	_walk	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:235	ref,dir,lag	yes	deferred	global
+proc	/	_walk_away	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:244	ref,trg,max,lag	yes	deferred	global
+proc	/	_walk_rand	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:247	ref,lag	yes	deferred	global
+proc	/	_walk_to	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:241	ref,trg,min,lag	yes	deferred	global
+proc	/	_walk_towards	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:238	ref,trg,lag	yes	deferred	global
+proc	/	_winget	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:277	player,control_id,params	yes	deferred	global
+proc	/	_winset	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:274	player,control_id,params	yes	deferred	global
 proc	/	aas_config_announce	code/game/machinery/announcement_system.dm:233	aas_config_entry_type,variables_map,source,channels,announcement_line,command_span	yes	full	global
 proc	/	above_neck	code/modules/mob/mob_helpers.dm:88	zone	no	-	global
 proc	/	actionspeed_data_null_check	code/modules/actionspeed/_actionspeed_modifier.dm:178	M	yes	full	global
@@ -1259,7 +1259,7 @@ proc	/	reciprocal_add	code/__HELPERS/maths.dm:242	x,y	no	-	global
 proc	/	recoil_camera	code/modules/mob/mob_helpers.dm:212	recoiled_mob,duration,backtime_duration,strength,angle	yes	full	global
 proc	/	recover_all_SS_and_recreate_master	code/controllers/failsafe.dm:152		yes	skeleton	global
 proc	/	recurse	code/modules/error_handler/error_handler.dm:182	times	no	-	global
-proc	/	recursive_list_print	code/modules/admin/verbs/SDQL2/SDQL_2.dm:370	output,input,datum_handler,atom_handler	no	-	global
+proc	/	recursive_list_print	code/modules/admin/verbs/SDQL2/SDQL_2.dm:370	output,input,datum_handler,atom_handler	yes	full	global
 proc	/	recursive_list_resolve	code/__HELPERS/_lists.dm:1036	list_to_resolve	yes	full	global
 proc	/	recursive_list_resolve_element	code/__HELPERS/_lists.dm:1048	element	yes	full	global
 proc	/	recursive_loc_check	code/__HELPERS/game.dm:214	target,type	yes	full	global
@@ -2589,7 +2589,7 @@ proc	/datum/controller/global_vars	InitGlobalhref_token	code/modules/admin/holde
 proc	/datum/controller/global_vars	InitGlobalknown_alts	code/modules/admin/known_alts.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalcustom_outfits	code/modules/admin/outfits.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpermission_action_types	code/modules/admin/permissionedit.dm:8		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalsdql2_queries	code/modules/admin/verbs/SDQL2/SDQL_2.dm:308		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalsdql2_queries	code/modules/admin/verbs/SDQL2/SDQL_2.dm:308		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsdql2_vv_statobj	code/modules/admin/verbs/SDQL2/SDQL_2.dm:309		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalahelp_tickets	code/modules/admin/verbs/adminhelp.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_help_ui_handler	code/modules/admin/verbs/adminhelp.dm:717		yes	full	proc root
@@ -5033,8 +5033,8 @@ type	/datum/admin_verb/sprite_auditor	/datum/admin_verb	code/modules/admin/verbs
 proc	/datum/admin_verb/sprite_auditor	__avd_do_verb	code/modules/admin/verbs/sprite_auditor.dm:38	user,structured_args	no	-	proc
 type	/datum/admin_verb/lua_editor	/datum/admin_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	inert	datum_admin_verb_lua_editor	0	0
 proc	/datum/admin_verb/lua_editor	__avd_do_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	user,structured_args	no	-	proc
-type	/datum/admin_verb/sdql2_query	/datum/admin_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	inert	datum_admin_verb_sdql2_query	0	0
-proc	/datum/admin_verb/sdql2_query	__avd_do_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	user,structured_args	no	-	proc
+type	/datum/admin_verb/sdql2_query	/datum/admin_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	live	datum_admin_verb_sdql2_query	1	0
+proc	/datum/admin_verb/sdql2_query	__avd_do_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	user,structured_args	yes	full	proc
 type	/datum/admin_verb/mark_datum	/datum/admin_verb	code/modules/admin/view_variables/mark_datum.dm:13	live	datum_admin_verb_mark_datum	1	0
 proc	/datum/admin_verb/mark_datum	__avd_do_verb	code/modules/admin/view_variables/mark_datum.dm:13	user,structured_args	yes	full	proc
 type	/datum/admin_verb/tag_datum	/datum/admin_verb	code/modules/admin/view_variables/tag_datum.dm:15	live	datum_admin_verb_tag_datum	1	0
@@ -33905,69 +33905,69 @@ proc	/datum/appearance_debugger	ui_interact	code/modules/admin/verbs/appearance_
 proc	/datum/appearance_debugger	ui_close	code/modules/admin/verbs/appearance_debugger/appearance_debugger.dm:277	user	no	-	proc
 proc	/datum/appearance_debugger	set_target	code/modules/admin/verbs/appearance_debugger/appearance_debugger.dm:287	new_target	no	-	proc root
 proc	/datum/appearance_debugger	warn_update	code/modules/admin/verbs/appearance_debugger/appearance_debugger.dm:303		no	-	proc root
-type	/datum/sdql2_query	/datum	code/modules/admin/verbs/SDQL2/SDQL_2.dm:312	inert	datum_sdql2_query	0	0
-proc	/datum/sdql2_query	New	code/modules/admin/verbs/SDQL2/SDQL_2.dm:342	tree,SU,admin_interact,_options,finished_qdel	no	-	proc
-proc	/datum/sdql2_query	Destroy	code/modules/admin/verbs/SDQL2/SDQL_2.dm:354		no	-	proc
-proc	/datum/sdql2_query	get_query_text	code/modules/admin/verbs/SDQL2/SDQL_2.dm:365		no	-	proc root
-proc	/datum/sdql2_query	text_state	code/modules/admin/verbs/SDQL2/SDQL_2.dm:406		no	-	proc root
-proc	/datum/sdql2_query	generate_stat	code/modules/admin/verbs/SDQL2/SDQL_2.dm:423		no	-	proc root
-proc	/datum/sdql2_query	delete_click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:438		no	-	proc root
-proc	/datum/sdql2_query	action_click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:441		no	-	proc root
-proc	/datum/sdql2_query	admin_halt	code/modules/admin/verbs/SDQL2/SDQL_2.dm:447	user	no	-	proc root
-proc	/datum/sdql2_query	admin_run	code/modules/admin/verbs/SDQL2/SDQL_2.dm:455	user	no	-	proc root
-proc	/datum/sdql2_query	admin_del	code/modules/admin/verbs/SDQL2/SDQL_2.dm:464	user	no	-	proc root
-proc	/datum/sdql2_query	set_option	code/modules/admin/verbs/SDQL2/SDQL_2.dm:470	name,value	no	-	proc root
-proc	/datum/sdql2_query	ARun	code/modules/admin/verbs/SDQL2/SDQL_2.dm:493		no	-	proc root
-proc	/datum/sdql2_query	Run	code/modules/admin/verbs/SDQL2/SDQL_2.dm:496		no	-	proc root
-proc	/datum/sdql2_query	PreSearch	code/modules/admin/verbs/SDQL2/SDQL_2.dm:542		no	-	proc root
-proc	/datum/sdql2_query	Search	code/modules/admin/verbs/SDQL2/SDQL_2.dm:555	tree	no	-	proc root
-proc	/datum/sdql2_query	SDQL_from_objs	code/modules/admin/verbs/SDQL2/SDQL_2.dm:596	tree	no	-	proc root
-proc	/datum/sdql2_query	SDQL_get_all	code/modules/admin/verbs/SDQL2/SDQL_2.dm:607	type,location	no	-	proc root
-proc	/datum/sdql2_query	Execute	code/modules/admin/verbs/SDQL2/SDQL_2.dm:678	found	no	-	proc root
-proc	/datum/sdql2_query	SDQL_print	code/modules/admin/verbs/SDQL2/SDQL_2.dm:724	object,text_list,print_nulls	no	-	proc root
-proc	/datum/sdql2_query	CanProcCall	code/modules/admin/verbs/SDQL2/SDQL_2.dm:770		no	-	proc
-proc	/datum/sdql2_query	vv_edit_var	code/modules/admin/verbs/SDQL2/SDQL_2.dm:775	var_name,var_value	no	-	proc
-proc	/datum/sdql2_query	SDQL_internal_vv	code/modules/admin/verbs/SDQL2/SDQL_2.dm:782	d,set_list	no	-	proc root
-proc	/datum/sdql2_query	SDQL_function_blocking	code/modules/admin/verbs/SDQL2/SDQL_2.dm:803	object,procname,arguments,source	no	-	proc root
-proc	/datum/sdql2_query	SDQL_function_async	code/modules/admin/verbs/SDQL2/SDQL_2.dm:811	object,procname,arguments,source	no	-	proc root
-proc	/datum/sdql2_query	SDQL_expression	code/modules/admin/verbs/SDQL2/SDQL_2.dm:815	object,expression,start	no	-	proc root
-proc	/datum/sdql2_query	SDQL_value	code/modules/admin/verbs/SDQL2/SDQL_2.dm:872	object,expression,start	no	-	proc root
-type	/datum/sdql_parser	/datum	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:69	inert	datum_sdql_parser	0	0
-proc	/datum/sdql_parser	New	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:80	query_list	no	-	proc
-proc	/datum/sdql_parser	parse_error	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:83	error_message	no	-	proc root
-proc	/datum/sdql_parser	parse	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:88		no	-	proc root
-proc	/datum/sdql_parser	token	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:97	i	no	-	proc root
-proc	/datum/sdql_parser	tokens	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:104	i,num	no	-	proc root
-proc	/datum/sdql_parser	tokenl	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:111	i	no	-	proc root
-proc	/datum/sdql_parser	query_options	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:114	i,node	no	-	proc root
-proc	/datum/sdql_parser	option_assignment	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:123	i,node,assignment_list	no	-	proc root
-proc	/datum/sdql_parser	option_assignments	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:136	i,node,store	no	-	proc root
-proc	/datum/sdql_parser	query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:145	i,node	no	-	proc root
-proc	/datum/sdql_parser	select_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:168	i,node	no	-	proc root
-proc	/datum/sdql_parser	delete_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:177	i,node	no	-	proc root
-proc	/datum/sdql_parser	update_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:187	i,node	no	-	proc root
-proc	/datum/sdql_parser	call_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:205	i,node	no	-	proc root
-proc	/datum/sdql_parser	object_selectors	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:222	i,node	no	-	proc root
-proc	/datum/sdql_parser	modifier_list	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:238	i,node	no	-	proc root
-proc	/datum/sdql_parser	select_list	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:258	i,node	no	-	proc root
-proc	/datum/sdql_parser	assignments	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:267	i,node	no	-	proc root
-proc	/datum/sdql_parser	select_item	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:277	i,node	no	-	proc root
-proc	/datum/sdql_parser	selectors	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:291	i,node	no	-	proc root
-proc	/datum/sdql_parser	from_item	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:317	i,node	no	-	proc root
-proc	/datum/sdql_parser	bool_expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:329	i,node	no	-	proc root
-proc	/datum/sdql_parser	assignment	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:344	i,node,assignment_list	no	-	proc root
-proc	/datum/sdql_parser	variable	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:363	i,node	no	-	proc root
-proc	/datum/sdql_parser	object_type	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:411	i,node	no	-	proc root
-proc	/datum/sdql_parser	comparator	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:426	i,node	no	-	proc root
-proc	/datum/sdql_parser	bool_operator	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:438	i,node	no	-	proc root
-proc	/datum/sdql_parser	string	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:450	i,node	no	-	proc root
-proc	/datum/sdql_parser	array	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:461	i,node	no	-	proc root
-proc	/datum/sdql_parser	selectors_array	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:514	i,node	no	-	proc root
-proc	/datum/sdql_parser	call_function	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:531	i,node,arguments	no	-	proc root
-proc	/datum/sdql_parser	expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:561	i,node	no	-	proc root
-proc	/datum/sdql_parser	unary_expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:586	i,node	no	-	proc root
-proc	/datum/sdql_parser	binary_operator	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:610	i,node	no	-	proc root
-proc	/datum/sdql_parser	value	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:622	i,node	no	-	proc root
+type	/datum/sdql2_query	/datum	code/modules/admin/verbs/SDQL2/SDQL_2.dm:312	live	datum_sdql2_query	1	0
+proc	/datum/sdql2_query	New	code/modules/admin/verbs/SDQL2/SDQL_2.dm:342	tree,SU,admin_interact,_options,finished_qdel	yes	full	proc
+proc	/datum/sdql2_query	Destroy	code/modules/admin/verbs/SDQL2/SDQL_2.dm:354		yes	full	proc
+proc	/datum/sdql2_query	get_query_text	code/modules/admin/verbs/SDQL2/SDQL_2.dm:365		yes	full	proc root
+proc	/datum/sdql2_query	text_state	code/modules/admin/verbs/SDQL2/SDQL_2.dm:406		yes	full	proc root
+proc	/datum/sdql2_query	generate_stat	code/modules/admin/verbs/SDQL2/SDQL_2.dm:423		yes	deferred	proc root
+proc	/datum/sdql2_query	delete_click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:438		yes	full	proc root
+proc	/datum/sdql2_query	action_click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:441		yes	full	proc root
+proc	/datum/sdql2_query	admin_halt	code/modules/admin/verbs/SDQL2/SDQL_2.dm:447	user	yes	full	proc root
+proc	/datum/sdql2_query	admin_run	code/modules/admin/verbs/SDQL2/SDQL_2.dm:455	user	yes	full	proc root
+proc	/datum/sdql2_query	admin_del	code/modules/admin/verbs/SDQL2/SDQL_2.dm:464	user	yes	full	proc root
+proc	/datum/sdql2_query	set_option	code/modules/admin/verbs/SDQL2/SDQL_2.dm:470	name,value	yes	full	proc root
+proc	/datum/sdql2_query	ARun	code/modules/admin/verbs/SDQL2/SDQL_2.dm:493		yes	full	proc root
+proc	/datum/sdql2_query	Run	code/modules/admin/verbs/SDQL2/SDQL_2.dm:496		yes	full	proc root
+proc	/datum/sdql2_query	PreSearch	code/modules/admin/verbs/SDQL2/SDQL_2.dm:542		yes	full	proc root
+proc	/datum/sdql2_query	Search	code/modules/admin/verbs/SDQL2/SDQL_2.dm:555	tree	yes	full	proc root
+proc	/datum/sdql2_query	SDQL_from_objs	code/modules/admin/verbs/SDQL2/SDQL_2.dm:596	tree	yes	full	proc root
+proc	/datum/sdql2_query	SDQL_get_all	code/modules/admin/verbs/SDQL2/SDQL_2.dm:607	type,location	yes	full	proc root
+proc	/datum/sdql2_query	Execute	code/modules/admin/verbs/SDQL2/SDQL_2.dm:678	found	yes	full	proc root
+proc	/datum/sdql2_query	SDQL_print	code/modules/admin/verbs/SDQL2/SDQL_2.dm:724	object,text_list,print_nulls	yes	full	proc root
+proc	/datum/sdql2_query	CanProcCall	code/modules/admin/verbs/SDQL2/SDQL_2.dm:770		yes	full	proc
+proc	/datum/sdql2_query	vv_edit_var	code/modules/admin/verbs/SDQL2/SDQL_2.dm:775	var_name,var_value	yes	full	proc
+proc	/datum/sdql2_query	SDQL_internal_vv	code/modules/admin/verbs/SDQL2/SDQL_2.dm:782	d,set_list	yes	full	proc root
+proc	/datum/sdql2_query	SDQL_function_blocking	code/modules/admin/verbs/SDQL2/SDQL_2.dm:803	object,procname,arguments,source	yes	full	proc root
+proc	/datum/sdql2_query	SDQL_function_async	code/modules/admin/verbs/SDQL2/SDQL_2.dm:811	object,procname,arguments,source	yes	full	proc root
+proc	/datum/sdql2_query	SDQL_expression	code/modules/admin/verbs/SDQL2/SDQL_2.dm:815	object,expression,start	yes	full	proc root
+proc	/datum/sdql2_query	SDQL_value	code/modules/admin/verbs/SDQL2/SDQL_2.dm:872	object,expression,start	yes	full	proc root
+type	/datum/sdql_parser	/datum	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:69	live	datum_sdql_parser	1	0
+proc	/datum/sdql_parser	New	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:80	query_list	yes	full	proc
+proc	/datum/sdql_parser	parse_error	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:83	error_message	yes	full	proc root
+proc	/datum/sdql_parser	parse	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:88		yes	full	proc root
+proc	/datum/sdql_parser	token	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:97	i	yes	full	proc root
+proc	/datum/sdql_parser	tokens	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:104	i,num	yes	full	proc root
+proc	/datum/sdql_parser	tokenl	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:111	i	yes	full	proc root
+proc	/datum/sdql_parser	query_options	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:114	i,node	yes	full	proc root
+proc	/datum/sdql_parser	option_assignment	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:123	i,node,assignment_list	yes	full	proc root
+proc	/datum/sdql_parser	option_assignments	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:136	i,node,store	yes	full	proc root
+proc	/datum/sdql_parser	query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:145	i,node	yes	full	proc root
+proc	/datum/sdql_parser	select_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:168	i,node	yes	full	proc root
+proc	/datum/sdql_parser	delete_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:177	i,node	yes	full	proc root
+proc	/datum/sdql_parser	update_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:187	i,node	yes	full	proc root
+proc	/datum/sdql_parser	call_query	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:205	i,node	yes	full	proc root
+proc	/datum/sdql_parser	object_selectors	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:222	i,node	yes	full	proc root
+proc	/datum/sdql_parser	modifier_list	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:238	i,node	yes	full	proc root
+proc	/datum/sdql_parser	select_list	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:258	i,node	yes	full	proc root
+proc	/datum/sdql_parser	assignments	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:267	i,node	yes	full	proc root
+proc	/datum/sdql_parser	select_item	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:277	i,node	yes	full	proc root
+proc	/datum/sdql_parser	selectors	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:291	i,node	yes	full	proc root
+proc	/datum/sdql_parser	from_item	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:317	i,node	yes	full	proc root
+proc	/datum/sdql_parser	bool_expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:329	i,node	yes	full	proc root
+proc	/datum/sdql_parser	assignment	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:344	i,node,assignment_list	yes	full	proc root
+proc	/datum/sdql_parser	variable	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:363	i,node	yes	full	proc root
+proc	/datum/sdql_parser	object_type	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:411	i,node	yes	full	proc root
+proc	/datum/sdql_parser	comparator	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:426	i,node	yes	full	proc root
+proc	/datum/sdql_parser	bool_operator	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:438	i,node	yes	full	proc root
+proc	/datum/sdql_parser	string	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:450	i,node	yes	full	proc root
+proc	/datum/sdql_parser	array	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:461	i,node	yes	full	proc root
+proc	/datum/sdql_parser	selectors_array	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:514	i,node	yes	full	proc root
+proc	/datum/sdql_parser	call_function	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:531	i,node,arguments	yes	full	proc root
+proc	/datum/sdql_parser	expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:561	i,node	yes	full	proc root
+proc	/datum/sdql_parser	unary_expression	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:586	i,node	yes	full	proc root
+proc	/datum/sdql_parser	binary_operator	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:610	i,node	yes	full	proc root
+proc	/datum/sdql_parser	value	code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:622	i,node	yes	full	proc root
 type	/datum/color_matrix_editor	/datum	code/modules/admin/view_variables/color_matrix_editor.dm:2	inert	datum_color_matrix_editor	0	0
 proc	/datum/color_matrix_editor	New	code/modules/admin/view_variables/color_matrix_editor.dm:8	user,_target	no	-	proc
 proc	/datum/color_matrix_editor	Destroy	code/modules/admin/view_variables/color_matrix_editor.dm:29	force	no	-	proc

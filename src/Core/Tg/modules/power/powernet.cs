@@ -193,6 +193,7 @@ public partial class datum_powernet : datum
 
     /// VARSET_CALLBACK(src, flickering, FALSE)'s target (see the GAP(lead) in the header): ___callbackvarset's datum branch
     /// (varset_callback.dm:8-23) for this var.
+    [DmCallable]
     public virtual void flickering__varset(object var_value = null)
     {
         flickering = Dm.num(var_value);

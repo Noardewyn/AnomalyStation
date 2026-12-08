@@ -113,6 +113,7 @@ public partial class obj_effect_spawner_random_deathmatch_item_pad : obj_effect_
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual void on_item_moved(atom_movable source = null, atom old_loc = null, object dir = null, object forced = null)
     {
         if (source != null && source.loc != loc)
@@ -120,6 +121,7 @@ public partial class obj_effect_spawner_random_deathmatch_item_pad : obj_effect_
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual void on_item_gone(datum source = null) => release(source);
 
     private void release(datum item)
@@ -133,6 +135,7 @@ public partial class obj_effect_spawner_random_deathmatch_item_pad : obj_effect_
         _addtimer(Dm.@new<datum_callback>(this, nameof(refill)), refill_delay);
     }
 
+    [DmCallable]
     public virtual void refill()
     {
         if (QDELETED(this) || held_item != null)

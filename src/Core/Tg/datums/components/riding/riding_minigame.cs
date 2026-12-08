@@ -237,6 +237,7 @@ public partial class datum_riding_minigame : datum
     }
 
     /// VARSET_CALLBACK(my_arrow, layer, ABOVE_ALL_MOB_LAYER)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23).
+    [DmCallable]
     public virtual void layer__varset(atom_movable arrow, object var_value)
     {
         if (!QDELETED(arrow))

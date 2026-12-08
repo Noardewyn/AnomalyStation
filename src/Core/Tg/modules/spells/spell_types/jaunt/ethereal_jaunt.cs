@@ -153,6 +153,7 @@ public partial class datum_action_cooldown_spell_jaunt_ethereal_jaunt : datum_ac
 
     // DEVIATION(DV1004): port-only; the holder's deletion clears this spell's movement lock.
     [SignalHandler]
+    [DmCallable]
     public virtual void on_holder_deleted(obj_effect_dummy_phased_mob_spell_jaunt holder = null)
     {
         if (holder?.jaunter is mob_living jaunter)

@@ -61,6 +61,7 @@ public partial class datum_vv_panel : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public virtual void on_thing_deleted(datum source = null)
     {
         SStgui.close_uis(this);

@@ -477,6 +477,7 @@ public partial class obj_item_mod_module_rad_protection : obj_item_mod_module
     }
 
     // tg: code/__HELPERS/varset_callback.dm:3  VARSET_CALLBACK(src, perceived_threat_level, value)
+    [DmCallable]
     public virtual void perceived_threat_level__varset(object var_value = null) => perceived_threat_level = var_value;
 }
 

@@ -195,6 +195,7 @@ public partial class datum_component_urc_burning : datum_component
 
     /// <summary>Water (or a subtype) or firefighting foam reaching the puddle's tile puts it out.</summary>
     [SignalHandler]
+    [DmCallable]
     public void on_tile_exposed(atom source = null, DmList reagents = null, datum_reagents source_reagents = null, object methods = null, object show_message = null)
     {
         if (Dm.each<object>(reagents).Any(r => r is datum_reagent_water or datum_reagent_firefighting_foam))
@@ -203,6 +204,7 @@ public partial class datum_component_urc_burning : datum_component
 
     /// <summary>An extinguisher with its safety off, used on it, puts it out; tg's held-flame element still cools it.</summary>
     [SignalHandler]
+    [DmCallable]
     public object on_item_interaction(atom source = null, mob_living user = null, obj_item tool = null, DmList modifiers = null)
     {
         if (tool is obj_item_extinguisher extinguisher && !Dm.truthy(extinguisher.safety))
@@ -263,6 +265,7 @@ public partial class datum_component_urc_burning : datum_component
     /// Lights the puddles, powder piles (DV983) and fuel pools beside a burning puddle, as tg's fuel pool lights its neighbours (fuel.dm:69-77); a
     /// burning pool runs that tg proc itself, which DV971 extends to puddles.
     /// </summary>
+    [DmCallable]
     public void ignite_others()
     {
         if (QDELETED(this) || get_turf((atom)parent) is not turf here)

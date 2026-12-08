@@ -97,6 +97,7 @@ public partial class obj_item_toy_eightball : obj_item_toy
     }
 
     // tg: eightball.dm:80  VARSET_CALLBACK(src, on_cooldown, FALSE)
+    [DmCallable]
     public virtual void reset_on_cooldown() => on_cooldown = FALSE;
 
     // tg: code/game/objects/items/eightball.dm:84

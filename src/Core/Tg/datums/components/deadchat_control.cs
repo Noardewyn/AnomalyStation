@@ -288,12 +288,3 @@ public partial class datum_component_deadchat_control_cardinal_movement : datum_
         return dot;
     }
 }
-
-public static partial class GlobalProcs
-{
-    // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:250  (the callback target of the movement commands)
-    public static object _step(object @ref = null, object dir = null)
-    {
-        return Waiting.NoSleep(step(@ref as atom_movable, Dm.num(dir)));
-    }
-}

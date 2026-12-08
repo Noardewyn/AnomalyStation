@@ -155,6 +155,7 @@ public partial class obj_item_chameleon : obj_item
     }
 
     // tg: chameleonproj.dm:110  VARSET_CALLBACK(src, can_use, TRUE)
+    [DmCallable]
     public virtual void reset_can_use() => can_use = TRUE;
 
     // tg: code/game/objects/items/devices/chameleonproj.dm:112

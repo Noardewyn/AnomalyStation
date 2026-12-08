@@ -572,6 +572,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
     // standing in shoes is not touched. tg has no floor liquid to step in; this is how a salt pile (food.dm:44) reacts to
     // someone entering its tile.
     [SignalHandler]
+    [DmCallable]
     public void on_entered(datum source = null, atom_movable arrived = null, atom old_loc = null, DmList old_locs = null)
     {
         if (arrived is not mob_living_carbon walker || QDELETED(this))
@@ -642,18 +643,21 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
     }
 
     [SignalHandler]
+    [DmCallable]
     public void on_puddle_temp_change(datum_reagents _holder = null, object old_temp = null) => FloorPuddle.Boil((datum_reagents)reagents, this, onFloor: true);
 
     private object update_timer;
 
     /// <summary>Whatever changed the holder (a pour, a draw, a reaction), the puddle settles once afterwards.</summary>
     [SignalHandler]
+    [DmCallable]
     public void on_puddle_changed(datum_reagents pool)
     {
         if (update_timer == null && !QDELETED(this))
             update_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(update_puddle)), 0);
     }
 
+    [DmCallable]
     public async DmTask update_puddle()
     {
         if (QDELETED(this))
@@ -765,6 +769,7 @@ public partial class obj_effect_decal_cleanable_mixed_spill : obj_effect_decal_c
     }
 
     [SignalHandler]
+    [DmCallable]
     public object on_flame_used(atom source = null, mob_living user = null, obj_item tool = null, DmList modifiers = null)
         => Waiting.NoSleep(UrcBurn.TryLight(this, user, tool)) ? ITEM_INTERACT_SUCCESS : NONE;
 

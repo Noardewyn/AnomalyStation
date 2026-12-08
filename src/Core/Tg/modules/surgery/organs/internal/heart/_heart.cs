@@ -349,6 +349,7 @@ public partial class obj_item_organ_heart_cybernetic : obj_item_organ_heart
     }
 
     /// VARSET_CALLBACK(src, stabilization_available, TRUE)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for this var.
+    [DmCallable]
     public virtual void stabilization_available__varset(object var_value = null)
     {
         stabilization_available = Dm.num(var_value);

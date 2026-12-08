@@ -4018,7 +4018,7 @@ equipment action's design has no category. The sound emitter's backwards playbac
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `wiremod/components/admin/proccall.dm` | the proc call component and its ProcCallMenu window: an admin's circuit calls any proc (`WrapAdminProcCall` and `HandleUserlessProcCall` are ported; the component itself is not) | an admin circuit | the admin tools (D275) | (inert) |
-| `wiremod/components/admin/sdql.dm` | the SDQL component: an admin's circuit runs an SDQL2 query (SDQL2 is not ported) | an admin circuit | the admin tools (D275) | (inert) |
+| `wiremod/components/admin/sdql.dm` | the SDQL component: an admin's circuit runs an SDQL2 query (SDQL2 is ported, wiremod is not) | an admin circuit | the admin tools (D275) | (inert) |
 | `wiremod/shell/airlock.dm:43` (`isAdminGhostAI`) | an admin ghost or AI opens a circuit airlock: the port's admin ghost check is a GAP, false | an admin ghost | the admin tools | `modules/wiremod/shell/airlock.cs` |
 | the shells' 3D models | the bot, money bot, drone, server, dispenser, scanner, keyboard, gun, undertile and wallmount shells keep tg's sprites; the circuit scanner gate is drawn by the scanner gate's model (required-models.md) | the shells | the models | `godot/assets/models/models.json` |
 
@@ -4947,3 +4947,13 @@ AD12 made the light debugger's windows and buttons, Colorblind Testing, the Even
 | `code/modules/admin/view_variables/filterrific.dm:92` | the icon file picker and the matrix resize | Filterrific | none | `modules/admin/view_variables/filterrific.cs` |
 | `code/modules/admin/verbs/path_debugger.dm:182-251` | the Pathmap Test (`get_sssp`, path maps) | Toggle Pathfind Testing | the pathfinding maps | `modules/admin/verbs/path_debugger.cs` |
 | `code/modules/admin/verbs/appearance_debugger/`, `plane_debugger.dm` | the appearance and plane master debuggers (BYOND's renderer) | the verbs answer they cannot run | none | `modules/admin/verbs/debug.cs` |
+
+## 296. SDQL2 (D362 AD13, D369)
+
+AD13b made tg's SDQL2 queries live (the verb, the parser, the query datum, the wrappers, the halt, run and delete links). What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/controllers/subsystem/statpanel.dm:143`, `code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211-1236` | the SDQL2 stat panel tab, `generate_stat` and the statclick objects (links in chat stand in, DV1054) | a running query | the stat panel | `modules/admin/verbs/SDQL2/SDQL_2.cs` |
+| `code/modules/admin/chat_commands.dm:99` | the TGS `sdql` chat command | TGS chat | TGS | (inert) |
+| `code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm` | `_link`, `_output`, `_winset`, `_winget`, `_animate_filter`, `_walk`, `_walk_away`, `_walk_rand`, `_walk_to`, `_walk_towards` (DV1055) | a query calling them | none | `modules/admin/verbs/SDQL2/SDQL_2_wrappers.cs` |

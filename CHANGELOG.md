@@ -31,6 +31,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's AGhost and mapping verbs: camera and intercom ranges, map reports, counts, Debug Z-Levels, map templates, Fix Air, Tweak Component Ratings, light debug.
 - Admins get tg's debug windows: Spawn Light and the light controller, colour-blind test, Event Logger, Filterrific, chem recipe tester, path test.
 - Admins get tg's Advanced ProcCall, Atom ProcCall, View Variables' Call Proc and Add/Remove Component, and build mode's proc call mode.
+- Admins get tg's SDQL2 queries (SELECT, UPDATE, CALL, DELETE over the world), with halt, run and delete links in chat.
 
 ### Fixed
 

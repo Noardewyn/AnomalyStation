@@ -4227,9 +4227,9 @@ public partial class datum_admin_verb_lua_editor : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:198
-[DmPath("/datum/admin_verb/sdql2_query"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_sdql2_query : datum_admin_verb
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:198 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/sdql2_query")]
+public partial class datum_admin_verb_sdql2_query
 {
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:198
     public datum_admin_verb_sdql2_query()

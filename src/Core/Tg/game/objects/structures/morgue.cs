@@ -265,6 +265,7 @@ public partial class obj_structure_bodycontainer : obj_structure
     }
 
     /// VARSET_CALLBACK(animated, layer, old_layer)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for the layer.
+    [DmCallable]
     public virtual void layer__varset(atom_movable animated, object var_value)
     {
         if (!QDELETED(animated))

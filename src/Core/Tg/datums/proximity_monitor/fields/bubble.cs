@@ -193,6 +193,7 @@ public partial class obj_effect_overlay_vis_field : obj_effect_overlay_vis
     }
 
     // the VARSET_CALLBACK(src, wobbling_effect, FALSE) of remove_wobbly (rules: VARSET_CALLBACK is a named method)
+    [DmCallable]
     public void set_wobbling_effect_false()
     {
         wobbling_effect = FALSE;

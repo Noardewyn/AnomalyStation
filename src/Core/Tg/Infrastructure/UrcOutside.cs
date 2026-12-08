@@ -172,6 +172,7 @@ public partial class datum_urc_outside : datum
     }
 
     [SignalHandler]
+    [DmCallable]
     public void on_watched_deleted(obj_effect_decal_cleanable decal = null) => watched.Remove(decal);
 
     private void arm()
@@ -180,6 +181,7 @@ public partial class datum_urc_outside : datum
         _addtimer(Dm.@new<datum_callback>(this, nameof(tick)), armed * SECONDS);
     }
 
+    [DmCallable]
     public async DmTask tick()
     {
         float seconds = armed;

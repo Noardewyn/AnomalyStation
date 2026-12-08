@@ -61,6 +61,7 @@ public partial class obj_item_singularityhammer : obj_item
         _addtimer(Dm.@new<datum_callback>(this, nameof(recharge)), 100);
     }
 
+    [DmCallable]
     public virtual void recharge() => charged = TRUE;
 }
 

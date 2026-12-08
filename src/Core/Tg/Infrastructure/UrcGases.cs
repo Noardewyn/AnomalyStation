@@ -50,9 +50,11 @@ public partial class datum_gas_fluorine : datum_gas
 public partial class obj_item_organ_lungs
 {
     // DEVIATION(DV987): breathed chlorine or fluorine becomes its reagent in the body, as tg's lungs turn freon and healium into theirs.
+    [DmCallable]
     public virtual async DmTask urc_breathe_chlorine(mob_living_carbon breather = null, datum_gas_mixture breath = null, object pp = null, object old_pp = null) =>
         await urc_breathe_halogen(breather, breath, pp, typeof(datum_gas_chlorine), typeof(datum_reagent_chlorine));
 
+    [DmCallable]
     public virtual async DmTask urc_breathe_fluorine(mob_living_carbon breather = null, datum_gas_mixture breath = null, object pp = null, object old_pp = null) =>
         await urc_breathe_halogen(breather, breath, pp, typeof(datum_gas_fluorine), typeof(datum_reagent_fluorine));
 

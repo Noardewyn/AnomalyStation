@@ -393,6 +393,7 @@ public partial class obj_machinery_field_generator : obj_machinery_field
     }
 
     /// VARSET_CALLBACK(src, active, value)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for this var.
+    [DmCallable]
     public virtual void active__varset(object var_value = null)
     {
         active = Dm.num_or_null(var_value);

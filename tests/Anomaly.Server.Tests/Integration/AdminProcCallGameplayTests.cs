@@ -391,13 +391,15 @@ public sealed class AdminProcCallGameplayTests : IDisposable
         using (w)
         {
             var chat = Listen(boss);
+            // held here: refs are weak, so an armour datum nothing holds could be collected before its ref is typed
+            datum_armor armor = In(w, () => Dm.@new<datum_armor>());
             // the proccall handler, the admin verbs' subsystem, the verb datum and an armour datum answer CanProcCall Dm.FALSE
             string[] targets =
             {
                 In(w, () => Dm.@ref(GLOB.AdminProcCallHandler ??= Dm.@new<mob_proccall_handler>())), // made on the first userless call
                 In(w, () => Dm.@ref(SSadmin_verbs)),
                 In(w, () => Dm.@ref(SSadmin_verbs.admin_verbs_by_type[typeof(datum_admin_verb_advanced_proc_call)] as datum)),
-                In(w, () => Dm.@ref(Dm.@new<datum_armor>())),
+                In(w, () => Dm.@ref(armor)),
             };
             foreach (string target in targets)
             {
@@ -410,6 +412,7 @@ public sealed class AdminProcCallGameplayTests : IDisposable
                 Submit(w, boss, "NumberInputModal", UiValue.Of(0));
                 Assert.True(Heard(chat, "is disallowed!"), target + ": not refused\n" + w.Err);
             }
+            GC.KeepAlive(armor);
             Assert.NotNull(In(w, () => GLOB.AdminProcCallHandler));
             Assert.Equal("ProcCall Handler", In(w, () => GLOB.AdminProcCallHandler.name));
 
@@ -644,6 +647,43 @@ public sealed class AdminProcCallGameplayTests : IDisposable
             Assert.True(In(w, () => AdminProcs.Exists(GLOB.directory["boss"], "callproc_blocking")));
             Assert.True(In(w, () => AdminProcs.Exists(bar, "set_density")));
             Assert.True(In(w, () => AdminProcs.Exists(null, "capitalize")));
+        }
+    }
+
+    [Fact]
+    public void A_proc_name_stored_by_a_tg_proc_is_no_way_round_the_guard()
+    {
+        var (w, boss, _, _, _) = Start();
+        using (w)
+        {
+            string target = Path.Combine(_folder, "signalled.txt");
+            string admins = Path.Combine(_folder, "admins.txt");
+            string adminsBefore = File.ReadAllText(admins);
+            obj_item_crowbar bar = Crowbar(w, boss);
+            mob boss_mob = ((client)In(w, () => GLOB.directory["boss"])).mob;
+            int runtimes = Runtimes(w);
+            Do(w, () => usr = boss_mob);
+            // RegisterSignal and _SendSignal are tg's procs, so the call may run them; the name they keep is resolved by the binder as a stored name
+            // is everywhere (signals, timers, callbacks), and a macro of tg is none: nothing is written
+            Do(w, () => Waiting.NoSleep(WrapAdminProcCall(bar, "RegisterSignal", Dm.list(bar, "proc_guard_sig", "/proc/rustg_file_write"))));
+            Do(w, () => Waiting.NoSleep(WrapAdminProcCall(bar, "_SendSignal", Dm.list("proc_guard_sig", Dm.list("pwned", target)))));
+            Do(w, () => Waiting.NoSleep(WrapAdminProcCall(bar, "RegisterSignal", Dm.list(bar, "proc_guard_sig2", "/proc/rustg_file_write"))));
+            Do(w, () => Waiting.NoSleep(WrapAdminProcCall(bar, "_SendSignal", Dm.list("proc_guard_sig2", Dm.list("root = Host", admins)))));
+            Assert.False(File.Exists(target));
+            Assert.Equal(adminsBefore, File.ReadAllText(admins));
+            // a public helper of a tg type that tg does not define as a proc (the expansion of SEND_SIGNAL) is refused the same way: through it the
+            // signal would reach set_density, which is tg's proc
+            Do(w, () => bar.density = Dm.FALSE);
+            Do(w, () => Waiting.NoSleep(WrapAdminProcCall(bar, "RegisterSignal", Dm.list(bar, "proc_guard_outer", "SEND_SIGNAL"))));
+            Do(w, () => Waiting.NoSleep(WrapAdminProcCall(bar, "RegisterSignal", Dm.list(bar, "proc_guard_inner", "set_density"))));
+            Do(w, () => Waiting.NoSleep(WrapAdminProcCall(bar, "_SendSignal", Dm.list("proc_guard_outer", Dm.list("proc_guard_inner", Dm.list(1))))));
+            Assert.Equal(0f, In(w, () => bar.density));
+            Assert.True(Runtimes(w) >= runtimes + 2, "the refused calls are runtimes of the signal");
+            Assert.Contains("undefined proc: rustg_file_write", w.Err.ToString());
+            // and the binder says the same of the names
+            Assert.Null(In(w, () => Dm.proc_owner(null, "/proc/rustg_file_write")));
+            Assert.Null(In(w, () => Dm.proc_owner(bar, "SEND_SIGNAL")));
+            Assert.NotNull(In(w, () => Dm.proc_owner(bar, "set_density")));
         }
     }
 

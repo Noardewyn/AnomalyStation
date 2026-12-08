@@ -120,6 +120,7 @@ public partial class datum_fantasy_affix_bane : datum_fantasy_affix
 
     /// Whether a target is of the type an "of <mobtype> slaying" item is made against: a mob of the type, or a human of the
     /// species (DV886).
+    [DmCallable]
     public virtual object is_slain_type(Type picked_mobtype = null, atom target = null)
     {
         if (typeof(datum_species).IsAssignableFrom(picked_mobtype))

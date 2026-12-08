@@ -24,7 +24,8 @@ namespace Anomaly.Core.DmShim;
 /// defaults; a shim builtin's C# default applies to an omitted or null argument). DM parameter names are the resolved
 /// definition's <see cref="DmParamsAttribute"/>, else its C# parameter names (BYOND ref "named arguments": the names
 /// of the overriding definition are the ones matched). An unknown name is a runtime error. The port's own methods
-/// (<see cref="IsPortName"/>) are no procs. <b>Convert</b> by rules 3.5 and <b>invoke</b>
+/// (<see cref="IsPortName"/>) are no procs, and a method of the Tg assembly binds only under a name tg defines or with
+/// <see cref="DmCallableAttribute"/> (<see cref="DmProcAllowList"/>). <b>Convert</b> by rules 3.5 and <b>invoke</b>
 /// through a delegate compiled once per (runtime type, name), which returns the callee's result as a
 /// <c>DmTask&lt;object&gt;</c>: a coloured callee's task through <see cref="IDmTask.AsObjectTask"/>, a synchronous
 /// callee's value as a completed task (void gives null, a C# bool gives 1 or 0). Exceptions keep their type: the
@@ -209,7 +210,7 @@ internal static class DmBinder
         int bestCount = -1;
         foreach (MethodInfo method in holder.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly))
         {
-            if (method.Name != name || !IsWorldExtension(method) || !IsBindable(method)) continue;
+            if (method.Name != name || !IsWorldExtension(method) || !IsBindable(method) || !DmProcAllowList.PermitsWorld(method)) continue;
             int count = method.GetParameters().Length;
             if (best == null || count > bestCount || (count == bestCount && method.MetadataToken < best.MetadataToken))
             {
@@ -241,6 +242,7 @@ internal static class DmBinder
             {
                 if (method.Name != name || !IsBindable(method)) continue;
                 if (kind == BindingFlags.Static && IsWorldExtension(method)) continue; // a /world proc is no global proc
+                if (kind == BindingFlags.Static ? !DmProcAllowList.PermitsGlobal(method) : !DmProcAllowList.PermitsInstance(method, type)) continue;
                 int count = method.GetParameters().Length;
                 if (best == null || count > bestCount || (count == bestCount && method.MetadataToken < best.MetadataToken))
                 {

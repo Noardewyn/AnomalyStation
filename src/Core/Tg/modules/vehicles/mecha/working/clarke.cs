@@ -167,6 +167,7 @@ public partial class datum_action_vehicle_sealed_mecha_mech_search_ruins : datum
     }
 
     // tg: code/modules/vehicles/mecha/working/clarke.dm:145  the two timers, VARSET_CALLBACK and build_all_button_icons
+    [DmCallable]
     public virtual async DmTask search_ready()
     {
         button_icon_state = "mech_search_ruins";

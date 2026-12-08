@@ -45,6 +45,7 @@ public static partial class GlobalProcs
     ///
     /// Negative scales are now supported. =)
     // tg: code/__HELPERS/matrices.dm:20
+    [DmCallable]
     public static object decompose(this matrix src)
     {
         object dot = null;

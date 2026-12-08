@@ -106,6 +106,7 @@ public partial class obj_item_electropack : obj_item
     }
 
     // tg: electropack.dm:71  VARSET_CALLBACK(src, shock_cooldown, FALSE)
+    [DmCallable]
     public virtual void reset_shock_cooldown() => shock_cooldown = FALSE;
 
     // tg: code/game/objects/items/devices/radio/electropack.dm:88

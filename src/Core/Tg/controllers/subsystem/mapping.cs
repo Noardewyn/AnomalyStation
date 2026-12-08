@@ -835,13 +835,46 @@ public partial class datum_controller_subsystem_mapping : datum_controller_subsy
     }
 }
 
-// tg: code/controllers/subsystem/mapping.dm:602
-public partial class client : datum
+// tg: code/controllers/subsystem/mapping.dm:602  ADMIN_VERB(load_away_mission, R_FUN, "Load Away Mission", ...)
+public partial class datum_admin_verb_load_away_mission : datum_admin_verb
 {
-    // tg: code/controllers/subsystem/mapping.dm:602
-    public virtual async DmTask __avd_load_away_mission()
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mapping.dm:602", "__avd_load_away_mission: M3 P2 (skeleton)");
+        if (!Dm.truthy(GLOB.the_gateway))
+        {
+            if (!Dm.eq(await tgui_alert(user, "There's no home gateway on the station. You sure you want to continue ?", "Uh oh", Dm.list("Yes", "No")), "Yes"))
+                return;
+        }
+
+        DmList possible_options = Dm.add(GLOB.potentialRandomZlevels, "Custom") as DmList;
+        bool secret = false;
+        if (Dm.eq(await tgui_alert(user, "Do you want your mission secret? (This will prevent ghosts from looking at your map in any way other than through a living player's eyes.)", "Are you $$$ekret?", Dm.list("Yes", "No")), "Yes"))
+            secret = true;
+        // DEVIATION(DV217): input(...) as null|anything in is tgui's list prompt
+        object answer = await tgui_input_list(user, "What kind?", "Away", possible_options);
+        if (!Dm.truthy(answer) || !AdminVerbGuard.still_allowed(user, R_FUN))
+            return;
+        if (Dm.eq(answer, "Custom"))
+        {
+            // input(...) as null|file: a map file from the admin's computer, which the port never loads (as Map Template - Upload)
+            Dm.Deferred("code/controllers/subsystem/mapping.dm:614", "load_away_mission: the Custom option takes a .dmm file from the admin's computer; the port loads only its own converted maps");
+            to_chat(user, span_warning("A custom away mission is a file from your computer, which the game does not load."), confidential: TRUE);
+            return;
+        }
+        if (!Dm.@in(answer, GLOB.potentialRandomZlevels))
+            return;
+        object away_name = answer;
+        to_chat(user, span_notice(Dm.text("Loading []...", away_name)), type: MESSAGE_TYPE_DEBUG);
+        var template = (datum_map_template)await Dm.new_async(typeof(datum_map_template), away_name, "Away Mission");
+        object away_level = await template.load_new_z(secret ? TRUE : FALSE);
+
+        message_admins(Dm.text("Admin [] has loaded [] away mission.", key_name_admin(user), away_name));
+        log_admin(Dm.text("Admin [] has loaded [] away mission.", key_name(user), away_name));
+        if (!Dm.truthy(away_level))
+        {
+            message_admins(Dm.text("Loading [] failed!", away_name));
+            return;
+        }
     }
 }
 

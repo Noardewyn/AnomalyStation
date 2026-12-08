@@ -561,6 +561,9 @@ public sealed partial class ServerHost
             return;
         }
 
+        if (registry.verb_hidden_from(admin, verb))
+            return;
+
         DmList positional = Dm.list();
         int argCount = (int)(verb.arguments?.len ?? 0);
         for (int i = 1; i < command.Args.Count && i <= argCount; i++)

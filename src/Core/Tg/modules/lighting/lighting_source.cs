@@ -56,7 +56,9 @@ public partial class datum_light_source : datum
         PARSE_LIGHT_COLOR();
 
         update();
-        // tg: :74-75  if(GLOB.light_debug_enabled) source_atom.debug_lights(): the light debugger (admin debug, not ported)
+        // tg: lighting_source.dm:72
+        if (Dm.truthy(GLOB.light_debug_enabled))
+            source_atom.debug_lights();
     }
 
     // tg: code/modules/lighting/lighting_source.dm:77

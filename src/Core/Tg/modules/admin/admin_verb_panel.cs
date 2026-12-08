@@ -198,6 +198,8 @@ public partial class datum_admin_verb_panel : datum
                 }
                 resolved_args[key] = value;
             }
+            if (SSadmin_verbs.admin_verbs_by_type[verb_type] is datum_admin_verb named_verb && SSadmin_verbs.verb_hidden_from(owner, named_verb))
+                return TRUE;
             await SSadmin_verbs.dynamic_invoke_verb(owner, verb_type, resolved_args);
             return TRUE;
         }

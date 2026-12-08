@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/lighting/lighting_corner.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -9,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7 lumcount: the whole file but the debug display (display, /datum/lighting_corner/dummy/display, display_corners:
-// docs/ai/specs/not-translated.md section 42). LIGHTING_SOFT_THRESHOLD is 0, so update_objects takes the #else branch (:142-146).
+// M7 lumcount: the whole file. LIGHTING_SOFT_THRESHOLD is 0, so update_objects takes the #else branch (:142-146).
 
 // Because we can control each corner of every lighting object.
 // And corners get shared between multiple turfs (unless you're on the corners of the map, then 1 corner doesn't).
@@ -189,6 +189,54 @@ public partial class datum_lighting_corner : datum
         return base.Destroy(force);
     }
 
-    // tg: code/modules/lighting/lighting_corner.dm:205-225  display, /datum/lighting_corner/dummy/display and /proc/display_corners:
-    // debug overlays, not translated (docs/ai/specs/not-translated.md section 42).
+    /// Debug proc to aid in understanding how corners work
+    // tg: code/modules/lighting/lighting_corner.dm:193
+    public virtual void display(object max_lum = null)
+    {
+        if (QDELETED(this))
+            return;
+
+        var draw_to = (master_SW ?? master_NE ?? master_SE ?? master_NW) as turf;
+        var display = (mutable_appearance)mutable_appearance(Dm.resource("icons/turf/debug.dmi"), "corner_color", LIGHT_DEBUG_LAYER, draw_to, BALLOON_CHAT_PLANE);
+        if (x > draw_to.x)
+            display.pixel_w = 16;
+        else
+            display.pixel_w = -16;
+        if (y > draw_to.y)
+            display.pixel_z = 16;
+        else
+            display.pixel_z = -16;
+
+        display.color = rgb(cache_r * 255, cache_g * 255, cache_b * 255);
+
+        draw_to.add_overlay(display);
+    }
+}
+
+// tg: code/modules/lighting/lighting_corner.dm:212
+public partial class datum_lighting_corner_dummy : datum_lighting_corner
+{
+    // tg: code/modules/lighting/lighting_corner.dm:213
+    public override void display(object max_lum = null)
+    {
+    }
+}
+
+public static partial class GlobalProcs
+{
+    /// Makes all lighting corners visible, debug to aid in understanding
+    // tg: code/modules/lighting/lighting_corner.dm:217
+    public static void display_corners()
+    {
+        DmList corners = Dm.list();
+        float max_lum = 0;
+        foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>().ToList()) // I am so sorry
+        {
+            Dm.append(ref corners, corner);
+            max_lum = max(max_lum, corner.largest_color_luminosity);
+        }
+
+        foreach (datum_lighting_corner corner in Dm.each<datum_lighting_corner>(corners))
+            corner.display(max_lum);
+    }
 }

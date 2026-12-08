@@ -1219,9 +1219,9 @@ public partial class obj_effect_abstract_info : obj_effect_abstract
     }
 }
 
-// tg: code/game/objects/effects/misc.dm:77
-[DmPath("/obj/effect/abstract/marker"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_marker : obj_effect_abstract
+// tg: code/game/objects/effects/misc.dm:77 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/marker")]
+public partial class obj_effect_abstract_marker
 {
     // tg: code/game/objects/effects/misc.dm:77
     public obj_effect_abstract_marker()
@@ -1236,7 +1236,7 @@ public partial class obj_effect_abstract_marker : obj_effect_abstract
 }
 
 // tg: code/game/objects/effects/misc.dm:93
-[DmPath("/obj/effect/abstract/marker/at"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/abstract/marker/at"), DmGeneratedOnly]
 public partial class obj_effect_abstract_marker_at : obj_effect_abstract_marker
 {
     // tg: code/game/objects/effects/misc.dm:93
@@ -1247,7 +1247,7 @@ public partial class obj_effect_abstract_marker_at : obj_effect_abstract_marker
 }
 
 // tg: code/game/objects/effects/misc.dm:96
-[DmPath("/obj/effect/abstract/marker/intercom"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/abstract/marker/intercom"), DmGeneratedOnly]
 public partial class obj_effect_abstract_marker_intercom : obj_effect_abstract_marker
 {
     // tg: code/game/objects/effects/misc.dm:96
@@ -1259,7 +1259,7 @@ public partial class obj_effect_abstract_marker_intercom : obj_effect_abstract_m
 }
 
 // tg: code/game/objects/effects/misc.dm:100
-[DmPath("/obj/effect/abstract/marker/powernet"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/abstract/marker/powernet"), DmGeneratedOnly]
 public partial class obj_effect_abstract_marker_powernet : obj_effect_abstract_marker
 {
     public object powernet_owner; // tg: code/game/objects/effects/misc.dm:101

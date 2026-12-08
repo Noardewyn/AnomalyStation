@@ -148,11 +148,7 @@ public partial class datum_admin_verb_jump_to_key : datum_admin_verb
     {
         if (!isobserver(user.mob))
         {
-            // The AGhost verb has no translated body yet (it is hidden, DV911): without it the admin jumps in the body they have.
-            if (SSadmin_verbs.admin_verbs_by_type[typeof(datum_admin_verb_admin_ghost)] != null)
-                await SSadmin_verbs.dynamic_invoke_verb(user, typeof(datum_admin_verb_admin_ghost));
-            else
-                Dm.Deferred("code/modules/admin/verbs/adminjump.dm:48", "jump_to_key: the AGhost verb (admin_verbs.dm:19), the admin keeps their body");
+            await SSadmin_verbs.dynamic_invoke_verb(user, typeof(datum_admin_verb_admin_ghost));
         }
 
         DmList keys = Dm.list();
@@ -190,10 +186,7 @@ public partial class datum_admin_verb_jump_to_ghost : datum_admin_verb
         message_admins(Dm.text("[] jumped to their Aghost [] at []", key_name_admin(user), ADMIN_FLW(body), AREACOORD(ghost.loc as atom)));
         await body.abstract_move(ghost.loc as atom);
         await body.setDir(ghost.dir);
-        if (SSadmin_verbs.admin_verbs_by_type[typeof(datum_admin_verb_admin_ghost)] != null)
-            await SSadmin_verbs.dynamic_invoke_verb(user, typeof(datum_admin_verb_admin_ghost));
-        else
-            Dm.Deferred("code/modules/admin/verbs/adminjump.dm:77", "jump_to_ghost: the AGhost verb (admin_verbs.dm:19), the admin stays a ghost");
+        await SSadmin_verbs.dynamic_invoke_verb(user, typeof(datum_admin_verb_admin_ghost));
     }
 }
 

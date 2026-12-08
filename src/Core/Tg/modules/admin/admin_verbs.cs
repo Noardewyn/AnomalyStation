@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: add_admin_verbs, remove_admin_verbs, Atmos Control Panel, View Behavior Tree, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
+// PARTIAL: add_admin_verbs, AGhost, remove_admin_verbs, Atmos Control Panel, View Behavior Tree, OSay, the bomb verbs, Create Mob Worm and the Give and Remove verbs (mob action, spell, disease, AI controller). The file's other ADMIN_VERBs come in the campaign's
 // slices (docs/ai/specs/admin.md). control_freak is BYOND's skin and macro lock (rules 13).
 
 public partial class client
@@ -39,6 +39,72 @@ public partial class datum_admin_verb_deadmin : datum_admin_verb
         log_admin(Dm.text("[] deadminned themselves.", key_name(user)));
         message_admins(Dm.text("[] deadminned themselves.", key_name_admin(user)));
         // BLACKBOX_LOG_ADMIN_VERB("Deadmin"): the blackbox (not translated)
+        await DmTask.CompletedTask;
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:19  ADMIN_VERB(admin_ghost, R_ADMIN, "AGhost", "Become a ghost without DNR.", ADMIN_CATEGORY_GAME)
+public partial class datum_admin_verb_admin_ghost : datum_admin_verb
+{
+    // tg: code/modules/admin/admin_verbs.dm:2  #define STEALTH_MODE_TRAIT "stealth_mode"
+    private const string STEALTH_MODE_TRAIT = "stealth_mode";
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        if (isobserver(user.mob))
+        {
+            //re-enter
+            var ghost = (mob_dead_observer)user.mob;
+            if (!Dm.truthy(ghost.mind) || ghost.mind.current == null) //won't do anything if there is no body
+                return;
+            if (!Dm.truthy(ghost.can_reenter_corpse))
+            {
+                log_admin(Dm.text("[] re-entered corpse", key_name(user)));
+                message_admins(Dm.text("[] re-entered corpse", key_name_admin(user)));
+            }
+            ghost.can_reenter_corpse = 1; //force re-entering even when otherwise not possible
+            ghost.reenter_corpse();
+            // BLACKBOX_LOG_ADMIN_VERB("Admin Reenter"): the blackbox (not translated)
+        }
+        else if (isnewplayer(user.mob))
+        {
+            to_chat(user, span_warning("Error: Aghost: Can't admin-ghost whilst in the lobby. Join or Observe first."), confidential: TRUE);
+            return;
+        }
+        else
+        {
+            //ghostize
+            log_admin(Dm.text("[] admin ghosted.", key_name(user)));
+            message_admins(Dm.text("[] admin ghosted.", key_name_admin(user)));
+            mob body = user.mob;
+            var ghost = body.ghostize(TRUE, TRUE) as mob_dead_observer;
+            user.init_verbs();
+            if (body != null && !Dm.truthy(body.key))
+                body.key = "@" + user.key; //Haaaaaaaack. But the people have spoken. If it breaks; blame adminbus
+            // Carry over invisimin to their aghost
+            bool is_stealth_mode = Dm.truthy(user.holder.fakekey);
+            bool is_invisimin = HAS_TRAIT_FROM(body, TRAIT_INVISIMIN, ADMIN_TRAIT);
+            if (ghost != null && (is_stealth_mode || is_invisimin))
+            {
+                if (is_invisimin)
+                {
+                    ADD_TRAIT(ghost, TRAIT_INVISIMIN, ADMIN_TRAIT);
+                    ghost.SetInvisibility(INVISIBILITY_ADMIN, INVISIBILITY_SOURCE_INVISIMIN, INVISIBILITY_PRIORITY_ADMIN);
+                }
+                else
+                {
+                    ghost.SetInvisibility(INVISIBILITY_ABSTRACT, INVISIBILITY_SOURCE_STEALTHMODE, INVISIBILITY_PRIORITY_ADMIN);
+                    ghost.name = " ";
+                    ghost.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
+                }
+                ghost.alpha = 0;
+                ghost.remove_from_all_data_huds();
+                ADD_TRAIT(ghost, TRAIT_ORBITING_FORBIDDEN, is_invisimin ? ADMIN_TRAIT : STEALTH_MODE_TRAIT);
+                qdel(ghost.orbiters); // QDEL_NULL(ghost.orbiters)
+                ghost.orbiters = null;
+            }
+            // BLACKBOX_LOG_ADMIN_VERB("Admin Ghost"): the blackbox (not translated)
+        }
         await DmTask.CompletedTask;
     }
 }
@@ -478,5 +544,63 @@ public partial class datum_admin_verb_atmos_control : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         await SSair.ui_interact(user.mob);
+    }
+}
+
+// tg: code/modules/admin/admin_verbs.dm:664  ADMIN_VERB(load_lazy_template, R_ADMIN, "Load/Jump Lazy Template", ...)
+public partial class datum_admin_verb_load_lazy_template : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        // LAZY_TEMPLATE_KEY_LIST_ALL() (__DEFINES/lazy_templates.dm:9), expanded inline
+        DmList choices = Dm.list(
+            Dm.kv("Nukie Elevator", LAZY_TEMPLATE_KEY_NUKIEELEVATOR),
+            Dm.kv("Nukie Base", LAZY_TEMPLATE_KEY_NUKIEBASE),
+            Dm.kv("Wizard Den", LAZY_TEMPLATE_KEY_WIZARDDEN),
+            Dm.kv("Ninja Holding", LAZY_TEMPLATE_KEY_NINJA_HOLDING_FACILITY),
+            Dm.kv("Abductor Ships", LAZY_TEMPLATE_KEY_ABDUCTOR_SHIPS),
+            Dm.kv("Heretic Sacrifice Level", LAZY_TEMPLATE_KEY_HERETIC_SACRIFICE),
+            Dm.kv("Voidwalker Void", LAZY_TEMPLATE_KEY_VOIDWALKER_VOID));
+        object choice = await tgui_input_list(user, "Key?", "Lazy Loader", choices);
+        object teleport_to_template = await tgui_input_list(user, "Jump to template after loading?", "Where to?", Dm.list("Yes", "No"));
+        if (!Dm.truthy(choice) || !AdminVerbGuard.still_allowed(user, R_ADMIN))
+            return;
+
+        choice = choices[choice];
+        if (!Dm.truthy(choice) || GLOB.lazy_templates[choice] is not datum_lazy_template)
+        {
+            to_chat(user, span_warning("No template with that key found, report this!"));
+            return;
+        }
+
+        object already_loaded = LAZYACCESS(SSmapping.loaded_lazy_templates, choice);
+        float force_load = FALSE;
+        if (Dm.truthy(already_loaded))
+        {
+            object again = await tgui_alert(user, "Template already loaded.", "", Dm.list("Jump", "Load Again"));
+            if (!AdminVerbGuard.still_allowed(user, R_ADMIN))
+                return;
+            if (Dm.eq(again, "Load Again"))
+                force_load = TRUE;
+        }
+
+        var reservation = await SSmapping.lazy_load_template(choice, force: force_load) as datum_turf_reservation;
+        if (reservation == null)
+        {
+            to_chat(user, span_boldwarning("Failed to load template!"));
+            return;
+        }
+
+        if (Dm.eq(teleport_to_template, "Yes") && AdminVerbGuard.still_allowed(user, R_ADMIN))
+        {
+            if (user.mob is not mob_dead_observer)
+            {
+                await SSadmin_verbs.dynamic_invoke_verb(user, typeof(datum_admin_verb_admin_ghost));
+            }
+            await user.mob.forceMove(reservation.bottom_left_turfs[1] as atom);
+            to_chat(user, span_boldnicegreen("Template loaded, you have been moved to the bottom left of the reservation."));
+        }
+
+        message_admins(Dm.text("[] has loaded lazy template '[]'", key_name_admin(user), choice));
     }
 }

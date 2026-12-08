@@ -455,7 +455,7 @@ proc	/	day_of_month	code/__HELPERS/time.dm:64	year,month,day	yes	full	global
 proc	/	daysSince	code/__HELPERS/time.dm:107	realtimev	yes	full	global
 proc	/	deadchat_broadcast	code/__HELPERS/mobs.dm:255	message,source,follow_target,turf_target,speaker_key,message_type,admin_only,original_message	yes	full	global
 proc	/	debug_hallucination_weighted_list	code/__HELPERS/hallucinations.dm:163		yes	full	global
-proc	/	debug_light_sources	code/modules/admin/verbs/light_debug.dm:2		no	-	global
+proc	/	debug_light_sources	code/modules/admin/verbs/light_debug.dm:2		yes	full	global
 proc	/	debug_variable	code/modules/admin/view_variables/debug_variables.dm:3	name,value,level,owner,sanitize,display_flags	yes	full	global
 proc	/	deconstruct_block	code/datums/dna/dna.dm:674	value,values,blocksize	yes	full	global
 proc	/	deep_compare_list	code/__HELPERS/_lists.dm:1150	list_1,list_2	yes	full	global
@@ -489,7 +489,7 @@ proc	/	dispatch_announcement_to_players	code/__HELPERS/priority_announce.dm:202	
 proc	/	displacement_map_filter	code/__HELPERS/filters.dm:204	icon,render_source,x,y,size	yes	full	global
 proc	/	display_admin_memos	code/modules/admin/sql_message_system.dm:705	display_to	no	-	global
 proc	/	display_admin_messages	code/modules/admin/sql_message_system.dm:689	display_to	no	-	global
-proc	/	display_corners	code/modules/lighting/lighting_corner.dm:216		no	-	global
+proc	/	display_corners	code/modules/lighting/lighting_corner.dm:216		yes	full	global
 proc	/	display_energy	code/__HELPERS/maths.dm:175	units	yes	full	global
 proc	/	display_power	code/__HELPERS/maths.dm:165	power,convert,scheduler	yes	full	global
 proc	/	display_unread_notes	code/modules/admin/sql_message_system.dm:697	display_to,show_after	no	-	global
@@ -583,7 +583,7 @@ proc	/	gags_to_universal_icon	code/modules/asset_cache/spritesheet/batched/unive
 proc	/	gas_id2path	code/modules/atmospherics/gasmixtures/gas_types.dm:33	id	yes	full	global
 proc	/	gas_mixture_parser	code/__HELPERS/atmospherics.dm:31	gasmix,name	yes	full	global
 proc	/	gas_recipes_list	code/modules/atmospherics/machinery/components/gas_recipe_machines/atmos_machines_recipes.dm:7		yes	full	global
-proc	/	gather_z_level_information	code/modules/admin/verbs/mapping.dm:229	append_grid	no	-	global
+proc	/	gather_z_level_information	code/modules/admin/verbs/mapping.dm:229	append_grid	yes	full	global
 proc	/	gauss_blur_filter	code/__HELPERS/filters.dm:230	size	yes	full	global
 proc	/	gaussian	code/__DEFINES/maths.dm:170	mean,stddev	yes	full	global
 proc	/	gender_has_physique	code/modules/client/preferences/body_type.dm:31	gender	yes	full	global
@@ -1555,7 +1555,7 @@ proc	/	ui_status_user_is_conscious_and_lying_down	code/modules/tgui/status_compo
 proc	/	ui_status_user_strictly_adjacent	code/modules/tgui/status_composers.dm:110	user,target	yes	full	global
 proc	/	ui_style2icon	code/_onclick/hud/hud.dm:20	ui_style	yes	full	global
 proc	/	ui_swaphand_position	code/__HELPERS/hud.dm:6	M,which	no	-	global
-proc	/	undebug_light_sources	code/modules/admin/verbs/light_debug.dm:32		no	-	global
+proc	/	undebug_light_sources	code/modules/admin/verbs/light_debug.dm:32		yes	full	global
 proc	/	unformat_frequency	code/__HELPERS/radio.dm:19	frequency	yes	full	global
 proc	/	unintelligize	code/__HELPERS/text.dm:998	message	yes	full	global
 proc	/	unique_list	code/__HELPERS/_lists.dm:709	inserted_list	yes	full	global
@@ -1994,7 +1994,7 @@ proc	/datum/controller/global_vars	InitGlobalnot_good_mutations	code/_globalvars
 proc	/datum/controller/global_vars	InitGlobalalias_mutations	code/_globalvars/genetics.dm:7		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_readable_planes	code/_globalvars/layers.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_readable_layers	code/_globalvars/layers.dm:57		no	-	proc root
-proc	/datum/controller/global_vars	InitGloballight_debug_enabled	code/_globalvars/lighting.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGloballight_debug_enabled	code/_globalvars/lighting.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballight_types	code/_globalvars/lighting.dm:4		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalcommendations	code/_globalvars/lists/achievements.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalachievement_categories	code/_globalvars/lists/achievements.dm:3		no	-	proc root
@@ -2596,7 +2596,7 @@ proc	/datum/controller/global_vars	InitGlobaladmin_help_ui_handler	code/modules/
 proc	/datum/controller/global_vars	InitGlobaltriple_ai_controller	code/modules/admin/verbs/ai_triumvirate.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalcurrent_anonymous_theme	code/modules/admin/verbs/anonymousnames.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalhighlander_controller	code/modules/admin/verbs/highlander_datum.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGloballight_debugged_atoms	code/modules/admin/verbs/light_debug.dm:44		no	-	proc root
+proc	/datum/controller/global_vars	InitGloballight_debugged_atoms	code/modules/admin/verbs/light_debug.dm:44		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsave_file_chars	code/modules/admin/verbs/map_export.dm:145		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsay_disabled	code/modules/admin/verbs/mapping.dm:187		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpathfind_dude	code/modules/admin/verbs/path_debugger.dm:1		no	-	proc root
@@ -2657,7 +2657,7 @@ proc	/datum/controller/global_vars	InitGlobalsc_safecode2	code/modules/awaymissi
 proc	/datum/controller/global_vars	InitGlobalsc_safecode3	code/modules/awaymissions/mission_code/stationCollision.dm:79		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsc_safecode4	code/modules/awaymissions/mission_code/stationCollision.dm:80		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsc_safecode5	code/modules/awaymissions/mission_code/stationCollision.dm:81		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalpotentialRandomZlevels	code/modules/awaymissions/zlevel.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalpotentialRandomZlevels	code/modules/awaymissions/zlevel.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpotentialConfigRandomZlevels	code/modules/awaymissions/zlevel.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalbasketball_signup	code/modules/basketball/controller.dm:9		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalbasketball_bad_signup	code/modules/basketball/controller.dm:11		no	-	proc root
@@ -2763,7 +2763,7 @@ proc	/datum/controller/global_vars	InitGlobaluse_preloader	code/modules/mapping/
 proc	/datum/controller/global_vars	InitGlobal_preloader_attributes	code/modules/mapping/preloader.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobal_preloader_path	code/modules/mapping/preloader.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmap_model_default	code/modules/mapping/reader.dm:680		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalmap_reports	code/modules/mapping/verify.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalmap_reports	code/modules/mapping/verify.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmeteor_mode	code/modules/meteors/meteor_mode_controller.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmeteor_wave_delay	code/modules/meteors/meteor_waves.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmeteors_normal	code/modules/meteors/meteor_waves.dm:7		yes	full	proc root
@@ -4492,8 +4492,8 @@ type	/datum/admin_verb/ipintel_allow	/datum/admin_verb	code/controllers/subsyste
 proc	/datum/admin_verb/ipintel_allow	__avd_do_verb	code/controllers/subsystem/ipintel.dm:198	user,structured_args	no	-	proc
 type	/datum/admin_verb/ipintel_revoke	/datum/admin_verb	code/controllers/subsystem/ipintel.dm:223	inert	datum_admin_verb_ipintel_revoke	0	0
 proc	/datum/admin_verb/ipintel_revoke	__avd_do_verb	code/controllers/subsystem/ipintel.dm:223	user,structured_args	no	-	proc
-type	/datum/admin_verb/load_away_mission	/datum/admin_verb	code/controllers/subsystem/mapping.dm:602	inert	datum_admin_verb_load_away_mission	0	0
-proc	/datum/admin_verb/load_away_mission	__avd_do_verb	code/controllers/subsystem/mapping.dm:602	user,structured_args	no	-	proc
+type	/datum/admin_verb/load_away_mission	/datum/admin_verb	code/controllers/subsystem/mapping.dm:602	live	datum_admin_verb_load_away_mission	1	0
+proc	/datum/admin_verb/load_away_mission	__avd_do_verb	code/controllers/subsystem/mapping.dm:602	user,structured_args	yes	full	proc
 type	/datum/admin_verb/dynamic_panel	/datum/admin_verb	code/controllers/subsystem/dynamic/dynamic_admin.dm:1	live	datum_admin_verb_dynamic_panel	1	0
 proc	/datum/admin_verb/dynamic_panel	__avd_do_verb	code/controllers/subsystem/dynamic/dynamic_admin.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/dynamic_tester	/datum/admin_verb	code/controllers/subsystem/dynamic/dynamic_testing.dm:3	live	datum_admin_verb_dynamic_tester	1	0
@@ -4522,8 +4522,8 @@ type	/datum/admin_verb/admin_verb_panel	/datum/admin_verb	code/modules/admin/adm
 proc	/datum/admin_verb/admin_verb_panel	__avd_do_verb	code/modules/admin/admin_verb_panel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/hide_verbs	/datum/admin_verb	code/modules/admin/admin_verbs.dm:12	inert	datum_admin_verb_hide_verbs	0	0
 proc	/datum/admin_verb/hide_verbs	__avd_do_verb	code/modules/admin/admin_verbs.dm:12	user,structured_args	no	-	proc
-type	/datum/admin_verb/admin_ghost	/datum/admin_verb	code/modules/admin/admin_verbs.dm:19	inert	datum_admin_verb_admin_ghost	0	0
-proc	/datum/admin_verb/admin_ghost	__avd_do_verb	code/modules/admin/admin_verbs.dm:19	user,structured_args	no	-	proc
+type	/datum/admin_verb/admin_ghost	/datum/admin_verb	code/modules/admin/admin_verbs.dm:19	live	datum_admin_verb_admin_ghost	1	0
+proc	/datum/admin_verb/admin_ghost	__avd_do_verb	code/modules/admin/admin_verbs.dm:19	user,structured_args	yes	full	proc
 type	/datum/admin_verb/invisimin	/datum/admin_verb	code/modules/admin/admin_verbs.dm:62	inert	datum_admin_verb_invisimin	0	0
 proc	/datum/admin_verb/invisimin	__avd_do_verb	code/modules/admin/admin_verbs.dm:62	user,structured_args	no	-	proc
 type	/datum/admin_verb/toggle_admin_esp	/datum/admin_verb	code/modules/admin/admin_verbs.dm:94	inert	datum_admin_verb_toggle_admin_esp	0	0
@@ -4604,8 +4604,8 @@ type	/datum/admin_verb/spawn_debug_full_crew	/datum/admin_verb	code/modules/admi
 proc	/datum/admin_verb/spawn_debug_full_crew	__avd_do_verb	code/modules/admin/admin_verbs.dm:571	user,structured_args	no	-	proc
 type	/datum/admin_verb/debug_spell_requirements	/datum/admin_verb	code/modules/admin/admin_verbs.dm:632	inert	datum_admin_verb_debug_spell_requirements	0	0
 proc	/datum/admin_verb/debug_spell_requirements	__avd_do_verb	code/modules/admin/admin_verbs.dm:632	user,structured_args	no	-	proc
-type	/datum/admin_verb/load_lazy_template	/datum/admin_verb	code/modules/admin/admin_verbs.dm:664	inert	datum_admin_verb_load_lazy_template	0	0
-proc	/datum/admin_verb/load_lazy_template	__avd_do_verb	code/modules/admin/admin_verbs.dm:664	user,structured_args	no	-	proc
+type	/datum/admin_verb/load_lazy_template	/datum/admin_verb	code/modules/admin/admin_verbs.dm:664	live	datum_admin_verb_load_lazy_template	1	0
+proc	/datum/admin_verb/load_lazy_template	__avd_do_verb	code/modules/admin/admin_verbs.dm:664	user,structured_args	yes	full	proc
 type	/datum/admin_verb/library_control	/datum/admin_verb	code/modules/admin/admin_verbs.dm:694	inert	datum_admin_verb_library_control	0	0
 proc	/datum/admin_verb/library_control	__avd_do_verb	code/modules/admin/admin_verbs.dm:694	user,structured_args	no	-	proc
 type	/datum/admin_verb/create_mob_worm	/datum/admin_verb	code/modules/admin/admin_verbs.dm:700	live	datum_admin_verb_create_mob_worm	1	0
@@ -4894,8 +4894,8 @@ type	/datum/admin_verb/toggle_cdn	/datum/admin_verb	code/modules/admin/verbs/dia
 proc	/datum/admin_verb/toggle_cdn	__avd_do_verb	code/modules/admin/verbs/diagnostics.dm:75	user,structured_args	yes	full	proc
 type	/datum/admin_verb/summon_ert	/datum/admin_verb	code/modules/admin/verbs/ert.dm:266	live	datum_admin_verb_summon_ert	1	0
 proc	/datum/admin_verb/summon_ert	__avd_do_verb	code/modules/admin/verbs/ert.dm:266	user,structured_args	yes	full	proc
-type	/datum/admin_verb/fix_air	/datum/admin_verb	code/modules/admin/verbs/fix_air.dm:2	inert	datum_admin_verb_fix_air	0	0
-proc	/datum/admin_verb/fix_air	__avd_do_verb	code/modules/admin/verbs/fix_air.dm:2	user,structured_args	no	-	proc
+type	/datum/admin_verb/fix_air	/datum/admin_verb	code/modules/admin/verbs/fix_air.dm:2	live	datum_admin_verb_fix_air	1	0
+proc	/datum/admin_verb/fix_air	__avd_do_verb	code/modules/admin/verbs/fix_air.dm:2	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_fov	/datum/admin_verb	code/modules/admin/verbs/fov.dm:1	inert	datum_admin_verb_toggle_fov	0	0
 proc	/datum/admin_verb/toggle_fov	__avd_do_verb	code/modules/admin/verbs/fov.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/set_server_fps	/datum/admin_verb	code/modules/admin/verbs/fps.dm:1	live	datum_admin_verb_set_server_fps	1	0
@@ -4912,52 +4912,52 @@ type	/datum/admin_verb/browse_jukebox_music	/datum/admin_verb	code/modules/admin
 proc	/datum/admin_verb/browse_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	user,structured_args	no	-	proc
 type	/datum/admin_verb/law_panel	/datum/admin_verb	code/modules/admin/verbs/lawpanel.dm:1	live	datum_admin_verb_law_panel	1	0
 proc	/datum/admin_verb/law_panel	__avd_do_verb	code/modules/admin/verbs/lawpanel.dm:1	user,structured_args	yes	full	proc
-type	/datum/admin_verb/machine_upgrade	/datum/admin_verb	code/modules/admin/verbs/machine_upgrade.dm:1	inert	datum_admin_verb_machine_upgrade	0	0
-proc	/datum/admin_verb/machine_upgrade	__avd_do_verb	code/modules/admin/verbs/machine_upgrade.dm:1	user,structured_args	no	-	proc
+type	/datum/admin_verb/machine_upgrade	/datum/admin_verb	code/modules/admin/verbs/machine_upgrade.dm:1	live	datum_admin_verb_machine_upgrade	1	0
+proc	/datum/admin_verb/machine_upgrade	__avd_do_verb	code/modules/admin/verbs/machine_upgrade.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/manipulate_organs	/datum/admin_verb	code/modules/admin/verbs/manipulate_organs.dm:1	live	datum_admin_verb_manipulate_organs	1	0
 proc	/datum/admin_verb/manipulate_organs	__avd_do_verb	code/modules/admin/verbs/manipulate_organs.dm:3	user,structured_args	yes	full	proc
 type	/datum/admin_verb/map_export	/datum/admin_verb	code/modules/admin/verbs/map_export.dm:1	inert	datum_admin_verb_map_export	0	0
 proc	/datum/admin_verb/map_export	__avd_do_verb	code/modules/admin/verbs/map_export.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/map_template_load	/datum/admin_verb	code/modules/admin/verbs/map_template_loadverb.dm:1	inert	datum_admin_verb_map_template_load	0	0
-proc	/datum/admin_verb/map_template_load	__avd_do_verb	code/modules/admin/verbs/map_template_loadverb.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/map_template_upload	/datum/admin_verb	code/modules/admin/verbs/map_template_loadverb.dm:41	inert	datum_admin_verb_map_template_upload	0	0
-proc	/datum/admin_verb/map_template_upload	__avd_do_verb	code/modules/admin/verbs/map_template_loadverb.dm:41	user,structured_args	no	-	proc
-type	/datum/admin_verb/camera_view	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:1	inert	datum_admin_verb_camera_view	0	0
-proc	/datum/admin_verb/camera_view	__avd_do_verb	code/modules/admin/verbs/mapping.dm:2	user,structured_args	no	-	proc
-type	/datum/admin_verb/sec_camera_report	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:33	inert	datum_admin_verb_sec_camera_report	0	0
-proc	/datum/admin_verb/sec_camera_report	__avd_do_verb	code/modules/admin/verbs/mapping.dm:34	user,structured_args	no	-	proc
-type	/datum/admin_verb/intercom_view	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:67	inert	datum_admin_verb_intercom_view	0	0
-proc	/datum/admin_verb/intercom_view	__avd_do_verb	code/modules/admin/verbs/mapping.dm:68	user,structured_args	no	-	proc
-type	/datum/admin_verb/show_map_reports	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:82	inert	datum_admin_verb_show_map_reports	0	0
-proc	/datum/admin_verb/show_map_reports	__avd_do_verb	code/modules/admin/verbs/mapping.dm:83	user,structured_args	no	-	proc
-type	/datum/admin_verb/cmd_show_at_list	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:91	inert	datum_admin_verb_cmd_show_at_list	0	0
-proc	/datum/admin_verb/cmd_show_at_list	__avd_do_verb	code/modules/admin/verbs/mapping.dm:92	user,structured_args	no	-	proc
-type	/datum/admin_verb/cmd_show_at_markers	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:105	inert	datum_admin_verb_cmd_show_at_markers	0	0
-proc	/datum/admin_verb/cmd_show_at_markers	__avd_do_verb	code/modules/admin/verbs/mapping.dm:106	user,structured_args	no	-	proc
-type	/datum/admin_verb/enable_mapping_verbs	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:122	inert	datum_admin_verb_enable_mapping_verbs	0	0
-proc	/datum/admin_verb/enable_mapping_verbs	__avd_do_verb	code/modules/admin/verbs/mapping.dm:122	user,structured_args	no	-	proc
-type	/datum/admin_verb/disable_mapping_verbs	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:126	inert	datum_admin_verb_disable_mapping_verbs	0	0
-proc	/datum/admin_verb/disable_mapping_verbs	__avd_do_verb	code/modules/admin/verbs/mapping.dm:127	user,structured_args	no	-	proc
-type	/datum/admin_verb/count_objects_on_z_level	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:131	inert	datum_admin_verb_count_objects_on_z_level	0	0
-proc	/datum/admin_verb/count_objects_on_z_level	__avd_do_verb	code/modules/admin/verbs/mapping.dm:132	user,structured_args	no	-	proc
-type	/datum/admin_verb/count_objects_all	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:169	inert	datum_admin_verb_count_objects_all	0	0
-proc	/datum/admin_verb/count_objects_all	__avd_do_verb	code/modules/admin/verbs/mapping.dm:170	user,structured_args	no	-	proc
-type	/datum/admin_verb/disable_communication	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:188	inert	datum_admin_verb_disable_communication	0	0
-proc	/datum/admin_verb/disable_communication	__avd_do_verb	code/modules/admin/verbs/mapping.dm:189	user,structured_args	no	-	proc
-type	/datum/admin_verb/create_mapping_job_icons	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:196	inert	datum_admin_verb_create_mapping_job_icons	0	0
-proc	/datum/admin_verb/create_mapping_job_icons	__avd_do_verb	code/modules/admin/verbs/mapping.dm:197	user,structured_args	no	-	proc
-type	/datum/admin_verb/debug_z_levels	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:224	inert	datum_admin_verb_debug_z_levels	0	0
-proc	/datum/admin_verb/debug_z_levels	__avd_do_verb	code/modules/admin/verbs/mapping.dm:225	user,structured_args	no	-	proc
-type	/datum/admin_verb/station_food_debug	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:288	inert	datum_admin_verb_station_food_debug	0	0
-proc	/datum/admin_verb/station_food_debug	__avd_do_verb	code/modules/admin/verbs/mapping.dm:289	user,structured_args	no	-	proc
-type	/datum/admin_verb/station_stack_debug	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:310	inert	datum_admin_verb_station_stack_debug	0	0
-proc	/datum/admin_verb/station_stack_debug	__avd_do_verb	code/modules/admin/verbs/mapping.dm:311	user,structured_args	no	-	proc
-type	/datum/admin_verb/check_for_obstructed_atmospherics	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:332	inert	datum_admin_verb_check_for_obstructed_atmospherics	0	0
-proc	/datum/admin_verb/check_for_obstructed_atmospherics	__avd_do_verb	code/modules/admin/verbs/mapping.dm:333	user,structured_args	no	-	proc
-type	/datum/admin_verb/modify_lights	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:389	inert	datum_admin_verb_modify_lights	0	0
-proc	/datum/admin_verb/modify_lights	__avd_do_verb	code/modules/admin/verbs/mapping.dm:390	user,structured_args	no	-	proc
-type	/datum/admin_verb/visualize_lights	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:402	inert	datum_admin_verb_visualize_lights	0	0
-proc	/datum/admin_verb/visualize_lights	__avd_do_verb	code/modules/admin/verbs/mapping.dm:403	user,structured_args	no	-	proc
+type	/datum/admin_verb/map_template_load	/datum/admin_verb	code/modules/admin/verbs/map_template_loadverb.dm:1	live	datum_admin_verb_map_template_load	1	0
+proc	/datum/admin_verb/map_template_load	__avd_do_verb	code/modules/admin/verbs/map_template_loadverb.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/map_template_upload	/datum/admin_verb	code/modules/admin/verbs/map_template_loadverb.dm:41	live	datum_admin_verb_map_template_upload	1	0
+proc	/datum/admin_verb/map_template_upload	__avd_do_verb	code/modules/admin/verbs/map_template_loadverb.dm:41	user,structured_args	yes	full	proc
+type	/datum/admin_verb/camera_view	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:1	live	datum_admin_verb_camera_view	1	0
+proc	/datum/admin_verb/camera_view	__avd_do_verb	code/modules/admin/verbs/mapping.dm:2	user,structured_args	yes	full	proc
+type	/datum/admin_verb/sec_camera_report	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:33	live	datum_admin_verb_sec_camera_report	1	0
+proc	/datum/admin_verb/sec_camera_report	__avd_do_verb	code/modules/admin/verbs/mapping.dm:34	user,structured_args	yes	full	proc
+type	/datum/admin_verb/intercom_view	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:67	live	datum_admin_verb_intercom_view	1	0
+proc	/datum/admin_verb/intercom_view	__avd_do_verb	code/modules/admin/verbs/mapping.dm:68	user,structured_args	yes	full	proc
+type	/datum/admin_verb/show_map_reports	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:82	live	datum_admin_verb_show_map_reports	1	0
+proc	/datum/admin_verb/show_map_reports	__avd_do_verb	code/modules/admin/verbs/mapping.dm:83	user,structured_args	yes	full	proc
+type	/datum/admin_verb/cmd_show_at_list	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:91	live	datum_admin_verb_cmd_show_at_list	1	0
+proc	/datum/admin_verb/cmd_show_at_list	__avd_do_verb	code/modules/admin/verbs/mapping.dm:92	user,structured_args	yes	full	proc
+type	/datum/admin_verb/cmd_show_at_markers	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:105	live	datum_admin_verb_cmd_show_at_markers	1	0
+proc	/datum/admin_verb/cmd_show_at_markers	__avd_do_verb	code/modules/admin/verbs/mapping.dm:106	user,structured_args	yes	full	proc
+type	/datum/admin_verb/enable_mapping_verbs	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:122	live	datum_admin_verb_enable_mapping_verbs	1	0
+proc	/datum/admin_verb/enable_mapping_verbs	__avd_do_verb	code/modules/admin/verbs/mapping.dm:122	user,structured_args	yes	full	proc
+type	/datum/admin_verb/disable_mapping_verbs	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:126	live	datum_admin_verb_disable_mapping_verbs	1	0
+proc	/datum/admin_verb/disable_mapping_verbs	__avd_do_verb	code/modules/admin/verbs/mapping.dm:127	user,structured_args	yes	full	proc
+type	/datum/admin_verb/count_objects_on_z_level	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:131	live	datum_admin_verb_count_objects_on_z_level	1	0
+proc	/datum/admin_verb/count_objects_on_z_level	__avd_do_verb	code/modules/admin/verbs/mapping.dm:132	user,structured_args	yes	full	proc
+type	/datum/admin_verb/count_objects_all	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:169	live	datum_admin_verb_count_objects_all	1	0
+proc	/datum/admin_verb/count_objects_all	__avd_do_verb	code/modules/admin/verbs/mapping.dm:170	user,structured_args	yes	full	proc
+type	/datum/admin_verb/disable_communication	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:188	live	datum_admin_verb_disable_communication	1	0
+proc	/datum/admin_verb/disable_communication	__avd_do_verb	code/modules/admin/verbs/mapping.dm:189	user,structured_args	yes	full	proc
+type	/datum/admin_verb/create_mapping_job_icons	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:196	live	datum_admin_verb_create_mapping_job_icons	1	0
+proc	/datum/admin_verb/create_mapping_job_icons	__avd_do_verb	code/modules/admin/verbs/mapping.dm:197	user,structured_args	yes	full	proc
+type	/datum/admin_verb/debug_z_levels	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:224	live	datum_admin_verb_debug_z_levels	1	0
+proc	/datum/admin_verb/debug_z_levels	__avd_do_verb	code/modules/admin/verbs/mapping.dm:225	user,structured_args	yes	full	proc
+type	/datum/admin_verb/station_food_debug	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:288	live	datum_admin_verb_station_food_debug	1	0
+proc	/datum/admin_verb/station_food_debug	__avd_do_verb	code/modules/admin/verbs/mapping.dm:289	user,structured_args	yes	full	proc
+type	/datum/admin_verb/station_stack_debug	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:310	live	datum_admin_verb_station_stack_debug	1	0
+proc	/datum/admin_verb/station_stack_debug	__avd_do_verb	code/modules/admin/verbs/mapping.dm:311	user,structured_args	yes	full	proc
+type	/datum/admin_verb/check_for_obstructed_atmospherics	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:332	live	datum_admin_verb_check_for_obstructed_atmospherics	1	0
+proc	/datum/admin_verb/check_for_obstructed_atmospherics	__avd_do_verb	code/modules/admin/verbs/mapping.dm:333	user,structured_args	yes	full	proc
+type	/datum/admin_verb/modify_lights	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:389	live	datum_admin_verb_modify_lights	1	0
+proc	/datum/admin_verb/modify_lights	__avd_do_verb	code/modules/admin/verbs/mapping.dm:390	user,structured_args	yes	full	proc
+type	/datum/admin_verb/visualize_lights	/datum/admin_verb	code/modules/admin/verbs/mapping.dm:402	live	datum_admin_verb_visualize_lights	1	0
+proc	/datum/admin_verb/visualize_lights	__avd_do_verb	code/modules/admin/verbs/mapping.dm:403	user,structured_args	yes	full	proc
 type	/datum/admin_verb/admin_change_map	/datum/admin_verb	code/modules/admin/verbs/maprotation.dm:1	inert	datum_admin_verb_admin_change_map	0	0
 proc	/datum/admin_verb/admin_change_map	__avd_do_verb	code/modules/admin/verbs/maprotation.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/admin_revert_map	/datum/admin_verb	code/modules/admin/verbs/maprotation.dm:118	inert	datum_admin_verb_admin_revert_map	0	0
@@ -5059,8 +5059,8 @@ type	/datum/admin_verb/log_viewer_new	/datum/admin_verb	code/modules/logging/log
 proc	/datum/admin_verb/log_viewer_new	__avd_do_verb	code/modules/logging/log_holder.dm:35	user,structured_args	yes	full	proc
 type	/datum/admin_verb/makepAI	/datum/admin_verb	code/modules/pai/debug.dm:1	inert	datum_admin_verb_makepAI	0	0
 proc	/datum/admin_verb/makepAI	__avd_do_verb	code/modules/pai/debug.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/debug_nature_map_generator	/datum/admin_verb	code/modules/procedural_mapping/mapGenerator.dm:139	inert	datum_admin_verb_debug_nature_map_generator	0	0
-proc	/datum/admin_verb/debug_nature_map_generator	__avd_do_verb	code/modules/procedural_mapping/mapGenerator.dm:139	user,structured_args	no	-	proc
+type	/datum/admin_verb/debug_nature_map_generator	/datum/admin_verb	code/modules/procedural_mapping/mapGenerator.dm:139	live	datum_admin_verb_debug_nature_map_generator	1	0
+proc	/datum/admin_verb/debug_nature_map_generator	__avd_do_verb	code/modules/procedural_mapping/mapGenerator.dm:139	user,structured_args	yes	full	proc
 type	/datum/admin_verb/generate_wikichem_list	/datum/admin_verb	code/modules/reagents/chemistry/chem_wiki_render.dm:1	inert	datum_admin_verb_generate_wikichem_list	0	0
 proc	/datum/admin_verb/generate_wikichem_list	__avd_do_verb	code/modules/reagents/chemistry/chem_wiki_render.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/reta_manual_trigger	/datum/admin_verb	code/modules/reta/reta_debug.dm:6	inert	datum_admin_verb_reta_manual_trigger	0	0
@@ -37885,8 +37885,8 @@ type	/datum/map_generator_module/border/shuttle_walls	/datum/map_generator_modul
 type	/datum/map_generator_module/border/syndie_walls	/datum/map_generator_module/border	code/modules/procedural_mapping/mapGenerators/syndicate.dm:8	live	datum_map_generator_module_border_syndie_walls	0	0
 type	/datum/map_generator_module/pine_trees	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:7	live	datum_map_generator_module_pine_trees	0	0
 type	/datum/map_generator_module/dead_trees	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:11	live	datum_map_generator_module_dead_trees	0	0
-type	/datum/map_generator_module/rand_bushes	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:15	inert	datum_map_generator_module_rand_bushes	0	0
-proc	/datum/map_generator_module/rand_bushes	New	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:17		no	-	proc
+type	/datum/map_generator_module/rand_bushes	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:15	live	datum_map_generator_module_rand_bushes	1	0
+proc	/datum/map_generator_module/rand_bushes	New	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:17		yes	full	proc
 type	/datum/map_generator_module/rand_rocks	/datum/map_generator_module	code/modules/procedural_mapping/mapGeneratorModules/nature.dm:26	live	datum_map_generator_module_rand_rocks	0	0
 type	/datum/map_generator_module/river	/datum/map_generator_module	code/modules/procedural_mapping/mapGenerators/lava_river.dm:20	inert	datum_map_generator_module_river	0	0
 proc	/datum/map_generator_module/river	generate	code/modules/procedural_mapping/mapGenerators/lava_river.dm:23		no	-	proc
@@ -43761,9 +43761,9 @@ proc	/datum/lighting_corner	full_update	code/modules/lighting/lighting_corner.dm
 proc	/datum/lighting_corner	update_lumcount	code/modules/lighting/lighting_corner.dm:90	delta_r,delta_g,delta_b	yes	full	proc root
 proc	/datum/lighting_corner	update_objects	code/modules/lighting/lighting_corner.dm:108		yes	full	proc root
 proc	/datum/lighting_corner	Destroy	code/modules/lighting/lighting_corner.dm:166	force	yes	full	proc
-proc	/datum/lighting_corner	display	code/modules/lighting/lighting_corner.dm:193	max_lum	no	-	proc root
-type	/datum/lighting_corner/dummy	/datum/lighting_corner	code/modules/lighting/lighting_corner.dm:212	inert	datum_lighting_corner_dummy	0	0
-proc	/datum/lighting_corner/dummy	display	code/modules/lighting/lighting_corner.dm:212		no	-	proc
+proc	/datum/lighting_corner	display	code/modules/lighting/lighting_corner.dm:193	max_lum	yes	full	proc root
+type	/datum/lighting_corner/dummy	/datum/lighting_corner	code/modules/lighting/lighting_corner.dm:212	live	datum_lighting_corner_dummy	1	0
+proc	/datum/lighting_corner/dummy	display	code/modules/lighting/lighting_corner.dm:212		yes	full	proc
 type	/datum/light_source	/datum	code/modules/lighting/lighting_source.dm:9	base	datum_light_source	1	0
 proc	/datum/light_source	New	code/modules/lighting/lighting_source.dm:56	owner,top	yes	full	proc
 proc	/datum/light_source	Destroy	code/modules/lighting/lighting_source.dm:75	force	yes	full	proc
@@ -45673,11 +45673,11 @@ proc	/datum/parsed_map	readlist	code/modules/mapping/reader.dm:1004	text,delimit
 proc	/datum/parsed_map	parse_constant	code/modules/mapping/reader.dm:1063	text	yes	full	proc root
 proc	/datum/parsed_map	Destroy	code/modules/mapping/reader.dm:1104		yes	full	proc
 proc	/datum/parsed_map	check_for_errors	code/modules/mapping/verify.dm:66		stub	deferred	proc root
-type	/datum/map_report	/datum	code/modules/mapping/verify.dm:6	inert	datum_map_report	0	0
-proc	/datum/map_report	New	code/modules/mapping/verify.dm:15	map	no	-	proc
-proc	/datum/map_report	Destroy	code/modules/mapping/verify.dm:19	force	no	-	proc
-proc	/datum/map_report	show_to	code/modules/mapping/verify.dm:25	C	no	-	proc root
-proc	/datum/map_report	Topic	code/modules/mapping/verify.dm:54	href,href_list	no	-	proc
+type	/datum/map_report	/datum	code/modules/mapping/verify.dm:6	live	datum_map_report	1	0
+proc	/datum/map_report	New	code/modules/mapping/verify.dm:15	map	yes	full	proc
+proc	/datum/map_report	Destroy	code/modules/mapping/verify.dm:19	force	yes	full	proc
+proc	/datum/map_report	show_to	code/modules/mapping/verify.dm:25	C	yes	full	proc root
+proc	/datum/map_report	Topic	code/modules/mapping/verify.dm:54	href,href_list	yes	full	proc
 type	/datum/space_level	/datum	code/modules/mapping/space_management/space_level.dm:2	live	datum_space_level	1	0
 proc	/datum/space_level	New	code/modules/mapping/space_management/space_level.dm:10	new_z,new_name,new_traits	yes	full	proc
 proc	/datum/space_level	set_linkage	code/modules/mapping/space_management/space_transition.dm:1	new_linkage	yes	full	proc root
@@ -49531,8 +49531,8 @@ proc	/atom	forget_alert	code/game/objects/structures/crates_lockers/closets/card
 proc	/atom	get_voice	code/game/say.dm:383	add_id_name	yes	full	proc root
 proc	/atom	get_message_voice	code/game/say.dm:391	visible_name	yes	full	proc root
 proc	/atom	investigate_log	code/modules/admin/admin_investigate.dm:1	message,subject	yes	full	proc root
-proc	/atom	debug_lights	code/modules/admin/verbs/light_debug.dm:47		no	-	proc root
-proc	/atom	undebug_lights	code/modules/admin/verbs/light_debug.dm:68		no	-	proc root
+proc	/atom	debug_lights	code/modules/admin/verbs/light_debug.dm:47		yes	full	proc root
+proc	/atom	undebug_lights	code/modules/admin/verbs/light_debug.dm:68		yes	full	proc root
 proc	/atom	get_save_vars	code/modules/admin/verbs/map_export.dm:79		yes	full	proc root
 proc	/atom	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:176		yes	full	proc root
 proc	/atom	temperature_expose	code/modules/atmospherics/environmental/LINDA_fire.dm:10	air,exposed_temperature,exposed_volume	yes	full	proc root
@@ -95043,12 +95043,12 @@ proc	/obj/effect/abstract/info	Initialize	code/game/objects/effects/info.dm:13	m
 proc	/obj/effect/abstract/info	Click	code/game/objects/effects/info.dm:19		no	-	proc
 proc	/obj/effect/abstract/info	MouseEntered	code/game/objects/effects/info.dm:23	location,control,params	no	-	proc
 proc	/obj/effect/abstract/info	MouseExited	code/game/objects/effects/info.dm:28		no	-	proc
-type	/obj/effect/abstract/marker	/obj/effect/abstract	code/game/objects/effects/misc.dm:77	inert	obj_effect_abstract_marker	0	0
-proc	/obj/effect/abstract/marker	Initialize	code/game/objects/effects/misc.dm:84	mapload	no	-	proc
-proc	/obj/effect/abstract/marker	Destroy	code/game/objects/effects/misc.dm:88		no	-	proc
-type	/obj/effect/abstract/marker/at	/obj/effect/abstract/marker	code/game/objects/effects/misc.dm:93	inert	obj_effect_abstract_marker_at	0	0
-type	/obj/effect/abstract/marker/intercom	/obj/effect/abstract/marker	code/game/objects/effects/misc.dm:96	inert	obj_effect_abstract_marker_intercom	0	0
-type	/obj/effect/abstract/marker/powernet	/obj/effect/abstract/marker	code/game/objects/effects/misc.dm:100	inert	obj_effect_abstract_marker_powernet	0	0
+type	/obj/effect/abstract/marker	/obj/effect/abstract	code/game/objects/effects/misc.dm:77	live	obj_effect_abstract_marker	1	0
+proc	/obj/effect/abstract/marker	Initialize	code/game/objects/effects/misc.dm:84	mapload	yes	full	proc
+proc	/obj/effect/abstract/marker	Destroy	code/game/objects/effects/misc.dm:88		yes	full	proc
+type	/obj/effect/abstract/marker/at	/obj/effect/abstract/marker	code/game/objects/effects/misc.dm:93	live	obj_effect_abstract_marker_at	0	0
+type	/obj/effect/abstract/marker/intercom	/obj/effect/abstract/marker	code/game/objects/effects/misc.dm:96	live	obj_effect_abstract_marker_intercom	0	0
+type	/obj/effect/abstract/marker/powernet	/obj/effect/abstract/marker	code/game/objects/effects/misc.dm:100	live	obj_effect_abstract_marker_powernet	0	0
 type	/obj/effect/abstract/reach_checker	/obj/effect/abstract	code/game/objects/effects/misc.dm:105	live	obj_effect_abstract_reach_checker	0	0
 type	/obj/effect/abstract/particle_holder	/obj/effect/abstract	code/game/objects/effects/particle_holder.dm:4	base	obj_effect_abstract_particle_holder	1	0
 proc	/obj/effect/abstract/particle_holder	Initialize	code/game/objects/effects/particle_holder.dm:17	mapload,particle_path,particle_flags	yes	full	proc
@@ -111021,7 +111021,7 @@ proc	/client	__avd_check_bomb_impacts	code/controllers/subsystem/explosions.dm:8
 proc	/client	__avd_ipintel_allow	code/controllers/subsystem/ipintel.dm:198		no	-	proc root
 proc	/client	__avd_ipintel_revoke	code/controllers/subsystem/ipintel.dm:223		no	-	proc root
 proc	/client	check_ip_intel	code/controllers/subsystem/ipintel.dm:240		no	-	proc root
-proc	/client	__avd_load_away_mission	code/controllers/subsystem/mapping.dm:602		yes	skeleton	proc root
+proc	/client	__avd_load_away_mission	code/controllers/subsystem/mapping.dm:602		no	-	proc root
 proc	/client	__gvb_checkachievements	code/datums/achievements/_achievement_data.dm:132	structured_args	no	-	proc root
 proc	/client	checkachievements	code/datums/achievements/_achievement_data.dm:132		no	-	verb root
 proc	/client	__avd_achievements_cleanup	code/datums/achievements/admin_panel.dm:70		no	-	proc root

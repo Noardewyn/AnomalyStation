@@ -117549,6 +117549,34 @@ public static partial class TypeOrder
 33034	y/obj/item/stamp/head/captain
 #static_visibility_range
 21584	f16
+#status
+2215	n
+13943	f1
+14412	n
+17420	sinterview_pending
+19910	f2
+30727	sready
+31753	f1
+31827	f0
+32619	salive
+33046	f0
+33048	f2
+33050	f2
+36348	f2
+36349	f3
+36350	f1
+36352	f2
+36358	f3
+36364	f1
+36437	f2
+36443	f3
+36449	f1
+38959	f0
+41839	sgrowing
+41841	sgrown
+41842	sburst
+41843	sfake
+42208	f0
 #status_effect_gained
 19787	y/datum/status_effect/bioware
 19788	y/datum/status_effect/bioware/heart/threaded_veins

@@ -13,6 +13,21 @@ namespace Anomaly.Core.Tg;
 // (config/unbuyableshuttles.txt). Not here: the away missions (createRandomZlevel, the awaystart landmarks,
 // generate_map_list_from_directory): the gateway's away levels are not loaded (D108).
 
+public partial class datum_controller_global_vars
+{
+    /// The away missions an admin can load (tg reads awaymissionconfig.txt with generateMapList). The port ships none of the away mission
+    /// maps (they are not converted), so the list is empty and Load Away Mission offers only its Custom option, which is deferred.
+    // tg: code/modules/awaymissions/zlevel.dm:2  GLOBAL_LIST_INIT(potentialRandomZlevels, generateMapList(filename = "awaymissionconfig.txt"))
+    public DmList potentialRandomZlevels;
+
+    // tg: code/modules/awaymissions/zlevel.dm:2
+    public virtual void InitGlobalpotentialRandomZlevels()
+    {
+        potentialRandomZlevels = Dm.list();
+        Dm.append(ref gvars_datum_init_order, nameof(potentialRandomZlevels));
+    }
+}
+
 public static partial class GlobalProcs
 {
     // tg: code/modules/awaymissions/zlevel.dm:72

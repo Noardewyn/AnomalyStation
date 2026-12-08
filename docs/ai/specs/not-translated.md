@@ -702,7 +702,6 @@ and the callers that wait for their systems:
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/lighting/lighting_source.dm:297`, `:322` | `print_sheet` and `/proc/read_sheet`: a light sheet dumped to chat for debugging | admin debug | never (debug) | `modules/lighting/lighting_source.cs` |
-| `code/modules/lighting/lighting_corner.dm:205`, `:219`, `:222` | `display`, `/datum/lighting_corner/dummy/display`, `/proc/display_corners`: debug overlays of the corners | admin debug | never (debug) | `modules/lighting/lighting_corner.cs` |
 | `code/controllers/subsystem/lighting.dm:18`, `:133` | `stat_entry` and `Recover` (NotTranslated, rules 13) | the MC stat panel, a Master recovery | never (rules 13) | `controllers/subsystem/lighting.cs` |
 | `code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/lighting.dm:11`, `:109-131`, `code/modules/lighting/lighting_corner.dm:156-174` | the lighting object itself, its `update` (the appearance from the corners' `cache_*`), `objects_queue` and fire's third phase: the turf's mark stands for the object (DEVIATION(DV85)) | every corner update | never (the client draws the light, D24) | `modules/lighting/lighting_object.cs` |
 
@@ -4924,3 +4923,15 @@ AD11a made tg's debug verbs live (`debug.dm`, `diagnostics.dm`, `atmosdebug.dm`,
 | `code/modules/admin/verbs/fps.dm:2` | Set Server FPS (the port's tick rate is fixed) | the verb answers it cannot run | none | `modules/admin/verbs/fps.cs` |
 | `code/controllers/admin.dm:47` | Restart Controller "Master" (`Master.Recover` not translated) | the verb refuses | none | `controllers/admin.cs` |
 | `code/controllers/subsystem/air.dm` (ui) | the Atmos Control Panel's Personal View and Display overlays (`display_turfs` is deferred), max share | the panel's toggles | AD12 | `controllers/subsystem/air.cs` |
+
+## 294. The mapping admin tools (D362 AD11, D369)
+
+AD11b made tg's `mapping.dm` verbs live, with Map Template - Place, Load/Jump Lazy Template, Fix Air, Tweak Component Ratings, Test Nature Map Generator and the light debug toggle. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/mapping.dm:22` | Dirty Varedits (tg builds it only with `TESTING`) | none | none | `modules/admin/verbs/mapping.cs` |
+| `code/modules/admin/verbs/mapping.dm:198` | Generate job landmarks icons (writes a `.dmi` with BYOND's icon procs and `fcopy`) | the verb answers it cannot run | none | `modules/admin/verbs/mapping.cs` |
+| `code/modules/admin/verbs/map_template_loadverb.dm:41` | Map Template - Upload (a client's `.dmm` file), and `check_for_errors`' map reports | the verb answers it cannot run | none | `modules/admin/verbs/map_template_loadverb.cs` |
+| `code/controllers/subsystem/mapping.dm:614` | Load Away Mission's "Custom" (a client file), and the away-mission maps themselves | the verb's list | the away missions (group 3) | `controllers/subsystem/mapping.cs` |
+| `code/modules/admin/verbs/light_debug.dm:15` | the light debug's in-world toggle, edit and move buttons, Spawn Light with its LightSpawn and LightController windows, the glow overlay, the client-connect hook | Toggle Light Debug | AD12 | `modules/admin/verbs/light_debug.cs` |

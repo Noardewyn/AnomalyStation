@@ -157,6 +157,19 @@ public partial class datum_controller_subsystem_admin_verbs : datum_controller_s
         return !Dm.truthy(needed_flag) || Dm.@in(needed_flag, admin_visibility_flags[admin.ckey]);
     }
 
+    // DEVIATION(DV1044): the port's panel and console name a verb by type, where tg's client only runs the verbs on its own list; a verb the
+    // admin has not made visible is refused at those two doors, not in dynamic_invoke_verb (code like VV's Modify organs calls that for any admin).
+    public virtual bool verb_hidden_from(client admin, datum_admin_verb verb_singleton)
+    {
+        if (verify_visibility(admin, verb_singleton))
+            return false;
+        string how = Dm.eq(verb_singleton.visibility_flag, ADMIN_VERB_VISIBLITY_FLAG_MAPPING_DEBUG)
+            ? "is hidden: use Enable Mapping Verbs first."
+            : "is not available to you.";
+        to_chat(admin, span_adminnotice(Dm.text("'[]' []", verb_singleton.name, how)));
+        return true;
+    }
+
     // tg: code/controllers/subsystem/admin_verbs.dm:84
     public virtual async DmTask update_visibility_flag(client admin, object flag, object state)
     {

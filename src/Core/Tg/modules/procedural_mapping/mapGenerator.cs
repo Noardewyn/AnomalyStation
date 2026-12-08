@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The generator base the areas' cave generators build on (D304); since gaps S4d (D327) the generator modules too (the mass delete
-// that clears the Mafia map). The debug admin verb (:139) is not ported (admin tools, D88).
+// that clears the Mafia map), and the Test Nature Map Generator verb (:139).
 
 // tg: code/modules/procedural_mapping/mapGenerator.dm:3
 [DmPath("/datum/map_generator")]
@@ -170,5 +170,114 @@ public partial class datum_map_generator : datum
     {
         foreach (datum_map_generator_module mod in Dm.each_cast<datum_map_generator_module>(modules))
             mod.sync(this);
+    }
+}
+
+// tg: code/modules/procedural_mapping/mapGenerator.dm:139  ADMIN_VERB(debug_nature_map_generator, R_DEBUG, "Test Nature Map Generator", ...)
+public partial class datum_admin_verb_debug_nature_map_generator : datum_admin_verb
+{
+    /// The most tiles the test generates over: tg warns that a mistake costs a whole level and takes a region as wide as the level.
+    public const int NATURE_REGION_MAX = datum_buildmode_mode.BUILDMODE_REGION_MAX;
+
+    // the corner of a region typed as "X;Y;Z" (null when it is no three numbers or no turf)
+    private static turf corner_of(DmList coords)
+    {
+        if (coords == null || coords.len != 3)
+            return null;
+        float? x = Dm.text2num(coords[1]);
+        float? y = Dm.text2num(coords[2]);
+        float? z = Dm.text2num(coords[3]);
+        if (x == null || y == null || z == null)
+            return null;
+        return locate(x.Value, y.Value, z.Value);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var N = Dm.@new<datum_map_generator_nature>();
+        // DEVIATION(DV217): input(...) as text|null is tgui's text prompt
+        object startInput = await tgui_input_text(user, "Start turf of Map, (X;Y;Z)", "Map Gen Settings", "1;1;1");
+        if (startInput == null)
+            return;
+
+        object endInput = await tgui_input_text(user, "End turf of Map (X;Y;Z)", "Map Gen Settings", Dm.text("[];[];[]", Dm.world.maxx, Dm.world.maxy, user.mob.z));
+        if (endInput == null)
+            return;
+
+        //maxx maxy and current z so that if you fuck up, you only fuck up one entire z level instead of the entire universe
+        if (!Dm.truthy(startInput) || !Dm.truthy(endInput))
+        {
+            to_chat(user, "Missing Input");
+            return;
+        }
+
+        DmList startCoords = splittext(Dm.str(startInput), ";");
+        DmList endCoords = splittext(Dm.str(endInput), ";");
+        if (startCoords.len != 3 || endCoords.len != 3)
+        {
+            to_chat(user, "Invalid Coords");
+            to_chat(user, Dm.text("Start Input: []", startInput));
+            to_chat(user, Dm.text("End Input: []", endInput));
+            return;
+        }
+
+        turf Start = corner_of(startCoords);
+        turf End = corner_of(endCoords);
+        if (Start == null || End == null)
+        {
+            to_chat(user, "Invalid Turfs");
+            to_chat(user, Dm.text("Start Coords: [] - [] - []", startCoords[1], startCoords[2], startCoords[3]));
+            to_chat(user, Dm.text("End Coords: [] - [] - []", endCoords[1], endCoords[2], endCoords[3]));
+            return;
+        }
+        float tiles = (MathF.Abs(Start.x - End.x) + 1) * (MathF.Abs(Start.y - End.y) + 1) * (MathF.Abs(Start.z - End.z) + 1);
+        if (tiles > NATURE_REGION_MAX)
+        {
+            to_chat(user, span_warning(Dm.text("That region is [] tiles, more than the generator is tried on at once ([]).", tiles, NATURE_REGION_MAX)));
+            return;
+        }
+
+        DmList clusters = Dm.list(
+            Dm.kv("None", CLUSTER_CHECK_NONE),
+            Dm.kv("All", CLUSTER_CHECK_ALL),
+            Dm.kv("Sames", CLUSTER_CHECK_SAMES),
+            Dm.kv("Differents", CLUSTER_CHECK_DIFFERENTS),
+            Dm.kv("Same turfs", CLUSTER_CHECK_SAME_TURFS),
+            Dm.kv("Same atoms", CLUSTER_CHECK_SAME_ATOMS),
+            Dm.kv("Different turfs", CLUSTER_CHECK_DIFFERENT_TURFS),
+            Dm.kv("Different atoms", CLUSTER_CHECK_DIFFERENT_ATOMS),
+            Dm.kv("All turfs", CLUSTER_CHECK_ALL_TURFS),
+            Dm.kv("All atoms", CLUSTER_CHECK_ALL_ATOMS));
+
+        object moduleClusters = await tgui_input_list(user, "Cluster Flags (Cancel to leave unchanged from defaults)", "Map Gen Settings", clusters);
+        //null for default
+        if (!AdminVerbGuard.still_allowed(user, R_DEBUG))
+            return;
+
+        object theCluster = 0;
+        if (!Dm.eq(moduleClusters, "None"))
+        {
+            if (!Dm.truthy(clusters[moduleClusters]))
+            {
+                to_chat(user, "Invalid Cluster Flags");
+                return;
+            }
+            theCluster = clusters[moduleClusters];
+        }
+        else
+            theCluster = CLUSTER_CHECK_NONE;
+
+        if (Dm.truthy(theCluster))
+        {
+            foreach (datum_map_generator_module M in Dm.each_cast<datum_map_generator_module>(N.modules))
+                M.clusterCheckFlags = Dm.num(theCluster);
+        }
+
+        to_chat(user, "Defining Region");
+        N.defineRegion(Start, End);
+        to_chat(user, "Region Defined");
+        to_chat(user, "Generating Region");
+        N.generate();
+        to_chat(user, "Generated Region");
     }
 }

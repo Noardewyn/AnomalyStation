@@ -166,6 +166,7 @@ public sealed class AdminDebugGameplayTests : IDisposable
         RealHeadlessWorld.Player boss = w.Join("Boss");
         RealHeadlessWorld.Player pleb = w.Join("Pleb");
         w.Run(4 * Second);
+        Verb(w, boss, "enable_mapping_verbs"); // tg hides the mapping and debug verbs until an admin shows them
         return (w, boss, pleb);
     }
 
@@ -842,6 +843,7 @@ public sealed class AdminDebugGameplayTests : IDisposable
         int homeZ = In(w, () => (int)me.z);
         Assert.NotEqual(level, homeZ);
 
+        Verb(w, boss, "enable_mapping_verbs");
         Verb(w, boss, "place_ruin");
         UiWindowState list = Window(boss, "ListInputWindow");
         Assert.NotNull(list);

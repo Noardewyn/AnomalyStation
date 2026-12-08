@@ -59,3 +59,25 @@ public partial class obj_effect_spawner : obj_effect
         return TRUE;
     }
 }
+
+// The markers of the mapping and debug verbs (Show roundstart AT markers, Intercom Range Display, Color Powernet Runs). The
+// rest of the file's effects come with their milestones.
+
+// tg: code/game/objects/effects/misc.dm:77
+public partial class obj_effect_abstract_marker : obj_effect_abstract
+{
+    // tg: code/game/objects/effects/misc.dm:84
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object result = base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.all_abstract_markers, this);
+        return result;
+    }
+
+    // tg: code/game/objects/effects/misc.dm:88
+    public override object Destroy(float? force = null)
+    {
+        Dm.remove(ref GLOB.all_abstract_markers, this);
+        return base.Destroy(force);
+    }
+}

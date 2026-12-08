@@ -12,6 +12,25 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD11b (the mapping verbs, AGhost)
+
+- **Done**: `mapping.dm` behind Enable/Disable Mapping Verbs (camera and intercom range displays, Camera Report, map reports,
+  the roundstart active turf list and markers, the counts, Disable communication verbs, Debug Z-Levels, the station food and
+  stack counts, obstructed atmospherics, Toggle Light Debug, Visualize Lighting Corners), Map Template - Place with its
+  preview, Load/Jump Lazy Template, Load Away Mission up to the load, Fix Air, Tweak Component Ratings, Test Nature Map
+  Generator (`mapGeneratorModules/nature`), `modules/mapping/verify` (the map report datum). AGhost (`admin_verbs.dm:19`)
+  is live, so the Player Panel's and the fax panel's follow buttons, the jumps and the lazy template ghost the admin as in tg.
+  The marker effects register and clean up (AD11a's Color Powernet Runs markers never registered). No new client window.
+- **Deferred** (section 294): Dirty Varedits (tg's TESTING only), the job landmark icons, Map Template - Upload and the
+  away-mission Custom file, the away-mission maps, light debug's in-world buttons and Spawn Light windows, AGhost's blackbox
+  lines. DV1044 (the visibility flag refused where a client names a verb, the bounds and caps).
+- **Unchecked**: nothing opened in the real client: the turf maptext of the range displays, the markers, the template's green
+  preview and the lighting corner overlays in 3D. `isAdminGhostAI` and the machines' "no admin ghosts" gaps stay open.
+- **Review** (opus): the visibility check sat in `dynamic_invoke_verb`, so View Variables' Modify organs needed Enable Mapping
+  Verbs (a test enabled them and hid it); its refusal always named the mapping flag; lights made during light debug were not
+  debugged (`lighting_source` still had the "not ported" comment); a test comment claimed the verb's own bound; Camera Report's
+  cap was not exact.
+
 ## 2026-12-08 — D369: slice AD11a (the debug verbs)
 
 - **Done**: the rest of `debug.dm` (Debug-Game, Air Status, Make Cyborg, Del-All and its forced kinds, Make Powernets, Grant

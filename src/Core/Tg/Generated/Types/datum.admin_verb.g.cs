@@ -172,9 +172,9 @@ public partial class datum_admin_verb_ipintel_revoke : datum_admin_verb
     }
 }
 
-// tg: code/controllers/subsystem/mapping.dm:602
-[DmPath("/datum/admin_verb/load_away_mission"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_load_away_mission : datum_admin_verb
+// tg: code/controllers/subsystem/mapping.dm:602 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/load_away_mission")]
+public partial class datum_admin_verb_load_away_mission
 {
     // tg: code/controllers/subsystem/mapping.dm:602
     public datum_admin_verb_load_away_mission()
@@ -397,9 +397,9 @@ public partial class datum_admin_verb_hide_verbs : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:19
-[DmPath("/datum/admin_verb/admin_ghost"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_admin_ghost : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/admin_ghost")]
+public partial class datum_admin_verb_admin_ghost
 {
     // tg: code/modules/admin/admin_verbs.dm:19
     public datum_admin_verb_admin_ghost()
@@ -1012,9 +1012,9 @@ public partial class datum_admin_verb_debug_spell_requirements : datum_admin_ver
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:664
-[DmPath("/datum/admin_verb/load_lazy_template"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_load_lazy_template : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:664 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/load_lazy_template")]
+public partial class datum_admin_verb_load_lazy_template
 {
     // tg: code/modules/admin/admin_verbs.dm:664
     public datum_admin_verb_load_lazy_template()
@@ -3173,9 +3173,9 @@ public partial class datum_admin_verb_summon_ert
     }
 }
 
-// tg: code/modules/admin/verbs/fix_air.dm:2
-[DmPath("/datum/admin_verb/fix_air"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_fix_air : datum_admin_verb
+// tg: code/modules/admin/verbs/fix_air.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/fix_air")]
+public partial class datum_admin_verb_fix_air
 {
     // tg: code/modules/admin/verbs/fix_air.dm:2
     public datum_admin_verb_fix_air()
@@ -3309,9 +3309,9 @@ public partial class datum_admin_verb_law_panel
     }
 }
 
-// tg: code/modules/admin/verbs/machine_upgrade.dm:1
-[DmPath("/datum/admin_verb/machine_upgrade"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_machine_upgrade : datum_admin_verb
+// tg: code/modules/admin/verbs/machine_upgrade.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/machine_upgrade")]
+public partial class datum_admin_verb_machine_upgrade
 {
     // tg: code/modules/admin/verbs/machine_upgrade.dm:1
     public datum_admin_verb_machine_upgrade()
@@ -3355,9 +3355,9 @@ public partial class datum_admin_verb_map_export : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/map_template_loadverb.dm:1
-[DmPath("/datum/admin_verb/map_template_load"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_map_template_load : datum_admin_verb
+// tg: code/modules/admin/verbs/map_template_loadverb.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/map_template_load")]
+public partial class datum_admin_verb_map_template_load
 {
     // tg: code/modules/admin/verbs/map_template_loadverb.dm:1
     public datum_admin_verb_map_template_load()
@@ -3370,9 +3370,9 @@ public partial class datum_admin_verb_map_template_load : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/map_template_loadverb.dm:41
-[DmPath("/datum/admin_verb/map_template_upload"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_map_template_upload : datum_admin_verb
+// tg: code/modules/admin/verbs/map_template_loadverb.dm:41 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/map_template_upload")]
+public partial class datum_admin_verb_map_template_upload
 {
     // tg: code/modules/admin/verbs/map_template_loadverb.dm:41
     public datum_admin_verb_map_template_upload()
@@ -3385,9 +3385,9 @@ public partial class datum_admin_verb_map_template_upload : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:1
-[DmPath("/datum/admin_verb/camera_view"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_camera_view : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/camera_view")]
+public partial class datum_admin_verb_camera_view
 {
     // tg: code/modules/admin/verbs/mapping.dm:1
     public datum_admin_verb_camera_view()
@@ -3401,9 +3401,9 @@ public partial class datum_admin_verb_camera_view : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:33
-[DmPath("/datum/admin_verb/sec_camera_report"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_sec_camera_report : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:33 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/sec_camera_report")]
+public partial class datum_admin_verb_sec_camera_report
 {
     // tg: code/modules/admin/verbs/mapping.dm:33
     public datum_admin_verb_sec_camera_report()
@@ -3417,9 +3417,9 @@ public partial class datum_admin_verb_sec_camera_report : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:67
-[DmPath("/datum/admin_verb/intercom_view"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_intercom_view : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:67 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/intercom_view")]
+public partial class datum_admin_verb_intercom_view
 {
     // tg: code/modules/admin/verbs/mapping.dm:67
     public datum_admin_verb_intercom_view()
@@ -3433,9 +3433,9 @@ public partial class datum_admin_verb_intercom_view : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:82
-[DmPath("/datum/admin_verb/show_map_reports"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_show_map_reports : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/show_map_reports")]
+public partial class datum_admin_verb_show_map_reports
 {
     // tg: code/modules/admin/verbs/mapping.dm:82
     public datum_admin_verb_show_map_reports()
@@ -3449,9 +3449,9 @@ public partial class datum_admin_verb_show_map_reports : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:91
-[DmPath("/datum/admin_verb/cmd_show_at_list"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_cmd_show_at_list : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/cmd_show_at_list")]
+public partial class datum_admin_verb_cmd_show_at_list
 {
     // tg: code/modules/admin/verbs/mapping.dm:91
     public datum_admin_verb_cmd_show_at_list()
@@ -3465,9 +3465,9 @@ public partial class datum_admin_verb_cmd_show_at_list : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:105
-[DmPath("/datum/admin_verb/cmd_show_at_markers"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_cmd_show_at_markers : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:105 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/cmd_show_at_markers")]
+public partial class datum_admin_verb_cmd_show_at_markers
 {
     // tg: code/modules/admin/verbs/mapping.dm:105
     public datum_admin_verb_cmd_show_at_markers()
@@ -3481,9 +3481,9 @@ public partial class datum_admin_verb_cmd_show_at_markers : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:122
-[DmPath("/datum/admin_verb/enable_mapping_verbs"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_enable_mapping_verbs : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:122 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/enable_mapping_verbs")]
+public partial class datum_admin_verb_enable_mapping_verbs
 {
     // tg: code/modules/admin/verbs/mapping.dm:122
     public datum_admin_verb_enable_mapping_verbs()
@@ -3496,9 +3496,9 @@ public partial class datum_admin_verb_enable_mapping_verbs : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:126
-[DmPath("/datum/admin_verb/disable_mapping_verbs"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_disable_mapping_verbs : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:126 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/disable_mapping_verbs")]
+public partial class datum_admin_verb_disable_mapping_verbs
 {
     // tg: code/modules/admin/verbs/mapping.dm:126
     public datum_admin_verb_disable_mapping_verbs()
@@ -3512,9 +3512,9 @@ public partial class datum_admin_verb_disable_mapping_verbs : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:131
-[DmPath("/datum/admin_verb/count_objects_on_z_level"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_count_objects_on_z_level : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:131 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/count_objects_on_z_level")]
+public partial class datum_admin_verb_count_objects_on_z_level
 {
     // tg: code/modules/admin/verbs/mapping.dm:131
     public datum_admin_verb_count_objects_on_z_level()
@@ -3528,9 +3528,9 @@ public partial class datum_admin_verb_count_objects_on_z_level : datum_admin_ver
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:169
-[DmPath("/datum/admin_verb/count_objects_all"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_count_objects_all : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:169 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/count_objects_all")]
+public partial class datum_admin_verb_count_objects_all
 {
     // tg: code/modules/admin/verbs/mapping.dm:169
     public datum_admin_verb_count_objects_all()
@@ -3544,9 +3544,9 @@ public partial class datum_admin_verb_count_objects_all : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:188
-[DmPath("/datum/admin_verb/disable_communication"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_disable_communication : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:188 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/disable_communication")]
+public partial class datum_admin_verb_disable_communication
 {
     // tg: code/modules/admin/verbs/mapping.dm:188
     public datum_admin_verb_disable_communication()
@@ -3560,9 +3560,9 @@ public partial class datum_admin_verb_disable_communication : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:196
-[DmPath("/datum/admin_verb/create_mapping_job_icons"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_create_mapping_job_icons : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:196 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/create_mapping_job_icons")]
+public partial class datum_admin_verb_create_mapping_job_icons
 {
     // tg: code/modules/admin/verbs/mapping.dm:196
     public datum_admin_verb_create_mapping_job_icons()
@@ -3576,9 +3576,9 @@ public partial class datum_admin_verb_create_mapping_job_icons : datum_admin_ver
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:224
-[DmPath("/datum/admin_verb/debug_z_levels"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_debug_z_levels : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:224 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/debug_z_levels")]
+public partial class datum_admin_verb_debug_z_levels
 {
     // tg: code/modules/admin/verbs/mapping.dm:224
     public datum_admin_verb_debug_z_levels()
@@ -3592,9 +3592,9 @@ public partial class datum_admin_verb_debug_z_levels : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:288
-[DmPath("/datum/admin_verb/station_food_debug"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_station_food_debug : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:288 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/station_food_debug")]
+public partial class datum_admin_verb_station_food_debug
 {
     // tg: code/modules/admin/verbs/mapping.dm:288
     public datum_admin_verb_station_food_debug()
@@ -3608,9 +3608,9 @@ public partial class datum_admin_verb_station_food_debug : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:310
-[DmPath("/datum/admin_verb/station_stack_debug"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_station_stack_debug : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:310 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/station_stack_debug")]
+public partial class datum_admin_verb_station_stack_debug
 {
     // tg: code/modules/admin/verbs/mapping.dm:310
     public datum_admin_verb_station_stack_debug()
@@ -3624,9 +3624,9 @@ public partial class datum_admin_verb_station_stack_debug : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:332
-[DmPath("/datum/admin_verb/check_for_obstructed_atmospherics"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_check_for_obstructed_atmospherics : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:332 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/check_for_obstructed_atmospherics")]
+public partial class datum_admin_verb_check_for_obstructed_atmospherics
 {
     // tg: code/modules/admin/verbs/mapping.dm:332
     public datum_admin_verb_check_for_obstructed_atmospherics()
@@ -3640,9 +3640,9 @@ public partial class datum_admin_verb_check_for_obstructed_atmospherics : datum_
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:389
-[DmPath("/datum/admin_verb/modify_lights"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_modify_lights : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:389 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/modify_lights")]
+public partial class datum_admin_verb_modify_lights
 {
     // tg: code/modules/admin/verbs/mapping.dm:389
     public datum_admin_verb_modify_lights()
@@ -3656,9 +3656,9 @@ public partial class datum_admin_verb_modify_lights : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/mapping.dm:402
-[DmPath("/datum/admin_verb/visualize_lights"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_visualize_lights : datum_admin_verb
+// tg: code/modules/admin/verbs/mapping.dm:402 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/visualize_lights")]
+public partial class datum_admin_verb_visualize_lights
 {
     // tg: code/modules/admin/verbs/mapping.dm:402
     public datum_admin_verb_visualize_lights()
@@ -4422,9 +4422,9 @@ public partial class datum_admin_verb_makepAI : datum_admin_verb
     }
 }
 
-// tg: code/modules/procedural_mapping/mapGenerator.dm:139
-[DmPath("/datum/admin_verb/debug_nature_map_generator"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_debug_nature_map_generator : datum_admin_verb
+// tg: code/modules/procedural_mapping/mapGenerator.dm:139 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/debug_nature_map_generator")]
+public partial class datum_admin_verb_debug_nature_map_generator
 {
     // tg: code/modules/procedural_mapping/mapGenerator.dm:139
     public datum_admin_verb_debug_nature_map_generator()

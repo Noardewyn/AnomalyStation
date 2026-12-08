@@ -30,12 +30,17 @@ public sealed class AdminSpawnVerbsGameplayTests : IDisposable
             Exclude =
             Edit =
 
+            Name = Spawner
+            Include = DEBUG SPAWN VAREDIT
+            Exclude =
+            Edit =
+
             Name = Host
             Include = EVERYTHING
             Exclude =
             Edit = EVERYTHING
             """.Replace("\r\n", "\n"));
-        File.WriteAllText(Path.Combine(_folder, "admins.txt"), "Boss = Host\nMod = Moderator\n");
+        File.WriteAllText(Path.Combine(_folder, "admins.txt"), "Boss = Host\nMod = Moderator\nDev = Spawner\n");
     }
 
     public void Dispose()
@@ -284,6 +289,13 @@ public sealed class AdminSpawnVerbsGameplayTests : IDisposable
             var plebMob = (mob_living_carbon_human)w.MobOf(pleb);
             Assert.NotNull(In(w, () => plebMob.get_organ_slot(ORGAN_SLOT_APPENDIX)));
 
+            // the verb is one of the mapping ones, hidden from the console until they are enabled
+            boss.Session.DevCommand("admin-verb manipulate_organs Pleb");
+            w.Run(Second / 2);
+            Assert.Null(Window(boss, "ListInputWindow"));
+            boss.Session.DevCommand("admin-verb enable_mapping_verbs");
+            w.Run(Second);
+
             boss.Session.DevCommand("admin-verb manipulate_organs Pleb");
             w.Run(Second / 2);
             Submit(w, boss, "ListInputWindow", UiValue.Of("Remove organ/implant"));
@@ -296,6 +308,25 @@ public sealed class AdminSpawnVerbsGameplayTests : IDisposable
             Submit(w, boss, "ListInputWindow", UiValue.Of("Add organ"));
             Submit(w, boss, "ListInputWindow", UiValue.Of(":appendix"));
             Assert.NotNull(In(w, () => plebMob.get_organ_slot(ORGAN_SLOT_APPENDIX)));
+        }
+    }
+
+    [Fact]
+    public void View_variables_modify_organs_works_without_enabling_the_mapping_verbs()
+    {
+        var (w, _, pleb) = Start(this);
+        using (w)
+        {
+            RealHeadlessWorld.Player dev = w.Join("Dev");
+            w.Run(4 * Second);
+            string plebRef = In(w, () => Dm.@ref(w.MobOf(pleb)));
+            dev.Session.DevCommand("admin-verb debug_variables Pleb");
+            w.Run(Second / 2);
+            UiWindowState vv = dev.Session.Replica.UiWindows.Values.SingleOrDefault(v => v.Interface == "ViewVariables" && v.Merged.Get("ref").Text == plebRef);
+            Assert.True(vv != null, string.Join(",", dev.Session.Replica.UiWindows.Values.Select(v => v.Interface)) + w.Err);
+            Assert.True(dev.Session.UiAct(vv.Window, "option", UiValue.ObjectOf(("key", UiValue.Of(VV_HK_MODIFY_ORGANS)))));
+            w.Run(Second / 2);
+            Assert.NotNull(Window(dev, "ListInputWindow"));
         }
     }
 

@@ -35102,9 +35102,9 @@ public partial class datum_map_generator_module_dead_trees : datum_map_generator
     }
 }
 
-// tg: code/modules/procedural_mapping/mapGeneratorModules/nature.dm:15
-[DmPath("/datum/map_generator_module/rand_bushes"), DmGeneratedOnly, DmInert]
-public partial class datum_map_generator_module_rand_bushes : datum_map_generator_module
+// tg: code/modules/procedural_mapping/mapGeneratorModules/nature.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/map_generator_module/rand_bushes")]
+public partial class datum_map_generator_module_rand_bushes
 {
     // tg: code/modules/procedural_mapping/mapGeneratorModules/nature.dm:15
     protected internal override void dm_init_vars()
@@ -47030,9 +47030,9 @@ public partial class datum_lighting_corner
     public float needs_update = 0; // tg: code/modules/lighting/lighting_corner.dm:31
 }
 
-// tg: code/modules/lighting/lighting_corner.dm:212
-[DmPath("/datum/lighting_corner/dummy"), DmGeneratedOnly, DmInert]
-public partial class datum_lighting_corner_dummy : datum_lighting_corner { }
+// tg: code/modules/lighting/lighting_corner.dm:212 (the var block of a hand-written class)
+[DmPath("/datum/lighting_corner/dummy")]
+public partial class datum_lighting_corner_dummy { }
 
 // tg: code/modules/lighting/lighting_source.dm:9 (the var block of a hand-written class)
 public partial class datum_light_source
@@ -48647,9 +48647,9 @@ public partial class datum_parsed_map
     }
 }
 
-// tg: code/modules/mapping/verify.dm:6
-[DmPath("/datum/map_report"), DmGeneratedOnly, DmInert]
-public partial class datum_map_report : datum
+// tg: code/modules/mapping/verify.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/map_report")]
+public partial class datum_map_report
 {
     public object original_path; // tg: code/modules/mapping/verify.dm:6
     public DmList bad_paths; // tg: code/modules/mapping/verify.dm:7

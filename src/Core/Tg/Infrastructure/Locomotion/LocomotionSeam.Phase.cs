@@ -470,6 +470,7 @@ public static partial class LocomotionSeam
         if (to == null || drift == null || QDELETED(drift))
             return false;
         drift.before_move(null);
+        atom old_loc = mob.loc;
         bool arrived;
         try
         {
@@ -480,9 +481,11 @@ public static partial class LocomotionSeam
         {
             mob.inertia_moving = FALSE;
         }
-        // tg's after_move is the loop's own signal (drift_handler.dm:143): a loop that died in the step sends none
+        // tg's after_move is the loop's own signal (drift_handler.dm:143): a loop that died in the step sends none. smooth_move fails
+        // only when the mob did not leave its loc (movement_types.dm:1058), so a move the space level's edge carried to the
+        // neighbouring level keeps drifting there.
         if (!QDELETED(drift) && drift.drifting_loop != null)
-            drift.after_move(null, arrived ? MOVELOOP_SUCCESS : MOVELOOP_FAILURE, drift.drifting_loop.delay);
+            drift.after_move(null, ReferenceEquals(mob.loc, old_loc) ? MOVELOOP_FAILURE : MOVELOOP_SUCCESS, drift.drifting_loop.delay);
         return arrived;
     }
 

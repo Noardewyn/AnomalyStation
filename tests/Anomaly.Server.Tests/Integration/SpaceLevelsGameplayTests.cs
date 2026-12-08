@@ -86,4 +86,46 @@ public class SpaceLevelsGameplayTests(ITestOutputHelper output)
         Assert.NotNull(mina.Session.Replica.TurfTypeAt(x, y, west));
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
     }
+
+    // A player drifting west off the tall MetaStation's lower deck crosses the edge to the neighbouring level and keeps drifting there
+    // (tg's smooth_move counts the level change as a move), and the client follows.
+    [MetaServerFact]
+    public void Drifting_off_the_west_edge_a_player_keeps_drifting_on_the_neighbouring_space_level()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 13671, TimeoutSteps = 20000 },
+            MapJoinTests.MapConfig("metastation_tall", MetaServer.Folder(), noInterest: true), strict: false);
+        RealHeadlessWorld.Player mina = w.Join("Mina");
+        var me = (mob_living_carbon_human)w.MobOf(mina);
+        w.Run(2 * Second);
+        int bootRuntimes = w.World.RuntimeErrorCount;
+        int west = In(w, () => (int)((datum_space_level)((datum_space_level)SSmapping.z_list[1]).neigbours[TEXT_WEST]).z_value);
+
+        const int y = 128;
+        In(w, () =>
+        {
+            Waiting.NoSleep(me.forceMove(locate(TRANSITIONEDGE + 6, y, 1)));
+            return 0;
+        });
+        w.Run(Second);
+        In(w, () =>
+        {
+            Waiting.Detach(me.newtonian_move(270));
+            return 0;
+        });
+        int arrivedX = 0;
+        for (int t = 0; t < 4 * Second && arrivedX == 0; t++)
+        {
+            w.Run(1);
+            arrivedX = In(w, () => (int)me.z == west ? (int)me.x : 0);
+        }
+        output.WriteLine("came out at x " + arrivedX);
+        Assert.NotEqual(0, arrivedX);
+        w.Run(2 * Second);
+        (int x, int z, bool drifting) = In(w, () => ((int)me.x, (int)me.z, me.drift_handler != null));
+        output.WriteLine($"Mina at {x},{z}, drifting {drifting}");
+        Assert.Equal(west, z);
+        Assert.True(drifting && x < arrivedX, "the drift goes on west on the new level");
+        Assert.Equal(west, mina.Session.Prediction.Predicted.Z);
+        Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+    }
 }

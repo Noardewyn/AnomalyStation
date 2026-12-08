@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Drifting off the station's edge into the next space level no longer stops you dead on arrival; the drift carries on as in tg.
 - The bitrunning, mining and kitchen order consoles show their list of goods under the tabs and fit their window.
 - The R&D console: a node's design icons sit side by side in a wrapping row, as in tg, instead of one per line.
 - A cyborg that joins late while the arrivals shuttle is away now gets its laws when the shuttle docks, instead of staying without any.

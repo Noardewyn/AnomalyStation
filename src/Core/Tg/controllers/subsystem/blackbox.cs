@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// SKELETON: an inert stub subsystem (lead decision W3 G2), owned by the mc (A) package. It keeps tg's [DmPath], name,
-// init_stage and dependencies, so that Master/New creates it and the dependency graph of the subsystems that name it
-// resolves (controllers/master.dm:361-363), but neither initializes nor fires.
-// STUB(M10): translated in M10 (round statistics; its SQL part never, rules 13).
+// PARTIAL: the subsystem fires as tg's does (every ten minutes) for what the host's database answers (AdminSqlSeam, rules 13): the
+// playtime tally (update_exp, update_exp_db) and the ticket log (LogAhelp). The round statistics (the feedback variables and their
+// recording, the legacy population count, the deaths and the manifest) are not translated: record_feedback is a deferral.
 
 // tg: code/controllers/subsystem/blackbox.dm:1 SUBSYSTEM_DEF(blackbox)
 [DmPath("/datum/controller/subsystem/blackbox")]
@@ -22,8 +21,79 @@ public partial class datum_controller_subsystem_blackbox : datum_controller_subs
     public datum_controller_subsystem_blackbox()
     {
         name = "Blackbox";
-        // STUB(M10): SS_NO_INIT | SS_NO_FIRE instead of tg's flags (none; wait 6000, runlevels GAME|POSTGAME) until the stub is translated.
-        ss_flags = Dm.bitor(SS_NO_INIT, SS_NO_FIRE);
+        wait = 6000;
+        runlevels = Dm.num(Dm.bitor(RUNLEVEL_GAME, RUNLEVEL_POSTGAME));
+    }
+
+    // tg: code/controllers/subsystem/blackbox.dm:20
+    public override async DmTask<object> Initialize(params object[] __extra)
+    {
+        triggertime = world.time;
+        // record_feedback("amount", "random_seed" ... "byond_build"): the round statistics (not translated)
+        return SS_INIT_SUCCESS;
+    }
+
+    //poll population
+    // tg: code/controllers/subsystem/blackbox.dm:29
+    public override async DmTask fire(float? resumed = null, params object[] __extra)
+    {
+        resumed ??= FALSE;
+        CheckPlayerCount();
+
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
+        {
+            if ((triggertime < 0) || (world.time > (triggertime + 3000))) //subsystem fires once at roundstart then once every 10 minutes. a 5 min check skips the first fire. The <0 is midnight rollover check
+                update_exp(10);
+        }
+    }
+
+    // tg: code/controllers/subsystem/blackbox.dm:38
+    public virtual void CheckPlayerCount()
+    {
+        if (admin_sql() == null) // SSdbcore.Connect()
+            return;
+        // INSERT INTO legacy_population (playercount, admincount, ...): the round statistics' table (not translated)
+        Dm.Deferred("code/controllers/subsystem/blackbox.dm:44", "CheckPlayerCount: the legacy_population record (the round statistics)");
+    }
+
+    // tg: code/controllers/subsystem/blackbox.dm:295
+    public virtual void LogAhelp(object ticket = null, object action = null, object message = null, object recipient = null, object sender = null, object urgent = null)
+    {
+        urgent ??= FALSE;
+        IAdminSql sql = admin_sql(); // SSdbcore.Connect()
+        if (sql == null)
+            return;
+        sql.LogTicket((long)Dm.num(ticket), Dm.str(action), Dm.str(message) ?? "", recipient == null ? null : Dm.str(recipient), sender == null ? null : Dm.str(sender),
+            GLOB.round_id == null ? null : Dm.str(GLOB.round_id), Dm.truthy(urgent));
+    }
+
+    // tg: code/modules/jobs/job_exp.dm:70
+    public virtual object update_exp(object mins = null)
+    {
+        if (admin_sql() == null) // SSdbcore.Connect()
+            return -1;
+        foreach (client L in Dm.each<client>(GLOB.clients))
+        {
+            if (Dm.truthy(L.is_afk()))
+                continue;
+            L.update_exp_list(mins);
+        }
+        return null;
+    }
+
+    // tg: code/modules/jobs/job_exp.dm:75
+    public virtual void update_exp_db()
+    {
+        DmList old_minutes = GLOB.exp_to_update;
+        GLOB.exp_to_update = null;
+        IAdminSql sql = admin_sql();
+        if (sql == null || old_minutes == null)
+            return;
+        // SSdbcore.MassInsert(role_time, old_minutes, duplicate_key = "ON DUPLICATE KEY UPDATE minutes = minutes + VALUES(minutes)")
+        var rows = new List<(string Ckey, string Job, long Minutes)>();
+        foreach (DmList row in Dm.each<DmList>(old_minutes))
+            rows.Add((Dm.str(row["ckey"]), Dm.str(row["job"]), (long)Dm.num(row["minutes"])));
+        sql.AddRoleTimes(rows);
     }
 
     // The New() that SUBSYSTEM_DEF(blackbox) defines (__DEFINES/MC.dm), with NEW_SS_GLOBAL(SSblackbox) (__DEFINES/MC.dm:29)

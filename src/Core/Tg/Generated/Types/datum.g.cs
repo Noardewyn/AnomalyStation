@@ -28075,14 +28075,6 @@ public partial class datum_greyscale_modify_menu_spray_paint
     public obj_item_toy_crayon_spraycan spraycan; // tg: code/modules/admin/greyscale_modify_menu.dm:354
 }
 
-// tg: code/modules/admin/known_alts.dm:4
-[DmPath("/datum/known_alts"), DmGeneratedOnly, DmInert]
-public partial class datum_known_alts : datum
-{
-    public DmList cached_known_alts; // tg: code/modules/admin/known_alts.dm:4
-    public float cache_cooldown = 0; // tg: code/modules/admin/known_alts.dm:5
-}
-
 // tg: code/modules/admin/outfit_editor.dm:8 (the var block of a hand-written class)
 [DmPath("/datum/outfit_editor"), DmInert]
 public partial class datum_outfit_editor
@@ -28164,16 +28156,9 @@ public partial class datum_spawn_menu
     public object init_value; // tg: code/modules/admin/spawn_menu.dm:11
 }
 
-// tg: code/modules/admin/sql_message_system.dm:635
-[DmPath("/datum/admin_message"), DmGeneratedOnly]
-public partial class datum_admin_message : datum
-{
-    public Type id; // tg: code/modules/admin/sql_message_system.dm:635
-    public object admin_key; // tg: code/modules/admin/sql_message_system.dm:637
-    public object text; // tg: code/modules/admin/sql_message_system.dm:639
-    public object timestamp; // tg: code/modules/admin/sql_message_system.dm:641
-    public object editor_key; // tg: code/modules/admin/sql_message_system.dm:643
-}
+// tg: code/modules/admin/sql_message_system.dm:635 (the vars the hand-written class does not declare)
+[DmPath("/datum/admin_message")]
+public partial class datum_admin_message { }
 
 // tg: code/modules/antagonists/_common/antag_team.dm:6 (the var block of a hand-written class)
 [DmPath("/datum/team")]
@@ -29181,42 +29166,13 @@ public partial class datum_plane_master_debug : datum
     }
 }
 
-// tg: code/modules/admin/verbs/player_ticket_history.dm:3
-[DmPath("/datum/ticket_history"), DmGeneratedOnly, DmInert]
-public partial class datum_ticket_history : datum
-{
-    public object player_ckey; // tg: code/modules/admin/verbs/player_ticket_history.dm:3
-    public object ticket_number; // tg: code/modules/admin/verbs/player_ticket_history.dm:5
-    public object round_id; // tg: code/modules/admin/verbs/player_ticket_history.dm:6
-    public DmList ticket_log; // tg: code/modules/admin/verbs/player_ticket_history.dm:7
-}
+// tg: code/modules/admin/verbs/player_ticket_history.dm:3 (the vars the hand-written class does not declare)
+[DmInert]
+public partial class datum_ticket_history { }
 
-// tg: code/modules/admin/verbs/player_ticket_history.dm:10
-[DmPath("/datum/ticket_log_entry"), DmGeneratedOnly, DmInert]
-public partial class datum_ticket_log_entry : datum
-{
-    public object timestamp; // tg: code/modules/admin/verbs/player_ticket_history.dm:10
-    public object origin_ckey; // tg: code/modules/admin/verbs/player_ticket_history.dm:11
-    public object target_ckey; // tg: code/modules/admin/verbs/player_ticket_history.dm:12
-    public Type action; // tg: code/modules/admin/verbs/player_ticket_history.dm:13
-    public object message; // tg: code/modules/admin/verbs/player_ticket_history.dm:14
-}
-
-// tg: code/modules/admin/verbs/player_ticket_history.dm:27
-[DmPath("/datum/ticket_history_holder"), DmGeneratedOnly, DmInert]
-public partial class datum_ticket_history_holder : datum
-{
-    public DmList ticket_histories; // tg: code/modules/admin/verbs/player_ticket_history.dm:27
-    public DmList user_selections; // tg: code/modules/admin/verbs/player_ticket_history.dm:29
-
-    // tg: code/modules/admin/verbs/player_ticket_history.dm:27
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        ticket_histories = Dm.list(); // tg: code/modules/admin/verbs/player_ticket_history.dm:27
-        user_selections = Dm.list(); // tg: code/modules/admin/verbs/player_ticket_history.dm:29
-    }
-}
+// tg: code/modules/admin/verbs/player_ticket_history.dm:10 (the vars the hand-written class does not declare)
+[DmInert]
+public partial class datum_ticket_log_entry { }
 
 // tg: code/modules/admin/verbs/policy_panel.dm:13 (the var block of a hand-written class)
 [DmPath("/datum/policy_panel")]
@@ -45468,13 +45424,6 @@ public partial class datum_interview_manager : datum
         approved_ckeys = Dm.list(); // tg: code/modules/interview/interview_manager.dm:17
         cooldown_ckeys = Dm.list(); // tg: code/modules/interview/interview_manager.dm:19
     }
-}
-
-// tg: code/modules/jobs/job_report.dm:5
-[DmPath("/datum/job_report_menu"), DmGeneratedOnly, DmInert]
-public partial class datum_job_report_menu : datum
-{
-    public client owner; // tg: code/modules/jobs/job_report.dm:5
 }
 
 // tg: code/modules/jobs/departments/departments.dm:3 (the vars the hand-written class does not declare)

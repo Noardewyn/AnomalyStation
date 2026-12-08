@@ -225,10 +225,11 @@ public sealed class AdminInvestigationGameplayTests : IDisposable
         Verb(w, boss, "investigate_show");
         Submit(w, boss, "ListInputWindow", Text("---"));
         Assert.Equal(pages, Windows(boss, Limits.BrowseUiInterface));
-        // the notes need the database
+        // the notes, memos and watchlist open the notes page (it needs the server's database, which the toy world of this test has)
+        int before = Windows(boss, Limits.BrowseUiInterface);
         Verb(w, boss, "investigate_show");
         Submit(w, boss, "ListInputWindow", Text("notes, memos, watchlist"));
-        Assert.True(Heard(chat, "need the database"));
+        Assert.Equal(before + 1, Windows(boss, Limits.BrowseUiInterface));
     }
 
     [Fact]

@@ -1408,6 +1408,9 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
             remove_intern_status(source, dropper);
     }
 
+    // tg: code/game/objects/items/cards_ids.dm:2  #define INTERN_THRESHOLD_FALLBACK_HOURS 15
+    private const int INTERN_THRESHOLD_FALLBACK_HOURS = 15;
+
     // tg: code/game/objects/items/cards_ids.dm:1266
     [SignalHandler]
     public virtual void update_intern_status(datum source = null, mob user = null, object slot = null)
@@ -1418,9 +1421,28 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
             return;
         if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_low_living_hour_intern))))
             return;
-        // SSdbcore.Connect(), the intern threshold and the client's living playtime (:1276-1289): the database and the
-        // playtime tracking (M10); both config flags are off in tg's default config
-        Dm.NotTranslated("code/game/objects/items/cards_ids.dm:1276", "update_intern_status: the living playtime from the database (SSdbcore, M10+)");
+        if (admin_sql() == null) // SSdbcore.Connect()
+            return;
+
+        float intern_threshold = Dm.num(config.Get(typeof(datum_config_entry_number_use_low_living_hour_intern_hours))) * 60;
+        if (intern_threshold == 0)
+            intern_threshold = Dm.num(config.Get(typeof(datum_config_entry_number_use_exp_restrictions_heads_hours))) * 60;
+        if (intern_threshold == 0)
+            intern_threshold = INTERN_THRESHOLD_FALLBACK_HOURS * 60;
+        float playtime = Dm.num(user.client.get_exp_living(TRUE));
+
+        if (intern_threshold >= playtime && Dm.truthy(Dm.bitand(user.mind?.assigned_role.job_flags, JOB_CAN_BE_INTERN)))
+        {
+            is_intern = TRUE;
+            update_label();
+            return;
+        }
+
+        if (!Dm.truthy(is_intern))
+            return;
+
+        is_intern = FALSE;
+        update_label();
     }
 
     // tg: code/game/objects/items/cards_ids.dm:1292

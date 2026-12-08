@@ -823,7 +823,7 @@ public sealed partial class ServerHost
         foreach (UiWindowMessage window in _replicator.TakeUiWindows(s.Ordinal))
         {
             if (window.Interface == Limits.BrowseUiInterface && window.Data?.Get("html") is UiValue html)
-                s.ChatLinks.Record(string.Concat(System.Linq.Enumerable.Select(html.Items, p => p.Text))); // DV216: a browse() page's links are tg's chat links (DV59)
+                s.ChatLinks.RecordWindow(window.Window, string.Concat(System.Linq.Enumerable.Select(html.Items, p => p.Text))); // DV216: a browse() page's links are tg's chat links (DV59)
             List<byte[]> parts;
             try
             {

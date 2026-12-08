@@ -15,7 +15,7 @@ public class Wave3SkeletonTests
     public static TheoryData<Type, string, string, float, Type[]> Stubs() => new()
     {
         // SSticker left the stubs in M10 slice F (tg's pregame, setup and round start).
-        { typeof(datum_controller_subsystem_blackbox), "/datum/controller/subsystem/blackbox", "Blackbox", INITSTAGE_MAIN, Array.Empty<Type>() },
+        // SSblackbox fires as tg's does since the playtime tally and the ticket log came (its round statistics are still not translated).
         { typeof(datum_controller_subsystem_dbcore), "/datum/controller/subsystem/dbcore", "Database", INITSTAGE_FIRST, Array.Empty<Type>() },
         { typeof(datum_controller_subsystem_mapping), "/datum/controller/subsystem/mapping", "Mapping", INITSTAGE_MAIN,
             new[] { typeof(datum_controller_subsystem_job), typeof(datum_controller_subsystem_processing_station), typeof(datum_controller_subsystem_processing_reagents) } },

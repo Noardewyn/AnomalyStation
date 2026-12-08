@@ -3,8 +3,6 @@
 # (RobustToolbox af2a7d0406b410c4d960f0f4b34513651c6dc742) with CBT CIBUILDING DISABLE_DREAMLUAU DM_VERSION=516 DM_BUILD=1685. Do not edit; rerun the tool.
 # Derived from tgstation code. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 # path	var	where	tg file:line	expected (OpenDream)	actual (the hand-written class)
-/datum/controller/subsystem/blackbox	wait	override	code/controllers/subsystem/blackbox.dm:3	6000	20
-/datum/controller/subsystem/blackbox	runlevels	override	code/controllers/subsystem/blackbox.dm:4	12	14
 /datum/controller/subsystem/processing/greyscale	ss_flags	override	code/controllers/subsystem/processing/greyscale.dm:3	4	3
 /datum/controller/subsystem/dbcore	ss_flags	override	code/controllers/subsystem/dbcore.dm:4	8	3
 /datum/controller/subsystem/dbcore	wait	override	code/controllers/subsystem/dbcore.dm:6	10	20

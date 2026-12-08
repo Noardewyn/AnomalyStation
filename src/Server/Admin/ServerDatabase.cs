@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using Microsoft.Data.Sqlite;
+using Anomaly.Core.DmShim;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
@@ -101,6 +102,60 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
             action TEXT NOT NULL DEFAULT '',
             ip_addr TEXT NULL);
         """,
+        // 3: the admin panels' tables (SQL/tgstation_schema.sql): the messages' server, playtime and edit columns, the player's flags,
+        // known_alts, ticket, role_time and its log (tg fills the log with triggers on role_time, :670-676)
+        """
+        ALTER TABLE messages ADD COLUMN server TEXT NULL;
+        ALTER TABLE messages ADD COLUMN server_ip INTEGER NOT NULL DEFAULT 0;
+        ALTER TABLE messages ADD COLUMN server_port INTEGER NOT NULL DEFAULT 0;
+        ALTER TABLE messages ADD COLUMN playtime INTEGER NULL;
+        ALTER TABLE messages ADD COLUMN lasteditor TEXT NULL;
+        ALTER TABLE messages ADD COLUMN edits TEXT NULL;
+        CREATE INDEX idx_msg_ckey_time ON messages (targetckey, timestamp, deleted);
+        ALTER TABLE player ADD COLUMN flags INTEGER NOT NULL DEFAULT 0;
+        CREATE TABLE known_alts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ckey1 TEXT NOT NULL,
+            ckey2 TEXT NOT NULL,
+            admin_ckey TEXT NOT NULL DEFAULT '*no key*',
+            UNIQUE (ckey1, ckey2));
+        CREATE TABLE ticket (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            server_ip INTEGER NOT NULL DEFAULT 0,
+            server_port INTEGER NOT NULL DEFAULT 0,
+            round_id INTEGER NULL,
+            ticket INTEGER NOT NULL,
+            action TEXT NOT NULL DEFAULT 'Message',
+            urgent INTEGER NOT NULL DEFAULT 0,
+            message TEXT NOT NULL,
+            timestamp TEXT NOT NULL,
+            recipient TEXT NULL,
+            sender TEXT NULL);
+        CREATE INDEX idx_ticket_act_recip ON ticket (action, recipient);
+        CREATE INDEX idx_ticket_act_send ON ticket (action, sender);
+        CREATE INDEX idx_ticket_tic_rid ON ticket (ticket, round_id);
+        CREATE INDEX idx_ticket_act_time_rid ON ticket (action, timestamp, round_id);
+        CREATE TABLE role_time (
+            ckey TEXT NOT NULL,
+            job TEXT NOT NULL,
+            minutes INTEGER NOT NULL CHECK (minutes >= 0),
+            PRIMARY KEY (ckey, job));
+        CREATE TABLE role_time_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ckey TEXT NOT NULL,
+            job TEXT NOT NULL,
+            delta INTEGER NOT NULL,
+            datetime TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')));
+        CREATE INDEX idx_role_time_log_ckey ON role_time_log (ckey);
+        CREATE INDEX idx_role_time_log_job ON role_time_log (job);
+        CREATE INDEX idx_role_time_log_datetime ON role_time_log (datetime);
+        CREATE TRIGGER role_timeTlogupdate AFTER UPDATE ON role_time FOR EACH ROW
+            BEGIN INSERT INTO role_time_log (ckey, job, delta) VALUES (NEW.ckey, NEW.job, NEW.minutes - OLD.minutes); END;
+        CREATE TRIGGER role_timeTloginsert AFTER INSERT ON role_time FOR EACH ROW
+            BEGIN INSERT INTO role_time_log (ckey, job, delta) VALUES (NEW.ckey, NEW.job, NEW.minutes); END;
+        CREATE TRIGGER role_timeTlogdelete AFTER DELETE ON role_time FOR EACH ROW
+            BEGIN INSERT INTO role_time_log (ckey, job, delta) VALUES (OLD.ckey, OLD.job, 0 - OLD.minutes); END;
+        """,
     };
 
     /// <summary>Opens (and migrates) the database at <paramref name="path"/>; null: a database in memory, gone with the host.</summary>
@@ -154,9 +209,23 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
         {
             using SqliteTransaction tx = _connection.BeginTransaction();
             Execute(Migrations[version]);
+            if (version == 2)
+                EncodeExistingMessages();
             Execute("PRAGMA user_version = " + (version + 1).ToString(CultureInfo.InvariantCulture));
             tx.Commit();
         }
+    }
+
+    // Migration 3 stores a message's text html-encoded (as tgui_input_text gives it); the rows written before it hold raw text.
+    private void EncodeExistingMessages()
+    {
+        var rows = new List<(long Id, string Text)>();
+        using (SqliteCommand c = Command("SELECT id, text FROM messages"))
+        using (SqliteDataReader r = c.ExecuteReader())
+            while (r.Read())
+                rows.Add((r.GetInt64(0), r.GetString(1)));
+        foreach ((long id, string text) in rows)
+            Execute("UPDATE messages SET text = $text WHERE id = $id", ("$text", Dm.html_encode(text)), ("$id", id));
     }
 
     /// <summary>The time now as the database writes it.</summary>

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10 slice F): the lobby mob's Login. Not translated: the experience tracking (the database), the panic bunker's interview
+// PARTIAL: the lobby mob's Login. Not translated: the panic bunker's interview
 // and the BYOND build warning (no BYOND clients).
 
 public partial class mob_dead_new_player : mob_dead
@@ -20,7 +20,14 @@ public partial class mob_dead_new_player : mob_dead
         if (client == null)
             return null;
 
-        // if(CONFIG_GET(flag/use_exp_tracking)) client.set_exp_from_db(); client.set_db_player_flags(): the database (M10+)
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
+        {
+            client?.set_exp_from_db();
+            client?.set_db_player_flags();
+            if (client == null)
+                // client disconnected during one of the db queries
+                return FALSE;
+        }
 
         if (mind == null)
         {

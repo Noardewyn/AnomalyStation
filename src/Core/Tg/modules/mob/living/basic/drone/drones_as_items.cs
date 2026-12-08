@@ -44,9 +44,23 @@ public partial class obj_effect_mob_spawn_ghost_role_drone : obj_effect_mob_spaw
         client user_client = user.client;
         if (!Dm.initial(mob_type, (mob_living_basic_drone d) => Dm.truthy(d.shy)) || user_client == null || !Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_restrictions_other))))
             return base.allow_spawn(user, silent);
-        // the playtime check (use_exp_restrictions_other, drone_required_role, drone_role_playtime): the port keeps no playtime (the
-        // database's job exp, M10+); tg's default config has the restriction off, so the check is the one above
-        Dm.Deferred("code/modules/mob/living/basic/drone/drones_as_items.dm:42", "allow_spawn: the required playtime for drones (the database's job exp, M10+)");
+        object required_role = config.Get(typeof(datum_config_entry_string_drone_required_role));
+        float required_playtime = Dm.num(config.Get(typeof(datum_config_entry_number_drone_role_playtime))) * 60;
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_restrictions_admin_bypass))) && Dm.truthy(check_rights_for(user.client, R_ADMIN)))
+            return base.allow_spawn(user, silent);
+        if (Dm.truthy(Dm.bitand(user?.client?.prefs.db_flags, DB_FLAG_EXEMPT)))
+            return base.allow_spawn(user, silent);
+        if (required_playtime <= 0)
+            return base.allow_spawn(user, silent);
+        object current_playtime = user_client?.calc_exp_type(required_role);
+        if (Dm.lt(current_playtime, required_playtime))
+        {
+            float minutes_left = required_playtime - Dm.num(current_playtime);
+            string playtime_left = DisplayTimeText(minutes_left * (1 * MINUTES));
+            if (!Dm.truthy(silent))
+                to_chat(user, span_danger(Dm.text("You need to play [] more as [] to spawn as a Maintenance Drone!", playtime_left, required_role)));
+            return FALSE;
+        }
         return base.allow_spawn(user, silent);
     }
 }

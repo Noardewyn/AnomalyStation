@@ -247,7 +247,6 @@ public sealed partial class ServerHost
         Profiler.End(JoinConnectPiece);
         s.Login = login;
         s.Client = _connectingClientDeleted ? null : login.Client;
-        AfterClientNew(s); // M10 slice I: the key's unread notes, the watchlist notice to the admins
         avatar ??= s.Client?.mob;
         if (!_config.Lobby && avatar is mob_dead_new_player && !_directJoins.Contains(s))
             _directJoins.Add(s);

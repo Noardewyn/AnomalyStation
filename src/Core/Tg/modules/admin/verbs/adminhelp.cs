@@ -159,7 +159,7 @@ public partial class datum_admin_help_tickets : datum
         {
             C.current_ticket.initiator = C;
             C.current_ticket.AddInteraction("Client reconnected.");
-            // SSblackbox.LogAhelp(C.current_ticket.id, "Reconnected", "Client reconnected", C.ckey): the blackbox (not translated)
+            SSblackbox.LogAhelp(C.current_ticket.id, "Reconnected", "Client reconnected", C.ckey);
         }
     }
 
@@ -171,7 +171,7 @@ public partial class datum_admin_help_tickets : datum
         {
             datum_admin_help T = C.current_ticket;
             T.AddInteraction("Client disconnected.");
-            // INVOKE_ASYNC(SSblackbox, LogAhelp, T.id, "Disconnected", ...): the blackbox (not translated)
+            SSblackbox.LogAhelp(T.id, "Disconnected", "Client disconnected", C.ckey); // INVOKE_ASYNC: the log does not sleep here
             T.initiator = null;
         }
     }
@@ -467,7 +467,7 @@ public partial class datum_admin_help : datum
 
         //show it to the person adminhelping too
         reply_to_admins_notification(msg);
-        // SSblackbox.LogAhelp(id, "Ticket Opened", msg, null, initiator.ckey, urgent = urgent): the blackbox (not translated)
+        SSblackbox.LogAhelp(id, "Ticket Opened", msg, null, initiator.ckey, urgent);
     }
 
     /// Sends a message to the player that they are replying to admins.
@@ -513,7 +513,8 @@ public partial class datum_admin_help : datum
         string msg = span_adminhelp(Dm.text("Ticket [] reopened by [].", TicketHref(Dm.text("#[]", id)), key_name_admin(usr)));
         message_admins(msg);
         log_admin_private(msg);
-        // SSblackbox.LogAhelp and record_feedback: the blackbox (not translated)
+        SSblackbox.LogAhelp(id, "Reopened", Dm.text("Reopened by []", usr.key), usr.ckey);
+        // SSblackbox.record_feedback("tally", "ahelp_stats", 1, "reopened"): the round statistics (not translated)
         TicketPanel(); //can only be done from here, so refresh it
     }
 
@@ -549,6 +550,7 @@ public partial class datum_admin_help : datum
             // SSblackbox.record_feedback: the blackbox (not translated)
             string msg = Dm.text("Ticket [] closed by [].", TicketHref(Dm.text("#[]", id)), key_name);
             message_admins(msg);
+            SSblackbox.LogAhelp(id, "Closed", Dm.text("Closed by []", usr.key), null, usr.ckey);
             log_admin_private(msg);
         }
     }
@@ -574,6 +576,7 @@ public partial class datum_admin_help : datum
             // SSblackbox.record_feedback: the blackbox (not translated)
             string msg = Dm.text("Ticket [] resolved by []", TicketHref(Dm.text("#[]", id)), key_name);
             message_admins(msg);
+            SSblackbox.LogAhelp(id, "Resolved", Dm.text("Resolved by []", usr.key), null, usr.ckey);
             log_admin_private(msg);
         }
     }
@@ -602,7 +605,7 @@ public partial class datum_admin_help : datum
         message_admins(msg);
         log_admin_private(msg);
         AddInteraction(Dm.text("Rejected by [].", key_name), player_message: "Ticket rejected!");
-        // SSblackbox.LogAhelp: the blackbox (not translated)
+        SSblackbox.LogAhelp(id, "Rejected", Dm.text("Rejected by []", usr.key), null, usr.ckey);
         Close(silent: TRUE);
     }
 
@@ -625,7 +628,7 @@ public partial class datum_admin_help : datum
         message_admins(msg);
         log_admin_private(msg);
         AddInteraction(Dm.text("Marked as IC issue by []", key_name), player_message: "Marked as IC issue!");
-        // SSblackbox.LogAhelp: the blackbox (not translated)
+        SSblackbox.LogAhelp(id, "IC Issue", Dm.text("Marked as IC issue by []", usr.key), null, usr.ckey);
         Resolve(silent: TRUE);
     }
 
@@ -1044,7 +1047,7 @@ public static partial class GlobalProcs
     // tg: code/modules/admin/verbs/adminhelp.dm:842
     public static datum_admin_help admin_ticket_log(object what = null, object message = null, object player_message = null, object log_in_blackbox = null)
     {
-        // log_in_blackbox: SSblackbox.LogAhelp (not translated)
+        log_in_blackbox ??= TRUE;
         client mob_client;
         if (what is mob Mob)
             mob_client = Mob.client;
@@ -1056,6 +1059,8 @@ public static partial class GlobalProcs
                 mob_client.current_ticket.AddInteraction(message);
             else
                 mob_client.current_ticket.AddInteraction(message, player_message);
+            if (Dm.truthy(log_in_blackbox))
+                SSblackbox.LogAhelp(mob_client.current_ticket.id, "Interaction", message, mob_client.ckey, usr.ckey);
             return mob_client.current_ticket;
         }
         if (Dm.istext(what)) //ckey
@@ -1067,6 +1072,8 @@ public static partial class GlobalProcs
                     active_admin_help.AddInteraction(message);
                 else
                     active_admin_help.AddInteraction(message, player_message);
+                if (Dm.truthy(log_in_blackbox))
+                    SSblackbox.LogAhelp(active_admin_help.id, "Interaction", message, what, usr.ckey);
                 return active_admin_help;
             }
         }

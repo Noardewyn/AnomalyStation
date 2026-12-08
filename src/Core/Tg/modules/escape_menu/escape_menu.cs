@@ -258,7 +258,7 @@ public partial class datum_escape_menu : datum
                 to_chat(client.mob, span_notice("Seeing notes has been disabled on this server."));
                 return TRUE;
             }
-            Dm.NotTranslated("code/modules/escape_menu/escape_menu.dm:231", "on_message: browse_messages, the admin notes (the database)");
+            browse_messages(null, client.ckey, null, TRUE);
         }
         else if (Dm.eq(action, "ghost"))
         {

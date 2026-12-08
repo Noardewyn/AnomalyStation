@@ -59,6 +59,7 @@ public class CustomVendorGameplayTests(ITestOutputHelper output)
         var card = Dm.@new<obj_item_card_id_advanced>(who.loc);
         Waiting.NoSleep(who.equip_to_slot_or_del(card, ITEM_SLOT_ID));
         var account = Dm.@new<datum_bank_account>(who.real_name, SSjob.get_job_type(typeof(datum_job_assistant)), 1, TRUE);
+        account.paydays_to_skip = 1000; // the economy's first payday lands at a random moment after the round starts: keep it off the balances
         account.adjust_money(credits);
         card.set_account(account);
         return (card, account);

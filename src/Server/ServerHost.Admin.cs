@@ -15,7 +15,7 @@ namespace Anomaly.Server;
 
 // M10 slice I (D275, multiplayer.md 13): the host's admin tools. The server's database (ServerDatabase) answers tg's SQL procs,
 // which are not translated (rules 13): the round id (RoundDatabaseSeam), the keys and their tokens, tg's world/IsBanned at
-// connection, create_ban, unban, create_message, delete_message, display_unread_notes and scream_about_watchlists, with tg's texts,
+// connection, create_ban, unban, create_message and delete_message, with tg's texts,
 // logs and message_admins. The admins are tg's (load_admins from config/admins.txt and config/admin_ranks.txt, the client's holder);
 // a player's console command needs the right of tg's matching verb (check_rights_for), unless DEV_COMMANDS or CLIENT_CONSOLE open it
 // to everyone. A replay has no database: its round id is the recorded one, and its admin commands do their world part only.
@@ -50,6 +50,7 @@ public sealed partial class ServerHost
             state.Files.WriteText("config/admin_ranks.txt", _adminRanksText);
         RoundDatabaseSeam.Install(world, new RoundRows(this));
         LibraryArchiveSeam.Install(world, new LibraryRows(this));
+        AdminSqlSeam.Install(world, new AdminSqlRows(this));
     }
 
     private int _archiveReplayed; // the next recorded archive answer a replay gives
@@ -57,21 +58,23 @@ public sealed partial class ServerHost
     // The library's archive (D76): the database's library tables. Its answers are world input (the random shelves, the consoles'
     // pages, a printed book), so each one goes into the replay log, and a replay, which has no database, gives the recorded ones
     // back in order; a replay's writes change nothing and answer as recorded.
+    private T Answer<T>(Func<ServerDatabase, T> query)
+    {
+        if (_db == null)
+        {
+            IReadOnlyList<string> recorded = _replayLog?.ArchiveAnswers;
+            if (recorded == null || _archiveReplayed >= recorded.Count)
+                return default;
+            return System.Text.Json.JsonSerializer.Deserialize<T>(recorded[_archiveReplayed++]);
+        }
+        T answer = query(_db);
+        Log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(answer));
+        return answer;
+    }
+
     private sealed class LibraryRows(ServerHost host) : ILibraryArchive
     {
-        private T Answer<T>(Func<ServerDatabase, T> query)
-        {
-            if (host._db == null)
-            {
-                IReadOnlyList<string> recorded = host._replayLog?.ArchiveAnswers;
-                if (recorded == null || host._archiveReplayed >= recorded.Count)
-                    return default;
-                return System.Text.Json.JsonSerializer.Deserialize<T>(recorded[host._archiveReplayed++]);
-            }
-            T answer = query(host._db);
-            host.Log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(answer));
-            return answer;
-        }
+        private T Answer<T>(Func<ServerDatabase, T> query) => host.Answer(query);
 
         public List<LibraryBookRow> RandomBooks(string category, int limit) => Answer(db => db.RandomBooks(category, limit));
 
@@ -105,6 +108,82 @@ public sealed partial class ServerHost
         public void SetRoundStart(string roundId) => host._db?.SetRoundStart(roundId);
 
         public void SetRoundEnd(string roundId, string modeResult, string stationName) => host._db?.SetRoundEnd(roundId, modeResult, stationName);
+    }
+
+    // The admin panels' tables (D76). What they answer decides what the world does (a page's windows and datums, the playtime that gates a
+    // job, the notes shown at a login), so each answer is world input as the library's: recorded in the replay log and given back to a
+    // replay, which has no database; a replay's writes change nothing and answer as recorded.
+    private sealed class AdminSqlRows(ServerHost host) : IAdminSql
+    {
+        private T A<T>(Func<ServerDatabase, T> query) => host.Answer(query);
+
+        public bool? PlayerKnown(string ckey) => A(db => db.PlayerKnown(ckey));
+
+        public string LaterTime(string text) => A(db => db.LaterTime(text));
+
+        public long? CreateMessage(AdminMessageNew message) => A(db => db.CreateMessage(message));
+
+        public AdminMessageRow FindAdminMessage(long id) => A(db => db.FindAdminMessage(id));
+
+        public bool DeleteMessage(long id, string deletedCkey) => A(db => db.DeleteMessage(id, deletedCkey));
+
+        public bool EditMessageText(long id, string text, string editorCkey, string editText) => A(db => db.EditMessageText(id, text, editorCkey, editText));
+
+        public bool EditMessageExpiry(long id, string expiry, string editorCkey, string editText) => A(db => db.EditMessageExpiry(id, expiry, editorCkey, editText));
+
+        public bool EditMessageSeverity(long id, string severity, string editorCkey, string editText) => A(db => db.EditMessageSeverity(id, severity, editorCkey, editText));
+
+        public bool ToggleMessageSecret(long id, string editorCkey, string editText) => A(db => db.ToggleMessageSecret(id, editorCkey, editText));
+
+        public string MessageEdits(long id) => A(db => db.MessageEdits(id));
+
+        public List<AdminMessageRow> MessagesOfType(string type) => A(db => db.MessagesOfType(type));
+
+        public List<AdminMessageRow> MessagesOfKey(string ckey) => A(db => db.MessagesOfKey(ckey));
+
+        public string PlayerKey(string ckey) => A(db => db.PlayerKey(ckey));
+
+        public List<MessageKeyRow> MessageKeys(MessageKeySearch search, string text) => A(db => db.MessageKeys(search, text));
+
+        public List<AdminMessageRow> MessageOutput(string type, string targetCkey, bool showSecret, string afterTimestamp)
+            => A(db => db.MessageOutput(type, targetCkey, showSecret, afterTimestamp));
+
+        public bool MarkMessageRead(long id, string targetCkey) => A(db => db.MarkMessageRead(id, targetCkey));
+
+        // The key's last connection before the one being made: the player's row already holds this one (the connection updated it).
+        // DEVIATION(DV1063): a key's first connection has no row before it, and tg then shows no notes; here it is given every note
+        // made for the key before it came (an admin can note a key that was never seen), as the server always has
+        public string LastSeen(string ckey)
+            => A(db => host._connecting is { } connecting && connecting.Ckey == ckey ? connecting.LastSeenBefore ?? "" : db.LastSeen(ckey));
+
+        public List<KnownAltRow> KnownAlts() => A(db => db.KnownAlts());
+
+        public bool? KnownAltExists(string ckey1, string ckey2) => A(db => db.KnownAltExists(ckey1, ckey2));
+
+        public bool AddKnownAlt(string ckey1, string ckey2, string adminCkey) => A(db => db.AddKnownAlt(ckey1, ckey2, adminCkey));
+
+        public KnownAltRow FindKnownAlt(long id) => A(db => db.FindKnownAlt(id));
+
+        public bool DeleteKnownAlt(long id) => A(db => db.DeleteKnownAlt(id));
+
+        public bool? IsServerBanned(string ckey) => A(db => db.IsServerBanned(ckey));
+
+        public bool LogTicket(long ticket, string action, string message, string recipient, string sender, string roundId, bool urgent)
+            => A(db => db.LogTicket(ticket, action, message, recipient, sender, roundId, urgent));
+
+        public List<TicketRef> TicketLookup(string ckey, string currentRound, int maxEntries) => A(db => db.TicketLookup(ckey, currentRound, maxEntries));
+
+        public List<TicketLogRow> TicketLog(string roundId, long ticket) => A(db => db.TicketLog(roundId, ticket));
+
+        public Dictionary<string, long> RoleTimes(string ckey) => A(db => db.RoleTimes(ckey));
+
+        public bool AddRoleTimes(IReadOnlyList<(string Ckey, string Job, long Minutes)> rows) => A(db => db.AddRoleTimes(rows));
+
+        public PlayerFlagsRow PlayerFlags(string ckey) => A(db => db.PlayerFlags(ckey));
+
+        public bool SetPlayerFlags(string ckey, long flags) => A(db => db.SetPlayerFlags(ckey, flags));
+
+        public long? LivingMinutes(string ckey) => A(db => db.LivingMinutes(ckey));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>
@@ -167,27 +246,6 @@ public sealed partial class ServerHost
     }
 
     private static string ckey_of(string key) => key == null ? null : Dm.ckey(key);
-
-    // ---- after client/New: tg's display_unread_notes and scream_about_watchlists (client_procs.dm:526, :555) ----
-
-    private void AfterClientNew(Session s)
-    {
-        if (_db == null || s.Client == null)
-            return;
-        // tg: display_unread_notes(src, time_stamp): the key's notes that are not secret, newer than its last connection
-        var text = new System.Text.StringBuilder();
-        foreach (ServerDatabase.MessageRow message in _db.GetMessages("note", s.Ckey, showSecret: false, s.LastSeenBefore))
-        {
-            text.Append(Dm.text("<font color='[]' size='3'><b>Note left by [] on []</b></font>", COLOR_RED, span_prefix(message.AdminKey), message.Timestamp));
-            text.Append(Dm.text("<br><font color='[]'>[]</font><br>", COLOR_RED, message.Text));
-        }
-        if (text.Length > 0)
-            to_chat(s.Client, text.ToString());
-        // tg: scream_about_watchlists(src)
-        foreach (ServerDatabase.MessageRow message in _db.GetMessages("watchlist entry", s.Ckey, showSecret: true))
-            message_admins(Dm.text("<font color='[]'><B>Notice: </B></font><font color='[]'>[] has been on the watchlist since [] and has just connected - Reason: []</font>",
-                COLOR_RED, COLOR_ADMIN_PINK, key_name_admin(s.Client), message.Timestamp, message.Text));
-    }
 
     // ---- rights ----
 
@@ -329,7 +387,7 @@ public sealed partial class ServerHost
         log_admin_private(Dm.text("[] [] Reason: []", ConsoleActor, msg, reason));
         message_admins(Dm.text("[] []\nReason: []", ConsoleActorAdmin, msg, reason));
         if (playerCkey != null)
-            _db?.CreateMessage("note", playerCkey, AdminCkey, Dm.text("Banned from the server [] - []", duration == null ? "permanently" : "for " + time_message, reason), false, null, roundId);
+            _db?.CreateMessage("note", playerCkey, AdminCkey, Dm.html_encode(Dm.text("Banned from the server [] - []", duration == null ? "permanently" : "for " + time_message, reason)), false, null, roundId);
 
         string expiry = duration == null ? "permanent." : Dm.text("temporary, it will be removed in [].", time_message);
         string player_ban_notification = span_boldannounce(Dm.text("You have been banned by [] from the server.\nReason: []</span><br>[]", AdminKey, reason, span_danger(Dm.text("This ban is [] The round ID is [].", expiry, roundId))));
@@ -419,9 +477,10 @@ public sealed partial class ServerHost
             target_key = row.Key;
         else
             Say($"{(type == "note" ? "note" : "watch")}: {target_key}/({target_ckey}) has not been seen before");
+        text = Dm.html_encode(text); // stored encoded, as the panels (tgui_input_text) store it and render it unescaped
         long id = _db.CreateMessage(type, target_ckey, AdminCkey, text, secret, type == "note" ? "none" : null, RoundId);
         string pm = Dm.text("[] has created a [][] for []: []", ConsoleActor, secret ? "secret " : "", type, target_key, text);
-        string header = Dm.text("[] has created a [][] for []", ConsoleActorAdmin, secret ? "secret " : "", type, target_key);
+        string header = Dm.text("[] has created a [][] for []", ConsoleActorAdmin, secret ? "secret " : "", type, Dm.html_encode(target_key));
         log_admin_private(pm);
         message_admins(Dm.text("[]:<br>[]", header, text));
         Say($"{type} #{id.ToString(CultureInfo.InvariantCulture)} for {target_key}");
@@ -432,7 +491,7 @@ public sealed partial class ServerHost
         if (_db == null) { NoDatabase("notes"); return; }
         List<ServerDatabase.MessageRow> rows = _db.MessagesOf(Dm.ckey(command.Args[0]));
         foreach (ServerDatabase.MessageRow m in rows)
-            Say(string.Create(CultureInfo.InvariantCulture, $"  #{m.Id} {m.Type}{(m.Secret ? " (secret)" : "")} by {m.AdminKey} on {m.Timestamp}: {m.Text}"));
+            Say(string.Create(CultureInfo.InvariantCulture, $"  #{m.Id} {m.Type}{(m.Secret ? " (secret)" : "")} by {m.AdminKey} on {m.Timestamp}: {Dm.html_decode(m.Text)}"));
         Say(string.Create(CultureInfo.InvariantCulture, $"notes: {rows.Count} for {command.Args[0]}"));
     }
 
@@ -448,7 +507,7 @@ public sealed partial class ServerHost
         }
         string forOrBy = message.Type is "note" or "message" or "watchlist entry" ? " for" : " made by";
         log_admin_private(Dm.text("[] has deleted a [][] []: []", ConsoleActor, message.Type, forOrBy, message.TargetKey, message.Text));
-        message_admins(Dm.text("[] has deleted a [][] []:<br>[]", ConsoleActorAdmin, message.Type, forOrBy, message.TargetKey, message.Text));
+        message_admins(Dm.text("[] has deleted a [][] []:<br>[]", ConsoleActorAdmin, message.Type, forOrBy, Dm.html_encode(message.TargetKey), message.Text));
         Say($"deleted {message.Type} #{id.ToString(CultureInfo.InvariantCulture)}");
     }
 }

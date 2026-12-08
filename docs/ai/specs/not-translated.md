@@ -4969,3 +4969,16 @@ AD13c made tg's Lua editor live on a native Luau build (SSlua, the Lua states, t
 | `code/controllers/subsystem/garbage.dm:355` | the hard-delete clear of a datum's Lua references | `del()` | the hard delete | `controllers/subsystem/garbage.cs` |
 | `code/game/world.dm:519` | resetting the execution limit on a tick rate change | changing `tick_lag` | none (the tick rate is constant) | `game/world.cs` |
 | dreamluau `pointer.read`, `pointer.write`, static appearances | reading and writing through pointers (DV1057) | a script | none | `Infrastructure/DreamLuau/DreamLuauState.cs` |
+
+## 298. The notes, known alts, ticket history and playtime (D362 AD13, D369)
+
+AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the player ticket history with ticket logging, and playtime tracking with its job gates live on the server's SQLite. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/client/client_procs.dm:587` | `convert_notes_sql`, the import of BYOND's old notes savefile | a key's first connection | none (the port never had that savefile) | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:401`, `:907` | `add_system_note` for a spoofed client version and the aimbot check | a login, a suspicious click rate | none | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:510`, `:566` | `adminGreet`, `validate_key_in_db` | a login | none | `modules/client/client_procs.cs` |
+| `code/modules/admin/known_alts.dm` (after an add) | the ban panel offered for the new alt (DV1063) | adding a known alt | the ban panel | `modules/admin/known_alts.cs` |
+| `code/controllers/subsystem/blackbox.dm` | `CheckPlayerCount` (the `legacy_population` row), `record_feedback`, `BLACKBOX_LOG_ADMIN_VERB` | the blackbox's fire, any admin verb | none | `controllers/subsystem/blackbox.cs` |
+| `code/modules/client/verbs/ooc.dm` (`self_notes`, `self_playtime`) | a player's menu entry for their own notes and playtime (the verbs work; the stat panel lists mob verbs only and the escape menu has no button) | a player | the client's verb menu | `modules/client/verbs/ooc.cs` |

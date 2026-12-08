@@ -301,7 +301,7 @@ public sealed class AdminGameplayTests : IDisposable
         Assert.Contains(eveTexts, t => t.Contains("Note left by", StringComparison.Ordinal) && t.Contains("please be nice to the clown", StringComparison.Ordinal));
         Assert.DoesNotContain(eveTexts, t => t.Contains("only the admins see this", StringComparison.Ordinal));
         Assert.DoesNotContain(eveTexts, t => t.Contains("captain's spare", StringComparison.Ordinal));
-        Assert.Contains(bossTexts, t => t.Contains("has been on the watchlist since", StringComparison.Ordinal) && t.Contains("stole the captain's spare", StringComparison.Ordinal));
+        Assert.Contains(bossTexts, t => t.Contains("has been on the watchlist since", StringComparison.Ordinal) && t.Contains(Anomaly.Core.DmShim.Dm.html_encode("stole the captain's spare"), StringComparison.Ordinal)); // stored encoded
 
         Console(w, "notes Eve");
         Assert.Contains("notes: 3 for Eve", w.Out.ToString(), StringComparison.Ordinal);

@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but browse_messages (the Investigate pick list's "notes, memos, watchlist" entry): the notes are in the database, which is
-// not ported (the entry is on the list and says so when picked).
+// The whole file. The notes, memos and watchlist entry of the pick list is sql_message_system.cs's page, with the host's database.
 
 // tg: code/modules/admin/admin_investigate.dm:25  ADMIN_VERB(investigate_show, R_NONE, "Investigate", "Browse various detailed logs.", ADMIN_CATEGORY_GAME)
 public partial class datum_admin_verb_investigate_show : datum_admin_verb
@@ -54,9 +53,7 @@ public partial class datum_admin_verb_investigate_show : datum_admin_verb
 
         if (subject_name == "notes, memos, watchlist" && Dm.truthy(check_rights_for(user, R_ADMIN)))
         {
-            // browse_messages(): the admin notes, messages and watchlist (sql_message_system.dm:370; the database)
-            Dm.Deferred("code/modules/admin/admin_investigate.dm:56", "investigate_show: browse_messages, the notes, memos and watchlist page (the database)");
-            to_chat(user, span_danger("The notes, memos and watchlist need the database, which this server does not have."), confidential: TRUE);
+            browse_messages();
             return;
         }
 

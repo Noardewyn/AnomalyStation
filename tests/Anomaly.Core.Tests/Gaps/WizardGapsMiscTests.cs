@@ -344,6 +344,8 @@ public class WizardGapsMiscTests
         var feed = GapsHarness.Listen(room);
         room.Join(10, 6, "Witness");
         var victim = room.Dummy(7, 4);
+        // a 35-point hit can roll a wound, whose determination reagent then heals the chest: keep the damage exact
+        room.In(() => ADD_TRAIT(victim, TRAIT_NEVER_WOUNDED, "test"));
         var frog = StillLeaper(room, 2, 4);
         room.In(() =>
         {

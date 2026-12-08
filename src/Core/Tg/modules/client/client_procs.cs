@@ -408,8 +408,9 @@ public partial class client : datum
         if (Dm.truthy(holder))
         {
             add_admin_verbs();
-            // tg: :509-510  display_admin_memos(src), adminGreet(): the memos and the login notice (not ported)
-            Dm.Deferred("code/modules/client/client_procs.dm:509", "client/New: display_admin_memos and adminGreet of an admin (memos, not ported)");
+            display_admin_memos(this);
+            // tg: :510  adminGreet(): the admin's login notice (not ported)
+            Dm.Deferred("code/modules/client/client_procs.dm:510", "client/New: adminGreet, the admin's login notice (the TGS relay)");
         }
         if (Dm.truthy(mob) && Dm.truthy(reconnecting))
         {
@@ -422,8 +423,10 @@ public partial class client : datum
         Dm.Deferred("code/modules/client/client_procs.dm:526", "client/New: add_verbs_from_config (the verbs that the configuration enables, verbs, M10+)");
 
         // This needs to be before the client age from db is updated as it'll be updated by then.
-        // tg: :529-536  the lastseen query (SSdbcore.NewQuery) and display_unread_notes(src, time_stamp)
-        Dm.Deferred("code/modules/client/client_procs.dm:529", "client/New: the player's last-seen time and unread admin notes (the database: never, rules 13)");
+        // tg: :529-536  the lastseen query and display_unread_notes(src, time_stamp): the host answers with the key's connection before this one
+        string time_stamp = admin_sql()?.LastSeen(ckey);
+        if (time_stamp != null)
+            display_unread_notes(this, time_stamp);
 
         // tg: :538  var/cached_player_age = set_client_age_from_db(tdata)
         // set_client_age_from_db returns null without a database (`if(!SSdbcore.Connect()) return`, :719), which the port never has.
@@ -450,7 +453,8 @@ public partial class client : datum
             Dm.NotTranslated("code/modules/client/client_procs.dm:557", "client/New: the new BYOND account notice to admins (account_age comes from the database, never; admin tooling, M10+)");
         }
         // tg: :565-566  scream_about_watchlists(src); validate_key_in_db()
-        Dm.Deferred("code/modules/client/client_procs.dm:565", "client/New: scream_about_watchlists and validate_key_in_db (the watchlists and the player table: the database, never, rules 13)");
+        scream_about_watchlists(this);
+        Dm.Deferred("code/modules/client/client_procs.dm:566", "client/New: validate_key_in_db (the player table is the host's: the key's first connection claims it)");
         // If we aren't already generating a ban cache, fire off a build request
         // This way hopefully any users of request_ban_cache will never need to yield
         // tg: :569-570  if(!ban_cache_start && SSban_cache?.query_started) INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(build_ban_cache), src)
@@ -474,7 +478,9 @@ public partial class client : datum
         Dm.Deferred("code/modules/client/client_procs.dm:581", "client/New: the messages admins left for the player (GLOB.clientmessages; admin tooling, M10+)");
 
         // tg: :586-588  if(CONFIG_GET(flag/autoconvert_notes)) convert_notes_sql(ckey); display_admin_messages(src)
-        Dm.Deferred("code/modules/client/client_procs.dm:586", "client/New: convert_notes_sql and display_admin_messages (admin notes in the database, never, rules 13)");
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_autoconvert_notes))))
+            Dm.Deferred("code/modules/client/client_procs.dm:587", "client/New: convert_notes_sql (the import of BYOND's old player_notes.sav, which this server never had)");
+        display_admin_messages(this);
         // tg: :589-590  if(!winexists(src, "asset_cache_browser")) to_chat(... custom skin ...)
         Dm.Deferred("code/modules/client/client_procs.dm:589", "client/New: winexists(src, \"asset_cache_browser\"), the custom skin warning (the BYOND skin, not ported)");
 

@@ -1162,9 +1162,9 @@ public partial class datum_admin_verb_force_event
     }
 }
 
-// tg: code/modules/admin/known_alts.dm:184
-[DmPath("/datum/admin_verb/known_alts_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_known_alts_panel : datum_admin_verb
+// tg: code/modules/admin/known_alts.dm:184 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/known_alts_panel")]
+public partial class datum_admin_verb_known_alts_panel
 {
     // tg: code/modules/admin/known_alts.dm:184
     public datum_admin_verb_known_alts_panel()
@@ -1357,9 +1357,9 @@ public partial class datum_admin_verb_unprison : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/admin.dm:41
-[DmPath("/datum/admin_verb/cmd_admin_check_player_exp"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_cmd_admin_check_player_exp : datum_admin_verb
+// tg: code/modules/admin/verbs/admin.dm:41 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/cmd_admin_check_player_exp")]
+public partial class datum_admin_verb_cmd_admin_check_player_exp
 {
     // tg: code/modules/admin/verbs/admin.dm:41
     public datum_admin_verb_cmd_admin_check_player_exp()
@@ -3732,9 +3732,9 @@ public partial class datum_admin_verb_toggle_interviews
     }
 }
 
-// tg: code/modules/admin/verbs/player_ticket_history.dm:22
-[DmPath("/datum/admin_verb/player_ticket_history"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_player_ticket_history : datum_admin_verb
+// tg: code/modules/admin/verbs/player_ticket_history.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/player_ticket_history")]
+public partial class datum_admin_verb_player_ticket_history
 {
     // tg: code/modules/admin/verbs/player_ticket_history.dm:22
     public datum_admin_verb_player_ticket_history()

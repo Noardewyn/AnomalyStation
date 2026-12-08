@@ -462,6 +462,8 @@ public class ApcTests
     public void AnEmpTurnsTheChannelsOffForAMinute()
     {
         var g = Build(7307);
+        // atom.emp_act pulses random wires (a short or a channel toggle), which would hide the reset: keep the wires out of it
+        g.R.In(() => Waiting.NoSleep(g.Apc.AddElement(typeof(datum_element_empprotection), EMP_PROTECT_WIRES)));
         g.R.In(() => Waiting.NoSleep(g.Apc.emp_act(EMP_HEAVY)));
         // emp_act (apc_tool_act.dm:460): every channel off, the area unpowered, the reset in 60 s
         Assert.Equal((0f, 0f, 0f), Channels(g));

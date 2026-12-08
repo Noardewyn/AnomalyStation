@@ -184,6 +184,44 @@ public partial class client : datum
     {
         Waiting.Detach(__gvb_ooc(Dm.list(Dm.kv("msg", msg))));
     }
+
+    // tg: code/modules/client/verbs/ooc.dm:180  GAME_VERB_PROC_DESC(/client, self_notes, "View Admin Remarks", ...): the body
+    public virtual async DmTask __gvb_self_notes(DmList structured_args = null)
+    {
+        if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_see_own_notes))))
+        {
+            to_chat(usr, span_notice("Sorry, that function is not enabled on this server."));
+            return;
+        }
+
+        browse_messages(null, usr.ckey, null, TRUE);
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:180  the verb proc
+    public virtual void self_notes(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_self_notes(Dm.list()));
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:188  GAME_VERB_PROC_DESC(/client, self_playtime, "View tracked playtime", ...): the body
+    public virtual async DmTask __gvb_self_playtime(DmList structured_args = null)
+    {
+        if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
+        {
+            to_chat(usr, span_notice("Sorry, tracking is currently disabled."));
+            return;
+        }
+
+        Dm.@new<datum_job_report_menu>(this, usr);
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:188  the verb proc
+    public virtual void self_playtime(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_self_playtime(Dm.list()));
+    }
 }
 
 // tg: code/modules/client/verbs/ooc.dm:131 (interleaved types, rules 1.9; M10 slice F: the ticker turns OOC off at the round start)

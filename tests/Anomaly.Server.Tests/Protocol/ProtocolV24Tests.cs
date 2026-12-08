@@ -77,6 +77,20 @@ public class ProtocolV24Tests
     }
 
     [Fact]
+    public void ALongBrowsePageKeepsItsFirstLinkAndTheNextPageReplacesIt()
+    {
+        var links = new ChatLinks();
+        string page = string.Concat(Enumerable.Range(0, ChatLinks.Capacity * 2).Select(i => $"<a href='byond://?src=[0x{i:x}]'>{i}</a>"));
+        links.RecordWindow(1, page);
+        Assert.True(links.Contains("byond://?src=[0x0]"), "the first link of a page longer than the chat's cap still works");
+        Assert.True(links.Contains($"byond://?src=[0x{ChatLinks.Capacity * 2 - 1:x}]"));
+        Assert.Equal(0, links.Count);
+        links.RecordWindow(1, "<a href='byond://?src=[0xfff]'>x</a>");
+        Assert.False(links.Contains("byond://?src=[0x0]"));
+        Assert.True(links.Contains("byond://?src=[0xfff]"));
+    }
+
+    [Fact]
     public void TheClientsPlainTextKeepsTheLinkSpans()
     {
         var spans = new List<ChatLink>();

@@ -12,6 +12,13 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD13d1 (notes, known alts, ticket history, playtime)
+
+- **Done**: `sql_message_system.dm` whole (notes, memos, watchlist, messages, browse_messages, the login checks and every entry point that waited for it), `known_alts.dm`, `player_ticket_history.dm` with `LogAhelp` at tg's adminhelp and adminpm sites, `job_exp.dm` and `job_report.dm` (playtime, the Tracked Playtime window, the job, drone and intern gates, the exempt toggle); the blackbox fires as in tg. Core reaches the server's SQLite through the `IAdminSql` seam (`Infrastructure/AdminSqlSeam.cs`); migration 3 adds tg's columns and tables and the role_time triggers; seam answers go into the replay log. Browse windows keep their links per window, outside the chat's 128-link memory.
+- **Deferred**: not-translated section 298.
+- **Unchecked**: nothing opened in the real client; `update_intern_status` has no test; `key_name(usr)` in admin chat lines stays unescaped port-wide (a key may hold markup characters since the port allows them).
+- **Review** (opus, security): no SQL injection. Fixed: keys longer than 32 characters were silently refused (notes, alts, playtime); console-written and older notes were shown unescaped, now encoded once by the upgrade; typed keys went raw into admin chat and were encoded before `ckey()` (wrong ckey); big notes pages lost their top links past the 128-link memory; notes repeated every round (the session kept its first last-seen time); a NaN ticket amount meant no LIMIT; two tests did not test what they said.
+
 ## 2026-12-08 — D369: slice AD13c (the Lua editor)
 
 - **Done**: Luau 0.749 built natively (`tools/luau/`: a pinned, hash-checked fetch; CMake and Visual Studio on Windows, g++ in

@@ -342,6 +342,8 @@ public static class TguiInterfaces
         ["SpawnPanel"] = SpawnPanel.Render, // the admin's Spawn Panel
         ["SpawnSearch"] = SpawnSearch.Render, // the admin's Spawn Atom search
         ["BeakerPanel"] = BeakerPanel.Render, // the admin's reagent container spawner
+        ["PlayerTicketHistory"] = PlayerTicketHistory.Render, // the admin's ticket history of a player
+        ["TrackedPlaytime"] = TrackedPlaytime.Render, // a player's tracked playtime (and an admin's view of it)
         ["ControllerOverview"] = ControllerOverview.Render, // the admin's Master Controller overview
         ["MCDependencyDebug"] = MCDependencyDebug.Render, // the admin's subsystem dependency graph
         ["AtmosControlPanel"] = AtmosControlPanel.Render, // the admin's SSair control panel

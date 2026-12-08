@@ -75,7 +75,7 @@ public sealed class Session
     public string Address { get; init; }
 
     /// <summary>M10 slice I: when the key was last seen before this connection (tg's lastseen), for its unread notes; null for a new key.</summary>
-    public string LastSeenBefore { get; init; }
+    public string LastSeenBefore { get; set; }
 
     /// <summary>The transport connection (null in a replay).</summary>
     public IConnection Connection { get; }

@@ -68,6 +68,14 @@ public static partial class ClientSeam
                 player.view_latest_ticket();
                 return;
             }
+            // tg: client_procs.dm:113  Admin message: the player read it
+            if (Dm.truthy(href_list["messageread"]))
+            {
+                float message_id = Dm.round(Dm.num(Dm.text2num(href_list["messageread"])), 1);
+                if (message_id != 0)
+                    GlobalProcs.admin_sql()?.MarkMessageRead((long)message_id, player.ckey);
+                return;
+            }
             if (Dm.truthy(href_list["tguiless_adminhelp"]))
             {
                 Waiting.Detach(TguilessAdminhelp(player));

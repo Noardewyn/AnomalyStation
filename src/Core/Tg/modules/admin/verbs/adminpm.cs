@@ -314,10 +314,19 @@ public partial class client : datum
         object link_to_us = key_name(this, TRUE, FALSE);
         // Stores a bit of html with outhe ckey of the recipientr highlighted as a reply link
         object link_to_their = key_name(recipient, TRUE, FALSE);
+        // Our ckey
+        object our_ckey = ckey;
+        // Recipient ckey
+        object recip_ckey = recipient?.ckey;
         // Our current ticket, can (supposedly) be null here
         datum_admin_help ticket = current_ticket;
         // The recipient's current ticket, could in theory? maybe? be null here
         datum_admin_help recipient_ticket = recipient?.current_ticket;
+        // I use -1 as a default for both of these
+        // Our ticket ID
+        object ticket_id = ticket?.id;
+        // The recipient's ticket id
+        object recipient_ticket_id = recipient_ticket?.id;
 
         // If we should do a full on boink, so with the text and extra flair and everything
         // We want to always do this so long as WE are an admin, and we're messaging the "loser" of the converstation
@@ -337,10 +346,17 @@ public partial class client : datum
         {
             // Do BIG RED TEXT
             // Full boinks will always be done to players, so we are not guarenteed that they won't have a ticket
+            bool already_logged = false;
             if (recipient_ticket == null)
             {
                 Dm.@new<datum_admin_help>(send_message, recipient, TRUE);
-                // the recached ticket ids and SSblackbox.LogAhelp: the blackbox (not translated)
+                already_logged = true;
+                // This action mutates our existing cached ticket information, so we recache
+                ticket = current_ticket;
+                recipient_ticket = recipient?.current_ticket;
+                ticket_id = ticket?.id;
+                recipient_ticket_id = recipient_ticket?.id;
+                SSblackbox.LogAhelp(recipient_ticket_id, "Ticket Opened", send_message, recipient.ckey, ckey);
             }
 
             recipient.receive_ahelp(
@@ -354,7 +370,8 @@ public partial class client : datum
                 log_in_blackbox: FALSE,
                 player_message: Dm.text("<font color='purple'>PM From []: []</font>", link_to_us, send_message));
 
-            // the reply's SSblackbox.LogAhelp: the blackbox (not translated)
+            if (!already_logged) //Reply to an existing ticket
+                SSblackbox.LogAhelp(recipient_ticket_id, "Reply", send_message, recip_ckey, our_ckey);
 
             //always play non-admin recipients the adminhelp sound
             Dm.output_to(recipient, sound(Dm.resource("sound/effects/adminhelp.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
@@ -419,7 +436,7 @@ public partial class client : datum
                     player_message: player_interaction_message);
             }
 
-            // SSblackbox.LogAhelp: the blackbox (not translated)
+            SSblackbox.LogAhelp(ticket_id, "Reply", send_message, recip_ckey, our_ckey);
             return TRUE;
         }
 
@@ -433,7 +450,7 @@ public partial class client : datum
         to_chat(recipient, type: MESSAGE_TYPE_ADMINPM, html: span_danger(replymsg), confidential: TRUE);
 
         ticket.reply_to_admins_notification(send_message);
-        // SSblackbox.LogAhelp: the blackbox (not translated)
+        SSblackbox.LogAhelp(ticket_id, "Reply", send_message, recip_ckey, our_ckey);
 
         return TRUE;
     }

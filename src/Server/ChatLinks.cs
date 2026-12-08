@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
@@ -16,11 +17,18 @@ public sealed class ChatLinks
     private readonly Queue<string> _order = new();
     private readonly HashSet<string> _known = new(StringComparer.Ordinal);
 
+    // The links of each browse() window's page, replaced when the window is sent again. They do not count against the chat's cap, so a big
+    // page cannot push its own first links out; at most Limits.MaxUiWindows windows exist, so the memory stays bounded.
+    private readonly Dictionary<int, HashSet<string>> _windows = new();
+
     /// <summary>How many hrefs are kept now.</summary>
     public int Count => _known.Count;
 
     /// <summary>Whether <paramref name="href"/> is one of the kept links.</summary>
-    public bool Contains(string href) => href != null && _known.Contains(href);
+    public bool Contains(string href) => href != null && (_known.Contains(href) || _windows.Values.Any(w => w.Contains(href)));
+
+    /// <summary>Keeps the links of the page a browse() window shows now, in place of the ones of its last page.</summary>
+    public void RecordWindow(int window, string html) => _windows[window] = new HashSet<string>(Hrefs(html), StringComparer.Ordinal);
 
     /// <summary>Keeps the BYOND links of a chat line's HTML (<see cref="Hrefs"/>).</summary>
     public void Record(string html)

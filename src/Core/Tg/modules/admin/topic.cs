@@ -438,8 +438,7 @@ public partial class datum_admins : datum
                 to_chat(usr, span_danger("ERROR: Mob not found."), confidential: TRUE);
                 return null;
             }
-            // cmd_show_exp_panel(M.client): the playtime panel (admin.dm:69, a table of the client's role playtimes from the database)
-            Dm.Deferred("code/modules/admin/topic.dm:48", "getplaytimewindow: cmd_show_exp_panel, the client's playtime page (the playtime database)");
+            cmd_show_exp_panel(M.client);
         }
 
         // tg: code/modules/admin/topic.dm:75
@@ -530,13 +529,218 @@ public partial class datum_admins : datum
             }
         }
 
+        // The notes, memos, watchlist and messages (sql_message_system.dm): the keys of its pages' links. A prompt can outlive the admin's
+        // rights, so each handler that asks something checks them again before it writes (DV1062).
+        // tg: code/modules/admin/topic.dm:237
+        else if (Dm.truthy(href_list["addmessage"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object target_key = href_list["addmessage"];
+            await create_message("message", target_key, secret: 0);
+        }
+
+        else if (Dm.truthy(href_list["addnote"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object target_key = href_list["addnote"];
+            await create_message("note", target_key);
+        }
+
+        else if (Dm.truthy(href_list["addwatch"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object target_key = href_list["addwatch"];
+            await create_message("watchlist entry", target_key, secret: 1);
+        }
+
+        else if (Dm.truthy(href_list["addmemo"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            await create_message("memo", secret: 0, browse: 1);
+        }
+
+        else if (Dm.truthy(href_list["addmessageempty"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            await create_message("message", secret: 0);
+        }
+
+        else if (Dm.truthy(href_list["addnoteempty"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            await create_message("note");
+        }
+
+        else if (Dm.truthy(href_list["addwatchempty"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            await create_message("watchlist entry", secret: 1);
+        }
+
+        else if (Dm.truthy(href_list["deletemessage"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object safety = await tgui_alert(usr, "Delete message/note?", buttons: Dm.list("Yes", "No"));
+            if (Dm.eq(safety, "Yes") && Dm.truthy(check_rights(R_ADMIN)))
+            {
+                object message_id = href_list["deletemessage"];
+                delete_message(message_id);
+            }
+        }
+
+        else if (Dm.truthy(href_list["deletemessageempty"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object safety = await tgui_alert(usr, "Delete message/note?", buttons: Dm.list("Yes", "No"));
+            if (Dm.eq(safety, "Yes") && Dm.truthy(check_rights(R_ADMIN)))
+            {
+                object message_id = href_list["deletemessageempty"];
+                delete_message(message_id, browse: TRUE);
+            }
+        }
+
+        else if (Dm.truthy(href_list["editmessage"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object message_id = href_list["editmessage"];
+            await edit_message(message_id);
+        }
+
+        else if (Dm.truthy(href_list["editmessageempty"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object message_id = href_list["editmessageempty"];
+            await edit_message(message_id, browse: 1);
+        }
+
+        else if (Dm.truthy(href_list["editmessageexpiry"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object message_id = href_list["editmessageexpiry"];
+            await edit_message_expiry(message_id);
+        }
+
+        else if (Dm.truthy(href_list["editmessageexpiryempty"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object message_id = href_list["editmessageexpiryempty"];
+            await edit_message_expiry(message_id, browse: 1);
+        }
+
+        else if (Dm.truthy(href_list["editmessageseverity"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object message_id = href_list["editmessageseverity"];
+            await edit_message_severity(message_id);
+        }
+
+        else if (Dm.truthy(href_list["secretmessage"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object message_id = href_list["secretmessage"];
+            toggle_message_secrecy(message_id);
+        }
+
+        else if (Dm.truthy(href_list["searchmessages"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object target = href_list["searchmessages"];
+            browse_messages(index: target);
+        }
+
+        // DEVIATION(DV1062): the notes page's search box, an HTML form in tg, is this link, which asks for the text
+        else if (Dm.truthy(href_list["searchmessagesprompt"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object target = await tgui_input_text(usr, "Search the keys that start with", "Search", max_length: 32, encode: FALSE);
+            if (Dm.truthy(target) && Dm.truthy(check_rights(R_ADMIN)))
+                browse_messages(index: target);
+        }
+
+        else if (Dm.truthy(href_list["nonalpha"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object target = href_list["nonalpha"];
+            target = text2num(target);
+            browse_messages(index: target);
+        }
+
+        else if (Dm.truthy(href_list["showmessages"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            object target = href_list["showmessages"];
+            browse_messages(index: target);
+        }
+
+        else if (Dm.truthy(href_list["showmemo"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            browse_messages("memo");
+        }
+
+        else if (Dm.truthy(href_list["showwatch"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            browse_messages("watchlist entry");
+        }
+
+        else if (Dm.truthy(href_list["showwatchfilter"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            browse_messages("watchlist entry", filter: 1);
+        }
+
         // tg: code/modules/admin/topic.dm:361
         else if (Dm.truthy(href_list["showmessageckey"]))
         {
             if (!Dm.truthy(check_rights(R_ADMIN)))
                 return null;
-            // browse_messages(target_ckey = target, agegate = agegate): the admin notes, messages and watchlist (sql_message_system.dm:370; the database)
-            Dm.Deferred("code/modules/admin/topic.dm:366", "showmessageckey: browse_messages, the notes, messages and watchlist page (the database)");
+            object target = href_list["showmessageckey"];
+            float agegate = TRUE;
+            if (Dm.truthy(href_list["showall"]))
+                agegate = FALSE;
+            browse_messages(target_ckey: target, agegate: agegate);
+        }
+
+        else if (Dm.truthy(href_list["showmessageckeylinkless"]))
+        {
+            object target = href_list["showmessageckeylinkless"];
+            browse_messages(target_ckey: target, linkless: 1);
+        }
+
+        else if (Dm.truthy(href_list["messageedits"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            string edit_log = admin_sql()?.MessageEdits((long)Dm.num(text2num(href_list["messageedits"])));
+            if (edit_log != null && !QDELETED(usr))
+            {
+                var browser = Dm.@new<datum_browser>(usr, "Note edits", "Note edits");
+                browser.set_content(edit_log);
+                browser.open();
+            }
         }
 
         // tg: code/modules/admin/topic.dm:392

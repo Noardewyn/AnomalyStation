@@ -243,7 +243,7 @@ proc	/	body_zone2cover_flags	code/__HELPERS/type2type.dm:180	def_zone	yes	full	g
 proc	/	border_diamond_range_turfs	code/__HELPERS/spatial_info.dm:368	center,radius	yes	full	global
 proc	/	brainwash	code/modules/antagonists/brainwashing/brainwashing.dm:1	brainwash_victim,directives	yes	full	global
 proc	/	bring_doomsday	code/modules/antagonists/malf_ai/malf_ai_modules.dm:375	victim,source	yes	full	global
-proc	/	browse_messages	code/modules/admin/sql_message_system.dm:370	type,target_ckey,index,linkless,filter,agegate	no	-	global
+proc	/	browse_messages	code/modules/admin/sql_message_system.dm:370	type,target_ckey,index,linkless,filter,agegate	yes	full	global
 proc	/	build_ban_cache	code/modules/admin/sql_ban_system.dm:151	player_client	no	-	global
 proc	/	build_chemical_reactions_lists	code/_globalvars/lists/reagents.dm:99		yes	full	global
 proc	/	build_context	code/datums/screentips/screentips.dm:20	context,key,allow_image	yes	full	global
@@ -432,7 +432,7 @@ proc	/	create_delusion	code/__HELPERS/hallucinations.dm:247	user	yes	skeleton	gl
 proc	/	create_girder_wall_recipes	code/_globalvars/lists/girder_wall_recipes.dm:84	wall_types,falsewall_types,tram_types	yes	full	global
 proc	/	create_glass_styles	code/modules/reagents/reagent_containers/cups/_glass_datum.dm:17		yes	full	global
 proc	/	create_mafia_game	code/modules/mafia/controller.dm:915		yes	full	global
-proc	/	create_message	code/modules/admin/sql_message_system.dm:1	type,target_key,admin_ckey,text,timestamp,server,secret,logged,browse,expiry,note_severity	no	-	global
+proc	/	create_message	code/modules/admin/sql_message_system.dm:1	type,target_key,admin_ckey,text,timestamp,server,secret,logged,browse,expiry,note_severity	yes	full	global
 proc	/	create_ooc_announcement_div	code/__HELPERS/announcements.dm:83	message	yes	full	global
 proc	/	create_portal_pair	code/game/objects/effects/portals.dm:1	source,destination,_lifespan,accuracy,newtype	yes	full	global
 proc	/	create_random_books	code/modules/library/random_books.dm:60	amount,location,fail_loud,category,existing_book	yes	full	global
@@ -468,7 +468,7 @@ proc	/	default_starlight_range	code/game/turfs/open/space/space.dm:11		yes	full	
 proc	/	default_ui_state	code/modules/tgui/status_composers.dm:2	user,source	yes	full	global
 proc	/	delete_all_SS_and_recreate_master	code/controllers/failsafe.dm:167		yes	skeleton	global
 proc	/	delete_link_visual_generic	code/modules/mod/mod_link.dm:31	mod_link,old_user	yes	full	global
-proc	/	delete_message	code/modules/admin/sql_message_system.dm:111	message_id,logged,browse	no	-	global
+proc	/	delete_message	code/modules/admin/sql_message_system.dm:111	message_id,logged,browse	yes	full	global
 proc	/	delta_to_angle	code/__HELPERS/maths.dm:10	x,y	yes	full	global
 proc	/	deltimer	code/controllers/subsystem/timer.dm:665	id,timer_subsystem	yes	full	global
 proc	/	deprecise_zone	code/__HELPERS/mobs.dm:529	precise_zone	yes	full	global
@@ -487,12 +487,12 @@ proc	/	disease_air_spread_walk	code/datums/diseases/_disease.dm:326	start,end	ye
 proc	/	diseasescan	code/game/objects/items/devices/scanners/health_analyzer.dm:811	user,patient,scanner	yes	full	global
 proc	/	dispatch_announcement_to_players	code/__HELPERS/priority_announce.dm:202	announcement,players,sound_override,should_play_sound	yes	full	global
 proc	/	displacement_map_filter	code/__HELPERS/filters.dm:204	icon,render_source,x,y,size	yes	full	global
-proc	/	display_admin_memos	code/modules/admin/sql_message_system.dm:705	display_to	no	-	global
-proc	/	display_admin_messages	code/modules/admin/sql_message_system.dm:689	display_to	no	-	global
+proc	/	display_admin_memos	code/modules/admin/sql_message_system.dm:705	display_to	yes	full	global
+proc	/	display_admin_messages	code/modules/admin/sql_message_system.dm:689	display_to	yes	full	global
 proc	/	display_corners	code/modules/lighting/lighting_corner.dm:216		yes	full	global
 proc	/	display_energy	code/__HELPERS/maths.dm:175	units	yes	full	global
 proc	/	display_power	code/__HELPERS/maths.dm:165	power,convert,scheduler	yes	full	global
-proc	/	display_unread_notes	code/modules/admin/sql_message_system.dm:697	display_to,show_after	no	-	global
+proc	/	display_unread_notes	code/modules/admin/sql_message_system.dm:697	display_to,show_after	yes	full	global
 proc	/	do_after	code/datums/timed_actions.dm:211	user,delay,target,timed_action_flags,show_progress,extra_checks,interaction_key,max_interact_count,cog_icon,cog_iconstate,bar_override	yes	full	global
 proc	/	do_chem_smoke	code/game/objects/effects/effect_system/fluid_spread/effects_smoke.dm:400	range,holder,location,reagent_type,reagent_volume,carry,carry_limit,log,amount,smoke_type,silent	yes	full	global
 proc	/	do_foam	code/game/objects/effects/effect_system/fluid_spread/effects_foam.dm:188	range,holder,location,reagent_type,reagent_volume,carry,amount,log,foam_type,result_type,stop_reactions,reagent_scale	yes	full	global
@@ -510,9 +510,9 @@ proc	/	duplicate_object	code/__HELPERS/duplicating.dm:61	original,spawning_locat
 proc	/	dview	code/__HELPERS/mobs.dm:664	range,center,invis_flags	yes	full	global
 proc	/	dyn_explosion	code/controllers/subsystem/explosions.dm:185	epicenter,power,flame_range,flash_range,adminlog,ignorecap,silent,smoke,explosion_cause	yes	full	global
 proc	/	dynamic_panel	code/controllers/subsystem/dynamic/dynamic_admin.dm:4	user	yes	full	global
-proc	/	edit_message	code/modules/admin/sql_message_system.dm:154	message_id,browse	no	-	global
-proc	/	edit_message_expiry	code/modules/admin/sql_message_system.dm:204	message_id,browse	no	-	global
-proc	/	edit_message_severity	code/modules/admin/sql_message_system.dm:275	message_id	no	-	global
+proc	/	edit_message	code/modules/admin/sql_message_system.dm:154	message_id,browse	yes	full	global
+proc	/	edit_message_expiry	code/modules/admin/sql_message_system.dm:204	message_id,browse	yes	full	global
+proc	/	edit_message_severity	code/modules/admin/sql_message_system.dm:275	message_id	yes	full	global
 proc	/	electrocute_mob	code/modules/power/power.dm:478	victim,power_source,source,siemens_coeff,dist_check	yes	full	global
 proc	/	electrolyzer_reactions_list	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:6		yes	full	global
 proc	/	emissive_appearance	code/__HELPERS/lighting.dm:2	icon,icon_state,offset_spokesman,layer,alpha,appearance_flags,offset_const,effect_type	no	-	global
@@ -750,7 +750,7 @@ proc	/	get_loose_container	code/__HELPERS/atoms.dm:320	loose,container_flags	yes
 proc	/	get_lowest_turf	code/modules/mapping/space_management/multiz_helpers.dm:31	ref	yes	full	global
 proc	/	get_malf_modules	code/modules/antagonists/malf_ai/malf_ai_module_picker.dm:10		yes	full	global
 proc	/	get_matching_bitflags	code/_globalvars/bitfields.dm:31	var_name,value	yes	full	global
-proc	/	get_message_output	code/modules/admin/sql_message_system.dm:645	type,target_ckey,show_secret,after_timestamp	no	-	global
+proc	/	get_message_output	code/modules/admin/sql_message_system.dm:645	type,target_ckey,show_secret,after_timestamp	yes	full	global
 proc	/	get_messenger_name	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:42	messenger	yes	full	global
 proc	/	get_minimap_blip	code/modules/minimap/_minimap.dm:14	tag,object	no	-	global
 proc	/	get_minimap_blips_in_area	code/modules/minimap/_minimap.dm:30	tag,target_turf,distance	no	-	global
@@ -1349,7 +1349,7 @@ proc	/	save_admin_backup	code/modules/admin/admin_ranks.dm:403		no	-	global
 proc	/	say_test	code/game/say.dm:370	text	yes	full	global
 proc	/	scramble_dna	code/datums/dna/dna.dm:641	M,ui,se,uf,probability	yes	full	global
 proc	/	scramble_message_replace_chars	code/__HELPERS/text.dm:1094	original,replaceprob,replacementchars,replace_letters_only,replace_whitespace	yes	full	global
-proc	/	scream_about_watchlists	code/modules/admin/sql_message_system.dm:715	read_from	no	-	global
+proc	/	scream_about_watchlists	code/modules/admin/sql_message_system.dm:715	read_from	yes	full	global
 proc	/	screen_loc_to_offset	code/__HELPERS/screen_objs.dm:6	screen_loc,view	yes	full	global
 proc	/	screen_loc_to_turf	code/__HELPERS/turfs.dm:357	text,origin,C	no	-	global
 proc	/	screen_text	code/__HELPERS/game.dm:73	object_to_change,maptext,screen_loc,maptext_height,maptext_width	yes	full	global
@@ -1519,7 +1519,7 @@ proc	/	to_list_string	code/modules/admin/verbs/map_export.dm:159	build_from	no	-
 proc	/	toggle_bluespace_artillery	code/modules/security_levels/keycard_authentication.dm:192		yes	full	global
 proc	/	toggle_dooc	code/modules/client/verbs/ooc.dm:141	toggle	yes	full	global
 proc	/	toggle_id_ctf	code/modules/capture_the_flag/ctf_game.dm:481	user,activated_id,automated,unload,ctf_area	no	-	global
-proc	/	toggle_message_secrecy	code/modules/admin/sql_message_system.dm:326	message_id	no	-	global
+proc	/	toggle_message_secrecy	code/modules/admin/sql_message_system.dm:326	message_id	yes	full	global
 proc	/	toggle_ooc	code/modules/client/verbs/ooc.dm:131	toggle	yes	full	global
 proc	/	togglebuildmode	code/modules/buildmode/buildmode.dm:173		yes	full	global
 proc	/	tool_behaviour_name	code/__HELPERS/names.dm:333	tool_behaviour	yes	full	global
@@ -2586,7 +2586,7 @@ proc	/datum/controller/global_vars	InitGlobalprotected_admins	code/modules/admin
 proc	/datum/controller/global_vars	InitGlobalprotected_admins	code/modules/admin/holder2.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhref_token	code/modules/admin/holder2.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhref_token	code/modules/admin/holder2.dm:7		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalknown_alts	code/modules/admin/known_alts.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalknown_alts	code/modules/admin/known_alts.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcustom_outfits	code/modules/admin/outfits.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpermission_action_types	code/modules/admin/permissionedit.dm:8		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsdql2_queries	code/modules/admin/verbs/SDQL2/SDQL_2.dm:308		yes	full	proc root
@@ -2600,8 +2600,8 @@ proc	/datum/controller/global_vars	InitGloballight_debugged_atoms	code/modules/a
 proc	/datum/controller/global_vars	InitGlobalsave_file_chars	code/modules/admin/verbs/map_export.dm:145		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsay_disabled	code/modules/admin/verbs/mapping.dm:187		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpathfind_dude	code/modules/admin/verbs/path_debugger.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalplayer_ticket_history	code/modules/admin/verbs/player_ticket_history.dm:19		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalplayer_ticket_history	code/modules/admin/verbs/player_ticket_history.dm:20		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalplayer_ticket_history	code/modules/admin/verbs/player_ticket_history.dm:19		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalplayer_ticket_history	code/modules/admin/verbs/player_ticket_history.dm:20		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalweb_sound_cooldown	code/modules/admin/verbs/playsound.dm:67		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobaleveryone_an_antag	code/modules/admin/verbs/secrets.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsprite_auditor	code/modules/admin/verbs/sprite_auditor.dm:1		no	-	proc root
@@ -2726,8 +2726,8 @@ proc	/datum/controller/global_vars	InitGlobalmonkey_recyclers	code/modules/food_
 proc	/datum/controller/global_vars	InitGlobalholiday_mail	code/modules/holiday/holidays.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltypecache_holodeck_linked_floorcheck_ok	code/modules/holodeck/computer.dm:30		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalinterviews	code/modules/interview/interview_manager.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalexp_to_update	code/modules/jobs/job_exp.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalexp_to_update	code/modules/jobs/job_exp.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalexp_to_update	code/modules/jobs/job_exp.dm:1		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalexp_to_update	code/modules/jobs/job_exp.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcolored_assistant	code/modules/jobs/job_types/assistant/assistant.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalnullrod_variants	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalavailable_depts	code/modules/jobs/job_types/security_officer.dm:51		yes	full	proc root
@@ -3183,9 +3183,9 @@ proc	/datum/controller/subsystem/ban_cache	Initialize	code/controllers/subsystem
 proc	/datum/controller/subsystem/ban_cache	generate_queries	code/controllers/subsystem/ban_cache.dm:16		no	-	proc root
 type	/datum/controller/subsystem/blackbox	/datum/controller/subsystem	code/controllers/subsystem/blackbox.dm:2	base	datum_controller_subsystem_blackbox	1	0
 proc	/datum/controller/subsystem/blackbox	New	code/controllers/subsystem/blackbox.dm:1		yes	full	proc
-proc	/datum/controller/subsystem/blackbox	Initialize	code/controllers/subsystem/blackbox.dm:21		no	-	proc
-proc	/datum/controller/subsystem/blackbox	fire	code/controllers/subsystem/blackbox.dm:31		no	-	proc
-proc	/datum/controller/subsystem/blackbox	CheckPlayerCount	code/controllers/subsystem/blackbox.dm:40		no	-	proc root
+proc	/datum/controller/subsystem/blackbox	Initialize	code/controllers/subsystem/blackbox.dm:21		yes	full	proc
+proc	/datum/controller/subsystem/blackbox	fire	code/controllers/subsystem/blackbox.dm:31		yes	full	proc
+proc	/datum/controller/subsystem/blackbox	CheckPlayerCount	code/controllers/subsystem/blackbox.dm:40		yes	full	proc root
 proc	/datum/controller/subsystem/blackbox	Recover	code/controllers/subsystem/blackbox.dm:60		no	-	proc
 proc	/datum/controller/subsystem/blackbox	vv_get_var	code/controllers/subsystem/blackbox.dm:65	var_name	no	-	proc
 proc	/datum/controller/subsystem/blackbox	vv_edit_var	code/controllers/subsystem/blackbox.dm:70	var_name,var_value	yes	full	proc
@@ -3196,13 +3196,13 @@ proc	/datum/controller/subsystem/blackbox	LogBroadcast	code/controllers/subsyste
 proc	/datum/controller/subsystem/blackbox	find_feedback_datum	code/controllers/subsystem/blackbox.dm:167	key,key_type	no	-	proc root
 proc	/datum/controller/subsystem/blackbox	record_feedback	code/controllers/subsystem/blackbox.dm:231	key_type,key,increment,data,overwrite	yes	deferred	proc root
 proc	/datum/controller/subsystem/blackbox	record_feedback_recurse_list	code/controllers/subsystem/blackbox.dm:272	L,key_list,increment,depth	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	LogAhelp	code/controllers/subsystem/blackbox.dm:295	ticket,action,message,recipient,sender,urgent	no	-	proc root
+proc	/datum/controller/subsystem/blackbox	LogAhelp	code/controllers/subsystem/blackbox.dm:295	ticket,action,message,recipient,sender,urgent	yes	full	proc root
 proc	/datum/controller/subsystem/blackbox	ReportDeath	code/controllers/subsystem/blackbox.dm:317	L	no	-	proc root
 proc	/datum/controller/subsystem/blackbox	ReportCitation	code/controllers/subsystem/blackbox.dm:368	citation,sender,sender_ic,recipient,message,description,fine,paid	no	-	proc root
 proc	/datum/controller/subsystem/blackbox	ReportRoundstartManifest	code/controllers/subsystem/blackbox.dm:420	characters	no	-	proc root
 proc	/datum/controller/subsystem/blackbox	ReportManifest	code/controllers/subsystem/blackbox.dm:437	ckey,character,job,special,latejoin	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	update_exp	code/modules/jobs/job_exp.dm:67	mins	no	-	proc root
-proc	/datum/controller/subsystem/blackbox	update_exp_db	code/modules/jobs/job_exp.dm:75		no	-	proc root
+proc	/datum/controller/subsystem/blackbox	update_exp	code/modules/jobs/job_exp.dm:67	mins	yes	full	proc root
+proc	/datum/controller/subsystem/blackbox	update_exp_db	code/modules/jobs/job_exp.dm:75		yes	full	proc root
 type	/datum/controller/subsystem/processing	/datum/controller/subsystem	code/controllers/subsystem/processing/processing.dm:4	base	datum_controller_subsystem_processing	1	0
 proc	/datum/controller/subsystem/processing	New	code/controllers/subsystem/processing/processing.dm:3		yes	full	proc
 proc	/datum/controller/subsystem/processing	stat_entry	code/controllers/subsystem/processing/processing.dm:13	msg	yes	skeleton	proc
@@ -4624,8 +4624,8 @@ type	/datum/admin_verb/new_blackmarket_item	/datum/admin_verb	code/modules/admin
 proc	/datum/admin_verb/new_blackmarket_item	__avd_do_verb	code/modules/admin/admin_verbs.dm:782	user,structured_args	no	-	proc
 type	/datum/admin_verb/force_event	/datum/admin_verb	code/modules/admin/force_event.dm:2	live	datum_admin_verb_force_event	1	0
 proc	/datum/admin_verb/force_event	__avd_do_verb	code/modules/admin/force_event.dm:2	user,structured_args	yes	full	proc
-type	/datum/admin_verb/known_alts_panel	/datum/admin_verb	code/modules/admin/known_alts.dm:184	inert	datum_admin_verb_known_alts_panel	0	0
-proc	/datum/admin_verb/known_alts_panel	__avd_do_verb	code/modules/admin/known_alts.dm:184	user,structured_args	no	-	proc
+type	/datum/admin_verb/known_alts_panel	/datum/admin_verb	code/modules/admin/known_alts.dm:184	live	datum_admin_verb_known_alts_panel	1	0
+proc	/datum/admin_verb/known_alts_panel	__avd_do_verb	code/modules/admin/known_alts.dm:184	user,structured_args	yes	full	proc
 type	/datum/admin_verb/outfit_manager	/datum/admin_verb	code/modules/admin/outfit_manager.dm:1	live	datum_admin_verb_outfit_manager	1	0
 proc	/datum/admin_verb/outfit_manager	__avd_do_verb	code/modules/admin/outfit_manager.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/painting_manager	/datum/admin_verb	code/modules/admin/painting_manager.dm:1	live	datum_admin_verb_painting_manager	1	0
@@ -4651,8 +4651,8 @@ type	/datum/admin_verb/announce	/datum/admin_verb	code/modules/admin/verbs/admin
 proc	/datum/admin_verb/announce	__avd_do_verb	code/modules/admin/verbs/admin.dm:19	user,structured_args	yes	full	proc
 type	/datum/admin_verb/unprison	/datum/admin_verb	code/modules/admin/verbs/admin.dm:30	inert	datum_admin_verb_unprison	0	0
 proc	/datum/admin_verb/unprison	__avd_do_verb	code/modules/admin/verbs/admin.dm:30	user,structured_args	no	-	proc
-type	/datum/admin_verb/cmd_admin_check_player_exp	/datum/admin_verb	code/modules/admin/verbs/admin.dm:41	inert	datum_admin_verb_cmd_admin_check_player_exp	0	0
-proc	/datum/admin_verb/cmd_admin_check_player_exp	__avd_do_verb	code/modules/admin/verbs/admin.dm:41	user,structured_args	no	-	proc
+type	/datum/admin_verb/cmd_admin_check_player_exp	/datum/admin_verb	code/modules/admin/verbs/admin.dm:41	live	datum_admin_verb_cmd_admin_check_player_exp	1	0
+proc	/datum/admin_verb/cmd_admin_check_player_exp	__avd_do_verb	code/modules/admin/verbs/admin.dm:41	user,structured_args	yes	full	proc
 type	/datum/admin_verb/drop_everything	/datum/admin_verb	code/modules/admin/verbs/admin.dm:153	live	datum_admin_verb_drop_everything	1	0
 proc	/datum/admin_verb/drop_everything	__avd_do_verb	code/modules/admin/verbs/admin.dm:153	user,structured_args	yes	full	proc
 type	/datum/admin_verb/access_news_network	/datum/admin_verb	code/modules/admin/verbs/admin_newscaster.dm:1	live	datum_admin_verb_access_news_network	1	0
@@ -4966,8 +4966,8 @@ type	/datum/admin_verb/panic_bunker	/datum/admin_verb	code/modules/admin/verbs/p
 proc	/datum/admin_verb/panic_bunker	__avd_do_verb	code/modules/admin/verbs/panicbunker.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/toggle_interviews	/datum/admin_verb	code/modules/admin/verbs/panicbunker.dm:27	live	datum_admin_verb_toggle_interviews	1	0
 proc	/datum/admin_verb/toggle_interviews	__avd_do_verb	code/modules/admin/verbs/panicbunker.dm:27	user,structured_args	yes	full	proc
-type	/datum/admin_verb/player_ticket_history	/datum/admin_verb	code/modules/admin/verbs/player_ticket_history.dm:22	inert	datum_admin_verb_player_ticket_history	0	0
-proc	/datum/admin_verb/player_ticket_history	__avd_do_verb	code/modules/admin/verbs/player_ticket_history.dm:22	user,structured_args	no	-	proc
+type	/datum/admin_verb/player_ticket_history	/datum/admin_verb	code/modules/admin/verbs/player_ticket_history.dm:22	live	datum_admin_verb_player_ticket_history	1	0
+proc	/datum/admin_verb/player_ticket_history	__avd_do_verb	code/modules/admin/verbs/player_ticket_history.dm:22	user,structured_args	yes	full	proc
 type	/datum/admin_verb/play_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:6	live	datum_admin_verb_play_sound	1	0
 proc	/datum/admin_verb/play_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:6	user,structured_args	yes	full	proc
 type	/datum/admin_verb/play_local_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:43	live	datum_admin_verb_play_local_sound	1	0
@@ -33297,8 +33297,8 @@ proc	/datum/admins	check_teams	code/modules/admin/team_panel.dm:25		yes	full	pro
 proc	/datum/admins	admin_create_team	code/modules/admin/team_panel.dm:34	user	yes	full	proc root
 proc	/datum/admins	CheckAdminHref	code/modules/admin/topic.dm:1	href,href_list	yes	full	proc root
 proc	/datum/admins	Topic	code/modules/admin/topic.dm:14	href,href_list	yes	full	proc
-proc	/datum/admins	cmd_show_exp_panel	code/modules/admin/verbs/admin.dm:69	client_to_check	no	-	proc root
-proc	/datum/admins	toggle_exempt_status	code/modules/admin/verbs/admin.dm:81	C	no	-	proc root
+proc	/datum/admins	cmd_show_exp_panel	code/modules/admin/verbs/admin.dm:69	client_to_check	yes	full	proc root
+proc	/datum/admins	toggle_exempt_status	code/modules/admin/verbs/admin.dm:81	C	yes	full	proc root
 proc	/datum/admins	modify_traits	code/modules/admin/verbs/admin.dm:104	D	no	-	proc root
 proc	/datum/admins	manage_free_slots	code/modules/admin/verbs/admingame.dm:355		yes	full	proc root
 proc	/datum/admins	modify_goals	code/modules/admin/verbs/debug.dm:497		yes	full	proc root
@@ -33398,10 +33398,10 @@ proc	/datum/greyscale_modify_menu	SetupConfigOwner	code/modules/admin/greyscale_
 type	/datum/greyscale_modify_menu/spray_paint	/datum/greyscale_modify_menu	code/modules/admin/greyscale_modify_menu.dm:354	live	datum_greyscale_modify_menu_spray_paint	1	0
 proc	/datum/greyscale_modify_menu/spray_paint	New	code/modules/admin/greyscale_modify_menu.dm:356	target,user,allowed_configs,apply_callback,starting_icon_state,starting_config,starting_colors,used_spraycan	yes	full	proc
 proc	/datum/greyscale_modify_menu/spray_paint	ui_status	code/modules/admin/greyscale_modify_menu.dm:360	user,state	yes	full	proc
-type	/datum/known_alts	/datum	code/modules/admin/known_alts.dm:4	inert	datum_known_alts	0	0
-proc	/datum/known_alts	Topic	code/modules/admin/known_alts.dm:7	href,href_list	no	-	proc
-proc	/datum/known_alts	load_known_alts	code/modules/admin/known_alts.dm:129		no	-	proc root
-proc	/datum/known_alts	show_panel	code/modules/admin/known_alts.dm:160	client	no	-	proc root
+type	/datum/known_alts	/datum	code/modules/admin/known_alts.dm:4	live	datum_known_alts	1	0
+proc	/datum/known_alts	Topic	code/modules/admin/known_alts.dm:7	href,href_list	yes	full	proc
+proc	/datum/known_alts	load_known_alts	code/modules/admin/known_alts.dm:129		yes	full	proc root
+proc	/datum/known_alts	show_panel	code/modules/admin/known_alts.dm:160	client	yes	full	proc root
 type	/datum/outfit_editor	/datum	code/modules/admin/outfit_editor.dm:8	inert	datum_outfit_editor	1	0
 proc	/datum/outfit_editor	New	code/modules/admin/outfit_editor.dm:14	user,target	yes	full	proc
 proc	/datum/outfit_editor	ui_state	code/modules/admin/outfit_editor.dm:26	user	yes	full	proc
@@ -33452,7 +33452,7 @@ proc	/datum/spawn_menu	ui_state	code/modules/admin/spawn_menu.dm:19	user	yes	ful
 proc	/datum/spawn_menu	ui_act	code/modules/admin/spawn_menu.dm:22	action,params,ui	yes	full	proc
 proc	/datum/spawn_menu	ui_data	code/modules/admin/spawn_menu.dm:64	user	yes	full	proc
 proc	/datum/spawn_menu	ui_assets	code/modules/admin/spawn_menu.dm:73	user	yes	full	proc
-type	/datum/admin_message	/datum	code/modules/admin/sql_message_system.dm:635	live	datum_admin_message	0	0
+type	/datum/admin_message	/datum	code/modules/admin/sql_message_system.dm:635	live	datum_admin_message	1	0
 type	/datum/team	/datum	code/modules/antagonists/_common/antag_team.dm:6	live	datum_team	1	0
 proc	/datum/team	admin_rename	code/modules/admin/team_panel.dm:44	user	yes	full	proc root
 proc	/datum/team	admin_communicate	code/modules/admin/team_panel.dm:53	user	yes	full	proc root
@@ -33835,24 +33835,24 @@ proc	/datum/plane_master_debug	ui_assets	code/modules/admin/verbs/plane_debugger
 proc	/datum/plane_master_debug	ui_data	code/modules/admin/verbs/plane_debugger.dm:103		no	-	proc
 proc	/datum/plane_master_debug	ui_act	code/modules/admin/verbs/plane_debugger.dm:173	action,params,ui,state	no	-	proc
 proc	/datum/plane_master_debug	ui_close	code/modules/admin/verbs/plane_debugger.dm:252	user	no	-	proc
-type	/datum/ticket_history	/datum	code/modules/admin/verbs/player_ticket_history.dm:3	inert	datum_ticket_history	0	0
-proc	/datum/ticket_history	can_vv_get	code/modules/admin/verbs/player_ticket_history.dm:16	var_name	no	-	proc
-proc	/datum/ticket_history	vv_edit_var	code/modules/admin/verbs/player_ticket_history.dm:16	var_name,var_value	no	-	proc
-proc	/datum/ticket_history	CanProcCall	code/modules/admin/verbs/player_ticket_history.dm:16	procname	no	-	proc
+type	/datum/ticket_history	/datum	code/modules/admin/verbs/player_ticket_history.dm:3	inert	datum_ticket_history	1	0
+proc	/datum/ticket_history	can_vv_get	code/modules/admin/verbs/player_ticket_history.dm:16	var_name	yes	full	proc
+proc	/datum/ticket_history	vv_edit_var	code/modules/admin/verbs/player_ticket_history.dm:16	var_name,var_value	yes	full	proc
+proc	/datum/ticket_history	CanProcCall	code/modules/admin/verbs/player_ticket_history.dm:16	procname	yes	full	proc
 proc	/datum/ticket_history	Read	code/modules/admin/verbs/player_ticket_history.dm:16	savefile	no	-	proc
 proc	/datum/ticket_history	Write	code/modules/admin/verbs/player_ticket_history.dm:16	savefile	no	-	proc
-type	/datum/ticket_log_entry	/datum	code/modules/admin/verbs/player_ticket_history.dm:10	inert	datum_ticket_log_entry	0	0
-proc	/datum/ticket_log_entry	can_vv_get	code/modules/admin/verbs/player_ticket_history.dm:17	var_name	no	-	proc
-proc	/datum/ticket_log_entry	vv_edit_var	code/modules/admin/verbs/player_ticket_history.dm:17	var_name,var_value	no	-	proc
-proc	/datum/ticket_log_entry	CanProcCall	code/modules/admin/verbs/player_ticket_history.dm:17	procname	no	-	proc
+type	/datum/ticket_log_entry	/datum	code/modules/admin/verbs/player_ticket_history.dm:10	inert	datum_ticket_log_entry	1	0
+proc	/datum/ticket_log_entry	can_vv_get	code/modules/admin/verbs/player_ticket_history.dm:17	var_name	yes	full	proc
+proc	/datum/ticket_log_entry	vv_edit_var	code/modules/admin/verbs/player_ticket_history.dm:17	var_name,var_value	yes	full	proc
+proc	/datum/ticket_log_entry	CanProcCall	code/modules/admin/verbs/player_ticket_history.dm:17	procname	yes	full	proc
 proc	/datum/ticket_log_entry	Read	code/modules/admin/verbs/player_ticket_history.dm:17	savefile	no	-	proc
 proc	/datum/ticket_log_entry	Write	code/modules/admin/verbs/player_ticket_history.dm:17	savefile	no	-	proc
-type	/datum/ticket_history_holder	/datum	code/modules/admin/verbs/player_ticket_history.dm:27	inert	datum_ticket_history_holder	0	0
-proc	/datum/ticket_history_holder	cache_history_for_ckey	code/modules/admin/verbs/player_ticket_history.dm:31	ckey,entries	no	-	proc root
-proc	/datum/ticket_history_holder	ui_state	code/modules/admin/verbs/player_ticket_history.dm:117	user	no	-	proc
-proc	/datum/ticket_history_holder	ui_static_data	code/modules/admin/verbs/player_ticket_history.dm:120	user	no	-	proc
-proc	/datum/ticket_history_holder	ui_act	code/modules/admin/verbs/player_ticket_history.dm:161	action,params,ui,state	no	-	proc
-proc	/datum/ticket_history_holder	ui_interact	code/modules/admin/verbs/player_ticket_history.dm:185	user,ui	no	-	proc
+type	/datum/ticket_history_holder	/datum	code/modules/admin/verbs/player_ticket_history.dm:27	live	datum_ticket_history_holder	1	0
+proc	/datum/ticket_history_holder	cache_history_for_ckey	code/modules/admin/verbs/player_ticket_history.dm:31	ckey,entries	yes	full	proc root
+proc	/datum/ticket_history_holder	ui_state	code/modules/admin/verbs/player_ticket_history.dm:117	user	yes	full	proc
+proc	/datum/ticket_history_holder	ui_static_data	code/modules/admin/verbs/player_ticket_history.dm:120	user	yes	full	proc
+proc	/datum/ticket_history_holder	ui_act	code/modules/admin/verbs/player_ticket_history.dm:161	action,params,ui,state	yes	full	proc
+proc	/datum/ticket_history_holder	ui_interact	code/modules/admin/verbs/player_ticket_history.dm:185	user,ui	yes	full	proc
 type	/datum/policy_panel	/datum	code/modules/admin/verbs/policy_panel.dm:13	live	datum_policy_panel	1	0
 proc	/datum/policy_panel	ui_interact	code/modules/admin/verbs/policy_panel.dm:13	user,ui	yes	full	proc
 proc	/datum/policy_panel	ui_state	code/modules/admin/verbs/policy_panel.dm:19	user	yes	full	proc
@@ -43564,13 +43564,13 @@ proc	/datum/interview_manager	ui_interact	code/modules/interview/interview_manag
 proc	/datum/interview_manager	ui_state	code/modules/interview/interview_manager.dm:183	user	no	-	proc
 proc	/datum/interview_manager	ui_act	code/modules/interview/interview_manager.dm:186	action,params,ui,state	no	-	proc
 proc	/datum/interview_manager	ui_data	code/modules/interview/interview_manager.dm:196	user	no	-	proc
-type	/datum/job_report_menu	/datum	code/modules/jobs/job_report.dm:5	inert	datum_job_report_menu	0	0
-proc	/datum/job_report_menu	New	code/modules/jobs/job_report.dm:7	owner,viewer	no	-	proc
-proc	/datum/job_report_menu	ui_state	code/modules/jobs/job_report.dm:11		no	-	proc
-proc	/datum/job_report_menu	ui_interact	code/modules/jobs/job_report.dm:14	user,ui	no	-	proc
-proc	/datum/job_report_menu	ui_data	code/modules/jobs/job_report.dm:20	user	no	-	proc
-proc	/datum/job_report_menu	ui_static_data	code/modules/jobs/job_report.dm:27		no	-	proc
-proc	/datum/job_report_menu	ui_act	code/modules/jobs/job_report.dm:58	action,params,ui,state	no	-	proc
+type	/datum/job_report_menu	/datum	code/modules/jobs/job_report.dm:5	live	datum_job_report_menu	1	0
+proc	/datum/job_report_menu	New	code/modules/jobs/job_report.dm:7	owner,viewer	yes	full	proc
+proc	/datum/job_report_menu	ui_state	code/modules/jobs/job_report.dm:11		yes	full	proc
+proc	/datum/job_report_menu	ui_interact	code/modules/jobs/job_report.dm:14	user,ui	yes	full	proc
+proc	/datum/job_report_menu	ui_data	code/modules/jobs/job_report.dm:20	user	yes	full	proc
+proc	/datum/job_report_menu	ui_static_data	code/modules/jobs/job_report.dm:27		yes	full	proc
+proc	/datum/job_report_menu	ui_act	code/modules/jobs/job_report.dm:58	action,params,ui,state	yes	full	proc
 type	/datum/job_department	/datum	code/modules/jobs/departments/departments.dm:3	base	datum_job_department	1	0
 proc	/datum/job_department	add_job	code/modules/jobs/departments/departments.dm:33	job	yes	full	proc root
 proc	/datum/job_department	remove_job	code/modules/jobs/departments/departments.dm:38	job_type	yes	full	proc root
@@ -66638,7 +66638,7 @@ proc	/obj/item/card/id/advanced	item_interaction	code/game/objects/items/cards_i
 proc	/obj/item/card/id/advanced	recolor_id	code/game/objects/items/cards_ids.dm:1228	user,our_crayon	yes	skeleton	proc root
 proc	/obj/item/card/id/advanced	on_loc_equipped	code/game/objects/items/cards_ids.dm:1256	source,equipper,slot	yes	full	proc
 proc	/obj/item/card/id/advanced	on_loc_dropped	code/game/objects/items/cards_ids.dm:1261	source,dropper	yes	full	proc
-proc	/obj/item/card/id/advanced	update_intern_status	code/game/objects/items/cards_ids.dm:1266	source,user,slot	yes	partial	proc root
+proc	/obj/item/card/id/advanced	update_intern_status	code/game/objects/items/cards_ids.dm:1266	source,user,slot	yes	full	proc root
 proc	/obj/item/card/id/advanced	remove_intern_status	code/game/objects/items/cards_ids.dm:1292	source,user	yes	full	proc root
 proc	/obj/item/card/id/advanced	update_label	code/game/objects/items/cards_ids.dm:1301		yes	full	proc
 proc	/obj/item/card/id/advanced	update_overlays	code/game/objects/items/cards_ids.dm:1308		yes	full	proc
@@ -111447,10 +111447,10 @@ proc	/client	admin_notice	code/modules/client/verbs/ooc.dm:167		no	-	verb root
 proc	/client	__gvb_admin_notice	code/modules/client/verbs/ooc.dm:167	structured_args	no	-	proc root
 proc	/client	motd	code/modules/client/verbs/ooc.dm:173		no	-	verb root
 proc	/client	__gvb_motd	code/modules/client/verbs/ooc.dm:173	structured_args	no	-	proc root
-proc	/client	__gvb_self_notes	code/modules/client/verbs/ooc.dm:180	structured_args	no	-	proc root
-proc	/client	self_notes	code/modules/client/verbs/ooc.dm:180		no	-	proc root
-proc	/client	self_playtime	code/modules/client/verbs/ooc.dm:188		no	-	proc root
-proc	/client	__gvb_self_playtime	code/modules/client/verbs/ooc.dm:188	structured_args	no	-	proc root
+proc	/client	__gvb_self_notes	code/modules/client/verbs/ooc.dm:180	structured_args	yes	full	proc root
+proc	/client	self_notes	code/modules/client/verbs/ooc.dm:180		yes	full	proc root
+proc	/client	self_playtime	code/modules/client/verbs/ooc.dm:188		yes	full	proc root
+proc	/client	__gvb_self_playtime	code/modules/client/verbs/ooc.dm:188	structured_args	yes	full	proc root
 proc	/client	select_ignore	code/modules/client/verbs/ooc.dm:197		no	-	verb root
 proc	/client	__gvb_select_ignore	code/modules/client/verbs/ooc.dm:197	structured_args	no	-	proc root
 proc	/client	select_unignore	code/modules/client/verbs/ooc.dm:275		no	-	verb root
@@ -111501,10 +111501,10 @@ proc	/client	__avd_adventure_manager	code/modules/explorer_drone/manager.dm:86		
 proc	/client	__avd_fishing_calculator	code/modules/fishing/admin.dm:1		no	-	proc root
 proc	/client	calc_exp_type	code/modules/jobs/job_exp.dm:43	exptype	yes	full	proc root
 proc	/client	get_exp_living	code/modules/jobs/job_exp.dm:53	pure_numeric	yes	full	proc root
-proc	/client	set_exp_from_db	code/modules/jobs/job_exp.dm:82		no	-	proc root
-proc	/client	update_flag_db	code/modules/jobs/job_exp.dm:109	newflag,state	no	-	proc root
-proc	/client	update_exp_list	code/modules/jobs/job_exp.dm:146	minutes	no	-	proc root
-proc	/client	set_db_player_flags	code/modules/jobs/job_exp.dm:190		no	-	proc root
+proc	/client	set_exp_from_db	code/modules/jobs/job_exp.dm:82		yes	full	proc root
+proc	/client	update_flag_db	code/modules/jobs/job_exp.dm:109	newflag,state	yes	full	proc root
+proc	/client	update_exp_list	code/modules/jobs/job_exp.dm:146	minutes	yes	full	proc root
+proc	/client	set_db_player_flags	code/modules/jobs/job_exp.dm:190		yes	full	proc root
 proc	/client	calculate_move_dir	code/modules/keybindings/bindings_atom.dm:40		yes	full	proc root
 proc	/client	__gvb_keyDown	code/modules/keybindings/bindings_client.dm:3	_key,mousepos_x,mousepos_y,sizex,sizey	yes	partial	proc root
 proc	/client	keyDown	code/modules/keybindings/bindings_client.dm:3	_key,mousepos_x,mousepos_y,sizex,sizey	yes	full	verb root

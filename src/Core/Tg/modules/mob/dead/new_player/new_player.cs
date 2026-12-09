@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10 slice F): the lobby mob. Not translated: the polls (Topic's viewpoll and votepollref, the database), the interview (the
+// PARTIAL: the lobby mob. Not translated: the interview (the
 // panic bunker, admin tooling). M10 slice G2: the captaincy of a late joiner. M10x slice B (D281): observing from the lobby
 // (make_me_an_observer, DV199).
 
@@ -69,8 +69,9 @@ public partial class mob_dead_new_player : mob_dead
         if (Dm.truthy(client.interviewee))
             return null;
 
-        if (Dm.truthy(href_list?["viewpoll"]) || Dm.truthy(href_list?["votepollref"]))
-            Dm.NotTranslated("code/modules/mob/dead/new_player/new_player.dm:56", "Topic: the polls (the database's poll questions, admin tooling)");
+        // tg: :57  the polls (viewpoll, votepollref and the links that stand for the page forms' fields)
+        if (href_list != null && is_poll_href(href_list))
+            await poll_topic(href_list);
         return null;
     }
 

@@ -266,7 +266,8 @@ public partial class client : datum
 
         // tg: :395-398  if (length(GLOB.stickybanadminexemptions)) { GLOB.stickybanadminexemptions -= ckey;
         // if (!length(GLOB.stickybanadminexemptions)) restore_stickybans() }
-        Dm.Deferred("code/modules/client/client_procs.dm:395", "client/New: the sticky ban admin exemptions (GLOB.stickybanadminexemptions, restore_stickybans; bans, M10+)");
+        // not needed: BYOND's engine matched an admin's connection against the sticky bans and tg took the bans away for a moment to let the admin in;
+        // the port's login check (ServerHost.Admin.cs) never matches an admin to a sticky ban
 
         if (!Dm.truthy(byond_build))
         {
@@ -487,7 +488,9 @@ public partial class client : datum
         // tg: :592
         update_ambience_pref(prefs.read_preference(typeof(datum_preference_numeric_volume_sound_ambience_volume)));
         // tg: :593  check_ip_intel()
-        Dm.Deferred("code/modules/client/client_procs.dm:593", "client/New: check_ip_intel (disabled in tg's config)");
+        await check_ip_intel();
+        if (QDELETED(this)) // the VPN check refused the connection (tg goes on with a deleted client)
+            return dot;
 
         //This is down here because of the browse() calls in tooltip/New()
         // tg: :586-587  if(!tooltips) tooltips = new /datum/tooltip(src) (protocol version 19, DV47: the datum's output goes to the

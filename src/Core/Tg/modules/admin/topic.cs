@@ -1519,6 +1519,14 @@ public partial class datum_admins : datum
             }
         }
 
+        // tg: code/modules/admin/topic.dm:39  the Sticky Ban Panel's links
+        else if (Dm.truthy(href_list["stickyban"]))
+            await stickyban(href_list["stickyban"], href_list);
+
+        // tg: code/modules/admin/topic.dm:1283  the poll panels' links
+        else if (is_poll_href(href_list))
+            await poll_topic(href_list);
+
         // the rest of the keys (not translated)
         return null;
     }

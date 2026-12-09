@@ -9,9 +9,20 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10x slice G6: the admin help's Discord webhook): prepare, fire_and_forget and build_options, rust-g's request through the
-// host's HttpSeam. Not translated: the blocking and async requests and their responses (execute_blocking, begin_async, is_complete,
-// into_response, /datum/http_response): nothing ported waits for an answer.
+// PARTIAL (the admin help's Discord webhook and the VPN lookup): prepare, fire_and_forget, execute_blocking (the VPN lookup of ipintel.dm), build_options
+// and into_response, rust-g's request through the host's HttpSeam. Not translated: the async request (begin_async, is_complete): nothing ported
+// polls for an answer.
+
+// tg: code/datums/http.dm:88
+[DmPath("/datum/http_response")]
+public partial class datum_http_response : datum
+{
+    public object status_code;
+    public object body;
+    public DmList headers;
+    public float errored = 0;
+    public object error;
+}
 
 // tg: code/datums/http.dm:1
 public partial class datum_http_request : datum
@@ -42,6 +53,37 @@ public partial class datum_http_request : datum
         if (requests == null)
             return; // no HTTP in this world (rust-g's HTTP is the host's)
         requests.FireAndForget(Dm.str(method), Dm.str(url), Dm.str(body), Dm.str(headers));
+    }
+
+    // tg: code/datums/http.dm:35
+    public virtual void execute_blocking()
+    {
+        // rustg_http_request_blocking(method, url, body, headers, build_options()): the host's HttpSeam; a world without one has no HTTP
+        IHttpRequests requests = HttpSeam.Current;
+        _raw_response = requests == null ? "Proc error: this world has no HTTP" : requests.RequestBlocking(Dm.str(method), Dm.str(url), Dm.str(body), Dm.str(headers), build_options());
+    }
+
+    // tg: code/datums/http.dm:75
+    public virtual datum_http_response into_response()
+    {
+        var response = Dm.@new<datum_http_response>();
+
+        try
+        {
+            DmList response_data = Dm.json_decode(_raw_response) as DmList;
+            if (response_data == null)
+                throw new DmRuntimeException("not a response");
+            response.status_code = response_data["status_code"];
+            response.headers = response_data["headers"] as DmList;
+            response.body = response_data["body"];
+        }
+        catch (DmRuntimeException)
+        {
+            response.errored = TRUE;
+            response.error = _raw_response;
+        }
+
+        return response;
     }
 
     // tg: code/datums/http.dm:50

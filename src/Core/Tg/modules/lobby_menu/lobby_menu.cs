@@ -298,14 +298,35 @@ public partial class datum_lobby_menu : datum
             Dm.kv("isLocalhost", client?.is_localhost()),
             Dm.kv("stationTraits", get_station_traits()),
             Dm.kv("hasNewPoll", FALSE),
-            Dm.kv("canPoll", FALSE), // !is_guest_key(client?.key) && SSdbcore.Connect(): the polls are the database's (M10+)
+            Dm.kv("canPoll", !Dm.truthy(is_guest_key(client?.key)) && admin_sql() != null ? TRUE : FALSE), // !is_guest_key(client?.key) && SSdbcore.Connect()
             Dm.kv("overflowJob", null),
             Dm.kv("transparent", GLOB.lobby_background_transparent)));
 
-        // check_new_polls(): the database's polls (M10+)
+        check_new_polls();
 
         // the signals of SSearly_assets and SSatoms' post-initialize (:252-259): DEVIATION(DV44), the client's assets are ready when
         // it has joined, so assetsReady is the atoms' initialization only
+    }
+
+    // tg: code/modules/lobby_menu/lobby_menu.dm:270
+    public virtual void check_new_polls()
+    {
+        // set waitfor = FALSE
+        if (client == null)
+            return;
+        mob_dead_new_player player = client.mob as mob_dead_new_player;
+        if (player == null || Dm.truthy(is_guest_key(player.key)))
+            return;
+        IAdminSql sql = admin_sql();
+        if (sql == null) // !SSdbcore.Connect()
+            return;
+        bool isadmin = client.holder != null;
+        bool? has_new = sql.HasNewPoll(Dm.str(player.ckey), isadmin);
+        if (has_new == null)
+            return;
+        if (client == null)
+            return;
+        send_update(Dm.list(Dm.kv("hasNewPoll", has_new == true ? TRUE : FALSE)));
     }
 
     // tg: code/modules/lobby_menu/lobby_menu.dm:300
@@ -408,7 +429,7 @@ public partial class datum_lobby_menu : datum
         else if (Dm.eq(action, "crew_manifest"))
             await player.ViewManifest();
         else if (Dm.eq(action, "poll"))
-            Dm.NotTranslated("code/modules/lobby_menu/lobby_menu.dm:379", "on_message: handle_player_polling, the polls (the database)");
+            player.handle_player_polling();
         else if (Dm.eq(action, "start_now"))
         {
             if (!Dm.truthy(client.is_localhost()) || !Dm.truthy(check_rights_for(client, R_SERVER)))

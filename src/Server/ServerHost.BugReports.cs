@@ -136,10 +136,54 @@ public sealed partial class ServerHost
         }
     }
 
-    // M10x slice G6: rust-g's fire-and-forget HTTP (tg's /datum/http_request) for the admin help's Discord webhook, sent off the host
+    private const int BlockingBodyLimit = 64 * 1024;
+
+    // one HTTP request whose time limit covers the headers and the body alike
+    public static async Task<string> BoundedRequestAsync(HttpClient http, string method, string url, string body, TimeSpan timeout)
+    {
+        using var request = new HttpRequestMessage(new HttpMethod(method.ToUpperInvariant()), url);
+        if (!string.IsNullOrEmpty(body))
+            request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+        using var limit = new System.Threading.CancellationTokenSource(timeout);
+        using HttpResponseMessage response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, limit.Token).ConfigureAwait(false);
+        using Stream stream = await response.Content.ReadAsStreamAsync(limit.Token).ConfigureAwait(false);
+        var buffer = new byte[BlockingBodyLimit];
+        int length = 0, read;
+        while (length < buffer.Length && (read = await stream.ReadAsync(buffer.AsMemory(length), limit.Token).ConfigureAwait(false)) > 0)
+            length += read;
+        var responseHeaders = new Dictionary<string, string>();
+        foreach (var header in response.Headers)
+            responseHeaders[header.Key] = string.Join(",", header.Value);
+        return JsonSerializer.Serialize(new { status_code = (int)response.StatusCode, headers = responseHeaders, body = Encoding.UTF8.GetString(buffer, 0, length) });
+    }
+
+    // rust-g's fire-and-forget HTTP (tg's /datum/http_request) for the admin help's Discord webhook, sent off the host
     // thread; a failure is the server log's line, as rust-g's is the server's
     private sealed class WebhookRequests(ServerHost host) : IHttpRequests
     {
+        // rust-g's blocking request for the VPN lookup, made on a worker thread by the host (never by the world): the whole request, the body
+        // included, takes at most the options' timeout (3 seconds unless they say otherwise, 5 at most) and the answer is 64 KiB at most; what
+        // comes back is rust-g's JSON, or the text of the error
+        public string RequestBlocking(string method, string url, string body, string headers, string options)
+        {
+            try
+            {
+                double timeout = 3;
+                if (!string.IsNullOrEmpty(options))
+                {
+                    using JsonDocument parsed = JsonDocument.Parse(options);
+                    if (parsed.RootElement.ValueKind == JsonValueKind.Object && parsed.RootElement.TryGetProperty("timeout_seconds", out JsonElement seconds) && seconds.ValueKind == JsonValueKind.Number)
+                        timeout = Math.Clamp(seconds.GetDouble(), 1, 5);
+                }
+                return ServerHost.BoundedRequestAsync(WebhookHttp, method, url, body, TimeSpan.FromSeconds(timeout)).GetAwaiter().GetResult();
+            }
+            catch (Exception e) when (e is HttpRequestException or OperationCanceledException or InvalidOperationException or UriFormatException or JsonException or IOException or NotSupportedException)
+            {
+                host._err.WriteLine("blocking http request: " + e.Message);
+                return "Proc error: " + e.Message;
+            }
+        }
+
         public void FireAndForget(string method, string url, string body, string headers)
         {
             TextWriter err = host._err;

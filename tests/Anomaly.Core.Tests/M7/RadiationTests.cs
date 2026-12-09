@@ -296,6 +296,9 @@ public class RadiationTests
         var rock = T1.At<obj_item_crowbar>(room, 8, 8);
         var near = T1.At<obj_item_crowbar>(room, 9, 8);
         var probe = Probe(room, near);
+        // a pulse irradiates the crowbar by chance, and an irradiated target sends no more range signals (radiation.dm: can_irradiate_basic);
+        // the bypass trait keeps it counting every pulse that reaches it whatever the rolls
+        room.In(() => ADD_TRAIT(near, TRAIT_BYPASS_EARLY_IRRADIATED_CHECK, "t7_test"));
         room.In(() => Waiting.NoSleep(rock.AddComponent(typeof(datum_component_radioactive_emitter), 3 * SECONDS, 2, 0)));
         var emitter = room.In(() => rock.GetComponent(typeof(datum_component_radioactive_emitter)) as datum_component_radioactive_emitter);
         Assert.Equal(3f * SECONDS, room.In(() => Dm.num(emitter.cooldown_time)));

@@ -206,7 +206,7 @@ public static partial class GlobalProcs
 
         load_admins(initial: TRUE);
 
-        Dm.Deferred("code/game/world.dm:163", "ConfigLoaded: load_poll_data(), the player polls (database, M10+)");
+        load_poll_data();
 
         // Initialize RETA system - code/modules/reta/reta_system.dm
         reta_init_config();

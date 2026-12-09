@@ -58,7 +58,11 @@ public sealed partial class ServerHost
     // The library's archive (D76): the database's library tables. Its answers are world input (the random shelves, the consoles'
     // pages, a printed book), so each one goes into the replay log, and a replay, which has no database, gives the recorded ones
     // back in order; a replay's writes change nothing and answer as recorded.
-    private T Answer<T>(Func<ServerDatabase, T> query)
+    private T Answer<T>(Func<ServerDatabase, T> query) => Recorded(() => query(_db));
+
+    // The answer of anything outside the world that the world reads (the database's, an HTTP request's): live, it is recorded; in a replay,
+    // which has none, the recorded one is given back
+    private T Recorded<T>(Func<T> query)
     {
         if (_db == null)
         {
@@ -67,9 +71,30 @@ public sealed partial class ServerHost
                 return default;
             return System.Text.Json.JsonSerializer.Deserialize<T>(recorded[_archiveReplayed++]);
         }
-        T answer = query(_db);
+        T answer = query();
         Log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(answer));
         return answer;
+    }
+
+    /// <summary>
+    /// The HTTP the host's own requests go through (the VPN lookup of ipintel.dm, made before the login): null is the host's own, a test fakes
+    /// it so that no test reaches the network. The world's blocking request is answered with that lookup's result, which is world input, so it
+    /// is recorded like the database's.
+    /// </summary>
+    public IHttpRequests HttpRequests { get; set; }
+
+    private sealed class HostHttp(ServerHost host, IHttpRequests own) : IHttpRequests
+    {
+        private IHttpRequests Inner => host.HttpRequests ?? own;
+
+        public void FireAndForget(string method, string url, string body, string headers)
+        {
+            if (host._db != null) // a replay sends nothing
+                Inner.FireAndForget(method, url, body, headers);
+        }
+
+        public string RequestBlocking(string method, string url, string body, string headers, string options)
+            => host.Recorded(() => host.IpIntelAnswer(url));
     }
 
     private sealed class LibraryRows(ServerHost host) : ILibraryArchive
@@ -184,6 +209,66 @@ public sealed partial class ServerHost
         public bool SetPlayerFlags(string ckey, long flags) => A(db => db.SetPlayerFlags(ckey, flags));
 
         public long? LivingMinutes(string ckey) => A(db => db.LivingMinutes(ckey));
+
+        public List<PollQuestionRow> LoadPolls() => A(db => db.LoadPolls());
+
+        public List<PollOptionRow> LoadPollOptions(IReadOnlyList<long> pollIds) => A(db => db.LoadPollOptions(pollIds));
+
+        public long? SavePoll(PollSave poll) => A(db => db.SavePoll(poll));
+
+        public PollTimesRow PollTimes(long pollId) => A(db => db.PollTimes(pollId));
+
+        public bool ClearPollVotes(long pollId, bool text) => A(db => db.ClearPollVotes(pollId, text));
+
+        public bool DeletePoll(long pollId) => A(db => db.DeletePoll(pollId));
+
+        public long? SavePollOption(PollOptionSave option) => A(db => db.SavePollOption(option));
+
+        public bool DeletePollOption(long optionId) => A(db => db.DeletePollOption(optionId));
+
+        public List<PollVoteRow> PollVotes(long pollId, string ckey) => A(db => db.PollVotes(pollId, ckey));
+
+        public string PollTextReply(long pollId, string ckey) => A(db => db.PollTextReply(pollId, ckey));
+
+        public PollVoteState ValidatePollVote(long pollId, string ckey, bool text) => A(db => db.ValidatePollVote(pollId, ckey, text));
+
+        public bool SavePollVotes(IReadOnlyList<PollVoteSave> votes) => A(db => db.SavePollVotes(votes));
+
+        public bool SavePollReply(long? replyId, long pollId, string ckey, string ip, string text, string adminRank) => A(db => db.SavePollReply(replyId, pollId, ckey, ip, text, adminRank));
+
+        public bool DeletePlayerPollVotes(long pollId, string ckey) => A(db => db.DeletePlayerPollVotes(pollId, ckey));
+
+        public bool? HasNewPoll(string ckey, bool admin) => A(db => db.HasNewPoll(ckey, admin));
+
+        public StickyBanTables LoadStickyBans() => A(db => db.LoadStickyBans());
+
+        public bool AddStickyBan(string ckey, string reason, string admin) => A(db => db.AddStickyBan(ckey, reason, admin));
+
+        public bool RemoveStickyBan(string ckey) => A(db => db.RemoveStickyBan(ckey));
+
+        public bool RemoveStickyAlt(string ckey, string alt) => A(db => db.RemoveStickyAlt(ckey, alt));
+
+        public bool EditStickyReason(string ckey, string reason) => A(db => db.EditStickyReason(ckey, reason));
+
+        public bool SetStickyExempt(string ckey, string alt, bool exempt) => A(db => db.SetStickyExempt(ckey, alt, exempt));
+
+        public bool? IpIntelWhitelisted(string ckey) => A(db => db.IpIntelWhitelisted(ckey));
+
+        public bool IpIntelWhitelist(string ckey, string adminCkey) => A(db => db.IpIntelWhitelist(ckey, adminCkey));
+
+        public bool IpIntelRevoke(string ckey) => A(db => db.IpIntelRevoke(ckey));
+
+        public IpIntelRow IpIntelCached(string address, double cacheDays) => A(db => db.IpIntelCached(address, cacheDays));
+
+        public bool AddIpIntel(string address, double result) => A(db => db.AddIpIntel(address, result));
+
+        public Dictionary<string, long> AchievementVersions() => A(db => db.AchievementVersions());
+
+        public bool SaveAchievementMetadata(IReadOnlyList<AchievementMetadataRow> rows) => A(db => db.SaveAchievementMetadata(rows));
+
+        public bool SetAchievementVersion(string key, long version) => A(db => db.SetAchievementVersion(key, version));
+
+        public bool DeleteAchievement(string key) => A(db => db.DeleteAchievement(key));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>
@@ -243,6 +328,67 @@ public sealed partial class ServerHost
             }
         }
         return null;
+    }
+
+    // tg: IsBanned.dm:11-14, :206-262. BYOND's engine matches a connecting key and address with the sticky bans (a ban's own key, the keys it caught
+    // and the addresses they came from) unless the key is exempt, and IsBanned then counts the keys a ban caught this round: past the limits the
+    // ban is rogue and goes on timeout until the next round. Matches are recorded as the engine adds them (the key and its address). DEVIATION(DV1065):
+    // the matched computer id has no counterpart (the port has none, DV194), and no client is connected under the key while it connects, so
+    // the rogue check does not wait (tg's sleep) nor count connected users. An admin is let through and not recorded, but the admins a ban
+    // matched count toward tg's STICKYBAN_MAX_ADMIN_MATCHES. This runs once the connection is accepted (see OnConnectionRequested), because it writes.
+    private const int STICKYBAN_MAX_MATCHES = 15;
+    private const int STICKYBAN_MAX_ADMIN_MATCHES = 2;
+
+    private string StickyBanRefusal(string ckey, string address)
+    {
+        if (_db == null)
+            return null;
+        using (World.Enter())
+        {
+            bool admin = GLOB.admin_datums[ckey] != null || Dm.truthy(GLOB.deadmins[ckey]);
+            StickyBanState state = StickyBanState.Current;
+            //rogue bans in the process of being reverted are skipped: the next ban that matches applies
+            StickyBanRow ban = _db.StickyBanMatching(ckey, address, state.TimedOut);
+            if (ban == null)
+                return null;
+            string bannedckey = ban.Ckey;
+
+            bool newmatch = ckey != bannedckey && !_db.StickyBanHolds(bannedckey, ckey);
+            if (newmatch)
+            {
+                if (!state.Matches.TryGetValue(bannedckey, out HashSet<string> newmatches))
+                    state.Matches[bannedckey] = newmatches = new HashSet<string>(StringComparer.Ordinal);
+                newmatches.Add(ckey);
+                if (admin)
+                {
+                    if (!state.AdminMatches.TryGetValue(bannedckey, out HashSet<string> adminmatches))
+                        state.AdminMatches[bannedckey] = adminmatches = new HashSet<string>(StringComparer.Ordinal);
+                    adminmatches.Add(ckey);
+                }
+                // tg counts the pending matches with the new ones, and its two lists are the same list
+                if (newmatches.Count + newmatches.Count > STICKYBAN_MAX_MATCHES || state.AdminMatches.TryGetValue(bannedckey, out HashSet<string> admins) && admins.Count > STICKYBAN_MAX_ADMIN_MATCHES)
+                {
+                    state.TimedOut.Add(bannedckey);
+                    log_game(Dm.text("Stickyban on [] detected as rogue, putting it on timeout for the remainder of the round", bannedckey));
+                    message_admins(Dm.text("Stickyban on [] detected as rogue, putting it on timeout for the remainder of the round", bannedckey));
+                    return null;
+                }
+            }
+            if (admin)
+            {
+                string msg = Dm.text("The admin [] has been allowed to bypass a matching host/sticky ban on []", ckey, bannedckey);
+                log_admin(msg);
+                message_admins(msg);
+                return null;
+            }
+            _db.RecordStickyMatch(bannedckey, ckey, address);
+
+            string message = Dm.html_decode(ban.Reason);
+            string desc = Dm.text("\nReason:(StickyBan) You, or another user of this computer or connection ([]) is banned from playing here. The ban reason is:\n[]\nThis ban was applied by []\nThis is a BanEvasion Detection System ban, if you think this ban is a mistake, please wait EXACTLY 6 seconds, then try again before filing an appeal.\n",
+                bannedckey, message, ban.Admin);
+            log_suspicious_login(Dm.text("Failed Login: [] [] [] - StickyBanned [] Target Username: [] Placed by []", ckey, null, address, message, bannedckey, ban.Admin));
+            return desc;
+        }
     }
 
     private static string ckey_of(string key) => key == null ? null : Dm.ckey(key);

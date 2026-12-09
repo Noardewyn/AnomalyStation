@@ -142,9 +142,9 @@ public partial class datum_admin_verb_check_bomb_impacts : datum_admin_verb
     }
 }
 
-// tg: code/controllers/subsystem/ipintel.dm:198
-[DmPath("/datum/admin_verb/ipintel_allow"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_ipintel_allow : datum_admin_verb
+// tg: code/controllers/subsystem/ipintel.dm:198 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/ipintel_allow")]
+public partial class datum_admin_verb_ipintel_allow
 {
     // tg: code/controllers/subsystem/ipintel.dm:198
     public datum_admin_verb_ipintel_allow()
@@ -157,9 +157,9 @@ public partial class datum_admin_verb_ipintel_allow : datum_admin_verb
     }
 }
 
-// tg: code/controllers/subsystem/ipintel.dm:223
-[DmPath("/datum/admin_verb/ipintel_revoke"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_ipintel_revoke : datum_admin_verb
+// tg: code/controllers/subsystem/ipintel.dm:223 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/ipintel_revoke")]
+public partial class datum_admin_verb_ipintel_revoke
 {
     // tg: code/controllers/subsystem/ipintel.dm:223
     public datum_admin_verb_ipintel_revoke()
@@ -217,9 +217,9 @@ public partial class datum_admin_verb_dynamic_tester
     }
 }
 
-// tg: code/datums/achievements/admin_panel.dm:70
-[DmPath("/datum/admin_verb/achievements_cleanup"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_achievements_cleanup : datum_admin_verb
+// tg: code/datums/achievements/admin_panel.dm:70 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/achievements_cleanup")]
+public partial class datum_admin_verb_achievements_cleanup
 {
     // tg: code/datums/achievements/admin_panel.dm:70
     public datum_admin_verb_achievements_cleanup()
@@ -592,9 +592,9 @@ public partial class datum_admin_verb_game_panel
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:164
-[DmPath("/datum/admin_verb/poll_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_poll_panel : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:164 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/poll_panel")]
+public partial class datum_admin_verb_poll_panel
 {
     // tg: code/modules/admin/admin_verbs.dm:164
     public datum_admin_verb_poll_panel()
@@ -1222,9 +1222,9 @@ public partial class datum_admin_verb_edit_admin_permissions : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/stickyban.dm:484
-[DmPath("/datum/admin_verb/panel_sticky_ban"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_panel_sticky_ban : datum_admin_verb
+// tg: code/modules/admin/stickyban.dm:484 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/panel_sticky_ban")]
+public partial class datum_admin_verb_panel_sticky_ban
 {
     // tg: code/modules/admin/stickyban.dm:484
     public datum_admin_verb_panel_sticky_ban()

@@ -156,6 +156,108 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
         CREATE TRIGGER role_timeTlogdelete AFTER DELETE ON role_time FOR EACH ROW
             BEGIN INSERT INTO role_time_log (ckey, job, delta) VALUES (OLD.ckey, OLD.job, 0 - OLD.minutes); END;
         """,
+        // 4: the second half of the admin panels' tables (SQL/tgstation_schema.sql): the polls (poll_question, poll_option, poll_vote,
+        // poll_textreply), the sticky bans and what they matched, the VPN checks (ipintel and its whitelist) and the achievements'
+        // metadata. tg's enums are checks, its INET_ATON numbers are the addresses' text (INET_ATON has no IPv6), its timestamps are the
+        // database's text
+        """
+        CREATE TABLE poll_question (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            polltype TEXT NOT NULL CHECK (polltype IN ('OPTION', 'TEXT', 'NUMVAL', 'MULTICHOICE', 'IRV')),
+            created_datetime TEXT NOT NULL,
+            starttime TEXT NOT NULL,
+            endtime TEXT NOT NULL,
+            question TEXT NOT NULL,
+            subtitle TEXT NULL,
+            adminonly INTEGER NOT NULL,
+            multiplechoiceoptions INTEGER NULL,
+            createdby_ckey TEXT NOT NULL,
+            createdby_ip TEXT NOT NULL,
+            dontshow INTEGER NOT NULL,
+            allow_revoting INTEGER NOT NULL,
+            deleted INTEGER NOT NULL DEFAULT 0);
+        CREATE INDEX idx_pquest_question_time_ckey ON poll_question (question, starttime, endtime, createdby_ckey, createdby_ip);
+        CREATE INDEX idx_pquest_time_deleted_id ON poll_question (starttime, endtime, deleted, id);
+        CREATE INDEX idx_pquest_id_time_type_admin ON poll_question (id, starttime, endtime, polltype, adminonly);
+        CREATE TABLE poll_option (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            pollid INTEGER NOT NULL,
+            text TEXT NOT NULL,
+            minval INTEGER NULL,
+            maxval INTEGER NULL,
+            descmin TEXT NULL,
+            descmid TEXT NULL,
+            descmax TEXT NULL,
+            default_percentage_calc INTEGER NOT NULL DEFAULT 1,
+            deleted INTEGER NOT NULL DEFAULT 0);
+        CREATE INDEX idx_pop_pollid ON poll_option (pollid);
+        CREATE TABLE poll_textreply (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            datetime TEXT NOT NULL,
+            pollid INTEGER NOT NULL,
+            ckey TEXT NOT NULL,
+            ip TEXT NOT NULL,
+            replytext TEXT NOT NULL,
+            adminrank TEXT NOT NULL,
+            deleted INTEGER NOT NULL DEFAULT 0);
+        CREATE INDEX idx_ptext_pollid_ckey ON poll_textreply (pollid, ckey);
+        CREATE TABLE poll_vote (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            datetime TEXT NOT NULL,
+            pollid INTEGER NOT NULL,
+            optionid INTEGER NOT NULL,
+            ckey TEXT NOT NULL,
+            ip TEXT NOT NULL,
+            adminrank TEXT NOT NULL,
+            rating INTEGER NULL,
+            deleted INTEGER NOT NULL DEFAULT 0);
+        CREATE INDEX idx_pvote_pollid_ckey ON poll_vote (pollid, ckey);
+        CREATE INDEX idx_pvote_optionid_ckey ON poll_vote (optionid, ckey);
+        CREATE TABLE stickyban (
+            ckey TEXT PRIMARY KEY,
+            reason TEXT NOT NULL,
+            banning_admin TEXT NOT NULL,
+            datetime TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')));
+        CREATE TABLE stickyban_matched_ckey (
+            stickyban TEXT NOT NULL,
+            matched_ckey TEXT NOT NULL,
+            first_matched TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            last_matched TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            exempt INTEGER NOT NULL DEFAULT 0,
+            PRIMARY KEY (stickyban, matched_ckey));
+        CREATE TABLE stickyban_matched_ip (
+            stickyban TEXT NOT NULL,
+            matched_ip TEXT NOT NULL,
+            first_matched TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            last_matched TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            PRIMARY KEY (stickyban, matched_ip));
+        CREATE TABLE stickyban_matched_cid (
+            stickyban TEXT NOT NULL,
+            matched_cid TEXT NOT NULL,
+            first_matched TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            last_matched TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            PRIMARY KEY (stickyban, matched_cid));
+        CREATE TABLE ipintel (
+            ip TEXT PRIMARY KEY,
+            date TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            intel REAL NOT NULL DEFAULT 0);
+        CREATE INDEX idx_ipintel ON ipintel (ip, intel, date);
+        CREATE TABLE ipintel_whitelist (
+            ckey TEXT PRIMARY KEY,
+            admin_ckey TEXT NOT NULL);
+        CREATE TABLE achievements (
+            ckey TEXT NOT NULL,
+            achievement_key TEXT NOT NULL,
+            value INTEGER NULL,
+            last_updated TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            PRIMARY KEY (ckey, achievement_key));
+        CREATE TABLE achievement_metadata (
+            achievement_key TEXT PRIMARY KEY,
+            achievement_version INTEGER NOT NULL DEFAULT 0,
+            achievement_type TEXT NULL CHECK (achievement_type IN ('achievement', 'score', 'award')),
+            achievement_name TEXT NULL,
+            achievement_description TEXT NULL);
+        """,
     };
 
     /// <summary>Opens (and migrates) the database at <paramref name="path"/>; null: a database in memory, gone with the host.</summary>

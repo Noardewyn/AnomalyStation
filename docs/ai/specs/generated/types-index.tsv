@@ -813,7 +813,7 @@ proc	/	get_sorted_areas	code/__HELPERS/areas.dm:215		yes	full	global
 proc	/	get_sssp	code/__HELPERS/paths/path.dm:63	requester,max_distance,access,simulated_only,exclude	no	-	global
 proc	/	get_status_text	code/game/machinery/status_display.dm:153	key	yes	full	global
 proc	/	get_step_multiz	code/modules/mapping/space_management/multiz_helpers.dm:1	ref,dir	yes	full	global
-proc	/	get_stickyban_from_ckey	code/modules/admin/stickyban.dm:409	ckey	no	-	global
+proc	/	get_stickyban_from_ckey	code/modules/admin/stickyban.dm:409	ckey	yes	full	global
 proc	/	get_strippable_alternate_action_internals	code/modules/mob/living/carbon/human/human_stripping.dm:278	item,source	yes	full	global
 proc	/	get_swarm_path_to	code/__HELPERS/paths/path.dm:50	requester,end,max_distance,mintargetdist,age,access,simulated_only,exclude,skip_first	no	-	global
 proc	/	get_teleport_loc	code/__HELPERS/turfs.dm:2	location,target,distance,density_check,closed_turf_check,errorx,errory,eoffsetx,eoffsety	yes	full	global
@@ -998,7 +998,7 @@ proc	/	load_map_config	code/datums/map_config.dm:94	filename,directory,error_if_
 proc	/	load_new_z_level	code/modules/mapping/map_template.dm:233	file,name,secret	yes	full	global
 proc	/	load_photo_from_disk	code/modules/photography/_pictures.dm:114	id,location	no	-	global
 proc	/	load_picture_from_disk	code/modules/photography/_pictures.dm:120	id	no	-	global
-proc	/	load_poll_data	code/modules/admin/poll_management.dm:694		no	-	global
+proc	/	load_poll_data	code/modules/admin/poll_management.dm:694		yes	full	global
 proc	/	load_strings_file	code/__HELPERS/_string_lists.dm:36	filepath,directory	yes	full	global
 proc	/	load_whitelist	code/modules/admin/whitelist.dm:5		no	-	global
 proc	/	loadout_list_to_datums	code/modules/loadout/loadout_helpers.dm:66	loadout_list	no	-	global
@@ -1459,7 +1459,7 @@ proc	/	starts_with_any	code/__HELPERS/text.dm:1239	input_text,beginnings	no	-	gl
 proc	/	stat_tracking_export_to_csv_later	code/__HELPERS/stat_tracking.dm:31	filename,costs,counts	no	-	global
 proc	/	stat_tracking_export_to_json_later	code/__HELPERS/stat_tracking.dm:17	filename,costs,counts	no	-	global
 proc	/	station_name	code/__HELPERS/names.dm:87		yes	full	global
-proc	/	sticky_banned_ckeys	code/modules/admin/stickyban.dm:399		no	-	global
+proc	/	sticky_banned_ckeys	code/modules/admin/stickyban.dm:399		yes	full	global
 proc	/	stickyban2list	code/modules/admin/stickyban.dm:436	ban,strictdb	no	-	global
 proc	/	stifled	code/modules/mob/mob_helpers.dm:123	phrase,definitive_limit	yes	full	global
 proc	/	stop_broadcasting_network	code/game/machinery/computer/telescreen.dm:187	camera_net,announcement	yes	full	global
@@ -2782,10 +2782,10 @@ proc	/datum/controller/global_vars	InitGlobalmarker_beacon_colors	code/modules/m
 proc	/datum/controller/global_vars	InitGlobaltotal_extraction_beacons	code/modules/mining/fulton.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsand_recipes	code/modules/mining/ores_coins.dm:136		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballatejoin_menu	code/modules/mob/dead/new_player/latejoin_menu.dm:5		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalpolls	code/modules/mob/dead/new_player/poll.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalpolls	code/modules/mob/dead/new_player/poll.dm:4		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalpoll_options	code/modules/mob/dead/new_player/poll.dm:7		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalpoll_options	code/modules/mob/dead/new_player/poll.dm:8		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalpolls	code/modules/mob/dead/new_player/poll.dm:3		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalpolls	code/modules/mob/dead/new_player/poll.dm:4		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalpoll_options	code/modules/mob/dead/new_player/poll.dm:7		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalpoll_options	code/modules/mob/dead/new_player/poll.dm:8		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalghost_menu	code/modules/mob/dead/observer/ghost_menu.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalghost_images_default	code/modules/mob/dead/observer/observer.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalghost_images_simple	code/modules/mob/dead/observer/observer.dm:2		yes	full	proc root
@@ -4488,18 +4488,18 @@ type	/datum/admin_verb/pause_camera_updates	/datum/admin_verb	code/controllers/s
 proc	/datum/admin_verb/pause_camera_updates	__avd_do_verb	code/controllers/subsystem/cameras.dm:336	user,structured_args	no	-	proc
 type	/datum/admin_verb/check_bomb_impacts	/datum/admin_verb	code/controllers/subsystem/explosions.dm:89	inert	datum_admin_verb_check_bomb_impacts	0	0
 proc	/datum/admin_verb/check_bomb_impacts	__avd_do_verb	code/controllers/subsystem/explosions.dm:89	user,structured_args	no	-	proc
-type	/datum/admin_verb/ipintel_allow	/datum/admin_verb	code/controllers/subsystem/ipintel.dm:198	inert	datum_admin_verb_ipintel_allow	0	0
-proc	/datum/admin_verb/ipintel_allow	__avd_do_verb	code/controllers/subsystem/ipintel.dm:198	user,structured_args	no	-	proc
-type	/datum/admin_verb/ipintel_revoke	/datum/admin_verb	code/controllers/subsystem/ipintel.dm:223	inert	datum_admin_verb_ipintel_revoke	0	0
-proc	/datum/admin_verb/ipintel_revoke	__avd_do_verb	code/controllers/subsystem/ipintel.dm:223	user,structured_args	no	-	proc
+type	/datum/admin_verb/ipintel_allow	/datum/admin_verb	code/controllers/subsystem/ipintel.dm:198	live	datum_admin_verb_ipintel_allow	1	0
+proc	/datum/admin_verb/ipintel_allow	__avd_do_verb	code/controllers/subsystem/ipintel.dm:198	user,structured_args	yes	full	proc
+type	/datum/admin_verb/ipintel_revoke	/datum/admin_verb	code/controllers/subsystem/ipintel.dm:223	live	datum_admin_verb_ipintel_revoke	1	0
+proc	/datum/admin_verb/ipintel_revoke	__avd_do_verb	code/controllers/subsystem/ipintel.dm:223	user,structured_args	yes	full	proc
 type	/datum/admin_verb/load_away_mission	/datum/admin_verb	code/controllers/subsystem/mapping.dm:602	live	datum_admin_verb_load_away_mission	1	0
 proc	/datum/admin_verb/load_away_mission	__avd_do_verb	code/controllers/subsystem/mapping.dm:602	user,structured_args	yes	full	proc
 type	/datum/admin_verb/dynamic_panel	/datum/admin_verb	code/controllers/subsystem/dynamic/dynamic_admin.dm:1	live	datum_admin_verb_dynamic_panel	1	0
 proc	/datum/admin_verb/dynamic_panel	__avd_do_verb	code/controllers/subsystem/dynamic/dynamic_admin.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/dynamic_tester	/datum/admin_verb	code/controllers/subsystem/dynamic/dynamic_testing.dm:3	live	datum_admin_verb_dynamic_tester	1	0
 proc	/datum/admin_verb/dynamic_tester	__avd_do_verb	code/controllers/subsystem/dynamic/dynamic_testing.dm:3	user,structured_args	yes	full	proc
-type	/datum/admin_verb/achievements_cleanup	/datum/admin_verb	code/datums/achievements/admin_panel.dm:70	inert	datum_admin_verb_achievements_cleanup	0	0
-proc	/datum/admin_verb/achievements_cleanup	__avd_do_verb	code/datums/achievements/admin_panel.dm:70	user,structured_args	no	-	proc
+type	/datum/admin_verb/achievements_cleanup	/datum/admin_verb	code/datums/achievements/admin_panel.dm:70	live	datum_admin_verb_achievements_cleanup	1	0
+proc	/datum/admin_verb/achievements_cleanup	__avd_do_verb	code/datums/achievements/admin_panel.dm:70	user,structured_args	yes	full	proc
 type	/datum/admin_verb/validate_puzzgrids	/datum/admin_verb	code/datums/components/puzzgrid.dm:283	inert	datum_admin_verb_validate_puzzgrids	0	0
 proc	/datum/admin_verb/validate_puzzgrids	__avd_do_verb	code/datums/components/puzzgrid.dm:283	user,structured_args	no	-	proc
 type	/datum/admin_verb/station_traits_panel	/datum/admin_verb	code/datums/station_traits/admin_panel.dm:1	live	datum_admin_verb_station_traits_panel	1	0
@@ -4548,8 +4548,8 @@ type	/datum/admin_verb/unban_panel	/datum/admin_verb	code/modules/admin/admin_ve
 proc	/datum/admin_verb/unban_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:156	user,structured_args	no	-	proc
 type	/datum/admin_verb/game_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:160	live	datum_admin_verb_game_panel	1	0
 proc	/datum/admin_verb/game_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:160	user,structured_args	yes	full	proc
-type	/datum/admin_verb/poll_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:164	inert	datum_admin_verb_poll_panel	0	0
-proc	/datum/admin_verb/poll_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:164	user,structured_args	no	-	proc
+type	/datum/admin_verb/poll_panel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:164	live	datum_admin_verb_poll_panel	1	0
+proc	/datum/admin_verb/poll_panel	__avd_do_verb	code/modules/admin/admin_verbs.dm:164	user,structured_args	yes	full	proc
 type	/datum/admin_verb/stealth	/datum/admin_verb	code/modules/admin/admin_verbs.dm:201	inert	datum_admin_verb_stealth	0	0
 proc	/datum/admin_verb/stealth	__avd_do_verb	code/modules/admin/admin_verbs.dm:201	user,structured_args	no	-	proc
 type	/datum/admin_verb/drop_bomb	/datum/admin_verb	code/modules/admin/admin_verbs.dm:247	live	datum_admin_verb_drop_bomb	1	0
@@ -4632,8 +4632,8 @@ type	/datum/admin_verb/painting_manager	/datum/admin_verb	code/modules/admin/pai
 proc	/datum/admin_verb/painting_manager	__avd_do_verb	code/modules/admin/painting_manager.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/edit_admin_permissions	/datum/admin_verb	code/modules/admin/permissionedit.dm:2	inert	datum_admin_verb_edit_admin_permissions	0	0
 proc	/datum/admin_verb/edit_admin_permissions	__avd_do_verb	code/modules/admin/permissionedit.dm:2	user,structured_args	no	-	proc
-type	/datum/admin_verb/panel_sticky_ban	/datum/admin_verb	code/modules/admin/stickyban.dm:484	inert	datum_admin_verb_panel_sticky_ban	0	0
-proc	/datum/admin_verb/panel_sticky_ban	__avd_do_verb	code/modules/admin/stickyban.dm:484	user,structured_args	no	-	proc
+type	/datum/admin_verb/panel_sticky_ban	/datum/admin_verb	code/modules/admin/stickyban.dm:484	live	datum_admin_verb_panel_sticky_ban	1	0
+proc	/datum/admin_verb/panel_sticky_ban	__avd_do_verb	code/modules/admin/stickyban.dm:484	user,structured_args	yes	full	proc
 type	/datum/admin_verb/display_tags	/datum/admin_verb	code/modules/admin/tag.dm:55	live	datum_admin_verb_display_tags	1	0
 proc	/datum/admin_verb/display_tags	__avd_do_verb	code/modules/admin/tag.dm:55	user,structured_args	yes	full	proc
 type	/datum/admin_verb/trophy_manager	/datum/admin_verb	code/modules/admin/trophy_manager.dm:1	live	datum_admin_verb_trophy_manager	1	0
@@ -9452,7 +9452,7 @@ proc	/datum/db_query	ErrorMsg	code/controllers/subsystem/dbcore.dm:694		no	-	pro
 proc	/datum/db_query	Close	code/controllers/subsystem/dbcore.dm:697		no	-	proc root
 type	/datum/qdel_item	/datum	code/controllers/subsystem/garbage.dm:326	base	datum_qdel_item	1	0
 proc	/datum/qdel_item	New	code/controllers/subsystem/garbage.dm:340	mytype	yes	full	proc
-type	/datum/ip_intel	/datum	code/controllers/subsystem/ipintel.dm:15	live	datum_ip_intel	0	0
+type	/datum/ip_intel	/datum	code/controllers/subsystem/ipintel.dm:15	live	datum_ip_intel	1	0
 type	/datum/map_config	/datum	code/datums/map_config.dm:8	live	datum_map_config	1	0
 proc	/datum/map_config	return_map_name	code/controllers/subsystem/mapping.dm:974	webmap_included	yes	full	proc root
 proc	/datum/map_config	LoadConfig	code/datums/map_config.dm:120	filename,error_if_missing	yes	full	proc root
@@ -10554,12 +10554,12 @@ proc	/datum/hotkeys_help	ui_data	code/datums/hotkeys_help.dm:23	user	no	-	proc
 type	/datum/http_request	/datum	code/datums/http.dm:2	inert	datum_http_request	1	0
 proc	/datum/http_request	prepare	code/datums/http.dm:17	method,url,body,headers,output_file,timeout_seconds	yes	full	proc root
 proc	/datum/http_request	fire_and_forget	code/datums/http.dm:30		yes	full	proc root
-proc	/datum/http_request	execute_blocking	code/datums/http.dm:35		no	-	proc root
+proc	/datum/http_request	execute_blocking	code/datums/http.dm:35		yes	full	proc root
 proc	/datum/http_request	begin_async	code/datums/http.dm:38		no	-	proc root
 proc	/datum/http_request	build_options	code/datums/http.dm:50		yes	full	proc root
 proc	/datum/http_request	is_complete	code/datums/http.dm:57		no	-	proc root
-proc	/datum/http_request	into_response	code/datums/http.dm:73		no	-	proc root
-type	/datum/http_response	/datum	code/datums/http.dm:88	inert	datum_http_response	0	0
+proc	/datum/http_request	into_response	code/datums/http.dm:73		yes	full	proc root
+type	/datum/http_response	/datum	code/datums/http.dm:88	inert	datum_http_response	1	0
 proc	/datum/http_response	serialize_list	code/datums/http.dm:95	options,semvers	no	-	proc
 type	/datum/atom_hud	/datum	code/datums/hud.dm:48	base	datum_atom_hud	1	0
 proc	/datum/atom_hud	New	code/datums/hud.dm:76		yes	full	proc
@@ -12525,14 +12525,14 @@ type	/datum/award/score/hardcore_random	/datum/award/score	code/datums/achieveme
 type	/datum/award/score/maintenance_pill	/datum/award/score	code/datums/achievements/misc_scores.dm:9	inert	datum_award_score_maintenance_pill	0	0
 type	/datum/award/score/intento_score	/datum/award/score	code/datums/achievements/misc_scores.dm:15	inert	datum_award_score_intento_score	0	0
 type	/datum/award/score/style_score	/datum/award/score	code/datums/achievements/misc_scores.dm:21	inert	datum_award_score_style_score	0	0
-type	/datum/achievement_admin_panel	/datum	code/datums/achievements/admin_panel.dm:3	inert	datum_achievement_admin_panel	0	0
-proc	/datum/achievement_admin_panel	reload_data	code/datums/achievements/admin_panel.dm:5		no	-	proc root
-proc	/datum/achievement_admin_panel	ui_data	code/datums/achievements/admin_panel.dm:10		no	-	proc
-proc	/datum/achievement_admin_panel	ui_state	code/datums/achievements/admin_panel.dm:22	user	no	-	proc
-proc	/datum/achievement_admin_panel	ui_interact	code/datums/achievements/admin_panel.dm:25	user,ui	no	-	proc
-proc	/datum/achievement_admin_panel	ui_act	code/datums/achievements/admin_panel.dm:31	action,params,ui,state	no	-	proc
-proc	/datum/achievement_admin_panel	cleanup_outdated_achievement	code/datums/achievements/admin_panel.dm:49	achievement_key	no	-	proc root
-proc	/datum/achievement_admin_panel	archive_achievement	code/datums/achievements/admin_panel.dm:60	achievement_key	no	-	proc root
+type	/datum/achievement_admin_panel	/datum	code/datums/achievements/admin_panel.dm:3	live	datum_achievement_admin_panel	1	0
+proc	/datum/achievement_admin_panel	reload_data	code/datums/achievements/admin_panel.dm:5		yes	full	proc root
+proc	/datum/achievement_admin_panel	ui_data	code/datums/achievements/admin_panel.dm:10		yes	full	proc
+proc	/datum/achievement_admin_panel	ui_state	code/datums/achievements/admin_panel.dm:22	user	yes	full	proc
+proc	/datum/achievement_admin_panel	ui_interact	code/datums/achievements/admin_panel.dm:25	user,ui	yes	full	proc
+proc	/datum/achievement_admin_panel	ui_act	code/datums/achievements/admin_panel.dm:31	action,params,ui,state	yes	full	proc
+proc	/datum/achievement_admin_panel	cleanup_outdated_achievement	code/datums/achievements/admin_panel.dm:49	achievement_key	yes	full	proc root
+proc	/datum/achievement_admin_panel	archive_achievement	code/datums/achievements/admin_panel.dm:60	achievement_key	yes	full	proc root
 type	/datum/status_effect	/datum	code/datums/status_effects/_status_effect.dm:5	base	datum_status_effect	1	0
 proc	/datum/status_effect	New	code/datums/status_effects/_status_effect.dm:38	arguments	yes	full	proc
 proc	/datum/status_effect	on_creation	code/datums/status_effects/_status_effect.dm:44	new_owner	yes	full	proc root
@@ -33270,11 +33270,11 @@ proc	/datum/admins	remove_rank	code/modules/admin/permissionedit.dm:922	admin_ra
 proc	/datum/admins	change_rank	code/modules/admin/permissionedit.dm:1015	admin_rank	no	-	proc root
 proc	/datum/admins	sync_lastadminrank	code/modules/admin/permissionedit.dm:1201	admin_ckey,admin_key,target_holder	no	-	proc root
 proc	/datum/admins	player_panel_new	code/modules/admin/player_panel.dm:1		yes	full	proc root
-proc	/datum/admins	poll_list_panel	code/modules/admin/poll_management.dm:73		no	-	proc root
-proc	/datum/admins	poll_management_panel	code/modules/admin/poll_management.dm:97	poll	no	-	proc root
-proc	/datum/admins	poll_parse_href	code/modules/admin/poll_management.dm:243	href_list,poll	no	-	proc root
-proc	/datum/admins	poll_option_panel	code/modules/admin/poll_management.dm:482	poll,option	no	-	proc root
-proc	/datum/admins	poll_option_parse_href	code/modules/admin/poll_management.dm:540	href_list,poll,option	no	-	proc root
+proc	/datum/admins	poll_list_panel	code/modules/admin/poll_management.dm:73		yes	full	proc root
+proc	/datum/admins	poll_management_panel	code/modules/admin/poll_management.dm:97	poll	yes	full	proc root
+proc	/datum/admins	poll_parse_href	code/modules/admin/poll_management.dm:243	href_list,poll	yes	full	proc root
+proc	/datum/admins	poll_option_panel	code/modules/admin/poll_management.dm:482	poll,option	yes	full	proc root
+proc	/datum/admins	poll_option_parse_href	code/modules/admin/poll_management.dm:540	href_list,poll,option	yes	full	proc root
 proc	/datum/admins	ban_panel	code/modules/admin/sql_ban_system.dm:187	player_key,player_ip,player_cid,role,duration,applies_to_admins,reason,edit_id,page,admin_key	no	-	proc root
 proc	/datum/admins	ban_parse_href	code/modules/admin/sql_ban_system.dm:427	href_list	no	-	proc root
 proc	/datum/admins	create_ban	code/modules/admin/sql_ban_system.dm:549	player_key,ip_check,player_ip,cid_check,player_cid,use_last_connection,applies_to_admins,duration,interval,severity,reason,roles_to_ban	no	-	proc root
@@ -33286,9 +33286,9 @@ proc	/datum/admins	ban_log	code/modules/admin/sql_ban_system.dm:993	ban_id	no	-	
 proc	/datum/admins	ban_target_string	code/modules/admin/sql_ban_system.dm:1012	player_key,player_ip,player_cid	no	-	proc root
 proc	/datum/admins	can_place_additional_admin_ban	code/modules/admin/sql_ban_system.dm:1037	admin_ckey	no	-	proc root
 proc	/datum/admins	notify_all_banned_players	code/modules/admin/sql_ban_system.dm:1079	banned_player_ckey,banned_player_ip,banned_player_cid,banned_player_message,banned_other_message,kick_banned_players,applies_to_admins	no	-	proc root
-proc	/datum/admins	stickyban	code/modules/admin/stickyban.dm:1	action,data	no	-	proc root
-proc	/datum/admins	stickyban_gethtml	code/modules/admin/stickyban.dm:345	ckey	no	-	proc root
-proc	/datum/admins	stickyban_show	code/modules/admin/stickyban.dm:378		no	-	proc root
+proc	/datum/admins	stickyban	code/modules/admin/stickyban.dm:1	action,data	yes	full	proc root
+proc	/datum/admins	stickyban_gethtml	code/modules/admin/stickyban.dm:345	ckey	yes	full	proc root
+proc	/datum/admins	stickyban_show	code/modules/admin/stickyban.dm:378		yes	full	proc root
 proc	/datum/admins	add_tagged_datum	code/modules/admin/tag.dm:7	target_datum	yes	full	proc root
 proc	/datum/admins	handle_tagged_del	code/modules/admin/tag.dm:20	source	yes	full	proc root
 proc	/datum/admins	remove_tagged_datum	code/modules/admin/tag.dm:34	target_datum,silent	yes	full	proc root
@@ -33428,18 +33428,18 @@ proc	/datum/paintings_manager	ui_interact	code/modules/admin/painting_manager.dm
 proc	/datum/paintings_manager	ui_assets	code/modules/admin/painting_manager.dm:17	user	yes	full	proc
 proc	/datum/paintings_manager	ui_data	code/modules/admin/painting_manager.dm:22	user	yes	full	proc
 proc	/datum/paintings_manager	ui_act	code/modules/admin/painting_manager.dm:26	action,params,ui,state	yes	full	proc
-type	/datum/poll_question	/datum	code/modules/admin/poll_management.dm:9	inert	datum_poll_question	0	0
-proc	/datum/poll_question	New	code/modules/admin/poll_management.dm:324	id,polltype,starttime,endtime,question,subtitle,adminonly,multiplechoiceoptions,dontshow,allow_revoting,vote_count,creator,future,dbload	no	-	proc
-proc	/datum/poll_question	Destroy	code/modules/admin/poll_management.dm:341		no	-	proc
-proc	/datum/poll_question	delete_poll	code/modules/admin/poll_management.dm:352		no	-	proc root
-proc	/datum/poll_question	save_poll_data	code/modules/admin/poll_management.dm:381	clear_votes	no	-	proc root
-proc	/datum/poll_question	save_all_options	code/modules/admin/poll_management.dm:446		no	-	proc root
-proc	/datum/poll_question	clear_poll_votes	code/modules/admin/poll_management.dm:458		no	-	proc root
-type	/datum/poll_option	/datum	code/modules/admin/poll_management.dm:51	inert	datum_poll_option	0	0
-proc	/datum/poll_option	New	code/modules/admin/poll_management.dm:614	id,text,minval,maxval,descmin,descmid,descmax,default_percentage_calc	no	-	proc
-proc	/datum/poll_option	Destroy	code/modules/admin/poll_management.dm:625		no	-	proc
-proc	/datum/poll_option	save_option	code/modules/admin/poll_management.dm:638		no	-	proc root
-proc	/datum/poll_option	delete_option	code/modules/admin/poll_management.dm:672		no	-	proc root
+type	/datum/poll_question	/datum	code/modules/admin/poll_management.dm:9	live	datum_poll_question	1	0
+proc	/datum/poll_question	New	code/modules/admin/poll_management.dm:324	id,polltype,starttime,endtime,question,subtitle,adminonly,multiplechoiceoptions,dontshow,allow_revoting,vote_count,creator,future,dbload	yes	full	proc
+proc	/datum/poll_question	Destroy	code/modules/admin/poll_management.dm:341		yes	full	proc
+proc	/datum/poll_question	delete_poll	code/modules/admin/poll_management.dm:352		yes	full	proc root
+proc	/datum/poll_question	save_poll_data	code/modules/admin/poll_management.dm:381	clear_votes	yes	full	proc root
+proc	/datum/poll_question	save_all_options	code/modules/admin/poll_management.dm:446		yes	full	proc root
+proc	/datum/poll_question	clear_poll_votes	code/modules/admin/poll_management.dm:458		yes	full	proc root
+type	/datum/poll_option	/datum	code/modules/admin/poll_management.dm:51	live	datum_poll_option	1	0
+proc	/datum/poll_option	New	code/modules/admin/poll_management.dm:614	id,text,minval,maxval,descmin,descmid,descmax,default_percentage_calc	yes	full	proc
+proc	/datum/poll_option	Destroy	code/modules/admin/poll_management.dm:625		yes	full	proc
+proc	/datum/poll_option	save_option	code/modules/admin/poll_management.dm:638		yes	full	proc root
+proc	/datum/poll_option	delete_option	code/modules/admin/poll_management.dm:672		yes	full	proc root
 type	/datum/skill_panel	/datum	code/modules/admin/skill_panel.dm:2	live	datum_skill_panel	1	0
 proc	/datum/skill_panel	New	code/modules/admin/skill_panel.dm:5	user,mind	yes	full	proc
 proc	/datum/skill_panel	ui_state	code/modules/admin/skill_panel.dm:14	user	yes	full	proc
@@ -43994,9 +43994,9 @@ proc	/datum/lobby_menu	get_countdown_text	code/modules/lobby_menu/lobby_menu.dm:
 proc	/datum/lobby_menu	get_station_traits	code/modules/lobby_menu/lobby_menu.dm:209		yes	full	proc root
 proc	/datum/lobby_menu	send_init	code/modules/lobby_menu/lobby_menu.dm:224		yes	full	proc root
 proc	/datum/lobby_menu	on_assets_ready	code/modules/lobby_menu/lobby_menu.dm:263	source	no	-	proc root
-proc	/datum/lobby_menu	check_new_polls	code/modules/lobby_menu/lobby_menu.dm:270		no	-	proc root
+proc	/datum/lobby_menu	check_new_polls	code/modules/lobby_menu/lobby_menu.dm:270		yes	full	proc root
 proc	/datum/lobby_menu	send_update	code/modules/lobby_menu/lobby_menu.dm:305	data	yes	full	proc root
-proc	/datum/lobby_menu	on_message	code/modules/lobby_menu/lobby_menu.dm:308	type,payload,href_list	yes	partial	proc root
+proc	/datum/lobby_menu	on_message	code/modules/lobby_menu/lobby_menu.dm:308	type,payload,href_list	yes	full	proc root
 type	/datum/log_category	/datum	code/modules/logging/log_category.dm:4	base	datum_log_category	1	0
 proc	/datum/log_category	can_vv_get	code/modules/logging/log_category.dm:36	var_name	yes	full	proc
 proc	/datum/log_category	vv_edit_var	code/modules/logging/log_category.dm:36	var_name,var_value	yes	full	proc
@@ -45737,7 +45737,7 @@ proc	/datum/latejoin_menu	scream_at_player	code/modules/mob/dead/new_player/late
 proc	/datum/latejoin_menu	ui_data	code/modules/mob/dead/new_player/latejoin_menu.dm:41	user	yes	full	proc
 proc	/datum/latejoin_menu	ui_static_data	code/modules/mob/dead/new_player/latejoin_menu.dm:98	user	yes	full	proc
 proc	/datum/latejoin_menu	ui_state	code/modules/mob/dead/new_player/latejoin_menu.dm:126	user	yes	full	proc
-proc	/datum/latejoin_menu	ui_act	code/modules/mob/dead/new_player/latejoin_menu.dm:129	action,params,ui,state	yes	partial	proc
+proc	/datum/latejoin_menu	ui_act	code/modules/mob/dead/new_player/latejoin_menu.dm:129	action,params,ui,state	yes	full	proc
 proc	/datum/latejoin_menu	get_random_job	code/modules/mob/dead/new_player/latejoin_menu.dm:190	owner	yes	full	proc root
 type	/datum/ghost_menu	/datum	code/modules/mob/dead/observer/ghost_menu.dm:5	live	datum_ghost_menu	1	0
 proc	/datum/ghost_menu	ui_state	code/modules/mob/dead/observer/ghost_menu.dm:5	user	yes	full	proc
@@ -56373,7 +56373,7 @@ proc	/mob/dead/new_player	Initialize	code/modules/mob/dead/new_player/new_player
 proc	/mob/dead/new_player	Destroy	code/modules/mob/dead/new_player/new_player.dm:36		yes	full	proc
 proc	/mob/dead/new_player	mob_negates_gravity	code/modules/mob/dead/new_player/new_player.dm:41		yes	full	proc
 proc	/mob/dead/new_player	prepare_huds	code/modules/mob/dead/new_player/new_player.dm:44		yes	full	proc
-proc	/mob/dead/new_player	Topic	code/modules/mob/dead/new_player/new_player.dm:47	href,href_list	yes	partial	proc
+proc	/mob/dead/new_player	Topic	code/modules/mob/dead/new_player/new_player.dm:47	href,href_list	yes	full	proc
 proc	/mob/dead/new_player	is_ready_to_play	code/modules/mob/dead/new_player/new_player.dm:68		yes	full	proc root
 proc	/mob/dead/new_player	make_me_an_observer	code/modules/mob/dead/new_player/new_player.dm:72		yes	full	proc root
 proc	/mob/dead/new_player	IsJobUnavailable	code/modules/mob/dead/new_player/new_player.dm:135	rank,latejoin	yes	full	proc root
@@ -56386,19 +56386,19 @@ proc	/mob/dead/new_player	Move	code/modules/mob/dead/new_player/new_player.dm:32
 proc	/mob/dead/new_player	check_job_preferences	code/modules/mob/dead/new_player/new_player.dm:332	warn	yes	full	proc root
 proc	/mob/dead/new_player	register_for_interview	code/modules/mob/dead/new_player/new_player.dm:359		no	-	proc root
 proc	/mob/dead/new_player	auto_deadmin_on_ready_or_latejoin	code/modules/mob/dead/new_player/new_player.dm:378		yes	full	proc root
-proc	/mob/dead/new_player	handle_player_polling	code/modules/mob/dead/new_player/poll.dm:14		no	-	proc root
-proc	/mob/dead/new_player	poll_player	code/modules/mob/dead/new_player/poll.dm:29	poll	no	-	proc root
-proc	/mob/dead/new_player	poll_player_option	code/modules/mob/dead/new_player/poll.dm:53	poll	no	-	proc root
-proc	/mob/dead/new_player	poll_player_text	code/modules/mob/dead/new_player/poll.dm:97	poll	no	-	proc root
-proc	/mob/dead/new_player	poll_player_rating	code/modules/mob/dead/new_player/poll.dm:134	poll	no	-	proc root
-proc	/mob/dead/new_player	poll_player_multi	code/modules/mob/dead/new_player/poll.dm:189	poll	no	-	proc root
-proc	/mob/dead/new_player	poll_player_irv	code/modules/mob/dead/new_player/poll.dm:233	poll	no	-	proc root
-proc	/mob/dead/new_player	vote_on_poll_handler	code/modules/mob/dead/new_player/poll.dm:321	poll,href_list	no	-	proc root
-proc	/mob/dead/new_player	vote_on_poll_option	code/modules/mob/dead/new_player/poll.dm:388	poll,href_list,admin_rank,sql_poll_id,vote_id	no	-	proc root
-proc	/mob/dead/new_player	vote_on_poll_text	code/modules/mob/dead/new_player/poll.dm:420	href_list,admin_rank,sql_poll_id,vote_id	no	-	proc root
-proc	/mob/dead/new_player	vote_on_poll_rating	code/modules/mob/dead/new_player/poll.dm:452	poll,href_list,admin_rank,sql_poll_id	no	-	proc root
-proc	/mob/dead/new_player	vote_on_poll_multi	code/modules/mob/dead/new_player/poll.dm:495	poll,href_list,admin_rank,sql_poll_id	no	-	proc root
-proc	/mob/dead/new_player	vote_on_poll_irv	code/modules/mob/dead/new_player/poll.dm:542	poll,href_list,admin_rank,sql_poll_id	no	-	proc root
+proc	/mob/dead/new_player	handle_player_polling	code/modules/mob/dead/new_player/poll.dm:14		yes	full	proc root
+proc	/mob/dead/new_player	poll_player	code/modules/mob/dead/new_player/poll.dm:29	poll	yes	full	proc root
+proc	/mob/dead/new_player	poll_player_option	code/modules/mob/dead/new_player/poll.dm:53	poll	yes	full	proc root
+proc	/mob/dead/new_player	poll_player_text	code/modules/mob/dead/new_player/poll.dm:97	poll	yes	full	proc root
+proc	/mob/dead/new_player	poll_player_rating	code/modules/mob/dead/new_player/poll.dm:134	poll	yes	full	proc root
+proc	/mob/dead/new_player	poll_player_multi	code/modules/mob/dead/new_player/poll.dm:189	poll	yes	full	proc root
+proc	/mob/dead/new_player	poll_player_irv	code/modules/mob/dead/new_player/poll.dm:233	poll	yes	full	proc root
+proc	/mob/dead/new_player	vote_on_poll_handler	code/modules/mob/dead/new_player/poll.dm:321	poll,href_list	yes	full	proc root
+proc	/mob/dead/new_player	vote_on_poll_option	code/modules/mob/dead/new_player/poll.dm:388	poll,href_list,admin_rank,sql_poll_id,vote_id	yes	full	proc root
+proc	/mob/dead/new_player	vote_on_poll_text	code/modules/mob/dead/new_player/poll.dm:420	href_list,admin_rank,sql_poll_id,vote_id	yes	full	proc root
+proc	/mob/dead/new_player	vote_on_poll_rating	code/modules/mob/dead/new_player/poll.dm:452	poll,href_list,admin_rank,sql_poll_id	yes	full	proc root
+proc	/mob/dead/new_player	vote_on_poll_multi	code/modules/mob/dead/new_player/poll.dm:495	poll,href_list,admin_rank,sql_poll_id	yes	full	proc root
+proc	/mob/dead/new_player	vote_on_poll_irv	code/modules/mob/dead/new_player/poll.dm:542	poll,href_list,admin_rank,sql_poll_id	yes	full	proc root
 proc	/mob/dead/new_player	add_to_current_dead_players	code/modules/mob/mob_lists.dm:88		yes	full	proc
 type	/mob/eye	/mob	code/modules/mob/eye/eye.dm:3	live	mob_eye	1	0
 proc	/mob/eye	ghost	code/modules/mob/dead/observer/observer.dm:321		yes	full	verb root
@@ -111020,7 +111020,7 @@ proc	/client	__avd_dynamic_tester	code/controllers/subsystem/dynamic/dynamic_tes
 proc	/client	__avd_check_bomb_impacts	code/controllers/subsystem/explosions.dm:89		no	-	proc root
 proc	/client	__avd_ipintel_allow	code/controllers/subsystem/ipintel.dm:198		no	-	proc root
 proc	/client	__avd_ipintel_revoke	code/controllers/subsystem/ipintel.dm:223		no	-	proc root
-proc	/client	check_ip_intel	code/controllers/subsystem/ipintel.dm:240		no	-	proc root
+proc	/client	check_ip_intel	code/controllers/subsystem/ipintel.dm:240		yes	full	proc root
 proc	/client	__avd_load_away_mission	code/controllers/subsystem/mapping.dm:602		no	-	proc root
 proc	/client	__gvb_checkachievements	code/datums/achievements/_achievement_data.dm:132	structured_args	no	-	proc root
 proc	/client	checkachievements	code/datums/achievements/_achievement_data.dm:132		no	-	verb root

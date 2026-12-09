@@ -3125,16 +3125,6 @@ public partial class datum_db_query : datum
     public DmList item; // tg: code/controllers/subsystem/dbcore.dm:573
 }
 
-// tg: code/controllers/subsystem/ipintel.dm:15
-[DmPath("/datum/ip_intel"), DmGeneratedOnly]
-public partial class datum_ip_intel : datum
-{
-    public object query_status; // tg: code/controllers/subsystem/ipintel.dm:15
-    public Type result; // tg: code/controllers/subsystem/ipintel.dm:16
-    public object address; // tg: code/controllers/subsystem/ipintel.dm:17
-    public object date; // tg: code/controllers/subsystem/ipintel.dm:18
-}
-
 // tg: code/datums/map_config.dm:8 (the var block of a hand-written class)
 [DmPath("/datum/map_config")]
 public partial class datum_map_config
@@ -6506,16 +6496,9 @@ public partial class datum_http_request
     public object _raw_response; // tg: code/datums/http.dm:15
 }
 
-// tg: code/datums/http.dm:88
-[DmPath("/datum/http_response"), DmGeneratedOnly, DmInert]
-public partial class datum_http_response : datum
-{
-    public object status_code; // tg: code/datums/http.dm:88
-    public object body; // tg: code/datums/http.dm:89
-    public DmList headers; // tg: code/datums/http.dm:90
-    public float errored = 0; // tg: code/datums/http.dm:92
-    public object error; // tg: code/datums/http.dm:93
-}
+// tg: code/datums/http.dm:88 (the vars the hand-written class does not declare)
+[DmInert]
+public partial class datum_http_response { }
 
 // tg: code/datums/hud.dm:48 (the var block of a hand-written class)
 public partial class datum_atom_hud
@@ -8221,13 +8204,6 @@ public partial class datum_threed_sound : datum
         base.dm_init_vars();
         listeners = Dm.list(); // tg: code/datums/3d_sounds/_3d_sound.dm:13
     }
-}
-
-// tg: code/datums/achievements/admin_panel.dm:3
-[DmPath("/datum/achievement_admin_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_achievement_admin_panel : datum
-{
-    public DmList orphaned_keys; // tg: code/datums/achievements/admin_panel.dm:3
 }
 
 // tg: code/datums/ai/bt_viewer.dm:5 (the var block of a hand-written class)
@@ -28091,51 +28067,6 @@ public partial class datum_outfit_manager { }
 // tg: code/modules/admin/painting_manager.dm:8 (the var block of a hand-written class)
 [DmPath("/datum/paintings_manager")]
 public partial class datum_paintings_manager { }
-
-// tg: code/modules/admin/poll_management.dm:9
-[DmPath("/datum/poll_question"), DmGeneratedOnly, DmInert]
-public partial class datum_poll_question : datum
-{
-    public DmList options; // tg: code/modules/admin/poll_management.dm:9
-    public object poll_id; // tg: code/modules/admin/poll_management.dm:11
-    public object poll_type; // tg: code/modules/admin/poll_management.dm:13
-    public object poll_votes; // tg: code/modules/admin/poll_management.dm:15
-    public object created_by; // tg: code/modules/admin/poll_management.dm:17
-    public object start_datetime; // tg: code/modules/admin/poll_management.dm:19
-    public object end_datetime; // tg: code/modules/admin/poll_management.dm:21
-    public object question; // tg: code/modules/admin/poll_management.dm:23
-    public object subtitle; // tg: code/modules/admin/poll_management.dm:25
-    public object admin_only; // tg: code/modules/admin/poll_management.dm:27
-    public object options_allowed; // tg: code/modules/admin/poll_management.dm:29
-    public object dont_show; // tg: code/modules/admin/poll_management.dm:31
-    public object allow_revoting; // tg: code/modules/admin/poll_management.dm:33
-    public float edit_ready = 0; // tg: code/modules/admin/poll_management.dm:35
-    public object duration; // tg: code/modules/admin/poll_management.dm:37
-    public object interval; // tg: code/modules/admin/poll_management.dm:39
-    public object future_poll; // tg: code/modules/admin/poll_management.dm:41
-
-    // tg: code/modules/admin/poll_management.dm:9
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        options = Dm.list(); // tg: code/modules/admin/poll_management.dm:9
-    }
-}
-
-// tg: code/modules/admin/poll_management.dm:51
-[DmPath("/datum/poll_option"), DmGeneratedOnly, DmInert]
-public partial class datum_poll_option : datum
-{
-    public datum_poll_question parent_poll; // tg: code/modules/admin/poll_management.dm:51
-    public object option_id; // tg: code/modules/admin/poll_management.dm:53
-    public object text; // tg: code/modules/admin/poll_management.dm:55
-    public object min_val; // tg: code/modules/admin/poll_management.dm:57
-    public object max_val; // tg: code/modules/admin/poll_management.dm:59
-    public string desc_min = ""; // tg: code/modules/admin/poll_management.dm:61
-    public string desc_mid = ""; // tg: code/modules/admin/poll_management.dm:63
-    public string desc_max = ""; // tg: code/modules/admin/poll_management.dm:65
-    public object default_percentage_calc; // tg: code/modules/admin/poll_management.dm:67
-}
 
 // tg: code/modules/admin/skill_panel.dm:2 (the var block of a hand-written class)
 [DmPath("/datum/skill_panel")]

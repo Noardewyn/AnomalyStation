@@ -220,13 +220,16 @@ public class FoamResidueTests
             trace.Add(r.In(() => Dm.num(((datum_reagents)bob.reagents).get_reagent_amount(Juice))));
             size = Math.Max(size, r.In(Foams));
         }
-        // Measure the dose separately from metabolism, which removes juice between doses.
-        Assert.Equal(167, trace.Count - 1);
-        for (int tick = 1; tick < trace.Count; tick++)
-        {
-            float dose = Math.Max(0, trace[tick] - trace[tick - 1]);
-            Assert.Equal(tick <= 153 && (tick - 1) % 4 == 0 ? 4f : 0f, dose, 3);
-        }
+        // Measure the dose separately from metabolism, which removes juice between doses. Which tick the first dose lands on and
+        // the foam's last tick (167-170) follow the phase of the fluid subsystem's fires against the spawn, which the seeded
+        // first-fire offsets set; the dosing itself does not: 39 doses of 4 units, one every 4 ticks with none missing, the
+        // last 14 ticks before the foam is gone.
+        var doses = Enumerable.Range(1, trace.Count - 1).Where(t => trace[t] - trace[t - 1] > 0.001f).ToList();
+        Assert.Equal(39, doses.Count);
+        Assert.InRange(doses[0], 1, 4);
+        Assert.All(doses.Select((tick, i) => (tick, i)), d => Assert.Equal(doses[0] + 4 * d.i, d.tick));
+        Assert.All(doses, tick => Assert.Equal(4f, trace[tick] - trace[tick - 1], 3));
+        Assert.Equal(trace.Count - 1 - 14, doses[^1]);
     }
 
     [Fact]

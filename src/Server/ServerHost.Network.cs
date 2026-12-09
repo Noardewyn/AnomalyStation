@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using System.Threading.Tasks;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Motion;
 using Anomaly.Net;
@@ -76,7 +77,7 @@ public sealed partial class ServerHost
         }
 
         string ckey = Dm.ckey(name);
-        // M10 slice I: tg's world/IsBanned, a server ban of the key or the address
+        // tg's world/IsBanned, a server ban of the key or the address; the sticky bans are matched once the connection is accepted
         string address = AddressOf(request.RemoteEndPoint);
         if (BanRefusal(ckey, address) is string banned)
         {
@@ -93,6 +94,7 @@ public sealed partial class ServerHost
             _players[ckey] = player;
         }
         string key = name;
+        PlayerRecord created = null;
         if (player == null)
         {
             if (login == null && !hello.ReconnectToken.IsNone)
@@ -105,7 +107,7 @@ public sealed partial class ServerHost
                 Reject(request, DisconnectReason.ServerFull, "The server is full.");
                 return;
             }
-            player = new PlayerRecord(key, _newToken());
+            player = created = new PlayerRecord(key, _newToken());
             _players[ckey] = player;
         }
         else
@@ -128,9 +130,7 @@ public sealed partial class ServerHost
                 Reject(request, DisconnectReason.LoginRequired, "This server takes players through the launcher.");
                 return;
             }
-            if (live != null)
-                CloseSession(live, DisconnectReason.Replaced, "A newer connection took this session over.");
-            else if (LiveSessionCount() >= _config.MaxPlayers)
+            if (live == null && LiveSessionCount() >= _config.MaxPlayers)
             {
                 Reject(request, DisconnectReason.ServerFull, "The server is full.");
                 return;
@@ -139,6 +139,20 @@ public sealed partial class ServerHost
         }
 
         IConnection connection = request.Accept();
+        // The sticky bans match and record only now: the key has passed its checks and the address is the one that answered the handshake,
+        // so a forged Hello cannot make a ban catch a key or an address, or count toward its rogue limit.
+        if (StickyBanRefusal(ckey, address) is string sticky)
+        {
+            if (created != null)
+                _players.Remove(ckey);
+            _rejectedRequests++;
+            if (_rejectLinesThisWindow++ < 10)
+                _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"refused a connection at tick {World.Tick}: {DisconnectReason.Banned} (sticky ban)"));
+            connection.Disconnect(_codec.Encode(new DisconnectInfo(DisconnectReason.Banned, Truncate(sticky, Limits.MaxDisconnectTextBytes))));
+            return;
+        }
+        if (live != null)
+            CloseSession(live, DisconnectReason.Replaced, "A newer connection took this session over.");
         if (login != null)
         {
             player.LoggedIn = true;
@@ -153,7 +167,11 @@ public sealed partial class ServerHost
         AddSession(session);
         _byConnection[connection.Id] = session;
         _sessionsServed++;
-        _queue.Enqueue(new QueuedCommand(World.Tick + 1, session.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, key, WaitsForLoad: session.WaitsForLoad));
+        Task lookup = IpIntelLookup(ckey, address); // the join waits for the VPN lookup, if one is needed
+        if (lookup == null)
+            _queue.Enqueue(new QueuedCommand(World.Tick + 1, session.Ordinal, QueuedCommand.JoinSeq, CommandKind.Join, key, WaitsForLoad: session.WaitsForLoad));
+        else
+            _pendingJoins.Add((session, key, lookup));
         _out.WriteLine(string.Create(CultureInfo.InvariantCulture,
             $"join #{session.Ordinal} {key}{(live != null ? " (replaces #" + live.Ordinal.ToString(CultureInfo.InvariantCulture) + ")" : "")} at tick {World.Tick}"));
     }

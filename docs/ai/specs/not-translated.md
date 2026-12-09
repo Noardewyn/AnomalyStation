@@ -31,7 +31,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/controllers/configuration/configuration.dm:327` | `LoadMOTD`: the message of the day | `/datum/controller/configuration/proc/Load` (`configuration.dm:110`) | M9 (client login) | `controllers/configuration/configuration.cs` |
 | `code/controllers/configuration/configuration.dm:378` | `loadmaplist`: the map rotation list and its map configs (`maps.txt`) | `Load` (`configuration.dm:109`) | M10 (the map vote and rotation; M3 loads the host's selected map, D108) | `controllers/configuration/configuration.cs` |
 | `code/controllers/configuration/configuration.dm:443` | `LoadChatFilter`: the IC/OOC word filter (needs `/regex`) | `Load` (`configuration.dm:112`) | M9 (chat) | `controllers/configuration/configuration.cs` |
-| `code/game/world.dm:163` | `ConfigLoaded`: `load_poll_data()`, the player polls (database) | `ConfigLoaded` | M10 | `game/world.cs` |
 | `code/game/world.dm:263` | `SetupLogs`: `log_runtime(GLOB.revdata.get_log_message())`, the commit info for the runtime log (`/datum/getrev`) | `SetupLogs` | M10 | `game/world.cs` |
 | `code/controllers/subsystem/air.dm:217` | `fire`: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10) | `fire` | M10 (tgui) | `controllers/subsystem/air.cs` |
 | `code/modules/tgui/external.dm:107` | `/datum/ui_act` "change_ui_state": writes the tgui layout preference (the preferences are not translated: a window's layout choice is not kept) | any window's layout toggle (no translated interface has one) | M9 (the preferences) | `modules/tgui/external.cs` |
@@ -56,7 +55,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/client/client_procs.dm:274` | client/New: the browser options (winset), the stat panel window and its subscription, the tgui chat panel (tgui say is made, M9 slice A; the command bar spy has no command bar) | `ClientSeam.Connect` (BYOND runs `client/New` for a connecting player) | M9-M10 (the 3D client's own UI; the BYOND skin and tgui never, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:288` | client/New: `GLOB.interviews.client_login`, `GLOB.requests.client_login` (the tickets' `ClientLogin` is translated, M10x slice G6) | `client/New` | M10 (admin tooling) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:303` | client/New: the verbs that show the last round-end reports (`ASSIGN_GAME_VERB`) | `client/New` | M10 (verbs, the round end) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:395` | client/New: the sticky ban admin exemptions (`GLOB.stickybanadminexemptions`, `restore_stickybans`) | `client/New` | M10 (bans) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:423` | client/New: the stat panel's initialization and its 30 s load check (`check_panel_loaded`), the DPI query (`acquire_dpi`), the tgui chat panel and the escape and lobby menus (tgui say is initialized, M9 slice A) | `client/New` | M9-M10 (the 3D client's UI) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:462` | client/New: `winset(... ".configure graphics-hwmode on")` | `client/New` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:526` | client/New: `add_verbs_from_config` | `client/New` | M9-M10 (verbs) | `modules/client/client_procs.cs` |
@@ -1210,7 +1208,7 @@ Not translated, each recorded at its site:
 | What | Milestone | Where |
 |---|---|---|
 | the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
-| the polls, the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
+| the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
 | the other species features (the hair, facial hair, underwear and eyes, the character preview and the randomization buttons are ported, M10x slices D and E; the species page and the lizard's and felinid's features with gaps SP1, section 223), the loadout, the quirks, the other preference pages and the game preferences window | after M10 | `_preference.cs`, `preferences.cs`, `loadout_helpers.cs`, `PreferencesMenu.cs` |
 | the persistent scars (BYOND's `/savefile`), the service awards (the bank account and the mail goodies came with gaps P4a and P4b; the skills with gaps SL1) | after M10 | `human_helpers.cs`, `_job.cs` |
 | the title screens of the config (SStitle; the default title is drawn) and the lobby's tracker music (`title1.mod`, not converted) | after M10 | `lobby_menu.cs`, the sound tool |
@@ -1285,7 +1283,7 @@ Not translated, each recorded at its site:
 |---|---|---|
 | the admin verbs and panels (the player panel, the ban and unban panels, the permissions panel, the variable editor, the readmin and deadmin verbs, the admin say channel), the admins' memos and login greeting | not ported (the console's commands stand in, D275) | `client_procs.cs`, `holder2.cs`, `admin_ranks.cs` (live-partial stubs) |
 | the database's admin tables, their sync and backup, the 2FA of admin connections | not ported (DV193) | `admin_ranks.cs`, `holder2.cs` |
-| role bans, sticky bans, the panic bunker, the whitelist, the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
+| role bans, the panic bunker, the whitelist, the population cap, the computer id, the related accounts and the player's age | not ported (DV194) | `sql_ban_system.cs`, `client_procs.cs` |
 | the talk logs (log_talk), the blackbox statistics, the round's data and log files, the TGS relays | M10+ | their sites |
 
 ## 84. M10's leftovers re-tagged (M10 slice K)
@@ -4982,3 +4980,15 @@ AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the
 | `code/modules/admin/known_alts.dm` (after an add) | the ban panel offered for the new alt (DV1063) | adding a known alt | the ban panel | `modules/admin/known_alts.cs` |
 | `code/controllers/subsystem/blackbox.dm` | `CheckPlayerCount` (the `legacy_population` row), `record_feedback`, `BLACKBOX_LOG_ADMIN_VERB` | the blackbox's fire, any admin verb | none | `controllers/subsystem/blackbox.cs` |
 | `code/modules/client/verbs/ooc.dm` (`self_notes`, `self_playtime`) | a player's menu entry for their own notes and playtime (the verbs work; the stat panel lists mob verbs only and the escape menu has no button) | a player | the client's verb menu | `modules/client/verbs/ooc.cs` |
+
+## 299. Polls, sticky bans, the VPN whitelist and the achievements panel (D362 AD13, D369)
+
+AD13d2 made tg's polls (the management panel and the players' voting from the lobby), sticky bans (the panel and an emulation of BYOND's engine at login), the VPN whitelist and lookup, and the achievements admin panel live on the server's SQLite. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/stickyban.dm:338` | `revert`, restoring a sticky ban from the database cache | the panel's revert link | none | `modules/admin/stickyban.cs` |
+| `code/modules/admin/IsBanned.dm` (sticky branch) | the computer id match and `STICKYBAN_MAX_EXISTING_USER_MATCHES` | a login | the computer id (DV194) | `src/Server/ServerHost.Admin.cs` |
+| `code/controllers/subsystem/ipintel.dm` (`OnConfigLoad`) | the admin message when ipintel fails to start; tg's "rate limited" state (the host's limit answers a query error) | config load, a login | none | `controllers/subsystem/ipintel.cs` |
+| `code/datums/achievements/*` | giving awards in play (the panel only manages the database) | play | achievements | `datums/achievements/admin_panel.cs` |
+| `code/modules/mob/dead/new_player/login.dm` (VPN refusal) | the refusal's chat line (the player sees only that the world ended the connection) | a VPN-refused login | none | `modules/client/client_procs.cs` |

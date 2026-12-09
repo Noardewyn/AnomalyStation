@@ -356,8 +356,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             MountChangelog(state);
             state.WorldLog = line => _out.WriteLine(line);
             InstallAdmin(world, state); // M10 slice I: tg's admin files and the round rows
-            if (!_replay)
-                HttpSeam.Install(world, new WebhookRequests(this)); // M10x slice G6: rust-g's HTTP for tg's admin help webhook
+            HttpSeam.Install(world, new HostHttp(this, _ownHttp ??= new WebhookRequests(this))); // rust-g's HTTP: the admin help webhook, the VPN lookup (a replay sends none, and is given the recorded answers)
             ClientSeam.SetHost(world, this);
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
             ShotSpread.Of(world).Set(_config.SpreadScale); // DV96: the share of tg's spread aimed shots keep
@@ -661,6 +660,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         // 2. The network and the console: validate, rate-limit, queue for the next tick. A tick that starts late by whole
         // ticks (a stall) first credits the sessions' buckets with the commands the stall held back (TokenBucket).
         _requestsThisPoll = 0;
+        ReleasePendingJoins();
         CreditStall(latenessMs);
         _transport?.Poll();
         DrainConsole();

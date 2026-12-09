@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10 slice F: the whole file but the polls (viewpoll, votepollref: the database) and the fallback menu's BYOND input() (the
+// The whole file but the fallback menu's BYOND input() (the
 // port's client has no input() list; a Ctrl+click on Join opens the tgui menu as a plain click does).
 
 public partial class datum_controller_global_vars : datum_controller
@@ -244,9 +244,22 @@ public partial class datum_latejoin_menu : datum
             // SAFETY: AttemptLateSpawn has it's own sanity checks. This is perfectly safe.
             await owner.AttemptLateSpawn(@params["job"]);
         }
-        else if (Dm.eq(action, "viewpoll") || Dm.eq(action, "votepollref"))
+        else if (Dm.eq(action, "viewpoll"))
         {
-            Dm.NotTranslated("code/modules/mob/dead/new_player/latejoin_menu.dm:174", "ui_act: the polls (the database's poll questions, admin tooling)");
+            datum_poll_question poll = Dm.locate_ref(@params["viewpoll"]) as datum_poll_question;
+            if (poll == null || !Dm.@in(poll, GLOB.polls))
+                return TRUE;
+
+            owner.poll_player(poll);
+            return TRUE;
+        }
+        else if (Dm.eq(action, "votepollref"))
+        {
+            datum_poll_question poll = Dm.locate_ref(@params["votepollref"]) as datum_poll_question;
+            if (poll == null || !Dm.@in(poll, GLOB.polls))
+                return TRUE;
+
+            owner.vote_on_poll_handler(poll, @params);
             return TRUE;
         }
         return dot;

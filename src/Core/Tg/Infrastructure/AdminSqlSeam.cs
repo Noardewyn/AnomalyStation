@@ -49,6 +49,54 @@ public enum MessageKeySearch
     Prefix,
 }
 
+
+/// <summary>A running or future poll as load_poll_data's query reads it (poll_management.dm:698): the votes are the players who voted or replied.</summary>
+public sealed record PollQuestionRow(long Id, string Type, string Start, string End, string Question, string Subtitle, bool AdminOnly, long? OptionsAllowed,
+    bool DontShow, bool AllowRevoting, long Votes, string CreatorKey, bool Future);
+
+/// <summary>A row of tg's <c>poll_option</c> table as load_poll_data's second query reads it (poll_management.dm:708).</summary>
+public sealed record PollOptionRow(long Id, long PollId, string Text, long? Min, long? Max, string DescMin, string DescMid, string DescMax, bool DefaultPercentageCalc);
+
+/// <summary>
+/// The values of save_poll_data's INSERT ... ON DUPLICATE KEY UPDATE (poll_management.dm:401): <c>Id</c> null inserts, otherwise it updates. The end is
+/// <c>NOW() + INTERVAL Duration Interval</c> when <c>Interval</c> names a unit, otherwise <c>Duration</c> is the end's text; a null <c>Start</c> is now.
+/// </summary>
+public sealed record PollSave(long? Id, string Type, string Start, string Duration, string Interval, string Question, string Subtitle, bool AdminOnly,
+    long? OptionsAllowed, string AdminCkey, string AdminIp, bool DontShow, bool AllowRevoting);
+
+/// <summary>The times of a saved poll (poll_management.dm:417).</summary>
+public sealed record PollTimesRow(string Start, string End, bool Future);
+
+/// <summary>The values of save_option's INSERT ... ON DUPLICATE KEY UPDATE (poll_management.dm:657); the rating columns are written for a rating poll only.</summary>
+public sealed record PollOptionSave(long? Id, long PollId, string Text, bool DefaultPercentageCalc, bool Rating, long? Min, long? Max, string DescMin, string DescMid, string DescMax);
+
+/// <summary>A player's undeleted vote row of a poll (poll.dm:34, :99, :246).</summary>
+public sealed record PollVoteRow(long Id, long OptionId, long? Rating);
+
+/// <summary>The answer of vote_on_poll_handler's validation (poll.dm:350): whether the poll is running and the id of the player's vote, null when there is none.</summary>
+public sealed record PollVoteState(bool Open, long? VoteId);
+
+/// <summary>A vote row to insert or, with an id, to update (poll.dm:384, :256, :290, :324).</summary>
+public sealed record PollVoteSave(long? Id, long PollId, long OptionId, string Ckey, string Ip, string AdminRank, long? Rating);
+
+/// <summary>A row of tg's <c>stickyban</c> table.</summary>
+public sealed record StickyBanRow(string Ckey, string Reason, string Admin, string Date);
+
+/// <summary>The four sticky ban tables as Populatedbcache reads them; a table whose query failed is null.</summary>
+public sealed record StickyBanTables(List<StickyBanRow> Bans, List<StickyMatchedCkeyRow> Ckeys, List<StickyMatchedRow> Cids, List<StickyMatchedRow> Ips);
+
+/// <summary>A row of tg's <c>stickyban_matched_ckey</c> table.</summary>
+public sealed record StickyMatchedCkeyRow(string Ban, string Ckey, string First, string Last, bool Exempt);
+
+/// <summary>A row of tg's <c>stickyban_matched_ip</c> (the address as text) or <c>stickyban_matched_cid</c> table.</summary>
+public sealed record StickyMatchedRow(string Ban, string Value, string First, string Last);
+
+/// <summary>An ipintel cache row: the probability and the time it was stored (ipintel.dm:134).</summary>
+public sealed record IpIntelRow(double Result, string Date);
+
+/// <summary>A row of tg's <c>achievement_metadata</c> table (achievements.dm:71).</summary>
+public sealed record AchievementMetadataRow(string Key, long Version, string Type, string Name, string Description);
+
 /// <summary>tg's admin panel tables in a host's database.</summary>
 public interface IAdminSql
 {
@@ -155,6 +203,104 @@ public interface IAdminSql
 
     /// <summary>The living playtime that create_message stores with a note (:94): the key's minutes of the Living role.</summary>
     long? LivingMinutes(string ckey);
+
+    // ---- poll_management.dm and poll.dm: the polls ----
+
+    /// <summary>load_poll_data's first query (:698): the polls that have not ended and are not deleted.</summary>
+    List<PollQuestionRow> LoadPolls();
+
+    /// <summary>load_poll_data's second query (:708): the options of the polls with these ids.</summary>
+    List<PollOptionRow> LoadPollOptions(IReadOnlyList<long> pollIds);
+
+    /// <summary>save_poll_data's INSERT (:401); the poll's id, null when it fails.</summary>
+    long? SavePoll(PollSave poll);
+
+    /// <summary>The query after the save (:417): the poll's start, end and whether it is in the future; null when it fails or the poll is gone.</summary>
+    PollTimesRow PollTimes(long pollId);
+
+    /// <summary>clear_poll_votes' UPDATE (:467): the votes, or the replies of a text poll, are marked deleted.</summary>
+    bool ClearPollVotes(long pollId, bool text);
+
+    /// <summary>delete_poll's CALL set_poll_deleted (:358): the poll, its options, votes and replies are marked deleted.</summary>
+    bool DeletePoll(long pollId);
+
+    /// <summary>save_option's INSERT (:657); the option's id, null when it fails.</summary>
+    long? SavePollOption(PollOptionSave option);
+
+    /// <summary>delete_option's UPDATE (:681): the option and its votes are marked deleted.</summary>
+    bool DeletePollOption(long optionId);
+
+    /// <summary>The votes of a player in a poll (the pages of poll.dm and vote_on_poll_rating's lookup), oldest first.</summary>
+    List<PollVoteRow> PollVotes(long pollId, string ckey);
+
+    /// <summary>poll_player_text's lookup (:67): the player's reply; null when there is none.</summary>
+    string PollTextReply(long pollId, string ckey);
+
+    /// <summary>vote_on_poll_handler's validation (:350); null when the query fails.</summary>
+    PollVoteState ValidatePollVote(long pollId, string ckey, bool text);
+
+    /// <summary>The INSERT ... ON DUPLICATE KEY UPDATE of a vote on an option poll (:384) or of a rating or multiple choice or IRV poll's rows (:256).</summary>
+    bool SavePollVotes(IReadOnlyList<PollVoteSave> votes);
+
+    /// <summary>vote_on_poll_text's INSERT ... ON DUPLICATE KEY UPDATE (:290).</summary>
+    bool SavePollReply(long? replyId, long pollId, string ckey, string ip, string text, string adminRank);
+
+    /// <summary>The UPDATE that deletes all of a player's votes before a multiple choice or IRV ballot is inserted (:324, :371).</summary>
+    bool DeletePlayerPollVotes(long pollId, string ckey);
+
+    /// <summary>check_new_polls' query (lobby_menu.dm:280): whether a poll the player may vote on is running and not yet answered.</summary>
+    bool? HasNewPoll(string ckey, bool admin);
+
+    // ---- stickyban.dm and the stickyban subsystem ----
+
+    /// <summary>Populatedbcache's four queries (stickyban.dm:50-53): null when the first fails.</summary>
+    StickyBanTables LoadStickyBans();
+
+    /// <summary>The Add action's INSERT (stickyban.dm:50).</summary>
+    bool AddStickyBan(string ckey, string reason, string admin);
+
+    /// <summary>The Remove action's four DELETEs (stickyban.dm:92).</summary>
+    bool RemoveStickyBan(string ckey);
+
+    /// <summary>The Remove Alt action's DELETE.</summary>
+    bool RemoveStickyAlt(string ckey, string alt);
+
+    /// <summary>The Edit action's UPDATE.</summary>
+    bool EditStickyReason(string ckey, string reason);
+
+    /// <summary>The Exempt and Unexempt actions' UPDATE.</summary>
+    bool SetStickyExempt(string ckey, string alt, bool exempt);
+
+    // ---- ipintel.dm ----
+
+    /// <summary>is_whitelisted's query (ipintel.dm:176); null when it fails.</summary>
+    bool? IpIntelWhitelisted(string ckey);
+
+    /// <summary>ipintel_allow's INSERT (:204).</summary>
+    bool IpIntelWhitelist(string ckey, string adminCkey);
+
+    /// <summary>ipintel_revoke's DELETE (:229).</summary>
+    bool IpIntelRevoke(string ckey);
+
+    /// <summary>fetch_cached_ip_intel's query (:133): the cached probability of an address, newer than <paramref name="cacheDays"/> days when that is more than 1; null when there is none.</summary>
+    IpIntelRow IpIntelCached(string address, double cacheDays);
+
+    /// <summary>add_intel_to_database's INSERT (:119).</summary>
+    bool AddIpIntel(string address, double result);
+
+    // ---- achievements.dm and admin_panel.dm ----
+
+    /// <summary>The key and version of every achievement metadata row (achievements.dm:71, :95); null when the query fails.</summary>
+    Dictionary<string, long> AchievementVersions();
+
+    /// <summary>update_metadata's MassInsert ... ON DUPLICATE KEY UPDATE (achievements.dm:86).</summary>
+    bool SaveAchievementMetadata(IReadOnlyList<AchievementMetadataRow> rows);
+
+    /// <summary>archive_achievement's UPDATE (admin_panel.dm:64).</summary>
+    bool SetAchievementVersion(string key, long version);
+
+    /// <summary>cleanup_outdated_achievement's two DELETEs (admin_panel.dm:53).</summary>
+    bool DeleteAchievement(string key);
 }
 
 /// <summary>The world's admin SQL database (none by default).</summary>

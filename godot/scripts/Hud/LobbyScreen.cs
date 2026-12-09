@@ -110,6 +110,9 @@ public partial class LobbyScreen : Control
         _shutter = Sprite("shutter", 9); // over every button (their z is up to 6, their flicks 8), under the other windows (WindowsZ)
         _anchor.AddChild(_shutter);
         AddButton("poll", 122, -26, 6, _ => Act("poll"));
+        // tgui-lobby's .lobby__badge: the new poll mark over the poll button's corner, not clickable
+        _pollBadge = new TextureRect { Texture = Texture("new_poll"), MouseFilter = MouseFilterEnum.Ignore, TextureFilter = TextureFilterEnum.Nearest, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale, AnchorRight = 1, AnchorBottom = 1, ZIndex = 1, Visible = false };
+        _buttons["poll"].AddChild(_pollBadge);
         AddButton("crew_manifest", 122, 2, 6, _ => Act("crew_manifest"));
         AddButton("settings", 122, 29, 6, _ => OpenSettings?.Invoke()); // D282 (DV204): the client's Settings window, not tg's game preferences
         AddButton("changelog", 122, 57, 6, _ => Act("changelog"));
@@ -141,6 +144,8 @@ public partial class LobbyScreen : Control
         _tvScanlines.Modulate = new Color(1, 1, 1, 0.08f);
         _tv.AddChild(_tvScanlines);
     }
+
+    private TextureRect _pollBadge;
 
     private void AddButton(string state, float top, float left, int z, Action<bool> click)
     {
@@ -216,6 +221,7 @@ public partial class LobbyScreen : Control
         _buttons["observe"].SetState("observe", _data.Truthy("canObserve"));
         _buttons["character_setup"].SetState("character_setup", _data.Truthy("assetsReady"));
         _buttons["poll"].SetState("poll", _data.Truthy("canPoll"));
+        _pollBadge.Visible = _data.Truthy("hasNewPoll");
         _buttons["crew_manifest"].SetState("crew_manifest", true);
         _buttons["settings"].SetState("settings", _data.Truthy("assetsReady"));
         _buttons["changelog"].SetState("changelog", true);

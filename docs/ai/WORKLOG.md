@@ -12,6 +12,13 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-08 — D369: slice AD13d2 (polls, sticky bans, VPN whitelist, achievements panel)
+
+- **Done**: `poll_management.dm` and `poll.dm` whole (as link flows, DV1064), the lobby's poll button and new-poll badge, `load_poll_data` at config load; `stickyban.dm` and an emulation of BYOND's sticky ban engine in the login check (DV1065); `ipintel.dm` with its two whitelist verbs and the lookup moved to the host before the join (DV1066); the achievements admin panel (DV1067). Migration 4 adds tg's tables with addresses as text.
+- **Deferred**: not-translated section 299.
+- **Unchecked**: nothing opened in the real client (the poll pages, the lobby badge, the achievements window). On a server without the hub's logins a new name costs nothing, so a sticky-banned player can still make up names from his address to push the ban rogue (tg needs real BYOND accounts for that). The Lobby and M10 scenario tests ran out of memory once in a combined run and passed alone.
+- **Review** (opus, security): no SQL injection. Fixed: the sticky check ran before the identity was proven and recorded alts and rogue counts from forged Hellos; a timed-out ban hid the other matching bans; the HTTP time limit missed the body; the VPN lookup blocked the world per login; the panel loaded every table once per ban; forged poll replies were stored raw; edits re-encoded the question; IPv6 never matched; a failed reason edit was logged as done.
+
 ## 2026-12-08 — D369: slice AD13d1 (notes, known alts, ticket history, playtime)
 
 - **Done**: `sql_message_system.dm` whole (notes, memos, watchlist, messages, browse_messages, the login checks and every entry point that waited for it), `known_alts.dm`, `player_ticket_history.dm` with `LogAhelp` at tg's adminhelp and adminpm sites, `job_exp.dm` and `job_report.dm` (playtime, the Tracked Playtime window, the job, drone and intern gates, the exempt toggle); the blackbox fires as in tg. Core reaches the server's SQLite through the `IAdminSql` seam (`Infrastructure/AdminSqlSeam.cs`); migration 3 adds tg's columns and tables and the role_time triggers; seam answers go into the replay log. Browse windows keep their links per window, outside the chat's 128-link memory.

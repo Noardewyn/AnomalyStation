@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Items on a rack lie on its shelves again instead of under it, also when thrown or dropped there.
 - Small spilled-liquid puddles no longer twitch with a looping splash animation; they lie still on the floor.
 - Produce, seed packets and other items in a bag or storage look the same in every cell instead of each sitting at a random offset.
 - A closed airlock you push into without gravity, or bump while cuffed, no longer starts opening and snaps shut again.

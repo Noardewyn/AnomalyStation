@@ -2543,13 +2543,13 @@ public partial class EntityLayer : Node3D
     }
 
     // A thing whose pose is on a tile's centre (not moving between tiles): that tile.
-    // DV416: a thing resting where its free motion left it (a rest point above the floor: it landed on a table) lies on what is on its tile
+    // DV416: a thing resting where its free motion left it lies on what is on its tile (a table's top, a rack's shelf; on a bare floor nothing changes)
     private static bool RestsWhereLanded(ReplicaEntity entity, RenderPose pose, out int x, out int y)
     {
         x = (int)MathF.Round(pose.X);
         y = (int)MathF.Round(pose.Y);
         Anomaly.Core.Motion.FlightArc arc = entity.State.Flight;
-        return !arc.IsNone && !arc.IsMoving && arc.Lift0 > 1f;
+        return !arc.IsNone && !arc.IsMoving;
     }
 
     // The map renderer: the host, or the scene's map beside this layer.

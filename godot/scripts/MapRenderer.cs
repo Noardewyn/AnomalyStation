@@ -2017,8 +2017,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         AddStandingOverlays(record, entry, model);
         record.Batch.Dirty = true;
         _dirty.Add(record.Batch);
-        if (model.Rule == ModelRule.Smooth4 || model.RestOnTop)
-            RebuildRestingOn(record); // the things on the table or bed rest on its own top
+        if (model.Rule == ModelRule.Smooth4 || model.RestOnTop || model.RestOnShelves)
+            RebuildRestingOn(record); // the things on the table or bed rest on its own top, on a rack on its shelves
         if (byState && !_closets.Contains(record))
             _closets.Add(record);
         return true;

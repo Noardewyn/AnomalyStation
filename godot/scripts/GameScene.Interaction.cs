@@ -41,6 +41,9 @@ public partial class GameScene
     private ClickTarget _target;
     private readonly MouseOwner _mouse = new(); // D282: cursor mode and the pointer
     private bool _throwModeOn;
+    // SS14 faithful: until this time (ms) the throw mode Space may turn on throws at once, and Space's release waits for it, so a tap throws too
+    private ulong _levelKeyThrowsUntil;
+    private bool LevelKeyThrows => Time.GetTicksMsec() < _levelKeyThrowsUntil;
     private bool _radialSticky;
     // DV694: the inventory overlay (the inventory key), shown only while the cursor is free on the human HUD; Tab alone frees the cursor
     private bool _inventoryOpen;
@@ -256,6 +259,14 @@ public partial class GameScene
         if (entry.Group != HudGroup.Hotkeys || !_feed.Replica.TryGetAppearance(entry.Appearance, out AppearanceEntry app))
             return;
         string state = _feed.Replica.ResolveString(app.IconState);
+        if (state == "act_throw_on" && !_throwModeOn && LevelKeyThrows)
+        {
+            // SS14 faithful: the server turned Space into throw mode (a mob that cannot change level), so the press throws at once, no click
+            _levelKeyThrowsUntil = 0;
+            ThrowAtCrosshair();
+            _session.Keybinding(KeybindingCode.ZLevelUp, up: true);
+            return;
+        }
         if (state is "act_throw" or "act_throw_on")
             _throwModeOn = state == "act_throw_on";
     }
@@ -1868,6 +1879,8 @@ public partial class GameScene
             KeybindingCode.ViewPetCommands => PlayAction.ViewPetCommands,
             _ => PlayAction.Scoreboard,
         };
+        if (code == KeybindingCode.ZLevelUp && LevelKeyThrows)
+            return true; // the server's answer to Space is awaited (OnScreenEntry); let go after it, or once the wait ends
         foreach (string name in _options.Bindings.KeysOf(action))
         {
             if (!Enum.TryParse(name[(name.LastIndexOf('_') + 1)..], out Key key) || Input.IsPhysicalKeyPressed(key))
@@ -1903,7 +1916,7 @@ public partial class GameScene
         OnEmoteWheelKeyUp(key);
         if (_options.Bindings.Has(PlayAction.HoldThrow, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.HoldThrowMode, up: true);
-        if (_options.Bindings.Has(PlayAction.MoveUpLevel, key.PhysicalKeycode.ToString()))
+        if (_options.Bindings.Has(PlayAction.MoveUpLevel, key.PhysicalKeycode.ToString()) && !LevelKeyThrows)
             _session.Keybinding(KeybindingCode.ZLevelUp, up: true); // DV422: lets go of the throw mode Space held for a mob that cannot change level
         if (_options.Bindings.Has(PlayAction.Resist, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.Resist, up: true); // tg's resist/up: the resist button unlit

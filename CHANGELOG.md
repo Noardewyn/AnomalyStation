@@ -41,6 +41,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- In the SS14 faithful keys, a single press of Space throws the held item at the crosshair, with no click after it.
 - Grown produce and drinks lying in the world are drawn smaller.
 - New characters get a random voice pitch along with their random gender-fitting voice; existing characters keep theirs.
 - In-game bug reports can go to a Discord forum channel, one post per report titled by the report.

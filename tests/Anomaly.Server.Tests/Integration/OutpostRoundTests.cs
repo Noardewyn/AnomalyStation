@@ -261,6 +261,9 @@ public class OutpostRoundTests(ITestOutputHelper output)
         Assert.True(way != null, $"{p.Name} at {Tile(w, me)} has no way to {tx}, {ty}");
         foreach ((int x, int y) in way)
             WalkTo(w, p, x, y);
+        // the capsule keeps sliding after the keys are let go, and can stop past the tile's half: steer back, as a player would
+        for (int attempt = 0; attempt < 3 && (Tile(w, me).X, Tile(w, me).Y) != (tx, ty); attempt++)
+            WalkTo(w, p, tx, ty);
         (int ax, int ay, int _) = Tile(w, me);
         Assert.True((ax, ay) == (tx, ty), $"{p.Name} walked to {ax}, {ay}, not to {tx}, {ty}");
     }

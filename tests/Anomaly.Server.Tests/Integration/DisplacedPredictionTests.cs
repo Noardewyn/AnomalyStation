@@ -29,6 +29,18 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
 
     private static LoopbackOptions Net(int seed) => new() { Seed = (ulong)seed, TimeoutSteps = 6000, MinLatencySteps = 2, MaxLatencySteps = 2 };
 
+    // The Master staggers each subsystem's first fire by a random 0 to 2 s (master.dm:783), and where a subsystem's tick falls among
+    // the client's moves decides how many corrections a run needs: every subsystem is put on the same phase, counted from this tick.
+    private static void AlignSubsystems(RealHeadlessWorld w) => In(w, () =>
+    {
+        foreach (datum_controller_subsystem ss in Dm.each_cast<datum_controller_subsystem>(Master.subsystems))
+        {
+            if (Dm.truthy(ss.can_fire))
+                ss.next_fire = world.time + Dm.num(ss.wait);
+        }
+        return 0;
+    });
+
     private static T In<T>(RealHeadlessWorld w, Func<T> f)
     {
         using (w.World.Enter())
@@ -140,6 +152,7 @@ public class DisplacedPredictionTests(ITestOutputHelper output)
             return 0;
         });
 
+        AlignSubsystems(w);
         PredictionCounters before = p.Counters;
         int shakes = p.Session.CorrectionShakes;
         p.Yaw = Math.PI / 2; // west, against the wind

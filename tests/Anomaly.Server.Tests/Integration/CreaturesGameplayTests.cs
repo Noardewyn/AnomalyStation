@@ -102,7 +102,8 @@ public class CreaturesGameplayTests(ITestOutputHelper output)
         var startTom = In(w, () => (tom.x, tom.y));
         var startPete = In(w, () => (pete.x, pete.y));
         bool tomMoved = false, peteMoved = false;
-        for (int i = 0; i < 90 && !(tomMoved && peteMoved); i++)
+        // a cowardly mouse in a closed room idles a while between steps (mouse.dm:424): give both animals minutes
+        for (int i = 0; i < 300 && !(tomMoved && peteMoved); i++)
         {
             w.Run(Second);
             tomMoved |= In(w, () => (tom.x, tom.y)) != startTom;

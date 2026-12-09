@@ -110,6 +110,9 @@ public class GravityGeneratorGameplayTests(ITestOutputHelper output)
         Assert.NotNull(stand);
         In(w, () => Waiting.NoSleep(me.forceMove(stand)));
         w.Run(Second);
+        // the generator's Process settles the freshly built unit to idle once SSmachines first fires it (a first fire staggered up to 2 s)
+        for (int i = 0; i < 10 * Second && In(w, () => Dm.num(gen.charging_state)) != 0f; i++)
+            w.Run(1);
         Assert.Equal((0f, 1f), In(w, () => (Dm.num(gen.charging_state), Dm.num(gen.on)))); // idle, on
         string litIcon = IconOf(replica, gen);
         Assert.Equal("on_8", litIcon);

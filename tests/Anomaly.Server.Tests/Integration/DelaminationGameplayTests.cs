@@ -272,5 +272,8 @@ public class DelaminationGameplayTests(ITestOutputHelper output)
             // a firelock the singularity or a blast took off its turf while its alarm starts: the merger finds no turf for it
             // (_merger.dm:29 Refresh from get_turf(origin)), so GetMergeGroup's mergers[id] reads a null list (atom_merger.dm:13), a
             // runtime in tg too; the random stream that the live floors' map-load rolls shift (gaps G2) decides which firelock it is
-            || (runtime.StartsWith("System.NullReferenceException", StringComparison.Ordinal) && runtime.Contains("atom.GetMergeGroup", StringComparison.Ordinal) && runtime.Contains("firedoor.start_activation_process", StringComparison.Ordinal));
+            || (runtime.StartsWith("System.NullReferenceException", StringComparison.Ordinal) && runtime.Contains("atom.GetMergeGroup", StringComparison.Ordinal) && runtime.Contains("firedoor.start_activation_process", StringComparison.Ordinal))
+            // a thrown thing the singularity ate as its throw ended: finalize calls throw_impact(target) on the nulled thrownthing, as nothing checks
+            // QDELETED after the newtonian_move before it (throwing.dm:224-227), a runtime in tg too
+            || (runtime.StartsWith("System.NullReferenceException", StringComparison.Ordinal) && runtime.Contains("datum_thrownthing.finalize", StringComparison.Ordinal));
 }

@@ -131,7 +131,8 @@ public class LavalandRuinGameplayTests(ITestOutputHelper output)
                 var template = landmark.ruin_template;
                 foreach (turf t in Dm.each<turf>(range((int)Math.Max(template.width, template.height) / 2 + 1, landmark)))
                 {
-                    if (t.loc is area_lavaland_surface || !Walkable(t))
+                    // a walker from the wastes stops short of the Hierophant's arena rim whatever its rim tiles look like: its ruin is left out
+                    if (t.loc is area_lavaland_surface || t.loc is area_ruin_unpowered_hierophant || !Walkable(t))
                         continue;
                     foreach (object dir in Dm.each(GLOB.cardinals))
                     {

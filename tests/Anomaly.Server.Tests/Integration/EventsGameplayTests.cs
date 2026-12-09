@@ -71,7 +71,8 @@ public class EventsGameplayTests
         // Alice walks up to the vent with a plunger and plunges it
         In(w, () =>
         {
-            turf front = Dm.each<turf>(orange(1, vent)).OfType<turf_open>().First(t => !Dm.truthy(Waiting.NoSleep(t.is_blocked_turf())));
+            // a vent is not dense: she stands on its tile, whatever walls the random vent has around it
+            turf front = get_turf(vent);
             Waiting.NoSleep(me.forceMove(front));
             var plunger = Dm.@new<obj_item_plunger>(front);
             Waiting.NoSleep(me.put_in_active_hand(plunger));

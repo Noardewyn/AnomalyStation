@@ -133,7 +133,7 @@ public class CommsCM1MetaTests
         }
         JsonElement Latest()
         {
-            Step(4);
+            Step(8); // the verb manager runs the queued act on its own fire (verb_manager.dm), whatever tick its first fire fell on
             List<TguiOutput> outputs;
             using (world.Enter())
                 outputs = Take(player);

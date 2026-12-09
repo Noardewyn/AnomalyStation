@@ -164,9 +164,16 @@ public class ServiceGameplayTests(ITestOutputHelper output)
         Assert.NotNull(stick);
         r.Starve();
         r.Click(r.Me, zone: AimZone.Head);
-        w.Run(2 * Second);
+        // a starving eater goes on biting (edible.dm:477) and a stick of 2 to 4 bites (flashlight.dm:911) can be gone within the 2 s: read after the first bite
+        float bites = 0;
+        for (int tick = 0; tick < 2 * Second && bites < 1; tick++)
+        {
+            w.Run(1);
+            bites = In(w, () => stick.GetComponent(typeof(datum_component_edible)) is datum_component_edible edible ? Dm.num(edible.bitecount) : 0);
+        }
         output.WriteLine(string.Join("\n", r.Chat));
-        Assert.True(In(w, () => Dm.num(((datum_component_edible)stick.GetComponent(typeof(datum_component_edible))).bitecount)) >= 1);
+        Assert.True(bites >= 1, "a bite was taken");
+        w.Run(Second / 2); // the bite's sound reaches the client
         Assert.True(r.InStomach(typeof(datum_reagent_luminescent_fluid)) > 0, "the glowstick's fuel went down (flashlight.dm:911)");
         Assert.Contains(r.Heard, h => h.File == "sound/items/eatfood.ogg");
         r.AssertNoNewRuntimes();

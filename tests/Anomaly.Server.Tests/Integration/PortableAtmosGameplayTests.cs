@@ -203,6 +203,10 @@ public class PortableAtmosGameplayTests(ITestOutputHelper output)
         Assert.Equal(PUMP_MAX_PRESSURE, In(w, () => pump.target_pressure));
         content = s.Content(pumpWindow);
         Assert.True(ByKey(content, "max").Disabled);
+        // the pump on, filling from the room, slid along the floor: a window of a machine out of reach takes no input, so he stands by it again
+        In(w, () => { Waiting.NoSleep(s.Me.forceMove(locate(pump.x - 1, pump.y, s.Z))); return 0; });
+        w.Run(Second);
+        content = s.Content(pumpWindow);
         ByKey(content, "min").OnClick();
         w.Run(Second);
         Assert.Equal(PUMP_MIN_PRESSURE, In(w, () => pump.target_pressure));

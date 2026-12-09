@@ -48,6 +48,7 @@ public class GibBloodstreamGameplayTests(ITestOutputHelper output)
             me = (mob_living_carbon_human)w.MobOf(p);
             Waiting.NoSleep(me.forceMove(locate(149, 107, 1)));
             monkey = Dm.@new<mob_living_carbon_human_species_monkey>(locate(150, 107, 1));
+            ADD_TRAIT(monkey, Defines.TRAIT_IMMOBILIZED, "test"); // a wandering monkey would step out of her reach before the click
             // tg's 15 u syringe cannot hold the dose; tg's 50 u lethal-injection syringe injects all of it in one click
             syringe = Dm.@new<obj_item_reagent_containers_syringe_lethal>(me.loc);
             Waiting.NoSleep(Holder(syringe).add_reagent(typeof(datum_reagent_drug_kronkaine_gore), 25));

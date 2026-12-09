@@ -138,6 +138,7 @@ public class DefibGameplayTests(ITestOutputHelper output)
         Assert.Contains(looks, l => l.State != null && l.State.StartsWith("charge", StringComparison.Ordinal));
 
         // 4. The click on Bob's chest: 3 s to place the paddles, 2 s to shock.
+        Do(w, () => SSmobs.can_fire = FALSE); // no Life run costs Bob health between the shock and the read below
         heard.Clear();
         Assert.True(alice.Session.Click(On(bobMob, AimZone.Chest), ClickButton.Left, ClickModifiers.None));
         // Bob's health is read in the tick of the shock: each Life run of a man in hard crit costs him a little health (he cannot breathe,
@@ -150,6 +151,7 @@ public class DefibGameplayTests(ITestOutputHelper output)
             w.Run(1);
         }
         float revivedHealth = In(w, () => bobMob.health);
+        Do(w, () => SSmobs.can_fire = TRUE);
         w.Run(5 * Second + 10 - waited);
         Assert.Equal(BODY_ZONE_CHEST, In(w, () => aliceMob.zone_selected));
         output.WriteLine(string.Join("\n", texts.Where(t => t.Contains("defib", StringComparison.OrdinalIgnoreCase) || t.Contains("paddles", StringComparison.Ordinal))));

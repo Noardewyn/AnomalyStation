@@ -8,8 +8,8 @@ namespace Anomaly.Client.Shared.Models;
 // Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 
 /// <summary>
-/// Edits one entry's <c>"scale"</c> and <c>"offset"</c> in the text of models.json in place (the dev menu's Tools tab saves with it, the owner,
-/// 2026-11-06): the file is hand-written JSON with comments, so only those two properties' text changes and every comment and line stays.
+/// Edits one entry's <c>"scale"</c>, <c>"offset"</c> and <c>"output"</c> in the text of models.json in place (the dev menu's Tools tab saves with it, the owner,
+/// 2026-11-06): the file is hand-written JSON with comments, so only those properties' text changes and every comment and line stays.
 /// </summary>
 public static class ModelCatalogText
 {
@@ -23,13 +23,21 @@ public static class ModelCatalogText
         return Set(text, id, "scale", new[] { scale }, scale == 1f);
     }
 
+    /// <summary>The text with entry <paramref name="id"/>'s <c>"output"</c> (DV1030) set to <paramref name="json"/>, added under the id's line when it has none.</summary>
+    public static string SetOutput(string text, string id, string json) => Set(text, id, "output", json, had => had == json, false);
+
     private static string F(float v) => v.ToString("0.###", CultureInfo.InvariantCulture);
 
     private readonly record struct Token(char Kind, int Start, int End); // Kind: one of {}[],: or 's' a string, 'v' another literal
 
     private static string Set(string text, string id, string key, float[] numbers, bool isDefault)
+        => Set(text, id, key, numbers.Length == 1 ? F(numbers[0]) : "[ " + string.Join(", ", numbers.Select(F)) + " ]",
+            had => had.Split('[', ']', ',').Select(v => v.Trim()).Where(v => v.Length > 0)
+                .Select(v => float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out float f) ? f : float.NaN).SequenceEqual(numbers), isDefault);
+
+    // unchanged: whether the value text the entry has is already the new one
+    private static string Set(string text, string id, string key, string value, Func<string, bool> unchanged, bool isDefault)
     {
-        string value = numbers.Length == 1 ? F(numbers[0]) : "[ " + string.Join(", ", numbers.Select(F)) + " ]";
         List<Token> tokens = Tokens(text);
         int open = EntryOpen(text, tokens, id);
         Token? idComma = null;
@@ -60,9 +68,7 @@ public static class ModelCatalogText
                     idComma = tokens[j];
                 if (name == key)
                 {
-                    float[] had = tokens.Skip(i + 2).Take(j - i - 2).Where(v => v.Kind == 'v')
-                        .Select(v => float.TryParse(text[v.Start..v.End], NumberStyles.Float, CultureInfo.InvariantCulture, out float f) ? f : float.NaN).ToArray();
-                    return had.SequenceEqual(numbers) ? text : text[..tokens[i + 2].Start] + value + text[tokens[j - 1].End..];
+                    return unchanged(text[tokens[i + 2].Start..tokens[j - 1].End]) ? text : text[..tokens[i + 2].Start] + value + text[tokens[j - 1].End..];
                 }
                 i = j - 1;
             }

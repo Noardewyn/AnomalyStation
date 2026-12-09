@@ -380,7 +380,7 @@ public class HouseholdH1Tests
         r.In(() => Waiting.NoSleep(rods.forceMove(locate(8, 4, 1))));
         r.Step(Second);
         r.In(() => Assert.True(QDELETED(rods)));
-        Assert.True(r.In(() => Dm.each<obj_item_stack_sheet_iron>(locate(8, 4, 1).contents).Any()), "no iron came out");
+        Assert.True(r.In(() => Around<obj_item_stack_sheet_iron>(recycler).Any()), "no iron came out");
 
         // a living mob triggers the safety stop, which reboots ten seconds later
         var mouse = r.In(() => Dm.@new<mob_living_basic_mouse>(locate(7, 4, 1)));

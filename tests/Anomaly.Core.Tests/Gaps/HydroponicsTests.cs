@@ -283,11 +283,14 @@ public class HydroponicsTests
         Hold(r, bob, apple);
         Use(r, bob, extractor);
         Assert.True(r.In(() => QDELETED(apple)));
-        int made = r.In(() => Dm.each<obj_item_seeds_apple>(extractor.loc).Count());
+        // DV1030: tg drops them on the extractor's tile; they fly out in front of it, one at a time
+        r.Step(Second * 2);
+        turf front = r.In(() => locate(4, 3, 1) as turf);
+        int made = r.In(() => Dm.each<obj_item_seeds_apple>(front).Count());
         Assert.InRange(made, 2, 5); // rand(1, 4) * the servo's tier, plus one (tg's 0 to t_max loop)
 
         // seeds stored in the machine show as a pile in its window data
-        var seed = r.In(() => Dm.each<obj_item_seeds_apple>(extractor.loc).First());
+        var seed = r.In(() => Dm.each<obj_item_seeds_apple>(front).First());
         Hold(r, bob, seed);
         Use(r, bob, extractor);
         DmList data = r.In(() => Waiting.NoSleep(extractor.ui_data(bob)) as DmList);
@@ -348,7 +351,9 @@ public class HydroponicsTests
         });
         Hold(r, bob, Place<obj_item_secateurs>(r, 3, 4));
         Use(r, bob, donor);
-        var graft = r.In(() => Dm.locate<obj_item_graft>(bob.loc) ?? Dm.locate<obj_item_graft>(donor.loc));
+        // DV1030: tg leaves it on the tray's tile; it flies out of the tray
+        var graft = r.In(() => Dm.each<obj_item_graft>().SingleOrDefault());
+        Assert.NotSame(r.In(() => donor.loc), r.In(() => graft?.loc));
         Assert.NotNull(graft);
         Assert.Equal(1, r.In(() => donor.myseed.grafts_taken));
         Assert.Contains("Blue-Tomato Plants", r.In(() => Dm.str(graft.name)));

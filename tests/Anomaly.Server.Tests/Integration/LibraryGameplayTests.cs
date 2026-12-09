@@ -51,6 +51,19 @@ public class LibraryGameplayTests(ITestOutputHelper output)
         return windows.Get(index)?.Content;
     }
 
+    // DV1030: things of a type on the tile of the centre and the eight around it (an item left on a machine's tile is moved to a free neighbour)
+    private static List<T> Around<T>(atom centre) where T : atom_movable
+    {
+        var found = new List<T>();
+        if (get_turf(centre) is not turf here)
+            return found;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                if (locate(Dm.num(here.x) + dx, Dm.num(here.y) + dy, here.z) is turf t)
+                    found.AddRange(Dm.each<T>(t));
+        return found;
+    }
+
     [Fact]
     public void A_curator_scans_and_binds_a_book_and_checks_one_out_at_the_console()
     {
@@ -126,8 +139,9 @@ public class LibraryGameplayTests(ITestOutputHelper output)
         Hold(w, me, paper);
         Assert.True(alice.Session.Click(On(binder), ClickButton.Left, ClickModifiers.None));
         w.Run(5 * Second);
-        var bound = In(w, () => Dm.each<obj_item_book>(binder.loc).SingleOrDefault(b => b.GetType() == typeof(obj_item_book)));
+        var bound = In(w, () => Around<obj_item_book>(binder).SingleOrDefault(b => b.GetType() == typeof(obj_item_book) && b != book));
         Assert.NotNull(bound);
+        Do(w, () => Waiting.NoSleep(bound.forceMove(here))); // within her reach again
         Assert.True(In(w, () => Dm.eq(bound.book_data.author, "Alice Curator")));
         Assert.Contains(heard, h => h.Contains("whirs as it prints and binds a new book.", StringComparison.Ordinal));
         Assert.True(alice.Session.Replica.TryGet(In(w, () => bound.dm_id), out _), "the bound book is in her replica");

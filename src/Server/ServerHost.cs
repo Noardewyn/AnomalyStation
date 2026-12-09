@@ -395,6 +395,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             using (world.Enter())
             {
                 _modelDirRules.Listen();
+                OutputSeam.Of(world).Lookup = _modelDirRules.OutputOf; // DV1030: where machines' outputs fly out
                 if (_config.MapEditor && map != null)
                     MapEditSeam.Listen(); // DV504: the landmarks are shown
             }
@@ -459,6 +460,17 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     }
 
     private ModelDirRules _modelDirRules = ModelDirRules.None;
+
+    // DV1030: the catalog's machine outputs read again (the dev menu saved one); the facing rules stay as the round started. In the world.
+    private string ReloadModelOutputs()
+    {
+        string catalog = ModelDirRules.Locate(_config.ModelsCatalog);
+        if (catalog == null)
+            return "no model catalog to read";
+        ModelDirRules rules = ModelDirRules.Parse(File.ReadAllText(catalog));
+        OutputSeam.Of(World.Current).Lookup = rules.OutputOf;
+        return $"machine outputs read from {catalog}: {rules.Rules.Count(r => r.Output != null)}";
+    }
 
     private string _tgRoot;
     private bool _warnedNoTgStrings;

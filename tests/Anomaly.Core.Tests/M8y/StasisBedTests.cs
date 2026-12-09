@@ -379,6 +379,9 @@ public class StasisBedTests
         g.R.AssertNoRuntimes();
     }
 
+    // DV1030: the parts a machine leaves are moved off its tile to a free neighbour
+    private static List<T> Near<T>(AudioRoom r) where T : atom_movable => r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<T>(locate(BedX, BedY, 1)));
+
     [Fact]
     public void AScrewdriverOpensItsPanelAndACrowbarTakesItApartAndItIsBuiltAgainFromItsBoard()
     {
@@ -400,10 +403,10 @@ public class StasisBedTests
         Click(r, bob, g.Bed, Left, 1);
         Assert.True(r.In(() => QDELETED(g.Bed)));
         var frame = Assert.Single(On<obj_structure_frame_machine>(r, BedX, BedY));
-        Assert.Single(On<obj_item_circuitboard_machine_stasis>(r, BedX, BedY));
-        Assert.Single(On<obj_item_stock_parts_servo>(r, BedX, BedY));
-        Assert.Single(On<obj_item_stock_parts_capacitor>(r, BedX, BedY));
-        Assert.Equal(3f, Amount<obj_item_stack_cable_coil>(r, BedX, BedY));
+        Assert.Single(Near<obj_item_circuitboard_machine_stasis>(r));
+        Assert.Single(Near<obj_item_stock_parts_servo>(r));
+        Assert.Single(Near<obj_item_stock_parts_capacitor>(r));
+        Assert.Equal(3f, Near<obj_item_stack_cable_coil>(r).Sum(s => Dm.num(s.amount)));
 
         foreach (Type part in new[] { typeof(obj_item_circuitboard_machine_stasis), typeof(obj_item_stack_cable_coil),
             typeof(obj_item_stock_parts_servo), typeof(obj_item_stock_parts_capacitor) })
@@ -413,7 +416,7 @@ public class StasisBedTests
                 foreach (object held in Dm.each(bob.held_items.Copy()))
                     if (held is obj_item i)
                         qdel(i);
-                Waiting.NoSleep(bob.put_in_active_hand(On<obj_item>(r, BedX, BedY).First(i => i.GetType() == part)));
+                Waiting.NoSleep(bob.put_in_active_hand(Near<obj_item>(r).First(i => i.GetType() == part)));
             });
             Click(r, bob, frame, Left, 1);
         }

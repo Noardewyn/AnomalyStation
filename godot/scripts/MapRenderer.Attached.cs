@@ -268,6 +268,17 @@ public partial class MapRenderer
         return false;
     }
 
+    /// <summary>DV1030: the floor's middle of the tile the static thing <paramref name="entityId"/> stands on and the BYOND dir it faces (the frame of its
+    /// <see cref="ModelEntry.Output"/>); false when the map does not draw it.</summary>
+    public bool TryOutputFrame(long entityId, out Vector3 floor, out int dir)
+    {
+        (floor, dir) = (default, 0);
+        if (!_records.TryGetValue(entityId, out StaticRecord record))
+            return false;
+        (floor, dir) = (TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z), (int)record.SeenDir);
+        return true;
+    }
+
     // A thing's attach points in the world: its model's own (the catalog's, its file's Attach_* nodes) where the model stands, else the faces and top of its
     // bounds.
     private AttachPoint[] AttachPointsOf(StaticRecord record)

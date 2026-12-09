@@ -28,9 +28,6 @@ public partial class obj_machinery_hydroponics
     /// <summary>The longest a whole payout takes (deciseconds): a big harvest comes out faster.</summary>
     public const float PayoutLength = 25;
 
-    /// <summary>How long one item flies from the tray to its landing spot (deciseconds), the length of tg's do_drop_animation.</summary>
-    public const float PayoutFlight = 3;
-
     /// <summary>
     /// DEVIATION(DV935): the harvest <paramref name="products"/>, made where tg drops them, leave the world and come back one at a time, each
     /// flying from the tray to its spot in an arc with a pop; with a plant <paramref name="bag"/> each then goes into the bag. An item someone
@@ -59,19 +56,11 @@ public partial class obj_machinery_hydroponics
     {
         if (QDELETED(item) || item.loc != null)
             return;
-        await item.forceMove(landing);
-        // a little spread, so the items do not land on one another
-        item.pixel_x = item.base_pixel_x + rand(-6, 6);
-        item.pixel_y = item.base_pixel_y + rand(-6, 6);
-        item.do_drop_animation(QDELETED(this) ? landing : this);
-        // the arc: a hop over tg's slide, run beside it
-        float ground = item.pixel_z;
-        Dm.animate(item, Dm.named("pixel_z", ground + 14), Dm.named("time", PayoutFlight / 2), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_OUT)), Dm.named("flags", ANIMATION_PARALLEL));
-        Dm.animate(Dm.named("pixel_z", ground), Dm.named("time", PayoutFlight / 2), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_IN)));
-        playsound(landing, "sound/effects/pop.ogg", 25, TRUE);
+        // DV1030: the output flight, from the tray's output point with its sound (the pop by default)
+        float flight = await OutputSeam.Launch(item, QDELETED(this) ? null : this, landing, quietAfterOwnSound: false);
         if (bag != null)
         {
-            spawn(PayoutFlight, async () =>
+            spawn(flight, async () =>
             {
                 if (!QDELETED(item) && !QDELETED(bag) && item.loc == landing)
                     bag.atom_storage?.attempt_insert(item, user, TRUE);

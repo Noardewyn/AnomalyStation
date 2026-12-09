@@ -162,7 +162,7 @@ public class CircuitsCI1Tests
         Assert.Equal("Arithmetic Component", design.GetProperty("name").GetString());
         float glass = r.In(() => Dm.num(Waiting.NoSleep(silo.materials.get_material_amount(Waiting.NoSleep(SSmaterials.get_material(typeof(datum_material_glass)))))));
         Act(r, bob, window, "print", ("design_path", "/datum/design/component/math/arithmetic"));
-        var printed = r.In(() => Dm.each<obj_item_circuit_component_arithmetic>(printer.loc).SingleOrDefault());
+        var printed = r.In(() => Around<obj_item_circuit_component_arithmetic>(printer).SingleOrDefault());
         Assert.NotNull(printed);
         Assert.True(r.In(() => Dm.num(Waiting.NoSleep(silo.materials.get_material_amount(Waiting.NoSleep(SSmaterials.get_material(typeof(datum_material_glass))))))) < glass);
 
@@ -429,7 +429,7 @@ public class CircuitsCI1Tests
         r.Step(2 * Second);
         r.In(() =>
         {
-            var copy = Dm.each<obj_item_integrated_circuit>(duplicator.loc).Single(c => c != circuit);
+            var copy = Around<obj_item_integrated_circuit>(duplicator).Single(c => c != circuit);
             Assert.Equal("Adder", copy.display_name);
             Assert.IsType<obj_item_circuit_component_arithmetic>(Dm.each<obj_item_circuit_component>(copy.attached_components).Single());
         });

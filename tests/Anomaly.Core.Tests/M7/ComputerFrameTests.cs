@@ -45,6 +45,9 @@ public class ComputerFrameTests
 
     private static T Take<T>(AudioRoom r, int x = 5, int y = 4) where T : obj_item => On<T>(r, x, y).First();
 
+    // DV1030: items leave a dense machine's tile, so take from the tile or around it
+    private static T TakeNear<T>(AudioRoom r, int x = 5, int y = 4) where T : obj_item => Near<T>(r, x, y).First();
+
     [Fact]
     public void APowerMonitorIsTakenApartWithAScrewdriverAndBuiltBackStageByStageIntoAWorkingConsole()
     {
@@ -77,7 +80,7 @@ public class ComputerFrameTests
         Click(r, bob, frame, Left, 1);
         Assert.Equal(FRAME_COMPUTER_STATE_WIRED, State(r, frame));
         Assert.Equal("3", Icon(r, frame));
-        Assert.Equal(2f, Amount<obj_item_stack_sheet_glass>(r));
+        Assert.Equal(2f, NearAmount<obj_item_stack_sheet_glass>(r));
         Assert.True(Heard(r, "sound/items/tools/crowbar.ogg"));
         // a crowbar on a wired frame: remove the wiring first (:210)
         Click(r, bob, frame, Left, 1);
@@ -86,7 +89,7 @@ public class ComputerFrameTests
         Click(r, bob, frame, Left, 1);
         Assert.Equal(FRAME_COMPUTER_STATE_BOARD_SECURED, State(r, frame));
         Assert.Equal("2", Icon(r, frame));
-        Assert.Equal(5f, Amount<obj_item_stack_cable_coil>(r));
+        Assert.Equal(5f, NearAmount<obj_item_stack_cable_coil>(r));
         Hold<obj_item_screwdriver>(r, bob);
         Click(r, bob, frame, Left, 1);
         Assert.Equal(FRAME_COMPUTER_STATE_BOARD_INSTALLED, State(r, frame));
@@ -96,7 +99,7 @@ public class ComputerFrameTests
         Assert.Equal(FRAME_COMPUTER_STATE_EMPTY, State(r, frame));
         Assert.Equal("0", Icon(r, frame));
         Assert.Null(r.In(() => frame.circuit_value));
-        Assert.Same(board, Take<obj_item_circuitboard>(r)); // Exited (constructable_frame.dm:44) took it out of the frame
+        Assert.Same(board, TakeNear<obj_item_circuitboard>(r)); // Exited (constructable_frame.dm:44) took it out of the frame
 
         // ---- 3. Up again, with the tools and the dropped items
         Hand(r, bob, board);
@@ -106,7 +109,7 @@ public class ComputerFrameTests
         Assert.Same(board, r.In(() => frame.circuit_value));
         Assert.True(Heard(r, "sound/items/deconstruct.ogg"));
         // glass or cable in the wrong order is refused
-        Hand(r, bob, Take<obj_item_stack_cable_coil>(r));
+        Hand(r, bob, TakeNear<obj_item_stack_cable_coil>(r));
         Click(r, bob, frame, Left, 3);
         Assert.Equal(FRAME_COMPUTER_STATE_BOARD_INSTALLED, State(r, frame));
         r.In(() =>
@@ -119,25 +122,25 @@ public class ComputerFrameTests
         Click(r, bob, frame, Left, 1);
         Assert.Equal(FRAME_COMPUTER_STATE_BOARD_SECURED, State(r, frame));
         Assert.Equal("2", Icon(r, frame));
-        Hand(r, bob, Take<obj_item_stack_cable_coil>(r));
+        Hand(r, bob, TakeNear<obj_item_stack_cable_coil>(r));
         Click(r, bob, frame, Left, 3); // 2 s
         Assert.Equal(FRAME_COMPUTER_STATE_WIRED, State(r, frame));
         Assert.Equal("3", Icon(r, frame));
-        Assert.Empty(On<obj_item_stack_cable_coil>(r)); // all 5 used
+        Assert.Empty(Near<obj_item_stack_cable_coil>(r)); // all 5 used
         Hold<obj_item_screwdriver>(r, bob);
         Click(r, bob, frame, Left, 1); // "no glass!" (:186)
         Assert.Equal(FRAME_COMPUTER_STATE_WIRED, State(r, frame));
-        Hand(r, bob, Take<obj_item_stack_sheet_glass>(r));
+        Hand(r, bob, TakeNear<obj_item_stack_sheet_glass>(r));
         Click(r, bob, frame, Left, 3);
         Assert.Equal(FRAME_COMPUTER_STATE_GLASSED, State(r, frame));
         Assert.Equal("4", Icon(r, frame));
-        Assert.Empty(On<obj_item_stack_sheet_glass>(r));
+        Assert.Empty(Near<obj_item_stack_sheet_glass>(r));
 
         // ---- 4. The screwdriver completes it: a new console of the board's build_path, with the frame's parts
         Hold<obj_item_screwdriver>(r, bob);
         Click(r, bob, frame, Left, 1);
         Assert.True(r.In(() => QDELETED(frame)));
-        var built = Assert.Single(On<obj_machinery_computer_monitor>(r));
+        var built = Assert.Single(Near<obj_machinery_computer_monitor>(r));
         r.Step(Second);
         r.In(() =>
         {
@@ -150,7 +153,7 @@ public class ComputerFrameTests
         });
         Assert.Contains("power", Overlays(r, built));
         Assert.Contains("power_key", Overlays(r, built));
-        Assert.Empty(On<obj_item_circuitboard>(r));
+        Assert.Empty(Near<obj_item_circuitboard>(r));
         // and it comes apart again
         Hold<obj_item_screwdriver>(r, bob);
         Click(r, bob, built, Left, 3);

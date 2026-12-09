@@ -182,7 +182,7 @@ public class DnaConsoleTests
 
         // a mutator of the stored strength: an injector that forces the mutation
         Act(l.R, l.Gene, window, "print_injector", ("mutref", Ref(l, strong)), ("is_activator", 0), ("source", "console"));
-        var mutator = l.R.In(() => Dm.locate<obj_item_dnainjector_activator>(l.Console.loc));
+        var mutator = l.R.In(() => Around<obj_item_dnainjector_activator>(l.Console).FirstOrDefault());
         Assert.NotNull(mutator);
         Assert.Equal("Strength mutator", l.R.In(() => mutator.name));
         Assert.Equal(1f, l.R.In(() => mutator.force_mutate));
@@ -234,7 +234,7 @@ public class DnaConsoleTests
         Assert.Equal("Slot 1:" + subjectName, saved.GetProperty("makeupStorage").GetProperty("1").GetProperty("label").GetString());
 
         Act(l.R, l.Gene, window, "makeup_injector", ("index", 1), ("type", "ue"));
-        var injector = l.R.In(() => Dm.locate<obj_item_dnainjector_timed>(l.Console.loc));
+        var injector = l.R.In(() => Around<obj_item_dnainjector_timed>(l.Console).FirstOrDefault());
         Assert.NotNull(injector);
         Assert.Equal(subjectName, l.R.In(() => Dm.str(injector.stored_dna.real_name)));
 

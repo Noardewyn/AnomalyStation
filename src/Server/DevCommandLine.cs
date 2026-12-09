@@ -267,6 +267,9 @@ public enum DevVerb : byte
     /// its minimap (a session's view, nothing in the world).</summary>
     MinimapMobs,
 
+    /// <summary>DV1030: <c>modelsreload</c>, the model catalog's machine outputs read again (the dev menu's Tools tab saves one and sends it).</summary>
+    ModelsReload,
+
     /// <summary>DV580 (the owner, 2026-11-21): <c>autorespawn on|off [SECONDS]</c>, every dead player comes back after SECONDS (10 by default) as a
     /// new crew member at the next spawn point, with a countdown on the screen (tg's Respawn verb, <c>abandon_mob</c>, taken for them).</summary>
     AutoRespawn,
@@ -1195,6 +1198,10 @@ public static class DevCommandLine
                 command = new DevCommand(verb, w[1], Mode: w[2], Count: delete ? 1 : 0, Zone: force ? "force" : null);
                 return true;
             }
+            case DevVerb.ModelsReload:
+                if (w.Length != 1) return Fail("usage: modelsreload", out error);
+                command = new DevCommand(verb);
+                return true;
             case DevVerb.MinimapMobs:
                 if (w.Length != 2 || w[1] is not ("on" or "off")) return Fail("usage: minimapmobs on|off", out error);
                 command = new DevCommand(verb, Mode: w[1]);
@@ -1352,6 +1359,7 @@ public static class DevCommandLine
             case "footstride": verb = DevVerb.Footstride; return true;
             case "movefeel": verb = DevVerb.MoveFeel; return true;
             case "minimapmobs": verb = DevVerb.MinimapMobs; return true;
+            case "modelsreload": verb = DevVerb.ModelsReload; return true;
             case "autorespawn": verb = DevVerb.AutoRespawn; return true;
             case "possess": verb = DevVerb.Possess; return true;
             case "unpossess": verb = DevVerb.Unpossess; return true;

@@ -153,7 +153,7 @@ public class FabricatorsRD1Tests
             Assert.False(Dm.truthy(lathe.busy));
             Assert.Equal("protolathe", lathe.icon_state);
             Assert.False(Dm.truthy(lathe.print_sound.is_active()));
-            Assert.Equal(2, Dm.each<obj_item_stock_parts_matter_bin>(lathe.loc).Count());
+            Assert.Equal(2, Around<obj_item_stock_parts_matter_bin>(lathe).Count); // DV1030: moved off the lathe's tile
             Assert.Equal(10f * SHEET_MATERIAL_AMOUNT - 2 * 10, Waiting.NoSleep(silo.materials.get_material_amount(iron)));
         });
 
@@ -269,7 +269,7 @@ public class FabricatorsRD1Tests
         r.In(() =>
         {
             Assert.Equal("autolathe", lathe.icon_state);
-            Assert.Single(Dm.each<obj_item_crowbar>(lathe.loc), c => c.GetType() == typeof(obj_item_crowbar));
+            Assert.Single(Around<obj_item_crowbar>(lathe), c => c.GetType() == typeof(obj_item_crowbar));
             Assert.Equal(1000f - 8f, Waiting.NoSleep(lathe.materials.get_material_amount(iron)));
         });
 

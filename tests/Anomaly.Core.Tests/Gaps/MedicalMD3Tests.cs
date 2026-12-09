@@ -75,7 +75,7 @@ public class MedicalMD3Tests
             Assert.Equal("limbgrower_idleon", Dm.str(grower.icon_state));
         });
         r.Step(4 * Second);
-        var arm = r.In(() => Dm.each<obj_item_bodypart_arm_left>(grower.loc.contents).Single());
+        var arm = r.In(() => Around<obj_item_bodypart_arm_left>(grower).Single());
         r.In(() =>
         {
             Assert.Equal(typeof(obj_item_bodypart_arm_left), arm.GetType());
@@ -91,7 +91,7 @@ public class MedicalMD3Tests
         r.Step(4 * Second);
         r.In(() =>
         {
-            var lizard_arm = Dm.each<obj_item_bodypart_arm_left_lizard>(grower.loc.contents).Single();
+            var lizard_arm = Around<obj_item_bodypart_arm_left_lizard>(grower).Single();
             Assert.Contains("synthetic lizard left arm", Dm.str(lizard_arm.name));
             Assert.Equal("lizard", lizard_arm.limb_id);
         });

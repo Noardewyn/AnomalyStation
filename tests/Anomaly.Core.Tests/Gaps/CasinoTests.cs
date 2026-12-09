@@ -74,7 +74,7 @@ public class CasinoTests
     }
 
     private static float Holochips(Casino c) => c.R.In(() =>
-        Dm.each<obj_item_holochip>(get_turf(c.Slots)).Sum(h => Dm.num(h.credits)));
+        Around<obj_item_holochip>(c.Slots).Sum(h => Dm.num(h.credits)));
 
     /// Sets the middle row of every reel to one symbol (the reels are a list of five reels of three symbols).
     private static void MiddleRow(Casino c, int count, Type symbol, Type other) => c.R.In(() =>

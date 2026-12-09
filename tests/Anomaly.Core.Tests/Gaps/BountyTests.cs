@@ -112,7 +112,7 @@ public class BountyTests
         c.R.Step(4 * Second); // the terminal's warmup
         Assert.True(c.R.In(() => soaps.All(s => QDELETED(s))), "the soap was shipped");
         Assert.Null(c.R.In(() => mine.civilian_bounty));
-        var cube = c.R.In(() => Dm.each<obj_item_bounty_cube>(get_turf(terminal)).SingleOrDefault());
+        var cube = c.R.In(() => Around<obj_item_bounty_cube>(terminal).SingleOrDefault());
         Assert.NotNull(cube);
         Assert.Equal(reward, c.R.In(() => cube.bounty_value));
         Assert.EndsWith(c.R.In(() => Dm.text("[] cr bounty cube", reward)), c.R.In(() => cube.name)); // after tg's \improper mark
@@ -176,7 +176,7 @@ public class BountyTests
         Assert.Equal(TRUE, c.R.In(() => soap.claimed));
         Assert.Equal(1f, c.R.In(() => SSeconomy.civ_bounty_tracker));
         Assert.False(c.R.In(() => Dm.@in(soap, GLOB.shared_crew_bounties)), "a claimed bounty leaves the list");
-        Assert.True(c.R.In(() => Dm.each<obj_item_bounty_cube>(get_turf(terminal)).Any()));
+        Assert.True(c.R.In(() => Around<obj_item_bounty_cube>(terminal).Any()));
         DmList data = c.R.In(() => Waiting.NoSleep(terminal.ui_data(c.Bob)) as DmList);
         Assert.Equal(1f, c.R.In(() => Dm.num(data["claimed_bounties"])));
 

@@ -184,7 +184,7 @@ public class PowerLeftoversTests
         r.Step();
         Assert.True(r.In(() => QDELETED(light)));
         Assert.NotNull(One<obj_structure_floodlight_frame>(r, RigX, LineY));
-        Assert.Equal(LIGHT_BROKEN, r.In(() => One<obj_item_light_tube>(r, RigX, LineY).status));
+        Assert.Equal(LIGHT_BROKEN, r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_light_tube>(locate(RigX, LineY, 1)).First().status));
         Assert.Contains(r.Sounds.Heard, h => h.File == "sound/effects/glass/glassbr3.ogg");
         r.AssertNoRuntimes();
     }

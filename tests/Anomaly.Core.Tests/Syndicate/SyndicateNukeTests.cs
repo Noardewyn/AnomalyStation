@@ -128,7 +128,8 @@ public class SyndicateNukeTests
         // the disk out again
         Press(r, bob, "eject_disk");
         Assert.Null(r.In(() => nuke.auth));
-        Assert.Same(r.In(() => get_turf(nuke)), r.In(() => disk.loc));
+        r.Step(Second); // DV1030: the disk is moved off the nuke's tile
+        Assert.Contains(disk, r.In(() => Around<obj_item_disk_nuclear>(nuke)));
         r.AssertNoRuntimes();
     }
 

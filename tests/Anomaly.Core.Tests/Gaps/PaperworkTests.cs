@@ -225,7 +225,7 @@ public class PaperworkTests
         });
         Act(r, bob, window, "make_copy");
         r.Step(5 * Second);
-        obj_item_paper copy = r.In(() => Dm.each<obj_item_paper>(copier.loc).FirstOrDefault(p => p != original));
+        obj_item_paper copy = r.In(() => Around<obj_item_paper>(copier).FirstOrDefault(p => p != original));
         Assert.NotNull(copy);
         r.In(() =>
         {
@@ -261,7 +261,7 @@ public class PaperworkTests
         Act(r, bob, window, "send", ("id", other.GetProperty("fax_id").GetString()), ("name", other.GetProperty("fax_name").GetString()));
         Assert.Equal("fax_receive", r.In(() => receiver.icon_state));
         r.Step(3 * Second);
-        Assert.Same(r.In(() => receiver.loc), r.In(() => letter.loc));
+        Assert.Contains(letter, r.In(() => Around<obj_item_paper>(receiver))); // DV1030: moved off the fax's tile
         Assert.Equal("fax", r.In(() => receiver.icon_state));
         Assert.Equal("Receive", r.In(() => Dm.str((receiver.fax_history[1] as DmList)["history_type"])));
         r.AssertNoRuntimes();

@@ -148,7 +148,7 @@ public class Slice10Tests
         WallTests.Click(r, bob, frame, 3);
         Assert.Equal(1f, r.In(() => frame.constructionStep));
         Assert.Equal("frame1", r.In(() => (string)frame.icon_state));
-        var electronics = r.In(() => Dm.each_cast<atom>(locate(5, 4, 1).contents).Concat(Dm.each_cast<atom>(locate(4, 4, 1).contents)).OfType<obj_item_electronics_firelock>().Single());
+        var electronics = r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_electronics_firelock>(frame).Single()); // DV1030: moved off the frame's tile;
 
         // the electronics back in (2 s), then 2 plasteel reinforce it, then the wrench makes a heavy firelock
         Give(r, bob, electronics);

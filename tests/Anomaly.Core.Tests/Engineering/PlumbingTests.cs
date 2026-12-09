@@ -307,7 +307,7 @@ public class PlumbingTests
             Waiting.NoSleep(Holder(press).add_reagent(typeof(datum_reagent_water), 40));
         });
         r.Step(5 * Second);
-        var pills = r.In(() => Dm.each<obj_item_reagent_containers_applicator_pill>(locate(5, 5, 1)).ToList());
+        var pills = r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_reagent_containers_applicator_pill>(press)); // DV1030: pills leave the press's tile
         Assert.True(pills.Count >= 2);
         r.In(() =>
         {

@@ -33,6 +33,23 @@ public class ModelCatalogTextTests
         """;
 
     [Fact]
+    public void AnEntrysOutputIsAddedThenRewrittenAndReadBack()
+    {
+        // DV1030: the Tools tab saves a machine's output point, its way out and its sound
+        var first = new Anomaly.Core.Motion.MachineOutput(new Vector3(0.2f, 0.9f, 0.5f), Vector3.UnitZ, "sound/machines/vending/vend.ogg");
+        string text = ModelCatalogText.SetOutput(Catalog, "b", first.ToJson());
+        Assert.Equal(first.ToJson(), ModelCatalog.Parse(text).Entries[1].Output.ToJson());
+        Assert.Null(ModelCatalog.Parse(text).Entries[0].Output);
+        var second = first with { Sound = "" };
+        text = ModelCatalogText.SetOutput(text, "b", second.ToJson());
+        Anomaly.Core.Motion.MachineOutput read = ModelCatalog.Parse(text).Entries[1].Output;
+        Assert.Equal(second.ToJson(), read.ToJson());
+        Assert.Null(read.SoundToPlay); // an empty sound is silence
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(text, "\"output\""));
+        Assert.Equal(0.8f, ModelCatalog.Parse(text).Entries[1].Scale); // the rest untouched
+    }
+
+    [Fact]
     public void AnEntrysScaleAndOffsetAreSetInPlace()
     {
         string text = ModelCatalogText.SetPlacement(Catalog, "a", 1.25f, new Vector3(0.1f, 0f, -0.2f));

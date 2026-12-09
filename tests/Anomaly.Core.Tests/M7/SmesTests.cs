@@ -381,8 +381,8 @@ public class SmesTests
         r.In(() =>
         {
             Assert.True(QDELETED(smes));
-            Assert.Equal(5, Dm.each<obj_item_stock_parts_power_store_battery_high_empty>(locate(4, Y, 1).contents).Count());
-            Assert.NotNull(Dm.locate<obj_item_circuitboard_machine_smes>(locate(4, Y, 1)));
+            Assert.Equal(5, Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_stock_parts_power_store_battery_high_empty>(locate(4, Y, 1)).Count);
+            Assert.NotEmpty(Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_circuitboard_machine_smes>(locate(4, Y, 1))); // DV1030: parts leave the unit's tile
             Assert.NotNull(Dm.locate<obj_structure_frame_machine>(locate(4, Y, 1)));
         });
         r.AssertNoRuntimes();

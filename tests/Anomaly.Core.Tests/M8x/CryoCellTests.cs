@@ -433,10 +433,11 @@ public class CryoCellTests
         Click(r, bob, g.Cell, Left, 1);
         Assert.True(r.In(() => QDELETED(g.Cell)));
         var frame = Assert.Single(On<obj_structure_frame_machine>(r));
-        Assert.Single(On<obj_item_circuitboard_machine_cryo_tube>(r));
-        Assert.Single(On<obj_item_stock_parts_matter_bin>(r));
-        Assert.Equal(4f, Amount<obj_item_stack_sheet_glass>(r));
-        Assert.Equal(1f, Amount<obj_item_stack_cable_coil>(r));
+        // DV1030: the parts leave the frame's tile
+        Assert.Single(Near<obj_item_circuitboard_machine_cryo_tube>(r));
+        Assert.Single(Near<obj_item_stock_parts_matter_bin>(r));
+        Assert.Equal(4f, NearAmount<obj_item_stack_sheet_glass>(r));
+        Assert.Equal(1f, NearAmount<obj_item_stack_cable_coil>(r));
         Assert.Empty(On<obj_machinery_atmospherics_components_unary>(r)); // the connector went with the cell
 
         foreach (Type part in new[] { typeof(obj_item_circuitboard_machine_cryo_tube), typeof(obj_item_stack_sheet_glass),
@@ -447,7 +448,7 @@ public class CryoCellTests
                 foreach (object held in Dm.each(bob.held_items.Copy()))
                     if (held is obj_item i)
                         qdel(i);
-                Waiting.NoSleep(bob.put_in_active_hand(On<obj_item>(r).First(i => i.GetType() == part)));
+                Waiting.NoSleep(bob.put_in_active_hand(Near<obj_item>(r).First(i => i.GetType() == part)));
             });
             Click(r, bob, frame, Left, 1);
         }

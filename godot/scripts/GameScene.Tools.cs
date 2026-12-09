@@ -6,6 +6,7 @@ using Anomaly.Client.Hud;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Models;
 using Anomaly.Client.Shared.World;
+using Anomaly.Core.Motion;
 using Anomaly.Protocol;
 using NVector3 = System.Numerics.Vector3;
 
@@ -13,13 +14,17 @@ namespace Anomaly.Client;
 
 // The dev menu's Tools tab: live tuning of how things look, saved into the files the look is read from. The held things' turn,
 // size and move (held_items.json); a 2D thing's look in the world: standing or flat, size and move, by type (world_looks.json); a map model's
-// scale and offset (models.json).
+// scale and offset and a machine's output point (models.json).
 public partial class GameScene
 {
     private ModelEntry _tuned;
     private float _tunedScale; // as it was when picked (Revert)
     private System.Numerics.Vector3 _tunedOffset;
     private string _toolStatus;
+    private long _tunedEntity; // the thing the model was picked on: its tile and facing frame the output's gizmo
+    private MachineOutput _tunedOutput; // as it was when picked (Revert)
+    private string _outputSoundFilter = "";
+    private string[] _soundPaths; // the sound index's files, read on first use
     private string _lookPicked; // the type of the thing picked to tune (WorldLooks)
     private string _lookType; // the type its look is set on: the picked one or an ancestor (its subtypes take it too)
     private string _lookStatus;
@@ -318,6 +323,7 @@ public partial class GameScene
             _tuned.Offset = offset;
             _map.Refit(_tuned);
         }
+        DrawOutputTuning();
     }
 
     // The menu frees the mouse and so clears the crosshair's hit: the pick is cast again from the camera along its view.
@@ -335,7 +341,133 @@ public partial class GameScene
             return;
         }
         if (!ReferenceEquals(model, _tuned))
-            (_tuned, _tunedScale, _tunedOffset) = (model, model.Scale, model.Offset);
+            (_tuned, _tunedScale, _tunedOffset, _tunedOutput) = (model, model.Scale, model.Offset, model.Output);
+        _tunedEntity = hit.Id;
         _toolStatus = null;
+    }
+
+    // DV1030: a machine's output: where the things it makes fly out, the way and the sound (the server reads them from models.json); the point and its
+    // way are drawn on the picked thing.
+    private void DrawOutputTuning()
+    {
+        ImGui.SeparatorText("Output (where the items it makes fly out)");
+        MachineOutput output = _tuned.Output ?? new MachineOutput(new NVector3(0f, 0.8f, 0.5f), NVector3.UnitZ, null, OwnPoint: false);
+        bool has = output.OwnPoint;
+        if (ImGui.Checkbox("Own output point", ref has))
+            _tuned.Output = output = output with { OwnPoint = has };
+        if (!has)
+            ImGui.TextDisabled("Default: from the side toward the landing tile, 0.75 m up, climbing 30 deg.");
+        else
+        {
+            NVector3 at = output.At;
+            float turn = Mathf.RadToDeg(Mathf.Atan2(output.Dir.X, output.Dir.Z)), climb = Mathf.RadToDeg(Mathf.Asin(Mathf.Clamp(output.Dir.Y, -1f, 1f)));
+            bool changed = ImGui.SliderFloat3("At x/y/z (m)", ref at, -1.5f, 2.5f, "%.2f");
+            ImGui.TextDisabled("from its tile's floor middle: x to its right, y up, z toward its front");
+            changed |= ImGui.SliderFloat("Turn (deg)", ref turn, -180f, 180f, "%.0f");
+            changed |= ImGui.SliderFloat("Climb (deg)", ref climb, -60f, 80f, "%.0f");
+            if (changed)
+            {
+                float t = Mathf.DegToRad(turn), c = Mathf.DegToRad(climb);
+                _tuned.Output = output = output with { At = at, Dir = new NVector3(Mathf.Sin(t) * Mathf.Cos(c), Mathf.Sin(c), Mathf.Cos(t) * Mathf.Cos(c)) };
+            }
+        }
+        DrawOutputSound(output);
+        if (ImGui.Button("Revert##output"))
+            _tuned.Output = _tunedOutput;
+        ImGui.SameLine();
+        if (ImGui.Button("Save##output"))
+        {
+            try
+            {
+                string path = MapRenderer.ModelCatalogPath;
+                // no output: an empty one (the defaults), as the catalog has no way to take a property away
+                string json = _tuned.Output?.ToJson() ?? "{ }";
+                File.WriteAllText(path, ModelCatalogText.SetOutput(File.ReadAllText(path), _tuned.Id, json));
+                _tunedOutput = _tuned.Output;
+                _session?.DevCommand("modelsreload"); // the server flies the outputs from it now
+                _toolStatus = $"saved {_tuned.Id}'s output to {path}";
+            }
+            catch (System.Exception e) when (e is IOException or InvalidDataException or System.UnauthorizedAccessException)
+            {
+                _toolStatus = "not saved: " + e.Message;
+            }
+        }
+        DrawOutputGizmo(_tuned.Output);
+    }
+
+    // The output's sound: the default pop, none, or a file of the sound index, with a filter and a play button.
+    private void DrawOutputSound(MachineOutput output)
+    {
+        int mode = output.Sound == null ? 0 : output.Sound.Length == 0 ? 1 : 2, was = mode;
+        ImGui.RadioButton("Pop (default)", ref mode, 0);
+        ImGui.SameLine();
+        ImGui.RadioButton("None", ref mode, 1);
+        ImGui.SameLine();
+        ImGui.RadioButton("A sound file", ref mode, 2);
+        if (mode != was)
+            _tuned.Output = output = output with { Sound = mode == 0 ? null : mode == 1 ? "" : MachineOutput.DefaultSound };
+        if (output.SoundToPlay is string play)
+        {
+            ImGui.TextUnformatted(play);
+            ImGui.SameLine();
+            if (ImGui.SmallButton("Play##outsound"))
+                _sound?.PlayOwn(play, OutputVolume, vary: false);
+        }
+        if (mode != 2)
+            return;
+        ImGui.InputText("Filter##outsound", ref _outputSoundFilter, 128);
+        _soundPaths ??= Shared.Audio.SoundIndex.Load(Path.Combine(Audio.SoundLibrary.DefaultRoot, "sound", "index.json"), out _)?.Entries.Select(e => e.Path).Order().ToArray()
+                        ?? System.Array.Empty<string>();
+        if (!ImGui.BeginListBox("##outsounds", new System.Numerics.Vector2(-1f, 8 * ImGui.GetTextLineHeightWithSpacing())))
+            return;
+        foreach (string path in _soundPaths.Where(p => p.Contains(_outputSoundFilter, System.StringComparison.OrdinalIgnoreCase)).Take(300))
+        {
+            if (ImGui.Selectable(path, path == output.Sound))
+            {
+                _tuned.Output = output with { Sound = path };
+                _sound?.PlayOwn(path, OutputVolume, vary: false);
+            }
+        }
+        ImGui.EndListBox();
+    }
+
+    // The server's volume of an output's sound (OutputSeam.Volume).
+    private const float OutputVolume = 25f;
+
+    // The output's point and way on the picked thing: its frame's axes (x red to its right, y green up, z blue to its front) and a yellow arrow the
+    // way the items leave; with no output of its own, where the default starts toward its front.
+    private void DrawOutputGizmo(MachineOutput output)
+    {
+        Camera3D camera = _rig.Camera;
+        if (camera == null || _map == null || !_map.TryOutputFrame(_tunedEntity, out Vector3 floor, out int dir))
+            return;
+        static Vector3 G(NVector3 v) => new(v.X, v.Z, -v.Y); // east, north, up to Godot's x east, y up, z south
+        bool own = output is { OwnPoint: true };
+        NVector3 local = own ? output.At : new NVector3(0f, 0.75f, 0.9f), way = own ? output.Dir : new NVector3(0f, 0.5f, 0.866f);
+        Vector3 at = floor + G(MachineOutput.ToWorld(local, dir));
+        ImDrawListPtr draw = ImGui.GetForegroundDrawList();
+        bool Screen(Vector3 p, out System.Numerics.Vector2 s)
+        {
+            s = default;
+            if (camera.IsPositionBehind(p))
+                return false;
+            Vector2 v = camera.UnprojectPosition(p);
+            s = new System.Numerics.Vector2(v.X, v.Y);
+            return true;
+        }
+        if (!Screen(at, out var origin))
+            return;
+        void Line(NVector3 localWay, float length, uint colour, float thickness)
+        {
+            if (Screen(at + G(MachineOutput.ToWorld(localWay, dir)) * length, out var end))
+                draw.AddLine(origin, end, colour, thickness);
+        }
+        Line(NVector3.UnitX, 0.25f, 0xFF4040FFu, 2f);
+        Line(NVector3.UnitY, 0.25f, 0xFF40FF40u, 2f);
+        Line(NVector3.UnitZ, 0.25f, 0xFFFF6040u, 2f);
+        Line(way, 0.7f, 0xFF00E0FFu, 3f);
+        if (Screen(at + G(MachineOutput.ToWorld(way, dir)) * 0.7f, out var tip))
+            draw.AddCircleFilled(tip, 5f, 0xFF00E0FFu);
+        draw.AddCircle(origin, 7f, 0xFFFFFFFFu, 16, 2f);
     }
 }

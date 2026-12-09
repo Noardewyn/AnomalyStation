@@ -465,6 +465,10 @@ public partial class obj_item : obj
         // SEND_GLOBAL_SIGNAL(COMSIG_GLOB_NEW_ITEM, src) (__DEFINES/dcs/helpers.dm:7), expanded inline (rules 11.1 (e))
         if (Dm.truthy(SSdcs._listen_lookup?[COMSIG_GLOB_NEW_ITEM]))
             SSdcs._SendSignal(COMSIG_GLOB_NEW_ITEM, Dm.list(SSdcs, this));
+        if (!Dm.truthy(mapload))
+            OutputSeam.NoteArrived(this); // DV1030: an item made on a solid thing's tile (a machine's output) is moved off it
+        else
+            OutputSeam.NoteMapped(this); // DV1030: so is one the map put there, once the map is made
         return dot;
     }
 

@@ -492,7 +492,7 @@ public class ThermomachineTests
         g.R.In(() =>
         {
             Assert.True(QDELETED(built));
-            Assert.Contains(Dm.each_cast<atom>(locate(8, 8, 1).contents).ToList(), a => a is obj_item_circuitboard_machine_thermomachine);
+            Assert.NotEmpty(Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_circuitboard_machine_thermomachine>(locate(8, 8, 1))); // DV1030: moved off the machine's tile
         });
         g.R.AssertNoRuntimes();
     }

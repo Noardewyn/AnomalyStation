@@ -341,8 +341,8 @@ public class SpaceHeaterTests
         r.Step(Second);
         Assert.True(r.In(() => QDELETED(h)));
         Assert.False(r.In(() => QDELETED(cell)));
-        Assert.Equal(r.In(() => locate(X, Y, 1)), r.In(() => cell.loc));
-        r.In(() => Assert.Contains(Dm.each_cast<atom>(locate(X, Y, 1).contents), a => a is obj_item_circuitboard_machine_space_heater or obj_structure_frame_machine));
+        Assert.Contains(cell, r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_stock_parts_power_store_cell>(locate(X, Y, 1)))); // DV1030: moved off the heater's tile
+        r.In(() => Assert.Contains(Anomaly.Core.Tests.Gaps.GapsHarness.Around<atom_movable>(locate(X, Y, 1)), a => a is obj_item_circuitboard_machine_space_heater or obj_structure_frame_machine));
         r.AssertNoRuntimes();
     }
 

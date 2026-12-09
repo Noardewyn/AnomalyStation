@@ -144,10 +144,11 @@ public class FireAxeTests
         Click(r, bob, window);
         Assert.True(r.In(() => QDELETED(window)), "a wielded axe's afterattack destroys the window (fireaxe.dm:68)");
         // spawn_debris (window.dm:357): two shards of a full-tile window, the glass debris, a reinforced window's two rods
-        Assert.Equal(2, On<obj_item_shard>(r, 5, 5).Count);
+        // DV1030: the grille on the tile moves the shards and rods off it
+        Assert.Equal(2, r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_shard>(locate(5, 5, 1)).Count));
         Assert.Single(On<obj_effect_decal_cleanable_glass>(r, 5, 5));
         if (reinforced)
-            Assert.Equal(2f, r.In(() => Dm.num(Assert.Single(On<obj_item_stack_rods>(r, 5, 5)).get_amount())));
+            Assert.Equal(2f, r.In(() => Dm.num(Assert.Single(r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_stack_rods>(locate(5, 5, 1)))).get_amount())));
         else
             Assert.Empty(On<obj_item_stack_rods>(r, 5, 5));
         Assert.Single(On<obj_structure_grille>(r, 5, 5)); // the grille stays
@@ -215,7 +216,8 @@ public class FireAxeTests
         Assert.Equal(new[] { "glass", "glass1", "glass2", "glass3", "glass4" }, seen.SkipWhile(s => s == "glass").Prepend("glass").ToArray());
         Assert.Contains(r.Sounds.Heard, h => ReferenceEquals(h.Target, bob) && h.File == "sound/effects/glass/glasshit.ogg");
         Assert.Contains(r.Sounds.Heard, h => ReferenceEquals(h.Target, bob) && h.File == "sound/effects/glass/glassbr3.ogg");
-        Assert.Equal(2, On<obj_item_shard>(r, 5, 5).Count);
+        // DV1030: the grille on the tile moves the shards and rods off it
+        Assert.Equal(2, r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_shard>(locate(5, 5, 1)).Count));
 
         // the hand takes the axe from the broken cabinet
         r.In(() => bob.set_combat_mode(FALSE));

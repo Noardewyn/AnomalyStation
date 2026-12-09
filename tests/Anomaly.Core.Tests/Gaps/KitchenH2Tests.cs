@@ -80,7 +80,7 @@ public class KitchenH2Tests
 
     private static List<T> At<T>(AudioRoom r, atom where) where T : class => r.In(() => Dm.each<T>(where).ToList());
 
-    private static List<T> At<T>(AudioRoom r, int x, int y) where T : class => r.In(() => Dm.each<T>(locate(x, y, 1)).ToList());
+    private static List<T> At<T>(AudioRoom r, int x, int y) where T : atom_movable => r.In(() => Around<T>(locate(x, y, 1))); // DV1030: items leave a machine's tile
 
     private static string Chat(Feed feed) => string.Join(" | ", feed.Chat.Select(c => c.Html));
 
@@ -217,7 +217,8 @@ public class KitchenH2Tests
         r.Step(55 * Second); // FRYING_TIME_PERFECT is 50 seconds
         Assert.True(feed.Any("dings"), Chat(feed));
         Use(r, bob, fryer); // take it out: tg's eject nulls the fryer's slot on the way out, so the fried thing lands on the floor
-        Assert.Same(r.In(() => locate(5, 4, 1)), r.In(() => slab.loc as atom));
+        r.Step(Second); // DV1030: the fried thing is moved off the fryer's tile
+        Assert.Contains(slab, At<obj_item_food_meat_slab>(r, 5, 4));
         r.In(() => Assert.StartsWith("deep-fried", slab.name));
         r.In(() => Assert.True(HAS_TRAIT(slab, TRAIT_FOOD_FRIED)));
         r.In(() => Assert.Equal("fryer_off", fryer.icon_state));

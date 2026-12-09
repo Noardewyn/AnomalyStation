@@ -414,9 +414,11 @@ public class MarketTests
         GapsHarness.Act(c.R, c.Bob, window, "buy", ("method", SHIPPING_METHOD_LTSRBT));
         float tax = c.R.In(() => round(100 * (1 - MARKET_WITHHOLDING_TAX)));
         Assert.Equal(1000 - fee - 100 - 40 + tax, c.R.In(() => mine.account_balance));
-        for (int i = 0; i < 60 && c.R.In(() => pen.loc != c.Bob.loc); i++)
+        // DV1030: the pen may be moved to a free neighbour of Bob's tile
+        bool NearBob() => c.R.In(() => pen.loc is turf t && Math.Abs(Dm.num(t.x) - Dm.num(c.Bob.x)) <= 1 && Math.Abs(Dm.num(t.y) - Dm.num(c.Bob.y)) <= 1);
+        for (int i = 0; i < 60 && !NearBob(); i++)
             c.R.Step(Second);
-        Assert.True(c.R.In(() => pen.loc == c.Bob.loc), "the pen reaches the uplink: " + CargoEconomyTests.Diag(c));
+        Assert.True(NearBob(), "the pen reaches the uplink: " + CargoEconomyTests.Diag(c));
         Assert.True(c.R.In(() => HAS_TRAIT(pen, TRAIT_CONTRABAND)), "the black market's goods are contraband");
         c.R.AssertNoRuntimes();
     }

@@ -54,6 +54,19 @@ public class FlatpackerGameplayTests(ITestOutputHelper output)
             return thing;
         });
 
+    // DV1030: things of a type on the tile of the centre and the eight around it (an item left on a machine's tile is moved to a free neighbour)
+    private static List<T> Around<T>(atom centre) where T : atom_movable
+    {
+        var found = new List<T>();
+        if (get_turf(centre) is not turf here)
+            return found;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                if (locate(Dm.num(here.x) + dx, Dm.num(here.y) + dy, here.z) is turf t)
+                    found.AddRange(Dm.each<T>(t));
+        return found;
+    }
+
     [Fact]
     public void Bob_flatpacks_a_recharger_board_unpacks_it_and_links_an_RCD_to_the_ore_silo()
     {
@@ -97,7 +110,7 @@ public class FlatpackerGameplayTests(ITestOutputHelper output)
             w.Run(1);
         Assert.True(In(w, () => Dm.truthy(packer.busy)));
         w.Run((int)(In(w, () => packer.flatpack_time) / 10f * Second) + Second);
-        var pack = In(w, () => Dm.each<obj_item_flatpack>(get_turf(packer)).SingleOrDefault());
+        var pack = In(w, () => Around<obj_item_flatpack>(packer).SingleOrDefault());
         Assert.NotNull(pack);
         Assert.False(In(w, () => Dm.truthy(packer.busy)));
 

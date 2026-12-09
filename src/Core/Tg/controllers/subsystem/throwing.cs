@@ -271,6 +271,7 @@ public partial class datum_thrownthing : datum
         if (!Dm.truthy(thrownthing))
             return;
         thrownthing.throwing = null;
+        OutputSeam.NoteArrived(thrownthing); // DEVIATION(DV1030): an item thrown onto a solid thing's tile (a tray's) is moved off it
         float drift_force = Dm.num(speed);
         if (isitem(thrownthing))
         {

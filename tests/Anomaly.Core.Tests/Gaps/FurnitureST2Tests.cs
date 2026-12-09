@@ -88,6 +88,10 @@ public class FurnitureST2Tests
     private static float Amount<T>(AudioRoom r, int x, int y) where T : obj_item_stack =>
         r.In(() => Dm.each<T>(locate(x, y, 1).contents).Sum(s => Dm.num(s.amount)));
 
+    // DV1030: stacks leave a dense object's tile, so this counts the tile and the 8 around it
+    private static float NearAmount<T>(AudioRoom r, int x, int y) where T : obj_item_stack =>
+        r.In(() => Around<T>(locate(x, y, 1)).Sum(s => Dm.num(s.amount)));
+
     // the window of that interface the player just opened: its id and its data
     private static string Window(AudioRoom r, mob who, string iface, out JsonElement data) => Window(r, who, iface, out data, out _);
 
@@ -262,7 +266,7 @@ public class FurnitureST2Tests
         Hold<obj_item_crowbar>(r, bob);
         Use(r, bob, bookcase);
         r.In(() => Assert.Equal(1f, bookcase.state));
-        Assert.Equal(2f, Amount<obj_item_stack_sheet_mineral_wood>(r, 5, 4));
+        Assert.Equal(2f, NearAmount<obj_item_stack_sheet_mineral_wood>(r, 5, 4));
         Drop(r, bob);
         Hold<obj_item_wrench>(r, bob);
         Use(r, bob, bookcase);
@@ -272,7 +276,7 @@ public class FurnitureST2Tests
         Use(r, bob, bookcase);
         r.Step(2 * Second + 5);
         r.In(() => Assert.True(QDELETED(bookcase)));
-        Assert.Equal(6f, Amount<obj_item_stack_sheet_mineral_wood>(r, 5, 4));
+        Assert.Equal(6f, NearAmount<obj_item_stack_sheet_mineral_wood>(r, 5, 4));
         r.AssertNoRuntimes();
     }
 
@@ -329,7 +333,7 @@ public class FurnitureST2Tests
         r.In(() => bob.swap_hand());
         Use(r, bob, display);
         Assert.True(feed.Any("You deactivate the hover field built into the case."));
-        var laser = r.In(() => Dm.each<obj_item_gun_energy_laser_captain>(locate(5, 4, 1).contents).Single());
+        var laser = r.In(() => Around<obj_item_gun_energy_laser_captain>(display).Single());
         r.In(() => Assert.Null(display.showpiece));
         r.In(() => Waiting.NoSleep(bob.put_in_hands(laser)));
         Use(r, bob, display);
@@ -652,7 +656,7 @@ public class FurnitureST2Tests
         r.In(() =>
         {
             Assert.Equal(2f, hoop.total_score);
-            Assert.Same(locate(5, 4, 1), ball.loc);
+            Assert.Contains(ball, Around<obj_item_toy_basketball>(hoop)); // DV1030: moved off the hoop's tile
             Assert.Contains(bob.ckey, Dm.each(ball.pickup_restriction_ckeys).Select(Dm.str));
         });
         Assert.True(feed.Any("dunks"));

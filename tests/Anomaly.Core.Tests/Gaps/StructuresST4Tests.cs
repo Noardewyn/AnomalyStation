@@ -360,7 +360,7 @@ public class StructuresST4Tests
         r.In(() =>
         {
             Assert.True(QDELETED(cotton) || Dm.num(cotton.amount) == 0);
-            obj_item_stack_sheet_cloth cloth = Dm.each<obj_item_stack_sheet_cloth>(locate(5, 4, 1).contents).FirstOrDefault();
+            obj_item_stack_sheet_cloth cloth = Around<obj_item_stack_sheet_cloth>(loom).FirstOrDefault();
             Assert.NotNull(cloth);
             Assert.Equal(2f, Dm.num(cloth.amount));
         });

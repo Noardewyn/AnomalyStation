@@ -42,6 +42,13 @@ public class FurnitureTests
 
     internal static List<T> On<T>(AudioRoom r, int x = X, int y = Y) => r.In(() => Dm.each_cast<atom>(locate(x, y, 1).contents).OfType<T>().ToList());
 
+    // DV1030: items leave a dense object's tile, so these look at the tile and the 8 around it
+    internal static List<T> Near<T>(AudioRoom r, int x = X, int y = Y) where T : atom_movable
+        => r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<T>(locate(x, y, 1)));
+
+    internal static float NearAmount<T>(AudioRoom r, int x = X, int y = Y) where T : obj_item_stack
+        => r.In(() => Near<T>(r, x, y).Where(s => s.GetType() == typeof(T)).Sum(s => Dm.num(s.amount)));
+
     // the amount of the stacks of type T on the tile
     internal static float Amount<T>(AudioRoom r, int x = X, int y = Y) where T : obj_item_stack
         => r.In(() => On<T>(r, x, y).Where(s => s.GetType() == typeof(T)).Sum(s => Dm.num(s.amount)));
@@ -219,7 +226,7 @@ public class FurnitureTests
         Hold<obj_item_screwdriver>(r, bob);
         Click(r, bob, locker, Left, 5);
         Assert.False(r.In(() => Dm.truthy(locker.secure)));
-        var back = Assert.Single(On<obj_item_electronics_airlock>(r));
+        var back = Assert.Single(Near<obj_item_electronics_airlock>(r)); // DV1030
         Assert.Equal(new object[] { ACCESS_ENGINEERING }, r.In(() => Dm.each(back.accesses).ToArray()));
         r.AssertNoRuntimes();
     }

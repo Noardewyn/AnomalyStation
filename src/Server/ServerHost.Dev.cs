@@ -184,6 +184,8 @@ public sealed partial class ServerHost
                 return DevCommands.Footstride(dev.Mode == "walk", dev.Number);
             case DevVerb.MinimapMobs:
                 return "minimapmobs is a player's minimap view: the console has none";
+            case DevVerb.ModelsReload:
+                return ReloadModelOutputs();
             case DevVerb.AutoRespawn:
                 return SetAutoRespawn(dev);
             case DevVerb.MoveFeel:

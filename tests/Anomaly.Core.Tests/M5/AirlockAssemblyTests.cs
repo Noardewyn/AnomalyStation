@@ -1,3 +1,4 @@
+using Anomaly.Core.Tests.Gaps;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tests.M4bAudio;
@@ -32,7 +33,8 @@ public class AirlockAssemblyTests
 
     private static List<T> On<T>(AudioRoom r, int x = X, int y = Y) => r.In(() => Dm.each_cast<atom>(locate(x, y, 1).contents).OfType<T>().ToList());
 
-    private static List<T> Near<T>(AudioRoom r) => On<T>(r, X, Y).Concat(On<T>(r, X - 1, Y)).ToList();
+    // DV1030: items leave a dense assembly's tile, so look around it
+    private static List<T> Near<T>(AudioRoom r) where T : atom_movable => r.In(() => GapsHarness.Around<T>(locate(X, Y, 1)));
 
     private static float Total<T>(AudioRoom r) where T : obj_item_stack => r.In(() => Near<T>(r).Sum(s => Dm.num(s.get_amount())));
 
@@ -156,7 +158,7 @@ public class AirlockAssemblyTests
         {
             Assert.Equal(AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS, Dm.num(assembly.state));
             Assert.Null(assembly.electronics);
-            Assert.Same(get_turf(assembly), electronics.loc);
+            Assert.Contains(electronics, GapsHarness.Around<obj_item_electronics_airlock>(assembly)); // DV1030
         });
 
         WallTests.Hold<obj_item_wirecutters>(r, bob);
@@ -281,7 +283,7 @@ public class AirlockAssemblyTests
             Assert.Equal(AIRLOCK_ASSEMBLY_NEEDS_ELECTRONICS, Dm.num(assembly.state));
             Assert.Equal("Airlock", assembly.created_name);
             Assert.Equal("wired Airlock assembly", assembly.name);
-            Assert.Same(get_turf(assembly), electronics.loc);
+            Assert.Contains(electronics, GapsHarness.Around<obj_item_electronics_airlock>(assembly)); // DV1030
             Assert.Equal(new object[] { ACCESS_AUX_BASE }, Dm.each(electronics.accesses).ToArray());
         });
         r.AssertNoRuntimes();

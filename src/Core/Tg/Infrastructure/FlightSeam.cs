@@ -282,7 +282,7 @@ public sealed class FlightSeam
 
     // ---- the physics ----
 
-    private static double Gravity(World world)
+    internal static double Gravity(World world)
     {
         double secondsPerTick = World.TickLag / 10.0;
         return GravityMetres * PixelsPerMetre * secondsPerTick * secondsPerTick;
@@ -402,7 +402,7 @@ public sealed class FlightSeam
         return at >= clock - Epsilon ? Math.Max(clock, at) : double.PositiveInfinity;
     }
 
-    private static double FloorLift(turf here)
+    internal static double FloorLift(turf here)
     {
         foreach (obj_structure_table _ in Dm.each<obj_structure_table>(here))
             return TableTopPixels;
@@ -723,6 +723,7 @@ public sealed class FlightSeam
         if (am is obj_item || body.Centring)
         {
             SetArc(am, body.Centring ? FlightArc.None : FlightArc.Rest(body.Clock, (float)x, (float)y, z, (float)lift));
+            OutputSeam.NoteArrived(am); // DV1030: an item that comes to rest on a solid thing's tile is moved off it
             return;
         }
         double cx = Dm.num(here.x), cy = Dm.num(here.y);

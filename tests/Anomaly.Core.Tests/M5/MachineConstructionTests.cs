@@ -66,6 +66,11 @@ public class MachineConstructionTests
         r.AssertNoRuntimes();
     }
 
+    // DV1030: the parts a machine leaves are moved off its tile to a free neighbour
+    private static List<T> Near<T>(AudioRoom r) where T : atom_movable => r.In(() => Gaps.GapsHarness.Around<T>(locate(5, 4, 1)));
+
+    private static float NearAmount<T>(AudioRoom r) where T : obj_item_stack => Near<T>(r).Where(s => s.GetType() == typeof(T)).Sum(s => Dm.num(s.amount));
+
     [Fact]
     public void ASuitStorageUnitIsTakenApartIntoAFrameABoardAndPartsAndBuiltAgain()
     {
@@ -88,15 +93,15 @@ public class MachineConstructionTests
         Assert.True(r.In(() => QDELETED(unit)));
         // handle_deconstruct (_machinery.dm:925): a wired, anchored frame (spawn_frame :970), the board, the capacitor made
         // from its stock part datum, the electronics, and the board's stacks (2 glass, 5 cable)
-        var frame = Assert.Single(On<obj_structure_frame_machine>(r));
+        var frame = Assert.Single(Near<obj_structure_frame_machine>(r));
         Assert.Equal(FRAME_STATE_WIRED, r.In(() => Dm.num(frame.state)));
         Assert.True(r.In(() => Dm.truthy(frame.anchored)));
         Assert.Equal("box_1", r.In(() => frame.icon_state));
-        Assert.Single(On<obj_item_circuitboard_machine_suit_storage_unit>(r));
-        Assert.Single(On<obj_item_stock_parts_capacitor>(r));
-        Assert.Single(On<obj_item_electronics_airlock>(r));
-        Assert.Equal(2f, Amount<obj_item_stack_sheet_glass>(r));
-        Assert.Equal(5f, Amount<obj_item_stack_cable_coil>(r));
+        Assert.Single(Near<obj_item_circuitboard_machine_suit_storage_unit>(r));
+        Assert.Single(Near<obj_item_stock_parts_capacitor>(r));
+        Assert.Single(Near<obj_item_electronics_airlock>(r));
+        Assert.Equal(2f, NearAmount<obj_item_stack_sheet_glass>(r));
+        Assert.Equal(5f, NearAmount<obj_item_stack_cable_coil>(r));
 
         // the board back in (machine_frame.dm:140), then every component by hand (:324 add_part), then the screwdriver (:439)
         foreach (Type part in new[] { typeof(obj_item_circuitboard_machine_suit_storage_unit), typeof(obj_item_stack_sheet_glass),
@@ -107,7 +112,7 @@ public class MachineConstructionTests
                 foreach (object held in Dm.each(bob.held_items.Copy()))
                     if (held is obj_item i)
                         qdel(i);
-                Waiting.NoSleep(bob.put_in_active_hand(On<obj_item>(r).First(i => i.GetType() == part)));
+                Waiting.NoSleep(bob.put_in_active_hand(Near<obj_item>(r).First(i => i.GetType() == part)));
             });
             Click(r, bob, frame, Left, 1);
         }
@@ -117,11 +122,11 @@ public class MachineConstructionTests
         Hold<obj_item_screwdriver>(r, bob);
         Click(r, bob, frame, Left, 1);
         Assert.True(r.In(() => QDELETED(frame)));
-        var built = Assert.Single(On<obj_machinery_suit_storage_unit>(r));
+        var built = Assert.Single(Near<obj_machinery_suit_storage_unit>(r));
         Assert.True(r.In(() => Dm.truthy(built.anchored)));
         Assert.IsType<obj_item_circuitboard_machine_suit_storage_unit>(r.In(() => built.circuit_value));
         Assert.Contains(r.In(() => Dm.each(built.component_parts).ToList()), p => p is datum_stock_part_capacitor);
-        Assert.Empty(On<obj_item_stack>(r));
+        Assert.Empty(Near<obj_item_stack>(r));
         r.AssertNoRuntimes();
     }
 

@@ -114,6 +114,26 @@ internal static class GapsHarness
         return LastUpdate(Take(who), out windowId).GetProperty("data");
     }
 
+    /// <summary>
+    /// DV1030: the things of a type on <paramref name="centre"/>'s tile and the eight around it (an item tg leaves on a machine's or a solid
+    /// structure's tile is moved to a free neighbour). Call it in the world (<c>r.In</c>).
+    /// </summary>
+    public static List<T> Around<T>(atom centre) where T : atom_movable
+    {
+        var found = new List<T>();
+        if (get_turf(centre) is not turf here)
+            return found;
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                if (locate(Dm.num(here.x) + dx, Dm.num(here.y) + dy, here.z) is turf t)
+                    found.AddRange(Dm.each<T>(t));
+            }
+        }
+        return found;
+    }
+
     public static T Place<T>(AudioRoom r, int x, int y) where T : atom
     {
         T thing = r.In(() => Dm.@new<T>(locate(x, y, 1)));

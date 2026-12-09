@@ -150,7 +150,7 @@ public class RecordsSC2Tests
         Act(c.R, c.Bob, window, "print_record", ("crew_ref", c.CrewRef), ("type", "rapsheet"), ("alias", ""), ("desc", ""), ("head", ""));
         Assert.True(c.Feed.Any("balloon: printer busy"), Diag(c));
         c.R.Step(2 * Second + 2);
-        var paper = c.R.In(() => Dm.each<obj_item_paper>(console.loc).SingleOrDefault());
+        var paper = c.R.In(() => Around<obj_item_paper>(console).SingleOrDefault());
         Assert.NotNull(paper);
         Assert.Equal(FALSE, c.R.In(() => Dm.num(console.printing)));
         string text = c.R.In(() => Dm.str(Dm.each<datum_paper_input>(paper.raw_text_inputs).First().raw_text));
@@ -184,7 +184,7 @@ public class RecordsSC2Tests
         // a missing poster: no crimes needed
         Act(c.R, c.Bob, window, "print_record", ("crew_ref", c.CrewRef), ("type", "missing"), ("alias", "Carrie"), ("desc", "Last seen in the bar."), ("head", ""));
         c.R.Step(2 * Second + 2);
-        var poster = c.R.In(() => Dm.each<obj_item_poster_wanted_missing>(console.loc).SingleOrDefault());
+        var poster = c.R.In(() => Around<obj_item_poster_wanted_missing>(console).SingleOrDefault());
         Assert.True(poster != null, Diag(c));
         Assert.Equal(("missing poster (Carrie)", "A missing poster for Carrie."), c.R.In(() => (Dm.str(poster.name), Dm.str(poster.desc))));
         var structure = c.R.In(() => poster.poster_structure as obj_structure_sign_poster_wanted);
@@ -215,7 +215,7 @@ public class RecordsSC2Tests
         Act(c.R, c.Bob, window, "add_crime", ("crew_ref", c.CrewRef), ("name", "Assault"), ("details", "Robusted a clown"), ("fine", 0f));
         Act(c.R, c.Bob, window, "print_record", ("crew_ref", c.CrewRef), ("type", "wanted"), ("alias", ""), ("desc", ""), ("head", ""));
         c.R.Step(2 * Second + 2);
-        var wanted = c.R.In(() => Dm.each<obj_item_poster_wanted>(console.loc).SingleOrDefault(p => p is not obj_item_poster_wanted_missing));
+        var wanted = c.R.In(() => Around<obj_item_poster_wanted>(console).SingleOrDefault(p => p is not obj_item_poster_wanted_missing));
         Assert.True(wanted != null, Diag(c));
         Assert.Equal(c.R.In(() => Dm.text("wanted poster ([])", c.Record.name)), c.R.In(() => Dm.str(wanted.name)));
         string description = c.R.In(() => Dm.str(wanted.poster_structure.desc));
@@ -258,7 +258,7 @@ public class RecordsSC2Tests
         // a bounty paper for the rest
         Act(c.R, c.Bob, window, "print", ("crew_ref", c.CrewRef), ("fine_ref", fineRef));
         c.R.Step(2 * Second + 2);
-        var bounty = c.R.In(() => Dm.each<obj_item_paper>(console.loc).SingleOrDefault());
+        var bounty = c.R.In(() => Around<obj_item_paper>(console).SingleOrDefault());
         Assert.True(bounty != null, Diag(c));
         Assert.Equal(c.R.In(() => Dm.text("Bounty for []", c.Record.name)), c.R.In(() => Dm.str(bounty.name)));
         Assert.Contains("<b>FINE:</b> 200", c.R.In(() => Dm.str(Dm.each<datum_paper_input>(bounty.raw_text_inputs).First().raw_text)));

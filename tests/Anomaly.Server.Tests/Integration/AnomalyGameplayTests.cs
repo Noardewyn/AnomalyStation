@@ -56,6 +56,19 @@ public class AnomalyGameplayTests(ITestOutputHelper output)
             Waiting.NoSleep(me.dropItemToGround(held));
     });
 
+    // DV1030: things of a type on the tile of the centre and the eight around it (an item left on a machine's tile is moved to a free neighbour)
+    private static List<T> Around<T>(atom centre) where T : atom_movable
+    {
+        var found = new List<T>();
+        if (get_turf(centre) is not turf here)
+            return found;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                if (locate(Dm.num(here.x) + dx, Dm.num(here.y) + dy, here.z) is turf t)
+                    found.AddRange(Dm.each<T>(t));
+        return found;
+    }
+
     [Fact]
     public void A_scientist_crosses_the_station_by_quantum_pad()
     {
@@ -159,7 +172,8 @@ public class AnomalyGameplayTests(ITestOutputHelper output)
         Assert.Contains(heard, h => h.Contains("Core production complete.", StringComparison.Ordinal));
         var core = In(w, () => Dm.each<obj_item_assembly_signaler_anomaly_bluespace>().FirstOrDefault());
         Assert.NotNull(core);
-        Assert.Same(In(w, () => refinery.loc), In(w, () => core.loc));
+        w.Run(Second); // DV1030: the finished core is moved off the refinery's tile
+        Assert.Contains(core, In(w, () => Around<obj_item_assembly_signaler_anomaly_bluespace>(refinery)));
         output.WriteLine("the refinery: " + string.Join(" | ", heard.Where(h => h.Contains("anomaly refinery", StringComparison.Ordinal))));
     }
 }

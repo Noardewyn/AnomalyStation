@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Items a machine makes or drops no longer vanish inside it: they fly out in front of it one at a time, with a pop or the machine's own sound.
 - With the inventory open, clicking the world uses your held item on it: put produce into a machine or open a door without closing the inventory.
 - Graphite Ember now uses its own HUD artwork for hands, slots and buttons.
 - Added the Wizard: a host can queue it from the Dynamic panel; illustrated spellbook, apprentices, magical events and the Grand Ritual.

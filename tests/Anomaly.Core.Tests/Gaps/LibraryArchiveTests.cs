@@ -151,7 +151,7 @@ public class LibraryArchiveTests
         // the print: after the printer's run, a bound book with the archive's text on the console's turf
         Act(lib.R, lib.Bob, window, "print_book", ("book_id", uploaded.Id.ToString()));
         lib.R.Step(5 * Second);
-        obj_item_book printed = lib.R.In(() => Dm.each<obj_item_book>(lib.Console.loc.contents).SingleOrDefault());
+        obj_item_book printed = lib.R.In(() => GapsHarness.Around<obj_item_book>(lib.Console).SingleOrDefault());
         Assert.NotNull(printed);
         Assert.Equal("Book: Robust Repairs", lib.R.In(() => printed.name));
         Assert.Equal(("Robust Repairs", "Bob", "Wrench, then weld."),

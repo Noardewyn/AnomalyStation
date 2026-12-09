@@ -143,6 +143,7 @@ public partial class datum_controller_subsystem_atoms : datum_controller_subsyst
 
         // testing("[queued_deletions.len] atoms were queued for deletion.") expands to nothing in production (__HELPERS/logging/_logging.dm:49)
         queued_deletions.Cut();
+        OutputSeam.SettleMapped(); // DEVIATION(DV1030): map placed items on a solid thing's tile are moved next to it
 
         // tg: #ifdef PROFILE_MAPLOAD_INIT_ATOM ... #endif not translated (inactive in production)
     }

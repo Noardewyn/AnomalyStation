@@ -66,6 +66,9 @@ public class WallTests
 
     private static turf Here(AudioRoom r, int x = WallX, int y = WallY) => r.In(() => locate(x, y, 1));
 
+    // DV1030: items a structure leaves are moved off its tile to a free neighbour
+    private static List<T> Near<T>(AudioRoom r, int x = WallX, int y = WallY) where T : atom_movable => r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<T>(locate(x, y, 1)));
+
     private static List<T> On<T>(AudioRoom r, int x = WallX, int y = WallY) => r.In(() => Dm.each_cast<atom>(locate(x, y, 1).contents).OfType<T>().ToList());
 
     [Fact]
@@ -272,14 +275,14 @@ public class WallTests
         Click(r, bob, fake, 1);
         Assert.True(r.In(() => QDELETED(fake)));
         Assert.IsType<obj_structure_girder_displaced>(Assert.Single(On<obj_structure_girder>(r)));
-        Assert.Equal(2f, On<obj_item_stack_sheet_iron>(r).Sum(s => r.In(() => Dm.num(s.amount))));
+        Assert.Equal(2f, Near<obj_item_stack_sheet_iron>(r).Sum(s => r.In(() => Dm.num(s.amount))));
 
         // the screwdriver takes a displaced girder apart (girders.dm:65, 4 s): two iron
-        r.In(() => { foreach (var s in On<obj_item_stack>(r)) qdel(s); });
+        r.In(() => { foreach (var s in Near<obj_item_stack>(r)) qdel(s); });
         Hold<obj_item_screwdriver>(r, bob);
         Click(r, bob, Assert.Single(On<obj_structure_girder>(r)), 5);
         Assert.Empty(On<obj_structure_girder>(r));
-        Assert.Equal(2f, On<obj_item_stack_sheet_iron>(r).Sum(s => r.In(() => Dm.num(s.amount))));
+        Assert.Equal(2f, Near<obj_item_stack_sheet_iron>(r).Sum(s => r.In(() => Dm.num(s.amount))));
         r.AssertNoRuntimes();
     }
 
@@ -318,7 +321,7 @@ public class WallTests
         r.Command(() => ClientSeam.Click(bob.client, support, "right=1;button=right"));
         r.Step(Second);
         Assert.True(r.In(() => QDELETED(support)));
-        Assert.Equal(2f, r.In(() => On<obj_item_stack_rods>(r, 4, 5).Sum(x => Dm.num(x.amount))));
+        Assert.Equal(2f, Near<obj_item_stack_rods>(r, 4, 5).Sum(x => r.In(() => Dm.num(x.amount))));
         Assert.True(r.In(() => QDELETED(alarm)), "no wall and no support: the alarm falls");
         r.AssertNoRuntimes();
     }

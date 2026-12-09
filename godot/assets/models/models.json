@@ -2203,6 +2203,7 @@
       // so a fit of 1.15 stands them about 1.8 m tall (the owner, 2026-10-17); made facing away from the wall behind them (DV49),
       // as the closets. Unpowered or broken they keep the lit model.
       "id": "vending_atmosdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "atmosdrobe", "atmosdrobe-off", "atmosdrobe-broken" ],
       "rule": "single",
@@ -2216,6 +2217,7 @@
     },
     {
       "id": "vending_bardrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "bardrobe", "bardrobe-off", "bardrobe-broken" ],
       "rule": "single",
@@ -2229,6 +2231,7 @@
     },
     {
       "id": "vending_boozeomat",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "boozeomat", "boozeomat-off", "boozeomat-broken" ],
       "rule": "single",
@@ -2242,6 +2245,7 @@
     },
     {
       "id": "vending_cargodrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "cargodrobe", "cargodrobe-off", "cargodrobe-broken" ],
       "rule": "single",
@@ -2255,6 +2259,7 @@
     },
     {
       "id": "vending_cart",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "cart", "cart-off", "cart-broken" ],
       "rule": "single",
@@ -2268,6 +2273,7 @@
     },
     {
       "id": "vending_chapdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "chapdrobe", "chapdrobe-off", "chapdrobe-broken" ],
       "rule": "single",
@@ -2281,6 +2287,7 @@
     },
     {
       "id": "vending_chefdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "chefdrobe", "chefdrobe-off", "chefdrobe-broken" ],
       "rule": "single",
@@ -2294,6 +2301,7 @@
     },
     {
       "id": "vending_chemdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "chemdrobe", "chemdrobe-off", "chemdrobe-broken" ],
       "rule": "single",
@@ -2307,6 +2315,7 @@
     },
     {
       "id": "vending_cigs",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "cigs", "cigs-off", "cigs-broken" ],
       "rule": "single",
@@ -2320,6 +2329,7 @@
     },
     {
       "id": "vending_clothes",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "clothes", "clothes-off", "clothes-broken" ],
       "rule": "single",
@@ -2333,6 +2343,7 @@
     },
     {
       "id": "vending_coffee",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "coffee", "coffee-off", "coffee-broken" ],
       "rule": "single",
@@ -2346,6 +2357,7 @@
     },
     {
       "id": "vending_coroner_drobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "coroner_drobe", "coroner_drobe-off", "coroner_drobe-broken" ],
       "rule": "single",
@@ -2359,6 +2371,7 @@
     },
     {
       "id": "vending_curadrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "curadrobe", "curadrobe-off", "curadrobe-broken" ],
       "rule": "single",
@@ -2372,6 +2385,7 @@
     },
     {
       "id": "vending_cytopro",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "cytopro", "cytopro-off", "cytopro-broken" ],
       "rule": "single",
@@ -2385,6 +2399,7 @@
     },
     {
       "id": "vending_detdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "detdrobe", "detdrobe-off", "detdrobe-broken" ],
       "rule": "single",
@@ -2398,6 +2413,7 @@
     },
     {
       "id": "vending_dinnerware",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "dinnerware", "dinnerware-off", "dinnerware-broken" ],
       "rule": "single",
@@ -2411,6 +2427,7 @@
     },
     {
       "id": "vending_drug",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "drug", "drug-off", "drug-broken" ],
       "rule": "single",
@@ -2424,6 +2441,7 @@
     },
     {
       "id": "vending_engidrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "engidrobe", "engidrobe-off", "engidrobe-broken" ],
       "rule": "single",
@@ -2437,6 +2455,7 @@
     },
     {
       "id": "vending_engivend",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "engivend", "engivend-off", "engivend-broken" ],
       "rule": "single",
@@ -2450,6 +2469,7 @@
     },
     {
       "id": "vending_games",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "games", "games-off", "games-broken" ],
       "rule": "single",
@@ -2463,6 +2483,7 @@
     },
     {
       "id": "vending_genedrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "genedrobe", "genedrobe-off", "genedrobe-broken" ],
       "rule": "single",
@@ -2476,6 +2497,7 @@
     },
     {
       "id": "vending_hydrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "hydrobe", "hydrobe-off", "hydrobe-broken" ],
       "rule": "single",
@@ -2489,6 +2511,7 @@
     },
     {
       "id": "vending_janidrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "janidrobe", "janidrobe-off", "janidrobe-broken" ],
       "rule": "single",
@@ -2502,6 +2525,7 @@
     },
     {
       "id": "vending_lawdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "lawdrobe", "lawdrobe-off", "lawdrobe-broken" ],
       "rule": "single",
@@ -2515,6 +2539,7 @@
     },
     {
       "id": "vending_med",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "med", "med-off", "med-broken" ],
       "rule": "single",
@@ -2528,6 +2553,7 @@
     },
     {
       "id": "vending_medidrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "medidrobe", "medidrobe-off", "medidrobe-broken" ],
       "rule": "single",
@@ -2541,6 +2567,7 @@
     },
     {
       "id": "vending_modularpc",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "modularpc", "modularpc-off", "modularpc-broken" ],
       "rule": "single",
@@ -2554,6 +2581,7 @@
     },
     {
       "id": "vending_nutri",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "nutri", "nutri-off", "nutri-broken" ],
       "rule": "single",
@@ -2567,6 +2595,7 @@
     },
     {
       "id": "vending_parts",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "parts", "parts-off", "parts-broken" ],
       "rule": "single",
@@ -2580,6 +2609,7 @@
     },
     {
       "id": "vending_red_cola",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "red_cola", "red_cola-off", "red_cola-broken" ],
       "rule": "single",
@@ -2593,6 +2623,7 @@
     },
     {
       "id": "vending_robodrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "robodrobe", "robodrobe-off", "robodrobe-broken" ],
       "rule": "single",
@@ -2606,6 +2637,7 @@
     },
     {
       "id": "vending_scidrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "scidrobe", "scidrobe-off", "scidrobe-broken" ],
       "rule": "single",
@@ -2619,6 +2651,7 @@
     },
     {
       "id": "vending_sec",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "sec", "sec-off", "sec-broken" ],
       "rule": "single",
@@ -2632,6 +2665,7 @@
     },
     {
       "id": "vending_secdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "secdrobe", "secdrobe-off", "secdrobe-broken" ],
       "rule": "single",
@@ -2645,6 +2679,7 @@
     },
     {
       "id": "vending_seeds",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "seeds", "seeds-off", "seeds-broken" ],
       "rule": "single",
@@ -2658,6 +2693,7 @@
     },
     {
       "id": "vending_sustenance",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "sustenance", "sustenance-off", "sustenance-broken" ],
       "rule": "single",
@@ -2671,6 +2707,7 @@
     },
     {
       "id": "vending_theater",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "theater", "theater-off", "theater-broken" ],
       "rule": "single",
@@ -2684,6 +2721,7 @@
     },
     {
       "id": "vending_tool",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "tool", "tool-off", "tool-broken" ],
       "rule": "single",
@@ -2697,6 +2735,7 @@
     },
     {
       "id": "vending_virodrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "virodrobe", "virodrobe-off", "virodrobe-broken" ],
       "rule": "single",
@@ -2712,6 +2751,7 @@
       // The rest of tg's vending machines (vending.dmi; station_props/vending): the snack and soda machines tg's random spawners pick, and the off-station ones. The
       // wall medical vendor hangs on the wall its dir names, as a mirror.
       "id": "vending_centdrobe",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "centdrobe", "centdrobe-off", "centdrobe-broken" ],
       "rule": "single",
@@ -2725,6 +2765,7 @@
     },
     {
       "id": "vending_cola_black",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "cola_black", "cola_black-off", "cola_black-broken" ],
       "rule": "single",
@@ -2738,6 +2779,7 @@
     },
     {
       "id": "vending_cola_machine",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "Cola_Machine", "Cola_Machine-off", "Cola_Machine-broken" ],
       "rule": "single",
@@ -2751,6 +2793,7 @@
     },
     {
       "id": "vending_custom",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "custom", "custom-off", "custom-broken" ],
       "rule": "single",
@@ -2764,6 +2807,7 @@
     },
     {
       "id": "vending_engi",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "engi", "engi-off", "engi-broken" ],
       "rule": "single",
@@ -2777,6 +2821,7 @@
     },
     {
       "id": "vending_generic",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "generic", "generic-off", "generic-broken" ],
       "rule": "single",
@@ -2790,6 +2835,7 @@
     },
     {
       "id": "vending_greed",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "greed", "greed-off", "greed-broken" ],
       "rule": "single",
@@ -2803,6 +2849,7 @@
     },
     {
       "id": "vending_hotdog_vendor",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "hotdog-vendor", "hotdog-vendor-off", "hotdog-vendor-broken" ],
       "rule": "single",
@@ -2816,6 +2863,7 @@
     },
     {
       "id": "vending_liberationstation",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "liberationstation", "liberationstation-off", "liberationstation-broken" ],
       "rule": "single",
@@ -2829,6 +2877,7 @@
     },
     {
       "id": "vending_magivend",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "MagiVend", "MagiVend-off", "MagiVend-broken" ],
       "rule": "single",
@@ -2842,6 +2891,7 @@
     },
     {
       "id": "vending_nt_donk",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "nt-donk", "nt-donk-off", "nt-donk-broken" ],
       "rule": "single",
@@ -2855,6 +2905,7 @@
     },
     {
       "id": "vending_pwr_game",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "pwr_game", "pwr_game-off", "pwr_game-broken" ],
       "rule": "single",
@@ -2868,6 +2919,7 @@
     },
     {
       "id": "vending_robotics",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "robotics", "robotics-off", "robotics-broken" ],
       "rule": "single",
@@ -2881,6 +2933,7 @@
     },
     {
       "id": "vending_runicvendor",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "RunicVendor", "RunicVendor-off", "RunicVendor-broken" ],
       "rule": "single",
@@ -2894,6 +2947,7 @@
     },
     {
       "id": "vending_shamblers_juice",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "shamblers_juice", "shamblers_juice-off", "shamblers_juice-broken" ],
       "rule": "single",
@@ -2907,6 +2961,7 @@
     },
     {
       "id": "vending_snack",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "snack", "snack-off", "snack-broken" ],
       "rule": "single",
@@ -2920,6 +2975,7 @@
     },
     {
       "id": "vending_snackblue",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "snackblue", "snackblue-off", "snackblue-broken" ],
       "rule": "single",
@@ -2933,6 +2989,7 @@
     },
     {
       "id": "vending_snackdonk",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "snackdonk", "snackdonk-off", "snackdonk-broken" ],
       "rule": "single",
@@ -2946,6 +3003,7 @@
     },
     {
       "id": "vending_snackgreen",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "snackgreen", "snackgreen-off", "snackgreen-broken" ],
       "rule": "single",
@@ -2959,6 +3017,7 @@
     },
     {
       "id": "vending_snackorange",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "snackorange", "snackorange-off", "snackorange-broken" ],
       "rule": "single",
@@ -2972,6 +3031,7 @@
     },
     {
       "id": "vending_snackteal",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "snackteal", "snackteal-off", "snackteal-broken" ],
       "rule": "single",
@@ -2985,6 +3045,7 @@
     },
     {
       "id": "vending_soda",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "soda", "soda-off", "soda-broken" ],
       "rule": "single",
@@ -2998,6 +3059,7 @@
     },
     {
       "id": "vending_sovietsoda",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "sovietsoda", "sovietsoda-off", "sovietsoda-broken" ],
       "rule": "single",
@@ -3011,6 +3073,7 @@
     },
     {
       "id": "vending_space_up",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "space_up", "space_up-off", "space_up-broken" ],
       "rule": "single",
@@ -3024,6 +3087,7 @@
     },
     {
       "id": "vending_starkist",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "starkist", "starkist-off", "starkist-broken" ],
       "rule": "single",
@@ -3037,6 +3101,7 @@
     },
     {
       "id": "vending_sustenance_labor",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "sustenance_labor", "sustenance_labor-off", "sustenance_labor-broken" ],
       "rule": "single",
@@ -3050,6 +3115,7 @@
     },
     {
       "id": "vending_syndi",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "syndi", "syndi-off", "syndi-broken" ],
       "rule": "single",
@@ -3066,6 +3132,7 @@
       // the wall and the front's bottom 0.25 m above the floor, where the sprite's lowest pixel is. The cabinet and the front are live frames of "wallmed" (its
       // animation, -off, -broken and the deny flick); the glb's other per-state skins are not drawn.
       "id": "vending_wallmed",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "icons": [ "icons/obj/machines/vending.dmi" ],
       "states": [ "wallmed", "wallmed-off", "wallmed-broken" ],
       "rule": "wall",
@@ -12394,6 +12461,7 @@
     },
     {
       "id": "smartfridge",
+      "output": { "sound": "sound/machines/machine_vend.ogg" },
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/smartfridge.dmi"],
       "states": ["smartfridge", "smartfridge-broken", "smartfridge-icon"],
@@ -12844,6 +12912,7 @@
     },
     {
       "id": "destructive_analyzer",
+      "output": { "sound": "sound/machines/terminal/terminal_insert_disc.ogg" },
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/research.dmi"],
       "states": ["d_analyzer", "d_analyzer_l", "d_analyzer_t"],
@@ -13850,6 +13919,7 @@
     },
     {
       "id": "seed_extractor",
+      "output": { "at": [ 0.45, 0.42, 0.5 ], "dir": [ 0, 0.656, 0.755 ], "sound": "sound/items/weapons/throwsoft.ogg" },
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/service/hydroponics/equipment.dmi"],
       "states": ["sextractor", "sextractor_open"],
@@ -15277,6 +15347,7 @@
     },
     {
       "id": "drone_dispenser",
+      "output": { "sound": "sound/items/deconstruct.ogg" },
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/drone_dispenser.dmi"],
       "states": ["off", "on", "make", "recharge"],

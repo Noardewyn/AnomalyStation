@@ -86,7 +86,7 @@ public class TurbineTests
             Assert.IsType<obj_item_turbine_parts_rotor>(core.installed_part);
             Assert.IsType<obj_item_turbine_parts_stator>(outlet.installed_part);
             Assert.Equal((0.25f, 0.25f, 0.85f), (inlet.efficiency, core.efficiency, outlet.efficiency));
-            Assert.NotNull(Dm.locate<obj_item_paper_guides_jobs_atmos_turbine>(locate(5, Y, 1))); // the rotor's guide paper
+            Assert.NotEmpty(Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_paper_guides_jobs_atmos_turbine>(core)); // the rotor's guide paper (DV1030: moved to a neighbour)
 
             // post_machine_initialize: activate_parts links the three (the compressor behind the rotor, the outlet ahead)
             Assert.Equal(TRUE, core.all_parts_connected);

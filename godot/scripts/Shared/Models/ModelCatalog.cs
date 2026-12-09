@@ -326,6 +326,9 @@ public sealed class ModelEntry
     /// </summary>
     public AttachPoint[] AttachPoints = Array.Empty<AttachPoint>();
 
+    /// <summary>DV1030: where the things this machine makes fly out and their sound (<c>output</c>, read by the server too); null: the default.</summary>
+    public Anomaly.Core.Motion.MachineOutput Output;
+
     /// <summary>
     /// Icon path prefixes (the catalog's <c>standingOverlays</c>) of overlays that stand in the model as tg's pictures instead of being painted on its faces: the
     /// plant in a hydroponics tray (seeds.dm get_tray_overlay, <c>icons/obj/service/hydroponics/growing</c>), at the model's <c>overlay</c> point, else on its top.
@@ -601,6 +604,7 @@ public sealed class ModelCatalog
                 Overlays = Strings(e, "overlays"),
                 AllOverlays = Strings(e, "allOverlays"),
                 AttachPoints = ReadAttachPoints(e),
+                Output = Anomaly.Core.Motion.MachineOutput.Read(e),
                 StandingOverlays = Strings(e, "standingOverlays"),
                 Rule = Enum.Parse<ModelRule>(e.GetProperty("rule").GetString() ?? string.Empty, ignoreCase: true),
                 Texture = Enum.Parse<ModelTexture>(e.GetProperty("texture").GetString() ?? string.Empty, ignoreCase: true),

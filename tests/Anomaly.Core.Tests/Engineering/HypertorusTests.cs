@@ -177,7 +177,7 @@ public class HypertorusTests
             Assert.Equal(3, core.machine_parts.len);
             Assert.NotNull(core.soundloop);
             Assert.Equal(1f, Dm.num(corner.active));
-            Assert.Single(Dm.each_cast<atom>(hfr_interface.loc.contents).OfType<obj_item_paper_guides_jobs_atmos_hypertorus>());
+            Assert.Single(Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_paper_guides_jobs_atmos_hypertorus>(hfr_interface)); // DV1030: moved off the machine's tile
         });
         Assert.Contains("core_active", Overlays(r, core));
         Assert.Contains("interface_active", Overlays(r, hfr_interface));
@@ -187,7 +187,7 @@ public class HypertorusTests
         // a second multitool: already active, no second paper
         r.In(() => Waiting.NoSleep(hfr_interface.multitool_act(bob, multitool)));
         Assert.Contains("You already activated the machine.", ChatOf(r, bob));
-        Assert.Single(r.In(() => Dm.each_cast<atom>(hfr_interface.loc.contents).OfType<obj_item_paper_guides_jobs_atmos_hypertorus>().ToList()));
+        Assert.Single(r.In(() => Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_paper_guides_jobs_atmos_hypertorus>(hfr_interface)));
 
         // the window opens now, with tg's recipes in its static data
         r.In(() => Waiting.NoSleep(hfr_interface.ui_interact(bob)));

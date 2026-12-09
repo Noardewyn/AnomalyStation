@@ -141,13 +141,13 @@ public class ItemsOD1Tests
             Assert.True(QDELETED(box));
             Assert.True(Dm.truthy(grid.claimed));
             Assert.Equal("lasergrid_full", grid.icon_state);
-            Assert.Single(Dm.each(locate(6, 4, 1).contents).OfType<obj_item_food_cookie>());
+            Assert.Single(Around<obj_item_food_cookie>(grid)); // DV1030: moved off the box's tile
         });
         var examined = r.In(() => Waiting.NoSleep(grid.examine(bob)) as DmList);
         r.In(() => Assert.Contains(Dm.each(examined).Select(Dm.str), e => e.Contains("spent already", StringComparison.Ordinal)));
         var second = r.In(() => Dm.@new<obj_structure_holobox>(locate(6, 4, 1)));
         r.Step(3 * Second);
-        r.In(() => Assert.Single(Dm.each(locate(6, 4, 1).contents).OfType<obj_item_food_cookie>()));
+        r.In(() => Assert.Single(Around<obj_item_food_cookie>(grid)));
         r.AssertNoRuntimes();
     }
 

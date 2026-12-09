@@ -194,7 +194,7 @@ public class CrystallizerElectrolyzerTests
         r.In(() =>
         {
             Assert.True(QDELETED(c));
-            Assert.Contains(Dm.each_cast<atom>(locate(MX, MY, 1).contents).ToList(), a => a is obj_item_circuitboard_machine_crystallizer);
+            Assert.NotEmpty(Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_circuitboard_machine_crystallizer>(locate(MX, MY, 1))); // DV1030: moved off the machine's tile
             float n2After = Moles((datum_gas_mixture)Waiting.NoSleep(locate(MX, MY, 1).return_air()), typeof(datum_gas_nitrogen));
             Assert.True(n2After > n2Before + 40, "the internal gas reaches the tile (on_deconstruction :43)");
         });

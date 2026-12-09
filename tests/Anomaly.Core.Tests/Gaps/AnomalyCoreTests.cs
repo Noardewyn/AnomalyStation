@@ -160,7 +160,7 @@ public class AnomalyCoreTests
         // nothing goes off: the test times out and ejects both
         r.Step(15 * Second);
         Assert.True(feed.Any("Transfer valve resulted in negligible explosive power. Items ejected."));
-        Assert.Same(r.In(() => locate(5, 4, 1)), r.In(() => raw.loc));
+        r.In(() => Assert.Contains(raw, GapsHarness.Around<obj_item_raw_anomaly_core_grav>(refinery))); // DV1030: moved off the refinery's tile
         Assert.False(r.In(() => Dm.truthy(refinery.active)));
         Assert.Empty(r.In(() => Dm.each<obj_item_assembly_signaler_anomaly_grav>().ToList()));
         r.AssertNoRuntimes();

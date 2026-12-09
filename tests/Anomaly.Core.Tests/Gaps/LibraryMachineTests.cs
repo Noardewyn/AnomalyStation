@@ -211,7 +211,7 @@ public class LibraryMachineTests
 
         // tg's 4.1 seconds later
         lib.R.Step(5 * Second);
-        var bound = lib.R.In(() => Dm.each<obj_item_book>(lib.Binder.loc).Single(b => b.GetType() == typeof(obj_item_book)));
+        var bound = lib.R.In(() => GapsHarness.Around<obj_item_book>(lib.Binder).Single(b => b.GetType() == typeof(obj_item_book)));
         Assert.StartsWith("Print Job #", lib.R.In(() => bound.name));
         Assert.True(Dm.eq(lib.R.In(() => bound.book_data.author), "Bob Curator"));
         Assert.Contains("Chapter one: the station.", lib.R.In(() => Dm.str(bound.book_data.content)));
@@ -238,7 +238,7 @@ public class LibraryMachineTests
         Assert.True(lib.R.In(() => Dm.@in(paper, lib.Bob.held_items)), "the paper stays in his hand");
         Click(lib.R, lib.Bob, lib.Binder);
         lib.R.Step(5 * Second);
-        var bound = lib.R.In(() => Dm.each<obj_item_book>(lib.Binder.loc).Single(b => b.GetType() == typeof(obj_item_book)));
+        var bound = lib.R.In(() => GapsHarness.Around<obj_item_book>(lib.Binder).Single(b => b.GetType() == typeof(obj_item_book)));
         Assert.True(Dm.eq(lib.R.In(() => bound.book_data.author), "unknown author"));
         lib.R.AssertNoRuntimes();
     }
@@ -332,9 +332,9 @@ public class LibraryMachineTests
 
         Act(lib.R, lib.Bob, window, "print_bible");
         Assert.Contains(lib.R.Sounds.Heard, h => h.File == "sound/machines/printer.ogg");
-        Assert.Empty(lib.R.In(() => Dm.each<obj_item_book_bible>(lib.Console.loc).ToList()));
+        Assert.Empty(lib.R.In(() => GapsHarness.Around<obj_item_book_bible>(lib.Console)));
         lib.R.Step(5 * Second);
-        Assert.Single(lib.R.In(() => Dm.each<obj_item_book_bible>(lib.Console.loc).ToList()));
+        Assert.Single(lib.R.In(() => GapsHarness.Around<obj_item_book_bible>(lib.Console)));
 
         // within the six seconds of the printer's cooldown the poster waits
         Act(lib.R, lib.Bob, window, "print_poster", ("poster_name", poster));
@@ -343,7 +343,7 @@ public class LibraryMachineTests
         lib.R.Step(2 * Second);
         Act(lib.R, lib.Bob, window, "print_poster", ("poster_name", poster));
         lib.R.Step(5 * Second);
-        var printed = lib.R.In(() => Dm.each<obj_item_poster>(lib.Console.loc).Single());
+        var printed = lib.R.In(() => GapsHarness.Around<obj_item_poster>(lib.Console).Single());
         Assert.NotNull(lib.R.In(() => printed.poster_structure));
         lib.R.AssertNoRuntimes();
     }
@@ -442,7 +442,7 @@ public class LibraryMachineTests
         Act(lib.R, lib.Bob, window, "set_screen", ("screen_index", 6));
         Act(lib.R, lib.Bob, window, "lore_spawn");
         lib.R.Step(2);
-        Assert.Single(lib.R.In(() => Dm.each<obj_item_melee_cultblade_dagger>(lib.Console.loc).ToList()));
+        Assert.Single(lib.R.In(() => GapsHarness.Around<obj_item_melee_cultblade_dagger>(lib.Console)));
         Assert.Equal(age + 10, lib.R.In(() => Dm.num(lib.Bob.age)));
         Assert.Equal(1f, lib.R.In(() => lib.Console.screen_state));
         Assert.True(lib.Feed.Any("a sinister dagger sitting on the desk"));

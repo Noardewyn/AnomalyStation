@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text.Json;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
@@ -15,7 +16,8 @@ namespace Anomaly.Server;
 /// bump or a pull does not turn them (<c>set_dir_on_move</c> FALSE, as tg's windows keep theirs; the owner, 2026-10-20: a 3D thing keeps its facing; an
 /// entry's <c>"dir": { "keepOnPush": false }</c> opts out), its <c>"dir"</c> object's <c>awayFromWall</c> makes them facing away from the wall behind
 /// them, and a free-standing model (rule single, dir4, dir8, closet, crate, console; <c>"rotate": false</c> opts out) gets tg's simple_rotation, its
-/// Alt-click "Rotate left" and "Rotate right" (the radial's entries), unless it has an Alt-click of its own. The rest of an entry is the client's.
+/// Alt-click "Rotate left" and "Rotate right" (the radial's entries), unless it has an Alt-click of its own. Its <c>"output"</c> is where a machine's output
+/// flies out (DV1030, OutputSeam). The rest of an entry is the client's.
 /// </summary>
 public sealed class ModelDirRules
 {
@@ -23,7 +25,8 @@ public sealed class ModelDirRules
     public const string DefaultCatalog = "godot/assets/models/models.json";
 
     /// <summary>One entry's rule.</summary>
-    public sealed record Rule(string Id, string[] Icons, string[] ExceptIcons, string[] States, bool AwayFromWall, bool KeepOnPush, bool Rotate = false)
+    public sealed record Rule(string Id, string[] Icons, string[] ExceptIcons, string[] States, bool AwayFromWall, bool KeepOnPush, bool Rotate = false,
+        MachineOutput Output = null)
     {
         /// <summary>True when the entry draws <paramref name="icon"/> in <paramref name="state"/> (as the client's catalog matches).</summary>
         public bool Draws(string icon, string state)
@@ -78,7 +81,8 @@ public sealed class ModelDirRules
                 Strings(e, "icons"), Strings(e, "exceptIcons"), Strings(e, "states"),
                 hasDir && dir.TryGetProperty("awayFromWall", out JsonElement away) && away.GetBoolean(),
                 !(hasDir && dir.TryGetProperty("keepOnPush", out JsonElement keep) && !keep.GetBoolean()),
-                e.TryGetProperty("rotate", out JsonElement rotate) ? rotate.GetBoolean() : RotatableRules.Contains(kind, StringComparer.OrdinalIgnoreCase)));
+                e.TryGetProperty("rotate", out JsonElement rotate) ? rotate.GetBoolean() : RotatableRules.Contains(kind, StringComparer.OrdinalIgnoreCase),
+                MachineOutput.Read(e)));
         }
         return new ModelDirRules(rules);
     }
@@ -104,6 +108,9 @@ public sealed class ModelDirRules
         }
         return null;
     }
+
+    /// <summary>DV1030: where the output of <paramref name="a"/> flies out, from the entry that draws it; null for none.</summary>
+    public MachineOutput OutputOf(atom a) => Of(a)?.Output;
 
     /// <summary>
     /// DEVIATION(DV56): applies a rule to a thing that tg just initialized (on the map or made later): it keeps its dir when pushed or pulled (a

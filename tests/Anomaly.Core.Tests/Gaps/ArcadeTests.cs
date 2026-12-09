@@ -60,7 +60,7 @@ public class ArcadeTests
     }
 
     private static float Tickets(Arcade a, atom near) => a.R.In(() =>
-        Dm.each<obj_item_stack_arcadeticket>(get_turf(near)).Sum(t => Dm.num(t.amount)));
+        Around<obj_item_stack_arcadeticket>(near).Sum(t => Dm.num(t.amount))); // DV1030: items leave the machine's tile
 
     [Fact]
     public void Orion_Trail_starts_a_game_travels_and_reaches_Orion_for_two_tickets()
@@ -227,11 +227,11 @@ public class ArcadeTests
             return stack;
         });
         a.R.Step(2);
-        int before = a.R.In(() => Dm.each<atom_movable>(get_turf(a.Orion)).Count());
+        int before = a.R.In(() => Around<atom_movable>(a.Orion).Count);
         Click(a.R, a.Bob, a.Orion);
         a.R.Step(4);
         Assert.Equal(1f, a.R.In(() => Dm.num(tickets.amount)));
-        Assert.Equal(before + 1, a.R.In(() => Dm.each<atom_movable>(get_turf(a.Orion)).Count()));
+        Assert.Equal(before + 1, a.R.In(() => Around<atom_movable>(a.Orion).Count));
         Assert.True(a.Feed.Any("balloon: prize claimed"));
         Assert.Contains(a.R.Sounds.Heard, h => h.File == "sound/machines/machine_vend.ogg");
         Assert.NotNull(a.R.In(() => a.Bob.mob_mood?.mood_events["arcade"]));

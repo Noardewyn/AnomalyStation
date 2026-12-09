@@ -331,10 +331,10 @@ public class PortGenTests
         r.In(() =>
         {
             Assert.True(QDELETED(gen));
-            var fuel = Dm.locate<obj_item_stack_sheet_mineral_plasma>(locate(4, Y, 1)); // on_deconstruction: DropFuel (port_gen.dm:109)
+            var fuel = Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_stack_sheet_mineral_plasma>(locate(4, Y, 1)).FirstOrDefault(); // on_deconstruction: DropFuel (port_gen.dm:109)
             Assert.NotNull(fuel);
             Assert.Equal(15f, Dm.num(fuel.amount));
-            Assert.NotNull(Dm.locate<obj_item_circuitboard_machine_pacman>(locate(4, Y, 1)));
+            Assert.NotEmpty(Anomaly.Core.Tests.Gaps.GapsHarness.Around<obj_item_circuitboard_machine_pacman>(locate(4, Y, 1)));
         });
         r.AssertNoRuntimes();
     }

@@ -324,7 +324,7 @@ public class CommsCM1Tests
             card = r.In(() => Dm.each<obj_item_folder_biscuit_confidential_emergency_spare_id_safe_code>(Dm.world).FirstOrDefault(c => c.loc is turf));
         }
         Assert.NotNull(card);
-        Assert.Same(r.In(() => get_turf(console)), r.In(() => get_turf(card)));
+        r.In(() => Assert.Contains(card, Around<obj_item_folder_biscuit_confidential_emergency_spare_id_safe_code>(console))); // DV1030: moved off the console's tile
         Assert.Null(r.In(() => SSjob.safe_code_timer_id));
         Assert.Null(r.In(() => SSjob.safe_code_request_loc));
         Act(r, bob, window, "requestSafeCodes");

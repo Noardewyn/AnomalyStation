@@ -1235,6 +1235,7 @@ public partial class atom_movable : atom
     {
         momentum_change ??= TRUE;
         FlightSeam.NoteMoved(this); // DV416: a move tg makes itself ends the thing's free motion and its rest point
+        OutputSeam.NoteArrived(this); // DV1030: an item left on a solid thing's tile is moved off it
 
         if (!Dm.truthy(moving_diagonally) && !Dm.truthy(inertia_moving) && Dm.truthy(momentum_change) && Dm.truthy(movement_dir))
             await newtonian_move(LocomotionSeam.MovementInertiaAngle(this, movement_dir)); // DV69: continuous bridge crossing angle

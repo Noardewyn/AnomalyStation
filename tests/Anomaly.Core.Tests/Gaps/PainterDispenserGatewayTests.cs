@@ -101,13 +101,13 @@ public class PainterDispenserGatewayTests
 
         Act(r, bob, window, "pipe_type", ("pipe_type", 1), ("pipe_dir", (float)NORTH), ("category", first));
         Act(r, bob, window, "pipe_type", ("pipe_type", 1), ("pipe_dir", (float)NORTH), ("category", first));
-        var pipes = r.In(() => Dm.each<obj_item_pipe>(locate(6, 5, 1)).ToList());
+        var pipes = r.In(() => Around<obj_item_pipe>(dispenser));
         Assert.Single(pipes);
         r.In(() => Assert.Equal(3f, pipes[0].piping_layer));
 
         r.Step(2 * Second);
         Act(r, bob, window, "pipe_type", ("pipe_type", 1), ("pipe_dir", (float)NORTH), ("category", first));
-        Assert.Equal(2, r.In(() => Dm.each<obj_item_pipe>(locate(6, 5, 1)).Count()));
+        Assert.Equal(2, r.In(() => Around<obj_item_pipe>(dispenser).Count));
 
         r.In(() =>
         {

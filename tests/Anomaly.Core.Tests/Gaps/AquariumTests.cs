@@ -153,7 +153,7 @@ public class AquariumTests
         // the window takes the fish out
         string fishRef = after.GetProperty("fishData")[0].GetProperty("fish_ref").GetString();
         Act(r, bob, window, "remove_item", ("item_reference", fishRef));
-        r.In(() => Assert.Same(aquarium.loc, goldfish.loc));
+        r.In(() => Assert.Contains(goldfish, Around<obj_item_fish_goldfish>(aquarium))); // DV1030: moved off the aquarium's tile
         r.AssertNoRuntimes();
     }
 

@@ -215,7 +215,7 @@ public class MechPilotTests
         r.Step(Second);
         r.In(() =>
         {
-            Assert.Same(get_turf(mech), mmi.loc);
+            Assert.Contains(mmi, Gaps.GapsHarness.Around<obj_item_brain_processor_organic>(mech)); // DV1030: moved off the mech's tile
             Assert.Same(mmi, brainmob.loc);
             Assert.Equal(0, (int)Dm.num(LAZYLEN(mech.occupants)));
             Assert.False(HAS_TRAIT(brainmob, TRAIT_MEDICAL_HUD));

@@ -55,6 +55,7 @@ public static partial class GlobalProcs
         if (!Dm.truthy(soundin))
             throw Dm.CRASH("playsound(): no soundin passed", "code/game/sound/sound.dm", 27);
 
+        OutputSeam.NoteSound(source, soundin); // DV1030: a machine's own sound as it makes an item is the output's, not played twice
 
         turf turf_source = get_turf(source);
         if (!Dm.truthy(turf_source))

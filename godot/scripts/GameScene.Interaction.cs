@@ -1073,8 +1073,9 @@ public partial class GameScene
 
     // ---- drag and drop (protocol version 17; docs/ai/specs/interaction.md section 8) ----
 
-    // Whether the pointer is over a tgui window (the control under it is one of the windows' host).
-    private bool PointerOnWindow() => _tguiHost != null && GetViewport().GuiGetHoveredControl() is Control over && _tguiHost.IsAncestorOf(over);
+    // Whether the pointer is over a tgui window or the chat window (the control under it is one of theirs).
+    private bool PointerOnWindow() => GetViewport().GuiGetHoveredControl() is Control over
+        && (_tguiHost?.IsAncestorOf(over) == true || _chatWindow?.IsAncestorOf(over) == true);
 
     // The HUD entry (or the item shown in a slot) under the pointer.
     private ClickTarget PointerHud()

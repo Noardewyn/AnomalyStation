@@ -7,6 +7,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Chat links (JMP, CANCEL, names) click reliably, also with the chat collapsed; clicking or selecting in the log keeps the input open.
+- The world under the chat window is no longer hovered: no outline or tooltip shows through it.
+
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol

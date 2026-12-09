@@ -38,6 +38,7 @@ public sealed partial class ChatWindow : Control
     private readonly ChatInputRows _rows = new();
     private bool _outlined;
     private Vector2? _pressAt; // where a left press in the window went down, for a click in it under Tab
+    private string _hoveredLink, _pressedLink; // the tg link under the pointer, and the one a left press went down on
 
     /// <summary>The window is the round's (section 13): see-through at rest, its rows shown only while typing. False: the lobby's, unchanged.</summary>
     public bool Round
@@ -194,9 +195,11 @@ public sealed partial class ChatWindow : Control
             ScrollFollowing = true,
             SelectionEnabled = true,
             ContextMenuEnabled = true,
-            FocusMode = FocusModeEnum.Click,
+            // a click in the log never takes the keyboard from the input: the round's rows stay and nothing moves under the pointer mid-click
+            FocusMode = FocusModeEnum.None,
             BbcodeEnabled = false,
         };
+        _text.GetVScrollBar().FocusMode = FocusModeEnum.None;
         _text.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         _text.OffsetLeft = _text.OffsetTop = 4;
         _text.OffsetRight = _text.OffsetBottom = -2;
@@ -205,7 +208,9 @@ public sealed partial class ChatWindow : Control
         // a little room at the sides, so a boxed message's frame is never cut by the log's edge or its scroll bar
         _text.AddThemeStyleboxOverride("normal", new StyleBoxEmpty { ContentMarginLeft = 2, ContentMarginRight = 6 });
         _text.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
-        _text.MetaClicked += meta => LinkClicked?.Invoke(meta.AsString());
+        _text.MetaHoverStarted += meta => _hoveredLink = meta.AsString();
+        _text.MetaHoverEnded += _ => _hoveredLink = null;
+        _text.GuiInput += OnLogInput;
         logBox.AddChild(_text);
         _scrollButton = MakeButton("↓ Scroll to bottom", false);
         _scrollButton.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomRight);
@@ -438,11 +443,18 @@ public sealed partial class ChatWindow : Control
     // _Input sees every click, so the control under the pointer decides: nothing drawn over the window, a modal or a menu takes it.
     public override void _Input(InputEvent e)
     {
+        // the log's selection is copied with the pointer over the window, as the log takes no keyboard of its own
+        if (Visible && e is InputEventKey { Pressed: true, Echo: false, Keycode: Godot.Key.C } copy && copy.IsCommandOrControlPressed() && !_edit.HasFocus()
+            && GetViewport().GuiGetHoveredControl() is Control over && (over == _frame || _frame.IsAncestorOf(over)) && CopyLogSelection())
+        {
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (!Visible || !Round || e is not InputEventMouseButton { ButtonIndex: MouseButton.Left } button)
             return;
         if (button.Pressed)
         {
-            _pressAt = CursorMode && !_rows.Shown && OnBody() ? button.Position : null;
+            _pressAt = CursorMode && !_rows.Shown && OnBody() && _hoveredLink == null ? button.Position : null; // a link's click is the link's
             return;
         }
         if (_pressAt is Vector2 at && at.DistanceTo(button.Position) <= UiTokens.ChatClickSlop && OnBody())
@@ -456,6 +468,31 @@ public sealed partial class ChatWindow : Control
     {
         Control hovered = GetViewport().GuiGetHoveredControl();
         return hovered != null && (hovered == _frame || _frame.IsAncestorOf(hovered)) && hovered is not BaseButton and not ScrollBar;
+    }
+
+    // tg's links are clicked here rather than by the label's meta_clicked, which a press that starts a selection or a new line scrolling the log
+    // between the press and the release drops: a press on a link starts no selection, its release on the same link clicks it
+    private void OnLogInput(InputEvent e)
+    {
+        if (e is not InputEventMouseButton { ButtonIndex: MouseButton.Left } button)
+            return;
+        if (button.Pressed)
+            _pressedLink = _hoveredLink;
+        else if (_pressedLink != null && _pressedLink == _hoveredLink)
+            LinkClicked?.Invoke(_pressedLink);
+        if (_pressedLink != null)
+            _text.AcceptEvent();
+        if (!button.Pressed)
+            _pressedLink = null;
+    }
+
+    private bool CopyLogSelection()
+    {
+        string selected = _text.GetSelectedText();
+        if (string.IsNullOrEmpty(selected))
+            return false;
+        DisplayServer.ClipboardSet(selected);
+        return true;
     }
 
     private void ClickIn()
@@ -805,6 +842,8 @@ public sealed partial class ChatWindow : Control
             case Godot.Key.Escape:
                 _edit.ReleaseFocus();
                 return true;
+            case Godot.Key.C when key.IsCommandOrControlPressed() && !_edit.HasSelection():
+                return CopyLogSelection(); // nothing selected in the input: the log's selection
         }
         return false;
     }

@@ -23,9 +23,11 @@ dotnet build AnomalyStation.sln -p:UseSharedCompilation=false > $L/build.log 2>&
 echo "sln exit $?"; grep -aE "Warning\(s\)|Error\(s\)" $L/build.log | tail -2; grep -aE ": (error|warning) " $L/build.log | sed -E 's# \[/[^]]*\]$##' | sort -u | head -40 | cut -c1-300
 dotnet build godot/Anomaly.Client.csproj -c ExportDebug -nologo -v q > $L/client-export.log 2>&1
 echo "client ExportDebug exit $?"; grep -aE ": (error|warning) " $L/client-export.log | sed -E 's# \[/[^]]*\]$##' | sort -u | head -20 | cut -c1-300
+# macOS time -l reports the peak memory; Git Bash on Windows has no /usr/bin/time, so the runs go untimed there
+/usr/bin/time -l true >/dev/null 2>&1 && TIMED="/usr/bin/time -l" || TIMED=
 t() { # name, project, filter, extra runner args
   local start=$(date +%s)
-  /usr/bin/time -l dotnet test $2 --no-build --filter "$3" --logger "console;verbosity=normal" $4 > $L/$1.log 2>&1
+  $TIMED dotnet test $2 --no-build --filter "$3" --logger "console;verbosity=normal" $4 > $L/$1.log 2>&1
   echo "$1 exit $? ($(( ($(date +%s)-start)/60 )) min, $(grep -aE "maximum resident set size" $L/$1.log | awk '{printf "%.1f GB peak RSS", $1/1e9}'))"
   grep -aE "^\s+(Passed|Failed|Skipped|Total): |^\s+Failed |Test Run Aborted|OutOfMemory" $L/$1.log | sort -u | head -30 | cut -c1-250
   grep -a -A8 "Error Message" $L/$1.log | head -40 | cut -c1-400

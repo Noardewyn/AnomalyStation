@@ -20,7 +20,9 @@ echo $$ > "$lock/pid"; echo "$PWD: $*" > "$lock/cmd"
 wd=
 trap '[ -n "$wd" ] && kill $wd 2>/dev/null; rm -rf "$lock"' EXIT
 
-descendants() { local p; for p in $(pgrep -P "$1"); do echo "$p"; descendants "$p"; done; }
+# shortcut: Git Bash on Windows has no pgrep and its ps sees no native dotnet process, so the watchdog idles there;
+# a hung test on Windows needs a manual kill until it gets a Windows process walk
+descendants() { command -v pgrep >/dev/null || return 0; local p; for p in $(pgrep -P "$1"); do echo "$p"; descendants "$p"; done; }
 cpusec() { ps -o time= -p "$1" 2>/dev/null | awk -F: '{ s = 0; for (i = 1; i <= NF; i++) s = s * 60 + $i; printf "%d\n", s }'; }
 elapsed() { ps -o etime= -p "$1" 2>/dev/null | awk '{ d = 0; t = $1; if (index(t, "-")) { split(t, a, "-"); d = a[1]; t = a[2] }
   n = split(t, b, ":"); s = 0; for (i = 1; i <= n; i++) s = s * 60 + b[i]; print d * 86400 + s }'; }

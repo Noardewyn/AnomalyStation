@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.24.0-pre-alpha] - 2026-12-09
+
+### Protocol
+
+- Network protocol 107: clients and servers older than 1.24.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Items a machine makes or drops no longer vanish inside it: they fly out in front of it one at a time, with a pop or the machine's own sound.

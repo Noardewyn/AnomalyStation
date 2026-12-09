@@ -5,6 +5,7 @@ using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
+using Anomaly.Server.Replication;
 using Xunit.Abstractions;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
@@ -279,6 +280,114 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
             Assert.Equal(before.Corrections, p.Counters.Corrections);
             Assert.Equal(before.Carried, p.Counters.Carried);
             Report(w, p, before);
+        }
+    }
+
+    // A powered public airlock at (10, 12) between walls, the mob weightless at the tile south of it; a wall west of the mob when it has a handhold.
+    private static obj_machinery_door_airlock Doorway(RealHeadlessWorld w, mob_living me, bool handhold)
+    {
+        using (w.World.Enter())
+        {
+            ((area)get_area(locate(10, 12, 1))).requires_power = FALSE;
+            foreach ((int x, int y) in handhold ? new[] { (9, 12), (11, 12), (9, 11) } : new[] { (9, 12), (11, 12) })
+                Waiting.NoSleep(locate(x, y, 1).ChangeTurf(typeof(turf_closed_wall), flags: CHANGETURF_NO_AREA_CHANGE));
+            var door = Dm.@new<obj_machinery_door_airlock>(locate(10, 12, 1));
+            door.power_change();
+            Waiting.NoSleep(me.forceMove(locate(10, 11, 1)));
+            return door;
+        }
+    }
+
+    // Holds the key north for two seconds; true when the server's door opened.
+    private static bool PressNorth(RealHeadlessWorld w, RealHeadlessWorld.Player p, obj_machinery_door_airlock door, int latency)
+    {
+        bool opened = false;
+        p.Yaw = 0;
+        p.Keys = MoveKeys.Forward;
+        w.Run(40, _ => opened |= In(w, () => !Dm.truthy(door.density)));
+        p.Keys = MoveKeys.None;
+        w.Run(2 * latency + 10);
+        return opened;
+    }
+
+    // The owner's report: pressing into a closed airlock without gravity opened it and shut it again at once, with a correction. tg's
+    // get_spacemove_backup does not push off a dense thing the mob moves into, so with nothing else in the hand's reach the gate refuses the step
+    // and the door is never bumped; the client predicts the same refusal, so it guesses no opening.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    [InlineData(4)]
+    public void AnAirlockAheadIsNoHandholdForAStepIntoIt(int latency)
+    {
+        var (w, p, me) = Prepare(latency, false);
+        using (w)
+        {
+            var door = Doorway(w, me, handhold: false);
+            w.Run(2 * latency + 10);
+            Assert.True((ReplicatedFields.WireDoor(door).Flags & DoorFlags.Openable) != 0);
+            var before = p.Counters;
+            int made = p.Session.Guesses.Made;
+            Assert.False(PressNorth(w, p, door, latency));
+            Assert.Equal(made, p.Session.Guesses.Made);
+            Assert.Equal(0, p.Session.Guesses.Refused);
+            Assert.Equal(before.Mismatches, p.Counters.Mismatches);
+            Assert.Equal(before.Corrections, p.Counters.Corrections);
+
+            // the closed door is still a handhold for any other step: along it the mob moves
+            int x = w.ServerState(p).X;
+            p.Keys = MoveKeys.Right;
+            w.Run(8);
+            p.Keys = MoveKeys.None;
+            w.Run(2 * latency + 10);
+            Assert.True(w.ServerState(p).X > x + MotionMath.SubunitsPerTile / 4, $"moved along the door from {x} to {w.ServerState(p).X}");
+            Assert.Equal(before.Mismatches, p.Counters.Mismatches);
+            Report(w, p, before);
+        }
+    }
+
+    // With a wall in reach beside it the step is allowed: the bump opens the airlock, guessed at once and confirmed, without a correction.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    [InlineData(4)]
+    public void AnAirlockBumpedFromAHandholdOpensAsGuessed(int latency)
+    {
+        var (w, p, me) = Prepare(latency, false);
+        using (w)
+        {
+            var door = Doorway(w, me, handhold: true);
+            w.Run(2 * latency + 10);
+            var before = p.Counters;
+            int made = p.Session.Guesses.Made;
+            Assert.True(PressNorth(w, p, door, latency));
+            Assert.True(p.Session.Guesses.Made > made);
+            Assert.Equal(0, p.Session.Guesses.Refused);
+            Assert.Equal(before.Mismatches, p.Counters.Mismatches);
+            Report(w, p, before);
+        }
+    }
+
+    // door.dm Bumped: a hand-blocked mob opens by bumping only a door without requirements (or on emergency access), even from its unrestricted
+    // side, so a cuffed player's bump is not guessed.
+    [Fact]
+    public void ACuffedBumpIntoARestrictedAirlockIsNotGuessed()
+    {
+        var (w, p, me) = Prepare(2, false);
+        using (w)
+        {
+            var door = Doorway(w, me, handhold: true);
+            using (w.World.Enter())
+            {
+                door.req_access = Dm.list(ACCESS_CAPTAIN);
+                door.unres_sides = SOUTH;
+                Waiting.NoSleep(me.equip_to_slot(Dm.@new<obj_item_restraints_handcuffs>(me.loc), ITEM_SLOT_HANDCUFFED));
+            }
+            w.Run(20);
+            Assert.True(p.Session.Replica.Own.HandsBlocked);
+            int made = p.Session.Guesses.Made;
+            Assert.False(PressNorth(w, p, door, 2));
+            Assert.Equal(made, p.Session.Guesses.Made);
+            Assert.Equal(0, p.Session.Guesses.Refused);
         }
     }
 }

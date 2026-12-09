@@ -126,6 +126,10 @@ public sealed class OwnGuesses
         _lastBump = frame;
         if (cooling || !Opens(door.State.Door, press.FromX, press.FromY, press.ToX, press.ToY))
             return;
+        // door.dm Bumped: a hand-blocked mob opens by bumping only a door without requirements or on emergency access
+        DoorState d = door.State.Door;
+        if (_replica.Own.HandsBlocked && (d.Flags & DoorFlags.Emergency) == 0 && (d.ReqAll.Length > 0 || d.ReqAny.Length > 0))
+            return;
         var guess = new Guess { Frame = frame };
         OpenDoor(guess, door, frame);
         Keep(guess);

@@ -654,20 +654,8 @@ public static partial class LocomotionSeam
         return frame with { MoveX = Clamp(x), MoveY = Clamp(y) };
     }
 
-    // The bridge's 8-sector rule for any vector (x east, y north): the cardinal or diagonal direction whose 45-degree sector
-    // holds it, the sectors bounded at 22.5 degrees from each axis (tan 22.5 is 0.414); 0 for a zero vector. WishDir and the
-    // shove direction of two capsule mobs (DV17) use it.
-    internal static byte SectorDir(long x, long y)
-    {
-        long ax = Math.Abs(x);
-        long ay = Math.Abs(y);
-        byte dir = MotionDir.None;
-        if (ay * 1000 > ax * 414)
-            dir |= y > 0 ? MotionDir.North : MotionDir.South;
-        if (ax * 1000 > ay * 414)
-            dir |= x > 0 ? MotionDir.East : MotionDir.West;
-        return dir;
-    }
+    // The bridge's 8-sector rule (MotionFacing.SectorDir): WishDir and the shove direction of two capsule mobs (DV17) use it.
+    internal static byte SectorDir(long x, long y) => MotionFacing.SectorDir(x, y);
 
     // tg's move delay in ticks: the delay rule of waiting-model.md section 8 (floor with a relative epsilon, at least 1).
     internal static short MoveDelayTicks(float slowdown)

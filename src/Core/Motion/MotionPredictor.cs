@@ -162,7 +162,7 @@ public sealed class MotionPredictor
         var frame = new MotionInput(_nextSeq++, moveX, moveY, yaw, flags);
         view.SteppingFrame = frame.Seq;
         ApplyTramCarry(ref _predicted, view);
-        MotionParams stepParams = SpaceGateOf(in _predicted, InGravityOf(ref _predicted, UnblockedAt(frame.Seq, IntentAt(frame.Seq, in parameters))), view);
+        MotionParams stepParams = SpaceGateOf(in _predicted, in frame, InGravityOf(ref _predicted, UnblockedAt(frame.Seq, IntentAt(frame.Seq, in parameters))), view);
         MotionState before = _predicted;
         int firstEvent = events?.Count ?? 0;
         if (events == null)
@@ -244,7 +244,7 @@ public sealed class MotionPredictor
             int slot = (_head + i) % _frames.Length;
             view.SteppingFrame = _frames[slot].Seq;
             ApplyTramCarry(ref state, view);
-            MotionParams stepParams = SpaceGateOf(in state, InGravityOf(ref state, UnblockedAt(_frames[slot].Seq, IntentAt(_frames[slot].Seq, in replayParams))), view);
+            MotionParams stepParams = SpaceGateOf(in state, in _frames[slot], InGravityOf(ref state, UnblockedAt(_frames[slot].Seq, IntentAt(_frames[slot].Seq, in replayParams))), view);
             MotionState before = state;
             MotionEvents events = _replayEvents;
             events.Clear();
@@ -438,10 +438,12 @@ public sealed class MotionPredictor
     /// <summary>
     /// Protocol version 50: on a weightless tile reached from a floor (the parameters were made where the mob had gravity) tg's gate refuses
     /// a step with nothing to push off (<c>get_spacemove_backup</c>: a dense tile around), unless the mob may
-    /// steer without (<see cref="MotionParams.OtherCanMove"/>).
-    /// shortcut: dense movables that are no solid tile (a mob, a pane on a border) are not looked at, until a play test shows them missed.
+    /// steer without (<see cref="MotionParams.OtherCanMove"/>). An airlock straight ahead of the wish is no handhold: tg does not push off a dense
+    /// thing the mob moves into (mob_movement.dm:347), so a step into a door with nothing else in reach is refused and never bumps it.
+    /// shortcut: dense movables that are no solid tile (a mob, a pane on a border) are not looked at, and of the solid cells ahead only a door is
+    /// left out (not a window or a machine), until a play test shows them missed.
     /// </summary>
-    private static MotionParams SpaceGateOf(in MotionState state, MotionParams parameters, ICollisionView view)
+    private static MotionParams SpaceGateOf(in MotionState state, in MotionInput input, MotionParams parameters, ICollisionView view)
     {
         if (state.Driver != MotionDriver.ZeroG || parameters.NoClip || !parameters.CanMove)
             return parameters;
@@ -449,16 +451,25 @@ public sealed class MotionPredictor
         bool fromGround = parameters.GravityMask != 0 && ((parameters.GravityMask >> 24) & 1) == 0;
         if (fromGround ? parameters.OtherCanMove : !parameters.SteersByHandhold)
             return parameters;
-        return InReach(in state, view) ? parameters : parameters with { CanMove = false };
+        return InReach(in state, view, MotionFacing.SectorDir(input.MoveX, input.MoveY)) ? parameters : parameters with { CanMove = false };
     }
 
-    // tg's get_spacemove_backup (mob_movement.dm:306) as the view knows it: DV534's handhold (a solid cell, a lattice) within the hand's reach of the centre.
-    private static bool InReach(in MotionState state, ICollisionView view)
+    // tg's get_spacemove_backup (mob_movement.dm:306) as the view knows it: DV534's handhold (a solid cell, a lattice) within the hand's reach of the centre,
+    // but not a door in the cell the mob moves into (moving, the BYOND direction of the gate's step; None for a drift's or a step's check).
+    private static bool InReach(in MotionState state, ICollisionView view, byte moving = MotionDir.None)
     {
+        int aheadX = (moving & MotionDir.East) != 0 ? 1 : (moving & MotionDir.West) != 0 ? -1 : 0;
+        int aheadY = (moving & MotionDir.North) != 0 ? 1 : (moving & MotionDir.South) != 0 ? -1 : 0;
         for (int dy = -1; dy <= 1; dy++)
+        {
             for (int dx = -1; dx <= 1; dx++)
-                if (MotionMath.InHandReach(state.X, state.Y, state.TileX + dx, state.TileY + dy) && view.IsHandhold(state.TileX + dx, state.TileY + dy, state.Z))
+            {
+                int x = state.TileX + dx, y = state.TileY + dy;
+                if (MotionMath.InHandReach(state.X, state.Y, x, y) && view.IsHandhold(x, y, state.Z)
+                    && !(moving != MotionDir.None && dx == aheadX && dy == aheadY && view.DoorAt(x, y, state.Z)))
                     return true;
+            }
+        }
         return false;
     }
 

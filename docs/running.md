@@ -87,6 +87,9 @@ for 1 to 6.
 
 ## Commands
 
+The admin tools (the Admin Verb Panel, `admin-verb`, tickets, bans, View Variables and the rest) are in the
+[admin guide](admin-guide.md).
+
 There are two kinds of commands.
 - **Console commands** are typed into the server's terminal. They are always allowed.
 - **Dev commands** are typed into the server console, or into a player's dev console (backtick). They also work from a

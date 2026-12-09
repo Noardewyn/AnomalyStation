@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Server owners can turn on playtime tracking and the VPN check in config/server.txt.
+- The large and huge shuttle engines are now 3D models spanning their 2 x 2 and 3 x 3 tiles.
 
 ### Fixed
 

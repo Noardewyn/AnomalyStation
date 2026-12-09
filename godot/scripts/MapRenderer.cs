@@ -1906,6 +1906,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // The catalog's offset, in the model's own frame (a firelock beside its tile's airlock, a windoor on the tile's edge, a lamp on the wall's face).
         if (!onDesk)
             origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z);
+        // A thing bigger than its tile (ModelEntry.SpanWidth) stands in the middle of the tiles its sprite covers, east and north of its own, unturned.
+        origin += new Vector3((model.SpanWidth - 1) * TileSpace.TileSize / 2f, 0f, -(model.SpanHeight - 1) * TileSpace.TileSize / 2f);
         // A door that is not one of the door animation's (a firelock) slides by its own state (SlideByState).
         bool byState = model.Rule == ModelRule.Airlock && !record.IsDoor;
         if (byState)

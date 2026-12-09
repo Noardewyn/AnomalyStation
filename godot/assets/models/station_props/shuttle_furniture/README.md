@@ -12,6 +12,7 @@ shows assembled L-shaped sofas, a partly opened door and raised seat restraint.
 | `escape_pod_airlock`, `escape_shuttle_airlock` | Identical titanium airlock: frame and two sliding leaves |
 | `engine_heater` | Heater housing |
 | `propulsion_engine`, `_left`, `_right` | Three source appearances with matching geometry |
+| `large_engine`, `huge_engine` | 4 x 4 m and 6 x 6 m engines (tg's 2 x 2 and 3 x 3 tile sprites, `fluff/2x2.dmi`, `fluff/3x3.dmi`), centred, nozzle toward +Z, separate `Energy_Core` |
 | `sofa_middle`, `_left`, `_right`, `_corner` | Regular sofa kit |
 | `corporate_sofa_middle`, `_left`, `_right`, `_corner` | Corporate sofa kit |
 | `wooden_pew_middle`, `_left`, `_right` | Wooden pew kit |

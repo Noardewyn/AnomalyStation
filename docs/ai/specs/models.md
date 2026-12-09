@@ -26,6 +26,7 @@ as long as one of the rules below fits. A thing whose icon no model names keeps 
   "texture": "model",                                      // model | sprite | cell
   "image": "icons/obj/smooth_structures/wood_table.dmi", // optional, model texture: a tg icon's sheet (or a PNG in the models folder) in place of the files' embedded one (one kit, many variants)
   "offset": [ 0, 0, 0.3 ],                                 // optional: metres from the tile's centre in the model's frame (a firelock, a windoor)
+  "span": [ 2, 2 ],                                        // optional: tiles covered east and north of its own (tg's bound_width/height): stands in their middle, whatever its turn
   "turn": 0,                                               // optional: degrees added to the rule's turn (a model made looking another way)
   "rest": "shelves",                                       // optional: things on its tile rest on every upward level of it (a rack); "top": a lying body
                                                            //   lies on its top (a bed); "ramp": what stands on it is lifted a level over the tile in its dir (stairs, DV370)

@@ -407,6 +407,12 @@ public sealed class ModelEntry
     /// </summary>
     public System.Numerics.Vector3 Offset;
 
+    /// <summary>
+    /// The tiles the thing covers east and north of its own (tg's <c>bound_width</c> and <c>bound_height</c> over 32: a 2 x 2 shuttle engine): BYOND draws such a
+    /// sprite from its tile's south-west corner, so the model stands in the middle of them, whatever its turn. 1 x 1 by default.
+    /// </summary>
+    public int SpanWidth = 1, SpanHeight = 1;
+
     /// <summary>Degrees the model is turned by (about +Y, counter-clockwise seen from above) besides its rule's turn: a model made looking north.</summary>
     public float Turn;
 
@@ -653,6 +659,8 @@ public sealed class ModelCatalog
             }
             if (e.TryGetProperty("offset", out JsonElement offset))
                 entry.Offset = new System.Numerics.Vector3(offset[0].GetSingle(), offset[1].GetSingle(), offset[2].GetSingle());
+            if (e.TryGetProperty("span", out JsonElement span))
+                (entry.SpanWidth, entry.SpanHeight) = (span[0].GetInt32(), span[1].GetInt32());
             if (e.TryGetProperty("turn", out JsonElement turn))
                 entry.Turn = turn.GetSingle();
             if (e.TryGetProperty("tip", out JsonElement tip))

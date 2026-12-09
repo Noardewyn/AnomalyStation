@@ -15314,6 +15314,37 @@
       }
     },
     {
+      // shuttle_engines.dm /obj/machinery/power/shuttle_engine/large: a 2 x 2 tile sprite drawn from its tile's south-west corner
+      "id": "shuttle_large_engine",
+      "offset": [ 0, 0, 0 ],
+      "icons": ["icons/obj/fluff/2x2.dmi"],
+      "states": ["large_engine"],
+      "rule": "single",
+      "texture": "model",
+      "span": [2, 2],
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "core": {"file": "station_props/shuttle_furniture/large_engine.glb", "node": "Energy_Core", "live": false, "color": "#53a0ed", "shader": "nozzle", "halo": "#53a0ed", "pulse": [[0.12, 0.75], [0.08, 1.0], [0.15, 0.85], [0.1, 1.0], [0.2, 0.7]], "light": {"position": [0, 1.0, 1.8], "color": "#53a0ed", "range": 2.6, "energy": 0.5}},
+        "model": {"file": "station_props/shuttle_furniture/large_engine.glb", "node": "Engine", "live": false}
+      }
+    },
+    {
+      // shuttle_engines.dm /obj/machinery/power/shuttle_engine/huge: a 3 x 3 tile sprite drawn from its tile's south-west corner
+      "id": "shuttle_huge_engine",
+      "icons": ["icons/obj/fluff/3x3.dmi"],
+      "states": ["huge_engine"],
+      "rule": "single",
+      "texture": "model",
+      "span": [3, 3],
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "core": {"file": "station_props/shuttle_furniture/huge_engine.glb", "node": "Energy_Core", "live": false, "color": "#53a0ed", "shader": "nozzle", "halo": "#53a0ed", "pulse": [[0.12, 0.75], [0.08, 1.0], [0.15, 0.85], [0.1, 1.0], [0.2, 0.7]], "light": {"position": [0, 1.0, 2.85], "color": "#53a0ed", "range": 3.6, "energy": 0.7}},
+        "model": {"file": "station_props/shuttle_furniture/huge_engine.glb", "node": "Engine", "live": false}
+      }
+    },
+    {
       "id": "titanium_airlock",
       "icons": ["icons/obj/doors/airlocks/shuttle/shuttle.dmi"],
       "states": [],

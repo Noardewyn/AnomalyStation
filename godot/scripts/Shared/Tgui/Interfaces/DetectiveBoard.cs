@@ -24,7 +24,7 @@ public static class DetectiveBoard
                 new UiNode(UiKind.Stack) { Vertical = true, Fill = true, Align = "center" }.With(
                     new UiNode(UiKind.StackItem) { Grow = 1 },
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Icon = "search", Color = "average", Size = 15 }),
-                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "red", Bold = true, FontSize = 18, Text = "You have no cases! Create the first one" }),
+                    new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Color = "red", Bold = true, FontSize = "18px", Text = "You have no cases! Create the first one" }),
                     new UiNode(UiKind.StackItem) { Grow = 3 }.With(new UiNode(UiKind.Button) { Key = "add_case", Icon = "plus", Text = "Create case", OnClick = () => c.Act("add_case") })));
         }
 

@@ -413,7 +413,7 @@ public static class LuaEditor
         UiNode body;
         if (noStateYet)
         {
-            body = new UiNode(UiKind.Box) { Key = "no-state", TextAlign = "center", FontSize = 24, Text = "Please select or create a lua state to get started." };
+            body = new UiNode(UiKind.Box) { Key = "no-state", TextAlign = "center", FontSize = "24px", Text = "Please select or create a lua state to get started." };
         }
         else
         {

@@ -40,6 +40,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Grown produce and drinks lying in the world are drawn smaller.
 - New characters get a random voice pitch along with their random gender-fitting voice; existing characters keep theirs.
 - In-game bug reports can go to a Discord forum channel, one post per report titled by the report.
 - Bug reports also carry the CPU, memory, graphics driver, FPS and where the camera was looking.

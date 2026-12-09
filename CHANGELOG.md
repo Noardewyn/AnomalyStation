@@ -7,22 +7,6 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
-### Added
-
-- Server owners can turn on playtime tracking and the VPN check in config/server.txt.
-- The large and huge shuttle engines are now 3D models spanning their 2 x 2 and 3 x 3 tiles.
-
-### Fixed
-
-- Chat links (JMP, CANCEL, names) click reliably, also with the chat collapsed; clicking or selecting in the log keeps the input open.
-- The world under the chat window is no longer hovered: no outline or tooltip shows through it.
-- Admin JMP and VV links in chat work again, and so do the Round Status buttons of Check Antagonists (shuttle, round end, reboot).
-- Reload Admins now sees edits to the admin files.
-- View Variables' Explosion, EM Pulse, Gib, Drop Everything and direct control actions work.
-- The player panel's Make Human works.
-- The Secrets panel's list buttons open their lists, and Atom ProcCall offers objects, turfs and areas.
-- An admin action that is not available yet says so instead of doing nothing.
-
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol
@@ -58,6 +42,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins get tg's Advanced ProcCall, Atom ProcCall, View Variables' Call Proc and Add/Remove Component, and build mode's proc call mode.
 - Admins get tg's SDQL2 queries (SELECT, UPDATE, CALL, DELETE over the world), with halt, run and delete links in chat.
 - Admins get tg's Lua editor: Luau scripts that react to signals, run on timers and call tg's procs, with tg's SS13 library.
+- Server owners can turn on playtime tracking and the VPN check in config/server.txt.
+- The large and huge shuttle engines are now 3D models spanning their 2 x 2 and 3 x 3 tiles.
 
 ### Fixed
 
@@ -84,6 +70,14 @@ client's top-right corner, in its window title and in the first line of the serv
 - With the compact panel chosen, opening a worn toolbelt shows its slots in the panel instead of opening the full inventory.
 - Point can be bound to Shift with the middle button in Settings, and the SS14 faithful controls bind it there by default.
 - Admin mutes now silence a player's say, emotes, OOC and prayers.
+- Chat links (JMP, CANCEL, names) click reliably, also with the chat collapsed; clicking or selecting in the log keeps the input open.
+- The world under the chat window is no longer hovered: no outline or tooltip shows through it.
+- Admin JMP and VV links in chat work again, and so do the Round Status buttons of Check Antagonists (shuttle, round end, reboot).
+- Reload Admins now sees edits to the admin files.
+- View Variables' Explosion, EM Pulse, Gib, Drop Everything and direct control actions work.
+- The player panel's Make Human works.
+- The Secrets panel's list buttons open their lists, and Atom ProcCall offers objects, turfs and areas.
+- An admin action that is not available yet says so instead of doing nothing.
 
 ### Changed
 

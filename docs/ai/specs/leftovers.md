@@ -522,7 +522,7 @@ D359); the achievements (D332's, allowed by D359).
 | admin: the admin campaign's leftovers | 27 | code/modules/admin/known_alts.dm:78; code/modules/client/client_procs.dm:289; `code/modules/admin/verbs/adminjump.dm:4; `code/modules/admin/topic.dm:42` ... |
 | interface: the tgui kit and the client's presentation | 25 | `code/modules/mob/dead/observer/observer; tgui-core's `NumberInput` dragging (`ste; `tgui/packages/tgui/interfaces/common/Lo; `code/modules/projectiles/gun.dm:525` ... |
 | admin verbs | 23 | check_antagonists.dm:98-117, :8, :10, :3; verbs/secrets.dm; pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d ... |
-| admin VV | 18 | `code/modules/mob/living/carbon/carbon.d; `code/game/objects/effects/anomalies/_an; _dynamic_ruleset.dm:120, dynamic_ruleset; cosmetics.dm:26 ... |
+| admin VV | 23 | `code/modules/mob/living/carbon/carbon.d; `code/game/objects/effects/anomalies/_an; `code/modules/projectiles/guns/energy.dm; `code/modules/projectiles/guns/ballistic ... |
 | tg's stat panel | 14 | code/modules/mob/login.dm:129; code/modules/client/client_procs.dm:1132; code/controllers/subsystem/npcpool.dm:9; code/controllers/subsystem/pathfinder.dm ... |
 | admin: map export | 13 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
 | interface: chat icons | 12 | code/game/objects/items/tcg/tcg.dm:69; code/game/objects/items/storage/wallets.; code/game/objects/effects/decals/crayon.; code/modules/antagonists/changeling/powe ... |
@@ -546,7 +546,7 @@ D359); the achievements (D332's, allowed by D359).
 | minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
 | stat panel | 2 | `modules/spells/spell.dm:112`, `:116`; controllers/subsystem/verbs.dm:77 |
 | admin tooling | 2 | `__HELPERS/hallucinations.dm:172`, `:225; devices/battle_royale.dm, implants/impla |
-| admin: one item each | 38 | code/controllers/subsystem/air.dm:217; the shuttle manipulator (the shuttle pur; code/modules/client/client_procs.dm:633; code/game/objects/items/charter.dm:60 ... |
+| admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 13 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
@@ -568,13 +568,13 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | personalities | 9 | code/modules/antagonists/nukeop/datums/o; fearful.dm:88; art/statues.dm:416-419, :79, :94; art/paintings.dm:651-654 ... |
 | creatures | 4 | `components/riding/riding_mob.dm` `muleb; __HELPERS/mobs.dm:327 (create_random_mob; stabilized.dm:130 |
 | offstation: space ruins | 4 | `code/modules/mapfluff/ruins/spaceruin_c; mapfluff/ruins/spaceruin_code/oldstation; syndicate_assault.dm map, mapfluff/ruins; mapfluff/ruins/spaceruin_code/hauntedtra |
-| offstation: away missions | 3 | the other consoles that show a map view ; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
+| offstation: away missions | 4 | the other consoles that show a map view ; `mail.dm:365`, `stationCollision.dm:87-1; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
 | quirks: asthma | 2 | code/modules/surgery/operations/operatio |
 | round: the map rotation and vote | 2 | code/controllers/configuration/configura; code/controllers/subsystem/mapping.dm:10 |
 | offstation: shuttle construction | 2 | `code/game/turfs/open/_open.dm:647`; `code/game/turfs/open/_open.dm:664` |
 | round: random events | 2 | uplink_items/stealthy_tools.dm:124, :138; uplink_items/job.dm:41 |
 | round: map rotation and map vote | 2 | datums/votes/map_vote.dm, controllers/su; emergency.dm:245 |
-| offstation: one item each | 8 | shuttle consoles and navigation computer; the rest: the parity tier's beacons, saf; `mail.dm:365`, `stationCollision.dm:87-1; structures/toiletbong.dm, museum.dm:174, ... |
+| offstation: one item each | 7 | shuttle consoles and navigation computer; the rest: the parity tier's beacons, saf; structures/toiletbong.dm, museum.dm:174,; stairs_and_cliffs.dm:22, turfs/open/lava ... |
 | quirks: one item each | 4 | code/game/objects/items/devices/scanners; code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; code/controllers/subsystem/ticker.dm:516 |
 | one item each | 10 | the other species features (the hair, fa; playtime_reward_cloak.dm:9, :15; transformation.dm:299 (/datum/disease/tr; cell_lines/common.dm the tree, the mega  ... |
 

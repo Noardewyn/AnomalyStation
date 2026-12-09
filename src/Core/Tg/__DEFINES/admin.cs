@@ -74,6 +74,9 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/admin.dm:75  (the paper's request_state must be TRUE for the link to show it)
     public static string ADMIN_SHOW_PAPER(object atom) => Dm.text("(<A href='byond://?_src_=holder;[];show_paper=[]'>SHOW</a>)", HrefToken(forceGlobal: TRUE), REF(atom));
 
+    // tg: code/__DEFINES/admin.dm:79
+    public static string ADMIN_PLAY_INTERNET(object text, object credit) => Dm.text("(<A href='byond://?_src_=holder;[];play_internet=[];credit=[]'>PLAY</a>)", HrefToken(forceGlobal: TRUE), url_encode(text), credit);
+
     // tg: code/__DEFINES/admin.dm:77
     public static string ADMIN_PRINT_FAX(object atom, object sender, object destination) => Dm.text("(<a href='byond://?_src_=holder;[];print_fax=[];sender_name=[];destination=[]'>PRINT</a>)", HrefToken(forceGlobal: TRUE), REF(atom), url_encode(sender), url_encode(destination));
 

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the PLAY act (REQUEST_INTERNET_SOUND's web_sound: the internet sound player is not translated). DEVIATION(DV1040):
+// The whole file. DEVIATION(DV1040):
 // the window gets the newest REQUEST_VIEW_LIMIT requests, in the order they were made (a window's data has a wire cap, and a window over
 // it is dropped), the request's additional information (a fax's paper) is not sent, an act whose id names no request says so (tg
 // throws), and an act on a player who has left says so (tg runs it on null).
@@ -406,8 +406,13 @@ public partial class datum_request_manager : datum
                     to_chat(user, "Request doesn't have a sound to play.", confidential: TRUE);
                     return TRUE;
                 }
-                Dm.Deferred("code/modules/requests/request_manager.dm:249", "ui_act: play, web_sound (the internet sound player)");
-                to_chat(user, "Internet sounds cannot be played on this server.", confidential: TRUE);
+                if (Dm.truthy(findtext(request.message, ":")) && !Dm.truthy(findtext(request.message, GLOB.is_http_protocol)))
+                {
+                    to_chat(user, "Request is not a valid URL.", confidential: TRUE);
+                    return TRUE;
+                }
+
+                await web_sound(user, request.message);
                 return TRUE;
         }
         return null;

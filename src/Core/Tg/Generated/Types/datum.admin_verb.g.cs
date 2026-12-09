@@ -3264,9 +3264,9 @@ public partial class datum_admin_verb_ghost_pool_protection
     }
 }
 
-// tg: code/modules/admin/verbs/jukebox_moderation.dm:1
-[DmPath("/datum/admin_verb/upload_jukebox_music"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_upload_jukebox_music : datum_admin_verb
+// tg: code/modules/admin/verbs/jukebox_moderation.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/upload_jukebox_music")]
+public partial class datum_admin_verb_upload_jukebox_music
 {
     // tg: code/modules/admin/verbs/jukebox_moderation.dm:1
     public datum_admin_verb_upload_jukebox_music()
@@ -3279,9 +3279,9 @@ public partial class datum_admin_verb_upload_jukebox_music : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/jukebox_moderation.dm:30
-[DmPath("/datum/admin_verb/browse_jukebox_music"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_browse_jukebox_music : datum_admin_verb
+// tg: code/modules/admin/verbs/jukebox_moderation.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/browse_jukebox_music")]
+public partial class datum_admin_verb_browse_jukebox_music
 {
     // tg: code/modules/admin/verbs/jukebox_moderation.dm:30
     public datum_admin_verb_browse_jukebox_music()
@@ -3792,9 +3792,9 @@ public partial class datum_admin_verb_play_direct_mob_sound
     }
 }
 
-// tg: code/modules/admin/verbs/playsound.dm:189
-[DmPath("/datum/admin_verb/play_web_sound"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_play_web_sound : datum_admin_verb
+// tg: code/modules/admin/verbs/playsound.dm:189 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/play_web_sound")]
+public partial class datum_admin_verb_play_web_sound
 {
     // tg: code/modules/admin/verbs/playsound.dm:189
     public datum_admin_verb_play_web_sound()

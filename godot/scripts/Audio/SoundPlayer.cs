@@ -148,6 +148,8 @@ public partial class SoundPlayer : Node
         Mixer.SetGain(SoundCategory.Ambience, ambience);
         Mixer.SetGain(SoundCategory.Buzz, buzz);
         Mixer.SetGain(SoundCategory.Music, music);
+        _musicVolume = Math.Clamp(music, 0f, 1f);
+        ApplyInternetVolume();
         AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex(UiBus), SoundMixer.LinearToDb(Mixer.MasterGain * Math.Clamp(ui, 0f, 1f)));
         Run(Mixer.Refresh());
     }
@@ -197,6 +199,51 @@ public partial class SoundPlayer : Node
         }
         GD.Print(string.Create(CultureInfo.InvariantCulture,
             $"[anomaly] audio: {_positional.Length} positional and {_centred.Length} centred voices, driver {AudioServer.GetDriverName()}, index {Library.IndexCount} files at {Library.Root}"));
+    }
+
+    // DV1070: the track of tg's Play Internet Sound, one at a time, centred, at the music volume
+    private AudioStreamPlayer _internet;
+    private float _internetVolume = 1f;
+    private float _musicVolume = 1f;
+
+    /// <summary>
+    /// Plays the Ogg Vorbis track the server sent for tg's Play Internet Sound at <paramref name="volume"/> (0 to 1, the player's own admin music
+    /// volume), instead of any track that plays. A file the engine cannot decode plays nothing.
+    /// </summary>
+    public void PlayInternet(byte[] ogg, float volume)
+    {
+        AudioStreamOggVorbis stream = ogg == null ? null : AudioStreamOggVorbis.LoadFromBuffer(ogg);
+        if (stream == null)
+        {
+            GD.PushWarning("[anomaly] the internet sound the server sent could not be decoded");
+            return;
+        }
+
+        if (_internet == null)
+        {
+            _internet = new AudioStreamPlayer { Name = "Internet" };
+            AddChild(_internet);
+        }
+
+        _internet.Stop();
+        _internet.Stream = stream;
+        _internetVolume = Math.Clamp(volume, 0f, 1f);
+        ApplyInternetVolume();
+        _internet.Play();
+    }
+
+    /// <summary>Stops the internet sound (tg's stop_music).</summary>
+    public void StopInternet()
+    {
+        _internet?.Stop();
+        if (_internet != null)
+            _internet.Stream = null;
+    }
+
+    private void ApplyInternetVolume()
+    {
+        if (_internet != null && Mixer != null)
+            _internet.VolumeDb = SoundMixer.LinearToDb(Mixer.MasterGain * _musicVolume * _internetVolume);
     }
 
     /// <summary>Starts playing the replica's sounds; call after <see cref="SetVolumes"/>: subscribing plays the join tick's kept sounds at once (the lobby music).</summary>

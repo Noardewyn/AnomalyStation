@@ -197,6 +197,9 @@ public sealed partial class ServerHost
             case CommandKind.Action:
                 ApplyAction(world, SessionOf(command.Session), command);
                 break;
+            case CommandKind.FileAnswer:
+                ApplyFileAnswer(SessionOf(command.Session), command);
+                break;
             case CommandKind.Console:
                 ApplyConsole(world, command.Text);
                 break;

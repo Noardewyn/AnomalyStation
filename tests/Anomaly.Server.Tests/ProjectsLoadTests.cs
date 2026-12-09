@@ -20,7 +20,7 @@ public class ProjectsLoadTests
         Assert.Equal("ANOM", System.Text.Encoding.ASCII.GetString(ProtocolVersion.Magic));
         // version 85: the Hello has its own cap (the login token); one UDP packet that is never fragmented (1232 bytes of payload on IPv6) still holds it
         Assert.True(Codec.MaxHelloBytes <= 1100);
-        Assert.Equal(3, Channels.Count);
+        Assert.Equal(4, Channels.Count); // version 107: internet sound tracks have their own channel
         Assert.Contains(typeof(LiteNetServerTransport).Assembly.GetReferencedAssemblies(), a => a.Name == "LiteNetLib");
         Assert.NotNull(Assembly.Load("LiteNetLib").GetType("LiteNetLib.NetManager"));
         Assert.Equal(BotBehaviour.Wander, new BotOptions().Behaviour);

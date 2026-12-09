@@ -548,7 +548,7 @@ public class LoopbackTests
         Assert.Throws<ArgumentException>(() => h.Connections[0].Send(Channel.Input, new byte[Channels.MaxUnreliableBytes + 1]));
         client.Send(Channel.State, new byte[300_000]);
         h.Connections[0].Send(Channel.State, new byte[2_000_000]);
-        Assert.Throws<ArgumentOutOfRangeException>(() => client.Send((Channel)3, new byte[1]));
+        Assert.Throws<ArgumentOutOfRangeException>(() => client.Send((Channel)Channels.Count, new byte[1]));
         h.Run(3, client);
         Assert.Equal(300_000, h.ServerReceived.Single(r => r.Channel == Channel.State).Data.Length);
         Assert.Equal(2_000_000, h.ClientReceived.Single().Data.Length);

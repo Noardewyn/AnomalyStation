@@ -321,6 +321,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             state.RealtimeStart = _realtimeStart; // gaps R6 (D332): the round's date
             if (_config.PlayerSavesFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/player_saves/", new DmDirectoryFiles(_config.PlayerSavesFolder));
+            // the admin-uploaded jukebox tracks (config/jukebox_music/sounds/) are the config folder's files, not the world's memory
+            state.Files = new DmMountedFiles(state.Files, "config/jukebox_music/", JukeboxFolder());
             if (_config.NpcSavesFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/npc_saves/", new DmDirectoryFiles(_config.NpcSavesFolder));
             if (_config.PersistenceSavesFolder != null)
@@ -356,6 +358,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             MountChangelog(state);
             state.WorldLog = line => _out.WriteLine(line);
             InstallAdmin(world, state); // M10 slice I: tg's admin files and the round rows
+            InstallInternetSounds(world); // DV1070: Play Internet Sound's yt-dlp (a replay fetches nothing and is given the recorded answers)
             HttpSeam.Install(world, new HostHttp(this, _ownHttp ??= new WebhookRequests(this))); // rust-g's HTTP: the admin help webhook, the VPN lookup (a replay sends none, and is given the recorded answers)
             ClientSeam.SetHost(world, this);
             LevelHeight.Of(world).Set(_config.WallHeight); // the owner (2026-11-20): the one wall height, the clients' too (MapGrid, protocol 91)
@@ -535,7 +538,11 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + (config.Lobby ? "LOAD_JOBS_FROM_TXT\n" : "")
             + (config.Lobby || config.LocalAdmin ? "ENABLE_LOCALHOST_RANK\n" : "") // the host client holds tg's !localhost! rank (config.txt:55): the lobby's Start Now needs R_SERVER; the map editor's Play (LocalAdmin)
             + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : "") // M10x slice G6: tg's admin help relay
+            + (config.YtDlp != null ? "INVOKE_YOUTUBEDL yt-dlp\n" + TgInternetRequestText : "") // DV1070: Play Internet Sound and the players' requests exist only with a yt-dlp
             + (config.RoundLogsEnabled ? TgLoggingText : "");
+
+    /// <summary>tg's players' internet sound requests with the sites tg's config.txt allows (config.txt:233, :238; its youtube pattern's <c>?</c> is escaped, as it matches no watch address otherwise): they come with a yt-dlp that can play them.</summary>
+    public const string TgInternetRequestText = "REQUEST_INTERNET_SOUND\nREQUEST_INTERNET_ALLOWED youtube\\.com\\/watch\\?v=,youtu\\.be\\/,soundcloud\\.com\\/,bandcamp\\.com\\/track\\/\nLOG_INTERNET_REQUEST\n";
 
     /// <summary>The line each round starts with when <see cref="ServerConfig.LogsFolder"/> is not set.</summary>
     public const string NoLogsWarning = "warning: chat and game logs are not kept on disk; set LOGS in config/server.txt (or --logs DIR) to keep them";

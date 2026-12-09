@@ -135,4 +135,13 @@ public enum MessageId : byte
 
     /// <summary>Version 105: <see cref="Anomaly.Protocol.PlayerInfoMessage"/>: server to client, State channel (tg's chat panel "player/set": the job, the character and the saved characters, at the join and when they change).</summary>
     PlayerInfo = 38,
+
+    /// <summary>Version 107: <see cref="Anomaly.Protocol.InternetSoundMessage"/>: server to client, State channel (an Ogg Vorbis track the server fetched for tg's Play Internet Sound, or the order to stop it).</summary>
+    InternetSound = 39,
+
+    /// <summary>Version 107: <see cref="Anomaly.Protocol.FilePromptMessage"/>: server to client, State channel (the server asks the client to pick a file: tg's <c>input() as file</c>).</summary>
+    FilePrompt = 40,
+
+    /// <summary>Version 107: <see cref="Anomaly.Protocol.FilePart"/>: client to server, State channel (a part of the picked file, or the refusal to pick one).</summary>
+    FilePart = 41,
 }

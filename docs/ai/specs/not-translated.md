@@ -3191,7 +3191,6 @@ of `cups/drinks.dm` and `cups/glassbottle.dm`; the jukebox volume's apply proc (
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `barsigns.dm:220` | the sign's statistics (`SSblackbox.record_feedback`) | picking a sign | the statistics database (not ported) | `machinery/barsigns.cs` |
-| `admin/verbs/jukebox_moderation.dm` | the admin verbs that upload, browse and refresh the jukebox's config tracks | an admin | the admin tools | none |
 
 ## 193. The janitor (gaps H4, D333)
 
@@ -4877,7 +4876,6 @@ AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switch
 | `code/modules/admin/verbs/server.dm:11` | Toggle Hub: `world.update_hub_visibility` | the verb | none (no BYOND hub) | `modules/admin/verbs/server.cs` |
 | `code/modules/admin/verbs/server.dm:23` | Reboot World's TGS options and `TriggerRoundEndTgsEvent` | Reboot World | none (no TGS) | `modules/admin/verbs/server.cs` |
 | `code/modules/admin/verbs/admingame.dm:395` | Change View Range | the verb | none (the client view is a 3D camera) | `modules/admin/verbs/admingame.cs` |
-| `code/modules/admin/verbs/playsound.dm` (`play_web_sound`, `web_sound`) | Play Internet Sound | the verb | none (needs yt-dlp) | `modules/admin/verbs/playsound.cs` |
 | `code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`) | Set Round End Sound: the round end plays no sound yet | the verb | the round end sound pass | `modules/admin/verbs/playsound.cs` |
 | `code/modules/admin/verbs/panicbunker.dm` | the panic bunker's connection check: the flags change, but a new player is not refused (it needs the living time database) | a connecting player | the database pass | `modules/admin/verbs/panicbunker.cs` |
 | `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |
@@ -4889,7 +4887,6 @@ AD9 made Investigate, View Round Logs, List Bombers, Signalers, DNA and Fingerpr
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/admin_investigate.dm:56` | notes, memos and the watchlist (`browse_messages`): the entry tells the admin it needs the database | Investigate | AD13 (the SQL-backed panels) | `modules/admin/admin_investigate.cs` |
-| `code/modules/requests/request_manager.dm:249` | the PLAY act of an internet sound request (`web_sound`), and the Request Internet Sound verb | the Requests Manager | AD13 (Play Internet Sound) | `modules/requests/request_manager.cs` |
 | `code/controllers/subsystem/persistence/trophies.dm` | `load_trophies`, `set_up_trophies`, `collect_trophies`: no trophy is loaded or saved between rounds | the round start and end | the persistence pass | `controllers/subsystem/persistence/trophies.cs` |
 | `code/modules/client/client_procs.dm:289`, `:633` | the interviews' login and logout hooks | a client's login and logout | the panic bunker's database pass | `modules/client/client_procs.cs` |
 
@@ -4962,7 +4959,7 @@ AD13c made tg's Lua editor live on a native Luau build (SSlua, the Lua states, t
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/verbs/lua/lua_editor.dm:142`, `:171` | Open and Upload and Run, the file dialogs (DV1058) | the editor's File menu | the client's file input | `modules/admin/verbs/lua/lua_editor.cs` |
+| `tgui/packages/tgui/interfaces/LuaEditor/index.tsx` (Open) | Open, loading a file from the admin's computer into the text area (DV1058) | the editor's File menu | none | `godot/scripts/Shared/Tgui/Interfaces/LuaEditor.cs` |
 | `code/controllers/subsystem/lua.dm:140-160` | `log_involved_runtime`, a runtime's Lua context in the runtime log | a runtime inside a proc a script called | none | `controllers/subsystem/lua.cs` |
 | `code/controllers/subsystem/garbage.dm:355` | the hard-delete clear of a datum's Lua references | `del()` | the hard delete | `controllers/subsystem/garbage.cs` |
 | `code/game/world.dm:519` | resetting the execution limit on a tick rate change | changing `tick_lag` | none (the tick rate is constant) | `game/world.cs` |
@@ -4992,3 +4989,13 @@ AD13d2 made tg's polls (the management panel and the players' voting from the lo
 | `code/controllers/subsystem/ipintel.dm` (`OnConfigLoad`) | the admin message when ipintel fails to start; tg's "rate limited" state (the host's limit answers a query error) | config load, a login | none | `controllers/subsystem/ipintel.cs` |
 | `code/datums/achievements/*` | giving awards in play (the panel only manages the database) | play | achievements | `datums/achievements/admin_panel.cs` |
 | `code/modules/mob/dead/new_player/login.dm` (VPN refusal) | the refusal's chat line (the player sees only that the world ended the connection) | a VPN-refused login | none | `modules/client/client_procs.cs` |
+
+## 300. Play Internet Sound and the jukebox upload (D362 AD13, D369)
+
+AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound with the Requests Manager's PLAY act, a client file prompt for `input() as file`, the jukebox moderation verbs and the Lua editor's Upload and Run live. What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/admin/verbs/jukebox_moderation.dm:57` | Browse's Download, giving the admin a track to save (it tells the admin it is not available) | the Browse window | none | `modules/admin/verbs/jukebox_moderation.cs` |
+| `code/datums/components/jukebox.dm` | the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients | a jukebox playing a config track | the jukebox sound pass | `datums/components/jukebox.cs` |
+| `code/controllers/subsystem/ticker.dm:786`, `:849` | the round end sound Set Round End Sound would choose | the round end | the round end sound pass | `controllers/subsystem/ticker.cs` |

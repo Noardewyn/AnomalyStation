@@ -55,14 +55,24 @@ public static partial class Dm
     /// </summary>
     public static float fcopy(object Source, object Destination)
     {
-        string from = FilePathOf(Source);
         string to = FilePathOf(Destination);
+        if (Source is DmUploadedFile uploaded)
+        {
+            // a file a client picked: its bytes go to the destination (a destination folder takes the file's name)
+            if (to == null || to.Length == 0)
+                return 0f;
+            Files.WriteBytes(to.EndsWith('/') ? to + uploaded.Name : to, uploaded.Bytes);
+            return 1f;
+        }
+        string from = FilePathOf(Source);
         return from != null && to != null && Files.Copy(from, to) ? 1f : 0f;
     }
 
     /// <summary>DM <c>file2text(File)</c> (BYOND ref <c>/proc/file2text</c>): the text of the file, null when it does not exist.</summary>
     public static string file2text(object File)
     {
+        if (File is DmUploadedFile uploaded)
+            return uploaded.Text;
         string path = FilePathOf(File);
         return path == null ? null : Files.ReadText(path);
     }

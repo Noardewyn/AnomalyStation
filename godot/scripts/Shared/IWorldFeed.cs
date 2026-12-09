@@ -230,6 +230,25 @@ public interface IWorldFeed
     {
     }
 
+    /// <summary>Protocol version 107 (DV1072): takes the oldest file prompt the server opened on this client, false when none waits.</summary>
+    bool TryTakeFilePrompt(out FilePromptMessage prompt)
+    {
+        prompt = null;
+        return false;
+    }
+
+    /// <summary>Protocol version 107: answers the file prompt <paramref name="id"/> with the picked file, or with the refusal to pick one (no bytes); a no-op unless playing.</summary>
+    void SendFile(uint id, string name, byte[] bytes, int maxBytes)
+    {
+    }
+
+    /// <summary>Protocol version 107 (DV1070): takes the oldest internet sound the server sent (a track to play, or the order to stop), false when none waits.</summary>
+    bool TryTakeInternetSound(out InternetSoundMessage sound)
+    {
+        sound = null;
+        return false;
+    }
+
     /// <summary>Protocol version 101: sends a window action too long for an Action in UiActPart messages on the State channel; a no-op unless playing.</summary>
     void SendUiActParts(int window, string action, UiValue parameters)
     {

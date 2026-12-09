@@ -353,6 +353,16 @@ public sealed class ServerConfig
     /// </summary>
     public string AdminhelpWebhook { get; init; }
 
+    /// <summary>
+    /// tg's <c>INVOKE_YOUTUBEDL</c>: the program that fetches the sounds of Play Internet Sound and the players' requests (<c>--yt-dlp PATH</c>,
+    /// <c>YT_DLP</c>), a yt-dlp on the server's path or a full path to it; null: the verb and the requests do not exist. The program is run with an
+    /// argument list, never through a shell.
+    /// </summary>
+    public string YtDlp { get; init; }
+
+    /// <summary>Where yt-dlp finds ffmpeg, which converts the sound to Ogg Vorbis (<c>--ffmpeg PATH</c>, <c>FFMPEG</c>): ffmpeg's folder or its program; null: it is on the server's path.</summary>
+    public string Ffmpeg { get; init; }
+
     /// <summary>D335: the name the launcher's server list shows (<c>--server-name NAME</c>, <c>SERVER_NAME</c>).</summary>
     public string ServerName { get; init; } = "Anomaly Station";
 
@@ -425,6 +435,8 @@ public sealed class ServerConfig
         + "  --bug-reports DIR     the folder the Esc menu's bug reports are saved in (default: not saved)\n"
         + "  --bug-report-webhook URL  a Discord webhook each bug report is posted to (default: none)\n"
         + "  --adminhelp-webhook URL   a Discord webhook an admin help goes to when no admin is on (default: none)\n"
+        + "  --yt-dlp PATH         the yt-dlp program that fetches the sounds of Play Internet Sound and the players' requests (default: none, they are off)\n"
+        + "  --ffmpeg PATH         ffmpeg's folder or program, which converts the sounds to Ogg Vorbis (default: on the server's path)\n"
         + "  --server-name NAME    the name the launcher's server list shows (default Anomaly Station)\n"
         + "  --server-description TEXT  the text the launcher shows for the selected server\n"
         + "  --server-mode TEXT    the mode the launcher shows for the selected server (default: none shown)\n"
@@ -520,6 +532,8 @@ public sealed class ServerConfig
         ["bug_report_webhook"] = ("bug_report_webhook_url", Kind.Text),
         ["adminhelp_webhook_url"] = ("adminhelp_webhook_url", Kind.Text),
         ["adminhelp_webhook"] = ("adminhelp_webhook_url", Kind.Text),
+        ["yt_dlp"] = ("yt_dlp", Kind.Text),
+        ["ffmpeg"] = ("ffmpeg", Kind.Text),
         ["server_name"] = ("server_name", Kind.Text),
         ["server_description"] = ("server_description", Kind.Text),
         ["server_mode"] = ("server_mode", Kind.Text),
@@ -866,6 +880,8 @@ public sealed class ServerConfig
             LogsFolder = Text(values, "logs"),
             BugReportWebhook = Text(values, "bug_report_webhook_url"),
             AdminhelpWebhook = Text(values, "adminhelp_webhook_url"),
+            YtDlp = Text(values, "yt_dlp"),
+            Ffmpeg = Text(values, "ffmpeg"),
             ServerName = Text(values, "server_name") ?? d.ServerName,
             ServerDescription = Text(values, "server_description") ?? d.ServerDescription,
             ServerMode = Text(values, "server_mode") ?? d.ServerMode,

@@ -135,10 +135,14 @@ public class LiteNetSocketTests
         fromA.Send(Channel.State, welcome);
         fromA.Send(Channel.Control, text);
         fromA.Send(Channel.State, big);
+        var track = new byte[200_000]; // an internet sound's own reliable channel: the deltas of the State channel are not queued behind it
+        new Random(6).NextBytes(track);
+        fromA.Send(Channel.Media, track);
         fromA.Send(Channel.State, welcome);
-        Pump(host, new[] { a, b }, () => a.Received.Count == 4, "four server messages");
-        Assert.Equal(new[] { Channel.State, Channel.State, Channel.State, Channel.Control }, a.Received.Select(r => r.Channel).OrderBy(c => c == Channel.Control).ToArray());
+        Pump(host, new[] { a, b }, () => a.Received.Count == 5, "five server messages");
+        Assert.Equal(3, a.Received.Count(r => r.Channel == Channel.State));
         Assert.Equal(new[] { welcome, big, welcome }, a.Received.Where(r => r.Channel == Channel.State).Select(r => r.Data).ToArray());
+        Assert.Equal(track, a.Received.Single(r => r.Channel == Channel.Media).Data);
         Assert.Equal(text, a.Received.Single(r => r.Channel == Channel.Control).Data);
         Assert.Empty(b.Received);
 
@@ -160,7 +164,8 @@ public class LiteNetSocketTests
         Assert.Equal(text.Length, counters.BytesSentOn(Channel.Control));
         Assert.True(counters.WireBytesSent > counters.BytesSentOn(Channel.State), "wire bytes include the headers");
         Assert.True(counters.WireBytesReceived > 0);
-        Assert.Equal(fromA.BytesSent, new[] { Channel.Control, Channel.State, Channel.Input }.Sum(c => counters.BytesSentOn(c)));
+        Assert.Equal(track.Length, counters.BytesSentOn(Channel.Media));
+        Assert.Equal(fromA.BytesSent, new[] { Channel.Control, Channel.State, Channel.Media, Channel.Input }.Sum(c => counters.BytesSentOn(c)));
         Assert.True(a.Transport.BytesSent >= frame.Length);
         Assert.True(a.Transport.BytesReceived >= big.Length);
         Assert.True(((IChannelCounters)a.Transport).WireBytesReceived > big.Length);

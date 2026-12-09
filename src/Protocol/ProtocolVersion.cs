@@ -243,7 +243,10 @@ public static class ProtocolVersion
     /// bit 2 (<see cref="HotbarMessage.SlotKeys"/>). With the belt hotbar everything is as in version 105; with the slot keys the Hotbar message carries
     /// only the held items' names, <see cref="ActionKind.HotbarPress"/> does nothing, and an <see cref="ActionKind.InventoryMove"/> into the worn
     /// belt wishes for a place in tg's contents as into any storage.
-    public const ushort Current = 106;
+    /// Version 107 (docs/ai/specs/protocol.md section 111; MessagesV107.cs): the InternetSound message (id 39), an Ogg Vorbis track the server fetched
+    /// for tg's Play Internet Sound or the order to stop it, and the file prompt of tg's <c>input() as file</c>: the FilePrompt message (id 40, the
+    /// server asks the client to pick a file) and the FilePart message (id 41, the picked file in parts, or the refusal to pick one).
+    public const ushort Current = 107;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

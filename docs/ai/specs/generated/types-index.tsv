@@ -936,7 +936,7 @@ proc	/	is_color_dark	code/__HELPERS/colors.dm:3	color,threshold	yes	full	global
 proc	/	is_color_dark_with_saturation	code/game/objects/structures/signboards/holosign.dm:237	color,threshold	yes	full	global
 proc	/	is_convertable_to_cult	code/modules/antagonists/cult/cult_other.dm:15	target,specific_cult	no	-	global
 proc	/	is_ctf_target	code/modules/capture_the_flag/ctf_game.dm:544	target	no	-	global
-proc	/	is_file_type	code/__HELPERS/files.dm:166	file,file_type	no	-	global
+proc	/	is_file_type	code/__HELPERS/files.dm:166	file,file_type	yes	full	global
 proc	/	is_file_type_in_list	code/__HELPERS/files.dm:149	file,file_types	yes	full	global
 proc	/	is_guest_key	code/__HELPERS/clients.dm:2	key	yes	full	global
 proc	/	is_ic_filtered	code/__HELPERS/chat_filter.dm:7	message	yes	partial	global
@@ -1263,7 +1263,7 @@ proc	/	recursive_list_print	code/modules/admin/verbs/SDQL2/SDQL_2.dm:370	output,
 proc	/	recursive_list_resolve	code/__HELPERS/_lists.dm:1036	list_to_resolve	yes	full	global
 proc	/	recursive_list_resolve_element	code/__HELPERS/_lists.dm:1048	element	yes	full	global
 proc	/	recursive_loc_check	code/__HELPERS/game.dm:214	target,type	yes	full	global
-proc	/	refresh_jukebox_songs	code/modules/admin/verbs/jukebox_moderation.dm:62		no	-	global
+proc	/	refresh_jukebox_songs	code/modules/admin/verbs/jukebox_moderation.dm:62		yes	full	global
 proc	/	register_lobby_title_asset	code/modules/lobby_menu/lobby_menu.dm:7		yes	full	global
 proc	/	reject_bad_chattext	code/__HELPERS/text.dm:1166	text,max_length	yes	full	global
 proc	/	reject_bad_name	code/__HELPERS/text.dm:161	t_in,allow_numbers,max_length,ascii_only,strict,cap_after_symbols,cap_at_start	yes	full	global
@@ -1591,7 +1591,7 @@ proc	/	weakref_filter_list	code/__HELPERS/weakref.dm:5	things,refs	yes	full	glob
 proc	/	weakref_filter_list_reverse	code/__HELPERS/weakref.dm:26	things,refs	yes	full	global
 proc	/	weakrefify_list	code/__HELPERS/_lists.dm:1179	target_list,visited	yes	full	global
 proc	/	wear_female_version	code/modules/mob/living/carbon/human/human_update_icons.dm:440	icon_state,icon_file_path,icon,type,greyscale_colors,bodyshape	yes	deferred	global
-proc	/	web_sound	code/modules/admin/verbs/playsound.dm:70	user,input,credit	no	-	global
+proc	/	web_sound	code/modules/admin/verbs/playsound.dm:70	user,input,credit	yes	full	global
 proc	/	weekday_to_iso	code/__HELPERS/time.dm:27	ddd	yes	full	global
 proc	/	weight_class_to_text	code/__HELPERS/text.dm:1189	w_class	yes	full	global
 proc	/	weight_class_to_tooltip	code/__HELPERS/text.dm:1206	w_class	yes	full	global
@@ -2602,7 +2602,7 @@ proc	/datum/controller/global_vars	InitGlobalsay_disabled	code/modules/admin/ver
 proc	/datum/controller/global_vars	InitGlobalpathfind_dude	code/modules/admin/verbs/path_debugger.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalplayer_ticket_history	code/modules/admin/verbs/player_ticket_history.dm:19		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalplayer_ticket_history	code/modules/admin/verbs/player_ticket_history.dm:20		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalweb_sound_cooldown	code/modules/admin/verbs/playsound.dm:67		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalweb_sound_cooldown	code/modules/admin/verbs/playsound.dm:67		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaleveryone_an_antag	code/modules/admin/verbs/secrets.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsprite_auditor	code/modules/admin/verbs/sprite_auditor.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalVVlocked	code/modules/admin/view_variables/modify_variables.dm:1		yes	full	proc root
@@ -4906,10 +4906,10 @@ type	/datum/admin_verb/get_current_logs	/datum/admin_verb	code/modules/admin/ver
 proc	/datum/admin_verb/get_current_logs	__avd_do_verb	code/modules/admin/verbs/getlogs.dm:4	user,structured_args	no	-	proc
 type	/datum/admin_verb/ghost_pool_protection	/datum/admin_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	live	datum_admin_verb_ghost_pool_protection	1	0
 proc	/datum/admin_verb/ghost_pool_protection	__avd_do_verb	code/modules/admin/verbs/ghost_pool_protection.dm:3	user,structured_args	yes	full	proc
-type	/datum/admin_verb/upload_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	inert	datum_admin_verb_upload_jukebox_music	0	0
-proc	/datum/admin_verb/upload_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	user,structured_args	no	-	proc
-type	/datum/admin_verb/browse_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	inert	datum_admin_verb_browse_jukebox_music	0	0
-proc	/datum/admin_verb/browse_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	user,structured_args	no	-	proc
+type	/datum/admin_verb/upload_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	live	datum_admin_verb_upload_jukebox_music	1	0
+proc	/datum/admin_verb/upload_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:1	user,structured_args	yes	full	proc
+type	/datum/admin_verb/browse_jukebox_music	/datum/admin_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	live	datum_admin_verb_browse_jukebox_music	1	0
+proc	/datum/admin_verb/browse_jukebox_music	__avd_do_verb	code/modules/admin/verbs/jukebox_moderation.dm:30	user,structured_args	yes	full	proc
 type	/datum/admin_verb/law_panel	/datum/admin_verb	code/modules/admin/verbs/lawpanel.dm:1	live	datum_admin_verb_law_panel	1	0
 proc	/datum/admin_verb/law_panel	__avd_do_verb	code/modules/admin/verbs/lawpanel.dm:1	user,structured_args	yes	full	proc
 type	/datum/admin_verb/machine_upgrade	/datum/admin_verb	code/modules/admin/verbs/machine_upgrade.dm:1	live	datum_admin_verb_machine_upgrade	1	0
@@ -4974,9 +4974,9 @@ type	/datum/admin_verb/play_local_sound	/datum/admin_verb	code/modules/admin/ver
 proc	/datum/admin_verb/play_local_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:43	user,structured_args	yes	full	proc
 type	/datum/admin_verb/play_direct_mob_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:51	live	datum_admin_verb_play_direct_mob_sound	1	0
 proc	/datum/admin_verb/play_direct_mob_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:51	user,structured_args	yes	full	proc
-type	/datum/admin_verb/play_web_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:189	inert	datum_admin_verb_play_web_sound	0	0
-proc	/datum/admin_verb/play_web_sound	__avd_check_should_exist	code/modules/admin/verbs/playsound.dm:186		no	-	proc
-proc	/datum/admin_verb/play_web_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:189	user,structured_args	no	-	proc
+type	/datum/admin_verb/play_web_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:189	live	datum_admin_verb_play_web_sound	1	0
+proc	/datum/admin_verb/play_web_sound	__avd_check_should_exist	code/modules/admin/verbs/playsound.dm:186		yes	full	proc
+proc	/datum/admin_verb/play_web_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:189	user,structured_args	yes	full	proc
 type	/datum/admin_verb/set_round_end_sound	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:207	inert	datum_admin_verb_set_round_end_sound	0	0
 proc	/datum/admin_verb/set_round_end_sound	__avd_do_verb	code/modules/admin/verbs/playsound.dm:207	user,structured_args	no	-	proc
 type	/datum/admin_verb/stop_sounds	/datum/admin_verb	code/modules/admin/verbs/playsound.dm:219	live	datum_admin_verb_stop_sounds	1	0
@@ -51196,8 +51196,8 @@ proc	/mob	get_actionspeed_modifiers	code/modules/actionspeed/_actionspeed_modifi
 proc	/mob	admin_teleport	code/modules/admin/verbs/adminjump.dm:96	new_location	yes	full	proc
 proc	/mob	__gvb_pray	code/modules/admin/verbs/pray.dm:1	structured_args	yes	full	proc root
 proc	/mob	pray	code/modules/admin/verbs/pray.dm:1		yes	full	verb root
-proc	/mob	__gvb_request_internet_sound	code/modules/admin/verbs/request_internet_sound.dm:1	structured_args	no	-	proc root
-proc	/mob	request_internet_sound	code/modules/admin/verbs/request_internet_sound.dm:1		no	-	verb root
+proc	/mob	__gvb_request_internet_sound	code/modules/admin/verbs/request_internet_sound.dm:1	structured_args	yes	full	proc root
+proc	/mob	request_internet_sound	code/modules/admin/verbs/request_internet_sound.dm:1		yes	full	verb root
 proc	/mob	reckon	code/modules/antagonists/cult/cult_comms.dm:209	final	no	-	proc root
 proc	/mob	add_client_colour	code/modules/client/client_colour.dm:42	new_color,source,force	yes	full	proc root
 proc	/mob	remove_client_colour	code/modules/client/client_colour.dm:67	source	yes	full	proc root

@@ -172,7 +172,7 @@ public sealed class LiteNetServerTransport : IServerTransport
 
     public void Dispose() => Stop();
 
-    /// <summary>The LiteNetLib delivery method of a channel: Control and State reliable ordered, Input unreliable.</summary>
+    /// <summary>The LiteNetLib delivery method of a channel: Control, State and Media reliable ordered, Input unreliable.</summary>
     internal static DeliveryMethod DeliveryOf(Channel channel) => Channels.IsReliable(channel) ? DeliveryMethod.ReliableOrdered : DeliveryMethod.Unreliable;
 
     /// <summary>
@@ -187,7 +187,7 @@ public sealed class LiteNetServerTransport : IServerTransport
             return true;
         }
 
-        if (method == DeliveryMethod.ReliableOrdered && channelNumber < (byte)Channel.Input)
+        if (method == DeliveryMethod.ReliableOrdered && channelNumber < Channels.Count && channelNumber != (byte)Channel.Input)
         {
             channel = (Channel)channelNumber;
             return true;

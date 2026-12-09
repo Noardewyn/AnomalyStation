@@ -3684,3 +3684,36 @@ HUD's bottom row is the ten cells or the six slots (`HudMetrics.BeltHotbar`). Th
 Tests: `Protocol/ProtocolV100HotbarTests.TheSlotKeysFlagRoundTripsAndForbidsCellsABeltAndARefusal`, `M3Contracts/ServerOptionsContractTests`,
 `Integration/HotbarGameplayTests` (the slot keys), `Integration/BeltHotbarGameplayTests` (the belt hotbar), Core `UiOverhaul/BeltHotbarTests`,
 `UiOverhaul/BeltHotbarPressTests`, `UiOverhaul/CarriedStoragesTests`.
+
+## 111. Version 107 (DV1070, DV1072: internet sounds and the file prompt)
+
+Three messages for tg's Play Internet Sound and its `input() as file`: the InternetSound server to client on the Media channel (a new reliable ordered channel, number 3, `Channels.Count` 4: a track is up to 12 MB, and on the State channel it would hold the per-tick Deltas back for the seconds it takes to arrive), the FilePrompt on the State channel and the FilePart on the State channel.
+
+**InternetSound** (server to client, Media channel, id 39): `[u8 kind: 0 play, 1 stop] [varuint sound id] [u8 volume 0..100]`, a play then `[varuint length 4..12 MiB]
+[bytes: an Ogg Vorbis file, "OggS" first]`. A play carries an id of 1 or more and the track; a stop carries id 0, volume 0 and no track. tg gives every
+client's chat panel the media site's URL to stream (`tgui_panel.play_music`); the port's server runs yt-dlp itself (`YtDlpSounds`: an argument list,
+no shell, the URL after `--`, http and https only, a time limit, no track over 15 minutes, live stream or 12 MB), converts the audio to Ogg Vorbis and
+sends the file, so no client contacts the media site. The client plays one track at a time at the music volume times the volume of the message (the
+player's own admin music volume preference, `sound_midi`), a second play replaces it, a stop ends it and drops the plays still waiting in the client's queue (a play beyond four waiting is dropped, a stop never is). The same message plays a track of the jukebox
+moderation's Browse Music (Play) to the admin alone, read from the world's files as it is sent. Sent after the tick's Delta, after the PlayerInfo.
+
+**FilePrompt** (server to client, id 40): `[varuint prompt id >= 1] [str title] [str filter] [varuint max bytes 1..8 MiB]`. The filter is empty (any file)
+or a comma list of `.extension`s of letters and digits (`.ogg`, `.lua,.txt`). The client opens its own file dialog, reads the file's size before
+the file, and answers with FilePart messages; a file over the cap, empty or unreadable, or a dialog closed, is answered with the refusal.
+
+**FilePart** (client to server, id 41): `[varuint prompt id] [varuint total 0..8 MiB] [varuint offset] [str name] [varuint length 0..4096] [bytes]`, the picked
+file in order from offset 0 as a photo's parts are (at most 8 fragments a message). The part at offset 0 carries the file's base name (1 to 128 bytes), the
+others none; a total of 0 is the refusal to pick a file (offset 0, no name, no bytes). The server checks the total against the prompt's cap before it
+keeps a byte, takes only the prompt it sent this client (one prompt at a time; a second `input() as file` of the same client is refused in the world),
+and hands the finished file to the waiting proc as `DmUploadedFile` (the client's name and bytes, neither trusted: `FilePromptSeam.Answer` refuses a
+name with a separator or a control character). A file over the cap ends the prompt with no file and is a strike, its remaining parts dropped without
+more; a part for no open prompt is a strike (the late parts of a prompt that timed out are not); a prompt nobody answers ends with no file after
+five minutes.
+
+The command log records `ytdlp 1` when the server had a yt-dlp (Play Internet Sound exists only with one); each poll of a fetch job is world input and
+goes into the log's answers, so a replay, which fetches nothing, plays the recorded outcome. A client's answer to a file prompt is world input too: it is a `FileAnswer` command (applied one tick after it arrived, `f` and the prompt's number and the file's
+bytes in base64 in the log, the file's name as the text, `-` for a refusal to pick a file), so a replay answers the prompt as the run did. The files the world
+reads from the jukebox's folder (`config/jukebox_music/`: the listing, whether a file is there, a track's length) are recorded as answers when it reads them and given back
+in a replay, which has no folder. The parts of a refused file and parts for no prompt that the server drops are rate limited (`Limits.FilePartDropRate`); past it the sender is flooding.
+
+Tests: `Protocol/ProtocolV107Tests`, `Integration/AdminSoundUploadGameplayTests`, `Client/FilePromptClientTests`.

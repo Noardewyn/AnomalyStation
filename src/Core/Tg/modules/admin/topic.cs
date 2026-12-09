@@ -1252,6 +1252,20 @@ public partial class datum_admins : datum
                 await SSadmin_verbs.dynamic_invoke_verb(usr.client, typeof(datum_admin_verb_play_direct_mob_sound), S, M);
         }
 
+        // tg: code/modules/admin/topic.dm:1433  the PLAY link of an internet sound request
+        else if (Dm.truthy(href_list["play_internet"]))
+        {
+            if (!Dm.truthy(check_rights(R_SOUND)))
+                return null;
+
+            object credit = href_list["credit"];
+            object link_url = href_list["play_internet"];
+            if (!Dm.truthy(link_url))
+                return null;
+
+            await web_sound(usr, link_url, credit);
+        }
+
         // tg: code/modules/admin/topic.dm:1396  the VIEW CODE link of a Lua editor message: the editor on that state, at the chunk of the log entry
         else if (Dm.truthy(href_list["lua_state"]))
         {

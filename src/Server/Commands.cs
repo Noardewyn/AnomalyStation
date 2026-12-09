@@ -29,6 +29,12 @@ public enum CommandKind : byte
 
     /// <summary>M2: an action (<see cref="QueuedCommand.Action"/>, <see cref="QueuedCommand.Target"/>, <see cref="QueuedCommand.Button"/>, <see cref="QueuedCommand.Modifiers"/>, a dev command's line in <see cref="QueuedCommand.Text"/>), applied after its frame's Motion command: <c>ClientSeam</c>'s action entry points or <c>DevCommands</c>.</summary>
     Action,
+
+    /// <summary>
+    /// Version 107: a client's answer to a file prompt (tg's input() as file): <see cref="QueuedCommand.Target"/> is the prompt's number, <see cref="QueuedCommand.Text"/>
+    /// the file's name, <see cref="QueuedCommand.FileBytes"/> its bytes, none for a refusal to pick one. World input, so the replay log keeps it.
+    /// </summary>
+    FileAnswer,
 }
 
 /// <summary>
@@ -83,7 +89,7 @@ public readonly record struct QueuedCommand(long ApplyTick, int Session, uint Se
     TargetKind TargetKind = TargetKind.None, int TurfX = 0, int TurfY = 0, int TurfZ = 0, byte IconX = 0, byte IconY = 0, KeybindingCode Keybinding = KeybindingCode.None, bool KeyUp = false, AimZone AimZone = AimZone.None,
     long RadialMenu = 0, int RadialElement = 0, int UiWindow = 0, string UiParams = null,
     TargetKind OverKind = TargetKind.None, long OverTarget = 0, int OverX = 0, int OverY = 0, int OverZ = 0, byte DragTime = 0, ShotAim? Aim = null,
-    string SayType = null, string SayChannel = null, bool SayVisible = false, bool WaitsForLoad = false)
+    string SayType = null, string SayChannel = null, bool SayVisible = false, bool WaitsForLoad = false, byte[] FileBytes = null)
 {
     /// <summary>The seq of a Join: first in its session.</summary>
     public const uint JoinSeq = 0;

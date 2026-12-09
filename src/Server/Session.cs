@@ -140,6 +140,36 @@ public sealed class Session
 
     internal int PhotoTotal { get; set; }
 
+    /// <summary>Version 107: the file being received for a file prompt (its parts so far), or null; <see cref="FileId"/> names the prompt.</summary>
+    internal System.IO.MemoryStream FileBody { get; set; }
+
+    internal uint FileId { get; set; }
+
+    internal int FileTotal { get; set; }
+
+    internal string FileName { get; set; }
+
+    /// <summary>Version 107: the file whose first part was refused (its parts still come and are dropped), 0 for none.</summary>
+    internal uint FileSkipId { get; set; }
+
+    internal int FileSkipTotal { get; set; }
+
+    /// <summary>Version 107: the prompt whose complete answer is queued for the world but not applied yet; a second answer to it is a forgery.</summary>
+    internal uint FileQueuedId { get; set; }
+
+    /// <summary>Version 107: the file parts dropped unkept (<see cref="Limits.FilePartDropRate"/>).</summary>
+    internal TokenBucket FilePartDropBucket = new(Limits.FilePartDropRate);
+
+    /// <summary>Version 107: the file prompts sent to this client, and the files the world took from it (the tests read them).</summary>
+    public int FilePromptsSent { get; set; }
+
+    public int FilesTaken { get; set; }
+
+    public int FilesRefused { get; set; }
+
+    /// <summary>Version 107: the internet sound messages sent to this client (a play or a stop).</summary>
+    public int InternetSoundsSent { get; set; }
+
     /// <summary>Version 101: the long window action being received (its params' JSON so far), or null; <see cref="UiActFirst"/> is its first part.</summary>
     internal System.IO.MemoryStream UiActBody { get; set; }
 

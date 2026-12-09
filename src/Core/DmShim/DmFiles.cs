@@ -47,6 +47,12 @@ public interface IDmFileSystem
 
     /// <summary>Silicons SI4d: creates or replaces a file with <paramref name="bytes"/> (rust-g's <c>rustg_dmi_create_png</c>).</summary>
     void WriteBytes(string path, byte[] bytes) => WriteText(path, System.Text.Encoding.Latin1.GetString(bytes ?? Array.Empty<byte>()));
+
+    /// <summary>
+    /// The length in seconds of an Ogg Vorbis file, or null when it does not exist or is not one. A host whose files are not the world's own
+    /// (a folder on disk) answers it through a recorded seam, so a replay is given what the live run saw.
+    /// </summary>
+    float? OggSeconds(string path) => ReadBytes(path) is { Length: > 0 } bytes && OggVorbis.TryRead(bytes, out OggVorbisInfo info, out string _) ? (float)info.Seconds : null;
 }
 
 /// <summary>
@@ -303,6 +309,15 @@ public sealed class DmMountedFiles : IDmFileSystem
 
     /// <inheritdoc/>
     public void WriteText(string path, string text) { var (f, p) = Route(path); f.WriteText(p, text); }
+
+    /// <inheritdoc/>
+    public byte[] ReadBytes(string path) { var (f, p) = Route(path); return f.ReadBytes(p); }
+
+    /// <inheritdoc/>
+    public void WriteBytes(string path, byte[] bytes) { var (f, p) = Route(path); f.WriteBytes(p, bytes); }
+
+    /// <inheritdoc/>
+    public float? OggSeconds(string path) { var (f, p) = Route(path); return f.OggSeconds(p); }
 
     /// <inheritdoc/>
     public void AppendText(string path, string text) { var (f, p) = Route(path); f.AppendText(p, text); }

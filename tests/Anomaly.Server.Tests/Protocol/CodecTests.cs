@@ -782,7 +782,13 @@ public class CodecTests
         Assert.Equal(MessageId.UiActPart, uiActPart);
         Assert.True(Codec.TryPeekId(new byte[] { 38 }, out MessageId playerInfo)); // version 105
         Assert.Equal(MessageId.PlayerInfo, playerInfo);
-        Assert.False(Codec.TryPeekId(new byte[] { 39 }, out _));
+        Assert.True(Codec.TryPeekId(new byte[] { 39 }, out MessageId internetSound)); // version 107
+        Assert.Equal(MessageId.InternetSound, internetSound);
+        Assert.True(Codec.TryPeekId(new byte[] { 40 }, out MessageId filePrompt));
+        Assert.Equal(MessageId.FilePrompt, filePrompt);
+        Assert.True(Codec.TryPeekId(new byte[] { 41 }, out MessageId filePart));
+        Assert.Equal(MessageId.FilePart, filePart);
+        Assert.False(Codec.TryPeekId(new byte[] { 42 }, out _));
         Assert.False(Codec.TryPeekId(new byte[] { 255 }, out _));
 
         // Each decoder refuses every other message as WrongMessage, an unknown id as UnknownMessage, and nothing as Truncated.

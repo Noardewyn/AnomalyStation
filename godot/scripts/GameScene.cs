@@ -659,6 +659,7 @@ public partial class GameScene : Node3D
         using (Dev.FrameProbe.Scope("GameScene/session.Frame"))
             _session.Frame(now, moveKeys, facing, controlling);
         ApplyMapLook();
+        PollServerFiles(); // DV1070, DV1072: an internet sound to play, a file prompt to open
         while (_feed.TryTakePhotoRequest(out PhotoRequestMessage photo)) // DV685: a picture this client's camera took, rendered from the own eye
             _photoCamera.Take(photo, _rig.Camera, _feed.SendPhoto, OwnLit);
         Starfield.SetSun(EditorOn ? EditorSunAzimuth(_feed.Replica?.SunAzimuth ?? float.NaN) : _feed.Replica?.SunAzimuth ?? float.NaN, dt); // tg's SSsun, moved once a minute

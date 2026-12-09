@@ -21,18 +21,21 @@ public enum Channel : byte
 
     /// <summary>Unreliable: the client's motion input frames with redundancy (M2) and the server's Motion messages (protocol version 42); a message over the MTU (about 1 KB) is refused here.</summary>
     Input = 2,
+
+    /// <summary>Reliable ordered, apart from State so that a large internet sound track (protocol version 107) never holds the per-tick Deltas back.</summary>
+    Media = 3,
 }
 
 /// <summary>Constants of <see cref="Channel"/>.</summary>
 public static class Channels
 {
     /// <summary>The number of channels a transport opens.</summary>
-    public const int Count = 3;
+    public const int Count = 4;
 
-    /// <summary>True for the reliable ordered channels (<see cref="Channel.Control"/>, <see cref="Channel.State"/>).</summary>
+    /// <summary>True for the reliable ordered channels (<see cref="Channel.Control"/>, <see cref="Channel.State"/>, <see cref="Channel.Media"/>).</summary>
     public static bool IsReliable(Channel channel) => channel != Channel.Input;
 
-    /// <summary>True for the three channels that exist.</summary>
+    /// <summary>True for the channels that exist.</summary>
     public static bool IsValid(Channel channel) => (byte)channel < Count;
 
     /// <summary>

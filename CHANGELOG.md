@@ -15,6 +15,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Added the Wizard: a host can queue it from the Dynamic panel; illustrated spellbook, apprentices, magical events and the Grand Ritual.
 - Added a Docked HUD option (Settings, Interface, HUD layout): a side bar with resizable map, Status and chat panes, status shortcuts and belt cells.
 - The Docked HUD group has its own Open containers choice (inventory or compact panel); the compact panel stays the default there.
+- Admins can play a web track to everyone (the server fetches it with yt-dlp), upload jukebox tracks and Lua scripts from their computer.
 - Server polls players vote on from the lobby; admins get tg's poll management, sticky bans, the VPN whitelist and the achievements panel.
 - Admins get tg's notes, memos and watchlist, the known alts panel, player ticket history and playtime tracking with playtime-gated jobs, saved across rounds.
 - Admins get tg's people verbs: jumps and gets, Send Mob, the narrates, subtle and headset messages, Announce, Drop Everything, Rejuvenate, OSay.

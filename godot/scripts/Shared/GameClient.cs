@@ -297,6 +297,37 @@ public sealed class GameClient : IWorldFeed, IDisposable
             _transport.Send(Channel.State, part);
     }
 
+    // Version 107 (DV1072): the file prompts the server opened on this client (tg's input() as file), oldest first; one is open at a time
+    private readonly Queue<FilePromptMessage> _filePrompts = new();
+
+    /// <summary>Protocol version 107: the file prompts received.</summary>
+    public int FilePromptsReceived { get; private set; }
+
+    public bool TryTakeFilePrompt(out FilePromptMessage prompt) => _filePrompts.TryDequeue(out prompt);
+
+    /// <summary>
+    /// Protocol version 107: answers the file prompt <paramref name="id"/> with the file the player picked (its base name and its bytes), in the parts
+    /// the server takes (8 fragments at most a message); null or empty bytes are the refusal to pick one. A file over the cap of the prompt or of the
+    /// protocol is not sent as a file: it is the refusal. A no-op unless playing.
+    /// </summary>
+    public void SendFile(uint id, string name, byte[] bytes, int maxBytes = Limits.MaxPickedFileBytes)
+    {
+        if (_phase != FeedPhase.Playing)
+            return;
+        bool fits = bytes is { Length: > 0 } && bytes.Length <= Math.Min(maxBytes, Limits.MaxPickedFileBytes) && !string.IsNullOrEmpty(name)
+            && System.Text.Encoding.UTF8.GetByteCount(name) <= Limits.MaxFilePromptTextBytes;
+        foreach (byte[] part in Codec.EncodeFileParts(id, name, fits ? bytes : null))
+            _transport.Send(Channel.State, part);
+    }
+
+    // Version 107 (DV1070): the internet sounds the server sent (a track to play or the order to stop), oldest first
+    private readonly Queue<InternetSoundMessage> _internetSounds = new();
+
+    /// <summary>Protocol version 107: the internet sound messages received.</summary>
+    public int InternetSoundsReceived { get; private set; }
+
+    public bool TryTakeInternetSound(out InternetSoundMessage sound) => _internetSounds.TryDequeue(out sound);
+
     public void SendUiActParts(int window, string action, UiValue parameters)
     {
         if (_phase != FeedPhase.Playing)
@@ -502,6 +533,34 @@ public sealed class GameClient : IWorldFeed, IDisposable
                     Anomaly.Client.Shared.Icons.RuntimeImages.Add(runtime.Path, runtime.Png);
                 else
                     Fail($"protocol error: bad RuntimeResource ({error})");
+                break;
+
+            case MessageId.FilePrompt: // version 107 (DV1072): the server asks for a file (tg's input() as file)
+                if (Codec.TryDecode(message, out FilePromptMessage filePrompt, out error))
+                {
+                    FilePromptsReceived++;
+                    if (_filePrompts.Count < 4)
+                        _filePrompts.Enqueue(filePrompt);
+                }
+                else
+                    Fail($"protocol error: bad FilePrompt ({error})");
+                break;
+
+            case MessageId.InternetSound: // version 107 (DV1070): the track of tg's Play Internet Sound, or the order to stop it
+                if (Codec.TryDecode(message, out InternetSoundMessage internetSound, out error))
+                {
+                    InternetSoundsReceived++;
+                    if (internetSound.Kind == InternetSoundKind.Stop)
+                    {
+                        // a stop silences what was waiting too, and is never dropped
+                        _internetSounds.Clear();
+                        _internetSounds.Enqueue(internetSound);
+                    }
+                    else if (_internetSounds.Count < 4)
+                        _internetSounds.Enqueue(internetSound);
+                }
+                else
+                    Fail($"protocol error: bad InternetSound ({error})");
                 break;
 
             case MessageId.PhotoRequest: // version 99 (DV685): the camera took a picture this client renders

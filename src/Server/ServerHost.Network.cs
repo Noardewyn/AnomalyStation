@@ -233,7 +233,7 @@ public sealed partial class ServerHost
         if (!_codec.TryPeekId(message, out MessageId id)) { Strike(s, "an unknown message id"); return; }
         // version 38: a say action carries up to 1024 characters, every other message keeps the 256-byte cap
         // version 53: a bug report carries its screenshot; version 99: a photo's part carries 4 KB of its PNG
-        int cap = id switch { MessageId.Action => Limits.MaxSayActionBytes, MessageId.BugReport => Limits.MaxBugReportPartMessageBytes, MessageId.PhotoPart => Limits.MaxPhotoPartMessageBytes, MessageId.UiActPart => Limits.MaxUiActPartMessageBytes, _ => Limits.MaxInboundMessageBytes };
+        int cap = id switch { MessageId.Action => Limits.MaxSayActionBytes, MessageId.BugReport => Limits.MaxBugReportPartMessageBytes, MessageId.PhotoPart => Limits.MaxPhotoPartMessageBytes, MessageId.FilePart => Limits.MaxFilePartMessageBytes, MessageId.UiActPart => Limits.MaxUiActPartMessageBytes, _ => Limits.MaxInboundMessageBytes };
         if (message.Length > cap) { Strike(s, "an oversized message"); return; }
         if (_waiting.Contains(s))
             return; // D306: a session waiting between rounds has no world to command (the old round's last inputs may still come)
@@ -250,6 +250,9 @@ public sealed partial class ServerHost
                 return;
             case MessageId.PhotoPart when channel == Channel.State:
                 ReceivePhotoPart(s, message);
+                return;
+            case MessageId.FilePart when channel == Channel.State:
+                ReceiveFilePart(s, message);
                 return;
             case MessageId.UiActPart when channel == Channel.State:
                 ReceiveUiActPart(s, message);
@@ -811,6 +814,8 @@ public sealed partial class ServerHost
             SendActions(s); // version 100 also (DV698)
             SendWeather(s); // version 84
             SendPlayerInfo(s); // version 105 (chat.md 7.3)
+            SendFilePrompt(s); // version 107 (DV1072)
+            SendInternetSounds(s); // version 107 (DV1070)
         }
     }
 

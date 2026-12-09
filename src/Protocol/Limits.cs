@@ -767,6 +767,39 @@ public static class Limits
 
     /// <summary>Version 105: a <see cref="PlayerInfoMessage"/>: the id, the job, the character, the count and the saved names.</summary>
     public const int MaxPlayerInfoBytes = 1 + (2 + MaxPlayerInfoNameBytes) * 2 + 1 + MaxPlayerInfoCharacters * (2 + MaxPlayerInfoNameBytes);
+
+    // ---- protocol version 107 (MessagesV107.cs) ----
+
+    /// <summary>Version 107: the most bytes of the Ogg Vorbis track of an <see cref="InternetSoundMessage"/> (about 13 minutes at 128 kbit/s).</summary>
+    public const int MaxInternetSoundBytes = 12 * 1024 * 1024;
+
+    /// <summary>Version 107: an <see cref="InternetSoundMessage"/>: the id, the kind, the sound's id, the volume, the length and the track.</summary>
+    public const int MaxInternetSoundMessageBytes = 1 + 1 + 5 + 1 + 5 + MaxInternetSoundBytes;
+
+    /// <summary>Version 107: the most UTF-8 bytes of a <see cref="FilePromptMessage"/>'s title and of a picked file's name.</summary>
+    public const int MaxFilePromptTextBytes = 128;
+
+    /// <summary>Version 107: the most UTF-8 bytes of a <see cref="FilePromptMessage"/>'s extension filter (<c>.ogg</c>, <c>.txt,.lua</c>).</summary>
+    public const int MaxFilePromptFilterBytes = 64;
+
+    /// <summary>Version 107: the most bytes of a file a client may answer a <see cref="FilePromptMessage"/> with, whatever the prompt asks (a song of a few minutes).</summary>
+    public const int MaxPickedFileBytes = 8 * 1024 * 1024;
+
+    /// <summary>Version 107: the most bytes of one <see cref="FilePart"/>.</summary>
+    public const int MaxFilePartBytes = 4096;
+
+    /// <summary>Version 107: a <see cref="FilePromptMessage"/>: the id, the prompt's id, the title, the filter and the size cap.</summary>
+    public const int MaxFilePromptBytes = 1 + 5 + (2 + MaxFilePromptTextBytes) + (2 + MaxFilePromptFilterBytes) + 5;
+
+    /// <summary>Version 107: the largest <see cref="FilePart"/> message (the id, the prompt, the total, the offset, the name, the length and the part).</summary>
+    public const int MaxFilePartMessageBytes = 1 + 4 * 5 + (2 + MaxFilePromptTextBytes) + MaxFilePartBytes;
+
+    /// <summary>
+    /// Version 107: the file parts the server drops without keeping (the rest of a file it refused, a part for no prompt): an honest client has the
+    /// parts of a whole refused file on their way (<see cref="MaxPickedFileBytes"/> in <see cref="MaxFilePartBytes"/> pieces), so the burst is a
+    /// file's; past it the sender is flooding.
+    /// </summary>
+    public static readonly RateLimit FilePartDropRate = new(500, MaxPickedFileBytes / MaxFilePartBytes + 500);
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

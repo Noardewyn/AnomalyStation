@@ -93,6 +93,21 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
 - `BUG_REPORT_WEBHOOK_URL`: the Esc menu's bug reports, with their screenshots, posted to a Discord channel (they are also saved in
   `data/bug_reports/`).
 - `ADMINHELP_WEBHOOK_URL`: admin helps posted to Discord when no admin is online.
+- `YT_DLP` (and `FFMPEG`): tg's Play Internet Sound and the players' Request Internet Sound. Off by default: without `YT_DLP` the verb and the
+  requests do not exist. Install [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org/) on the server (on Debian or
+  Ubuntu, `apt install ffmpeg` and the yt-dlp release binary in `/usr/local/bin`), keep yt-dlp up to date (media sites change often), and set
+  `YT_DLP yt-dlp` (a full path when it is not on the service's path) and, when ffmpeg is not on the path either, `FFMPEG` (its folder or
+  program). The server runs yt-dlp itself, as an argument list and not through a shell, with a time limit, and sends the converted Ogg Vorbis
+  file to the players, so no player's address reaches the media site; it takes http and https addresses only and no track over 15 minutes, no
+  live stream and no file over 12 MB. yt-dlp runs with `--ignore-config` in a temporary folder of its own, so no config file or plugin on the server is read; a yt-dlp new enough to
+  have `--no-plugin-dirs` (2023.11.14 and later) is the safer choice, as the server does not pass it to older ones. The server refuses addresses of
+  `localhost` and literal loopback, private, link-local and unique-local IP addresses, but it cannot stop a name that resolves to one or a redirect
+  to one: firewall the service user's outbound traffic to internal ranges (for example 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16,
+  169.254.0.0/16 with the cloud metadata address, fc00::/7 and fe80::/10). The service user needs a writable temporary folder. The players' requests are tg's, limited to the sites of
+  `REQUEST_INTERNET_ALLOWED` (YouTube, SoundCloud and Bandcamp); an admin plays one from the PLAY link in the chat or from the Requests Manager.
+- Jukebox music: an admin with the Server right uploads an Ogg Vorbis file with Jukebox Upload Music (named `Title+beat.ogg`, as tg's jukebox
+  reads it); the files are kept in `config/jukebox_music/sounds/` next to `server.txt`, where Jukebox Browse Music lists and deletes them. An
+  update keeps it, and a backup should include it.
 - `LOGS data/logs`: tg's round logs, off by default. Each round gets a folder with every log tg writes, each as a readable file and a JSON
   twin: `game.log` keeps everything players say, whisper, emote and write in OOC, with their keys, for moderation, beside tg's other
   logs (runtime, debug, dynamic, paper, config and the rest; the sample `config/server.txt` lists them). Nothing rotates the logs or
@@ -152,4 +167,4 @@ admins) and `data/` (the database, the character saves, the bug reports); a conf
 
 ## Backups
 
-`/opt/anomaly/data/` is all the server keeps: copy it off now and then (`scp -r root@IP:/opt/anomaly/data backup/`).
+`/opt/anomaly/data/` is nearly all the server keeps: copy it off now and then (`scp -r root@IP:/opt/anomaly/data backup/`). The jukebox tracks admins upload are the exception: they are in `/opt/anomaly/config/jukebox_music/`.

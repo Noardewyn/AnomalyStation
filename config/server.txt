@@ -180,6 +180,14 @@ BUG_REPORTS data/bug_reports
 ## webhook, as tg's REGULAR_ADMINHELP_WEBHOOK_URL.
 #ADMINHELP_WEBHOOK_URL https://discord.com/api/webhooks/...
 
+## tg's Play Internet Sound (an admin plays a track from YouTube, SoundCloud, Bandcamp and the like for every player) and the players'
+## Request Internet Sound. Off by default: the verb and the requests exist only when YT_DLP is set. The server runs this program itself
+## (with an argument list, never through a shell), converts the track to Ogg Vorbis with ffmpeg and sends the file to the players, so no
+## player's address reaches the media site. Install yt-dlp and ffmpeg on the server first (docs/hosting.md), keep yt-dlp up to date,
+## and give the paths when the programs are not on the server's path. Tracks over 15 minutes and live streams are not played.
+#YT_DLP yt-dlp
+#FFMPEG /usr/bin
+
 ## D335: the launcher. The name, the text and the mode its server list shows (with the map the server has loaded), and the status
 ## answer the list is made from: GET /status over TCP on the game's port number (open that TCP port too).
 #SERVER_NAME Anomaly Station

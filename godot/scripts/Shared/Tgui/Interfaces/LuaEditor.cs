@@ -7,8 +7,8 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Ported from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/LuaEditor/ (index.tsx, ListMapper, Log, TaskManager, CallModal,
 // StateSelectModal, ChunkViewModal, types.ts), the admin's Lua editor: a text area to run, the states list, the log of every run with its
 // return values, the tasks (sleeping and yielded, with kill and resume), the global table, and the arguments of a call.
-// DEVIATION(DV1058): the File menu has the States entry only (Open and Upload and Run need a file dialog on the admin's computer); the chunk
-// viewer shows the code without syntax highlighting.
+// DEVIATION(DV1058): the File menu has States and Upload and Run (the server asks for the file); Open, which loads a file into the text area
+// on the admin's computer, is not ported; the chunk viewer shows the code without syntax highlighting.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class LuaEditor
@@ -404,8 +404,11 @@ public static class LuaEditor
                 break;
         }
 
-        UiNode menu = new UiNode(UiKind.Stack) { Key = "menu" }.With(new UiNode(UiKind.StackItem) { Key = "states-item" }.With(
-            new UiNode(UiKind.Button) { Key = "states-button", Text = "States", OnClick = () => c.SetState("modal", "states") }));
+        UiNode menu = new UiNode(UiKind.Stack) { Key = "menu" }.With(
+            new UiNode(UiKind.StackItem) { Key = "states-item" }.With(
+                new UiNode(UiKind.Button) { Key = "states-button", Text = "States", OnClick = () => c.SetState("modal", "states") }),
+            new UiNode(UiKind.StackItem) { Key = "upload-item" }.With(
+                new UiNode(UiKind.Button) { Key = "upload-button", Text = "Upload and Run", OnClick = () => c.Act("runCodeFile") }));
 
         UiNode body;
         if (noStateYet)

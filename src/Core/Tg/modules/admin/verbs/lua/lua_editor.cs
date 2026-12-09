@@ -12,8 +12,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the two acts that open a file dialog on the admin's computer (runCodeFile, runFile: BYOND's input() as file; the
-// editor's own Open menu entry fills the text area from a file, and Run sends the text). The window's acts carry paths and indexes the
+// The whole file. The two acts that open a file dialog on the admin's computer (runCodeFile, runFile: BYOND's input() as file) use the port's file
+// prompt (the editor's own Open menu entry fills the text area from a file, and Run sends the text). The window's acts carry paths and indexes the
 // client chose: each is checked to be a position inside what it names before it is used (tg indexes a list with them and runtimes), the
 // states and the arguments a window holds are bounded, and a state's name is text of a bounded length.
 
@@ -24,6 +24,9 @@ public partial class datum_lua_editor : datum
     /// The most states, arguments and text a window holds.
     public const int MAX_ARGUMENTS = 256;
     public const int MAX_STATE_NAME_LENGTH = 64;
+
+    /// <summary>The most bytes of a script file the admin's dialog may pick.</summary>
+    public const int MAX_SCRIPT_FILE_BYTES = 1024 * 1024;
 
     // tg: code/modules/admin/verbs/lua/lua_editor.dm:3
     public datum_lua_state current_state;
@@ -249,9 +252,18 @@ public partial class datum_lua_editor : datum
             return null;
         if (Dm.eq(action, "runCodeFile") || Dm.eq(action, "runFile"))
         {
-            // BYOND's file dialog (input(user, "Input File") as null|file): the port's client has none; its Open menu entry loads a file into the editor
-            Dm.Deferred("code/modules/admin/verbs/lua/lua_editor.dm:142", "ui_act runCodeFile and runFile: the admin's file dialog (input as file); the window's Open entry fills the text area from a file on the client");
-            return null;
+            // input(user, "Input File") as null|file and input(user, "Select a script to run.", "Lua") as file|null: the admin's file dialog (DV1072)
+            if (current_state == null)
+                return null;
+            bool run_file = Dm.eq(action, "runFile");
+            DmUploadedFile code_file = await FilePromptSeam.Ask(user, run_file ? "Select a script to run." : "Input File", run_file ? "Lua" : "Input File", "", MAX_SCRIPT_FILE_BYTES);
+            // the admin may have been deadmined, or the state removed, while the dialog was open
+            if (!Dm.truthy(check_rights_for(user.client, R_DEBUG)) || current_state == null || QDELETED(current_state))
+                return null;
+            if (code_file == null)
+                return run_file ? TRUE : null;
+            run_code(code_file.Text);
+            return TRUE;
         }
         // every act but the creation of a state works on the state of the window
         bool needs_state = !Dm.eq(action, "newState") && !Dm.eq(action, "switchState") && !Dm.eq(action, "toggleShowGlobalTable");

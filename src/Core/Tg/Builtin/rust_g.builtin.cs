@@ -201,8 +201,16 @@ public static partial class GlobalProcs
     /// </summary>
     internal static string rustg_call_sound_len(object file_path)
     {
-        float? length = SoundLengths.Length(file_path as string);
+        float? length = SoundLengths.Length(file_path as string) ?? OggLength(file_path as string);
         return length.HasValue ? length.Value.ToString("R", CultureInfo.InvariantCulture) : "SoundLen: the host's sound index has no such file";
+    }
+
+    // The length of an Ogg Vorbis file the world's files hold (a track an admin uploaded to the jukebox), which the sound index does not list.
+    private static float? OggLength(string path)
+    {
+        if (path == null || !path.EndsWith(".ogg", StringComparison.Ordinal))
+            return null;
+        return DmWorldState.Current.Files.OggSeconds(path) * 10;
     }
 
     // tg: code/__DEFINES/rust_g.dm:528  #define rustg_sound_length_list(file_paths) json_decode(RUSTG_CALL(RUST_G, "sound_len_list")(json_encode(file_paths)))

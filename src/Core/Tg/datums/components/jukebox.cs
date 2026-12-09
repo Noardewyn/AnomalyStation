@@ -157,7 +157,7 @@ public partial class datum_jukebox : datum
     private static ref float load_songs_from_config__logged_to_admins => ref TgState.Current.datum_jukebox__load_songs_from_config__logged_to_admins;
 
     // tg: code/__DEFINES/jukebox.dm:1  #define CONFIG_JUKEBOX_SOUNDS "[global.config.directory]/jukebox_music/sounds/"
-    private static string CONFIG_JUKEBOX_SOUNDS => Dm.text("[]/jukebox_music/sounds/", config.directory);
+    internal static string CONFIG_JUKEBOX_SOUNDS => Dm.text("[]/jukebox_music/sounds/", config.directory);
 
     /**
      * Returns a set of general data relating to the jukebox for use in TGUI.

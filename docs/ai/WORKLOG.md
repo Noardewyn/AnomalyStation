@@ -12,6 +12,13 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-09 — D369: slice AD13e (Play Internet Sound, the jukebox upload)
+
+- **Done**: `web_sound` and Play Internet Sound on a server-side yt-dlp download sent to the clients on a new Media channel (DV1070, DV1071), Request Internet Sound and the Requests Manager's PLAY act, Stop All Playing Sounds stopping it; a client file prompt for `input() as file` with the new FilePrompt and FilePart messages (protocol 107, DV1072); `jukebox_moderation.dm` (DV1073); the Lua editor's Upload and Run. File answers are logged commands; the jukebox folder's listing and lengths are recorded for replays. `docs/hosting.md` documents yt-dlp and ffmpeg.
+- **Deferred**: not-translated section 300 (Browse's Download, jukebox machines playing uploaded tracks, the round end sound); the Lua editor's Open (DV1058).
+- **Unchecked**: the real yt-dlp process was never run (tests fake it); the client's file dialog, the Media channel's 12 MB transfer and the Ogg playback were built but not run in Godot. The protocol is 107 and Version.props says 106: a release is due when this reaches main.
+- **Review** (opus, security): fixed: a track on the State channel froze the deltas for every listener; yt-dlp read its config files (`--exec`); a player's request could make the server fetch internal addresses (unanchored allow-list, no host check); replays diverged (the jukebox folder unmounted in replays, file answers unlogged); the URL reached admin chat raw; a long prompt title could break the encoder; temp files left on timeout; `--max-downloads` failed every download; Windows device names passed the name check; unsolicited file parts had no rate limit; a Stop could be dropped.
+
 ## 2026-12-08 — D369: slice AD13d2 (polls, sticky bans, VPN whitelist, achievements panel)
 
 - **Done**: `poll_management.dm` and `poll.dm` whole (as link flows, DV1064), the lobby's poll button and new-poll badge, `load_poll_data` at config load; `stickyban.dm` and an emulation of BYOND's sticky ban engine in the login check (DV1065); `ipintel.dm` with its two whitelist verbs and the lookup moved to the host before the join (DV1066); the achievements admin panel (DV1067). Migration 4 adds tg's tables with addresses as text.

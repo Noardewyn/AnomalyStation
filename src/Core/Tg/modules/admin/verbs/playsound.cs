@@ -9,8 +9,12 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Play Global Sound, Play Local Sound, Play Direct Mob Sound and Stop All Playing Sounds. Not translated: Play Internet Sound (it needs
-// yt-dlp), its web_sound proc and cooldown, and Set Round End Sound (the port's round end does not play the sound).
+// Play Global Sound, Play Local Sound, Play Direct Mob Sound, Stop All Playing Sounds, Play Internet Sound with its web_sound proc and cooldown.
+// Not translated: Set Round End Sound (the port's round end does not play the sound). DEVIATION(DV1070): web_sound asks the server's yt-dlp
+// (Infrastructure/InternetSoundSeam.cs) for the metadata and the audio instead of shelling out and handing the clients the media site's URL; the
+// clients get the track as an Ogg Vorbis file (client.play_music). DEVIATION(DV1071): what a media site writes (the title, the artist, the page's
+// address, yt-dlp's error text) is escaped before it reaches a chat line, only an http(s) page is linked, and a track over 15 minutes or a live
+// stream is refused; the download starts after the admin's confirmations, not before them (the metadata is fetched first, as tg does).
 // DEVIATION(DV1039): the sound an admin plays is one of the game's own sound files, picked by its path (tg: input as sound, a file the
 // admin uploads from their computer, which the client cannot do); the prompt searches the files the server knows (SSsounds.all_sounds).
 
@@ -25,10 +29,10 @@ public partial class datum_admin_verb_stop_sounds : datum_admin_verb
         {
             var player = (mob)item;
             Dm.output_to(player, sound(null)); // SEND_SOUND(player, sound(null)) (DIRECT_OUTPUT, rules 12)
-            // player_client?.tgui_panel?.stop_music(): the chat panel's web music player, which comes with Play Internet Sound (AD13)
+            player.client?.stop_music(); // player_client?.tgui_panel?.stop_music()
         }
 
-        // CLIENT_COOLDOWN_RESET(GLOB, web_sound_cooldown): the internet sound's cooldown, with Play Internet Sound (AD13)
+        GLOB.web_sound_cooldown = 0; // CLIENT_COOLDOWN_RESET(GLOB, web_sound_cooldown)
         // BLACKBOX_LOG_ADMIN_VERB("Stop All Playing Sounds"): the blackbox (not translated)
         await DmTask.CompletedTask;
     }
@@ -203,5 +207,245 @@ public partial class datum_admin_verb_play_direct_mob_sound : datum_admin_verb
             admin_sound.volume = Dm.num(volume);
         Dm.output_to(target, admin_sound); // SEND_SOUND (DIRECT_OUTPUT, rules 12); tg sends the file and not the sound with the volume
         // BLACKBOX_LOG_ADMIN_VERB("Play Direct Mob Sound"): the blackbox (not translated)
+    }
+}
+
+public partial class datum_controller_global_vars
+{
+    /// When an internet sound ends, in the real-time clock's deciseconds (0: none plays)
+    // tg: code/modules/admin/verbs/playsound.dm:67  GLOBAL_VAR_INIT(web_sound_cooldown, 0)
+    public object web_sound_cooldown;
+
+    // tg: code/modules/admin/verbs/playsound.dm:67  (GLOBAL_MANAGED(web_sound_cooldown, 0), __DEFINES/__globals.dm:5)
+    public virtual void InitGlobalweb_sound_cooldown()
+    {
+        web_sound_cooldown = 0;
+        Dm.append(ref gvars_datum_init_order, "web_sound_cooldown");
+    }
+}
+
+public static partial class GlobalProcs
+{
+    /// <summary>The longest a yt-dlp job may take before the proc gives up on it.</summary>
+    private static async DmTask<InternetSoundResult> wait_for_internet_sound(IInternetSounds host, long job)
+    {
+        float deadline = Dm.num(Dm.world.time) + InternetSoundSeam.JobTimeout;
+        while (Dm.num(Dm.world.time) < deadline)
+        {
+            InternetSoundResult result = host.Poll(job);
+            if (result.Done)
+                return result;
+            await sleep(10);
+        }
+
+        host.Cancel(job);
+        return new InternetSoundResult(true, "the server's sound fetcher did not answer in time", false, null, 0);
+    }
+
+    /// Takes an input from either proc/play_web_sound or the request manager and runs it through yt-dlp and prompts the user before playing it to the server.
+    // tg: code/modules/admin/verbs/playsound.dm:70
+    public static async DmTask web_sound(mob user = null, object input = null, object credit = null)
+    {
+        if (!Dm.truthy(check_rights(R_SOUND)))
+            return;
+        object ytdl = config.Get(typeof(datum_config_entry_string_invoke_youtubedl));
+        if (!Dm.truthy(ytdl))
+        {
+            to_chat(user, span_boldwarning("yt-dlp was not configured, action unavailable"), confidential: TRUE); //Check config.txt for the INVOKE_YOUTUBEDL value
+            return;
+        }
+        IInternetSounds host = InternetSoundSeam.Current;
+        if (host == null)
+        {
+            to_chat(user, span_boldwarning("This server has no way to run yt-dlp, action unavailable"), confidential: TRUE);
+            return;
+        }
+
+        uint web_sound_id = 0;
+        bool stop_web_sounds = false;
+        DmList music_extra_data = Dm.list();
+        float duration = 0;
+        if (Dm.istext(input))
+        {
+            // shell_url_scrub(input) is not needed: the URL goes to the program as one argument, never through a shell
+            string url = Dm.str(input);
+            if (url.Length > 2048 || !Dm.truthy(findtext(url, GLOB.is_http_protocol)))
+            {
+                to_chat(user, span_boldwarning("Non-http(s) URIs are not allowed."), confidential: TRUE);
+                return;
+            }
+
+            InternetSoundResult looked_up = await wait_for_internet_sound(host, host.Begin(false, url));
+            if (looked_up.BadJson)
+            {
+                to_chat(user, span_boldwarning("yt-dlp JSON parsing FAILED:"), confidential: TRUE);
+                to_chat(user, span_warning(html_encode(looked_up.Error)), confidential: TRUE);
+                return;
+            }
+            if (looked_up.Error != null || looked_up.Info == null)
+            {
+                to_chat(user, span_boldwarning("yt-dlp URL retrieval FAILED:"), confidential: TRUE);
+                to_chat(user, span_warning(html_encode(looked_up.Error ?? "yt-dlp told nothing")), confidential: TRUE);
+                return;
+            }
+
+            InternetSoundInfo data = looked_up.Info;
+            string title = html_encode(data.Title);
+            string webpage_url = title;
+            if (!string.IsNullOrEmpty(data.WebpageUrl) && Dm.truthy(findtext(data.WebpageUrl, GLOB.is_http_protocol)))
+                webpage_url = "<a href=\"" + html_encode(data.WebpageUrl) + "\">" + title + "</a>";
+            music_extra_data["duration"] = DisplayTimeText(data.Seconds * 10);
+            music_extra_data["link"] = data.WebpageUrl;
+            music_extra_data["artist"] = data.Artist;
+            music_extra_data["upload_date"] = data.UploadDate;
+            music_extra_data["album"] = data.Album;
+            duration = (float)(data.Seconds * 10);
+            if (data.Seconds > InternetSoundSeam.MaxSeconds || data.Seconds <= 0)
+            {
+                to_chat(user, span_boldwarning(data.Seconds <= 0 ? "This server does not fetch a stream with no length." : Dm.text("This server does not fetch a sound over []: this one is [].", DisplayTimeText(InternetSoundSeam.MaxSeconds * 10), DisplayTimeText(duration))), confidential: TRUE);
+                return;
+            }
+            if (duration > 10 * MINUTES)
+            {
+                if (!Dm.eq(await tgui_alert(user, "This song is over 10 minutes long. Are you sure you want to play it?", "Length Warning", Dm.list("No", "Yes", "Cancel")), "Yes"))
+                    return;
+            }
+            object include_song_data = await tgui_alert(user, Dm.text("Show the title of and link to this song to the players?\n[]", copytext(data.Title, 1, 201)), "Song Info", Dm.list("Yes", "No", "Cancel"));
+            switch (Dm.str(include_song_data))
+            {
+                case "Yes":
+                    music_extra_data["title"] = data.Title;
+                    music_extra_data["artist"] = data.Artist;
+                    break;
+                case "No":
+                    music_extra_data["link"] = "[[HYPERLINK BLOCKED]]";
+                    music_extra_data["title"] = "Untitled";
+                    music_extra_data["artist"] = "Unknown";
+                    music_extra_data["upload_date"] = "XX.YY.ZZZZ";
+                    music_extra_data["album"] = "Default";
+                    break;
+                default: // "Cancel", null
+                    return;
+            }
+            object credit_yourself = await tgui_alert(user, "Display who played the song?", "Credit Yourself", Dm.list("Yes", "No", "Cancel"));
+
+            DmList to_chat_message = Dm.list();
+
+            switch (Dm.str(credit_yourself))
+            {
+                case "Yes":
+                    if (Dm.eq(include_song_data, "Yes"))
+                        to_chat_message.Add(span_notice(Dm.text("[] played: []", html_encode(user.ckey), span_linkify(webpage_url))));
+                    else
+                        to_chat_message.Add(span_notice(Dm.text("[] played a sound.", html_encode(user.ckey))));
+                    break;
+                case "No":
+                    if (Dm.eq(include_song_data, "Yes"))
+                        to_chat_message.Add(span_notice(Dm.text("An admin played: []", span_linkify(webpage_url))));
+                    else
+                        to_chat_message.Add(span_notice("An admin played a sound."));
+                    break;
+                default: // "Cancel", null
+                    return;
+            }
+
+            if (Dm.truthy(credit))
+                to_chat_message.Add(span_notice(Dm.text("<br>[]", html_encode(credit))));
+
+            // the download: the metadata above is what the admin confirmed, and the track is fetched only now
+            if (!Dm.truthy(check_rights_for(user.client, R_SOUND))) // the admin may have been deadmined during the prompts
+                return;
+            to_chat(user, span_notice("Fetching the sound..."), confidential: TRUE);
+            InternetSoundResult fetched = await wait_for_internet_sound(host, host.Begin(true, url));
+            if (fetched.Error != null || fetched.SoundId == 0)
+            {
+                to_chat(user, span_boldwarning("yt-dlp download FAILED:"), confidential: TRUE);
+                to_chat(user, span_warning(html_encode(fetched.Error ?? "yt-dlp left no file")), confidential: TRUE);
+                return;
+            }
+            web_sound_id = fetched.SoundId;
+            if (!Dm.truthy(check_rights_for(user.client, R_SOUND))) // the same, while the track was fetched
+                return;
+
+            DmList recipients = Dm.list();
+            foreach (client client in Dm.each<client>(GLOB.clients))
+            {
+                if (Dm.num(client.prefs.read_preference(typeof(datum_preference_numeric_volume_sound_midi))) > 0)
+                    recipients.Add(client);
+            }
+            if (user.client != null && !Dm.@in(user.client, recipients))
+                recipients.Add(user.client);
+            to_chat(recipients, fieldset_block(Dm.text("Now Playing: [] by []", span_bold(html_encode(music_extra_data["title"])), span_bold(html_encode(music_extra_data["artist"]))), jointext(to_chat_message, ""), "boxed_message"));
+
+            // SSblackbox.record_feedback("nested tally", "played_url", 1, list("[user.ckey]", "[input]")): the blackbox (not translated)
+            log_admin(Dm.text("[] played web sound: []", key_name(user), html_encode(input)));
+            message_admins(Dm.text("[] played web sound: []", key_name(user), html_encode(input)));
+        }
+        else
+        {
+            //pressed ok with blank
+            log_admin(Dm.text("[] stopped web sounds.", key_name(user)));
+
+            message_admins(Dm.text("[] stopped web sounds.", key_name(user)));
+            stop_web_sounds = true;
+        }
+        // tg: :164  the content URL the media site returned had to be http(s): the clients never read one, the server fetched the file
+        if (web_sound_id != 0 || stop_web_sounds)
+        {
+            foreach (mob M in Dm.each<mob>(GLOB.player_list))
+            {
+                client C = M.client;
+                if (C == null)
+                    continue;
+                float volume_modifier = Dm.num(C.prefs.read_preference(typeof(datum_preference_numeric_volume_sound_midi)));
+                if (volume_modifier > 0)
+                {
+                    // Stops playing lobby music and admin loaded music automatically.
+                    Dm.output_to(C, sound(null, channel: CHANNEL_LOBBYMUSIC)); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
+                    Dm.output_to(C, sound(null, channel: CHANNEL_ADMIN));
+                    if (!stop_web_sounds)
+                        C.play_music(web_sound_id, (int)Math.Round(volume_modifier * C.admin_music_volume)); // C.tgui_panel?.play_music(web_sound_url, music_extra_data)
+                    else
+                        C.stop_music(); // C.tgui_panel?.stop_music()
+                }
+            }
+        }
+
+        GLOB.web_sound_cooldown = REALTIMEOFDAY() + duration; // CLIENT_COOLDOWN_START(GLOB, web_sound_cooldown, duration)
+
+        // BLACKBOX_LOG_ADMIN_VERB("Play Internet Sound"): the blackbox (not translated)
+    }
+}
+
+// tg: code/modules/admin/verbs/playsound.dm:189  ADMIN_VERB(play_web_sound, R_SOUND, "Play Internet Sound", "Play a given internet sound to all players.", ADMIN_CATEGORY_FUN)
+public partial class datum_admin_verb_play_web_sound : datum_admin_verb
+{
+    // tg: code/modules/admin/verbs/playsound.dm:186  ADMIN_VERB_CUSTOM_EXIST_CHECK: the verb exists only when INVOKE_YOUTUBEDL is set
+    public override object __avd_check_should_exist() => Dm.truthy(config.Get(typeof(datum_config_entry_string_invoke_youtubedl))) ? TRUE : FALSE;
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        // CLIENT_COOLDOWN_FINISHED(GLOB, web_sound_cooldown): (cd_source.cd_index <= REALTIMEOFDAY)
+        if (!(Dm.num(GLOB.web_sound_cooldown) <= REALTIMEOFDAY()))
+        {
+            if (!Dm.eq(await tgui_alert(user, Dm.text("Someone else is already playing an Internet sound! It has [] remaining. Would you like to override?", DisplayTimeText(Math.Max(0, Dm.num(GLOB.web_sound_cooldown) - REALTIMEOFDAY()), 1)), "Musicalis Interruptus", Dm.list("No", "Yes")), "Yes"))
+                return;
+        }
+
+        object web_sound_input = await tgui_input_text(user, "Enter content URL (supported sites only, leave blank to stop playing)", "Play Internet Sound", null);
+
+        if (Dm.truthy(length(web_sound_input)))
+        {
+            web_sound_input = trim(web_sound_input);
+            if (Dm.truthy(findtext(web_sound_input, ":")) && !Dm.truthy(findtext(web_sound_input, GLOB.is_http_protocol)))
+            {
+                to_chat(user, span_boldwarning("Non-http(s) URIs are not allowed."), confidential: TRUE);
+                to_chat(user, span_warning("For youtube-dl shortcuts like ytsearch: please use the appropriate full URL from the website."), confidential: TRUE);
+                return;
+            }
+            await web_sound(user.mob, web_sound_input);
+        }
+        else
+            await web_sound(user.mob, null);
     }
 }

@@ -75,3 +75,24 @@ public static partial class GlobalProcs
         return Dm.text("[]", file);
     }
 }
+
+// tg: code/__HELPERS/files.dm:166 (the jukebox's upload)
+public static partial class GlobalProcs
+{
+    /**
+     * Verifys wether a string or file ends with a given file type
+     *
+     * this does not at all check the actual type of the file, a user could just rename it
+     */
+    // tg: code/__HELPERS/files.dm:166
+    public static object is_file_type(object file = null, object file_type = null)
+    {
+        float extstart = findlasttext(Dm.text("[]", file), ".");
+        if (!Dm.truthy(extstart))
+            return FALSE;
+        object ext = copytext(Dm.text("[]", file), extstart + 1);
+        if (Dm.eq(ext, file_type))
+            return TRUE;
+        return null;
+    }
+}

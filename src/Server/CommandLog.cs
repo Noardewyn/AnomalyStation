@@ -25,6 +25,7 @@ namespace Anomaly.Server;
 /// speedscale 1
 /// wallheight 3 (when not 2)
 /// spreadscale 0.5 (when not 1, tg's: a log without it was written before the setting)
+/// ytdlp 1 (when the server had a yt-dlp: Play Internet Sound exists)
 /// boilrule REAGENT_PATH GAS_ID MOL_PER_UNIT KELVIN|ANY [FLOOR] (one a rule, when the config set them)
 /// boilvessel PATH (one a cup type, when the config set them)
 /// c APPLY_TICK SESSION SEQ KIND EXTRA TEXT
@@ -38,7 +39,7 @@ namespace Anomaly.Server;
 /// the first four, which parse as before; then the aim zone, and version 15's radial menu and element, when set; version 17's drop
 /// adds <c>aim,menu,element,window,params,overKind,overTarget,overX,overY,overZ,dragTime</c>), or <c>s</c> and <c>type,channel,visible</c>
 /// (version 38: a <see cref="ActionKind.Say"/>, its type and channel as hex UTF-8, <c>-</c> for no channel; the entry is the TEXT), or <c>w</c> (version 97: a Join
-/// of a client that loads the world first, DV597); TEXT is <c>-</c> for none or <c>:</c> followed by
+/// of a client that loads the world first, DV597), or <c>f</c> and <c>promptId,base64</c> (version 107: a <see cref="CommandKind.FileAnswer"/>, <c>-</c> for no file, the file's name is the TEXT); TEXT is <c>-</c> for none or <c>:</c> followed by
 /// the text with <c>\</c>, newlines and tabs escaped (<c>\\</c>, <c>\n</c>, <c>\r</c>, <c>\t</c>). A <c>lib</c> line is an answer of
 /// the library's archive (<see cref="ArchiveAnswers"/>), a TEXT field.
 /// </para>
@@ -109,6 +110,12 @@ public sealed class CommandLog
 
     /// <summary>Whether tg's speech logging flags were enabled in the recorded world.</summary>
     public bool RoundLogs { get; init; }
+
+    /// <summary>
+    /// DV1070: whether the recorded server had a yt-dlp (<see cref="ServerConfig.YtDlp"/>): Play Internet Sound exists only with one, so a replay
+    /// has the verb too. The header line <c>ytdlp 1</c>; a replay fetches nothing and is given the recorded answers.
+    /// </summary>
+    public bool YtDlp { get; init; }
 
     /// <summary>
     /// DV961, DV962: the run's boil rules (<see cref="ServerConfig.BoilRules"/>), world input. The header lines <c>boilrule RULE</c>,
@@ -185,6 +192,7 @@ public sealed class CommandLog
         WalkDelay = config.WalkDelay,
         Map = config.Map,
         RoundLogs = config.RoundLogsEnabled,
+        YtDlp = config.YtDlp != null,
         BoilRules = config.BoilRules,
         BoilVessels = config.BoilVessels,
     };
@@ -209,9 +217,11 @@ public sealed class CommandLog
         Map = Map,
         RealtimeStart = RealtimeStart,
         ReplayRoundLogs = RoundLogs,
+        YtDlp = YtDlp ? "replay" : null,
         BoilRules = BoilRules,
         BoilVessels = BoilVessels,
         MapsFolder = basis?.MapsFolder ?? ServerConfig.DefaultMapsFolder,
+        ConfigFile = basis?.ConfigFile ?? ServerConfig.DefaultConfigFile, // the admins' files the world reads are the host's, as the maps are
         Ticks = EndTick,
         Console = false,
         StatusEveryTicks = basis?.StatusEveryTicks ?? 200,
@@ -250,6 +260,8 @@ public sealed class CommandLog
             _writer.WriteLine(Inv($"realtime {RealtimeStart:R}"));
         if (RoundLogs)
             _writer.WriteLine("roundlogs 1");
+        if (YtDlp)
+            _writer.WriteLine("ytdlp 1");
         foreach (Anomaly.Core.Tg.BoilRule rule in BoilRules ?? [])
             _writer.WriteLine("boilrule " + rule);
         foreach (Type vessel in BoilVessels ?? [])
@@ -295,7 +307,7 @@ public sealed class CommandLog
         {
             Seed = Seed, Empty = Empty, RoomWidth = RoomWidth, RoomHeight = RoomHeight, SmokeActors = SmokeActors,
             RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, SpreadScale = SpreadScale, InventoryKeys = InventoryKeys, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
-            Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs,
+            Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs, YtDlp = YtDlp,
             BoilRules = BoilRules, BoilVessels = BoilVessels,
         };
         copy._commands.AddRange(_commands);
@@ -319,7 +331,7 @@ public sealed class CommandLog
         error = null;
         ulong seed = 1;
         bool empty = false;
-        bool roundLogs = false;
+        bool roundLogs = false, ytDlp = false;
         int width = Anomaly.Core.Tg.TestRoom.DefaultSize, height = Anomaly.Core.Tg.TestRoom.DefaultSize, smoke = 0, space = 0;
         int protocol = ProtocolVersion.Current, format = 0;
         var layout = Anomaly.Core.Tg.TestRoomLayout.Rooms;
@@ -391,6 +403,7 @@ public sealed class CommandLog
                         break;
                     case "realtime": realtime = double.Parse(f[1], NumberStyles.Float, CultureInfo.InvariantCulture); break;
                     case "roundlogs": roundLogs = f[1] == "1"; break;
+                    case "ytdlp": ytDlp = f[1] == "1"; break;
                     case "end": end = long.Parse(f[1], CultureInfo.InvariantCulture); break;
                     case "sounds": sounds = ulong.Parse(f[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture); break;
                     case "round": round = f[1]; break;
@@ -423,7 +436,7 @@ public sealed class CommandLog
         {
             Seed = seed, Empty = empty, RoomWidth = width, RoomHeight = height, SmokeActors = smoke, RoomLayout = layout, RoomSpace = space,
             MoveSpeedScale = speedScale, WallHeight = wallHeight, SpreadScale = spreadScale, InventoryKeys = inventoryKeys, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
-            Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs,
+            Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs, YtDlp = ytDlp,
             BoilRules = rules.Count > 0 ? rules : null, BoilVessels = vessels.Count > 0 ? vessels : null,
         };
         log._commands.AddRange(commands);
@@ -441,6 +454,7 @@ public sealed class CommandLog
         CommandKind.Action when c.Action == ActionKind.Say => "s" + Hex(c.SayType) + "," + Hex(c.SayChannel) + "," + (c.SayVisible ? "1" : "0"),
         CommandKind.Action => Inv($"a{(byte)c.Action},{c.Target},{(byte)c.Button},{(byte)c.Modifiers},{(byte)c.TargetKind},{c.TurfX},{c.TurfY},{c.TurfZ},{c.IconX},{c.IconY},{(byte)c.Keybinding},{(c.KeyUp ? 1 : 0)}{(c.AimZone != AimZone.None || c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.AimZone : "")}{(c.RadialMenu != 0 || c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.RadialMenu + "," + c.RadialElement : "")}{(c.UiWindow != 0 || IsDrop(c) || c.Aim.HasValue ? "," + c.UiWindow + "," + (c.UiParams == null ? "-" : Convert.ToHexString(Encoding.UTF8.GetBytes(c.UiParams))) : "")}{(IsDrop(c) || c.Aim.HasValue ? "," + (byte)c.OverKind + "," + c.OverTarget + "," + c.OverX + "," + c.OverY + "," + c.OverZ + "," + c.DragTime : "")}{(c.Aim is ShotAim aim ? "," + aim.East + "," + aim.North + "," + aim.Up + "," + aim.Yaw + "," + aim.Pitch + (aim.Seen != 0 ? "," + aim.Seen : "") : "")}"),
         CommandKind.Join when c.WaitsForLoad => "w", // version 97 (DV597)
+        CommandKind.FileAnswer => "f" + c.Target.ToString(CultureInfo.InvariantCulture) + "," + (c.FileBytes == null ? "-" : Convert.ToBase64String(c.FileBytes)), // version 107
         _ => c.Dirs != HeldDirs.None ? Inv($"d{(byte)c.Dirs}") : "-",
     };
 
@@ -461,6 +475,8 @@ public sealed class CommandLog
         {
             case 'w':
                 return new QueuedCommand(tick, session, seq, kind, text, WaitsForLoad: true);
+            case 'f':
+                return new QueuedCommand(tick, session, seq, kind, text, Target: long.Parse(v[0], CultureInfo.InvariantCulture), FileBytes: v[1] == "-" ? null : Convert.FromBase64String(v[1]));
             case 'd':
                 return new QueuedCommand(tick, session, seq, kind, text, (HeldDirs)byte.Parse(v[0], CultureInfo.InvariantCulture));
             case 'm':

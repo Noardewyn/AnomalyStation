@@ -188,6 +188,27 @@ BUG_REPORTS data/bug_reports
 #YT_DLP yt-dlp
 #FFMPEG /usr/bin
 
+## tg's playtime tracking (USE_EXP_TRACKING): the living and job minutes of each key are kept in the server's database and show in the
+## player panel, the Check Players Playtime verb and a card's playtime report. Off by default, as in tg.
+#USE_EXP_TRACKING
+
+## tg's VPN check (ipintel): each connecting address is looked up at the service named by IPINTEL_BASE (the contact address in
+## IPINTEL_EMAIL goes with the request, so use a real one; tg's example address is refused) and the answer is cached in the server's
+## database. Off until IPINTEL_EMAIL is set. IPINTEL_RATING_BAD is the probability (0 to 1) from which an address counts as bad; the
+## IPINTEL_REJECT_* flags refuse the logins of bad addresses, of unknown answers and of lookups held back by the rate limit (all off by
+## default: a bad address only tells the admins). IPINTEL_RATE_MINUTE is the lookups allowed a minute, IPINTEL_CACHE_LENGTH the days an
+## answer is kept, and a player with more than IPINTEL_EXEMPT_PLAYTIME_LIVING living minutes (needs USE_EXP_TRACKING) is not checked. Left
+## out, each has tg's default (shown).
+#IPINTEL_EMAIL you@example.com
+#IPINTEL_BASE check.getipintel.net
+#IPINTEL_RATING_BAD 1
+#IPINTEL_REJECT_BAD
+#IPINTEL_REJECT_UNKNOWN
+#IPINTEL_REJECT_RATE_LIMITED
+#IPINTEL_RATE_MINUTE 15
+#IPINTEL_CACHE_LENGTH 7
+#IPINTEL_EXEMPT_PLAYTIME_LIVING 5
+
 ## D335: the launcher. The name, the text and the mode its server list shows (with the map the server has loaded), and the status
 ## answer the list is made from: GET /status over TCP on the game's port number (open that TCP port too).
 #SERVER_NAME Anomaly Station

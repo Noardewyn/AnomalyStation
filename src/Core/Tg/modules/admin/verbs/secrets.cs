@@ -170,23 +170,23 @@ public partial class datum_secrets_menu : datum
             }
 
             case "list_bombers":
-                deferred(user, "List Bombers", "admin_investigate.dm");
+                await holder.holder.list_bombers(user);
                 break;
             case "list_signalers":
-                deferred(user, "List Signalers", "admin_investigate.dm");
+                await holder.holder.list_signalers(user);
                 break;
             case "list_lawchanges":
             case "showailaws": // tg: secrets.dm:113 lists the law changes for this button too
                 await holder.holder.list_law_changes(user);
                 break;
             case "manifest":
-                deferred(user, "Show Manifest", "admin_verbs.dm");
+                await holder.holder.show_manifest(user);
                 break;
             case "dna":
-                deferred(user, "Show DNA", "admin_investigate.dm");
+                holder.holder.list_dna(user);
                 break;
             case "fingerprints":
-                deferred(user, "Show Fingerprints", "admin_investigate.dm");
+                holder.holder.list_fingerprints(user);
                 break;
             case "ctfbutton":
             case "ctf_instagib":

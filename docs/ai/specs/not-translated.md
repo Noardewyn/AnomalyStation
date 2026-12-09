@@ -4793,14 +4793,13 @@ callees belong to later slices log once and return (`Dm.Deferred`):
 | `code/modules/admin/verbs/adminjump.dm:48`, `:77` | Jump To Key and Jump To Ghost call the Aghost verb, not translated: the admin jumps in their own body or stays a ghost | the two verbs | AD8 (the admin ghost) | `modules/admin/verbs/adminjump.cs` |
 | `code/modules/admin/topic.dm:42` | `getplaytimewindow`: `cmd_show_exp_panel` | the panel's playtime link | AD8 (playtime) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:75` | `editrights`: `edit_rights_topic` (the permissions panel) | the panel's rank link | AD8 | `modules/admin/topic.cs` |
-| `code/modules/admin/topic.dm:178` | `simplemake=human`: `robust_dress_shop` | the panel's Human transformation | AD5 (Select Equipment) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:361` | `showmessageckey`: `browse_messages` (notes on tg's database) | the panel's Notes link | AD13 (SQL panels) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:413` | `applyquirks`: SSquirks is not ported; the checks run, nothing is assigned | the panel's quirks link | group 3 (quirks) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:901` | `playsoundto`: the sound file prompt and `play_direct_mob_sound` | the panel's Play sound link | AD8 (the playsounds) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:910` | `individuallog`: `show_individual_logging_panel` | the panels' LOGS link | AD9 | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:981` | `borgpanel`: the Borg Panel verb | the panels' BP link | AD7 | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1142` | `centcomlookup`: the CentCom ban database over outside HTTP | the panel's Search link | never (outside services, D61) | `modules/admin/topic.cs` |
-| `code/modules/admin/topic.dm:1218` | `newbankey`: the Ban Panel verb | the panel's Ban link | AD9 (bans) | `modules/admin/topic.cs` |
+| `code/modules/admin/topic.dm:1218` | `newbankey`: the Ban Panel verb (the panel's Ban button tells the admin it is not available yet and logs nothing; the console's `ban` bans) | the panel's Ban link | AD9 (bans) | `modules/admin/topic.cs` |
 
 ## 284. The admin tools left by the smites and the fun verbs (D362 AD4, D370)
 
@@ -4846,7 +4845,7 @@ AD6's first slice made Trigger Event with the events' admin setups, Command Repo
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/admin/verbs/secrets.dm` | the Secrets buttons whose systems are not translated: List Bombers, Signalers, DNA and Fingerprints (`admin_investigate.dm`), List Laws, Show Manifest, the CTF toggle and Instagib, Reset Thunderdome, Anonymous Names, Triple AI, There Can Be Only One, Summon Guns, Magic and Events, Tower of Babel and its cure, Custom Portal Storm (`present_pref_like_picker`), Everyone is the antag (`secrets.dm:517`), Chinese Cartoons, Make N.E.R.D., Fully Immerse; each tells the admin it is not ported (`Dm.Deferred`) | the Secrets window | AD7-AD12 and the systems they need | `modules/admin/verbs/secrets.cs` |
+| `code/modules/admin/verbs/secrets.dm` | the Secrets buttons whose systems are not translated: List Laws, the CTF toggle and Instagib, Reset Thunderdome, Anonymous Names, Triple AI, There Can Be Only One, Summon Guns, Magic and Events, Tower of Babel and its cure, Custom Portal Storm (`present_pref_like_picker`), Everyone is the antag (`secrets.dm:517`), Chinese Cartoons, Make N.E.R.D., Fully Immerse; each tells the admin it is not ported (`Dm.Deferred`) | the Secrets window | AD7-AD12 and the systems they need | `modules/admin/verbs/secrets.cs` |
 | `code/modules/events/*.dm` (`/datum/event_admin_setup/...`) | the admin setups of the events whose setups are not translated (bitrunning, disease outbreak, heart attack, immovable rod, mass hallucination, dark and stray meteors, sandstorm, scrubber overflow, shuttle catastrophe, shuttle loan, space vines (`tgui_input_checkboxes`), stray cargo, supermatter surge, wisdom cow, department revolt, madness, object rain, magicarp): the event runs with its defaults and the admins are told | Trigger Event | the events' own passes | `modules/events/_event_admin_setup.cs` |
 | `code/modules/admin/verbs/commandreport.dm` | the custom announcement sound uploaded as a file: the standard sound is kept and the admin told | Command Report, "Upload sound" | none (no file upload) | `modules/admin/verbs/commandreport.cs` |
 
@@ -4877,7 +4876,7 @@ AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switch
 | `code/modules/admin/verbs/server.dm:23` | Reboot World's TGS options and `TriggerRoundEndTgsEvent` | Reboot World | none (no TGS) | `modules/admin/verbs/server.cs` |
 | `code/modules/admin/verbs/admingame.dm:395` | Change View Range | the verb | none (the client view is a 3D camera) | `modules/admin/verbs/admingame.cs` |
 | `code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`) | Set Round End Sound: the round end plays no sound yet | the verb | the round end sound pass | `modules/admin/verbs/playsound.cs` |
-| `code/modules/admin/verbs/panicbunker.dm` | the panic bunker's connection check: the flags change, but a new player is not refused (it needs the living time database) | a connecting player | the database pass | `modules/admin/verbs/panicbunker.cs` |
+| `code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700` | the panic bunker's connection checks: the bunker's switches change but no connecting player is held | a connecting player | none | `src/Server/ServerHost.Admin.cs` |
 | `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |
 
 ## 291. The investigation admin tools (D362 AD9, D370)

@@ -408,7 +408,7 @@ public partial class client
                 break;
 
             case VV_COLOR_MATRIX:
-                Dm.Deferred("code/modules/admin/view_variables/get_variables.dm:323", "the color matrix editor (open_color_matrix_editor) comes with the admin tools' debug windows");
+                admin_deferred("code/modules/admin/view_variables/get_variables.dm:323", "the color matrix editor (open_color_matrix_editor) comes with the admin tools' debug windows");
                 dot["class"] = null;
                 break;
 

@@ -331,6 +331,80 @@ public sealed class AdminSpawnVerbsGameplayTests : IDisposable
     }
 
     [Fact]
+    public void View_variables_actions_run_the_verbs_they_name()
+    {
+        var (w, boss, pleb) = Start(this);
+        using (w)
+        {
+            string plebRef = In(w, () => Dm.@ref(w.MobOf(pleb)));
+            void Option(string hook)
+            {
+                boss.Session.DevCommand("admin-verb debug_variables Pleb");
+                w.Run(Second / 2);
+                UiWindowState vv = boss.Session.Replica.UiWindows.Values.Last(v => v.Interface == "ViewVariables" && v.Merged.Get("ref").Text == plebRef);
+                Assert.True(boss.Session.UiAct(vv.Window, "option", UiValue.ObjectOf(("key", UiValue.Of(hook)))));
+                w.Run(Second / 2);
+            }
+
+            // Explosion and EM Pulse ask for their ranges; the question is closed unanswered
+            foreach (string hook in new[] { VV_HK_TRIGGER_EXPLOSION, VV_HK_TRIGGER_EMP })
+            {
+                Option(hook);
+                UiWindowState range = Window(boss, "NumberInputModal");
+                Assert.NotNull(range);
+                Assert.True(boss.Session.UiClose(range.Window));
+                w.Run(Second / 2);
+            }
+
+            // Gib, Drop Everything, Assume Direct Control and Give Direct Control each ask to confirm; "Cancel" and "No" end them
+            foreach ((string hook, string answer) in new[] { (VV_HK_GIB, "Cancel"), (VV_HK_DROP_ALL, "No"), (VV_HK_DIRECT_CONTROL, "No"), (VV_HK_GIVE_DIRECT_CONTROL, "No") })
+            {
+                Option(hook);
+                Assert.NotNull(Window(boss, "AlertModal"));
+                Choose(w, boss, answer);
+            }
+            Assert.NotNull(w.MobOf(pleb));
+            Assert.Same(w.MobOf(pleb), In(w, () => ((client)GLOB.directory["pleb"]).mob));
+
+            // Drop Everything answered: the mob drops what it holds
+            var plebMob = (mob_living_carbon_human)w.MobOf(pleb);
+            In(w, () => Waiting.NoSleep(plebMob.put_in_hands(Dm.@new<obj_item_bikehorn>(get_turf(plebMob)))));
+            Assert.NotEmpty(In(w, () => Dm.each<obj_item_bikehorn>(plebMob.held_items).ToList()));
+            Option(VV_HK_DROP_ALL);
+            Choose(w, boss, "Yes");
+            w.Run(Second / 2);
+            Assert.Empty(In(w, () => Dm.each<obj_item_bikehorn>(plebMob.held_items).ToList()));
+        }
+    }
+
+    [Fact]
+    public void View_variables_Delete_all_of_type_deletes_the_objects_of_the_type_after_two_confirmations()
+    {
+        var (w, boss, _) = Start(this);
+        using (w)
+        {
+            mob bossMob = w.MobOf(boss);
+            boss.Session.DevCommand("admin-verb spawn_atom /obj/item/bikehorn*:3");
+            w.Run(Second);
+            Assert.Equal(3, On<obj_item_bikehorn>(w, bossMob).Count);
+
+            // the dropdown's call on one of them, as the View Variables window makes it for the admin
+            using (w.World.Enter())
+            {
+                World.Current.usr = bossMob;
+                Waiting.Detach(On<obj_item_bikehorn>(w, bossMob)[0].vv_do_topic(Dm.list(Dm.kv(VV_HK_MASS_DEL_TYPE, 1))));
+            }
+            w.Run(Second / 2);
+            Choose(w, boss, "Strict type");
+            Choose(w, boss, "Yes");
+            Assert.Equal(3, On<obj_item_bikehorn>(w, bossMob).Count); // a second confirmation is asked
+            Choose(w, boss, "Yes");
+            w.Run(Second);
+            Assert.Empty(On<obj_item_bikehorn>(w, bossMob));
+        }
+    }
+
+    [Fact]
     public void Without_the_rights_the_spawn_verbs_do_nothing()
     {
         var (w, boss, pleb) = Start(this);

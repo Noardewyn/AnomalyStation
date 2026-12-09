@@ -360,6 +360,21 @@ public sealed class ServerConfig
     /// </summary>
     public string YtDlp { get; init; }
 
+    /// <summary>
+    /// The settings of tg's own config that the host passes through to the world, as tg's <c>KEY value</c> lines (<see cref="TgPassThrough"/>):
+    /// the playtime tracking and the VPN check. World input, so a replay's log keeps them.
+    /// </summary>
+    public IReadOnlyList<string> TgConfig { get; init; } = [];
+
+    /// <summary>The server keys that are tg's config entries of the same name, and whether each is a flag (no value) or takes one.</summary>
+    internal static readonly (string Key, bool Flag)[] TgPassThrough =
+    [
+        ("use_exp_tracking", true),
+        ("ipintel_email", false), ("ipintel_base", false), ("ipintel_rating_bad", false),
+        ("ipintel_reject_rate_limited", true), ("ipintel_reject_bad", true), ("ipintel_reject_unknown", true),
+        ("ipintel_rate_minute", false), ("ipintel_cache_length", false), ("ipintel_exempt_playtime_living", false),
+    ];
+
     /// <summary>Where yt-dlp finds ffmpeg, which converts the sound to Ogg Vorbis (<c>--ffmpeg PATH</c>, <c>FFMPEG</c>): ffmpeg's folder or its program; null: it is on the server's path.</summary>
     public string Ffmpeg { get; init; }
 
@@ -534,6 +549,16 @@ public sealed class ServerConfig
         ["adminhelp_webhook"] = ("adminhelp_webhook_url", Kind.Text),
         ["yt_dlp"] = ("yt_dlp", Kind.Text),
         ["ffmpeg"] = ("ffmpeg", Kind.Text),
+        ["use_exp_tracking"] = ("use_exp_tracking", Kind.Flag),
+        ["ipintel_email"] = ("ipintel_email", Kind.Text),
+        ["ipintel_base"] = ("ipintel_base", Kind.Text),
+        ["ipintel_rating_bad"] = ("ipintel_rating_bad", Kind.Text),
+        ["ipintel_reject_rate_limited"] = ("ipintel_reject_rate_limited", Kind.Flag),
+        ["ipintel_reject_bad"] = ("ipintel_reject_bad", Kind.Flag),
+        ["ipintel_reject_unknown"] = ("ipintel_reject_unknown", Kind.Flag),
+        ["ipintel_rate_minute"] = ("ipintel_rate_minute", Kind.Text),
+        ["ipintel_cache_length"] = ("ipintel_cache_length", Kind.Text),
+        ["ipintel_exempt_playtime_living"] = ("ipintel_exempt_playtime_living", Kind.Text),
         ["server_name"] = ("server_name", Kind.Text),
         ["server_description"] = ("server_description", Kind.Text),
         ["server_mode"] = ("server_mode", Kind.Text),
@@ -882,6 +907,8 @@ public sealed class ServerConfig
             AdminhelpWebhook = Text(values, "adminhelp_webhook_url"),
             YtDlp = Text(values, "yt_dlp"),
             Ffmpeg = Text(values, "ffmpeg"),
+            TgConfig = [.. TgPassThrough.Where(k => k.Flag ? Flag(values, k.Key) : Text(values, k.Key) != null)
+                .Select(k => k.Key.ToUpperInvariant() + (k.Flag ? "" : " " + Text(values, k.Key)))],
             ServerName = Text(values, "server_name") ?? d.ServerName,
             ServerDescription = Text(values, "server_description") ?? d.ServerDescription,
             ServerMode = Text(values, "server_mode") ?? d.ServerMode,

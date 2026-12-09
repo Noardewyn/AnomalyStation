@@ -12,6 +12,12 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-09 — D370: admin tool fixes found while writing the admin guide
+
+- **Done**: Reload Admins re-reads the admin files (DV1076); View Variables' Explosion, EM Pulse, Gib, Drop Everything, Assume and Give Direct Control and Delete all of type; the player panel's Make Human; JMP links; the Secrets list buttons; Atom ProcCall's targets of every kind (DV1077); an admin action whose code is not ported says so; the panic bunker verb sees the host's database (DV1066); config keys for playtime tracking and the VPN check. `docs/admin-guide.md`, `docs/hosting.md`, not-translated section 283/290 rows and the changelog follow.
+- **Deferred**: the panic bunker's login checks (it holds no one yet); the ban panel (the panel's Ban button says it is not available).
+- **Unchecked**: nothing was opened in the real client; only the tests cover these.
+
 ## 2026-12-09 — D370: slice AD13e (Play Internet Sound, the jukebox upload)
 
 - **Done**: `web_sound` and Play Internet Sound on a server-side yt-dlp download sent to the clients on a new Media channel (DV1070, DV1071), Request Internet Sound and the Requests Manager's PLAY act, Stop All Playing Sounds stopping it; a client file prompt for `input() as file` with the new FilePrompt and FilePart messages (protocol 107, DV1072); `jukebox_moderation.dm` (DV1073); the Lua editor's Upload and Run. File answers are logged commands; the jukebox folder's listing and lengths are recorded for replays. `docs/hosting.md` documents yt-dlp and ffmpeg.

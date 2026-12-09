@@ -2536,7 +2536,7 @@ public partial class mob_living : mob
         }
 
         if (Dm.truthy(href_list[VV_HK_NAVIGATE_TO_MARKED_OBJECT]))
-            Dm.Deferred("code/modules/mob/living/living.dm:2279", "VV_HK_NAVIGATE_TO_MARKED_OBJECT: create_navigation_line (the admin navigation line) comes with the admin tools' later slices");
+            admin_deferred("code/modules/mob/living/living.dm:2279", "VV_HK_NAVIGATE_TO_MARKED_OBJECT: create_navigation_line (the admin navigation line) comes with the admin tools' later slices");
 
         return dot;
     }

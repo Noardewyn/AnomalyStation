@@ -419,7 +419,7 @@ public partial class datum_admins
             }
             case "revert":
                 // the no-database link: it restores the engine's config to the round's start (the port has no engine, and a database)
-                Dm.Deferred("code/modules/admin/stickyban.dm:338", "stickyban revert: the engine's config restored to its roundstart state (the port's bans are the database's)");
+                admin_deferred("code/modules/admin/stickyban.dm:338", "stickyban revert: the engine's config restored to its roundstart state (the port's bans are the database's)");
                 break;
         }
     }

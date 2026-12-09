@@ -342,7 +342,7 @@ public partial class datum_mind : datum
                 return null;
             }
             // usr.client?.debug_variables(to_vv): the variable editor is not ported (the admin tools, D275)
-            Dm.Deferred("code/datums/mind/_mind.dm:256", "Topic: open_antag_vv, the variable editor of the antagonist datum (the admin tools, D275)");
+            admin_deferred("code/datums/mind/_mind.dm:256", "Topic: open_antag_vv, the variable editor of the antagonist datum (the admin tools, D275)");
         }
 
         if (Dm.truthy(href_list["role_edit"]))

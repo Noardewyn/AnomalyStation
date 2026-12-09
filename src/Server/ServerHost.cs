@@ -539,6 +539,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + (config.Lobby || config.LocalAdmin ? "ENABLE_LOCALHOST_RANK\n" : "") // the host client holds tg's !localhost! rank (config.txt:55): the lobby's Start Now needs R_SERVER; the map editor's Play (LocalAdmin)
             + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : "") // M10x slice G6: tg's admin help relay
             + (config.YtDlp != null ? "INVOKE_YOUTUBEDL yt-dlp\n" + TgInternetRequestText : "") // DV1070: Play Internet Sound and the players' requests exist only with a yt-dlp
+            + string.Concat(config.TgConfig.Select(line => line + "\n")) // the playtime tracking and the VPN check: tg's own entries of the same name
             + (config.RoundLogsEnabled ? TgLoggingText : "");
 
     /// <summary>tg's players' internet sound requests with the sites tg's config.txt allows (config.txt:233, :238; its youtube pattern's <c>?</c> is escaped, as it matches no watch address otherwise): they come with a yt-dlp that can play them.</summary>

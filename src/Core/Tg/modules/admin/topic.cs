@@ -9,11 +9,12 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10x slice G6: the admin help's links): CheckAdminHref and the holder's Topic as far as its first keys, the tickets' (ahelp,
-// ahelp_tickets); syndicate A1 (D316): the antagonist tools' keys (traitor, check_teams, team_command); syndicate A3: gamemode_panel;
-// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D362): del_tag, show_tags, mark_datum; the SDQL2 query links (sdql2: halt, run, delete, vv);
-// the Round Status page's round and shuttle links; the chat lines' JMP (adminplayerobservecoodjump) and admingetmovable. Not translated: every other key
-// (the other admin panels' links).
+// PARTIAL: CheckAdminHref and the holder's Topic with most of topic.dm's keys: the player panel's, the message system's, the tickets', the job
+// slots', the antagonist tools', the SDQL2 query links, the sticky ban panel's, the polls', the Round Status page's and the chat lines' links. Not
+// translated (a click on one tells the admin it is not available): the permissions panel's (editrightsbrowser*), the shuttle keys
+// trigger_centcom_recall, move_shuttle and unlock_shuttle, the ban panel's other keys (intervaltype, searchunban*, unbanpagecount, editbanid,
+// unbanid, rebanid, unbanlog; newbankey), makerobot, adminchecklaws, reject_custom_name, player_ticket_history, slowquery, ctf_toggle, tag_datum
+// and debug_z_levels.
 
 // tg: code/modules/admin/holder2.dm:12
 public partial class datum_admins : datum
@@ -549,7 +550,7 @@ public partial class datum_admins : datum
 
         // tg: code/modules/admin/topic.dm:75
         else if (Dm.truthy(href_list["editrights"]))
-            Dm.Deferred("code/modules/admin/topic.dm:76", "editrights: edit_rights_topic, the permissions panel (permissionedit.dm:386; the rank and admin file editing)");
+            admin_deferred("code/modules/admin/topic.dm:76", "editrights: edit_rights_topic, the permissions panel (permissionedit.dm:386; the rank and admin file editing)");
 
         // tg: code/modules/admin/topic.dm:178
         else if (Dm.truthy(href_list["simplemake"]))
@@ -585,9 +586,15 @@ public partial class datum_admins : datum
                     await M.change_mob_type(typeof(mob_dead_observer), null, null, delmob);
                     break;
                 case "human":
-                    // var/posttransformoutfit = usr.client.robust_dress_shop(): the quick dress shop (debug.dm:419, an outfit picker)
-                    Dm.Deferred("code/modules/admin/topic.dm:201", "simplemake=human: client.robust_dress_shop, the outfit picker (debug.dm:419)");
+                {
+                    object posttransformoutfit = await usr.client.robust_dress_shop();
+                    if (!Dm.truthy(posttransformoutfit))
+                        return null;
+                    var newmob = await M.change_mob_type(typeof(mob_living_carbon_human), null, null, delmob) as mob_living_carbon_human;
+                    if (Dm.truthy(posttransformoutfit) && newmob != null)
+                        await newmob.equipOutfit(posttransformoutfit);
                     break;
+                }
                 case "monkey":
                     if (ishuman(M))
                     {
@@ -897,7 +904,7 @@ public partial class datum_admins : datum
                 return null;
             }
             // SSquirks.AssignQuirks(target, target.client): the quirks are not ported; the log lines wait with the assignment
-            Dm.Deferred("code/modules/admin/topic.dm:422", "applyquirks: SSquirks.AssignQuirks (the quirks)");
+            admin_deferred("code/modules/admin/topic.dm:422", "applyquirks: SSquirks.AssignQuirks (the quirks)");
         }
 
         // tg: code/modules/admin/topic.dm:428
@@ -1628,13 +1635,13 @@ public partial class datum_admins : datum
             if (!Dm.truthy(check_rights(R_ADMIN)))
                 return null;
             // open_centcom_bans(href_list["centcomlookup"]): an HTTP request to the CentCom Galactic Ban DB (centcom.dm:2)
-            Dm.Deferred("code/modules/admin/topic.dm:1146", "centcomlookup: open_centcom_bans, the CentCom ban database request (no outside HTTP)");
+            admin_deferred("code/modules/admin/topic.dm:1146", "centcomlookup: open_centcom_bans, the CentCom ban database request (no outside HTTP)");
         }
 
         // tg: code/modules/admin/topic.dm:1218
         else if (Dm.truthy(href_list["newbankey"]))
             // ban_panel(player_key, player_ip, player_cid): the ban panel (sql_ban_system.dm; only is_banned_from is ported, and the bans database)
-            Dm.Deferred("code/modules/admin/topic.dm:1222", "newbankey: ban_panel, the ban panel (sql_ban_system.dm; the bans database)");
+            admin_deferred("code/modules/admin/topic.dm:1222", "The ban panel: ban_panel of newbankey (sql_ban_system.dm; the bans database), the console's ban command bans a key");
 
         // tg: code/modules/admin/topic.dm:1332
         else if (Dm.truthy(href_list["admincommend"]))
@@ -1668,6 +1675,8 @@ public partial class datum_admins : datum
             await poll_topic(href_list);
 
         // the rest of the keys (not translated)
+        else
+            admin_deferred("code/modules/admin/topic.dm", "This link: its key is not translated (the list at the top of this file)");
         return null;
     }
 

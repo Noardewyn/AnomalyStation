@@ -106,16 +106,22 @@ public partial class atom
         }
 
         if (Dm.truthy(href_list[VV_HK_TRIGGER_EXPLOSION]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:84", "VV_HK_TRIGGER_EXPLOSION: the admin_explosion verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_admin_explosion), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_TRIGGER_EMP]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:87", "VV_HK_TRIGGER_EMP: the admin_emp verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_admin_emp), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_SHOW_HIDDENPRINTS]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:90", "VV_HK_SHOW_HIDDENPRINTS: client.cmd_show_hiddenprints (the hiddenprint log window) comes with the admin tools' later slices");
+            admin_deferred("code/game/atom/atom_vv.dm:90", "VV_HK_SHOW_HIDDENPRINTS: client.cmd_show_hiddenprints (the hiddenprint log window) comes with the admin tools' later slices");
 
         if (Dm.truthy(href_list[VV_HK_ARMOR_MOD]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:95", "VV_HK_ARMOR_MOD: present_picker (the armor picker window) comes with the admin tools' later slices");
+            admin_deferred("code/game/atom/atom_vv.dm:95", "VV_HK_ARMOR_MOD: present_picker (the armor picker window) comes with the admin tools' later slices");
 
         if (Dm.truthy(href_list[VV_HK_ADD_AI]))
         {
@@ -225,10 +231,10 @@ public partial class atom
         }
 
         if (Dm.truthy(href_list[VV_HK_EDIT_COLOR_MATRIX]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:189", "VV_HK_EDIT_COLOR_MATRIX: the color matrix editor window comes with the admin tools' later slices");
+            admin_deferred("code/game/atom/atom_vv.dm:189", "VV_HK_EDIT_COLOR_MATRIX: the color matrix editor window comes with the admin tools' later slices");
 
         if (Dm.truthy(href_list[VV_HK_TEST_MATRIXES]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:192", "VV_HK_TEST_MATRIXES: the matrix tester window comes with the admin tools' later slices");
+            admin_deferred("code/game/atom/atom_vv.dm:192", "VV_HK_TEST_MATRIXES: the matrix tester window comes with the admin tools' later slices");
 
         if (Dm.truthy(href_list[VV_HK_DOWNLOAD_SPRITE]))
             Dm.NotTranslated("code/game/atom/atom_vv.dm:195", "VV_HK_DOWNLOAD_SPRITE: BYOND's flat icons and ftp file transfer (rules 13)");

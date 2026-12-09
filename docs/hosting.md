@@ -105,6 +105,14 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
   to one: firewall the service user's outbound traffic to internal ranges (for example 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16,
   169.254.0.0/16 with the cloud metadata address, fc00::/7 and fe80::/10). The service user needs a writable temporary folder. The players' requests are tg's, limited to the sites of
   `REQUEST_INTERNET_ALLOWED` (YouTube, SoundCloud and Bandcamp); an admin plays one from the PLAY link in the chat or from the Requests Manager.
+- `USE_EXP_TRACKING`: tg's playtime tracking, off by default. The server keeps each key's living and job minutes in its database; they show in
+  the player panel, the Check Players Playtime verb and the ID card's playtime report.
+- `IPINTEL_EMAIL`: tg's VPN check, off until a real contact address is set (tg's `ch@nge.me` example is refused). Each joining address is looked
+  up at `IPINTEL_BASE` (default `check.getipintel.net`; the address and the contact email go to that service) and the answer is cached in the
+  database. A bad address only warns the admins unless `IPINTEL_REJECT_BAD` is set; `IPINTEL_REJECT_UNKNOWN` and `IPINTEL_REJECT_RATE_LIMITED`
+  refuse logins that could not be checked. `IPINTEL_RATING_BAD` (0 to 1, default 1) is the probability from which an address is bad,
+  `IPINTEL_RATE_MINUTE` (15) the lookups allowed a minute, `IPINTEL_CACHE_LENGTH` (7) the days an answer is kept and
+  `IPINTEL_EXEMPT_PLAYTIME_LIVING` (5) the living minutes after which a player is no longer checked (needs `USE_EXP_TRACKING`). Admins are never checked.
 - Jukebox music: an admin with the Server right uploads an Ogg Vorbis file with Jukebox Upload Music (named `Title+beat.ogg`, as tg's jukebox
   reads it); the files are kept in `config/jukebox_music/sounds/` next to `server.txt`, where Jukebox Browse Music lists and deletes them. An
   update keeps it, and a backup should include it.

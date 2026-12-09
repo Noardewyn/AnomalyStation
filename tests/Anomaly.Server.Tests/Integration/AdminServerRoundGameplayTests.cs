@@ -597,16 +597,23 @@ public sealed class AdminServerRoundGameplayTests : IDisposable
     }
 
     [Fact]
-    public void The_panic_bunker_verbs_need_the_database_and_the_interview_toggle_flips_its_flag()
+    public void The_panic_bunker_verb_works_with_the_hosts_database_and_the_interview_toggle_flips_its_flag()
     {
         using var w = new RealHeadlessWorld(config: Config());
         RealHeadlessWorld.Player boss = w.Join("Boss");
         List<ServerText> chat = Listen(boss);
         w.Run(4 * Second);
 
+        // the host has a database: the verb asks for the living minutes, the message and the interview system, then turns the bunker on
         Verb(w, boss, "panic_bunker");
-        Assert.True(Heard(chat, "The Database is not enabled!"));
-        Assert.Empty(Opened(boss));
+        Assert.False(Heard(chat, "The Database is not enabled!"));
+        Submit(w, boss, "NumberInputModal", UiValue.Of(30));
+        Submit(w, boss, "TextInputModal", Text("Come back when you have played %minutes% minutes"));
+        Choose(w, boss, "Disable");
+        Assert.True(Flag(w, typeof(datum_config_entry_flag_panic_bunker)));
+        Assert.False(Flag(w, typeof(datum_config_entry_flag_panic_bunker_interview)));
+        Assert.False(Heard(chat, "The Database is not connected!"));
+        Verb(w, boss, "panic_bunker");
         Assert.False(Flag(w, typeof(datum_config_entry_flag_panic_bunker)));
 
         bool interviews = Flag(w, typeof(datum_config_entry_flag_panic_bunker_interview));

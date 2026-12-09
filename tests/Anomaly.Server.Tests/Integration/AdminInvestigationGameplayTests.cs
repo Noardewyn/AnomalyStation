@@ -314,6 +314,71 @@ public sealed class AdminInvestigationGameplayTests : IDisposable
         Assert.DoesNotContain("Nobody Special", Page(boss));
     }
 
+    [Fact]
+    public void The_secrets_panel_list_buttons_open_the_lists_of_their_verbs()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        RealHeadlessWorld.Player pleb = w.Join("Pleb");
+        List<ServerText> chat = Listen(boss);
+        w.Run(4 * Second);
+        Assert.True(In(w, () => Dm.truthy(SSticker.HasRoundStarted())));
+        Do(w, () =>
+        {
+            GLOB.bombers.Add("Bomb set off by Santa at the north pole");
+            add_to_signaler_investigate_log("Signaler 12 pulsed by Santa");
+        });
+        var human = In(w, () => (mob_living_carbon_human)w.MobOf(pleb));
+        string enzymes = In(w, () => Dm.str(human.dna.unique_enzymes));
+        string prints = In(w, () => Dm.md5(human.dna.unique_identity));
+
+        Verb(w, boss, "secrets");
+        UiWindowState secrets = Window(boss, "Secrets");
+        Assert.NotNull(secrets);
+        Act(w, boss, secrets, "list_bombers");
+        Assert.Contains("Bomb set off by Santa", Page(boss));
+        Act(w, boss, secrets, "list_signalers");
+        Assert.Contains("Signaler 12 pulsed by Santa", Page(boss));
+        Act(w, boss, secrets, "dna");
+        Assert.Contains(enzymes, Page(boss));
+        Act(w, boss, secrets, "fingerprints");
+        Assert.Contains(prints, Page(boss));
+        Act(w, boss, secrets, "manifest");
+        Assert.NotNull(Window(boss, "CrewManifest"));
+        Assert.False(Heard(chat, "not ported yet"));
+    }
+
+    [Fact]
+    public void The_player_panels_Make_Human_dresses_a_new_body_and_its_Ban_button_says_it_is_not_available()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        RealHeadlessWorld.Player pleb = w.Join("Pleb");
+        List<ServerText> chat = Listen(boss);
+        w.Run(4 * Second);
+        mob before = w.MobOf(pleb);
+
+        Verb(w, boss, "show_player_panel Pleb");
+        UiWindowState panel = Window(boss, "PlayerPanel");
+        Assert.NotNull(panel);
+
+        // the ban panel is not translated: no ban is made and nothing is logged as one
+        Act(w, boss, panel, "newbankey");
+        Assert.True(Heard(chat, "is not available yet"));
+        Assert.DoesNotContain(Opened(boss), v => v.Interface != "PlayerPanel");
+
+        // Make Human: delete the old mob, then the dress shop's outfit
+        Act(w, boss, panel, "simplemake", ("kind", Text("human")));
+        Act(w, boss, Window(boss, "AlertModal"), "choose", ("choice", Text("Yes")));
+        Submit(w, boss, "ListInputWindow", Text("Naked"));
+        w.Run(Second);
+        mob after = w.MobOf(pleb);
+        Assert.NotSame(before, after);
+        Assert.IsType<mob_living_carbon_human>(after);
+        Assert.True(In(w, () => QDELETED(before)));
+        Assert.True(Heard(chat, "has used rudimentary transformation"));
+    }
+
     // a fax that Boss sends to CentCom's machine from a fax machine beside her
     private static (obj_machinery_fax beta, obj_machinery_fax_admin centcom, obj_item_paper note) FaxToCentcom(RealHeadlessWorld w, RealHeadlessWorld.Player boss, string text)
     {

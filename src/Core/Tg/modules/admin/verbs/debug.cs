@@ -12,9 +12,9 @@ namespace Anomaly.Core.Tg;
 // Every verb of the file but the ones that only exist in BYOND's tooling: Edit/Debug Planes (BYOND's plane masters), the three line
 // profiling verbs and the two Tracy verbs (BYOND's profiler), Run Empty Query (the database seam has no query queue to stress),
 // Toggle Medal Disable (no medal hub), Re-establish Connection To TTS (no TTS server), Allow Browser Inspect (BYOND's browser), Export
-// Save as Dev Preferences (BYOND's savefiles), Colorblind Testing (a screen filter of the client, not drawn yet), Toggle Pathfind Testing
-// (it draws on the client's images) and Unload CTF (capture the flag is not ported, so nothing was ever loaded). Each of these is a verb
-// that says so. DEVIATION(DV1043): Display Overlay Log (SSoverlays keeps no statistics), the instance counts (a table in a window instead of
+// Save as Dev Preferences (BYOND's savefiles) and Unload CTF (capture the flag is not ported, so nothing was ever loaded). Each of these is a
+// verb that says so. Colorblind Testing and Toggle Pathfind Testing are translated in color_blind_test.cs and path_debugger.cs.
+// DEVIATION(DV1043): Display Overlay Log (SSoverlays keeps no statistics), the instance counts (a table in a window instead of
 // a JSON download), Hard-Del-All (BYOND's del() has no counterpart: qdel with force), Del-All of a type that would clear the world
 // (refused). Debug Worn Item Sprites is offered only in a debugging build, as in tg.
 // BLACKBOX_LOG_ADMIN_VERB at the end of each verb below: the blackbox (not translated).

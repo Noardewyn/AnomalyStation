@@ -19,8 +19,9 @@ Admins are listed in two files in the server's `config/` folder, as in tg:
 - `config/admin_ranks.txt` says what each rank may do: a `Name =` line, then `Include =`, `Exclude =` and `Edit =` lines
   with the rights. The comment at the top of the file explains every keyword.
 
-The server reads both files once, when it starts. After editing them, restart the server. The **Reload Admins** verb
-reloads the copy the server read at start, so it does not see edits made later.
+The server reads both files when it starts. After editing them, run the **Reload Admins** verb: it reads both files
+from disk again, so no restart is needed. If a file is missing or cannot be read, the server keeps the text it read
+last, so a bad edit does not lock the admins out.
 
 A name in `admins.txt` must first be claimed. The first connection with a name claims it in the server's database
 (`DATABASE` in `config/server.txt`), so join once under each admin name before you list it. Until a name is claimed,
@@ -172,7 +173,10 @@ Admin messages carry tg's links. Click one to act on the player or thing it name
 | `VIEW CODE` | Open a Lua state in the Lua editor |
 
 The server accepts a link only if it showed it to you. It keeps your newest 128 chat links, so a link far up the chat
-stops working. The `JMP` link (jump to coordinates) does nothing yet: use **Jump To Coordinate**.
+stops working. The `JMP` link (jump to coordinates) works and needs `ADMIN`.
+
+A link, View Variables action or SDQL wrapper whose code is not in the game yet tells you "<name> is not available yet."
+instead of doing nothing.
 
 Some tools open a **Browser** window: an HTML page as tg draws it (the Game Panel, notes, polls, tickets, SDQL results).
 Its links work the same way.
@@ -216,8 +220,10 @@ There is no key bound to ASay. Use the console line or the panel.
   accounts by IP and computer id, old names, and buttons for kicking, notes, mutes, jumping, getting, sending,
   narrating, sounds and transformations.
 
-Not available yet on the player panel: the **Ban** button (use the console `ban`), the rank editor, the CentCom ban
-search, **Make Human** and **Apply Client Quirks**.
+**Make Human** works: pick an outfit and the player gets a new human body wearing it.
+
+Not available yet on the player panel: the **Ban** button (it says the ban panel is not available yet and bans no one:
+use the console `ban`), the rank editor, the CentCom ban search and **Apply Client Quirks**.
 
 ### Move around and move people
 
@@ -268,11 +274,10 @@ search, **Make Human** and **Apply Client Quirks**.
   Duplicate Marked Datum when you have marked a thing.
 - **Dynamic Panel**: the round's threat and its antagonists. **Check Antagonists**: every antagonist and team.
 - **Secrets** (`admin-verb secrets`): tg's one-click buttons, on four tabs. **Debugging** needs `DEBUG`. **Fun** and
-  **Only Fun For You** need `FUN`. These buttons say they are not available yet: List Bombers, List Signalers, Show
-  Manifest, Show DNA, Show Fingerprints, the Capture the Flag buttons, Reset Thunderdome, Anonymous Names, Triple AI,
+  **Only Fun For You** need `FUN`. The list buttons (List Bombers, List Signalers, Show Manifest, Show DNA, Show
+  Fingerprints) open their lists. These buttons say they are not available yet: the Capture the Flag buttons, Reset Thunderdome, Anonymous Names, Triple AI,
   There Can Be Only One, Summon Guns, Summon Magic, Summon Events, Tower of Babel, Custom Portal Storm, Everyone is the
-  antag, Chinese Cartoons, Make N.E.R.D. and Fully Immerse. For the lists, the verbs **List Bombers**, **List
-  Signalers**, **Show Manifest**, **List DNA** and **List Fingerprints** work.
+  antag, Chinese Cartoons, Make N.E.R.D. and Fully Immerse.
 - Shuttle: **Call Shuttle**, **Cancel Shuttle**, **Disable Shuttle**, **Enable Shuttle**, **Hostile Environment**, and
   the **Shuttle Manipulator** window.
 - Server: **Start Now**, **End Round**, **Reboot World**, **Cancel Reboot**, **Toggle Respawn**. They need `SERVER`.
@@ -305,8 +310,8 @@ tg's `banappeals` setting. Admins are not stopped by ordinary bans.
 - **Sticky Ban Panel**: tg's sticky bans, which follow a player to new keys. They need the database. A sticky ban that
   catches too many keys is suspended for the round.
 - **Known Alts Panel**: record that two keys belong to one person.
-- **Whitelist Player VPN** and **Revoke Player VPN Whitelist** keep a VPN whitelist, but the VPN check itself is off: the
-  server does not set it up.
+- **Whitelist Player VPN** and **Revoke Player VPN Whitelist** keep a VPN whitelist, but the VPN check itself is off until the host sets
+  `IPINTEL_EMAIL`.
 
 ### Notes and the watchlist
 
@@ -328,9 +333,21 @@ ranked choice (IRV) polls. Players vote with the poll button in the lobby. A pol
 
 ### Things that are always off
 
-- **Toggle Panic Bunker** always answers "The Database is not enabled!", and **Toggle PB Interviews** says the panic
-  bunker is off.
-- **Player Playtime** and the playtime links always say tracking is disabled.
+- **Player Playtime** and the playtime links say tracking is disabled until the host sets `USE_EXP_TRACKING` in
+  `config/server.txt` (see below).
+- The VPN check is off until the host sets `IPINTEL_EMAIL` (see below).
+
+### Playtime tracking and the VPN check
+
+Both are off by default, as in tg. A host turns them on in `config/server.txt`: `USE_EXP_TRACKING` starts keeping each
+key's living and job minutes (they show in the player panel, **Player Playtime** and the playtime-gated jobs), and
+`IPINTEL_EMAIL` with a real contact address starts the VPN check, with the `IPINTEL_*` keys tuning it. Both need the
+database. [hosting.md](hosting.md) lists the keys.
+
+### The panic bunker
+
+**Toggle Panic Bunker** and **Toggle PB Interviews** work on the host's database and change the bunker's switches. The
+login checks that would hold new players back are not in the game yet, so the bunker holds no one at login.
 
 ## Debug tools
 
@@ -366,11 +383,11 @@ The **Actions** menu has tg's entries for the thing's kind:
 | Mob | Give AI Controller, Give Random AI Speech, Give/Remove Spell, Give/Remove Mob Ability, Give Disease, Regenerate Icons, Show player panel, Toggle Buildmode, Give Access |
 | Weak reference | Go to reference |
 
-These menu entries do nothing yet: Explosion, EMP Pulse, Show Hiddenprint log, Modify Armor, Edit Color as Matrix,
-Test Matrices, Download Sprite, Modify Traits, Debug Appearance, Toggle Godmode, Gib, Drop Everything, Assume Direct
-Control, Give Direct Control, Offer Control to Ghosts, View/Edit Planes, Navigate To Marked Object, Copy Outfit, Apply
-DNA Infusion, Edit Particles and Delete all of type. For several of them the verb of the same name works: **Explosion**,
-**EM Pulse**, **Gib**, **Drop Everything**, **Assume Direct Control**, **Give Direct Control** and **Del-All**.
+Explosion, EM Pulse, Gib, Drop Everything, Assume Direct Control and Give Direct Control work from the Actions menu, and
+Delete all of type is tg's mass delete with its three confirmations. These menu entries are not available yet and say
+so: Show Hiddenprint log, Modify Armor, Edit Color as Matrix, Test Matrices, Download Sprite, Modify Traits, Debug
+Appearance, Toggle Godmode, Offer Control to Ghosts, View/Edit Planes, Navigate To Marked Object, Copy Outfit, Apply DNA
+Infusion and Edit Particles.
 
 When you edit a variable, the value kinds are tg's (text, number, type, reference, marked object, list, null and so on).
 Picking a file or an icon as the value is not available.
@@ -394,8 +411,8 @@ Call one of tg's procs by hand.
 4. The return value is printed in chat. A list shows up to 250 entries.
 
 **Atom ProcCall** (`admin-verb call_proc_datum #ID`) does the same on one thing: give the proc's name, like
-`fake_blood`. In the panel its target list shows only mobs. To call it on an object, turf or area, use the console
-with the world id, or Call Proc in View Variables.
+`fake_blood`. In the panel its target list shows mobs, objects, turfs and areas; the console with the world id and Call
+Proc in View Variables work too.
 
 Only procs translated from tg can be called. Every call is logged and announced to the admins.
 
@@ -559,10 +576,10 @@ are not in the game are left out (see [Not available yet](#not-available-yet)).
 | DeAdmin | `deadmin` | any admin | Shed your admin powers. | panel |
 | Known Alts Panel | `known_alts_panel` | ADMIN | View a panel of known alts. | panel |
 | Paintings Manager | `painting_manager` | ADMIN | View and redact paintings. | panel |
-| Player Playtime | `cmd_admin_check_player_exp` | ADMIN | View player playtime. | panel; tracking is off |
+| Player Playtime | `cmd_admin_check_player_exp` | ADMIN | View player playtime. | panel; needs USE_EXP_TRACKING |
 | Player Ticket History | `player_ticket_history` | ADMIN | Allows you to view the ticket history of a player. | panel |
 | Policy Panel | `policy_panel` | ADMIN | View all policy the server has set. | panel |
-| Reload Admins | `reload_admins` | any admin | Reloads all admins from the database. | panel |
+| Reload Admins | `reload_admins` | any admin | Reloads all admins from the admin files. | panel |
 | Server Poll Management | `poll_panel` | POLL | View and manage polls. | panel |
 | Show Tip | `show_tip` | ADMIN | Sends a tip to all players. | panel |
 | Sticky Ban Panel | `panel_sticky_ban` | BAN | List and manage sticky bans. | panel |
@@ -659,8 +676,8 @@ are not in the game are left out (see [Not available yet](#not-available-yet)).
 
 | Name | Console id | Right | What it does | How it is reached |
 |---|---|---|---|---|
-| Revoke Player VPN Whitelist | `ipintel_revoke` | BAN | Revoke a player's VPN whitelist. | panel; the VPN check is off |
-| Whitelist Player VPN | `ipintel_allow` | BAN | Allow a player to connect even if they are using a VPN. | panel; the VPN check is off |
+| Revoke Player VPN Whitelist | `ipintel_revoke` | BAN | Revoke a player's VPN whitelist. | panel; the VPN check needs IPINTEL_EMAIL |
+| Whitelist Player VPN | `ipintel_allow` | BAN | Allow a player to connect even if they are using a VPN. | panel; the VPN check needs IPINTEL_EMAIL |
 
 ### Admin.Shuttle
 
@@ -801,8 +818,8 @@ are not in the game are left out (see [Not available yet](#not-available-yet)).
 | Toggle Entering | `toggle_enter` | SERVER | Toggle the ability to enter the game. | panel |
 | Toggle Guests | `toggle_guests` | SERVER | Toggle the ability for guests to enter the game. | panel |
 | Toggle OOC | `toggle_ooc` | ADMIN | Toggle the OOC channel on or off. | panel |
-| Toggle Panic Bunker | `panic_bunker` | SERVER | Toggles the panic bunker for the server. | panel; always says the database is off |
-| Toggle PB Interviews | `toggle_interviews` | SERVER | Toggle whether new players will be interviewed or blocked from connecting. | panel; the panic bunker is off |
+| Toggle Panic Bunker | `panic_bunker` | SERVER | Toggles the panic bunker for the server. | panel; the bunker holds no one at login yet |
+| Toggle PB Interviews | `toggle_interviews` | SERVER | Toggle whether new players will be interviewed or blocked from connecting. | panel; the bunker holds no one at login yet |
 | Toggle Random Events | `toggle_random_events` | SERVER | Toggles random events on or off. | panel |
 | Toggle Respawn | `toggle_respawn` | SERVER | Toggle the ability to respawn. | panel |
 

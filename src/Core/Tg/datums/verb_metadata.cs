@@ -84,13 +84,16 @@ public partial class datum_verb_arg_metadata : datum
     }
 
     // tg: code/datums/verb_metadata.dm:93
+    // DEVIATION: tg's chain of ifs gives the first kind a verb's flags name, so Atom ProcCall, Explosion, EM Pulse and Delete (flags that name several
+    // kinds) list only the mobs; here each kind the flags name adds its targets (mobs, areas, the turfs of the admin and the players, what is in view).
     public virtual DmList get_world_targets(client viewer = null)
     {
         float flags = Dm.num(arg_type);
+        DmList targets = Dm.list();
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_MOB)))
-            return GLOB.mob_list;
+            targets = GLOB.mob_list;
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_AREA)))
-            return get_sorted_areas() as DmList;
+            targets = union_targets(targets, get_sorted_areas() as DmList);
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_TURF)))
         {
             DmList turfs = Dm.list();
@@ -106,14 +109,28 @@ public partial class datum_verb_arg_metadata : datum
                 if (player_turf != null)
                     Dm.combine(ref turfs, player_turf);
             }
-            return turfs;
+            targets = union_targets(targets, turfs);
         }
         if (Dm.truthy(Dm.bitand(flags, VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_DATUM | VERB_ARG_TYPE_ATOM)))
         {
             if (viewer.mob != null)
-                return view(viewer.view, viewer.mob);
+                targets = union_targets(targets, view(viewer.view, viewer.mob));
         }
-        return Dm.list();
+        return targets;
+    }
+
+    // the targets so far with the new ones that are not in them (a copy once something is added; the lists are never changed)
+    private static DmList union_targets(DmList targets, DmList more)
+    {
+        if (!Dm.truthy(Dm.length(targets)))
+            return more;
+        DmList result = Dm.list();
+        foreach (object item in Dm.each(targets))
+            result.Add(item);
+        foreach (object item in Dm.each(more))
+            if (!Dm.@in(item, result))
+                result.Add(item);
+        return result;
     }
 
     // tg: code/datums/verb_metadata.dm:114

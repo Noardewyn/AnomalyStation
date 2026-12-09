@@ -103,7 +103,7 @@ public partial class datum
         if (Dm.truthy(Dm.bitand(signal_result, COMPONENT_VV_HANDLED)))
             return FALSE;
         if (Dm.truthy(href_list[VV_HK_MODIFY_TRAITS]))
-            Dm.Deferred("code/datums/datumvars.dm:62", "Modify Traits: the trait editor window (datum/admins/modify_traits) comes with the admin tools' later slices (D362)");
+            admin_deferred("code/datums/datumvars.dm:62", "Modify Traits: the trait editor window (datum/admins/modify_traits) comes with the admin tools' later slices (D362)");
         if (Dm.truthy(href_list[VV_HK_DEBUG_APPEARANCE])) // On base datum as it is shared by atoms and mutable_appearance/image VVs
             Dm.NotTranslated("code/datums/datumvars.dm:64", "the appearance debugger: BYOND's appearances and planes (rules 13)");
         await DmTask.CompletedTask;

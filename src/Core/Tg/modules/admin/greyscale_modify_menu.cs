@@ -261,13 +261,13 @@ public partial class datum_greyscale_modify_menu : datum
             case "refresh_file":
                 if (!Dm.truthy(unlocked) || !Dm.truthy(check_rights(R_DEBUG)))
                     return dot;
-                Dm.Deferred("code/modules/admin/greyscale_modify_menu.dm:190", "ui_act: refresh_file, the unlocked menu's reload of a configuration from disk (an admin's view-variables menu, owner-deferred; DV686)");
+                admin_deferred("code/modules/admin/greyscale_modify_menu.dm:190", "ui_act: refresh_file, the unlocked menu's reload of a configuration from disk (an admin's view-variables menu, owner-deferred; DV686)");
                 break;
 
             case "save_dmi":
                 if (!Dm.truthy(unlocked))
                     return dot;
-                Dm.Deferred("code/modules/admin/greyscale_modify_menu.dm:208", "ui_act: save_dmi, the unlocked menu's icon saved to tmp/ (an admin's view-variables menu, owner-deferred; DV686)");
+                admin_deferred("code/modules/admin/greyscale_modify_menu.dm:208", "ui_act: save_dmi, the unlocked menu's icon saved to tmp/ (an admin's view-variables menu, owner-deferred; DV686)");
                 break;
 
             case "change_dir":
@@ -278,7 +278,7 @@ public partial class datum_greyscale_modify_menu : datum
             case "toggle_mass_refresh":
                 if (!Dm.truthy(unlocked) || !Dm.truthy(check_rights(R_DEBUG)))
                     return dot;
-                Dm.Deferred("code/modules/admin/greyscale_modify_menu.dm:217", "ui_act: toggle_mass_refresh, the unlocked menu's auto-refresh of the configurations (an admin's view-variables menu, owner-deferred; DV686)");
+                admin_deferred("code/modules/admin/greyscale_modify_menu.dm:217", "ui_act: toggle_mass_refresh, the unlocked menu's auto-refresh of the configurations (an admin's view-variables menu, owner-deferred; DV686)");
                 break;
         }
         return dot;

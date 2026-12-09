@@ -15,6 +15,19 @@ namespace Anomaly.Core.Tg;
 
 public static partial class GlobalProcs
 {
+    /// <summary>
+    /// <see cref="Dm.Deferred"/> for an admin's click: the world log line as always, and the admin (the proc's <c>usr</c>, when it is one) is told
+    /// that the tool is not available, by the name in front of the first colon of <paramref name="what"/>, so a click never ends in silence.
+    /// </summary>
+    public static void admin_deferred(string where, string what)
+    {
+        Dm.Deferred(where, what);
+        if (usr?.client?.holder == null)
+            return;
+        int colon = what.IndexOf(':', StringComparison.Ordinal);
+        to_chat(usr, span_warning(Dm.text("[] is not available yet.", colon > 0 ? what[..colon] : what)), confidential: TRUE);
+    }
+
     ////////////////////////////////
     // tg: code/modules/admin/admin.dm:2
     public static void message_admins(object msg = null)

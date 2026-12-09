@@ -139,4 +139,32 @@ public class TgConfigTests
         Assert.Null(none.LogsFolder);
         Assert.DoesNotContain("LOG_", ServerHost.TgConfigText(none));
     }
+
+    // tg's playtime tracking and VPN check entries are set from the server's config file, and a replay keeps them
+    [Fact]
+    public void TheServersConfigTurnsOnThePlaytimeTrackingAndTheVpnCheck()
+    {
+        const string file = "USE_EXP_TRACKING\nIPINTEL_EMAIL ops@example.test\nIPINTEL_BASE vpn.example.test\nIPINTEL_RATING_BAD 0.8\nIPINTEL_REJECT_BAD\nIPINTEL_RATE_MINUTE 9\n";
+        ServerConfig config = ServerConfig.Parse(new[] { "--ticks", "10" }, path => path == "config/server.txt" ? file : null, out string error);
+        Assert.Null(error);
+        Assert.Equal(new[] { "USE_EXP_TRACKING", "IPINTEL_EMAIL ops@example.test", "IPINTEL_BASE vpn.example.test", "IPINTEL_RATING_BAD 0.8", "IPINTEL_REJECT_BAD", "IPINTEL_RATE_MINUTE 9" }, config.TgConfig);
+        Assert.Contains("USE_EXP_TRACKING\nIPINTEL_EMAIL ops@example.test\n", ServerHost.TgConfigText(config));
+        Assert.Empty(ServerConfig.Parse(new[] { "--ticks", "10" }, _ => null, out _).TgConfig);
+
+        CommandLog log = CommandLog.Parse(CommandLog.For(config).ToText(), out error);
+        Assert.Null(error);
+        Assert.Equal(config.TgConfig, log.ReplayConfig().TgConfig);
+
+        using var server = TestServer.Start(new ServerConfig { Seed = 7, RoomWidth = TestServer.RoomSize, RoomHeight = TestServer.RoomSize, RoomSpace = 0, Console = false, StatusEveryTicks = 1000, TgConfig = config.TgConfig });
+        using (server.World.Enter())
+        {
+            Assert.True(Dm.truthy(GlobalProcs.config.Get(typeof(datum_config_entry_flag_use_exp_tracking))));
+            Assert.Equal("ops@example.test", Dm.str(GlobalProcs.config.Get(typeof(datum_config_entry_string_ipintel_email))));
+            Assert.Equal("vpn.example.test", Dm.str(GlobalProcs.config.Get(typeof(datum_config_entry_string_ipintel_base))));
+            Assert.Equal(0.8f, Dm.num(GlobalProcs.config.Get(typeof(datum_config_entry_number_ipintel_rating_bad))), 3);
+            Assert.True(Dm.truthy(GlobalProcs.config.Get(typeof(datum_config_entry_flag_ipintel_reject_bad))));
+            Assert.Equal(9f, Dm.num(GlobalProcs.config.Get(typeof(datum_config_entry_number_ipintel_rate_minute))));
+            Assert.True(GlobalProcs.ipintel_is_enabled());
+        }
+    }
 }

@@ -7,11 +7,20 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Server owners can turn on playtime tracking and the VPN check in config/server.txt.
+
 ### Fixed
 
 - Chat links (JMP, CANCEL, names) click reliably, also with the chat collapsed; clicking or selecting in the log keeps the input open.
 - The world under the chat window is no longer hovered: no outline or tooltip shows through it.
 - Admin JMP and VV links in chat work again, and so do the Round Status buttons of Check Antagonists (shuttle, round end, reboot).
+- Reload Admins now sees edits to the admin files.
+- View Variables' Explosion, EM Pulse, Gib, Drop Everything and direct control actions work.
+- The player panel's Make Human works.
+- The Secrets panel's list buttons open their lists, and Atom ProcCall offers objects, turfs and areas.
+- An admin action that is not available yet says so instead of doing nothing.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

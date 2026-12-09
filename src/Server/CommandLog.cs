@@ -117,6 +117,9 @@ public sealed class CommandLog
     /// </summary>
     public bool YtDlp { get; init; }
 
+    /// <summary>The run's <see cref="ServerConfig.TgConfig"/> lines, world input: the header lines <c>tgconfig LINE</c>, written only when set.</summary>
+    public IReadOnlyList<string> TgConfig { get; init; }
+
     /// <summary>
     /// DV961, DV962: the run's boil rules (<see cref="ServerConfig.BoilRules"/>), world input. The header lines <c>boilrule RULE</c>,
     /// one a rule, are written only when set, so a run on the built-in table (and every log before it) is unchanged; a replay
@@ -193,6 +196,7 @@ public sealed class CommandLog
         Map = config.Map,
         RoundLogs = config.RoundLogsEnabled,
         YtDlp = config.YtDlp != null,
+        TgConfig = config.TgConfig,
         BoilRules = config.BoilRules,
         BoilVessels = config.BoilVessels,
     };
@@ -218,6 +222,7 @@ public sealed class CommandLog
         RealtimeStart = RealtimeStart,
         ReplayRoundLogs = RoundLogs,
         YtDlp = YtDlp ? "replay" : null,
+        TgConfig = TgConfig ?? [],
         BoilRules = BoilRules,
         BoilVessels = BoilVessels,
         MapsFolder = basis?.MapsFolder ?? ServerConfig.DefaultMapsFolder,
@@ -262,6 +267,8 @@ public sealed class CommandLog
             _writer.WriteLine("roundlogs 1");
         if (YtDlp)
             _writer.WriteLine("ytdlp 1");
+        foreach (string line in TgConfig ?? [])
+            _writer.WriteLine("tgconfig " + line);
         foreach (Anomaly.Core.Tg.BoilRule rule in BoilRules ?? [])
             _writer.WriteLine("boilrule " + rule);
         foreach (Type vessel in BoilVessels ?? [])
@@ -307,7 +314,7 @@ public sealed class CommandLog
         {
             Seed = Seed, Empty = Empty, RoomWidth = RoomWidth, RoomHeight = RoomHeight, SmokeActors = SmokeActors,
             RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, SpreadScale = SpreadScale, InventoryKeys = InventoryKeys, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
-            Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs, YtDlp = YtDlp,
+            Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs, YtDlp = YtDlp, TgConfig = TgConfig,
             BoilRules = BoilRules, BoilVessels = BoilVessels,
         };
         copy._commands.AddRange(_commands);
@@ -345,6 +352,7 @@ public sealed class CommandLog
         ulong? hash = null;
         ulong sounds = 0;
         string round = null;
+        var tgConfig = new List<string>();
         var rules = new List<Anomaly.Core.Tg.BoilRule>();
         var vessels = new List<Type>();
         var commands = new List<QueuedCommand>();
@@ -404,6 +412,7 @@ public sealed class CommandLog
                     case "realtime": realtime = double.Parse(f[1], NumberStyles.Float, CultureInfo.InvariantCulture); break;
                     case "roundlogs": roundLogs = f[1] == "1"; break;
                     case "ytdlp": ytDlp = f[1] == "1"; break;
+                    case "tgconfig": tgConfig.Add(line.Substring("tgconfig ".Length)); break;
                     case "end": end = long.Parse(f[1], CultureInfo.InvariantCulture); break;
                     case "sounds": sounds = ulong.Parse(f[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture); break;
                     case "round": round = f[1]; break;
@@ -436,7 +445,7 @@ public sealed class CommandLog
         {
             Seed = seed, Empty = empty, RoomWidth = width, RoomHeight = height, SmokeActors = smoke, RoomLayout = layout, RoomSpace = space,
             MoveSpeedScale = speedScale, WallHeight = wallHeight, SpreadScale = spreadScale, InventoryKeys = inventoryKeys, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
-            Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs, YtDlp = ytDlp,
+            Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs, YtDlp = ytDlp, TgConfig = tgConfig.Count > 0 ? tgConfig : null,
             BoilRules = rules.Count > 0 ? rules : null, BoilVessels = vessels.Count > 0 ? vessels : null,
         };
         log._commands.AddRange(commands);

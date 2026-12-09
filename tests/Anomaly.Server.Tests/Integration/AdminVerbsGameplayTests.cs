@@ -1,8 +1,11 @@
 using System.IO;
 using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
+using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Server.Tests.Integration;
 
@@ -45,6 +48,12 @@ public sealed class AdminVerbsGameplayTests : IDisposable
         Seed = 7, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f,
         DevCommands = false, ConfigFile = Path.Combine(_folder, "server.txt"),
     };
+
+    private static T In<T>(RealHeadlessWorld w, Func<T> f)
+    {
+        using (w.World.Enter())
+            return f();
+    }
 
     private static UiWindowState Window(RealHeadlessWorld.Player p, string @interface) => p.Session.Replica.UiWindows.Values.SingleOrDefault(v => v.Interface == @interface);
 
@@ -184,5 +193,116 @@ public sealed class AdminVerbsGameplayTests : IDisposable
             Assert.Null(((client)GlobalProcs.GLOB.directory["pleb"]).holder);
         }
         Assert.Contains(modChat, t => t.Html != null && t.Html.Contains("You are now an admin.", StringComparison.Ordinal));
+    }
+
+    private string AdminsFile => Path.Combine(_folder, "admins.txt");
+
+    // Reload Admins as the host runs it: the verb asks first
+    private static void ReloadAdmins(RealHeadlessWorld w, RealHeadlessWorld.Player admin)
+    {
+        admin.Session.DevCommand("admin-verb reload_admins");
+        w.Run(Second / 2);
+        Assert.True(admin.Session.UiAct(Window(admin, "AlertModal").Window, "choose", UiValue.ObjectOf(("choice", UiValue.Of("Yes")))));
+        w.Run(Second / 2);
+    }
+
+    private static bool IsAdmin(RealHeadlessWorld w, string ckey)
+    {
+        using (w.World.Enter())
+            return ((client)GLOB.directory[ckey]).holder != null;
+    }
+
+    [Fact]
+    public void Reload_Admins_reads_the_admin_files_from_disk_again()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Join("Pleb");
+        w.Run(Second);
+        Assert.False(IsAdmin(w, "pleb"));
+
+        // a line added to the file makes a connected player an admin without a restart; one removed takes the rank away
+        File.WriteAllText(AdminsFile, "Boss = Host\nPleb = Moderator\n");
+        ReloadAdmins(w, boss);
+        Assert.True(IsAdmin(w, "pleb"));
+        File.WriteAllText(AdminsFile, "Boss = Host\n");
+        ReloadAdmins(w, boss);
+        Assert.False(IsAdmin(w, "pleb"));
+
+        // a file that is gone leaves the admins the world had
+        File.Delete(AdminsFile);
+        ReloadAdmins(w, boss);
+        Assert.True(IsAdmin(w, "boss"));
+    }
+
+    // the click of a link of the admin holder (the player panel's and the chat's): the call of the Topic that the admin's href reaches
+    private static void Click(RealHeadlessWorld w, RealHeadlessWorld.Player who, string query)
+    {
+        using (w.World.Enter())
+        {
+            client admin = (client)GLOB.directory[who.Name.ToLowerInvariant()];
+            DmList href = Dm.params2list($"_src_=holder;{HrefToken(forceGlobal: Dm.TRUE)};{query}");
+            World.Current.usr = admin.mob;
+            Waiting.NoSleep(admin.holder.Topic("?" + query, href));
+        }
+        w.Run(Second / 2);
+    }
+
+    [Fact]
+    public void The_coordinate_jump_link_jumps_the_admin_and_an_untranslated_link_says_it_is_not_available()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        RealHeadlessWorld.Player mod = w.Join("Mod");
+        var bossChat = new List<ServerText>();
+        boss.Client.ServerTextReceived += bossChat.Add;
+        w.Run(4 * Second);
+
+        // the JMP link of an admin message
+        (int x, int y, int z) = In(w, () =>
+        {
+            turf at = get_turf(w.MobOf(boss));
+            return ((int)at.x + 3, (int)at.y + 2, (int)at.z);
+        });
+        string query = $"adminplayerobservecoodjump=1;X={x};Y={y};Z={z}";
+        Click(w, boss, query);
+        Assert.Equal((x, y, z), In(w, () => { turf at = get_turf(w.MobOf(boss)); return ((int)at.x, (int)at.y, (int)at.z); }));
+
+        // a moderator has R_ADMIN, which the verb needs
+        Click(w, mod, query);
+        Assert.Equal((x, y, z), In(w, () => { turf at = get_turf(w.MobOf(mod)); return ((int)at.x, (int)at.y, (int)at.z); }));
+
+        // the player panel's Ban button (the ban panel is not translated) and a key tg has and the port has not: the admin is told
+        Click(w, boss, "newbankey=Mod");
+        Assert.Contains(bossChat, t => t.Html != null && t.Html.Contains("is not available yet", StringComparison.Ordinal) && t.Html.Contains("ban panel", StringComparison.Ordinal));
+        bossChat.Clear();
+        Click(w, boss, "unbanid=1");
+        Assert.Contains(bossChat, t => t.Html != null && t.Html.Contains("is not available yet", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Atom_ProcCall_lists_mobs_objects_turfs_and_areas_as_its_targets()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Run(4 * Second);
+        (string mobRef, string turfRef, string areaRef) = In(w, () =>
+        {
+            mob me = w.MobOf(boss);
+            var made = Dm.@new<area>(); // the test room has no area in the game's list of them
+            require_area_resort();
+            return (Dm.str(REF(me)), Dm.str(REF(get_turf(me))), Dm.str(REF(made)));
+        });
+
+        boss.Session.DevCommand("admin-verb");
+        w.Run(Second / 2);
+        UiWindowState panel = Window(boss, "AdminVerbPanel");
+        Assert.NotNull(panel);
+        Assert.True(boss.Session.UiAct(panel.Window, "select_verb", UiValue.ObjectOf(("verb_type", UiValue.Of("/datum/admin_verb/call_proc_datum")))));
+        w.Run(Second / 2);
+        List<string> targets = Window(boss, "AdminVerbPanel").Merged.Get("targets").Items.Select(t => t.Get("ref").Text).ToList();
+        Assert.Contains(mobRef, targets);
+        Assert.Contains(turfRef, targets);
+        Assert.Contains(areaRef, targets);
     }
 }

@@ -29,7 +29,7 @@ public sealed partial class ServerHost
 
     private void OpenAdmin()
     {
-        // tg's admin files are world input (the admins' datums roll the world's RNG), read once for every round of the run
+        // tg's admin files are world input (the admins' datums roll the world's RNG); this first read is the text a later read falls back to
         _adminsText = ReadConfigText("admins.txt");
         _adminRanksText = ReadConfigText("admin_ranks.txt");
         if (!_replay)
@@ -48,9 +48,56 @@ public sealed partial class ServerHost
             state.Files.WriteText("config/admins.txt", _adminsText);
         if (_adminRanksText != null)
             state.Files.WriteText("config/admin_ranks.txt", _adminRanksText);
+        state.Files = new AdminTextFiles(this, world, state.Files);
         RoundDatabaseSeam.Install(world, new RoundRows(this));
         LibraryArchiveSeam.Install(world, new LibraryRows(this));
         AdminSqlSeam.Install(world, new AdminSqlRows(this));
+    }
+
+    // tg's load_admins reads the two admin files from disk on every call (the boot, Reload Admins), so an edit is seen without a restart. Once the
+    // world is running the read is world input, so it is recorded as the database's answers are (the boot's is the host's cached first read, as
+    // before); the text read becomes the cache, so the next round's boot has it. A file that is gone or unreadable leaves the text the world had,
+    // so a broken edit cannot strip every admin.
+    private sealed class AdminTextFiles(ServerHost host, World world, IDmFileSystem inner) : IDmFileSystem
+    {
+        private string Fresh(string path)
+        {
+            if (world.Tick == 0)
+                return null;
+            string name = path.Replace('\\', '/') switch { "config/admins.txt" => "admins.txt", "config/admin_ranks.txt" => "admin_ranks.txt", _ => null };
+            string text = name == null ? null : host.Recorded(() => host.ReadConfigText(name));
+            if (text != null && name == "admins.txt")
+                host._adminsText = text;
+            else if (text != null)
+                host._adminRanksText = text;
+            return text;
+        }
+
+        public bool Exists(string path) => inner.Exists(path);
+
+        public string ReadText(string path)
+        {
+            if (Fresh(path) is not { } text)
+                return inner.ReadText(path);
+            inner.WriteText(path, text);
+            return text;
+        }
+
+        public void WriteText(string path, string text) => inner.WriteText(path, text);
+
+        public void AppendText(string path, string text) => inner.AppendText(path, text);
+
+        public bool Delete(string path) => inner.Delete(path);
+
+        public bool Copy(string source, string destination) => inner.Copy(source, destination);
+
+        public IReadOnlyList<string> List(string path) => inner.List(path);
+
+        public byte[] ReadBytes(string path) => inner.ReadBytes(path);
+
+        public void WriteBytes(string path, byte[] bytes) => inner.WriteBytes(path, bytes);
+
+        public float? OggSeconds(string path) => inner.OggSeconds(path);
     }
 
     private int _archiveReplayed; // the next recorded archive answer a replay gives

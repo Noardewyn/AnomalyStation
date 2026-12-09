@@ -1852,7 +1852,7 @@ public partial class mob : atom_movable
         }
 
         if (Dm.truthy(href_list[VV_HK_GODMODE]))
-            Dm.Deferred("code/modules/mob/mob.dm:1379", "VV_HK_GODMODE: client.cmd_admin_godmode comes with the admin tools' later slices");
+            admin_deferred("code/modules/mob/mob.dm:1379", "VV_HK_GODMODE: client.cmd_admin_godmode comes with the admin tools' later slices");
 
         if (Dm.truthy(href_list[VV_HK_GIVE_AI]))
         {
@@ -1891,7 +1891,10 @@ public partial class mob : atom_movable
         }
 
         if (Dm.truthy(href_list[VV_HK_GIB]))
-            Dm.Deferred("code/modules/mob/mob.dm:1402", "VV_HK_GIB: the gib_them verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_gib_them), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_BUILDMODE]))
         {
@@ -1901,16 +1904,25 @@ public partial class mob : atom_movable
         }
 
         if (Dm.truthy(href_list[VV_HK_DROP_ALL]))
-            Dm.Deferred("code/modules/mob/mob.dm:1410", "VV_HK_DROP_ALL: the drop_everything verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_drop_everything), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_DIRECT_CONTROL]))
-            Dm.Deferred("code/modules/mob/mob.dm:1413", "VV_HK_DIRECT_CONTROL: the cmd_assume_direct_control verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_cmd_assume_direct_control), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_GIVE_DIRECT_CONTROL]))
-            Dm.Deferred("code/modules/mob/mob.dm:1416", "VV_HK_GIVE_DIRECT_CONTROL: the cmd_give_direct_control verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_cmd_give_direct_control), this);
+            return null;
+        }
 
         if (Dm.truthy(href_list[VV_HK_OFFER_GHOSTS]))
-            Dm.Deferred("code/modules/mob/mob.dm:1419", "VV_HK_OFFER_GHOSTS: offer_control (the ghost control poll) comes with the admin tools' later slices");
+            admin_deferred("code/modules/mob/mob.dm:1419", "VV_HK_OFFER_GHOSTS: offer_control (the ghost control poll) comes with the admin tools' later slices");
 
         if (Dm.truthy(href_list[VV_HK_VIEW_PLANES]))
             Dm.NotTranslated("code/modules/mob/mob.dm:1422", "VV_HK_VIEW_PLANES: the plane masters editor edits BYOND's renderer planes (rules 13)");

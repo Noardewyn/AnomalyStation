@@ -302,7 +302,37 @@ public partial class obj : atom_movable
         }
 
         if (Dm.truthy(href_list[VV_HK_MASS_DEL_TYPE]))
-            Dm.Deferred("code/game/objects/objs.dm:186", "VV_HK_MASS_DEL_TYPE: walking every obj of the world (for(var/obj/Obj in world)) comes with the admin tools' later slices");
+        {
+            if (!Dm.truthy(check_rights(R_DEBUG | R_SERVER)))
+                return null;
+            Type O_type = GetType();
+            object action_type = await tgui_alert(usr, Dm.text("Strict type ([]) or type and all subtypes?", O_type), null, Dm.list("Strict type", "Type and subtypes", "Cancel"));
+            if (Dm.eq(action_type, "Cancel") || !Dm.truthy(action_type))
+                return null;
+            if (!Dm.eq(await tgui_alert(usr, Dm.text("Are you really sure you want to delete all objects of type []?", O_type), null, Dm.list("Yes", "No")), "Yes"))
+                return null;
+            if (!Dm.eq(await tgui_alert(usr, "Second confirmation required. Delete?", null, Dm.list("Yes", "No")), "Yes"))
+                return null;
+            bool strict = Dm.eq(action_type, "Strict type");
+            float i = 0;
+            foreach (obj Obj in Dm.each<obj>(world))
+            {
+                if (strict ? Obj.GetType() == O_type : istype(Obj, O_type))
+                {
+                    i++;
+                    qdel(Obj);
+                }
+                CHECK_TICK();
+            }
+            if (i == 0)
+            {
+                to_chat(usr, "No objects of this type exist");
+                return null;
+            }
+            string which = strict ? "of type" : "of type or subtype of";
+            log_admin(Dm.text("[] deleted all objects [] [] ([] objects deleted) ", key_name(usr), which, O_type, i));
+            message_admins(span_notice(Dm.text("[] deleted all objects [] [] ([] objects deleted) ", key_name(usr), which, O_type, i)));
+        }
 
         return dot;
     }

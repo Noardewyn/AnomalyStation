@@ -104,7 +104,7 @@ public static partial class GlobalProcs
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:74
     public static void _link(object thing = null, object url = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:75", "_link: BYOND's link() to a client's browser (the port has no client browser to send to)");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:75", "_link: BYOND's link() to a client's browser (the port has no client browser to send to)");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:77
@@ -178,7 +178,7 @@ public static partial class GlobalProcs
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:131
     public static void _output(object thing = null, object msg = null, object control = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:132", "_output: BYOND's output() to a client's skin control (the port has no skin controls)");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:132", "_output: BYOND's output() to a client's skin control (the port has no skin controls)");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:134
@@ -306,31 +306,31 @@ public static partial class GlobalProcs
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:235
     public static void _walk(object @ref = null, object dir = null, object lag = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:236", "_walk: BYOND's background walk loop (the port has no walk())");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:236", "_walk: BYOND's background walk loop (the port has no walk())");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:238
     public static void _walk_towards(object @ref = null, object trg = null, object lag = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:239", "_walk_towards: BYOND's background walk loop (the port has no walk())");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:239", "_walk_towards: BYOND's background walk loop (the port has no walk())");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:241
     public static void _walk_to(object @ref = null, object trg = null, object min = null, object lag = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:242", "_walk_to: BYOND's background walk loop (the port has no walk())");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:242", "_walk_to: BYOND's background walk loop (the port has no walk())");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:244
     public static void _walk_away(object @ref = null, object trg = null, object max = null, object lag = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:245", "_walk_away: BYOND's background walk loop (the port has no walk())");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:245", "_walk_away: BYOND's background walk loop (the port has no walk())");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:247
     public static void _walk_rand(object @ref = null, object lag = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:248", "_walk_rand: BYOND's background walk loop (the port has no walk())");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:248", "_walk_rand: BYOND's background walk loop (the port has no walk())");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:250
@@ -384,13 +384,13 @@ public static partial class GlobalProcs
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:274
     public static void _winset(object player = null, object control_id = null, object @params = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:275", "_winset: BYOND's winset() on a client's skin (the port has no skin)");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:275", "_winset: BYOND's winset() on a client's skin (the port has no skin)");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:277
     public static object _winget(object player = null, object control_id = null, object @params = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:278", "_winget: BYOND's winget() on a client's skin (the port has no skin)");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:278", "_winget: BYOND's winget() on a client's skin (the port has no skin)");
         return null;
     }
 
@@ -419,7 +419,7 @@ public static partial class GlobalProcs
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:302
     public static void _animate_filter(atom target = null, object filter_index = null, object set_vars = null, float? time = null, float? loop = null, object easing = null, object flags = null)
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:306", "_animate_filter: animate() of a filter (the port's atoms have no filters to animate)");
+        admin_deferred("code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:306", "_animate_filter: animate() of a filter (the port's atoms have no filters to animate)");
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:309

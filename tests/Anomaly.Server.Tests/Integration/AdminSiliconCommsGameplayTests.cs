@@ -505,7 +505,17 @@ public sealed class AdminSiliconCommsGameplayTests : IDisposable
             centcom = Dm.@new<obj_machinery_fax_admin>(Spot(w, boss, 3));
         });
         w.Run(Second);
-        List<obj_item_paper> PapersAt(obj_machinery_fax fax) => In(w, () => Dm.each<obj_item_paper>(get_turf(fax).contents).ToList());
+        // a machine's output leaves its tile for a free one next to it, so a paper it printed lies on the tile or any around it
+        List<obj_item_paper> PapersAt(obj_machinery_fax fax) => In(w, () =>
+        {
+            turf at = get_turf(fax);
+            var found = new List<obj_item_paper>();
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    if (locate(at.x + dx, at.y + dy, at.z) is turf t)
+                        found.AddRange(Dm.each<obj_item_paper>(t.contents));
+            return found;
+        });
 
         boss.Session.DevCommand("admin-verb fax_panel");
         w.Run(Second);
@@ -523,19 +533,20 @@ public sealed class AdminSiliconCommsGameplayTests : IDisposable
             ("stampX", UiValue.Of(10)), ("stampY", UiValue.Of(20)), ("stampAngle", UiValue.Of(30)), ("fromWho", Text("CentComm")));
         Act(w, boss, panel, "send", ("faxName", Text("Alpha Fax")));
         w.Run(4 * Second);
-        List<obj_item_paper> arrived = PapersAt(alpha);
+        // the machines stand side by side, so their surroundings overlap: the fax went to Alpha alone when exactly one sheet came out near any of them
+        List<obj_item_paper> Sent() => PapersAt(alpha).Concat(PapersAt(beta)).Concat(PapersAt(centcom)).Distinct().Where(p => In(w, () => p.name.Contains("Official Report"))).ToList();
+        List<obj_item_paper> arrived = Sent();
         Assert.Single(arrived);
         Assert.Contains("Official Report", In(w, () => arrived[0].name));
         Assert.Contains("Hello crew", In(w, () => string.Join("", Dm.each<datum_paper_input>(arrived[0].raw_text_inputs).Select(t => t.raw_text))));
         Assert.Equal(1, In(w, () => (int)Dm.length(arrived[0].raw_stamp_data)));
-        Assert.Empty(PapersAt(beta));
         Assert.Contains(In(w, () => Dm.each(alpha.fax_history).Select(h => Dm.str(((DmList)h)["history_fax_name"])).ToList()), n => n == "CentComm");
         Assert.True(Heard(chat, "has sent a custom fax message to"));
 
         // a machine that is not in the list is not reachable
         Act(w, boss, panel, "send", ("faxName", Text("No Such Fax")));
         w.Run(4 * Second);
-        Assert.Single(PapersAt(alpha));
+        Assert.Single(Sent());
 
         // Create paper puts a copy under the admin
         int under = In(w, () => Dm.each<obj_item_paper>(get_turf(w.MobOf(boss)).contents).Count());

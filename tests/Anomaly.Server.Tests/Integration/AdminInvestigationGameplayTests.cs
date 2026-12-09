@@ -441,7 +441,17 @@ public sealed class AdminInvestigationGameplayTests : IDisposable
         GC.WaitForPendingFinalizers();
         GC.Collect();
         Assert.True(weakNote.TryGetTarget(out _));
-        List<obj_item_paper> PapersAt(obj_machinery_fax fax) => In(w, () => Dm.each<obj_item_paper>(get_turf(fax).contents).ToList());
+        // a machine's output leaves its tile for a free one next to it, so a paper it printed lies on the tile or any around it
+        List<obj_item_paper> PapersAt(obj_machinery_fax fax) => In(w, () =>
+        {
+            turf at = get_turf(fax);
+            var found = new List<obj_item_paper>();
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    if (locate(at.x + dx, at.y + dy, at.z) is turf t)
+                        found.AddRange(Dm.each<obj_item_paper>(t.contents));
+            return found;
+        });
         int sheets = Windows(boss, "PaperSheet");
         Act(w, boss, window, "show", ("id", Id(faxRequest)));
         Assert.Equal(sheets + 1, Windows(boss, "PaperSheet"));
@@ -496,7 +506,17 @@ public sealed class AdminInvestigationGameplayTests : IDisposable
         Assert.NotNull(window);
         UiValue faxRequest = Request(boss, "request_fax");
         UiValue centcomRequest = Request(boss, "request_centcom");
-        List<obj_item_paper> PapersAt(obj_machinery_fax fax) => In(w, () => Dm.each<obj_item_paper>(get_turf(fax).contents).ToList());
+        // a machine's output leaves its tile for a free one next to it, so a paper it printed lies on the tile or any around it
+        List<obj_item_paper> PapersAt(obj_machinery_fax fax) => In(w, () =>
+        {
+            turf at = get_turf(fax);
+            var found = new List<obj_item_paper>();
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    if (locate(at.x + dx, at.y + dy, at.z) is turf t)
+                        found.AddRange(Dm.each<obj_item_paper>(t.contents));
+            return found;
+        });
 
         // a fun admin (R_FUN) gets no window, and acts sent with the admin's window id from the fun admin's session do nothing
         bool auto = In(w, () => Dm.truthy(GLOB.fax_autoprinting));

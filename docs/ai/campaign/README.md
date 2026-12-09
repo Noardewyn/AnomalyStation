@@ -3,7 +3,7 @@
 How a lead agent runs the porting campaign on a computer: the shared branch, the helpers, the merge train and the gate. Two
 computers run it at once (`parallel.md`). The plan of group 1 and the inventory of everything left is
 `docs/ai/specs/leftovers.md` (D358) with `leftovers-inventory.tsv`; the admin tools' plan is `docs/ai/specs/admin.md`,
-off-station's `docs/ai/specs/offstation.md`.
+off-station's `docs/ai/specs/offstation.md`, group 2's (computer B) `docs/ai/specs/interface.md`.
 
 | File | What |
 |---|---|

@@ -20,7 +20,7 @@ The owner tells each computer's lead which one it is.
 **Computer B**
 1. Group 2 (`leftovers.md` section 4) after the admin campaign (`docs/ai/specs/admin.md`, D362): the achievements given in
    play, tg's stat panel, the tgui kit, the minimap, the other mobs' HUD buttons, the chat window's leftovers, the admin
-   campaign's own leftovers. Its work in progress goes onto `campaign` first.
+   campaign's own leftovers. Its work in progress goes onto `campaign` first. Plan: `docs/ai/specs/interface.md`.
 2. Group 4's antagonists still to port (ninja, heretic, cult, abductors, revenant, pirates and the rest), one antagonist a
    package: porting one closes its leftover items.
 

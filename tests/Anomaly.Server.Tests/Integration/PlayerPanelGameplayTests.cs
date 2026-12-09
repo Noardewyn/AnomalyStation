@@ -150,6 +150,36 @@ public sealed class PlayerPanelGameplayTests : IDisposable
     }
 
     [Fact]
+    public void An_admin_messages_JMP_and_VV_links_work()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Run(Second);
+        mob bossMob = In(w, () => ((client)GlobalProcs.GLOB.directory["boss"]).mob);
+        turf target = In(w, () =>
+        {
+            turf at = GlobalProcs.get_turf(bossMob);
+            return Builtins.locate(at.x + 3, at.y, at.z) ?? Builtins.locate(at.x - 3, at.y, at.z);
+        });
+        // the links reach the admin as tg's admin chat lines do: the server takes only a link it sent to that player
+        string link = In(w, () => GlobalProcs.ADMIN_JMP(target));
+        string vvLink = In(w, () => GlobalProcs.ADMIN_VV(target));
+        In(w, () => { GlobalProcs.message_admins(link + " " + vvLink); return 0; });
+        w.Run(Second / 2);
+        string href = System.Text.RegularExpressions.Regex.Match(link, "href='([^']*)'").Groups[1].Value;
+        Assert.Contains("adminplayerobservecoodjump=1", href);
+        Assert.True(boss.Session.Topic(href));
+        w.Run(Second / 2);
+        Assert.Same(target, In(w, () => GlobalProcs.get_turf(bossMob)));
+
+        // VV (a _src_=vars link) opens the view variables of the thing it names
+        string vv = System.Text.RegularExpressions.Regex.Match(vvLink, "href='([^']*)'").Groups[1].Value;
+        Assert.True(boss.Session.Topic(vv));
+        w.Run(Second / 2);
+        Assert.NotNull(Window(boss, "ViewVariables"));
+    }
+
+    [Fact]
     public void Show_occupants_opens_the_panel_of_the_player_in_a_closet()
     {
         using var w = new RealHeadlessWorld(config: Config());

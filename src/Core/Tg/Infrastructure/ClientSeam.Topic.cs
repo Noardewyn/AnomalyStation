@@ -81,6 +81,12 @@ public static partial class ClientSeam
                 Waiting.Detach(TguilessAdminhelp(player));
                 return;
             }
+            // tg: client_procs.dm:138  "vars": the view variables' links (ADMIN_VV's VV in admin chat lines)
+            if (Dm.eq(href_list["_src_"], "vars"))
+            {
+                Waiting.Detach(player.view_var_Topic(href, href_list, hsrc));
+                return;
+            }
             if (hsrc == null || GlobalProcs.QDELETED(hsrc))
                 return; // tg: client_procs.dm:153  if(QDELETED(real_src)) return
             Waiting.Detach(hsrc.Topic(href, href_list));

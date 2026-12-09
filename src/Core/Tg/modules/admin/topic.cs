@@ -11,7 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10x slice G6: the admin help's links): CheckAdminHref and the holder's Topic as far as its first keys, the tickets' (ahelp,
 // ahelp_tickets); syndicate A1 (D316): the antagonist tools' keys (traitor, check_teams, team_command); syndicate A3: gamemode_panel;
-// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D362): del_tag, show_tags, mark_datum; the SDQL2 query links (sdql2: halt, run, delete, vv). Not translated: every other key
+// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D362): del_tag, show_tags, mark_datum; the SDQL2 query links (sdql2: halt, run, delete, vv);
+// the Round Status page's round and shuttle links; the chat lines' JMP (adminplayerobservecoodjump) and admingetmovable. Not translated: every other key
 // (the other admin panels' links).
 
 // tg: code/modules/admin/holder2.dm:12
@@ -69,6 +70,111 @@ public partial class datum_admins : datum
         // tg: code/modules/admin/topic.dm:78 (syndicate package A3: the Round Status page's Dynamic Panel link)
         else if (Dm.truthy(href_list["gamemode_panel"]))
             await dynamic_panel(usr);
+
+        // tg: code/modules/admin/topic.dm:81  the Round Status page's emergency shuttle links
+        else if (Dm.truthy(href_list["call_shuttle"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            switch (Dm.str(href_list["call_shuttle"]))
+            {
+                case "1":
+                    if (datum_controller_subsystem_shuttle.EMERGENCY_AT_LEAST_DOCKED())
+                        return null;
+                    SSshuttle.emergency.request();
+                    log_admin(Dm.text("[] called the Emergency Shuttle.", key_name(usr)));
+                    message_admins(span_adminnotice(Dm.text("[] called the Emergency Shuttle to the station.", key_name_admin(usr))));
+                    break;
+                case "2":
+                    if (datum_controller_subsystem_shuttle.EMERGENCY_AT_LEAST_DOCKED())
+                        return null;
+                    if (Dm.eq(SSshuttle.emergency.mode, SHUTTLE_CALL))
+                    {
+                        await SSshuttle.cancel_evac(usr as mob);
+                        log_admin(Dm.text("[] sent the Emergency Shuttle back.", key_name(usr)));
+                        message_admins(span_adminnotice(Dm.text("[] sent the Emergency Shuttle back.", key_name_admin(usr))));
+                    }
+                    else
+                    {
+                        SSshuttle.emergency.request();
+                        log_admin(Dm.text("[] called the Emergency Shuttle.", key_name(usr)));
+                        message_admins(span_adminnotice(Dm.text("[] called the Emergency Shuttle to the station.", key_name_admin(usr))));
+                    }
+                    break;
+            }
+        }
+
+        // tg: code/modules/admin/topic.dm:109
+        else if (Dm.truthy(href_list["edit_shuttle_time"]))
+        {
+            if (!Dm.truthy(check_rights(R_SERVER)))
+                return null;
+
+            // BYOND's input(...) as num|null is tgui's number prompt (DV217)
+            object timer = await tgui_input_number(usr, "Enter new shuttle duration (seconds):", "Edit Shuttle Timeleft", SSshuttle.emergency.timeLeft());
+            if (!Dm.truthy(timer))
+                return null;
+            SSshuttle.emergency.setTimer(Dm.num(timer) * SECONDS);
+            log_admin(Dm.text("[] edited the Emergency Shuttle's timeleft to [] seconds.", key_name(usr), timer));
+            minor_announce(Dm.text("The emergency shuttle will reach its destination in [].", DisplayTimeText(Dm.num(timer) * SECONDS)));
+            message_admins(span_adminnotice(Dm.text("[] edited the Emergency Shuttle's timeleft to [] seconds.", key_name_admin(usr), timer)));
+        }
+
+        // tg: code/modules/admin/topic.dm:145
+        else if (Dm.truthy(href_list["delay_round_end"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_delay_round_end));
+            return null;
+        }
+
+        // tg: code/modules/admin/topic.dm:148
+        else if (Dm.truthy(href_list["undelay_round_end"]))
+        {
+            if (!Dm.truthy(check_rights(R_SERVER)))
+                return null;
+
+            if (Dm.eq(await tgui_alert(usr, Dm.text("Really cancel current round end delay? The reason for the current delay is: \"[]\"", SSticker.admin_delay_notice), "Undelay round end", Dm.list("Yes", "No")), "No"))
+                return null;
+
+            SSticker.admin_delay_notice = null;
+            SSticker.delay_end = FALSE;
+
+            log_admin(Dm.text("[] undelayed the round end.", key_name(usr)));
+            if (Dm.truthy(SSticker.ready_for_reboot))
+                message_admins(Dm.text("[] undelayed the round end. You must now manually Reboot World to start the next shift.", key_name_admin(usr)));
+            else
+                message_admins(Dm.text("[] undelayed the round end.", key_name_admin(usr)));
+        }
+
+        // tg: code/modules/admin/topic.dm:163
+        else if (Dm.truthy(href_list["end_round"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            message_admins(span_adminnotice(Dm.text("[] is considering ending the round.", key_name_admin(usr))));
+            if (Dm.eq(await tgui_alert(usr, "This will end the round, are you SURE you want to do this?", "Confirmation", Dm.list("Yes", "No")), "Yes")
+                && Dm.eq(await tgui_alert(usr, "Final Confirmation: End the round NOW?", "Confirmation", Dm.list("Yes", "No")), "Yes"))
+            {
+                message_admins(span_adminnotice(Dm.text("[] has ended the round.", key_name_admin(usr))));
+                SSticker.force_ending = ADMIN_FORCE_END_ROUND; //Yeah there we go APC destroyed mission accomplished
+                return null;
+            }
+            message_admins(span_adminnotice(Dm.text("[] decided against ending the round.", key_name_admin(usr))));
+        }
+
+        // tg: code/modules/admin/topic.dm:1163  toggle_id_ctf(usr, CTF_GHOST_CTF_GAME_ID): capture the flag is not ported
+        else if (Dm.truthy(href_list["ctf_toggle"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            to_chat(usr, span_warning("Capture the flag is not available on this server."), confidential: TRUE);
+        }
+
+        // tg: code/modules/admin/topic.dm:1168
+        else if (Dm.truthy(href_list["rebootworld"]))
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_restart));
 
         // tg: code/modules/admin/topic.dm:740  the Manage Job Slots page's links
         else if (Dm.truthy(href_list["addjobslot"]))
@@ -988,6 +1094,26 @@ public partial class datum_admins : datum
 
             if (usr.client != null)
                 await usr.client.admin_follow(Dm.locate_ref(href_list["adminplayerobservefollow"]) as atom_movable);
+        }
+
+        // tg: code/modules/admin/topic.dm:642
+        else if (Dm.truthy(href_list["admingetmovable"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+
+            var AM = Dm.locate_ref(href_list["admingetmovable"]) as atom_movable;
+            if (QDELETED(AM))
+                return null;
+            await AM.forceMove(get_turf(usr));
+        }
+
+        // tg: code/modules/admin/topic.dm:651 (ADMIN_JMP's link)
+        else if (Dm.truthy(href_list["adminplayerobservecoodjump"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_jump_to_coord),
+                Dm.text2num(href_list["X"]), Dm.text2num(href_list["Y"]), Dm.text2num(href_list["Z"]));
+            return null;
         }
 
         // tg: code/modules/admin/topic.dm:856

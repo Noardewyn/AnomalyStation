@@ -44,6 +44,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Produce, seed packets and other items in a bag or storage look the same in every cell instead of each sitting at a random offset.
 - A closed airlock you push into without gravity, or bump while cuffed, no longer starts opening and snaps shut again.
 - Drifting off the station's edge into the next space level no longer stops you dead on arrival; the drift carries on as in tg.
+- A thrown drink spilling a little more than a puddle could hold no longer freezes the server.
 - The bitrunning, mining and kitchen order consoles show their list of goods under the tabs and fit their window.
 - The R&D console: a node's design icons sit side by side in a wrapping row, as in tg, instead of one per line.
 - A cyborg that joins late while the arrivals shuttle is away now gets its laws when the shuttle docks, instead of staying without any.

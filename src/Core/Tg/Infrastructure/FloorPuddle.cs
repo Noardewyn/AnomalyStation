@@ -490,8 +490,9 @@ public static class FloorPuddle
                     reached.Add(puddle);
                     if (!QDELETED(puddle))
                         await puddle.update_puddle();
-                    // A tile that took less than its share is full (or its puddle reacted away): the others share the rest.
-                    if (moved < share - CHEMICAL_VOLUME_ROUNDING || QDELETED(puddle))
+                    // A tile that took less than its share is full (or its puddle reacted away): the others share the rest. A share under the
+                    // rounding moves nothing, and the tile then leaves the ring, or the loop would never end.
+                    if (moved <= 0 || moved < share - CHEMICAL_VOLUME_ROUNDING || QDELETED(puddle))
                         open.Remove(tile);
                     if (QDELETED(origin))
                         return reached;

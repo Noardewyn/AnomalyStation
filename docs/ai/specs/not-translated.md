@@ -4782,7 +4782,7 @@ ruleset (it left the inert rulesets' row). The blob's minions are rows of `docs/
 | `code/modules/antagonists/blob/overmind.dm:369` | the overmind's stat panel: `get_status_tab_items` is translated (critical mass progress, the placement timers, the rerolls), but no client shows a stat panel yet (blob.md Q7, a gap row as D142 allows) | the overmind's player | group 2's stat panel | `modules/antagonists/blob/overmind.cs` |
 | `code/modules/antagonists/blob/overmind.dm:260` | the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server, but areas have no appearance on the wire, so the client does not draw it (blob.md Q8, a gap row as D142 allows) | a blob's victory | an area appearance on the wire (a protocol change) | `modules/antagonists/blob/overmind.cs` |
 
-## 283. The admin tools left by the player panel and the people verbs (D362 AD3, D369)
+## 283. The admin tools left by the player panel and the people verbs (D362 AD3, D370)
 
 AD3 made tg's people verbs (`adminjump.dm`, `adminevents.dm:1-110`, `admin.dm`, `debug.dm:470-520`, Respawn Character, OSay) and
 the two player panels live (DV912: the client's PlayersPanel and PlayerPanel windows); the panel links' `topic.dm` handlers whose
@@ -4802,13 +4802,13 @@ callees belong to later slices log once and return (`Dm.Deferred`):
 | `code/modules/admin/topic.dm:1142` | `centcomlookup`: the CentCom ban database over outside HTTP | the panel's Search link | never (outside services, D61) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1218` | `newbankey`: the Ban Panel verb | the panel's Ban link | AD9 (bans) | `modules/admin/topic.cs` |
 
-## 284. The admin tools left by the smites and the fun verbs (D362 AD4, D369)
+## 284. The admin tools left by the smites and the fun verbs (D362 AD4, D370)
 
 AD4 made tg's smites (`smites/*`, `_globalvars/admin.dm`), the fun verbs (`adminfun.dm`, `admin_verbs.dm:247-315`, Create Mob Worm) and the
 adminsmite panel link live, and translated what they stand on: `wabbajack` and `on_wabbajacked` (`living.dm:1489`, `:1757`, section 266's and
 the staff of change's rows no longer wait for them), `/datum/component/mob_chain`, `/datum/status_effect/spotlight_light`,
 `/datum/blood_type/clown`, `_globalvars/traits/admin_tooling.dm`. A smite whose system is not translated stays an inert type and `init_smites`
-leaves it out of the Smite list (DV1030); those are:
+leaves it out of the Smite list (DV1074); those are:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
@@ -4818,16 +4818,16 @@ leaves it out of the Smite list (DV1030); those are:
 | `code/modules/admin/smites/puzzgrid.dm` | the Puzzgrid smite: `/datum/puzzgrid`, `create_random_puzzgrid`, `/obj/structure/puzzgrid_effect` and the Puzzgrid window | the smite, not in the list | the puzzgrid component | `modules/admin/smites/puzzgrid.cs` |
 | `code/modules/admin/smites/supply_pod.dm` | the Supply Pod smite: `/datum/centcom_podlauncher` (the Config/Launch Supplypod verb and its window); Supply Pod (Quick) is live | the smite, not in the list | AD8 (the pod launcher) | `modules/admin/smites/supply_pod.cs` |
 
-## 285. The admin tools left by the spawning verbs (D362 AD5, D369)
+## 285. The admin tools left by the spawning verbs (D362 AD5, D370)
 
 AD5's spawning slice made Spawn, PodSpawn, Spawn Cargo (`admin.dm:38-99`), Spawn Object-Mob, Manipulate Organs, Give and Remove Mob Action, Give and Remove Spell, Give Disease and Give AI Controller live (with `admin_ai_templates.dm` and the VV dropdown links of mobs and carbons). What waits:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/datums/browser.dm:448` | `present_pref_like_picker`, the one settings window Spawn Object-Mob uses: replaced by one tgui prompt per setting (DV1031) | Spawn Object-Mob | none (the prompts stand in) | `modules/admin/verbs/spawnobjasmob.cs` |
+| `code/datums/browser.dm:448` | `present_pref_like_picker`, the one settings window Spawn Object-Mob uses: replaced by one tgui prompt per setting (DV1075) | Spawn Object-Mob | none (the prompts stand in) | `modules/admin/verbs/spawnobjasmob.cs` |
 | `code/datums/ai/basic_mobs/admin_ai_templates.dm:140` | the Hostile Ranged template's firing sound is picked from an uploaded file (`input() as null|sound`); the projectile keeps its own sound (`Dm.Deferred`) | the Hostile Ranged templates, "Select a firing sound effect? Yes" | AD13 (the jukebox upload's file dialog) | `datums/ai/basic_mobs/admin_ai_templates.cs` |
 
-## 286. The admin spawning windows (D362 AD5, D369)
+## 286. The admin spawning windows (D362 AD5, D370)
 
 AD5's window slice made the Spawn Panel and Spawn Search, the Beaker Panel, Select Equipment and the Outfit Manager and Editor live (with `outfit.dm`'s JSON procs and Spawn's fallback to Spawn Search). What waits:
 
@@ -4840,7 +4840,7 @@ AD5's window slice made the Spawn Panel and Spawn Search, the Beaker Panel, Sele
 | `code/modules/admin/topic.dm:1002` | the Game Panel's `spawn_panel` link | the Game Panel | AD8 (the Game Panel) | `modules/admin/topic.cs` |
 | `code/modules/admin/spawn_panel/admin_hotkeys.dm` | the admin hotkeys that open the Spawn Panel, and Spawn Search's Alt+R/N/F | keyboard | the keybindings pass | none |
 
-## 287. The round-event admin tools (D362 AD6, D369)
+## 287. The round-event admin tools (D362 AD6, D370)
 
 AD6's first slice made Trigger Event with the events' admin setups, Command Report and Change Command Name, the rest of `adminevents.dm` (Set Security Level, Toggle Nuke, Add Custom AI Law, the report's footnote, content and delay), Run and Stop Weather, Cinematic and the Secrets window live. What waits:
 
@@ -4850,7 +4850,7 @@ AD6's first slice made Trigger Event with the events' admin setups, Command Repo
 | `code/modules/events/*.dm` (`/datum/event_admin_setup/...`) | the admin setups of the events whose setups are not translated (bitrunning, disease outbreak, heart attack, immovable rod, mass hallucination, dark and stray meteors, sandstorm, scrubber overflow, shuttle catastrophe, shuttle loan, space vines (`tgui_input_checkboxes`), stray cargo, supermatter surge, wisdom cow, department revolt, madness, object rain, magicarp): the event runs with its defaults and the admins are told | Trigger Event | the events' own passes | `modules/events/_event_admin_setup.cs` |
 | `code/modules/admin/verbs/commandreport.dm` | the custom announcement sound uploaded as a file: the standard sound is kept and the admin told | Command Report, "Upload sound" | none (no file upload) | `modules/admin/verbs/commandreport.cs` |
 
-## 288. The second batch of round-event admin tools (D362 AD6, D369)
+## 288. The second batch of round-event admin tools (D362 AD6, D370)
 
 AD6's second slice made Summon ERT with the response team's antagonist datums, the shuttle verbs, the Shuttle Manipulator, the CentCom pod launcher and the Supply Pod smite live. What waits:
 
@@ -4859,7 +4859,7 @@ AD6's second slice made Summon ERT with the response team's antagonist datums, t
 | `code/modules/cargo/centcom_podlauncher.dm` (the sound buttons) | uploading a custom fall, land, open or leave sound: the button clears a set sound and tells the admin | the pod launcher | none (no file upload) | `modules/cargo/centcom_podlauncher.cs` |
 | `code/modules/admin/verbs/ert.dm:20-64` | the preview picture of the response team's outfit in the settings | Summon ERT | none (one prompt per setting) | `modules/admin/verbs/ert.cs` |
 
-## 289. The silicon and communication admin tools (D362 AD7, D369)
+## 289. The silicon and communication admin tools (D362 AD7, D370)
 
 AD7 made the Law Panel, List Law Changes and Check AI Laws, the Borg Panel, the admin PDA message, the Fax Panel, the admin newscaster and the fax request to CentCom live. What waits:
 
@@ -4867,7 +4867,7 @@ AD7 made the Law Panel, List Law Changes and Check AI Laws, the Borg Panel, the 
 |---|---|---|---|---|
 | `code/modules/admin/verbs/admin_newscaster.dm:72`, `:96` | `browse_rsc` of the wanted issue's and the stories' photos: the window gets the names and no picture, as the newscaster machine's | the admin newscaster | the newscaster's photo pass | `modules/admin/verbs/admin_newscaster.cs` |
 
-## 290. The server and round admin tools (D362 AD8, D369)
+## 290. The server and round admin tools (D362 AD8, D370)
 
 AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switches, the panic bunker verbs, ghost pool protection, the admin sound verbs and Show Manifest live. What waits:
 
@@ -4880,7 +4880,7 @@ AD8 made the Game Panel, the `server.dm` verbs, Manage Job Slots, the lag switch
 | `code/modules/admin/verbs/panicbunker.dm` | the panic bunker's connection check: the flags change, but a new player is not refused (it needs the living time database) | a connecting player | the database pass | `modules/admin/verbs/panicbunker.cs` |
 | `code/controllers/subsystem/lag_switch.dm:117` | the parallax measure toggles and announces, but nothing changes | the lag switch panel | none (the 3D client has no parallax) | `controllers/subsystem/lag_switch.cs` |
 
-## 291. The investigation admin tools (D362 AD9, D369)
+## 291. The investigation admin tools (D362 AD9, D370)
 
 AD9 made Investigate, View Round Logs, List Bombers, Signalers, DNA and Fingerprints, the Requests Manager (prayers, CentCom, Syndicate and nuke code requests, faxes to CentCom), the individual logging panel, the Policy Panel, the Trophy Manager and the Paintings Manager live. What waits:
 
@@ -4890,7 +4890,7 @@ AD9 made Investigate, View Round Logs, List Bombers, Signalers, DNA and Fingerpr
 | `code/controllers/subsystem/persistence/trophies.dm` | `load_trophies`, `set_up_trophies`, `collect_trophies`: no trophy is loaded or saved between rounds | the round start and end | the persistence pass | `controllers/subsystem/persistence/trophies.cs` |
 | `code/modules/client/client_procs.dm:289`, `:633` | the interviews' login and logout hooks | a client's login and logout | the panic bunker's database pass | `modules/client/client_procs.cs` |
 
-## 292. Build mode (D362 AD10, D369)
+## 292. Build mode (D362 AD10, D370)
 
 AD10 made build mode live: the verb, the View Variables entry, the pod launcher's button, the screen buttons and the basic, advanced, fill, area edit, copy, delete, throwing, variable edit, boom, smite, outfit, tweakcomps and map generation modes. What waits:
 
@@ -4900,7 +4900,7 @@ AD10 made build mode live: the verb, the View Variables entry, the pod launcher'
 | `code/modules/buildmode/submodes/mapgen.dm:16` | the map generators other than the cave generator (not translated), and the station map reload check | the map generation mode | the procedural mapping pass | `modules/buildmode/submodes/mapgen.cs` |
 | `code/modules/buildmode/submodes/area_edit.dm` | the tint over the selected area: an image on an area does not reach the client | the area edit mode | none (images are drawn on turfs and movables) | `modules/buildmode/submodes/area_edit.cs` |
 
-## 293. The debug admin tools (D362 AD11, D369)
+## 293. The debug admin tools (D362 AD11, D370)
 
 AD11a made tg's debug verbs live (`debug.dm`, `diagnostics.dm`, `atmosdebug.dm`, `controllers/admin.dm`), with the Controller Overview, the MC dependency graph, the Atmos Control Panel, the Behavior Tree Viewer and View Runtimes. What waits:
 
@@ -4918,7 +4918,7 @@ AD11a made tg's debug verbs live (`debug.dm`, `diagnostics.dm`, `atmosdebug.dm`,
 | `code/controllers/admin.dm:47` | Restart Controller "Master" (`Master.Recover` not translated) | the verb refuses | none | `controllers/admin.cs` |
 | `code/controllers/subsystem/air.dm` (ui) | the Atmos Control Panel's Personal View and Display overlays (`display_turfs` is deferred), max share | the panel's toggles | AD12 | `controllers/subsystem/air.cs` |
 
-## 294. The mapping admin tools (D362 AD11, D369)
+## 294. The mapping admin tools (D362 AD11, D370)
 
 AD11b made tg's `mapping.dm` verbs live, with Map Template - Place, Load/Jump Lazy Template, Fix Air, Tweak Component Ratings, Test Nature Map Generator and the light debug toggle. What waits:
 
@@ -4930,7 +4930,7 @@ AD11b made tg's `mapping.dm` verbs live, with Map Template - Place, Load/Jump La
 | `code/controllers/subsystem/mapping.dm:614` | Load Away Mission's "Custom" (a client file), and the away-mission maps themselves | the verb's list | the away missions (group 3) | `controllers/subsystem/mapping.cs` |
 | `code/modules/admin/verbs/light_debug.dm:15` | the light debug's in-world toggle, edit and move buttons, Spawn Light with its LightSpawn and LightController windows, the glow overlay, the client-connect hook | Toggle Light Debug | AD12 | `modules/admin/verbs/light_debug.cs` |
 
-## 295. The debug windows (D362 AD12, D369)
+## 295. The debug windows (D362 AD12, D370)
 
 AD12 made the light debugger's windows and buttons, Colorblind Testing, the Event Logger, Filterrific, the Chem Recipe Debug machine, Toggle Pathfind Testing and the Atmos Control Panel's tile display live. What waits:
 
@@ -4943,7 +4943,7 @@ AD12 made the light debugger's windows and buttons, Colorblind Testing, the Even
 | `code/modules/admin/verbs/path_debugger.dm:182-251` | the Pathmap Test (`get_sssp`, path maps) | Toggle Pathfind Testing | the pathfinding maps | `modules/admin/verbs/path_debugger.cs` |
 | `code/modules/admin/verbs/appearance_debugger/`, `plane_debugger.dm` | the appearance and plane master debuggers (BYOND's renderer) | the verbs answer they cannot run | none | `modules/admin/verbs/debug.cs` |
 
-## 296. SDQL2 (D362 AD13, D369)
+## 296. SDQL2 (D362 AD13, D370)
 
 AD13b made tg's SDQL2 queries live (the verb, the parser, the query datum, the wrappers, the halt, run and delete links). What waits:
 
@@ -4953,7 +4953,7 @@ AD13b made tg's SDQL2 queries live (the verb, the parser, the query datum, the w
 | `code/modules/admin/chat_commands.dm:99` | the TGS `sdql` chat command | TGS chat | TGS | (inert) |
 | `code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm` | `_link`, `_output`, `_winset`, `_winget`, `_animate_filter`, `_walk`, `_walk_away`, `_walk_rand`, `_walk_to`, `_walk_towards` (DV1055) | a query calling them | none | `modules/admin/verbs/SDQL2/SDQL_2_wrappers.cs` |
 
-## 297. The Lua editor (D362 AD13, D369, D370)
+## 297. The Lua editor (D362 AD13, D370, D371)
 
 AD13c made tg's Lua editor live on a native Luau build (SSlua, the Lua states, the editor window, tg's `lua/` library). What waits:
 
@@ -4965,7 +4965,7 @@ AD13c made tg's Lua editor live on a native Luau build (SSlua, the Lua states, t
 | `code/game/world.dm:519` | resetting the execution limit on a tick rate change | changing `tick_lag` | none (the tick rate is constant) | `game/world.cs` |
 | dreamluau `pointer.read`, `pointer.write`, static appearances | reading and writing through pointers (DV1057) | a script | none | `Infrastructure/DreamLuau/DreamLuauState.cs` |
 
-## 298. The notes, known alts, ticket history and playtime (D362 AD13, D369)
+## 298. The notes, known alts, ticket history and playtime (D362 AD13, D370)
 
 AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the player ticket history with ticket logging, and playtime tracking with its job gates live on the server's SQLite. What waits:
 
@@ -4978,7 +4978,7 @@ AD13d1 made tg's notes, memos, watchlist and messages, the known alts panel, the
 | `code/controllers/subsystem/blackbox.dm` | `CheckPlayerCount` (the `legacy_population` row), `record_feedback`, `BLACKBOX_LOG_ADMIN_VERB` | the blackbox's fire, any admin verb | none | `controllers/subsystem/blackbox.cs` |
 | `code/modules/client/verbs/ooc.dm` (`self_notes`, `self_playtime`) | a player's menu entry for their own notes and playtime (the verbs work; the stat panel lists mob verbs only and the escape menu has no button) | a player | the client's verb menu | `modules/client/verbs/ooc.cs` |
 
-## 299. Polls, sticky bans, the VPN whitelist and the achievements panel (D362 AD13, D369)
+## 299. Polls, sticky bans, the VPN whitelist and the achievements panel (D362 AD13, D370)
 
 AD13d2 made tg's polls (the management panel and the players' voting from the lobby), sticky bans (the panel and an emulation of BYOND's engine at login), the VPN whitelist and lookup, and the achievements admin panel live on the server's SQLite. What waits:
 
@@ -4990,7 +4990,7 @@ AD13d2 made tg's polls (the management panel and the players' voting from the lo
 | `code/datums/achievements/*` | giving awards in play (the panel only manages the database) | play | achievements | `datums/achievements/admin_panel.cs` |
 | `code/modules/mob/dead/new_player/login.dm` (VPN refusal) | the refusal's chat line (the player sees only that the world ended the connection) | a VPN-refused login | none | `modules/client/client_procs.cs` |
 
-## 300. Play Internet Sound and the jukebox upload (D362 AD13, D369)
+## 300. Play Internet Sound and the jukebox upload (D362 AD13, D370)
 
 AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound with the Requests Manager's PLAY act, a client file prompt for `input() as file`, the jukebox moderation verbs and the Lua editor's Upload and Run live. What waits:
 

@@ -12,28 +12,28 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
-## 2026-12-09 — D369: slice AD13e (Play Internet Sound, the jukebox upload)
+## 2026-12-09 — D370: slice AD13e (Play Internet Sound, the jukebox upload)
 
 - **Done**: `web_sound` and Play Internet Sound on a server-side yt-dlp download sent to the clients on a new Media channel (DV1070, DV1071), Request Internet Sound and the Requests Manager's PLAY act, Stop All Playing Sounds stopping it; a client file prompt for `input() as file` with the new FilePrompt and FilePart messages (protocol 107, DV1072); `jukebox_moderation.dm` (DV1073); the Lua editor's Upload and Run. File answers are logged commands; the jukebox folder's listing and lengths are recorded for replays. `docs/hosting.md` documents yt-dlp and ffmpeg.
 - **Deferred**: not-translated section 300 (Browse's Download, jukebox machines playing uploaded tracks, the round end sound); the Lua editor's Open (DV1058).
 - **Unchecked**: the real yt-dlp process was never run (tests fake it); the client's file dialog, the Media channel's 12 MB transfer and the Ogg playback were built but not run in Godot. The protocol is 107 and Version.props says 106: a release is due when this reaches main.
 - **Review** (opus, security): fixed: a track on the State channel froze the deltas for every listener; yt-dlp read its config files (`--exec`); a player's request could make the server fetch internal addresses (unanchored allow-list, no host check); replays diverged (the jukebox folder unmounted in replays, file answers unlogged); the URL reached admin chat raw; a long prompt title could break the encoder; temp files left on timeout; `--max-downloads` failed every download; Windows device names passed the name check; unsolicited file parts had no rate limit; a Stop could be dropped.
 
-## 2026-12-08 — D369: slice AD13d2 (polls, sticky bans, VPN whitelist, achievements panel)
+## 2026-12-08 — D370: slice AD13d2 (polls, sticky bans, VPN whitelist, achievements panel)
 
 - **Done**: `poll_management.dm` and `poll.dm` whole (as link flows, DV1064), the lobby's poll button and new-poll badge, `load_poll_data` at config load; `stickyban.dm` and an emulation of BYOND's sticky ban engine in the login check (DV1065); `ipintel.dm` with its two whitelist verbs and the lookup moved to the host before the join (DV1066); the achievements admin panel (DV1067). Migration 4 adds tg's tables with addresses as text.
 - **Deferred**: not-translated section 299.
 - **Unchecked**: nothing opened in the real client (the poll pages, the lobby badge, the achievements window). On a server without the hub's logins a new name costs nothing, so a sticky-banned player can still make up names from his address to push the ban rogue (tg needs real BYOND accounts for that). The Lobby and M10 scenario tests ran out of memory once in a combined run and passed alone.
 - **Review** (opus, security): no SQL injection. Fixed: the sticky check ran before the identity was proven and recorded alts and rogue counts from forged Hellos; a timed-out ban hid the other matching bans; the HTTP time limit missed the body; the VPN lookup blocked the world per login; the panel loaded every table once per ban; forged poll replies were stored raw; edits re-encoded the question; IPv6 never matched; a failed reason edit was logged as done.
 
-## 2026-12-08 — D369: slice AD13d1 (notes, known alts, ticket history, playtime)
+## 2026-12-08 — D370: slice AD13d1 (notes, known alts, ticket history, playtime)
 
 - **Done**: `sql_message_system.dm` whole (notes, memos, watchlist, messages, browse_messages, the login checks and every entry point that waited for it), `known_alts.dm`, `player_ticket_history.dm` with `LogAhelp` at tg's adminhelp and adminpm sites, `job_exp.dm` and `job_report.dm` (playtime, the Tracked Playtime window, the job, drone and intern gates, the exempt toggle); the blackbox fires as in tg. Core reaches the server's SQLite through the `IAdminSql` seam (`Infrastructure/AdminSqlSeam.cs`); migration 3 adds tg's columns and tables and the role_time triggers; seam answers go into the replay log. Browse windows keep their links per window, outside the chat's 128-link memory.
 - **Deferred**: not-translated section 298.
 - **Unchecked**: nothing opened in the real client; `update_intern_status` has no test; `key_name(usr)` in admin chat lines stays unescaped port-wide (a key may hold markup characters since the port allows them).
 - **Review** (opus, security): no SQL injection. Fixed: keys longer than 32 characters were silently refused (notes, alts, playtime); console-written and older notes were shown unescaped, now encoded once by the upgrade; typed keys went raw into admin chat and were encoded before `ckey()` (wrong ckey); big notes pages lost their top links past the 128-link memory; notes repeated every round (the session kept its first last-seen time); a NaN ticket amount meant no LIMIT; two tests did not test what they said.
 
-## 2026-12-08 — D369: slice AD13c (the Lua editor)
+## 2026-12-08 — D370: slice AD13c (the Lua editor)
 
 - **Done**: Luau 0.749 built natively (`tools/luau/`: a pinned, hash-checked fetch; CMake and Visual Studio on Windows, g++ in
   WSL on Linux; `native/luau/` holds the two libraries and Luau's license; a small C shim exports `anomaly_free` and a
@@ -50,7 +50,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   bypassed the memory limit; the memory limit was on before `lua_resume`'s protected region; port-callable procs widened Advanced
   ProcCall and SDQL2. All fixed and tested; the native libraries were rebuilt with the shim.
 
-## 2026-12-08 — D369: slice AD13b (SDQL2)
+## 2026-12-08 — D370: slice AD13b (SDQL2)
 
 - **Done**: all of `SDQL_2.dm`, `SDQL_2_parser.dm` and `SDQL_2_wrappers.dm` but the stat panel and the client wrappers: the SDQL2
   Query verb, the tokenizer and parser, `datum_sdql2_query` with its options, `HandleUserlessSDQL` (a no-op, as tg's guard makes
@@ -66,7 +66,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   counts; the text was logged before its length check; clients were selectable and deletable; the userless queries ran where
   tg's do not. `AdminProcCallGameplayTests`' refused-target test was flaky: its armour datum was unheld and collected.
 
-## 2026-12-08 — D369: slice AD13a (Advanced ProcCall)
+## 2026-12-08 — D370: slice AD13a (Advanced ProcCall)
 
 - **Done**: all of `callproc.dm` but `HandleUserlessSDQL` (deferred to SDQL2): the proc call handler mob, Advanced ProcCall,
   Atom ProcCall, `WrapAdminProcCall` with its re-entry guard, the argument and return value prompts; View Variables' Call Proc
@@ -86,7 +86,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   admins; closing the mass removal's confirmation removed anyway; the log and save datums lacked tg's View Variables guards.
   Found before any commit.
 
-## 2026-12-08 — D369: slice AD12 (the debug windows)
+## 2026-12-08 — D370: slice AD12 (the debug windows)
 
 - **Done**: the light debugger's Spawn Light action with the LightSpawn window, the LightController window (also from View
   Variables), the toggle, edit and move buttons on debugged lights; Colorblind Testing (the matrix on the game plane
@@ -105,7 +105,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   window, and later tracks got nothing; the path test's and the atmos display's images stayed on the client after the mode or
   the mob ended; package codes in rewritten comments; "0" refused as a number; Spawn Light given to every connecting player.
 
-## 2026-12-08 — D369: slice AD11b (the mapping verbs, AGhost)
+## 2026-12-08 — D370: slice AD11b (the mapping verbs, AGhost)
 
 - **Done**: `mapping.dm` behind Enable/Disable Mapping Verbs (camera and intercom range displays, Camera Report, map reports,
   the roundstart active turf list and markers, the counts, Disable communication verbs, Debug Z-Levels, the station food and
@@ -124,7 +124,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   debugged (`lighting_source` still had the "not ported" comment); a test comment claimed the verb's own bound; Camera Report's
   cap was not exact.
 
-## 2026-12-08 — D369: slice AD11a (the debug verbs)
+## 2026-12-08 — D370: slice AD11a (the debug verbs)
 
 - **Done**: the rest of `debug.dm` (Debug-Game, Air Status, Make Cyborg, Del-All and its forced kinds, Make Powernets, Grant
   Full Access, Assume and Give Direct Control, the Test Areas verbs, Modify Goals, the mob lists and logs, Debug HUDs, Jump to
@@ -144,7 +144,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   instead of the dead weakref; the error cache rebuilt its datums on each open, breaking open links and putting a wall-clock
   time into the state hash; three tests asserted less than they claimed and the deadmin tests never reached `ui_act`.
 
-## 2026-12-08 — D369: slice AD10 (build mode)
+## 2026-12-08 — D370: slice AD10 (build mode)
 
 - **Done**: `modules/buildmode` (buildmode, bm_mode, buttons) with the basic, advanced, fill, area edit, copy, delete, throwing,
   variable edit, boom, smite, outfit, tweakcomps and map generation modes; the Build Mode verb, the View Variables entry and the
@@ -161,7 +161,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   was re-checked after a prompt, so a mode switch or quit during one threw and a confirm answered after a deadmin still filled or
   deleted; the refusal of build mode went to the target mob instead of the admin; tests claimed more than they asserted.
 
-## 2026-12-07 — D369: slice AD9 (investigation)
+## 2026-12-07 — D370: slice AD9 (investigation)
 
 - **Done**: Investigate, View Round Logs (the log holder's verb and window), List Bombers, Signalers, DNA and Fingerprints, the
   Requests Manager (`request.dm`, `request_manager.dm`) with the prayers, CentCom, Syndicate and nuke code requests and the faxes
@@ -180,7 +180,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   theme; line citations off in `request_manager.cs` and the two managers, whose `ui_close` cited tg code that is not there; the
   reply links dropped a ref that is no mob instead of letting the proc refuse it.
 
-## 2026-12-07 — D369: slice AD8 (the server and round tools)
+## 2026-12-07 — D370: slice AD8 (the server and round tools)
 
 - **Done**: the Game Panel (`admin.dm` `Game()` with its Spawn Panel and Duplicate Marked Datum links), the `server.dm` verbs
   (random events, Reboot World and Cancel Reboot, End Round, OOC, dead OOC and dead vote, Start Now, Delay Round End, Toggle
@@ -200,7 +200,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   player-visible lines were not marked for translation; the footstep and examine icon measures still read a stand-in (now the
   subsystem); a null admin datum in the pod launcher's Game Panel act; tests that claimed more than they asserted.
 
-## 2026-12-07 — D369: slice AD7 (silicons and communications)
+## 2026-12-07 — D370: slice AD7 (silicons and communications)
 
 - **Done**: `lawpanel.dm`, List Law Changes and Check AI Laws (`list_law_changes`, `output_ai_laws`, also behind the two Secrets
   buttons), `borgpanel.dm` with the Player Panel's BP link, `admin_pda_message.dm`, `admin_fax_panel.dm`, `admin_newscaster.dm`
@@ -215,7 +215,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   read before the prompt; plain exceptions for tg's CRASH. The cell picker passed FALSE for tg's null, adding a search prompt tg
   does not have (DM's `null == 0` is false).
 
-## 2026-12-07 — D369: slice AD6b (ERT, the shuttle tools, the pod launcher)
+## 2026-12-07 — D370: slice AD6b (ERT, the shuttle tools, the pod launcher)
 
 - **Done**: `verbs/ert.dm` (Summon ERT) with `antagonists/ert/` (the response team's datums and team), `verbs/adminshuttle.dm`
   (Change Shuttle Events, Call, Cancel, Disable, Enable, Hostile Environment), SSshuttle's Shuttle Manipulator window,
@@ -232,7 +232,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   not encoded; the launcher's selector and dropoff moves could not sleep (now awaited); a fractional tab index was taken. Tests
   added: Delete Shuttle's confirm, Summon ERT for a fun-only admin, a blank preset name; a test assert that checked nothing removed.
 
-## 2026-12-07 — D369: slice AD6a (the round-event tools)
+## 2026-12-07 — D370: slice AD6a (the round-event tools)
 
 - **Done**: `force_event.dm` (Trigger Event) with `_event_admin_setup.dm` applied by `run_event` and the setups of eight events;
   `commandreport.dm` and Change Command Name; the rest of `adminevents.dm`; the weather verbs; Cinematic; `secrets.dm` with every
@@ -245,7 +245,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   the maintenance doors test had no door to change; meteor mode cancelled on an empty prompt where tg starts now; the not-ported
   Secrets buttons shared one deferred leaf; DEVIATION ids, the report sound's and the cascade's returns as in tg.
 
-## 2026-12-07 — D369: slice AD5b (the spawning windows)
+## 2026-12-07 — D370: slice AD5b (the spawning windows)
 
 - **Done**: `spawn_panel/` (the Spawn Panel with precise mode through `click_intercept`), `spawn_menu.dm` (Spawn Search, which Spawn
   now opens when its text matches no single type), `beakerpanel.dm`, `selectequipment.dm`, `outfit_manager.dm`, `outfit_editor.dm`,
@@ -259,13 +259,13 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   threw. Tests added: clearing a slot, the pasted json with contents and implants, the acts of open windows after a deadmin.
 - **Unchecked**: the six windows were not opened in the real client; precise mode's click path has no test.
 
-## 2026-12-07 — D369: slice AD5a (the spawning verbs)
+## 2026-12-07 — D370: slice AD5a (the spawning verbs)
 
 - **Done**: `admin.dm`'s Spawn, PodSpawn and Spawn Cargo; `spawnobjasmob.dm`; `admin_verbs.dm`'s Give/Remove Mob Action, Give/Remove
   Spell, Give Disease, Give AI Controller (with `admin_ai_templates`); `manipulate_organs.dm`; the mob and carbon View Variables hooks
   that open them. The console takes a free-text type argument for the Spawn verbs (`path*:3`).
 - **Deferred** (section 285): Spawn with no single match opens the Spawn Panel in tg (AD5b); the Hostile Ranged template's sound
-  upload; Spawn Object-Mob's settings window is one prompt per setting (DV1031, with the inert types left out of the pick lists).
+  upload; Spawn Object-Mob's settings window is one prompt per setting (DV1075, with the inert types left out of the pick lists).
 - **Review** (opus): Spawn Object-Mob's type and ckey settings were free text, and a non-ID type for Access threw after the object
   was made (now tg's type picker and the client list); Spawn's message with no text; a dead console condition; the rights test now
   also sends the moderator's View Variables hooks and checks the host's opens its prompt.
@@ -273,7 +273,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   tree, and the MultiZ and map tests ran out of memory; all passed alone. A test run now has the machine to itself.
 - **Delegation**: a sonnet translator, an opus review. Tests: `AdminSpawnVerbsGameplayTests` (9), the admin tests.
 
-## 2026-12-07 — D369: slice AD4 (the smites and the fun verbs)
+## 2026-12-07 — D370: slice AD4 (the smites and the fun verbs)
 
 - **Done**: `_smite.dm` and every smite file but the deferred ones, `GLOB.smites` (`init_smites`), `adminfun.dm` whole (Explosion,
   EM Pulse, Gib, Gibself, Dustself, Make Everyone Random, Mass Zombie Infection and Cure, Polymorph All, Mass Modify Traits with the
@@ -282,16 +282,16 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   polyjuice now calls it as tg does, and the Lepton's unlock works).
 - **Deferred** (not-translated section 284): Hitsplat and Stackout (the hitsplat component), Fully Immerse (manual breathing and
   blinking), Puzzgrid, Supply Pod (the CentCom pod launcher, AD6; Supply Pod (Quick) works), Become Object's
-  `transformation_animation`. The inert smites stay off the list (DV1030).
+  `transformation_animation`. The inert smites stay off the list (DV1074).
 - **Review** (opus): Dock Pay's prompt was bounded at 0-10000, so it could never give money (now the unbounded admin number
   prompt); a cancelled Berforate still immobilized; the worm's icon skipped simple animals; two test asserts checked nothing (now a
   lobby test toggles the random-names flag both ways, and a moderator gets Mass Zombie Infection's prompt).
 - **Not checked**: the spotlight beams and the smites' effects in the client (an in-game look at the end of the batch).
 - **Delegation**: a sonnet translator, an opus review. Tests: `AdminFunVerbsGameplayTests` (11), the admin tests 25 of 25.
 
-## 2026-12-07 — D369: the admin tools campaign resumed, slice AD3 (the people verbs and the player panels)
+## 2026-12-07 — D370: the admin tools campaign resumed, slice AD3 (the people verbs and the player panels)
 
-- **Order**: the off-station plan being finished, the owner asked for the rest "by the old plan" (D369): the admin tools AD3-AD13,
+- **Order**: the off-station plan being finished, the owner asked for the rest "by the old plan" (D370): the admin tools AD3-AD13,
   the interface items, the rest of group 3 with the away missions and the ice moon, then group 4. Branch `port-campaign` in the
   worktree `D:/GameDev/AnomalyStation-os`.
 - **Done**: `adminjump.dm` whole, `adminevents.dm:1-110` (subtle and headset messages, the three narrates), `admin.dm` (Show Tip,

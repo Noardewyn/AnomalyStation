@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // tg: code/modules/admin/verbs/spawnobjasmob.dm:1  ADMIN_VERB(spawn_obj_as_mob, R_SPAWN, "Spawn Object-Mob", ...)
-// DEVIATION(DV1031): present_pref_like_picker (one settings window) becomes one tgui prompt per setting, in the window's order.
+// DEVIATION(DV1075): present_pref_like_picker (one settings window) becomes one tgui prompt per setting, in the window's order.
 public partial class datum_admin_verb_spawn_obj_as_mob : datum_admin_verb
 {
     public override void __avd_register_args()

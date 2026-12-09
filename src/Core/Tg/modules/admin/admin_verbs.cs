@@ -412,7 +412,7 @@ public partial class datum_admin_verb_give_spell : datum_admin_verb
         DmList spell_list = Dm.list();
         foreach (Type to_add in Dm.each<Type>(subtypesof(typeof(datum_action_cooldown_spell))))
         {
-            // DEVIATION(DV1031): the types whose system is not translated (inert types) are left out
+            // DEVIATION(DV1075): the types whose system is not translated (inert types) are left out
             if (InertSeam.IsInertType(to_add))
                 continue;
             string spell_name = Dm.str(Dm.initial(to_add, nameof(datum_action.name)));
@@ -497,7 +497,7 @@ public partial class datum_admin_verb_give_disease : datum_admin_verb
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
         var victim = structured_args["victim"] as mob_living;
-        // DEVIATION(DV1031): the types whose system is not translated (inert types) are left out
+        // DEVIATION(DV1075): the types whose system is not translated (inert types) are left out
         DmList diseases = Dm.list();
         foreach (Type disease_type in Dm.each<Type>(SSdisease.diseases))
         {

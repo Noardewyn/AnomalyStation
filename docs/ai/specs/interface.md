@@ -464,7 +464,7 @@ setup (B20), section 83's panels (most done by the admin campaign, B15), the loa
 
 ## 6. Open questions for the owner
 
-Each has a proposed answer; until answered, the package waits at that piece only (D29).
+Answered: the owner accepted every proposed answer on 2026-12-09 (D430).
 
 1. **tg's stat panel in first person (B3).** Proposed: one client window toggled by a key (tg's F-key stat browser), with
    tg's tabs (Status, the verb tabs, MC and Tickets for admins, SDQL2, the spells); the Commands window becomes its verb

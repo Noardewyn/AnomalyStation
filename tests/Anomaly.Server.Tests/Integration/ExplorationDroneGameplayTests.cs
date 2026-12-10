@@ -47,6 +47,9 @@ public class ExplorationDroneGameplayTests(ITestOutputHelper output)
     public void A_scientist_scans_for_sites_and_sends_a_drone_to_one()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 14550, TimeoutSteps = 8000 });
+        // the scan and the flight run for minutes, long enough for tg's random events to roll one; the room has no station z-level,
+        // so a meteor event's start turf is a runtime (pick from an empty list). The events are not what this checks: off
+        Do(w, () => Waiting.NoSleep(config.Set(typeof(datum_config_entry_flag_allow_random_events), FALSE)));
         RealHeadlessWorld.Player sam = w.Join("Sam");
         var me = (mob_living_carbon_human)w.MobOf(sam);
         ReplicaWorld replica = sam.Session.Replica;

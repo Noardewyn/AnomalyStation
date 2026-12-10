@@ -109,7 +109,7 @@ public class TraitJobTests
             typeof(obj_item_clothing_accessory_medal_bronze_heart), typeof(obj_item_gun_ballistic_automatic_pistol_m1911) })
             Assert.Contains(t, carried);
 
-        // the mindshield, the trim's access, the PTSD; the paraplegic quirk is a listed leaf
+        // the mindshield, the trim's access, the PTSD and the paraplegic quirk's wheelchair (veteran_advisor.dm:57)
         Assert.True(r.In(() => HAS_TRAIT(bob, TRAIT_MINDSHIELD)));
         var id = r.In(() => bob.wear_id as obj_item_card_id);
         Assert.NotNull(id);
@@ -117,7 +117,8 @@ public class TraitJobTests
         Assert.True(r.In(() => Dm.@in(ACCESS_BRIG, id.access) && Dm.@in(ACCESS_WEAPONS, id.access) && Dm.@in(ACCESS_COMMAND, id.access)));
         Assert.Equal("Veteran Security Advisor", r.In(() => Dm.str(bob.mind.assigned_role.title)));
         Assert.True(r.In(() => Dm.truthy(bob.has_trauma_type(typeof(datum_brain_trauma_special_ptsd)))));
-        Assert.Contains(DmWorldState.Of(r.World).DeferredSites, s => s.StartsWith("code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57", StringComparison.Ordinal));
+        Assert.True(r.In(() => Dm.truthy(bob.has_quirk(typeof(datum_quirk_paraplegic)))));
+        Assert.IsType<obj_vehicle_ridden_wheelchair>(r.In(() => bob.buckled));
         r.AssertNoRuntimes();
     }
 

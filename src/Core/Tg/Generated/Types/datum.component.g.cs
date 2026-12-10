@@ -2218,9 +2218,9 @@ public partial class datum_component_heart_eater
     public datum_weakref last_heart_we_ate; // tg: code/datums/components/heart_eater.dm:7
 }
 
-// tg: code/datums/components/heirloom.dm:4
-[DmPath("/datum/component/heirloom"), DmGeneratedOnly, DmInert]
-public partial class datum_component_heirloom : datum_component
+// tg: code/datums/components/heirloom.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/component/heirloom")]
+public partial class datum_component_heirloom
 {
     public datum_mind owner; // tg: code/datums/components/heirloom.dm:4
     public object family_name; // tg: code/datums/components/heirloom.dm:6
@@ -2637,9 +2637,9 @@ public partial class datum_component_magnet
     public float? active = 1; // tg: code/datums/components/magnet.dm:12
 }
 
-// tg: code/datums/components/manual_blinking.dm:2
-[DmPath("/datum/component/manual_blinking"), DmGeneratedOnly, DmInert]
-public partial class datum_component_manual_blinking : datum_component
+// tg: code/datums/components/manual_blinking.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/manual_blinking")]
+public partial class datum_component_manual_blinking
 {
     public obj_item_organ_eyes parent_eyes; // tg: code/datums/components/manual_blinking.dm:4
     public float warn_grace = 0; // tg: code/datums/components/manual_blinking.dm:5

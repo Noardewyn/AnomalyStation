@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // the guns and organs, custom, contract, the AI's robot army, survive as a malfunctioning AI and destroy the AI),
 // generate_admin_objective_list. Inert with a row (not-translated.md section 130): summon magic's (the wizard). Syndicate G4c: the
 // special equipment's supply pod (special_equipment_fallback). BYOND's input() prompts of the admin tools are tgui's prompts
-// (DV340). The var blocks are generated but steal_target (a typepath: hand-declared here) and team.
+// (DV340). The var blocks are generated but steal_target (a typepath or an item: hand-declared here) and team.
 
 public partial class datum_controller_global_vars
 {
@@ -816,8 +816,9 @@ public partial class datum_objective_nuclear : datum_objective
 public partial class datum_objective_steal : datum_objective
 {
     // tg: code/game/gamemodes/objective.dm:626  var/obj/item/steal_target (rules 3.2, typed vars that hold wider values: tg stores the target's
-    // typepath in it, targetinfo.targetitem or the admin's custom path, and tests items with istype against it)
-    public Type steal_target = null; //Needed for custom objectives (they're just items, not datums).
+    // typepath in it, targetinfo.targetitem or the admin's custom path, and tests items with istype against it; the obsessed's
+    // heirloom thief stores the heirloom itself, obsessed.dm:290)
+    public object steal_target = null; //Needed for custom objectives (they're just items, not datums).
 
     // tg: code/game/gamemodes/objective.dm:622  (the var overrides; the generated var block drops its constructor once a var is
     // hand-declared)
@@ -913,7 +914,7 @@ public partial class datum_objective_steal : datum_objective
                 if (HAS_TRAIT(I, TRAIT_ITEM_OBJECTIVE_BLOCKED))
                     continue;
 
-                if (istype(I, steal_target))
+                if (istype(I, steal_target as Type))
                 {
                     if (targetinfo == null) //If there's no targetinfo, then that means it was a custom objective. At this point, we know you have the item, so return 1.
                         return TRUE;

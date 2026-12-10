@@ -1393,12 +1393,12 @@ proc	/	set_station_name	code/__HELPERS/names.dm:100	new_name	yes	full	global
 proc	/	set_turf_to_area	code/__HELPERS/areas.dm:87	the_turf,new_area,affected_areas	yes	full	global
 proc	/	set_turfs_to_area	code/__HELPERS/areas.dm:83	turfs,new_area,affected_areas	yes	full	global
 proc	/	setup_guardian_radial	code/modules/mob/living/basic/guardian/guardian_creator.dm:3		yes	full	global
-proc	/	setup_junkie_addictions	code/modules/client/preferences/addict.dm:1	possible_addictions	no	-	global
+proc	/	setup_junkie_addictions	code/modules/client/preferences/addict.dm:1	possible_addictions	yes	full	global
 proc	/	setup_mafia_role_by_alignment	code/modules/mafia/controller.dm:94		yes	full	global
 proc	/	setup_mafia_roles_by_name	code/modules/mafia/controller.dm:88		yes	full	global
 proc	/	setup_mod_themes	code/modules/mod/mod_theme.dm:2		yes	full	global
 proc	/	setup_round_default_laws	code/datums/ai_laws/ai_laws.dm:35		yes	full	global
-proc	/	setup_smoker_addictions	code/modules/client/preferences/addict.dm:7	possible_addictions	no	-	global
+proc	/	setup_smoker_addictions	code/modules/client/preferences/addict.dm:7	possible_addictions	yes	full	global
 proc	/	shake_camera	code/modules/mob/mob_helpers.dm:164	M,duration,strength	yes	full	global
 proc	/	sheet2amount	code/__HELPERS/construction.dm:40	sheet_amt	yes	full	global
 proc	/	sheets_from_value	code/game/atom/atom_materials.dm:663	value,sheet_amount	yes	full	global
@@ -2239,16 +2239,16 @@ proc	/datum/controller/global_vars	InitGlobalplumbing_layers	code/_globalvars/li
 proc	/datum/controller/global_vars	InitGlobalplumbing_layer_names	code/_globalvars/lists/plumbing.dm:11		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpoll_ignore_desc	code/_globalvars/lists/poll_ignore.dm:46		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpoll_ignore	code/_globalvars/lists/poll_ignore.dm:88		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalnearsighted_glasses	code/_globalvars/lists/quirks.dm:4		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalnearsighted_glasses	code/_globalvars/lists/quirks.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalprosthetic_limb_choice	code/_globalvars/lists/quirks.dm:14		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpart_choice_transhuman	code/_globalvars/lists/quirks.dm:23		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalside_choice_hemiplegic	code/_globalvars/lists/quirks.dm:33		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalpossible_junkie_addictions	code/_globalvars/lists/quirks.dm:39		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalpossible_smoker_addictions	code/_globalvars/lists/quirks.dm:48		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalpossible_alcoholic_addictions	code/_globalvars/lists/quirks.dm:61		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalorgan_choice	code/_globalvars/lists/quirks.dm:91		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalparaplegic_choice	code/_globalvars/lists/quirks.dm:99		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalscarred_eye_choice	code/_globalvars/lists/quirks.dm:105		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalside_choice_hemiplegic	code/_globalvars/lists/quirks.dm:33		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalpossible_junkie_addictions	code/_globalvars/lists/quirks.dm:39		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalpossible_smoker_addictions	code/_globalvars/lists/quirks.dm:48		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalpossible_alcoholic_addictions	code/_globalvars/lists/quirks.dm:61		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalorgan_choice	code/_globalvars/lists/quirks.dm:91		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalparaplegic_choice	code/_globalvars/lists/quirks.dm:99		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalscarred_eye_choice	code/_globalvars/lists/quirks.dm:105		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalquirk_chipped_choice	code/_globalvars/lists/quirks.dm:113		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalspacer_height_choices	code/_globalvars/lists/quirks.dm:129		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalrcd_designs	code/_globalvars/lists/rcd.dm:2		yes	full	proc root
@@ -2408,7 +2408,7 @@ proc	/datum/controller/global_vars	InitGlobalmove_manager	code/datums/move_manag
 proc	/datum/controller/global_vars	InitGlobalheretic_arenas	code/datums/proximity_monitor/fields/heretic_arena.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalall_quirk_constant_data	code/datums/quirks/_quirk_constant_data.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalallergy_reagent_blacklist	code/datums/quirks/negative_quirks/allergic.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalpossible_food_allergies	code/datums/quirks/negative_quirks/food_allergy.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalpossible_food_allergies	code/datums/quirks/negative_quirks/food_allergy.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmanifest	code/datums/records/manifest.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalscreentip_context_icons	code/datums/screentips/screentips.dm:4		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalskill_types	code/datums/skills/_skill.dm:1		yes	full	proc root
@@ -8339,20 +8339,20 @@ type	/datum/disease/anaphylaxis	/datum/disease	code/datums/diseases/anaphylaxis.
 proc	/datum/disease/anaphylaxis	stage_act	code/datums/diseases/anaphylaxis.dm:19	seconds_per_tick	yes	full	proc
 type	/datum/disease/anxiety	/datum/disease	code/datums/diseases/anxiety.dm:2	live	datum_disease_anxiety	1	0
 proc	/datum/disease/anxiety	stage_act	code/datums/diseases/anxiety.dm:15	seconds_per_tick	yes	full	proc
-type	/datum/disease/asthma_attack	/datum/disease	code/datums/diseases/asthma_attack.dm:2	inert	datum_disease_asthma_attack	0	0
-proc	/datum/disease/asthma_attack	New	code/datums/diseases/asthma_attack.dm:50		no	-	proc
-proc	/datum/disease/asthma_attack	try_infect	code/datums/diseases/asthma_attack.dm:57	infectee,make_copy	no	-	proc
-proc	/datum/disease/asthma_attack	suffix_name	code/datums/diseases/asthma_attack.dm:66		no	-	proc root
-proc	/datum/disease/asthma_attack	get_asthma_quirk	code/datums/diseases/asthma_attack.dm:70	target	no	-	proc root
-proc	/datum/disease/asthma_attack	stage_act	code/datums/diseases/asthma_attack.dm:75	seconds_per_tick	no	-	proc
-type	/datum/disease/asthma_attack/minor	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:105	inert	datum_disease_asthma_attack_minor	0	0
-proc	/datum/disease/asthma_attack/minor	stage_act	code/datums/diseases/asthma_attack.dm:119	seconds_per_tick	no	-	proc
-type	/datum/disease/asthma_attack/moderate	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:128	inert	datum_disease_asthma_attack_moderate	0	0
-proc	/datum/disease/asthma_attack/moderate	stage_act	code/datums/diseases/asthma_attack.dm:143	seconds_per_tick	no	-	proc
-type	/datum/disease/asthma_attack/severe	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:158	inert	datum_disease_asthma_attack_severe	0	0
-proc	/datum/disease/asthma_attack/severe	stage_act	code/datums/diseases/asthma_attack.dm:177	seconds_per_tick	no	-	proc
-type	/datum/disease/asthma_attack/critical	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:196	inert	datum_disease_asthma_attack_critical	0	0
-proc	/datum/disease/asthma_attack/critical	stage_act	code/datums/diseases/asthma_attack.dm:219	seconds_per_tick	no	-	proc
+type	/datum/disease/asthma_attack	/datum/disease	code/datums/diseases/asthma_attack.dm:2	live	datum_disease_asthma_attack	1	0
+proc	/datum/disease/asthma_attack	New	code/datums/diseases/asthma_attack.dm:50		yes	full	proc
+proc	/datum/disease/asthma_attack	try_infect	code/datums/diseases/asthma_attack.dm:57	infectee,make_copy	yes	full	proc
+proc	/datum/disease/asthma_attack	suffix_name	code/datums/diseases/asthma_attack.dm:66		yes	full	proc root
+proc	/datum/disease/asthma_attack	get_asthma_quirk	code/datums/diseases/asthma_attack.dm:70	target	yes	full	proc root
+proc	/datum/disease/asthma_attack	stage_act	code/datums/diseases/asthma_attack.dm:75	seconds_per_tick	yes	full	proc
+type	/datum/disease/asthma_attack/minor	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:105	live	datum_disease_asthma_attack_minor	1	0
+proc	/datum/disease/asthma_attack/minor	stage_act	code/datums/diseases/asthma_attack.dm:119	seconds_per_tick	yes	full	proc
+type	/datum/disease/asthma_attack/moderate	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:128	live	datum_disease_asthma_attack_moderate	1	0
+proc	/datum/disease/asthma_attack/moderate	stage_act	code/datums/diseases/asthma_attack.dm:143	seconds_per_tick	yes	full	proc
+type	/datum/disease/asthma_attack/severe	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:158	live	datum_disease_asthma_attack_severe	1	0
+proc	/datum/disease/asthma_attack/severe	stage_act	code/datums/diseases/asthma_attack.dm:177	seconds_per_tick	yes	full	proc
+type	/datum/disease/asthma_attack/critical	/datum/disease/asthma_attack	code/datums/diseases/asthma_attack.dm:196	live	datum_disease_asthma_attack_critical	1	0
+proc	/datum/disease/asthma_attack/critical	stage_act	code/datums/diseases/asthma_attack.dm:219	seconds_per_tick	yes	full	proc
 type	/datum/disease/beesease	/datum/disease	code/datums/diseases/beesease.dm:2	live	datum_disease_beesease	1	0
 proc	/datum/disease/beesease	stage_act	code/datums/diseases/beesease.dm:16	seconds_per_tick	yes	full	proc
 type	/datum/disease/brainrot	/datum/disease	code/datums/diseases/brainrot.dm:2	live	datum_disease_brainrot	1	0
@@ -18851,10 +18851,10 @@ proc	/datum/component/heart_eater	healing_heart	code/datums/components/heart_eat
 proc	/datum/component/heart_eater	try_rip_heart	code/datums/components/heart_eater.dm:125	source,target,proximity,modifiers	yes	full	proc root
 proc	/datum/component/heart_eater	can_rip_heart	code/datums/components/heart_eater.dm:143	user,target,hand_index	yes	full	proc root
 proc	/datum/component/heart_eater	do_rip_heart	code/datums/components/heart_eater.dm:152	user,target	yes	full	proc root
-type	/datum/component/heirloom	/datum/component	code/datums/components/heirloom.dm:4	inert	datum_component_heirloom	0	0
-proc	/datum/component/heirloom	Initialize	code/datums/components/heirloom.dm:8	new_owner,new_family_name	no	-	proc
-proc	/datum/component/heirloom	Destroy	code/datums/components/heirloom.dm:17	force	no	-	proc
-proc	/datum/component/heirloom	on_examine	code/datums/components/heirloom.dm:26	source,user,examine_list	no	-	proc root
+type	/datum/component/heirloom	/datum/component	code/datums/components/heirloom.dm:4	live	datum_component_heirloom	1	0
+proc	/datum/component/heirloom	Initialize	code/datums/components/heirloom.dm:8	new_owner,new_family_name	yes	full	proc
+proc	/datum/component/heirloom	Destroy	code/datums/components/heirloom.dm:17	force	yes	full	proc
+proc	/datum/component/heirloom	on_examine	code/datums/components/heirloom.dm:26	source,user,examine_list	yes	full	proc root
 type	/datum/component/plane_hide_highest_offset	/datum/component	code/datums/components/hide_highest_offset.dm:5	inert	datum_component_plane_hide_highest_offset	0	0
 proc	/datum/component/plane_hide_highest_offset	Initialize	code/datums/components/hide_highest_offset.dm:5		no	-	proc
 proc	/datum/component/plane_hide_highest_offset	on_offset_increase	code/datums/components/hide_highest_offset.dm:11	source,old_offset,new_offset	no	-	proc root
@@ -19163,18 +19163,18 @@ proc	/datum/component/magnet	UnregisterFromParent	code/datums/components/magnet.
 proc	/datum/component/magnet	Destroy	code/datums/components/magnet.dm:43	force	yes	full	proc
 proc	/datum/component/magnet	toggle_on_stat_change	code/datums/components/magnet.dm:50	source	yes	full	proc root
 proc	/datum/component/magnet	process	code/datums/components/magnet.dm:57	seconds_per_tick	yes	full	proc
-type	/datum/component/manual_blinking	/datum/component	code/datums/components/manual_blinking.dm:2	inert	datum_component_manual_blinking	0	0
-proc	/datum/component/manual_blinking	Initialize	code/datums/components/manual_blinking.dm:20	damage_rate,warning_delay,grace_period,display_message	no	-	proc
-proc	/datum/component/manual_blinking	Destroy	code/datums/components/manual_blinking.dm:42	force	no	-	proc
-proc	/datum/component/manual_blinking	RegisterWithParent	code/datums/components/manual_blinking.dm:53		no	-	proc
-proc	/datum/component/manual_blinking	UnregisterFromParent	code/datums/components/manual_blinking.dm:61		no	-	proc
-proc	/datum/component/manual_blinking	restart	code/datums/components/manual_blinking.dm:64		no	-	proc root
-proc	/datum/component/manual_blinking	pause	code/datums/components/manual_blinking.dm:69		no	-	proc root
-proc	/datum/component/manual_blinking	process	code/datums/components/manual_blinking.dm:74		no	-	proc
-proc	/datum/component/manual_blinking	check_added_organ	code/datums/components/manual_blinking.dm:85	who_cares,added_organ	no	-	proc root
-proc	/datum/component/manual_blinking	check_removed_organ	code/datums/components/manual_blinking.dm:96	who_cares,removed_organ	no	-	proc root
-proc	/datum/component/manual_blinking	check_emote	code/datums/components/manual_blinking.dm:103	user,emote	no	-	proc root
-proc	/datum/component/manual_blinking	on_dropper	code/datums/components/manual_blinking.dm:115	source,user,dropper,reagents,fraction	no	-	proc root
+type	/datum/component/manual_blinking	/datum/component	code/datums/components/manual_blinking.dm:2	live	datum_component_manual_blinking	1	0
+proc	/datum/component/manual_blinking	Initialize	code/datums/components/manual_blinking.dm:20	damage_rate,warning_delay,grace_period,display_message	yes	full	proc
+proc	/datum/component/manual_blinking	Destroy	code/datums/components/manual_blinking.dm:42	force	yes	full	proc
+proc	/datum/component/manual_blinking	RegisterWithParent	code/datums/components/manual_blinking.dm:53		yes	full	proc
+proc	/datum/component/manual_blinking	UnregisterFromParent	code/datums/components/manual_blinking.dm:61		yes	full	proc
+proc	/datum/component/manual_blinking	restart	code/datums/components/manual_blinking.dm:64		yes	full	proc root
+proc	/datum/component/manual_blinking	pause	code/datums/components/manual_blinking.dm:69		yes	full	proc root
+proc	/datum/component/manual_blinking	process	code/datums/components/manual_blinking.dm:74		yes	full	proc
+proc	/datum/component/manual_blinking	check_added_organ	code/datums/components/manual_blinking.dm:85	who_cares,added_organ	yes	full	proc root
+proc	/datum/component/manual_blinking	check_removed_organ	code/datums/components/manual_blinking.dm:96	who_cares,removed_organ	yes	full	proc root
+proc	/datum/component/manual_blinking	check_emote	code/datums/components/manual_blinking.dm:103	user,emote	yes	full	proc root
+proc	/datum/component/manual_blinking	on_dropper	code/datums/components/manual_blinking.dm:115	source,user,dropper,reagents,fraction	yes	full	proc root
 type	/datum/component/manual_breathing	/datum/component	code/datums/components/manual_breathing.dm:2	inert	datum_component_manual_breathing	0	0
 proc	/datum/component/manual_breathing	Initialize	code/datums/components/manual_breathing.dm:13		no	-	proc
 proc	/datum/component/manual_breathing	Destroy	code/datums/components/manual_breathing.dm:25	force	no	-	proc
@@ -27777,21 +27777,21 @@ proc	/datum/preference/choiced/species_feature/moth_wings	icon_for	code/modules/
 type	/datum/preference/choiced/species_feature/mushroom_cap	/datum/preference/choiced/species_feature	code/modules/client/preferences/species_features/mushperson.dm:2	live	datum_preference_choiced_species_feature_mushroom_cap	1	0
 type	/datum/preference/choiced/species_feature/pod_hair	/datum/preference/choiced/species_feature	code/modules/client/preferences/species_features/pod.dm:2	live	datum_preference_choiced_species_feature_pod_hair	1	0
 proc	/datum/preference/choiced/species_feature/pod_hair	icon_for	code/modules/client/preferences/species_features/pod.dm:9	value	yes	full	proc
-type	/datum/preference/choiced/junkie	/datum/preference/choiced	code/modules/client/preferences/addict.dm:14	inert	datum_preference_choiced_junkie	0	0
-proc	/datum/preference/choiced/junkie	init_possible_values	code/modules/client/preferences/addict.dm:19		no	-	proc
-proc	/datum/preference/choiced/junkie	create_default_value	code/modules/client/preferences/addict.dm:22		no	-	proc
-proc	/datum/preference/choiced/junkie	is_accessible	code/modules/client/preferences/addict.dm:25	preferences	no	-	proc
-proc	/datum/preference/choiced/junkie	apply_to_human	code/modules/client/preferences/addict.dm:30	target,value,preferences	no	-	proc
-type	/datum/preference/choiced/smoker	/datum/preference/choiced	code/modules/client/preferences/addict.dm:34	inert	datum_preference_choiced_smoker	0	0
-proc	/datum/preference/choiced/smoker	init_possible_values	code/modules/client/preferences/addict.dm:39		no	-	proc
-proc	/datum/preference/choiced/smoker	create_default_value	code/modules/client/preferences/addict.dm:42		no	-	proc
-proc	/datum/preference/choiced/smoker	is_accessible	code/modules/client/preferences/addict.dm:45	preferences	no	-	proc
-proc	/datum/preference/choiced/smoker	apply_to_human	code/modules/client/preferences/addict.dm:50	target,value,preferences	no	-	proc
-type	/datum/preference/choiced/alcoholic	/datum/preference/choiced	code/modules/client/preferences/addict.dm:54	inert	datum_preference_choiced_alcoholic	0	0
-proc	/datum/preference/choiced/alcoholic	init_possible_values	code/modules/client/preferences/addict.dm:59		no	-	proc
-proc	/datum/preference/choiced/alcoholic	create_default_value	code/modules/client/preferences/addict.dm:62		no	-	proc
-proc	/datum/preference/choiced/alcoholic	is_accessible	code/modules/client/preferences/addict.dm:65	preferences	no	-	proc
-proc	/datum/preference/choiced/alcoholic	apply_to_human	code/modules/client/preferences/addict.dm:70	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/junkie	/datum/preference/choiced	code/modules/client/preferences/addict.dm:14	live	datum_preference_choiced_junkie	1	0
+proc	/datum/preference/choiced/junkie	init_possible_values	code/modules/client/preferences/addict.dm:19		yes	full	proc
+proc	/datum/preference/choiced/junkie	create_default_value	code/modules/client/preferences/addict.dm:22		yes	full	proc
+proc	/datum/preference/choiced/junkie	is_accessible	code/modules/client/preferences/addict.dm:25	preferences	yes	full	proc
+proc	/datum/preference/choiced/junkie	apply_to_human	code/modules/client/preferences/addict.dm:30	target,value,preferences	yes	full	proc
+type	/datum/preference/choiced/smoker	/datum/preference/choiced	code/modules/client/preferences/addict.dm:34	live	datum_preference_choiced_smoker	1	0
+proc	/datum/preference/choiced/smoker	init_possible_values	code/modules/client/preferences/addict.dm:39		yes	full	proc
+proc	/datum/preference/choiced/smoker	create_default_value	code/modules/client/preferences/addict.dm:42		yes	full	proc
+proc	/datum/preference/choiced/smoker	is_accessible	code/modules/client/preferences/addict.dm:45	preferences	yes	full	proc
+proc	/datum/preference/choiced/smoker	apply_to_human	code/modules/client/preferences/addict.dm:50	target,value,preferences	yes	full	proc
+type	/datum/preference/choiced/alcoholic	/datum/preference/choiced	code/modules/client/preferences/addict.dm:54	live	datum_preference_choiced_alcoholic	1	0
+proc	/datum/preference/choiced/alcoholic	init_possible_values	code/modules/client/preferences/addict.dm:59		yes	full	proc
+proc	/datum/preference/choiced/alcoholic	create_default_value	code/modules/client/preferences/addict.dm:62		yes	full	proc
+proc	/datum/preference/choiced/alcoholic	is_accessible	code/modules/client/preferences/addict.dm:65	preferences	yes	full	proc
+proc	/datum/preference/choiced/alcoholic	apply_to_human	code/modules/client/preferences/addict.dm:70	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/brief_outfit	/datum/preference/choiced	code/modules/client/preferences/admin.dm:17	live	datum_preference_choiced_brief_outfit	1	0
 proc	/datum/preference/choiced/brief_outfit	deserialize	code/modules/client/preferences/admin.dm:21	input,preferences	yes	full	proc
 proc	/datum/preference/choiced/brief_outfit	serialize	code/modules/client/preferences/admin.dm:28	input	yes	full	proc
@@ -27851,11 +27851,11 @@ proc	/datum/preference/choiced/underwear	icon_for	code/modules/client/preference
 proc	/datum/preference/choiced/underwear	apply_to_human	code/modules/client/preferences/clothing.dm:199	target,value,preferences	yes	full	proc
 proc	/datum/preference/choiced/underwear	is_accessible	code/modules/client/preferences/clothing.dm:202	preferences	yes	full	proc
 proc	/datum/preference/choiced/underwear	compile_constant_data	code/modules/client/preferences/clothing.dm:210		yes	full	proc
-type	/datum/preference/choiced/food_allergy	/datum/preference/choiced	code/modules/client/preferences/food_allergy.dm:2	inert	datum_preference_choiced_food_allergy	0	0
-proc	/datum/preference/choiced/food_allergy	init_possible_values	code/modules/client/preferences/food_allergy.dm:8		no	-	proc
-proc	/datum/preference/choiced/food_allergy	create_default_value	code/modules/client/preferences/food_allergy.dm:11		no	-	proc
-proc	/datum/preference/choiced/food_allergy	is_accessible	code/modules/client/preferences/food_allergy.dm:14	preferences	no	-	proc
-proc	/datum/preference/choiced/food_allergy	apply_to_human	code/modules/client/preferences/food_allergy.dm:20	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/food_allergy	/datum/preference/choiced	code/modules/client/preferences/food_allergy.dm:2	live	datum_preference_choiced_food_allergy	1	0
+proc	/datum/preference/choiced/food_allergy	init_possible_values	code/modules/client/preferences/food_allergy.dm:8		yes	full	proc
+proc	/datum/preference/choiced/food_allergy	create_default_value	code/modules/client/preferences/food_allergy.dm:11		yes	full	proc
+proc	/datum/preference/choiced/food_allergy	is_accessible	code/modules/client/preferences/food_allergy.dm:14	preferences	yes	full	proc
+proc	/datum/preference/choiced/food_allergy	apply_to_human	code/modules/client/preferences/food_allergy.dm:20	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/gender	/datum/preference/choiced	code/modules/client/preferences/gender.dm:3	live	datum_preference_choiced_gender	1	0
 proc	/datum/preference/choiced/gender	init_possible_values	code/modules/client/preferences/gender.dm:7		yes	full	proc
 proc	/datum/preference/choiced/gender	apply_to_human	code/modules/client/preferences/gender.dm:10	target,value,preferences	yes	full	proc
@@ -27883,21 +27883,21 @@ type	/datum/preference/choiced/ghost_lighting	/datum/preference/choiced	code/mod
 proc	/datum/preference/choiced/ghost_lighting	create_default_value	code/modules/client/preferences/ghost_lighting.dm:7		yes	full	proc
 proc	/datum/preference/choiced/ghost_lighting	init_possible_values	code/modules/client/preferences/ghost_lighting.dm:10		yes	full	proc
 proc	/datum/preference/choiced/ghost_lighting	apply_to_client	code/modules/client/preferences/ghost_lighting.dm:16	client,value	yes	full	proc
-type	/datum/preference/choiced/glasses	/datum/preference/choiced	code/modules/client/preferences/glasses.dm:2	inert	datum_preference_choiced_glasses	0	0
-proc	/datum/preference/choiced/glasses	create_default_value	code/modules/client/preferences/glasses.dm:7		no	-	proc
-proc	/datum/preference/choiced/glasses	init_possible_values	code/modules/client/preferences/glasses.dm:10		no	-	proc
-proc	/datum/preference/choiced/glasses	icon_for	code/modules/client/preferences/glasses.dm:13	value	no	-	proc
-proc	/datum/preference/choiced/glasses	is_accessible	code/modules/client/preferences/glasses.dm:19	preferences	no	-	proc
-proc	/datum/preference/choiced/glasses	apply_to_human	code/modules/client/preferences/glasses.dm:25	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/glasses	/datum/preference/choiced	code/modules/client/preferences/glasses.dm:2	live	datum_preference_choiced_glasses	1	0
+proc	/datum/preference/choiced/glasses	create_default_value	code/modules/client/preferences/glasses.dm:7		yes	full	proc
+proc	/datum/preference/choiced/glasses	init_possible_values	code/modules/client/preferences/glasses.dm:10		yes	full	proc
+proc	/datum/preference/choiced/glasses	icon_for	code/modules/client/preferences/glasses.dm:13	value	yes	full	proc
+proc	/datum/preference/choiced/glasses	is_accessible	code/modules/client/preferences/glasses.dm:19	preferences	yes	full	proc
+proc	/datum/preference/choiced/glasses	apply_to_human	code/modules/client/preferences/glasses.dm:25	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/mob_height	/datum/preference/choiced	code/modules/client/preferences/height.dm:4	inert	datum_preference_choiced_mob_height	0	0
 proc	/datum/preference/choiced/mob_height	init_possible_values	code/modules/client/preferences/height.dm:17		no	-	proc
 proc	/datum/preference/choiced/mob_height	apply_to_human	code/modules/client/preferences/height.dm:20	target,value,preferences	no	-	proc
 proc	/datum/preference/choiced/mob_height	is_accessible	code/modules/client/preferences/height.dm:23	preferences	no	-	proc
 proc	/datum/preference/choiced/mob_height	create_default_value	code/modules/client/preferences/height.dm:32	preferences	no	-	proc
-type	/datum/preference/choiced/hemiplegic	/datum/preference/choiced	code/modules/client/preferences/hemiplegic.dm:2	inert	datum_preference_choiced_hemiplegic	0	0
-proc	/datum/preference/choiced/hemiplegic	init_possible_values	code/modules/client/preferences/hemiplegic.dm:7		no	-	proc
-proc	/datum/preference/choiced/hemiplegic	is_accessible	code/modules/client/preferences/hemiplegic.dm:10	preferences	no	-	proc
-proc	/datum/preference/choiced/hemiplegic	apply_to_human	code/modules/client/preferences/hemiplegic.dm:17	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/hemiplegic	/datum/preference/choiced	code/modules/client/preferences/hemiplegic.dm:2	live	datum_preference_choiced_hemiplegic	1	0
+proc	/datum/preference/choiced/hemiplegic	init_possible_values	code/modules/client/preferences/hemiplegic.dm:7		yes	full	proc
+proc	/datum/preference/choiced/hemiplegic	is_accessible	code/modules/client/preferences/hemiplegic.dm:10	preferences	yes	full	proc
+proc	/datum/preference/choiced/hemiplegic	apply_to_human	code/modules/client/preferences/hemiplegic.dm:17	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/jobless_role	/datum/preference/choiced	code/modules/client/preferences/jobless_role.dm:2	live	datum_preference_choiced_jobless_role	1	0
 proc	/datum/preference/choiced/jobless_role	create_default_value	code/modules/client/preferences/jobless_role.dm:5		yes	full	proc
 proc	/datum/preference/choiced/jobless_role	init_possible_values	code/modules/client/preferences/jobless_role.dm:8		yes	full	proc
@@ -27913,11 +27913,11 @@ proc	/datum/preference/choiced/language_skill	create_default_value	code/modules/
 proc	/datum/preference/choiced/language_skill	is_accessible	code/modules/client/preferences/language.dm:75	preferences	yes	full	proc
 proc	/datum/preference/choiced/language_skill	init_possible_values	code/modules/client/preferences/language.dm:83		yes	full	proc
 proc	/datum/preference/choiced/language_skill	apply_to_human	code/modules/client/preferences/language.dm:86	target,value,preferences	yes	full	proc
-type	/datum/preference/choiced/csl_strength	/datum/preference/choiced	code/modules/client/preferences/language.dm:90	inert	datum_preference_choiced_csl_strength	0	0
-proc	/datum/preference/choiced/csl_strength	create_default_value	code/modules/client/preferences/language.dm:96		no	-	proc
-proc	/datum/preference/choiced/csl_strength	is_accessible	code/modules/client/preferences/language.dm:99	preferences	no	-	proc
-proc	/datum/preference/choiced/csl_strength	init_possible_values	code/modules/client/preferences/language.dm:102		no	-	proc
-proc	/datum/preference/choiced/csl_strength	apply_to_human	code/modules/client/preferences/language.dm:105	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/csl_strength	/datum/preference/choiced	code/modules/client/preferences/language.dm:90	live	datum_preference_choiced_csl_strength	1	0
+proc	/datum/preference/choiced/csl_strength	create_default_value	code/modules/client/preferences/language.dm:96		yes	full	proc
+proc	/datum/preference/choiced/csl_strength	is_accessible	code/modules/client/preferences/language.dm:99	preferences	yes	full	proc
+proc	/datum/preference/choiced/csl_strength	init_possible_values	code/modules/client/preferences/language.dm:102		yes	full	proc
+proc	/datum/preference/choiced/csl_strength	apply_to_human	code/modules/client/preferences/language.dm:105	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/mod_select	/datum/preference/choiced	code/modules/client/preferences/mod_select.dm:3	live	datum_preference_choiced_mod_select	1	0
 proc	/datum/preference/choiced/mod_select	init_possible_values	code/modules/client/preferences/mod_select.dm:7		yes	full	proc
 proc	/datum/preference/choiced/mod_select	create_default_value	code/modules/client/preferences/mod_select.dm:10		yes	full	proc
@@ -27927,11 +27927,11 @@ proc	/datum/preference/choiced/parallax	init_possible_values	code/modules/client
 proc	/datum/preference/choiced/parallax	create_default_value	code/modules/client/preferences/parallax.dm:17		no	-	proc
 proc	/datum/preference/choiced/parallax	apply_to_client	code/modules/client/preferences/parallax.dm:20	client,value	no	-	proc
 proc	/datum/preference/choiced/parallax	deserialize	code/modules/client/preferences/parallax.dm:23	input,preferences	no	-	proc
-type	/datum/preference/choiced/paraplegic	/datum/preference/choiced	code/modules/client/preferences/paraplegic.dm:2	inert	datum_preference_choiced_paraplegic	0	0
-proc	/datum/preference/choiced/paraplegic	init_possible_values	code/modules/client/preferences/paraplegic.dm:6		no	-	proc
-proc	/datum/preference/choiced/paraplegic	create_default_value	code/modules/client/preferences/paraplegic.dm:9		no	-	proc
-proc	/datum/preference/choiced/paraplegic	is_accessible	code/modules/client/preferences/paraplegic.dm:12	preferences	no	-	proc
-proc	/datum/preference/choiced/paraplegic	apply_to_human	code/modules/client/preferences/paraplegic.dm:19	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/paraplegic	/datum/preference/choiced	code/modules/client/preferences/paraplegic.dm:2	live	datum_preference_choiced_paraplegic	1	0
+proc	/datum/preference/choiced/paraplegic	init_possible_values	code/modules/client/preferences/paraplegic.dm:6		yes	full	proc
+proc	/datum/preference/choiced/paraplegic	create_default_value	code/modules/client/preferences/paraplegic.dm:9		yes	full	proc
+proc	/datum/preference/choiced/paraplegic	is_accessible	code/modules/client/preferences/paraplegic.dm:12	preferences	yes	full	proc
+proc	/datum/preference/choiced/paraplegic	apply_to_human	code/modules/client/preferences/paraplegic.dm:19	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/pda_theme	/datum/preference/choiced	code/modules/client/preferences/pda.dm:25	inert	datum_preference_choiced_pda_theme	0	0
 proc	/datum/preference/choiced/pda_theme	init_possible_values	code/modules/client/preferences/pda.dm:30		no	-	proc
 proc	/datum/preference/choiced/pda_theme	create_default_value	code/modules/client/preferences/pda.dm:36		no	-	proc
@@ -27950,16 +27950,16 @@ proc	/datum/preference/choiced/prisoner_crime	init_possible_values	code/modules/
 proc	/datum/preference/choiced/prisoner_crime	apply_to_human	code/modules/client/preferences/prisoner_crime.dm:11	target,value,preferences	yes	full	proc
 proc	/datum/preference/choiced/prisoner_crime	create_default_value	code/modules/client/preferences/prisoner_crime.dm:14		yes	full	proc
 proc	/datum/preference/choiced/prisoner_crime	is_accessible	code/modules/client/preferences/prisoner_crime.dm:17	preferences	yes	full	proc
-type	/datum/preference/choiced/prosthetic	/datum/preference/choiced	code/modules/client/preferences/prosthetic_limb.dm:2	inert	datum_preference_choiced_prosthetic	0	0
-proc	/datum/preference/choiced/prosthetic	create_default_value	code/modules/client/preferences/prosthetic_limb.dm:6		no	-	proc
-proc	/datum/preference/choiced/prosthetic	init_possible_values	code/modules/client/preferences/prosthetic_limb.dm:9		no	-	proc
-proc	/datum/preference/choiced/prosthetic	is_accessible	code/modules/client/preferences/prosthetic_limb.dm:12	preferences	no	-	proc
-proc	/datum/preference/choiced/prosthetic	apply_to_human	code/modules/client/preferences/prosthetic_limb.dm:19	target,value,preferences	no	-	proc
-type	/datum/preference/choiced/prosthetic_organ	/datum/preference/choiced	code/modules/client/preferences/prosthetic_organ.dm:2	inert	datum_preference_choiced_prosthetic_organ	0	0
-proc	/datum/preference/choiced/prosthetic_organ	create_default_value	code/modules/client/preferences/prosthetic_organ.dm:7		no	-	proc
-proc	/datum/preference/choiced/prosthetic_organ	init_possible_values	code/modules/client/preferences/prosthetic_organ.dm:10		no	-	proc
-proc	/datum/preference/choiced/prosthetic_organ	is_accessible	code/modules/client/preferences/prosthetic_organ.dm:13	preferences	no	-	proc
-proc	/datum/preference/choiced/prosthetic_organ	apply_to_human	code/modules/client/preferences/prosthetic_organ.dm:20	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/prosthetic	/datum/preference/choiced	code/modules/client/preferences/prosthetic_limb.dm:2	live	datum_preference_choiced_prosthetic	1	0
+proc	/datum/preference/choiced/prosthetic	create_default_value	code/modules/client/preferences/prosthetic_limb.dm:6		yes	full	proc
+proc	/datum/preference/choiced/prosthetic	init_possible_values	code/modules/client/preferences/prosthetic_limb.dm:9		yes	full	proc
+proc	/datum/preference/choiced/prosthetic	is_accessible	code/modules/client/preferences/prosthetic_limb.dm:12	preferences	yes	full	proc
+proc	/datum/preference/choiced/prosthetic	apply_to_human	code/modules/client/preferences/prosthetic_limb.dm:19	target,value,preferences	yes	full	proc
+type	/datum/preference/choiced/prosthetic_organ	/datum/preference/choiced	code/modules/client/preferences/prosthetic_organ.dm:2	live	datum_preference_choiced_prosthetic_organ	1	0
+proc	/datum/preference/choiced/prosthetic_organ	create_default_value	code/modules/client/preferences/prosthetic_organ.dm:7		yes	full	proc
+proc	/datum/preference/choiced/prosthetic_organ	init_possible_values	code/modules/client/preferences/prosthetic_organ.dm:10		yes	full	proc
+proc	/datum/preference/choiced/prosthetic_organ	is_accessible	code/modules/client/preferences/prosthetic_organ.dm:13	preferences	yes	full	proc
+proc	/datum/preference/choiced/prosthetic_organ	apply_to_human	code/modules/client/preferences/prosthetic_organ.dm:20	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/random_body	/datum/preference/choiced	code/modules/client/preferences/random.dm:2	live	datum_preference_choiced_random_body	1	0
 proc	/datum/preference/choiced/random_body	apply_to_human	code/modules/client/preferences/random.dm:7	target,value,preferences	yes	full	proc
 proc	/datum/preference/choiced/random_body	init_possible_values	code/modules/client/preferences/random.dm:10		yes	full	proc
@@ -27972,11 +27972,11 @@ type	/datum/preference/choiced/scaling_method	/datum/preference/choiced	code/mod
 proc	/datum/preference/choiced/scaling_method	create_default_value	code/modules/client/preferences/scaling_method.dm:7		no	-	proc
 proc	/datum/preference/choiced/scaling_method	init_possible_values	code/modules/client/preferences/scaling_method.dm:10		no	-	proc
 proc	/datum/preference/choiced/scaling_method	apply_to_client	code/modules/client/preferences/scaling_method.dm:13	client,value	no	-	proc
-type	/datum/preference/choiced/scarred_eye	/datum/preference/choiced	code/modules/client/preferences/scarred_eye.dm:2	inert	datum_preference_choiced_scarred_eye	0	0
-proc	/datum/preference/choiced/scarred_eye	init_possible_values	code/modules/client/preferences/scarred_eye.dm:6		no	-	proc
-proc	/datum/preference/choiced/scarred_eye	create_default_value	code/modules/client/preferences/scarred_eye.dm:9		no	-	proc
-proc	/datum/preference/choiced/scarred_eye	is_accessible	code/modules/client/preferences/scarred_eye.dm:12	preferences	no	-	proc
-proc	/datum/preference/choiced/scarred_eye	apply_to_human	code/modules/client/preferences/scarred_eye.dm:19	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/scarred_eye	/datum/preference/choiced	code/modules/client/preferences/scarred_eye.dm:2	live	datum_preference_choiced_scarred_eye	1	0
+proc	/datum/preference/choiced/scarred_eye	init_possible_values	code/modules/client/preferences/scarred_eye.dm:6		yes	full	proc
+proc	/datum/preference/choiced/scarred_eye	create_default_value	code/modules/client/preferences/scarred_eye.dm:9		yes	full	proc
+proc	/datum/preference/choiced/scarred_eye	is_accessible	code/modules/client/preferences/scarred_eye.dm:12	preferences	yes	full	proc
+proc	/datum/preference/choiced/scarred_eye	apply_to_human	code/modules/client/preferences/scarred_eye.dm:19	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/enable_screentips	/datum/preference/choiced	code/modules/client/preferences/screentips.dm:2	live	datum_preference_choiced_enable_screentips	1	0
 proc	/datum/preference/choiced/enable_screentips	init_possible_values	code/modules/client/preferences/screentips.dm:6		yes	full	proc
 proc	/datum/preference/choiced/enable_screentips	create_default_value	code/modules/client/preferences/screentips.dm:9		yes	full	proc
@@ -28098,10 +28098,10 @@ proc	/datum/preference/color	is_valid	code/modules/client/preferences/_preferenc
 type	/datum/preference/color/asay_color	/datum/preference/color	code/modules/client/preferences/admin.dm:2	live	datum_preference_color_asay_color	1	0
 proc	/datum/preference/color/asay_color	create_default_value	code/modules/client/preferences/admin.dm:6		yes	full	proc
 proc	/datum/preference/color/asay_color	is_accessible	code/modules/client/preferences/admin.dm:9	preferences	yes	full	proc
-type	/datum/preference/color/blindfold_color	/datum/preference/color	code/modules/client/preferences/blindfold_color.dm:3	inert	datum_preference_color_blindfold_color	0	0
-proc	/datum/preference/color/blindfold_color	create_default_value	code/modules/client/preferences/blindfold_color.dm:7		no	-	proc
-proc	/datum/preference/color/blindfold_color	is_accessible	code/modules/client/preferences/blindfold_color.dm:10	preferences	no	-	proc
-proc	/datum/preference/color/blindfold_color	apply_to_human	code/modules/client/preferences/blindfold_color.dm:16	target,value,preferences	no	-	proc
+type	/datum/preference/color/blindfold_color	/datum/preference/color	code/modules/client/preferences/blindfold_color.dm:3	live	datum_preference_color_blindfold_color	1	0
+proc	/datum/preference/color/blindfold_color	create_default_value	code/modules/client/preferences/blindfold_color.dm:7		yes	full	proc
+proc	/datum/preference/color/blindfold_color	is_accessible	code/modules/client/preferences/blindfold_color.dm:10	preferences	yes	full	proc
+proc	/datum/preference/color/blindfold_color	apply_to_human	code/modules/client/preferences/blindfold_color.dm:16	target,value,preferences	yes	full	proc
 type	/datum/preference/color/heterochromatic	/datum/preference/color	code/modules/client/preferences/heterochromatic.dm:2	live	datum_preference_color_heterochromatic	1	0
 proc	/datum/preference/color/heterochromatic	is_accessible	code/modules/client/preferences/heterochromatic.dm:6	preferences	yes	full	proc
 proc	/datum/preference/color/heterochromatic	apply_to_human	code/modules/client/preferences/heterochromatic.dm:12	target,value,preferences	yes	full	proc
@@ -28246,9 +28246,9 @@ proc	/datum/preference/toggle/playtime_reward_cloak	apply_to_human	code/modules/
 type	/datum/preference/toggle/random_hardcore	/datum/preference/toggle	code/modules/client/preferences/random.dm:21	live	datum_preference_toggle_random_hardcore	1	0
 proc	/datum/preference/toggle/random_hardcore	apply_to_human	code/modules/client/preferences/random.dm:27	target,value,preferences	yes	full	proc
 proc	/datum/preference/toggle/random_hardcore	is_accessible	code/modules/client/preferences/random.dm:30	preferences	yes	full	proc
-type	/datum/preference/toggle/rds_limit	/datum/preference/toggle	code/modules/client/preferences/rds_limit.dm:2	inert	datum_preference_toggle_rds_limit	0	0
-proc	/datum/preference/toggle/rds_limit	apply_to_human	code/modules/client/preferences/rds_limit.dm:8	target,value,preferences	no	-	proc
-proc	/datum/preference/toggle/rds_limit	is_accessible	code/modules/client/preferences/rds_limit.dm:11	preferences	no	-	proc
+type	/datum/preference/toggle/rds_limit	/datum/preference/toggle	code/modules/client/preferences/rds_limit.dm:2	live	datum_preference_toggle_rds_limit	1	0
+proc	/datum/preference/toggle/rds_limit	apply_to_human	code/modules/client/preferences/rds_limit.dm:8	target,value,preferences	yes	full	proc
+proc	/datum/preference/toggle/rds_limit	is_accessible	code/modules/client/preferences/rds_limit.dm:11	preferences	yes	full	proc
 type	/datum/preference/toggle/enable_runechat	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:2	live	datum_preference_toggle_enable_runechat	1	0
 type	/datum/preference/toggle/enable_runechat_non_mobs	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:7	live	datum_preference_toggle_enable_runechat_non_mobs	1	0
 type	/datum/preference/toggle/enable_runechat_ghosts	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:12	live	datum_preference_toggle_enable_runechat_ghosts	1	0
@@ -29331,94 +29331,94 @@ proc	/datum/quirk	is_species_appropriate	code/datums/quirks/_quirk.dm:202	mob_sp
 type	/datum/quirk/item_quirk	/datum/quirk	code/datums/quirks/_quirk.dm:210	live	datum_quirk_item_quirk	1	0
 proc	/datum/quirk/item_quirk	give_item_to_holder	code/datums/quirks/_quirk.dm:226	quirk_item,valid_slots,flavour_text,default_location,notify_player	yes	full	proc root
 proc	/datum/quirk/item_quirk	post_add	code/datums/quirks/_quirk.dm:240		yes	full	proc
-type	/datum/quirk/item_quirk/addict	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/addict.dm:2	inert	datum_quirk_item_quirk_addict	0	0
-proc	/datum/quirk/item_quirk/addict	add	code/datums/quirks/negative_quirks/addict.dm:19	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/addict	add_unique	code/datums/quirks/negative_quirks/addict.dm:30	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/addict	process	code/datums/quirks/negative_quirks/addict.dm:66	seconds_per_tick	no	-	proc
-proc	/datum/quirk/item_quirk/addict	remove	code/datums/quirks/negative_quirks/addict.dm:105		no	-	proc
-type	/datum/quirk/item_quirk/addict/junkie	/datum/quirk/item_quirk/addict	code/datums/quirks/negative_quirks/addict.dm:84	inert	datum_quirk_item_quirk_addict_junkie	0	0
-proc	/datum/quirk/item_quirk/addict/junkie	add_to_holder	code/datums/quirks/negative_quirks/addict.dm:98	new_holder,quirk_transfer,client_source,unique,announce	no	-	proc
-type	/datum/quirk/item_quirk/addict/smoker	/datum/quirk/item_quirk/addict	code/datums/quirks/negative_quirks/addict.dm:111	inert	datum_quirk_item_quirk_addict_smoker	0	0
-proc	/datum/quirk/item_quirk/addict/smoker	New	code/datums/quirks/negative_quirks/addict.dm:134		no	-	proc
-proc	/datum/quirk/item_quirk/addict/smoker	add_unique	code/datums/quirks/negative_quirks/addict.dm:138	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/addict/smoker	post_add	code/datums/quirks/negative_quirks/addict.dm:144		no	-	proc
-proc	/datum/quirk/item_quirk/addict/smoker	process	code/datums/quirks/negative_quirks/addict.dm:157	seconds_per_tick	no	-	proc
-type	/datum/quirk/item_quirk/addict/alcoholic	/datum/quirk/item_quirk/addict	code/datums/quirks/negative_quirks/addict.dm:169	inert	datum_quirk_item_quirk_addict_alcoholic	0	0
-proc	/datum/quirk/item_quirk/addict/alcoholic	New	code/datums/quirks/negative_quirks/addict.dm:192		no	-	proc
-proc	/datum/quirk/item_quirk/addict/alcoholic	add_unique	code/datums/quirks/negative_quirks/addict.dm:198	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/addict/alcoholic	post_add	code/datums/quirks/negative_quirks/addict.dm:205		no	-	proc
-proc	/datum/quirk/item_quirk/addict/alcoholic	remove	code/datums/quirks/negative_quirks/addict.dm:221		no	-	proc
-proc	/datum/quirk/item_quirk/addict/alcoholic	check_brandy	code/datums/quirks/negative_quirks/addict.dm:224	source,booze,seconds_per_tick,metabolization_rate	no	-	proc root
-type	/datum/quirk/item_quirk/allergic	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/allergic.dm:27	inert	datum_quirk_item_quirk_allergic	0	0
-proc	/datum/quirk/item_quirk/allergic	add	code/datums/quirks/negative_quirks/allergic.dm:41	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/allergic	add_unique	code/datums/quirks/negative_quirks/allergic.dm:54	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/allergic	remove	code/datums/quirks/negative_quirks/allergic.dm:60		no	-	proc
-proc	/datum/quirk/item_quirk/allergic	post_add	code/datums/quirks/negative_quirks/allergic.dm:63		no	-	proc
-proc	/datum/quirk/item_quirk/allergic	block_metab	code/datums/quirks/negative_quirks/allergic.dm:67	source,chem,seconds_per_tick,metabolization_ratio	no	-	proc root
+type	/datum/quirk/item_quirk/addict	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/addict.dm:2	live	datum_quirk_item_quirk_addict	1	0
+proc	/datum/quirk/item_quirk/addict	add	code/datums/quirks/negative_quirks/addict.dm:19	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/addict	add_unique	code/datums/quirks/negative_quirks/addict.dm:30	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/addict	process	code/datums/quirks/negative_quirks/addict.dm:66	seconds_per_tick	yes	full	proc
+proc	/datum/quirk/item_quirk/addict	remove	code/datums/quirks/negative_quirks/addict.dm:105		yes	full	proc
+type	/datum/quirk/item_quirk/addict/junkie	/datum/quirk/item_quirk/addict	code/datums/quirks/negative_quirks/addict.dm:84	live	datum_quirk_item_quirk_addict_junkie	1	0
+proc	/datum/quirk/item_quirk/addict/junkie	add_to_holder	code/datums/quirks/negative_quirks/addict.dm:98	new_holder,quirk_transfer,client_source,unique,announce	yes	full	proc
+type	/datum/quirk/item_quirk/addict/smoker	/datum/quirk/item_quirk/addict	code/datums/quirks/negative_quirks/addict.dm:111	live	datum_quirk_item_quirk_addict_smoker	1	0
+proc	/datum/quirk/item_quirk/addict/smoker	New	code/datums/quirks/negative_quirks/addict.dm:134		yes	full	proc
+proc	/datum/quirk/item_quirk/addict/smoker	add_unique	code/datums/quirks/negative_quirks/addict.dm:138	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/addict/smoker	post_add	code/datums/quirks/negative_quirks/addict.dm:144		yes	full	proc
+proc	/datum/quirk/item_quirk/addict/smoker	process	code/datums/quirks/negative_quirks/addict.dm:157	seconds_per_tick	yes	full	proc
+type	/datum/quirk/item_quirk/addict/alcoholic	/datum/quirk/item_quirk/addict	code/datums/quirks/negative_quirks/addict.dm:169	live	datum_quirk_item_quirk_addict_alcoholic	1	0
+proc	/datum/quirk/item_quirk/addict/alcoholic	New	code/datums/quirks/negative_quirks/addict.dm:192		yes	full	proc
+proc	/datum/quirk/item_quirk/addict/alcoholic	add_unique	code/datums/quirks/negative_quirks/addict.dm:198	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/addict/alcoholic	post_add	code/datums/quirks/negative_quirks/addict.dm:205		yes	full	proc
+proc	/datum/quirk/item_quirk/addict/alcoholic	remove	code/datums/quirks/negative_quirks/addict.dm:221		yes	full	proc
+proc	/datum/quirk/item_quirk/addict/alcoholic	check_brandy	code/datums/quirks/negative_quirks/addict.dm:224	source,booze,seconds_per_tick,metabolization_rate	yes	full	proc root
+type	/datum/quirk/item_quirk/allergic	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/allergic.dm:27	live	datum_quirk_item_quirk_allergic	1	0
+proc	/datum/quirk/item_quirk/allergic	add	code/datums/quirks/negative_quirks/allergic.dm:41	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/allergic	add_unique	code/datums/quirks/negative_quirks/allergic.dm:54	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/allergic	remove	code/datums/quirks/negative_quirks/allergic.dm:60		yes	full	proc
+proc	/datum/quirk/item_quirk/allergic	post_add	code/datums/quirks/negative_quirks/allergic.dm:63		yes	full	proc
+proc	/datum/quirk/item_quirk/allergic	block_metab	code/datums/quirks/negative_quirks/allergic.dm:67	source,chem,seconds_per_tick,metabolization_ratio	yes	full	proc root
 type	/datum/quirk/item_quirk/anosmia	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/anosmia.dm:2	live	datum_quirk_item_quirk_anosmia	0	0
-type	/datum/quirk/item_quirk/asthma	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/asthma.dm:2	inert	datum_quirk_item_quirk_asthma	0	0
-proc	/datum/quirk/item_quirk/asthma	add	code/datums/quirks/negative_quirks/asthma.dm:62	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/asthma	add_unique	code/datums/quirks/negative_quirks/asthma.dm:69	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/asthma	remove	code/datums/quirks/negative_quirks/asthma.dm:77		no	-	proc
-proc	/datum/quirk/item_quirk/asthma	on_life	code/datums/quirks/negative_quirks/asthma.dm:83	source,seconds_per_tick	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	do_asthma_attack	code/datums/quirks/negative_quirks/asthma.dm:120		no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	adjust_inflammation	code/datums/quirks/negative_quirks/asthma.dm:131	amount,silent	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	adjust_albuterol_levels	code/datums/quirks/negative_quirks/asthma.dm:154	adjustment	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	get_pressure_mult	code/datums/quirks/negative_quirks/asthma.dm:166		no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	do_inflammation_change_feedback	code/datums/quirks/negative_quirks/asthma.dm:172	difference	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	get_lung_health_mult	code/datums/quirks/negative_quirks/asthma.dm:187		no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	holder_exposed_to_smoke	code/datums/quirks/negative_quirks/asthma.dm:197	signal_source,seconds_per_tick	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	organ_removed	code/datums/quirks/negative_quirks/asthma.dm:203	signal_source,removed	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	exposed_to_reagents	code/datums/quirks/negative_quirks/asthma.dm:210	source,reagents,source_reagents,methods,show_message	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	attack_deleting	code/datums/quirks/negative_quirks/asthma.dm:227	signal_source	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	on_full_heal	code/datums/quirks/negative_quirks/asthma.dm:236	signal_source,heal_flags	no	-	proc root
-proc	/datum/quirk/item_quirk/asthma	reset_asthma	code/datums/quirks/negative_quirks/asthma.dm:243		no	-	proc root
-type	/datum/quirk/item_quirk/blindness	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/blindness.dm:2	inert	datum_quirk_item_quirk_blindness	0	0
-proc	/datum/quirk/item_quirk/blindness	add_unique	code/datums/quirks/negative_quirks/blindness.dm:17	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/blindness	is_species_appropriate	code/datums/quirks/negative_quirks/blindness.dm:23	mob_species	no	-	proc
-proc	/datum/quirk/item_quirk/blindness	add	code/datums/quirks/negative_quirks/blindness.dm:28	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/blindness	remove	code/datums/quirks/negative_quirks/blindness.dm:31		no	-	proc
-type	/datum/quirk/item_quirk/brainproblems	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/brain_problems.dm:7	inert	datum_quirk_item_quirk_brainproblems	0	0
-proc	/datum/quirk/item_quirk/brainproblems	add_unique	code/datums/quirks/negative_quirks/brain_problems.dm:23	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/brainproblems	is_species_appropriate	code/datums/quirks/negative_quirks/brain_problems.dm:36	mob_species	no	-	proc
-proc	/datum/quirk/item_quirk/brainproblems	process	code/datums/quirks/negative_quirks/brain_problems.dm:41	seconds_per_tick	no	-	proc
-type	/datum/quirk/item_quirk/chronic_illness	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/chronic_illness.dm:2	inert	datum_quirk_item_quirk_chronic_illness	0	0
-proc	/datum/quirk/item_quirk/chronic_illness	add	code/datums/quirks/negative_quirks/chronic_illness.dm:12	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/chronic_illness	add_unique	code/datums/quirks/negative_quirks/chronic_illness.dm:16	client_source	no	-	proc
-type	/datum/quirk/item_quirk/deafness	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/deafness.dm:2	inert	datum_quirk_item_quirk_deafness	0	0
-proc	/datum/quirk/item_quirk/deafness	add_unique	code/datums/quirks/negative_quirks/deafness.dm:13	client_source	no	-	proc
-type	/datum/quirk/item_quirk/family_heirloom	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/family_heirloom.dm:2	inert	datum_quirk_item_quirk_family_heirloom	0	0
-proc	/datum/quirk/item_quirk/family_heirloom	add_unique	code/datums/quirks/negative_quirks/family_heirloom.dm:13	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/family_heirloom	post_add	code/datums/quirks/negative_quirks/family_heirloom.dm:46		no	-	proc
-proc	/datum/quirk/item_quirk/family_heirloom	process	code/datums/quirks/negative_quirks/family_heirloom.dm:59		no	-	proc
-proc	/datum/quirk/item_quirk/family_heirloom	remove	code/datums/quirks/negative_quirks/family_heirloom.dm:69		no	-	proc
-type	/datum/quirk/item_quirk/fluoride_stare	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/fluoride_stare.dm:2	inert	datum_quirk_item_quirk_fluoride_stare	0	0
-proc	/datum/quirk/item_quirk/fluoride_stare	is_species_appropriate	code/datums/quirks/negative_quirks/fluoride_stare.dm:12	mob_species	no	-	proc
-proc	/datum/quirk/item_quirk/fluoride_stare	add_unique	code/datums/quirks/negative_quirks/fluoride_stare.dm:17	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/fluoride_stare	add	code/datums/quirks/negative_quirks/fluoride_stare.dm:33	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/fluoride_stare	remove	code/datums/quirks/negative_quirks/fluoride_stare.dm:37		no	-	proc
-type	/datum/quirk/item_quirk/food_allergic	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/food_allergy.dm:15	inert	datum_quirk_item_quirk_food_allergic	0	0
-proc	/datum/quirk/item_quirk/food_allergic	add	code/datums/quirks/negative_quirks/food_allergy.dm:31	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/food_allergic	add_unique	code/datums/quirks/negative_quirks/food_allergy.dm:43	client_source	no	-	proc
-type	/datum/quirk/item_quirk/immunodeficiency	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/immunodeficiency.dm:2	inert	datum_quirk_item_quirk_immunodeficiency	0	0
-proc	/datum/quirk/item_quirk/immunodeficiency	add_unique	code/datums/quirks/negative_quirks/immunodeficiency.dm:15	client_source	no	-	proc
-type	/datum/quirk/item_quirk/limper	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/limper.dm:2	inert	datum_quirk_item_quirk_limper	0	0
-proc	/datum/quirk/item_quirk/limper	add_unique	code/datums/quirks/negative_quirks/limper.dm:17	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/limper	add	code/datums/quirks/negative_quirks/limper.dm:24	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/limper	remove	code/datums/quirks/negative_quirks/limper.dm:27	client_source	no	-	proc
-type	/datum/quirk/item_quirk/narcolepsy	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/narcolepsy.dm:2	inert	datum_quirk_item_quirk_narcolepsy	0	0
-proc	/datum/quirk/item_quirk/narcolepsy	add	code/datums/quirks/negative_quirks/narcolepsy.dm:14	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/narcolepsy	add_unique	code/datums/quirks/negative_quirks/narcolepsy.dm:18	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/narcolepsy	remove	code/datums/quirks/negative_quirks/narcolepsy.dm:31		no	-	proc
-type	/datum/quirk/item_quirk/nearsighted	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/nearsighted.dm:2	inert	datum_quirk_item_quirk_nearsighted	0	0
-proc	/datum/quirk/item_quirk/nearsighted	is_species_appropriate	code/datums/quirks/negative_quirks/nearsighted.dm:17	mob_species	no	-	proc
-proc	/datum/quirk/item_quirk/nearsighted	add_unique	code/datums/quirks/negative_quirks/nearsighted.dm:22	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/nearsighted	add	code/datums/quirks/negative_quirks/nearsighted.dm:35	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/nearsighted	remove	code/datums/quirks/negative_quirks/nearsighted.dm:38		no	-	proc
-type	/datum/quirk/item_quirk/scarred_eye	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/scarred_eye.dm:2	inert	datum_quirk_item_quirk_scarred_eye	0	0
-proc	/datum/quirk/item_quirk/scarred_eye	add_unique	code/datums/quirks/negative_quirks/scarred_eye.dm:17	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/scarred_eye	add	code/datums/quirks/negative_quirks/scarred_eye.dm:36	client_source	no	-	proc
-proc	/datum/quirk/item_quirk/scarred_eye	remove	code/datums/quirks/negative_quirks/scarred_eye.dm:58		no	-	proc
+type	/datum/quirk/item_quirk/asthma	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/asthma.dm:2	live	datum_quirk_item_quirk_asthma	1	0
+proc	/datum/quirk/item_quirk/asthma	add	code/datums/quirks/negative_quirks/asthma.dm:62	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/asthma	add_unique	code/datums/quirks/negative_quirks/asthma.dm:69	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/asthma	remove	code/datums/quirks/negative_quirks/asthma.dm:77		yes	full	proc
+proc	/datum/quirk/item_quirk/asthma	on_life	code/datums/quirks/negative_quirks/asthma.dm:83	source,seconds_per_tick	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	do_asthma_attack	code/datums/quirks/negative_quirks/asthma.dm:120		yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	adjust_inflammation	code/datums/quirks/negative_quirks/asthma.dm:131	amount,silent	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	adjust_albuterol_levels	code/datums/quirks/negative_quirks/asthma.dm:154	adjustment	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	get_pressure_mult	code/datums/quirks/negative_quirks/asthma.dm:166		yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	do_inflammation_change_feedback	code/datums/quirks/negative_quirks/asthma.dm:172	difference	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	get_lung_health_mult	code/datums/quirks/negative_quirks/asthma.dm:187		yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	holder_exposed_to_smoke	code/datums/quirks/negative_quirks/asthma.dm:197	signal_source,seconds_per_tick	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	organ_removed	code/datums/quirks/negative_quirks/asthma.dm:203	signal_source,removed	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	exposed_to_reagents	code/datums/quirks/negative_quirks/asthma.dm:210	source,reagents,source_reagents,methods,show_message	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	attack_deleting	code/datums/quirks/negative_quirks/asthma.dm:227	signal_source	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	on_full_heal	code/datums/quirks/negative_quirks/asthma.dm:236	signal_source,heal_flags	yes	full	proc root
+proc	/datum/quirk/item_quirk/asthma	reset_asthma	code/datums/quirks/negative_quirks/asthma.dm:243		yes	full	proc root
+type	/datum/quirk/item_quirk/blindness	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/blindness.dm:2	live	datum_quirk_item_quirk_blindness	1	0
+proc	/datum/quirk/item_quirk/blindness	add_unique	code/datums/quirks/negative_quirks/blindness.dm:17	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/blindness	is_species_appropriate	code/datums/quirks/negative_quirks/blindness.dm:23	mob_species	yes	full	proc
+proc	/datum/quirk/item_quirk/blindness	add	code/datums/quirks/negative_quirks/blindness.dm:28	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/blindness	remove	code/datums/quirks/negative_quirks/blindness.dm:31		yes	full	proc
+type	/datum/quirk/item_quirk/brainproblems	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/brain_problems.dm:7	live	datum_quirk_item_quirk_brainproblems	1	0
+proc	/datum/quirk/item_quirk/brainproblems	add_unique	code/datums/quirks/negative_quirks/brain_problems.dm:23	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/brainproblems	is_species_appropriate	code/datums/quirks/negative_quirks/brain_problems.dm:36	mob_species	yes	full	proc
+proc	/datum/quirk/item_quirk/brainproblems	process	code/datums/quirks/negative_quirks/brain_problems.dm:41	seconds_per_tick	yes	full	proc
+type	/datum/quirk/item_quirk/chronic_illness	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/chronic_illness.dm:2	live	datum_quirk_item_quirk_chronic_illness	1	0
+proc	/datum/quirk/item_quirk/chronic_illness	add	code/datums/quirks/negative_quirks/chronic_illness.dm:12	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/chronic_illness	add_unique	code/datums/quirks/negative_quirks/chronic_illness.dm:16	client_source	yes	full	proc
+type	/datum/quirk/item_quirk/deafness	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/deafness.dm:2	live	datum_quirk_item_quirk_deafness	1	0
+proc	/datum/quirk/item_quirk/deafness	add_unique	code/datums/quirks/negative_quirks/deafness.dm:13	client_source	yes	full	proc
+type	/datum/quirk/item_quirk/family_heirloom	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/family_heirloom.dm:2	live	datum_quirk_item_quirk_family_heirloom	1	0
+proc	/datum/quirk/item_quirk/family_heirloom	add_unique	code/datums/quirks/negative_quirks/family_heirloom.dm:13	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/family_heirloom	post_add	code/datums/quirks/negative_quirks/family_heirloom.dm:46		yes	full	proc
+proc	/datum/quirk/item_quirk/family_heirloom	process	code/datums/quirks/negative_quirks/family_heirloom.dm:59		yes	full	proc
+proc	/datum/quirk/item_quirk/family_heirloom	remove	code/datums/quirks/negative_quirks/family_heirloom.dm:69		yes	full	proc
+type	/datum/quirk/item_quirk/fluoride_stare	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/fluoride_stare.dm:2	live	datum_quirk_item_quirk_fluoride_stare	1	0
+proc	/datum/quirk/item_quirk/fluoride_stare	is_species_appropriate	code/datums/quirks/negative_quirks/fluoride_stare.dm:12	mob_species	yes	full	proc
+proc	/datum/quirk/item_quirk/fluoride_stare	add_unique	code/datums/quirks/negative_quirks/fluoride_stare.dm:17	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/fluoride_stare	add	code/datums/quirks/negative_quirks/fluoride_stare.dm:33	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/fluoride_stare	remove	code/datums/quirks/negative_quirks/fluoride_stare.dm:37		yes	full	proc
+type	/datum/quirk/item_quirk/food_allergic	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/food_allergy.dm:15	live	datum_quirk_item_quirk_food_allergic	1	0
+proc	/datum/quirk/item_quirk/food_allergic	add	code/datums/quirks/negative_quirks/food_allergy.dm:31	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/food_allergic	add_unique	code/datums/quirks/negative_quirks/food_allergy.dm:43	client_source	yes	full	proc
+type	/datum/quirk/item_quirk/immunodeficiency	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/immunodeficiency.dm:2	live	datum_quirk_item_quirk_immunodeficiency	1	0
+proc	/datum/quirk/item_quirk/immunodeficiency	add_unique	code/datums/quirks/negative_quirks/immunodeficiency.dm:15	client_source	yes	full	proc
+type	/datum/quirk/item_quirk/limper	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/limper.dm:2	live	datum_quirk_item_quirk_limper	1	0
+proc	/datum/quirk/item_quirk/limper	add_unique	code/datums/quirks/negative_quirks/limper.dm:17	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/limper	add	code/datums/quirks/negative_quirks/limper.dm:24	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/limper	remove	code/datums/quirks/negative_quirks/limper.dm:27	client_source	yes	full	proc
+type	/datum/quirk/item_quirk/narcolepsy	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/narcolepsy.dm:2	live	datum_quirk_item_quirk_narcolepsy	1	0
+proc	/datum/quirk/item_quirk/narcolepsy	add	code/datums/quirks/negative_quirks/narcolepsy.dm:14	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/narcolepsy	add_unique	code/datums/quirks/negative_quirks/narcolepsy.dm:18	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/narcolepsy	remove	code/datums/quirks/negative_quirks/narcolepsy.dm:31		yes	full	proc
+type	/datum/quirk/item_quirk/nearsighted	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/nearsighted.dm:2	live	datum_quirk_item_quirk_nearsighted	1	0
+proc	/datum/quirk/item_quirk/nearsighted	is_species_appropriate	code/datums/quirks/negative_quirks/nearsighted.dm:17	mob_species	yes	full	proc
+proc	/datum/quirk/item_quirk/nearsighted	add_unique	code/datums/quirks/negative_quirks/nearsighted.dm:22	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/nearsighted	add	code/datums/quirks/negative_quirks/nearsighted.dm:35	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/nearsighted	remove	code/datums/quirks/negative_quirks/nearsighted.dm:38		yes	full	proc
+type	/datum/quirk/item_quirk/scarred_eye	/datum/quirk/item_quirk	code/datums/quirks/negative_quirks/scarred_eye.dm:2	live	datum_quirk_item_quirk_scarred_eye	1	0
+proc	/datum/quirk/item_quirk/scarred_eye	add_unique	code/datums/quirks/negative_quirks/scarred_eye.dm:17	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/scarred_eye	add	code/datums/quirks/negative_quirks/scarred_eye.dm:36	client_source	yes	full	proc
+proc	/datum/quirk/item_quirk/scarred_eye	remove	code/datums/quirks/negative_quirks/scarred_eye.dm:58		yes	full	proc
 type	/datum/quirk/item_quirk/bald	/datum/quirk/item_quirk	code/datums/quirks/neutral_quirks/bald.dm:2	live	datum_quirk_item_quirk_bald	1	0
 proc	/datum/quirk/item_quirk/bald	add	code/datums/quirks/neutral_quirks/bald.dm:15	client_source	yes	full	proc
 proc	/datum/quirk/item_quirk/bald	add_unique	code/datums/quirks/neutral_quirks/bald.dm:22	client_source	yes	full	proc
@@ -29442,49 +29442,49 @@ proc	/datum/quirk/item_quirk/signer	add_unique	code/datums/quirks/positive_quirk
 proc	/datum/quirk/item_quirk/signer	remove	code/datums/quirks/positive_quirks/signer.dm:19		yes	full	proc
 type	/datum/quirk/item_quirk/tagger	/datum/quirk/item_quirk	code/datums/quirks/positive_quirks/tagger.dm:2	live	datum_quirk_item_quirk_tagger	1	0
 proc	/datum/quirk/item_quirk/tagger	add_unique	code/datums/quirks/positive_quirks/tagger.dm:21	client_source	yes	full	proc
-type	/datum/quirk/all_nighter	/datum/quirk	code/datums/quirks/negative_quirks/all_nighter.dm:4	inert	datum_quirk_all_nighter	0	0
-proc	/datum/quirk/all_nighter	add	code/datums/quirks/negative_quirks/all_nighter.dm:32	client_source	no	-	proc
-proc	/datum/quirk/all_nighter	remove	code/datums/quirks/negative_quirks/all_nighter.dm:38	client_source	no	-	proc
-proc	/datum/quirk/all_nighter	on_removed_limb	code/datums/quirks/negative_quirks/all_nighter.dm:45	source,removed_limb,special,dismembered	no	-	proc root
-proc	/datum/quirk/all_nighter	add_bags	code/datums/quirks/negative_quirks/all_nighter.dm:52		no	-	proc root
-proc	/datum/quirk/all_nighter	remove_bags	code/datums/quirks/negative_quirks/all_nighter.dm:61		no	-	proc root
-proc	/datum/quirk/all_nighter	process	code/datums/quirks/negative_quirks/all_nighter.dm:80	seconds_per_tick	no	-	proc
-type	/datum/quirk/badback	/datum/quirk	code/datums/quirks/negative_quirks/bad_back.dm:2	inert	datum_quirk_badback	0	0
-proc	/datum/quirk/badback	add	code/datums/quirks/negative_quirks/bad_back.dm:14	client_source	no	-	proc
-proc	/datum/quirk/badback	remove	code/datums/quirks/negative_quirks/bad_back.dm:23		no	-	proc
-proc	/datum/quirk/badback	on_equipped_item	code/datums/quirks/negative_quirks/bad_back.dm:32	source,equipped_item,slot	no	-	proc root
-proc	/datum/quirk/badback	on_unequipped_backpack	code/datums/quirks/negative_quirks/bad_back.dm:44	source,force,newloc,no_move,invdrop,silent	no	-	proc root
-type	/datum/quirk/blooddeficiency	/datum/quirk	code/datums/quirks/negative_quirks/blood_deficiency.dm:2	inert	datum_quirk_blooddeficiency	0	0
-proc	/datum/quirk/blooddeficiency	add	code/datums/quirks/negative_quirks/blood_deficiency.dm:14	client_source	no	-	proc
-proc	/datum/quirk/blooddeficiency	remove	code/datums/quirks/negative_quirks/blood_deficiency.dm:23		no	-	proc
-proc	/datum/quirk/blooddeficiency	is_species_appropriate	code/datums/quirks/negative_quirks/blood_deficiency.dm:26	mob_species	no	-	proc
-proc	/datum/quirk/blooddeficiency	lose_blood	code/datums/quirks/negative_quirks/blood_deficiency.dm:34	source,seconds_per_tick	no	-	proc root
-proc	/datum/quirk/blooddeficiency	update_mail	code/datums/quirks/negative_quirks/blood_deficiency.dm:45	human_quirk_holder,new_blood_type,update_cached_blood_dna_info	no	-	proc root
-type	/datum/quirk/body_purist	/datum/quirk	code/datums/quirks/negative_quirks/body_purist.dm:2	inert	datum_quirk_body_purist	0	0
-proc	/datum/quirk/body_purist	add	code/datums/quirks/negative_quirks/body_purist.dm:13	client_source	no	-	proc
-proc	/datum/quirk/body_purist	remove	code/datums/quirks/negative_quirks/body_purist.dm:20		no	-	proc
-proc	/datum/quirk/body_purist	check_cybernetics	code/datums/quirks/negative_quirks/body_purist.dm:29		no	-	proc root
-proc	/datum/quirk/body_purist	update_mood	code/datums/quirks/negative_quirks/body_purist.dm:41		no	-	proc root
-proc	/datum/quirk/body_purist	on_organ_gain	code/datums/quirks/negative_quirks/body_purist.dm:46	source,new_organ,special	no	-	proc root
-proc	/datum/quirk/body_purist	on_organ_lose	code/datums/quirks/negative_quirks/body_purist.dm:52	source,old_organ,special	no	-	proc root
-proc	/datum/quirk/body_purist	on_limb_gain	code/datums/quirks/negative_quirks/body_purist.dm:58	source,new_limb,special	no	-	proc root
-proc	/datum/quirk/body_purist	on_limb_lose	code/datums/quirks/negative_quirks/body_purist.dm:64	source,old_limb,special,dismembered	no	-	proc root
-type	/datum/quirk/claustrophobia	/datum/quirk	code/datums/quirks/negative_quirks/claustrophobia.dm:2	inert	datum_quirk_claustrophobia	0	0
-proc	/datum/quirk/claustrophobia	add	code/datums/quirks/negative_quirks/claustrophobia.dm:13	client_source	no	-	proc
-proc	/datum/quirk/claustrophobia	remove	code/datums/quirks/negative_quirks/claustrophobia.dm:16		no	-	proc
+type	/datum/quirk/all_nighter	/datum/quirk	code/datums/quirks/negative_quirks/all_nighter.dm:4	live	datum_quirk_all_nighter	1	0
+proc	/datum/quirk/all_nighter	add	code/datums/quirks/negative_quirks/all_nighter.dm:32	client_source	yes	full	proc
+proc	/datum/quirk/all_nighter	remove	code/datums/quirks/negative_quirks/all_nighter.dm:38	client_source	yes	full	proc
+proc	/datum/quirk/all_nighter	on_removed_limb	code/datums/quirks/negative_quirks/all_nighter.dm:45	source,removed_limb,special,dismembered	yes	full	proc root
+proc	/datum/quirk/all_nighter	add_bags	code/datums/quirks/negative_quirks/all_nighter.dm:52		yes	full	proc root
+proc	/datum/quirk/all_nighter	remove_bags	code/datums/quirks/negative_quirks/all_nighter.dm:61		yes	full	proc root
+proc	/datum/quirk/all_nighter	process	code/datums/quirks/negative_quirks/all_nighter.dm:80	seconds_per_tick	yes	full	proc
+type	/datum/quirk/badback	/datum/quirk	code/datums/quirks/negative_quirks/bad_back.dm:2	live	datum_quirk_badback	1	0
+proc	/datum/quirk/badback	add	code/datums/quirks/negative_quirks/bad_back.dm:14	client_source	yes	full	proc
+proc	/datum/quirk/badback	remove	code/datums/quirks/negative_quirks/bad_back.dm:23		yes	full	proc
+proc	/datum/quirk/badback	on_equipped_item	code/datums/quirks/negative_quirks/bad_back.dm:32	source,equipped_item,slot	yes	full	proc root
+proc	/datum/quirk/badback	on_unequipped_backpack	code/datums/quirks/negative_quirks/bad_back.dm:44	source,force,newloc,no_move,invdrop,silent	yes	full	proc root
+type	/datum/quirk/blooddeficiency	/datum/quirk	code/datums/quirks/negative_quirks/blood_deficiency.dm:2	live	datum_quirk_blooddeficiency	1	0
+proc	/datum/quirk/blooddeficiency	add	code/datums/quirks/negative_quirks/blood_deficiency.dm:14	client_source	yes	full	proc
+proc	/datum/quirk/blooddeficiency	remove	code/datums/quirks/negative_quirks/blood_deficiency.dm:23		yes	full	proc
+proc	/datum/quirk/blooddeficiency	is_species_appropriate	code/datums/quirks/negative_quirks/blood_deficiency.dm:26	mob_species	yes	full	proc
+proc	/datum/quirk/blooddeficiency	lose_blood	code/datums/quirks/negative_quirks/blood_deficiency.dm:34	source,seconds_per_tick	yes	full	proc root
+proc	/datum/quirk/blooddeficiency	update_mail	code/datums/quirks/negative_quirks/blood_deficiency.dm:45	human_quirk_holder,new_blood_type,update_cached_blood_dna_info	yes	full	proc root
+type	/datum/quirk/body_purist	/datum/quirk	code/datums/quirks/negative_quirks/body_purist.dm:2	live	datum_quirk_body_purist	1	0
+proc	/datum/quirk/body_purist	add	code/datums/quirks/negative_quirks/body_purist.dm:13	client_source	yes	full	proc
+proc	/datum/quirk/body_purist	remove	code/datums/quirks/negative_quirks/body_purist.dm:20		yes	full	proc
+proc	/datum/quirk/body_purist	check_cybernetics	code/datums/quirks/negative_quirks/body_purist.dm:29		yes	full	proc root
+proc	/datum/quirk/body_purist	update_mood	code/datums/quirks/negative_quirks/body_purist.dm:41		yes	full	proc root
+proc	/datum/quirk/body_purist	on_organ_gain	code/datums/quirks/negative_quirks/body_purist.dm:46	source,new_organ,special	yes	full	proc root
+proc	/datum/quirk/body_purist	on_organ_lose	code/datums/quirks/negative_quirks/body_purist.dm:52	source,old_organ,special	yes	full	proc root
+proc	/datum/quirk/body_purist	on_limb_gain	code/datums/quirks/negative_quirks/body_purist.dm:58	source,new_limb,special	yes	full	proc root
+proc	/datum/quirk/body_purist	on_limb_lose	code/datums/quirks/negative_quirks/body_purist.dm:64	source,old_limb,special,dismembered	yes	full	proc root
+type	/datum/quirk/claustrophobia	/datum/quirk	code/datums/quirks/negative_quirks/claustrophobia.dm:2	live	datum_quirk_claustrophobia	1	0
+proc	/datum/quirk/claustrophobia	add	code/datums/quirks/negative_quirks/claustrophobia.dm:13	client_source	yes	full	proc
+proc	/datum/quirk/claustrophobia	remove	code/datums/quirks/negative_quirks/claustrophobia.dm:16		yes	full	proc
 type	/datum/quirk/clumsy	/datum/quirk	code/datums/quirks/negative_quirks/clumsy.dm:2	live	datum_quirk_clumsy	0	0
-type	/datum/quirk/csl	/datum/quirk	code/datums/quirks/negative_quirks/csl.dm:2	inert	datum_quirk_csl	0	0
-proc	/datum/quirk/csl	add	code/datums/quirks/negative_quirks/csl.dm:15	client_source	no	-	proc
-proc	/datum/quirk/csl	remove	code/datums/quirks/negative_quirks/csl.dm:26		no	-	proc
-proc	/datum/quirk/csl	get_native_language	code/datums/quirks/negative_quirks/csl.dm:45		no	-	proc root
-proc	/datum/quirk/csl	reremove_common	code/datums/quirks/negative_quirks/csl.dm:64		no	-	proc root
-proc	/datum/quirk/csl	translate_parts	code/datums/quirks/negative_quirks/csl.dm:70	source,say_args	no	-	proc root
-type	/datum/quirk/cursed	/datum/quirk	code/datums/quirks/negative_quirks/cursed.dm:2	inert	datum_quirk_cursed	0	0
-proc	/datum/quirk/cursed	add	code/datums/quirks/negative_quirks/cursed.dm:12	client_source	no	-	proc
-proc	/datum/quirk/cursed	on_death	code/datums/quirks/negative_quirks/cursed.dm:22	omen	no	-	proc root
-type	/datum/quirk/depression	/datum/quirk	code/datums/quirks/negative_quirks/depression.dm:2	inert	datum_quirk_depression	0	0
-proc	/datum/quirk/depression	process	code/datums/quirks/negative_quirks/depression.dm:14	seconds_per_tick	no	-	proc
-proc	/datum/quirk/depression	remove	code/datums/quirks/negative_quirks/depression.dm:20		no	-	proc
+type	/datum/quirk/csl	/datum/quirk	code/datums/quirks/negative_quirks/csl.dm:2	live	datum_quirk_csl	1	0
+proc	/datum/quirk/csl	add	code/datums/quirks/negative_quirks/csl.dm:15	client_source	yes	full	proc
+proc	/datum/quirk/csl	remove	code/datums/quirks/negative_quirks/csl.dm:26		yes	full	proc
+proc	/datum/quirk/csl	get_native_language	code/datums/quirks/negative_quirks/csl.dm:45		yes	full	proc root
+proc	/datum/quirk/csl	reremove_common	code/datums/quirks/negative_quirks/csl.dm:64		yes	full	proc root
+proc	/datum/quirk/csl	translate_parts	code/datums/quirks/negative_quirks/csl.dm:70	source,say_args	yes	full	proc root
+type	/datum/quirk/cursed	/datum/quirk	code/datums/quirks/negative_quirks/cursed.dm:2	live	datum_quirk_cursed	1	0
+proc	/datum/quirk/cursed	add	code/datums/quirks/negative_quirks/cursed.dm:12	client_source	yes	full	proc
+proc	/datum/quirk/cursed	on_death	code/datums/quirks/negative_quirks/cursed.dm:22	omen	yes	full	proc root
+type	/datum/quirk/depression	/datum/quirk	code/datums/quirks/negative_quirks/depression.dm:2	live	datum_quirk_depression	1	0
+proc	/datum/quirk/depression	process	code/datums/quirks/negative_quirks/depression.dm:14	seconds_per_tick	yes	full	proc
+proc	/datum/quirk/depression	remove	code/datums/quirks/negative_quirks/depression.dm:20		yes	full	proc
 type	/datum/quirk/erratic	/datum/quirk	code/datums/quirks/negative_quirks/erratic.dm:2	inert	datum_quirk_erratic	0	0
 proc	/datum/quirk/erratic	add	code/datums/quirks/negative_quirks/erratic.dm:20	client_source	no	-	proc
 proc	/datum/quirk/erratic	remove	code/datums/quirks/negative_quirks/erratic.dm:24		no	-	proc
@@ -29493,91 +29493,91 @@ proc	/datum/quirk/erratic	randomize_personalities	code/datums/quirks/negative_qu
 proc	/datum/quirk/erratic	replace_personalities	code/datums/quirks/negative_quirks/erratic.dm:53	new_personalities	no	-	proc root
 proc	/datum/quirk/erratic	announce_personality_change	code/datums/quirks/negative_quirks/erratic.dm:57		no	-	proc root
 type	/datum/quirk/frail	/datum/quirk	code/datums/quirks/negative_quirks/frail.dm:2	live	datum_quirk_frail	0	0
-type	/datum/quirk/glass_jaw	/datum/quirk	code/datums/quirks/negative_quirks/glass_jaw.dm:2	inert	datum_quirk_glass_jaw	0	0
-proc	/datum/quirk/glass_jaw	New	code/datums/quirks/negative_quirks/glass_jaw.dm:15		no	-	proc
-proc	/datum/quirk/glass_jaw	add	code/datums/quirks/negative_quirks/glass_jaw.dm:29	client_source	no	-	proc
-proc	/datum/quirk/glass_jaw	remove	code/datums/quirks/negative_quirks/glass_jaw.dm:32		no	-	proc
-proc	/datum/quirk/glass_jaw	punch_out	code/datums/quirks/negative_quirks/glass_jaw.dm:35	source,damage,damagetype,def_zone,blocked,wound_bonus,exposed_wound_bonus,sharpness,attack_direction,attacking_item	no	-	proc root
-type	/datum/quirk/hemiplegic	/datum/quirk	code/datums/quirks/negative_quirks/hemiplegic.dm:2	inert	datum_quirk_hemiplegic	0	0
-proc	/datum/quirk/hemiplegic	add	code/datums/quirks/negative_quirks/hemiplegic.dm:19	client_source	no	-	proc
-proc	/datum/quirk/hemiplegic	remove	code/datums/quirks/negative_quirks/hemiplegic.dm:29		no	-	proc
-type	/datum/quirk/hypersensitive	/datum/quirk	code/datums/quirks/negative_quirks/hypersensitive.dm:2	inert	datum_quirk_hypersensitive	0	0
-proc	/datum/quirk/hypersensitive	add	code/datums/quirks/negative_quirks/hypersensitive.dm:15	client_source	no	-	proc
-proc	/datum/quirk/hypersensitive	remove	code/datums/quirks/negative_quirks/hypersensitive.dm:19		no	-	proc
+type	/datum/quirk/glass_jaw	/datum/quirk	code/datums/quirks/negative_quirks/glass_jaw.dm:2	live	datum_quirk_glass_jaw	1	0
+proc	/datum/quirk/glass_jaw	New	code/datums/quirks/negative_quirks/glass_jaw.dm:15		yes	full	proc
+proc	/datum/quirk/glass_jaw	add	code/datums/quirks/negative_quirks/glass_jaw.dm:29	client_source	yes	full	proc
+proc	/datum/quirk/glass_jaw	remove	code/datums/quirks/negative_quirks/glass_jaw.dm:32		yes	full	proc
+proc	/datum/quirk/glass_jaw	punch_out	code/datums/quirks/negative_quirks/glass_jaw.dm:35	source,damage,damagetype,def_zone,blocked,wound_bonus,exposed_wound_bonus,sharpness,attack_direction,attacking_item	yes	full	proc root
+type	/datum/quirk/hemiplegic	/datum/quirk	code/datums/quirks/negative_quirks/hemiplegic.dm:2	live	datum_quirk_hemiplegic	1	0
+proc	/datum/quirk/hemiplegic	add	code/datums/quirks/negative_quirks/hemiplegic.dm:19	client_source	yes	full	proc
+proc	/datum/quirk/hemiplegic	remove	code/datums/quirks/negative_quirks/hemiplegic.dm:29		yes	full	proc
+type	/datum/quirk/hypersensitive	/datum/quirk	code/datums/quirks/negative_quirks/hypersensitive.dm:2	live	datum_quirk_hypersensitive	1	0
+proc	/datum/quirk/hypersensitive	add	code/datums/quirks/negative_quirks/hypersensitive.dm:15	client_source	yes	full	proc
+proc	/datum/quirk/hypersensitive	remove	code/datums/quirks/negative_quirks/hypersensitive.dm:19		yes	full	proc
 type	/datum/quirk/illiterate	/datum/quirk	code/datums/quirks/negative_quirks/illiterate.dm:2	live	datum_quirk_illiterate	0	0
-type	/datum/quirk/indebted	/datum/quirk	code/datums/quirks/negative_quirks/indebted.dm:2	inert	datum_quirk_indebted	0	0
-proc	/datum/quirk/indebted	add_unique	code/datums/quirks/negative_quirks/indebted.dm:10	client_source	no	-	proc
-proc	/datum/quirk/indebted	on_debt_paid	code/datums/quirks/negative_quirks/indebted.dm:21	source	no	-	proc root
-proc	/datum/quirk/indebted	award_on_login	code/datums/quirks/negative_quirks/indebted.dm:37	source	no	-	proc root
-type	/datum/quirk/insanity	/datum/quirk	code/datums/quirks/negative_quirks/insanity.dm:2	inert	datum_quirk_insanity	0	0
-proc	/datum/quirk/insanity	add	code/datums/quirks/negative_quirks/insanity.dm:16	client_source	no	-	proc
-proc	/datum/quirk/insanity	post_add	code/datums/quirks/negative_quirks/insanity.dm:36		no	-	proc
-proc	/datum/quirk/insanity	remove	code/datums/quirks/negative_quirks/insanity.dm:41		no	-	proc
+type	/datum/quirk/indebted	/datum/quirk	code/datums/quirks/negative_quirks/indebted.dm:2	live	datum_quirk_indebted	1	0
+proc	/datum/quirk/indebted	add_unique	code/datums/quirks/negative_quirks/indebted.dm:10	client_source	yes	full	proc
+proc	/datum/quirk/indebted	on_debt_paid	code/datums/quirks/negative_quirks/indebted.dm:21	source	yes	full	proc root
+proc	/datum/quirk/indebted	award_on_login	code/datums/quirks/negative_quirks/indebted.dm:37	source	yes	full	proc root
+type	/datum/quirk/insanity	/datum/quirk	code/datums/quirks/negative_quirks/insanity.dm:2	live	datum_quirk_insanity	1	0
+proc	/datum/quirk/insanity	add	code/datums/quirks/negative_quirks/insanity.dm:16	client_source	yes	full	proc
+proc	/datum/quirk/insanity	post_add	code/datums/quirks/negative_quirks/insanity.dm:36		yes	full	proc
+proc	/datum/quirk/insanity	remove	code/datums/quirks/negative_quirks/insanity.dm:41		yes	full	proc
 type	/datum/quirk/light_drinker	/datum/quirk	code/datums/quirks/negative_quirks/light_drinker.dm:2	live	datum_quirk_light_drinker	0	0
-type	/datum/quirk/monophobia	/datum/quirk	code/datums/quirks/negative_quirks/monophobia.dm:2	inert	datum_quirk_monophobia	0	0
-proc	/datum/quirk/monophobia	add	code/datums/quirks/negative_quirks/monophobia.dm:10	client_source	no	-	proc
-proc	/datum/quirk/monophobia	remove	code/datums/quirks/negative_quirks/monophobia.dm:14		no	-	proc
+type	/datum/quirk/monophobia	/datum/quirk	code/datums/quirks/negative_quirks/monophobia.dm:2	live	datum_quirk_monophobia	1	0
+proc	/datum/quirk/monophobia	add	code/datums/quirks/negative_quirks/monophobia.dm:10	client_source	yes	full	proc
+proc	/datum/quirk/monophobia	remove	code/datums/quirks/negative_quirks/monophobia.dm:14		yes	full	proc
 type	/datum/quirk/mute	/datum/quirk	code/datums/quirks/negative_quirks/mute.dm:2	live	datum_quirk_mute	0	0
 type	/datum/quirk/nonviolent	/datum/quirk	code/datums/quirks/negative_quirks/non_violent.dm:2	live	datum_quirk_nonviolent	0	0
-type	/datum/quirk/numb	/datum/quirk	code/datums/quirks/negative_quirks/numb.dm:2	inert	datum_quirk_numb	0	0
-proc	/datum/quirk/numb	add	code/datums/quirks/negative_quirks/numb.dm:13	client_source	no	-	proc
-proc	/datum/quirk/numb	remove	code/datums/quirks/negative_quirks/numb.dm:17	client_source	no	-	proc
-type	/datum/quirk/nyctophobia	/datum/quirk	code/datums/quirks/negative_quirks/nyctophobia.dm:2	inert	datum_quirk_nyctophobia	0	0
-proc	/datum/quirk/nyctophobia	add	code/datums/quirks/negative_quirks/nyctophobia.dm:14	client_source	no	-	proc
-proc	/datum/quirk/nyctophobia	remove	code/datums/quirks/negative_quirks/nyctophobia.dm:17		no	-	proc
+type	/datum/quirk/numb	/datum/quirk	code/datums/quirks/negative_quirks/numb.dm:2	live	datum_quirk_numb	1	0
+proc	/datum/quirk/numb	add	code/datums/quirks/negative_quirks/numb.dm:13	client_source	yes	full	proc
+proc	/datum/quirk/numb	remove	code/datums/quirks/negative_quirks/numb.dm:17	client_source	yes	full	proc
+type	/datum/quirk/nyctophobia	/datum/quirk	code/datums/quirks/negative_quirks/nyctophobia.dm:2	live	datum_quirk_nyctophobia	1	0
+proc	/datum/quirk/nyctophobia	add	code/datums/quirks/negative_quirks/nyctophobia.dm:14	client_source	yes	full	proc
+proc	/datum/quirk/nyctophobia	remove	code/datums/quirks/negative_quirks/nyctophobia.dm:17		yes	full	proc
 type	/datum/quirk/in_over_your_head	/datum/quirk	code/datums/quirks/negative_quirks/overconfident.dm:2	live	datum_quirk_in_over_your_head	0	0
-type	/datum/quirk/paraplegic	/datum/quirk	code/datums/quirks/negative_quirks/paraplegic.dm:2	inert	datum_quirk_paraplegic	0	0
-proc	/datum/quirk/paraplegic	add_unique	code/datums/quirks/negative_quirks/paraplegic.dm:16	client_source	no	-	proc
-proc	/datum/quirk/paraplegic	delete_legs	code/datums/quirks/negative_quirks/paraplegic.dm:29	human_holder	no	-	proc root
-proc	/datum/quirk/paraplegic	add	code/datums/quirks/negative_quirks/paraplegic.dm:34	client_source	no	-	proc
-proc	/datum/quirk/paraplegic	remove	code/datums/quirks/negative_quirks/paraplegic.dm:38		no	-	proc
-proc	/datum/quirk/paraplegic	is_species_appropriate	code/datums/quirks/negative_quirks/paraplegic.dm:42	mob_species	no	-	proc
-type	/datum/quirk/photophobia	/datum/quirk	code/datums/quirks/negative_quirks/photophobia.dm:4	inert	datum_quirk_photophobia	0	0
-proc	/datum/quirk/photophobia	add	code/datums/quirks/negative_quirks/photophobia.dm:20	client_source	no	-	proc
-proc	/datum/quirk/photophobia	remove	code/datums/quirks/negative_quirks/photophobia.dm:26		no	-	proc
-proc	/datum/quirk/photophobia	check_eyes	code/datums/quirks/negative_quirks/photophobia.dm:36	source,sensitive_eyes	no	-	proc root
-proc	/datum/quirk/photophobia	update_eyes	code/datums/quirks/negative_quirks/photophobia.dm:42	target_eyes	no	-	proc root
-proc	/datum/quirk/photophobia	restore_eyes	code/datums/quirks/negative_quirks/photophobia.dm:47	source,normal_eyes	no	-	proc root
-proc	/datum/quirk/photophobia	on_holder_moved	code/datums/quirks/negative_quirks/photophobia.dm:53	source,old_loc,dir,forced	no	-	proc root
-type	/datum/quirk/poor_aim	/datum/quirk	code/datums/quirks/negative_quirks/poor_aim.dm:2	inert	datum_quirk_poor_aim	0	0
-proc	/datum/quirk/poor_aim	add	code/datums/quirks/negative_quirks/poor_aim.dm:10	client_source	no	-	proc
-proc	/datum/quirk/poor_aim	remove	code/datums/quirks/negative_quirks/poor_aim.dm:13	client_source	no	-	proc
-proc	/datum/quirk/poor_aim	on_mob_fired_gun	code/datums/quirks/negative_quirks/poor_aim.dm:16	user,gun_fired,target,params,zone_override,bonus_spread_values	no	-	proc root
-type	/datum/quirk/prosopagnosia	/datum/quirk	code/datums/quirks/negative_quirks/prosopagnosia.dm:2	inert	datum_quirk_prosopagnosia	0	0
-proc	/datum/quirk/prosopagnosia	add	code/datums/quirks/negative_quirks/prosopagnosia.dm:13	client_source	no	-	proc
-proc	/datum/quirk/prosopagnosia	remove	code/datums/quirks/negative_quirks/prosopagnosia.dm:17		no	-	proc
-type	/datum/quirk/prosthetic_limb	/datum/quirk	code/datums/quirks/negative_quirks/prosthetic_limb.dm:2	inert	datum_quirk_prosthetic_limb	0	0
-proc	/datum/quirk/prosthetic_limb	add_unique	code/datums/quirks/negative_quirks/prosthetic_limb.dm:19	client_source	no	-	proc
-proc	/datum/quirk/prosthetic_limb	post_add	code/datums/quirks/negative_quirks/prosthetic_limb.dm:32		no	-	proc
-proc	/datum/quirk/prosthetic_limb	remove	code/datums/quirks/negative_quirks/prosthetic_limb.dm:36		no	-	proc
-type	/datum/quirk/prosthetic_organ	/datum/quirk	code/datums/quirks/negative_quirks/prosthetic_organ.dm:2	inert	datum_quirk_prosthetic_organ	0	0
-proc	/datum/quirk/prosthetic_organ	add_unique	code/datums/quirks/negative_quirks/prosthetic_organ.dm:19	client_source	no	-	proc
-proc	/datum/quirk/prosthetic_organ	post_add	code/datums/quirks/negative_quirks/prosthetic_organ.dm:67		no	-	proc
-proc	/datum/quirk/prosthetic_organ	remove	code/datums/quirks/negative_quirks/prosthetic_organ.dm:71		no	-	proc
+type	/datum/quirk/paraplegic	/datum/quirk	code/datums/quirks/negative_quirks/paraplegic.dm:2	live	datum_quirk_paraplegic	1	0
+proc	/datum/quirk/paraplegic	add_unique	code/datums/quirks/negative_quirks/paraplegic.dm:16	client_source	yes	full	proc
+proc	/datum/quirk/paraplegic	delete_legs	code/datums/quirks/negative_quirks/paraplegic.dm:29	human_holder	yes	full	proc root
+proc	/datum/quirk/paraplegic	add	code/datums/quirks/negative_quirks/paraplegic.dm:34	client_source	yes	full	proc
+proc	/datum/quirk/paraplegic	remove	code/datums/quirks/negative_quirks/paraplegic.dm:38		yes	full	proc
+proc	/datum/quirk/paraplegic	is_species_appropriate	code/datums/quirks/negative_quirks/paraplegic.dm:42	mob_species	yes	full	proc
+type	/datum/quirk/photophobia	/datum/quirk	code/datums/quirks/negative_quirks/photophobia.dm:4	live	datum_quirk_photophobia	1	0
+proc	/datum/quirk/photophobia	add	code/datums/quirks/negative_quirks/photophobia.dm:20	client_source	yes	full	proc
+proc	/datum/quirk/photophobia	remove	code/datums/quirks/negative_quirks/photophobia.dm:26		yes	full	proc
+proc	/datum/quirk/photophobia	check_eyes	code/datums/quirks/negative_quirks/photophobia.dm:36	source,sensitive_eyes	yes	full	proc root
+proc	/datum/quirk/photophobia	update_eyes	code/datums/quirks/negative_quirks/photophobia.dm:42	target_eyes	yes	full	proc root
+proc	/datum/quirk/photophobia	restore_eyes	code/datums/quirks/negative_quirks/photophobia.dm:47	source,normal_eyes	yes	full	proc root
+proc	/datum/quirk/photophobia	on_holder_moved	code/datums/quirks/negative_quirks/photophobia.dm:53	source,old_loc,dir,forced	yes	full	proc root
+type	/datum/quirk/poor_aim	/datum/quirk	code/datums/quirks/negative_quirks/poor_aim.dm:2	live	datum_quirk_poor_aim	1	0
+proc	/datum/quirk/poor_aim	add	code/datums/quirks/negative_quirks/poor_aim.dm:10	client_source	yes	full	proc
+proc	/datum/quirk/poor_aim	remove	code/datums/quirks/negative_quirks/poor_aim.dm:13	client_source	yes	full	proc
+proc	/datum/quirk/poor_aim	on_mob_fired_gun	code/datums/quirks/negative_quirks/poor_aim.dm:16	user,gun_fired,target,params,zone_override,bonus_spread_values	yes	full	proc root
+type	/datum/quirk/prosopagnosia	/datum/quirk	code/datums/quirks/negative_quirks/prosopagnosia.dm:2	live	datum_quirk_prosopagnosia	1	0
+proc	/datum/quirk/prosopagnosia	add	code/datums/quirks/negative_quirks/prosopagnosia.dm:13	client_source	yes	full	proc
+proc	/datum/quirk/prosopagnosia	remove	code/datums/quirks/negative_quirks/prosopagnosia.dm:17		yes	full	proc
+type	/datum/quirk/prosthetic_limb	/datum/quirk	code/datums/quirks/negative_quirks/prosthetic_limb.dm:2	live	datum_quirk_prosthetic_limb	1	0
+proc	/datum/quirk/prosthetic_limb	add_unique	code/datums/quirks/negative_quirks/prosthetic_limb.dm:19	client_source	yes	full	proc
+proc	/datum/quirk/prosthetic_limb	post_add	code/datums/quirks/negative_quirks/prosthetic_limb.dm:32		yes	full	proc
+proc	/datum/quirk/prosthetic_limb	remove	code/datums/quirks/negative_quirks/prosthetic_limb.dm:36		yes	full	proc
+type	/datum/quirk/prosthetic_organ	/datum/quirk	code/datums/quirks/negative_quirks/prosthetic_organ.dm:2	live	datum_quirk_prosthetic_organ	1	0
+proc	/datum/quirk/prosthetic_organ	add_unique	code/datums/quirks/negative_quirks/prosthetic_organ.dm:19	client_source	yes	full	proc
+proc	/datum/quirk/prosthetic_organ	post_add	code/datums/quirks/negative_quirks/prosthetic_organ.dm:67		yes	full	proc
+proc	/datum/quirk/prosthetic_organ	remove	code/datums/quirks/negative_quirks/prosthetic_organ.dm:71		yes	full	proc
 type	/datum/quirk/pushover	/datum/quirk	code/datums/quirks/negative_quirks/pushover.dm:2	live	datum_quirk_pushover	0	0
-type	/datum/quirk/pyrophobia	/datum/quirk	code/datums/quirks/negative_quirks/pyrophobia.dm:2	inert	datum_quirk_pyrophobia	0	0
-proc	/datum/quirk/pyrophobia	add	code/datums/quirks/negative_quirks/pyrophobia.dm:12	client_source	no	-	proc
-proc	/datum/quirk/pyrophobia	remove	code/datums/quirks/negative_quirks/pyrophobia.dm:20		no	-	proc
-type	/datum/quirk/quadruple_amputee	/datum/quirk	code/datums/quirks/negative_quirks/quadruple_amputee.dm:2	inert	datum_quirk_quadruple_amputee	0	0
-proc	/datum/quirk/quadruple_amputee	add_unique	code/datums/quirks/negative_quirks/quadruple_amputee.dm:11	client_source	no	-	proc
-proc	/datum/quirk/quadruple_amputee	post_add	code/datums/quirks/negative_quirks/quadruple_amputee.dm:18		no	-	proc
-proc	/datum/quirk/quadruple_amputee	remove	code/datums/quirks/negative_quirks/quadruple_amputee.dm:22		no	-	proc
-type	/datum/quirk/social_anxiety	/datum/quirk	code/datums/quirks/negative_quirks/social_anxiety.dm:2	inert	datum_quirk_social_anxiety	0	0
-proc	/datum/quirk/social_anxiety	add	code/datums/quirks/negative_quirks/social_anxiety.dm:17	client_source	no	-	proc
-proc	/datum/quirk/social_anxiety	remove	code/datums/quirks/negative_quirks/social_anxiety.dm:23		no	-	proc
-proc	/datum/quirk/social_anxiety	calculate_mood_mod	code/datums/quirks/negative_quirks/social_anxiety.dm:28		no	-	proc root
-proc	/datum/quirk/social_anxiety	handle_speech	code/datums/quirks/negative_quirks/social_anxiety.dm:42	source,speech_args	no	-	proc root
-proc	/datum/quirk/social_anxiety	looks_at_floor	code/datums/quirks/negative_quirks/social_anxiety.dm:83	source,A	no	-	proc root
-proc	/datum/quirk/social_anxiety	eye_contact	code/datums/quirks/negative_quirks/social_anxiety.dm:92	source,other_mob,triggering_examiner	no	-	proc root
+type	/datum/quirk/pyrophobia	/datum/quirk	code/datums/quirks/negative_quirks/pyrophobia.dm:2	live	datum_quirk_pyrophobia	1	0
+proc	/datum/quirk/pyrophobia	add	code/datums/quirks/negative_quirks/pyrophobia.dm:12	client_source	yes	full	proc
+proc	/datum/quirk/pyrophobia	remove	code/datums/quirks/negative_quirks/pyrophobia.dm:20		yes	full	proc
+type	/datum/quirk/quadruple_amputee	/datum/quirk	code/datums/quirks/negative_quirks/quadruple_amputee.dm:2	live	datum_quirk_quadruple_amputee	1	0
+proc	/datum/quirk/quadruple_amputee	add_unique	code/datums/quirks/negative_quirks/quadruple_amputee.dm:11	client_source	yes	full	proc
+proc	/datum/quirk/quadruple_amputee	post_add	code/datums/quirks/negative_quirks/quadruple_amputee.dm:18		yes	full	proc
+proc	/datum/quirk/quadruple_amputee	remove	code/datums/quirks/negative_quirks/quadruple_amputee.dm:22		yes	full	proc
+type	/datum/quirk/social_anxiety	/datum/quirk	code/datums/quirks/negative_quirks/social_anxiety.dm:2	live	datum_quirk_social_anxiety	1	0
+proc	/datum/quirk/social_anxiety	add	code/datums/quirks/negative_quirks/social_anxiety.dm:17	client_source	yes	full	proc
+proc	/datum/quirk/social_anxiety	remove	code/datums/quirks/negative_quirks/social_anxiety.dm:23		yes	full	proc
+proc	/datum/quirk/social_anxiety	calculate_mood_mod	code/datums/quirks/negative_quirks/social_anxiety.dm:28		yes	full	proc root
+proc	/datum/quirk/social_anxiety	handle_speech	code/datums/quirks/negative_quirks/social_anxiety.dm:42	source,speech_args	yes	full	proc root
+proc	/datum/quirk/social_anxiety	looks_at_floor	code/datums/quirks/negative_quirks/social_anxiety.dm:83	source,A	yes	full	proc root
+proc	/datum/quirk/social_anxiety	eye_contact	code/datums/quirks/negative_quirks/social_anxiety.dm:92	source,other_mob,triggering_examiner	yes	full	proc root
 type	/datum/quirk/softspoken	/datum/quirk	code/datums/quirks/negative_quirks/softspoken.dm:2	live	datum_quirk_softspoken	0	0
-type	/datum/quirk/tin_man	/datum/quirk	code/datums/quirks/negative_quirks/tin_man.dm:2	inert	datum_quirk_tin_man	0	0
-proc	/datum/quirk/tin_man	add_unique	code/datums/quirks/negative_quirks/tin_man.dm:11	client_source	no	-	proc
-proc	/datum/quirk/tin_man	post_add	code/datums/quirks/negative_quirks/tin_man.dm:35		no	-	proc
+type	/datum/quirk/tin_man	/datum/quirk	code/datums/quirks/negative_quirks/tin_man.dm:2	live	datum_quirk_tin_man	1	0
+proc	/datum/quirk/tin_man	add_unique	code/datums/quirks/negative_quirks/tin_man.dm:11	client_source	yes	full	proc
+proc	/datum/quirk/tin_man	post_add	code/datums/quirks/negative_quirks/tin_man.dm:35		yes	full	proc
 type	/datum/quirk/unstable	/datum/quirk	code/datums/quirks/negative_quirks/unstable.dm:2	live	datum_quirk_unstable	0	0
-type	/datum/quirk/touchy	/datum/quirk	code/datums/quirks/negative_quirks/unusual.dm:2	inert	datum_quirk_touchy	0	0
-proc	/datum/quirk/touchy	add	code/datums/quirks/negative_quirks/unusual.dm:11	client_source	no	-	proc
-proc	/datum/quirk/touchy	remove	code/datums/quirks/negative_quirks/unusual.dm:14		no	-	proc
-proc	/datum/quirk/touchy	examinate_check	code/datums/quirks/negative_quirks/unusual.dm:18	examiner,examined	no	-	proc root
+type	/datum/quirk/touchy	/datum/quirk	code/datums/quirks/negative_quirks/unusual.dm:2	live	datum_quirk_touchy	1	0
+proc	/datum/quirk/touchy	add	code/datums/quirks/negative_quirks/unusual.dm:11	client_source	yes	full	proc
+proc	/datum/quirk/touchy	remove	code/datums/quirks/negative_quirks/unusual.dm:14		yes	full	proc
+proc	/datum/quirk/touchy	examinate_check	code/datums/quirks/negative_quirks/unusual.dm:18	examiner,examined	yes	full	proc root
 type	/datum/quirk/deviant_tastes	/datum/quirk	code/datums/quirks/neutral_quirks/deviant_tastes.dm:2	live	datum_quirk_deviant_tastes	1	0
 proc	/datum/quirk/deviant_tastes	add	code/datums/quirks/neutral_quirks/deviant_tastes.dm:11	client_source	yes	full	proc
 proc	/datum/quirk/deviant_tastes	remove	code/datums/quirks/neutral_quirks/deviant_tastes.dm:19		yes	full	proc

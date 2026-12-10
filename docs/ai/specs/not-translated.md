@@ -1011,7 +1011,6 @@ and forced speech the earlier milestones had left as leaves (their rows in the s
 | `datums/chatmessage.dm:177` | a language's icon over the speaker's head (the chat line's, say.dm:178, is translated: DV937) (`Dm.Deferred` since C5: the line goes out without it; the other language leaves of this row were translated in gaps L2, section 173) | a line in any language | runechat's inline pictures (the maptext draws no icons) | `datums/chatmessage.cs` |
 | `code/modules/emoji/emoji_parse.dm` | the chat emojis (`:ai:` as tg's chat spritesheet icon): the text is kept as typed | an OOC line with an emoji | after the core version | `modules/client/verbs/ooc.cs` |
 | `code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/admin/verbs/pray.dm:12`, `:19-49`, `tgui_input/say_modal/speech.dm:46`, `observer_say.dm:42`, `client_procs.dm:210`, `:225`, `:1052`, `living.dm:2821` | the admin side of speech: asay and dsay, an admin's OOC line and colours, the mutes and bans, the OOC and say logs, a prayer's type, signal, requests and the admins' boxed message, the automatic spam mute, the admin say macro and the speech impediment verb (`Dm.Deferred`, comments) | an admin; a prayer (the player's own line is shown) | M10 (the admin tools, D73) | `modules/client/verbs/ooc.cs`, `modules/admin/verbs/pray.cs` and the others named |
-| `code/datums/status_effects/debuffs/speech_debuffs.dm:113` | the social anxiety quirk's stutter strength (`get_quirk`, the quirks) | the quirk | M8 quirks (not ported) | `datums/status_effects/debuffs/speech_debuffs.cs` |
 | `code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (DV161) | the preferences of speech: the key's heart and member badge, the ignore list, the runechat toggles, the chat toggles, the max chat length, the light mode and the typing indicator: every client reads tg's defaults | every speech | with the client preferences | `modules/client/preferences.cs` |
 | `code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78` | the tgui window of the say modal (its skin element, scripts, winset placement and the ui scale): the client's own window (D250, `Hud/SayWindow.cs`) | the say keys | never (rules 13) | `modules/tgui_input/say_modal/modal.cs` |
 
@@ -1098,11 +1097,8 @@ damage descriptions, the clothing lines, the HUD lines, the closer look, the mis
 `get_sniff_examine` and `get_id_examine_strings`, the ID card's `examine_more`, the uniform's `list_accessories_with_icon`, the bodypart's
 `get_surgery_examine`, the human's `Topic` (`see_id` and the HUDs' records), `canUseHUD`, `get_assignment`, `get_authentification_name`,
 `datums/records/crime.dm`, the status effect of `negative_quirks/prosopagnosia.dm` (`see_no_names`, applied while knocked out), the living
-mob's `blind_examine_check`, tg's `fieldset_block` and `separator_hr` and the human's `examine_thats`. Left out:
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `negative_quirks/prosopagnosia.dm:1-20` | the prosopagnosia quirk itself (`see_no_names/allow_ids` is ported, nothing applies it) | a quirk | M10 (the quirks) | `datums/quirks/negative_quirks/prosopagnosia.cs` |
+mob's `blind_examine_check`, tg's `fieldset_block` and `separator_hr` and the human's `examine_thats`. Nothing is left: the
+prosopagnosia quirk itself came with the quirks (group 3).
 
 ## 77. M9's leftovers re-tagged (M9 slice H, D265)
 
@@ -1117,7 +1113,7 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
 | sprite accessories (hair, facial hair, underwear, socks), species worn offsets, bodypart overlays and textures, eye colours, colour matrices (the markings, the digitigrade clothing and underwear and the lizard's and felinid's parts came with gaps SP1, section 223) | 61 | M10+ (the character setup and the 3D pass, C2) | `_species.cs`, `human_update_icons.cs`, `head_hair_and_lips.cs`, `dummy.cs` |
-| the personalities and the negative quirks (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227; the dreams, 6 of 7 types, and the memories are live; the quirk system and the neutral and positive quirks with group 3's A4, section 313) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
+| the personalities (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227; the dreams, 6 of 7 types, and the memories are live; the quirk system and the neutral and positive quirks with group 3's A4, section 313, the negative quirks with A5, section 314) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
 | tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel (the key-combo input is live since interface B5); the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
 | client preferences, key bindings, the savefile, the lobby music, the changelog notice, the message of the day | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
 | what is left of the client preferences, key bindings, the savefile, the lobby music, the changelog notice and the message of the day: the lobby music (interface B9) and the message of the day (interface B6); the game preferences window that would set the preferences (section 79) and the tgui inputs' size, button order, lock and scale preferences (`tgui_input_large`, `tgui_input_swapped`, `tgui_lock`, `ui_scale`: their defaults, DV161). The preferences and the savefile, the key bindings (loaded, checked and sanitized; tg's keybinding datums, section 364) and the changelog notice are live (interface B5) | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
@@ -1676,7 +1672,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 | `code/game/objects/items/devices/scanners/sequence_scanner.dm:37`, `:60`, `:92`, `:162` | the DNA console's database and buffer, `gene_scan`, `get_display_name` (the mutations) | a scan of a target's mutations; the console | P3 | `game/objects/items/devices/scanners/sequence_scanner.cs` |
 | `code/modules/clothing/masks/bandana.dm:62` | the neckerchief's sprite widening (`transform`) | alt-click on a bandana | client's billboards | `modules/clothing/job_gear_j5.cs` |
 | `code/game/objects/items/wiki_manuals.dm:43` | `/obj/item/book/manual/wiki/display_content`: the wiki in a browser window (a live-partial row) | the chemist's manual | no web view in the client | live-partial |
-| not translated, not starting items proper | the jobs' `family_heirlooms` of the heirloom quirk (`statuebust/hippocratic`, `table_clock`, `fishing_hook/rescue`, `toy/mecha`, `toy/plush`, `helmet/skull`, `pickles_jar`, `shovel`) | the quirk | M10+ | none |
 
 ## 115. The mining and cargo gear (J6, D298)
 
@@ -1748,7 +1743,6 @@ scanner's paper report (`autopsy_scanner.dm:51` `scan_cadaver`, gaps autopsy). T
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `operation_asthma.dm:43`, `:57` | the asthma quirk's inflammation (`Dm.Deferred`; the quirk is inert) | the asthma operation | the quirks | `operation_asthma.cs` |
 | `cyberimp/augments_internal.dm:73`, `:431`, `:439` | the augment overlay's emissive (DV12), the surgical processor implant's forced combat (the heretic's inert status effect) (`Dm.Deferred`; its EMP insanity and moodlets are live since gaps MS1) | an EMP on a surgeon with the implant | DV12, the antagonists | `cyberimp/augments_internal.cs` |
 | `OperatingComputer.tsx` (the operations' search) | tg's fuzzy search is a substring search here, as the ore silo's (`OperatingComputer.cs`) | searching the window's catalog | provisional | `godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs` |
 
@@ -2356,7 +2350,7 @@ lighter test harnesses; the server, ToyScenario and TgTestWorld mount them) gets
 | `implant_tacmap.dm` | the operatives' tacmap implant stays inert (the minimap against D315: the owner's question) | the outfits | the owner | (inert) |
 | `effects.dm:123`, `:133`, `:140`, `:146` | the panic attack's tunnel vision (`add_fov_trait`, `remove_fov_trait`: the 2D field of view cone, living_fov.dm; the 3D view is the client's) | a panicking mob | never as such (presentation) | `effects.cs` |
 | `fearful.dm:88` | the cowardly, paranoid and brave personalities' fear multipliers | any fear | M10+ (personalities) | `fearful.cs` |
-| `_sources.dm:43-209` | the nyctophobia, claustrophobia, clausophobia, monophobia and pyrophobia sources are live, but the quirks (and the nightmare's spell) that add them are not | a quirk | M10+ (quirks) | `_sources.cs` |
+| `_sources.dm:43-209` | the nyctophobia, claustrophobia, clausophobia, monophobia and pyrophobia sources and the quirks that add them are live; the nightmare's spell that adds one is not | the nightmare | the nightmare | `_sources.cs` |
 
 ## 151. The brig cell timers and the greenscreen camera (syndicate campaign, D316, from gaps W1)
 
@@ -2595,7 +2589,6 @@ every mutation type (DV25 left it). The DNA infuser and its organ sets are their
 | `instability_meltdown.dm:27` | the paraplegic meltdown's wheelchair (its trauma came with gaps B1; the corgi, crab, slime and organ meltdowns came with leftovers LO16, the petrified statue of `:129` with gaps ST5, `slow_psykerize` with gaps CH1, the skeleton species of `:149` with gaps EX1) (a `Dm.Deferred` leaf) | a DNA meltdown at full instability | the ridden vehicles (leftovers LO18) | `datums/instability_meltdown.cs` |
 | `hulk.dm:97-251` | the hulk's tail swing (`check_swing`, `setup_swing`, `swing_loop`, `finish_swing`): based on Goonstation's wrestling swing, not taken (D80); declared with not-translated bodies and never registered | — | — (D80) | `datums/mutations/hulk.cs` |
 | `spiderwebs.dm:137-end`, `spider_abilities/web.dm:81-end` | the spiders' other webs and web abilities | the spiders | with the spiders | `game/objects/effects/spiderwebs.cs`, `.../spider_abilities/web.cs` |
-| `quirks/negative_quirks/allergic.dm:25-end` | the medicine allergy quirk (only `GLOB.allergy_reagent_blacklist` is translated) | a quirk chosen | the quirks (M10) | `datums/quirks/negative_quirks/allergic.cs` |
 | `asset_cache/assets/genetics.dm` | the asset datum (the client draws the GIFs itself, DV44) | the console's window | — (DV44) | `game/machinery/computer/dna_console.cs` |
 
 ## 166. The DNA infuser (gaps P3b, D327)
@@ -2967,9 +2960,8 @@ one wins, so "slow down" sets the run intent and "run" only gives its cooldown (
 |---|---|---|---|---|
 | `brain_damage/imaginary_friend.dm:234`, `:238` | the imaginary friend's admin say and dead say (`Dm.Deferred`, as `living_say.cs`) | an admin as an imaginary friend | the admin tools (M10+) | `datums/brain_damage/imaginary_friend.cs` |
 | `brain_damage/imaginary_friend.dm:274`, `:366-373` | the lag switch's runechat measure (never on, as `chatmessage.cs`), the custom emote's ban and mute checks (no ban database, no mutes, as `living/emote.cs`; comments) | the friend's speech bubble, its `me` | the admin tools (M10+) | `datums/brain_damage/imaginary_friend.cs` |
-| `antagonists/obsessed/obsessed.dm:290` | the heirloom thief's steal target (`Dm.Deferred`: the port's `steal_target` holds a typepath, DV340; unreached while the family heirloom quirk is inert, so the objective is never picked) | an obsession on a crewman with an heirloom | the quirks | `modules/antagonists/obsessed/obsessed.cs` |
 | `antagonists/voidwalker/voidwalker_traumas.dm` | the voided traumas (inert, never gained at random: `random_gain = FALSE`; the burdened and honorbound traumas came with gaps CH1) | the voidwalker | the voidwalker | (generated) |
-| the quirks (phobia, insanity, narcolepsy, monophobia, paraplegic, hemiplegic), the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the experimental cloner, the tinfoil hat, the drug and alcohol reagents, the drunk blackout, the deathmatch modifiers, the mind swap's trapped owner, the madness curse, the station trait jobs | their trauma calls come with them (the traumas they give are live) | those systems | theirs | (not translated) |
+| the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the experimental cloner, the tinfoil hat, the drug and alcohol reagents, the drunk blackout, the deathmatch modifiers, the mind swap's trapped owner, the madness curse, the station trait jobs | their trauma calls come with them (the traumas they give are live) | those systems | theirs | (not translated) |
 
 
 ## 187. The changeling (gaps K1, D327)
@@ -3615,7 +3607,7 @@ lizard's and felinid's features (`PreferencesMenu.cs`). The lizard and the felin
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `_species.dm` `family_heirlooms`, `admin/topic.dm:824` `species_cookie` | the felinid's cat toy heirloom (the family heirloom quirk) and the admin's species cookie | the quirk, the admin's cookie | with the quirks (D333: owner-deferred), the admin's topics | (generated) |
+| `admin/topic.dm:824` `species_cookie` | the admin's species cookie (the species' `family_heirlooms` came with the family heirloom quirk) | the admin's cookie | the admin's topics | (generated) |
 | `antagonists/pirate/` silverscales, `deathmatch/deathmatch_loadouts.dm:779`, `:885`, `experimental_cloner/experimental_cloner_fuckup.dm:23` | the silverscale pirates, the deathmatch's lizard and felinid loadouts, the experimental cloner's felinisation | their antagonists and machines | with them | (generated) |
 | `_species.dm:1975` | `dump_harddel_info` (SSgarbage's hard deletes are not ported, DV7) | a hard delete | (none) | `_species.cs` |
 
@@ -3715,7 +3707,6 @@ read); the helped-up moodlet's `can_effect_mob` reads its `owner` before `on_add
 reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's first argument; the mallet, the psy lens beam,
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
-| `datums/quirks/negative_quirks/` (`depression.dm`, `addict.dm`, `all_nighter.dm`, `bad_back.dm`, `body_purist.dm`, `csl.dm`, `family_heirloom.dm`, `hypersensitive.dm`, `photophobia.dm`, `social_anxiety.dm`), `taste.dm:158` (the allergic meal) | the negative quirks' moods and the mood quirks themselves (the depression's mood swings) | a quirk | the negative quirks | (not translated; the events are live) |
 | `datums/personality/` (every file), `status_effects/neutral.dm:848-895` (`moodlet_in_area`, inert), `art/paintings.dm:650`, `art/statues.dm:419` | the personalities: `HAS_PERSONALITY` reads a mob's `personalities`, which nobody has, so the mood events' personality multipliers and branches, the empathetic and misanthropic viewers' moods, the framers' and sculptors' moods and the work-area moodlets never apply; `print_mood`'s personality line is never shown | a personality | the personalities (owner-deferred) | `datums/mood.cs`, `datums/mood_events/` |
 | `modules/unit_tests/antag_moodlets.dm` | tg's antagonist moodlet test (a heretic's moodlet): the heretic is not ported; `death_moodlets.dm`'s cases are in `MoodsMS1Tests` | the tests | the heretics (D333) | (tests) |
 | `modules/antagonists/heretic/` (`influences.dm`, `items/` corrupted organs, crimson cleaver, eldritch painting, forbidden book, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
@@ -3725,7 +3716,7 @@ moodless hugger is DV555. Left:
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
 
 ## 228. The diseases and virology (gaps VI1, D333, D339, D341)
-Translated whole: `code/datums/diseases/` but `asthma_attack.dm` (the classic diseases with `_disease.dm`, `_MobProcs.dm` and the
+Translated whole: `code/datums/diseases/` (the classic diseases, the asthma attacks with group 3's A5, with `_disease.dm`, `_MobProcs.dm` and the
 floor diseases), `datums/diseases/advance/` with every symptom (`advance.dm`, `presets.dm`, `symptoms/*.dm`), `__HELPERS/logging/virus.dm`,
 `controllers/subsystem/disease.dm` (SSdisease, its archive and symptom list), `modules/antagonists/revenant/revenant_blight.dm`, the
 PanD.E.M.I.C. (`reagents/chemistry/machinery/pandemic.dm`, with the client's Pandemic window), `modules/events/disease_outbreak.dm`
@@ -3742,8 +3733,6 @@ casts no unported spell). tg bugs kept: the cold's resistance check of a typepat
 comparisons, the transformation's `Copy` self-assignment, the advanced `update_stage` returning null, the string `>=` of a severity, the
 nebula nausea's `stage_act` on `/datum/disease/advance/nebula_nausea`, the event's `/datum/round_event/disease_outbreak/advance` typo
 type. Left:
-| `datums/diseases/asthma_attack.dm` | the asthma attack and its four severities (inert) | the asthma quirk | the quirks (D333) | (generated, inert) |
-| `datums/quirks/negative_quirks/chronic_illness.dm` | the chronic illness quirk's disease (the disease is live) | the quirk | the quirks (D333) | (inert) |
 | `events/disease_outbreak.dm:73-247` | the outbreaks' admin setups (`/datum/event_admin_setup`, as every event's) | an admin forcing the event | the admin tools | (generated, inert) |
 | `abductor/equipment/glands/heal.dm`, `viral.dm` | the abductor glands' cure and random virus | an abductee | the abductors (D333) | (inert) |
 | `revenant/revenant_abilities.dm:371-376` | the revenant's blight ability (the blight is live) | a revenant | the revenant (D333) | (inert) |
@@ -4339,7 +4328,6 @@ admin spawns them, and the marine engineer's ERT outfit (inert, with the ERT) ca
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `veteran_advisor.dm:57`, `negative_quirks/paraplegic.dm`, `quirks/_quirk.dm`, `mob/living/status_procs.dm:458`, `vehicles/wheelchair.dm` | the veteran's paraplegic quirk (`Dm.Deferred`): the quirk datum's procs, `add_quirk`, the paraplegic quirk with its trauma (`put_in_wheelchair` and the wheelchairs are live since leftovers LO18), so the veteran walks | the veteran's spawn | the quirks (owner-deferred, D333, D339) | `modules/jobs/job_types/station_trait/veteran_advisor.cs` |
 | `awaymissions/mission_code/heretic/naval_cannon.dm:33` | the heretic away mission's naval cannon is live (a var-only deployable turret); its 40 mm shell's `on_hit` explosion (`/obj/projectile/bullet/mm40`, inert) waits with the mission | the away mission's cannon | the away missions | (generated) |
 ## 250. The fish (gaps FI1, D339)
 Live: `fishing/fish/` whole (`_fish.dm`: the fish item with its size and weight and their force, health, hunger, feeding and
@@ -4660,7 +4648,7 @@ leaves it out of the Smite list (DV1074); those are:
 |---|---|---|---|---|
 | `code/modules/admin/smites/become_object.dm:30` | `transformation_animation` (`__HELPERS/icons.dm:1091`: an alpha-mask filter wipes the victim's icon into the object's under a scanline; `Dm.Deferred`): the victim stands immobilised for the same 5 s and then becomes the object | the Become Object smites | the client's icon filters | `modules/admin/smites/become_object.cs` |
 | `code/modules/admin/smites/hitsplat.dm` | the Hitsplat and Stackout (Hitsplat) smites: `/datum/component/hitsplat` (`components/hitsplat.dm`) and its vis overlays with maptext damage numbers | the two smites, not in the list | the hitsplat component | `modules/admin/smites/hitsplat.cs` |
-| `code/modules/admin/smites/immerse.dm` | the Fully Immerse smite: `immerse_player` (`verbs/admin.dm:246`) adds `/datum/component/manual_breathing` and `/datum/component/manual_blinking` | the smite, not in the list | the manual breathing and blinking components | `modules/admin/smites/immerse.cs` |
+| `code/modules/admin/smites/immerse.dm` | the Fully Immerse smite: `immerse_player` (`verbs/admin.dm:246`) adds `/datum/component/manual_breathing` and `/datum/component/manual_blinking` | the smite, not in the list | the manual breathing component (the manual blinking is live with the fluoride stare quirk) | `modules/admin/smites/immerse.cs` |
 | `code/modules/admin/smites/puzzgrid.dm` | the Puzzgrid smite: `/datum/puzzgrid`, `create_random_puzzgrid`, `/obj/structure/puzzgrid_effect` and the Puzzgrid window | the smite, not in the list | the puzzgrid component | `modules/admin/smites/puzzgrid.cs` |
 
 ## 285. The admin tools left by the spawning verbs (D362 AD5, D370)
@@ -4889,9 +4877,23 @@ types out), so each joins them when its package ports it. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/datums/quirks/negative_quirks/*.dm` | the 54 negative quirks with their preferences (`csl_strength`, the prosthetics, the addicts' drug, the allergies, the glasses, the blindfold, the scarred eye, the paraplegics) are inert and not offered on the Quirks page, so a positive quirk can't be balanced yet with the quirk points on | the Quirks page; the round start | group 3's A5 | (generated) |
 | `CharacterPreferences/PersonalityPage.tsx`, `middleware/personality.dm` | the Personality half of the page (its tab shows, greyed) | the Quirks and Personality page | group 3's A6 | `PreferencesMenu.cs` |
 | `CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdowns.tsx` FeatureIconnedDropdownInput | the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and language dropdowns have no icons by their choices | the Quirks page | the tgui kit's floating panels | `PreferencesMenu.cs` |
+
+## 314. The quirks, second part: the negative quirks (group 3's A5, D381)
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/datums/quirks/negative_quirks/erratic.dm` | the Erratic quirk (inert, not offered): it rolls a random personality and its opposite through SSpersonalities, which is not ported | the Quirks page; the round start | group 3's A6 (the personalities) | (generated, inert) |
+
+Translated: every negative quirk of `code/datums/quirks/negative_quirks/` but Erratic, with its preferences (`glasses.dm`,
+`blindfold_color.dm`, `rds_limit.dm`, `paraplegic.dm`, `hemiplegic.dm`, `prosthetic_limb.dm`, `prosthetic_organ.dm`,
+`scarred_eye.dm`, `food_allergy.dm`, `addict.dm`, `language.dm`'s `csl_strength`), the lists of `_globalvars/lists/quirks.dm`
+(the whole file now, with the junkie's drugs, the smoker's brands and the alcoholic's drinks), `datums/components/manual_blinking.dm`,
+`datums/components/heirloom.dm`, `datums/diseases/asthma_attack.dm`, the sites (`operation_asthma.dm:43`, `:57`,
+`speech_debuffs.dm:113`, `veteran_advisor.dm:57`, `obsessed.dm:290`, the species' and jobs' `family_heirlooms`, `indebted.dm`'s
+debt), and the names and popups of the new preferences on the Quirks page. The negative quirks are offered on the page, so a
+positive quirk can be balanced with the quirk points on. Left:
 
 ## 319. The creatures: the morph, the mega arachnid and the seedling (group 3's A10, D381)
 
@@ -4918,7 +4920,6 @@ tg's `give_award` and `get_award_status` calls are live at every ported site (in
 | `space_fauna/space_dragon/space_dragon.dm:104`, `:128` | the space dragon's shark form, unlocked by the Shark Dragon achievement, and the award | the space dragon | group 4: the space dragon | none |
 | `vehicles/cars/clowncar.dm:86`, `:316` | the clown car's Round and Full and The Best Driver achievements | the clown car (the clown's uplink) | group 4: the traitor's clown items | none |
 | `datums/components/style/style.dm:177`, `:183` | the style meter's high score | the style meter (section 115's row) | with the style meter | none |
-| `quirks/negative_quirks/indebted.dm:30`, `:39` | the Debt Extinguished achievement of a paid-off debt | the Indebted quirk | with the quirk | none |
 
 ## 362. tg's stat panel (B3, D430)
 

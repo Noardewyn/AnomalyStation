@@ -11,9 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps B1 (D327): the whole file, the obsessed antagonist the obsession trauma makes (brain_damage/creepy_trauma.cs): its
 // objectives (the murder, the time spent around the obsession, the polaroid, the hugs, the jealous coworker, the stolen heirloom),
-// its preview and its outfit, its round-end report. The var blocks are generated (D111). The family heirloom quirk is inert
-// (quirks), so nobody has an heirloom to steal and the heirloom objective is never picked; its find_target defers where the
-// heirloom would become the steal target (the port's steal_target holds a typepath, objective.cs, DV340).
+// its preview and its outfit, its round-end report. The var blocks are generated (D111). The heirloom thief's steal target is the
+// family heirloom quirk's item itself (the base objective's steal_target holds a typepath or an item, objective.cs).
 
 // tg: code/modules/antagonists/obsessed/obsessed.dm:7
 public partial class datum_antagonist_obsessed : datum_antagonist
@@ -386,8 +385,8 @@ public partial class datum_objective_steal_heirloom_thief : datum_objective_stea
     {
         foreach (datum_quirk_item_quirk_family_heirloom quirky in Dm.each<datum_quirk_item_quirk_family_heirloom>((target?.current as mob_living)?.quirks))
         {
-            // steal_target = quirky.heirloom?.resolve(); RegisterSignal(steal_target, COMSIG_QDELETING, PROC_REF(steal_target_deleted))
-            Dm.Deferred("code/modules/antagonists/obsessed/obsessed.dm:290", "find_target: the heirloom as the steal target (the port's steal_target holds a typepath, objective.cs DV340; the family heirloom quirk is inert, quirks)");
+            steal_target = quirky.heirloom?.resolve();
+            RegisterSignal(steal_target as datum, COMSIG_QDELETING, nameof(steal_target_deleted));
             break;
         }
 

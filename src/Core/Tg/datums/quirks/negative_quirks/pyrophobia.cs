@@ -9,8 +9,28 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps MS1): the pyrophobia mood event's procs (the fear system's fire source gives it, fearful/sources); the quirk comes with
-// the quirks (owner-deferred, D332). The var block is generated (D111).
+// The whole file: the quirk and its mood event (the fear system's fire source gives it, fearful/sources). The var blocks are generated.
+
+// tg: code/datums/quirks/negative_quirks/pyrophobia.dm:1
+public partial class datum_quirk_pyrophobia : datum_quirk
+{
+    // tg: code/datums/quirks/negative_quirks/pyrophobia.dm:12
+    public override async DmTask add(client client_source = null)
+    {
+        await base.add(client_source);
+        await quirk_holder.AddComponentFrom(type, typeof(datum_component_fearful), Dm.list(
+            typeof(datum_terror_handler_force_stop_drop_roll),
+            typeof(datum_terror_handler_is_stop_drop_rolling),
+            typeof(datum_terror_handler_simple_source_pyrophobia)));
+    }
+
+    // tg: code/datums/quirks/negative_quirks/pyrophobia.dm:20
+    public override async DmTask remove(params object[] __extra)
+    {
+        await base.remove(__extra);
+        quirk_holder.RemoveComponentSource(type, typeof(datum_component_fearful));
+    }
+}
 
 // tg: code/datums/quirks/negative_quirks/pyrophobia.dm:24
 public partial class datum_mood_event_pyrophobia : datum_mood_event

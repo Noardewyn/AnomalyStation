@@ -97,7 +97,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 |---|---|---|---|
 | A3 | The stale rows and the portable-now items (done) | 22 | 0.5 d |
 | A4 | Quirks: the system, the page, the neutral and positive quirks (done) | 9 | 1 d |
-| A5 | Quirks: the negative quirks and their preferences | 12 | 1.5 d |
+| A5 | Quirks: the negative quirks and their preferences (done) | 12 | 1.5 d |
 | A6 | Personalities | 9 | 0.5 d |
 | A7 | The loadout and the character page's last preferences | 1 | 1 d |
 | A8 | Persistence between rounds (after Q1) | 30 | 1.5 d |
@@ -261,3 +261,21 @@ beam with the petal states, the tray tending, the watering can, the pet commands
 grow live creatures. Inventory: the s228 and s242 rows removed, the morph and the seedling taken out of the s110 and s119 rows. Left
 (not-translated.md 319): the arachnid's see-through toggle (the inert component, DV460). Tests: `MorphTests` (seeds 18680-18688),
 `JungleCreatureTests` (18690-18697), server `MorphGameplayTests` (18698).
+
+**A5 (done, 2026-12-10).** Ported: 53 of the 54 negative quirks whole with their preferences and the lists of
+`_globalvars/lists/quirks.dm` (the whole file): the sensory, illness, mood and trauma quirks (part 1, with
+`components/manual_blinking.dm`), the body and item quirks (part 2: the paraplegic in the veteran advisor's wheelchair too, the
+prosthetics, the scarred eye, the family heirloom with `components/heirloom.dm` and the obsessed's heirloom target, the medicine
+and food allergies, prosopagnosia, pyrophobia), the addicts (the junkie's drug, the smoker's brand and smoker lungs, the
+alcoholic's drink and weaker liver, their wrong brand moods), asthma with `diseases/asthma_attack.dm` and the bronchial
+dilatation's inflammation (`operation_asthma.dm:43`, `:57`), the common second language (`csl_strength`) and social anxiety with
+the anxious stutter (`speech_debuffs.dm:113`); the Quirks page names and draws every new preference (13 of them) in its popups.
+With the negative quirks offered, a positive quirk can be balanced with the quirk points on. Left (not-translated.md 314):
+Erratic, which needs SSpersonalities (A6). Outside the quirk files: the steal objective's target holds an item too
+(`objective.dm`), the outfit's fingerprints cover the held items (`outfit.dm:351`). tg bugs kept and commented: bad back's
+remove, insanity's remove, the paraplegic's cerulean check, the heirloom's obsessed examine line, the food allergy's dogtag
+without a client, the alcoholic's remove without `..()`. Tests: `NegativeQuirkTests`, `BodyAndItemQuirkTests`,
+`AddictionBreathingSpeechQuirkTests` (seeds 18420-18449, with tg's `blood_deficiency_mail` and `quirk_initial_medical_records`)
+and the gameplay tests `NegativeQuirksGameplayTests` (a paraplegic picked on the page with a positive quirk starts in a
+wheelchair; a surgeon's bronchial dilatation takes the inflammation off an asthmatic's windpipe) (seeds 18460-18461). Open:
+whether GunSight's spread cone should show Stormtrooper Aim's spread (our rework of the guns' sight, not tg).

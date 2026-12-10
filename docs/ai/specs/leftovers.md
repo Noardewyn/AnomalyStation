@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 116 | 221 | 0 | 0 | 5 | 342 |
+| `Dm.Deferred` sites | 0 | 112 | 221 | 0 | 0 | 5 | 338 |
 | `live-partial.txt` rows | 0 | 87 | 29 | 0 | 0 | 0 | 116 |
-| `not-translated.md` rows | 2 | 297 | 215 | 0 | 210 | 0 | 724 |
+| `not-translated.md` rows | 2 | 291 | 215 | 0 | 207 | 0 | 715 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 505 | 466 | 0 | 210 | 5 | 1188 |
+| All | 2 | 495 | 466 | 0 | 207 | 5 | 1175 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -596,9 +596,9 @@ D359); the achievements (D332's, allowed by D359).
 | interface: chat icons | 12 | code/game/objects/items/tcg/tcg.dm:69; code/game/objects/items/storage/wallets.; code/game/objects/effects/decals/crayon.; code/modules/antagonists/changeling/powe ... |
 | admin: the path debugger's path maps | 9 | /datum/can_pass_info compare_against; /datum/controller/subsystem/pathfinder s; /datum/controller/subsystem/pathfinder p; /datum/controller/subsystem/pathfinder b ... |
 | minimap | 9 | code/modules/mob/living/basic/space_faun; gygax.dm:78, honker.dm:61, marauder.dm:1; code/game/objects/structures/stairs.dm:1; portable_turret.dm:788, :789, :791 ... |
-| interface: achievements | 7 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
 | admin: view variables | 7 | code/modules/power/singularity/narsie.dm; code/modules/wiremod/core/admin_panel.dm; code/controllers/subsystem/dynamic/dynam; /datum/component/deadchat_control handle ... |
 | admin ghost AI | 7 | code/modules/transport/transport_module.; budgetordering.dm:48; market_telepad.dm:275; _production.dm:458, autolathe.dm:448 ... |
+| interface: achievements | 6 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
 | interface: the floor changer HUD button | 6 | code/_onclick/hud/human.dm:12; code/_onclick/hud/robot.dm:27; code/_onclick/hud/ghost.dm:15; code/_onclick/hud/alien_larva.dm:7 ... |
 | interface: the chat window's leftovers | 5 | `code/modules/client/verbs/ooc.dm:77-93`; `tgui-panel/chat/ChatPageSettings.tsx`, ; `tgui-panel/settings` (font, font size, ; `tgui-panel/chat/use-chat-persistence.ts ... |
 | admin: asay | 4 | code/modules/tgui_input/say_modal/speech; code/modules/mob/dead/observer/observer_; code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
@@ -612,7 +612,7 @@ D359); the achievements (D332's, allowed by D359).
 | admin tooling | 2 | `__HELPERS/hallucinations.dm:172`, `:225; devices/battle_royale.dm, implants/impla |
 | interface: the tgui chat panel at login | 2 | code/modules/client/client_procs.dm:274; code/modules/client/client_procs.dm:423 |
 | admin: the interviews | 2 | code/controllers/subsystem/statpanel.dm:; `code/controllers/subsystem/statpanel.dm |
-| admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
+| admin: one item each | 28 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 10 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
 | one item each | 13 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/_onclick/drag_drop.dm:128`, `:141`; the view's bounds of the HUD (screentip  ... |
@@ -622,7 +622,7 @@ D359); the achievements (D332's, allowed by D359).
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (71 items; planned in `character-round.md`)
+### Group 3: jobs and the character, the creatures, the round, off-station (59 items; planned in `character-round.md`)
 
 ### Group 3: jobs and the character, the creatures, the round, off-station (70 items; planned in `character-round.md`)
 
@@ -637,18 +637,16 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | System | Items | Examples |
 |---|---|---|
 | round: persistence between rounds | 30 | code/game/objects/items/piggy_bank.dm:47; code/game/objects/items/piggy_bank.dm:64; code/game/objects/items/piggy_bank.dm:98; code/modules/fishing/fish_mount.dm:56 ... |
-| quirks | 10 | `code/datums/status_effects/debuffs/spee; `negative_quirks/prosopagnosia.dm:1-20`; not translated, not starting items prope; _sources.dm:43-209 ... |
-| personalities | 10 | code/modules/antagonists/nukeop/datums/o; fearful.dm:88; art/statues.dm:416-419, :79, :94; art/paintings.dm:651-654 ... |
+| personalities | 11 | code/modules/antagonists/nukeop/datums/o; fearful.dm:88; art/statues.dm:416-419, :79, :94; art/paintings.dm:651-654 ... |
 | offstation: away missions | 4 | the other consoles that show a map view ; `mail.dm:365`, `stationCollision.dm:87-1; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
-| quirks: asthma | 2 | code/modules/surgery/operations/operatio |
 | round: the map rotation and vote | 2 | code/controllers/configuration/configura; code/controllers/subsystem/mapping.dm:10 |
 | round: map rotation and map vote | 2 | datums/votes/map_vote.dm, controllers/su; emergency.dm:245 |
 | offstation: one item each | 6 | structures/toiletbong.dm, museum.dm:174,; datums/mapgen/Cavegens/IcemoonCaves.dm, ; step_triggers.dm:47-190, :238-; code/controllers/subsystem/mapping.dm:15 ... |
-| one item each | 5 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  ... |
+| one item each | 4 | the personalities (the skills came with ; the loadout, the personalities' half of ; `CharacterPreferences/QuirksPage.tsx` Qu; code/modules/client/client_procs.dm:953 |
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 
-### Group 4: everything else, the antagonists last (201 items)
+### Group 4: everything else, the antagonists last (203 items)
 
 | System | Items | Examples |
 |---|---|---|
@@ -675,8 +673,9 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | the experimental cloner | 2 | experimental_cloning_record.dm:31, :66; game/machinery/experimental_cloner/exper |
 | the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
 | the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders | 2 | __HELPERS/mobs.dm:327 (create_random_mob; stabilized.dm:130 |
-| antag: one item each | 34 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
-| one item each | 10 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; the products of the genes and mutations ; cannonball.dm:90-170 ... |
+| antag: nightmare | 2 | _sources.dm:43-209; modules/antagonists/nightmare/nightmare. |
+| antag: one item each | 33 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
+| one item each | 11 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; the products of the genes and mutations ; cannonball.dm:90-170 ... |
 
 ## 5. Never or not now (C)
 

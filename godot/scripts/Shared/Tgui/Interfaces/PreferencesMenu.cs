@@ -584,14 +584,29 @@ public static class PreferencesMenu
         ["feature_fish_tail_color"] = "Fish tail color", // FeatureColorInput
         ["feature_cerulean_frills"] = "Fish frills", // CheckboxInput
         ["heterochromatic"] = "Heterochromatic (Right Eye) color", // FeatureColorInput
-        // the quirks' own preferences, shown in their customization popups (chipped.tsx, language.tsx, paint_color.tsx, phobia.tsx,
-        // spacer_born.tsx, trans_prosthetic.tsx); the iconned dropdowns (chipped, language) are drawn as plain dropdowns
+        // the quirks' own preferences, shown in their customization popups (blindfold_color.tsx, chipped.tsx, food_allergy.tsx,
+        // glasses.tsx, hemiplegic.tsx, junkie.tsx, language.tsx, paint_color.tsx, paraplegic.tsx, phobia.tsx, prosthetic_limb.tsx,
+        // prosthetic_organ.tsx, rds_limit.tsx, scarred_eye.tsx, spacer_born.tsx, trans_prosthetic.tsx); the iconned dropdowns
+        // (chipped, glasses, language) are drawn as plain dropdowns
+        ["alcoholic"] = "Favorite Drink",
+        ["blindfold_color"] = "Blindfold color", // FeatureColorInput
         ["chipped"] = "Chipped",
+        ["csl_strength"] = "Language Skill",
+        ["food_allergy"] = "Food Allergy",
+        ["glasses"] = "Glasses",
+        ["hemiplegic"] = "Hemiplegic",
+        ["junkie"] = "Addiction",
         ["language"] = "Language",
         ["language_skill"] = "Language Skill",
         ["language_speakable"] = "Language Speakable", // CheckboxInput
         ["paint_color"] = "Spray paint color", // FeatureColorInput
+        ["paraplegic"] = "Paraplegic",
         ["phobia"] = "Phobia",
+        ["prosthetic"] = "Prosthetic",
+        ["prosthetic_organ"] = "Prosthetic Organ",
+        ["rds_limit"] = "Unlimit Hallucinations", // CheckboxInput
+        ["scarred_eye"] = "Scarred Eye",
+        ["smoker"] = "Favorite Brand",
         ["spacer_height"] = "Character Height",
         ["trans_prosthetic"] = "Augment",
         ["facial_hair_color"] = "Facial hair color",
@@ -619,10 +634,13 @@ public static class PreferencesMenu
         ["playtime_reward_cloak"] = "Your reward for playing 5k+ hours. Don a fancy cloak only wearable by fellow super-veterans.",
         ["language_speakable"] = "If unchecked, you'll only be able to understand the language, but not speak it.",
         ["language_skill"] = "The percentage of the language you can understand.",
+        ["csl_strength"] = "The percentage of Common you can understand.",
+        ["rds_limit"] = "Checking this box will remove limitations on hallucinations, causing them to be more frequent, intrusive, and (generally) wacky.",
     };
 
     private static bool IsColorFeature(string key) => key is "eye_color" or "facial_hair_color" or "facial_hair_gradient_color" or "hair_color"
-        or "hair_gradient_color" or "underwear_color" or "feature_mcolor" or "feature_fish_tail_color" or "heterochromatic" or "paint_color";
+        or "hair_gradient_color" or "underwear_color" or "feature_mcolor" or "feature_fish_tail_color" or "heterochromatic" or "paint_color"
+        or "blindfold_color";
 
     // A choice's picture (the constant data's icons: list(resource, state), DV44) in a box of 32 px times size.
     private static UiNode Picture(UiValue catalog, string choice, double size)
@@ -811,6 +829,7 @@ public static class PreferencesMenu
             case "feature_cerulean_frills":
             case "playtime_reward_cloak":
             case "language_speakable":
+            case "rds_limit":
                 return new UiNode(UiKind.Button) { Key = key, Checkbox = value.Truthy, OnClick = () => Set(value.Truthy ? 0 : 1) };
             case "random_name": // randomization.tsx random_name: the RandomizationButton
                 return RandomizationButton(key, (int)value.Number, v => Set(v));

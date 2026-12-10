@@ -48,7 +48,7 @@ public class QuirkSystemTests
             Assert.Equal(4f, Dm.num(SSquirks.hardcore_quirks[typeof(datum_quirk_mute)]));
             Assert.False(Dm.@in(typeof(datum_quirk_clumsy), SSquirks.hardcore_quirks)); // no hardcore value
             // a quirk whose own procs are not ported (still inert) is not offered
-            Assert.False(Dm.@in("Blind", quirks));
+            Assert.False(Dm.@in("Erratic", quirks)); // it waits for the personalities
             Assert.False(Dm.@in(typeof(datum_quirk_item_quirk), SSquirks.quirk_prototypes)); // abstract
 
             // positive first, then negative, then neutral (cmp_quirk_asc)
@@ -82,7 +82,7 @@ public class QuirkSystemTests
         // a second copy is refused
         Assert.Equal(FALSE, Dm.num(Add(r, bob, typeof(datum_quirk_clumsy))));
         // a quirk that is not offered is refused
-        Assert.Equal(FALSE, Dm.num(Add(r, bob, typeof(datum_quirk_item_quirk_blindness))));
+        Assert.Equal(FALSE, Dm.num(Add(r, bob, typeof(datum_quirk_erratic))));
 
         r.In(() =>
         {
@@ -174,6 +174,8 @@ public class QuirkSystemTests
     {
         var (r, bob) = Room(18355);
         Add(r, bob, typeof(datum_quirk_mute));
+        // the bilingual quirk picks one: the room's config gives no roundstart species languages (tg's quirk_validity sets it too)
+        r.In(() => GLOB.uncommon_roundstart_languages = Dm.list(typeof(datum_language_uncommon)));
         r.In(() => r.World.Rng.Reseed(18355, 1));
         r.In(() => Waiting.Detach(SSquirks.randomise_quirks(bob)));
         r.Step();

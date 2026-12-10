@@ -1187,6 +1187,43 @@
 /datum/quirk	name	decl	code/datums/quirks/_quirk.dm:6	{"K":"str","N":0,"S":"Test Quirk"}
 /datum/quirk	value	decl	code/datums/quirks/_quirk.dm:10	{"K":"num","N":0}
 /datum/quirk	abstract_type	override	code/datums/quirks/_quirk.dm:4	{"K":"type","N":0,"S":"/datum/quirk"}
+/datum/quirk/item_quirk/addict/alcoholic	favorite_alcohol	decl	code/datums/quirks/negative_quirks/addict.dm:186	{"K":"null","N":0}
+/datum/quirk/item_quirk/addict/alcoholic	name	override	code/datums/quirks/negative_quirks/addict.dm:169	{"K":"str","N":0,"S":"Alcoholic"}
+/datum/quirk/item_quirk/addict/alcoholic	desc	override	code/datums/quirks/negative_quirks/addict.dm:170	{"K":"str","N":0,"S":"You just can\u0027t live without alcohol. Your liver is a machine that turns ethanol into acetaldehyde."}
+/datum/quirk/item_quirk/addict/alcoholic	icon	override	code/datums/quirks/negative_quirks/addict.dm:171	{"K":"str","N":0,"S":"fa-wine-glass"}
+/datum/quirk/item_quirk/addict/alcoholic	value	override	code/datums/quirks/negative_quirks/addict.dm:172	{"K":"num","N":-4}
+/datum/quirk/item_quirk/addict/alcoholic	gain_text	override	code/datums/quirks/negative_quirks/addict.dm:173	{"K":"str","N":0,"S":"\u003Cspan class=\u0027danger\u0027\u003EYou really need a drink.\u003C/span\u003E"}
+/datum/quirk/item_quirk/addict/alcoholic	lose_text	override	code/datums/quirks/negative_quirks/addict.dm:174	{"K":"str","N":0,"S":"\u003Cspan class=\u0027notice\u0027\u003EAlcohol doesn\u0027t seem nearly as enticing anymore.\u003C/span\u003E"}
+/datum/quirk/item_quirk/addict/alcoholic	medical_record_text	override	code/datums/quirks/negative_quirks/addict.dm:175	{"K":"str","N":0,"S":"Patient is an alcoholic."}
+/datum/quirk/item_quirk/addict/alcoholic	reagent_type	override	code/datums/quirks/negative_quirks/addict.dm:176	{"K":"type","N":0,"S":"/datum/reagent/consumable/ethanol"}
+/datum/quirk/item_quirk/addict/alcoholic	drug_container_type	override	code/datums/quirks/negative_quirks/addict.dm:177	{"K":"type","N":0,"S":"/obj/item/reagent_containers/cup/glass/bottle/whiskey"}
+/datum/quirk/item_quirk/addict/alcoholic	mob_trait	override	code/datums/quirks/negative_quirks/addict.dm:178	{"K":"str","N":0,"S":"heavy_drinker"}
+/datum/quirk/item_quirk/addict/alcoholic	hardcore_value	override	code/datums/quirks/negative_quirks/addict.dm:179	{"K":"num","N":1}
+/datum/quirk/item_quirk/addict/alcoholic	drug_flavour_text	override	code/datums/quirks/negative_quirks/addict.dm:180	{"K":"str","N":0,"S":"Make sure you get your favorite type of drink when you run out."}
+/datum/quirk/item_quirk/addict/alcoholic	mail_goodies	init	code/datums/quirks/negative_quirks/addict.dm:181	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/obj/effect/spawner/random/food_or_drink/booze"}},{"Value":{"K":"type","N":0,"S":"/obj/item/book/bible/booze"}}]}
+/datum/quirk/all_nighter	five_more_minutes	decl	code/datums/quirks/negative_quirks/all_nighter.dm:26	{"K":"num","N":0}
+/datum/quirk/all_nighter	bodypart_overlay	decl	code/datums/quirks/negative_quirks/all_nighter.dm:28	{"K":"null","N":0}
+/datum/quirk/all_nighter	name	override	code/datums/quirks/negative_quirks/all_nighter.dm:4	{"K":"str","N":0,"S":"All Nighter"}
+/datum/quirk/all_nighter	desc	override	code/datums/quirks/negative_quirks/all_nighter.dm:5	{"K":"str","N":0,"S":"You didn\u0027t get any sleep last night, and people can tell! You\u0027ll constantly be in a bad mood and will have a tendency to sleep longer. Stimulants or a nap might help, though."}
+/datum/quirk/all_nighter	icon	override	code/datums/quirks/negative_quirks/all_nighter.dm:6	{"K":"str","N":0,"S":"fa-moon"}
+/datum/quirk/all_nighter	value	override	code/datums/quirks/negative_quirks/all_nighter.dm:7	{"K":"num","N":-4}
+/datum/quirk/all_nighter	mob_trait	override	code/datums/quirks/negative_quirks/all_nighter.dm:8	{"K":"str","N":0,"S":"heavy_sleeper"}
+/datum/quirk/all_nighter	gain_text	override	code/datums/quirks/negative_quirks/all_nighter.dm:9	{"K":"str","N":0,"S":"\u003Cspan class=\u0027danger\u0027\u003EYou feel exhausted.\u003C/span\u003E"}
+/datum/quirk/all_nighter	lose_text	override	code/datums/quirks/negative_quirks/all_nighter.dm:10	{"K":"str","N":0,"S":"\u003Cspan class=\u0027notice\u0027\u003EYou feel well rested.\u003C/span\u003E"}
+/datum/quirk/all_nighter	medical_record_text	override	code/datums/quirks/negative_quirks/all_nighter.dm:11	{"K":"str","N":0,"S":"Patient appears to be suffering from sleep deprivation."}
+/datum/quirk/all_nighter	hardcore_value	override	code/datums/quirks/negative_quirks/all_nighter.dm:12	{"K":"num","N":2}
+/datum/quirk/all_nighter	quirk_flags	override	code/datums/quirks/negative_quirks/all_nighter.dm:13	{"K":"num","N":7}
+/datum/quirk/all_nighter	mail_goodies	init	code/datums/quirks/negative_quirks/all_nighter.dm:15	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/obj/item/clothing/glasses/blindfold"}},{"Value":{"K":"type","N":0,"S":"/obj/effect/spawner/random/bedsheet/any"}},{"Value":{"K":"type","N":0,"S":"/obj/item/clothing/under/misc/pj/red"}},{"Value":{"K":"type","N":0,"S":"/obj/item/clothing/head/costume/nightcap/red"}},{"Value":{"K":"type","N":0,"S":"/obj/item/clothing/under/misc/pj/blue"}},{"Value":{"K":"type","N":0,"S":"/obj/item/clothing/head/costume/nightcap/blue"}},{"Value":{"K":"type","N":0,"S":"/obj/item/pillow/random"}}]}
+/datum/quirk/badback	backpack	decl	code/datums/quirks/negative_quirks/bad_back.dm:12	{"K":"null","N":0}
+/datum/quirk/badback	name	override	code/datums/quirks/negative_quirks/bad_back.dm:2	{"K":"str","N":0,"S":"Bad Back"}
+/datum/quirk/badback	desc	override	code/datums/quirks/negative_quirks/bad_back.dm:3	{"K":"str","N":0,"S":"Thanks to your poor posture, backpacks and other bags never sit right on your back. More evenly weighted objects are fine, though."}
+/datum/quirk/badback	icon	override	code/datums/quirks/negative_quirks/bad_back.dm:4	{"K":"str","N":0,"S":"fa-hiking"}
+/datum/quirk/badback	value	override	code/datums/quirks/negative_quirks/bad_back.dm:5	{"K":"num","N":-8}
+/datum/quirk/badback	gain_text	override	code/datums/quirks/negative_quirks/bad_back.dm:7	{"K":"str","N":0,"S":"\u003Cspan class=\u0027danger\u0027\u003EYour back REALLY hurts!\u003C/span\u003E"}
+/datum/quirk/badback	lose_text	override	code/datums/quirks/negative_quirks/bad_back.dm:8	{"K":"str","N":0,"S":"\u003Cspan class=\u0027notice\u0027\u003EYour back feels better.\u003C/span\u003E"}
+/datum/quirk/badback	medical_record_text	override	code/datums/quirks/negative_quirks/bad_back.dm:9	{"K":"str","N":0,"S":"Patient scans indicate severe and chronic back pain."}
+/datum/quirk/badback	hardcore_value	override	code/datums/quirks/negative_quirks/bad_back.dm:10	{"K":"num","N":4}
+/datum/quirk/badback	mail_goodies	init	code/datums/quirks/negative_quirks/bad_back.dm:11	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/obj/item/cane"}}]}
 /datum/quirk/gamer	gaming_withdrawal_timer	decl	code/datums/quirks/neutral_quirks/gamer.dm:13	{"K":"num","N":-1}
 /datum/quirk/gamer	name	override	code/datums/quirks/neutral_quirks/gamer.dm:3	{"K":"str","N":0,"S":"Gamer"}
 /datum/quirk/gamer	desc	override	code/datums/quirks/neutral_quirks/gamer.dm:4	{"K":"str","N":0,"S":"You are a hardcore gamer, and you have a need to game. You love winning and hate losing. You only like gamer food."}

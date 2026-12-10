@@ -424,7 +424,7 @@ public partial class datum_outfit : datum
     {
         if (!(user is mob_living_carbon_human))
             return null;
-        // tg: code/datums/outfit.dm:317-347
+        // tg: code/datums/outfit.dm:317-353
         if (user.back != null)
         {
             ((atom)user.back).add_fingerprint(user, ignoregloves: TRUE);
@@ -463,7 +463,9 @@ public partial class datum_outfit : datum
             ((atom)user.l_store).add_fingerprint(user, ignoregloves: TRUE);
         if (user.r_store != null)
             ((atom)user.r_store).add_fingerprint(user, ignoregloves: TRUE);
-        return null;
+        foreach (obj_item item in Dm.each<obj_item>(user.held_items))
+            item.add_fingerprint(user, ignoregloves: TRUE);
+        return TRUE;
     }
 }
 

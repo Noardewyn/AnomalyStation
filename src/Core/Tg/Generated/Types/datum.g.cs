@@ -651,9 +651,9 @@ public partial class datum_disease_anxiety
     }
 }
 
-// tg: code/datums/diseases/asthma_attack.dm:2
-[DmPath("/datum/disease/asthma_attack"), DmGeneratedOnly, DmInert]
-public partial class datum_disease_asthma_attack : datum_disease
+// tg: code/datums/diseases/asthma_attack.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/disease/asthma_attack")]
+public partial class datum_disease_asthma_attack
 {
     public object time_to_start_remission; // tg: code/datums/diseases/asthma_attack.dm:20
     public object max_time_til_remission; // tg: code/datums/diseases/asthma_attack.dm:23
@@ -691,9 +691,9 @@ public partial class datum_disease_asthma_attack : datum_disease
     }
 }
 
-// tg: code/datums/diseases/asthma_attack.dm:105
-[DmPath("/datum/disease/asthma_attack/minor"), DmGeneratedOnly, DmInert]
-public partial class datum_disease_asthma_attack_minor : datum_disease_asthma_attack
+// tg: code/datums/diseases/asthma_attack.dm:105 (the var block of a hand-written class)
+[DmPath("/datum/disease/asthma_attack/minor")]
+public partial class datum_disease_asthma_attack_minor
 {
     // tg: code/datums/diseases/asthma_attack.dm:105
     public datum_disease_asthma_attack_minor()
@@ -714,9 +714,9 @@ public partial class datum_disease_asthma_attack_minor : datum_disease_asthma_at
     }
 }
 
-// tg: code/datums/diseases/asthma_attack.dm:128
-[DmPath("/datum/disease/asthma_attack/moderate"), DmGeneratedOnly, DmInert]
-public partial class datum_disease_asthma_attack_moderate : datum_disease_asthma_attack
+// tg: code/datums/diseases/asthma_attack.dm:128 (the var block of a hand-written class)
+[DmPath("/datum/disease/asthma_attack/moderate")]
+public partial class datum_disease_asthma_attack_moderate
 {
     // tg: code/datums/diseases/asthma_attack.dm:128
     public datum_disease_asthma_attack_moderate()
@@ -737,9 +737,9 @@ public partial class datum_disease_asthma_attack_moderate : datum_disease_asthma
     }
 }
 
-// tg: code/datums/diseases/asthma_attack.dm:158
-[DmPath("/datum/disease/asthma_attack/severe"), DmGeneratedOnly, DmInert]
-public partial class datum_disease_asthma_attack_severe : datum_disease_asthma_attack
+// tg: code/datums/diseases/asthma_attack.dm:158 (the var block of a hand-written class)
+[DmPath("/datum/disease/asthma_attack/severe")]
+public partial class datum_disease_asthma_attack_severe
 {
     // tg: code/datums/diseases/asthma_attack.dm:158
     public datum_disease_asthma_attack_severe()
@@ -762,9 +762,9 @@ public partial class datum_disease_asthma_attack_severe : datum_disease_asthma_a
     }
 }
 
-// tg: code/datums/diseases/asthma_attack.dm:196
-[DmPath("/datum/disease/asthma_attack/critical"), DmGeneratedOnly, DmInert]
-public partial class datum_disease_asthma_attack_critical : datum_disease_asthma_attack
+// tg: code/datums/diseases/asthma_attack.dm:196 (the var block of a hand-written class)
+[DmPath("/datum/disease/asthma_attack/critical")]
+public partial class datum_disease_asthma_attack_critical
 {
     public float warned_user = 0; // tg: code/datums/diseases/asthma_attack.dm:215
     public float max_stage_reached = 0; // tg: code/datums/diseases/asthma_attack.dm:217

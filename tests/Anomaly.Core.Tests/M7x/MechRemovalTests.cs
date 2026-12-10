@@ -43,10 +43,14 @@ public class MechRemovalTests
         Assert.Equal(19f, r.In(() => remover.force));
         Assert.Equal("mechremoval1", r.In(() => remover.icon_state));
 
+        // an enclosed mech takes 5 seconds of the tool, times its toolspeed of 1.25 (crowbar.dm:363) and the do_after's action slowdown,
+        // which a good or bad mood changes (mood.dm:656)
+        float slowdown = r.In(() => Dm.num(alice.cached_multiplicative_actions_slowdown));
+        int pry = (int)MathF.Round(5 * Second * r.In(() => remover.toolspeed) * slowdown);
         r.In(() => Waiting.Detach(remover.empty_mech(mech, alice)));
-        r.Step(3 * Second);
-        Assert.Same(mech, r.In(() => bob.loc)); // still prying: an enclosed mech takes 5 seconds
-        r.Step(3 * Second);
+        r.Step(pry - Second / 2);
+        Assert.Same(mech, r.In(() => bob.loc)); // still prying
+        r.Step(Second);
         Assert.NotSame(mech, r.In(() => bob.loc));
         Assert.Equal(0, r.In(() => (int)Dm.num(LAZYLEN(mech.occupants))));
         r.AssertNoRuntimes();

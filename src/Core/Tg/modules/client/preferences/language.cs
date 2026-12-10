@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the bilingual quirk's three preferences (the language, whether it is spoken, how well it is understood); the CSL
-// quirk's strength comes with that quirk. The var blocks are generated.
+// The whole file: the bilingual quirk's three preferences (the language, whether it is spoken, how well it is understood) and
+// the CSL quirk's strength. The var blocks are generated.
 
 // tg: code/modules/client/preferences/language.dm:1
 public partial class datum_preference_choiced_language : datum_preference_choiced
@@ -120,6 +120,34 @@ public partial class datum_preference_choiced_language_skill : datum_preference_
     }
 
     // tg: code/modules/client/preferences/language.dm:86
+    public override void apply_to_human(mob_living_carbon_human target = null, object value = null, datum_preferences preferences = null)
+    {
+        return;
+    }
+}
+
+// tg: code/modules/client/preferences/language.dm:89
+public partial class datum_preference_choiced_csl_strength : datum_preference_choiced
+{
+    // tg: code/modules/client/preferences/language.dm:96
+    public override object create_default_value()
+    {
+        return init_possible_values()[1];
+    }
+
+    // tg: code/modules/client/preferences/language.dm:99
+    public override object is_accessible(datum_preferences preferences = null)
+    {
+        return Dm.truthy(base.is_accessible(preferences)) && Dm.@in(Dm.initial(typeof(datum_quirk_csl), (datum_quirk p) => p.name), preferences.all_quirks) ? TRUE : FALSE;
+    }
+
+    // tg: code/modules/client/preferences/language.dm:102
+    public override DmList init_possible_values()
+    {
+        return Dm.list("75%", "50%", "25%");
+    }
+
+    // tg: code/modules/client/preferences/language.dm:105
     public override void apply_to_human(mob_living_carbon_human target = null, object value = null, datum_preferences preferences = null)
     {
         return;

@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps package P1 (D298): the whole file. The var blocks are generated. The asthma quirk's inflammation (adjust_inflammation)
-// waits for the quirks (not-translated.md section 118); no one has the quirk until then.
+// Gaps package P1 (D298): the whole file. The var blocks are generated.
 
 // tg: code/modules/surgery/operations/operation_asthma.dm:1
 public partial class datum_surgery_operation_organ_asthmatic_bypass : datum_surgery_operation_organ
@@ -51,7 +50,7 @@ public partial class datum_surgery_operation_organ_asthmatic_bypass : datum_surg
         if (asthma == null)
             return null;
 
-        Dm.Deferred("code/modules/surgery/operations/operation_asthma.dm:43", "on_success: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)");
+        asthma.adjust_inflammation(-inflammation_reduction);
 
         display_results(
             surgeon,
@@ -70,7 +69,7 @@ public partial class datum_surgery_operation_organ_asthmatic_bypass : datum_surg
         if (asthma == null)
             return;
 
-        Dm.Deferred("code/modules/surgery/operations/operation_asthma.dm:57", "on_failure: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)");
+        asthma.adjust_inflammation(-inflammation_reduction);
 
         display_results(
             surgeon,

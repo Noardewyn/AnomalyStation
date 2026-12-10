@@ -12,7 +12,9 @@ namespace Anomaly.Core.Tests.Tg.UnitTests;
 
 // PARTIAL: the icons' and the medical records' checks. ADAPTED: the medical records' check runs in the toy room
 // (TgToyRoom) and skips the quirk types whose own procs are not ported yet (inert), as SSquirks leaves them out of the
-// game. The blood deficiency's mail check comes with that quirk; quirk_validity needs the mock client to stand in for a
+// game; the quirks that write their record only when added (the prosthetic limb) are checked in BodyAndItemQuirkTests, as
+// adding one needs SSquirks, which this harness's room does not start. The blood deficiency's mail check is NegativeQuirkTests'
+// (it needs SSquirks too); quirk_validity needs the mock client to stand in for a
 // client in add_quirk, which the port's add_quirk (typed to a client) does not take.
 
 /// Ensure every quirk has a unique icon
@@ -67,6 +69,10 @@ public sealed class datum_unit_test_quirk_initial_medical_records : TgUnitTest
             if (Dm.initial(quirk_type, (datum_quirk p) => p.medical_record_text) != null)
                 continue;
             if (InertSeam.IsInertType(quirk_type))
+                continue;
+            // a quirk that writes its record when added needs SSquirks to add it, which this room does not start: the same check
+            // runs in BodyAndItemQuirkTests, where it does
+            if (SSquirks == null)
                 continue;
 
             //Add quirk to a patient - so we can pass quirks that add a medical record after being assigned someone

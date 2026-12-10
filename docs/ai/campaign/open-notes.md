@@ -30,6 +30,12 @@ fixes one removes its line.
   Shift+click the toolbox: a second toolbox lies on the morph's tile; another player's examine within three tiles adds "It doesn't
   look quite right..."). In the meanie shot the player held a "Wand of nothing" that nothing in the script gave (a roundstart
   station trait or event, not traced).
+- The negative quirks (A5): the shots show them working (the wheelchair, the eyepatch, the glasses, the quirk items, the
+  heirloom in the opened backpack, the junkie's craving). In the wheelchair shot the backrest overlay clips the sitter's name
+  label. The quirk-picking page with the 13 new preferences still needs a real-client look.
+- Persistence (A8): round one's shots need tg's photo customization dialog answered (a camera click asks first). Round two's
+  shots need the round to end before the reboot: the showroom has no escape shuttle, and there is no dev command for tg's End
+  Round admin verb yet (the persistence gameplay test sets force_ending itself).
 - Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.

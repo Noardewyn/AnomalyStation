@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J2 (D298): the outfit's chef and cook split. award_service is a live-partial row (the medals).
+// Gaps J2 (D298): the outfit's chef and cook split, and the service awards with the tourist score (award_service).
 
 // tg: code/modules/jobs/job_types/cook.dm:68
 public partial class datum_outfit_job_cook : datum_outfit_job
@@ -53,5 +53,22 @@ public partial class datum_outfit_job_cook : datum_outfit_job
         Dm.append(ref dot, typeof(obj_item_clothing_suit_apron_chef));
         Dm.append(ref dot, typeof(obj_item_clothing_head_soft_mime));
         return dot;
+    }
+}
+
+// tg: code/modules/jobs/job_types/cook.dm:2
+public partial class datum_job_cook : datum_job
+{
+    // tg: code/modules/jobs/job_types/cook.dm:56
+    public override void award_service(client winner = null, object award = null)
+    {
+        winner.give_award(award, winner.mob);
+
+        datum_venue restaurant = SSrestaurant.all_venues[typeof(datum_venue_restaurant)] as datum_venue;
+        float award_score = restaurant.total_income;
+        float award_status = Dm.num(winner.get_award_status(typeof(datum_award_score_chef_tourist_score)));
+        if (award_score > award_status)
+            award_score -= award_status;
+        winner.give_award(typeof(datum_award_score_chef_tourist_score), winner.mob, award_score);
     }
 }

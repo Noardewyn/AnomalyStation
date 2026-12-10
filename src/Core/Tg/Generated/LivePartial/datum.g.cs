@@ -272,30 +272,6 @@ public partial class datum_team_cult
     }
 }
 
-// tg: code/modules/jobs/job_types/bartender.dm:2
-public partial class datum_job_bartender
-{
-    // tg: code/modules/jobs/job_types/bartender.dm:38
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void award_service(client winner = null, object award = null)
-    {
-        Dm.Deferred("code/modules/jobs/job_types/bartender.dm:38", "award_service: the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1) (M10+)");
-    }
-}
-
-// tg: code/modules/jobs/job_types/cook.dm:2
-public partial class datum_job_cook
-{
-    // tg: code/modules/jobs/job_types/cook.dm:56
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void award_service(client winner = null, object award = null)
-    {
-        Dm.Deferred("code/modules/jobs/job_types/cook.dm:56", "award_service: the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1) (M10+)");
-    }
-}
-
 // tg: code/modules/events/space_vines/vine_controller.dm:15
 public partial class datum_spacevine_controller
 {

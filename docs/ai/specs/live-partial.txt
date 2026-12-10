@@ -300,8 +300,6 @@
 ## Gaps C5 (the monkeys and Pun Pun, D298)
 
 ## Gaps J2 (D298): the jobs that could not be taken, their gear, the mime's spells, the bible and null rod, the seed's stats
-/datum/job/bartender	award_service	M10+	deferred	the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)
-/datum/job/cook	award_service	M10+	deferred	the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)
 
 ## Gaps J4 (D298): security and detective gear
 #

@@ -442,6 +442,7 @@ public partial class GameScene : Node3D
         _optionsPanel.DockMapHeightChanged += _hudLayer.SetMapHeightFromSettings;
         _hudLayer.DockFitChanged += _optionsPanel.SetDockFallback;
         _optionsPanel.Changed += OnOptionsChanged;
+        _optionsPanel.AchievementSoundTested += TestAchievementSound;
         _optionsPanel.PlayerInfo = () => _feed?.PlayerInfo; // chat.md 7.3: the character filter's names and the automatic entry's words
         _optionsPanel.HighlightsApplied += RehighlightChat;
         InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it

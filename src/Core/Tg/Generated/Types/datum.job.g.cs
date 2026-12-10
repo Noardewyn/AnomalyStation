@@ -210,9 +210,9 @@ public partial class datum_job_atmospheric_technician : datum_job
     }
 }
 
-// tg: code/modules/jobs/job_types/bartender.dm:2
-[DmPath("/datum/job/bartender"), DmGeneratedOnly]
-public partial class datum_job_bartender : datum_job
+// tg: code/modules/jobs/job_types/bartender.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/job/bartender")]
+public partial class datum_job_bartender
 {
     // tg: code/modules/jobs/job_types/bartender.dm:2
     public datum_job_bartender()
@@ -538,9 +538,9 @@ public partial class datum_job_clown
     }
 }
 
-// tg: code/modules/jobs/job_types/cook.dm:2
-[DmPath("/datum/job/cook"), DmGeneratedOnly]
-public partial class datum_job_cook : datum_job
+// tg: code/modules/jobs/job_types/cook.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/job/cook")]
+public partial class datum_job_cook
 {
     public float cooks = 0; // tg: code/modules/jobs/job_types/cook.dm:10
 

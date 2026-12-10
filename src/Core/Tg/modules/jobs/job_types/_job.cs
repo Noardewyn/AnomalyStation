@@ -476,7 +476,6 @@ public partial class datum_job : datum
     // tg: code/modules/jobs/job_types/_job.dm:465
     public virtual void award_service(client winner = null, object award = null)
     {
-        Dm.NotTranslated("code/modules/jobs/job_types/_job.dm:465", "award_service: the service awards (the medals, after M10)");
     }
 
     // tg: code/modules/jobs/job_types/_job.dm:469

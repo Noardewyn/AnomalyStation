@@ -316,6 +316,22 @@ public sealed partial class ServerHost
         public bool SetAchievementVersion(string key, long version) => A(db => db.SetAchievementVersion(key, version));
 
         public bool DeleteAchievement(string key) => A(db => db.DeleteAchievement(key));
+
+        public Dictionary<string, long?> AchievementValues(string ckey) => A(db => db.AchievementValues(ckey));
+
+        public bool SaveAchievements(IReadOnlyList<AchievementRow> rows) => A(db => db.SaveAchievements(rows));
+
+        public List<AchievementCount> AchievementTimesAchieved() => A(db => db.AchievementTimesAchieved());
+
+        public List<AchievementCount> AchievementHighScores(string key) => A(db => db.AchievementHighScores(key));
+
+        public List<AchievementCount> AchievementUnlockLeaders() => A(db => db.AchievementUnlockLeaders());
+
+        public long? AchievementUnlockCount(string ckey) => A(db => db.AchievementUnlockCount(ckey));
+
+        public List<string> AchievementProgress(string table, string ckey) => A(db => db.AchievementProgress(table, ckey));
+
+        public bool SaveAchievementProgress(string table, IReadOnlyList<(string Ckey, string Entry)> rows) => A(db => db.SaveAchievementProgress(table, rows));
     }
 
     /// <summary>The IP address of a transport end point (<c>ADDRESS:PORT</c>), or null for one that names none (a loopback test client).</summary>

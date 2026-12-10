@@ -489,4 +489,104 @@ public sealed partial class ServerDatabase
             tx.Commit();
             return true;
         });
+
+    /// <inheritdoc/>
+    public Dictionary<string, long?> AchievementValues(string ckey)
+        => Failed(() =>
+        {
+            var rows = new Dictionary<string, long?>();
+            using SqliteCommand c = Command("SELECT achievement_key, value FROM achievements WHERE ckey = $ckey", ("$ckey", ckey));
+            using SqliteDataReader r = c.ExecuteReader();
+            while (r.Read())
+                rows[r.GetString(0)] = r.IsDBNull(1) ? null : r.GetInt64(1);
+            return rows;
+        });
+
+    /// <inheritdoc/>
+    public bool SaveAchievements(IReadOnlyList<AchievementRow> rows)
+        => Failed(() =>
+        {
+            using SqliteTransaction tx = _connection.BeginTransaction();
+            foreach (AchievementRow row in rows)
+            {
+                if (row.Ckey is not { Length: > 0 and <= 32 } || row.Key is not { Length: > 0 and <= 32 })
+                    continue;
+                Execute("""
+                    INSERT INTO achievements (ckey, achievement_key, value, last_updated) VALUES ($ckey, $key, $value, $now)
+                    ON CONFLICT (ckey, achievement_key) DO UPDATE SET value = $value, last_updated = $now
+                    """, ("$ckey", row.Ckey), ("$key", row.Key), ("$value", row.Value), ("$now", Now()));
+            }
+            tx.Commit();
+            return true;
+        });
+
+    /// <inheritdoc/>
+    public List<AchievementCount> AchievementTimesAchieved()
+        => Counts("""
+            SELECT a.achievement_key, COUNT(a.achievement_key) AS count FROM achievements a
+            JOIN achievement_metadata m ON a.achievement_key = m.achievement_key AND m.achievement_type = 'achievement'
+            GROUP BY a.achievement_key ORDER BY count DESC
+            """);
+
+    /// <inheritdoc/>
+    public List<AchievementCount> AchievementHighScores(string key)
+        => Counts("SELECT ckey, value FROM achievements WHERE achievement_key = $key ORDER BY value DESC LIMIT 50", ("$key", key));
+
+    // tg's join reads achievement_type = 'Achievement', which MySQL's collation matches case-blind; the rows hold 'achievement'
+    /// <inheritdoc/>
+    public List<AchievementCount> AchievementUnlockLeaders()
+        => Counts("""
+            SELECT a.ckey, COUNT(a.ckey) AS c FROM achievements AS a
+            JOIN achievement_metadata m ON a.achievement_key = m.achievement_key AND m.achievement_type = 'achievement'
+            GROUP BY a.ckey ORDER BY c DESC LIMIT 50
+            """);
+
+    /// <inheritdoc/>
+    public long? AchievementUnlockCount(string ckey)
+        => Failed<long?>(() => (long)Scalar("""
+            SELECT COUNT(m.achievement_key) FROM achievements AS a
+            JOIN achievement_metadata m ON a.achievement_key = m.achievement_key AND m.achievement_type = 'achievement' WHERE a.ckey = $ckey
+            """, ("$ckey", ckey)));
+
+    // the progress scores' tables; a table name is never taken from elsewhere
+    private static bool IsProgressTable(string table) => table is "fish_progress" or "pda_themes_progress";
+
+    /// <inheritdoc/>
+    public List<string> AchievementProgress(string table, string ckey)
+        => !IsProgressTable(table) ? null : Failed(() =>
+        {
+            var entries = new List<string>();
+            using SqliteCommand c = Command($"SELECT progress_entry FROM {table} WHERE ckey = $ckey", ("$ckey", ckey));
+            using SqliteDataReader r = c.ExecuteReader();
+            while (r.Read())
+                entries.Add(r.GetString(0));
+            return entries;
+        });
+
+    /// <inheritdoc/>
+    public bool SaveAchievementProgress(string table, IReadOnlyList<(string Ckey, string Entry)> rows)
+        => IsProgressTable(table) && Failed(() =>
+        {
+            using SqliteTransaction tx = _connection.BeginTransaction();
+            foreach ((string ckey, string entry) in rows)
+            {
+                if (ckey is not { Length: > 0 and <= 32 } || entry is not { Length: > 0 and <= 32 })
+                    continue;
+                Execute($"INSERT INTO {table} (ckey, progress_entry, datetime) VALUES ($ckey, $entry, $now) ON CONFLICT (ckey, progress_entry) DO NOTHING",
+                    ("$ckey", ckey), ("$entry", entry), ("$now", Now()));
+            }
+            tx.Commit();
+            return true;
+        });
+
+    private List<AchievementCount> Counts(string sql, params (string, object)[] parameters)
+        => Failed(() =>
+        {
+            var rows = new List<AchievementCount>();
+            using SqliteCommand c = Command(sql, parameters);
+            using SqliteDataReader r = c.ExecuteReader();
+            while (r.Read())
+                rows.Add(new AchievementCount(r.GetString(0), r.IsDBNull(1) ? 0 : r.GetInt64(1)));
+            return rows;
+        });
 }

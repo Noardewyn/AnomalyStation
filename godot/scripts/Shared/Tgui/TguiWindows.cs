@@ -344,6 +344,7 @@ public static class TguiInterfaces
         ["BeakerPanel"] = BeakerPanel.Render, // the admin's reagent container spawner
         ["PlayerTicketHistory"] = PlayerTicketHistory.Render, // the admin's ticket history of a player
         ["TrackedPlaytime"] = TrackedPlaytime.Render, // a player's tracked playtime (and an admin's view of it)
+        ["Achievements"] = Achievements.Render, // the Check achievements verb
         ["AchievementsAdminPanel"] = AchievementsAdminPanel.Render, // the admin's cleanup of the achievements' metadata
         ["ControllerOverview"] = ControllerOverview.Render, // the admin's Master Controller overview
         ["MCDependencyDebug"] = MCDependencyDebug.Render, // the admin's subsystem dependency graph

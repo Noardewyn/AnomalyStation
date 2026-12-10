@@ -13,8 +13,9 @@ namespace Anomaly.Core.Tg;
 // their display (DV192: in chat, the port's client has no browser window), standard_reboot. Syndicate A1 (D316): the antagonists' data
 // and report (gather_antag_data, antag_report, cmp_antag_category, printplayer, printplayerlist, printobjectives), the antagonist HUD for
 // all and the antagonists in the game log at the round's end, build_roundend_report as far as its antagonists. Not here: the nuke disk
-// (N1), the newscaster, the hardcore random score, the medals, the achievements, the report button and the report files (the statistics
-// and the logs: not ported). The AI laws' report came with silicons SI5; the economic summary (market_report) with gaps P4d, its
+// (N1), the newscaster, the report button and the report files (the statistics and the logs: not ported). The achievements: the
+// speed round, the hardcore random score and its report, the service awards and the achievements' report. The AI laws' report came
+// with silicons SI5; the economic summary (market_report) with gaps P4d, its
 // restaurant venues' lines with the restaurant; the station goals' report (goal_report) with gaps R1; the end credits' roll and
 // the commendations (handle_hearts) with gaps R5.
 
@@ -145,6 +146,51 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         }
     }
 
+    ///Handles random hardcore point rewarding if it applies.
+    // tg: code/__HELPERS/roundend.dm:185
+    public virtual object HandleRandomHardcoreScore(client player_client = null)
+    {
+        if (player_client?.mob is not mob_living_carbon_human human_mob)
+            return FALSE;
+        if (!Dm.truthy(human_mob.hardcore_survival_score)) ///no score no glory
+            return FALSE;
+
+        if (human_mob.mind != null && Dm.num(length(human_mob.mind.antag_datums)) > 0)
+        {
+            foreach (datum_antagonist antag_datums in Dm.each<datum_antagonist>(human_mob.mind.antag_datums))
+            {
+                if (!Dm.truthy(antag_datums.hardcore_random_bonus)) //don't give bonuses to dumb stuff like revs or hypnos
+                    continue;
+                if (Dm.truthy(Dm.initial(antag_datums, (datum_antagonist a) => a.can_assign_self_objectives)) && !Dm.truthy(antag_datums.can_assign_self_objectives))
+                    continue; // You don't get a prize if you picked your own objective, you can't fail those
+
+                bool greentexted = true;
+                foreach (datum_objective objective_datum in Dm.each<datum_objective>(antag_datums.objectives))
+                {
+                    if (!Dm.truthy(objective_datum.check_completion()))
+                    {
+                        greentexted = false;
+                        break;
+                    }
+                }
+                if (greentexted)
+                {
+                    float score = round(human_mob.hardcore_survival_score * 2);
+                    player_client.give_award(typeof(datum_award_score_hardcore_random), human_mob, score);
+                    log_admin(Dm.text("[] gained [] hardcore random points, including greentext bonus!", player_client, score));
+                    return null;
+                }
+            }
+        }
+
+        if (Dm.truthy(considered_escaped(human_mob.mind)))
+        {
+            player_client.give_award(typeof(datum_award_score_hardcore_random), human_mob, round(human_mob.hardcore_survival_score));
+            log_admin(Dm.text("[] gained [] hardcore random points.", player_client, round(human_mob.hardcore_survival_score)));
+        }
+        return null;
+    }
+
     // tg: code/__HELPERS/roundend.dm:214
     public virtual async DmTask declare_completion(object was_forced = null)
     {
@@ -156,7 +202,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         // LAZYCLEARLIST(round_end_events) (__HELPERS/_lists.dm), expanded inline
         round_end_events?.Cut();
 
-        // tg: :221  var/speed_round = (STATION_TIME_PASSED() <= 10 MINUTES): the speed round achievement (below)
+        bool speed_round = STATION_TIME_PASSED() <= 10 * MINUTES;
 
         if (reboot_hud == null)
             reboot_hud = Dm.@new<atom_movable_screen_reboot_timer>();
@@ -166,9 +212,10 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
                 C?.RollCredits();
             // COOLDOWN_FINISHED(GLOB, web_sound_cooldown): an admin's web sound (not ported) never holds the title music back
             C?.playtitlemusic(volume_multiplier: 0.5f);
-            // tg: :230-231  the speed round achievement (the achievements, not ported)
+            if (speed_round && Dm.num(was_forced) != ADMIN_FORCE_END_ROUND)
+                C?.give_award(typeof(datum_award_achievement_misc_speed_round), C?.mob);
             C.screen.Add(reboot_hud);
-            // tg: :233  HandleRandomHardcoreScore(C): the hardcore random score (the statistics database, not ported)
+            HandleRandomHardcoreScore(C);
         }
 
         DmList popcount = gather_roundend_feedback();
@@ -319,7 +366,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         //Antagonists
         Dm.append(ref parts, antag_report());
 
-        // tg: :325  parts += hardcore_random_report(): the hardcore random score (the statistics database, not ported)
+        Dm.append(ref parts, hardcore_random_report());
 
         CHECK_TICK();
         //Medals
@@ -328,11 +375,75 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         Dm.append(ref parts, goal_report()); // gaps R1
         //Economy & Money
         Dm.append(ref parts, market_report()); // gaps P4d
-        // tg: :335  cheevo_report(): the achievements (not ported)
+        //Achievements
+        Dm.append(ref parts, cheevo_report());
 
         list_clear_nulls(parts);
 
         return parts.Join("");
+    }
+
+    /**
+     * Awards the service department an achievement and updates the chef and bartender's highscore for tourists served.
+     *
+     * Arguments:
+     * * award: Achievement to give service department
+     */
+    // tg: code/__HELPERS/roundend.dm:574
+    public virtual void award_service(object award = null)
+    {
+        foreach (mob_living_carbon_human human in Dm.each<mob_living_carbon_human>(GLOB.human_list))
+        {
+            if (human.client == null || human.mind == null)
+                continue;
+            datum_job human_job = human.mind.assigned_role as datum_job;
+            if (!Dm.truthy(Dm.bitand(human_job.departments_bitflags, DEPARTMENT_BITFLAG_SERVICE)))
+                continue;
+            human_job.award_service(human.client, award);
+        }
+    }
+
+    ///Generate a report for all players who made it out alive with a hardcore random character and prints their final score
+    // tg: code/__HELPERS/roundend.dm:594
+    public virtual DmList hardcore_random_report()
+    {
+        DmList dot = Dm.list();
+        DmList hardcores = Dm.list();
+        foreach (object i in Dm.each(GLOB.player_list))
+        {
+            if (i is not mob_living_carbon_human human_player)
+                continue;
+            if (!Dm.truthy(human_player.hardcore_survival_score) || !Dm.truthy(considered_escaped(human_player.mind)) || human_player.stat == DEAD) ///gotta escape nerd
+                continue;
+            if (human_player.mind == null)
+                continue;
+            hardcores.Add(human_player);
+        }
+        if (!Dm.truthy(length(hardcores)))
+            return null;
+        dot.Add(I18n.T("<div class='panel stationborder'><span class='header'>The following people made it out as a random hardcore character:</span>"));
+        dot.Add("<ul class='playerlist'>");
+        foreach (mob_living_carbon_human human_player in Dm.each<mob_living_carbon_human>(hardcores))
+            dot.Add(I18n.T("<li>[] with a hardcore random score of []</li>", printplayer(human_player.mind), round(human_player.hardcore_survival_score)));
+        dot.Add("</ul></div>");
+        return dot;
+    }
+
+    // tg: code/__HELPERS/roundend.dm:743
+    public virtual string cheevo_report()
+    {
+        DmList parts = Dm.list();
+        if (Dm.truthy(length(GLOB.achievements_unlocked)))
+        {
+            parts.Add(I18n.T("<span class='header'>Achievement Get!</span><BR>"));
+            parts.Add(I18n.T("<span class='infoplain'>Total Achievements Earned: <B>[]!</B></span><BR>", length(GLOB.achievements_unlocked)));
+            parts.Add("<ul class='playerlist'>");
+            foreach (datum_achievement_report cheevo_report in Dm.each<datum_achievement_report>(GLOB.achievements_unlocked))
+                parts.Add(I18n.T("<BR>[] was <b>[]</b>, who earned the [] achievement at []!<BR>", cheevo_report.winner_key, cheevo_report.winner, span_greentext(Dm.text("'[]'", cheevo_report.cheevo)), cheevo_report.award_location));
+            parts.Add("</ul>");
+            return Dm.text("<div class='panel greenborder'><ul>[]</ul></div>", parts.Join(""));
+        }
+        return null;
     }
 
     // tg: code/__HELPERS/roundend.dm:584  (gaps A1: the medals' commendations)
@@ -397,7 +508,13 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         Dm.append(ref parts, I18n.T("In total, they earned [] [][]<br>", tourist_income, MONEY_NAME, tourist_income != 0 ? "!" : "..."));
         log_econ(Dm.text("Roundend service income: [] [].", tourist_income, MONEY_NAME));
 
-        // tg: :537-543  award_service(the service achievements) on the tourist income: the achievements (not ported); no income here
+        // Award service achievements based on tourist income
+        if (tourist_income >= 1 && tourist_income <= 2000)
+            award_service(typeof(datum_award_achievement_jobs_service_bad));
+        else if (tourist_income >= 2001 && tourist_income <= 4999)
+            award_service(typeof(datum_award_achievement_jobs_service_okay));
+        else if (tourist_income >= 5000)
+            award_service(typeof(datum_award_achievement_jobs_service_good));
 
         if (tourist_income == 0)
             Dm.append(ref parts, Dm.text("[]<br>", span_redtext(I18n.T("Service did not earn any []...", MONEY_NAME))));

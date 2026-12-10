@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Audio;
 using Anomaly.Client.Shared.Speech;
 using Anomaly.Client.Shared.World;
 using Anomaly.Client.Speech;
@@ -42,6 +43,9 @@ public partial class OptionsPanel : PanelContainer
 
     /// <summary>D309: Test pressed; true: as heard over the radio.</summary>
     public event Action<bool> VoiceTested;
+
+    /// <summary>The achievement sound was picked: play it once (tg's sound_achievement apply_to_client_updated).</summary>
+    public event Action<string> AchievementSoundTested;
 
     /// <summary>D310: the player asked to delete a model's downloaded files (the scene lets its engine go, then deletes them).</summary>
     public event Action<SpeechModel> ModelDeleteRequested;
@@ -234,6 +238,16 @@ public partial class OptionsPanel : PanelContainer
         volume.AddChild(Slider("Interface", 0, 100, 5, options.InterfaceVolumePercent, v => options.InterfaceVolumePercent = (int)v, "%"));
         volume.AddChild(Slider("OOC message ping (0: off)", 0, 100, 5, options.OocPingVolumePercent, v => options.OocPingVolumePercent = (int)v, "%"));
         volume.AddChild(Check("Room echo (reverb)", options.Reverb, v => options.Reverb = v));
+        var achievement = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        foreach (string choice in AchievementSounds.Choices)
+            achievement.AddItem(choice);
+        achievement.Selected = Math.Max(0, Array.IndexOf(AchievementSounds.Choices, options.AchievementSound));
+        achievement.ItemSelected += index => Apply(() =>
+        {
+            options.AchievementSound = AchievementSounds.Choices[index];
+            AchievementSoundTested?.Invoke(options.AchievementSound);
+        });
+        volume.AddChild(Row("Achievement sound", achievement));
 
         // D307: both are off until the player turns them on; turning one on downloads its model
         VBoxContainer speech = Tab(tabs, "TTS/STT");

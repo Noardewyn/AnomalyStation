@@ -9,9 +9,9 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/datums/achievements/_awards.dm:3
-[DmPath("/datum/award"), DmGeneratedOnly, DmInert]
-public partial class datum_award : datum
+// tg: code/datums/achievements/_awards.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/award")]
+public partial class datum_award
 {
     public object name; // tg: code/datums/achievements/_awards.dm:3
     public string desc = "You did it."; // tg: code/datums/achievements/_awards.dm:4
@@ -22,9 +22,9 @@ public partial class datum_award : datum
     public float achievement_version = 2; // tg: code/datums/achievements/_awards.dm:15
 }
 
-// tg: code/datums/achievements/_awards.dm:85
-[DmPath("/datum/award/achievement"), DmGeneratedOnly, DmInert]
-public partial class datum_award_achievement : datum_award
+// tg: code/datums/achievements/_awards.dm:85 (the var block of a hand-written class)
+[DmPath("/datum/award/achievement")]
+public partial class datum_award_achievement
 {
     public float times_achieved = 0; // tg: code/datums/achievements/_awards.dm:88
 
@@ -37,7 +37,7 @@ public partial class datum_award_achievement : datum_award
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:2
-[DmPath("/datum/award/achievement/boss"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss : datum_award_achievement
 {
     // tg: code/datums/achievements/boss_achievements.dm:2
@@ -48,7 +48,7 @@ public partial class datum_award_achievement_boss : datum_award_achievement
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:5
-[DmPath("/datum/award/achievement/boss/tendril_exterminator"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/tendril_exterminator"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_tendril_exterminator : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:5
@@ -62,7 +62,7 @@ public partial class datum_award_achievement_boss_tendril_exterminator : datum_a
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:11
-[DmPath("/datum/award/achievement/boss/boss_killer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/boss_killer"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_boss_killer : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:11
@@ -76,7 +76,7 @@ public partial class datum_award_achievement_boss_boss_killer : datum_award_achi
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:17
-[DmPath("/datum/award/achievement/boss/blood_miner_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/blood_miner_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_blood_miner_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:17
@@ -90,7 +90,7 @@ public partial class datum_award_achievement_boss_blood_miner_kill : datum_award
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:23
-[DmPath("/datum/award/achievement/boss/demonic_miner_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/demonic_miner_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_demonic_miner_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:23
@@ -104,7 +104,7 @@ public partial class datum_award_achievement_boss_demonic_miner_kill : datum_awa
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:29
-[DmPath("/datum/award/achievement/boss/bubblegum_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/bubblegum_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_bubblegum_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:29
@@ -118,7 +118,7 @@ public partial class datum_award_achievement_boss_bubblegum_kill : datum_award_a
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:35
-[DmPath("/datum/award/achievement/boss/colossus_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/colossus_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_colossus_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:35
@@ -132,7 +132,7 @@ public partial class datum_award_achievement_boss_colossus_kill : datum_award_ac
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:41
-[DmPath("/datum/award/achievement/boss/drake_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/drake_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_drake_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:41
@@ -146,7 +146,7 @@ public partial class datum_award_achievement_boss_drake_kill : datum_award_achie
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:47
-[DmPath("/datum/award/achievement/boss/hierophant_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/hierophant_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_hierophant_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:47
@@ -160,7 +160,7 @@ public partial class datum_award_achievement_boss_hierophant_kill : datum_award_
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:53
-[DmPath("/datum/award/achievement/boss/legion_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/legion_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_legion_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:53
@@ -174,7 +174,7 @@ public partial class datum_award_achievement_boss_legion_kill : datum_award_achi
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:59
-[DmPath("/datum/award/achievement/boss/wendigo_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/wendigo_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_wendigo_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:59
@@ -188,7 +188,7 @@ public partial class datum_award_achievement_boss_wendigo_kill : datum_award_ach
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:65
-[DmPath("/datum/award/achievement/boss/thething_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/thething_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_thething_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:65
@@ -202,7 +202,7 @@ public partial class datum_award_achievement_boss_thething_kill : datum_award_ac
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:71
-[DmPath("/datum/award/achievement/boss/blood_miner_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/blood_miner_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_blood_miner_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:71
@@ -216,7 +216,7 @@ public partial class datum_award_achievement_boss_blood_miner_crusher : datum_aw
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:77
-[DmPath("/datum/award/achievement/boss/demonic_miner_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/demonic_miner_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_demonic_miner_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:77
@@ -230,7 +230,7 @@ public partial class datum_award_achievement_boss_demonic_miner_crusher : datum_
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:83
-[DmPath("/datum/award/achievement/boss/bubblegum_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/bubblegum_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_bubblegum_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:83
@@ -244,7 +244,7 @@ public partial class datum_award_achievement_boss_bubblegum_crusher : datum_awar
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:89
-[DmPath("/datum/award/achievement/boss/colossus_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/colossus_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_colossus_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:89
@@ -258,7 +258,7 @@ public partial class datum_award_achievement_boss_colossus_crusher : datum_award
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:95
-[DmPath("/datum/award/achievement/boss/drake_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/drake_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_drake_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:95
@@ -272,7 +272,7 @@ public partial class datum_award_achievement_boss_drake_crusher : datum_award_ac
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:101
-[DmPath("/datum/award/achievement/boss/hierophant_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/hierophant_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_hierophant_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:101
@@ -286,7 +286,7 @@ public partial class datum_award_achievement_boss_hierophant_crusher : datum_awa
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:107
-[DmPath("/datum/award/achievement/boss/legion_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/legion_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_legion_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:107
@@ -300,7 +300,7 @@ public partial class datum_award_achievement_boss_legion_crusher : datum_award_a
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:113
-[DmPath("/datum/award/achievement/boss/wendigo_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/wendigo_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_wendigo_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:113
@@ -314,7 +314,7 @@ public partial class datum_award_achievement_boss_wendigo_crusher : datum_award_
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:119
-[DmPath("/datum/award/achievement/boss/thething_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/thething_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_thething_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:119
@@ -328,7 +328,7 @@ public partial class datum_award_achievement_boss_thething_crusher : datum_award
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:126
-[DmPath("/datum/award/achievement/boss/king_goat_kill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/king_goat_kill"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_king_goat_kill : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:126
@@ -342,7 +342,7 @@ public partial class datum_award_achievement_boss_king_goat_kill : datum_award_a
 }
 
 // tg: code/datums/achievements/boss_achievements.dm:132
-[DmPath("/datum/award/achievement/boss/king_goat_crusher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/boss/king_goat_crusher"), DmGeneratedOnly]
 public partial class datum_award_achievement_boss_king_goat_crusher : datum_award_achievement_boss
 {
     // tg: code/datums/achievements/boss_achievements.dm:132
@@ -356,7 +356,7 @@ public partial class datum_award_achievement_boss_king_goat_crusher : datum_awar
 }
 
 // tg: code/datums/achievements/job_achievements.dm:3
-[DmPath("/datum/award/achievement/jobs"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs : datum_award_achievement
 {
     // tg: code/datums/achievements/job_achievements.dm:3
@@ -367,7 +367,7 @@ public partial class datum_award_achievement_jobs : datum_award_achievement
 }
 
 // tg: code/datums/achievements/job_achievements.dm:8
-[DmPath("/datum/award/achievement/jobs/theoretical_limits"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/theoretical_limits"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_theoretical_limits : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:8
@@ -381,7 +381,7 @@ public partial class datum_award_achievement_jobs_theoretical_limits : datum_awa
 }
 
 // tg: code/datums/achievements/job_achievements.dm:16
-[DmPath("/datum/award/achievement/jobs/sandman"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/sandman"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_sandman : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:16
@@ -395,7 +395,7 @@ public partial class datum_award_achievement_jobs_sandman : datum_award_achievem
 }
 
 // tg: code/datums/achievements/job_achievements.dm:22
-[DmPath("/datum/award/achievement/jobs/helbitaljanken"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/helbitaljanken"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_helbitaljanken : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:22
@@ -409,7 +409,7 @@ public partial class datum_award_achievement_jobs_helbitaljanken : datum_award_a
 }
 
 // tg: code/datums/achievements/job_achievements.dm:30
-[DmPath("/datum/award/achievement/jobs/frenching"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/frenching"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_frenching : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:30
@@ -423,7 +423,7 @@ public partial class datum_award_achievement_jobs_frenching : datum_award_achiev
 }
 
 // tg: code/datums/achievements/job_achievements.dm:38
-[DmPath("/datum/award/achievement/jobs/feat_of_strength"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/feat_of_strength"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_feat_of_strength : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:38
@@ -437,7 +437,7 @@ public partial class datum_award_achievement_jobs_feat_of_strength : datum_award
 }
 
 // tg: code/datums/achievements/job_achievements.dm:44
-[DmPath("/datum/award/achievement/jobs/snail"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/snail"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_snail : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:44
@@ -451,7 +451,7 @@ public partial class datum_award_achievement_jobs_snail : datum_award_achievemen
 }
 
 // tg: code/datums/achievements/job_achievements.dm:50
-[DmPath("/datum/award/achievement/jobs/bag_of_holding"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/bag_of_holding"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_bag_of_holding : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:50
@@ -465,7 +465,7 @@ public partial class datum_award_achievement_jobs_bag_of_holding : datum_award_a
 }
 
 // tg: code/datums/achievements/job_achievements.dm:58
-[DmPath("/datum/award/achievement/jobs/service_bad"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/service_bad"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_service_bad : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:58
@@ -479,7 +479,7 @@ public partial class datum_award_achievement_jobs_service_bad : datum_award_achi
 }
 
 // tg: code/datums/achievements/job_achievements.dm:64
-[DmPath("/datum/award/achievement/jobs/service_okay"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/service_okay"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_service_okay : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:64
@@ -493,7 +493,7 @@ public partial class datum_award_achievement_jobs_service_okay : datum_award_ach
 }
 
 // tg: code/datums/achievements/job_achievements.dm:70
-[DmPath("/datum/award/achievement/jobs/service_good"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/jobs/service_good"), DmGeneratedOnly]
 public partial class datum_award_achievement_jobs_service_good : datum_award_achievement_jobs
 {
     // tg: code/datums/achievements/job_achievements.dm:70
@@ -507,7 +507,7 @@ public partial class datum_award_achievement_jobs_service_good : datum_award_ach
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:2
-[DmPath("/datum/award/achievement/mafia"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia : datum_award_achievement
 {
     // tg: code/datums/achievements/mafia_achievements.dm:2
@@ -518,7 +518,7 @@ public partial class datum_award_achievement_mafia : datum_award_achievement
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:7
-[DmPath("/datum/award/achievement/mafia/assistant"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/assistant"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_assistant : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:7
@@ -532,7 +532,7 @@ public partial class datum_award_achievement_mafia_assistant : datum_award_achie
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:13
-[DmPath("/datum/award/achievement/mafia/detective"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/detective"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_detective : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:13
@@ -546,7 +546,7 @@ public partial class datum_award_achievement_mafia_detective : datum_award_achie
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:19
-[DmPath("/datum/award/achievement/mafia/psychologist"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/psychologist"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_psychologist : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:19
@@ -560,7 +560,7 @@ public partial class datum_award_achievement_mafia_psychologist : datum_award_ac
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:25
-[DmPath("/datum/award/achievement/mafia/chaplain"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/chaplain"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_chaplain : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:25
@@ -574,7 +574,7 @@ public partial class datum_award_achievement_mafia_chaplain : datum_award_achiev
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:31
-[DmPath("/datum/award/achievement/mafia/coroner"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/coroner"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_coroner : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:31
@@ -588,7 +588,7 @@ public partial class datum_award_achievement_mafia_coroner : datum_award_achieve
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:37
-[DmPath("/datum/award/achievement/mafia/md"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/md"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_md : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:37
@@ -602,7 +602,7 @@ public partial class datum_award_achievement_mafia_md : datum_award_achievement_
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:43
-[DmPath("/datum/award/achievement/mafia/officer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/officer"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_officer : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:43
@@ -616,7 +616,7 @@ public partial class datum_award_achievement_mafia_officer : datum_award_achieve
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:49
-[DmPath("/datum/award/achievement/mafia/lawyer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/lawyer"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_lawyer : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:49
@@ -630,7 +630,7 @@ public partial class datum_award_achievement_mafia_lawyer : datum_award_achievem
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:55
-[DmPath("/datum/award/achievement/mafia/hop"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/hop"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_hop : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:55
@@ -644,7 +644,7 @@ public partial class datum_award_achievement_mafia_hop : datum_award_achievement
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:61
-[DmPath("/datum/award/achievement/mafia/warden"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/warden"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_warden : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:61
@@ -658,7 +658,7 @@ public partial class datum_award_achievement_mafia_warden : datum_award_achievem
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:67
-[DmPath("/datum/award/achievement/mafia/hos"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/hos"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_hos : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:67
@@ -672,7 +672,7 @@ public partial class datum_award_achievement_mafia_hos : datum_award_achievement
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:73
-[DmPath("/datum/award/achievement/mafia/changeling"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/changeling"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_changeling : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:73
@@ -686,7 +686,7 @@ public partial class datum_award_achievement_mafia_changeling : datum_award_achi
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:79
-[DmPath("/datum/award/achievement/mafia/thoughtfeeder"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/thoughtfeeder"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_thoughtfeeder : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:79
@@ -700,7 +700,7 @@ public partial class datum_award_achievement_mafia_thoughtfeeder : datum_award_a
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:85
-[DmPath("/datum/award/achievement/mafia/traitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/traitor"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_traitor : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:85
@@ -714,7 +714,7 @@ public partial class datum_award_achievement_mafia_traitor : datum_award_achieve
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:91
-[DmPath("/datum/award/achievement/mafia/nightmare"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/nightmare"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_nightmare : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:91
@@ -728,7 +728,7 @@ public partial class datum_award_achievement_mafia_nightmare : datum_award_achie
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:97
-[DmPath("/datum/award/achievement/mafia/fugitive"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/fugitive"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_fugitive : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:97
@@ -742,7 +742,7 @@ public partial class datum_award_achievement_mafia_fugitive : datum_award_achiev
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:103
-[DmPath("/datum/award/achievement/mafia/obsessed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/obsessed"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_obsessed : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:103
@@ -756,7 +756,7 @@ public partial class datum_award_achievement_mafia_obsessed : datum_award_achiev
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:109
-[DmPath("/datum/award/achievement/mafia/clown"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/clown"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_clown : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:109
@@ -770,7 +770,7 @@ public partial class datum_award_achievement_mafia_clown : datum_award_achieveme
 }
 
 // tg: code/datums/achievements/mafia_achievements.dm:117
-[DmPath("/datum/award/achievement/mafia/universally_hated"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/mafia/universally_hated"), DmGeneratedOnly]
 public partial class datum_award_achievement_mafia_universally_hated : datum_award_achievement_mafia
 {
     // tg: code/datums/achievements/mafia_achievements.dm:117
@@ -784,7 +784,7 @@ public partial class datum_award_achievement_mafia_universally_hated : datum_awa
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:2
-[DmPath("/datum/award/achievement/misc"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc : datum_award_achievement
 {
     // tg: code/datums/achievements/misc_achievements.dm:2
@@ -795,7 +795,7 @@ public partial class datum_award_achievement_misc : datum_award_achievement
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:5
-[DmPath("/datum/award/achievement/misc/meteor_examine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/meteor_examine"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_meteor_examine : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:5
@@ -809,7 +809,7 @@ public partial class datum_award_achievement_misc_meteor_examine : datum_award_a
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:11
-[DmPath("/datum/award/achievement/misc/meteor_punch"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/meteor_punch"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_meteor_punch : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:11
@@ -823,7 +823,7 @@ public partial class datum_award_achievement_misc_meteor_punch : datum_award_ach
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:17
-[DmPath("/datum/award/achievement/misc/pulse"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/pulse"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_pulse : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:17
@@ -837,7 +837,7 @@ public partial class datum_award_achievement_misc_pulse : datum_award_achievemen
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:23
-[DmPath("/datum/award/achievement/misc/time_waste"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/time_waste"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_time_waste : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:23
@@ -851,7 +851,7 @@ public partial class datum_award_achievement_misc_time_waste : datum_award_achie
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:29
-[DmPath("/datum/award/achievement/misc/round_and_full"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/round_and_full"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_round_and_full : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:29
@@ -865,7 +865,7 @@ public partial class datum_award_achievement_misc_round_and_full : datum_award_a
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:35
-[DmPath("/datum/award/achievement/misc/the_best_driver"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/the_best_driver"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_the_best_driver : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:35
@@ -879,7 +879,7 @@ public partial class datum_award_achievement_misc_the_best_driver : datum_award_
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:41
-[DmPath("/datum/award/achievement/misc/getting_an_upgrade"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/getting_an_upgrade"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_getting_an_upgrade : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:41
@@ -893,7 +893,7 @@ public partial class datum_award_achievement_misc_getting_an_upgrade : datum_awa
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:47
-[DmPath("/datum/award/achievement/misc/rocket_holdup"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/rocket_holdup"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_rocket_holdup : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:47
@@ -907,7 +907,7 @@ public partial class datum_award_achievement_misc_rocket_holdup : datum_award_ac
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:53
-[DmPath("/datum/award/achievement/misc/gamer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/gamer"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_gamer : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:53
@@ -921,7 +921,7 @@ public partial class datum_award_achievement_misc_gamer : datum_award_achievemen
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:59
-[DmPath("/datum/award/achievement/misc/vendor_squish"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/vendor_squish"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_vendor_squish : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:59
@@ -935,7 +935,7 @@ public partial class datum_award_achievement_misc_vendor_squish : datum_award_ac
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:65
-[DmPath("/datum/award/achievement/misc/swirlie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/swirlie"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_swirlie : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:65
@@ -949,7 +949,7 @@ public partial class datum_award_achievement_misc_swirlie : datum_award_achievem
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:71
-[DmPath("/datum/award/achievement/misc/selfouch"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/selfouch"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_selfouch : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:71
@@ -963,7 +963,7 @@ public partial class datum_award_achievement_misc_selfouch : datum_award_achieve
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:77
-[DmPath("/datum/award/achievement/misc/cleanboss"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/cleanboss"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_cleanboss : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:77
@@ -977,7 +977,7 @@ public partial class datum_award_achievement_misc_cleanboss : datum_award_achiev
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:83
-[DmPath("/datum/award/achievement/misc/rule8"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/rule8"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_rule8 : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:83
@@ -991,7 +991,7 @@ public partial class datum_award_achievement_misc_rule8 : datum_award_achievemen
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:89
-[DmPath("/datum/award/achievement/misc/speed_round"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/speed_round"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_speed_round : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:89
@@ -1005,7 +1005,7 @@ public partial class datum_award_achievement_misc_speed_round : datum_award_achi
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:95
-[DmPath("/datum/award/achievement/misc/lookoutsir"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/lookoutsir"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_lookoutsir : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:95
@@ -1019,7 +1019,7 @@ public partial class datum_award_achievement_misc_lookoutsir : datum_award_achie
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:101
-[DmPath("/datum/award/achievement/misc/gottem"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/gottem"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_gottem : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:101
@@ -1033,7 +1033,7 @@ public partial class datum_award_achievement_misc_gottem : datum_award_achieveme
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:107
-[DmPath("/datum/award/achievement/misc/ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:107
@@ -1047,7 +1047,7 @@ public partial class datum_award_achievement_misc_ascension : datum_award_achiev
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:113
-[DmPath("/datum/award/achievement/misc/ash_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/ash_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_ash_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:113
@@ -1061,7 +1061,7 @@ public partial class datum_award_achievement_misc_ash_ascension : datum_award_ac
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:119
-[DmPath("/datum/award/achievement/misc/flesh_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/flesh_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_flesh_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:119
@@ -1075,7 +1075,7 @@ public partial class datum_award_achievement_misc_flesh_ascension : datum_award_
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:125
-[DmPath("/datum/award/achievement/misc/rust_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/rust_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_rust_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:125
@@ -1089,7 +1089,7 @@ public partial class datum_award_achievement_misc_rust_ascension : datum_award_a
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:131
-[DmPath("/datum/award/achievement/misc/void_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/void_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_void_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:131
@@ -1103,7 +1103,7 @@ public partial class datum_award_achievement_misc_void_ascension : datum_award_a
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:137
-[DmPath("/datum/award/achievement/misc/blade_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/blade_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_blade_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:137
@@ -1117,7 +1117,7 @@ public partial class datum_award_achievement_misc_blade_ascension : datum_award_
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:143
-[DmPath("/datum/award/achievement/misc/cosmic_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/cosmic_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_cosmic_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:143
@@ -1131,7 +1131,7 @@ public partial class datum_award_achievement_misc_cosmic_ascension : datum_award
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:149
-[DmPath("/datum/award/achievement/misc/lock_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/lock_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_lock_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:149
@@ -1145,7 +1145,7 @@ public partial class datum_award_achievement_misc_lock_ascension : datum_award_a
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:155
-[DmPath("/datum/award/achievement/misc/moon_ascension"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/moon_ascension"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_moon_ascension : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:155
@@ -1159,7 +1159,7 @@ public partial class datum_award_achievement_misc_moon_ascension : datum_award_a
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:161
-[DmPath("/datum/award/achievement/misc/grand_ritual_finale"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/grand_ritual_finale"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_grand_ritual_finale : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:161
@@ -1173,7 +1173,7 @@ public partial class datum_award_achievement_misc_grand_ritual_finale : datum_aw
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:167
-[DmPath("/datum/award/achievement/misc/toolbox_soul"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/toolbox_soul"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_toolbox_soul : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:167
@@ -1187,7 +1187,7 @@ public partial class datum_award_achievement_misc_toolbox_soul : datum_award_ach
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:173
-[DmPath("/datum/award/achievement/misc/hot_damn"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/hot_damn"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_hot_damn : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:173
@@ -1201,7 +1201,7 @@ public partial class datum_award_achievement_misc_hot_damn : datum_award_achieve
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:179
-[DmPath("/datum/award/achievement/misc/cayenne_disk"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/cayenne_disk"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_cayenne_disk : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:179
@@ -1215,7 +1215,7 @@ public partial class datum_award_achievement_misc_cayenne_disk : datum_award_ach
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:185
-[DmPath("/datum/award/achievement/misc/tram_surfer"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/tram_surfer"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_tram_surfer : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:185
@@ -1229,7 +1229,7 @@ public partial class datum_award_achievement_misc_tram_surfer : datum_award_achi
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:191
-[DmPath("/datum/award/achievement/misc/cult_shuttle_omfg"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/cult_shuttle_omfg"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_cult_shuttle_omfg : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:191
@@ -1243,7 +1243,7 @@ public partial class datum_award_achievement_misc_cult_shuttle_omfg : datum_awar
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:197
-[DmPath("/datum/award/achievement/misc/clickbait"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/clickbait"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_clickbait : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:197
@@ -1257,7 +1257,7 @@ public partial class datum_award_achievement_misc_clickbait : datum_award_achiev
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:203
-[DmPath("/datum/award/achievement/misc/narsupreme"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/narsupreme"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_narsupreme : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:203
@@ -1271,7 +1271,7 @@ public partial class datum_award_achievement_misc_narsupreme : datum_award_achie
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:209
-[DmPath("/datum/award/achievement/misc/springlock"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/springlock"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_springlock : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:209
@@ -1285,7 +1285,7 @@ public partial class datum_award_achievement_misc_springlock : datum_award_achie
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:215
-[DmPath("/datum/award/achievement/misc/healthy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/healthy"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_healthy : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:215
@@ -1299,7 +1299,7 @@ public partial class datum_award_achievement_misc_healthy : datum_award_achievem
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:221
-[DmPath("/datum/award/achievement/misc/gods_wrath"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/gods_wrath"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_gods_wrath : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:221
@@ -1313,7 +1313,7 @@ public partial class datum_award_achievement_misc_gods_wrath : datum_award_achie
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:227
-[DmPath("/datum/award/achievement/misc/earthquake_victim"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/earthquake_victim"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_earthquake_victim : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:227
@@ -1327,7 +1327,7 @@ public partial class datum_award_achievement_misc_earthquake_victim : datum_awar
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:233
-[DmPath("/datum/award/achievement/misc/debt_extinguished"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/debt_extinguished"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_debt_extinguished : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:233
@@ -1341,7 +1341,7 @@ public partial class datum_award_achievement_misc_debt_extinguished : datum_awar
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:239
-[DmPath("/datum/award/achievement/misc/sisyphus"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/sisyphus"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_sisyphus : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:239
@@ -1355,7 +1355,7 @@ public partial class datum_award_achievement_misc_sisyphus : datum_award_achieve
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:245
-[DmPath("/datum/award/achievement/misc/cigarettes"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/cigarettes"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_cigarettes : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:245
@@ -1369,7 +1369,7 @@ public partial class datum_award_achievement_misc_cigarettes : datum_award_achie
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:251
-[DmPath("/datum/award/achievement/misc/sharkdragon"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/sharkdragon"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_sharkdragon : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:251
@@ -1383,7 +1383,7 @@ public partial class datum_award_achievement_misc_sharkdragon : datum_award_achi
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:257
-[DmPath("/datum/award/achievement/misc/desensitized"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/desensitized"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_desensitized : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:257
@@ -1397,7 +1397,7 @@ public partial class datum_award_achievement_misc_desensitized : datum_award_ach
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:264
-[DmPath("/datum/award/achievement/misc/spicy_handshake"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/spicy_handshake"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_spicy_handshake : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:264
@@ -1411,7 +1411,7 @@ public partial class datum_award_achievement_misc_spicy_handshake : datum_award_
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:270
-[DmPath("/datum/award/achievement/misc/down_low_too_slow"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/down_low_too_slow"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_down_low_too_slow : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:270
@@ -1425,7 +1425,7 @@ public partial class datum_award_achievement_misc_down_low_too_slow : datum_awar
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:276
-[DmPath("/datum/award/achievement/misc/souvenir"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/souvenir"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_souvenir : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:276
@@ -1439,7 +1439,7 @@ public partial class datum_award_achievement_misc_souvenir : datum_award_achieve
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:282
-[DmPath("/datum/award/achievement/misc/samaritan"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/samaritan"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_samaritan : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:282
@@ -1453,7 +1453,7 @@ public partial class datum_award_achievement_misc_samaritan : datum_award_achiev
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:288
-[DmPath("/datum/award/achievement/misc/red_pill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/red_pill"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_red_pill : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:288
@@ -1467,7 +1467,7 @@ public partial class datum_award_achievement_misc_red_pill : datum_award_achieve
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:294
-[DmPath("/datum/award/achievement/misc/kong"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/kong"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_kong : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:294
@@ -1481,7 +1481,7 @@ public partial class datum_award_achievement_misc_kong : datum_award_achievement
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:300
-[DmPath("/datum/award/achievement/misc/no_parking"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/no_parking"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_no_parking : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:300
@@ -1495,7 +1495,7 @@ public partial class datum_award_achievement_misc_no_parking : datum_award_achie
 }
 
 // tg: code/datums/achievements/misc_achievements.dm:306
-[DmPath("/datum/award/achievement/misc/clever_girl"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/misc/clever_girl"), DmGeneratedOnly]
 public partial class datum_award_achievement_misc_clever_girl : datum_award_achievement_misc
 {
     // tg: code/datums/achievements/misc_achievements.dm:306
@@ -1509,7 +1509,7 @@ public partial class datum_award_achievement_misc_clever_girl : datum_award_achi
 }
 
 // tg: code/datums/achievements/skill_achievements.dm:2
-[DmPath("/datum/award/achievement/skill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/skill"), DmGeneratedOnly]
 public partial class datum_award_achievement_skill : datum_award_achievement
 {
     // tg: code/datums/achievements/skill_achievements.dm:2
@@ -1520,7 +1520,7 @@ public partial class datum_award_achievement_skill : datum_award_achievement
 }
 
 // tg: code/datums/achievements/skill_achievements.dm:5
-[DmPath("/datum/award/achievement/skill/legendary_miner"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/skill/legendary_miner"), DmGeneratedOnly]
 public partial class datum_award_achievement_skill_legendary_miner : datum_award_achievement_skill
 {
     // tg: code/datums/achievements/skill_achievements.dm:5
@@ -1534,7 +1534,7 @@ public partial class datum_award_achievement_skill_legendary_miner : datum_award
 }
 
 // tg: code/datums/achievements/skill_achievements.dm:11
-[DmPath("/datum/award/achievement/skill/legendary_fisher"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/achievement/skill/legendary_fisher"), DmGeneratedOnly]
 public partial class datum_award_achievement_skill_legendary_fisher : datum_award_achievement_skill
 {
     // tg: code/datums/achievements/skill_achievements.dm:11
@@ -1547,9 +1547,9 @@ public partial class datum_award_achievement_skill_legendary_fisher : datum_awar
     }
 }
 
-// tg: code/datums/achievements/_awards.dm:138
-[DmPath("/datum/award/score"), DmGeneratedOnly, DmInert]
-public partial class datum_award_score : datum_award
+// tg: code/datums/achievements/_awards.dm:138 (the var block of a hand-written class)
+[DmPath("/datum/award/score")]
+public partial class datum_award_score
 {
     public float track_high_scores = 1; // tg: code/datums/achievements/_awards.dm:141
     public DmList high_scores; // tg: code/datums/achievements/_awards.dm:142
@@ -1569,9 +1569,9 @@ public partial class datum_award_score : datum_award
     }
 }
 
-// tg: code/datums/achievements/_awards.dm:183
-[DmPath("/datum/award/score/achievements_score"), DmGeneratedOnly, DmInert]
-public partial class datum_award_score_achievements_score : datum_award_score
+// tg: code/datums/achievements/_awards.dm:183 (the var block of a hand-written class)
+[DmPath("/datum/award/score/achievements_score")]
+public partial class datum_award_score_achievements_score
 {
     // tg: code/datums/achievements/_awards.dm:183
     public datum_award_score_achievements_score()
@@ -1583,9 +1583,9 @@ public partial class datum_award_score_achievements_score : datum_award_score
     }
 }
 
-// tg: code/datums/achievements/_awards.dm:240
-[DmPath("/datum/award/score/progress"), DmGeneratedOnly, DmInert]
-public partial class datum_award_score_progress : datum_award_score
+// tg: code/datums/achievements/_awards.dm:240 (the var block of a hand-written class)
+[DmPath("/datum/award/score/progress")]
+public partial class datum_award_score_progress
 {
     public DmList changed_entries; // tg: code/datums/achievements/_awards.dm:240
 
@@ -1597,9 +1597,9 @@ public partial class datum_award_score_progress : datum_award_score
     }
 }
 
-// tg: code/datums/achievements/progress_scores.dm:3
-[DmPath("/datum/award/score/progress/fish"), DmGeneratedOnly, DmInert]
-public partial class datum_award_score_progress_fish : datum_award_score_progress
+// tg: code/datums/achievements/progress_scores.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/award/score/progress/fish")]
+public partial class datum_award_score_progress_fish
 {
     public DmList early_entries_to_validate; // tg: code/datums/achievements/progress_scores.dm:6
 
@@ -1619,9 +1619,9 @@ public partial class datum_award_score_progress_fish : datum_award_score_progres
     }
 }
 
-// tg: code/datums/achievements/progress_scores.dm:77
-[DmPath("/datum/award/score/progress/pda_themes"), DmGeneratedOnly, DmInert]
-public partial class datum_award_score_progress_pda_themes : datum_award_score_progress
+// tg: code/datums/achievements/progress_scores.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/award/score/progress/pda_themes")]
+public partial class datum_award_score_progress_pda_themes
 {
     public DmList cheevo_icons; // tg: code/datums/achievements/progress_scores.dm:81
     public DmList unlockable_themes; // tg: code/datums/achievements/progress_scores.dm:82
@@ -1637,7 +1637,7 @@ public partial class datum_award_score_progress_pda_themes : datum_award_score_p
 }
 
 // tg: code/datums/achievements/boss_scores.dm:2
-[DmPath("/datum/award/score/tendril_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/tendril_score"), DmGeneratedOnly]
 public partial class datum_award_score_tendril_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:2
@@ -1650,7 +1650,7 @@ public partial class datum_award_score_tendril_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:7
-[DmPath("/datum/award/score/boss_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/boss_score"), DmGeneratedOnly]
 public partial class datum_award_score_boss_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:7
@@ -1663,7 +1663,7 @@ public partial class datum_award_score_boss_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:12
-[DmPath("/datum/award/score/blood_miner_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/blood_miner_score"), DmGeneratedOnly]
 public partial class datum_award_score_blood_miner_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:12
@@ -1676,7 +1676,7 @@ public partial class datum_award_score_blood_miner_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:17
-[DmPath("/datum/award/score/demonic_miner_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/demonic_miner_score"), DmGeneratedOnly]
 public partial class datum_award_score_demonic_miner_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:17
@@ -1689,7 +1689,7 @@ public partial class datum_award_score_demonic_miner_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:22
-[DmPath("/datum/award/score/bubblegum_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/bubblegum_score"), DmGeneratedOnly]
 public partial class datum_award_score_bubblegum_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:22
@@ -1702,7 +1702,7 @@ public partial class datum_award_score_bubblegum_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:27
-[DmPath("/datum/award/score/colussus_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/colussus_score"), DmGeneratedOnly]
 public partial class datum_award_score_colussus_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:27
@@ -1715,7 +1715,7 @@ public partial class datum_award_score_colussus_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:32
-[DmPath("/datum/award/score/drake_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/drake_score"), DmGeneratedOnly]
 public partial class datum_award_score_drake_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:32
@@ -1728,7 +1728,7 @@ public partial class datum_award_score_drake_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:37
-[DmPath("/datum/award/score/hierophant_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/hierophant_score"), DmGeneratedOnly]
 public partial class datum_award_score_hierophant_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:37
@@ -1741,7 +1741,7 @@ public partial class datum_award_score_hierophant_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:42
-[DmPath("/datum/award/score/legion_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/legion_score"), DmGeneratedOnly]
 public partial class datum_award_score_legion_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:42
@@ -1754,7 +1754,7 @@ public partial class datum_award_score_legion_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:47
-[DmPath("/datum/award/score/swarmer_beacon_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/swarmer_beacon_score"), DmGeneratedOnly]
 public partial class datum_award_score_swarmer_beacon_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:47
@@ -1767,7 +1767,7 @@ public partial class datum_award_score_swarmer_beacon_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:52
-[DmPath("/datum/award/score/wendigo_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/wendigo_score"), DmGeneratedOnly]
 public partial class datum_award_score_wendigo_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:52
@@ -1780,7 +1780,7 @@ public partial class datum_award_score_wendigo_score : datum_award_score
 }
 
 // tg: code/datums/achievements/boss_scores.dm:57
-[DmPath("/datum/award/score/thething_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/thething_score"), DmGeneratedOnly]
 public partial class datum_award_score_thething_score : datum_award_score
 {
     // tg: code/datums/achievements/boss_scores.dm:57
@@ -1793,7 +1793,7 @@ public partial class datum_award_score_thething_score : datum_award_score
 }
 
 // tg: code/datums/achievements/job_scores.dm:5
-[DmPath("/datum/award/score/chef_tourist_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/chef_tourist_score"), DmGeneratedOnly]
 public partial class datum_award_score_chef_tourist_score : datum_award_score
 {
     // tg: code/datums/achievements/job_scores.dm:5
@@ -1806,7 +1806,7 @@ public partial class datum_award_score_chef_tourist_score : datum_award_score
 }
 
 // tg: code/datums/achievements/job_scores.dm:12
-[DmPath("/datum/award/score/bartender_tourist_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/bartender_tourist_score"), DmGeneratedOnly]
 public partial class datum_award_score_bartender_tourist_score : datum_award_score
 {
     // tg: code/datums/achievements/job_scores.dm:12
@@ -1819,7 +1819,7 @@ public partial class datum_award_score_bartender_tourist_score : datum_award_sco
 }
 
 // tg: code/datums/achievements/misc_scores.dm:3
-[DmPath("/datum/award/score/hardcore_random"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/hardcore_random"), DmGeneratedOnly]
 public partial class datum_award_score_hardcore_random : datum_award_score
 {
     // tg: code/datums/achievements/misc_scores.dm:3
@@ -1832,7 +1832,7 @@ public partial class datum_award_score_hardcore_random : datum_award_score
 }
 
 // tg: code/datums/achievements/misc_scores.dm:9
-[DmPath("/datum/award/score/maintenance_pill"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/maintenance_pill"), DmGeneratedOnly]
 public partial class datum_award_score_maintenance_pill : datum_award_score
 {
     // tg: code/datums/achievements/misc_scores.dm:9
@@ -1845,7 +1845,7 @@ public partial class datum_award_score_maintenance_pill : datum_award_score
 }
 
 // tg: code/datums/achievements/misc_scores.dm:15
-[DmPath("/datum/award/score/intento_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/intento_score"), DmGeneratedOnly]
 public partial class datum_award_score_intento_score : datum_award_score
 {
     // tg: code/datums/achievements/misc_scores.dm:15
@@ -1858,7 +1858,7 @@ public partial class datum_award_score_intento_score : datum_award_score
 }
 
 // tg: code/datums/achievements/misc_scores.dm:21
-[DmPath("/datum/award/score/style_score"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/award/score/style_score"), DmGeneratedOnly]
 public partial class datum_award_score_style_score : datum_award_score
 {
     // tg: code/datums/achievements/misc_scores.dm:21

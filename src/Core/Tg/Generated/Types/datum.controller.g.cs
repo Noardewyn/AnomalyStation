@@ -99,9 +99,9 @@ public partial class datum_controller_subsystem_job
     // GAP(types): job_config_datum_singletons = list() (code/controllers/subsystem/job.dm:76): to be initialized in the hand-written dm_init_vars of datum_controller_subsystem_job
 }
 
-// tg: code/controllers/subsystem/achievements.dm:2
-[DmPath("/datum/controller/subsystem/achievements"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_achievements : datum_controller_subsystem
+// tg: code/controllers/subsystem/achievements.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/achievements")]
+public partial class datum_controller_subsystem_achievements
 {
     public float achievements_enabled = 0; // tg: code/controllers/subsystem/achievements.dm:4
     public DmList achievements; // tg: code/controllers/subsystem/achievements.dm:7

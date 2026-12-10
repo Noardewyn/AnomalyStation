@@ -1195,7 +1195,7 @@ proc	/	power_failure	code/game/gamemodes/events.dm:9		yes	full	global
 proc	/	power_restore	code/game/gamemodes/events.dm:47		yes	full	global
 proc	/	power_restore_quick	code/game/gamemodes/events.dm:83		yes	full	global
 proc	/	power_to_energy	code/__HELPERS/maths.dm:195	watts,scheduler	yes	full	global
-proc	/	prefix_zeros_to_number	code/__HELPERS/maths.dm:246	number,max_zeros	no	-	global
+proc	/	prefix_zeros_to_number	code/__HELPERS/maths.dm:246	number,max_zeros	yes	full	global
 proc	/	prepare_canvas_from_file	code/modules/modular_computers/file_system/programs/file_browser.dm:39	canvas,image_file,computer,width,height,x,y	yes	full	global
 proc	/	prepare_explosion_turfs	code/controllers/subsystem/explosions.dm:590	range,epicenter,protect_epicenter,explosion_direction,explosion_arc	yes	full	global
 proc	/	prepare_infuser_entries	code/game/machinery/dna_infuser/infuser_entry.dm:5		yes	full	global
@@ -1915,7 +1915,7 @@ proc	/datum/controller/global_vars	InitGlobalskin_tone_names	code/__HELPERS/mobs
 proc	/datum/controller/global_vars	InitGlobaldview_mob	code/__HELPERS/mobs.dm:661		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcommand_name	code/__HELPERS/names.dm:71		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcan_pass_info_vars	code/__HELPERS/paths/path.dm:357		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalachievements_unlocked	code/__HELPERS/roundend.dm:7		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalachievements_unlocked	code/__HELPERS/roundend.dm:7		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsee_through_maps	code/__HELPERS/see_through_maps.dm:25		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalshuttle_frames_by_turf	code/__HELPERS/shuttle.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsortInstance	code/__HELPERS/sorts/sort_instance.dm:12		yes	full	proc root
@@ -1997,8 +1997,8 @@ proc	/datum/controller/global_vars	InitGlobaladmin_readable_layers	code/_globalv
 proc	/datum/controller/global_vars	InitGloballight_debug_enabled	code/_globalvars/lighting.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballight_types	code/_globalvars/lighting.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcommendations	code/_globalvars/lists/achievements.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalachievement_categories	code/_globalvars/lists/achievements.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalachievement_sounds	code/_globalvars/lists/achievements.dm:5		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalachievement_categories	code/_globalvars/lists/achievements.dm:3		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalachievement_sounds	code/_globalvars/lists/achievements.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalgeneric_ambience	code/_globalvars/lists/ambience.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalholy_ambience	code/_globalvars/lists/ambience.dm:17		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaldanger_ambience	code/_globalvars/lists/ambience.dm:27		yes	full	proc root
@@ -2955,7 +2955,7 @@ proc	/datum/controller/subsystem/ticker	gather_roundend_feedback	code/__HELPERS/
 proc	/datum/controller/subsystem/ticker	gather_antag_data	code/__HELPERS/roundend.dm:108		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	record_nuke_disk_location	code/__HELPERS/roundend.dm:137		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	gather_newscaster	code/__HELPERS/roundend.dm:157		no	-	proc root
-proc	/datum/controller/subsystem/ticker	HandleRandomHardcoreScore	code/__HELPERS/roundend.dm:185	player_client	no	-	proc root
+proc	/datum/controller/subsystem/ticker	HandleRandomHardcoreScore	code/__HELPERS/roundend.dm:185	player_client	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	declare_completion	code/__HELPERS/roundend.dm:214	was_forced	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	TriggerRoundEndTgsEvent	code/__HELPERS/roundend.dm:301		no	-	proc root
 proc	/datum/controller/subsystem/ticker	standard_reboot	code/__HELPERS/roundend.dm:304		yes	full	proc root
@@ -2968,12 +2968,12 @@ proc	/datum/controller/subsystem/ticker	display_report	code/__HELPERS/roundend.d
 proc	/datum/controller/subsystem/ticker	law_report	code/__HELPERS/roundend.dm:459		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	goal_report	code/__HELPERS/roundend.dm:497		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	market_report	code/__HELPERS/roundend.dm:508		yes	full	proc root
-proc	/datum/controller/subsystem/ticker	award_service	code/__HELPERS/roundend.dm:574	award	no	-	proc root
+proc	/datum/controller/subsystem/ticker	award_service	code/__HELPERS/roundend.dm:574	award	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	medal_report	code/__HELPERS/roundend.dm:584		yes	full	proc root
-proc	/datum/controller/subsystem/ticker	hardcore_random_report	code/__HELPERS/roundend.dm:594		no	-	proc root
+proc	/datum/controller/subsystem/ticker	hardcore_random_report	code/__HELPERS/roundend.dm:594		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	antag_report	code/__HELPERS/roundend.dm:614		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	give_show_report_button	code/__HELPERS/roundend.dm:672	C	no	-	proc root
-proc	/datum/controller/subsystem/ticker	cheevo_report	code/__HELPERS/roundend.dm:742		no	-	proc root
+proc	/datum/controller/subsystem/ticker	cheevo_report	code/__HELPERS/roundend.dm:742		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	New	code/controllers/subsystem/ticker.dm:4		yes	full	proc
 proc	/datum/controller/subsystem/ticker	Initialize	code/controllers/subsystem/ticker.dm:79		yes	full	proc
 proc	/datum/controller/subsystem/ticker	fire	code/controllers/subsystem/ticker.dm:122		yes	full	proc
@@ -3057,13 +3057,13 @@ proc	/datum/controller/subsystem/job	assign_all_overflow_positions	code/controll
 proc	/datum/controller/subsystem/job	job_priority_level_to_string	code/controllers/subsystem/job.dm:935	priority	yes	full	proc root
 proc	/datum/controller/subsystem/job	check_job_eligibility	code/controllers/subsystem/job.dm:953	player,possible_job,debug_prefix,add_job_to_log	yes	full	proc root
 proc	/datum/controller/subsystem/job	has_minimum_jobs	code/controllers/subsystem/job.dm:999	crew_threshold,jobs,head_jobs	yes	full	proc root
-type	/datum/controller/subsystem/achievements	/datum/controller/subsystem	code/controllers/subsystem/achievements.dm:2	inert	datum_controller_subsystem_achievements	0	0
-proc	/datum/controller/subsystem/achievements	New	code/controllers/subsystem/achievements.dm:1		no	-	proc
-proc	/datum/controller/subsystem/achievements	Initialize	code/controllers/subsystem/achievements.dm:15		no	-	proc
-proc	/datum/controller/subsystem/achievements	Shutdown	code/controllers/subsystem/achievements.dm:67		no	-	proc
-proc	/datum/controller/subsystem/achievements	save_achievements_to_db	code/controllers/subsystem/achievements.dm:70		no	-	proc root
-proc	/datum/controller/subsystem/achievements	update_metadata	code/controllers/subsystem/achievements.dm:84		no	-	proc root
-proc	/datum/controller/subsystem/achievements	get_orphaned_keys	code/controllers/subsystem/achievements.dm:110	include_archived	no	-	proc root
+type	/datum/controller/subsystem/achievements	/datum/controller/subsystem	code/controllers/subsystem/achievements.dm:2	live	datum_controller_subsystem_achievements	1	0
+proc	/datum/controller/subsystem/achievements	New	code/controllers/subsystem/achievements.dm:1		yes	full	proc
+proc	/datum/controller/subsystem/achievements	Initialize	code/controllers/subsystem/achievements.dm:15		yes	full	proc
+proc	/datum/controller/subsystem/achievements	Shutdown	code/controllers/subsystem/achievements.dm:67		yes	full	proc
+proc	/datum/controller/subsystem/achievements	save_achievements_to_db	code/controllers/subsystem/achievements.dm:70		yes	full	proc root
+proc	/datum/controller/subsystem/achievements	update_metadata	code/controllers/subsystem/achievements.dm:84		yes	full	proc root
+proc	/datum/controller/subsystem/achievements	get_orphaned_keys	code/controllers/subsystem/achievements.dm:110	include_archived	yes	full	proc root
 type	/datum/controller/subsystem/admin_verbs	/datum/controller/subsystem	code/controllers/subsystem/admin_verbs.dm:4	live	datum_controller_subsystem_admin_verbs	1	0
 proc	/datum/controller/subsystem/admin_verbs	can_vv_get	code/controllers/subsystem/admin_verbs.dm:1	var_name	yes	full	proc
 proc	/datum/controller/subsystem/admin_verbs	vv_edit_var	code/controllers/subsystem/admin_verbs.dm:1	var_name,var_value	yes	full	proc
@@ -12331,200 +12331,200 @@ proc	/datum/threed_sound	on_moved	code/datums/3d_sounds/_3d_sound.dm:271	source	
 proc	/datum/threed_sound	on_enter_area	code/datums/3d_sounds/_3d_sound.dm:275	source,area_to_register	no	-	proc root
 type	/datum/achievement_data	/datum	code/datums/achievements/_achievement_data.dm:4	base	datum_achievement_data	1	0
 proc	/datum/achievement_data	New	code/datums/achievements/_achievement_data.dm:12	ckey	yes	full	proc
-proc	/datum/achievement_data	InitializeData	code/datums/achievements/_achievement_data.dm:17		no	-	proc root
-proc	/datum/achievement_data	get_changed_data	code/datums/achievements/_achievement_data.dm:22		no	-	proc root
-proc	/datum/achievement_data	load_all_achievements	code/datums/achievements/_achievement_data.dm:31		no	-	proc root
-proc	/datum/achievement_data	get_data	code/datums/achievements/_achievement_data.dm:55	achievement_type	no	-	proc root
-proc	/datum/achievement_data	unlock	code/datums/achievements/_achievement_data.dm:63	achievement_type,user,value	no	-	proc root
-proc	/datum/achievement_data	get_achievement_status	code/datums/achievements/_achievement_data.dm:77	achievement_type	no	-	proc root
-proc	/datum/achievement_data	ui_assets	code/datums/achievements/_achievement_data.dm:80	user	no	-	proc
-proc	/datum/achievement_data	ui_state	code/datums/achievements/_achievement_data.dm:85	user	no	-	proc
-proc	/datum/achievement_data	ui_interact	code/datums/achievements/_achievement_data.dm:88	user,ui	no	-	proc
-proc	/datum/achievement_data	ui_static_data	code/datums/achievements/_achievement_data.dm:94	user	no	-	proc
-type	/datum/award	/datum	code/datums/achievements/_awards.dm:3	inert	datum_award	0	0
-proc	/datum/award	load	code/datums/achievements/_awards.dm:18	holder	no	-	proc root
-proc	/datum/award	default_value	code/datums/achievements/_awards.dm:28		no	-	proc root
-proc	/datum/award	unlock	code/datums/achievements/_awards.dm:31	user,holder,value	no	-	proc root
-proc	/datum/award	on_achievement_data_init	code/datums/achievements/_awards.dm:34	holder,database_value	no	-	proc root
-proc	/datum/award	get_changed_rows	code/datums/achievements/_awards.dm:38	holder	no	-	proc root
-proc	/datum/award	get_metadata_row	code/datums/achievements/_awards.dm:47		no	-	proc root
-proc	/datum/award	get_raw_value	code/datums/achievements/_awards.dm:57	key	no	-	proc root
-proc	/datum/award	parse_value	code/datums/achievements/_awards.dm:72	raw_value	no	-	proc root
-proc	/datum/award	get_ui_data	code/datums/achievements/_awards.dm:76	award_data,holder	no	-	proc root
-type	/datum/award/achievement	/datum/award	code/datums/achievements/_awards.dm:85	inert	datum_award_achievement	0	0
-proc	/datum/award/achievement	unlock	code/datums/achievements/_awards.dm:90	user,holder,value	no	-	proc
-proc	/datum/award/achievement	get_metadata_row	code/datums/achievements/_awards.dm:117		no	-	proc
-proc	/datum/award/achievement	get_ui_data	code/datums/achievements/_awards.dm:121	award_data,holder	no	-	proc
-proc	/datum/award/achievement	parse_value	code/datums/achievements/_awards.dm:133	raw_value	no	-	proc
-type	/datum/award/achievement/boss	/datum/award/achievement	code/datums/achievements/boss_achievements.dm:2	inert	datum_award_achievement_boss	0	0
-type	/datum/award/achievement/boss/tendril_exterminator	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:5	inert	datum_award_achievement_boss_tendril_exterminator	0	0
-type	/datum/award/achievement/boss/boss_killer	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:11	inert	datum_award_achievement_boss_boss_killer	0	0
-type	/datum/award/achievement/boss/blood_miner_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:17	inert	datum_award_achievement_boss_blood_miner_kill	0	0
-type	/datum/award/achievement/boss/demonic_miner_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:23	inert	datum_award_achievement_boss_demonic_miner_kill	0	0
-type	/datum/award/achievement/boss/bubblegum_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:29	inert	datum_award_achievement_boss_bubblegum_kill	0	0
-type	/datum/award/achievement/boss/colossus_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:35	inert	datum_award_achievement_boss_colossus_kill	0	0
-type	/datum/award/achievement/boss/drake_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:41	inert	datum_award_achievement_boss_drake_kill	0	0
-type	/datum/award/achievement/boss/hierophant_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:47	inert	datum_award_achievement_boss_hierophant_kill	0	0
-type	/datum/award/achievement/boss/legion_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:53	inert	datum_award_achievement_boss_legion_kill	0	0
-type	/datum/award/achievement/boss/wendigo_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:59	inert	datum_award_achievement_boss_wendigo_kill	0	0
-type	/datum/award/achievement/boss/thething_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:65	inert	datum_award_achievement_boss_thething_kill	0	0
-type	/datum/award/achievement/boss/blood_miner_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:71	inert	datum_award_achievement_boss_blood_miner_crusher	0	0
-type	/datum/award/achievement/boss/demonic_miner_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:77	inert	datum_award_achievement_boss_demonic_miner_crusher	0	0
-type	/datum/award/achievement/boss/bubblegum_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:83	inert	datum_award_achievement_boss_bubblegum_crusher	0	0
-type	/datum/award/achievement/boss/colossus_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:89	inert	datum_award_achievement_boss_colossus_crusher	0	0
-type	/datum/award/achievement/boss/drake_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:95	inert	datum_award_achievement_boss_drake_crusher	0	0
-type	/datum/award/achievement/boss/hierophant_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:101	inert	datum_award_achievement_boss_hierophant_crusher	0	0
-type	/datum/award/achievement/boss/legion_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:107	inert	datum_award_achievement_boss_legion_crusher	0	0
-type	/datum/award/achievement/boss/wendigo_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:113	inert	datum_award_achievement_boss_wendigo_crusher	0	0
-type	/datum/award/achievement/boss/thething_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:119	inert	datum_award_achievement_boss_thething_crusher	0	0
-type	/datum/award/achievement/boss/king_goat_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:126	inert	datum_award_achievement_boss_king_goat_kill	0	0
-type	/datum/award/achievement/boss/king_goat_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:132	inert	datum_award_achievement_boss_king_goat_crusher	0	0
-type	/datum/award/achievement/jobs	/datum/award/achievement	code/datums/achievements/job_achievements.dm:3	inert	datum_award_achievement_jobs	0	0
-type	/datum/award/achievement/jobs/theoretical_limits	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:8	inert	datum_award_achievement_jobs_theoretical_limits	0	0
-type	/datum/award/achievement/jobs/sandman	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:16	inert	datum_award_achievement_jobs_sandman	0	0
-type	/datum/award/achievement/jobs/helbitaljanken	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:22	inert	datum_award_achievement_jobs_helbitaljanken	0	0
-type	/datum/award/achievement/jobs/frenching	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:30	inert	datum_award_achievement_jobs_frenching	0	0
-type	/datum/award/achievement/jobs/feat_of_strength	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:38	inert	datum_award_achievement_jobs_feat_of_strength	0	0
-type	/datum/award/achievement/jobs/snail	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:44	inert	datum_award_achievement_jobs_snail	0	0
-type	/datum/award/achievement/jobs/bag_of_holding	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:50	inert	datum_award_achievement_jobs_bag_of_holding	0	0
-type	/datum/award/achievement/jobs/service_bad	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:58	inert	datum_award_achievement_jobs_service_bad	0	0
-type	/datum/award/achievement/jobs/service_okay	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:64	inert	datum_award_achievement_jobs_service_okay	0	0
-type	/datum/award/achievement/jobs/service_good	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:70	inert	datum_award_achievement_jobs_service_good	0	0
-type	/datum/award/achievement/mafia	/datum/award/achievement	code/datums/achievements/mafia_achievements.dm:2	inert	datum_award_achievement_mafia	0	0
-type	/datum/award/achievement/mafia/assistant	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:7	inert	datum_award_achievement_mafia_assistant	0	0
-type	/datum/award/achievement/mafia/detective	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:13	inert	datum_award_achievement_mafia_detective	0	0
-type	/datum/award/achievement/mafia/psychologist	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:19	inert	datum_award_achievement_mafia_psychologist	0	0
-type	/datum/award/achievement/mafia/chaplain	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:25	inert	datum_award_achievement_mafia_chaplain	0	0
-type	/datum/award/achievement/mafia/coroner	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:31	inert	datum_award_achievement_mafia_coroner	0	0
-type	/datum/award/achievement/mafia/md	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:37	inert	datum_award_achievement_mafia_md	0	0
-type	/datum/award/achievement/mafia/officer	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:43	inert	datum_award_achievement_mafia_officer	0	0
-type	/datum/award/achievement/mafia/lawyer	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:49	inert	datum_award_achievement_mafia_lawyer	0	0
-type	/datum/award/achievement/mafia/hop	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:55	inert	datum_award_achievement_mafia_hop	0	0
-type	/datum/award/achievement/mafia/warden	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:61	inert	datum_award_achievement_mafia_warden	0	0
-type	/datum/award/achievement/mafia/hos	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:67	inert	datum_award_achievement_mafia_hos	0	0
-type	/datum/award/achievement/mafia/changeling	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:73	inert	datum_award_achievement_mafia_changeling	0	0
-type	/datum/award/achievement/mafia/thoughtfeeder	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:79	inert	datum_award_achievement_mafia_thoughtfeeder	0	0
-type	/datum/award/achievement/mafia/traitor	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:85	inert	datum_award_achievement_mafia_traitor	0	0
-type	/datum/award/achievement/mafia/nightmare	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:91	inert	datum_award_achievement_mafia_nightmare	0	0
-type	/datum/award/achievement/mafia/fugitive	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:97	inert	datum_award_achievement_mafia_fugitive	0	0
-type	/datum/award/achievement/mafia/obsessed	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:103	inert	datum_award_achievement_mafia_obsessed	0	0
-type	/datum/award/achievement/mafia/clown	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:109	inert	datum_award_achievement_mafia_clown	0	0
-type	/datum/award/achievement/mafia/universally_hated	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:117	inert	datum_award_achievement_mafia_universally_hated	0	0
-type	/datum/award/achievement/misc	/datum/award/achievement	code/datums/achievements/misc_achievements.dm:2	inert	datum_award_achievement_misc	0	0
-type	/datum/award/achievement/misc/meteor_examine	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:5	inert	datum_award_achievement_misc_meteor_examine	0	0
-type	/datum/award/achievement/misc/meteor_punch	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:11	inert	datum_award_achievement_misc_meteor_punch	0	0
-type	/datum/award/achievement/misc/pulse	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:17	inert	datum_award_achievement_misc_pulse	0	0
-type	/datum/award/achievement/misc/time_waste	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:23	inert	datum_award_achievement_misc_time_waste	0	0
-type	/datum/award/achievement/misc/round_and_full	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:29	inert	datum_award_achievement_misc_round_and_full	0	0
-type	/datum/award/achievement/misc/the_best_driver	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:35	inert	datum_award_achievement_misc_the_best_driver	0	0
-type	/datum/award/achievement/misc/getting_an_upgrade	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:41	inert	datum_award_achievement_misc_getting_an_upgrade	0	0
-type	/datum/award/achievement/misc/rocket_holdup	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:47	inert	datum_award_achievement_misc_rocket_holdup	0	0
-type	/datum/award/achievement/misc/gamer	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:53	inert	datum_award_achievement_misc_gamer	0	0
-type	/datum/award/achievement/misc/vendor_squish	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:59	inert	datum_award_achievement_misc_vendor_squish	0	0
-type	/datum/award/achievement/misc/swirlie	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:65	inert	datum_award_achievement_misc_swirlie	0	0
-type	/datum/award/achievement/misc/selfouch	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:71	inert	datum_award_achievement_misc_selfouch	0	0
-type	/datum/award/achievement/misc/cleanboss	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:77	inert	datum_award_achievement_misc_cleanboss	0	0
-type	/datum/award/achievement/misc/rule8	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:83	inert	datum_award_achievement_misc_rule8	0	0
-type	/datum/award/achievement/misc/speed_round	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:89	inert	datum_award_achievement_misc_speed_round	0	0
-type	/datum/award/achievement/misc/lookoutsir	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:95	inert	datum_award_achievement_misc_lookoutsir	0	0
-type	/datum/award/achievement/misc/gottem	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:101	inert	datum_award_achievement_misc_gottem	0	0
-type	/datum/award/achievement/misc/ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:107	inert	datum_award_achievement_misc_ascension	0	0
-type	/datum/award/achievement/misc/ash_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:113	inert	datum_award_achievement_misc_ash_ascension	0	0
-type	/datum/award/achievement/misc/flesh_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:119	inert	datum_award_achievement_misc_flesh_ascension	0	0
-type	/datum/award/achievement/misc/rust_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:125	inert	datum_award_achievement_misc_rust_ascension	0	0
-type	/datum/award/achievement/misc/void_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:131	inert	datum_award_achievement_misc_void_ascension	0	0
-type	/datum/award/achievement/misc/blade_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:137	inert	datum_award_achievement_misc_blade_ascension	0	0
-type	/datum/award/achievement/misc/cosmic_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:143	inert	datum_award_achievement_misc_cosmic_ascension	0	0
-type	/datum/award/achievement/misc/lock_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:149	inert	datum_award_achievement_misc_lock_ascension	0	0
-type	/datum/award/achievement/misc/moon_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:155	inert	datum_award_achievement_misc_moon_ascension	0	0
-type	/datum/award/achievement/misc/grand_ritual_finale	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:161	inert	datum_award_achievement_misc_grand_ritual_finale	0	0
-type	/datum/award/achievement/misc/toolbox_soul	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:167	inert	datum_award_achievement_misc_toolbox_soul	0	0
-type	/datum/award/achievement/misc/hot_damn	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:173	inert	datum_award_achievement_misc_hot_damn	0	0
-type	/datum/award/achievement/misc/cayenne_disk	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:179	inert	datum_award_achievement_misc_cayenne_disk	0	0
-type	/datum/award/achievement/misc/tram_surfer	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:185	inert	datum_award_achievement_misc_tram_surfer	0	0
-type	/datum/award/achievement/misc/cult_shuttle_omfg	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:191	inert	datum_award_achievement_misc_cult_shuttle_omfg	0	0
-type	/datum/award/achievement/misc/clickbait	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:197	inert	datum_award_achievement_misc_clickbait	0	0
-type	/datum/award/achievement/misc/narsupreme	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:203	inert	datum_award_achievement_misc_narsupreme	0	0
-type	/datum/award/achievement/misc/springlock	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:209	inert	datum_award_achievement_misc_springlock	0	0
-type	/datum/award/achievement/misc/healthy	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:215	inert	datum_award_achievement_misc_healthy	0	0
-type	/datum/award/achievement/misc/gods_wrath	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:221	inert	datum_award_achievement_misc_gods_wrath	0	0
-type	/datum/award/achievement/misc/earthquake_victim	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:227	inert	datum_award_achievement_misc_earthquake_victim	0	0
-type	/datum/award/achievement/misc/debt_extinguished	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:233	inert	datum_award_achievement_misc_debt_extinguished	0	0
-type	/datum/award/achievement/misc/sisyphus	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:239	inert	datum_award_achievement_misc_sisyphus	0	0
-type	/datum/award/achievement/misc/cigarettes	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:245	inert	datum_award_achievement_misc_cigarettes	0	0
-type	/datum/award/achievement/misc/sharkdragon	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:251	inert	datum_award_achievement_misc_sharkdragon	0	0
-type	/datum/award/achievement/misc/desensitized	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:257	inert	datum_award_achievement_misc_desensitized	0	0
-type	/datum/award/achievement/misc/spicy_handshake	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:264	inert	datum_award_achievement_misc_spicy_handshake	0	0
-type	/datum/award/achievement/misc/down_low_too_slow	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:270	inert	datum_award_achievement_misc_down_low_too_slow	0	0
-type	/datum/award/achievement/misc/souvenir	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:276	inert	datum_award_achievement_misc_souvenir	0	0
-type	/datum/award/achievement/misc/samaritan	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:282	inert	datum_award_achievement_misc_samaritan	0	0
-type	/datum/award/achievement/misc/red_pill	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:288	inert	datum_award_achievement_misc_red_pill	0	0
-type	/datum/award/achievement/misc/kong	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:294	inert	datum_award_achievement_misc_kong	0	0
-type	/datum/award/achievement/misc/no_parking	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:300	inert	datum_award_achievement_misc_no_parking	0	0
-type	/datum/award/achievement/misc/clever_girl	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:306	inert	datum_award_achievement_misc_clever_girl	0	0
-type	/datum/award/achievement/skill	/datum/award/achievement	code/datums/achievements/skill_achievements.dm:2	inert	datum_award_achievement_skill	0	0
-type	/datum/award/achievement/skill/legendary_miner	/datum/award/achievement/skill	code/datums/achievements/skill_achievements.dm:5	inert	datum_award_achievement_skill_legendary_miner	0	0
-type	/datum/award/achievement/skill/legendary_fisher	/datum/award/achievement/skill	code/datums/achievements/skill_achievements.dm:11	inert	datum_award_achievement_skill_legendary_fisher	0	0
-type	/datum/award/score	/datum/award	code/datums/achievements/_awards.dm:138	inert	datum_award_score	0	0
-proc	/datum/award/score	New	code/datums/achievements/_awards.dm:144		no	-	proc
-proc	/datum/award/score	default_value	code/datums/achievements/_awards.dm:149		no	-	proc
-proc	/datum/award/score	get_metadata_row	code/datums/achievements/_awards.dm:152		no	-	proc
-proc	/datum/award/score	unlock	code/datums/achievements/_awards.dm:156	user,holder,value	no	-	proc
-proc	/datum/award/score	get_ui_data	code/datums/achievements/_awards.dm:159	award_data,holder	no	-	proc
-proc	/datum/award/score	LoadHighScores	code/datums/achievements/_awards.dm:163		no	-	proc root
-proc	/datum/award/score	parse_value	code/datums/achievements/_awards.dm:178	raw_value	no	-	proc
-type	/datum/award/score/achievements_score	/datum/award/score	code/datums/achievements/_awards.dm:183	inert	datum_award_score_achievements_score	0	0
-proc	/datum/award/score/achievements_score	get_ui_data	code/datums/achievements/_awards.dm:188	award_data,holder	no	-	proc
-proc	/datum/award/score/achievements_score	LoadHighScores	code/datums/achievements/_awards.dm:203		no	-	proc
-proc	/datum/award/score/achievements_score	on_achievement_data_init	code/datums/achievements/_awards.dm:217	holder,database_value	no	-	proc
-type	/datum/award/score/progress	/datum/award/score	code/datums/achievements/_awards.dm:240	inert	datum_award_score_progress	0	0
-proc	/datum/award/score/progress	New	code/datums/achievements/_awards.dm:242		no	-	proc
-proc	/datum/award/score/progress	get_table	code/datums/achievements/_awards.dm:253		no	-	proc root
-proc	/datum/award/score/progress	vv_edit_var	code/datums/achievements/_awards.dm:256	var_name,var_value	no	-	proc
-proc	/datum/award/score/progress	unlock	code/datums/achievements/_awards.dm:262	user,holder,value,progress_string	no	-	proc
-proc	/datum/award/score/progress	get_progress_string	code/datums/achievements/_awards.dm:288	progress_string	no	-	proc root
-proc	/datum/award/score/progress	load	code/datums/achievements/_awards.dm:291	holder	no	-	proc
-proc	/datum/award/score/progress	on_achievement_data_init	code/datums/achievements/_awards.dm:295	holder,database_value	no	-	proc
-proc	/datum/award/score/progress	validate_loaded_data	code/datums/achievements/_awards.dm:299	holder,results	no	-	proc root
-proc	/datum/award/score/progress	get_changed_rows	code/datums/achievements/_awards.dm:310	holder	no	-	proc
-proc	/datum/award/score/progress	get_ui_data	code/datums/achievements/_awards.dm:322	award_data,holder	no	-	proc
-proc	/datum/award/score/progress	get_raw_value	code/datums/achievements/_awards.dm:327	key	no	-	proc
-proc	/datum/award/score/progress	parse_value	code/datums/achievements/_awards.dm:341	raw_value	no	-	proc
-proc	/datum/award/score/progress	default_value	code/datums/achievements/_awards.dm:345		no	-	proc
-proc	/datum/award/score/progress	validate_entries	code/datums/achievements/_awards.dm:355	entries,validated_entries	no	-	proc root
-proc	/datum/award/score/progress	get_progress	code/datums/achievements/_awards.dm:359	holder	no	-	proc root
-proc	/datum/award/score/progress	insert_entries	code/datums/achievements/_awards.dm:363	source	no	-	proc root
-type	/datum/award/score/progress/fish	/datum/award/score/progress	code/datums/achievements/progress_scores.dm:3	inert	datum_award_score_progress_fish	0	0
-proc	/datum/award/score/progress/fish	New	code/datums/achievements/progress_scores.dm:8		no	-	proc
-proc	/datum/award/score/progress/fish	get_table	code/datums/achievements/progress_scores.dm:12		no	-	proc
-proc	/datum/award/score/progress/fish	validate_early_joiners	code/datums/achievements/progress_scores.dm:15	source	no	-	proc root
-proc	/datum/award/score/progress/fish	validate_entries	code/datums/achievements/progress_scores.dm:34	entries,validated_entries	no	-	proc
-proc	/datum/award/score/progress/fish	get_progress	code/datums/achievements/progress_scores.dm:43	holder	no	-	proc
-proc	/datum/award/score/progress/fish	get_progress_string	code/datums/achievements/progress_scores.dm:73	progress_string	no	-	proc
-type	/datum/award/score/progress/pda_themes	/datum/award/score/progress	code/datums/achievements/progress_scores.dm:77	inert	datum_award_score_progress_pda_themes	0	0
-proc	/datum/award/score/progress/pda_themes	New	code/datums/achievements/progress_scores.dm:84		no	-	proc
-proc	/datum/award/score/progress/pda_themes	get_table	code/datums/achievements/progress_scores.dm:92		no	-	proc
-proc	/datum/award/score/progress/pda_themes	get_progress_string	code/datums/achievements/progress_scores.dm:95	progress_string	no	-	proc
-proc	/datum/award/score/progress/pda_themes	get_progress	code/datums/achievements/progress_scores.dm:98	holder	no	-	proc
-proc	/datum/award/score/progress/pda_themes	validate_entries	code/datums/achievements/progress_scores.dm:122	entries,validated_entries	no	-	proc
-type	/datum/award/score/tendril_score	/datum/award/score	code/datums/achievements/boss_scores.dm:2	inert	datum_award_score_tendril_score	0	0
-type	/datum/award/score/boss_score	/datum/award/score	code/datums/achievements/boss_scores.dm:7	inert	datum_award_score_boss_score	0	0
-type	/datum/award/score/blood_miner_score	/datum/award/score	code/datums/achievements/boss_scores.dm:12	inert	datum_award_score_blood_miner_score	0	0
-type	/datum/award/score/demonic_miner_score	/datum/award/score	code/datums/achievements/boss_scores.dm:17	inert	datum_award_score_demonic_miner_score	0	0
-type	/datum/award/score/bubblegum_score	/datum/award/score	code/datums/achievements/boss_scores.dm:22	inert	datum_award_score_bubblegum_score	0	0
-type	/datum/award/score/colussus_score	/datum/award/score	code/datums/achievements/boss_scores.dm:27	inert	datum_award_score_colussus_score	0	0
-type	/datum/award/score/drake_score	/datum/award/score	code/datums/achievements/boss_scores.dm:32	inert	datum_award_score_drake_score	0	0
-type	/datum/award/score/hierophant_score	/datum/award/score	code/datums/achievements/boss_scores.dm:37	inert	datum_award_score_hierophant_score	0	0
-type	/datum/award/score/legion_score	/datum/award/score	code/datums/achievements/boss_scores.dm:42	inert	datum_award_score_legion_score	0	0
-type	/datum/award/score/swarmer_beacon_score	/datum/award/score	code/datums/achievements/boss_scores.dm:47	inert	datum_award_score_swarmer_beacon_score	0	0
-type	/datum/award/score/wendigo_score	/datum/award/score	code/datums/achievements/boss_scores.dm:52	inert	datum_award_score_wendigo_score	0	0
-type	/datum/award/score/thething_score	/datum/award/score	code/datums/achievements/boss_scores.dm:57	inert	datum_award_score_thething_score	0	0
-type	/datum/award/score/chef_tourist_score	/datum/award/score	code/datums/achievements/job_scores.dm:5	inert	datum_award_score_chef_tourist_score	0	0
-type	/datum/award/score/bartender_tourist_score	/datum/award/score	code/datums/achievements/job_scores.dm:12	inert	datum_award_score_bartender_tourist_score	0	0
-type	/datum/award/score/hardcore_random	/datum/award/score	code/datums/achievements/misc_scores.dm:3	inert	datum_award_score_hardcore_random	0	0
-type	/datum/award/score/maintenance_pill	/datum/award/score	code/datums/achievements/misc_scores.dm:9	inert	datum_award_score_maintenance_pill	0	0
-type	/datum/award/score/intento_score	/datum/award/score	code/datums/achievements/misc_scores.dm:15	inert	datum_award_score_intento_score	0	0
-type	/datum/award/score/style_score	/datum/award/score	code/datums/achievements/misc_scores.dm:21	inert	datum_award_score_style_score	0	0
+proc	/datum/achievement_data	InitializeData	code/datums/achievements/_achievement_data.dm:17		yes	full	proc root
+proc	/datum/achievement_data	get_changed_data	code/datums/achievements/_achievement_data.dm:22		yes	full	proc root
+proc	/datum/achievement_data	load_all_achievements	code/datums/achievements/_achievement_data.dm:31		yes	full	proc root
+proc	/datum/achievement_data	get_data	code/datums/achievements/_achievement_data.dm:55	achievement_type	yes	full	proc root
+proc	/datum/achievement_data	unlock	code/datums/achievements/_achievement_data.dm:63	achievement_type,user,value	yes	full	proc root
+proc	/datum/achievement_data	get_achievement_status	code/datums/achievements/_achievement_data.dm:77	achievement_type	yes	full	proc root
+proc	/datum/achievement_data	ui_assets	code/datums/achievements/_achievement_data.dm:80	user	yes	full	proc
+proc	/datum/achievement_data	ui_state	code/datums/achievements/_achievement_data.dm:85	user	yes	full	proc
+proc	/datum/achievement_data	ui_interact	code/datums/achievements/_achievement_data.dm:88	user,ui	yes	full	proc
+proc	/datum/achievement_data	ui_static_data	code/datums/achievements/_achievement_data.dm:94	user	yes	full	proc
+type	/datum/award	/datum	code/datums/achievements/_awards.dm:3	live	datum_award	1	0
+proc	/datum/award	load	code/datums/achievements/_awards.dm:18	holder	yes	full	proc root
+proc	/datum/award	default_value	code/datums/achievements/_awards.dm:28		yes	full	proc root
+proc	/datum/award	unlock	code/datums/achievements/_awards.dm:31	user,holder,value	yes	full	proc root
+proc	/datum/award	on_achievement_data_init	code/datums/achievements/_awards.dm:34	holder,database_value	yes	full	proc root
+proc	/datum/award	get_changed_rows	code/datums/achievements/_awards.dm:38	holder	yes	full	proc root
+proc	/datum/award	get_metadata_row	code/datums/achievements/_awards.dm:47		yes	full	proc root
+proc	/datum/award	get_raw_value	code/datums/achievements/_awards.dm:57	key	yes	full	proc root
+proc	/datum/award	parse_value	code/datums/achievements/_awards.dm:72	raw_value	yes	full	proc root
+proc	/datum/award	get_ui_data	code/datums/achievements/_awards.dm:76	award_data,holder	yes	full	proc root
+type	/datum/award/achievement	/datum/award	code/datums/achievements/_awards.dm:85	live	datum_award_achievement	1	0
+proc	/datum/award/achievement	unlock	code/datums/achievements/_awards.dm:90	user,holder,value	yes	full	proc
+proc	/datum/award/achievement	get_metadata_row	code/datums/achievements/_awards.dm:117		yes	full	proc
+proc	/datum/award/achievement	get_ui_data	code/datums/achievements/_awards.dm:121	award_data,holder	yes	full	proc
+proc	/datum/award/achievement	parse_value	code/datums/achievements/_awards.dm:133	raw_value	yes	full	proc
+type	/datum/award/achievement/boss	/datum/award/achievement	code/datums/achievements/boss_achievements.dm:2	live	datum_award_achievement_boss	0	0
+type	/datum/award/achievement/boss/tendril_exterminator	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:5	live	datum_award_achievement_boss_tendril_exterminator	0	0
+type	/datum/award/achievement/boss/boss_killer	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:11	live	datum_award_achievement_boss_boss_killer	0	0
+type	/datum/award/achievement/boss/blood_miner_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:17	live	datum_award_achievement_boss_blood_miner_kill	0	0
+type	/datum/award/achievement/boss/demonic_miner_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:23	live	datum_award_achievement_boss_demonic_miner_kill	0	0
+type	/datum/award/achievement/boss/bubblegum_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:29	live	datum_award_achievement_boss_bubblegum_kill	0	0
+type	/datum/award/achievement/boss/colossus_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:35	live	datum_award_achievement_boss_colossus_kill	0	0
+type	/datum/award/achievement/boss/drake_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:41	live	datum_award_achievement_boss_drake_kill	0	0
+type	/datum/award/achievement/boss/hierophant_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:47	live	datum_award_achievement_boss_hierophant_kill	0	0
+type	/datum/award/achievement/boss/legion_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:53	live	datum_award_achievement_boss_legion_kill	0	0
+type	/datum/award/achievement/boss/wendigo_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:59	live	datum_award_achievement_boss_wendigo_kill	0	0
+type	/datum/award/achievement/boss/thething_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:65	live	datum_award_achievement_boss_thething_kill	0	0
+type	/datum/award/achievement/boss/blood_miner_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:71	live	datum_award_achievement_boss_blood_miner_crusher	0	0
+type	/datum/award/achievement/boss/demonic_miner_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:77	live	datum_award_achievement_boss_demonic_miner_crusher	0	0
+type	/datum/award/achievement/boss/bubblegum_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:83	live	datum_award_achievement_boss_bubblegum_crusher	0	0
+type	/datum/award/achievement/boss/colossus_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:89	live	datum_award_achievement_boss_colossus_crusher	0	0
+type	/datum/award/achievement/boss/drake_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:95	live	datum_award_achievement_boss_drake_crusher	0	0
+type	/datum/award/achievement/boss/hierophant_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:101	live	datum_award_achievement_boss_hierophant_crusher	0	0
+type	/datum/award/achievement/boss/legion_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:107	live	datum_award_achievement_boss_legion_crusher	0	0
+type	/datum/award/achievement/boss/wendigo_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:113	live	datum_award_achievement_boss_wendigo_crusher	0	0
+type	/datum/award/achievement/boss/thething_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:119	live	datum_award_achievement_boss_thething_crusher	0	0
+type	/datum/award/achievement/boss/king_goat_kill	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:126	live	datum_award_achievement_boss_king_goat_kill	0	0
+type	/datum/award/achievement/boss/king_goat_crusher	/datum/award/achievement/boss	code/datums/achievements/boss_achievements.dm:132	live	datum_award_achievement_boss_king_goat_crusher	0	0
+type	/datum/award/achievement/jobs	/datum/award/achievement	code/datums/achievements/job_achievements.dm:3	live	datum_award_achievement_jobs	0	0
+type	/datum/award/achievement/jobs/theoretical_limits	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:8	live	datum_award_achievement_jobs_theoretical_limits	0	0
+type	/datum/award/achievement/jobs/sandman	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:16	live	datum_award_achievement_jobs_sandman	0	0
+type	/datum/award/achievement/jobs/helbitaljanken	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:22	live	datum_award_achievement_jobs_helbitaljanken	0	0
+type	/datum/award/achievement/jobs/frenching	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:30	live	datum_award_achievement_jobs_frenching	0	0
+type	/datum/award/achievement/jobs/feat_of_strength	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:38	live	datum_award_achievement_jobs_feat_of_strength	0	0
+type	/datum/award/achievement/jobs/snail	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:44	live	datum_award_achievement_jobs_snail	0	0
+type	/datum/award/achievement/jobs/bag_of_holding	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:50	live	datum_award_achievement_jobs_bag_of_holding	0	0
+type	/datum/award/achievement/jobs/service_bad	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:58	live	datum_award_achievement_jobs_service_bad	0	0
+type	/datum/award/achievement/jobs/service_okay	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:64	live	datum_award_achievement_jobs_service_okay	0	0
+type	/datum/award/achievement/jobs/service_good	/datum/award/achievement/jobs	code/datums/achievements/job_achievements.dm:70	live	datum_award_achievement_jobs_service_good	0	0
+type	/datum/award/achievement/mafia	/datum/award/achievement	code/datums/achievements/mafia_achievements.dm:2	live	datum_award_achievement_mafia	0	0
+type	/datum/award/achievement/mafia/assistant	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:7	live	datum_award_achievement_mafia_assistant	0	0
+type	/datum/award/achievement/mafia/detective	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:13	live	datum_award_achievement_mafia_detective	0	0
+type	/datum/award/achievement/mafia/psychologist	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:19	live	datum_award_achievement_mafia_psychologist	0	0
+type	/datum/award/achievement/mafia/chaplain	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:25	live	datum_award_achievement_mafia_chaplain	0	0
+type	/datum/award/achievement/mafia/coroner	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:31	live	datum_award_achievement_mafia_coroner	0	0
+type	/datum/award/achievement/mafia/md	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:37	live	datum_award_achievement_mafia_md	0	0
+type	/datum/award/achievement/mafia/officer	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:43	live	datum_award_achievement_mafia_officer	0	0
+type	/datum/award/achievement/mafia/lawyer	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:49	live	datum_award_achievement_mafia_lawyer	0	0
+type	/datum/award/achievement/mafia/hop	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:55	live	datum_award_achievement_mafia_hop	0	0
+type	/datum/award/achievement/mafia/warden	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:61	live	datum_award_achievement_mafia_warden	0	0
+type	/datum/award/achievement/mafia/hos	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:67	live	datum_award_achievement_mafia_hos	0	0
+type	/datum/award/achievement/mafia/changeling	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:73	live	datum_award_achievement_mafia_changeling	0	0
+type	/datum/award/achievement/mafia/thoughtfeeder	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:79	live	datum_award_achievement_mafia_thoughtfeeder	0	0
+type	/datum/award/achievement/mafia/traitor	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:85	live	datum_award_achievement_mafia_traitor	0	0
+type	/datum/award/achievement/mafia/nightmare	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:91	live	datum_award_achievement_mafia_nightmare	0	0
+type	/datum/award/achievement/mafia/fugitive	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:97	live	datum_award_achievement_mafia_fugitive	0	0
+type	/datum/award/achievement/mafia/obsessed	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:103	live	datum_award_achievement_mafia_obsessed	0	0
+type	/datum/award/achievement/mafia/clown	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:109	live	datum_award_achievement_mafia_clown	0	0
+type	/datum/award/achievement/mafia/universally_hated	/datum/award/achievement/mafia	code/datums/achievements/mafia_achievements.dm:117	live	datum_award_achievement_mafia_universally_hated	0	0
+type	/datum/award/achievement/misc	/datum/award/achievement	code/datums/achievements/misc_achievements.dm:2	live	datum_award_achievement_misc	0	0
+type	/datum/award/achievement/misc/meteor_examine	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:5	live	datum_award_achievement_misc_meteor_examine	0	0
+type	/datum/award/achievement/misc/meteor_punch	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:11	live	datum_award_achievement_misc_meteor_punch	0	0
+type	/datum/award/achievement/misc/pulse	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:17	live	datum_award_achievement_misc_pulse	0	0
+type	/datum/award/achievement/misc/time_waste	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:23	live	datum_award_achievement_misc_time_waste	0	0
+type	/datum/award/achievement/misc/round_and_full	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:29	live	datum_award_achievement_misc_round_and_full	0	0
+type	/datum/award/achievement/misc/the_best_driver	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:35	live	datum_award_achievement_misc_the_best_driver	0	0
+type	/datum/award/achievement/misc/getting_an_upgrade	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:41	live	datum_award_achievement_misc_getting_an_upgrade	0	0
+type	/datum/award/achievement/misc/rocket_holdup	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:47	live	datum_award_achievement_misc_rocket_holdup	0	0
+type	/datum/award/achievement/misc/gamer	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:53	live	datum_award_achievement_misc_gamer	0	0
+type	/datum/award/achievement/misc/vendor_squish	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:59	live	datum_award_achievement_misc_vendor_squish	0	0
+type	/datum/award/achievement/misc/swirlie	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:65	live	datum_award_achievement_misc_swirlie	0	0
+type	/datum/award/achievement/misc/selfouch	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:71	live	datum_award_achievement_misc_selfouch	0	0
+type	/datum/award/achievement/misc/cleanboss	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:77	live	datum_award_achievement_misc_cleanboss	0	0
+type	/datum/award/achievement/misc/rule8	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:83	live	datum_award_achievement_misc_rule8	0	0
+type	/datum/award/achievement/misc/speed_round	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:89	live	datum_award_achievement_misc_speed_round	0	0
+type	/datum/award/achievement/misc/lookoutsir	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:95	live	datum_award_achievement_misc_lookoutsir	0	0
+type	/datum/award/achievement/misc/gottem	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:101	live	datum_award_achievement_misc_gottem	0	0
+type	/datum/award/achievement/misc/ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:107	live	datum_award_achievement_misc_ascension	0	0
+type	/datum/award/achievement/misc/ash_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:113	live	datum_award_achievement_misc_ash_ascension	0	0
+type	/datum/award/achievement/misc/flesh_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:119	live	datum_award_achievement_misc_flesh_ascension	0	0
+type	/datum/award/achievement/misc/rust_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:125	live	datum_award_achievement_misc_rust_ascension	0	0
+type	/datum/award/achievement/misc/void_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:131	live	datum_award_achievement_misc_void_ascension	0	0
+type	/datum/award/achievement/misc/blade_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:137	live	datum_award_achievement_misc_blade_ascension	0	0
+type	/datum/award/achievement/misc/cosmic_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:143	live	datum_award_achievement_misc_cosmic_ascension	0	0
+type	/datum/award/achievement/misc/lock_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:149	live	datum_award_achievement_misc_lock_ascension	0	0
+type	/datum/award/achievement/misc/moon_ascension	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:155	live	datum_award_achievement_misc_moon_ascension	0	0
+type	/datum/award/achievement/misc/grand_ritual_finale	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:161	live	datum_award_achievement_misc_grand_ritual_finale	0	0
+type	/datum/award/achievement/misc/toolbox_soul	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:167	live	datum_award_achievement_misc_toolbox_soul	0	0
+type	/datum/award/achievement/misc/hot_damn	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:173	live	datum_award_achievement_misc_hot_damn	0	0
+type	/datum/award/achievement/misc/cayenne_disk	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:179	live	datum_award_achievement_misc_cayenne_disk	0	0
+type	/datum/award/achievement/misc/tram_surfer	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:185	live	datum_award_achievement_misc_tram_surfer	0	0
+type	/datum/award/achievement/misc/cult_shuttle_omfg	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:191	live	datum_award_achievement_misc_cult_shuttle_omfg	0	0
+type	/datum/award/achievement/misc/clickbait	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:197	live	datum_award_achievement_misc_clickbait	0	0
+type	/datum/award/achievement/misc/narsupreme	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:203	live	datum_award_achievement_misc_narsupreme	0	0
+type	/datum/award/achievement/misc/springlock	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:209	live	datum_award_achievement_misc_springlock	0	0
+type	/datum/award/achievement/misc/healthy	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:215	live	datum_award_achievement_misc_healthy	0	0
+type	/datum/award/achievement/misc/gods_wrath	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:221	live	datum_award_achievement_misc_gods_wrath	0	0
+type	/datum/award/achievement/misc/earthquake_victim	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:227	live	datum_award_achievement_misc_earthquake_victim	0	0
+type	/datum/award/achievement/misc/debt_extinguished	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:233	live	datum_award_achievement_misc_debt_extinguished	0	0
+type	/datum/award/achievement/misc/sisyphus	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:239	live	datum_award_achievement_misc_sisyphus	0	0
+type	/datum/award/achievement/misc/cigarettes	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:245	live	datum_award_achievement_misc_cigarettes	0	0
+type	/datum/award/achievement/misc/sharkdragon	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:251	live	datum_award_achievement_misc_sharkdragon	0	0
+type	/datum/award/achievement/misc/desensitized	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:257	live	datum_award_achievement_misc_desensitized	0	0
+type	/datum/award/achievement/misc/spicy_handshake	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:264	live	datum_award_achievement_misc_spicy_handshake	0	0
+type	/datum/award/achievement/misc/down_low_too_slow	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:270	live	datum_award_achievement_misc_down_low_too_slow	0	0
+type	/datum/award/achievement/misc/souvenir	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:276	live	datum_award_achievement_misc_souvenir	0	0
+type	/datum/award/achievement/misc/samaritan	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:282	live	datum_award_achievement_misc_samaritan	0	0
+type	/datum/award/achievement/misc/red_pill	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:288	live	datum_award_achievement_misc_red_pill	0	0
+type	/datum/award/achievement/misc/kong	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:294	live	datum_award_achievement_misc_kong	0	0
+type	/datum/award/achievement/misc/no_parking	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:300	live	datum_award_achievement_misc_no_parking	0	0
+type	/datum/award/achievement/misc/clever_girl	/datum/award/achievement/misc	code/datums/achievements/misc_achievements.dm:306	live	datum_award_achievement_misc_clever_girl	0	0
+type	/datum/award/achievement/skill	/datum/award/achievement	code/datums/achievements/skill_achievements.dm:2	live	datum_award_achievement_skill	0	0
+type	/datum/award/achievement/skill/legendary_miner	/datum/award/achievement/skill	code/datums/achievements/skill_achievements.dm:5	live	datum_award_achievement_skill_legendary_miner	0	0
+type	/datum/award/achievement/skill/legendary_fisher	/datum/award/achievement/skill	code/datums/achievements/skill_achievements.dm:11	live	datum_award_achievement_skill_legendary_fisher	0	0
+type	/datum/award/score	/datum/award	code/datums/achievements/_awards.dm:138	live	datum_award_score	1	0
+proc	/datum/award/score	New	code/datums/achievements/_awards.dm:144		yes	full	proc
+proc	/datum/award/score	default_value	code/datums/achievements/_awards.dm:149		yes	full	proc
+proc	/datum/award/score	get_metadata_row	code/datums/achievements/_awards.dm:152		yes	full	proc
+proc	/datum/award/score	unlock	code/datums/achievements/_awards.dm:156	user,holder,value	yes	full	proc
+proc	/datum/award/score	get_ui_data	code/datums/achievements/_awards.dm:159	award_data,holder	yes	full	proc
+proc	/datum/award/score	LoadHighScores	code/datums/achievements/_awards.dm:163		yes	full	proc root
+proc	/datum/award/score	parse_value	code/datums/achievements/_awards.dm:178	raw_value	yes	full	proc
+type	/datum/award/score/achievements_score	/datum/award/score	code/datums/achievements/_awards.dm:183	live	datum_award_score_achievements_score	1	0
+proc	/datum/award/score/achievements_score	get_ui_data	code/datums/achievements/_awards.dm:188	award_data,holder	yes	full	proc
+proc	/datum/award/score/achievements_score	LoadHighScores	code/datums/achievements/_awards.dm:203		yes	full	proc
+proc	/datum/award/score/achievements_score	on_achievement_data_init	code/datums/achievements/_awards.dm:217	holder,database_value	yes	full	proc
+type	/datum/award/score/progress	/datum/award/score	code/datums/achievements/_awards.dm:240	live	datum_award_score_progress	1	0
+proc	/datum/award/score/progress	New	code/datums/achievements/_awards.dm:242		yes	full	proc
+proc	/datum/award/score/progress	get_table	code/datums/achievements/_awards.dm:253		yes	full	proc root
+proc	/datum/award/score/progress	vv_edit_var	code/datums/achievements/_awards.dm:256	var_name,var_value	yes	full	proc
+proc	/datum/award/score/progress	unlock	code/datums/achievements/_awards.dm:262	user,holder,value,progress_string	yes	full	proc
+proc	/datum/award/score/progress	get_progress_string	code/datums/achievements/_awards.dm:288	progress_string	yes	full	proc root
+proc	/datum/award/score/progress	load	code/datums/achievements/_awards.dm:291	holder	yes	full	proc
+proc	/datum/award/score/progress	on_achievement_data_init	code/datums/achievements/_awards.dm:295	holder,database_value	yes	full	proc
+proc	/datum/award/score/progress	validate_loaded_data	code/datums/achievements/_awards.dm:299	holder,results	yes	full	proc root
+proc	/datum/award/score/progress	get_changed_rows	code/datums/achievements/_awards.dm:310	holder	yes	full	proc
+proc	/datum/award/score/progress	get_ui_data	code/datums/achievements/_awards.dm:322	award_data,holder	yes	full	proc
+proc	/datum/award/score/progress	get_raw_value	code/datums/achievements/_awards.dm:327	key	yes	full	proc
+proc	/datum/award/score/progress	parse_value	code/datums/achievements/_awards.dm:341	raw_value	yes	full	proc
+proc	/datum/award/score/progress	default_value	code/datums/achievements/_awards.dm:345		yes	full	proc
+proc	/datum/award/score/progress	validate_entries	code/datums/achievements/_awards.dm:355	entries,validated_entries	yes	full	proc root
+proc	/datum/award/score/progress	get_progress	code/datums/achievements/_awards.dm:359	holder	yes	full	proc root
+proc	/datum/award/score/progress	insert_entries	code/datums/achievements/_awards.dm:363	source	yes	full	proc root
+type	/datum/award/score/progress/fish	/datum/award/score/progress	code/datums/achievements/progress_scores.dm:3	live	datum_award_score_progress_fish	1	0
+proc	/datum/award/score/progress/fish	New	code/datums/achievements/progress_scores.dm:8		yes	full	proc
+proc	/datum/award/score/progress/fish	get_table	code/datums/achievements/progress_scores.dm:12		yes	full	proc
+proc	/datum/award/score/progress/fish	validate_early_joiners	code/datums/achievements/progress_scores.dm:15	source	yes	full	proc root
+proc	/datum/award/score/progress/fish	validate_entries	code/datums/achievements/progress_scores.dm:34	entries,validated_entries	yes	full	proc
+proc	/datum/award/score/progress/fish	get_progress	code/datums/achievements/progress_scores.dm:43	holder	yes	full	proc
+proc	/datum/award/score/progress/fish	get_progress_string	code/datums/achievements/progress_scores.dm:73	progress_string	yes	full	proc
+type	/datum/award/score/progress/pda_themes	/datum/award/score/progress	code/datums/achievements/progress_scores.dm:77	live	datum_award_score_progress_pda_themes	1	0
+proc	/datum/award/score/progress/pda_themes	New	code/datums/achievements/progress_scores.dm:84		yes	full	proc
+proc	/datum/award/score/progress/pda_themes	get_table	code/datums/achievements/progress_scores.dm:92		yes	full	proc
+proc	/datum/award/score/progress/pda_themes	get_progress_string	code/datums/achievements/progress_scores.dm:95	progress_string	yes	full	proc
+proc	/datum/award/score/progress/pda_themes	get_progress	code/datums/achievements/progress_scores.dm:98	holder	yes	full	proc
+proc	/datum/award/score/progress/pda_themes	validate_entries	code/datums/achievements/progress_scores.dm:122	entries,validated_entries	yes	full	proc
+type	/datum/award/score/tendril_score	/datum/award/score	code/datums/achievements/boss_scores.dm:2	live	datum_award_score_tendril_score	0	0
+type	/datum/award/score/boss_score	/datum/award/score	code/datums/achievements/boss_scores.dm:7	live	datum_award_score_boss_score	0	0
+type	/datum/award/score/blood_miner_score	/datum/award/score	code/datums/achievements/boss_scores.dm:12	live	datum_award_score_blood_miner_score	0	0
+type	/datum/award/score/demonic_miner_score	/datum/award/score	code/datums/achievements/boss_scores.dm:17	live	datum_award_score_demonic_miner_score	0	0
+type	/datum/award/score/bubblegum_score	/datum/award/score	code/datums/achievements/boss_scores.dm:22	live	datum_award_score_bubblegum_score	0	0
+type	/datum/award/score/colussus_score	/datum/award/score	code/datums/achievements/boss_scores.dm:27	live	datum_award_score_colussus_score	0	0
+type	/datum/award/score/drake_score	/datum/award/score	code/datums/achievements/boss_scores.dm:32	live	datum_award_score_drake_score	0	0
+type	/datum/award/score/hierophant_score	/datum/award/score	code/datums/achievements/boss_scores.dm:37	live	datum_award_score_hierophant_score	0	0
+type	/datum/award/score/legion_score	/datum/award/score	code/datums/achievements/boss_scores.dm:42	live	datum_award_score_legion_score	0	0
+type	/datum/award/score/swarmer_beacon_score	/datum/award/score	code/datums/achievements/boss_scores.dm:47	live	datum_award_score_swarmer_beacon_score	0	0
+type	/datum/award/score/wendigo_score	/datum/award/score	code/datums/achievements/boss_scores.dm:52	live	datum_award_score_wendigo_score	0	0
+type	/datum/award/score/thething_score	/datum/award/score	code/datums/achievements/boss_scores.dm:57	live	datum_award_score_thething_score	0	0
+type	/datum/award/score/chef_tourist_score	/datum/award/score	code/datums/achievements/job_scores.dm:5	live	datum_award_score_chef_tourist_score	0	0
+type	/datum/award/score/bartender_tourist_score	/datum/award/score	code/datums/achievements/job_scores.dm:12	live	datum_award_score_bartender_tourist_score	0	0
+type	/datum/award/score/hardcore_random	/datum/award/score	code/datums/achievements/misc_scores.dm:3	live	datum_award_score_hardcore_random	0	0
+type	/datum/award/score/maintenance_pill	/datum/award/score	code/datums/achievements/misc_scores.dm:9	live	datum_award_score_maintenance_pill	0	0
+type	/datum/award/score/intento_score	/datum/award/score	code/datums/achievements/misc_scores.dm:15	live	datum_award_score_intento_score	0	0
+type	/datum/award/score/style_score	/datum/award/score	code/datums/achievements/misc_scores.dm:21	live	datum_award_score_style_score	0	0
 type	/datum/achievement_admin_panel	/datum	code/datums/achievements/admin_panel.dm:3	live	datum_achievement_admin_panel	1	0
 proc	/datum/achievement_admin_panel	reload_data	code/datums/achievements/admin_panel.dm:5		yes	full	proc root
 proc	/datum/achievement_admin_panel	ui_data	code/datums/achievements/admin_panel.dm:10		yes	full	proc
@@ -28002,10 +28002,10 @@ proc	/datum/preference/choiced/sound_tts	create_default_value	code/modules/clien
 type	/datum/preference/choiced/sound_tts_radio	/datum/preference/choiced	code/modules/client/preferences/sounds.dm:69	inert	datum_preference_choiced_sound_tts_radio	0	0
 proc	/datum/preference/choiced/sound_tts_radio	init_possible_values	code/modules/client/preferences/sounds.dm:73		no	-	proc
 proc	/datum/preference/choiced/sound_tts_radio	create_default_value	code/modules/client/preferences/sounds.dm:76		no	-	proc
-type	/datum/preference/choiced/sound_achievement	/datum/preference/choiced	code/modules/client/preferences/sounds.dm:109	inert	datum_preference_choiced_sound_achievement	0	0
-proc	/datum/preference/choiced/sound_achievement	init_possible_values	code/modules/client/preferences/sounds.dm:113		no	-	proc
-proc	/datum/preference/choiced/sound_achievement	create_default_value	code/modules/client/preferences/sounds.dm:116		no	-	proc
-proc	/datum/preference/choiced/sound_achievement	apply_to_client_updated	code/modules/client/preferences/sounds.dm:119	client,value	no	-	proc
+type	/datum/preference/choiced/sound_achievement	/datum/preference/choiced	code/modules/client/preferences/sounds.dm:109	live	datum_preference_choiced_sound_achievement	1	0
+proc	/datum/preference/choiced/sound_achievement	init_possible_values	code/modules/client/preferences/sounds.dm:113		yes	full	proc
+proc	/datum/preference/choiced/sound_achievement	create_default_value	code/modules/client/preferences/sounds.dm:116		yes	full	proc
+proc	/datum/preference/choiced/sound_achievement	apply_to_client_updated	code/modules/client/preferences/sounds.dm:119	client,value	yes	full	proc
 type	/datum/preference/choiced/sound_ghost_poll_prompt	/datum/preference/choiced	code/modules/client/preferences/sounds.dm:165	live	datum_preference_choiced_sound_ghost_poll_prompt	1	0
 proc	/datum/preference/choiced/sound_ghost_poll_prompt	create_default_value	code/modules/client/preferences/sounds.dm:169		yes	full	proc
 proc	/datum/preference/choiced/sound_ghost_poll_prompt	init_possible_values	code/modules/client/preferences/sounds.dm:172		yes	full	proc
@@ -38619,7 +38619,7 @@ proc	/datum/job	get_spawn_message	code/modules/jobs/job_types/_job.dm:302		yes	f
 proc	/datum/job	get_spawn_message_information	code/modules/jobs/job_types/_job.dm:307		yes	full	proc root
 proc	/datum/job	get_radio_information	code/modules/jobs/job_types/_job.dm:330		yes	full	proc root
 proc	/datum/job	get_mail_goodies	code/modules/jobs/job_types/_job.dm:461	recipient	yes	full	proc root
-proc	/datum/job	award_service	code/modules/jobs/job_types/_job.dm:465	winner,award	yes	skeleton	proc root
+proc	/datum/job	award_service	code/modules/jobs/job_types/_job.dm:465	winner,award	yes	full	proc root
 proc	/datum/job	get_captaincy_announcement	code/modules/jobs/job_types/_job.dm:469	captain	yes	full	proc root
 proc	/datum/job	get_roundstart_spawn_point	code/modules/jobs/job_types/_job.dm:474		yes	full	proc root
 proc	/datum/job	get_default_roundstart_spawn_point	code/modules/jobs/job_types/_job.dm:498		yes	full	proc root
@@ -38645,8 +38645,8 @@ proc	/datum/job/ai	get_radio_information	code/modules/jobs/job_types/ai.dm:94		y
 proc	/datum/job/ai	on_respawn	code/modules/jobs/job_types/ai.dm:97	new_character	yes	full	proc
 proc	/datum/job/ai	get_lobby_icon	code/modules/jobs/job_types/ai.dm:100		yes	full	proc
 type	/datum/job/atmospheric_technician	/datum/job	code/modules/jobs/job_types/atmospheric_technician.dm:2	live	datum_job_atmospheric_technician	0	0
-type	/datum/job/bartender	/datum/job	code/modules/jobs/job_types/bartender.dm:2	live	datum_job_bartender	0	0
-proc	/datum/job/bartender	award_service	code/modules/jobs/job_types/bartender.dm:38	winner,award	stub	deferred	proc
+type	/datum/job/bartender	/datum/job	code/modules/jobs/job_types/bartender.dm:2	live	datum_job_bartender	1	0
+proc	/datum/job/bartender	award_service	code/modules/jobs/job_types/bartender.dm:38	winner,award	yes	full	proc
 type	/datum/job/botanist	/datum/job	code/modules/jobs/job_types/botanist.dm:2	live	datum_job_botanist	0	0
 type	/datum/job/captain	/datum/job	code/modules/jobs/job_types/captain.dm:2	live	datum_job_captain	1	0
 proc	/datum/job/captain	get_captaincy_announcement	code/modules/jobs/job_types/captain.dm:55	captain	yes	full	proc
@@ -38660,8 +38660,8 @@ type	/datum/job/chief_medical_officer	/datum/job	code/modules/jobs/job_types/chi
 proc	/datum/job/chief_medical_officer	get_captaincy_announcement	code/modules/jobs/job_types/chief_medical_officer.dm:52	captain	yes	full	proc
 type	/datum/job/clown	/datum/job	code/modules/jobs/job_types/clown.dm:2	live	datum_job_clown	1	0
 proc	/datum/job/clown	after_spawn	code/modules/jobs/job_types/clown.dm:41	spawned,player_client	yes	full	proc
-type	/datum/job/cook	/datum/job	code/modules/jobs/job_types/cook.dm:2	live	datum_job_cook	0	0
-proc	/datum/job/cook	award_service	code/modules/jobs/job_types/cook.dm:56	winner,award	stub	deferred	proc
+type	/datum/job/cook	/datum/job	code/modules/jobs/job_types/cook.dm:2	live	datum_job_cook	1	0
+proc	/datum/job/cook	award_service	code/modules/jobs/job_types/cook.dm:56	winner,award	yes	full	proc
 type	/datum/job/coroner	/datum/job	code/modules/jobs/job_types/coroner.dm:2	live	datum_job_coroner	0	0
 type	/datum/job/curator	/datum/job	code/modules/jobs/job_types/curator.dm:2	live	datum_job_curator	0	0
 type	/datum/job/cyborg	/datum/job	code/modules/jobs/job_types/cyborg.dm:2	live	datum_job_cyborg	1	0
@@ -111022,8 +111022,8 @@ proc	/client	__avd_ipintel_allow	code/controllers/subsystem/ipintel.dm:198		no	-
 proc	/client	__avd_ipintel_revoke	code/controllers/subsystem/ipintel.dm:223		no	-	proc root
 proc	/client	check_ip_intel	code/controllers/subsystem/ipintel.dm:240		yes	full	proc root
 proc	/client	__avd_load_away_mission	code/controllers/subsystem/mapping.dm:602		no	-	proc root
-proc	/client	__gvb_checkachievements	code/datums/achievements/_achievement_data.dm:132	structured_args	no	-	proc root
-proc	/client	checkachievements	code/datums/achievements/_achievement_data.dm:132		no	-	verb root
+proc	/client	__gvb_checkachievements	code/datums/achievements/_achievement_data.dm:132	structured_args	yes	full	proc root
+proc	/client	checkachievements	code/datums/achievements/_achievement_data.dm:132		yes	full	verb root
 proc	/client	__avd_achievements_cleanup	code/datums/achievements/admin_panel.dm:70		no	-	proc root
 proc	/client	__gvb_windowclose	code/datums/browser.dm:487	atomref	no	-	proc root
 proc	/client	windowclose	code/datums/browser.dm:487	atomref	no	-	verb root
@@ -111411,8 +111411,8 @@ proc	/client	get_parallax	code/modules/client/client_procs.dm:1090	map	yes	full	
 proc	/client	create_parallax	code/modules/client/client_procs.dm:1096	map	yes	partial	proc root
 proc	/client	delete_parallax	code/modules/client/client_procs.dm:1103	map	no	-	proc root
 proc	/client	AnnouncePR	code/modules/client/client_procs.dm:1108	announcement	no	-	proc root
-proc	/client	give_award	code/modules/client/client_procs.dm:1113	achievement_type,user,value	no	-	proc root
-proc	/client	get_award_status	code/modules/client/client_procs.dm:1117	achievement_type	no	-	proc root
+proc	/client	give_award	code/modules/client/client_procs.dm:1113	achievement_type,user,value	yes	full	proc root
+proc	/client	get_award_status	code/modules/client/client_procs.dm:1117	achievement_type	yes	full	proc root
 proc	/client	adjust_heart	code/modules/client/client_procs.dm:1121	duration	yes	full	proc root
 proc	/client	init_verbs	code/modules/client/client_procs.dm:1131		yes	deferred	proc root
 proc	/client	check_panel_loaded	code/modules/client/client_procs.dm:1164		no	-	proc root

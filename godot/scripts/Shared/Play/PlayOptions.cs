@@ -1169,6 +1169,9 @@ public sealed class PlayOptions
     /// <summary>DV598: the soft ping of another player's OOC line, 0 (off) to 100 per cent.</summary>
     public int OocPingVolumePercent { get; set; } = 60;
 
+    /// <summary>tg's sound_achievement preference: the sound of an achievement unlocked (<see cref="Audio.AchievementSounds.Choices"/>).</summary>
+    public string AchievementSound { get; set; } = Audio.AchievementSounds.Ping;
+
     /// <summary>D296: the area reverb (tg's sound_environment) on.</summary>
     public bool Reverb { get; set; } = true;
 
@@ -1739,6 +1742,7 @@ public sealed class PlayOptions
         sb.Append("ambience_volume=").Append(AmbienceVolumePercent.ToString(c)).Append('\n');
         sb.Append("ship_hum_volume=").Append(ShipHumVolumePercent.ToString(c)).Append('\n');
         sb.Append("ooc_ping_volume=").Append(OocPingVolumePercent.ToString(c)).Append('\n');
+        sb.Append("achievement_sound=").Append(AchievementSound).Append('\n');
         sb.Append("reverb=").Append(Reverb ? "true" : "false").Append('\n');
         sb.Append("text_to_speech=").Append(TextToSpeech ? "true" : "false").Append('\n');
         sb.Append("speech_volume=").Append(SpeechVolumePercent.ToString(c)).Append('\n');
@@ -2050,6 +2054,15 @@ public sealed class PlayOptions
                 return TryPercent(value, v => ShipHumVolumePercent = v, out problem);
             case "ooc_ping_volume":
                 return TryPercent(value, v => OocPingVolumePercent = v, out problem);
+            case "achievement_sound":
+                if (Array.IndexOf(Audio.AchievementSounds.Choices, value) >= 0)
+                {
+                    AchievementSound = value;
+                    problem = null;
+                    return true;
+                }
+                problem = "expected " + string.Join(", ", Audio.AchievementSounds.Choices);
+                return false;
             case "reverb":
                 return TryBool(value, v => Reverb = v, out problem);
             case "text_to_speech":

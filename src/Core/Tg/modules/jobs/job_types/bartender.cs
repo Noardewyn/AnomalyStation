@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J2 (D298): the outfit's post_equip. award_service is a live-partial row (the medals).
+// Gaps J2 (D298): the outfit's post_equip, and the service awards with the tourist score (award_service).
 
 // tg: code/modules/jobs/job_types/bartender.dm:49
 public partial class datum_outfit_job_bartender : datum_outfit_job
@@ -25,5 +25,22 @@ public partial class datum_outfit_job_bartender : datum_outfit_job
             W.registered_age = AGE_MINOR;
             to_chat(user, span_notice(I18n.T("You're not technically old enough to access or serve alcohol, but your ID has been discreetly modified to display your age as []. Try to keep that a secret!", AGE_MINOR)));
         }
+    }
+}
+
+// tg: code/modules/jobs/job_types/bartender.dm:2
+public partial class datum_job_bartender : datum_job
+{
+    // tg: code/modules/jobs/job_types/bartender.dm:38
+    public override void award_service(client winner = null, object award = null)
+    {
+        winner.give_award(award, winner.mob);
+
+        datum_venue bar = SSrestaurant.all_venues[typeof(datum_venue_bar)] as datum_venue;
+        float award_score = bar.total_income;
+        float award_status = Dm.num(winner.get_award_status(typeof(datum_award_score_bartender_tourist_score)));
+        if (award_score - award_status > 0)
+            award_score -= award_status;
+        winner.give_award(typeof(datum_award_score_bartender_tourist_score), winner.mob, award_score);
     }
 }

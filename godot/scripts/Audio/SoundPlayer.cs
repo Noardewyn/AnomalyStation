@@ -354,8 +354,11 @@ public partial class SoundPlayer : Node
     private void OnSounds(IReadOnlyList<SoundEvent> events)
     {
         using var probe = Anomaly.Client.Dev.FrameProbe.Scope("net/OnSounds");
-        Run(Mixer.Apply(events, App.NowSeconds, Listener()));
+        Run(Mixer.Apply(AchievementSounds.Apply(events, AchievementSound), App.NowSeconds, Listener()));
     }
+
+    /// <summary>The Settings' achievement sound (tg's sound_achievement), played for the server's achievement sounds.</summary>
+    public string AchievementSound { get; set; }
 
     /// <summary>
     /// A sound of the client's own, heard by the player alone (DV586: the own swing's whoosh): a centred play on any free channel at tg's

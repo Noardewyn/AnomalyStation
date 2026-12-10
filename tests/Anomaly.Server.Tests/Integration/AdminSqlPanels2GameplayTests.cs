@@ -1232,7 +1232,7 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
             created.CreateMessage(new AdminMessageNew("note", "oldkey", "boss", "from the old days", null, "Old", "1", false, null, "none"));
             Assert.True(created.AddKnownAlt("a", "b", "boss"));
         }
-        // as version 3 left it: none of the second half's tables
+        // as version 3 left it: none of the second half's tables, nor the progress scores'
         using (var raw = new SqliteConnection("Data Source=" + path + ";Pooling=False"))
         {
             raw.Open();
@@ -1241,6 +1241,7 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
                 DROP TABLE poll_question; DROP TABLE poll_option; DROP TABLE poll_textreply; DROP TABLE poll_vote;
                 DROP TABLE stickyban; DROP TABLE stickyban_matched_ckey; DROP TABLE stickyban_matched_ip; DROP TABLE stickyban_matched_cid;
                 DROP TABLE ipintel; DROP TABLE ipintel_whitelist; DROP TABLE achievements; DROP TABLE achievement_metadata;
+                DROP TABLE fish_progress; DROP TABLE pda_themes_progress;
                 PRAGMA user_version = 3;
                 """;
             downgrade.ExecuteNonQuery();
@@ -1248,7 +1249,7 @@ public sealed class AdminSqlPanels2GameplayTests : IDisposable
 
         using var upgraded = new ServerDatabase(path);
         Assert.Equal(ServerDatabase.LatestVersion, upgraded.SchemaVersion);
-        Assert.Equal(4, ServerDatabase.LatestVersion);
+        Assert.Equal(5, ServerDatabase.LatestVersion);
         Assert.Single(upgraded.MessagesOfKey("oldkey"));
         Assert.Single(upgraded.KnownAlts());
         long poll = upgraded.SavePoll(new PollSave(null, "OPTION", null, "1", "DAY", "Upgraded?", null, false, null, "boss", "10.0.0.1", false, false)).Value;

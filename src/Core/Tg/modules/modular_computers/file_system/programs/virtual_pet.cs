@@ -78,6 +78,15 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
         Dm.kv(typeof(obj_item_clothing_head_hats_warden_red), 3),
         Dm.kv(typeof(obj_item_clothing_head_hats_caphat), 3),
         Dm.kv(typeof(obj_item_clothing_head_costume_crown_fancy), 3));
+    ///hats that need an achievement unlocked to be used
+    // tg: code/modules/modular_computers/file_system/programs/virtual_pet.dm:70
+    private static DmList cheevo_hats => TgState.Current.virtual_pet__cheevo_hats ??= Dm.list(
+        Dm.kv(typeof(obj_item_clothing_head_soft_fishing_hat), typeof(datum_award_achievement_skill_legendary_fisher)),
+        Dm.kv(typeof(obj_item_cigarette_dart), typeof(datum_award_achievement_misc_cigarettes)),
+        Dm.kv(typeof(obj_item_clothing_head_wizard_tape), typeof(datum_award_achievement_misc_grand_ritual_finale)),
+        Dm.kv(typeof(obj_item_clothing_head_utility_hardhat_cakehat_energycake), typeof(datum_award_achievement_misc_cayenne_disk)),
+        Dm.kv(typeof(obj_item_clothing_head_cowboy_bounty), typeof(datum_award_achievement_misc_hot_damn)),
+        Dm.kv(typeof(obj_item_clothing_head_costume_crown_fancy), typeof(datum_award_achievement_misc_debt_extinguished)));
     ///A list of hats that override the hat offsets and transform variable
     // tg: code/modules/modular_computers/file_system/programs/virtual_pet.dm:79
     private static DmList special_hat_placement => TgState.Current.virtual_pet__special_hat_placement ??= Dm.list(
@@ -540,8 +549,12 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
             {
                 Type hat = type_index as Type;
                 object hat_name = Dm.initial(hat, (obj_item h) => h.name);
-                // if(length(SSachievements.achievements)): the achievements subsystem is not ported (inert), so no hat is locked, as in tg
-                // when the subsystem is not active
+                if (Dm.truthy(length(SSachievements?.achievements))) // The Achievements subsystem is active.
+                {
+                    object required_cheevo = cheevo_hats[hat];
+                    if (required_cheevo != null && !Dm.truthy(user.client?.get_award_status(required_cheevo)))
+                        hat_name = "LOCKED";
+                }
                 Dm.append_at(data, "hat_selections", Dm.list(Dm.list(
                     Dm.kv("hat_id", type_index),
                     Dm.kv("hat_name", hat_name))));
@@ -595,19 +608,24 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
                     selected_hat.Cut();
                 else if (Dm.truthy(hat_selections[chosen_type]))
                 {
-                    // the achievements' lock: the subsystem is not ported (inert), so no hat is locked (as ui_static_data)
-                    selected_hat["type"] = chosen_type;
-                    object worn_icon_state = Dm.initial(chosen_type, (obj_item h) => h.worn_icon_state);
-                    object state_to_use = Dm.truthy(worn_icon_state) ? worn_icon_state : Dm.initial(chosen_type, (obj_item h) => h.icon_state);
-                    mutable_appearance selected_hat_appearance = mutable_appearance(Dm.initial(chosen_type, (obj_item h) => h.worn_icon), state_to_use as string, appearance_flags: Dm.bitor(RESET_COLOR, KEEP_APART)) as mutable_appearance;
-                    selected_hat["worn_offset"] = Dm.initial(chosen_type, (obj_item h) => h.worn_y_offset);
-                    DmList scale_list = (special_hat_placement[chosen_type] as DmList)?["scale"] as DmList;
-                    if (scale_list != null)
-                        selected_hat_appearance.transform = (selected_hat_appearance.transform as matrix).Scale(Dm.num(scale_list[1]), Dm.num(scale_list[2]));
+                    object required_cheevo = cheevo_hats[chosen_type];
+                    if (Dm.truthy(length(SSachievements?.achievements)) && required_cheevo != null && !Dm.truthy(ui.user.client?.get_award_status(required_cheevo)))
+                        to_chat(ui.user, span_info(I18n.T("This customization requires the \"[]\" achievement to be unlocked.", span_bold(Dm.text("[]", Dm.initial(required_cheevo as Type, (datum_award aw) => aw.name))))));
                     else
-                        selected_hat_appearance.transform = (selected_hat_appearance.transform as matrix).Scale(0.8f, 1);
-                    selected_hat["appearance"] = selected_hat_appearance;
-                    set_hat_offsets(pet.dir);
+                    {
+                        selected_hat["type"] = chosen_type;
+                        object worn_icon_state = Dm.initial(chosen_type, (obj_item h) => h.worn_icon_state);
+                        object state_to_use = Dm.truthy(worn_icon_state) ? worn_icon_state : Dm.initial(chosen_type, (obj_item h) => h.icon_state);
+                        mutable_appearance selected_hat_appearance = mutable_appearance(Dm.initial(chosen_type, (obj_item h) => h.worn_icon), state_to_use as string, appearance_flags: Dm.bitor(RESET_COLOR, KEEP_APART)) as mutable_appearance;
+                        selected_hat["worn_offset"] = Dm.initial(chosen_type, (obj_item h) => h.worn_y_offset);
+                        DmList scale_list = (special_hat_placement[chosen_type] as DmList)?["scale"] as DmList;
+                        if (scale_list != null)
+                            selected_hat_appearance.transform = (selected_hat_appearance.transform as matrix).Scale(Dm.num(scale_list[1]), Dm.num(scale_list[2]));
+                        else
+                            selected_hat_appearance.transform = (selected_hat_appearance.transform as matrix).Scale(0.8f, 1);
+                        selected_hat["appearance"] = selected_hat_appearance;
+                        set_hat_offsets(pet.dir);
+                    }
                 }
 
                 object chosen_color = @params["chosen_color"];
@@ -747,6 +765,7 @@ public sealed partial class TgState
     // tg: code/modules/modular_computers/file_system/programs/virtual_pet.dm:48-112, :464  the program's static lists (rules 10.6)
     internal DmList virtual_pet__pet_state_icons;
     internal DmList virtual_pet__hat_selections;
+    internal DmList virtual_pet__cheevo_hats;
     internal DmList virtual_pet__special_hat_placement;
     internal DmList virtual_pet__hat_offsets;
     internal DmList virtual_pet__possible_colors;

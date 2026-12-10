@@ -97,12 +97,17 @@ public partial class mob_living_basic_mining_tendril : mob_living_basic_mining
         QDEL_NULL(ref tendril_melee);
         infected_turfs.Cut();
 
-        // SSachievements.achievements_enabled: the subsystem is not ported (no achievements), so it reads FALSE and tg's own early
-        // return is taken; the tendril score and the exterminator achievement of the killers in view (:98-104) wait for the
-        // achievements (D332).
-        object achievements_enabled__gap = FALSE;
-        if (!Dm.truthy(achievements_enabled__gap) || Dm.truthy(Dm.bitand(flags_1, ADMIN_SPAWNED_1)))
+        if (!Dm.truthy(SSachievements?.achievements_enabled) || Dm.truthy(Dm.bitand(flags_1, ADMIN_SPAWNED_1)))
             return base.Destroy(force);
+
+        foreach (mob_living killer in Dm.each<mob_living>(view(7, this)))
+        {
+            if (IS_UNCONSCIOUS_OR_CRIT(killer) || killer.client == null)
+                continue;
+            killer.client.give_award(typeof(datum_award_score_tendril_score), killer);
+            if (!Dm.truthy(length(GLOB.tendrils)))
+                killer.client.give_award(typeof(datum_award_achievement_boss_tendril_exterminator), killer);
+        }
 
         return base.Destroy(force);
     }

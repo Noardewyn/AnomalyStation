@@ -50,7 +50,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 
 | Id | What | Items | Size (h) | Status |
 |---|---|---|---|---|
-| B1 | The achievements system: SSachievements, the awards and scores, the Achievements window, the round end's lines | 11 | 6 | |
+| B1 | The achievements system: SSachievements, the awards and scores, the Achievements window, the round end's lines | 11 | 6 | **done**, section 7 |
 | B2 | The achievements given in play: the award sites | 37 | 5 | |
 | B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | |
 | B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | |
@@ -112,7 +112,7 @@ section 359+n; each package's section repeats them.
 - **Visuals and sounds.** The Achievements tgui window (`Achievements.tsx`: categories, the icons from
   `icons/ui/achievements/achievements.dmi`, the high scores); the unlock line (`span_greenannounce`) and the three
   achievement sounds (`sound/effects/achievement/*.ogg`) by preference.
-- **Left as C.** The hub medals (`unlock_medal`, `world.SetMedal`): a seam, D360.
+- **Left as C.** The hub medals (`unlock_medal`, `world.SetMedal`): a seam, D360. (tg at 1d99bd7f has none left to call.)
 - **Tests.** Core: the data's load and save round trip on a test database, an unlock given twice saves once, a score's
   high scores. Gameplay: a joined player earns an achievement (a simple site, or the dev command), sees the line and gets
   the sound, opens the window with it unlocked; after a server restart it is still unlocked.
@@ -491,6 +491,19 @@ Answered: the owner accepted every proposed answer on 2026-12-09 (D430).
 
 (one paragraph per package as it lands)
 
+**B1, the achievements system.** SSachievements whole (enabled with the server's database, the metadata, the save at
+the server's shutdown), `/datum/award` with every achievement, score and progress score (`LoadHighScores`, the progress tabs of the
+Fishdex and the PDA themes), the achievement data and `client.give_award` / `get_award_status`, all on the server's SQLite tables
+(`IAdminSql`, D360; the admin panel now reads SSachievements). The Achievements tgui window (`godot/scripts/Shared/Tgui/Interfaces/Achievements.cs`:
+the categories, the icons of `achievements.dmi` locked and unlocked, the high scores, the progress entries drawn by the client,
+DV1300), opened by the Check achievements verb; the unlock line and the chosen sound (`sound_achievement` is a client Setting,
+DV1301). The round end: the speed round, the hardcore random score and its report, the service awards with the cook's and the
+bartender's tourist scores, the achievements' report. The readers: the gold wheelchair, the virtual pet's locked hats, the PDA's
+found themes, the maintenance theme's award; the `kill_achievement` element and the tendril give their awards. The 29 stale rows
+of section 5 are closed. tg at this snapshot has no hub medals, so nothing is left as a seam. The other award sites are B2's; the
+client's entry to the verb waits for B3's OOC tab. Tests: core `AchievementsTests`, `AchievementsRoundEndTests`; server
+`AchievementsDatabaseTests`, `AchievementsClientTests`, `AchievementsGameplayTests`.
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26, none started.
+Planned 2026-12-09: B1 to B26. Done: B1.

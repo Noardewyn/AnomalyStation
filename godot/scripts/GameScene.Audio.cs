@@ -29,6 +29,14 @@ public partial class GameScene
         _sound.SetVolumes(_options.MasterVolumePercent / 100f, _options.EffectsVolumePercent / 100f, _options.AmbienceVolumePercent / 100f,
             _options.ShipHumVolumePercent / 100f, _options.MusicVolumePercent / 100f, _options.InterfaceVolumePercent / 100f);
         _sound.Reverb = _options.Reverb;
+        _sound.AchievementSound = _options.AchievementSound;
+    }
+
+    // tg's sound_achievement apply_to_client_updated: the picked sound once
+    private void TestAchievementSound(string choice)
+    {
+        if (AchievementSounds.Of(choice) is { } sound)
+            _sound?.PlayOwn(sound.File, sound.Volume, vary: false);
     }
 
     private void ApplyAudioOptions(DevMenuOptions dev)

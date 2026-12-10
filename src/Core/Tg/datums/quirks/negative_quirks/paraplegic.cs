@@ -18,9 +18,9 @@ public partial class mob_living
     public virtual async DmTask put_in_wheelchair()
     {
         // more than 5k score? you unlock the gamer wheelchair.
-        // tg: client?.get_award_status(/datum/award/score/hardcore_random) >= 5000; the achievements are not ported (D332), so no
-        // client has the score and the chair is never the gold one.
         bool gold = false;
+        if (client != null && Dm.num(client.get_award_status(typeof(datum_award_score_hardcore_random))) >= 5000)
+            gold = true;
 
         // early return for if we spawn inside a closet. its more likely than you think
         if (istype(loc, typeof(obj_structure_closet)))

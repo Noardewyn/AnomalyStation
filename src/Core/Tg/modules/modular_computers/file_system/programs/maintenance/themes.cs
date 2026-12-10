@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps S4c, D327): the PDA themes found on maintenance disks: installed, a theme joins Themeify's list (and makes it
-// bigger) and the holder deletes itself. The progress award that keeps the theme for later rounds (`give_award`) waits with the
-// achievements (not-translated section 164). The var blocks are generated (D111).
+// bigger) and the holder deletes itself. The installer gets the theme's progress award. The var blocks are
+// generated (D111).
 
 /// PDA themes that you can find in maintenance. Once installed by a player, it'll become available to them on future rounds as well.
 // tg: code/modules/modular_computers/file_system/programs/maintenance/themes.dm:2
@@ -51,7 +51,7 @@ public partial class datum_computer_file_program_maintenance_theme : datum_compu
             return;
         LAZYADD(ref theme_app.imported_themes, theme_name);
         theme_app.size += size;
-        // user?.client?.give_award(/datum/award/score/progress/pda_themes, user, theme_id, theme_name): the achievements (not-translated section 164)
+        user?.client?.give_award(typeof(datum_award_score_progress_pda_themes), user, theme_id, theme_name);
         qdel(this);
     }
 }

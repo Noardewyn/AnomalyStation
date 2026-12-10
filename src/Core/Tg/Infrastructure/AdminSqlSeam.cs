@@ -97,6 +97,12 @@ public sealed record IpIntelRow(double Result, string Date);
 /// <summary>A row of tg's <c>achievement_metadata</c> table (achievements.dm:71).</summary>
 public sealed record AchievementMetadataRow(string Key, long Version, string Type, string Name, string Description);
 
+/// <summary>A row of tg's <c>achievements</c> table: a player's value of an award (MassInsert's row, achievements.dm:80).</summary>
+public sealed record AchievementRow(string Ckey, string Key, long? Value);
+
+/// <summary>A name and a number of the achievements' queries: a player's score (LoadHighScores) or an award's unlock count.</summary>
+public sealed record AchievementCount(string Key, long Value);
+
 /// <summary>tg's admin panel tables in a host's database.</summary>
 public interface IAdminSql
 {
@@ -301,6 +307,32 @@ public interface IAdminSql
 
     /// <summary>cleanup_outdated_achievement's two DELETEs (admin_panel.dm:53).</summary>
     bool DeleteAchievement(string key);
+
+    /// <summary>Every award value of a player, by achievement key (_achievement_data.dm:37, and get_raw_value's query, _awards.dm:60, read from
+    /// it); null when the query fails.</summary>
+    Dictionary<string, long?> AchievementValues(string ckey);
+
+    /// <summary>save_achievements_to_db's MassInsert ... ON DUPLICATE KEY UPDATE (achievements.dm:80).</summary>
+    bool SaveAchievements(IReadOnlyList<AchievementRow> rows);
+
+    /// <summary>How many players unlocked each achievement, the most first (achievements.dm:44); null when the query fails.</summary>
+    List<AchievementCount> AchievementTimesAchieved();
+
+    /// <summary>LoadHighScores's query (_awards.dm:168): the 50 best values of a score, the best first, by ckey; null when it fails.</summary>
+    List<AchievementCount> AchievementHighScores(string key);
+
+    /// <summary>The achievements score's high scores (_awards.dm:206): the 50 players with the most achievements unlocked; null when it fails.</summary>
+    List<AchievementCount> AchievementUnlockLeaders();
+
+    /// <summary>How many achievements a player has unlocked (_awards.dm:190, :220); null when the query fails.</summary>
+    long? AchievementUnlockCount(string ckey);
+
+    /// <summary>A progress score's entries of a player from its table (fish_progress or pda_themes_progress, _awards.dm:316); null when it
+    /// fails or the table is not one of them.</summary>
+    List<string> AchievementProgress(string table, string ckey);
+
+    /// <summary>insert_entries's MassInsert into a progress score's table (_awards.dm:363); the rows are (ckey, progress_entry).</summary>
+    bool SaveAchievementProgress(string table, IReadOnlyList<(string Ckey, string Entry)> rows);
 }
 
 /// <summary>The world's admin SQL database (none by default).</summary>

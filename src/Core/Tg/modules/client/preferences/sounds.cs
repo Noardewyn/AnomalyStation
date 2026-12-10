@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F): the volumes (playsound_local reads them, playtitlemusic the lobby's) and the sound toggles; the ghost poll prompt and
-// its volume (syndicate X2, SSpolling reads them). Not translated: the
-// TTS and achievement choices (no TTS or achievements). Gaps H3: the jukebox's apply proc (the jukebox is live).
+// its volume (syndicate X2, SSpolling reads them); the achievement sound. Not translated: the
+// TTS choices (no TTS). Gaps H3: the jukebox's apply proc (the jukebox is live).
 
 // tg: code/modules/client/preferences/sounds.dm:1
 [DmPath("/datum/preference/numeric/volume")]
@@ -116,6 +116,29 @@ public partial class datum_preference_numeric_volume_sound_radio_noise : datum_p
 [DmPath("/datum/preference/numeric/volume/sound_ai_vox")]
 public partial class datum_preference_numeric_volume_sound_ai_vox : datum_preference_numeric_volume
 {
+}
+
+// tg: code/modules/client/preferences/sounds.dm:108
+public partial class datum_preference_choiced_sound_achievement : datum_preference_choiced
+{
+    // tg: code/modules/client/preferences/sounds.dm:113
+    public override DmList init_possible_values()
+    {
+        return Dm.list(CHEEVO_SOUND_PING, CHEEVO_SOUND_JINGLE, CHEEVO_SOUND_TADA, CHEEVO_SOUND_OFF);
+    }
+
+    // tg: code/modules/client/preferences/sounds.dm:116
+    public override object create_default_value()
+    {
+        return CHEEVO_SOUND_PING;
+    }
+
+    // tg: code/modules/client/preferences/sounds.dm:119
+    public override void apply_to_client_updated(client client = null, object value = null)
+    {
+        if (LAZYACCESS(GLOB.achievement_sounds, value) is sound sound_to_send)
+            Dm.output_to(client.mob, sound_to_send); // SEND_SOUND(client.mob, sound_to_send) (DIRECT_OUTPUT, rules 12)
+    }
 }
 
 /// Choice of which ghost poll prompt to use

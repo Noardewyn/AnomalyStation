@@ -681,6 +681,20 @@ public partial class client : datum
 
     /// compiles a full list of verbs and sends it to the browser
     ///Gives someone hearted status for OOC, from behavior commendations
+    ///Redirect proc that makes it easier to call the unlock achievement proc. Achievement type is the typepath to the award, user is the
+    ///mob getting the award, and value is an optional variable used for leaderboard value increments
+    // tg: code/modules/client/client_procs.dm:1113
+    public virtual object give_award(object achievement_type = null, mob user = null, object value = null, params object[] __extra)
+    {
+        persistent_client.achievements.unlock(achievement_type, user, value ?? 1, __extra);
+        return null;
+    }
+
+    ///Redirect proc that makes it easier to get the status of an achievement. Achievement type is the typepath to the award.
+    // tg: code/modules/client/client_procs.dm:1117
+    public virtual object get_award_status(object achievement_type = null)
+        => persistent_client.achievements.get_achievement_status(achievement_type);
+
     // tg: code/modules/client/client_procs.dm:1121  (gaps R5)
     public virtual void adjust_heart(float? duration = null)
     {

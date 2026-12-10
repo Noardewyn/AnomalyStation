@@ -258,6 +258,19 @@ public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
             achievement_name TEXT NULL,
             achievement_description TEXT NULL);
         """,
+        // 5: the progress scores' tables (SQL/tgstation_schema.sql): the fish species and the PDA themes a player has found
+        """
+        CREATE TABLE fish_progress (
+            ckey TEXT NOT NULL,
+            progress_entry TEXT NOT NULL,
+            datetime TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            PRIMARY KEY (ckey, progress_entry));
+        CREATE TABLE pda_themes_progress (
+            ckey TEXT NOT NULL,
+            progress_entry TEXT NOT NULL,
+            datetime TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S', 'now', 'localtime')),
+            PRIMARY KEY (ckey, progress_entry));
+        """,
     };
 
     /// <summary>Opens (and migrates) the database at <paramref name="path"/>; null: a database in memory, gone with the host.</summary>

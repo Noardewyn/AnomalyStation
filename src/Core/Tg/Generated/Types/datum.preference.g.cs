@@ -943,9 +943,9 @@ public partial class datum_preference_choiced_sound_tts_radio : datum_preference
     }
 }
 
-// tg: code/modules/client/preferences/sounds.dm:109
-[DmPath("/datum/preference/choiced/sound_achievement"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_sound_achievement : datum_preference_choiced
+// tg: code/modules/client/preferences/sounds.dm:109 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/sound_achievement")]
+public partial class datum_preference_choiced_sound_achievement
 {
     // tg: code/modules/client/preferences/sounds.dm:109
     public datum_preference_choiced_sound_achievement()

@@ -9,11 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The Achievements Admin Panel over the achievement_metadata and achievements tables of the host's database (AdminSqlSeam, rules 13). The
-// achievements themselves are not ported (nothing awards them), so SSachievements stays out of the world and the panel does what its
-// Initialize does for the metadata: DEVIATION(DV1067): reload_data is gated by the database in place of SSachievements.achievements_enabled,
-// and brings the metadata rows of the award types up to date first (update_metadata: a row is written when it is missing or older than its
-// award's version); get_orphaned_keys is here, with the metadata update, as procs of the panel's file.
+// The Achievements Admin Panel over the achievement_metadata and achievements tables of the host's database (AdminSqlSeam, rules 13).
+// SSachievements' update_metadata and get_orphaned_keys (controllers/subsystem/achievements.dm) are here as global procs the
+// subsystem's procs call, so that the panel reads the database without waiting.
 
 public static partial class GlobalProcs
 {
@@ -92,10 +90,9 @@ public partial class datum_achievement_admin_panel : datum
     // tg: code/datums/achievements/admin_panel.dm:5
     public virtual void reload_data()
     {
-        if (admin_sql() == null) // !SSachievements.achievements_enabled
+        if (!Dm.truthy(SSachievements?.achievements_enabled))
             return;
-        achievements_update_metadata();
-        orphaned_keys = achievements_get_orphaned_keys();
+        orphaned_keys = achievements_get_orphaned_keys(); // SSachievements.get_orphaned_keys()
     }
 
     // tg: code/datums/achievements/admin_panel.dm:10

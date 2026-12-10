@@ -338,8 +338,19 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
             return;
 
         // DEVIATION(DV47): the preferences are not translated: the client's ringtone (/datum/preference/text/pda_ringtone) and theme
-        // (/datum/preference/choiced/pda_theme) are their defaults, MESSENGER_RINGTONE_DEFAULT and no theme, and the achievements'
-        // unlocked themes (get_award_status) are none, so nothing changes
+        // (/datum/preference/choiced/pda_theme) are their defaults, MESSENGER_RINGTONE_DEFAULT and no theme, so they change nothing
+
+        datum_computer_file_program_themeify theme_app = Dm.locate<datum_computer_file_program_themeify>(stored_files);
+        if (theme_app != null)
+        {
+            DmList unlocked_themes = owner_client.get_award_status(typeof(datum_award_score_progress_pda_themes)) as DmList;
+            foreach (object theme_id in Dm.each(unlocked_themes))
+            {
+                object theme_name = GLOB.pda_id_to_name[theme_id];
+                if (Dm.truthy(theme_name))
+                    LAZYOR(ref theme_app.imported_themes, theme_name);
+            }
+        }
     }
 
     /// A simple proc to set the ringtone from a pda.

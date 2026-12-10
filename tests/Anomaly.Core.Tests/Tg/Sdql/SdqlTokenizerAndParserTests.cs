@@ -185,4 +185,32 @@ public class SdqlTokenizerAndParserTests
         Assert.Equal(0f, Parse("SELECT /obj WHERE " + new string('(', 60000), batch => batch.len));
         Assert.Equal(0f, Parse("SELECT /obj WHERE " + string.Concat(Enumerable.Repeat("a ", 30000)).Replace(" ", " AND "), batch => batch.len));
     }
+
+    [Fact]
+    public void TheNestingLimitRefusesTheSameQueryOnAThreadWithAVeryLargeStack()
+    {
+        // A thread with a big stack lets a plain stack check go much deeper (the Linux CI runners do); the limit is the same on every thread.
+        string[] queries =
+        {
+            "SELECT /obj WHERE " + string.Concat(Enumerable.Repeat("a AND ", 30000)) + "a",
+            "SELECT /obj MAP " + new string('[', 12000),
+        };
+        float[] lengths = null;
+        Exception failure = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                lengths = queries.Select(query => Parse(query, batch => batch.len)).ToArray();
+            }
+            catch (Exception e)
+            {
+                failure = e;
+            }
+        }, 64 * 1024 * 1024);
+        thread.Start();
+        thread.Join();
+        Assert.Null(failure);
+        Assert.Equal(new float[] { 0f, 0f }, lengths);
+    }
 }

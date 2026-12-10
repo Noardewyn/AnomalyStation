@@ -11,6 +11,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The number keys now default to tg's bottom-bar slots, with hold-and-scroll to draw from the belt and backpack; servers can still choose the belt hotbar.
 
+### Fixed
+
+- An admin SDQL query nested too deeply is refused as a parse error on every server, whatever its operating system, before it can run.
+
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol

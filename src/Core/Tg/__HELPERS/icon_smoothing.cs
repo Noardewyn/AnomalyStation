@@ -394,15 +394,17 @@ public partial class turf_closed : turf
             float turned_adjacency = REVERSE_DIR(junction_dir);
             turf neighbor_turf = get_step(this, Dm.bitand(turned_adjacency, Dm.bitor(NORTH, SOUTH)));
             mutable_appearance underlay_appearance = mutable_appearance(layer: LOW_FLOOR_LAYER, offset_spokesman: this, plane: FLOOR_PLANE) as mutable_appearance;
-            if (!Dm.truthy(neighbor_turf.get_smooth_underlay_icon(underlay_appearance, this, turned_adjacency)))
+            // A diagonal corner on the map's edge (a shuttle map opened alone in the editor) has no turf past it: tg's null.proc() runtime there ended
+            // SSicon_smooth's Initialize, and every wall still queued after it kept its unjoined picture. A missing neighbour is skipped.
+            if (!Dm.truthy(neighbor_turf?.get_smooth_underlay_icon(underlay_appearance, this, turned_adjacency)))
             {
                 neighbor_turf = get_step(this, Dm.bitand(turned_adjacency, Dm.bitor(EAST, WEST)));
 
-                if (!Dm.truthy(neighbor_turf.get_smooth_underlay_icon(underlay_appearance, this, turned_adjacency)))
+                if (!Dm.truthy(neighbor_turf?.get_smooth_underlay_icon(underlay_appearance, this, turned_adjacency)))
                 {
                     neighbor_turf = get_step(this, turned_adjacency);
 
-                    if (!Dm.truthy(neighbor_turf.get_smooth_underlay_icon(underlay_appearance, this, turned_adjacency)))
+                    if (!Dm.truthy(neighbor_turf?.get_smooth_underlay_icon(underlay_appearance, this, turned_adjacency)))
                     {
                         if (!Dm.truthy(get_smooth_underlay_icon(underlay_appearance, this, turned_adjacency))) //if all else fails, ask our own turf
                         {

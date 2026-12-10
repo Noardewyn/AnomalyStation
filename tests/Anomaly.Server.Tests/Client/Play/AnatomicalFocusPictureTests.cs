@@ -76,13 +76,23 @@ public class AnatomicalFocusPictureTests
         }
         Assert.False(plain.Pixels.SequenceEqual(painted.Pixels));
 
-        // let go: no mob, no kind, so the picture is drawn as it is (the painted one is what the held frame drew)
+        // the held frame paints bob's board through FocusPaint, as GameScene does: the board shows the painted raster
+        var board = new FocusTestBoard();
+        var focus = new FocusPaint<FocusTestBoard, ComposedRaster>();
+        FocusStep<FocusTestBoard> held = focus.ShowZones(board, picture, AimZone.None);
+        Assert.Same(board, held.Paint);
+        held.Paint.Shown = AnatomicalFocus.Tint(picture.Image, zones, focus.Hovered);
+        Assert.Equal(painted.Pixels, ((Raster)board.Shown).Pixels);
+
+        // let go: no target, so the board goes back to its own picture (Shown null) and nothing is left painted
         long released = AnatomicalFocus.Target(false, aimed, humanType, distance: 3);
         Assert.Equal(0, released);
-        FocusKind releasedKind = released == 0 ? FocusKind.None : AnatomicalFocus.KindOf(humanType, zoneMap: true);
-        Assert.Equal(FocusKind.None, releasedKind);
-        Raster shown = releasedKind == FocusKind.Zones ? painted : plain;
-        Assert.Same(plain, shown);
+        FocusStep<FocusTestBoard> letGo = focus.Clear();
+        Assert.Same(board, letGo.Restore);
+        Assert.Null(letGo.Paint);
+        letGo.Restore.Shown = null;
+        Assert.Null(board.Shown);
+        Assert.Null(focus.Board);
     }
 
     // The client's view of the world's appearance tables (the same adapter the picture tests of this folder use).

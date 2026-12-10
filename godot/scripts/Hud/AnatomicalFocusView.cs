@@ -5,6 +5,7 @@ using Godot;
 using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Hud.Maptext;
 using Anomaly.Protocol;
 
 namespace Anomaly.Client.Hud;
@@ -19,7 +20,10 @@ namespace Anomaly.Client.Hud;
 public sealed partial class AnatomicalFocusView : Control
 {
     private const float TagHeight = 22f, TagLineHeight = 34f, TagPad = 8f, FontSize = 12f, SubFontSize = 11f, Gap = 24f, DotRadius = 3f;
-    private const float BannerTop = 14f, BannerLine = 16f, DashLength = 6f, DashGap = 4f;
+    private const float BannerTop = 52f, BannerLine = 16f, DashLength = 6f, DashGap = 4f; // below the build title line at the top of the screen
+
+    // The tags' titles and the banner's title: 12 px semibold (section 20), the maptext sans's family list at weight 600.
+    private static readonly Font Semibold = new SystemFont { FontNames = MaptextFonts.SansNames, FontWeight = 600, Antialiasing = TextServer.FontAntialiasing.Gray };
 
     // rgba(14,18,22,0.85) pill, a 1 px rim, the words in near white (section 20)
     private static readonly Color Pill = new(14f / 255f, 18f / 255f, 22f / 255f, 0.85f);
@@ -133,11 +137,11 @@ public sealed partial class AnatomicalFocusView : Control
     {
         Font font = ThemeDB.FallbackFont;
         string first = "ANATOMICAL FOCUS", second = "hold " + _key;
-        float width = Math.Max(font.GetStringSize(first, HorizontalAlignment.Left, -1, (int)FontSize).X, font.GetStringSize(second, HorizontalAlignment.Left, -1, (int)SubFontSize).X) + 2 * TagPad;
-        var box = new Rect2(Size.X / 2f - width / 2f, BannerTop, width, 2 * BannerLine + 6f);
+        float width = Math.Max(Semibold.GetStringSize(first, HorizontalAlignment.Left, -1, (int)FontSize).X, font.GetStringSize(second, HorizontalAlignment.Left, -1, (int)SubFontSize).X) + 2 * TagPad;
+        var box = new Rect2(GetViewportRect().Size.X / 2f - width / 2f, BannerTop, width, 2 * BannerLine + 6f);
         DrawRect(box, Pill);
         DrawRect(box, Rim, false, 1f);
-        DrawString(font, new Vector2(box.Position.X + TagPad, box.Position.Y + BannerLine), first, HorizontalAlignment.Left, -1, (int)FontSize, Words);
+        DrawString(Semibold, new Vector2(box.Position.X + TagPad, box.Position.Y + BannerLine), first, HorizontalAlignment.Left, -1, (int)FontSize, Words);
         DrawString(font, new Vector2(box.Position.X + TagPad, box.Position.Y + 2 * BannerLine), second, HorizontalAlignment.Left, -1, (int)SubFontSize, Words);
     }
 
@@ -150,10 +154,10 @@ public sealed partial class AnatomicalFocusView : Control
         DrawRect(tag.Box, Pill);
         DrawRect(tag.Box, edge, false, 1f);
         if (tag.Sub == null)
-            DrawString(font, new Vector2(tag.Box.Position.X + TagPad, tag.Box.Position.Y + tag.Box.Size.Y / 2f + FontSize * 0.35f), tag.Text, HorizontalAlignment.Left, -1, (int)FontSize, words);
+            DrawString(Semibold, new Vector2(tag.Box.Position.X + TagPad, tag.Box.Position.Y + tag.Box.Size.Y / 2f + FontSize * 0.35f), tag.Text, HorizontalAlignment.Left, -1, (int)FontSize, words);
         else
         {
-            DrawString(font, new Vector2(tag.Box.Position.X + TagPad, tag.Box.Position.Y + BannerLine), tag.Text, HorizontalAlignment.Left, -1, (int)FontSize, words);
+            DrawString(Semibold, new Vector2(tag.Box.Position.X + TagPad, tag.Box.Position.Y + BannerLine), tag.Text, HorizontalAlignment.Left, -1, (int)FontSize, words);
             DrawString(font, new Vector2(tag.Box.Position.X + TagPad, tag.Box.Position.Y + BannerLine + 14f), tag.Sub, HorizontalAlignment.Left, -1, (int)SubFontSize, Words);
         }
     }
@@ -173,7 +177,7 @@ public sealed partial class AnatomicalFocusView : Control
     private static TagBox TagAt(string text, string sub, Vector2 dot, Color line, bool hovered, TagSide side, float minX, float maxX, float centreY, float height)
     {
         Font font = ThemeDB.FallbackFont;
-        float width = font.GetStringSize(text, HorizontalAlignment.Left, -1, (int)FontSize).X + 2 * TagPad;
+        float width = Semibold.GetStringSize(text, HorizontalAlignment.Left, -1, (int)FontSize).X + 2 * TagPad;
         if (sub != null)
             width = Math.Max(width, font.GetStringSize(sub, HorizontalAlignment.Left, -1, (int)SubFontSize).X + 2 * TagPad);
         bool left = side == TagSide.Left;

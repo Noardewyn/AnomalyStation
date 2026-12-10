@@ -11,15 +11,13 @@ namespace Anomaly.Client;
 
 // ui-overhaul.md section 20 (package 6a): the anatomical focus. While its key is held, the mob the crosshair picks shows its body zones on its
 // picture (Billboard.ShowZones, painted by AnatomicalFocus.Tint) and the zones are named beside it (Hud/AnatomicalFocusView). It selects nothing:
-// the zone still comes from the look (UpdateInteraction's hover).
+// the zone still comes from the look (UpdateInteraction's hover). Which board is painted or restored is decided by FocusPaint (Shared/Play).
 public partial class GameScene
 {
     private Hud.AnatomicalFocusView _focusView;
 
-    // What the focus paints now: the picture's billboard, the picture, the zone under the crosshair and the centres of its zones (for the picture)
-    private Billboard _focusBoard;
-    private ComposedRaster _focusRaster;
-    private AimZone _focusHover;
+    // The boards painted now and the centres of the painted picture's zones (for the tags)
+    private readonly FocusPaint<Billboard, ComposedRaster> _focusPaint = new();
     private Dictionary<AimZone, (double X, double Y)> _focusAnchors;
 
     // Runs each frame from UpdateInteraction. aiming: the crosshair picks in view (not cursor mode); hit: what it picks.
@@ -34,19 +32,18 @@ public partial class GameScene
         FocusPicture picture = id != 0 ? _entities.FocusOf(id) : null;
         FocusKind kind = picture == null ? FocusKind.None : AnatomicalFocus.KindOf(type, picture.Zones != null);
         if (kind != FocusKind.Zones)
-            LetGoOfFocus();
+            RestoreFocusBoard(_focusPaint.Clear());
         switch (kind)
         {
             case FocusKind.Zones:
                 AimZone hovered = _entities.AimZoneAt(id, hit.IconX, hit.IconY, hit.Picture);
-                if (!ReferenceEquals(picture.Board, _focusBoard) || !ReferenceEquals(picture.Picture, _focusRaster) || hovered != _focusHover)
-                {
-                    if (!ReferenceEquals(picture.Picture, _focusRaster) || !ReferenceEquals(picture.Board, _focusBoard))
-                        _focusAnchors = AnatomicalFocus.Anchors(picture.Zones, picture.Picture.Image.Width, picture.Picture.Image.Height);
-                    picture.Board.ShowZones(AnatomicalFocus.Tint(picture.Picture.Image, picture.Zones, hovered), picture.Picture);
-                    (_focusBoard, _focusRaster, _focusHover) = (picture.Board, picture.Picture, hovered);
-                }
-                _focusView.ShowZones(camera, _focusBoard, _focusAnchors, _focusRaster.Image.Width, _focusRaster.Image.Height, _focusHover);
+                FocusStep<Billboard> step = _focusPaint.ShowZones(picture.Board, picture.Picture, hovered);
+                RestoreFocusBoard(step);
+                if (step.Moved)
+                    _focusAnchors = AnatomicalFocus.Anchors(picture.Zones, picture.Picture.Image.Width, picture.Picture.Image.Height);
+                if (step.Paint != null)
+                    step.Paint.ShowZones(AnatomicalFocus.Tint(picture.Picture.Image, picture.Zones, hovered), picture.Picture);
+                _focusView.ShowZones(camera, _focusPaint.Board, _focusAnchors, picture.Picture.Image.Width, picture.Picture.Image.Height, hovered);
                 break;
             case FocusKind.WholeBody:
                 _focusView.ShowWholeBody(camera, picture.Board);
@@ -57,13 +54,11 @@ public partial class GameScene
         }
     }
 
-    // The picture goes back to its own drawing.
-    private void LetGoOfFocus()
+    // The board of a step goes back to its own drawing (a board freed since it was painted is skipped).
+    private void RestoreFocusBoard(FocusStep<Billboard> step)
     {
-        if (_focusBoard != null && IsInstanceValid(_focusBoard))
-            _focusBoard.ShowZones(null, null);
-        (_focusBoard, _focusRaster, _focusAnchors) = (null, null, null);
-        _focusHover = AimZone.None;
+        if (step.Restore != null && IsInstanceValid(step.Restore))
+            step.Restore.ShowZones(null, null);
     }
 
     // Whether a binding of the anatomical focus is held: every key of one binding ("Shift_V" is Shift with V) is down. A mouse button is no key here.

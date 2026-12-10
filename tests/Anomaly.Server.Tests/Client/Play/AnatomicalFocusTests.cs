@@ -249,13 +249,38 @@ public class AnatomicalFocusTests
     }
 
     [Fact]
-    public void HoldingTheKeyShowsTheFocusAndLettingGoRemovesIt()
+    public void HoldingTheKeyPaintsTheAimedMobAndLettingGoRemovesIt()
     {
-        // one frame per entry: the key held over a mob, then let go, then over nothing
-        bool[] held = { false, true, true, true, false, false };
-        long[] aimed = { 77, 77, 77, 77, 77, 0 };
-        long[] shown = held.Select((h, i) => AnatomicalFocus.Target(h, aimed[i], "/mob/living/carbon/human", 2)).ToArray();
-        Assert.Equal(new long[] { 0, 77, 77, 77, 0, 0 }, shown);
+        // each frame: the key held or not, the mob the crosshair picks (0: none), the mob's board. The target and the paint steps are the ones
+        // GameScene takes each frame; the boards the paint shows are the observable result.
+        const string humanType = "/mob/living/carbon/human";
+        var boards = new Dictionary<long, FocusTestBoard> { [77] = new(), [78] = new() };
+        var focus = new FocusPaint<FocusTestBoard, string>();
+        void Frame(bool held, long aimed)
+        {
+            long mob = AnatomicalFocus.Target(held, aimed, humanType, 2);
+            FocusStep<FocusTestBoard> step = mob == 0 ? focus.Clear() : focus.ShowZones(boards[mob], "picture of " + mob, AimZone.Head);
+            if (step.Restore != null)
+                step.Restore.Shown = null;
+            if (step.Paint != null)
+                step.Paint.Shown = focus.Picture;
+        }
+
+        Frame(false, 77); // not held: nothing shown
+        Assert.Null(boards[77].Shown);
+        Frame(true, 77); // held over 77: its board shows the focus
+        Assert.Equal("picture of 77", boards[77].Shown);
+        Assert.Null(boards[78].Shown);
+        Frame(true, 78); // the crosshair moves on to 78 while held: 77 goes back, 78 shows
+        Assert.Null(boards[77].Shown);
+        Assert.Equal("picture of 78", boards[78].Shown);
+        Frame(false, 78); // let go: both are back to their own picture
+        Assert.Null(boards[77].Shown);
+        Assert.Null(boards[78].Shown);
+        Frame(true, 77);
+        Frame(true, 0); // held over nothing: the focus is gone
+        Assert.Null(boards[77].Shown);
+        Assert.Null(focus.Board);
     }
 
     [Fact]

@@ -82,8 +82,17 @@ public partial class Billboard : Node3D
     /// <summary>The picture now shown; null when none.</summary>
     public ComposedRaster Raster => _raster;
 
-    /// <summary>The material that draws the picture at rest (the lunge and the throw swap theirs in and back).</summary>
-    public Material PictureMaterial => _instance?.MaterialOverride;
+    /// <summary>
+    /// The material that draws the picture at rest: the zoned one while ShowZones paints it, else the picture's own. The lunge, the throw and the
+    /// animation swap theirs in and give this one back (it is the rest state, not whatever the quad shows at the moment).
+    /// </summary>
+    public ShaderMaterial PictureMaterial => OnTop ? _onTop : _zonedFor != null ? _zonedMaterial : _plainMaterial;
+
+    /// <summary>
+    /// The texture the picture is drawn with now: the zoned one while ShowZones paints it, else the picture's own. The animation and the spin
+    /// draw with it too, so the zones stay on while the picture moves (<see cref="PictureTexture"/> stays the plain one).
+    /// </summary>
+    public Variant DrawnTexture => _raster == null ? default : _zonedFor != null ? _zonedTexture : _pictureTexture;
 
     /// <summary>True while the mob lies (the picture is tg's turned sprite).</summary>
     public bool Lying => _lying;
@@ -389,7 +398,7 @@ public partial class Billboard : Node3D
         {
             _zonedFor = null;
             if (_plainMaterial != null)
-                _instance.MaterialOverride = _plainMaterial;
+                ShowPictureTexture();
             return;
         }
         Image image = AppearanceTextures.ToImage(painted);
@@ -400,8 +409,20 @@ public partial class Billboard : Node3D
             _zonedTexture.Update(image);
         _zonedMaterial ??= new ShaderMaterial { Shader = _plainMaterial.Shader };
         _zonedMaterial.SetShaderParameter("picture", _zonedTexture);
-        _instance.MaterialOverride = _zonedMaterial;
         _zonedFor = source;
+        ShowPictureTexture();
+    }
+
+    // The quad shows the rest material, or an animation's or a spin's own material while it plays (EntityLayer swaps those in). The rest material
+    // is swapped; an animation's or a spin's keeps the quad and takes the texture, so a picture that moves keeps its zones, and a frame never
+    // draws it without them.
+    private void ShowPictureTexture()
+    {
+        if (_instance.MaterialOverride is ShaderMaterial shown && !ReferenceEquals(shown, _plainMaterial) && !ReferenceEquals(shown, _zonedMaterial)
+            && !ReferenceEquals(shown, _onTop))
+            shown.SetShaderParameter("picture", DrawnTexture);
+        else
+            _instance.MaterialOverride = PictureMaterial;
     }
 
     /// <summary>

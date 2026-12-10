@@ -1082,7 +1082,7 @@ public partial class EntityLayer : Node3D
         if (!playing)
         {
             if (e.Animating && !e.Spinning && !e.Lunging && quad != null)
-                quad.MaterialOverride = picture.Standing; // (Billboard.PictureMaterial is the quad's override now: the animation's own)
+                quad.MaterialOverride = e.Billboard.PictureMaterial; // the rest material: zoned while the focus shows the zones
             e.Animating = false;
             return;
         }
@@ -1100,7 +1100,7 @@ public partial class EntityLayer : Node3D
         if (e.AnimateMaterial.Shader != shader)
             e.AnimateMaterial.Shader = shader;
         ShaderMaterial source = picture.Standing;
-        e.AnimateMaterial.SetShaderParameter("picture", source.GetShaderParameter("picture"));
+        e.AnimateMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.AnimateMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         Affine t = look.Transform;
         e.AnimateMaterial.SetShaderParameter("affine", new Vector4((float)t.A, (float)t.B, (float)t.D, (float)t.E));
@@ -2100,7 +2100,7 @@ public partial class EntityLayer : Node3D
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
         e.SpinMaterial ??= new ShaderMaterial { Shader = _spinShader };
         ShaderMaterial source = picture.Standing;
-        e.SpinMaterial.SetShaderParameter("picture", source.GetShaderParameter("picture"));
+        e.SpinMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.SpinMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         // BYOND turns clockwise; the shader's roll is counter-clockwise in the quad's plane
         e.SpinMaterial.SetShaderParameter("spin", (float)(-LungeVisual.Turn(e.LungeTurn, age) * Math.PI / 180.0));
@@ -2130,7 +2130,7 @@ public partial class EntityLayer : Node3D
         _spinShader ??= GD.Load<Shader>("res://shaders/picture_billboard_spin.gdshader");
         e.SpinMaterial ??= new ShaderMaterial { Shader = _spinShader };
         ShaderMaterial source = picture.Standing;
-        e.SpinMaterial.SetShaderParameter("picture", source.GetShaderParameter("picture"));
+        e.SpinMaterial.SetShaderParameter("picture", e.Billboard.DrawnTexture);
         e.SpinMaterial.SetShaderParameter("scissor", source.GetShaderParameter("scissor"));
         e.SpinMaterial.SetShaderParameter("spin", (float)ThrowVisual.Spin(age));
         SpriteRect rect = e.Billboard.Rect;

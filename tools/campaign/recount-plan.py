@@ -135,7 +135,7 @@ def table(g,old_systems):
     if left: out.append('| one item each | %d | %s |'%(len(left),ex(left)))
     return out,len(rs)
 for g in ['2','3','4']:
-    h=re.search(r'### Group %s: [^\n]*\((\d+) items\)'%g,p)
+    h=re.search(r'### Group %s: [^\n]*\((\d+) items[^)\n]*\)'%g,p)
     t0=p.index('| System | Items | Examples |',h.end()); t1=p.index('\n\n',t0)
     old=[l.split('|')[1].strip() for l in p[t0:t1].split('\n')[2:] if l.startswith('|')]
     old=[s for s in old if s!='one item each']

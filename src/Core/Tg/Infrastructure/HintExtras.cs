@@ -114,7 +114,8 @@ public static class HintExtras
     /// own entry). "Right click": the same procs' <c>_secondary</c> ones, and on the active hand's own item <c>attack_self_secondary</c>.
     /// "Ctrl-click" (<c>click_ctrl</c>, an item's <c>item_ctrl_click</c>), "Alt-click" (<c>click_alt</c>), "Alt+right click"
     /// (<c>click_alt_secondary</c>), "Ctrl+Shift-click" (<c>click_ctrl_shift</c>). tg's screentip names few of them here, its <c>add_context</c>
-    /// being deferred (D291); the caller leaves out a click tg's own context names. Pure: no world access but the hands.
+    /// being deferred (D291); the caller leaves out a click tg's own context names. A left click the held item takes first (<see cref="HeldTakesLeftClick"/>)
+    /// is not one of the target's. Pure: no world access but the hands.
     /// </summary>
     public static List<ScreentipHint> Clicks(mob user, atom target)
     {
@@ -122,7 +123,7 @@ public static class HintExtras
         if (user == null || target == null || QDELETED(target))
             return clicks;
         obj_item held = user.get_active_held_item() as obj_item;
-        if (held != target && (held == null ? Handles(target, "attack_hand", "interact", "ui_interact") : UsedOn(held, target, "")))
+        if (held != target && !HeldTakesLeftClick(user, held, target) && (held == null ? Handles(target, "attack_hand", "interact", "ui_interact") : UsedOn(held, target, "")))
             clicks.Add(new ScreentipHint(LEFT_CLICK, false, false, false, I18n.T("Left click")));
         if (held == target ? Handles(target, "attack_self_secondary") : held == null ? Handles(target, "attack_hand_secondary") : UsedOn(held, target, "_secondary"))
             clicks.Add(new ScreentipHint(RIGHT_CLICK, false, false, false, I18n.T("Right click")));
@@ -136,6 +137,16 @@ public static class HintExtras
             clicks.Add(new ScreentipHint(LEFT_CLICK, true, true, false, I18n.T("Ctrl+Shift-click")));
         return clicks;
     }
+
+    // DEVIATION(DVnew-1): tg's order for a left click with a held item (item_attack.dm:32, base_item_interaction: the target's item_interaction, then
+    // the held item's interact_with_atom). An export scanner or a price tagger takes the click on an object there (universal_scanner.dm:62), so the
+    // object's own left-click entries are not offered. Asked from the scanner's mode without running it; the signals that would run first must have
+    // no listeners. Only this class is known so far: any other held item keeps its entries.
+    private static bool HeldTakesLeftClick(mob user, obj_item held, atom target)
+        => held != null && target is obj && InertSeam.TgDefiningClass(held, "interact_with_atom") == typeof(obj_item_universal_scanner)
+            && (Dm.eq(((obj_item_universal_scanner)held).scanning_mode, SCAN_EXPORTS) || Dm.eq(((obj_item_universal_scanner)held).scanning_mode, SCAN_PRICE_TAG))
+            && !Dm.truthy(target._listen_lookup?[COMSIG_ATOM_ITEM_INTERACTION]) && !Dm.truthy(held._listen_lookup?[COMSIG_ITEM_INTERACTING_WITH_ATOM])
+            && !Dm.truthy(user._listen_lookup?[COMSIG_USER_ITEM_INTERACTION]);
 
     // the held item used on the target: the target's handler for an item (or for the held tool's behaviour), or the held item's own
     private static bool UsedOn(obj_item held, atom target, string secondary)

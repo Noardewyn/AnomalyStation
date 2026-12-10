@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file: The Orion Trail (its turns, crew, spaceports and events, the violent behaviour reports, its Realism Mode emag)
-// with its OrionGame window, the Kobayashi Maru, and the emagged game's explosive model ship. The achievements are not ported
-// (Dm.Deferred). The var blocks are generated (D111).
+// with its OrionGame window, the Kobayashi Maru, and the emagged game's explosive model ship, with its
+// achievement. The var blocks are generated (D111).
 
 // tg: code/game/machinery/computer/arcade/orion.dm:3
 public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_computer_arcade
@@ -114,7 +114,7 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
 
             gamers[gamer] = ORION_GAMER_PAMPHLET; //next report send a pamph
 
-            Dm.Deferred("code/game/machinery/computer/arcade/orion.dm:132", "report_player: gamer.client.give_award(/datum/award/achievement/misc/gamer, gamer) (the achievements)");
+            gamer.client.give_award(typeof(datum_award_achievement_misc_gamer), gamer); // PSYCH REPORT NOTE: patient kept rambling about how they did it for an "achievement"
             gamer.mind?.adjust_experience(typeof(datum_skill_gaming), 50); // cheevos make u better
         }
     }

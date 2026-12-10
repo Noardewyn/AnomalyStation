@@ -123,7 +123,7 @@ public partial class obj_machinery_computer_arcade : obj_machinery_computer
             {
                 Dm.@new<obj_item_gun_energy_pulse_prize>(get_turf(this));
                 visible_message(span_notice(I18n.T("[] dispenses.. woah, a gun! Way past cool.", this)), span_notice(I18n.T("You hear a chime and a shot.")));
-                Dm.Deferred("code/game/machinery/computer/arcade/_arcade.dm:90", "prizevend: user.client.give_award(/datum/award/achievement/misc/pulse, user) (the achievements)");
+                user.client.give_award(typeof(datum_award_achievement_misc_pulse), user);
                 continue;
             }
 

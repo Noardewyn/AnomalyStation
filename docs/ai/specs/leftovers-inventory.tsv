@@ -10,7 +10,6 @@ Dm.Deferred	6	code/game/world.dm:263	C	/datum/getrev: the revision info comes fr
 Dm.Deferred	7	code/game/world.dm:393	C	the BYOND skin and hub (rules 13)		update_status: the BYOND hub status line (world.status, game_state; the BYOND hub is not ported, rules 13)	src/Core/Tg/game/world.cs:395	
 Dm.Deferred	8	code/game/turfs/turf.dm:176	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		add_overlay(GLOB.starlight_overlays[...]): the starlight overlay is lighting, not ported (D24, rules 13)	src/Core/Tg/game/turfs/turf.cs:308	
 Dm.Deferred	10	code/game/turfs/closed/minerals.dm:216	C	DV12: emissives are the client's lighting (D24)		update_overlays: fast_emissive_blocker of an edge rock (DEVIATION DV12)	src/Core/Tg/game/turfs/closed/minerals.cs:118	
-Dm.Deferred	11	code/game/turfs/closed/minerals.dm:1263	B	2: interface: achievements (SSachievements and its window; allowed by D359)		gets_drilled: H.client.give_award(/datum/award/achievement/skill/legendary_miner, H), the legendary miner achievement (achievements are owner-deferred, D333)	src/Core/Tg/game/turfs/closed/minerals.cs:1202	B2
 Dm.Deferred	13	code/game/atoms_movable.dm:172	C	DV12: emissives are the client's lighting (D24)		Initialize: the EMISSIVE_BLOCK_UNIQUE emissive blocker (render_target, em_block, overlays; DEVIATION DV12)	src/Core/Tg/game/atoms_movable.cs:257	
 Dm.Deferred	14	code/game/atoms_movable.dm:183	C	DV12: emissives are the client's lighting (D24)		Initialize: the generic emissive blocker overlay (DEVIATION DV12)	src/Core/Tg/game/atoms_movable.cs:265	
 Dm.Deferred	15	code/game/atoms_movable.dm:284	C	DV12: emissives are the client's lighting (D24)		update_emissive_block: the EMISSIVE_BLOCK_UNIQUE emissive blocker (SET_PLANE of em_block, or render_target and a new em_block; DEVIATION DV12)	src/Core/Tg/game/atoms_movable.cs:371	
@@ -39,18 +38,13 @@ Dm.Deferred	63	code/game/objects/structures/crates_lockers/closets.dm:275	C	DV12
 Dm.Deferred	64	code/game/objects/structures/crates_lockers/closets.dm:282	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:275	
 Dm.Deferred	65	code/game/objects/structures/crates_lockers/closets.dm:314	C	a closet is a 3D model: the door animation's masked clones are 2D		animate_door: the contents' masked clones during the closing animation (appearance_clone needs BYOND's appearance assignment; a closet is a 3D model)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:295	
 Dm.Deferred	66	code/game/objects/structures/beds_chairs/chair.dm:105	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_blocker of the armrest (DEVIATION DV12)	src/Core/Tg/game/objects/structures/beds_chairs/chair.cs:177	
-Dm.Deferred	68	code/game/objects/structures/water_structures/toilet.dm:160	B	2: interface: achievements (SSachievements and its window; allowed by D359)		swirlie.client.give_award(/datum/award/achievement/misc/swirlie, swirlie): the achievements (D332)	src/Core/Tg/game/objects/structures/water_structures/toilet.cs:203	B2
 Dm.Deferred	73	code/game/objects/items/piggy_bank.dm:47	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: SSpersistence.load_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:53	
 Dm.Deferred	74	code/game/objects/items/piggy_bank.dm:64	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		save_cash: SSpersistence.save_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:78	
 Dm.Deferred	75	code/game/objects/items/piggy_bank.dm:98	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		atom_deconstruct: LAZYADD(SSpersistence.queued_broken_piggy_ids), a broken persistent piggy bank starting empty next round (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:122	
 Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's REJECT link and admin message		attack_self: the message to the admins with the REJECT link and the adminhelp sound (admin tooling; the name is approved by its timer)	src/Core/Tg/game/objects/items/charter.cs:77	B14
-Dm.Deferred	78	code/game/objects/items/plushes.dm:237	B	2: interface: achievements (SSachievements and its window; allowed by D359)		love: user.client.give_award(/datum/award/achievement/misc/rule8, user) (the achievements)	src/Core/Tg/game/objects/items/plushes.cs:273	B2
-Dm.Deferred	79	code/game/objects/items/cigarettes.dm:291	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consume: cigarette_eaters and the achievement of 500 eaten cigarettes (awards not ported)	src/Core/Tg/game/objects/items/cigarettes.cs:294	B2
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
-Dm.Deferred	88	code/game/objects/items/toys.dm:1759	B	2: interface: achievements (SSachievements and its window; allowed by D359)		process_end: user.client.get_award_status and give_award(/datum/award/score/intento_score): the achievements (D332)	src/Core/Tg/game/objects/items/toys.cs:1595	B2
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
 Dm.Deferred	105	code/game/objects/items/tcg/tcg.dm:69	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:92	B7
-Dm.Deferred	118	code/game/objects/items/weaponry/melee/his_grace.dm:316	B	2: interface: achievements (SSachievements and its window; allowed by D359)		ascend: client.give_award(/datum/award/achievement/misc/ascension) (the achievements)	src/Core/Tg/game/objects/items/weaponry/melee/his_grace.cs:424	B2
 Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:117	B7
 Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
 Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
@@ -64,7 +58,6 @@ Dm.Deferred	161	code/game/objects/effects/decals/cleanable/blood.dm:758	C	DV12: 
 Dm.Deferred	164	code/game/objects/effects/decals/crayon.dm:64	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		create_outline: the alpha mask of the flat icon (getFlatIcon of a whole mob, the chat icons gap, section 76): the chalk outline shows the body in the chalk's colour	src/Core/Tg/game/objects/effects/decals/crayon.cs:111	B7
 Dm.Deferred	166	code/game/gamemodes/objective.dm:665	B	2: admin: the type picker (pick_closest_path)		admin_edit: a custom steal target by type search (pick_closest_path, the admin type picker, D275)	src/Core/Tg/game/gamemodes/objective.cs:890	B17
 Dm.Deferred	168	code/game/machinery/lightswitch.dm:71	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the switch's glow (DEVIATION DV12)	src/Core/Tg/game/machinery/lightswitch.cs:94	
-Dm.Deferred	172	code/game/machinery/autolathe.dm:352	B	2: interface: achievements (SSachievements and its window; allowed by D359)		ui_act: ui.user.client.give_award(/datum/award/achievement/misc/getting_an_upgrade, ui.user): the achievements (D332)	src/Core/Tg/game/machinery/autolathe.cs:450	B2
 Dm.Deferred	180	code/game/machinery/buttons.dm:118	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the button's light mask (DEVIATION DV12)	src/Core/Tg/game/machinery/buttons.cs:149	
 Dm.Deferred	182	code/game/machinery/mining_weather_monitor.dm:24	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the screen (DEVIATION DV12)	src/Core/Tg/game/machinery/mining_weather_monitor.cs:45	
 Dm.Deferred	188	code/game/machinery/doors/door.dm:382	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback(\"tally\", \"unrestricted_airlock_usage\", ...), round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:419	
@@ -73,11 +66,8 @@ Dm.Deferred	191	code/game/machinery/doors/firedoor.dm:662	C	DV12: emissives are 
 Dm.Deferred	192	code/game/machinery/doors/airlock.dm:34	C	DV12: emissives are the client's lighting (D24)		get_airlock_overlay: the em_block emissive blocker (DEVIATION DV12)	src/Core/Tg/game/machinery/doors/airlock.cs:50	
 Dm.Deferred	194	code/game/machinery/computer/_computer.dm:84	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the screen (DEVIATION DV12)	src/Core/Tg/game/machinery/computer/_computer.cs:103	
 Dm.Deferred	195	code/game/machinery/computer/communications.dm:331	C	cross-server messages: one server (rules 13)		ui_act sendToOtherSector: the cross-server messages (other servers)	src/Core/Tg/game/machinery/computer/communications.cs:365	
-Dm.Deferred	196	code/game/machinery/computer/arcade/_arcade.dm:90	B	2: interface: achievements (SSachievements and its window; allowed by D359)		prizevend: user.client.give_award(/datum/award/achievement/misc/pulse, user) (the achievements)	src/Core/Tg/game/machinery/computer/arcade/_arcade.cs:126	B2
 Dm.Deferred	199	code/game/machinery/newscaster/newscaster_data.dm:275	C	D104: the photo's PNG in the round's log folder		save_photo: the photo's PNG in the round's log folder (the server renders no icons, D104)	src/Core/Tg/game/machinery/newscaster/newscaster_data.cs:291	
-Dm.Deferred	200	code/game/machinery/computer/arcade/orion.dm:132	B	2: interface: achievements (SSachievements and its window; allowed by D359)		report_player: gamer.client.give_award(/datum/award/achievement/misc/gamer, gamer) (the achievements)	src/Core/Tg/game/machinery/computer/arcade/orion.cs:117	B2
 Dm.Deferred	201	code/_onclick/item_attack.dm:79	B	2: tutorials (SStutorials)		melee_attack_chain: SStutorials.suggest_tutorial (the switch_hands and drop tutorials; SStutorials is not declared; tutorials, M10+)	src/Core/Tg/_onclick/item_attack.cs:120	B11
-Dm.Deferred	202	code/_onclick/item_attack.dm:252	B	2: interface: achievements (SSachievements and its window; allowed by D359)		attack: user.client.give_award(/datum/award/achievement/misc/selfouch, user) (achievements, M10+)	src/Core/Tg/_onclick/item_attack.cs:373	B2
 Dm.Deferred	203	code/_onclick/hud/human.dm:9	B	2: interface: the navigate and area creator HUD buttons		initialize_screen_objects: the navigate and area creator buttons (M10+)	src/Core/Tg/_onclick/hud/human.cs:33	B10
 Dm.Deferred	204	code/_onclick/hud/human.dm:12	B	2: interface: the floor changer HUD button		initialize_screen_objects: the floor changer button (multi-z, after the core version)	src/Core/Tg/_onclick/hud/human.cs:36	B11
 Dm.Deferred	205	code/_onclick/hud/robot.dm:9	B	2: interface: the navigate HUD button		initialize_screen_objects: the navigate button (as the human's HUD, M10+)	src/Core/Tg/_onclick/hud/robot.cs:26	B10
@@ -114,7 +104,6 @@ Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4:
 Dm.Deferred	236	code/modules/antagonists/changeling/powers/spiders.dm:22	B	4: antag: spider ghost roles		sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not	src/Core/Tg/modules/antagonists/changeling/powers/spiders.cs:38	
 Dm.Deferred	237	code/modules/antagonists/obsessed/obsessed.dm:290	B	3: quirks: the family heirloom		find_target: the heirloom as the steal target (the port's steal_target holds a typepath, objective.cs DV340; the family heirloom quirk is inert, quirks)	src/Core/Tg/modules/antagonists/obsessed/obsessed.cs:390	
 Dm.Deferred	238	code/modules/antagonists/changeling/powers/transform.dm:161	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon of the flesh ID, its picture in chat (chat icons, the presentation's)	src/Core/Tg/modules/antagonists/changeling/powers/transform.cs:251	B7
-Dm.Deferred	241	code/modules/antagonists/traitor/contractor/syndicate_contract.dm:256	B	2: interface: achievements (SSachievements and its window; allowed by D359)		returnal_side_effects: victim.client.give_award(/datum/award/achievement/misc/souvenir, victim) (the achievements)	src/Core/Tg/modules/antagonists/traitor/contractor/syndicate_contract.cs:302	B2
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
 Dm.Deferred	245	code/modules/antagonists/nukeop/datums/operative.dm:48	B	3: personalities		on_gain: add_personality(/datum/personality/callous), the personalities (M10+)	src/Core/Tg/modules/antagonists/nukeop/datums/operative.cs:31	
 Dm.Deferred	250	code/modules/power/apc/apc_appearance.dm:50	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:91	
@@ -123,7 +112,6 @@ Dm.Deferred	252	code/modules/power/apc/apc_appearance.dm:57	C	DV12: emissives ar
 Dm.Deferred	253	code/modules/power/apc/apc_appearance.dm:59	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lighting light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:103	
 Dm.Deferred	254	code/modules/power/apc/apc_appearance.dm:61	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the environment light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:106	
 Dm.Deferred	256	code/modules/power/lighting/light.dm:194	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(overlay_icon, base_state, src, alpha), the fixture's emissive glow (DEVIATION DV12)	src/Core/Tg/modules/power/lighting/light.cs:205	
-Dm.Deferred	257	code/modules/power/supermatter/supermatter.dm:367	B	2: interface: achievements (SSachievements and its window; allowed by D359)		process_atmos: the theoretical_limits achievement of the engineers who turned a cascade around (achievements, M10+)	src/Core/Tg/modules/power/supermatter/supermatter.cs:274	B2
 Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	C	a guard: live where CentCom loads (D299); the Deferred fires only in a world without the CentCom level		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
 Dm.Deferred	259	code/modules/power/singularity/narsie.dm:131	B	2: admin: view variables		vv_get_dropdown: the roundender's entry in the view variables panel (admin tooling, M10+)	src/Core/Tg/modules/power/singularity/narsie.cs:159	B16
 Dm.Deferred	260	code/modules/power/singularity/narsie.dm:153	B	4: antag: cult constructs		attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)	src/Core/Tg/modules/power/singularity/narsie.cs:188	
@@ -160,12 +148,10 @@ Dm.Deferred	318	code/modules/photography/photos/album.dm:50	B	3: round: persiste
 Dm.Deferred	319	code/modules/photography/photos/album.dm:75	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		save_everything: SSpersistence.photo_albums_database, albums kept between rounds	src/Core/Tg/modules/photography/photos/album.cs:79	
 Dm.Deferred	320	code/modules/photography/camera/camera_image_capturing.dm:18	C	DV685: the client renders the photo in 3D		camera_get_icon: the seen atoms' sprites composed on one icon (DV685: the client renders the picture in 3D, PhotoSeam)	src/Core/Tg/modules/photography/camera/camera_image_capturing.cs:21	
 Dm.Deferred	321	code/modules/manufactorio/_manufacturing.dm:76	C	DV12: emissives are the client's lighting (D24)		generate_io_overlays: emissive_appearance of the arrow (DEVIATION DV12)	src/Core/Tg/modules/manufactorio/_manufacturing.cs:129	
-Dm.Deferred	325	code/modules/mafia/controller.dm:404	B	2: interface: achievements (SSachievements and its window; allowed by D359)		award_role: client.give_award (the achievements, M10)	src/Core/Tg/modules/mafia/controller.cs:438	B2
 Dm.Deferred	331	code/modules/surgery/organs/internal/eyes/_eyes.dm:130	C	2D field of view: the first-person view is its own FOV (presentation)		refresh: affected_human.add_fov_trait(type, native_fov): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:205	
 Dm.Deferred	332	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	C	2D field of view: the first-person view is its own FOV (presentation)		on_mob_remove: organ_owner.remove_fov_trait(type): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:697	
 Dm.Deferred	333	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:73	C	DV12: emissives are the client's lighting (D24)		get_overlay: the augment's emissive appearance (emissives, DV12)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:100	
 Dm.Deferred	334	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:439	B	4: antag: heretic (forced combat)		emp_act: owner.apply_status_effect(/datum/status_effect/forced_combat, ...) (the heretic's forced combat status effect is inert)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:585	
-Dm.Deferred	335	code/modules/surgery/operations/_operation.dm:921	B	2: interface: achievements (SSachievements and its window; allowed by D359)		try_perform: surgeon.client?.give_award(/datum/award/achievement/jobs/sandman, surgeon) (achievements, M10+)	src/Core/Tg/modules/surgery/operations/_operation.cs:1075	B2
 Dm.Deferred	338	code/modules/surgery/operations/operation_asthma.dm:43	B	3: quirks: asthma		on_success: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:54	
 Dm.Deferred	339	code/modules/surgery/operations/operation_asthma.dm:57	B	3: quirks: asthma		on_failure: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:73	
 Dm.Deferred	346	code/modules/surgery/bodyparts/_bodyparts.dm:1363	C	D104: .dmi metadata is the client's		get_limb_icon: icon_exists_or_scream (logs a missing icon state; .dmi metadata is the client's, D104)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:268	
@@ -173,19 +159,15 @@ Dm.Deferred	347	code/modules/surgery/bodyparts/_bodyparts.dm:1386	C	DV12: emissi
 Dm.Deferred	348	code/modules/surgery/bodyparts/_bodyparts.dm:1398	C	DV12: emissives are the client's lighting (D24)		get_limb_icon: the limb's emissive appearances (DV12)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:307	
 Dm.Deferred	349	code/modules/surgery/bodyparts/_bodyparts.dm:1513	C	DV12: emissives are the client's lighting (D24)		huskify_image: the husk blood's emissive appearance (DV12)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:443	
 Dm.Deferred	350	code/modules/surgery/bodyparts/_bodyparts.dm:1832	C	D104: .dmi metadata is the client's		change_appearance: the icon_exists safety (.dmi metadata is the client's, D104)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:654	
-Dm.Deferred	351	code/modules/library/bibles.dm:134	B	2: interface: achievements (SSachievements and its window; allowed by D359)		user.client?.give_award(/datum/award/achievement/misc/gods_wrath, user): the achievements (D332)	src/Core/Tg/modules/library/bibles.cs:125	B2
 Dm.Deferred	352	code/modules/library/bibles.dm:325	B	4: antag: cult (haunted blade)		interact_with_atom: exorcising a bound haunted blade (the cult, not ported)	src/Core/Tg/modules/library/bibles.cs:392	
 Dm.Deferred	356	code/modules/tgui_input/say_modal/speech.dm:46	B	2: admin: asay		delegate_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/tgui_input/say_modal/speech.cs:81	B14
 Dm.Deferred	357	code/modules/mining/lavaland/ash_flora.dm:219	C	DV12: emissives are the client's lighting (D24)		update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)	src/Core/Tg/modules/mining/lavaland/ash_flora.cs:182	
-Dm.Deferred	358	code/modules/mining/boulder_processing/boulder.dm:36	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the sisyphus_awarder component (the achievements are not ported)	src/Core/Tg/modules/mining/boulder_processing/boulder.cs:28	B2
 Dm.Deferred	361	code/modules/mining/equipment/miningradio.dm:13	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the radio (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/miningradio.cs:22	
 Dm.Deferred	362	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:117	
 Dm.Deferred	363	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:173	
 Dm.Deferred	366	code/modules/religion/burdened/psyker.dm:403	C	2D field of view: the first-person view is its own FOV (presentation)		spawn_wall: play_fov_effect (presentation)	src/Core/Tg/modules/religion/burdened/psyker.cs:458	
 Dm.Deferred	367	code/modules/bitrunning/antagonists/netguardian.dm:81	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the netguardian's lights (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:53	
 Dm.Deferred	368	code/modules/bitrunning/antagonists/netguardian.dm:101	C	DV12: emissives are the client's lighting (D24)		Activate: emissive_appearance of the scan (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:73	
-Dm.Deferred	369	code/modules/bitrunning/server/threats.dm:197	B	2: interface: achievements (SSachievements and its window; allowed by D359)		station_spawn: antag.client?.give_award(/datum/award/achievement/misc/red_pill, antag), the achievements (D332)	src/Core/Tg/modules/bitrunning/server/threats.cs:240	B2
-Dm.Deferred	370	code/modules/spells/spell_types/touch/_touch.dm:311	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_hand_taken: the spicy handshake achievement (the achievements)	src/Core/Tg/modules/spells/spell_types/touch/_touch.cs:369	B2
 Dm.Deferred	380	code/modules/atmospherics/machinery/datum_pipeline.dm:107	C	logs, statistics and profiling (rules 13)		build_pipeline_blocking: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/datum_pipeline.cs:152	
 Dm.Deferred	384	code/modules/atmospherics/machinery/other/meter.dm:153	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the pressure bars and the buttons (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/other/meter.cs:217	
 Dm.Deferred	386	code/modules/atmospherics/machinery/components/components_base.dm:70	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_state]-emissive\", src), the device's emissive glow (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/components/components_base.cs:79	
@@ -200,7 +182,6 @@ Dm.Deferred	402	code/modules/jobs/job_types/prisoner.dm:77	B	3: round: persisten
 Dm.Deferred	403	code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57	B	3: quirks: paraplegic		after_spawn: the paraplegic quirk and its wheelchair wait for the quirks	src/Core/Tg/modules/jobs/job_types/station_trait/veteran_advisor.cs:47	
 Dm.Deferred	427	code/modules/mob/login.dm:45	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: the parallax of the default map (/atom/movable/screen/parallax_home; 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/mob/login.cs:64	
 Dm.Deferred	428	code/modules/mob/login.dm:94	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: add_click_catcher() (the screen's click catcher; the 3D client clicks by ray, M2)	src/Core/Tg/modules/mob/login.cs:119	
-Dm.Deferred	431	code/modules/vending/vendor/tilting.dm:234	B	2: interface: achievements (SSachievements and its window; allowed by D359)		post_crush_living: crushed.client.give_award(/datum/award/achievement/misc/vendor_squish, crushed) (achievements, M10+)	src/Core/Tg/modules/vending/vendor/tilting.cs:335	B2
 Dm.Deferred	432	code/modules/mob/dead/observer/observer_say.dm:42	B	2: admin: asay, dsay and puppet keys		say: a ghost admin's asay, dsay and puppet keys (the admin tools, M10+)	src/Core/Tg/modules/mob/dead/observer/observer_say.cs:52	B14
 Dm.Deferred	433	code/modules/mob/living/living.dm:17	B	2: interface: verbs (the Pull verb)		Initialize: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:102	B4
 Dm.Deferred	434	code/modules/mob/living/living.dm:20	C	2D field of view: the first-person view is its own FOV (presentation)		Initialize: update_fov(), the field of view cone (living_fov.dm, M10+)	src/Core/Tg/modules/mob/living/living.cs:107	
@@ -224,10 +205,8 @@ Dm.Deferred	464	code/modules/mob/living/carbon/alien/adult/queen.dm:25	C	DV460: 
 Dm.Deferred	465	code/modules/mob/living/carbon/human/human_update_icons.dm:980	C	D104: .dmi metadata is the client's		update_body_parts: the overlays' icon dimensions (get_icon_dimensions needs .dmi metadata; runechat and atom HUD heights, M10+)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:831	
 Dm.Deferred	466	code/modules/mob/living/carbon/human/human_update_icons.dm:441	C	DV-F1a: the client composes the female cut		wear_female_version: the female cut of a uniform (a server-side icon Blend; DV-F1a, the client composes icons)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:858	
 Dm.Deferred	467	code/modules/mob/living/carbon/human/death.dm:33	C	logs, statistics and profiling (rules 13)		death: the blackbox entry and the death logs (admins, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:78	
-Dm.Deferred	481	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:190	B	2: interface: achievements (SSachievements and its window; allowed by D359)		examine: the cleanboss achievement (awards)	src/Core/Tg/modules/mob/living/basic/bots/cleanbot/cleanbot.cs:182	B2
 Dm.Deferred	482	code/modules/mob/living/basic/bots/medbot/medbot.dm:478	B	4: antag: nuclear operatives' minimap		Initialize: the nuclear operatives' tactical map action and the minimap blip (nuke ops)	src/Core/Tg/modules/mob/living/basic/bots/medbot/medbot.cs:515	
 Dm.Deferred	483	code/modules/mob/living/basic/space_fauna/carp/carp.dm:232	B	2: minimap (tacmap implant; owner question vs D315); the bomb operator component is live since leftovers LO15		Initialize: Cayenne's tacmap implant (the nuclear operatives' minimap)	src/Core/Tg/modules/mob/living/basic/space_fauna/carp/carp.cs:214	B12
-Dm.Deferred	484	code/modules/mob/living/basic/space_fauna/carp/carp.dm:244	B	2: interface: achievements (SSachievements and its window; allowed by D359)		got_disk: the achievement of the disk (awards)	src/Core/Tg/modules/mob/living/basic/space_fauna/carp/carp.cs:231	B2
 Dm.Deferred	487	code/modules/mob/living/basic/lavaland/watcher/watcher.dm:72	C	DV12: emissives are the client's lighting (D24)		update_overlays: the watcher's emissive_appearance overlays, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/watcher/watcher.cs:49	
 Dm.Deferred	489	code/modules/mob/living/basic/lavaland/goldgrub/goldgrub.dm:151	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_state]_e\", src), the goldgrub's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/goldgrub/goldgrub.cs:153	
 Dm.Deferred	490	code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:70	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the lobstrosity's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.cs:57	
@@ -245,14 +224,11 @@ Dm.Deferred	503	code/modules/mob/living/basic/drone/_drone.dm:213	B	2: admin: au
 Dm.Deferred	505	code/modules/mob/living/basic/cult/constructs/_construct.dm:67	B	4: antag: cult constructs		Initialize: the healing_touch component and the structure_repair element of artificers (with the cult)	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:30	
 Dm.Deferred	507	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:197	C	the client's action bar draws no maptext (presentation)		apply_button_overlay: the line's prefix as maptext on the action button (the client's action bar draws no maptext)	src/Core/Tg/modules/mob/living/simple_animal/bot/bot_announcement.cs:252	
 Dm.Deferred	508	code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:114	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the small legion's eyes (DEVIATION DV12)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/legion.cs:200	
-Dm.Deferred	509	code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:158	B	2: interface: achievements (SSachievements and its window; allowed by D359)		attackby: user.client?.give_award(/datum/award/achievement/jobs/frenching, user) (the achievements are not ported)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.cs:136	B2
 Dm.Deferred	517	code/modules/reagents/chemistry/reagents/other_reagents.dm:376	B	4: antag: heretic		holy water on_mob_life: the heretic's spells drained (the heretic, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/other_reagents.cs:1003	
 Dm.Deferred	519	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1792	B	4: antag: spiders		spider_serum on_mob_life: affected_mob.mind?.add_antag_datum(/datum/antagonist/spider): the spider antagonist (antagonist-only, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/toxin_reagents.cs:1935	
-Dm.Deferred	520	code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:80	B	2: interface: achievements (SSachievements and its window; allowed by D359)		helbital on_mob_life: affected_mob.client.give_award(/datum/award/achievement/jobs/helbitaljanken, affected_mob): the achievements (D332)	src/Core/Tg/modules/reagents/chemistry/reagents/cat2_medicine_reagents.cs:90	B2
 Dm.Deferred	521	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1091	B	4: antag: slaughter demon (blood crawl)		on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:845	
 Dm.Deferred	522	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1096	B	4: antag: slaughter demon (blood crawl)		on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:852	
 Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457	B	4: antag: heretic (dreams)		on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:2299	
-Dm.Deferred	525	code/modules/reagents/reagent_containers/pill.dm:401	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consumption: the maintenance pill score (achievements, M10+)	src/Core/Tg/modules/reagents/reagent_containers/pill.cs:273	B2
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
 Dm.Deferred	534	code/modules/reagents/reagent_containers/cups/glassbottle.dm:92	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		interact_with_atom_secondary: SSpersistence.save_message_bottle (the messages kept between rounds)	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:95	
@@ -276,7 +252,6 @@ Dm.Deferred	561	code/modules/client/client_procs.dm:647	C	SSmouse_entered and SS
 Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_eye: the parallax of the default map follows the eye (/atom/movable/screen/parallax_home; parallax is 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/client/client_procs.cs:594	
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
 Dm.Deferred	569	code/modules/paperwork/paper.dm:83	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_message_bottles, src), the message in a bottle kept between rounds (SSpersistence is not translated)	src/Core/Tg/modules/paperwork/paper.cs:44	
-Dm.Deferred	570	code/modules/mod/modules/modules_maint.dm:89	B	2: interface: achievements (SSachievements and its window; allowed by D359)		snap_shut: client.give_award(/datum/award/achievement/misc/springlock) (the achievements, D332)	src/Core/Tg/modules/mod/modules/modules_maint.cs:128	B2
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
 Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	B7
 Dm.Deferred	576	code/controllers/configuration/configuration.dm:327	B	2: interface: the MOTD		LoadMOTD: the message of the day (client login, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:470	B6
@@ -309,19 +284,15 @@ Dm.Deferred	624	code/datums/helper_datums/icon_snapshot.dm:14	B	2: interface: ch
 Dm.Deferred	625	code/datums/brain_damage/imaginary_friend.dm:234	B	2: admin: asay		send_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/datums/brain_damage/imaginary_friend.cs:305	B14
 Dm.Deferred	626	code/datums/brain_damage/imaginary_friend.dm:238	B	2: admin: dsay		send_speech: the admins' dead chat (dsay; the admin tools, M10+)	src/Core/Tg/datums/brain_damage/imaginary_friend.cs:312	B14
 Dm.Deferred	627	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the storage type's own tg " + proc + " is not translated (D132, DV27)	src/Core/Tg/datums/storage/storage.cs:1385	
-Dm.Deferred	631	code/datums/storage/subtypes/others/bag_of_holding.dm:48	B	2: interface: achievements (SSachievements and its window; allowed by D359)		create_rift: user.client?.give_award(/datum/award/achievement/jobs/bag_of_holding, user): the achievements (D332)	src/Core/Tg/datums/storage/subtypes/others/bag_of_holding.cs:76	B2
 Dm.Deferred	632	code/datums/screentips/screentips.dm:8	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		prepare_screentip_context_icons: the cursor hint images of " + HINT_ICON_FILE + " (icon_states reads the .dmi; presentation: the 3D client draws the mouse buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:27	
 Dm.Deferred	633	code/datums/screentips/screentips.dm:30	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		build_context: the \\icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:52	
-Dm.Deferred	636	code/datums/components/pellet_cloud.dm:407	B	2: interface: achievements (SSachievements and its window; allowed by D359)		finalize: client.give_award(/datum/award/achievement/misc/lookoutsir), the grenade martyr's achievement (achievements, M10+)	src/Core/Tg/datums/components/pellet_cloud.cs:290	B2
 Dm.Deferred	637	code/datums/components/leash.dm:182	C	logs, statistics and profiling (rules 13)		force_teleport_back: the blackbox tally (statistics)	src/Core/Tg/datums/components/leash.cs:226	
 Dm.Deferred	647	code/datums/components/ingredients_holder.dm:143	C	D104: the server reads no icon pixels		get_fill: the filling's colour is the ingredient sprite's average colour (icon.GetPixel of a tg icon: the server reads no tg icon, D104)	src/Core/Tg/datums/components/ingredients_holder.cs:174	
-Dm.Deferred	650	code/datums/components/gunpoint.dm:79	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the nuclear operative rocket holdup achievement (nuke ops and achievements, M10+)	src/Core/Tg/datums/components/gunpoint.cs:85	B2
 Dm.Deferred	651	code/datums/components/fearful/effects.dm:123	C	2D field of view: the first-person view is its own FOV (presentation)		Destroy: owner.remove_fov_trait(type, FOV_270_DEGREES), the 2D field of view (living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:166	
 Dm.Deferred	652	code/datums/components/fearful/effects.dm:133	C	2D field of view: the first-person view is its own FOV (presentation)		tick: owner.remove_fov_trait(type, FOV_270_DEGREES), the 2D field of view (living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:181	
 Dm.Deferred	653	code/datums/components/fearful/effects.dm:140	C	2D field of view: the first-person view is its own FOV (presentation)		tick: owner.remove_fov_trait(type, FOV_270_DEGREES), the 2D field of view (living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:190	
 Dm.Deferred	654	code/datums/components/fearful/effects.dm:146	C	2D field of view: the first-person view is its own FOV (presentation)		tick: owner.add_fov_trait(type, FOV_270_DEGREES), the terror induced tunnel vision (the 2D field of view, living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:198	
 Dm.Deferred	655	code/datums/elements/footstep.dm:242	C	2D field of view: the first-person view is its own FOV (presentation)		play_humanstep: play_fov_effect(source, 5, \"footstep\", ...) for the hearers (presentation)	src/Core/Tg/datums/elements/footstep.cs:312	
-Dm.Deferred	656	code/datums/elements/clever_girl.dm:17	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_open_door: source.client?.give_award(/datum/award/achievement/misc/clever_girl, src), the achievements	src/Core/Tg/datums/elements/clever_girl.cs:36	B2
 Dm.Deferred	657	code/datums/elements/nullrod_core.dm:14	B	4: antag: cult (runes) and the spirits		Attach: the effect_remover (the runes), cult_kill_tracker and bane (the spirits) components: the cult and the spirits are not ported	src/Core/Tg/datums/elements/nullrod_core.cs:29	
 Dm.Deferred	658	code/datums/elements/nullrod_core.dm:32	B	4: antag: cult (runes)		on_cult_rune_removed: the cult's runes (not ported)	src/Core/Tg/datums/elements/nullrod_core.cs:38	
 Dm.Deferred	659	code/datums/elements/body_temp_sensitive.dm:78	C	logs, statistics and profiling (rules 13)		check_safe_environment: a tg unit test's map check (never called in production, PERFORM_ALL_TESTS)	src/Core/Tg/datums/elements/body_temp_sensitive.cs:97	
@@ -337,7 +308,6 @@ Dm.Deferred	670	code/datums/actions/action.dm:449	B	2: interface: the key-combo 
 Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the action type's own tg procs are not translated (D132, DV27)	src/Core/Tg/datums/actions/action.cs:580	
 Dm.Deferred	672	code/datums/actions/items/stealth_box.dm:58	C	logs, statistics and profiling (rules 13)		suicide_act: suicide_log (the suicide verb's logs, not ported)	src/Core/Tg/datums/actions/items/stealth_box.cs:77	
 Dm.Deferred	674	code/datums/mind/_mind.dm:220	B	2: interface: verbs		transfer_to: client.init_verbs(), the character's verbs (verbs, M10+)	src/Core/Tg/datums/mind/_mind.cs:135	B4
-Dm.Deferred	676	code/datums/mind/_mind.dm:561	B	2: interface: achievements (SSachievements and its window; allowed by D359)		witnessed_death: the desensitized achievement (achievements, M10+)	src/Core/Tg/datums/mind/_mind.cs:273	B2
 Dm.Deferred	678	code/datums/status_effects/neutral.dm:565	B	3: quirks		eigenstasium wild ride: SSquirks.randomise_quirks(owner) (the quirks, D333)	src/Core/Tg/datums/status_effects/neutral.cs:824	
 Dm.Deferred	679	code/datums/status_effects/debuffs/fire_stacks.dm:299	C	DV12: emissives are the client's lighting (D24)		add_fire_overlay: make_fire_emissive (the emissive plane, D24)	src/Core/Tg/datums/status_effects/debuffs/fire_stacks.cs:452	
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
@@ -532,7 +502,6 @@ not-translated s1	line 120	code/_onclick/hud/living.dm:4	SITE	the register row o
 not-translated s1	line 121	code/_onclick/hud/living.dm:6	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 122	code/_onclick/hud/screen_objects/screen_objects.dm:829	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 123	code/_onclick/item_attack.dm:79	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 124	code/_onclick/item_attack.dm:252	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 126	code/game/objects/items/devices/scanners/health_analyzer.dm:215	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 136	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 137	code/modules/mob/living/carbon/carbon_update_icons.dm:360	SITE	the register row of a current Dm.Deferred site				
@@ -617,7 +586,6 @@ not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive ov
 not-translated s33		`code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:13`, `blob/structures	B	4: antag: blob; bicycle inert (ridden vehicles and the nuke are live)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
 not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
-not-translated s36		`code/modules/power/supermatter/supermatter.dm:367`, `:577`	SITE	supermatter.dm:367 site (achievement, ghost alert)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531`	C	DV12: supermatter emissive masks				
 not-translated s36		`code/modules/power/supermatter/supermatter_variants.dm:67`	B	4: antag: wizard (small supermatter crystal)				
 not-translated s36		`code/game/objects/effects/anomalies/_anomalies.dm:59`	B	2: admin VV (anomaly vv_edit_var)				B16
@@ -651,13 +619,11 @@ not-translated s48		`code/modules/projectiles/guns/ballistic.dm:256`, `objective
 not-translated s49		`code/datums/components/fullauto.dm:128`, `:218`	C	first-person client sends the thing under the crosshair: no click catcher (2D only)				
 not-translated s49		`code/game/gamemodes/objective_items.dm:143`, `:386`, `:823`	B	4: antag: traitor stealing objectives				
 not-translated s49		`code/datums/components/scope.dm:59`, `:253`, `cursor_catcher.dm:41-66`, `scope.	C	2D scope view (pixel offset panning, cursor catcher): first-person client				
-not-translated s49		`code/datums/components/gunpoint.dm:79`	SITE	gunpoint.dm:79 site (achievement)				
 not-translated s51		`code/_onclick/item_attack.dm` (`flick` of a held item)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			_onclick/item_attack.dm (flick); src/Protocol, godot view model	B9
 not-translated s52		`code/datums/status_effects/debuffs/heart_attack.dm:107`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			heart_attack.dm:107; datums/status_effects/debuffs/heart_attack.cs	B5
 not-translated s52		`code/datums/status_effects/debuffs/dizziness.dm:68-81`	C	DV106: dizziness wobble sent as a view turn				
 not-translated s53		`code/modules/mob/dead/observer/observer.dm:417`	SITE	observer.dm:417 site (window_flash)				
 not-translated s53		`code/game/gamemodes/objective_items.dm:922`	B	4: antag: traitor stealing objectives (CMO's defibrillator)				
-not-translated s54		`code/modules/reagents/reagent_containers/pill.dm:401`	SITE	pill.dm:401 site (maintenance pill score)				
 not-translated s54		`code/modules/reagents/reagent_containers/spray.dm:144`, `:147`	B	2: verb panel/right-click verb menu (Empty Spray Bottle verb; spray empty proc translated)				B4
 not-translated s54		`effects_chemspray.dm` (`blob_act`)	B	4: blob (the chem puff's blob_act); the suicide_acts are translated (LO9); the freezer air, the DNA syringe gun and phlogiston's spark are live				
 not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sanity (tests)				
@@ -691,7 +657,6 @@ not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBro
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
 not-translated s74		`__HELPERS/chat_filter.dm:67`, `:79`	B	2: chat word filter config (LoadChatFilter, /regex)				B6
-not-translated s75		`hand_items.dm:94`, `alert.dm:556`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				B2
 not-translated s76		`negative_quirks/prosopagnosia.dm:1-20`	B	3: quirks (prosopagnosia)				
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				B8
@@ -745,10 +710,8 @@ not-translated s99		`code/game/turfs/open/floor/fancy_floor.dm:550`	SITE	fancy_f
 not-translated s99		`code/game/turfs/open/floor/fancy_floor.dm:579`	SITE	fancy_floor.dm:579 site (emissive DV12)				
 not-translated s99		`code/game/turfs/open/floor/glass.dm:51`	SITE	glass.dm:51 site (emissive DV12)				
 not-translated s99		`code/game/turfs/closed/minerals.dm:216`	SITE	minerals.dm:216 site (emissive blocker DV12)				
-not-translated s101		`code/datums/mind/_mind.dm:561`	SITE	_mind.dm:561 site (achievement)				
 not-translated s101		the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427	B	4: antagonists and other hosts' memory callers (revolution, brother, battlecruiser...)				
 not-translated s103		`code/modules/vending/vendor/_vending.dm:396`	C	DV12: vendor light mask emissive				
-not-translated s103		`code/modules/vending/vendor/tilting.dm:234`	SITE	tilting.dm:234 site (achievement)				
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
 not-translated s103		`code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui	B	4: wizard: the runic vendor (the custom, subtype and museum vendors are live, LO13)	custom vendor		vending/custom.dm; (inert)	
 not-translated s105		`code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471`	SITE	wintercoats.dm:551, :564, suits/jobs.dm:471 sites (emissive DV12)				
@@ -758,7 +721,6 @@ not-translated s105		`code/datums/components/bubble_icon_override.dm`, `badges.d
 not-translated s104		`code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63`	B	2: admin path debugger (get_swarm_path_to, get_sssp not declared)				B19
 not-translated s104		`code/datums/ai/telegraph_effects.dm:13`	C	DV12: telegraph emissive overlay				
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
-not-translated s107		`code/game/objects/items/cigarettes.dm:291`	SITE	cigarettes.dm:291 site (achievement)				
 not-translated s107		`code/game/objects/items/charter.dm:60`	SITE	charter.dm:60 site (admin reject link)				
 not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:92`	SITE	glassbottle.dm:92 site (persistence)				
 not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:243`	SITE	glassbottle.dm:243 site (broken bottle outline)				
@@ -785,7 +747,7 @@ not-translated s112		live-partial rows of section "Gaps J4"	B	4: antag: traitor 
 not-translated s113		`spell_types/pointed/_pointed.dm:103` projectile, `elements/effect_trail.dm:46` 	B	4: antagonists' spells (projectile spell base live)				
 not-translated s113		`datums/components/seethrough_mob.dm`	C	DV460: the 2D see-through of a big mob			datums/components/seethrough_mob.dm; (inert)	
 not-translated s113		`surgery_tools.dm:269`, `wiz_robe.dm:280`, `collectable.dm:37`, `dna_injector.dm	B	4: antag: wizard (paper robe); per-item drops				
-not-translated s113		`gorilla.dm:144`, `obj/item/ectoplasm/revenant`	B	4: antag: revenant ectoplasm; Kong achievement is D332				
+not-translated s113		`obj/item/ectoplasm/revenant`	B	4: antag: revenant ectoplasm				
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
@@ -804,7 +766,6 @@ not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a clon
 not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); 3: creatures (the jungle's seedling); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
-not-translated s118		`operations/_operation.dm:921`	SITE	_operation.dm:921 site (achievement)				
 not-translated s118		`operation_asthma.dm:43`, `:57`	SITE	operation_asthma.dm:43, :57 sites				
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	B8
@@ -846,9 +807,7 @@ not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card te
 not-translated s136		stealth_box.dm:58	SITE					
 not-translated s136		cosmetics.dm:26	B	2: admin VV (lipstick vv_edit_var); /obj/item/razor is live				B16
 not-translated s136		xenobiology.dm:826	SITE					
-not-translated s136		plushes.dm:237	SITE					
 not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)				B16
-not-translated s136		pda.dm:209-224	B	2: interface: achievements (SSachievements and its window; allowed by D359)				B2
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
 not-translated s120		chem_master.dm:127, chem_separator.dm:144	C	DV12: emissives				
@@ -873,13 +832,11 @@ not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syn
 not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				B16
 not-translated s137		pneumatic_cannon.dm:86	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			pneumatic_cannon.dm:86; pneumatic_cannon.cs	B9
 not-translated s137		transfer_valve.dm:276	SITE					
-not-translated s137		his_grace.dm:316	SITE					
 not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				B21
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				B12
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s134		(client)	B	2: interface: the client's icon compositing (an open client bug, not a tg leftover: a just-picked chameleon look drawn as nothing for a moment under an EMP; needs a real-client repro)	chameleon client		godot/scripts/Shared/Icons/	B9
-not-translated s138		syndicate_contract.dm:256	SITE					
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
 not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (nukie base, wizard den, abductor ships, heretic room, voidwalker)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
@@ -913,7 +870,6 @@ not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram rese
 not-translated s163		the emissive overlays of the cabinet, the rectifier, the controls, the signs, th	C	DV12: emissives				
 not-translated s164		procedural_mapping/mapGenerator.dm:139-206	B	2: debug verbs (map generator)				B23
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
-not-translated s165		touch/_touch.dm:311	SITE					
 not-translated s165		spiderwebs.dm:137-end, spider_abilities/web.dm:81-end	B	4: antag: spiders (very sticky, passage, cocoon, spikes, effigy webs and abilities not declared)				
 not-translated s165		quirks/negative_quirks/allergic.dm:25-end	B	3: quirks (medicine allergy)				
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
@@ -941,12 +897,9 @@ not-translated s177		events/meteors/dark_matteor_event.dm /datum/event_admin_set
 not-translated s177		events/sandstorm.dm /datum/event_admin_setup/listed_options/sandstorm	B	2: admin verbs (forced event options)				B20
 not-translated s177		events/immovable_rod/immovable_rod_event.dm /datum/event_admin_setup/set_locatio	B	2: admin verbs (forced event options)				B20
 not-translated s177		immovable_rod.dm:36, :57	B	2: ghosts' doom list (SSaugury, inert)				B13
-not-translated s177		immovable_rod.dm:246	B	2: interface: achievements (SSachievements and its window; allowed by D359)				B2
-not-translated s178		events/earthquake.dm:179	B	2: interface: achievements (SSachievements and its window; allowed by D359)				B2
 not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_storm/portal_storm_narsie	B	4: antag: cult (constructs)				
 not-translated s179		events/stray_cargo.dm, shuttle_catastrophe.dm, shuttle_loan_event.dm /datum/even	B	2: admin verbs (forced event options)				B20
 not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucination.dm, wisdomcow.dm /	B	2: admin verbs (forced event options)				B20
-not-translated s180		events/heart_attack.dm:72	B	2: interface: achievements (SSachievements and its window; allowed by D359)				B2
 not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				B20
 not-translated s181		vine_controller.dm:49, :54	B	2: admin VV (vv_get_dropdown)				B16
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
@@ -969,9 +922,7 @@ not-translated s188		revolution_handler.dm:76-79, :106-109	B	3: personalities
 not-translated s189		alien/adult/queen.dm:25	SITE					
 not-translated s189		alien/adult/adult_update_icons.dm:68, :87, :97	SITE					
 not-translated s189		_onclick/hud/alien.dm:15, :17, alien_larva.dm:7, :12	SITE					
-not-translated s190		toilet.dm:160	SITE					
 not-translated s190		mirror.dm:68	SITE					
-not-translated s190		bibles.dm:134	SITE					
 not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
 not-translated s190		structures/toiletbong.dm, museum.dm:174, Cabin.dm:97	B	3: offstation: ruins and away missions (museum, cabin); /obj/structure/toiletbong is live				
 not-translated s191		components/ingredients_holder.dm:143	SITE					
@@ -1030,16 +981,13 @@ not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean mod
 not-translated s219		mod_theme.dm:94-104	C	UNIT_TESTS-only check, inactive as in tg				
 not-translated s219		mod_types.dm (the ninja's, the wizard's, the syndicate's, the ERT's and the admi	B	4: antags (ninja, wizard outfits); 3: offstation: ERT				
 not-translated s219		suit_storage_unit.dm:736	C	tg runtime skipped on purpose				
-not-translated s219		minerals.dm:1263	SITE					
 not-translated s220		ash_flora.dm:219	SITE					
 not-translated s220		elephantgraveyard.dm:15	C	DV499: see-through fade (first-person view)				
-not-translated s220		minerals.dm:1263, :1272	SITE					
 not-translated s221		granters/magic/barnyard.dm:24, blind.dm:16, charge.dm:17, fireball.dm:16, forcew	B	4: antag: wizard (spellbooks)				
 not-translated s221		playtime_reward_cloak.dm:9, :15	B	3: character: preferences (playtime reward cloak)				
 not-translated s221		experimental_cloning_record.dm:31, :66	B	4: the experimental cloner (inert)				
 not-translated s221		space_dragon.dm:112-127, meteor_deflection.dm:33, :61	B	4: antag: space dragon; meteor deflection's athletics (recheck)				
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				B26
-not-translated s222		modules_maint.dm:89	SITE					
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
 not-translated s223		_species.dm family_heirlooms, admin/topic.dm:824 species_cookie	B	3: quirks (family heirloom); 2: admin topics (species cookie)				
 not-translated s223		antagonists/pirate/ silverscales, deathmatch/deathmatch_loadouts.dm:779, :885, e	B	4: antag: pirates (silverscales); 2: minigames: deathmatch; 4: experimental cloner				
@@ -1050,7 +998,6 @@ not-translated s224		alcohol_reagents.dm:3457	SITE
 not-translated s224		game/objects/effects/decals/cleanable/food.dm	B	4: antag: slaughter demon (can_bloodcrawl_in)				
 not-translated s225		toxin_reagents.dm:1227-1243	C	presentation: plane master transforms (2D)				
 not-translated s225		generic_addictions.dm:85-97	C	presentation: plane filters (2D)				
-not-translated s225		cat2_medicine_reagents.dm:80	SITE					
 not-translated s225		impure_medicine_reagents.dm:541, :553	C	logs: explosion cause				
 not-translated s225		sacrifice_knowledge/sacrifice_buff.dm:1-100	B	4: antag: heretic				
 not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing.dmi frozen)	C	models: required-models.md (ice block)				
@@ -1082,7 +1029,6 @@ not-translated s229		surgery/organs/internal/eyes/_eyes.dm:130, :146	SITE
 not-translated s230		objects/disks.dm:93-113	B	4: antag: wizard (spells)				
 not-translated s230		objects/disks.dm:93-113	B	4: antag: wizard (spells)				
 not-translated s230		objects/gimmick_disks/dungeon_disk.dm:166	B	4: antag: wizard (untie shoes)				
-not-translated s230		server/threats.dm:197	SITE					
 not-translated s230		event.dm:38-69	B	2: admin verbs (forced event options)				B20
 not-translated s230		heretic_hunt.dm map, heretic_summon/raw_prophet	B	4: antag: heretic				
 not-translated s230		abductor_ship.dm map	B	4: antag: abductors				
@@ -1110,7 +1056,6 @@ not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
 not-translated s236		goldgrub.dm:151	SITE					
-not-translated s236		clever_girl.dm:17	SITE					
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				
 not-translated s236		the mobs' 3D models	C	models: required-models.md (Lavaland and ice moon mobs)				
 not-translated s237		_megafauna.dm:69, boss.dm:44	C	seethrough_mob: a 2D large-sprite trick (DV499)				
@@ -1155,7 +1100,6 @@ not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps
 not-translated s240		mission_code/Cabin.dm:89-140	B	3: offstation: away missions (cabin)				
 not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)				
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				
-not-translated s247		arcade/_arcade.dm:90, orion.dm:132	SITE					
 not-translated s247		tcgsetup.dm:154-185	C	rules 10.7: no vars list				
 not-translated s247		holodeck/items.dm:135, slotmachine.dm, roulette_machine.dm	C	DV12: emissives				
 not-translated s247		the client	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			holodeck, arcade, slots, roulette; client	B9
@@ -1221,7 +1165,6 @@ Dm.Deferred		code/modules/admin/verbs/debug.dm:927	C	a seam or BYOND-only (rules
 Dm.Deferred		code/modules/admin/verbs/debug.dm:1054	C	a seam or BYOND-only (rules 13): Export Save as Dev Preferences: BYOND's savefile of a localhost guest		new since the plan: Export Save as Dev Preferences: BYOND's savefile of a localhost guest	src/Core/Tg/modules/admin/verbs/debug.cs:1468	
 Dm.Deferred		code/modules/admin/smites/become_object.dm:30	C	a seam or BYOND-only (rules 13): effect: target.transformation_animation (filters)		new since the plan: effect: target.transformation_animation (filters)	src/Core/Tg/modules/admin/smites/become_object.cs:55	
 Dm.Deferred		code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:15	C	a seam or BYOND-only (rules 13): Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-do		new since the plan: Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-down viewer behind it (DV499)	src/Core/Tg/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.cs:185	
-Dm.Deferred		code/modules/vehicles/vehicle_actions.dm:377	B	2: interface: achievements		new since the plan: Trigger: rider.client.give_award(/datum/award/achievement/misc/tram_surfer, rider) (the achievements)	src/Core/Tg/modules/vehicles/vehicle_actions.cs:352	B2
 Dm.Deferred		code/modules/mob/living/carbon/human/human.dm:742	B	2: admin VV (the outfit copy)		new since the plan: VV_HK_COPY_OUTFIT: copy_outfit (the outfit copy into a custom outfit) comes with the admin tools' later slices	src/Core/Tg/modules/mob/living/carbon/human/human.cs:791	B17
 Dm.Deferred		code/modules/mob/living/carbon/human/human.dm:823	B	2: admin VV (the DNA infusion picker)		new since the plan: VV_HK_APPLY_DNA_INFUSION: client.grant_dna_infusion (the infusion picker) comes with the admin tools' later slices	src/Core/Tg/modules/mob/living/carbon/human/human.cs:891	B17
 Dm.Deferred		code/modules/mob/living/carbon/human/human_helpers.dm:222	B	3: round: persistence between rounds		new since the plan: save_persistent_scars: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:257	
@@ -1242,15 +1185,12 @@ Dm.Deferred		code/controllers/subsystem/blackbox.dm:119	C	a seam or BYOND-only (
 Dm.Deferred		code/controllers/admin.dm:51	C	a seam or BYOND-only (rules 13): Restart Controller: the Master's Recover (a new Master takes over the old one's subsystems		new since the plan: Restart Controller: the Master's Recover (a new Master takes over the old one's subsystems) is not translated	src/Core/Tg/controllers/admin.cs:31	
 Dm.Deferred		code/datums/outfit.dm:466	C	a seam or BYOND-only (rules 13): save_to_file: the outfit's json is made, the file download to the admin's client (ftp) is 		new since the plan: save_to_file: the outfit's json is made, the file download to the admin's client (ftp) is not translated	src/Core/Tg/datums/outfit.cs:607	
 Dm.Deferred		code/datums/ai/basic_mobs/admin_ai_templates.dm:140	C	a seam or BYOND-only (rules 13): Hostile Ranged: the firing sound is picked from an uploaded sound file (input() as null|so		new since the plan: Hostile Ranged: the firing sound is picked from an uploaded sound file (input() as null|sound); the projectile keeps its	src/Core/Tg/datums/ai/basic_mobs/admin_ai_templates.cs:207	
-Dm.Deferred		code/datums/status_effects/debuffs/choke.dm:220	B	2: interface: achievements		new since the plan: heimlich: aggressor.client?.give_award(/datum/award/achievement/misc/samaritan, aggressor) (the achievements)	src/Core/Tg/datums/status_effects/debuffs/choke.cs:310	B2
 live-partial		/mob/eye/blob create_spore	B	4: antag: blob (the minions, B5)		new since the plan: B5 deferred the blob spores (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 live-partial		/mob/eye/blob create_blobbernaut	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 live-partial		/mob/eye/blob pick_blobbernaut_candidate	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 live-partial		/mob/eye/blob on_poll_concluded	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 live-partial		/obj/structure/blob/special/factory register_mob	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the factory's spores and zombies (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 live-partial		/obj/structure/blob/special/factory assign_blobbernaut	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the factory's blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-not-translated s266		`status_effects/debuffs/choke.dm:220`	SITE	the register row of a current Dm.Deferred site		new since the plan: the Heimlich's samaritan achievement (`give_award`, `Dm.Deferred`)	`datums/status_effects/debuffs/choke.cs`	
-not-translated s276		`vehicles/vehicle_actions.dm:377`	SITE	the register row of a current Dm.Deferred site		new since the plan: the ollie's tram surfer achievement (`give_award`) for a grind that starts on a tram rail: the achievements are not port	`modules/vehicles/vehicle_actions.cs`	
 not-translated s277		`datums/storage/subtypes/pockets.dm:220-235`, `heretic/items/unfathomable_curio.	B	4: antag: heretic		new since the plan: the void cloak's pockets and the heretic's curio belt	(generated, inert)	
 not-translated s277		`quirks/positive_quirks/poster_boy.dm:15-30`	B	3: quirks		new since the plan: the poster boy's box of posters (`add_quirk_posters`)	(generated, inert)	
 not-translated s281		`game/objects/items.dm:487-538`	B	2: admin VV		new since the plan: the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the s	`game/objects/items.cs` (not declared)	B17
@@ -1337,3 +1277,9 @@ not-translated s300		`code/controllers/subsystem/ticker.dm:786`, `:849`	B	2: adm
 Dm.Deferred		code/controllers/subsystem/statpanel.dm:115	B	2: admin: the interviews (the panic bunker's queue; the stat panel's Tickets tab shows their counts once they are ported)		new since the plan: set_tickets_tab: the interviews' counts and queue (the panic bunker's interviews)	src/Core/Tg/controllers/subsystem/statpanel.cs:146	B14
 not-translated s362		`code/controllers/subsystem/statpanel.dm:115-141`	B	2: admin: the interviews (the panic bunker's queue; the stat panel's Tickets tab shows their counts once they are ported)		new since the plan: the Tickets tab's interviews (the open, queued and closed counts, `update_interviews`)	`controllers/subsystem/statpanel.cs`	B14
 not-translated s362		`stat_entry` of SSaugury, SSipintel, SSping, SSprofiler	B	2: debug: the MC tab lines of the subsystems that are generated only (live when those subsystems are)		new since the plan: their MC tab lines: the subsystems are generated only, not in `Master.subsystems`	(generated)	B23
+not-translated s361		`antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684`	B	2: interface: achievements		new since the plan: the cultists' shuttle curse and Nar'Sie's summoning achievements	none	
+not-translated s361		`antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:	B	2: interface: achievements		new since the plan: the heretics' ascension achievements	none	
+not-translated s361		`space_fauna/space_dragon/space_dragon.dm:104`, `:128`	B	2: interface: achievements		new since the plan: the space dragon's shark form, unlocked by the Shark Dragon achievement, and the award	none	
+not-translated s361		`vehicles/cars/clowncar.dm:86`, `:316`	B	2: interface: achievements		new since the plan: the clown car's Round and Full and The Best Driver achievements	none	
+not-translated s361		`datums/components/style/style.dm:177`, `:183`	B	3: offstation: lavaland (the style meter's high score, with the style meter)		new since the plan: the style meter's high score	none	
+not-translated s361		`quirks/negative_quirks/indebted.dm:30`, `:39`	B	2: interface: achievements		new since the plan: the Debt Extinguished achievement of a paid-off debt	none	

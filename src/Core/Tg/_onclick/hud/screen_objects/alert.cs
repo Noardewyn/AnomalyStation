@@ -932,7 +932,7 @@ public partial class atom_movable_screen_alert_give_highfive : atom_movable_scre
             await offerer.add_mood_event("high_five", typeof(datum_mood_event_down_low));
             await rube.add_mood_event("high_five", typeof(datum_mood_event_too_slow));
             offerer.remove_status_effect(typeof(datum_status_effect_offering_no_item_received_high_five));
-            // offerer.client?.give_award(/datum/award/achievement/misc/down_low_too_slow, offerer): the achievements (M10)
+            offerer.client?.give_award(typeof(datum_award_achievement_misc_down_low_too_slow), offerer);
         }
 
         qdel(this);

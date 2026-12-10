@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4a P1: the whole file (docs/ai/specs/m4a-ownership.md, P1). Calls into later milestones' mechanics are rule-1.4 blocks with
-// their milestone: the tutorials (SStutorials, M9), achievements (M10), integrity damage (take_damage, destruction M5),
+// their milestone: the tutorials (SStutorials, M9), integrity damage (take_damage, destruction M5),
 // wounds (M6), speech (force_say, M9), the antagonists (M10). Fingerprints and the attack's blood are live (M6 slice 1).
 // The interaction guard of D132 (InertSeam.MissingOverride, docs/ai/specs/interaction.md 7) is at the top of the item's base
 // definitions and of the target's attackby; each returns the value that stops the chain (DV27).
@@ -370,7 +370,7 @@ public partial class obj_item : obj
         target_mob.lastattackerckey = user.ckey;
 
         if (Dm.truthy(final_force) && target_mob == user && Dm.truthy(user.client))
-            Dm.Deferred("code/_onclick/item_attack.dm:252", "attack: user.client.give_award(/datum/award/achievement/misc/selfouch, user) (achievements, M10+)");
+            user.client.give_award(typeof(datum_award_achievement_misc_selfouch), user);
 
         if (get(this, typeof(mob_living)) == user) // telekinesis.
             await user.do_attack_animation(target_mob);

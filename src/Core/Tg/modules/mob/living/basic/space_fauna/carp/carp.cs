@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but Cayenne's tacmap implant (the nuclear operatives' minimap, a row) and her disk achievement (awards).
+// The whole file but Cayenne's tacmap implant (the nuclear operatives' minimap, a row).
 
 /**
  * # Space Carp
@@ -233,7 +233,7 @@ public partial class mob_living_basic_carp_pet_cayenne : mob_living_basic_carp_p
     {
         if (Dm.truthy(disky.fake)) // Never mind she didn't do it
             return;
-        Dm.Deferred("code/modules/mob/living/basic/space_fauna/carp/carp.dm:244", "got_disk: the achievement of the disk (awards)");
+        client?.give_award(typeof(datum_award_achievement_misc_cayenne_disk), this); // DEVIATION(DV1307): an AI Cayenne has no client
     }
 
     /// Adds an extra overlay if we're carrying the disk

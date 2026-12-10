@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (gaps J3, D298): matches, cigarettes, cigars, pipes, butts and rolling paper; the e-cigarette since gaps OD1 (D333); the smoke
-// particles, which the client draws (DV687); choking on a cigarette swallowed on a heavy hit. Left: the cigarette eater's
-// achievement. The var blocks are generated.
+// particles, which the client draws (DV687); choking on a cigarette swallowed on a heavy hit. The cigarette eater's
+// achievement too. The var blocks are generated.
 
 ///////////
 //MATCHES//
@@ -249,6 +249,9 @@ public partial class obj_item_match_battery : obj_item_match
 // tg: code/game/objects/items/cigarettes.dm:194
 public partial class obj_item_cigarette : obj_item
 {
+    // tg: code/game/objects/items/cigarettes.dm:249  var/static/list/cigarette_eaters: how many cigarettes each ckey has eaten
+    public static ref DmList cigarette_eaters => ref TgState.Current.obj_item_cigarette__cigarette_eaters;
+
     // tg: code/game/objects/items/cigarettes.dm:251
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -291,7 +294,13 @@ public partial class obj_item_cigarette : obj_item
     // tg: code/game/objects/items/cigarettes.dm:284
     public virtual void on_consume(mob_living eater = null, mob_living feeder = null)
     {
-        Dm.Deferred("code/game/objects/items/cigarettes.dm:291", "on_consume: cigarette_eaters and the achievement of 500 eaten cigarettes (awards not ported)");
+        if (eater.client == null)
+            return;
+        var ckey = eater.client.ckey;
+        // We must have more!
+        cigarette_eaters[ckey] = Dm.add(cigarette_eaters[ckey], 1);
+        if (Dm.ge(cigarette_eaters[ckey], 500))
+            eater.client.give_award(typeof(datum_award_achievement_misc_cigarettes), eater); // DEVIATION(DV1306): tg passes no mob
     }
 
     // tg: code/game/objects/items/cigarettes.dm:293
@@ -1299,4 +1308,10 @@ public partial class obj_item_vape : obj_item
         Waiting.NoSleep(handle_reagents());
         return null;
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/game/objects/items/cigarettes.dm:249  var/static/list/cigarette_eaters
+    internal DmList obj_item_cigarette__cigarette_eaters = Dm.list();
 }

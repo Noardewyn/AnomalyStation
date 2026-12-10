@@ -101,7 +101,7 @@ public partial class obj_structure_speaking_tile : obj_structure
             await SpeakPeace(Dm.list("The ends exists somewhere beyond meaningful milestones.", "There will be no more messages until then.", "You disgust me."));
         else if (spoken == 5643)
         {
-            // NOT TRANSLATED: user.client.give_award(/datum/award/achievement/misc/time_waste, user), the achievements are not ported
+            user.client.give_award(typeof(datum_award_achievement_misc_time_waste), user);
             var never_ends = Dm.@new<obj_item_reagent_containers_cup_glass_trophy_gold_cup>(get_turf(user));
             never_ends.name = "Overextending The Joke: First Place";
             never_ends.desc = "And so we are left alone with our regrets.";

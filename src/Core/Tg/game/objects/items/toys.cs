@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // the snap pops (and the phoenix's ash that makes another), the talking toys and their pull-string lines (the owl's and griffin's
 // chatter), the toy nuke, the mini-meteor, the big red button, the snowball, the steampunk watch, the xenomorph figure, the action
 // figures, the ventriloquist dummy, the seashells, the broken radio, the squeaky brain, the toy Codex Cicatrix, the foam finger, the
-// Intento, the extendo-hand and the banhammer. The var blocks are generated (D111). The Intento's award is an achievement (D332).
+// Intento, the extendo-hand and the banhammer. The var blocks are generated (D111). The Intento's score is an achievement's.
 
 // tg: code/game/objects/items/toys.dm:32
 public partial class obj_item_toy : obj_item
@@ -1591,8 +1591,10 @@ public partial class obj_item_toy_intento : obj_item_toy
         if (user != null && Dm.lt(GLOB.intento_players[user.ckey], score))
         {
             GLOB.intento_players[user.ckey] = score;
-            // var/award_status = user.client.get_award_status(/datum/award/score/intento_score) and the give_award of the score's rise
-            Dm.Deferred("code/game/objects/items/toys.dm:1759", "process_end: user.client.get_award_status and give_award(/datum/award/score/intento_score): the achievements (D332)");
+            var award_status = user.client.get_award_status(typeof(datum_award_score_intento_score));
+            var award_score = Dm.sub(score, award_status);
+            if (Dm.gt(award_score, 0))
+                user.client.give_award(typeof(datum_award_score_intento_score), user, award_score);
         }
 
         await say(I18n.T("GAME OVER. Your score was []!", score));

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The syndicate campaign X1a (D316): a syndicate contract (its target, payout, dropoff and wanted message; the extraction pod, the
-// victim's stay in the holding facility and the pod home), whole but the souvenir achievement; the ransom cut came with the economy
+// victim's stay in the holding facility and the pod home), whole with the souvenir achievement; the ransom cut came with the economy
 // (gaps P4a), the black market's early return with the markets (gaps P4d); not-translated.md section 138. The var block is generated
 // (D111).
 
@@ -299,7 +299,7 @@ public partial class datum_syndicate_contract : datum
         if (victim is mob_living_carbon_human souvenir_victim)
         {
             if (souvenir_victim.w_uniform is obj_item_clothing_under_misc_syndicate_souvenir)
-                Dm.Deferred("code/modules/antagonists/traitor/contractor/syndicate_contract.dm:256", "returnal_side_effects: victim.client.give_award(/datum/award/achievement/misc/souvenir, victim) (the achievements)");
+                victim.client?.give_award(typeof(datum_award_achievement_misc_souvenir), victim);
         }
 
         await victim.flash_act();

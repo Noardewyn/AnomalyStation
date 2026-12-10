@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the Kong achievement's award (gaps package C6).
+// The whole file (gaps package C6).
 
 // tg: code/modules/mob/living/basic/farm_animals/gorilla/gorilla.dm:15
 public partial class mob_living_basic_gorilla : mob_living_basic
@@ -148,7 +148,7 @@ public partial class mob_living_basic_gorilla : mob_living_basic
             return;
         if (pulling is not mob_living pulled || !Dm.eq(pulled.gender, FEMALE) || Dm.num(grab_state) < GRAB_AGGRESSIVE)
             return;
-        // client?.give_award(/datum/award/achievement/misc/kong, src): the achievements wait (a row)
+        client?.give_award(typeof(datum_award_achievement_misc_kong), this);
     }
 }
 

@@ -31,8 +31,7 @@ public partial class datum_element_clever_girl : datum_element
     {
         if (!Dm.eq(forced, DEFAULT_DOOR_CHECKS))
             return;
-        if (source.client == null)
-            return;
-        Dm.Deferred("code/datums/elements/clever_girl.dm:17", "on_open_door: source.client?.give_award(/datum/award/achievement/misc/clever_girl, src), the achievements");
+        // tg passes src, the element, as the awarded mob, which runtimes before the unlock line (DV1305): the mob gets it here
+        source.client?.give_award(typeof(datum_award_achievement_misc_clever_girl), source);
     }
 }

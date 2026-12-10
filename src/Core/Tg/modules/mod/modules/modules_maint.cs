@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // (faster sealing; water or touching reagents snap it shut on its wearer), the rave visor (a rainbow screen and the jukebox's music),
 // the tanner (a spray tan, now and then a dose of radiation), the balloon blower, the paper dispenser (sometimes too crisp), the
 // stamper and its electronic stamp, and the atrocinator (flipped gravity: the wearer falls upward, and off a planet into the sky).
-// Left with a row (not-translated.md 222): the springlock's achievement (:89, the achievements, D332). The var blocks are generated
-// (D111).
+// The springlock's achievement too. The var blocks are generated (D111).
 
 ///Springlock Mechanism - allows your modsuit to activate faster, but reagents are very dangerous.
 // tg: code/modules/mod/modules/modules_maint.dm:4
@@ -123,9 +122,7 @@ public partial class obj_item_mod_module_springlock : obj_item_mod_module
         await mod.wearer.emote("scream");
         playsound(mod.wearer, Dm.resource("sound/effects/snap.ogg"), 75, TRUE, frequency: 0.5f);
         playsound(mod.wearer, Dm.resource("sound/effects/splat.ogg"), 50, TRUE, frequency: 0.5f);
-        // mod.wearer.client?.give_award(/datum/award/achievement/misc/springlock, mod.wearer): the achievements (D332)
-        if (mod.wearer.client != null)
-            Dm.Deferred("code/modules/mod/modules/modules_maint.dm:89", "snap_shut: client.give_award(/datum/award/achievement/misc/springlock) (the achievements, D332)");
+        mod.wearer.client?.give_award(typeof(datum_award_achievement_misc_springlock), mod.wearer);
 
         obj_item_bodypart chest = mod.wearer.get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart;
         if (chest != null)

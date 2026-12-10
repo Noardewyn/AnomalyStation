@@ -3693,9 +3693,9 @@ public partial class datum_component_singularity_bloodthirsty
     }
 }
 
-// tg: code/datums/components/sisyphus_awarder.dm:7
-[DmPath("/datum/component/sisyphus_awarder"), DmGeneratedOnly, DmInert]
-public partial class datum_component_sisyphus_awarder : datum_component
+// tg: code/datums/components/sisyphus_awarder.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/sisyphus_awarder")]
+public partial class datum_component_sisyphus_awarder
 {
     public mob_living sisyphus; // tg: code/datums/components/sisyphus_awarder.dm:7
     public turf bottom_of_the_hill; // tg: code/datums/components/sisyphus_awarder.dm:9

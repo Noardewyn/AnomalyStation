@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// D299: tg's meteors, for the shuttle's flight events. SSaugury (the doom watchers) and the achievements are not ported, nor the station's meteor waves and shields,
+// D299: tg's meteors, for the shuttle's flight events. SSaugury (the doom watchers) is not ported, nor the station's meteor waves and shields,
 // which a later package brings; the changeling and dark matter meteors wait for their antagonists and stay inert.
 
 public partial class datum_controller_global_vars : datum_controller
@@ -51,7 +51,7 @@ public partial class obj_effect_meteor : obj_effect
         SpinAnimation();
         chase_target(target);
         setup_extra_drops();
-        Waiting.NoSleep(AddComponent(typeof(datum_component_meteor_combat), Dm.@new<datum_callback>(this, nameof(redirect)), Dm.@new<datum_callback>(this, nameof(make_debris))));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_meteor_combat), Dm.@new<datum_callback>(this, nameof(redirect)), Dm.@new<datum_callback>(this, nameof(make_debris)), this is obj_effect_meteor_sand ? FALSE : TRUE));
         return dot;
     }
 
@@ -159,7 +159,7 @@ public partial class obj_effect_meteor : obj_effect
         }
     }
 
-    // tg: code/modules/meteors/meteor_types.dm:127  (the athletics line: gaps SL1; the award is not ported)
+    // tg: code/modules/meteors/meteor_types.dm:127
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
@@ -205,9 +205,11 @@ public partial class obj_effect_meteor : obj_effect
         }
     }
 
-    // tg: code/modules/meteors/meteor_types.dm:169  (the award is not ported)
+    // tg: code/modules/meteors/meteor_types.dm:169
     public virtual void check_examine_award(mob user = null)
     {
+        if (!Dm.truthy(Dm.bitand(flags_1, ADMIN_SPAWNED_1)) && isliving(user))
+            user.client.give_award(typeof(datum_award_achievement_misc_meteor_examine), user);
     }
 
     // tg: code/modules/meteors/meteor_types.dm:184
@@ -494,7 +496,7 @@ public partial class datum_component_meteor_combat : datum_component
     {
         redirection_proc = Dm.arg<datum_callback>(__extra, 0);
         destruction_proc = Dm.arg<datum_callback>(__extra, 1);
-        achievement_enabled = FALSE; // the awards are not ported
+        achievement_enabled = Dm.arg<object>(__extra, 2) ?? FALSE;
         RegisterSignal(parent, COMSIG_ATOM_ATTACKBY, nameof(on_attacked));
         RegisterSignal(parent, COMSIG_ATOM_ATTACK_HAND, nameof(on_punched));
         return null;
@@ -573,9 +575,11 @@ public partial class datum_component_meteor_combat : datum_component
         return FALSE;
     }
 
-    // tg: code/modules/meteors/meteor_deflection.dm:69  (the awards are not ported)
+    // tg: code/modules/meteors/meteor_deflection.dm:69
     public virtual void check_punch_award(mob user = null)
     {
+        if (Dm.truthy(achievement_enabled) && !Dm.truthy(Dm.bitand(((atom)parent).flags_1, ADMIN_SPAWNED_1)) && isliving(user))
+            user.client.give_award(typeof(datum_award_achievement_misc_meteor_punch), user);
     }
 }
 

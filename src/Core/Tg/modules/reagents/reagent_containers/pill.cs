@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M8 slice C: the whole file (swallowing, the sugar shell's layers digested in the stomach, dissolving in a container,
 // coating and washing with sugar and water, the maintenance pills; the germs of a pill left on the floor since gaps VI1). Deferred
-// leaves: the digestion's game log, the maintenance pill achievement (achievements, M10), the accidental pill's food
+// leaves: the digestion's game log, the accidental pill's food
 // taste reaction (food, D188/D194). The var blocks are generated.
 
 // tg: code/modules/reagents/reagent_containers/pill.dm:1
@@ -268,10 +268,7 @@ public partial class obj_item_reagent_containers_applicator_pill_maintenance_ach
     {
         object dot = await base.on_consumption(consumer, giver, modifiers);
         if (Dm.truthy(count_towards_achievement))
-        {
-            // consumer.client?.give_award(/datum/award/score/maintenance_pill, consumer)
-            Dm.Deferred("code/modules/reagents/reagent_containers/pill.dm:401", "on_consumption: the maintenance pill score (achievements, M10+)");
-        }
+            consumer.client?.give_award(typeof(datum_award_score_maintenance_pill), consumer);
         return dot;
     }
 

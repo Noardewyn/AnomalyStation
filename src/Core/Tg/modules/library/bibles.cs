@@ -121,8 +121,7 @@ public partial class obj_item_book_bible : obj_item_book
         {
             to_chat(user, span_userdanger(I18n.T("[] <b>SMITE</b> thee!", deity_name)));
             add_memory_in_range(user, 7, typeof(datum_memory_witnessed_gods_wrath), Dm.named("protagonist", user), Dm.named("deuteragonist", this), Dm.named("antagonist", deity_name));
-            if (user.client != null)
-                Dm.Deferred("code/modules/library/bibles.dm:134", "user.client?.give_award(/datum/award/achievement/misc/gods_wrath, user): the achievements (D332)");
+            user.client?.give_award(typeof(datum_award_achievement_misc_gods_wrath), user);
             Waiting.Detach(user.gib(DROP_ALL_REMAINS));
         }
         else

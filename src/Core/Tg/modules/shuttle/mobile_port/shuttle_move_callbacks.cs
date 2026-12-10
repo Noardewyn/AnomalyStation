@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M10 slice G3 (D272): the whole file but the types the port does not have live (the mech bay's recharge port, the auxiliary base's
-// console, the navigation beacons: their stubs stay deferred; the ladders came with multi-z, D325) and the achievement of a crushed
-// vehicle's rider (the awards are not ported). The [DmPath] of /obj/docking_port/stationary is here: this is the earliest .dme
+// console, the navigation beacons: their stubs stay deferred; the ladders came with multi-z, D325). The [DmPath] of /obj/docking_port/stationary is here: this is the earliest .dme
 // file that declares it (rules 2.3).
 
 /*
@@ -56,7 +55,8 @@ public partial class turf : atom
                 var living_thing = (mob_living)thing;
                 if (Dm.truthy(living_thing.incorporeal_move)) // Don't crush incorporeal things
                     continue;
-                // tg: if (isvehicle(living_thing.buckled)) living_thing.client?.give_award(/datum/award/achievement/misc/no_parking, living_thing): the awards are not ported
+                if (isvehicle(living_thing.buckled))
+                    living_thing.client?.give_award(typeof(datum_award_achievement_misc_no_parking), living_thing);
                 if (living_thing.buckled != null)
                     await living_thing.buckled.unbuckle_mob(living_thing, force: TRUE);
                 if (living_thing.pulledby != null)

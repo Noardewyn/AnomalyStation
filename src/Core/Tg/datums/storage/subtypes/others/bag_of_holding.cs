@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps SR1 (D333): the file whole: the bag of holding's storage and the rift of a bag of holding put into another (the alert, the
-// gibbed user, the reality tear). Deferred leaf: the achievement. The var block is generated (D111).
+// gibbed user, the reality tear) and its achievement. The var block is generated (D111).
 
 // tg: code/datums/storage/subtypes/others/bag_of_holding.dm:1
 public partial class datum_storage_bag_of_holding : datum_storage
@@ -73,7 +73,7 @@ public partial class datum_storage_bag_of_holding : datum_storage
         message_admins(Dm.text("[] detonated a bag of holding at [].", ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(rift_loc)));
         user.log_message(Dm.text("detonated a bag of holding at [].", loc_name(rift_loc)), LOG_ATTACK, color: "red");
 
-        Dm.Deferred("code/datums/storage/subtypes/others/bag_of_holding.dm:48", "create_rift: user.client?.give_award(/datum/award/achievement/jobs/bag_of_holding, user): the achievements (D332)");
+        user.client?.give_award(typeof(datum_award_achievement_jobs_bag_of_holding), user);
         user.investigate_log("has been gibbed by a bag of holding recursive insertion.", INVESTIGATE_DEATHS);
         await user.gib();
         obj_reality_tear tear = Dm.@new<obj_reality_tear>(rift_loc);

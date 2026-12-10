@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (gaps S4d, D327): the Mafia controller: the map loaded on CentCom's game area, the roles dealt to the signed-up
 // ghosts and PDAs, the bodies, the day, voting, judgement, lynch and night phases with their timers, the night curtains, the votes
-// shown over the bodies, victory, and the signups; the Mafia panel action and the red popup. The achievements a role wins are
-// recorded leaves (not-translated section 164). The var blocks are generated (D111).
+// shown over the bodies, victory, and the signups; the Mafia panel action and the red popup. The achievements a role wins
+// are given at the end. The var blocks are generated (D111).
 
 public static partial class GlobalProcs
 {
@@ -433,9 +433,11 @@ public partial class datum_mafia_controller : datum
     // tg: code/modules/mafia/controller.dm:403
     public virtual void award_role(object award = null, datum_mafia_role rewarded = null)
     {
-        // rewarded.body?.client?.give_award(award, rewarded.body), and for a PDA player the award to the user of every window open on the
-        // PDA (window.user?.client?.give_award(award, window.user.client.mob)): the achievements (not-translated section 164)
-        Dm.Deferred("code/modules/mafia/controller.dm:404", "award_role: client.give_award (the achievements, M10)");
+        rewarded.body?.client?.give_award(award, rewarded.body);
+        if (rewarded.player_pda == null)
+            return;
+        foreach (datum_tgui window in Dm.each_cast<datum_tgui>(rewarded.player_pda.open_uis))
+            window.user?.client?.give_award(award, window.user.client.mob);
     }
 
     /**

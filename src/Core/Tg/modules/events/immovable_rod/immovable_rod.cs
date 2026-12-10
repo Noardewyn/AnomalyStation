@@ -13,8 +13,8 @@ namespace Anomaly.Core.Tg;
 // Gaps E2b (D327): the immovable rod whole and its event: it flies across the station from a side toward the far edge (or homes on
 // a target an admin picks), smashing every wall, thing and mob on its way, levelling up with each sentient kill; two rods meeting
 // collapse into a singularity; a rod hitting a tram's front pushes the tram; a strongman with TRAIT_ROD_SUPLEX suplexes it. SSaugury
-// (the ghosts' doom list) is not ported (as for the meteors, D299); the suplex's achievement waits for the achievements (owner-deferred,
-// D333; its athletics experience came with gaps SL1); the event's admin setups wait for the admin event panel as the
+// (the ghosts' doom list) is not ported (as for the meteors, D299); the suplex gives the Feat of Strength achievement and
+// its athletics experience (gaps SL1); the event's admin setups wait for the admin event panel as the
 // other events' do. The var blocks are generated (D111).
 
 /// "What the fuck was that?!"
@@ -320,7 +320,7 @@ public partial class obj_effect_immovablerod : obj_effect
     // tg: code/modules/events/immovable_rod/immovable_rod.dm:245
     public virtual async DmTask<object> suplex_rod(mob_living strongman = null)
     {
-        // strongman.client?.give_award(/datum/award/achievement/jobs/feat_of_strength, strongman): the achievements (M10)
+        strongman.client?.give_award(typeof(datum_award_achievement_jobs_feat_of_strength), strongman);
         strongman.visible_message(
             span_boldwarning(I18n.T("[] suplexes [] into the ground!", strongman, this)),
             span_warning(I18n.T("As you suplex [] into the ground, your body ripples with power!", this))

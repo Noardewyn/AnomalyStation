@@ -267,8 +267,7 @@ public partial class datum_mind : datum
 
         // if you manage to gain 90% resistance to death moodlets in one shift, you get an "achievement"
         if (deaths_witnessed * DESENSITIZED_REDUCTION_PER_DEATH >= (1.0f - DESENSITIZED_MINIMUM))
-            // tg: :561  current.client?.give_award(/datum/award/achievement/misc/desensitized, current)
-            Dm.Deferred("code/datums/mind/_mind.dm:561", "witnessed_death: the desensitized achievement (achievements, M10+)");
+            current.client?.give_award(typeof(datum_award_achievement_misc_desensitized), current);
     }
 
     /// Called when this mob is killed, but not gibbed or dusted

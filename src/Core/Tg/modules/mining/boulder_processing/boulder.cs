@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Lavaland L2c (D304): the whole file. The var block is generated (D111). The Sisyphus achievement is not ported (owner-deferred,
-// D333); the mining skill came with gaps SL1.
+// Lavaland L2c (D304): the whole file. The var block is generated (D111). The Sisyphus achievement comes through its
+// awarder component; the mining skill came with gaps SL1.
 
 /**
  * The objects that ore vents produce, which is refined into minerals.
@@ -24,8 +24,7 @@ public partial class obj_item_boulder : obj_item
         object dot = base.Initialize(mapload, __extra);
         register_context();
         Waiting.NoSleep(AddComponent(typeof(datum_component_two_handed), Dm.named("require_twohands", TRUE), Dm.named("force_unwielded", 0), Dm.named("force_wielded", 5))); //Heavy as all hell, it's a boulder, dude.
-        // AddComponent(/datum/component/sisyphus_awarder): the achievements are not ported
-        Dm.Deferred("code/modules/mining/boulder_processing/boulder.dm:36", "Initialize: the sisyphus_awarder component (the achievements are not ported)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_sisyphus_awarder)));
         Waiting.NoSleep(AddComponent(typeof(datum_component_bane), Dm.named("affected_biotypes", MOB_SPECIAL), Dm.named("added_damage", 20)));
         return dot;
     }

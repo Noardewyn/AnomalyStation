@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G4c, D316). The ascension achievement (the achievements) is a leaf.
+// The whole file (syndicate G4c, D316), with the ascension achievement.
 // The var block is generated (D111).
 
 //His Grace is a very special weapon granted only to traitor chaplains.
@@ -420,8 +420,7 @@ public partial class obj_item_his_grace : obj_item
             await master.update_held_items();
             master.visible_message("<span class='his_grace big bold'>" + I18n.T("Gods will be watching.") + "</span>");
             name = I18n.T("[]'s mythical toolbox of three powers", master);
-            // master.client?.give_award(/datum/award/achievement/misc/ascension, master)
-            Dm.Deferred("code/game/objects/items/weaponry/melee/his_grace.dm:316", "ascend: client.give_award(/datum/award/achievement/misc/ascension) (the achievements)");
+            master.client?.give_award(typeof(datum_award_achievement_misc_ascension), master);
         }
     }
 }

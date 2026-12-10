@@ -307,7 +307,7 @@ public partial class datum_status_effect_choke : datum_status_effect
             await carbon_victim.cause_wound_of_type_and_severity(WOUND_BLUNT, chest, WOUND_SEVERITY_SEVERE, wound_source: "human force to the chest");
         }
 
-        Dm.Deferred("code/datums/status_effects/debuffs/choke.dm:220", "heimlich: aggressor.client?.give_award(/datum/award/achievement/misc/samaritan, aggressor) (the achievements)");
+        aggressor.client?.give_award(typeof(datum_award_achievement_misc_samaritan), aggressor);
 
         playsound(owner, Dm.resource("sound/mobs/humanoids/human/gag_vomit/crack_vomit.ogg"), 120, extrarange: 5, falloff_exponent: 4);
         await vomit_up();

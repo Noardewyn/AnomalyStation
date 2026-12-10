@@ -311,7 +311,7 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
         else
             visible_message(span_danger(I18n.T("[] explodes!", this)), span_warning(I18n.T("You hear a loud *pop*!")));
 
-        // target.client?.give_award(/datum/award/achievement/misc/clickbait, target) (:224): the achievements (not ported)
+        target.client?.give_award(typeof(datum_award_achievement_misc_clickbait), target);
 
         if (current_turf != null)
         {

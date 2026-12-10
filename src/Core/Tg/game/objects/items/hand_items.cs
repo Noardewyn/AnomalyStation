@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: /obj/item/hand_item's own procs (the self grasp, carbon_defense.dm:556, is one) and, since M9 slice F, the emote
 // hand items (the circle game, the noogie, the slapper, the hand, the stealer, the kissers) and the blown kisses (with their memories since
-// gaps package G4) and their moods (since gaps MS1). The achievements are owner-deferred (D332).
+// gaps package G4) and their moods (since gaps MS1), with the circle game's achievement.
 
 // tg: code/game/objects/items/hand_items.dm:2
 [DmPath("/obj/item/hand_item")]
@@ -137,7 +137,8 @@ public partial class obj_item_hand_item_circlegame : obj_item_hand_item
         to_chat(sucker, span_danger(I18n.T("<b>[] sees the fear in your eyes as you try to look away from [] []!</b>", owner, owner.p_their(), this.name)));
 
         owner.face_atom(sucker);
-        // if(owner.client) owner.client.give_award(/datum/award/achievement/misc/gottem, owner): the achievements (M10)
+        if (owner.client != null)
+            owner.client.give_award(typeof(datum_award_achievement_misc_gottem), owner); // then everybody clapped
 
         playsound(get_turf(owner), Dm.resource("sound/effects/hit_punch.ogg"), 50, TRUE, -1);
         await owner.do_attack_animation(sucker);

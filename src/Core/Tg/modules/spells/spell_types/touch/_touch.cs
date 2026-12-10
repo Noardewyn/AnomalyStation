@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P3, D327, with the shock and mending touch mutations): the touch spells, cast through a hand item that hits its
-// target, and the hand. The spicy handshake achievement is a recorded leaf (the achievements). The var blocks are generated (D111).
+// target, and the hand, with the spicy handshake achievement. The var blocks are generated (D111).
 
 /**
  * ## Touch Spell
@@ -364,9 +364,7 @@ public partial class datum_action_cooldown_spell_touch : datum_action_cooldown_s
         if (!Dm.truthy(Waiting.NoSleep(can_hit_with_hand(taker, offerer))))
             return null;
 
-        // offerer.client?.give_award(/datum/award/achievement/misc/spicy_handshake, offerer): the achievements (M10)
-        if (offerer.client != null)
-            Dm.Deferred("code/modules/spells/spell_types/touch/_touch.dm:311", "on_hand_taken: the spicy handshake achievement (the achievements)");
+        offerer.client?.give_award(typeof(datum_award_achievement_misc_spicy_handshake), offerer);
         Waiting.Detach(do_hand_hit(source as obj_item_melee_touch_attack, taker, offerer)); // INVOKE_ASYNC
         return COMPONENT_OFFER_INTERRUPT;
     }

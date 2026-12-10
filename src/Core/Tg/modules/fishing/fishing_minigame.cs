@@ -13,8 +13,8 @@ namespace Anomaly.Core.Tg;
 // intervals), it dips when something bites, a click in that window starts the minigame: tg's HUD game, a slider where the
 // bait (reeled up while a mouse button is held, falling when it is let go) has to stay on the fish while the completion bar
 // fills, with its active effects (antigravity, the flipped and the camouflaged background). The HUD is tg's own screen object
-// with its bait, fish and completion bar in its vis_contents, drawn by the client at its screen_loc. The fishing achievements are
-// owner-deferred (D332). The var blocks are generated (D111).
+// with its bait, fish and completion bar in its vis_contents, drawn by the client at its screen_loc. The legendary fisher's
+// achievement and the fish catalog's score come with the catch. The var blocks are generated (D111).
 //
 // GAP(types): tg's `reward_path` (:51, a text default) holds a typepath, an instance or a special text, and `location` (:69) an
 // atom, so both are declared here (the generated var block takes the rest).
@@ -383,7 +383,8 @@ public partial class datum_fishing_challenge : datum
                 experience_multiplier /= (1 + extra_exp_malus * EXPERIENCE_MALUS_MULT);
             experience_multiplier *= used_rod.experience_multiplier;
             user.mind.adjust_experience(typeof(datum_skill_fishing), round(seconds_spent * FISHING_SKILL_EXP_PER_SECOND * experience_multiplier));
-            // tg: :366-367  the legendary fisher achievement (user.client?.give_award): the achievements are owner-deferred (D332)
+            if (Dm.ge(user.mind.get_skill_level(typeof(datum_skill_fishing)), SKILL_LEVEL_LEGENDARY))
+                user.client?.give_award(typeof(datum_award_achievement_skill_legendary_fisher), user);
         }
 
         if (!Dm.truthy(win))
@@ -397,8 +398,24 @@ public partial class datum_fishing_challenge : datum
         if (!Dm.eq(reward_path, FISHING_DUD))
             playsound(location, Dm.resource("sound/effects/bigsplash.ogg"), 100);
 
-        // tg: :376-391  the fish catalog's achievement score of a live, unspawned catch (user.client?.give_award): the achievements
-        // are owner-deferred (D332)
+        bool valid_achievement_catch = false;
+        if (ispath(reward_path, typeof(obj_item_fish)))
+            valid_achievement_catch = true;
+        else if (reward_path is obj_item_fish fishy_individual)
+        {
+            if (!HAS_TRAIT(fishy_individual, TRAIT_NO_FISHING_ACHIEVEMENT) && Dm.eq(fishy_individual.status, FISH_ALIVE))
+                valid_achievement_catch = true;
+        }
+
+        if (valid_achievement_catch)
+        {
+            // initial() of an instance reads its type's value, so the type stands for both
+            Type fish_reward = reward_path is datum fish_instance ? fish_instance.type : (Type)reward_path;
+            Type path_to_use = Dm.initial(fish_reward, (obj_item_fish p) => p.fish_id_redirect_path) ?? fish_reward;
+            object fish_id = Dm.initial(path_to_use, (obj_item_fish p) => p.fish_id);
+            if (Dm.truthy(fish_id))
+                user.client?.give_award(typeof(datum_award_score_progress_fish), user, fish_id, Dm.initial(path_to_use, (obj_item_fish p) => p.name));
+        }
 
         user.SEND_SIGNAL(COMSIG_MOB_COMPLETE_FISHING, Dm.list(user, this, TRUE));
         if (!QDELETED(this))

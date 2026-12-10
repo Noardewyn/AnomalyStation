@@ -270,8 +270,7 @@ public partial class obj_machinery_power_supermatter_crystal : obj_machinery_pow
                 mob_living savior = savior_ref.resolve() as mob_living;
                 if (!(savior is mob_living)) // didn't live to tell the tale, sadly.
                     continue;
-                // savior.client?.give_award(/datum/award/achievement/jobs/theoretical_limits, savior)
-                Dm.Deferred("code/modules/power/supermatter/supermatter.dm:367", "process_atmos: the theoretical_limits achievement of the engineers who turned a cascade around (achievements, M10+)");
+                savior.client?.give_award(typeof(datum_award_achievement_jobs_theoretical_limits), savior);
             }
             LAZYNULL(ref saviors);
         }

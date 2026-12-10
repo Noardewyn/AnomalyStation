@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M8 slice B, D182): the category 2 medicines of the core set (libital, probital, lenturi, aiuri, hercuri, convermol,
 // tirimol, seiver, multiver, syriniver and the musiver it turns into, synthflesh, penthrite); helbital with its game of
-// rock-paper-scissors with death, its necropolis curse and its omen (gaps RG2, D339; the janken achievement is a row, D332).
+// rock-paper-scissors with death, its necropolis curse and its omen (gaps RG2, D339) and its janken achievement.
 // Multiver's on_hydroponics_apply waits for hydroponics. The moods are live since gaps MS1. The var blocks and the penthrite alert are
 // generated (D111).
 
@@ -87,7 +87,7 @@ public partial class datum_reagent_medicine_c2_helbital : datum_reagent_medicine
             else if (sw__1 == 3) //VICTORY ROYALE
             {
                 to_chat(mob, span_hierophant(I18n.T("You win, and the malevolent spirits fade away as well as your wounds.")));
-                Dm.Deferred("code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:80", "helbital on_mob_life: affected_mob.client.give_award(/datum/award/achievement/jobs/helbitaljanken, affected_mob): the achievements (D332)");
+                mob.client.give_award(typeof(datum_award_achievement_jobs_helbitaljanken), mob);
                 await mob.revive(Dm.bitand(HEAL_ALL, Dm.bitnot(HEAL_REFRESH_ORGANS)));
                 await holder.del_reagent(type);
                 return dot;

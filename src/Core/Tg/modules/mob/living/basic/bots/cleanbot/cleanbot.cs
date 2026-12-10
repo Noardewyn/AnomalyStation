@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C3) but the achievement of ascension (awards).
+// The whole file (gaps package C3).
 
 // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:3
 public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
@@ -181,7 +181,7 @@ public partial class mob_living_basic_bot_cleanbot : mob_living_basic_bot
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(ascended) && !IS_UNCONSCIOUS_OR_CRIT(user) && user.client != null)
-            Dm.Deferred("code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:190", "examine: the cleanboss achievement (awards)");
+            user.client.give_award(typeof(datum_award_achievement_misc_cleanboss), user);
         if (weapon == null)
             return dot;
         Dm.append(ref dot, span_warning(Dm.text("Is that \\a [] taped to it...?", weapon)));

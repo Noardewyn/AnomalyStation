@@ -348,8 +348,7 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie : datu
         if (Dm.locate<obj_structure_table>(landing_turf) != null || Dm.locate<obj_structure_fluff_tram_rail>(landing_turf) != null)
         {
             if (Dm.locate<obj_structure_fluff_tram_rail>(vehicle.loc) != null)
-                // rider.client.give_award(/datum/award/achievement/misc/tram_surfer, rider): the achievements are not ported (D332)
-                Dm.Deferred("code/modules/vehicles/vehicle_actions.dm:377", "Trigger: rider.client.give_award(/datum/award/achievement/misc/tram_surfer, rider) (the achievements)");
+                rider.client.give_award(typeof(datum_award_achievement_misc_tram_surfer), rider);
             vehicle.grinding = TRUE;
             vehicle.icon_state = Dm.text($"{initial(vehicle, "icon_state")}-grind");
             _addtimer(Dm.@new<datum_callback>(vehicle, nameof(obj_vehicle_ridden_scooter_skateboard.grind)), 0.2f * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 381);

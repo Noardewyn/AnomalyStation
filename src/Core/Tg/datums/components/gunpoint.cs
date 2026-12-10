@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7x slice D: the gunpoint component (a right click with a gun on a man holds him up), whole but for the witnessed memory (memories, M10)
-// and the rocket holdup achievement (achievements, M10+). The var block is generated (D111).
+// M7x slice D: the gunpoint component (a right click with a gun on a man holds him up), whole but for the witnessed memory (memories, M10),
+// with the rocket holdup achievement. The var block is generated (D111).
 
 /// How long it takes from the gunpoint is initiated to reach stage 2
 // tg: code/datums/components/gunpoint.dm:2  #define GUNPOINT_DELAY_STAGE_2 (2.5 SECONDS) (file-local)
@@ -81,8 +81,8 @@ public partial class datum_component_gunpoint : datum_component
 
         if (istype(weapon, typeof(obj_item_gun_ballistic_rocketlauncher)) && weapon.chambered != null)
         {
-            if (!IS_UNCONSCIOUS_OR_CRIT(target) && shooter.client != null)
-                Dm.Deferred("code/datums/components/gunpoint.dm:79", "Initialize: the nuclear operative rocket holdup achievement (nuke ops and achievements, M10+)");
+            if (!IS_UNCONSCIOUS_OR_CRIT(target) && Dm.truthy(IS_NUKE_OP(shooter)) && !Dm.truthy(IS_NUKE_OP(target)) && Dm.locate<obj_item_disk_nuclear>(target.get_contents()) != null && shooter.client != null)
+                shooter.client.give_award(typeof(datum_award_achievement_misc_rocket_holdup), shooter);
         }
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(update_stage), 2), GUNPOINT_DELAY_STAGE_2, file: "code/datums/components/gunpoint.dm", line: 82);

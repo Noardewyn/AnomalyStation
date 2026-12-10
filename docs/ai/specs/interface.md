@@ -51,7 +51,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | Id | What | Items | Size (h) | Status |
 |---|---|---|---|---|
 | B1 | The achievements system: SSachievements, the awards and scores, the Achievements window, the round end's lines | 11 | 6 | **done**, section 7 |
-| B2 | The achievements given in play: the award sites | 37 | 5 | |
+| B2 | The achievements given in play: the award sites | 37 | 5 | **done**, section 7 |
 | B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | **done**, section 7 |
 | B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | |
 | B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | |
@@ -505,6 +505,20 @@ client's entry to the verb waits for B3's OOC tab. Tests: core `AchievementsTest
 `AchievementsDatabaseTests`, `AchievementsClientTests`, `AchievementsGameplayTests`.
 **B3, tg's stat panel (D430; DV1310-DV1312).** SSstatpanels is live whole but the interviews (the panic bunker's, not ported): each client gets the "statbrowser" tgui window at login with its load check, the Status tab (the round, the map, the times and the mob's own `get_status_tab_items`), the verb tabs (`init_verbs`, `serialize_verb`, `add_verb`/`remove_verb`'s lists), and for an admin the MC tab (every live `stat_entry`), the Tickets tab (`admin_help_tickets.stat_entry` with the ticket and ticket list statclicks) and the SDQL2 tab (`generate_stat` and its statclicks); the Debug Stat Panel admin verb toggles the debug tab. The client draws the page as one window toggled by F7 and the HUD strip's button (the Commands window became its verb tabs); the server keeps the page's state as the window's data and builds its links as statbrowser.js does, and the client follows only those (DV1312). The old version-78 verb list stays on the wire. Left: the interviews in the Tickets tab (statpanel.dm:115, waits for the interviews); the generated-only subsystems with a `stat_entry` that are not live (augury, ipintel, ping, profiler) have no MC line until they are. Tests: `StatPanelTests` (seeds 19040-19049), `StatPanelGameplayTests` (seed 19050).
 
+**B2, the achievements given in play.** tg's `give_award` and `get_award_status` calls at the 37 sites of the inventory, each as
+tg makes it (its award, value, conditions and place in the proc): the swirlie, the vendor squish, the self-ouch, the samaritan,
+rule 8, the ascension, the autolathe's upgrade, the arcades, the souvenir, the red pill, God's wrath, the frenching, the
+springlock, the sandman, the tram surfer, the bag of holding, clever girl; the sites with their own logic: the legendary miner,
+the cigarette eaters (a round's count), the Intento's best game, theoretical limits, the mafia roles' awards, the Sisyphus awarder
+component (live), the spicy handshake, the cleanboss, Cayenne's disk, helbital's janken, the maintenance pill score, look out sir,
+the rocket holdup, desensitized; and the circle game, the too-slow high five, clickbait, the feat of strength, the earthquake
+victim and the healthy heart. The sweep made the comments left in ported code live: the snail, time waste, hot damn (the cowboy
+boots' table-slam yell with it), Kong, no parking, the meteor examine and punch awards, the legendary fisher and the Fishdex's
+catches. DV1305 (clever girl gives the mob, where tg passes the element), DV1306 (the cigarette award passes its eater), DV1307
+(Cayenne's `client?.`). The sites in code not ported yet (the cult, the heretic, the space dragon, the clown car, the style meter,
+the Indebted quirk) are rows of not-translated section 361. Tests: core `AchievementsInPlayTests`; server
+`AchievementsInPlayGameplayTests` (the swirlie, the vendor squish, the self-ouch and the samaritan, each once and saved).
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1.
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3.

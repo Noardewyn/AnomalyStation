@@ -1072,7 +1072,7 @@ public partial class datum_surgery_operation : datum
         if (Dm.truthy(patient._listen_lookup?[COMSIG_ATOM_SURGERY_FINISHED]))
             patient._SendSignal(COMSIG_ATOM_SURGERY_FINISHED, Dm.list(patient, this, operating_on, tool));
         if (Dm.eq(patient.stat, DEAD) && was_sleeping)
-            Dm.Deferred("code/modules/surgery/operations/_operation.dm:921", "try_perform: surgeon.client?.give_award(/datum/award/achievement/jobs/sandman, surgeon) (achievements, M10+)");
+            surgeon.client?.give_award(typeof(datum_award_achievement_jobs_sandman), surgeon);
 
         return result;
     }

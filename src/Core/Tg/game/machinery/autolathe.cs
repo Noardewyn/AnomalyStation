@@ -447,7 +447,7 @@ public partial class obj_machinery_autolathe : obj_machinery
             {
                 if (!istype(material, typeof(datum_material_glass)) && !istype(material, typeof(datum_material_iron)))
                 {
-                    Dm.Deferred("code/game/machinery/autolathe.dm:352", "ui_act: ui.user.client.give_award(/datum/award/achievement/misc/getting_an_upgrade, ui.user): the achievements (D332)");
+                    ui.user.client.give_award(typeof(datum_award_achievement_misc_getting_an_upgrade), ui.user);
                     break;
                 }
             }

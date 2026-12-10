@@ -19939,14 +19939,14 @@ proc	/datum/component/singularity	bluespace_reaction	code/datums/components/sing
 type	/datum/component/singularity/bloodthirsty	/datum/component/singularity	code/datums/components/singularity.dm:348	live	datum_component_singularity_bloodthirsty	1	0
 proc	/datum/component/singularity/bloodthirsty	move	code/datums/components/singularity.dm:350		yes	full	proc
 proc	/datum/component/singularity/bloodthirsty	find_new_target	code/datums/components/singularity.dm:369		yes	full	proc root
-type	/datum/component/sisyphus_awarder	/datum/component	code/datums/components/sisyphus_awarder.dm:7	inert	datum_component_sisyphus_awarder	0	0
-proc	/datum/component/sisyphus_awarder	Initialize	code/datums/components/sisyphus_awarder.dm:11		no	-	proc
-proc	/datum/component/sisyphus_awarder	RegisterWithParent	code/datums/components/sisyphus_awarder.dm:15		no	-	proc
-proc	/datum/component/sisyphus_awarder	UnregisterFromParent	code/datums/components/sisyphus_awarder.dm:18		no	-	proc
-proc	/datum/component/sisyphus_awarder	on_picked_up	code/datums/components/sisyphus_awarder.dm:25	source,the_taker	no	-	proc root
-proc	/datum/component/sisyphus_awarder	on_dropped	code/datums/components/sisyphus_awarder.dm:38		no	-	proc root
-proc	/datum/component/sisyphus_awarder	on_bearer_changed_area	code/datums/components/sisyphus_awarder.dm:43	chosen_one,entered_area	no	-	proc root
-proc	/datum/component/sisyphus_awarder	play_reward_scene	code/datums/components/sisyphus_awarder.dm:58		no	-	proc root
+type	/datum/component/sisyphus_awarder	/datum/component	code/datums/components/sisyphus_awarder.dm:7	live	datum_component_sisyphus_awarder	1	0
+proc	/datum/component/sisyphus_awarder	Initialize	code/datums/components/sisyphus_awarder.dm:11		yes	full	proc
+proc	/datum/component/sisyphus_awarder	RegisterWithParent	code/datums/components/sisyphus_awarder.dm:15		yes	full	proc
+proc	/datum/component/sisyphus_awarder	UnregisterFromParent	code/datums/components/sisyphus_awarder.dm:18		yes	full	proc
+proc	/datum/component/sisyphus_awarder	on_picked_up	code/datums/components/sisyphus_awarder.dm:25	source,the_taker	yes	full	proc root
+proc	/datum/component/sisyphus_awarder	on_dropped	code/datums/components/sisyphus_awarder.dm:38		yes	full	proc root
+proc	/datum/component/sisyphus_awarder	on_bearer_changed_area	code/datums/components/sisyphus_awarder.dm:43	chosen_one,entered_area	yes	full	proc root
+proc	/datum/component/sisyphus_awarder	play_reward_scene	code/datums/components/sisyphus_awarder.dm:58		yes	full	proc root
 type	/datum/component/sizzle	/datum/component	code/datums/components/sizzle.dm:2	live	datum_component_sizzle	1	0
 proc	/datum/component/sizzle	Initialize	code/datums/components/sizzle.dm:9	grilled_time	yes	full	proc
 proc	/datum/component/sizzle	InheritComponent	code/datums/components/sizzle.dm:22	C,i_am_original,grilled_time	yes	full	proc
@@ -44216,7 +44216,7 @@ proc	/datum/mafia_controller	check_trial	code/modules/mafia/controller.dm:259	ve
 proc	/datum/mafia_controller	lynch	code/modules/mafia/controller.dm:293		yes	full	proc root
 proc	/datum/mafia_controller	send_home	code/modules/mafia/controller.dm:325	role	yes	full	proc root
 proc	/datum/mafia_controller	check_victory	code/modules/mafia/controller.dm:338		yes	full	proc root
-proc	/datum/mafia_controller	award_role	code/modules/mafia/controller.dm:403	award,rewarded	yes	deferred	proc root
+proc	/datum/mafia_controller	award_role	code/modules/mafia/controller.dm:403	award,rewarded	yes	full	proc root
 proc	/datum/mafia_controller	start_the_end	code/modules/mafia/controller.dm:421	message	yes	full	proc root
 proc	/datum/mafia_controller	end_game	code/modules/mafia/controller.dm:435		yes	full	proc root
 proc	/datum/mafia_controller	lockdown	code/modules/mafia/controller.dm:445		yes	full	proc root
@@ -57957,7 +57957,7 @@ proc	/obj/item/clothing/shoes/cowboy	Initialize	code/modules/clothing/shoes/cowb
 proc	/obj/item/clothing/shoes/cowboy	equipped	code/modules/clothing/shoes/cowboy.dm:28	user,slot	yes	full	proc
 proc	/obj/item/clothing/shoes/cowboy	dropped	code/modules/clothing/shoes/cowboy.dm:41	user	yes	full	proc
 proc	/obj/item/clothing/shoes/cowboy	table_slam	code/modules/clothing/shoes/cowboy.dm:45	source,the_table	yes	full	proc root
-proc	/obj/item/clothing/shoes/cowboy	handle_table_slam	code/modules/clothing/shoes/cowboy.dm:49	user	yes	skeleton	proc root
+proc	/obj/item/clothing/shoes/cowboy	handle_table_slam	code/modules/clothing/shoes/cowboy.dm:49	user	yes	full	proc root
 proc	/obj/item/clothing/shoes/cowboy	mouse_drop_receive	code/modules/clothing/shoes/cowboy.dm:53	target,user,params	yes	full	proc
 proc	/obj/item/clothing/shoes/cowboy	container_resist_act	code/modules/clothing/shoes/cowboy.dm:64	user	yes	full	proc
 type	/obj/item/clothing/shoes/cowboy/white	/obj/item/clothing/shoes/cowboy	code/modules/clothing/shoes/cowboy.dm:70	live	obj_item_clothing_shoes_cowboy_white	0	0
@@ -74951,7 +74951,7 @@ proc	/obj/item/match/battery	attack_self	code/game/objects/items/cigarettes.dm:1
 type	/obj/item/cigarette	/obj/item	code/game/objects/items/cigarettes.dm:194	live	obj_item_cigarette	1	1
 proc	/obj/item/cigarette	Initialize	code/game/objects/items/cigarettes.dm:251	mapload	yes	full	proc
 proc	/obj/item/cigarette	Destroy	code/game/objects/items/cigarettes.dm:278		yes	full	proc
-proc	/obj/item/cigarette	on_consume	code/game/objects/items/cigarettes.dm:284	eater,feeder	yes	deferred	proc root
+proc	/obj/item/cigarette	on_consume	code/game/objects/items/cigarettes.dm:284	eater,feeder	yes	full	proc root
 proc	/obj/item/cigarette	equipped	code/game/objects/items/cigarettes.dm:293	equipee,slot	yes	full	proc
 proc	/obj/item/cigarette	dropped	code/game/objects/items/cigarettes.dm:303	dropee	yes	full	proc
 proc	/obj/item/cigarette	on_forcesay	code/game/objects/items/cigarettes.dm:315	source,major	yes	full	proc root

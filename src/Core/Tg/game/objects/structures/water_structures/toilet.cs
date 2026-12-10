@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps H1: the whole file (the toilet: its lid and cistern, the flush and its overflow foam, the swirlie and the slam, the items hidden
 // in the cistern and dropped in the bowl, the plunger, the water reclaimer and the plumbing; the secret toilet; the flesh toilet). The
-// station toilets are fishing spots; the bowl keeps its fish alive (the fish-safe storage). The swirlie's achievement waits with the achievements (D332). The var blocks
+// station toilets are fishing spots; the bowl keeps its fish alive (the fish-safe storage). The swirlie gives its achievement. The var blocks
 // are generated (D111).
 
 // tg: code/game/objects/structures/water_structures/toilet.dm:1
@@ -200,7 +200,7 @@ public partial class obj_structure_toilet : obj_structure
                     await grabbed_mob.adjust_oxy_loss(5);
                 }
                 if (was_alive && swirlie.stat == DEAD && swirlie.client != null)
-                    Dm.Deferred("code/game/objects/structures/water_structures/toilet.dm:160", "swirlie.client.give_award(/datum/award/achievement/misc/swirlie, swirlie): the achievements (D332)"); // just like space high school all over again!
+                    swirlie.client.give_award(typeof(datum_award_achievement_misc_swirlie), swirlie); // just like space high school all over again!
                 swirlie = null;
             }
             else

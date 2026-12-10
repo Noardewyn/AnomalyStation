@@ -13,6 +13,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Achievements: tg's achievements and scores are kept between rounds, shown in the Achievements window and listed at the round end.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and the MC and Tickets tabs for admins.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and clickable MC, Tickets and SDQL2 tabs for admins.
+- Achievements are now given in play, as in tg: from the swirlie and the vendor squish to the legendary miner and the Fishdex's catches.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

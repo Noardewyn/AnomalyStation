@@ -92,7 +92,7 @@ public partial class datum_disease_gastrolosis : datum_disease
             if (shell != null && eyes != null && tongue != null && SPT_PROB(2.5f, seconds_per_tick))
             {
                 affected_mob.set_species(typeof(datum_species_snail));
-                // affected_mob.client?.give_award(/datum/award/achievement/jobs/snail, affected_mob): the achievements (D332)
+                affected_mob.client?.give_award(typeof(datum_award_achievement_jobs_snail), affected_mob);
                 affected_mob.visible_message(span_warning(I18n.T("[] turns into a snail!", affected_mob)),
                 span_boldnotice(I18n.T("You turned into a snail person! You feel an urge to cccrrraaawwwlll...")));
                 await cure();

@@ -287,7 +287,7 @@ public partial class datum_component_pellet_cloud : datum_component
         foreach (mob_living martyr in Dm.each<mob_living>(purple_hearts))
         {
             if (martyr.stat == DEAD && martyr.client != null)
-                Dm.Deferred("code/datums/components/pellet_cloud.dm:407", "finalize: client.give_award(/datum/award/achievement/misc/lookoutsir), the grenade martyr's achievement (achievements, M10+)");
+                martyr.client.give_award(typeof(datum_award_achievement_misc_lookoutsir), martyr);
         }
         UnregisterSignal(parent, COMSIG_PREQDELETED);
         if (Dm.truthy(queued_delete))

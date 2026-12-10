@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the tongue's frenching achievement (the achievements are not ported). The var blocks are generated.
+// The whole file. The var blocks are generated.
 
 /*
 
@@ -133,7 +133,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_bubblegum : mob_
     {
         object dot = await base.attackby(attacking_item, user, modifiers, attack_modifiers);
         if (attacking_item is obj_item_organ_tongue)
-            Dm.Deferred("code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:158", "attackby: user.client?.give_award(/datum/award/achievement/jobs/frenching, user) (the achievements are not ported)");
+            user.client?.give_award(typeof(datum_award_achievement_jobs_frenching), user);
         return dot;
     }
 

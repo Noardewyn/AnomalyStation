@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps E4 (D327): the whole file but the admins' setups (/datum/event_admin_setup, as the other events'): a crewman whose heart can stop
-// (three times as likely after a lot of junk food) gets a heart attack; the athletics skill protects a fit one (gaps SL1). The Healthy
-// achievement waits for the achievements (owner-deferred, D333). The var blocks are generated (D111).
+// (three times as likely after a lot of junk food) gets a heart attack; the athletics skill protects a fit one (gaps SL1). The one it
+// spares gets the Healthy achievement. The var blocks are generated (D111).
 
 // tg: code/modules/events/heart_attack.dm:1
 public partial class datum_round_event_control_heart_attack : datum_round_event_control
@@ -90,7 +90,8 @@ public partial class datum_round_event_heart_attack : datum_round_event
             winner.visible_message(span_warning(I18n.T("[] grunts and clutches their chest for a moment, catching [] breath.", winner, winner.p_their())), span_medal(I18n.T("Your chest lurches in pain for a brief moment, which quickly fades. You feel like you've just avoided a serious health disaster.")), span_hear(I18n.T("You hear someone's breathing sharpen for a moment, followed by a sigh of relief.")), 4);
             winner.playsound_local(get_turf(winner), Dm.resource("sound/effects/health/slowbeat.ogg"), 40, 0, channel: CHANNEL_HEARTBEAT, use_reverb: FALSE);
             await winner.Stun(3 * SECONDS);
-            // if(winner.client) winner.client.give_award(/datum/award/achievement/misc/healthy, winner): the achievements (M10)
+            if (winner.client != null)
+                winner.client.give_award(typeof(datum_award_achievement_misc_healthy), winner);
             message_admins(Dm.text("[] has just survived a random heart attack!", winner)); //time to spawn them a trophy :)
             Dm.remove(victims, winner);
         }

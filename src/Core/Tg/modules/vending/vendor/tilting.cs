@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps package S2: the whole file: falling and crushing (/atom/movable, the vendor's tilt) and righting a vendor. Deferred leaves: the
-// crushed player's achievement (achievements, M10+).
+// Gaps package S2: the whole file: falling and crushing (/atom/movable, the vendor's tilt) and righting a vendor, with the
+// crushed player's achievement.
 
 public static partial class GlobalProcs
 {
@@ -332,7 +332,7 @@ public partial class obj_machinery_vending
     public override void post_crush_living(mob_living crushed = null, object was_alive = null)
     {
         if (Dm.truthy(was_alive) && Dm.eq(crushed.stat, DEAD) && crushed.client != null)
-            Dm.Deferred("code/modules/vending/vendor/tilting.dm:234", "post_crush_living: crushed.client.give_award(/datum/award/achievement/misc/vendor_squish, crushed) (achievements, M10+)");
+            crushed.client.give_award(typeof(datum_award_achievement_misc_vendor_squish), crushed); // good job losing a fight with an inanimate object idiot
 
         add_memory_in_range(crushed, 7, typeof(datum_memory_witness_vendor_crush), Dm.named("protagonist", crushed), Dm.named("antagonist", this));
 

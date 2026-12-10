@@ -70,9 +70,8 @@ public partial class obj_item_clothing_shoes_cowboy : obj_item_clothing_shoes
     // tg: code/modules/clothing/shoes/cowboy.dm:49
     public virtual async DmTask handle_table_slam(mob_living user = null)
     {
-        // user.say(pick("Hot damn!", "Hoo-wee!", "Got-dang!"), spans = list(SPAN_YELL), forced=TRUE) and
-        // user.client?.give_award(/datum/award/achievement/misc/hot_damn, user): speech (M9) and the achievements (M10).
-        Dm.NotTranslated("code/modules/clothing/shoes/cowboy.dm:50", "handle_table_slam: the cowboy's yell and its achievement (table slams, after M10: D249)");
+        await user.say(pick("Hot damn!", "Hoo-wee!", "Got-dang!"), spans: Dm.list(SPAN_YELL), forced: TRUE);
+        user.client?.give_award(typeof(datum_award_achievement_misc_hot_damn), user);
     }
 
     // tg: code/modules/clothing/shoes/cowboy.dm:53

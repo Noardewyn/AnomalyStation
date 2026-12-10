@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G3c, D316: the uplink's carp plushie and dehydrated carp). The rule-8 achievement is a
-// leaf (not-translated.md section 136). The var blocks are generated (D111).
+// The whole file (syndicate G3c, D316: the uplink's carp plushie and dehydrated carp). The rule-8 achievement
+// too. The var blocks are generated (D111).
 
 // tg: code/game/objects/items/plushes.dm:1
 public partial class obj_item_toy_plush : obj_item_toy
@@ -269,8 +269,7 @@ public partial class obj_item_toy_plush : obj_item_toy
         else if (Kisser.partner == this && plush_child == null) //the one advancing does not take ownership of the child and we have a one child policy in the toyshop
         {
             user.visible_message(span_notice(I18n.T("[] is going to break [] and [] by bashing them like that.", user, Kisser, this)), span_notice(I18n.T("[] passionately embraces [] in your hands. Look away you perv!", Kisser, this)));
-            // user.client.give_award(/datum/award/achievement/misc/rule8, user): the achievements are not ported
-            Dm.Deferred("code/game/objects/items/plushes.dm:237", "love: user.client.give_award(/datum/award/achievement/misc/rule8, user) (the achievements)");
+            user.client.give_award(typeof(datum_award_achievement_misc_rule8), user);
             if (plop(Kisser))
                 user.visible_message(span_notice(I18n.T("Something drops at the feet of [].", user)), span_notice(I18n.T("The miracle of oh god did that just come out of []?!", this)));
         }

@@ -237,7 +237,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
             qdel(temp_body);
 
         await do_teleport(antag, get_turf(chosen_forge), forced: TRUE, asoundin: Dm.resource("sound/effects/magic/ethereal_enter.ogg"), asoundout: Dm.resource("sound/effects/magic/ethereal_exit.ogg"), channel: TELEPORT_CHANNEL_QUANTUM);
-        Dm.Deferred("code/modules/bitrunning/server/threats.dm:197", "station_spawn: antag.client?.give_award(/datum/award/achievement/misc/red_pill, antag), the achievements (D332)");
+        antag.client?.give_award(typeof(datum_award_achievement_misc_red_pill), antag);
     }
 
     /// Removes any invalid candidates from the list

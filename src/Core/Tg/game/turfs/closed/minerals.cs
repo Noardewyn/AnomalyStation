@@ -1209,7 +1209,7 @@ public partial class turf_closed_mineral_strong : turf_closed_mineral
         if (!Dm.ge(H.mind?.get_skill_level(typeof(datum_skill_mining)), SKILL_LEVEL_MASTER))
             return;
         drop_ores();
-        Dm.Deferred("code/game/turfs/closed/minerals.dm:1263", "gets_drilled: H.client.give_award(/datum/award/achievement/skill/legendary_miner, H), the legendary miner achievement (achievements are owner-deferred, D333)");
+        H.client.give_award(typeof(datum_award_achievement_skill_legendary_miner), H);
         float flags = NONE;
         System.Type old_type = type;
         if (Dm.truthy(defer_change)) // TODO: make the defer change var a var for any changeturf flag

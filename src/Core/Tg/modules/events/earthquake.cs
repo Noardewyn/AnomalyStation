@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps E2c (D327): the whole file but the admins' epicenter picker (/datum/event_admin_setup, as the other events'): a planetary
 // map's earthquake shakes a fault line near an event spawn for fifty seconds, throws whoever stands on it off their feet and then
-// tears the fault open down to the level below with the explosions' damage. The earthquake victim's achievement waits for the
-// achievements. The var blocks are generated (D111).
+// tears the fault open down to the level below with the explosions' damage, and whoever is caught on it gets the Earthquake Victim
+// achievement. The var blocks are generated (D111).
 
 ///Earthquake random event.
 ///Draws a curve of turfs between a high and low point. These turfs will shake and eventually "collapse", forming a cut in the station that drops to the z-level below.
@@ -217,8 +217,11 @@ public partial class datum_round_event_earthquake : datum_round_event
             if (isasteroidturf(turf_to_shred) && prob(95))
                 await turf_to_shred.ScrapeAway(flags: CHANGETURF_INHERIT_AIR);
 
-            // for(var/mob/living/carbon/quake_victim in turf_to_shred) quake_victim.client?.give_award(/datum/award/achievement/misc/earthquake_victim, quake_victim):
-            // the achievements (M10)
+            foreach (mob_living_carbon quake_victim in Dm.each<mob_living_carbon>(turf_to_shred))
+            {
+                if (quake_victim.client != null)
+                    quake_victim.client.give_award(typeof(datum_award_achievement_misc_earthquake_victim), quake_victim);
+            }
         }
 
         foreach (turf edge_to_damage in Dm.each<turf>(edges))

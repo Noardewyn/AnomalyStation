@@ -2452,3 +2452,50 @@ after it is turned off.
   function of the usable rectangle and the window size (top, bottom, left taskbar; a screen smaller than the window).
 - Each round is checked in the running client (`docs/ai/specs/apps.md`'s scripted runs and screenshots).
 - No protocol change in rounds A and B. The manager writes the deviation rows and the `CHANGELOG.md` line.
+
+## 20. Package 6a: anatomical focus (settled with the designer, 2026-12-10)
+
+The designer chose the look from a mockup drawn on tg's real body sprites (coloured fills over thin outlines, a key
+nothing else uses instead of the middle button, stripes for a missing limb). This replaces the Mockup 3 rows in
+section 7 where they differ: there is still no lock and no target header (section 4, "Targeting").
+
+**What the player sees.** While the anatomical focus key is held, the mob under the crosshair shows tg's body zones
+on its own picture, so the player knows where to aim. Letting go removes it. It selects and locks nothing: the zone
+still comes from where the player looks, as before.
+
+- **Key:** a new action, "Anatomical focus (hold)", default **V** in the default layout. V is free there; the SS14
+  faithful preset keeps V for the backpack (its claim wins, so the focus is unbound there); the Classic TG preset
+  keeps V if nothing of its own claims it. Held, not toggled. Not active in cursor mode (Tab) or while typing.
+- **Which mob:** only the mob the crosshair picks (the same pick the hover uses), within 15 m. The own body seen
+  when looking down counts like any other.
+- **Fills:** every pixel of the zone map (section 8, the map aiming uses, cached per picture, look and direction)
+  is filled with its zone's colour over the picture: head `#FFE156`, eyes `#C77DFF`, mouth `#FF8FAB`, chest
+  `#38D9F5`, groin `#8FD694`, both arms `#FFA62B`, both legs `#7AA2FF`, at 38 % opacity. The zone under the
+  crosshair is filled at 62 % and outlined in cyan `#38D9F5` along its border with other zones and the outside.
+  Pixels no body part covers (clothes, hair, held items) get nothing, as they are not hit.
+- **A missing limb:** the area DV1078 gives a lost limb (the "UI playtest fixes" PR; until it is merged there is no
+  such area and nothing is drawn for it) is filled with diagonal stripes in its zone's colour over a 14 % fill, and
+  outlined in cyan when it is the zone under the crosshair. Its tag reads the zone's name and "missing".
+- **Tags:** one per zone present in the map, a dark pill (`rgba(14,18,22,0.85)`, 1 px border, 12 px semibold
+  capitals: HEAD, EYES, MOUTH, CHEST, GROIN, L ARM, R ARM, L LEG, R LEG, left and right being the mob's own) in a
+  column left or right of the mob's picture on screen, joined to the zone's centre by a thin line ending in a dot.
+  A zone whose centre is left of the picture's middle goes left, right of it right; of the middle zones, mouth and
+  groin go left, head, eyes and chest right. Tags in a column keep at least 30 px apart, ordered top to bottom by
+  their zone's height. The tag of the zone under the crosshair has a cyan border and text.
+- **Banner:** a small pill at the top centre of the screen, "ANATOMICAL FOCUS" and "hold V" (the bound key's name).
+- **A mob with no body zones in tg** (a basic mob, a cyborg or other silicon: tg applies their damage to the whole
+  mob, `damage_procs.dm` `apply_damage` uses `def_zone` only for body parts): a dashed light outline round its
+  picture and one tag, "WHOLE BODY" with "no aimed parts". A carbon mob drawn as one picture (a xenomorph, a larva)
+  has zones in tg but no zone map yet: nothing is drawn for it until package 6b.
+- **Not shown:** other mobs' injuries (the client is not told them), armour notes, any lock. No dimming of the view.
+
+**Package 6b (next):** a zone-painting tool and hand-painted zone maps for the xenomorph sprites (hunter, drone,
+sentinel, praetorian, queen, larva stages; standing, pouncing, lying, dead), used by this overlay and by aiming by
+look, with the server's shot table to match. Tails and similar parts are not hit areas (section 8).
+
+**Build notes.** Client only, no server or protocol change. The overlay reads the cached zone map
+(`EntityLayer.ZoneMapOf`, private today) rather than building its own. Logic that can be tested without the engine
+(the colour per pixel, the tag sides and spacing, the "whole body" decision, the key's default in each preset) goes
+in `godot/scripts/Shared/Play`. Tests: those logic tests, plus a client test that holding the key over a human gives
+the overlay for that mob and releasing removes it; a scripted playtest with screenshots of a human from the front,
+the side and with a missing arm (where the fixes PR is merged), and of a carp.

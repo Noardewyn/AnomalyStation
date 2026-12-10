@@ -3113,6 +3113,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                             PickShape standing = PickShape.StandingPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, cx + (across == 0f ? p.OffsetX : look.X), cy + p.OffsetY,
                                 (p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height) + look.Y, rect, image, raster.OriginX, raster.OriginY);
                             standing.FacesEye = p.Kind == PlacedKind.Item; // (prop_atlas.gdshaderinc: an item faces the eye)
+                            standing.OnTop = IsOnTableTop(p); // an item on a table's top is clicked over the table (PickShape.OnTop)
                             into.Add(standing);
                         }
                     }
@@ -3120,6 +3121,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             }
         }
     }
+
+    // An item lifted onto a table's top (ChunkPlanner gives it the table top as its height): the table's picture or box is not the one it is clicked over.
+    private static bool IsOnTableTop(in Placed p) => p.Kind == PlacedKind.Item && p.Height == WorldGeometry.TableTop;
 
     // One pick box per piece a model-drawn thing's instances draw (world boxes of its meshes, where they are drawn: turned, carried, copied), at least a
     // hand's thickness on each axis so that a flat plate can be aimed at. False when it has no model instance yet.
@@ -3141,6 +3145,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 PickShape shape = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, box.Position.X, -box.End.Z, box.Position.Y - floor,
                     box.End.X, -box.Position.Z, box.End.Y - floor, wall);
                 shape.Yields = true;
+                shape.OnTop = IsOnTableTop(p); // an item drawn from its model on a table's top is clicked over the table (PickShape.OnTop)
                 into.Add(shape);
             }
             any = true;

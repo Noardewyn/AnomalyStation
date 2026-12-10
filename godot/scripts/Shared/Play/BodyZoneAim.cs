@@ -45,8 +45,9 @@ public static class BodyZoneAim
     /// <summary>
     /// Package T, slice T4a: the zone map of <paramref name="root"/>'s picture in direction <paramref name="dir"/>: each body part composed once,
     /// the one drawn on top at each pixel of the untransformed icon square (slice T2's order), refined by tg's eyes, mouth and groin
-    /// (<see cref="BodyZoneMap.Build"/>). Null when the picture has no body-part pictures (a simple mob, a silicon, a xenomorph). The caller keeps
-    /// it per picture and frame.
+    /// (<see cref="BodyZoneMap.Build"/>). A body part the body lacks (a head, an arm, a leg) gets its area from its own limb picture where the body has
+    /// one of the same kind (<see cref="AbsentParts"/>): a missing part is no picture in the frame, but it is aimed at. Null when the picture has no
+    /// body-part pictures (a simple mob, a silicon, a xenomorph). The caller keeps it per picture and frame.
     /// </summary>
     public static BodyZoneMap ZoneMap(IAppearanceSource tables, AppearanceCompositor compositor, TableRef root, byte dir)
     {
@@ -67,14 +68,15 @@ public static class BodyZoneAim
                     if (onTop[x - 1 + (y - 1) * side] == AimZone.None && OpaqueAt(limb, x, y))
                         onTop[x - 1 + (y - 1) * side] = zone;
         }
-        return BodyZoneMap.Build(onTop, dir);
+        return BodyZoneMap.Build(onTop, dir, AbsentParts(tables, compositor, limbs, dir));
     }
 
     /// <summary>
     /// Package T, slice T1 (docs/ai/specs/ui-overhaul.md section 8): the hit mask of a mob built from body-part pictures, for the pick: a
     /// raster of <paramref name="picture"/>'s size and origin (the composed picture of <paramref name="root"/> in direction
     /// <paramref name="dir"/>) whose alpha is 255 on the pixels that are drawn and where <see cref="ZoneAtPixel(IAppearanceSource, AppearanceCompositor, TableRef, byte, int, int)"/> finds a body part (the
-    /// root's placement undone: a giant's or a lying body's parts reach past the icon square, a seated one's are raised), 0 elsewhere: clothes, hair, a backpack or a held item outside the body are not hit, a body part under clothes is. Null when
+    /// root's placement undone: a giant's or a lying body's parts reach past the icon square, a seated one's are raised), 0 elsewhere: clothes, hair, a backpack or a held item outside the body are not hit, a body part under clothes is. A missing part's area
+    /// (<see cref="BodyZoneMap.IsAbsent"/>) is hit too, where nothing is drawn, once the body's own parts are drawn at all. Null when
     /// the picture has no body-part pictures (a simple mob, a silicon, a xenomorph): the whole picture is hit. Each body part is composed
     /// once; the caller keeps the mask per picture.
     /// </summary>
@@ -88,15 +90,28 @@ public static class BodyZoneAim
             return null;
         Raster image = picture.Image;
         var mask = new Raster(image.Width, image.Height);
+        // the body's own parts: a drawn pixel only, so a mob drawn see-through (invisible) is not hit where its parts are
+        bool bodyDrawn = false;
         for (int fromBottom = 0; fromBottom < image.Height; fromBottom++)
             for (int col = 0; col < image.Width; col++)
             {
                 int alpha = ((image.Height - 1 - fromBottom) * image.Width + col) * 4 + 3;
-                // a drawn pixel only: a mob drawn see-through (invisible) is not hit where its parts are
                 if (image.Pixels[alpha] >= BillboardMath.PickAlpha && TrySource(back, col - picture.OriginX + 1, fromBottom - picture.OriginY + 1, out int sx, out int sy)
-                    && map.At(sx, sy) != AimZone.None)
+                    && map.At(sx, sy) != AimZone.None && !map.IsAbsent(sx, sy))
+                {
                     mask.Pixels[alpha] = 255;
+                    bodyDrawn = true;
+                }
             }
+        // a missing part has no picture, so its area is hit (as the picture would be, were the part there) only once the body is drawn at all
+        if (bodyDrawn)
+            for (int fromBottom = 0; fromBottom < image.Height; fromBottom++)
+                for (int col = 0; col < image.Width; col++)
+                {
+                    int alpha = ((image.Height - 1 - fromBottom) * image.Width + col) * 4 + 3;
+                    if (TrySource(back, col - picture.OriginX + 1, fromBottom - picture.OriginY + 1, out int sx, out int sy) && map.IsAbsent(sx, sy))
+                        mask.Pixels[alpha] = 255;
+                }
         return mask;
     }
 
@@ -126,6 +141,90 @@ public static class BodyZoneAim
 
     // A body part: a picture from one of tg's limb files whose state names a zone (an item's "screwdriver_head" is not one).
     private static AimZone LimbZone(string resource, string state) => LimbIcons.IsLimbFile(resource) ? ZoneOfState(state) : AimZone.None;
+
+    // The zones a body can lack and still be aimed at (ui-overhaul.md section 19): a missing chest is no body to aim at, so it is not one of them.
+    private static readonly AimZone[] AbsentZones = { AimZone.Head, AimZone.LeftArm, AimZone.RightArm, AimZone.LeftLeg, AimZone.RightLeg };
+
+    // DEVIATION(DVnew-1): tg's zone selector picks a lost limb's zone with no picture under the pointer; here the area is the limb picture the body's
+    // other limb of its kind would have (tg has no picture of a stump, carbon_update_icons.dm).
+    // The area of the body parts the body lacks, in the untransformed icon square (BodyZoneMap.Build's absentParts); null when none is found. A missing
+    // part's picture is the same limb file as one of its kind's present parts, in the state that part would have with its zone renamed (see AbsentPicture),
+    // placed as the icon square draws it. Where a present part is drawn it keeps the pixel: BodyZoneMap.Build fills only the pixels no present part covers.
+    private static AimZone[] AbsentParts(IAppearanceSource tables, AppearanceCompositor compositor, List<TableRef> limbs, byte dir)
+    {
+        var present = new List<(AimZone Zone, string Resource, string State)>();
+        foreach (TableRef reference in limbs)
+            if (tables.TryGetAppearance(reference, out AppearanceEntry part))
+                present.Add((LimbZone(tables.ResolveResource(part.Icon), tables.ResolveString(part.IconState)), tables.ResolveResource(part.Icon), tables.ResolveString(part.IconState)));
+        const int side = BodyZoneMap.Side;
+        AimZone[] absent = null;
+        foreach (AimZone missing in AbsentZones)
+        {
+            if (present.Exists(p => p.Zone == missing))
+                continue;
+            ComposedRaster picture = AbsentPicture(compositor, present, missing, dir);
+            if (picture == null)
+                continue;
+            absent ??= new AimZone[side * side];
+            for (int y = 1; y <= side; y++)
+                for (int x = 1; x <= side; x++)
+                    if (absent[x - 1 + (y - 1) * side] == AimZone.None && OpaqueAt(picture, x, y))
+                        absent[x - 1 + (y - 1) * side] = missing;
+        }
+        return absent;
+    }
+
+    // The picture a missing part would be drawn with, at its frame in <paramref name="dir"/> from the file of a present part that can stand in for it: a
+    // head from the chest (human_chest_m becomes human_head_m, the gender kept), an arm from the other arm, a leg from the other leg. The state must exist
+    // in the file (IIcon.TryGetState, not the default state BYOND shows for a missing one): a body built otherwise gets no picture, so no area.
+    private static ComposedRaster AbsentPicture(AppearanceCompositor compositor, List<(AimZone Zone, string Resource, string State)> present, AimZone missing, byte dir)
+    {
+        if (compositor.Library == null)
+            return null;
+        foreach ((AimZone zone, string resource, string state) in present)
+        {
+            if (!CanStandIn(zone, missing))
+                continue;
+            string name = RenameZone(state, zone, missing);
+            if (name != null && compositor.Library.TryGetIconNow(resource, out IIcon icon, out _) && icon.TryGetState(name, out IIconState frame))
+                return new ComposedRaster { Image = frame.Get(ByondDir.Index(dir, frame.Dirs), frame.FrameAt(0)), OriginX = 0, OriginY = 0 };
+        }
+        return null;
+    }
+
+    private static bool CanStandIn(AimZone present, AimZone missing) => missing switch
+    {
+        AimZone.Head => present == AimZone.Chest,
+        AimZone.LeftArm or AimZone.RightArm => present is AimZone.LeftArm or AimZone.RightArm,
+        AimZone.LeftLeg or AimZone.RightLeg => present is AimZone.LeftLeg or AimZone.RightLeg,
+        _ => false,
+    };
+
+    // The name tg's body part states give a zone ("human_" + name, with _m or _f after it for a head and a chest); null for a zone with none.
+    private static string ZoneName(AimZone zone) => zone switch
+    {
+        AimZone.Head => "head",
+        AimZone.Chest => "chest",
+        AimZone.LeftArm => "l_arm",
+        AimZone.RightArm => "r_arm",
+        AimZone.LeftLeg => "l_leg",
+        AimZone.RightLeg => "r_leg",
+        _ => null,
+    };
+
+    // The state with the zone's name swapped for the other one, the gender suffix kept: "human_l_arm" to "human_r_arm", "human_chest_m" to "human_head_m".
+    // Null when the state does not end in the zone's name ("human_l_hand" is an arm's hand, not its arm).
+    private static string RenameZone(string state, AimZone from, AimZone to)
+    {
+        string name = ZoneName(from), target = ZoneName(to);
+        if (string.IsNullOrEmpty(state) || name == null || target == null)
+            return null;
+        int stem = state.EndsWith("_m", StringComparison.Ordinal) || state.EndsWith("_f", StringComparison.Ordinal) ? state.Length - 2 : state.Length;
+        string body = state.Substring(0, stem);
+        if (!body.EndsWith("_" + name, StringComparison.Ordinal))
+            return null;
+        return body.Substring(0, body.Length - name.Length) + target + state.Substring(stem);
+    }
 
     /// <summary>
     /// D183: the limb of the HUD's health doll (<paramref name="doll"/>, tg's <c>/atom/movable/screen/healthdoll</c>, one overlay per

@@ -530,4 +530,46 @@ public class WorldPickerTests
         Assert.Equal(0.3 - PieceBoxes.MinHalfThickness, west.MinNorth, 6);
         Assert.Equal(1.85 + PieceBoxes.MinHalfThickness, west.MaxUp, 6);
     }
+
+    [Theory]
+    [InlineData(0)] // an item drawn on the map as a picture
+    [InlineData(1)] // an item somebody moved onto the table (a billboard)
+    [InlineData(2)] // an item the map draws from its model (a box)
+    public void AnItemOnATableTopTakesTheClickFromEverySide(int kind)
+    {
+        // The owner's report (#66, 2026-12-06): a table nearer the crosshair took the click from an item standing on its top, from some angles. An item on a
+        // table's top is drawn over the table (as a rack's items are), so a ray that meets the item takes the click from it.
+        double east = PickFixture.CentreOf(4), north = PickFixture.CentreOf(3), top = WorldGeometry.TableTop;
+        PickShape item;
+        if (kind == 2)
+        {
+            item = PickShape.BoxOf(40, PickSurface.StaticProp, 4, 3, 1, east - 0.2, north - 0.2, top, east + 0.2, north + 0.2, top + 0.3, 2.0);
+            item.Yields = true;
+        }
+        else
+        {
+            item = PickShape.StandingPicture(40, kind == 0 ? PickSurface.StaticProp : PickSurface.Billboard, 4, 3, 1, east, north, top,
+                SpriteRect.Of(32, 32, 0, 0).AsItem(0.5, 8), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0);
+            item.FacesEye = true;
+        }
+        item.OnTop = true; // as MapRenderer (a picture, a model) and EntityLayer (a moved item) mark an item on a table's top
+        var world = new PickFixture();
+        world.AddPiece(30, RenderKind.Table, 4, 3, 0);
+        foreach (PickShape piece in world.Static[(4, 3, 1)].Where(s => s.EntityId == 30))
+            piece.Yields = true; // as MapRenderer.CollectStatic makes a table's
+        world.AddStatic(item);
+        var picker = new WorldPicker(world);
+        int hits = 0;
+        foreach ((int ex, int ey) in new[] { (2, 3), (6, 3), (4, 1), (4, 5) })
+            foreach (double eye in new[] { 0.2, 0.6, 1.2, 1.8 })
+                foreach ((double de, double dn) in new[] { (0.0, 0.0), (0.2, 0.0), (-0.2, 0.0), (0.0, 0.2), (0.0, -0.2) })
+                {
+                    PickRay ray = PickFixture.RayTo(ex, ey, east + de, north + dn, top + 0.1, eye: eye);
+                    if (!item.TryHit(ray, WorldPicker.DefaultRange, out _, out _, out _, out _, out _, out _, out _, out _))
+                        continue;
+                    hits++;
+                    Assert.Equal(40, picker.Pick(ray, exclude: 1).Id);
+                }
+        Assert.True(hits > 0, "the item is met from some side");
+    }
 }

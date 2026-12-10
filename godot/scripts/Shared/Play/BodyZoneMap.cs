@@ -29,10 +29,20 @@ public sealed class BodyZoneMap
 
     private readonly AimZone[] _zones;
 
-    private BodyZoneMap(AimZone[] zones) => _zones = zones;
+    // The pixels whose zone is a missing body part's (no picture is drawn there), null when the body has none missing
+    private readonly bool[] _absent;
+
+    private BodyZoneMap(AimZone[] zones, bool[] absent)
+    {
+        _zones = zones;
+        _absent = absent;
+    }
 
     /// <summary>The zone at tg's (<paramref name="x"/>, <paramref name="y"/>) of the untransformed icon square; None outside it or where no body part is drawn.</summary>
     public AimZone At(int x, int y) => x >= 1 && x <= Side && y >= 1 && y <= Side ? _zones[Index(x, y)] : AimZone.None;
+
+    /// <summary>Whether the zone at (<paramref name="x"/>, <paramref name="y"/>) is a missing body part's: its area has no picture of its own.</summary>
+    public bool IsAbsent(int x, int y) => _absent != null && x >= 1 && x <= Side && y >= 1 && y <= Side && _absent[Index(x, y)];
 
     private static int Index(int x, int y) => x - 1 + (y - 1) * Side;
 
@@ -40,9 +50,11 @@ public sealed class BodyZoneMap
     /// The map of a frame (<paramref name="dir"/>, BYOND's direction) from <paramref name="onTop"/>, the body part drawn on top at each pixel (six zones,
     /// index <c>(x - 1) + (y - 1) * Side</c>). The head and the chest are where they are drawn on top. The eyes and the mouth are placed on the head (the
     /// front frame: about its middle column; the side frames: the three head pixels nearest the face's front edge on each row; from behind: none), the
-    /// groin on the chest's lowest rows, and each applies only where that part is on top.
+    /// groin on the chest's lowest rows, and each applies only where that part is on top. <paramref name="absentParts"/> (same index; None where none)
+    /// gives the area of the body parts the body lacks: it is added after those refinements, so a missing head gets no eyes and no mouth, and only where no
+    /// present part is drawn.
     /// </summary>
-    public static BodyZoneMap Build(AimZone[] onTop, byte dir)
+    public static BodyZoneMap Build(AimZone[] onTop, byte dir, AimZone[] absentParts = null)
     {
         var zones = (AimZone[])onTop.Clone();
         if (Bounds(onTop, AimZone.Head, out int left, out int right, out _, out int top))
@@ -84,7 +96,15 @@ public sealed class BodyZoneMap
                 for (int x = 1; x <= Side; x++)
                     if (onTop[Index(x, y)] == AimZone.Chest)
                         zones[Index(x, y)] = AimZone.Groin;
-        return new BodyZoneMap(zones);
+        bool[] absent = null;
+        if (absentParts != null)
+        {
+            absent = new bool[Side * Side];
+            for (int i = 0; i < zones.Length; i++)
+                if (zones[i] == AimZone.None && absentParts[i] != AimZone.None)
+                    (zones[i], absent[i]) = (absentParts[i], true);
+        }
+        return new BodyZoneMap(zones, absent);
 
         void Paint(int x, int y, AimZone zone)
         {

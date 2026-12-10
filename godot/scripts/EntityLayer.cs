@@ -379,12 +379,14 @@ public partial class EntityLayer : Node3D
             e.HasLast = true;
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
+            e.OnTable = false;
             e.LiesOnTop = false;
             if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) && (AtRest(pose, out int tx, out int ty) || RestsWhereLanded(e.Entity, pose, out tx, out ty))
                 && Rest(e.Entity.Id, tx, ty, (int)MathF.Round(pose.Z), out Vector3 rest, out bool onSlot))
             {
                 position = onSlot ? rest : new Vector3(position.X, rest.Y, position.Z);
                 e.OnSlot = onSlot;
+                e.OnTable = !onSlot; // a rest that is not a shelf is a table's top (MapRenderer.TryRest)
             }
             // DEVIATION(DV127): a body lying on a bed, a stretcher or a table lies on its top (by the tile it is drawn over, so a patient wheeled on a stretcher stays on it)
             // (a buckled one by its server tile, its bed's: drawn with the bed mid-step, the tile it is drawn over may not be the bed's yet)
@@ -2197,7 +2199,7 @@ public partial class EntityLayer : Node3D
             {
                 Vector3 at = e.Billboard.GlobalPosition;
                 PickShape picture = PickShape.StandingPicture(e.Entity.Id, surface, tx, ty, z, at.X, -at.Z, at.Y - floor, e.Billboard.Rect, e.Billboard.Raster.Image, e.Billboard.Raster.OriginX, e.Billboard.Raster.OriginY);
-                picture.OnTop = e.OnSlot; // a thing put on a rack's shelf is clicked over the rack (PickShape.OnTop)
+                picture.OnTop = e.OnSlot || e.OnTable; // a thing put on a rack's shelf or a table's top is clicked over the rack or the table (PickShape.OnTop)
                 picture.FacesEye = e.Billboard.FacesEye;
                 picture.FacesBack = e.Billboard.FacesBack;
                 picture.HitMask = e.Entity.IsMob() ? BodyMaskOf(e) : null; // package T, slice T1: a carbon is hit on its body, not its clothes or carried things
@@ -2567,6 +2569,7 @@ public partial class EntityLayer : Node3D
         public int ListIndex; // where it is in _list
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
+        public bool OnTable; // at rest on a table's top (not a shelf)
         public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
         public Entry Mount; // DV890: the mob it rides this frame (version 103), null for none
         public float RiderLift; // DV890: how far its picture is raised on its mount (metres), 0 for none

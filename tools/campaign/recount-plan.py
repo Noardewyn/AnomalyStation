@@ -79,7 +79,7 @@ for l in ntl.split('\n'):
     if hdr: hdr=False; continue
     c=[x.strip() for x in l.strip().strip('|').split('|')]
     toks=re.findall(TOK,c[0])
-    if (toks and any(t in invtext for t in toks)) or c[0] in invtext: continue
+    if (toks and any(t in invtext for t in toks)) or c[0][:80] in invtext: continue
     cl,o=ntclass(sec,c[0],c[1] if len(c)>1 else '',c[3] if len(c)>3 else '')
     if cl=='D': continue
     added.append(newrow('not-translated s%d'%sec,'',c[0][:80],cl,o,'','new since the plan: '+(c[1] if len(c)>1 else '')[:120],c[4] if len(c)>4 else ''))

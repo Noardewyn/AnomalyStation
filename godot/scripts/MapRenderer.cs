@@ -161,7 +161,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _tables = replica == null ? null : textures?.TablesOf(replica);
         // The overlays drawn as models on what they are stuck to (a C-4 charge) and those that stand in a model (a tray's plant) are left out of the pictures of
         // things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o));
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o) || IsPlumbingStub(o));
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;

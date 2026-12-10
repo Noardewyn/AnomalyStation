@@ -831,6 +831,7 @@ public partial class GameScene : Node3D
         _ownZ = pose.Z;
         _minimap.Follow(_feed, hasOwn, pose.Z, pose.X, pose.Y, _rig.Yaw, _minimapMobs ? _feed.MinimapMobs : null); // D315
         _fovOn = _rig.Mode == CameraMode.Orbit && hasOwn && !ghost && !cameraEye && _options.ThirdPersonFov;
+        StepPlumbingMarkers(pose, hasOwn && !ghost);
         // the light and the gas fog are the own level's, whatever height the camera hangs at (third person and the free camera rise above the walls, a level's height);
         // they are built at the end of _Ready, and a frame can come before
         if (_light != null)

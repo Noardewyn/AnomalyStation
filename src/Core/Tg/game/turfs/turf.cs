@@ -1,5 +1,6 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/game/turfs/turf.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -804,12 +805,18 @@ public partial class turf : atom
     // tg: code/game/turfs/turf.dm:517
     public virtual void levelupdate()
     {
+        object accessibility = underfloor_accessibility;
+        // DEVIATION(DV1310): broken tiling lying on the floor keeps what is under it shown under it (its LateInitialize sends UNDERFLOOR_VISIBLE),
+        // also through a levelupdate: tg's template load runs one after the late inits, which put the pipes back over the tiling
+        if (Dm.num(accessibility) > UNDERFLOOR_VISIBLE && Dm.each<obj_structure_broken_flooring>(this).Any(tiling => Dm.truthy(Dm.bitand(tiling.flags_1, INITIALIZED_1))
+            && (Dm.truthy(isplatingturf(this)) || Dm.truthy(tiling.always_floorplane))))
+            accessibility = UNDERFLOOR_VISIBLE;
         foreach (obj O in Dm.each<obj>(this))
         {
             if (Dm.truthy(Dm.bitand(O.flags_1, INITIALIZED_1)))
             {
                 if (Dm.truthy(O._listen_lookup?[COMSIG_OBJ_HIDE]))
-                    O._SendSignal(COMSIG_OBJ_HIDE, Dm.list(O, underfloor_accessibility));
+                    O._SendSignal(COMSIG_OBJ_HIDE, Dm.list(O, accessibility));
             }
         }
     }

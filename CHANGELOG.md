@@ -23,6 +23,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Map editor: wearing a worn tile again changes its look, and the wear tool can repair tiles; it wears every tile by default.
 - Map editor: a view gizmo in the view's corner shows the axes and the compass; click an axis to look from that side.
 - Map editor: random dirt stays put while editing and a map can turn it off; the wear tool cleans grime, re-rolls worn looks (a New look box).
+- Map editor: a new map starts with random dirt off; broken tiling stays over the pipes under it after an edit.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

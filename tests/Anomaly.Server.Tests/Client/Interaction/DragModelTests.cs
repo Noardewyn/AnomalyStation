@@ -247,10 +247,9 @@ public class DragModelTests
     public void TheDollsLimbStatesNameTheirZones(string state, AimZone zone) => Assert.Equal(zone, BodyZoneAim.DollZoneOfState(state));
 
     [Fact]
-    public void ACursorModeClickOnTheWorldIsSentOnlyWithCtrlForAPull()
+    public void ACursorModeClickOnTheWorldOrTheHudIsSent()
     {
-        // pulling (2026-10-15): in cursor mode a HUD entry's click is sent as before; a click on a world thing or cell under the pointer
-        // only with Ctrl held (tg's ctrl-click pulls it), never a plain one
+        // D369: in cursor mode a HUD entry's click and a click on the world thing or cell under the pointer are sent, with any keys held
         var model = new DragModel();
         var crate = new ClickTarget(TargetKind.Entity, 7, 0, 0, 0, 12, 20);
         var slot = new ClickTarget(TargetKind.Screen, 41, 0, 0, 0);
@@ -263,10 +262,10 @@ public class DragModelTests
 
         Assert.True(DragModel.ClickIsSent(Click(crate, ClickModifiers.Ctrl)));
         Assert.True(DragModel.ClickIsSent(Click(crate, ClickModifiers.Ctrl | ClickModifiers.Shift)));
-        Assert.False(DragModel.ClickIsSent(Click(crate, ClickModifiers.None)));
-        Assert.True(DragModel.ClickIsSent(Click(crate, ClickModifiers.None), worldClicks: true)); // through a camera eye (the AI's)
-        Assert.False(DragModel.ClickIsSent(Click(crate, ClickModifiers.Alt)));
+        Assert.True(DragModel.ClickIsSent(Click(crate, ClickModifiers.None)));
+        Assert.True(DragModel.ClickIsSent(Click(crate, ClickModifiers.Alt)));
         Assert.True(DragModel.ClickIsSent(Click(slot, ClickModifiers.None)));
         Assert.True(DragModel.ClickIsSent(Click(new ClickTarget(TargetKind.Turf, 0, 5, 6, 1, 16, 16), ClickModifiers.Ctrl)));
+        Assert.False(DragModel.ClickIsSent(default)); // a press on nothing
     }
 }

@@ -125,7 +125,7 @@ The client mirrors tg's tile reach for the crosshair only: green when the target
   turning, and a click on an entry is a `Screen` click on its id (`IHudPicker.PickScreen`: the topmost entry whose drawn
   picture has an opaque pixel at the point; a native window's cell before the HUD under it; within an entry, its listed
   `vis_contents` children first, topmost first, each on its own picture: a hit is a `Screen` click on the child, protocol.md
-  section 21.4). Tab again recaptures the mouse (D282: Esc only opens and closes the menu). A click (not a drag) on the world in cursor mode is nothing, except with the Tab inventory open, through a camera eye or as the overmind, where it clicks the world under the pointer (D369, DV917); the Pull
+  section 21.4). Tab again recaptures the mouse (D282: Esc only opens and closes the menu). A click (not a drag) on the world in cursor mode clicks the thing or cell under the pointer, with every button, as BYOND's mouse does (D369, DV917); a click on a window or the HUD stays theirs; the Pull
   key (H; Ctrl until DV422, pulling 2026-10-15) ctrl-clicks the thing or turf under the pointer (the pointer's pick) as it does the one at the
   crosshair.
 - Opening a storage shows its window without freeing the mouse; a click on the world still works in captured mode.

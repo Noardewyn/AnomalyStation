@@ -46,6 +46,9 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - The stat panel starts closed; open it with F7 and it stays as you left it.
+- In cursor mode (Tab, the inventory, an open window) a click on the world clicks what is under the pointer.
+- The wires window names each wire in its own colour, has the Attach button for a signaler and fits its rows without resizing.
+- Machine windows take the interface theme's frame, button and hover colours, as Settings does.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

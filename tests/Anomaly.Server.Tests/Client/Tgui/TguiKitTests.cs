@@ -40,14 +40,20 @@ public class TguiKitTests
     }
 
     [Fact]
-    public void WireControlsSendTheColorAndDisablePulsingACutWire()
+    public void TheWiresWindowNamesEachWireInItsColourAndFitsItsRows()
     {
-        var (_, tree, acts) = Render(Wires.Render, Json("{\"wires\":[{\"color\":\"red\",\"cut\":false},{\"color\":\"blue\",\"cut\":true}],\"status\":[\"The test light is on.\"]}"));
-        ByKey(tree, "red-pulse").OnClick();
-        ByKey(tree, "blue-cut").OnClick();
-        Assert.Equal(new[] { ("pulse", "{\"wire\":\"red\"}"), ("cut", "{\"wire\":\"blue\"}") }, acts);
-        Assert.True(ByKey(tree, "blue-pulse").Disabled);
-        Assert.Equal("Mend", ByKey(tree, "blue-cut").Text);
+        // tg Wires.tsx: each row labelled and coloured by its shown colour (spaces dropped), Cut/Mend, Pulse and Attach/Detach
+        var (context, tree, acts) = Render(Wires.Render, Json("{\"wires\":[" +
+            "{\"color\":\"crimson\",\"shownColor\":\"crimson\",\"cut\":false,\"attached\":false,\"wire\":\"\"}," +
+            "{\"color\":\"darkgreen\",\"shownColor\":\"dark green\",\"cut\":true,\"attached\":true,\"wire\":\"Power\"}],\"status\":[\"The test light is on.\"]}"));
+        ByKey(tree, "crimson-pulse").OnClick();
+        ByKey(tree, "darkgreen-cut").OnClick();
+        ByKey(tree, "darkgreen-attach").OnClick();
+        Assert.Equal(new[] { ("pulse", "{\"wire\":\"crimson\"}"), ("cut", "{\"wire\":\"darkgreen\"}"), ("attach", "{\"wire\":\"darkgreen\"}") }, acts);
+        Assert.True(ByKey(tree, "darkgreen-pulse").Disabled);
+        Assert.Equal(("Mend", "Detach", "Attach"), (ByKey(tree, "darkgreen-cut").Text, ByKey(tree, "darkgreen-attach").Text, ByKey(tree, "crimson-attach").Text));
+        Assert.Equal(("dark green (Power)", "darkgreen"), (ByKey(tree, "darkgreen").Label, ByKey(tree, "darkgreen").LabelColor));
+        Assert.Equal(125d + 24 * 2 + 23, context.WindowHeight); // one more wire or status line, one more row's height
     }
 
     private sealed class Sent

@@ -12,7 +12,8 @@ namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
 /// On a real server: a pipe tinted by the gas in its pipenet (tg's gas visual: the pipe's white gas overlay in its appearance and the colour
-/// as the entity's gas colour, protocol version 102), and the suit storage unit's wires window, whose pulse turns the UV bulb's super mode.
+/// as the entity's gas colour, protocol version 102), the suit storage unit's wires window, whose pulse turns the UV bulb's super mode, and a
+/// vending machine's window opened before its panel, kept open beside its wires window.
 /// </summary>
 public class PipeGasAndWiresGameplayTests
 {
@@ -109,5 +110,37 @@ public class PipeGasAndWiresGameplayTests
         Assert.True(alice.Session.UiAct(window.Window, "pulse", UiValue.ObjectOf(("wire", UiValue.Of(hack)))));
         w.Run(Second);
         Assert.Equal(1f, In(w, () => ssu.uv_super));
+    }
+
+    [Fact]
+    public void AVendorsWindowOpenedFirstStaysOpenBesideItsWires()
+    {
+        // tg: with the panel open a machine's hand click opens its wires (_machinery.dm:819, INTERACT_MACHINE_WIRES_IF_OPEN) and can_interact
+        // refuses its own window (_machinery.dm:691); a window opened before the panel stays open (the default ui_state checks only distance)
+        using RealHeadlessWorld w = World(15713);
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        w.Run(Second);
+        var me = (mob_living_carbon_human)w.MobOf(alice);
+        obj_machinery_vending vendor;
+        using (w.World.Enter())
+        {
+            var at = (turf)me.loc;
+            (get_area(me) as area).requires_power = FALSE;
+            vendor = Dm.@new<obj_machinery_vending_hydroseeds>(locate(at.x + 1, at.y, at.z));
+        }
+        w.Run(Second);
+        Assert.True(alice.Session.Click(vendor.dm_id, ClickButton.Left, ClickModifiers.None)); // the empty hand: the vendor's window
+        w.Run(Second);
+        Assert.Equal("Vending", Assert.Single(alice.Session.Replica.UiWindows.Tgui()).Interface);
+
+        using (w.World.Enter())
+        {
+            vendor.panel_open = TRUE;
+            Assert.True(Dm.truthy(Waiting.NoSleep(me.put_in_hands(Dm.@new<obj_item_wirecutters>(me.loc)))));
+        }
+        w.Run(Second);
+        Assert.True(alice.Session.Click(vendor.dm_id, ClickButton.Left, ClickModifiers.None)); // the wirecutters: its wires
+        w.Run(Second);
+        Assert.Equal(new[] { "Vending", "Wires" }, alice.Session.Replica.UiWindows.Tgui().Select(u => u.Interface).OrderBy(n => n, StringComparer.Ordinal));
     }
 }

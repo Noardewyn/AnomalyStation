@@ -391,6 +391,7 @@ public partial class TguiHost : Control
             palette = TguiTheme.OfPresentation(presentation);
         using var themed = TguiTheme.Use(palette);
         frame.Background.BgColor = palette.WindowBg;
+        frame.Background.BorderColor = palette.WindowBorder ?? new Color(0, 0, 0, 0.6f); // DV740: the theme's frame
         frame.Bar.AddThemeStyleboxOverride("panel", TguiRender.Flat(palette.TitleBarBg, 0));
         frame.Title.AddThemeColorOverride("font_color", palette.TitleText);
         frame.Close.AddThemeColorOverride("font_color", palette.TitleText);

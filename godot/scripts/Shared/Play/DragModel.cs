@@ -179,14 +179,10 @@ public sealed class DragModel
             : target;
 
     /// <summary>
-    /// Whether a cursor-mode press released as a click (not a drag) is sent as a click: on a HUD entry always (as before drag and drop); on a
-    /// world thing or cell under the pointer only with Ctrl held (pulling: tg's ctrl-click, <c>CtrlClickOn</c>, pulls the thing under the
-    /// pointer as it does under the crosshair). A plain click on the world in cursor mode stays nothing (the mouse is over the HUD there),
-    /// except where <paramref name="worldClicks"/> lets the pointer click the world (a camera eye, the overmind, the open Tab inventory, D369).
+    /// Whether a cursor-mode press released as a click (not a drag) is sent as a click: on a HUD entry, and on the world thing or cell under
+    /// the pointer, as BYOND's mouse clicks what is under it (D369); a press on nothing sends nothing.
     /// </summary>
-    public static bool ClickIsSent(in DragRelease release, bool worldClicks = false)
-        => release.Source.Kind == TargetKind.Screen
-            || (release.Source.IsSet && (worldClicks || (release.Modifiers & ClickModifiers.Ctrl) != 0));
+    public static bool ClickIsSent(in DragRelease release) => release.Source.IsSet;
 
     /// <summary>A drag's length in deciseconds (BYOND's <c>world.time</c> unit), 0 to 255 (a longer drag is 255).</summary>
     public static byte DragDeciseconds(double seconds)

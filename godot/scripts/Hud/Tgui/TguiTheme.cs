@@ -15,7 +15,16 @@ public static class TguiTheme
     /// theme stylesheets are not in the tg clone).
     /// </summary>
     public sealed record Palette(Color WindowBg, Color WindowBgEnd, Color TitleBarBg, Color TitleText, Color SectionBg, Color SectionRule,
-        Color Text, Color Label, Color InputBg, Color InputBorder, Color Divider, Color ButtonDefault, Color TransparentText);
+        Color Text, Color Label, Color InputBg, Color InputBorder, Color Divider, Color ButtonDefault, Color TransparentText)
+    {
+        /// <summary>DV740: an interface theme's window border (the Settings menu's frame); null: tgui's thin dark edge.</summary>
+        public Color? WindowBorder { get; init; }
+
+        /// <summary>DV740: an interface theme's button rim, framed in <see cref="ButtonHover"/> under the pointer (the Settings menu's buttons); null: tgui's plain box.</summary>
+        public Color? ButtonRim { get; init; }
+
+        public Color? ButtonHover { get; init; }
+    }
 
     public static readonly Palette Nanotrasen = new(Hex("#252525"), Hex("#1d1d1d"), Hex("#363636"), new Color(1, 1, 1, 0.75f), new Color(0, 0, 0, 0.33f),
         Hex("#4972a1"), Hex("#ffffff"), Hex("#7e90a7"), Hex("#0a0a0a"), Hex("#88bfff"), new Color(1, 1, 1, 0.1f), Hex("#3e6189"), new Color(1, 1, 1, 0.5f));
@@ -68,8 +77,11 @@ public static class TguiTheme
         InputBg = palette.Control,
         InputBorder = palette.Accent,
         Divider = palette.Disabled with { A = 0.25f },
-        ButtonDefault = palette.Control,
+        ButtonDefault = palette.Selected,
         TransparentText = palette.Text,
+        WindowBorder = palette.Border,
+        ButtonRim = palette.Border,
+        ButtonHover = palette.Accent,
     };
 
     /// <summary>The palette the controls being built or drawn use (<see cref="Use"/>); the default outside a window.</summary>

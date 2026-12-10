@@ -781,7 +781,17 @@ public static class TguiRender
                 s.SetBorderWidthAll(2);
                 s.BorderColor = TguiTheme.Named(node.StrokeColor) ?? TguiTheme.Hex(node.StrokeColor);
             }
-        Style(button, normal, hover, pressed, text, transparent ? TguiTheme.Text : text);
+        // DV740: an interface theme frames a plain button as its Settings menu does, the accent under the pointer
+        Color hoverText = transparent ? TguiTheme.Text : text;
+        if (TguiTheme.Current.ButtonRim is Color rim && TguiTheme.Current.ButtonHover is Color accent && !transparent && gradient == null && !node.Circular && node.StrokeColor == null && !node.Disabled)
+        {
+            foreach (StyleBoxFlat s in new[] { normal, hover, pressed })
+                s.SetBorderWidthAll(1);
+            normal.BorderColor = rim;
+            hover.BorderColor = pressed.BorderColor = accent;
+            hoverText = accent;
+        }
+        Style(button, normal, hover, pressed, text, hoverText);
         if (gradient != null) // tgui's style.background linear-gradient, left to right, under the button's own box
         {
             var offsets = new float[gradient.Length];

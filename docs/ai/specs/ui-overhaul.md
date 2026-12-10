@@ -2410,19 +2410,20 @@ reporter most likely meant the wheel's "Things here", which works as designed; d
 
 ### Round B (server and client): the held item's clicks in the hints, the window on start
 
-- **#57, the hints follow tg's click order with a held item.** With the export scanner in hand, a left click on a
-  crate scans it (`universal_scanner.dm:62-71`, run before the crate's own click by `base_item_interaction`,
-  `atom_tool_acts.dm:32-47`; the port already does this), but the world wheel and the prompt still list the crate's
-  own left-click entries (`HintExtras.Clicks`, DV694), which that click never reaches. Decided by the designer
-  (2026-12-10): follow tg, not "crate actions only with an empty hand". An entry for a click that the held item
-  takes first is not offered; the right click's entries stay wherever the held item's secondary use does nothing
-  (tg's right click still reaches the crate). With an empty hand nothing changes. Scope as built: the held item
-  known to take the click is the export scanner (export and price-tag modes), and the hints know what the target's
-  own `item_interaction` returns first only for targets without one of their own and for the closet family (open,
-  shut, the user inside; a large crate's own handler keeps its entries). Any other target with its own
-  `item_interaction` (an airlock, a fire alarm) keeps its entries as before this fix, even where tg's handler would
-  return nothing and let the scanner scan; reaching those means reading each tg handler, and a wrong guess would
-  hide a click that acts. Open question for the designer: widen this, or accept it.
+- **#57, with an item in hand the hints are tg's own.** With the export scanner in hand, a left click on a crate scans
+  it (`universal_scanner.dm:62-71`, reached through `base_item_interaction`, `atom_tool_acts.dm:31-47`; the port
+  already does this), but the world wheel and the prompt still offered the crate's own click entries (the generic
+  clicks of `HintExtras.Clicks`, DV694), which with an item in hand say nothing true about what the click does.
+  Decided by the designer (2026-12-10): with an item in the active hand, follow tg's screentips strictly. tg's
+  contextual lines for the held item on the target (the target's `add_context` and the held item's
+  `add_item_context`, which `HintExtras.Context` already asks) are offered as now; every other click entry that
+  DV694 adds from the item-in-hand handlers (the target's `attackby`, `item_interaction` or a tool act, the held
+  item's `interact_with_atom` or `pre_attack`, and their `_secondary` forms) is no longer offered, on the prompt or on
+  the world wheel, since tg names no line for it. A click tg names no line for still does what tg does when made.
+  Unchanged: everything with an empty hand (DV694's clicks included), the interact key's line for the empty hand
+  (`EmptyHand`), the held item's own in-hand lines (`HeldUse`, `HeldAlt`, `HeldEquips`), and the clicks that need no
+  item (the Alt, Ctrl and Ctrl+Shift clicks of the target). The scanner-only rule built first
+  (`HeldTakesLeftClick`, `TargetLetsToolThrough`) is removed, since this covers it.
 - **#6, the window starts inside the usable screen area.** A normal start leaves the 1920 x 1080 window where the
   engine puts it, so with the taskbar at the top the window's title bar sits under it. On a normal start the window
   is placed inside the screen's usable rectangle (`DisplayServer.ScreenGetUsableRect`), as `App.ProjectWindow`
@@ -2444,10 +2445,10 @@ after it is turned off.
   (an item drawn as a picture, as a moved billboard and as a model box on a table takes the click from every side;
   every table piece yields, so there is no plain-box table to test); a gameplay test on
   `RealHeadlessWorld` in which a surgeon's look at the missing arm's area selects the arm's zone on the server and
-  tg's `operation_add_limb` availability check accepts it (the incision and the attach after it are tg's and are not
-  driven), and the existing `AimedShotGameplayTests` and targeting tests unchanged.
-- Round B: a test that the context hints for a crate with the export scanner in hand hold no left-click entry of the
-  crate's and keep its right-click ones, and with an empty hand are unchanged; the window placement as a pure
+  tg's add-limb surgery then attaches a new arm through tg's own steps with the real tools, and the existing `AimedShotGameplayTests` and targeting tests unchanged.
+- Round B: gameplay tests that with an item in hand the context hints of a target hold tg's lines only (the export
+  scanner on a crate: no click entries; a beaker on a sink: tg's Fill container line; a wrench on an airlock: no
+  entry for the wrench), that the target's Alt/Ctrl clicks stay, and that with an empty hand they are unchanged; the window placement as a pure
   function of the usable rectangle and the window size (top, bottom, left taskbar; a screen smaller than the window).
 - Each round is checked in the running client (`docs/ai/specs/apps.md`'s scripted runs and screenshots).
 - No protocol change in rounds A and B. The manager writes the deviation rows and the `CHANGELOG.md` line.

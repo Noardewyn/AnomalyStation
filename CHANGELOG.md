@@ -10,6 +10,13 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - The number keys now default to tg's bottom-bar slots, with hold-and-scroll to draw from the belt and backpack; servers can still choose the belt hotbar.
+- With an item in hand, the crosshair's prompt and the wheel no longer offer a generic left or right click on what you look at; tg's own lines and named actions such as loading a gun stay.
+
+### Fixed
+
+- Looking where a lost arm, leg or head would be now aims at that limb, so a surgeon can attach a new one.
+- An item lying on a table takes the click before the table, from any side and angle.
+- The game window now opens inside the usable screen area, clear of the taskbar.
 
 ### Fixed
 

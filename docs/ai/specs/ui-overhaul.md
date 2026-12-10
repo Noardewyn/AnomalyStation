@@ -2400,12 +2400,13 @@ reporter most likely meant the wheel's "Things here", which works as designed; d
     (`ShotGeometry`, the naked body's hitbox) stays as it is, so a bullet through the empty air where an arm was
     does not hit, and the client and server mirrors stay equal (`AimedShotGameplayTests`).
   - If the missing limb's picture cannot be found (a body built otherwise), nothing changes for that body.
-- **#66, an item on a table takes the click before the table.** A table drawn as a plain box (`MapRenderer.BoxOf`)
-  can be nearer the crosshair's ray than an item standing on it, so the table takes the click and the item cannot
-  be picked up from some angles; a table drawn from its model yields (`Yields`), so it happens only sometimes.
-  BYOND gives the click to the object drawn on top, which on a table is the item: an item standing on a table top
-  (map-placed or moved there) takes the click over that table whichever is nearer along the ray, as a rack's items
-  already do (`OnTop`).
+- **#66, an item on a table takes the click before the table.** BYOND gives the click to the object drawn on top,
+  which on a table is the item. As built (the cause found by running the picker): every table piece yields
+  (`MapRenderer`, `Yields`), and the picker's second pass let a yielding table give the click only to a thing that
+  does not yield itself, a plain picture; an item drawn from a 3D model is a yielding box (`AddModelBoxes`), so from
+  low angles the table kept the click. A model box on a yielding table's tile now takes the click from the table
+  (`WorldPicker`); of two model boxes on one tile the nearer still wins. The rack-style `OnTop` marking first tried
+  for this changed nothing and is not used.
 
 ### Round B (server and client): the held item's clicks in the hints, the window on start
 
@@ -2434,9 +2435,11 @@ after it is turned off.
 
 - Round A: unit tests of the zone map with a limb removed (the missing limb's pixels give its zone, the present
   limbs' are unchanged), of a body whose missing limb's picture is unknown (unchanged), and of the pick on a table
-  (an item on a plain-box table and on a model table takes the click from every side); a gameplay test on
-  `RealHeadlessWorld` that attaches a limb by aiming at the missing limb's area (`operation_add_limb`), and the
-  existing `AimedShotGameplayTests` and targeting tests unchanged.
+  (an item drawn as a picture, as a moved billboard and as a model box on a table takes the click from every side;
+  every table piece yields, so there is no plain-box table to test); a gameplay test on
+  `RealHeadlessWorld` in which a surgeon's look at the missing arm's area selects the arm's zone on the server and
+  tg's `operation_add_limb` availability check accepts it (the incision and the attach after it are tg's and are not
+  driven), and the existing `AimedShotGameplayTests` and targeting tests unchanged.
 - Round B: a test that the context hints for a crate with the export scanner in hand hold no left-click entry of the
   crate's and keep its right-click ones, and with an empty hand are unchanged; the window placement as a pure
   function of the usable rectangle and the window size (top, bottom, left taskbar; a screen smaller than the window).

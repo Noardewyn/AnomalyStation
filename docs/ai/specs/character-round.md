@@ -185,6 +185,8 @@ DV1200-DV1209, 18780-18839, section 321.
 
 ## 4. Questions for the owner
 
+Answered by the owner on 2026-12-10 (D381): Q1 (a), Q2 (a), Q3 (a), Q4 (b), Q5 as proposed.
+
 1. **Q1. Where persistence keeps its data.** tg writes every piece as a file under `data/` (JSON; the scars as a BYOND
    `/savefile`). (a) One host folder: the existing `--persistence-saves` folder (DV220) gets tg's persistence paths mounted in
    it (the paintings, `photo_frames.json`, `photo_albums.json`, the piggy banks, trophy fish, message bottles, engravings,

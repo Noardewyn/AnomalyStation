@@ -437,4 +437,14 @@ public class SoundMixerTests
             quiet.Poll(t);
         Assert.Equal(0, heard);
     }
+
+    [Fact]
+    public void AudioDevicesRoundTripThroughTheOptionsFile()
+    {
+        var options = new PlayOptions { OutputDevice = "Speakers (Realtek(R) Audio)", InputDevice = "Headset Microphone" };
+        PlayOptions back = PlayOptions.Parse(options.ToText());
+        Assert.Equal("Speakers (Realtek(R) Audio)", back.OutputDevice);
+        Assert.Equal("Headset Microphone", back.InputDevice);
+        Assert.Equal("Default", PlayOptions.Parse("output_device=\n").OutputDevice);
+    }
 }

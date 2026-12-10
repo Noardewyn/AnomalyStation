@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Settings, Audio: pick the sound output device and the microphone used for speech to text.
 - The lipid extractor drains a well fed occupant's nutrition into meat (an emag lowers its limits), and animals bleed their own blood.
 - Achievements: tg's achievements and scores are kept between rounds, shown in the Achievements window and listed at the round end.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and the MC and Tickets tabs for admins.

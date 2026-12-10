@@ -1177,6 +1177,12 @@ public sealed class PlayOptions
     /// <summary>tg's sound_achievement preference: the sound of an achievement unlocked (<see cref="Audio.AchievementSounds.Choices"/>).</summary>
     public string AchievementSound { get; set; } = Audio.AchievementSounds.Ping;
 
+    /// <summary>The sound output device by the name Godot lists (AudioServer.GetOutputDeviceList); "Default" follows the system's.</summary>
+    public string OutputDevice { get; set; } = "Default";
+
+    /// <summary>The microphone (speech to text) by the name Godot lists (AudioServer.GetInputDeviceList); "Default" follows the system's.</summary>
+    public string InputDevice { get; set; } = "Default";
+
     /// <summary>D296: the area reverb (tg's sound_environment) on.</summary>
     public bool Reverb { get; set; } = true;
 
@@ -1748,6 +1754,8 @@ public sealed class PlayOptions
         sb.Append("ship_hum_volume=").Append(ShipHumVolumePercent.ToString(c)).Append('\n');
         sb.Append("ooc_ping_volume=").Append(OocPingVolumePercent.ToString(c)).Append('\n');
         sb.Append("achievement_sound=").Append(AchievementSound).Append('\n');
+        sb.Append("output_device=").Append(OutputDevice).Append('\n');
+        sb.Append("input_device=").Append(InputDevice).Append('\n');
         sb.Append("reverb=").Append(Reverb ? "true" : "false").Append('\n');
         sb.Append("text_to_speech=").Append(TextToSpeech ? "true" : "false").Append('\n');
         sb.Append("speech_volume=").Append(SpeechVolumePercent.ToString(c)).Append('\n');
@@ -2068,6 +2076,12 @@ public sealed class PlayOptions
                 }
                 problem = "expected " + string.Join(", ", Audio.AchievementSounds.Choices);
                 return false;
+            case "output_device":
+                (OutputDevice, problem) = (value.Length > 0 ? value : "Default", null);
+                return true;
+            case "input_device":
+                (InputDevice, problem) = (value.Length > 0 ? value : "Default", null);
+                return true;
             case "reverb":
                 return TryBool(value, v => Reverb = v, out problem);
             case "text_to_speech":

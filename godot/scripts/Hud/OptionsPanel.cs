@@ -248,6 +248,10 @@ public partial class OptionsPanel : PanelContainer
             AchievementSoundTested?.Invoke(options.AchievementSound);
         });
         volume.AddChild(Row("Achievement sound", achievement));
+        audio.AddChild(Heading(I18n.T("Devices")));
+        VBoxContainer devices = Framed(audio);
+        devices.AddChild(Row("Output device", Devices(AudioServer.GetOutputDeviceList(), options.OutputDevice, v => options.OutputDevice = v)));
+        devices.AddChild(Row("Microphone (speech to text)", Devices(AudioServer.GetInputDeviceList(), options.InputDevice, v => options.InputDevice = v)));
 
         // D307: both are off until the player turns them on; turning one on downloads its model
         VBoxContainer speech = Tab(tabs, "TTS/STT");
@@ -688,6 +692,17 @@ public partial class OptionsPanel : PanelContainer
         pick.Selected = Math.Max(0, Array.FindIndex(choices, c => c.Value == value));
         pick.ItemSelected += index => Apply(() => set(choices[(int)index].Value));
         return Row(text, pick);
+    }
+
+    // shortcut: the devices plugged in when the window is built; a device plugged in later shows after a restart
+    private OptionButton Devices(string[] names, string value, Action<string> set)
+    {
+        var pick = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        foreach (string name in names)
+            pick.AddItem(name);
+        pick.Selected = Math.Max(0, Array.IndexOf(names, value));
+        pick.ItemSelected += index => Apply(() => set(names[(int)index]));
+        return pick;
     }
 
     // Godot lists no monitor modes, so the common ones that fit the monitor (the owner, 2026-10-30)

@@ -146,7 +146,7 @@ public static class BodyZoneAim
     // The zones a body can lack and still be aimed at (ui-overhaul.md section 19): a missing chest is no body to aim at, so it is not one of them.
     private static readonly AimZone[] AbsentZones = { AimZone.Head, AimZone.LeftArm, AimZone.RightArm, AimZone.LeftLeg, AimZone.RightLeg };
 
-    // DEVIATION(DVnew-1): tg's zone selector picks a lost limb's zone with no picture under the pointer; here the area is the limb picture the body's
+    // DEVIATION(DV1078): tg's zone selector picks a lost limb's zone with no picture under the pointer; here the area is the limb picture the body's
     // other limb of its kind would have, or with none left the one of the chest's or head's file (tg has no picture of a stump, carbon_update_icons.dm).
     // The area of the body parts the body lacks, in the untransformed icon square (BodyZoneMap.Build's absentParts); null when none is found. A missing
     // part's picture is in the same limb file as a present part (its kind's first, see AbsentPicture), in the state that part would have with its zone

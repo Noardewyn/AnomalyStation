@@ -7,6 +7,16 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Changed
+
+- With an item in hand, the crosshair's prompt and the wheel offer only tg's own lines for it, no longer a generic left or right click.
+
+### Fixed
+
+- Looking where a lost arm, leg or head would be now aims at that limb, so a surgeon can attach a new one.
+- An item lying on a table takes the click before the table, from any side and angle.
+- The game window now opens inside the usable screen area, clear of the taskbar.
+
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol

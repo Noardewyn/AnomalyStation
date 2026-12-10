@@ -131,10 +131,10 @@ public partial class datum_outfit_job : datum_outfit
             holder = Dm.text("[]", uniform);
         uniform = text2path(holder) as Type;
 
-        // var/client/client = GLOB.directory[ckey(H.mind?.key)]; if(client?.is_veteran() &&
-        // client?.prefs.read_preference(/datum/preference/toggle/playtime_reward_cloak)) neck = ... (:388-391): the
-        // veteran's playtime reward cloak reads the playtime tracking and the preferences (M10).
-        Dm.Deferred("code/modules/jobs/job_types/_job.dm:388", "pre_equip: the veteran's playtime reward cloak (playtime and preferences, M10+)");
+        client client = GLOB.directory[ckey(H.mind?.key)] as client;
+
+        if (Dm.truthy(client?.is_veteran()) && Dm.truthy(client?.prefs.read_preference(typeof(datum_preference_toggle_playtime_reward_cloak))))
+            neck = typeof(obj_item_clothing_neck_cloak_skill_reward_playing);
     }
 
     // tg: code/modules/jobs/job_types/_job.dm:450

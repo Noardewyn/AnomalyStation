@@ -882,6 +882,9 @@ dye: a greyscale model tinted at run time).
   `moth_*`, `moth_wings.dmi` `m_moth_wings_<style>_FRONT/BEHIND`, `moth_antennae.dmi`, `moth_markings.dmi`): the fuzzy head, chest and
   limbs with their body markings, the large **wings** (about 25 styles, including the burnt-off one, opening and closing for the flap)
   and the feathery **antennae**; the wings are the part that matters in 3D (they show the drift in zero gravity). Meanwhile tg's sprites.
+- **Peg limbs** (A3, `surgery/bodyparts/ghetto_parts.dm`, `icons/mob/human/species/ghetto.dmi` states `peg_l_arm`, `peg_r_arm`,
+  `peg_l_leg`, `peg_r_leg`): the wooden peg arms and legs a player makes from planks and fits by hand, worn in place of the body's
+  limb (rough unpainted wood, one model per side) and lying as items when not worn. Meanwhile tg's sprites.
 - **Plasmaman body and envirosuits** (gaps SP2a, `species_parts/plasmaman_bodyparts.dm`, `icons/mob/human/species/plasmaman/bodyparts.dmi`;
   `icons/mob/clothing/under/plasmaman.dmi`, `icons/mob/clothing/head/plasmaman_head.dmi`): the skeleton's bones, one **envirosuit** and
   one **helmet** per job (with the welding visor, the torch light and the crayon smile overlay) and the envirogloves. Meanwhile tg's sprites.

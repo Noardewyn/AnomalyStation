@@ -9,9 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Syndicate package A2 (D316): the entries' procs (the entries and their categories are the generated var blocks). The telecomms and
-// power blackouts' spawn_item (force_event of the round events, not ported) are not translated, so both stay hidden (DV343;
-// not-translated.md section 131).
+// The entries' procs (the entries and their categories are the generated var blocks).
 
 // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:60
 public partial class datum_uplink_item_stealthy_tools_emplight : datum_uplink_item_stealthy_tools
@@ -22,5 +20,27 @@ public partial class datum_uplink_item_stealthy_tools_emplight : datum_uplink_it
         await base.New(__extra);
         if (HAS_TRAIT(SSstation, STATION_TRAIT_CYBERNETIC_REVOLUTION))
             cost *= 3;
+    }
+}
+
+// tg: code/modules/uplink/uplink_items/stealthy_tools.dm:114
+public partial class datum_uplink_item_stealthy_tools_telecomm_blackout : datum_uplink_item_stealthy_tools
+{
+    // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:124
+    public override async DmTask<object> spawn_item(object spawn_path = null, mob user = null, datum_uplink_handler uplink_handler = null, atom_movable source = null)
+    {
+        await force_event(typeof(datum_round_event_control_communications_blackout), "a syndicate virus");
+        return source; //For log icon
+    }
+}
+
+// tg: code/modules/uplink/uplink_items/stealthy_tools.dm:128
+public partial class datum_uplink_item_stealthy_tools_blackout : datum_uplink_item_stealthy_tools
+{
+    // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:138
+    public override async DmTask<object> spawn_item(object spawn_path = null, mob user = null, datum_uplink_handler uplink_handler = null, atom_movable source = null)
+    {
+        await force_event(typeof(datum_round_event_control_grid_check), "a syndicate virus");
+        return source; //For log icon
     }
 }

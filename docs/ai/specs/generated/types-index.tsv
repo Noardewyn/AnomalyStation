@@ -10885,7 +10885,7 @@ proc	/datum/numbered_display	New	code/datums/numbered_display.dm:6	sample,_numbe
 type	/datum/outfit	/datum	code/datums/outfit.dm:18	base	datum_outfit	1	0
 proc	/datum/outfit	pre_equip	code/datums/outfit.dm:143	user,visuals_only	yes	full	proc root
 proc	/datum/outfit	post_equip	code/datums/outfit.dm:158	user,visuals_only	yes	full	proc root
-proc	/datum/outfit	equip	code/datums/outfit.dm:178	user,visuals_only	yes	partial	proc root
+proc	/datum/outfit	equip	code/datums/outfit.dm:178	user,visuals_only	yes	full	proc root
 proc	/datum/outfit	apply_fingerprints	code/datums/outfit.dm:314	user	yes	full	proc root
 proc	/datum/outfit	get_chameleon_disguise_info	code/datums/outfit.dm:356		yes	full	proc root
 proc	/datum/outfit	get_types_to_preload	code/datums/outfit.dm:365		yes	full	proc root
@@ -28240,9 +28240,9 @@ type	/datum/preference/toggle/particle_weather	/datum/preference/toggle	code/mod
 proc	/datum/preference/toggle/particle_weather	apply_to_client	code/modules/client/preferences/particle_weather.dm:7	client,value	no	-	proc
 type	/datum/preference/toggle/persistent_scars	/datum/preference/toggle	code/modules/client/preferences/persistent_scars.dm:2	inert	datum_preference_toggle_persistent_scars	0	0
 proc	/datum/preference/toggle/persistent_scars	apply_to_human	code/modules/client/preferences/persistent_scars.dm:7	target,value,preferences	no	-	proc
-type	/datum/preference/toggle/playtime_reward_cloak	/datum/preference/toggle	code/modules/client/preferences/playtime_reward_cloak.dm:5	inert	datum_preference_toggle_playtime_reward_cloak	0	0
-proc	/datum/preference/toggle/playtime_reward_cloak	is_accessible	code/modules/client/preferences/playtime_reward_cloak.dm:9	preferences	no	-	proc
-proc	/datum/preference/toggle/playtime_reward_cloak	apply_to_human	code/modules/client/preferences/playtime_reward_cloak.dm:15	target,value,preferences	no	-	proc
+type	/datum/preference/toggle/playtime_reward_cloak	/datum/preference/toggle	code/modules/client/preferences/playtime_reward_cloak.dm:5	live	datum_preference_toggle_playtime_reward_cloak	1	0
+proc	/datum/preference/toggle/playtime_reward_cloak	is_accessible	code/modules/client/preferences/playtime_reward_cloak.dm:9	preferences	yes	full	proc
+proc	/datum/preference/toggle/playtime_reward_cloak	apply_to_human	code/modules/client/preferences/playtime_reward_cloak.dm:15	target,value,preferences	yes	full	proc
 type	/datum/preference/toggle/random_hardcore	/datum/preference/toggle	code/modules/client/preferences/random.dm:21	live	datum_preference_toggle_random_hardcore	1	0
 proc	/datum/preference/toggle/random_hardcore	apply_to_human	code/modules/client/preferences/random.dm:27	target,value,preferences	yes	full	proc
 proc	/datum/preference/toggle/random_hardcore	is_accessible	code/modules/client/preferences/random.dm:30	preferences	yes	full	proc
@@ -28675,7 +28675,7 @@ proc	/datum/antagonist/brother	on_mob_successful_flashed_mob	code/modules/antago
 proc	/datum/antagonist/brother	antag_panel_data	code/modules/antagonists/brother/brother.dm:122		yes	full	proc
 proc	/datum/antagonist/brother	get_admin_commands	code/modules/antagonists/brother/brother.dm:125		yes	full	proc
 proc	/datum/antagonist/brother	update_recruitments_remaining	code/modules/antagonists/brother/brother.dm:130	admin	yes	full	proc root
-proc	/datum/antagonist/brother	get_preview_icon	code/modules/antagonists/brother/brother.dm:136		yes	deferred	proc
+proc	/datum/antagonist/brother	get_preview_icon	code/modules/antagonists/brother/brother.dm:136		yes	full	proc
 proc	/datum/antagonist/brother	get_brother_names	code/modules/antagonists/brother/brother.dm:168		yes	full	proc root
 proc	/datum/antagonist/brother	greet	code/modules/antagonists/brother/brother.dm:183		yes	full	proc
 proc	/datum/antagonist/brother	finalize_brother	code/modules/antagonists/brother/brother.dm:187		yes	full	proc root
@@ -48787,10 +48787,10 @@ type	/datum/uplink_item/stealthy_tools/jammer	/datum/uplink_item/stealthy_tools	
 type	/datum/uplink_item/stealthy_tools/smugglersatchel	/datum/uplink_item/stealthy_tools	code/modules/uplink/uplink_items/stealthy_tools.dm:89	live	datum_uplink_item_stealthy_tools_smugglersatchel	0	0
 type	/datum/uplink_item/stealthy_tools/mail_counterfeit	/datum/uplink_item/stealthy_tools	code/modules/uplink/uplink_items/stealthy_tools.dm:98	live	datum_uplink_item_stealthy_tools_mail_counterfeit	0	0
 type	/datum/uplink_item/stealthy_tools/forensics_spofer	/datum/uplink_item/stealthy_tools	code/modules/uplink/uplink_items/stealthy_tools.dm:108	live	datum_uplink_item_stealthy_tools_forensics_spofer	0	0
-type	/datum/uplink_item/stealthy_tools/telecomm_blackout	/datum/uplink_item/stealthy_tools	code/modules/uplink/uplink_items/stealthy_tools.dm:115	inert	datum_uplink_item_stealthy_tools_telecomm_blackout	0	0
-proc	/datum/uplink_item/stealthy_tools/telecomm_blackout	spawn_item	code/modules/uplink/uplink_items/stealthy_tools.dm:124	spawn_path,user,uplink_handler,source	no	-	proc
-type	/datum/uplink_item/stealthy_tools/blackout	/datum/uplink_item/stealthy_tools	code/modules/uplink/uplink_items/stealthy_tools.dm:129	inert	datum_uplink_item_stealthy_tools_blackout	0	0
-proc	/datum/uplink_item/stealthy_tools/blackout	spawn_item	code/modules/uplink/uplink_items/stealthy_tools.dm:138	spawn_path,user,uplink_handler,source	no	-	proc
+type	/datum/uplink_item/stealthy_tools/telecomm_blackout	/datum/uplink_item/stealthy_tools	code/modules/uplink/uplink_items/stealthy_tools.dm:115	live	datum_uplink_item_stealthy_tools_telecomm_blackout	1	0
+proc	/datum/uplink_item/stealthy_tools/telecomm_blackout	spawn_item	code/modules/uplink/uplink_items/stealthy_tools.dm:124	spawn_path,user,uplink_handler,source	yes	full	proc
+type	/datum/uplink_item/stealthy_tools/blackout	/datum/uplink_item/stealthy_tools	code/modules/uplink/uplink_items/stealthy_tools.dm:129	live	datum_uplink_item_stealthy_tools_blackout	1	0
+proc	/datum/uplink_item/stealthy_tools/blackout	spawn_item	code/modules/uplink/uplink_items/stealthy_tools.dm:138	spawn_path,user,uplink_handler,source	yes	full	proc
 type	/datum/uplink_item/contractor	/datum/uplink_item	code/modules/uplink/uplink_items/contractor.dm:25	live	datum_uplink_item_contractor	1	0
 proc	/datum/uplink_item/contractor	can_be_bought	code/modules/uplink/uplink_items/contractor.dm:30	uplink_handler	yes	full	proc
 type	/datum/uplink_item/contractor/reroll	/datum/uplink_item/contractor	code/modules/uplink/uplink_items/contractor.dm:36	live	datum_uplink_item_contractor_reroll	1	0
@@ -48871,8 +48871,8 @@ type	/datum/uplink_item/implants/nuclear/antistun	/datum/uplink_item/implants/nu
 type	/datum/uplink_item/role_restricted	/datum/uplink_item	code/modules/uplink/uplink_items/job.dm:6	live	datum_uplink_item_role_restricted	0	0
 type	/datum/uplink_item/role_restricted/haunted_magic_eightball	/datum/uplink_item/role_restricted	code/modules/uplink/uplink_items/job.dm:10	live	datum_uplink_item_role_restricted_haunted_magic_eightball	0	0
 type	/datum/uplink_item/role_restricted/mail_counterfeit_kit	/datum/uplink_item/role_restricted	code/modules/uplink/uplink_items/job.dm:20	live	datum_uplink_item_role_restricted_mail_counterfeit_kit	0	0
-type	/datum/uplink_item/role_restricted/bureaucratic_error	/datum/uplink_item/role_restricted	code/modules/uplink/uplink_items/job.dm:32	inert	datum_uplink_item_role_restricted_bureaucratic_error	0	0
-proc	/datum/uplink_item/role_restricted/bureaucratic_error	spawn_item	code/modules/uplink/uplink_items/job.dm:41	spawn_path,user,uplink_handler,source	no	-	proc
+type	/datum/uplink_item/role_restricted/bureaucratic_error	/datum/uplink_item/role_restricted	code/modules/uplink/uplink_items/job.dm:32	live	datum_uplink_item_role_restricted_bureaucratic_error	1	0
+proc	/datum/uplink_item/role_restricted/bureaucratic_error	spawn_item	code/modules/uplink/uplink_items/job.dm:41	spawn_path,user,uplink_handler,source	yes	full	proc
 type	/datum/uplink_item/role_restricted/clumsinessinjector	/datum/uplink_item/role_restricted	code/modules/uplink/uplink_items/job.dm:46	live	datum_uplink_item_role_restricted_clumsinessinjector	0	0
 type	/datum/uplink_item/role_restricted/ancient_jumpsuit	/datum/uplink_item/role_restricted	code/modules/uplink/uplink_items/job.dm:55	live	datum_uplink_item_role_restricted_ancient_jumpsuit	0	0
 type	/datum/uplink_item/role_restricted/oldtoolboxclean	/datum/uplink_item/role_restricted	code/modules/uplink/uplink_items/job.dm:63	live	datum_uplink_item_role_restricted_oldtoolboxclean	0	0
@@ -67019,8 +67019,8 @@ proc	/obj/item/bodypart/leg/left	clear_ownership	code/modules/surgery/bodyparts/
 proc	/obj/item/bodypart/leg/left	on_owner_paralysis_gain	code/modules/surgery/bodyparts/default_parts.dm:495	source	yes	full	proc root
 proc	/obj/item/bodypart/leg/left	on_owner_paralysis_loss	code/modules/surgery/bodyparts/default_parts.dm:502	source	yes	full	proc root
 type	/obj/item/bodypart/leg/left/alien	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/alien_parts.dm:96	live	obj_item_bodypart_leg_left_alien	0	0
-type	/obj/item/bodypart/leg/left/ghetto	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/ghetto_parts.dm:54	inert	obj_item_bodypart_leg_left_ghetto	0	0
-proc	/obj/item/bodypart/leg/left/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:73	mapload	no	-	proc
+type	/obj/item/bodypart/leg/left/ghetto	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/ghetto_parts.dm:54	live	obj_item_bodypart_leg_left_ghetto	1	0
+proc	/obj/item/bodypart/leg/left/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:73	mapload	yes	full	proc
 type	/obj/item/bodypart/leg/left/robot	/obj/item/bodypart/leg/left	code/modules/surgery/bodyparts/robot_bodyparts.dm:98	live	obj_item_bodypart_leg_left_robot	1	0
 proc	/obj/item/bodypart/leg/left/robot	generate_icon_key	code/modules/surgery/bodyparts/robot_bodyparts.dm:135		yes	full	proc
 proc	/obj/item/bodypart/leg/left/robot	emp_effect	code/modules/surgery/bodyparts/robot_bodyparts.dm:140	severity,protection	yes	full	proc
@@ -67058,8 +67058,8 @@ proc	/obj/item/bodypart/leg/right	clear_ownership	code/modules/surgery/bodyparts
 proc	/obj/item/bodypart/leg/right	on_owner_paralysis_gain	code/modules/surgery/bodyparts/default_parts.dm:542	source	yes	full	proc root
 proc	/obj/item/bodypart/leg/right	on_owner_paralysis_loss	code/modules/surgery/bodyparts/default_parts.dm:549	source	yes	full	proc root
 type	/obj/item/bodypart/leg/right/alien	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/alien_parts.dm:112	live	obj_item_bodypart_leg_right_alien	0	0
-type	/obj/item/bodypart/leg/right/ghetto	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/ghetto_parts.dm:78	inert	obj_item_bodypart_leg_right_ghetto	0	0
-proc	/obj/item/bodypart/leg/right/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:97	mapload	no	-	proc
+type	/obj/item/bodypart/leg/right/ghetto	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/ghetto_parts.dm:78	live	obj_item_bodypart_leg_right_ghetto	1	0
+proc	/obj/item/bodypart/leg/right/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:97	mapload	yes	full	proc
 type	/obj/item/bodypart/leg/right/robot	/obj/item/bodypart/leg/right	code/modules/surgery/bodyparts/robot_bodyparts.dm:155	live	obj_item_bodypart_leg_right_robot	1	0
 proc	/obj/item/bodypart/leg/right/robot	generate_icon_key	code/modules/surgery/bodyparts/robot_bodyparts.dm:192		yes	full	proc
 proc	/obj/item/bodypart/leg/right/robot	emp_effect	code/modules/surgery/bodyparts/robot_bodyparts.dm:197	severity,protection	yes	full	proc
@@ -67167,8 +67167,8 @@ proc	/obj/item/bodypart/arm/left	clear_ownership	code/modules/surgery/bodyparts/
 proc	/obj/item/bodypart/arm/left	on_owner_paralysis_gain	code/modules/surgery/bodyparts/default_parts.dm:307	source	yes	full	proc root
 proc	/obj/item/bodypart/arm/left	on_owner_paralysis_loss	code/modules/surgery/bodyparts/default_parts.dm:314	source	yes	full	proc root
 type	/obj/item/bodypart/arm/left/alien	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/alien_parts.dm:62	live	obj_item_bodypart_arm_left_alien	0	0
-type	/obj/item/bodypart/arm/left/ghetto	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/ghetto_parts.dm:2	inert	obj_item_bodypart_arm_left_ghetto	0	0
-proc	/obj/item/bodypart/arm/left/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:23	mapload	no	-	proc
+type	/obj/item/bodypart/arm/left/ghetto	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/ghetto_parts.dm:2	live	obj_item_bodypart_arm_left_ghetto	1	0
+proc	/obj/item/bodypart/arm/left/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:23	mapload	yes	full	proc
 type	/obj/item/bodypart/arm/left/robot	/obj/item/bodypart/arm/left	code/modules/surgery/bodyparts/robot_bodyparts.dm:15	live	obj_item_bodypart_arm_left_robot	1	1
 proc	/obj/item/bodypart/arm/left/robot	generate_icon_key	code/modules/surgery/bodyparts/robot_bodyparts.dm:50		yes	full	proc
 type	/obj/item/bodypart/arm/left/robot/surplus	/obj/item/bodypart/arm/left/robot	code/modules/surgery/bodyparts/robot_bodyparts.dm:508	live	obj_item_bodypart_arm_left_robot_surplus	0	0
@@ -67209,8 +67209,8 @@ proc	/obj/item/bodypart/arm/right	clear_ownership	code/modules/surgery/bodyparts
 proc	/obj/item/bodypart/arm/right	on_owner_paralysis_gain	code/modules/surgery/bodyparts/default_parts.dm:355	source	yes	full	proc root
 proc	/obj/item/bodypart/arm/right	on_owner_paralysis_loss	code/modules/surgery/bodyparts/default_parts.dm:362	source	yes	full	proc root
 type	/obj/item/bodypart/arm/right/alien	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/alien_parts.dm:79	live	obj_item_bodypart_arm_right_alien	0	0
-type	/obj/item/bodypart/arm/right/ghetto	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/ghetto_parts.dm:28	inert	obj_item_bodypart_arm_right_ghetto	0	0
-proc	/obj/item/bodypart/arm/right/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:49	mapload	no	-	proc
+type	/obj/item/bodypart/arm/right/ghetto	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/ghetto_parts.dm:28	live	obj_item_bodypart_arm_right_ghetto	1	0
+proc	/obj/item/bodypart/arm/right/ghetto	Initialize	code/modules/surgery/bodyparts/ghetto_parts.dm:49	mapload	yes	full	proc
 type	/obj/item/bodypart/arm/right/robot	/obj/item/bodypart/arm/right	code/modules/surgery/bodyparts/robot_bodyparts.dm:56	live	obj_item_bodypart_arm_right_robot	1	1
 proc	/obj/item/bodypart/arm/right/robot	generate_icon_key	code/modules/surgery/bodyparts/robot_bodyparts.dm:92		yes	full	proc
 type	/obj/item/bodypart/arm/right/robot/surplus	/obj/item/bodypart/arm/right/robot	code/modules/surgery/bodyparts/robot_bodyparts.dm:523	live	obj_item_bodypart_arm_right_robot_surplus	0	0

@@ -1929,9 +1929,9 @@ public partial class datum_uplink_item_stealthy_tools_forensics_spofer : datum_u
     }
 }
 
-// tg: code/modules/uplink/uplink_items/stealthy_tools.dm:115
-[DmPath("/datum/uplink_item/stealthy_tools/telecomm_blackout"), DmGeneratedOnly, DmInert]
-public partial class datum_uplink_item_stealthy_tools_telecomm_blackout : datum_uplink_item_stealthy_tools
+// tg: code/modules/uplink/uplink_items/stealthy_tools.dm:115 (the var block of a hand-written class)
+[DmPath("/datum/uplink_item/stealthy_tools/telecomm_blackout")]
+public partial class datum_uplink_item_stealthy_tools_telecomm_blackout
 {
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:115
     public datum_uplink_item_stealthy_tools_telecomm_blackout()
@@ -1947,9 +1947,9 @@ public partial class datum_uplink_item_stealthy_tools_telecomm_blackout : datum_
     }
 }
 
-// tg: code/modules/uplink/uplink_items/stealthy_tools.dm:129
-[DmPath("/datum/uplink_item/stealthy_tools/blackout"), DmGeneratedOnly, DmInert]
-public partial class datum_uplink_item_stealthy_tools_blackout : datum_uplink_item_stealthy_tools
+// tg: code/modules/uplink/uplink_items/stealthy_tools.dm:129 (the var block of a hand-written class)
+[DmPath("/datum/uplink_item/stealthy_tools/blackout")]
+public partial class datum_uplink_item_stealthy_tools_blackout
 {
     // tg: code/modules/uplink/uplink_items/stealthy_tools.dm:129
     public datum_uplink_item_stealthy_tools_blackout()
@@ -3086,9 +3086,9 @@ public partial class datum_uplink_item_role_restricted_mail_counterfeit_kit : da
     }
 }
 
-// tg: code/modules/uplink/uplink_items/job.dm:32
-[DmPath("/datum/uplink_item/role_restricted/bureaucratic_error"), DmGeneratedOnly, DmInert]
-public partial class datum_uplink_item_role_restricted_bureaucratic_error : datum_uplink_item_role_restricted
+// tg: code/modules/uplink/uplink_items/job.dm:32 (the var block of a hand-written class)
+[DmPath("/datum/uplink_item/role_restricted/bureaucratic_error")]
+public partial class datum_uplink_item_role_restricted_bureaucratic_error
 {
     // tg: code/modules/uplink/uplink_items/job.dm:32
     public datum_uplink_item_role_restricted_bureaucratic_error()

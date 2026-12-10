@@ -211,8 +211,36 @@ public partial class datum_antagonist_brother : datum_antagonist
     // tg: code/modules/antagonists/brother/brother.dm:136
     public override async DmTask<object> get_preview_icon()
     {
-        Dm.Deferred("code/modules/antagonists/brother/brother.dm:136", "get_preview_icon: the ethereal and moth dummies (the species are not live); the lobby shows no Blood Brother picture until they are");
-        return null;
+        var brother1 = Dm.@new<mob_living_carbon_human_dummy_consistent>();
+        var brother2 = Dm.@new<mob_living_carbon_human_dummy_consistent>();
+
+        brother1.dna.features[FEATURE_MUTANT_COLOR] = GLOB.color_list_ethereal["Faint Red"];
+        brother1.set_species(typeof(datum_species_ethereal));
+
+        brother2.dna.features[FEATURE_MOTH_ANTENNAE] = "Plain";
+        brother2.dna.features[FEATURE_MOTH_MARKINGS] = "None";
+        brother2.dna.features[FEATURE_MOTH_WINGS] = "Plain";
+        brother2.set_species(typeof(datum_species_moth));
+
+        icon brother1_icon = await render_preview_outfit(typeof(datum_outfit_job_quartermaster), brother1) as icon;
+        icon brother1_blood_icon = Dm.icon(Dm.resource("icons/effects/blood.dmi"), "maskblood"); // uni_icon(...)
+        brother1_blood_icon.Blend(BLOOD_COLOR_RED, ICON_MULTIPLY); // blend_color
+        brother1_icon.Blend(brother1_blood_icon, ICON_OVERLAY); // blend_icon
+        brother1_icon.Shift(WEST, 8);
+
+        icon brother2_icon = await render_preview_outfit(typeof(datum_outfit_job_scientist_consistent), brother2) as icon;
+        icon brother2_blood_icon = Dm.icon(Dm.resource("icons/effects/blood.dmi"), "uniformblood");
+        brother2_blood_icon.Blend(BLOOD_COLOR_RED, ICON_MULTIPLY);
+        brother2_icon.Blend(brother2_blood_icon, ICON_OVERLAY);
+        brother2_icon.Shift(EAST, 8);
+
+        icon final_icon = brother1_icon;
+        final_icon.Blend(brother2_icon, ICON_OVERLAY);
+
+        qdel(brother1);
+        qdel(brother2);
+
+        return finish_preview_icon(final_icon);
     }
 
     // tg: code/modules/antagonists/brother/brother.dm:168

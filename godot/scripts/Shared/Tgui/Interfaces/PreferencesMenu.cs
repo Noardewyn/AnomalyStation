@@ -588,6 +588,7 @@ public static class PreferencesMenu
         ["hair_gradient"] = "Hair gradient",
         ["hair_gradient_color"] = "Hair gradient color",
         ["underwear_color"] = "Underwear color",
+        ["playtime_reward_cloak"] = "Don gamer cloak", // playtime_reward_cloak.tsx, CheckboxInput
         ["prefered_security_department"] = "Security department",
         ["prisoner_crime"] = "Prisoner crime",
         ["random_body"] = "Random body",
@@ -597,6 +598,12 @@ public static class PreferencesMenu
         ["tts_voice"] = "Voice", // D307: tts_voice.tsx
         ["tts_voice_pitch"] = "Voice Pitch Adjustment",
         ["uplink_loc"] = "Uplink Spawn Location", // syndicate A2: uplink_loc.tsx, FeatureDropdownInput
+    };
+
+    // the features' descriptions, the tooltip of their label (character_preferences/*.tsx)
+    private static readonly Dictionary<string, string> FeatureDescriptions = new(StringComparer.Ordinal)
+    {
+        ["playtime_reward_cloak"] = "Your reward for playing 5k+ hours. Don a fancy cloak only wearable by fellow super-veterans.",
     };
 
     private static bool IsColorFeature(string key) => key is "eye_color" or "facial_hair_color" or "facial_hair_gradient_color" or "hair_color"
@@ -729,7 +736,10 @@ public static class PreferencesMenu
                     new UiNode(UiKind.StackItem) { Key = "random" }.With(RandomizationButton(featureId, randomSetting, v => SetRandomization(c, featureId, v))),
                     new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(input))
                 : input;
-            list.With(new UiNode(UiKind.LabeledItem) { Key = preference.Key, Label = name }.With(row));
+            var item = new UiNode(UiKind.LabeledItem) { Key = preference.Key, Label = name };
+            if (FeatureDescriptions.TryGetValue(featureId, out string description)) // LabeledList.Item's tooltip
+                item.LabelNode = new UiNode(UiKind.Box) { Key = "label", Color = "label", Text = name + ":", Tooltip = description };
+            list.With(item.With(row));
         }
         return new UiNode(UiKind.StackItem) { Key = key, Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "list:" + key, Fill = true, Scrollable = true }.With(list));
     }
@@ -784,6 +794,7 @@ public static class PreferencesMenu
             }
             case "random_hardcore": // CheckboxInput
             case "feature_cerulean_frills":
+            case "playtime_reward_cloak":
                 return new UiNode(UiKind.Button) { Key = key, Checkbox = value.Truthy, OnClick = () => Set(value.Truthy ? 0 : 1) };
             case "random_name": // randomization.tsx random_name: the RandomizationButton
                 return RandomizationButton(key, (int)value.Number, v => Set(v));

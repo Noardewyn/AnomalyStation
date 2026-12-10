@@ -95,7 +95,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 
 | Id | What | Items | Size |
 |---|---|---|---|
-| A3 | The stale rows and the portable-now items | 22 | 0.5 d |
+| A3 | The stale rows and the portable-now items (done) | 22 | 0.5 d |
 | A4 | Quirks: the system, the page, the neutral and positive quirks | 9 | 1 d |
 | A5 | Quirks: the negative quirks and their preferences | 12 | 1.5 d |
 | A6 | Personalities | 9 | 0.5 d |
@@ -220,3 +220,15 @@ takes them. The admin goggles' blueprint view stays with the blueprints.
 ## 6. Results
 
 (one paragraph per package as it lands)
+
+**A3 (done, 2026-12-10).** Ported: the three uplink entries that force a round event (the telecomms blackout, the grid check,
+the bureaucratic error: no longer hidden by DV343), the Blood Brother's preference picture, the veteran's playtime reward cloak
+with its preference on the Character page (the checkbox and tg's description as the label's tooltip; offered from 5,000 hours
+living), an outfit's undershirt, underwear and socks (`outfit.dm:221`, found by section 84's recheck), the peg limbs
+(`ghetto_parts.dm`: they attach without surgery; tg's bioscrambler leaves the peg body type out, so they never were in its list,
+and every bodypart type it can pick is live now). Inventory: 6 rows removed (the uplink pair, the brother, the cloak pair, the
+duplicate drag row), 11 reclassified stale (D) with the file that does each now, 7 rewritten to what is left and its owner (the
+gold extracts, the bioscramble organs and the drag receivers to group 4, the inert `attack_ghost` types to groups 2 and 4, the
+s77 and s79 umbrellas to A4-A7). Section 84's parity tier has no beacon, safe, planet, alternate appearance, holodeck or shelter
+stub left. Found: Hilbert's hotel door is inert though the hotel is translated (not-translated.md 312). Tests:
+`CharacterRoundLeftoverTests` (seeds 18300-18306).

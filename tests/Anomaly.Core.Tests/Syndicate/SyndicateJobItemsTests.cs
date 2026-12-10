@@ -93,8 +93,8 @@ public class SyndicateJobItemsTests
             typeof(datum_uplink_item_role_restricted_briefcase_gun_with_gun),
         })
             Assert.False(r.In(() => uplink_item_hidden(Dm.@new(entry) as datum_uplink_item)), entry.Name + " is hidden");
-        // the round events are not ported
-        Assert.True(r.In(() => uplink_item_hidden(Dm.@new<datum_uplink_item_role_restricted_bureaucratic_error>())));
+        // the virus forces the bureaucratic error event
+        Assert.False(r.In(() => uplink_item_hidden(Dm.@new<datum_uplink_item_role_restricted_bureaucratic_error>())));
     }
 
     [Fact]

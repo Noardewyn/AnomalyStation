@@ -2013,9 +2013,9 @@ public partial class datum_preference_toggle_persistent_scars : datum_preference
     }
 }
 
-// tg: code/modules/client/preferences/playtime_reward_cloak.dm:5
-[DmPath("/datum/preference/toggle/playtime_reward_cloak"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_playtime_reward_cloak : datum_preference_toggle
+// tg: code/modules/client/preferences/playtime_reward_cloak.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/playtime_reward_cloak")]
+public partial class datum_preference_toggle_playtime_reward_cloak
 {
     // tg: code/modules/client/preferences/playtime_reward_cloak.dm:5
     public datum_preference_toggle_playtime_reward_cloak()

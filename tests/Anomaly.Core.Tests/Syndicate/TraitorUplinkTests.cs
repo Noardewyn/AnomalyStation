@@ -89,7 +89,7 @@ public class TraitorUplinkTests
             Assert.Contains(typeof(datum_uplink_item_suits_modsuit), listed); // the MODsuit with its antag modules (gaps MO2)
             Assert.Contains(typeof(datum_uplink_item_implants_uplink), listed); // its implanter is live (G3)
             Assert.DoesNotContain(typeof(datum_uplink_item_bundles_tc_bundle_a), listed); // its kits hold later packages' items (UplinkWaits)
-            Assert.DoesNotContain(typeof(datum_uplink_item_stealthy_tools_blackout), listed); // its own spawn_item (the round events) is inert
+            Assert.Contains(typeof(datum_uplink_item_stealthy_tools_blackout), listed); // its own spawn_item forces the grid check
             Assert.Equal("Weapon Kits (Recommended)", (uplink_json["categories"] as DmList)[1]); // tg's category order, the heaviest first (weight 100)
             // the code words: two to five each, highlighted by their regexes
             Assert.InRange(((DmList)SStraitor.syndicate_code_phrase).len, 2, 5);
@@ -175,10 +175,11 @@ public class TraitorUplinkTests
         Assert.True(feed.Any("materializes into your hands!"));
         Assert.Contains(r.Sounds.Heard, h => h.File == "sound/effects/kaching.ogg");
 
-        // a hidden entry (DV343: the blackout's own spawn_item, the round events, is inert; the MODsuit, hidden here until gaps MO2,
-        // is sold now) is not sold, even by its path
-        Act(r, bob, windowId, "buy", ("path", "/datum/uplink_item/stealthy_tools/blackout"));
-        Assert.Equal(19, r.In(() => uplink.uplink_handler.telecrystals));
+        // a hidden entry (DV343: the syndi-kit, whose contents wait for later packages; the MODsuit and the blackout, hidden here
+        // before, are sold now) is not sold, even by its path and with the telecrystals for it
+        r.In(() => uplink.uplink_handler.telecrystals = 20);
+        Act(r, bob, windowId, "buy", ("path", "/datum/uplink_item/bundles_tc/bundle_b"));
+        Assert.Equal(20, r.In(() => uplink.uplink_handler.telecrystals));
 
         // the round-end report: the TC spent and the purchase; the footer names the code words (the toy room has no shuttle: Bob escapes
         // by tg's forced escape)

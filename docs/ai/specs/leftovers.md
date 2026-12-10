@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 135 | 220 | 0 | 0 | 5 | 360 |
+| `Dm.Deferred` sites | 0 | 130 | 220 | 0 | 0 | 5 | 355 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
-| `not-translated.md` rows | 2 | 355 | 210 | 0 | 224 | 0 | 791 |
-| inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
-| All | 2 | 590 | 460 | 0 | 224 | 5 | 1281 |
+| `not-translated.md` rows | 2 | 314 | 214 | 0 | 221 | 0 | 751 |
+| inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
+| All | 2 | 542 | 464 | 0 | 221 | 5 | 1234 |
 
 | `Dm.Deferred` sites | 0 | 177 | 220 | 0 | 0 | 5 | 402 |
 | `live-partial.txt` rows | 0 | 95 | 29 | 0 | 0 | 0 | 124 |
@@ -108,7 +108,6 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO30 | The fat sucker and the animal blood types (**done**, section 8) | 2 | 3 h | yes |
 | A1 | The sweep of the wizard and the blob (group 4) (**done**, section 8) | 13 | 31 h | yes |
 | A2 | The plan of group 3 | 3 | 0.5 d | yes |
-
 
 About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
 owner design choice, proposed in their entries.
@@ -564,7 +563,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (260 items)
+### Group 2: the interface and the admin tools (262 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -612,16 +611,16 @@ D359); the achievements (D332's, allowed by D359).
 | interface: the tgui chat panel at login | 2 | code/modules/client/client_procs.dm:274; code/modules/client/client_procs.dm:423 |
 | admin: the interviews | 2 | code/controllers/subsystem/statpanel.dm:; `code/controllers/subsystem/statpanel.dm |
 | admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
-| interface: one item each | 12 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
+| interface: one item each | 13 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
-| one item each | 19 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
+| one item each | 20 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (97 items; planned in `character-round.md`)
+### Group 3: jobs and the character, the creatures, the round, off-station (77 items; planned in `character-round.md`)
 
 D359 allows here what the owner had deferred: the quirks (the Quirks tab), the loadout and the personalities (jobs and the
 character); persistence between rounds (D332, the round: SSpersistence's paintings, photo albums and frames, trophy fish and
@@ -634,21 +633,17 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | System | Items | Examples |
 |---|---|---|
 | round: persistence between rounds | 30 | code/game/objects/items/piggy_bank.dm:47; code/game/objects/items/piggy_bank.dm:64; code/game/objects/items/piggy_bank.dm:98; code/modules/fishing/fish_mount.dm:56 ... |
-| quirks | 15 | code/modules/mob/dead/new_player/new_pla; code/datums/status_effects/neutral.dm:56; `code/datums/status_effects/debuffs/spee; `negative_quirks/prosopagnosia.dm:1-20` ... |
+| quirks | 14 | code/modules/mob/dead/new_player/new_pla; code/datums/status_effects/neutral.dm:56; `code/datums/status_effects/debuffs/spee; `negative_quirks/prosopagnosia.dm:1-20` ... |
 | personalities | 9 | code/modules/antagonists/nukeop/datums/o; fearful.dm:88; art/statues.dm:416-419, :79, :94; art/paintings.dm:651-654 ... |
-| creatures | 4 | `components/riding/riding_mob.dm` `muleb; __HELPERS/mobs.dm:327 (create_random_mob; stabilized.dm:130 |
-| offstation: space ruins | 4 | `code/modules/mapfluff/ruins/spaceruin_c; mapfluff/ruins/spaceruin_code/oldstation; syndicate_assault.dm map, mapfluff/ruins; mapfluff/ruins/spaceruin_code/hauntedtra |
 | offstation: away missions | 4 | the other consoles that show a map view ; `mail.dm:365`, `stationCollision.dm:87-1; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
 | quirks: asthma | 2 | code/modules/surgery/operations/operatio |
 | round: the map rotation and vote | 2 | code/controllers/configuration/configura; code/controllers/subsystem/mapping.dm:10 |
-| offstation: shuttle construction | 2 | `code/game/turfs/open/_open.dm:647`; `code/game/turfs/open/_open.dm:664` |
-| round: random events | 2 | uplink_items/stealthy_tools.dm:124, :138; uplink_items/job.dm:41 |
 | round: map rotation and map vote | 2 | datums/votes/map_vote.dm, controllers/su; emergency.dm:245 |
-| offstation: one item each | 7 | shuttle consoles and navigation computer; the rest: the parity tier's beacons, saf; structures/toiletbong.dm, museum.dm:174,; stairs_and_cliffs.dm:22, turfs/open/lava ... |
+| offstation: one item each | 6 | structures/toiletbong.dm, museum.dm:174,; datums/mapgen/Cavegens/IcemoonCaves.dm, ; step_triggers.dm:47-190, :238-; code/controllers/subsystem/mapping.dm:15 ... |
 | quirks: one item each | 4 | code/game/objects/items/devices/scanners; code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; code/controllers/subsystem/ticker.dm:516 |
-| one item each | 10 | the other species features (the hair, fa; playtime_reward_cloak.dm:9, :15; transformation.dm:299 (/datum/disease/tr; cell_lines/common.dm the tree, the mega  ... |
+| one item each | 4 | the personalities and the quirks (the sk; the loadout, the quirks and personalitie; transformation.dm:299 (/datum/disease/tr; cell_lines/common.dm the tree, the mega  |
 
-### Group 4: everything else, the antagonists last (197 items)
+### Group 4: everything else, the antagonists last (201 items)
 
 | System | Items | Examples |
 |---|---|---|
@@ -674,8 +669,9 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
 | the experimental cloner | 2 | experimental_cloning_record.dm:31, :66; game/machinery/experimental_cloner/exper |
 | the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
+| the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders | 2 | __HELPERS/mobs.dm:327 (create_random_mob; stabilized.dm:130 |
 | antag: one item each | 34 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
-| one item each | 8 | the products of the genes and mutations ; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago; uplink_items/job.dm:88, :280 ... |
+| one item each | 10 | `code/datums/elements/drag_activation.dm; `code/modules/mob/living/carbon/carbon_d; the products of the genes and mutations ; cannonball.dm:90-170 ... |
 
 ## 5. Never or not now (C)
 

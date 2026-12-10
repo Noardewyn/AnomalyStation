@@ -331,7 +331,7 @@ public class BridgeTests
     }
 
     [Fact]
-    public void FlyMovesWithoutGravityAndGodTogglesAllThree()
+    public void FlyMovesWithoutGravityAndGodTogglesAllFour()
     {
         var room = new CapsuleRoom(seed: 55);
         mob_living_carbon_human a = room.Join(5, 5, "Alice");
@@ -354,6 +354,7 @@ public class BridgeTests
             Assert.True(HAS_TRAIT_FROM(a, TRAIT_MOVE_FLYING, ADMIN_TRAIT));
             Assert.True(HAS_TRAIT_FROM(a, TRAIT_GODMODE, ADMIN_TRAIT));
             Assert.True(Dm.eq(a.incorporeal_move, INCORPOREAL_MOVE_BASIC));
+            Assert.True(HAS_TRAIT(a, DevCommands.TRAIT_DEV_FAR_CAMERA));
         });
         Assert.Contains("god off", room.In(() => DevCommands.God(a)));
         room.In(() =>
@@ -361,6 +362,7 @@ public class BridgeTests
             Assert.False(HAS_TRAIT(a, TRAIT_MOVE_FLYING));
             Assert.False(HAS_TRAIT(a, TRAIT_GODMODE));
             Assert.False(Dm.truthy(a.incorporeal_move));
+            Assert.False(HAS_TRAIT(a, DevCommands.TRAIT_DEV_FAR_CAMERA));
         });
         room.AssertNoRuntimes();
     }

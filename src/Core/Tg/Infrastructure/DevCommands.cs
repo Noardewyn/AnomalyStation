@@ -1448,7 +1448,7 @@ public static class DevCommands
         return $"the emergency shuttle's times are {seconds} s";
     }
 
-    /// <summary><c>god</c>: fly, noclip and godmode on together; all three off when all three are on.</summary>
+    /// <summary><c>god</c>: fly, noclip, godmode and the far camera on together; all four off when all four are on.</summary>
     /// <summary>
     /// <c>up WHO</c> / <c>down WHO</c>: tg's Move Upwards and Move Downwards keys (keybinding/movement.dm zlevel_upwards: <c>mob.up()</c>, <c>down()</c>), which a flying
     /// mob (the dev fly) or one on a ladder uses to change level (the owner, 2026-11-10: fly from one level to another). With noclip (incorporeal) it passes the
@@ -1475,14 +1475,17 @@ public static class DevCommands
         bool fly = HAS_TRAIT_FROM(target, TRAIT_MOVE_FLYING, ADMIN_TRAIT);
         bool noclip = Dm.eq(target.incorporeal_move, INCORPOREAL_MOVE_BASIC);
         bool god = HAS_TRAIT_FROM(target, TRAIT_GODMODE, ADMIN_TRAIT);
-        bool off = fly && noclip && god;
+        bool far = HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA);
+        bool off = fly && noclip && god && far;
         if (fly == off)
             Fly(target);
         if (noclip == off)
             NoClip(target);
         if (god == off)
             GodMode(target);
-        return Inv($"{Label(target)}: god {(off ? "off (fly, noclip and godmode off)" : "on (fly, noclip and godmode on)")}");
+        if (far == off)
+            FarCamera(target);
+        return Inv($"{Label(target)}: god {(off ? "off (fly, noclip, godmode and far camera off)" : "on (fly, noclip, godmode and far camera on)")}");
     }
 
     /// <summary>

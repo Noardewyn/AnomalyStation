@@ -91,7 +91,8 @@ public partial class GameScene : Node3D
 
     // The dev switch farcam (SightFlags.FarCamera): the camera rises over the walls and ceilings, as it did before it was kept inside the room,
     // every level of the own stack drawn, and it backs off FarCameraReach times as far as the options' farthest.
-    private bool OrbitFar => _feed?.Replica != null && (_feed.Replica.OwnVision.Sight & SightFlags.FarCamera) != 0;
+    // D441: the views that start in the third person (a ghost, the overmind, a camera eye: the AI's, a navigation computer's) always have it.
+    private bool OrbitFar => _wasGhost || _cameraEye || _feed?.Replica != null && (_feed.Replica.OwnVision.Sight & SightFlags.FarCamera) != 0;
 
     private const float FarCameraReach = 10f;
 
@@ -849,8 +850,8 @@ public partial class GameScene : Node3D
         if (_fovOn)
             _fov.Update(_feed.Replica.IsOpaque, pose.X, pose.Y, pose.Z);
         _fovShadow.Apply(_fovOn ? _fov : null, 1f);
-        // in a ghost's third person the levels above the own one are not drawn, so they do not cover it (its ceilings are already off); a camera
-        // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera
+        // in a near third person over the walls the levels above the own one are not drawn, so they do not cover it (its ceilings are already off); a camera
+        // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera (a ghost's too, D441)
         // (the map editor: the levels above the edited one, unless it shows them, and the levels that are no part of its stack)
         _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !OrbitFar && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
         _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove);

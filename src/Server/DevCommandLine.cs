@@ -61,7 +61,7 @@ public enum DevVerb : byte
     /// <summary><c>farcam WHO</c>: WHO's third-person camera rises over the walls and ceilings instead of staying inside the room.</summary>
     FarCamera,
 
-    /// <summary>The owner's play test (2026-10-09): <c>god WHO</c> turns fly, noclip and godmode on together, or off when all three are on.</summary>
+    /// <summary>The owner's play test (2026-10-09): <c>god WHO</c> turns fly, noclip, godmode and the far camera on together, or off when all four are on.</summary>
     God,
 
     /// <summary>The owner (2026-11-10): <c>up WHO</c>, tg's Move Upwards key (<c>mob.up()</c>): a flyer or a climber goes up a level; with noclip through the floor.</summary>
@@ -440,7 +440,7 @@ public static class DevCommandLine
         + "  esp WHO                                  toggles tg's Admin ESP: WHO sees the ghosts\n"
         + "  invisimin WHO                            toggles tg's Invisimin: only ghosts and esp see WHO\n"
         + "  farcam WHO                               toggles WHO's far third-person camera: over the walls and ceilings, not inside the room\n"
-        + "  god WHO                                  fly, noclip and godmode on together (off when all three are on)\n"
+        + "  god WHO                                  fly, noclip, godmode, farcam on together (off when all four are on)\n"
         + "  up WHO | down WHO                        tg's Move Upwards / Downwards [PageUp, PageDown]: flying, a level up or down (with noclip through the floor)\n"
         + "  startnow                                 tg's admin Start Now: the round starts at once (again before then: cancels, 3 minutes)\n"
         + "  tram [PLATFORM]                          calls the tram to the platform (tg's call button request; default the next one on its line)\n"

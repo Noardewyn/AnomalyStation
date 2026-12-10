@@ -113,7 +113,7 @@ public partial class GameScene
             Switch("See ghosts", "esp", who);
             Switch("Invisible (like a ghost)", "invisimin", who);
             Switch("Far camera (third person over the ceilings)", "farcam", who);
-            if (ImGui.Button("All three")) OnConsoleSubmitted("god " + who);
+            if (ImGui.Button("All four")) OnConsoleSubmitted("god " + who);
 
             if (ImGui.Button("Heal")) OnConsoleSubmitted("heal " + who);
             ImGui.SameLine();

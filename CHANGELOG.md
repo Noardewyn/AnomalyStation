@@ -39,6 +39,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Map editor: a shuttle map opened alone joins its walls (a diagonal corner on the map's edge stopped the smoothing).
 - A duct joined to a plumbing machine runs on under it; holding a plumbing constructor, duct stack or plunger marks free inputs (red) and outputs (blue) with arrows.
 - The held-item hint strip shows Shift+Wheel to turn the RPD's next pipe while its ghost is on the floor.
+- Ghosts, the AI, the blob overmind and camera consoles see through the far third-person camera; the dev All four button turns it on too.
 
 ### Fixed
 

@@ -96,7 +96,7 @@ public static class ConsoleCatalog
         new("esp", ConsoleRoute.Dev, "esp WHO", "toggle seeing the ghosts (tg's Toggle Admin ESP)"),
         new("invisimin", ConsoleRoute.Dev, "invisimin WHO", "toggle ghost-like invisibility: only ghosts and esp see WHO (tg's Invisimin)"),
         new("farcam", ConsoleRoute.Dev, "farcam WHO", "toggle the far third-person camera: over the walls and ceilings, not kept inside the room"),
-        new("god", ConsoleRoute.Dev, "god WHO", "fly, noclip and godmode together"),
+        new("god", ConsoleRoute.Dev, "god WHO", "fly, noclip, godmode and the far camera together"),
         new("up", ConsoleRoute.Dev, "up WHO", "flying, a level up where open space lets you (with noclip through the floor) [PageUp]"),
         new("down", ConsoleRoute.Dev, "down WHO", "flying, a level down where open space lets you (with noclip through the floor) [PageDown]"),
         new("startnow", ConsoleRoute.Dev, "startnow", "start the round now, skipping the lobby's countdown (again before it starts: cancel)"),

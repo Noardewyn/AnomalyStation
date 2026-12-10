@@ -6926,9 +6926,9 @@ public partial class datum_instability_meltdown_fatal_ceiling { }
 [DmPath("/datum/instability_meltdown/fatal/psyker")]
 public partial class datum_instability_meltdown_fatal_psyker { }
 
-// tg: code/datums/json_database.dm:7
-[DmPath("/datum/json_database"), DmGeneratedOnly, DmInert]
-public partial class datum_json_database : datum
+// tg: code/datums/json_database.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/json_database")]
+public partial class datum_json_database
 {
     public object filepath; // tg: code/datums/json_database.dm:7
     public object backup_filepath; // tg: code/datums/json_database.dm:8

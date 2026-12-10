@@ -3783,9 +3783,9 @@ public partial class obj_item_paper_secretrecipe
     }
 }
 
-// tg: code/modules/reagents/chemistry/recipes/special.dm:298
-[DmPath("/obj/item/paper/secretrecipe/gorgium"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_secretrecipe_gorgium : obj_item_paper_secretrecipe
+// tg: code/modules/reagents/chemistry/recipes/special.dm:298 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/secretrecipe/gorgium")]
+public partial class obj_item_paper_secretrecipe_gorgium
 {
     // tg: code/modules/reagents/chemistry/recipes/special.dm:298
     public obj_item_paper_secretrecipe_gorgium()
@@ -3801,9 +3801,9 @@ public partial class obj_item_paper_secretrecipe_gorgium : obj_item_paper_secret
     }
 }
 
-// tg: code/modules/reagents/chemistry/recipes/special.dm:308
-[DmPath("/obj/item/paper/secretrecipe/metalgen"), DmGeneratedOnly, DmInert]
-public partial class obj_item_paper_secretrecipe_metalgen : obj_item_paper_secretrecipe
+// tg: code/modules/reagents/chemistry/recipes/special.dm:308 (the var block of a hand-written class)
+[DmPath("/obj/item/paper/secretrecipe/metalgen")]
+public partial class obj_item_paper_secretrecipe_metalgen
 {
     // tg: code/modules/reagents/chemistry/recipes/special.dm:308
     public obj_item_paper_secretrecipe_metalgen()

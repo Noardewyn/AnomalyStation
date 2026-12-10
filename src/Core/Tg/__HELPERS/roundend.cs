@@ -276,7 +276,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         await SSdbcore.SetRoundEnd();
 
         //Collects persistence features
-        SSpersistence.collect_data();
+        await SSpersistence.collect_data();
         SSpersistent_paintings.save_paintings();
         // tg: :292-296  SSblackbox.Seal and the TGS round-end event (not ported)
 

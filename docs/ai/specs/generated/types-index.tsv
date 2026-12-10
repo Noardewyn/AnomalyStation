@@ -996,8 +996,8 @@ proc	/	load_default_map_config	code/datums/map_config.dm:81		yes	full	global
 proc	/	load_map	code/modules/mapping/reader.dm:151	dmm_file,x_offset,y_offset,z_offset,crop_map,measure_only,no_changeturf,x_lower,x_upper,y_lower,y_upper,z_lower,z_upper,place_on_top,new_z	yes	full	global
 proc	/	load_map_config	code/datums/map_config.dm:94	filename,directory,error_if_missing	yes	full	global
 proc	/	load_new_z_level	code/modules/mapping/map_template.dm:233	file,name,secret	yes	full	global
-proc	/	load_photo_from_disk	code/modules/photography/_pictures.dm:114	id,location	no	-	global
-proc	/	load_picture_from_disk	code/modules/photography/_pictures.dm:120	id	no	-	global
+proc	/	load_photo_from_disk	code/modules/photography/_pictures.dm:114	id,location	yes	full	global
+proc	/	load_picture_from_disk	code/modules/photography/_pictures.dm:120	id	yes	full	global
 proc	/	load_poll_data	code/modules/admin/poll_management.dm:694		yes	full	global
 proc	/	load_strings_file	code/__HELPERS/_string_lists.dm:36	filepath,directory	yes	full	global
 proc	/	load_whitelist	code/modules/admin/whitelist.dm:5		no	-	global
@@ -1042,7 +1042,7 @@ proc	/	log_mecha	code/__HELPERS/logging/mecha.dm:2	text,data	yes	full	global
 proc	/	log_minimap_drawing	code/__HELPERS/logging/game.dm:37	text,data	yes	full	global
 proc	/	log_ooc	code/__HELPERS/logging/game.dm:14	text,data	yes	full	global
 proc	/	log_paper	code/__HELPERS/logging/paper.dm:2	text,data	yes	full	global
-proc	/	log_path_from_picture_ID	code/modules/photography/_pictures.dm:145	id	no	-	global
+proc	/	log_path_from_picture_ID	code/modules/photography/_pictures.dm:145	id	yes	full	global
 proc	/	log_pda	code/__HELPERS/logging/pda.dm:2	text,data	yes	full	global
 proc	/	log_perf	code/__HELPERS/logging/debug.dm:47	perf_info	yes	full	global
 proc	/	log_played_names	code/modules/client/persistent_client.dm:91	ckey,data	yes	full	global
@@ -1733,10 +1733,10 @@ proc	/datum	TransferComponents	code/datums/components/_component.dm:480	target	y
 proc	/datum	Topic	code/datums/datum.dm:105	href,href_list	yes	full	proc root
 proc	/datum	Destroy	code/datums/datum.dm:125	force	yes	full	proc root
 proc	/datum	_clear_signal_refs	code/datums/datum.dm:173		yes	full	proc root
-proc	/datum	serialize_list	code/datums/datum.dm:217	options,semvers	yes	skeleton	proc root
-proc	/datum	deserialize_list	code/datums/datum.dm:227	json,options	yes	skeleton	proc root
-proc	/datum	serialize_json	code/datums/datum.dm:232	options	yes	skeleton	proc root
-proc	/datum	deserialize_json	code/datums/datum.dm:240	input,options	yes	skeleton	proc root
+proc	/datum	serialize_list	code/datums/datum.dm:217	options,semvers	yes	full	proc root
+proc	/datum	deserialize_list	code/datums/datum.dm:227	json,options	yes	full	proc root
+proc	/datum	serialize_json	code/datums/datum.dm:232	options	yes	full	proc root
+proc	/datum	deserialize_json	code/datums/datum.dm:240	input,options	yes	full	proc root
 proc	/datum	GenerateTag	code/datums/datum.dm:321		yes	full	proc root
 proc	/datum	add_filter	code/datums/datum.dm:334	name,priority,params,update	yes	full	proc root
 proc	/datum	add_filters	code/datums/datum.dm:365	filters,update	yes	full	proc root
@@ -4263,13 +4263,13 @@ proc	/datum/controller/subsystem/wiremod_composite	PreInit	code/controllers/subs
 proc	/datum/controller/subsystem/wiremod_composite	Initialize	code/controllers/subsystem/networks/wiremod_composite.dm:22		yes	full	proc
 proc	/datum/controller/subsystem/wiremod_composite	composite_datatype	code/controllers/subsystem/networks/wiremod_composite.dm:32	datatype	yes	full	proc root
 proc	/datum/controller/subsystem/wiremod_composite	get_composite_type	code/controllers/subsystem/networks/wiremod_composite.dm:38	base_type,datatype	yes	full	proc root
-type	/datum/controller/subsystem/persistence	/datum/controller/subsystem	code/controllers/subsystem/persistence/_persistence.dm:5	inert	datum_controller_subsystem_persistence	1	0
+type	/datum/controller/subsystem/persistence	/datum/controller/subsystem	code/controllers/subsystem/persistence/_persistence.dm:5	live	datum_controller_subsystem_persistence	1	0
 proc	/datum/controller/subsystem/persistence	New	code/controllers/subsystem/persistence/_persistence.dm:4		yes	full	proc
 proc	/datum/controller/subsystem/persistence	Initialize	code/controllers/subsystem/persistence/_persistence.dm:68		yes	full	proc
 proc	/datum/controller/subsystem/persistence	collect_data	code/controllers/subsystem/persistence/_persistence.dm:82		yes	full	proc root
-proc	/datum/controller/subsystem/persistence	load_poly	code/controllers/subsystem/persistence/_persistence.dm:99		no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_recent_maps	code/controllers/subsystem/persistence/_persistence.dm:106		no	-	proc root
-proc	/datum/controller/subsystem/persistence	collect_maps	code/controllers/subsystem/persistence/_persistence.dm:128		no	-	proc root
+proc	/datum/controller/subsystem/persistence	load_poly	code/controllers/subsystem/persistence/_persistence.dm:99		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_recent_maps	code/controllers/subsystem/persistence/_persistence.dm:106		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	collect_maps	code/controllers/subsystem/persistence/_persistence.dm:128		yes	full	proc root
 proc	/datum/controller/subsystem/persistence	load_delamination_counter	code/controllers/subsystem/persistence/counter_delamination.dm:5		yes	full	proc root
 proc	/datum/controller/subsystem/persistence	save_delamination_counter	code/controllers/subsystem/persistence/counter_delamination.dm:14		yes	full	proc root
 proc	/datum/controller/subsystem/persistence	load_tram_history	code/controllers/subsystem/persistence/counter_tram_hits.dm:6	specific_transport_id	yes	full	proc root
@@ -4277,31 +4277,31 @@ proc	/datum/controller/subsystem/persistence	save_tram_history	code/controllers/
 proc	/datum/controller/subsystem/persistence	package_tram_data	code/controllers/subsystem/persistence/counter_tram_hits.dm:42	tram_controller	yes	full	proc root
 proc	/datum/controller/subsystem/persistence	load_tram_counter	code/controllers/subsystem/persistence/counter_tram_hits.dm:55		yes	full	proc root
 proc	/datum/controller/subsystem/persistence	save_tram_counter	code/controllers/subsystem/persistence/counter_tram_hits.dm:60		yes	full	proc root
-proc	/datum/controller/subsystem/persistence	load_custom_outfits	code/controllers/subsystem/persistence/custom_outfits.dm:2		no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_custom_outfits	code/controllers/subsystem/persistence/custom_outfits.dm:24		no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_wall_engravings	code/controllers/subsystem/persistence/engravings.dm:2		no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_wall_engravings	code/controllers/subsystem/persistence/engravings.dm:48		no	-	proc root
-proc	/datum/controller/subsystem/persistence	update_wall_engravings	code/controllers/subsystem/persistence/engravings.dm:74	json	no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_message_bottle	code/controllers/subsystem/persistence/message_bottles.dm:2	message,bottle_type	no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_message_bottle	code/controllers/subsystem/persistence/message_bottles.dm:25	loc	no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_queued_message_bottles	code/controllers/subsystem/persistence/message_bottles.dm:51		no	-	proc root
-proc	/datum/controller/subsystem/persistence	remove_photo_frames	code/controllers/subsystem/persistence/photo_albums.dm:2	identifier	no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_photo_persistence	code/controllers/subsystem/persistence/photo_albums.dm:15		no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_piggy_bank	code/controllers/subsystem/persistence/piggy_banks.dm:2	piggy	no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_piggy_bank	code/controllers/subsystem/persistence/piggy_banks.dm:35	piggy	no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_randomized_recipes	code/controllers/subsystem/persistence/recipes.dm:2		no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_scars	code/controllers/subsystem/persistence/scars.dm:2		no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:2		no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:26		no	-	proc root
-proc	/datum/controller/subsystem/persistence	update_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:45	json	no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_trophies	code/controllers/subsystem/persistence/trophies.dm:11		no	-	proc root
+proc	/datum/controller/subsystem/persistence	load_custom_outfits	code/controllers/subsystem/persistence/custom_outfits.dm:2		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_custom_outfits	code/controllers/subsystem/persistence/custom_outfits.dm:24		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_wall_engravings	code/controllers/subsystem/persistence/engravings.dm:2		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_wall_engravings	code/controllers/subsystem/persistence/engravings.dm:48		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	update_wall_engravings	code/controllers/subsystem/persistence/engravings.dm:74	json	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_message_bottle	code/controllers/subsystem/persistence/message_bottles.dm:2	message,bottle_type	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_message_bottle	code/controllers/subsystem/persistence/message_bottles.dm:25	loc	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_queued_message_bottles	code/controllers/subsystem/persistence/message_bottles.dm:51		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	remove_photo_frames	code/controllers/subsystem/persistence/photo_albums.dm:2	identifier	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_photo_persistence	code/controllers/subsystem/persistence/photo_albums.dm:15		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_piggy_bank	code/controllers/subsystem/persistence/piggy_banks.dm:2	piggy	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_piggy_bank	code/controllers/subsystem/persistence/piggy_banks.dm:35	piggy	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_randomized_recipes	code/controllers/subsystem/persistence/recipes.dm:2		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_scars	code/controllers/subsystem/persistence/scars.dm:2		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:2		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:26		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	update_prisoner_tattoos	code/controllers/subsystem/persistence/tattoos.dm:45	json	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_trophies	code/controllers/subsystem/persistence/trophies.dm:11		yes	full	proc root
 proc	/datum/controller/subsystem/persistence	trophy_ui_data	code/controllers/subsystem/persistence/trophies.dm:52		yes	full	proc root
-proc	/datum/controller/subsystem/persistence	set_up_trophies	code/controllers/subsystem/persistence/trophies.dm:63		no	-	proc root
-proc	/datum/controller/subsystem/persistence	collect_trophies	code/controllers/subsystem/persistence/trophies.dm:88		no	-	proc root
-proc	/datum/controller/subsystem/persistence	remove_duplicate_trophies	code/controllers/subsystem/persistence/trophies.dm:106	trophies	no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_trophy	code/controllers/subsystem/persistence/trophies.dm:118	trophy_case	no	-	proc root
-proc	/datum/controller/subsystem/persistence	load_trophy_fish	code/controllers/subsystem/persistence/trophy_fishes.dm:11	mount	no	-	proc root
-proc	/datum/controller/subsystem/persistence	save_trophy_fish	code/controllers/subsystem/persistence/trophy_fishes.dm:49	mount	no	-	proc root
+proc	/datum/controller/subsystem/persistence	set_up_trophies	code/controllers/subsystem/persistence/trophies.dm:63		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	collect_trophies	code/controllers/subsystem/persistence/trophies.dm:88		yes	full	proc root
+proc	/datum/controller/subsystem/persistence	remove_duplicate_trophies	code/controllers/subsystem/persistence/trophies.dm:106	trophies	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_trophy	code/controllers/subsystem/persistence/trophies.dm:118	trophy_case	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	load_trophy_fish	code/controllers/subsystem/persistence/trophy_fishes.dm:11	mount	yes	full	proc root
+proc	/datum/controller/subsystem/persistence	save_trophy_fish	code/controllers/subsystem/persistence/trophy_fishes.dm:49	mount	yes	full	proc root
 type	/datum/controller/subsystem/looting	/datum/controller/subsystem	code/modules/lootpanel/ss_looting.dm:4	live	datum_controller_subsystem_looting	1	0
 proc	/datum/controller/subsystem/looting	New	code/modules/lootpanel/ss_looting.dm:3		yes	full	proc
 proc	/datum/controller/subsystem/looting	stat_entry	code/modules/lootpanel/ss_looting.dm:15	msg	yes	full	proc
@@ -10699,20 +10699,20 @@ type	/datum/instability_meltdown/fatal/ceiling	/datum/instability_meltdown/fatal
 proc	/datum/instability_meltdown/fatal/ceiling	meltdown	code/datums/instability_meltdown.dm:156	victim	yes	full	proc
 type	/datum/instability_meltdown/fatal/psyker	/datum/instability_meltdown/fatal	code/datums/instability_meltdown.dm:163	live	datum_instability_meltdown_fatal_psyker	1	0
 proc	/datum/instability_meltdown/fatal/psyker	meltdown	code/datums/instability_meltdown.dm:163	victim	yes	full	proc
-type	/datum/json_database	/datum	code/datums/json_database.dm:7	inert	datum_json_database	0	0
-proc	/datum/json_database	New	code/datums/json_database.dm:15	filepath	no	-	proc
-proc	/datum/json_database	Destroy	code/datums/json_database.dm:43		no	-	proc
-proc	/datum/json_database	get	code/datums/json_database.dm:54		no	-	proc root
-proc	/datum/json_database	get_key	code/datums/json_database.dm:61	key	no	-	proc root
-proc	/datum/json_database	pick_and_take_key	code/datums/json_database.dm:66		no	-	proc root
-proc	/datum/json_database	set_key	code/datums/json_database.dm:75	key,value	no	-	proc root
-proc	/datum/json_database	remove	code/datums/json_database.dm:82	item	no	-	proc root
-proc	/datum/json_database	insert	code/datums/json_database.dm:87	value	no	-	proc root
-proc	/datum/json_database	replace	code/datums/json_database.dm:93	new_data	no	-	proc root
-proc	/datum/json_database	queue_save	code/datums/json_database.dm:97		no	-	proc root
-proc	/datum/json_database	save	code/datums/json_database.dm:105		no	-	proc root
-proc	/datum/json_database	load_backup	code/datums/json_database.dm:119	scenario	no	-	proc root
-proc	/datum/json_database	vv_edit_var	code/datums/json_database.dm:133	var_name,var_value	no	-	proc
+type	/datum/json_database	/datum	code/datums/json_database.dm:7	live	datum_json_database	1	0
+proc	/datum/json_database	New	code/datums/json_database.dm:15	filepath	yes	full	proc
+proc	/datum/json_database	Destroy	code/datums/json_database.dm:43		yes	full	proc
+proc	/datum/json_database	get	code/datums/json_database.dm:54		yes	full	proc root
+proc	/datum/json_database	get_key	code/datums/json_database.dm:61	key	yes	full	proc root
+proc	/datum/json_database	pick_and_take_key	code/datums/json_database.dm:66		yes	full	proc root
+proc	/datum/json_database	set_key	code/datums/json_database.dm:75	key,value	yes	full	proc root
+proc	/datum/json_database	remove	code/datums/json_database.dm:82	item	yes	full	proc root
+proc	/datum/json_database	insert	code/datums/json_database.dm:87	value	yes	full	proc root
+proc	/datum/json_database	replace	code/datums/json_database.dm:93	new_data	yes	full	proc root
+proc	/datum/json_database	queue_save	code/datums/json_database.dm:97		yes	full	proc root
+proc	/datum/json_database	save	code/datums/json_database.dm:105		yes	full	proc root
+proc	/datum/json_database	load_backup	code/datums/json_database.dm:119	scenario	yes	full	proc root
+proc	/datum/json_database	vv_edit_var	code/datums/json_database.dm:133	var_name,var_value	yes	full	proc
 type	/datum/json_savefile	/datum	code/datums/json_savefile.dm:7	inert	datum_json_savefile	1	0
 proc	/datum/json_savefile	can_vv_get	code/datums/json_savefile.dm:14	var_name	yes	full	proc
 proc	/datum/json_savefile	vv_edit_var	code/datums/json_savefile.dm:14	var_name,var_value	yes	full	proc
@@ -28238,8 +28238,8 @@ proc	/datum/preference/toggle/nuke_ops_species	is_accessible	code/modules/client
 proc	/datum/preference/toggle/nuke_ops_species	apply_to_human	code/modules/client/preferences/operative_species.dm:23	target,value,preferences	yes	full	proc
 type	/datum/preference/toggle/particle_weather	/datum/preference/toggle	code/modules/client/preferences/particle_weather.dm:3	inert	datum_preference_toggle_particle_weather	0	0
 proc	/datum/preference/toggle/particle_weather	apply_to_client	code/modules/client/preferences/particle_weather.dm:7	client,value	no	-	proc
-type	/datum/preference/toggle/persistent_scars	/datum/preference/toggle	code/modules/client/preferences/persistent_scars.dm:2	inert	datum_preference_toggle_persistent_scars	0	0
-proc	/datum/preference/toggle/persistent_scars	apply_to_human	code/modules/client/preferences/persistent_scars.dm:7	target,value,preferences	no	-	proc
+type	/datum/preference/toggle/persistent_scars	/datum/preference/toggle	code/modules/client/preferences/persistent_scars.dm:2	live	datum_preference_toggle_persistent_scars	1	0
+proc	/datum/preference/toggle/persistent_scars	apply_to_human	code/modules/client/preferences/persistent_scars.dm:7	target,value,preferences	yes	full	proc
 type	/datum/preference/toggle/playtime_reward_cloak	/datum/preference/toggle	code/modules/client/preferences/playtime_reward_cloak.dm:5	live	datum_preference_toggle_playtime_reward_cloak	1	0
 proc	/datum/preference/toggle/playtime_reward_cloak	is_accessible	code/modules/client/preferences/playtime_reward_cloak.dm:9	preferences	yes	full	proc
 proc	/datum/preference/toggle/playtime_reward_cloak	apply_to_human	code/modules/client/preferences/playtime_reward_cloak.dm:15	target,value,preferences	yes	full	proc
@@ -30974,7 +30974,7 @@ type	/datum/storage/raptor_storage	/datum/storage	code/modules/mob/living/basic/
 proc	/datum/storage/raptor_storage	on_mousedropped_onto	code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:326	source,dropping,user	yes	full	proc
 type	/datum/storage/photo_album	/datum/storage	code/modules/photography/photos/album.dm:61	live	datum_storage_photo_album	1	0
 proc	/datum/storage/photo_album	New	code/modules/photography/photos/album.dm:64	parent,max_slots,max_specific_storage,max_total_storage	yes	full	proc
-proc	/datum/storage/photo_album	save_everything	code/modules/photography/photos/album.dm:73		yes	deferred	proc root
+proc	/datum/storage/photo_album	save_everything	code/modules/photography/photos/album.dm:73		yes	full	proc root
 proc	/datum/storage/photo_album	handle_enter	code/modules/photography/photos/album.dm:78	source,arrived	yes	full	proc
 proc	/datum/storage/photo_album	handle_exit	code/modules/photography/photos/album.dm:82	source,gone	yes	full	proc
 type	/datum/storage_interface	/datum	code/datums/storage/storage_interface.dm:4	live	datum_storage_interface	1	0
@@ -46534,9 +46534,9 @@ type	/datum/picture	/datum	code/modules/photography/_pictures.dm:2	live	datum_pi
 proc	/datum/picture	New	code/modules/photography/_pictures.dm:23	name,desc,mobs_spotted,dead_spotted,names,image,icon,size_x,size_y,bp,caption_,autogenerate_icon,can_see_ghosts,author_ckey_	yes	full	proc
 proc	/datum/picture	get_small_icon	code/modules/photography/_pictures.dm:56	iconstate	yes	full	proc root
 proc	/datum/picture	regenerate_small_icon	code/modules/photography/_pictures.dm:61	iconstate	yes	full	proc root
-proc	/datum/picture	serialize_list	code/modules/photography/_pictures.dm:70	options,semvers	stub	deferred	proc
-proc	/datum/picture	deserialize_list	code/modules/photography/_pictures.dm:85	input,options	stub	deferred	proc
-proc	/datum/picture	log_to_file	code/modules/photography/_pictures.dm:172		stub	deferred	proc root
+proc	/datum/picture	serialize_list	code/modules/photography/_pictures.dm:70	options,semvers	yes	full	proc
+proc	/datum/picture	deserialize_list	code/modules/photography/_pictures.dm:85	input,options	yes	full	proc
+proc	/datum/picture	log_to_file	code/modules/photography/_pictures.dm:172		yes	full	proc root
 proc	/datum/picture	Copy	code/modules/photography/_pictures.dm:195	greyscale,cropx,cropy	yes	full	proc root
 type	/datum/powernet	/datum	code/modules/power/powernet.dm:6	live	datum_powernet	1	0
 proc	/datum/powernet	New	code/modules/power/powernet.dm:18		yes	full	proc
@@ -52657,11 +52657,11 @@ proc	/mob/living/carbon/human	can_use_guns	code/modules/mob/living/carbon/human/
 proc	/mob/living/carbon/human	check_chunky_fingers	code/modules/mob/living/carbon/human/human_helpers.dm:134		yes	full	proc root
 proc	/mob/living/carbon/human	get_policy_keywords	code/modules/mob/living/carbon/human/human_helpers.dm:139		no	-	proc
 proc	/mob/living/carbon/human	get_eye_scars	code/modules/mob/living/carbon/human/human_helpers.dm:143		yes	full	proc root
-proc	/mob/living/carbon/human	increment_scar_slot	code/modules/mob/living/carbon/human/human_helpers.dm:149		yes	deferred	proc root
+proc	/mob/living/carbon/human	increment_scar_slot	code/modules/mob/living/carbon/human/human_helpers.dm:149		yes	full	proc root
 proc	/mob/living/carbon/human	format_scars	code/modules/mob/living/carbon/human/human_helpers.dm:166		yes	full	proc root
 proc	/mob/living/carbon/human	load_scar	code/modules/mob/living/carbon/human/human_helpers.dm:180	scar_line,specified_char_index	yes	full	proc root
-proc	/mob/living/carbon/human	load_persistent_scars	code/modules/mob/living/carbon/human/human_helpers.dm:196		yes	deferred	proc root
-proc	/mob/living/carbon/human	save_persistent_scars	code/modules/mob/living/carbon/human/human_helpers.dm:222	nuke	yes	deferred	proc root
+proc	/mob/living/carbon/human	load_persistent_scars	code/modules/mob/living/carbon/human/human_helpers.dm:196		yes	full	proc root
+proc	/mob/living/carbon/human	save_persistent_scars	code/modules/mob/living/carbon/human/human_helpers.dm:222	nuke	yes	full	proc root
 proc	/mob/living/carbon/human	copy_clothing_prefs	code/modules/mob/living/carbon/human/human_helpers.dm:244	destination	yes	full	proc root
 proc	/mob/living/carbon/human	randomize_human_appearance	code/modules/mob/living/carbon/human/human_helpers.dm:253	randomize_flags	yes	full	proc root
 proc	/mob/living/carbon/human	set_mob_height	code/modules/mob/living/carbon/human/human_helpers.dm:271	new_height,update_dna	yes	full	proc root
@@ -60818,10 +60818,10 @@ type	/obj/item/paper/secretrecipe	/obj/item/paper	code/modules/reagents/chemistr
 proc	/obj/item/paper/secretrecipe	Initialize	code/modules/reagents/chemistry/recipes/special.dm:235	mapload	yes	full	proc
 proc	/obj/item/paper/secretrecipe	ui_static_data	code/modules/reagents/chemistry/recipes/special.dm:243	user	yes	full	proc
 proc	/obj/item/paper/secretrecipe	UpdateInfo	code/modules/reagents/chemistry/recipes/special.dm:255		yes	full	proc root
-type	/obj/item/paper/secretrecipe/gorgium	/obj/item/paper/secretrecipe	code/modules/reagents/chemistry/recipes/special.dm:298	inert	obj_item_paper_secretrecipe_gorgium	0	0
-proc	/obj/item/paper/secretrecipe/gorgium	Initialize	code/modules/reagents/chemistry/recipes/special.dm:301	mapload	no	-	proc
-type	/obj/item/paper/secretrecipe/metalgen	/obj/item/paper/secretrecipe	code/modules/reagents/chemistry/recipes/special.dm:308	inert	obj_item_paper_secretrecipe_metalgen	0	0
-proc	/obj/item/paper/secretrecipe/metalgen	Initialize	code/modules/reagents/chemistry/recipes/special.dm:311	mapload	no	-	proc
+type	/obj/item/paper/secretrecipe/gorgium	/obj/item/paper/secretrecipe	code/modules/reagents/chemistry/recipes/special.dm:298	live	obj_item_paper_secretrecipe_gorgium	1	0
+proc	/obj/item/paper/secretrecipe/gorgium	Initialize	code/modules/reagents/chemistry/recipes/special.dm:301	mapload	yes	full	proc
+type	/obj/item/paper/secretrecipe/metalgen	/obj/item/paper/secretrecipe	code/modules/reagents/chemistry/recipes/special.dm:308	live	obj_item_paper_secretrecipe_metalgen	1	0
+proc	/obj/item/paper/secretrecipe/metalgen	Initialize	code/modules/reagents/chemistry/recipes/special.dm:311	mapload	yes	full	proc
 type	/obj/item/paper/holy_writ	/obj/item/paper	code/modules/religion/honorbound/honorbound_rites.dm:68	live	obj_item_paper_holy_writ	1	0
 proc	/obj/item/paper/holy_writ	Initialize	code/modules/religion/honorbound/honorbound_rites.dm:74	mapload	yes	full	proc
 type	/obj/item/disk	/obj/item	code/game/objects/items/floppy_disk.dm:42	live	obj_item_disk	1	1
@@ -65837,8 +65837,8 @@ type	/obj/item/storage/photo_album	/obj/item/storage	code/modules/photography/ph
 proc	/obj/item/storage/photo_album	Initialize	code/modules/photography/photos/album.dm:18	mapload	yes	full	proc
 proc	/obj/item/storage/photo_album	Destroy	code/modules/photography/photos/album.dm:26		yes	full	proc
 proc	/obj/item/storage/photo_album	get_picture_id_list	code/modules/photography/photos/album.dm:30		yes	full	proc root
-proc	/obj/item/storage/photo_album	persistence_load	code/modules/photography/photos/album.dm:45		yes	deferred	proc root
-proc	/obj/item/storage/photo_album	populate_from_id_list	code/modules/photography/photos/album.dm:50	ids	yes	deferred	proc root
+proc	/obj/item/storage/photo_album	persistence_load	code/modules/photography/photos/album.dm:45		yes	full	proc root
+proc	/obj/item/storage/photo_album	populate_from_id_list	code/modules/photography/photos/album.dm:50	ids	yes	full	proc root
 type	/obj/item/storage/photo_album/hos	/obj/item/storage/photo_album	code/modules/photography/photos/album.dm:87	live	obj_item_storage_photo_album_hos	1	0
 proc	/obj/item/storage/photo_album/hos	Initialize	code/modules/photography/photos/album.dm:91	mapload	yes	full	proc
 type	/obj/item/storage/photo_album/rd	/obj/item/storage/photo_album	code/modules/photography/photos/album.dm:96	live	obj_item_storage_photo_album_rd	1	0
@@ -95190,10 +95190,10 @@ type	/obj/effect/spawner/holiday/powdered_ingredient	/obj/effect/spawner/holiday
 type	/obj/effect/spawner/holiday/liquid_ingredient	/obj/effect/spawner/holiday	code/game/objects/effects/spawners/holiday.dm:39	live	obj_effect_spawner_holiday_liquid_ingredient	0	0
 type	/obj/effect/spawner/holiday/meat_ingredient	/obj/effect/spawner/holiday	code/game/objects/effects/spawners/holiday.dm:60	live	obj_effect_spawner_holiday_meat_ingredient	0	0
 type	/obj/effect/spawner/holiday/bar_keg	/obj/effect/spawner/holiday	code/game/objects/effects/spawners/holiday.dm:87	live	obj_effect_spawner_holiday_bar_keg	0	1
-type	/obj/effect/spawner/message_in_a_bottle	/obj/effect/spawner	code/game/objects/effects/spawners/message_in_a_bottle.dm:2	inert	obj_effect_spawner_message_in_a_bottle	0	0
-proc	/obj/effect/spawner/message_in_a_bottle	Initialize	code/game/objects/effects/spawners/message_in_a_bottle.dm:8	mapload	no	-	proc
-proc	/obj/effect/spawner/message_in_a_bottle	on_persistence_init	code/game/objects/effects/spawners/message_in_a_bottle.dm:18	source	no	-	proc root
-type	/obj/effect/spawner/message_in_a_bottle/low_prob	/obj/effect/spawner/message_in_a_bottle	code/game/objects/effects/spawners/message_in_a_bottle.dm:25	inert	obj_effect_spawner_message_in_a_bottle_low_prob	0	0
+type	/obj/effect/spawner/message_in_a_bottle	/obj/effect/spawner	code/game/objects/effects/spawners/message_in_a_bottle.dm:2	live	obj_effect_spawner_message_in_a_bottle	1	0
+proc	/obj/effect/spawner/message_in_a_bottle	Initialize	code/game/objects/effects/spawners/message_in_a_bottle.dm:8	mapload	yes	full	proc
+proc	/obj/effect/spawner/message_in_a_bottle	on_persistence_init	code/game/objects/effects/spawners/message_in_a_bottle.dm:18	source	yes	full	proc root
+type	/obj/effect/spawner/message_in_a_bottle/low_prob	/obj/effect/spawner/message_in_a_bottle	code/game/objects/effects/spawners/message_in_a_bottle.dm:25	live	obj_effect_spawner_message_in_a_bottle_low_prob	0	0
 type	/obj/effect/spawner/structure	/obj/effect/spawner	code/game/objects/effects/spawners/structure.dm:8	live	obj_effect_spawner_structure	1	1
 proc	/obj/effect/spawner/structure	Initialize	code/game/objects/effects/spawners/structure.dm:11	mapload	yes	full	proc
 type	/obj/effect/spawner/structure/window	/obj/effect/spawner/structure	code/game/objects/effects/spawners/structure.dm:19	live	obj_effect_spawner_structure_window	1	1
@@ -101972,9 +101972,9 @@ type	/obj/structure/sign/picture_frame	/obj/structure/sign	code/modules/photogra
 proc	/obj/structure/sign/picture_frame	Initialize	code/modules/photography/photos/frame.dm:77	mapload	yes	full	proc
 proc	/obj/structure/sign/picture_frame	Destroy	code/modules/photography/photos/frame.dm:83		yes	full	proc
 proc	/obj/structure/sign/picture_frame	get_photo_id	code/modules/photography/photos/frame.dm:87		yes	full	proc root
-proc	/obj/structure/sign/picture_frame	persistence_load	code/modules/photography/photos/frame.dm:92		yes	deferred	proc root
-proc	/obj/structure/sign/picture_frame	load_from_id	code/modules/photography/photos/frame.dm:97	id	yes	deferred	proc root
-proc	/obj/structure/sign/picture_frame	set_and_save_framed	code/modules/photography/photos/frame.dm:108	photo	yes	deferred	proc root
+proc	/obj/structure/sign/picture_frame	persistence_load	code/modules/photography/photos/frame.dm:92		yes	full	proc root
+proc	/obj/structure/sign/picture_frame	load_from_id	code/modules/photography/photos/frame.dm:97	id	yes	full	proc root
+proc	/obj/structure/sign/picture_frame	set_and_save_framed	code/modules/photography/photos/frame.dm:108	photo	yes	full	proc root
 proc	/obj/structure/sign/picture_frame	examine	code/modules/photography/photos/frame.dm:116	user	yes	full	proc
 proc	/obj/structure/sign/picture_frame	try_deconstruct	code/modules/photography/photos/frame.dm:122	user,tool	yes	full	proc root
 proc	/obj/structure/sign/picture_frame	screwdriver_act	code/modules/photography/photos/frame.dm:132	user,tool	yes	full	proc

@@ -329,8 +329,9 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             state.Files = new DmMountedFiles(state.Files, "config/jukebox_music/", JukeboxFolder());
             if (_config.NpcSavesFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/npc_saves/", new DmDirectoryFiles(_config.NpcSavesFolder));
+            // what a round keeps for the next ones (D381): tg's persistence files under data/ are the persistence folder's
             if (_config.PersistenceSavesFolder != null)
-                state.Files = new DmMountedFiles(state.Files, "data/persistence/", new DmDirectoryFiles(_config.PersistenceSavesFolder));
+                state.Files = new PersistenceFiles(state.Files, new DmDirectoryFiles(_config.PersistenceSavesFolder));
             // tg's round logs (world/SetupLogs names data/logs/DATE/round-N); TgConfigText turns tg's logging flags on with it
             if (_logsFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/logs/", new RoundLogFiles(new DmDirectoryFiles(_logsFolder),
@@ -551,7 +552,14 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : "") // M10x slice G6: tg's admin help relay
             + (config.YtDlp != null ? "INVOKE_YOUTUBEDL yt-dlp\n" + TgInternetRequestText : "") // DV1070: Play Internet Sound and the players' requests exist only with a yt-dlp
             + string.Concat(config.TgConfig.Select(line => line + "\n")) // the playtime tracking and the VPN check: tg's own entries of the same name
-            + (config.RoundLogsEnabled ? TgLoggingText : "");
+            + (config.RoundLogsEnabled ? TgLoggingText : "")
+            + (config.PersistenceSavesFolder != null ? TgPictureLoggingText : "");
+
+    /// <summary>
+    /// tg's picture logging, as tgstation ships it (logging.txt:60, config.txt:86): a camera's photos are written to data/picture_logs/,
+    /// where the picture frames and albums kept between rounds find them. Only with a persistence folder, which keeps them.
+    /// </summary>
+    public const string TgPictureLoggingText = "LOG_PICTURES\nPICTURE_LOGGING_CAMERA\n";
 
     /// <summary>tg's players' internet sound requests with the sites tg's config.txt allows (config.txt:233, :238; its youtube pattern's <c>?</c> is escaped, as it matches no watch address otherwise): they come with a yt-dlp that can play them.</summary>
     public const string TgInternetRequestText = "REQUEST_INTERNET_SOUND\nREQUEST_INTERNET_ALLOWED youtube\\.com\\/watch\\?v=,youtu\\.be\\/,soundcloud\\.com\\/,bandcamp\\.com\\/track\\/\nLOG_INTERNET_REQUEST\n";

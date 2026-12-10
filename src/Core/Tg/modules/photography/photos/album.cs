@@ -9,7 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The base album and the head's and the mapped albums (gaps J4, D298). Persistence: a picture has no image yet (section 107) and no album is saved between rounds; an album is a storage of 21 photos.
+// The base album and the head's and the mapped albums (gaps J4, D298); an album is a storage of 21 photos. An album with a persistence id keeps
+// its photos' ids between rounds in SSpersistence's photo albums database, and its photos are loaded back from the picture logs.
 
 // tg: code/modules/photography/photos/album.dm:5
 public partial class obj_item_storage_photo_album : obj_item_storage
@@ -18,13 +19,19 @@ public partial class obj_item_storage_photo_album : obj_item_storage
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/photography/photos/album.dm:20", "Initialize: SSpersistence.queued_photo_albums and persistence_load: albums kept between rounds (persistence of pictures, whose image is section 107)");
+        if (SSpersistence != null && !Dm.truthy(SSpersistence.initialized))
+            LAZYADD(ref SSpersistence.queued_photo_albums, this);
+        else if (persistence_id != null)
+            // Albums might spawn after roundstart (e.g. locker lazyload)
+            persistence_load();
         return dot;
     }
 
     // tg: code/modules/photography/photos/album.dm:26
     public override object Destroy(float? force = null)
     {
+        if (SSpersistence != null)
+            LAZYREMOVE(ref SSpersistence.queued_photo_albums, this);
         return base.Destroy(force);
     }
 
@@ -53,13 +60,26 @@ public partial class obj_item_storage_photo_album : obj_item_storage
     // tg: code/modules/photography/photos/album.dm:45
     public virtual void persistence_load()
     {
-        Dm.Deferred("code/modules/photography/photos/album.dm:45", "persistence_load: albums kept between rounds");
+        var data = SSpersistence?.photo_albums_database?.get_key(persistence_id);
+        if (data != null)
+            populate_from_id_list(data as DmList);
     }
 
     // tg: code/modules/photography/photos/album.dm:50
     public virtual void populate_from_id_list(DmList ids = null)
     {
-        Dm.Deferred("code/modules/photography/photos/album.dm:50", "populate_from_id_list: load_photo_from_disk, albums kept between rounds");
+        var current_ids = get_picture_id_list() as DmList;
+        foreach (object i in Dm.each(ids))
+        {
+            if (Dm.@in(i, current_ids))
+                continue;
+            obj_item_photo_old P = load_photo_from_disk(i);
+            if (istype(P, typeof(obj_item_photo_old)))
+            {
+                if (!Dm.truthy(atom_storage?.attempt_insert(P, @override: TRUE)))
+                    qdel(P);
+            }
+        }
     }
 }
 
@@ -76,7 +96,14 @@ public partial class datum_storage_photo_album : datum_storage
     // tg: code/modules/photography/photos/album.dm:73
     public virtual void save_everything()
     {
-        Dm.Deferred("code/modules/photography/photos/album.dm:75", "save_everything: SSpersistence.photo_albums_database, albums kept between rounds");
+        var album = parent as obj_item_storage_photo_album;
+        // ASSERT(istype(album)) (__DEFINES/assert.dm:4, expanded inline)
+        if (!istype(album, typeof(obj_item_storage_photo_album)))
+            throw Dm.CRASH("assertion failed: istype(album)", "code/modules/photography/photos/album.dm", 74);
+        // an album with no persistence id (one a player made) is not written: tg's set_key(null) puts a null key in the file
+        if (album.persistence_id == null)
+            return;
+        SSpersistence?.photo_albums_database?.set_key(album.persistence_id, album.get_picture_id_list());
     }
 
     // tg: code/modules/photography/photos/album.dm:78

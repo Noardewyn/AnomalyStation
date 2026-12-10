@@ -37,9 +37,6 @@ Dm.Deferred	63	code/game/objects/structures/crates_lockers/closets.dm:275	C	DV12
 Dm.Deferred	64	code/game/objects/structures/crates_lockers/closets.dm:282	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:275	
 Dm.Deferred	65	code/game/objects/structures/crates_lockers/closets.dm:314	C	a closet is a 3D model: the door animation's masked clones are 2D		animate_door: the contents' masked clones during the closing animation (appearance_clone needs BYOND's appearance assignment; a closet is a 3D model)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:295	
 Dm.Deferred	66	code/game/objects/structures/beds_chairs/chair.dm:105	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_blocker of the armrest (DEVIATION DV12)	src/Core/Tg/game/objects/structures/beds_chairs/chair.cs:177	
-Dm.Deferred	73	code/game/objects/items/piggy_bank.dm:47	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: SSpersistence.load_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:53	
-Dm.Deferred	74	code/game/objects/items/piggy_bank.dm:64	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		save_cash: SSpersistence.save_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:78	
-Dm.Deferred	75	code/game/objects/items/piggy_bank.dm:98	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		atom_deconstruct: LAZYADD(SSpersistence.queued_broken_piggy_ids), a broken persistent piggy bank starting empty next round (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:122	
 Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's REJECT link and admin message		attack_self: the message to the admins with the REJECT link and the adminhelp sound (admin tooling; the name is approved by its timer)	src/Core/Tg/game/objects/items/charter.cs:77	B14
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
@@ -116,9 +113,6 @@ Dm.Deferred	263	code/modules/wiremod/core/integrated_circuit.dm:778	C	BYOND's ft
 Dm.Deferred	264	code/modules/mapping/space_management/traits.dm:5	C	the host-built rooms have no map traits (a test seam)		level_trait: a world without SSmapping's z-levels (the host-built rooms) reads no DEFAULT_MAP_TRAITS: its levels have no trait (the compiled-in CentCom level is not loade	src/Core/Tg/modules/mapping/space_management/traits.cs:40	
 Dm.Deferred	266	code/modules/wiremod/core/admin_panel.dm:62	B	2: admin: view variables		ui_act vv_circuit: the variable editor (debug_variables, D275)	src/Core/Tg/modules/wiremod/core/admin_panel.cs:120	B17
 Dm.Deferred	270	code/modules/hallucination/station_message.dm:85	B	4: antag: heretic (the fake ascension text)		do_fake_alert: priority_announce(the fake ascension, players = list(hallucinator)), whose text is the heretics' (generate_heretic_text: the heretics, M10+)	src/Core/Tg/modules/hallucination/station_message.cs:104	
-Dm.Deferred	271	code/modules/fishing/fish_mount.dm:56	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_trophy_fish: SSpersistence.load_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:62	
-Dm.Deferred	272	code/modules/fishing/fish_mount.dm:80	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_first_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:94	
-Dm.Deferred	273	code/modules/fishing/fish_mount.dm:137	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:176	
 Dm.Deferred	276	code/modules/transport/elevator/elev_panel.dm:392	C	DV12: emissives are the client's lighting (D24)		update_overlays: the panel's light mask emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_panel.cs:463	
 Dm.Deferred	277	code/modules/transport/elevator/elev_indicator.dm:156	C	DV12: emissives are the client's lighting (D24)		update_overlays: the display's emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_indicator.cs:173	
 Dm.Deferred	281	code/modules/keybindings/setup.dm:14	C	the BYOND skin and hub (rules 13)		erase_all_macros: winget and winset of the skin's macros (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:53	
@@ -131,14 +125,6 @@ Dm.Deferred	293	code/modules/clothing/suits/jobs.dm:471	C	DV12: emissives are th
 Dm.Deferred	294	code/modules/clothing/suits/wintercoats.dm:551	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering coat's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:282	
 Dm.Deferred	295	code/modules/clothing/suits/wintercoats.dm:564	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering hood's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:300	
 Dm.Deferred	311	code/modules/photography/camera/other.dm:12	B	4: antag: revenant		steal_souls: the revenant's revealed and paralyzed statuses (the revenant, antagonists)	src/Core/Tg/modules/photography/camera/other.cs:28	
-Dm.Deferred	312	code/modules/photography/photos/frame.dm:80	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_photo_frames, src), the framed photo loaded from the last round (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:110	
-Dm.Deferred	313	code/modules/photography/photos/frame.dm:93	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		persistence_load: SSpersistence.photo_frames_database, the photo kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:133	
-Dm.Deferred	314	code/modules/photography/photos/frame.dm:98	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_from_id: load_photo_from_disk, the photo kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:139	
-Dm.Deferred	315	code/modules/photography/photos/frame.dm:113	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		set_and_save_framed: SSpersistence.photo_frames_database.set_key, the photo kept for the next round (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:151	
-Dm.Deferred	316	code/modules/photography/photos/album.dm:20	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: SSpersistence.queued_photo_albums and persistence_load: albums kept between rounds (persistence of pictures, whose image is section 107)	src/Core/Tg/modules/photography/photos/album.cs:21	
-Dm.Deferred	317	code/modules/photography/photos/album.dm:45	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		persistence_load: albums kept between rounds	src/Core/Tg/modules/photography/photos/album.cs:56	
-Dm.Deferred	318	code/modules/photography/photos/album.dm:50	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		populate_from_id_list: load_photo_from_disk, albums kept between rounds	src/Core/Tg/modules/photography/photos/album.cs:62	
-Dm.Deferred	319	code/modules/photography/photos/album.dm:75	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		save_everything: SSpersistence.photo_albums_database, albums kept between rounds	src/Core/Tg/modules/photography/photos/album.cs:79	
 Dm.Deferred	320	code/modules/photography/camera/camera_image_capturing.dm:18	C	DV685: the client renders the photo in 3D		camera_get_icon: the seen atoms' sprites composed on one icon (DV685: the client renders the picture in 3D, PhotoSeam)	src/Core/Tg/modules/photography/camera/camera_image_capturing.cs:21	
 Dm.Deferred	321	code/modules/manufactorio/_manufacturing.dm:76	C	DV12: emissives are the client's lighting (D24)		generate_io_overlays: emissive_appearance of the arrow (DEVIATION DV12)	src/Core/Tg/modules/manufactorio/_manufacturing.cs:129	
 Dm.Deferred	331	code/modules/surgery/organs/internal/eyes/_eyes.dm:130	C	2D field of view: the first-person view is its own FOV (presentation)		refresh: affected_human.add_fov_trait(type, native_fov): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:205	
@@ -168,7 +154,6 @@ Dm.Deferred	392	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	
 Dm.Deferred	393	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a second sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:904	
 Dm.Deferred	395	code/modules/lighting/lighting_area.dm:39	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		update_base_lighting: the area's base lighting overlays are lighting, not ported (D24, rules 13); area_has_base_lighting stays FALSE	src/Core/Tg/modules/lighting/lighting_area.cs:37	
 Dm.Deferred	397	code/modules/projectiles/projectile.dm:809	C	2D field of view: the first-person view is its own FOV (presentation)		fire: play_fov_effect, the field-of-view flash of a shot (the FOV component, not in the port)	src/Core/Tg/modules/projectiles/projectile.cs:826	
-Dm.Deferred	402	code/modules/jobs/job_types/prisoner.dm:77	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		post_equip: the prison tattoos (SSpersistence, /datum/component/tattoo)	src/Core/Tg/modules/jobs/job_types/prisoner.cs:75	
 Dm.Deferred	427	code/modules/mob/login.dm:45	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: the parallax of the default map (/atom/movable/screen/parallax_home; 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/mob/login.cs:64	
 Dm.Deferred	428	code/modules/mob/login.dm:94	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: add_click_catcher() (the screen's click catcher; the 3D client clicks by ray, M2)	src/Core/Tg/modules/mob/login.cs:119	
 Dm.Deferred	432	code/modules/mob/dead/observer/observer_say.dm:42	B	2: admin: asay, dsay and puppet keys		say: a ghost admin's asay, dsay and puppet keys (the admin tools, M10+)	src/Core/Tg/modules/mob/dead/observer/observer_say.cs:52	B14
@@ -182,8 +167,6 @@ Dm.Deferred	451	code/modules/mob/living/living_say.dm:127	B	2: admin: dsay		say:
 Dm.Deferred	454	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:68	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the alien's handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:117	
 Dm.Deferred	455	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:87	C	DV12: emissives are the client's lighting (D24)		update_held_items: the emissive blocker of the royal's left inhand (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:145	
 Dm.Deferred	456	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:97	C	DV12: emissives are the client's lighting (D24)		update_held_items: the emissive blocker of the royal's right inhand (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:157	
-Dm.Deferred	458	code/modules/mob/living/carbon/human/human_helpers.dm:149	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		increment_scar_slot: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:201	
-Dm.Deferred	459	code/modules/mob/living/carbon/human/human_helpers.dm:196	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_persistent_scars: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:223	
 Dm.Deferred	460	code/modules/mob/living/carbon/carbon_update_icons.dm:343	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:299	
 Dm.Deferred	461	code/modules/mob/living/carbon/carbon_update_icons.dm:360	C	DV12: emissives are the client's lighting (D24)		worn_overlays: the emissive blocker of a worn item (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:654	
 Dm.Deferred	464	code/modules/mob/living/carbon/alien/adult/queen.dm:25	C	DV460: the 2D see-through of a big mob		Initialize: AddComponent(/datum/component/seethrough_mob), the royal's see-through for its own top-down view (DV460)	src/Core/Tg/modules/mob/living/carbon/alien/adult/queen.cs:30	
@@ -216,7 +199,6 @@ Dm.Deferred	522	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents
 Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457	B	4: antag: heretic (dreams)		on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:2299	
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
-Dm.Deferred	534	code/modules/reagents/reagent_containers/cups/glassbottle.dm:92	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		interact_with_atom_secondary: SSpersistence.save_message_bottle (the messages kept between rounds)	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:95	
 Dm.Deferred	535	code/modules/reagents/reagent_containers/cups/glassbottle.dm:243	C	no icon operations on the server (D104): the broken bottle outline		mimic_broken: the torn outline blended on the bottle's sprite (an icon operation the client has no replica of): the broken bottle draws the whole bottle	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:255	
 Dm.Deferred	538	code/modules/client/client_procs.dm:274	B	2: interface: the tgui chat panel at login		client/New: the tgui chat panel (the stat panel is done with B3)	src/Core/Tg/modules/client/client_procs.cs:166	B6
 Dm.Deferred	543	code/modules/client/client_procs.dm:423	B	2: interface: the tgui chat panel at login		client/New: the tgui chat panel's initialization (the stat panel's is done with B3)	src/Core/Tg/modules/client/client_procs.cs:303	B6
@@ -234,7 +216,6 @@ Dm.Deferred	560	code/modules/client/client_procs.dm:642	B	2: admin: logout notic
 Dm.Deferred	561	code/modules/client/client_procs.dm:647	C	SSmouse_entered and SSping are BYOND client presentation and latency		client/Destroy: SSmouse_entered's hovers and SSping's run (mouse hover and ping are not declared; M2, M10+)	src/Core/Tg/modules/client/client_procs.cs:569	
 Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_eye: the parallax of the default map follows the eye (/atom/movable/screen/parallax_home; parallax is 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/client/client_procs.cs:594	
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
-Dm.Deferred	569	code/modules/paperwork/paper.dm:83	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_message_bottles, src), the message in a bottle kept between rounds (SSpersistence is not translated)	src/Core/Tg/modules/paperwork/paper.cs:44	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
 Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	B7
 Dm.Deferred	576	code/controllers/configuration/configuration.dm:327	B	2: interface: the MOTD		LoadMOTD: the message of the day (client login, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:470	B6
@@ -354,9 +335,6 @@ live-partial	189	/datum/controller/subsystem/pathfinder can_pass_build_map	B	2: 
 live-partial	190	/datum/controller/subsystem/pathfinder get_valid_map	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	191	/datum/controller/subsystem/pathfinder get_valid_maps	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	204	/obj/item/photo get_save_vars	B	2: admin: map export		map saving (admin tooling)	src/Core/Tg/Generated/LivePartial	B18
-live-partial	207	/datum/picture log_to_file	C	logs on disk (rules 13)		the pictures' log on the disk (the picture has no image)	src/Core/Tg/Generated/LivePartial	
-live-partial	208	/datum/picture serialize_list	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		the pictures kept between rounds (persistence, M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	209	/datum/picture deserialize_list	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		the pictures kept between rounds (persistence, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	240	/obj/item/clothing/suit/utility/fire worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
@@ -604,7 +582,6 @@ not-translated s78		the map view's popup plane master groups and the map's paral
 not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	3: offstation: away missions (gateway map view); NtOS camera app, advanced camera console live				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
 not-translated s79		the loadout, the personalities' half of the Quirks and Personality page and the 	B	3: the Loadout page (A7) and the Personality half of the Quirks and Personality page (A6); the Quirks half is live (A4, not-translated 313); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
-not-translated s79		the persistent scars (BYOND's `/savefile`), the service awards (the bank account	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s79		the title screens of the config (SStitle; the default title is drawn) and the lo	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			SStitle; lobby_menu.cs, the sound tool	B9
 not-translated s80		the console's ninja drain and battlecruiser card, the cross-server messages (the	B	4: antag: ninja drain, nukies' battlecruiser card; cross-server messages (C)				
 not-translated s80		the talk logs, the admins' links and the requests manager of the console and the	B	2: admin logs, links and requests manager				B15
@@ -619,7 +596,7 @@ not-translated s83		the talk logs (log_talk), the blackbox statistics, the round
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
 not-translated s84		admin tooling: view variables and map saving, the admin verbs and panels, debug 	B	2: admin VV, map saving, admin verbs and panels, debug items (226 sites)				B17
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
-not-translated s85		`controllers/subsystem/persistence/*.dm` but `counter_delamination.dm`, `inciden	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
+not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_appearance` sites	C	DV12: incident displays' emissive glow				
 not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the carp rift, the lock tear and the spider egg cluster (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
@@ -651,7 +628,6 @@ not-translated s104		`code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63`	B	2: ad
 not-translated s104		`code/datums/ai/telegraph_effects.dm:13`	C	DV12: telegraph emissive overlay				
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
 not-translated s107		`code/game/objects/items/charter.dm:60`	SITE	charter.dm:60 site (admin reject link)				
-not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:92`	SITE	glassbottle.dm:92 site (persistence)				
 not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:243`	SITE	glassbottle.dm:243 site (broken bottle outline)				
 not-translated s107		`code/modules/photography/camera/other.dm:12`	SITE	camera/other.dm:12 site (revenant)				
 not-translated s107		live-partial rows of section "Gaps J3"	B	2: admin: map export (the photo's get_save_vars); the picture's log_to_file (class C) and (de)serialization (group 3's persistence) are live-partial rows 207-209; the key's manual_suicide, the balloon's vv_edit_var and the picture's Copy are live				B18
@@ -667,7 +643,6 @@ not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (pl
 not-translated s110		`space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/proj	SITE	carp.dm:232, :244, :250 sites (Cayenne)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
-not-translated s112		`code/modules/photography/photos/album.dm:20`, `:45`, `:50`, `:75`	SITE	album.dm:20, :45, :50, :75 sites (persistence)				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
 not-translated s112		live-partial rows of section "Gaps J4"	B	4: antag: traitor objectives; screentips D264; fantasy grenades and megaphone suicide portable				
 not-translated s113		`spell_types/pointed/_pointed.dm:103` projectile, `elements/effect_trail.dm:46` 	B	4: antagonists' spells (projectile spell base live)				
@@ -675,7 +650,6 @@ not-translated s113		`datums/components/seethrough_mob.dm`	C	DV460: the 2D see-t
 not-translated s113		`obj/item/ectoplasm/revenant`	B	4: antag: revenant ectoplasm				
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
-not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
 not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui MarkdownViewer.tsx; godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs	B8
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
@@ -691,7 +665,6 @@ not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	B8
-not-translated s117		`paper.dm:83`, `:91`	SITE	paper.dm:83 site (message bottle queue)				
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
 not-translated s117		`ticketmachine.dm:171`, `:256`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ticketmachine.dm:171,:256; paperwork/ticketmachine.cs, protocol	B9
 not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin VV, map export; screentips D264; 4: traitor stealing objectives				B16
@@ -728,8 +701,6 @@ not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST
 not-translated s120		chem_master.dm:127, chem_separator.dm:144	C	DV12: emissives				
 not-translated s120		_globalvars/lists/reagents.dm:50 (GLOB.chemical_reagents_list)	C	DV309: lazy chemical_reagents_list, deliberate deviation				
 not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is tgui's text prompt				
-not-translated s120		persistence/recipes.dm:2 (save_randomized_recipes)	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
-not-translated s120		special.dm:230-311 (/obj/item/paper/secretrecipe, gorgium, metalgen)	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				
 not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)				
 not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja				
@@ -769,7 +740,6 @@ not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highland
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s154		_onclick/hud/robot.dm:9, :27	SITE					
 not-translated s154		art/statues.dm:416-419, :79, :94	B	3: personalities (sculptors' moods); the glowing eyes are DV12				
-not-translated s154		_persistence.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s157		art/paintings.dm:651-654	B	3: personalities				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
 not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
@@ -852,7 +822,6 @@ not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja
 not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antag: cult (the null rod erasing a cult rune unlocks Shuttle 667; the wabbajack's, the zombies' and the blob's unlocks are live)				
 not-translated s203		structures/flora.dm:318, :1122 (DV499)	SITE					
 not-translated s203		structures/flora.dm:1144 (DV12)	SITE					
-not-translated s204		controllers/subsystem/persistence/trophies.dm:78-89	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s204		modules/basketball/controller.dm, basketball_map_loading.dm, basketball_teams.dm	B	2: minigames: basketball				B25
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				
 not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case.dm, misc.dm's Easter	A	storage kinds outside items/storage (carpskin bag and Easter basket live now; recount)	storage kinds		datums/storage/subtypes/others/; storage subtypes	LO19
@@ -876,7 +845,6 @@ not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
 not-translated s217		puzzle_pieces.dm:266	SITE					
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
-not-translated s218		piggy_bank.dm:47, :64, :98	SITE					
 not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)				
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
@@ -979,7 +947,6 @@ not-translated s245		the 3D models	C	models: required-models.md (library scanner
 not-translated s240		cult/runes.dm, cult/cult_items.dm, cult/cult_structure_pylon.dm	B	4: antag: cult				
 not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
 not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	C	CAS decks (C, D343); the arcade, slots and dodgeball live, the hoverboard live since LO18	hoverboard		items/skateboards.dm:17; (inert)	
-not-translated s240		spawners/message_in_a_bottle.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
 not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps (step triggers)				
 not-translated s240		mission_code/Cabin.dm:89-140	B	3: offstation: away missions (cabin)				
@@ -992,7 +959,6 @@ not-translated s247		the 3D models	C	models: required-models.md (recreation)
 not-translated s249		tgui/.../ExodroneConsole.tsx	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ExodroneConsole.tsx; godot/scripts/Shared/Tgui/Interfaces/ExodroneConsole	B8
 not-translated s249		the 3D models	C	models: required-models.md (exploration drone)				
 not-translated s253		awaymissions/mission_code/heretic/naval_cannon.dm:33	B	3: offstation: away missions (heretic mission's naval cannon shell)				
-not-translated s250		fish_mount.dm:56, :80, :137	SITE					
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
 not-translated s250		types/air_space.dm, types/rift.dm:71	C	DV12: emissives				
 not-translated s250		the fish's 3D models	C	models: required-models.md (fish)				
@@ -1007,7 +973,6 @@ not-translated s252		the aquariums' 3D models	C	models: required-models.md (aqua
 not-translated s255		effects/landmarks.dm:621-635	B	2: navigate verb and HUD button				B10
 not-translated s256		awaymissions/gateway.dm:239	C	DV12: emissives				
 not-translated s257		camera_image_capturing.dm:18	SITE					
-not-translated s257		frame.dm:80, :93, :98, :113, camera.dm:386	SITE					
 not-translated s257		(client)	C	DV683: deliberate deviation				
 not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686				
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
@@ -1048,7 +1013,6 @@ Dm.Deferred		code/modules/admin/smites/become_object.dm:30	C	a seam or BYOND-onl
 Dm.Deferred		code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:15	C	a seam or BYOND-only (rules 13): Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-do		new since the plan: Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-down viewer behind it (DV499)	src/Core/Tg/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.cs:185	
 Dm.Deferred		code/modules/mob/living/carbon/human/human.dm:742	B	2: admin VV (the outfit copy)		new since the plan: VV_HK_COPY_OUTFIT: copy_outfit (the outfit copy into a custom outfit) comes with the admin tools' later slices	src/Core/Tg/modules/mob/living/carbon/human/human.cs:791	B17
 Dm.Deferred		code/modules/mob/living/carbon/human/human.dm:823	B	2: admin VV (the DNA infusion picker)		new since the plan: VV_HK_APPLY_DNA_INFUSION: client.grant_dna_infusion (the infusion picker) comes with the admin tools' later slices	src/Core/Tg/modules/mob/living/carbon/human/human.cs:891	B17
-Dm.Deferred		code/modules/mob/living/carbon/human/human_helpers.dm:222	B	3: round: persistence between rounds		new since the plan: save_persistent_scars: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:257	
 Dm.Deferred		code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:63	C	a seam or BYOND-only (rules 13): update_overlays: emissive_appearance(icon, lights_state, src), the lights' glow in the dar		new since the plan: update_overlays: emissive_appearance(icon, lights_state, src), the lights' glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/ruin_defender/cybersun_aicore.cs:56	
 Dm.Deferred		code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:73	C	a seam or BYOND-only (rules 13): update_overlays: emissive_appearance(icon, screen_state, src), the screen's glow in the da		new since the plan: update_overlays: emissive_appearance(icon, screen_state, src), the screen's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/ruin_defender/cybersun_aicore.cs:67	
 Dm.Deferred		code/modules/mob/living/basic/cult/constructs/_construct.dm:87	B	4: antag: cult constructs		new since the plan: Initialize: grant_actions_by_list(construct_spells) for the artificer, juggernaut, wraith, harvester and proteon lines, 	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:33	
@@ -1074,7 +1038,6 @@ live-partial		/obj/structure/blob/special/factory register_mob	B	4: blob plan B5
 live-partial		/obj/structure/blob/special/factory assign_blobbernaut	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the factory's blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 not-translated s277		`datums/storage/subtypes/pockets.dm:220-235`, `heretic/items/unfathomable_curio.	B	4: antag: heretic		new since the plan: the void cloak's pockets and the heretic's curio belt	(generated, inert)	
 not-translated s281		`game/objects/items.dm:487-538`	B	2: admin VV		new since the plan: the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the s	`game/objects/items.cs` (not declared)	B17
-not-translated s280		`code/modules/mob/living/carbon/human/human_helpers.dm:222`	SITE	the register row of a current Dm.Deferred site		new since the plan: `save_persistent_scars`: the scars written to the player's savefile at the round end (BYOND's `/savefile`), with section	`modules/mob/living/carbon/human/human_helpers.cs`	
 not-translated s280		`code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:	C	a seam, BYOND-only or never: C: DV882 (the first-person camera's pitch looks at the levels the client draws)		new since the plan: looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down	`modules/mob/living/living.cs`	
 not-translated s280		`code/modules/mob/living/living.dm:2972`, `:2988`, `:3002`	B	2: admin VV		new since the plan: `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucinati	`modules/mob/living/living.cs`	B17
 not-translated s280		`code/modules/mob/living/status_procs.dm:541`, `:546`, `:551`, `:561`	B	3: personalities		new since the plan: `add_personality`, `add_personalities`, `remove_personality`, `get_parsonality_string`: the personalities	`modules/mob/living/status_procs.cs`	
@@ -1109,7 +1072,6 @@ not-translated s290		`code/modules/admin/verbs/admingame.dm:395`	C	a seam, BYOND
 not-translated s290		`code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`)	B	2: admin: the admin campaign's leftovers		new since the plan: Set Round End Sound: the round end plays no sound yet	`modules/admin/verbs/playsound.cs`	B21
 not-translated s290		`code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700`	C	a seam, BYOND-only or never: none		new since the plan: the panic bunker's connection checks: the bunker's switches change but no connecting player is held	`src/Server/ServerHost.Admin.cs`	
 not-translated s290		`code/controllers/subsystem/lag_switch.dm:117`	SITE	the register row of a current Dm.Deferred site		new since the plan: the parallax measure toggles and announces, but nothing changes	`controllers/subsystem/lag_switch.cs`	
-not-translated s291		`code/controllers/subsystem/persistence/trophies.dm`	B	3: round: persistence between rounds		new since the plan: `load_trophies`, `set_up_trophies`, `collect_trophies`: no trophy is loaded or saved between rounds	`controllers/subsystem/persistence/trophies.cs`	
 not-translated s291		`code/modules/client/client_procs.dm:289`, `:633`	SITE	the register row of a current Dm.Deferred site		new since the plan: the interviews' login and logout hooks	`modules/client/client_procs.cs`	
 not-translated s292		`code/modules/buildmode/submodes/map_export.dm`	C	a seam, BYOND-only or never: none		new since the plan: the map export mode (it writes BYOND `.dmm`; the port's maps are `.as3dmap`)	`modules/buildmode/bm_mode.cs`	
 not-translated s292		`code/modules/buildmode/submodes/mapgen.dm:16`	SITE	the register row of a current Dm.Deferred site		new since the plan: the map generators other than the cave generator (not translated), and the station map reload check	`modules/buildmode/submodes/mapgen.cs`	
@@ -1177,3 +1139,4 @@ not-translated s363		`code/modules/client/client_procs.dm:953`	SITE	the register
 not-translated s364		`code/datums/keybinding/mob.dm:159`	SITE	the register row of a current Dm.Deferred site		new since the plan: the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1)	`datums/keybinding/mob.cs`	
 not-translated s364		`code/datums/keybinding/client.dm:21`	C	a seam, BYOND-only or never: none		new since the plan: the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page	`datums/keybinding/client.cs`	
 not-translated s314		`code/datums/quirks/negative_quirks/erratic.dm`	B	3: personalities		new since the plan: the Erratic quirk (inert, not offered): it rolls a random personality and its opposite through SSpersonalities, which is	(generated, inert)	
+not-translated s317		`persistence/_persistence.dm:98`	C	a seam, BYOND-only or never: never		new since the plan: `load_poly`: tg's `twitterize` exports Poly's phrases to `data/npc_saves/polytalk.json`, a log nothing reads back, only 	`_persistence.cs`	

@@ -10,8 +10,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (gaps P5): the randomized recipes (the secret sauce, metalgen and gorgium), generated at boot or loaded from
-// data/RandomizedChemRecipes.json, and the old recipe paper that writes one of them down once the round (or SSpersistence) is up.
-// Metalgen's metal_transmute is still left out (not-translated.md section 120). The game logs are comments (logs, M10+).
+// data/RandomizedChemRecipes.json (SSpersistence saves them at the round's end: persistence/recipes.cs), and the old recipe papers
+// that write one of them down once the round (or SSpersistence) is up, the rock and uranium ones transmuted. The game logs are
+// comments (logs, M10+).
 
 // tg: code/modules/reagents/chemistry/recipes/special.dm:7
 public partial class datum_chemical_reaction_randomized : datum_chemical_reaction
@@ -350,5 +351,33 @@ public partial class obj_item_paper_secretrecipe : obj_item_paper
         Dm.append(ref dat, ".");
         add_raw_text(dat.Join(""));
         update_appearance();
+    }
+}
+
+/// Paper that spawns a recipe for the petrification serum
+// tg: code/modules/reagents/chemistry/recipes/special.dm:298
+public partial class obj_item_paper_secretrecipe_gorgium : obj_item_paper_secretrecipe
+{
+    // tg: code/modules/reagents/chemistry/recipes/special.dm:301
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+
+        Waiting.NoSleep(metal_transmute(this, typeof(datum_material_rock)));
+        return dot;
+    }
+}
+
+/// Recipe that always has metalgen
+// tg: code/modules/reagents/chemistry/recipes/special.dm:308
+public partial class obj_item_paper_secretrecipe_metalgen : obj_item_paper_secretrecipe
+{
+    // tg: code/modules/reagents/chemistry/recipes/special.dm:311
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+
+        Waiting.NoSleep(metal_transmute(this, typeof(datum_material_uranium)));
+        return dot;
     }
 }

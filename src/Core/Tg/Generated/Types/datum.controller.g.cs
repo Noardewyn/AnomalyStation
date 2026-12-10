@@ -2983,7 +2983,7 @@ public partial class datum_controller_subsystem_wiremod_composite
 }
 
 // tg: code/controllers/subsystem/persistence/_persistence.dm:5 (the var block of a hand-written class)
-[DmPath("/datum/controller/subsystem/persistence"), DmInert]
+[DmPath("/datum/controller/subsystem/persistence")]
 public partial class datum_controller_subsystem_persistence
 {
     public DmList wall_engravings; // tg: code/controllers/subsystem/persistence/_persistence.dm:13

@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI2 (D326): the engraved wall, whole (the chisel's wall engraving). SSpersistence's saving and loading of the engravings is the
-// persistence's (its load_wall_engravings and save_wall_engravings are not translated). The var block is generated (D111).
+// Silicons SI2 (D326): the engraved wall, whole (the chisel's wall engraving); SSpersistence saves and loads the engravings
+// (persistence/engravings.dm). The var block is generated (D111).
 
 /**
  * # engraved component!

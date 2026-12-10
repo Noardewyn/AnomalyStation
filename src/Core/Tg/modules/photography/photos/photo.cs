@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the persistence (gaps J3, D298) and the map saving (get_save_vars); the shown picture is the photographer's client's render (DV685). The var blocks are generated.
+// The whole file but the map saving (get_save_vars); the shown picture is the photographer's client's render (DV685). The var blocks are generated.
 
 /*
  * Photo
@@ -33,7 +33,10 @@ public partial class obj_item_photo : obj_item
         object override_name = Dm.arg(__extra, 3) ?? TRUE;
         Waiting.NoSleep(set_picture(P, datum_name, datum_desc, Dm.num(override_name)));
         //Photos are quite rarer than papers, so they're more likely to be added to the queue to make things even.
-        // if(!mapload && prob(MESSAGE_BOTTLE_CHANCE * 5) && picture?.id) LAZYADD(SSpersistence.queued_message_bottles, src): picture.id is set only by the pictures' log (no image to log)
+        // DEVIATION(DV1171): tg also needs picture?.id here; a camera's picture gets its id when its image comes from the client,
+        // after the photo is made, so the id is checked when the queue is saved (save_message_bottle skips a photo without one).
+        if (!Dm.truthy(mapload) && prob(MESSAGE_BOTTLE_CHANCE * 5) && SSpersistence != null)
+            LAZYADD(ref SSpersistence.queued_message_bottles, this);
         object dot = base.Initialize(mapload);
         Waiting.NoSleep(AddElement(typeof(datum_element_burn_on_item_ignition)));
         return dot;
@@ -42,7 +45,8 @@ public partial class obj_item_photo : obj_item
     // tg: code/modules/photography/photos/photo.dm:31
     public override object Destroy(float? force = null)
     {
-        // LAZYREMOVE(SSpersistence.queued_message_bottles, src): never queued (Initialize)
+        if (SSpersistence != null)
+            LAZYREMOVE(ref SSpersistence.queued_message_bottles, this);
         return base.Destroy(force);
     }
 

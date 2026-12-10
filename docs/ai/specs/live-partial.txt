@@ -279,9 +279,6 @@
 
 ## Gaps J3 (D298): smoking and the service tools
 /obj/item/photo	get_save_vars	M10+	deferred	map saving (admin tooling)
-/datum/picture	log_to_file	M10+	deferred	the pictures' log on the disk (the picture has no image)
-/datum/picture	serialize_list	M10+	deferred	the pictures kept between rounds (persistence, M10+)
-/datum/picture	deserialize_list	M10+	deferred	the pictures kept between rounds (persistence, M10+)
 
 ## Gaps C2 (D298): Meta's pets
 

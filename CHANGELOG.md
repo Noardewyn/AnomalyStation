@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Rounds keep things for the next: piggy bank money, framed photos, trophies, bottled messages, engravings, chem recipes and your scars.
 - Quirks: the Character Setup's Quirks page offers the neutral and positive quirks, and the round gives the ones picked, late joiners too.
 - The morph hides as any object it sees and eats the unwary; the jungle's mega arachnid lurks and snares, and seedlings tend the trays.
 - Negative quirks: from asthma, addictions and a wheelchair to a family heirloom, each with tg's effects; they balance the positive ones.

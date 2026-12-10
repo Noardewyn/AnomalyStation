@@ -71,7 +71,14 @@ public partial class datum_outfit_job_prisoner : datum_outfit_job
         datum_prisoner_crime crime = crime_name == null ? null : GLOB.prisoner_crimes[crime_name] as datum_prisoner_crime;
         if (crime == null)
             return;
-        // the crime's tattoos from SSpersistence.prison_tattoos_to_use (:77-83): the persisted art (the tattoo kit, not ported)
-        Dm.Deferred("code/modules/jobs/job_types/prisoner.dm:77", "post_equip: the prison tattoos (SSpersistence, /datum/component/tattoo)");
+        var limbs_to_tat = new_prisoner.get_bodyparts() as DmList;
+        for (float i = 1; i <= crime.tattoos; i++)
+        {
+            if (!Dm.truthy(length(SSpersistence?.prison_tattoos_to_use)) || Dm.truthy(visuals_only))
+                return;
+            var tatted_limb = pick_n_take(limbs_to_tat) as obj_item_bodypart;
+            var tattoo = pick_n_take(SSpersistence.prison_tattoos_to_use) as DmList;
+            await tatted_limb.AddComponent(typeof(datum_component_tattoo), tattoo["story"]);
+        }
     }
 }

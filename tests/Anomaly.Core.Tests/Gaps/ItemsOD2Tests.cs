@@ -408,7 +408,7 @@ public class ItemsOD2Tests
             Assert.Contains(museum.persistence_cb, Dm.each(SSticker.round_end_events));
             Assert.Equal(50f, Dm.num(vault.calculate_dosh_amount()));
             Assert.Equal(50f + 1600f, vault.maximum_value); // this shift's savings on top of what it holds
-            Assert.Contains(DmWorldState.Of(r.World).DeferredSites, site => site.StartsWith("code/game/objects/items/piggy_bank.dm:47", StringComparison.Ordinal));
+            Assert.NotNull(SSpersistence.piggy_banks_database); // its money kept between rounds was looked up (none in a fresh world)
         });
         r.In(() => qdel(museum));
         r.In(() => Assert.DoesNotContain(museum.persistence_cb, Dm.each(SSticker.round_end_events)));

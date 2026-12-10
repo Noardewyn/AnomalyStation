@@ -158,8 +158,9 @@ PLAYER_SAVES data/player_saves
 ## memory and every round's Ian is a puppy.
 NPC_SAVES data/npc_saves
 
-## tg's round counters between rounds (the shifts since the last delamination on the incident displays, data/ in tg). Without it
-## they live in memory and every round starts at 0 shifts.
+## What rounds keep for the next ones, tg's files under data/ in tg's JSON: the paintings, the framed photos and the photo albums
+## (with the photos they show), the piggy banks' money, the round counters (the shifts since the last delamination) and the rest.
+## Back it up or empty it as one folder. Without it they live in memory and nothing outlives the round.
 PERSISTENCE_SAVES data/persistence
 
 ## tg's round logs, in tg's layout: a folder per round (DATE/round-N/) with each log as a readable file and a JSON twin. game.log holds

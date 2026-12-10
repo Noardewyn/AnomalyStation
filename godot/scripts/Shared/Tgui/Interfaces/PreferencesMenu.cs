@@ -617,6 +617,7 @@ public static class PreferencesMenu
         ["hair_gradient_color"] = "Hair gradient color",
         ["underwear_color"] = "Underwear color",
         ["playtime_reward_cloak"] = "Don gamer cloak", // playtime_reward_cloak.tsx, CheckboxInput
+        ["persistent_scars"] = "Persistent Scars", // persistent_scars.tsx, CheckboxInput
         ["prefered_security_department"] = "Security department",
         ["prisoner_crime"] = "Prisoner crime",
         ["random_body"] = "Random body",
@@ -632,6 +633,7 @@ public static class PreferencesMenu
     private static readonly Dictionary<string, string> FeatureDescriptions = new(StringComparer.Ordinal)
     {
         ["playtime_reward_cloak"] = "Your reward for playing 5k+ hours. Don a fancy cloak only wearable by fellow super-veterans.",
+        ["persistent_scars"] = "If checked, scars will persist across rounds if you survive to the end.",
         ["language_speakable"] = "If unchecked, you'll only be able to understand the language, but not speak it.",
         ["language_skill"] = "The percentage of the language you can understand.",
         ["csl_strength"] = "The percentage of Common you can understand.",
@@ -828,6 +830,7 @@ public static class PreferencesMenu
             case "random_hardcore": // CheckboxInput
             case "feature_cerulean_frills":
             case "playtime_reward_cloak":
+            case "persistent_scars":
             case "language_speakable":
             case "rds_limit":
                 return new UiNode(UiKind.Button) { Key = key, Checkbox = value.Truthy, OnClick = () => Set(value.Truthy ? 0 : 1) };

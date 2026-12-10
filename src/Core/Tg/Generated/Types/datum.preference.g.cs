@@ -1999,9 +1999,9 @@ public partial class datum_preference_toggle_particle_weather : datum_preference
     }
 }
 
-// tg: code/modules/client/preferences/persistent_scars.dm:2
-[DmPath("/datum/preference/toggle/persistent_scars"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_persistent_scars : datum_preference_toggle
+// tg: code/modules/client/preferences/persistent_scars.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/persistent_scars")]
+public partial class datum_preference_toggle_persistent_scars
 {
     // tg: code/modules/client/preferences/persistent_scars.dm:2
     public datum_preference_toggle_persistent_scars()

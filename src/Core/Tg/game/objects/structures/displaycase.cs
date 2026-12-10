@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // showpiece drawn at 0.6 inside the glass, its burglar alarm (the area's alarm, the alarm handler's minute, the alert sound), opened
 // by an ID with its access or a crowbar, the hover field's release, the kick, the glass broken and fixed, the welder's repair; the
 // captain's case with the antique laser, the lab cage with Lamarr, the trophy case with its Trophycase window, the curator's key and
-// the historian mode (the persistence that saves and restores the trophies is the owner's deferral: not-translated.md 204); the
+// the historian mode (SSpersistence keeps the trophies between rounds, persistence/trophies.dm); the
 // display case chassis that airlock electronics, a card reader or ten glass sheets finish; the vend-a-tray with its Vendatray window
 // (the registration, the price, the purchase from the buyer's account, its vend flick, the multitool's recalibration, the emag) and the
 // kitchen's. DEVIATION(DV500): the windows' picture of the showpiece is its icon and state, which the client draws (as DV496). The var

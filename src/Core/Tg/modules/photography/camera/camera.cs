@@ -431,7 +431,8 @@ public partial class obj_item_camera : obj_item
         }
 
         await new_photo.set_picture(picture, TRUE, TRUE);
-        // if(CONFIG_GET(flag/picture_logging_camera)) picture.log_to_file(): the pictures' log to disk (D332, with persistence)
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_picture_logging_camera))))
+            picture.log_to_file();
 
         pictures_left--;
 

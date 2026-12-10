@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // M2 contracts step; P2's translations), and the visible name (M2 F1): update_visible_name, get_visible_name, get_face_name
 // and get_id_name of the human; the assignment and authentication names (M9 slice G); randomize_human_appearance (syndicate N1c,
 // D316: the lone operative); calculate_fitness (gaps SL1, D333); the scars' formatting and loading, the full copy of a human
-// and the item heal of robotic limbs. The persistent scars' savefile (increment_scar_slot, load_persistent_scars,
-// save_persistent_scars) is Dm.Deferred: the scars are not kept between rounds (not-translated.md 79).
+// and the item heal of robotic limbs; the persistent scars (increment_scar_slot, load_persistent_scars, save_persistent_scars).
 
 // tg: code/modules/mob/living/carbon/human/human_helpers.dm:9
 public partial class mob_living_carbon_human : mob_living_carbon
@@ -193,14 +192,35 @@ public partial class mob_living_carbon_human : mob_living_carbon
         return null;
     }
 
+    /// When we're joining the game in [/mob/dead/new_player/proc/create_character], we increment our scar slot then store the slot in our mind datum.
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:149
     public virtual void increment_scar_slot()
     {
-        // M10 slice F (the round start and the late join call it): the persistent scars' slot in the player's BYOND savefile
-        // (data/player_saves/.../scars.sav, /savefile: a shim gap). The persistent scars are not kept (not-translated.md 79), so the slot
-        // is not counted.
-        Dm.Deferred("code/modules/mob/living/carbon/human/human_helpers.dm:149", "increment_scar_slot: the persistent scars' savefile (BYOND's /savefile)");
+        string check_ckey = Dm.truthy(ckey) ? ckey : client?.ckey;
+        if (!Dm.truthy(check_ckey) || mind == null || !Dm.truthy(client?.prefs.read_preference(typeof(datum_preference_toggle_persistent_scars))))
+            return;
+
+        string path = scars_savefile_path(check_ckey);
+        object index = mind.current_scar_slot_index;
+        if (!Dm.truthy(index))
+        {
+            if (Dm.truthy(fexists(path)))
+            {
+                var F = Dm.@new<datum_json_savefile>(path);
+                index = F.get_entry("current_scar_index") is object saved && Dm.truthy(saved) ? saved : 1;
+            }
+            else
+                index = 1;
+        }
+
+        float slot = Dm.num(index) % PERSISTENT_SCAR_SLOTS + 1;
+        mind.current_scar_slot_index = slot != 0 ? slot : 1;
     }
+
+    // tg's data/player_saves/[ckey[1]]/[ckey]/scars.sav. DEVIATION: BYOND's binary /savefile there is a JSON savefile
+    // (datum_json_savefile) at the same path, with the same keys: the port has no /savefile, and nothing else reads the file.
+    private static string scars_savefile_path(string check_ckey) =>
+        Dm.text("data/player_saves/[]/[]/scars.sav", Dm.textchar(check_ckey, 1), check_ckey);
 
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:166
     public virtual object format_scars()
@@ -240,21 +260,69 @@ public partial class mob_living_carbon_human : mob_living_carbon
         return scaries.load(the_part, scar_data[SCAR_SAVE_VERS], scar_data[SCAR_SAVE_DESC], scar_data[SCAR_SAVE_PRECISE_LOCATION], text2num(scar_data[SCAR_SAVE_SEVERITY]), text2num(scar_data[SCAR_SAVE_BIOLOGY]), text2num(scar_data[SCAR_SAVE_CHAR_SLOT]), text2num(scar_data[SCAR_SAVE_CHECK_ANY_BIO]));
     }
 
+    /// Read all the scars we have for the designated character/scar slots, verify they're good/dump them if they're old/wrong format, create them on the user, and write the scars that passed muster back to the file
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:196
     public virtual object load_persistent_scars()
     {
-        // M10 slice F (the round start and the late join call it): the scars saved in the player's BYOND savefile (scars.sav,
-        // /savefile: a shim gap). The persistent scars are not kept (not-translated.md 79), so none are loaded.
-        Dm.Deferred("code/modules/mob/living/carbon/human/human_helpers.dm:196", "load_persistent_scars: the persistent scars' savefile (BYOND's /savefile)");
+        if (!Dm.truthy(ckey) || !Dm.truthy(mind?.original_character_slot_index) || !Dm.truthy(client?.prefs.read_preference(typeof(datum_preference_toggle_persistent_scars))))
+            return null;
+
+        string path = scars_savefile_path(ckey);
+        float loaded_char_slot = client.prefs.default_slot;
+
+        if (!Dm.truthy(loaded_char_slot) || !Dm.truthy(fexists(path)))
+            return FALSE;
+        var F = Dm.@new<datum_json_savefile>(path);
+        if (F == null)
+            return null;
+
+        object char_index = mind.original_character_slot_index;
+        object scar_index = Dm.truthy(mind.current_scar_slot_index) ? mind.current_scar_slot_index
+            : Dm.truthy(F.get_entry("current_scar_index")) ? F.get_entry("current_scar_index") : 1;
+
+        object scar_string = F.get_entry(Dm.text("scar[]-[]", char_index, scar_index));
+        string valid_scars = "";
+
+        foreach (object scar_line in Dm.each(splittext(sanitize_text(scar_string), ";")))
+        {
+            if (Dm.truthy(load_scar(scar_line, char_index)))
+                valid_scars += Dm.text("[];", scar_line);
+        }
+
+        F.set_entry(Dm.text("scar[]-[]", char_index, scar_index), sanitize_text(valid_scars));
+        F.save();
         return null;
     }
 
+    /// Save any scars we have to our designated slot, then write our current slot so that the next time we call [/mob/living/carbon/human/proc/increment_scar_slot] (the next round we join), we'll be there
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:222
     public virtual async DmTask save_persistent_scars(float? nuke = null)
     {
-        // The round end calls it for every survivor: the scars written to the player's BYOND savefile (scars.sav, /savefile: a
-        // shim gap). The persistent scars are not kept (not-translated.md 79), so none are saved.
-        Dm.Deferred("code/modules/mob/living/carbon/human/human_helpers.dm:222", "save_persistent_scars: the persistent scars' savefile (BYOND's /savefile)");
+        nuke ??= FALSE;
+        if (!Dm.truthy(ckey) || !Dm.truthy(mind?.original_character_slot_index) || !Dm.truthy(client?.prefs.read_preference(typeof(datum_preference_toggle_persistent_scars))))
+            return;
+
+        string path = scars_savefile_path(ckey);
+        var F = Dm.@new<datum_json_savefile>(path);
+        object char_index = mind.original_character_slot_index;
+        object scar_index = Dm.truthy(mind.current_scar_slot_index) ? mind.current_scar_slot_index
+            : Dm.truthy(F.get_entry("current_scar_index")) ? F.get_entry("current_scar_index") : 1;
+
+        if (Dm.truthy(nuke))
+        {
+            F.set_entry(Dm.text("scar[]-[]", char_index, scar_index), "");
+            F.save();
+            return;
+        }
+
+        foreach (datum_wound iter_wound in Dm.each<datum_wound>(all_wounds))
+            await iter_wound.remove_wound(); // so we can get the scars for open wounds
+
+        object valid_scars = format_scars();
+        F.set_entry(Dm.text("scar[]-[]", char_index, scar_index), sanitize_text(valid_scars));
+        // tg keeps sanitize_integer's default range (0 to 1) here, so a slot past 1 is written as 0
+        F.set_entry("current_scar_index", sanitize_integer(scar_index));
+        F.save();
     }
 
     ///copies over clothing preferences like underwear to another human

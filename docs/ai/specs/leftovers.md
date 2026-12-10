@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 112 | 221 | 0 | 0 | 5 | 338 |
-| `live-partial.txt` rows | 0 | 87 | 29 | 0 | 0 | 0 | 116 |
-| `not-translated.md` rows | 2 | 291 | 215 | 0 | 207 | 0 | 715 |
+| `Dm.Deferred` sites | 0 | 92 | 221 | 0 | 0 | 5 | 318 |
+| `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
+| `not-translated.md` rows | 2 | 284 | 216 | 0 | 199 | 0 | 701 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 495 | 466 | 0 | 207 | 5 | 1175 |
+| All | 2 | 466 | 466 | 0 | 199 | 5 | 1138 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -622,7 +622,7 @@ D359); the achievements (D332's, allowed by D359).
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (59 items; planned in `character-round.md`)
+### Group 3: jobs and the character, the creatures, the round, off-station (30 items; planned in `character-round.md`)
 
 ### Group 3: jobs and the character, the creatures, the round, off-station (70 items; planned in `character-round.md`)
 
@@ -636,13 +636,12 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 
 | System | Items | Examples |
 |---|---|---|
-| round: persistence between rounds | 30 | code/game/objects/items/piggy_bank.dm:47; code/game/objects/items/piggy_bank.dm:64; code/game/objects/items/piggy_bank.dm:98; code/modules/fishing/fish_mount.dm:56 ... |
 | personalities | 11 | code/modules/antagonists/nukeop/datums/o; fearful.dm:88; art/statues.dm:416-419, :79, :94; art/paintings.dm:651-654 ... |
 | offstation: away missions | 4 | the other consoles that show a map view ; `mail.dm:365`, `stationCollision.dm:87-1; mission_code/Cabin.dm:89-140; awaymissions/mission_code/heretic/naval_ |
 | round: the map rotation and vote | 2 | code/controllers/configuration/configura; code/controllers/subsystem/mapping.dm:10 |
 | round: map rotation and map vote | 2 | datums/votes/map_vote.dm, controllers/su; emergency.dm:245 |
 | offstation: one item each | 6 | structures/toiletbong.dm, museum.dm:174,; datums/mapgen/Cavegens/IcemoonCaves.dm, ; step_triggers.dm:47-190, :238-; code/controllers/subsystem/mapping.dm:15 ... |
-| one item each | 4 | the personalities (the skills came with ; the loadout, the personalities' half of ; `CharacterPreferences/QuirksPage.tsx` Qu; code/modules/client/client_procs.dm:953 |
+| one item each | 5 | the personalities (the skills came with ; the loadout, the personalities' half of ; `controllers/subsystem/persistence/*.dm`; `CharacterPreferences/QuirksPage.tsx` Qu ... |
 
 | one item each | 4 | code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; the personalities and the negative quirk; the loadout, the personalities' half of  |
 

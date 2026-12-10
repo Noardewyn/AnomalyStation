@@ -1169,7 +1169,6 @@ Not translated, each recorded at its site:
 | the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
 | the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
 | the loadout, the personalities' half of the Quirks and Personality page and the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half with its middleware with group 3's A4, section 313) | after M10 | `_preference.cs`, `preferences.cs`, `loadout_helpers.cs`, `PreferencesMenu.cs` |
-| the persistent scars (BYOND's `/savefile`), the service awards (the bank account and the mail goodies came with gaps P4a and P4b; the skills with gaps SL1) | after M10 | `human_helpers.cs`, `_job.cs` |
 | the title screens of the config (SStitle; the default title is drawn) and the lobby's tracker music (`title1.mod`, not converted) | after M10 | `lobby_menu.cs`, the sound tool |
 
 ## 80. Shuttles (M10 slice G, D272, D273)
@@ -1276,7 +1275,7 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `controllers/subsystem/persistence/*.dm` but `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355` | SSpersistence: only `Initialize`, `collect_data`, the delamination counter (DV220) and the exploration drones' adventures (`load_adventures`, section 249) are translated; every other load and save (Poly, engravings, tattoos, trophies, recent maps, photos, outfits, recipes, scars, message bottles) and the tram counters (`tram_hits_this_round` and `tram_hits_last_round` stay 0: no trams) are left out with a comment | a round's start and end, a multitool's switch to tram mode | M10+ (round persistence) | `controllers/subsystem/persistence/_persistence.cs` |
+| `controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355` | the tram counters (`tram_hits_this_round` and `tram_hits_last_round` stay 0: no trams) | a round's start and end, a multitool's switch to tram mode | M10+ (round persistence) | `controllers/subsystem/persistence/_persistence.cs` |
 | `incident_display.dm:277`, `:288` and the other `emissive_appearance` sites | the displays' emissive glow (DEVIATION DV12) | every display | with the emissive plane | `game/machinery/incident_display.cs` |
 | the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner (minigames), the carp rift, the lock tear and the spider egg cluster (antagonists), Hilbert's hotel door (section 312); the portals, ladders and gateway are live | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 
@@ -1578,10 +1577,9 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | `code/game/objects/items/crayons.dm:867`, `:925`, `:1022` | the sprayed face's overlay (`face_decal`), restyling a robotic limb (a radial menu) | a spray can on a face or a robotic limb | M10+; the limb with J5 and P1 | `game/objects/items/crayons.cs` |
 | `code/game/objects/effects/decals/crayon.dm:60`, `:64` | the chalk outline's alpha mask (`getFlatIcon` of a mob, the chat icons gap, section 76): the outline shows the whole body in chalk's colour | an outline around a corpse | M10+ | `game/objects/effects/decals/crayon.cs` |
 | `code/game/objects/items/charter.dm:60` | the admins' message with the REJECT link and its gong (admin tooling): a non-standard name is approved by its timer | proposing a free-form name | M10+ (admin tooling) | `game/objects/items/charter.cs` |
-| `code/modules/reagents/reagent_containers/cups/glassbottle.dm:92` | the message thrown into the sea kept between rounds (`SSpersistence.save_message_bottle`) | a bottled message and water | M10+ (persistence) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/photography/camera/other.dm:12` | the camera obscura's revenant statuses | a revenant on a photo | M10+ (antagonists) | `modules/photography/camera/other.cs` |
-| live-partial rows of section "Gaps J3" | the photo's `get_save_vars` (map export), the picture's `log_to_file` and (de)serialization (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy` and the screentips are translated) | admin tooling, persistence | M10+ | (generated stubs) |
+| live-partial rows of section "Gaps J3" | the photo's `get_save_vars` (map export) (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy`, its log and (de)serialization (section 317) and the screentips are translated) | admin tooling | M10+ | (generated stubs) |
 
 ## 108. Meta's pets (C2, D298)
 
@@ -1637,7 +1635,6 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `game/objects/structures/detectiveboard.dm:107` | an evidence photo's picture in the window (`browse_rsc` of the photo's image into a tgui window: the client's tgui pictures take no browse_rsc names yet; the card shows its name and description) | a photo on the board | with the tgui pictures' browse_rsc names | `game/objects/structures/detectiveboard.cs` |
-| `code/modules/photography/photos/album.dm:20`, `:45`, `:50`, `:75` | albums kept between rounds (`SSpersistence.photo_albums_database`, `load_photo_from_disk`): a picture has no image yet | a photo in an album | with the camera's image | `modules/photography/photos/album.cs` |
 | `code/modules/clothing/masks/hailer.dm:64` | the hailer mask's voice filter, an ffmpeg filter graph: the client plays filter graphs plain (DV262) | speaking through it | when filter graphs are rebuilt | `modules/clothing/masks/hailer.cs` |
 | live-partial rows of section "Gaps J4" | the traitor's steal objectives, the megaphone's suicide (the grenades' fantasy bonuses are translated, leftovers LO25) (the screentips are translated, leftovers LO3) | their systems | M10+ | generated stubs |
 
@@ -1661,7 +1658,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 | `code/datums/elements/nullrod_core.dm:14`, `:32` | the effect_remover (runes), cult_kill_tracker and bane (spirits) components (`Dm.Deferred`; the cult and the spirits are not ported) | every null rod at init | cult | `datums/elements/nullrod_core.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
-| `code/modules/jobs/job_types/prisoner.dm:77` | the prison tattoos (`Dm.Deferred`; the tattoo kit and SSpersistence's art; the record's mugshot came with gaps SC2) | a prisoner joining | art | `modules/jobs/job_types/prisoner.cs` |
 | `code/modules/paperwork/stamps.dm:22` | `get_writing_implement_details`: the stamp's sheet class is the icon state; the PaperSheet window draws it from bureaucracy.dmi's `paper_<state>` impression, not tg's large stamp PNGs (DV44, DV300 proposed) | stamping a paper | DV300 | `modules/paperwork/stamps.cs` |
 | `tgui/.../MarkdownViewer.tsx` | the book's window draws its markdown as source text (the kit has no html node) | reading a book | the kit | `godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs` |
 
@@ -1765,7 +1761,6 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `paper.dm:83`, `:91` | the message in a bottle's queue (`SSpersistence.queued_message_bottles`, `Dm.Deferred` and a comment): the random roll stays | a paper made after the map load | M10+ (persistence) | `paperwork/paper.cs` |
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
 | `ticketmachine.dm:171`, `:256` | the machine's and the tickets' numbers are BYOND maptext, which the world's appearances do not carry (protocol 18: the HUD's only); the number is in the examine and the machine says it (DV301 proposed) | the HoP's queue | the world's maptext | `paperwork/ticketmachine.cs` |
@@ -1997,8 +1992,6 @@ DM's two-colour `gradient`. The deferred leaves and what stays inert:
 | live-partial rows of section "Gaps P5" | the condiment's and the saltshaker's `suicide_act` (the suicide verb; the portable mixer's screentips are translated, leftovers LO3) | the suicide verb | M10+ | (stubs) |
 | `_globalvars/lists/reagents.dm:50` (`GLOB.chemical_reagents_list`) | built at its first read (DV309 proposed) for the distiller's boiling points and the mass spectrometer's masses; the other readers (the dispenser, the ChemMaster, the portable mixer, the reaction search) keep the holder's GAP and read the reagent type's initial values | those machines | DV309 | `_globalvars/lists/reagents.cs` |
 | `holder/ui_data.dm:300` (`search_recipe`) | `input() as text` is tgui's text prompt (DV217) | the reaction search's product search | DV217 | `holder/ui_data.cs` |
-| `persistence/recipes.dm:2` (`save_randomized_recipes`) | saving the randomized recipes at the round's end: SSpersistence is not ported, so every round generates them anew unless the file is there | the round's end | SSpersistence (M10+) | none |
-| `special.dm:230-311` (`/obj/item/paper/secretrecipe`, gorgium, metalgen) | the recipe papers stay inert: they read SSpersistence's saved recipes (metalgen's `metal_transmute` is live since gaps RG3) | the papers in the vault and the cargo crate | SSpersistence | (inert) |
 | the reagents' own procs (`chemistry/reagents/*.dm`: the few inert ones left are rows of section 226, such as the vaccine, the disease and transformation toxins and romerol; the drinks and food reagents since gaps RG1, section 224; the medicines, toxins and impure reagents since gaps RG2, section 225; the drugs, pyrotechnics, other reagents and the gases' since gaps RG3, section 226) | the effects of the inert reagents on mobs, turfs and objects (`on_mob_life`, `expose_*`, overdoses): the reactions make them and the machines move, sort and print them, but their own effects wait for their reagents | drinking, injecting or splashing them | chemistry's reagents | (generated) |
 | `ui_data.dm` window (`Reagents/index.tsx`) | the bookmarks live in the window's state (tg keeps one set for every window of the client); the reagent's wiki button (a BYOND verb) is left out | the reaction search | never as such | `godot/scripts/Shared/Tgui/Interfaces/Reagents.cs` |
 | `Thermometer.jsx` | the window's transparent colour (a BYOND `winset`) | the thermometer | never as such | `godot/scripts/Shared/Tgui/Interfaces/Thermometer.cs` |
@@ -2431,7 +2424,6 @@ of stacks, the reagents the cyborgs synthesize; `notify_ghosts`, `on_saboteur`'s
 | `_onclick/hud/robot.dm:9`, `:27` | the HUD's navigate and floor changer buttons (as the human's HUD; the language button: gaps L2) | the HUD | M10+ | `_onclick/hud/robot.cs` |
 | `robot.dm` (`GLOB.current_anonymous_theme`), `robot/death.dm` (`SSblackbox.ReportDeath`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the round statistics, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
 | `art/statues.dm:416-419`, `:79`, `:94` | the sculptors' personality moods (personalities are not ported), the drake's and dragonman's glowing eyes (DV12) | a chisel, sculptors | M10+ | `art/statues.cs` |
-| `_persistence.dm` | saving and loading the wall engravings and the prison tattoos across rounds | the persistence | M10+ | `persistence/_persistence.cs` |
 
 ## 155. Research and the exosuit fabricator (silicons SI3, D326)
 
@@ -3212,7 +3204,6 @@ Translated whole: `game/objects/structures/curtains.dm` (with `assembly/doorcont
 (section 245, leftovers LO29). A mapped bookcase leaves an inert book (the space law manual, the granters: no book data before their
 Initialize is translated) out of its area's library list (DV27). DV500 (the windows' pictures), DV501 (the vend-a-tray takes an item); the hoop's emissive digits are DV12's.
 | `structures/displaycase.dm:45` | the display case's `vv_edit_var` (an admin's edit of `showpiece` or `start_showpiece_type` respawns the showpiece): a live-partial row (`docs/ai/specs/live-partial.txt`) | an admin's View Variables edit | M10+ (admin variable editing) | `Generated/LivePartial/obj.g.cs` |
-| `controllers/subsystem/persistence/trophies.dm:78-89` | the trophies kept between rounds: the trophy case's `set_up_trophy` (`displaycase.dm:387`) is translated but nothing calls it, and the cases' recorded trophies are not saved at the round's end | the round start (a holographic trophy from an earlier round) and the round's end | SSpersistence (owner-deferred) | `game/objects/structures/displaycase.cs` |
 | `modules/basketball/controller.dm`, `basketball_map_loading.dm`, `basketball_teams.dm`, `referee.dm` | the basketball minigame: its controller and lobby (the BasketballPanel window), the stadium maps, the teams' outfits and the referee; the minigame hoop's `team_ckeys` are set by the controller only | a ghost's minigames menu | the minigames (PORT-CHECKLIST 11.3) | `modules/basketball/hoop.cs` |
 
 ## 205. The assemblies (gaps AS1, D333)
@@ -3491,7 +3482,6 @@ ring of `effects/temporary_visuals/miscellaneous.dm` and `_globalvars/lists/engi
 `tool_to_image`). Section 182's carp sampler row and section 216's debug items row are this section's now. The flaming slash's text
 explosion cause made `explosion`'s, `explode`'s and `propagate_blastwave`'s `explosion_cause` an `object` (translation-rules Appendix
 A). MetaStation's two flatpacked flatpackers, its lead-acid battery, its vault piggy bank and its bust are live. Leaves:
-| `piggy_bank.dm:47`, `:64`, `:98` | `SSpersistence.load_piggy_bank`, `save_piggy_bank` (from the round-end callback) and `queued_broken_piggy_ids` (`Dm.Deferred`): the museum's and the vault's money kept between rounds, a broken one starting empty; each round they start with their initial money | the museum and vault piggy banks | persistence (owner-deferred, D333) | `game/objects/items/piggy_bank.cs` |
 | `dna_probe.dm:189-193` | the carp DNA sampler's self-mutation (`Dm.NotTranslated` after its fifteen seconds): its user turned into a raging space dragon (`change_mob_type`, the anger glow, `dragon_rage`, the Lifesign Alert), the sampler deleted | an admin-made carp sampler used in hand with carp DNA | the antagonists (D333), with the space dragon | `game/objects/items/dna_probe.cs` |
 
 ## 219. The MODsuit core (gaps MO1, D333)
@@ -4208,7 +4198,6 @@ draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggl
 | `cult/runes.dm`, `cult/cult_items.dm`, `cult/cult_structure_pylon.dm` | the cult altar ruin's Nar'Sie rune, cult blade and dagger, veil shifter and pylon are inert | the cult altar ruin | the cult (antagonist-only, D333) | (inert) |
 | `abductor/machinery/`, `abductor/abductor_structures.dm`, `abductor/equipment/gear/abductor_items.dm:284` | the crashed UFO's experiment machine, gland dispenser, pad, operating table and guide are inert | the UFO crash ruin | the abductors (antagonist-only, D333) | (inert) |
 | `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
-| `spawners/message_in_a_bottle.dm` | the beach's message in a bottle reads the persistent messages | the beach biodome | persistence (D332, owner-deferred) | (inert) |
 | `cursed_slot_machine.dm:55`, `surface.dm:20` | the slot machine's screen glow (DV12) and the dead god's see-through (DV499) | always | DV12, DV499 | `cursed_slot_machine.cs`, `surface.cs` |
 | `step_triggers.dm:47-190`, `:238-` | the thrower, the stopper and the teleporting step triggers (no Lavaland ruin places them) | away missions, the shuttles | with their maps | `game/objects/effects/step_triggers.cs` |
 | `mission_code/Cabin.dm:89-140` | the cabin's lumbermill, rune ladder and snowy map generator | the away mission | the away missions | `mission_code/Cabin.cs` |
@@ -4350,7 +4339,6 @@ mastodon's suicide message misses a bracket; a fish's temperature check ignores 
 iterations wrongly; the emulsify trait's `continue` does nothing; the anxiety trait unregisters a signal it never registered; the
 electrogenesis trait registers a trait name as a signal; the hallucinogenic trait checks the fish instead of its eater; the
 nessie-fish evolution is never used.
-| `fish_mount.dm:56`, `:80`, `:137` | the bar's trophy fish kept between rounds (SSpersistence's `load_trophy_fish` and `save_trophy_fish`, `Dm.Deferred`: the mount starts with tg's first fish, as on an empty database) | a persistent mount loaded or a fish mounted on it | persistence (D332) | `modules/fishing/fish_mount.cs` |
 | `types/rift.dm:545` | the babbelfish's closer-look excerpt (DV675) | a closer look at a babbelfish | (a deviation) | `types/rift.cs` |
 | `types/air_space.dm`, `types/rift.dm:71` | the starfish's emissive glow (`emissive_appearance`, DV12) | a starfish seen in the dark | the emissive plane (DV12) | `types/air_space.cs` |
 | the fish's 3D models | the fish, the mount, the fish cases, the encyclopedia and the babbel ears keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
@@ -4494,7 +4482,6 @@ showing the framed photo.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `camera_image_capturing.dm:18` | `camera_get_icon`, the composite of the captured atoms' sprites: replaced by the client's render (DV685), no caller | none | never as such (DV685) | `modules/photography/camera/camera_image_capturing.cs` |
-| `frame.dm:80`, `:93`, `:98`, `:113`, `camera.dm:386` | the framed photos kept between rounds (SSpersistence's photo frames) and the pictures' log to disk (`log_to_file`) | a framed photo at the round's end, every shot | owner-deferred (D332) | `modules/photography/photos/frame.cs`, `camera/camera.cs` |
 | (client) | a shot taken while the photographer looks elsewhere (the orbit camera, a camera console) is rendered from the client's camera, which is where that client looks from | a shot in the orbit view | never as such (DV683) | `godot/scripts/Render/PhotoCamera.cs` |
 
 ## 258. Small mechanics (gaps MT5, the 2026-11-26 audit; DV686, DV687, DV688)
@@ -4602,7 +4589,6 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/mob/living/carbon/human/human_helpers.dm:222` | `save_persistent_scars`: the scars written to the player's savefile at the round end (BYOND's `/savefile`), with section 79's persistent scars | the round end | B, 3: round: persistence between rounds (SSpersistence) | `modules/mob/living/carbon/human/human_helpers.cs` |
 | `code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:3044`, `:3061` | looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down verbs | the keys, the verbs, the floor changer's right click | C: DV882 (the first-person camera's pitch looks at the levels the client draws) | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:2972`, `:2988`, `:3002` | `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucination, delusion and guardian spirit (their tgui pickers, the ghost poll) | an admin | B, 2: admin VV | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/status_procs.dm:541`, `:546`, `:551`, `:561` | `add_personality`, `add_personalities`, `remove_personality`, `get_parsonality_string`: the personalities | the preferences, a nuclear operative, a clone, the mood window | B, 3: personalities (D359) | `modules/mob/living/status_procs.cs` |
@@ -4717,7 +4703,6 @@ AD9 made Investigate, View Round Logs, List Bombers, Signalers, DNA and Fingerpr
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/controllers/subsystem/persistence/trophies.dm` | `load_trophies`, `set_up_trophies`, `collect_trophies`: no trophy is loaded or saved between rounds | the round start and end | the persistence pass | `controllers/subsystem/persistence/trophies.cs` |
 | `code/modules/client/client_procs.dm:289`, `:633` | the interviews' login and logout hooks | a client's login and logout | the panic bunker's database pass | `modules/client/client_procs.cs` |
 
 ## 292. Build mode (D362 AD10, D370)
@@ -4894,6 +4879,30 @@ Translated: every negative quirk of `code/datums/quirks/negative_quirks/` but Er
 `speech_debuffs.dm:113`, `veteran_advisor.dm:57`, `obsessed.dm:290`, the species' and jobs' `family_heirlooms`, `indebted.dm`'s
 debt), and the names and popups of the new preferences on the Quirks page. The negative quirks are offered on the page, so a
 positive quirk can be balanced with the quirk points on. Left:
+## 317. Persistence between rounds (group 3's A8, D381)
+The host keeps tg's persistence files at tg's paths in one folder, `--persistence-saves` (D381; `src/Server/PersistenceFiles.cs`:
+the files under `data/` that SSpersistence and the paintings write, the picture logs, the engravings' folder, and DV220's counters at
+the folder's root); without it every file lives in the world's memory. Translated: `json_database.dm` whole; SSpersistence's
+`Initialize` and `collect_data` with the recent maps (`load_recent_maps`, `collect_maps`: A9's map vote reads them), the piggy
+banks (`piggy_banks.dm` whole, DV1170, and the piggy bank's sites `piggy_bank.dm:47`, `:64`, `:98`), the photo frames and albums
+(`photo_albums.dm` whole, `frame.dm:80-113`, `album.dm:20-75`) with the picture's `serialize_list`, `deserialize_list`,
+`log_to_file` (DV1171: when the client's render comes), `load_photo_from_disk`, `load_picture_from_disk` and
+`log_path_from_picture_ID`, and the datum's base `serialize_list`, `deserialize_list`, `serialize_json` and `deserialize_json`;
+the trophy fish (`trophy_fishes.dm` whole, `fish_mount.dm:56`, `:80`, `:137`); the messages in bottles (`message_bottles.dm` whole,
+`glassbottle.dm:92`, the queues of `paper.dm:83`, `:91` and `photo.dm:27`, `:32` (DV1171: a photo's id is checked when the queue is
+saved), the spawner `spawners/message_in_a_bottle.dm` whole); the wall engravings (`engravings.dm` whole) and the prisoner tattoos
+(`tattoos.dm` whole, `prisoner.dm:77-83`); the trophy cases' trophies (`trophies.dm` whole, the older `data/npc_saves/TrophyItems.json`
+read from the pets' folder). The paintings (SI4d) are kept in the same folder (`data/paintings.json`, `data/paintings/`). Left:
+read from the pets' folder); the randomized recipes (`recipes.dm` whole: the round's recipes are saved at its end and
+`build_chemical_reactions_lists` reads them back until they expire) with the rock and uranium recipe papers (`special.dm:298-311`); the
+admins' custom outfits (`custom_outfits.dm` whole, in the outfit manager); the persistent scars (`scars.dm` whole, `human_helpers.dm:149`,
+`:196`, `:222`, the character's Persistent Scars toggle `persistent_scars.dm`: DV1172, the scars' BYOND savefile is a JSON savefile at
+its path), with `collect_data` waiting for the scars' save as tg's does. The paintings (SI4d) are kept in the same folder
+(`data/paintings.json`, `data/paintings/`). Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `persistence/_persistence.dm:98` | `load_poly`: tg's `twitterize` exports Poly's phrases to `data/npc_saves/polytalk.json`, a log nothing reads back, only with `LOG_TWITTER`, which tgstation ships off | never (a log export, rules 13) | never | `_persistence.cs` |
 
 ## 319. The creatures: the morph, the mega arachnid and the seedling (group 3's A10, D381)
 

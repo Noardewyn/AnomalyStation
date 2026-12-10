@@ -100,7 +100,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A5 | Quirks: the negative quirks and their preferences (done) | 12 | 1.5 d |
 | A6 | Personalities | 9 | 0.5 d |
 | A7 | The loadout and the character page's last preferences | 1 | 1 d |
-| A8 | Persistence between rounds (after Q1) | 30 | 1.5 d |
+| A8 | Persistence between rounds (done) | 30 | 1.5 d |
 | A9 | The map rotation and the map vote (after A8, Q2) | 4 | 0.5 d |
 | A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
 | A11 | The away missions (after Q3) | 7 | 1.5 d |
@@ -249,6 +249,20 @@ umbrellas rewritten to A5 and A6; not-translated.md 313 lists what is left. Test
 `NeutralAndPositiveQuirkTests` (with the add and remove sweep over the 42 quirks), tg's `unit_tests/quirks.dm` (adapted to skip the
 inert quirks), and the gameplay test `QuirksGameplayTests` (a player picks two quirks on the page, customizes the phobia, starts
 with them; a late joiner gets his; the dev command) (seeds 18350-18370).
+
+**A8 (done, 2026-12-10).** Ported: `json_database.dm` whole and the host storage (tg's `data/` persistence paths
+in the `--persistence-saves` folder, `src/Server/PersistenceFiles.cs`); SSpersistence's `Initialize` and `collect_data` with the
+recent maps; the piggy banks (DV1170); the photo frames and albums with the picture logs (DV1171); the bar's trophy fish
+(`trophy_fishes.dm`); the messages in bottles (`message_bottles.dm`, the bottle tossed in the sea, the papers' and photos' queue, the
+message in a bottle spawner of the fishing catches and the beach); the wall engravings (`engravings.dm`, 15 to 25 a round on the
+walls of maintenance and the prison) and the prisoner tattoos (`tattoos.dm`, put on a prisoner by the crime's count); the trophy
+cases' trophies (`trophies.dm`); the randomized recipes (`recipes.dm`: saved at the round's end, read back by the reactions'
+build until they expire) with the rock and uranium recipe papers live; the admins' custom outfits (`custom_outfits.dm`, back in the
+outfit manager); the persistent scars (`scars.dm`, `human_helpers.dm:149-240` and the character's Persistent Scars toggle on the
+preferences page: a survivor's scars are back on that character next round, a dead one's slot is wiped; DV1172, a JSON savefile in
+place of BYOND's), with `collect_data` waiting for the scars' save at the round's end as tg's does. Inventory: the closed rows of
+sections 79, 120, 154, 280 and 317 removed. Left (not-translated.md 317): Poly's phrase export, a log tg ships off. Tests:
+`PersistenceTests` (seeds 18570-18593), server `PersistenceGameplayTests` (18580).
 
 **A10 (done, 2026-12-10).** Ported: the morph whole (`space_fauna/morph.dm` and `actions/mobs/assume_form.dm`: the disguise copies
 the clicked object's or mob's look, name and description, with the weaker bite, the faster walk, tg's tell within three tiles on

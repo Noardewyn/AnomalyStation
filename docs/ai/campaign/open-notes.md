@@ -14,6 +14,9 @@ fixes one removes its line.
   /obj/item/card/id/advanced/gold/captains_spare`, log in, pick a record, print a missing poster and hang it: it shows the
   record's photo under the header); Meta server tests may shift seeds
   (random books no longer roll tg's prob(5) apology).
+- The lipid extractor (LO30): running, its lamp reads olive under its own red light rather than green, and the smoke overlay
+  was not seen in the shot; check both in the real client (spawn it, feed a man to 1000 nutrition, shut him in). It has no 3D
+  model yet (required-models.md).
 - Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.

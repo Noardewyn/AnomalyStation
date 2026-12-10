@@ -323,7 +323,7 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/mob/dead/observer/observer.dm:469-495`, `:538-565` | Jump to Mob and the Observe verb: translated (M10x slice C), but tg reaches them only from the verb panel and the command bar | nothing (no verb layer) | M10+ (verbs) | `modules/mob/dead/observer/observer.cs` |
-| `code/controllers/subsystem/points_of_interest.dm` callers | `make_point_of_interest` and `remove_point_of_interest` of the nuke and its disk, mechs, eye mobs, the immovable rod, his grace, the eightball, cult runes, mob spawners, CTF, the deadchat control component, the horrific necktie, the infiltrator shuttle, the colossus and ash drake loot, the pulse rifle, the greentext, the phylactery | their files are not translated | with their files | — |
+| `code/controllers/subsystem/points_of_interest.dm` callers | `make_point_of_interest` and `remove_point_of_interest` of the cult runes, the heretic's final lock (`lock_final.dm`) and CTF (the nuke and its disk, mechs, eye mobs, the immovable rod, his grace, the eightball, the blob core, mob spawners, the deadchat control component, the horrific necktie, the infiltrator shuttle, the colossus and ash drake loot, the pulse rifle, the greentext and the phylactery are live) | their files are not translated | with their files | — |
 | `_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `live-partial.txt` "Ghosts" | the admin ghost's clicks and AI interaction (`isAdminGhostAI` reads FALSE), the teleporter hub's click-through; a ghost's single click (`ClickOn`, tg's `attack_ghost`: examine, machine windows to observers, the scans) is translated since E2 (D287), `DblClickOn` and `Topic` since M10x slice C | an admin ghost's clicks (the `Dm.NotTranslated` stubs of the control clicks) | M10+ (admin tooling) | `_onclick/observer.cs`, `Generated/LivePartial/mob.g.cs` |
 | `code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676` | the View Range and Add View Range verbs (DV390: the client has no view size); the ghost-see, darkness and manifest verbs and `_pointed` are translated (leftovers LO1), boo, possess, the darkness and HUD switches and the manifest are the ghost menu's (silicons SI6) | nothing (no command bar) | never as such (DV390) | `modules/mob/dead/observer/observer.cs` |
 | `_onclick/hud/ghost.dm:15`, `:17` | the ghost HUD's floor changer and HUD-box buttons (`Dm.Deferred` lines; Orbit and Teleport translated in M10x slice C, DNR and settings in silicons SI6, the spawners menu button in SI7, the minigames button in gaps S4d, the language menu button in gaps L2) | every ghost HUD | M10+ (out of D151's scope; the floor changer with multi-z) | `_onclick/hud/ghost.cs` |
@@ -556,7 +556,6 @@ the icon's `DrawBox` and BYOND's `oview`, the powered grille's bolt (`grille.dm:
 |---|---|---|---|---|
 | `code/datums/beam.dm:470-527`, `:529-598` | `/obj/effect/ebeam/reacting` (a beam that reacts to what enters it: live with the stun baton's beam and gaps AS1's infrared emitter; the heretic's beams wait on the heretics) and `/datum/beam/held` (the vacuum hose, inert; the fishing line is live since gaps FI2) | their users | with their users (M10+) | `datums/beam.cs` (PARTIAL) |
 | `code/datums/beam.dm:345` | `Draw`: the segments' `emissive_appearance` overlay (DEVIATION(DV12): no emissive plane; the client draws the segments unshaded, DV77) | every beam | with the emissive plane (DV12) | `datums/beam.cs` |
-| `code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:13`, `nuclear_bomb/_nuclear_bomb.dm:619` | the `zap_act` of inert types: a bolt that strikes one is stopped by the interaction guard (D132, DV27: the /atom root's null; the abductor RTG's, `power/rtg.dm:123`, is translated, section 88) | a bolt near a ridden vehicle, the nuke | with their types | `game/objects/obj_defense.cs`, `structures.cs`, `_machinery.cs` |
 
 ## 34. The projectiles left for later (the M7 projectiles slice, D165)
 
@@ -622,7 +621,6 @@ pressure and volume pumps' tgui window (`pump.dm:69-102`, `volume_pump.dm:122-15
 |---|---|---|---|---|
 | `code/modules/power/supermatter/supermatter.dm:577` | the ghosts' alert of a delamination (`Dm.Deferred`) | a countdown | M10 (ghosts) | `modules/power/supermatter/supermatter.cs` |
 | `code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531` | `update_overlays`: the emissive masks of the crystal and its holiday lights (DEVIATION(DV12): no emissive plane; the glow is its light and the rays filter) | every crystal | with the emissive plane (DV12) | `modules/power/supermatter/supermatter.cs` |
-| `code/modules/power/supermatter/supermatter_variants.dm:67` | the wizard's small crystal: its GPS signal and station announcement (`live-partial.txt` row) | the wizard's sword recipe | M10+ (the wizard) | (generated stub) |
 | `code/game/objects/effects/anomalies/_anomalies.dm:59` | the admins' variable editor (`vv_edit_var`, a `live-partial.txt` row; the orbit menu at `:31` translated in M10x slice C) | every anomaly made after the map load | M10 (admin tooling) | `game/objects/effects/anomalies/_anomalies.cs` |
 | `code/game/objects/effects/anomalies/anomalies_flux.dm:27` | the flux anomaly's emissive overlay (DEVIATION(DV12): no emissive plane; it glows by its light) | every flux anomaly | with the emissive plane (DV12) | `game/objects/effects/anomalies/anomalies_flux.cs` |
 | the client | the crystal is drawn with tg's sprite (`icons/obj/machines/engine/supermatter.dmi`) on a billboard; a 3D model of the crystal is the lead's (models.json has none) | | the models (the lead) | (client) |
@@ -924,7 +922,6 @@ hallucination anomaly's, the delamination's and the proto-nitrate BZ response's 
 | `modules/hallucination/station_message.dm:85` | the fake heretic ascension (`generate_heretic_text`) (`priority_announce`; `Dm.Deferred`; the hallucination still runs and ends; the AI, cult and meteor fakes came with M9 slice D, the biohazard alert, which names the station, with slice D2, the shuttle dock with the leftovers' world and effects) | the station message hallucinations | M10 (the heretics) | `modules/hallucination/station_message.cs` |
 | `modules/hallucination/eyes_in_dark.dm:75-76` | the emissive eyes (no emissive plane, DV12) | `eyes_in_dark` | with the lighting planes | `modules/hallucination/eyes_in_dark.cs` |
 | `game/atom/alternate_appearance.dm` the kinds `noncult`, `has_antagonist/cult`, `heretic`, `food_demands` | the kinds for roles (the overlay copy, the ghosts' version, the one-person kinds and the kinds for everyone, silicons, AIs, observers and the blessed-aware are translated) | alternate appearances | M10 | `game/atom/alternate_appearance.cs` |
-| `modules/spells/spell_types/right_and_wrong.dm` | all but `summoned_guns`, `summoned_magic` and `summoned_special_magic` | the summon spells | M10 | `modules/spells/spell_types/right_and_wrong.cs` |
 
 ## 57. The cryo cell left for later (M8x slice A, D205, D209)
 
@@ -1561,9 +1558,7 @@ vendor of Meta, 92 machines), 7 left inert. The live-partial rows are in `live-p
 |---|---|---|---|---|
 | `code/modules/vending/vendor/_vending.dm:396` | `update_overlays`: the light mask's `emissive_appearance` (DEVIATION DV12; the client's vendor models light their masks themselves, `vending_light_layers.json`) | a powered vendor | (DV12) | `modules/vending/vendor/_vending.cs` |
 | `code/modules/asset_cache/assets/vending.dm` | the vending sprite sheet (DEVIATION DV44): `collect_records_for_static_data` gives a GAGS product its client-composed GAGS name (DV19) and tg's preview state, and a coloured icon its icon and state, drawn without the colour | the Vending window | (DV44) | `modules/vending/vendor/ui_data.cs` |
-| `runic_vendor.dm` | the runic vendor, an inert type, none on Meta (the custom vendor, the subtype vendor and the museum's hotdog vendor are live now) | the wizard's spell | 4: the wizard | (inert) |
 | `modules/modular_computers/file_system/programs/restock_tracker.dm` | the NtosRestock program (the vendors' restock tracker; the Coupon Master came with gaps P4b) | a PDA, the cargo interfacing console | the PDA's apps | (inert) |
-| `code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/ruins/objects_and_mobs/museum.dm:162` | inert types, none on Meta: the custom vendor and its greed and unbreakable subtypes (players' own stock and prices; the economy came with gaps P4a, the vendor waits for its own package), the runic vendor (the wizard), the subtype vendor (admin), the museum's hotdog vendor | an admin spawn | their own package, the antagonists, the gulag | (inert) |
 
 ## 105. The clothing every job starts in (J1, D298)
 
@@ -1654,7 +1649,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | `components/riding/riding_mob.dm` `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `guardian`, `riding_vehicle.dm` | riding people, robots, vehicles (the goldgrub's, the raptors' and their minigame are live since gaps LV3, section 236, the leaper's with the leaper): each with its host (the human's came with leftovers LO26; mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
 | `components/riding/riding_mob.dm` `mulebot`, `ed_bot`, `guardian`, `goldgrub`, `raptor`, `riding_minigame.dm`, `riding_vehicle.dm` | riding people, robots and lavaland mounts, the raptors' minigame, vehicles (the leaper's is live with the leaper): each with its host (the human's came with leftovers LO26; mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
 | `space_fauna/carp/carp.dm:232`, `magicarp.dm`, `projectiles/projectile/magic*` | Cayenne's tacmap implant (she carries the disk since leftovers LO15, her disk achievement since interface B2); the magic bolts are inert objects (a magicarp fires them, they only fly and hit) | the nuke team, a wizard | those antagonists | `space_fauna/carp/carp.cs` |
-| `modules/events/wizard/petsplosion.dm`, `magicarp.dm` | the wizard's events that bring the animals (the carp migration and the wisdom cow came with gaps E4, the vent clogs with E1a, the scrubber overflows with syndicate N1c) | the wizard's events | the wizard | none |
 
 ## 111. The monkeys and Pun Pun (C5, D298)
 
@@ -1686,7 +1680,6 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 |---|---|---|---|---|
 | `spell_types/pointed/_pointed.dm:103` projectile, `elements/effect_trail.dm:46` cosmic field (the conjure's `limit_summons` is live since gaps LV3, the ice demon's afterimages and the leaper's toads), the 190 spells with their own procs | the projectile spells and the rest: the base is live, each spell comes with its wizard, heretic, cultist or other host (var-only spells went live with the base; nothing live grants them) | their antagonists | with them | `modules/spells/` |
 | `datums/components/seethrough_mob.dm` | the fugu's and a glanded mob's see-through toggle: an image for the mob's own client over a big sprite; AddComponent does nothing while inert | a player fugu | M10+ | inert |
-| `surgery_tools.dm:269`, `wiz_robe.dm:280`, `collectable.dm:37`, `dna_injector.dm:276`, `piano_synth.dm`, `pistol.dm:251`, `butcher_results` ants | the things these mobs drop or eat stay inert objects: the saw, the paper robe with its summoning, the paper hat, Frosty's injector, Hatsune's synth, the stickman's pistol; the mushroom's and eyeball's food works by type | those packages | surgery, wizard | none |
 | `obj/item/ectoplasm/revenant` | the revenant's ectoplasm (the atmos resin and the foam fluid are live since gaps F1) | a revenant | M10+ | the mob files |
 
 ## 106. Every job's starting kit (J2, D298)
@@ -1738,7 +1731,6 @@ foam and smoke family. The deferred leaves and what stays inert:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `heretic_grenade.dm` (`rust_sower`), `clown_weapons.dm:216` (`teargas/moustache`) | the heretic's and the clown ops' chem grenades | antagonists | M10+ | (inert) |
-| `wizard` colourful smoke, `blob` foam, foam darts, Foam Force toys | the smoke and foam of other packages (not in F1) | their packages | antagonists, toys | (inert) |
 | `effects_foam.dm`, the foamed metal | drawn as a volume of its own picture, not tg's flat tile picture (DV247 proposed): a mound for the foam, a storey-high block for the walls | always | DV247 | `godot/scripts/Render/FoamVolume.cs` |
 
 ## 119. Hydroponics (P2, D298)
@@ -1820,7 +1812,7 @@ Translated: `modules/antagonists/_common/antag_datum.dm` (the antagonist datum: 
 info button and the AntagInfoGeneric window, the HUD hookup, the innate effects, the moodlet, the custom objective, the round-end
 report, the admin add and remove, storing and restoring; `/datum/antagonist/custom`, `/datum/action/antag_info`, `GLOB.antagonists`),
 `antag_team.dm` (`GLOB.antagonist_teams`), `antag_hud.dm` (the team HUD and every mind's combo HUD, SSantag_hud), `antag_helpers.dm`,
-the base `/obj/item/antag_spawner`; `datums/mind/antag.dm` but `give_uplink` and `make_wizard`; the mind's traitor panel Topic
+the base `/obj/item/antag_spawner`; `datums/mind/antag.dm` (its `make_wizard` with the Die of Fate); the mind's traitor panel Topic
 (`_mind.dm:236`), the antagonist HUD and body transfer of `transfer_to` and `mind_initialize`; `game/gamemodes/objective.dm` but the
 wizard's objective; `objective_items.dm` (the steal item handler, every steal target and `add_stealing_item_objective`); SStraitor's Initialize (the steal targets); `__HELPERS/roundend.dm`'s antagonist part (section 82's
 antagonist rows: `gather_antag_data`, `antag_report`, `printplayer`, `printplayerlist`, `printobjectives`, `cmp_antag_category`, the
@@ -1834,9 +1826,7 @@ these admin tools are tgui's prompts; the tools offer no inert antagonist or obj
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `antag_datum.dm:308` | `replace_banned_player` polls the ghosts and hands the body over since syndicate X2 (SSpolling); the role bans are not ported (DV194), so `is_banned` is never true and nothing calls it | a role-banned antagonist | the role bans (not ported) | `antag_datum.cs` |
-| `antag.dm:253` | `make_wizard` (not declared) | the wizard | the wizard (no package) | `antag.cs` |
 | `_mind.dm:256` | the traitor panel's Open VV (`Dm.Deferred`): the variable editor is not ported | the panel's link | D275 | `_mind.cs` |
-| `objective.dm:937-961` | summon magic's objective (inert: `GLOB.summoned_magic_objectives` is the wizard's) | the wizard's summon magic | the wizard (no package) | (inert) |
 | `code/modules/mob/living/living.dm:1489`, `:1603` | `wabbajack`'s random animal: eleven of tg's results are inert types (`/mob/living/basic/blob_minion/blobbernaut`, `blood_worm/hatchling/polymorph`, `flesh_spider`, `living_limb_flesh`, `morph`, `seedling`, `seedling/meanie`, `spider/giant/ambush`, `breacher`, `tangle`, `tank`), so the new body appears but its `Initialize` (AI controller, abilities, elements) never runs | the staff of chaos, the Wabbajack, `curse_of_polymorph` and `cursed_spring` picking the animal class | each mob's own package | `modules/mob/living/living.wabbajack.cs` |
 | `objective.dm:665-673` | a custom steal target by type search in the admin's objective edit (`pick_closest_path`, `make_types_fancy`: the admin type picker; `Dm.Deferred`, the objective is unchanged) | the admin's steal objective edit, "custom" | the admin tools (D275) | `objective.cs` |
 
@@ -1898,7 +1888,7 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, wizard, blood cult, nuclear and clown operatives (N1, N3), revolution, spies, nations; spiders, pirates, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection, obsessed; the latejoin changeling (K1) and revolution | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
+| `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, blood cult, nuclear and clown operatives (N1, N3), revolution, spies, nations; spiders, pirates, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection (blob plan B7), obsessed; the latejoin changeling (K1) and revolution; the midround wizard (`dynamic_ruleset_midround.dm:288`, the wizard sweep, section 311) | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
@@ -1928,13 +1918,10 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | `polling.dm:298-300` the role bans | `is_banned_from` answers no (DV194), so a role-banned ghost is polled | every poll with `check_jobban` | the role bans (not ported) | (`sql_ban_system.cs`) |
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
 | `leash.dm:182` | the blackbox tally of a forced leash teleport (`SSblackbox.record_feedback`; `Dm.Deferred`) | a forced leash teleport | statistics (M10+) | `leash.cs` |
-| `guardian_creator.dm:184` | the wizard's creator giving its guardian the wizard's team and minion datum (`Dm.NotTranslated`: nobody is a wizard; the deck works for anyone else) | a wizard's tarot deck | the wizard (no package) | `guardian_creator.cs` |
-| `guardian.dm:255-259` | the time stop's signals are registered as tg's; the time stop spell is the wizard's | a summoner casting time stop | the wizard (no package) | `guardian.cs` |
 | `guardian.dm:4`, `generic_dextrous.dm:24` | the floor changer and area creator buttons of the guardian's and the dextrous guardian's HUDs (`Dm.Deferred`, as the other HUDs') | always | multi-z, M10+ | `hud/guardian.cs`, `hud/generic_dextrous.cs` |
 | `ranged_mob_full_auto.dm:118`, `:160` | the click catcher's turf under a press or a drag (`parse_caught_click_modifiers`, `Dm.NotTranslated` as the guns' full auto: the first-person client sends the world thing under the crosshair) | never from the 3D client | the 2D client's click catcher | `ranged_mob_full_auto.cs` |
 | `mob_movement.dm:190-252` | the shadow walk and the jaunt of `Process_Incorpmove` (`Dm.NotTranslated`); the basic kind (the ranged guardian's scout mode) moves | a ninja, a revenant | no package | `mob_movement.cs` |
 | `leash.dm:189` | the debug leash spawner (inert) | an admin's spawn | debug tooling | (inert) |
-| `assistance.dm:69`, the necropolis chests | the wizard's spellbook entry of the deck and the miner's shard in Lavaland's chests (inert hosts); the carp fishsticks are admin-only as in tg | the wizard's spellbook, a necropolis chest | the wizard, Lavaland's loot | (inert) |
 
 ## The admins' station power (the owner, 2026-11-05)
 
@@ -2269,7 +2256,7 @@ global list of beacons; the networked pack, core and beacon came with gaps LV1, 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `fulton.dm:121-129`, `:138-196` (client) | a lifted thing the client draws as a 3D model (a crate, a closet) shows neither the balloon overlay nor the rise and the descent: the static props' models play no `animate()` chain and draw no overlay (a lifted mob is a node and shows both, DV377); the thing still lands at the beacon | a fulton pack used on a crate | the client's static props | `MapRenderer.cs` |
-| `lazy_template.dm:130-156` | the other lazy templates' maps (the nukie base and elevator, the wizard den, the abductor ships, the heretic room, the voidwalker void) are not converted: their load CRASHes on the missing map | their antagonists | their packages | `tools/Anomaly.Tools.Maps/Program.cs` |
+| `lazy_template.dm:130-156` | the other lazy templates' maps (the abductor ships, the heretic room, the voidwalker void; the ninja den, the nukie base and elevator and the wizard den are converted) are not converted: their load CRASHes on the missing map | their antagonists | their packages | `tools/Anomaly.Tools.Maps/Program.cs` |
 
 ## 147. The martial arts (syndicate X3, D316)
 
@@ -2977,7 +2964,6 @@ reboot.
 | `neutral_traits.dm:558`, `:566`, `basic/pets/pet_designer.dm` | the pet day's customization window and pets (`/datum/pet_customization` is inert): the trait waits out of the pool | a round with the trait | the pet designer | `neutral_traits.cs` |
 | `job_traits.dm:180` | `GLOB.triple_ai_controller`: the AI triumvirate's admin verb (`admin/verbs/ai_triumvirate.dm`) is not ported, so the human AI keeps one position | the human AI trait | the admin tools | `job_traits.cs` |
 | `__DEFINES/mood.dm:109` (`landmarks.dm:577`, `:584`) | the teetotal and bibulous personalities at a hangover spawn (not ported: nobody has one); the hangover's drunkenness and drugginess are tg's since gaps RG1 | a join at a hangover spawn | the personalities (owner-deferred) | `landmarks.cs` |
-| (the traits' gear) | the magician's wand of nothing (the wands, 4: wizard) is inert and arrives as a prop; the rest of the traits' gear is live (LO14 recount; the skater's skateboard and the rollerskater's roller skates since leftovers LO18) | the traits | each item's mechanic | (generated, inert) |
 ## 186. The round end's commendations and credits (gaps R5, D327)
 
 Translated whole: `__HELPERS/hearted.dm` (`poll_hearts`, `handle_hearts`, `query_heart`, `receive_heart`), `client/adjust_heart`
@@ -3048,7 +3034,6 @@ art (`elements/art.dm:54-66`).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `spell_types/pointed/mind_transfer.dm:113` | the mind swap's refusal of a revolutionary | the wizard's mind swap | with the wizard | none |
 | `revolution_handler.dm:76-79`, `:106-109` | the loyalists' and the disillusioned's moods at the revolution's end (`add_personality_mood_to_viewers`) | either side's victory | with the personalities (M10+, as the slip's) | `antagonists/revolution/revolution_handler.cs` |
 ## 189. The xenomorphs (gaps X5, D333)
 
@@ -3238,14 +3223,13 @@ since M10 slice G5 and gaps W1 (tested in `Gaps/CommsCM1Tests.cs`).
 | `communications.dm:331-377`, `:492-509`, `:568-579`, `:682-702`, `:772-776`; `CommunicationsConsole/Main.tsx:283-330` | the cross-sector messages: the `sendToOtherSector` act (`Dm.Deferred`), `send_cross_comms_message`, the admins' reject link (`Topic`) and `can_send_messages_to_other_sectors` (live-partial stubs), the sectors of the window data and its Allied Sectors section: they need other servers named in `cross_server` (inert) and tg's server-to-server topic (`send2otherserver`) | a server configured with other servers | other servers (no package) | `communications.cs`, `CommunicationsConsole.cs` |
 | `communications.dm:122-135` | the battlecruiser card's branch of `emag_act` (section 134) | an admin's spawn of the card | the nuclear operatives (N1) or later | `communications.cs` |
 | `modules_ninja.dm:389-406` | the space ninja's drain of the console (`ninjadrain_act`, `ninjadrain_charge`, live-partial stubs) and its hacker module, the only caller of `try_hack_console`; the hack's pirate and fugitive results start inert rulesets (DV346) | the space ninja | the space ninja (antagonists paused, D333) | live-partial |
-| `elements/nullrod_core.dm:39`, `zombie/organs.dm:101` | the unlocks of Shuttle 667 (the null rod's core) and the Tombstone (the zombies; the blob's unlock came with the blob B1, section 282, its biohazard disease unlock came with gaps VI1, the medisim dome's, by the holodeck's 1218 AD program, with gaps RC1): those shuttles show in the catalogue with their prerequisite and cannot be bought | the catalogue | the chaplain's null rods, the zombies | their systems |
+| `elements/nullrod_core.dm:39` | the unlock of Shuttle 667 by a null rod erasing a cult rune (`Dm.Deferred` at `:32`); the Tombstone's (the zombies), the Lepton's (the wabbajack), the blob's, the biohazard disease's and the medisim dome's unlocks are live: the shuttle shows in the catalogue with its prerequisite and cannot be bought | the catalogue | the cult | their systems |
 ## 202. The experimentor and the relics (gaps RD4, D333)
 Translated whole: `research/experimentor/` (`experimentor.dm` with the Experimentor window, `experiments.dm`, `wires.dm`,
 `_defines.dm`), `research/relics.dm`, `datums/components/shielded.dm`, the cardboard ID card (`cards_ids.dm:2071-2209`),
 `get_loose_container` (`__HELPERS/atoms.dm:320`) and `ready_random_color` (`__HELPERS/text.dm:459`); of `projectile/magic.dm`, the
 magic bolt's base (`:1-29`) and the fireball (`:492-527`). DV496 covers the experimentor's picture.
 | `relics.dm:192-210` | the necrotech monster summon picks the cult's hostile constructs (antagonists, D333), inert: they appear as inert props (the brimdemon, goliath, hivelord, legion, lobstrosity and watcher are live since gaps LV2, the goldgrub, the ice demon and the raptors since gaps LV3) | a revealed necrotech relic's summon | the constructs with the cult | `modules/research/relics.cs` |
-| `projectile/magic.dm:31-490`, `:529-623` | the other magic bolts (death, resurrection, teleport, safety, door, change, animate, locker, flying, bounty, antimagic, fetch, babel, necropotence, wipe, the area bolts, lightning, magic missile, juggernaut, shrink): the wizard's and the cult's spells, inert | a wizard's or a cult's spell | the wizard and the cult (antagonists, D333) | (inert) |
 
 ## 203. The flora and the potted plants (gaps ST1, D333)
 
@@ -3289,16 +3273,14 @@ sees reads it on a tank).
 Translated whole: `game/objects/items/devices/taperecorder.dm`, `items/inspector.dm`, `items/courtroom.dm`, `items/skub.dm`,
 `items/shooting_range.dm`, `weaponry/melee/misc.dm` (its last inert leaves), `datums/elements/kneejerk.dm`,
 `datums/components/item_killsound.dm`, `datums/components/bumpattack.dm`, `datums/status_effects/death_sound.dm` and
-`replace_sound.dm`, `datums/materials/material_slots/generic.dm`; `items/pillow.dm` but the pillow lance, `items/dice.dm` but the Die
-of Fate, `items/religion.dm`'s procs (its banners, banner backpacks, godstaves and weak and ceremonial claymores; its crusader armour
+`replace_sound.dm`, `datums/materials/material_slots/generic.dm`; `items/pillow.dm` but the pillow lance, `items/dice.dm` (the Die
+of Fate with the wizard sweep), `items/religion.dm`'s procs (its banners, banner backpacks, godstaves and weak and ceremonial claymores; its crusader armour
 and banner recipes are var-only), `weaponry/melee/claymore.dm`'s claymore (`:1-52`, with the var-only carrot, shortsword and gladius);
 with them `obj/item/is_contraband` (`items.dm`), the dice bag storage (`storage/subtypes/others.dm`), the sandstone's recipes
 (`stacks/sheets/mineral.dm`) and inaprovaline's `on_mob_life` (`medicine_reagents.dm`). The binoculars, the pinpointers but the vent
 pointer, the laser pointer, the desk bell, the vehicle keys, the universal scanner, the bike horn and the rubber ducky were live before.
 DV522 (the target's pixel test). At the snapshot `inspector.dm` holds only the N-spect scanner: no inspection report, no clown's scanner.
-| `items/dice.dm:267-446` | the Die of Fate (`/obj/item/dice/d20/fate` and its one-use, cursed and stealth kinds): its twenty outcomes on a roll (dust, death, a swarm of creatures, the gear destroyed, monkeying, the cold, the cookie, the cash, the Mateba, a random spellbook, the summoned servant, the wizard's robes and powers) and its pickup by a non-wizard; it needs the wizard's spells (`summon_mob/dice`, the random spell granter), `make_wizard` and `IS_WIZARD`, and `/datum/disease/cold`. The types stay inert. | the wizard's spellbook or an admin's spawn | with the wizard (D333: the antagonists are the xenomorphs alone) | `game/objects/items/dice.cs` |
 | `weaponry/melee/claymore.dm:107-260` | the highlander's claymore with its robot kind (the notches, the pinpointer to the nearest highlander, the bloodthirst; an admin event's): the types stay inert (the cutlass is live). | the Highlander admin event | with the admin events | `game/objects/items/weaponry/melee/claymore.cs` |
-| `items/granters/magic/` (the wizard's) | the wizard's spellbooks wait for their spells (section 221); the skill, crafting, sign language, origami, chuunibyou and smoke books came with gaps SL1 | reading a manual | with the wizard | (inert) |
 
 ## 207. Closets, crates and dispensers left (gaps ST3, D333)
 
@@ -3395,7 +3377,6 @@ Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `items/frog_statue.dm` | the frog statue and the frog contract: the wizard's pet frog bound into a statue, recalled and released (the spellbook's purchase) | the wizard's spellbook | the wizard (D333: xenomorphs only for now) | (generated) |
 
 ## 213. The structures' leftovers and the mines (gaps ST5, D333)
 
@@ -3421,7 +3402,6 @@ bedsheets and their bin, the syndicate crate's key and the tram plate stay live-
 | `traps.dm:99-181` | the bounty trap (`/obj/structure/trap/stun/hunter`, `/obj/item/bountytrap`, its radio mistyped as a type by the converter): a fugitive hunter's tool that only fugitives set off | the fugitive hunters' gear | the antagonists (D333), with the fugitive hunters | `game/objects/structures/traps.cs` |
 | `antagonists/fugitive/hunters/hunter_gear.dm` (all but the bouncy castle); `antagonists/cult/cult_structures.dm:91-` | the fugitive hunters' gear (the bounty locator, the psychic's and the bounty hunters' items); the cult's structures (the altar, forge, archives, pylon and their item dispensers) | the fugitive hunters, the cult | the antagonists (D333) | `modules/antagonists/fugitive/hunters/hunter_gear.cs`, `modules/antagonists/cult/cult_structures.cs` |
 | `billboard.dm:16`, `containers.dm:17` | the see-through fade of the billboards and the shipping containers for a top-down viewer behind them (DV499, `Dm.Deferred`) | a player behind a billboard or a container | never (the first-person view, DV499) | `game/objects/structures/billboard.cs`, `containers.cs` |
-| `staff.dm`, `wand.dm`, `wand_animate.dm`, `wand_rebel.dm` | the wands' and staffs' animation (an item's, a gun's and a bodypart's own `animate_atom_living` came with leftovers LO16; a structure and a petrified statue come alive, `structures.dm:71`, `petrified_statue.dm:92`) | the staff of animation, the wands | the wizard (antagonists) and the magic projectiles | (generated stubs) |
 | `structures/cannons/` (`cannon.dm`, `cannonballs.dm`, `mounted_guns/mounted_gun.dm`), `spawner.dm:253-297` (the cult's eldritch gateway), `divine.dm`, `hivebot.dm` | the off-station structures: the pirates' cannons and their balls, the mounted guns (the pirates' and the Ice Box's) (the deployable turrets came with gaps JB1), the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5), the religion's sacrificial altar and sect structures, the hivebot beacon | the pirates, the ruins, Lavaland and Ice Box, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
 
 ## 214. The stacks' leftovers (gaps SK1, D333)
@@ -3467,9 +3447,7 @@ Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/projectiles/guns/magic/` (`staff.dm`, `wand.dm`, `wands/*.dm`, `arcane_barrage.dm`), `projectile/magic.dm`, `ammunition/special/magic.dm:12` | the wizard's staves and wands, their bolts and the polymorph casing (the magic gun base came with syndicate G4b) | the wizard's spellbook, summon magic | the wizard (D333) | (generated) |
 | `guns/special/hand_of_midas.dm` | the Hand of Midas and its gold-sucking round | the space pirates' outfit, the heretic gateway | the pirates and the heretics (D333) | (generated) |
-| `guns/ballistic/rifle.dm:449-470` | the enchanted rifle of the wizard's arcane barrage | the wizard's spell | the wizard (D333) | (generated) |
 | `guns/ballistic/shotgun.dm:121-190` | the cycler shotgun (`automatic/dual_tube`, its bounty and deadly kinds) | the fugitive hunters, the spy's uplink | the antagonists (D333) | (generated) |
 | `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
 | `capture_the_flag/ctf_equipment.dm`, `awaymissions/mission_code/stationCollision.dm:51-60`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `heretic_gateway_guns.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the away missions' four, the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
@@ -3513,13 +3491,12 @@ suicide, the ID's fantasy bonuses, var edits and honorific picker), `trash.dm` (
 `clown_items.dm` (the balloon mallet), `cosmetics.dm` (the surgical razor's tray picture), `shrapnel.dm` (the stingball's rebounds),
 `tail_pin.dm` (pinning the tail on the party poster where it is clicked) and `wiki_manuals.dm` (the Space Law's and the ordnance
 manual's suicides), and the Space Law book's steal objective (`objective_items.dm:683`, live with the book). The antagonists' odds stay
-with their antagonists (D333): the crab-17 phone (section 216), the Die of Fate (`dice.dm:267-446`), the frog statue and the
+with their antagonists (D333): the crab-17 phone (section 216), the frog statue and the
 battlecruiser card have their rows; the wizard's teleportation scroll is below. `debug_items.dm` and the rest of the odds are gaps OD2's.
 Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `items/scrolls.dm` | the wizard's scroll of teleportation and the apprentice's: four charges of a teleport to a chosen area (`/datum/action/item_action/teleport`) | the wizard's spellbook and the apprentice | the wizard (D333: xenomorphs only for now) | (generated, inert) |
 | `puzzle_pieces.dm:266` | the light mechanism's lit lights' emissive pictures (`emissive_appearance`, DV12) | a lit light | lighting planes | `game/objects/items/puzzle_pieces.cs` |
 | `puzzle_pieces.dm:186` | a hologrid hidden under a floor tile shows no outline on the tile (DV529, as the pressure plate's) | a map that hides one | an image ref in the shim | `game/objects/items/puzzle_pieces.cs` |
 ## 218. The items' odds, part 2 (gaps OD2, D333)
@@ -3558,8 +3535,8 @@ A). MetaStation's two flatpacked flatpackers, its lead-acid battery, its vault p
 ## 219. The MODsuit core (gaps MO1, D333)
 Translated whole: `modules/mod/` `mod_control.dm`, `mod_activation.dm`, `mod_actions.dm`, `mod_ai.dm`, `mod_construction.dm`,
 `mod_link.dm`, `mod_paint.dm`, `mod_part.dm`, `mod_theme.dm` (the themes' suit procs: `set_up_parts`, `set_skin`, the mining theme's
-suit storage), `mod_types.dm`, `mod_ui.dm` and `modules/modules_visor.dm`; the procs of `mod_core.dm` but the soul shard cores, of
-`mod_clothes.dm`, `modules/_module.dm` and `modules/modules_general.dm` but the leaves below, and of
+suit storage), `mod_types.dm`, `mod_ui.dm` and `modules/modules_visor.dm`; the procs of `mod_core.dm` (the soul shard cores since
+the wizard sweep), of `mod_clothes.dm`, `modules/_module.dm` and `modules/modules_general.dm` but the leaves below, and of
 `modular_computers/file_system/programs/maintenance/modsuit.dm` (its circuit component since gaps CI3); `datums/components/hat_stabilizer.dm`,
 `datums/wires/mod.dm`, `client/preferences/mod_select.dm`, the jump jet status effect (`status_effects/buffs.dm`),
 `parse_slot_flags` (`__HELPERS/mobs.dm`), `GLOB.mining_suit_allowed` (`__DEFINES/inventory.dm:311`), the MOD units' steal objectives
@@ -3576,7 +3553,6 @@ shock absorber and the advanced EMP shield modules. Leaves:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `mod_types.dm:23-25`, `mod_control.dm:109`, `:619` (TEMPORARY SEAM, D132; narrowed by gaps MO2) | the space ninja's modules (`modules_ninja.dm` but the cloaking module, the antagonists', D333: the ninja cloak, the camera vision welding module, the hacker, the weapon recall, the adrenaline boost, the energy net, the EMP pulse and the reinforced DNA lock) are inert: a pre-equipped suit is made without them, a theme's inbuilt one is not installed, and `install` refuses one by hand with tg's "not ported yet" balloon (`InertSeam.MissingInitialize`), so that an inert type never runs as the base module (every other module file is live since gaps MO2, section 222) | the space ninja's suits (the ninja's and the empty ninja kind), the administrative suit (its ninja cloak), a module put into a suit | the ninja (M10+) | `mod_types.cs`, `mod_control.cs`; `Gaps/ModsuitsMO1Tests` and `Gaps/ModsuitsMO2MetaTests` pin it |
-| `mod_core.dm:501-656`, `mod_types.dm:18` (TEMPORARY SEAM, D132) | the soul shard core and its wizard kind (`/obj/item/mod/core/soul`, `soul/wizard`, inert): its charge is its wearer's sanity, and its soulstone and its backlash read the cult, heretic and wizard antagonists; a pre-equipped suit with it (the wizard's enchanted suit) is made coreless rather than run it as the base core | the wizard's enchanted suit (the spellbook, an admin), the soul shard core's crafting recipe | the antagonists (D333) | (generated, inert); `mod_types.cs` |
 | `mod_clothes.dm:51` | `handle_cerulean_modsuit` (`Dm.NotTranslated`): the Cerulean species' modsuit icon, cut and blended on the server (icon procs), read only by `cerulean_update_icons.dm` | a Cerulean in a MODsuit (the species is not ported) | M10+ (species) | `modules/mod/mod_clothes.cs` |
 | `mod_theme.dm:94-104` | the themes' `New` checking that a theme's variants are made of the same parts: `#ifdef UNIT_TESTS` only, inactive in production as in tg | the unit test build | none | `modules/mod/mod_theme.cs` (comment) |
 | `mod_types.dm` (the ninja's, the wizard's, the syndicate's, the ERT's and the admins' suits) | those suits are live with their themes and, since gaps MO2, with their modules but the space ninja's (the seam above; the uplink sells the Syndicate, elite and infiltrator suits since gaps MO2); the antagonists' outfits and spells that hand them out are the antagonists' (D333) | an admin's spawn | the antagonists (D333) | `modules/mod/mod_types.cs`, `modules/uplink/uplink_items.cs` |
@@ -3622,7 +3598,6 @@ fitness (`calculate_fitness`, `compare_fitness`); Pwr Game (`drink_reagents.dm:6
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `granters/magic/barnyard.dm:24`, `blind.dm:16`, `charge.dm:17`, `fireball.dm:16`, `forcewall.dm:16`, `knock.dm:16`, `mindswap.dm:18`, `:33`, `summon_cheese.dm:23`; `_spell_granter.dm:63`, `:81` | the wizard's spellbooks (their recoils, the mindswap book's ending, the random books' picks): their spells are inert | a wizard's spellbook | with the wizard (an antagonist, D333) | (inert) |
 | `playtime_reward_cloak.dm:9`, `:15` | the veteran cloak's game preference (`/datum/preference/toggle/playtime_reward_cloak`) | the game preferences | the preferences (owner-deferred, D333) | `modules/client/preferences/playtime_reward_cloak.cs` |
 | `experimental_cloning_record.dm:31`, `:66` | the clone record's athletics level | the experimental cloner | with the cloner (not ported) | (not ported) |
 | `space_dragon.dm:112-127`, `meteor_deflection.dm:33`, `:61` | the space dragon's fishing (the lobstrosity's is live since gaps FI2), the meteor deflection's athletics (the crusher's mining speed is live since gaps LV2) | the lobstrosity, the space dragon, a deflected meteor | fishing; the space dragon an antagonist (D333); the meteor deflection with its file | (not ported) |
@@ -3777,7 +3752,6 @@ moodless hugger is DV555. Left:
 | `modules/unit_tests/antag_moodlets.dm` | tg's antagonist moodlet test (a heretic's moodlet): the heretic is not ported; `death_moodlets.dm`'s cases are in `MoodsMS1Tests` | the tests | the heretics (D333) | (tests) |
 | `modules/antagonists/heretic/` (`influences.dm`, `items/` corrupted organs, crimson cleaver, eldritch painting, forbidden book, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
 | `modules/antagonists/nightmare/nightmare.dm` | the nightmare's moods | a nightmare | the nightmare (antagonist-only, D333) | (not translated) |
-| `antagonists/wizard/equipment/artefact.dm`, `grand_ritual/finales/cheese.dm`, `projectiles/projectile/magic.dm:346`, `status_effects/debuffs/tower_of_babel.dm`, `guns/magic/wands/wand_zap.dm` | the wizard's moods (the artefacts, the cheese finale, the tower of Babel's curse, the wand) | a wizard | the wizard (antagonist-only, D333) | (not translated) |
 | `antagonists/pirate/pirate_roles.dm`, `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the pirates', survivalists', blood worm's and abductors' moods | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
 | `modules/mob/living/living.dm:2248` | the View Variables dropdown's "Add Mood Event" (VV is admin tooling; the admin procs it calls are translated) | an admin | the admin tools | `modules/mob/living/living.cs` |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
@@ -3803,12 +3777,9 @@ type. Left:
 | `datums/diseases/asthma_attack.dm` | the asthma attack and its four severities (inert) | the asthma quirk | the quirks (D333) | (generated, inert) |
 | `datums/quirks/negative_quirks/chronic_illness.dm` | the chronic illness quirk's disease (the disease is live) | the quirk | the quirks (D333) | (inert) |
 | `transformation.dm:299` (`/datum/disease/transformation/morph`) | the morph form: the morph mob is inert, so its victim becomes an inert morph | an admin's disease | the morph (space fauna) | `datums/diseases/transformation.cs` |
-| `wizarditis.dm:61`, `:96`, `:101` | casting a wizard spell whose code is not ported (DV560: a `Dm.Deferred`) | wizarditis at stage 4 | the wizard (D333) | `datums/diseases/wizarditis.cs` |
 | `events/disease_outbreak.dm:73-247` | the outbreaks' admin setups (`/datum/event_admin_setup`, as every event's) | an admin forcing the event | the admin tools | (generated, inert) |
 | `abductor/equipment/glands/heal.dm`, `viral.dm` | the abductor glands' cure and random virus | an abductee | the abductors (D333) | (inert) |
 | `revenant/revenant_abilities.dm:371-376` | the revenant's blight ability (the blight is live) | a revenant | the revenant (D333) | (inert) |
-| `wands/wand_plague.dm` | the wand of plague's verminous plague (the plague is live) | the wizard | the wizard (D333) | (inert) |
-| `items/dice.dm:384` | the Die of Fate's cold | the Die of Fate | the wizard (D333) | `game/objects/items/dice.cs` (inert type) |
 | `modules/antagonists/disease` | the sentient disease: not in the snapshot (D333) | | | |
 
 ## 229. The organs, implants and the recovered crew (gaps OG1, D333, D339, D341)
@@ -3888,16 +3859,13 @@ goes on to read its deleted DNA (a runtime); the food cart's packed table, queue
 SSicon_smooth (the beach bar's and the island's carts). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 | --- | --- | --- | --- | --- |
-| `objects/disks.dm:93-113` | the ability disks' spells (Summon Cheese, Lesser Heal, Fireball, Lightning Bolt, Forcewall): the disk is live and grants the chosen action, the actions are inert; the dragon and polar bear shapeshifts are live since gaps XB2 | an ability disk loaded onto an avatar | the wizard (D333) | (generated) |
-| `objects/disks.dm:93-113` | the ability disks' spells (Summon Cheese, Lesser Heal, Fireball, Lightning Bolt, the dragon and polar bear shapeshifts; the Forcewall is live since gaps LB1): the disk is live and grants the chosen action, those actions are inert | an ability disk loaded onto an avatar | the wizard (D333); the dragon form with the megafauna (D342) | (generated) |
-| `objects/gimmick_disks/dungeon_disk.dm:166` | the Untie Digi-Shoes spell (`untie_shoes/digital`, inert as the wizard's `untie_shoes`; the disk's Digi-Smoke is live) | the dungeon gimmick disk | the wizard (D333) | (generated) |
 | `event.dm:38-69` | the glitch event's admin setups (`/datum/event_admin_setup`: the forced role, the candidates' minimum) | an admin running the event with its setup | the admins' event setups (as the other events) | (generated) |
 | `heretic_hunt.dm` map, `heretic_summon/raw_prophet` | the heretic hunt's raw prophets (inert; `setup_domain` gives them their AI) and the heretic's things on the map (the big rune, whose colour is set, with its flick; the sickly blade, rune carver, eldritch robes, lionhunter rifle, curio belt and wounded potion; the visible influence; the rust walls and plating) | the heretic hunt | the heretic (D333) | (generated) |
 | `abductor_ship.dm` map | the abductor ship's machinery and gear (the console, experiment machine, gland dispenser, pad and camera console; the baton, silencer, mind device, tools, helmet and shrink ray; the fat sucker, the server, the abductor table frame, plating and glass) | the abductor ship | the abductors (D333) | (generated) |
 | `pirates.dm` map | the pirates' cannons, cannonballs, loot locator (the cutlasses are live) | the pirates domain | the pirates (D333) | (generated) |
 | `syndicate_assault.dm` map, `mapfluff/ruins/spaceruin_code/forgottenship.dm:2-14` | the Cybersun vault door (`password/voice/sfc`, inert: its password `GLOB.fscpassword` is generated at GLOB's start from tg's phonetic alphabet, which the test worlds that build GLOB without tg's strings lack) | the syndicate assault's vault | the space ruins (with a GLOB start that mounts tg's strings) | (generated) |
 | `stairs_and_cliffs.dm:22`, `turfs/open/lava.dm:463-490` | the glacier's plasma lava (`lava/plasma/virtual_domain`): its freezing burn | stepping into the glacier's plasma | the ice moon's terrain (gaps LV1-5) | (generated) |
-| the domains' maps | the props of other systems left on the maps: the clown planet's staff of the honk and the beach bar's Cards Against Spess decks (the hoverboard and the wheelchair are live with the vehicles; the other props, the meateor's fluff, the signpost, the claw hammer, the old computer, the broken television, the tomato smudge, the damaged window helper and the Blood Geometer poster are live since LO20) | the clown planet, the beach bar | the wizard (D333); the recreation row of section 240 | (generated) |
+| the domains' maps | the props of other systems left on the maps: the beach bar's Cards Against Spess decks (the clown planet's staff of the honk is live with the wizard sweep, the hoverboard and the wheelchair with the vehicles; the other props, the meateor's fluff, the signpost, the claw hammer, the old computer, the broken television, the tomato smudge, the damaged window helper and the Blood Geometer poster are live since LO20) | the beach bar | the recreation row of section 240 | (generated) |
 
 ## 231. The circuits' core and editor (gaps CI1, D333, D339, D341)
 Translated whole: `modules/wiremod/core/` (`integrated_circuit.dm` with the circuit's cell, shell, display name, variables, setters and
@@ -4287,7 +4255,6 @@ draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggl
 | `mapping.dm:254-263` (`setup_ruins`' ice branches), `_maps/RandomRuins/IceRuins/` | the ice moon's seeding: the code is general and translated, but no level of the ice moon is loaded and its ruins' maps are not converted (DV635) | the ice moon | the ice moon (not loaded) | `controllers/subsystem/mapping.cs` |
 | `cult/runes.dm`, `cult/cult_items.dm`, `cult/cult_structure_pylon.dm` | the cult altar ruin's Nar'Sie rune, cult blade and dagger, veil shifter and pylon are inert | the cult altar ruin | the cult (antagonist-only, D333) | (inert) |
 | `abductor/machinery/`, `abductor/abductor_structures.dm`, `abductor/equipment/gear/abductor_items.dm:284` | the crashed UFO's experiment machine, gland dispenser, pad, operating table and guide are inert | the UFO crash ruin | the abductors (antagonist-only, D333) | (inert) |
-| `wizard/equipment/artefact.dm:29`, `guns/magic/staff.dm`, `items/dice.dm:279`, `machinery/wishgranter.dm` | the veal render, the staff of the honk, the one-use die of fate (greed's bag of money gives one) and the wish granter (its wish makes an antagonist) are inert | the clown biodome, greed's slot machine, the cube ruin | the wizard and the wish granter's antagonist (D333) | (inert) |
 | `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
 | `spawners/message_in_a_bottle.dm` | the beach's message in a bottle reads the persistent messages | the beach biodome | persistence (D332, owner-deferred) | (inert) |
 | `cursed_slot_machine.dm:55`, `surface.dm:20` | the slot machine's screen glow (DV12) and the dead god's see-through (DV499) | always | DV12, DV499 | `cursed_slot_machine.cs`, `surface.cs` |
@@ -4646,7 +4613,6 @@ machine remote's range, the rigged welder, CQC's returned touch spell, a hit on 
 storages with numerical stacking show). Found done already: the crate mimic's
 loot, the puzzle plates, the table slam signals (`elements/table_smash.dm` sends them), and the snail shell, the music tape box and the
 Easter basket among the storage types outside `items/storage/`. Left, each waiting for its owner:
-| `spells/spell_types/touch/duffelbag_curse.dm` | the wizard's Bestow Cursed Duffel Bag spell and its touch hand (the bag it conjures is live) | a wizard's spellbook | the wizard (D333) | (generated, inert) |
 | `datums/storage/subtypes/pockets.dm:220-235`, `heretic/items/unfathomable_curio.dm` | the void cloak's pockets and the heretic's curio belt | a heretic | the heretic (D333) | (generated, inert) |
 | `quirks/positive_quirks/poster_boy.dm:15-30` | the poster boy's box of posters (`add_quirk_posters`) | the Poster Boy quirk | the quirks (D359) | (generated, inert) |
 
@@ -4664,7 +4630,6 @@ bonuses (FantasyItemBonusTests). The dev command `fantasy` (DevCommandLine) stan
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `game/objects/items.dm:487-538` | the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the same | an admin's view variables | 2: admin (view variables) | `game/objects/items.cs` (not declared) |
-| `modules/events/wizard/rpgloot.dm` | the RPG loot event (every item gets a random fantasy component) and its upgrade scroll | the wizard's summon events | the wizard (D333) | (generated, inert) |
 ## 280. The legacy skeleton stubs left (leftovers LO24, D358)
 The sweep of section 77's legacy `not in M2 (...)` stubs from the first port of the mob tree and of its "the rest" row (done;
 both catch-all rows are closed). Translated: the
@@ -4914,12 +4879,40 @@ AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound 
 | `code/datums/components/jukebox.dm` | the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients | a jukebox playing a config track | the jukebox sound pass | `datums/components/jukebox.cs` |
 | `code/controllers/subsystem/ticker.dm:786`, `:849` | the round end sound Set Round End Sound would choose | the round end | the round end sound pass | `controllers/subsystem/ticker.cs` |
 
+## 311. The wizard's and the blob's items left (leftovers A1, D358)
+
+The wizard (#45) and the blob (#34, #35, #44) were ported on main outside the campaign; the sweep of leftovers A1 sorted the
+plan's group 4 items that named them (docs/ai/specs/leftovers.md, A1). Most were live and their rows are closed; the sweep
+ported the rest of its items (the Die of Fate, the staves, wands and books, the veil renders, the wish granter, the soul shard
+core, and the midround wizard, whose row was here) and closed their rows; the blob's minions and infection wait for the blob
+plan's B5 and B7 (docs/ai/specs/blob.md). This section holds the wizard port's own untranslated pieces that had no row, found by
+the sweep's audit and registered without a port (the owner, 2026-12-09).
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `wizard.dm:450` | the wizard team's round-end report (`/datum/team/wizard roundend_report`, its type inert): the master wizard's report, then his apprentices and minions; the solo wizard's report is live | the round-end report of a wizard with apprentices or minions (the contract, the guardian deck, the necromantic stone) | the wizard's own leftovers, group 4 (the round-end report is live) | (generated, inert) |
+| `wizard.dm:68` | the wizard minion's objectives (`/datum/antagonist/wizard_minion create_objectives`, the type inert): "Serve" the master wizard | the guardian deck's guardian, the necromantic stone's thralls (`add_antag_datum(/datum/antagonist/wizard_minion)`) | the wizard's own leftovers, group 4 | (generated, inert); `wizard.minion.cs` |
+| `teleport_rod.dm:129`, `:171`, `:181` | the teleport rod's flux: the flash's `Initialize` (`/obj/effect/temp_visual/teleport_flux`: its direction, the flux particles, the wibbly filters, the fade) and the status effect's `update_particles` and `refresh` (the particles on the user fading over the flux); the effect's types inert | a teleport with the wizard's teleport rod | the wizard's own leftovers, group 4 (particles are the client's, as DV687) | (generated, inert) |
+| `wizard.dm:383-412` | the academy wizard (`/datum/antagonist/wizard/academy`, inert): its spells, exile implant and "Protect Wizard Academy" objective | nothing in tg gives it (no caller; hidden from the antagonist panel) | never (no caller in tg) | (generated, inert) |
+| `imp_antag.dm:8-30` | the imp antagonist (`/datum/antagonist/imp`, inert): its objective and its AntagInfoDemon data | nothing in tg gives it (its own comment: "sitting in limbo") | never (no caller in tg) | (generated, inert) |
+| `slaughter_antag.dm:45`, `:69` | the slaughter demon's round-end report (`/datum/antagonist/slaughter roundend_report`: the bodies consumed, vanquished or survived), so the slaughter and laughter demon antagonists' types stay inert; the demons themselves are live | the round-end report of a round with a demon from the wizard's bottle or the event | the wizard's own leftovers, group 4 (the round-end report is live) | (generated, inert) |
+| `shuffle.dm:1` | `/datum/round_event/wizard/shuffle`'s empty `start` (the type inert): the base of the three live shuffle events | no event control names it | never (an empty base) | (generated, inert) |
+| `artefact.dm:308` | the roman outfit's `pre_equip` (`/datum/outfit/roman`, inert): the helmet picked between the roman and the legionnaire helmet | the necromantic stone's thralls (`applied_outfit`) | the wizard's own leftovers, group 4 | (generated, inert) |
+
 ## 361. The award sites left (interface B2, D360)
 
 tg's `give_award` and `get_award_status` calls are live at every ported site (interface B2: the 37 sites of the inventory and the sweep of the comments). What is left are the sites in code that is not ported yet; each comes with its file.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
+| `wizard.dm:450` | the wizard team's round-end report (`/datum/team/wizard roundend_report`, its type inert): the master wizard's report, then his apprentices and minions; the solo wizard's report is live | the round-end report of a wizard with apprentices or minions (the contract, the guardian deck, the necromantic stone) | the wizard's own leftovers, group 4 (the round-end report is live) | (generated, inert) |
+| `wizard.dm:68` | the wizard minion's objectives (`/datum/antagonist/wizard_minion create_objectives`, the type inert): "Serve" the master wizard | the guardian deck's guardian, the necromantic stone's thralls (`add_antag_datum(/datum/antagonist/wizard_minion)`) | the wizard's own leftovers, group 4 | (generated, inert); `wizard.minion.cs` |
+| `teleport_rod.dm:129`, `:171`, `:181` | the teleport rod's flux: the flash's `Initialize` (`/obj/effect/temp_visual/teleport_flux`: its direction, the flux particles, the wibbly filters, the fade) and the status effect's `update_particles` and `refresh` (the particles on the user fading over the flux); the effect's types inert | a teleport with the wizard's teleport rod | the wizard's own leftovers, group 4 (particles are the client's, as DV687) | (generated, inert) |
+| `wizard.dm:383-412` | the academy wizard (`/datum/antagonist/wizard/academy`, inert): its spells, exile implant and "Protect Wizard Academy" objective | nothing in tg gives it (no caller; hidden from the antagonist panel) | never (no caller in tg) | (generated, inert) |
+| `imp_antag.dm:8-30` | the imp antagonist (`/datum/antagonist/imp`, inert): its objective and its AntagInfoDemon data | nothing in tg gives it (its own comment: "sitting in limbo") | never (no caller in tg) | (generated, inert) |
+| `slaughter_antag.dm:45`, `:69` | the slaughter demon's round-end report (`/datum/antagonist/slaughter roundend_report`: the bodies consumed, vanquished or survived), so the slaughter and laughter demon antagonists' types stay inert; the demons themselves are live | the round-end report of a round with a demon from the wizard's bottle or the event | the wizard's own leftovers, group 4 (the round-end report is live) | (generated, inert) |
+| `shuffle.dm:1` | `/datum/round_event/wizard/shuffle`'s empty `start` (the type inert): the base of the three live shuffle events | no event control names it | never (an empty base) | (generated, inert) |
+| `artefact.dm:308` | the roman outfit's `pre_equip` (`/datum/outfit/roman`, inert): the helmet picked between the roman and the legionnaire helmet | the necromantic stone's thralls (`applied_outfit`) | the wizard's own leftovers, group 4 | (generated, inert) |
 | `antagonists/cult/cult_items.dm:668`, `cult/runes.dm:684` | the cultists' shuttle curse and Nar'Sie's summoning achievements | the blood cult | group 4: the cult | none |
 | `antagonists/heretic/heretic_knowledge.dm:847`, `heretic/knowledge/rust_lore.dm:250` | the heretics' ascension achievements | the heretic | group 4: the heretic | none |
 | `space_fauna/space_dragon/space_dragon.dm:104`, `:128` | the space dragon's shark form, unlocked by the Shark Dragon achievement, and the award | the space dragon | group 4: the space dragon | none |

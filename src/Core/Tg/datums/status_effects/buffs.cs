@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // (D339) the garibaldi's revolutionary resilience; the Envirochow's health buff (the restaurant); the regenerative core's tendrils; the blood-drunk eye's blooddrunk; the bottle
 // of mayhem's frenzy; the Rod of Asclepius' hippocratic oath; the shadow regeneration (the nocturnal fish); the radioactive nebula's
 // spawn immunity; the other
-// buffs come with their systems.
+// buffs come with their systems. The wish granter's gift is translated, though tg grants it nowhere.
 
 //Largely beneficial effects go here, even if they have drawbacks.
 
@@ -109,6 +109,26 @@ public partial class atom_movable_screen_alert_status_effect_his_grace : atom_mo
             + Dm.text("<br>Becomes undroppable at <b>[]</b>", HIS_GRACE_FAMISHED)
             + Dm.text("<br>Will consume you at <b>[]</b>", HIS_GRACE_CONSUME_OWNER);
         await base.MouseEntered(location, control, @params);
+    }
+}
+
+// tg sets this effect nowhere today: it stays here, translated, for whatever grants it.
+// tg: code/datums/status_effects/buffs.dm:76
+public partial class datum_status_effect_wish_granters_gift : datum_status_effect //Fully revives after ten seconds.
+{
+    // tg: code/datums/status_effects/buffs.dm:81
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        to_chat(owner, span_notice(I18n.T("Death is not your end! The Wish Granter's energy suffuses you, and you begin to rise...")));
+        return await base.on_apply(__extra);
+    }
+
+    // tg: code/datums/status_effects/buffs.dm:85
+    public override async DmTask<object> on_remove()
+    {
+        await owner.revive(ADMIN_HEAL_ALL);
+        owner.visible_message(span_warning(I18n.T("[] appears to wake from the dead, having healed all wounds!", owner)), span_notice(I18n.T("You have regenerated.")));
+        return null;
     }
 }
 

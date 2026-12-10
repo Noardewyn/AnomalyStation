@@ -3632,9 +3632,9 @@ public partial class datum_action_cooldown_spell_conjure_carp : datum_action_coo
     }
 }
 
-// tg: code/modules/spells/spell_types/conjure/cheese.dm:2
-[DmPath("/datum/action/cooldown/spell/conjure/cheese"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_conjure_cheese : datum_action_cooldown_spell_conjure
+// tg: code/modules/spells/spell_types/conjure/cheese.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/conjure/cheese")]
+public partial class datum_action_cooldown_spell_conjure_cheese
 {
     // tg: code/modules/spells/spell_types/conjure/cheese.dm:2
     public datum_action_cooldown_spell_conjure_cheese()
@@ -7755,9 +7755,9 @@ public partial class datum_action_cooldown_spell_forcewall_mime : datum_action_c
     }
 }
 
-// tg: code/modules/spells/spell_types/self/basic_heal.dm:3
-[DmPath("/datum/action/cooldown/spell/basic_heal"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_basic_heal : datum_action_cooldown_spell
+// tg: code/modules/spells/spell_types/self/basic_heal.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/basic_heal")]
+public partial class datum_action_cooldown_spell_basic_heal
 {
     public float brute_to_heal = 10; // tg: code/modules/spells/spell_types/self/basic_heal.dm:16
     public float burn_to_heal = 10; // tg: code/modules/spells/spell_types/self/basic_heal.dm:18
@@ -8129,9 +8129,9 @@ public partial class datum_action_cooldown_spell_voice_of_god_clown : datum_acti
     }
 }
 
-// tg: code/modules/spells/spell_types/summon/servant.dm:3
-[DmPath("/datum/action/cooldown/spell/summon_mob"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_spell_summon_mob : datum_action_cooldown_spell
+// tg: code/modules/spells/spell_types/summon/servant.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/spell/summon_mob")]
+public partial class datum_action_cooldown_spell_summon_mob
 {
     public datum_weakref summon_weakref; // tg: code/modules/spells/spell_types/summon/servant.dm:20
     public float summoning_servant = 0; // tg: code/modules/spells/spell_types/summon/servant.dm:22
@@ -8156,7 +8156,7 @@ public partial class datum_action_cooldown_spell_summon_mob : datum_action_coold
 }
 
 // tg: code/modules/spells/spell_types/summon/servant.dm:95
-[DmPath("/datum/action/cooldown/spell/summon_mob/dice"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/cooldown/spell/summon_mob/dice"), DmGeneratedOnly]
 public partial class datum_action_cooldown_spell_summon_mob_dice : datum_action_cooldown_spell_summon_mob
 {
     // tg: code/modules/spells/spell_types/summon/servant.dm:95

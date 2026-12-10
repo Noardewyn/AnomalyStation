@@ -1126,6 +1126,18 @@ Gaps CH1 (D339), `modules/religion`. Meanwhile tg's sprites.
   `icons/mob/nonhuman-player/cult.dmi` `shade_cult`, `shade_holy`, `shade_wizard`; the ectoplasm `icons/effects/magic.dmi`
   `ectoplasm`, `angelplasm`, `mysticplasm`): a red, blue or purple crystal shard, glowing when it holds a soul; the shade, a
   hooded, translucent spirit in the theme's colour; the ectoplasm a shapeless goo.
+- **The wizard's last staves, wands and the paper robe** (`projectiles/guns/magic/staff.dm`, `wand.dm`, `wands/wand_booze.dm`;
+  `icons/obj/weapons/guns/magic.dmi` states `honker`, `staffofflight`, `staffofnecropotence`, `staffofwipe`, `telewand`,
+  `beerwand`, `revivewand` with their charge states; `wiz_robe.dm`, `icons/obj/clothing/suits/wizard.dmi` `wizard-paper`): the
+  staff of the honkmother (a clown-horn headed staff), of flying, of necropotence and of possession; the wand of safety, the party
+  wand (a beer bottle on a stick) and the holy staff; the papier-mache robe, a wizard's robe of taped paper. Meanwhile the client
+  draws tg's sprites.
+- **The veil renders, the rend, the tear in reality and the wish granter** (`antagonists/wizard/equipment/artefact.dm`;
+  `icons/obj/weapons/khopesh.dmi` `bone_blade`, `banana_blade`; `icons/effects/effects.dmi` `rift`; `icons/effects/224x224.dmi`
+  `reality`; `game/machinery/wishgranter.dm`, `icons/obj/machines/beacon.dmi` `syndbeacon`): the veil render, a curved bone
+  khopesh, and the honk renders, the same blade in banana yellow; the rend, a floor-standing tear of swirling colour one tile
+  wide; the tear in reality, a vast (seven by seven tiles) churning hole in space whose edges pull inward, best as a shader on a
+  billboard or sphere like the singularity's; the wish granter, a tall dark beacon. Meanwhile the client draws tg's sprites.
 
 ## The tendrils, the necropolis and the elites
 The necropolis tendrils, the ice moon's nests, the necropolis chests' loot and Lavaland's elites with their tumor, all drawn as tg's

@@ -17,7 +17,7 @@ namespace Anomaly.Core.Tests.Gaps;
 /// ion jetpack) work; the paint kit recolours it from the MODpaint window; a MOD shell is built into a control unit; two MODlink
 /// scryers call each other, and the Scryers station trait hangs one on a crewman; the MODsuit window shows the suit and works its acts; a pAI card without a pAI is refused; the D132
 /// seam (narrowed by gaps MO2, which ported the department modules) keeps the space ninja's inert modules out of a pre-equipped suit
-/// and out of install, and the antagonists' inert soul shard core out of the wizard's suit.
+/// and out of install, and the wizard's suit gets its soul shard core.
 /// </summary>
 public class ModsuitsMO1Tests
 {
@@ -521,12 +521,12 @@ public class ModsuitsMO1Tests
                 Assert.False(InertSeam.IsInertType(module.GetType()), module.GetType().Name + " is inert");
         });
 
-        // the wizard's enchanted suit: its soul shard core is the antagonists' (D333, inert), so the suit is made coreless
+        // the wizard's enchanted suit is made with its own soul shard core
         var enchanted = Make<obj_item_mod_control_pre_equipped_enchanted>(r, bob.loc);
         r.In(() =>
         {
-            Assert.True(InertSeam.IsInertType(typeof(obj_item_mod_core_soul_wizard)));
-            Assert.Null(enchanted.core);
+            Assert.False(InertSeam.IsInertType(typeof(obj_item_mod_core_soul_wizard)));
+            Assert.IsType<obj_item_mod_core_soul_wizard>(enchanted.core);
             Assert.Equal(4, Dm.each(enchanted.get_parts()).Count());
         });
         r.AssertNoRuntimes();

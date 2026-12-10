@@ -755,9 +755,9 @@ public partial class datum_status_effect_his_grace
     }
 }
 
-// tg: code/datums/status_effects/buffs.dm:77
-[DmPath("/datum/status_effect/wish_granters_gift"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_wish_granters_gift : datum_status_effect
+// tg: code/datums/status_effects/buffs.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/wish_granters_gift")]
+public partial class datum_status_effect_wish_granters_gift
 {
     // tg: code/datums/status_effects/buffs.dm:77
     public datum_status_effect_wish_granters_gift()

@@ -3506,9 +3506,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts
     public object candidate_role; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:226
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:289
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/wizard"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_wizard : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:289 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/wizard")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_wizard
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:289
     public datum_dynamic_ruleset_midround_from_ghosts_wizard()

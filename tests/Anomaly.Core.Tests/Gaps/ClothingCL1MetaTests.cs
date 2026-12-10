@@ -38,7 +38,7 @@ public class ClothingCL1MetaTests : IClassFixture<MetaWorldFixture>
     private static readonly string[] LeftInert =
     {
         "plasmaman", "chameleon",
-        "gloves_fishing", "wizrobe_paper", // the skill capes came with gaps SL1; the ethereal clothes, the horrific necktie, the
+        "gloves_fishing", // the skill capes came with gaps SL1; the ethereal clothes, the horrific necktie, the paper robe, the
         // monkey mind helmet, the pearl necklace, the chaplain's robes and the wheelys are live
     };
 

@@ -1464,9 +1464,9 @@ public partial class datum_antagonist_hypnotized
     }
 }
 
-// tg: code/modules/antagonists/magic_servant/servant.dm:2
-[DmPath("/datum/antagonist/magic_servant"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_magic_servant : datum_antagonist
+// tg: code/modules/antagonists/magic_servant/servant.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/magic_servant")]
+public partial class datum_antagonist_magic_servant
 {
     // tg: code/modules/antagonists/magic_servant/servant.dm:2
     public datum_antagonist_magic_servant()
@@ -2169,9 +2169,9 @@ public partial class datum_antagonist_voidwalker : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/wishgranter/wishgranter.dm:2
-[DmPath("/datum/antagonist/wishgranter"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_wishgranter : datum_antagonist
+// tg: code/modules/antagonists/wishgranter/wishgranter.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/wishgranter")]
+public partial class datum_antagonist_wishgranter
 {
     // tg: code/modules/antagonists/wishgranter/wishgranter.dm:2
     public datum_antagonist_wishgranter()

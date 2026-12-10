@@ -4276,9 +4276,9 @@ public partial class obj_projectile_magic_bald
     }
 }
 
-// tg: code/modules/projectiles/guns/magic/wands/wand_booze.dm:51
-[DmPath("/obj/projectile/magic/booze"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_magic_booze : obj_projectile_magic
+// tg: code/modules/projectiles/guns/magic/wands/wand_booze.dm:51 (the var block of a hand-written class)
+[DmPath("/obj/projectile/magic/booze")]
+public partial class obj_projectile_magic_booze
 {
     // tg: code/modules/projectiles/guns/magic/wands/wand_booze.dm:51
     public obj_projectile_magic_booze()

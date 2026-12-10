@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 212 rows over 122 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 204 rows over 116 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -56,7 +56,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_suit_hooded_cultrobes_void), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/void (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1193)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_void), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/void (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1187)
         (typeof(obj_item_clothing_suit_armor_abductor_vest), "ui_action_click"), // /obj/item/clothing/suit/armor/abductor/vest (tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147)
-        (typeof(obj_item_clothing_suit_wizrobe_paper), "ui_action_click"), // /obj/item/clothing/suit/wizrobe/paper (tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:287)
         (typeof(obj_item_clothing_neck_heretic_focus), "dropped"), // /obj/item/clothing/neck/heretic_focus (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:19)
         (typeof(obj_item_clothing_neck_heretic_focus), "equipped"), // /obj/item/clothing/neck/heretic_focus (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:12)
         (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "attack_self"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:105)
@@ -110,7 +109,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_card_id_advanced_heretic), "interact_with_atom"), // /obj/item/card/id/advanced/heretic (tg: code/modules/antagonists/heretic/items/keyring.dm:194)
         (typeof(obj_item_card_id_advanced_heretic), "item_interaction"), // /obj/item/card/id/advanced/heretic (tg: code/modules/antagonists/heretic/items/keyring.dm:178)
         (typeof(obj_item_bodypart), "atom_deconstruct"), // /obj/item/bodypart (tg: code/modules/surgery/bodyparts/_bodyparts.dm:1612)
-        (typeof(obj_item_mod_core_soul), "on_craft_completion"), // /obj/item/mod/core/soul (tg: code/modules/mod/mod_core.dm:544)
         (typeof(obj_item_reagent_containers_cup_phylactery), "interact_with_atom_secondary"), // /obj/item/reagent_containers/cup/phylactery (tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:24)
         (typeof(obj_item_reagent_containers_cup_phylactery), "ranged_interact_with_atom_secondary"), // /obj/item/reagent_containers/cup/phylactery (tg: code/modules/antagonists/heretic/items/eldritch_flask.dm:52)
         (typeof(obj_item_circuitboard_machine_dish_drive), "attack_self"), // /obj/item/circuitboard/machine/dish_drive (tg: code/game/objects/items/circuitboards/machines/machine_circuitboards.dm:1302)
@@ -121,7 +119,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_knife_butcher_heretic), "throw_impact"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:48)
         (typeof(obj_item_poster_quirk), "item_interaction"), // /obj/item/poster/quirk (tg: code/game/objects/effects/poster_motivational.dm:20)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
-        (typeof(obj_item_dice_d20_fate), "equipped"), // /obj/item/dice/d20/fate (tg: code/game/objects/items/dice.dm:328)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "attack_hand"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:544)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "throw_impact"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:561)
         (typeof(obj_item_shield_mirror), "throw_impact"), // /obj/item/shield/mirror (tg: code/modules/antagonists/cult/cult_items.dm:1156)
@@ -169,7 +166,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_energy_katana), "dropped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:61)
         (typeof(obj_item_energy_katana), "equipped"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:56)
         (typeof(obj_item_energy_katana), "ranged_interact_with_atom_secondary"), // /obj/item/energy_katana (tg: code/modules/antagonists/space_ninja/equipment/energy_katana.dm:48)
-        (typeof(obj_item_veilrender), "attack_self"), // /obj/item/veilrender (tg: code/modules/antagonists/wizard/equipment/artefact.dm:29)
         (typeof(obj_item_ectoplasm_revenant), "attack_self"), // /obj/item/ectoplasm/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:21)
         (typeof(obj_item_ectoplasm_revenant), "throw_impact"), // /obj/item/ectoplasm/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/revenant_items.dm:32)
         (typeof(obj_item_ctf_flag), "attack_hand"), // /obj/item/ctf_flag (tg: code/modules/capture_the_flag/ctf_game.dm:249)
@@ -181,7 +177,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_machinery_dish_drive), "attack_hand"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:66)
         (typeof(obj_machinery_dish_drive), "click_alt"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:147)
         (typeof(obj_machinery_dish_drive), "item_interaction"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:89)
-        (typeof(obj_machinery_wish_granter), "attack_hand"), // /obj/machinery/wish_granter (tg: code/game/machinery/wishgranter.dm:13)
         (typeof(obj_machinery_abductor_console), "attack_hand"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:65)
         (typeof(obj_machinery_abductor_console), "item_interaction"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:269)
         (typeof(obj_machinery_abductor_gland_dispenser), "item_interaction"), // /obj/machinery/abductor/gland_dispenser (tg: code/modules/antagonists/abductor/machinery/dispenser.dm:64)
@@ -207,9 +202,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_effect_rune), "attack_hand"), // /obj/effect/rune (tg: code/modules/antagonists/cult/runes.dm:99)
         (typeof(obj_effect_cosmic_rune), "attack_hand"), // /obj/effect/cosmic_rune (tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:84)
         (typeof(obj_effect_mob_spawn_ghost_role_human_space_bar_patron), "attack_hand"), // /obj/effect/mob_spawn/ghost_role/human/space_bar_patron (tg: code/modules/mob_spawn/ghost_roles/unused_roles.dm:127)
-        (typeof(obj_effect_rend), "item_interaction"), // /obj/effect/rend (tg: code/modules/antagonists/wizard/equipment/artefact.dm:66)
-        (typeof(obj_effect_rend), "singularity_act"), // /obj/effect/rend (tg: code/modules/antagonists/wizard/equipment/artefact.dm:74)
-        (typeof(obj_effect_rend), "singularity_pull"), // /obj/effect/rend (tg: code/modules/antagonists/wizard/equipment/artefact.dm:77)
         (typeof(obj_structure_emergency_shield_cult_barrier), "attack_hand"), // /obj/structure/emergency_shield/cult/barrier (tg: code/game/machinery/shieldgen.dm:108)
         (typeof(obj_structure_fluff_balloon_nuke), "atom_destruction"), // /obj/structure/fluff/balloon_nuke (tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:66)
         (typeof(obj_structure_sign_poster_contraband_fake_bombable), "ex_act"), // /obj/structure/sign/poster/contraband/fake_bombable (tg: code/game/objects/effects/posters/contraband.dm:676)

@@ -10263,9 +10263,9 @@ public partial class obj_item_dice_d20 : obj_item_dice
     }
 }
 
-// tg: code/game/objects/items/dice.dm:268
-[DmPath("/obj/item/dice/d20/fate"), DmGeneratedOnly, DmInert]
-public partial class obj_item_dice_d20_fate : obj_item_dice_d20
+// tg: code/game/objects/items/dice.dm:268 (the var block of a hand-written class)
+[DmPath("/obj/item/dice/d20/fate")]
+public partial class obj_item_dice_d20_fate
 {
     public float reusable = 1; // tg: code/game/objects/items/dice.dm:273
     public float used = 0; // tg: code/game/objects/items/dice.dm:274
@@ -10283,7 +10283,7 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
 }
 
 // tg: code/game/objects/items/dice.dm:279
-[DmPath("/obj/item/dice/d20/fate/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_one_use : obj_item_dice_d20_fate
 {
     // tg: code/game/objects/items/dice.dm:279
@@ -10294,7 +10294,7 @@ public partial class obj_item_dice_d20_fate_one_use : obj_item_dice_d20_fate
 }
 
 // tg: code/game/objects/items/dice.dm:282
-[DmPath("/obj/item/dice/d20/fate/cursed"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/cursed"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_cursed : obj_item_dice_d20_fate
 {
     // tg: code/game/objects/items/dice.dm:282
@@ -10309,7 +10309,7 @@ public partial class obj_item_dice_d20_fate_cursed : obj_item_dice_d20_fate
 }
 
 // tg: code/game/objects/items/dice.dm:290
-[DmPath("/obj/item/dice/d20/fate/cursed/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/cursed/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_cursed_one_use : obj_item_dice_d20_fate_cursed
 {
     // tg: code/game/objects/items/dice.dm:290
@@ -10320,7 +10320,7 @@ public partial class obj_item_dice_d20_fate_cursed_one_use : obj_item_dice_d20_f
 }
 
 // tg: code/game/objects/items/dice.dm:293
-[DmPath("/obj/item/dice/d20/fate/stealth"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth : obj_item_dice_d20_fate
 {
     // tg: code/game/objects/items/dice.dm:293
@@ -10332,7 +10332,7 @@ public partial class obj_item_dice_d20_fate_stealth : obj_item_dice_d20_fate
 }
 
 // tg: code/game/objects/items/dice.dm:297
-[DmPath("/obj/item/dice/d20/fate/stealth/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth_one_use : obj_item_dice_d20_fate_stealth
 {
     // tg: code/game/objects/items/dice.dm:297
@@ -10343,7 +10343,7 @@ public partial class obj_item_dice_d20_fate_stealth_one_use : obj_item_dice_d20_
 }
 
 // tg: code/game/objects/items/dice.dm:300
-[DmPath("/obj/item/dice/d20/fate/stealth/cursed"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth/cursed"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth_cursed : obj_item_dice_d20_fate_stealth
 {
     // tg: code/game/objects/items/dice.dm:300
@@ -10355,7 +10355,7 @@ public partial class obj_item_dice_d20_fate_stealth_cursed : obj_item_dice_d20_f
 }
 
 // tg: code/game/objects/items/dice.dm:304
-[DmPath("/obj/item/dice/d20/fate/stealth/cursed/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth/cursed/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth_cursed_one_use : obj_item_dice_d20_fate_stealth_cursed
 {
     // tg: code/game/objects/items/dice.dm:304
@@ -31356,9 +31356,9 @@ public partial class obj_item_void_eater : obj_item
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:7
-[DmPath("/obj/item/veilrender"), DmGeneratedOnly, DmInert]
-public partial class obj_item_veilrender : obj_item
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/item/veilrender")]
+public partial class obj_item_veilrender
 {
     public float charges = 1; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:22
     public Type spawn_type = typeof(obj_tear_in_reality); // tg: code/modules/antagonists/wizard/equipment/artefact.dm:23
@@ -31389,7 +31389,7 @@ public partial class obj_item_veilrender : obj_item
 }
 
 // tg: code/modules/antagonists/wizard/equipment/artefact.dm:81
-[DmPath("/obj/item/veilrender/vealrender"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/veilrender/vealrender"), DmGeneratedOnly]
 public partial class obj_item_veilrender_vealrender : obj_item_veilrender
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:81
@@ -31405,7 +31405,7 @@ public partial class obj_item_veilrender_vealrender : obj_item_veilrender
 }
 
 // tg: code/modules/antagonists/wizard/equipment/artefact.dm:89
-[DmPath("/obj/item/veilrender/honkrender"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/veilrender/honkrender"), DmGeneratedOnly]
 public partial class obj_item_veilrender_honkrender : obj_item_veilrender
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:89
@@ -31424,7 +31424,7 @@ public partial class obj_item_veilrender_honkrender : obj_item_veilrender
 }
 
 // tg: code/modules/antagonists/wizard/equipment/artefact.dm:100
-[DmPath("/obj/item/veilrender/honkrender/honkhulkrender"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/veilrender/honkrender/honkhulkrender"), DmGeneratedOnly]
 public partial class obj_item_veilrender_honkrender_honkhulkrender : obj_item_veilrender_honkrender
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:100

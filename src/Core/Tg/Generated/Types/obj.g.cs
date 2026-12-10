@@ -873,9 +873,9 @@ public partial class obj_docking_port_stationary_picked_whiteship : obj_docking_
 [DmPath("/obj/pathfind_guy"), DmGeneratedOnly]
 public partial class obj_pathfind_guy : obj { }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:112
-[DmPath("/obj/tear_in_reality"), DmGeneratedOnly, DmInert]
-public partial class obj_tear_in_reality : obj
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:112 (the var block of a hand-written class)
+[DmPath("/obj/tear_in_reality")]
+public partial class obj_tear_in_reality
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:112
     public obj_tear_in_reality()

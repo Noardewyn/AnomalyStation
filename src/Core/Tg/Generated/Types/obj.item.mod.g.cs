@@ -5113,9 +5113,9 @@ public partial class obj_item_mod_core_plasma_lavaland
     }
 }
 
-// tg: code/modules/mod/mod_core.dm:502
-[DmPath("/obj/item/mod/core/soul"), DmGeneratedOnly, DmInert]
-public partial class obj_item_mod_core_soul : obj_item_mod_core
+// tg: code/modules/mod/mod_core.dm:502 (the var block of a hand-written class)
+[DmPath("/obj/item/mod/core/soul")]
+public partial class obj_item_mod_core_soul
 {
     public object base_desc; // tg: code/modules/mod/mod_core.dm:507
     public string theme = "cult"; // tg: code/modules/mod/mod_core.dm:508
@@ -5134,7 +5134,7 @@ public partial class obj_item_mod_core_soul : obj_item_mod_core
 }
 
 // tg: code/modules/mod/mod_core.dm:655
-[DmPath("/obj/item/mod/core/soul/wizard"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/mod/core/soul/wizard"), DmGeneratedOnly]
 public partial class obj_item_mod_core_soul_wizard : obj_item_mod_core_soul
 {
     // tg: code/modules/mod/mod_core.dm:655

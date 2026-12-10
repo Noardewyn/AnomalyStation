@@ -14,6 +14,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and the MC and Tickets tabs for admins.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and clickable MC, Tickets and SDQL2 tabs for admins.
 - Achievements are now given in play, as in tg: from the swirlie and the vendor squish to the legendary miner and the Fishdex's catches.
+- The Die of Fate works: roll it for one of twenty fates, from dust or a monkey's body to a free gun, a dice servant or becoming the wizard.
+- The cheese spellbook, Lesser Heal, the honk and flying staves, the party and safety wands and the paper robe's stickmen work.
+- The veil renders open rends that pour out cows, clowns or a tear in reality, and the cube ruin's wish granter grants its wish.
+- The wizard's MODsuit runs on its wearer's sanity through its soul shard core, and hosts can call a midround wizard from the ghosts.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

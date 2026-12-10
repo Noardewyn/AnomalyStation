@@ -5075,9 +5075,9 @@ public partial class obj_effect_wisp_food : obj_effect
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:38
-[DmPath("/obj/effect/rend"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_rend : obj_effect
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:38 (the var block of a hand-written class)
+[DmPath("/obj/effect/rend")]
+public partial class obj_effect_rend
 {
     public Type spawn_path = typeof(mob_living_basic_cow); // tg: code/modules/antagonists/wizard/equipment/artefact.dm:44
     public float spawn_amt_left = 20; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:45

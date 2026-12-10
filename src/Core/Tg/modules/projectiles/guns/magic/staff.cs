@@ -360,3 +360,62 @@ public partial class obj_item_gun_magic_staff_babel : obj_item_gun_magic_staff
         return SHAME;
     }
 }
+
+/// Makes people slip really hard
+// tg: code/modules/projectiles/guns/magic/staff.dm:321
+public partial class obj_item_gun_magic_staff_honk : obj_item_gun_magic_staff
+{
+    // tg: code/modules/projectiles/guns/magic/staff.dm:332
+    public override async DmTask<object> do_suicide(mob_living user = null)
+    {
+        await base.do_suicide(user);
+        Dm.@new<obj_effect_decal_cleanable_food_pie_smudge>(user.drop_location());
+        await user.AddComponent(typeof(datum_component_face_decal_splat),
+            Dm.named("icon_state", "creampie"),
+            Dm.named("layers", Dm.list(Dm.kv(EXTERNAL_FRONT, BODY_FRONT_LAYER))));
+        return SHAME;
+    }
+}
+
+/// Makes targets "fly" by throwing them away
+// tg: code/modules/projectiles/guns/magic/staff.dm:409
+public partial class obj_item_gun_magic_staff_flying : obj_item_gun_magic_staff
+{
+    // tg: code/modules/projectiles/guns/magic/staff.dm:419
+    public override async DmTask<object> do_suicide(mob_living user = null)
+    {
+        await base.do_suicide(user);
+        var throw_target = get_edge_target_turf(user, pick(GLOB.alldirs)) as atom;
+        await user.throw_at(throw_target, 200, 4);
+        return BRUTELOSS;
+    }
+}
+
+/// Deals damage to the target and recharges their spells if they have any
+// tg: code/modules/projectiles/guns/magic/staff.dm:443
+public partial class obj_item_gun_magic_staff_necropotence : obj_item_gun_magic_staff
+{
+    // tg: code/modules/projectiles/guns/magic/staff.dm:453
+    public override async DmTask<object> do_suicide(mob_living user = null)
+    {
+        await base.do_suicide(user);
+        await user.unequip_everything();
+        var stone = Dm.@new<obj_item_soulstone_anybody>(user.drop_location());
+        await stone.capture_soul(user, user: null, forced: TRUE);
+        await user.death();
+        return MANUAL_SUICIDE;
+    }
+}
+
+/// Asks a ghost to start playing as the poor victim
+// tg: code/modules/projectiles/guns/magic/staff.dm:462
+public partial class obj_item_gun_magic_staff_wipe : obj_item_gun_magic_staff
+{
+    // tg: code/modules/projectiles/guns/magic/staff.dm:472
+    public override async DmTask<object> do_suicide(mob_living user = null)
+    {
+        await base.do_suicide(user);
+        await process_fire(user, user, FALSE);
+        return MANUAL_SUICIDE_NONLETHAL; // Someone else is you now
+    }
+}

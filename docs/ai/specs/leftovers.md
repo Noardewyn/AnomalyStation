@@ -51,6 +51,14 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
 | All | 3 | 635 | 461 | 1 | 254 | 5 | 1359 |
 
+| `Dm.Deferred` sites | 3 | 175 | 220 | 0 | 0 | 5 | 403 |
+
+| `Dm.Deferred` sites | 0 | 175 | 220 | 0 | 0 | 5 | 400 |
+| `live-partial.txt` rows | 0 | 97 | 29 | 0 | 0 | 0 | 126 |
+| `not-translated.md` rows | 3 | 366 | 215 | 0 | 254 | 0 | 838 |
+| inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
+| All | 3 | 643 | 465 | 0 | 254 | 5 | 1370 |
+
 Counted after LO1 to LO29 (section 8), then recounted on 2026-12-09 against main after the campaigns that landed beside
 this one: the admin and debug tools (D362, AD1 to AD13), off-station (D367, OS0 to OS6), the wizard, the blob and the dwarf. 291
 items are gone (their sites, live-partial rows or register rows were translated or removed); 158 deferrals those campaigns and
@@ -98,7 +106,9 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself (**done**, section 8) | 4 | 4 h | no |
 | LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture (**done**, section 8) | 3 | 3 h | yes |
 | LO30 | The fat sucker and the animal blood types (**done**, section 8) | 2 | 3 h | yes |
+| A1 | The sweep of the wizard and the blob (group 4) (**done**, section 8) | 13 | 31 h | yes |
 | A2 | The plan of group 3 | 3 | 0.5 d | yes |
+
 
 About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
 owner design choice, proposed in their entries.
@@ -521,14 +531,42 @@ init skips), ported in two parts.
   - leftovers-inventory.tsv: not-translated s134, the fat sucker's emag_act (`fat_sucker.dm:204`).
   - not-translated.md section 134: the fat sucker's part of the "2 `emag_act` procs of inert types" row.
 
+### A1. The sweep of the wizard and the blob (computer A, docs/ai/campaign/parallel.md)
+
+The wizard (#45) and the blob (#34, #35, #44, docs/ai/specs/blob.md) were ported on main by contributors, outside the campaign,
+yet group 4 still listed 58 items naming them. The audit (part 1) sorted each: 24 were live (rows removed, their register rows
+closed), 13 are portable now (class A, package A1), 10 wait for the blob plan's own packages (B5: the spores, zombies and
+blobbernauts; B7: the blob infection, the independent spore, the brain's `blob_act`), 2 the blob's port left out on purpose
+(the stat panel numbers, blob.md Q7, now group 2's; the victory's area recolour, Q8), 9 stay blocked by another system with
+their owner corrected (the cult's constructs and runes, the revenant, the other antagonists' rulesets and lazy templates, the
+ninja's outfit), and one is never reached in tg (space's `replace_floor`). The ports, on the wizard's code as it is on main
+(its spellbook, HUD and reworks stay), about a day each:
+- **Part 2, the Die of Fate** (8 h): `items/dice.dm:267-446` whole (the eight kinds, the twenty outcomes with the cold), the
+  servant spell (`summon_mob`, `summon_mob/dice`, `/datum/antagonist/magic_servant`), `make_wizard`, the random spellbook
+  (`_spell_granter.dm:61`).
+- **Part 3, the small pieces** (8 h): the true random spellbook and the Summon Cheese book with its spell (`conjure/cheese`),
+  Lesser Heal (`basic_heal`, the ability disk's), the seven inert staves and wands with the booze bolt, the paper robe's Summon
+  Stickmen, and wizarditis' dead not-ported guards (DV560 retired).
+- **Part 4, the veil renders and the wish granter** (8 h): `artefact.dm:6-160` (the veil, veal, honk and honk hulk renders, the
+  rend, the tear in reality and its sanity blow), `machinery/wishgranter.dm` with `/datum/antagonist/wishgranter` and the wish
+  granter's gift.
+- **Part 5, the soul shard core and the midround wizard** (7 h): `mod_core.dm:501-656` (lifting the enchanted suit's TEMPORARY
+  SEAM), `dynamic_ruleset_midround.dm:288` (weight 0, a host executes it: D380, as DV1016 gives the roundstart one).
+- **Sites and rows**: the inventory's class A rows of package A1 (13); the register rows say "the wizard sweep". The wizard
+  port's own untranslated pieces the audit found with no row got rows only (D380): not-translated.md section 311.
+
 ## 4. Blocked (B): for the later groups' campaigns
 
 The items wait for a system of a later group. Every item with its tg where is in the inventory (class B, the owner column).
 The tables are generated from the inventory (recount of 2026-12-09). Systems ported since keep the items their port left:
-the wizard's 27 and the blob's 12 in group 4 still have their sites, so a sweep of those two (port or reclassify) comes
-before group 4 is planned; the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
+the wizard's and the blob's items were sorted and their portable ones ported by the sweep A1 (section 3, done): those left in
+group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared rows, and the wizard port's own untranslated
+pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
+teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
 ### Group 2: the interface and the admin tools (260 items)
+
+### Group 2: the interface and the admin tools (347 items)
 
 D359 adds to this group: the chat window's leftovers and the tgui kit's (planned as LO21 and LO22 before D359: tg's chat page
 editor, the chat settings and highlights, the log kept across sessions, the lines' tooltips and links, the Radio list and
@@ -578,6 +616,11 @@ D359); the achievements (D332's, allowed by D359).
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
 | one item each | 19 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
+| admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
+| interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
+| debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
+| one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
+
 ### Group 3: jobs and the character, the creatures, the round, off-station (97 items; planned in `character-round.md`)
 
 D359 allows here what the owner had deferred: the quirks (the Quirks tab), the loadout and the personalities (jobs and the
@@ -605,36 +648,34 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | quirks: one item each | 4 | code/game/objects/items/devices/scanners; code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; code/controllers/subsystem/ticker.dm:516 |
 | one item each | 10 | the other species features (the hair, fa; playtime_reward_cloak.dm:9, :15; transformation.dm:299 (/datum/disease/tr; cell_lines/common.dm the tree, the mega  ... |
 
-### Group 4: everything else, the antagonists last (230 items)
+### Group 4: everything else, the antagonists last (197 items)
 
 | System | Items | Examples |
 |---|---|---|
 | antag: ninja | 40 | /obj/machinery/door/airlock ninjadrain_a; /obj/machinery/door/window ninjadrain_ac; /obj/structure/cable ninjadrain_act; /obj/structure/cable ninjadrain_charge ... |
 | antag: heretic | 26 | code/game/objects/items/grenades/_grenad; code/game/objects/items/devices/transfer; code/modules/hallucination/station_messa; code/modules/surgery/organs/internal/cyb ... |
-| antag: wizard | 25 | `code/modules/power/supermatter/supermat; `modules/spells/spell_types/right_and_wr; `surgery_tools.dm:269`, `wiz_robe.dm:280; antag.dm:253 ... |
-| antag: cult | 22 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
-| antag: blob | 12 | `code/modules/vehicles/ridden.dm:76`, `v; cell_lines/common.dm blob spore, blobber; code/modules/antagonists/blob/structures; /mob/eye/blob create_spore ... |
+| antag: cult | 25 | code/game/turfs/open/floor/reinforced_fl; code/modules/library/bibles.dm:325; code/datums/elements/nullrod_core.dm:14; code/datums/elements/nullrod_core.dm:32 ... |
 | antag: abductors | 7 | camera_advanced.dm:150; construction_con; projectile/beams.dm:430; implants/implant_abductor.dm; abductor/equipment/glands/heal.dm, viral ... |
+| blob plan B5 | 7 | code/modules/antagonists/blob/structures; /mob/eye/blob create_spore; /mob/eye/blob create_blobbernaut; /mob/eye/blob pick_blobbernaut_candidate ... |
 | antag: traitor stealing objectives | 6 | `code/game/gamemodes/objective_items.dm:; `code/game/objects/items/weaponry/melee/ |
-| antag: revenant | 4 | code/game/objects/structures/mirror.dm:6; code/modules/photography/camera/other.dm; `code/modules/mob/living/basic/space_fau; revenant/revenant_abilities.dm:371-376 |
+| antag: revenant | 5 | code/game/objects/structures/mirror.dm:6; code/modules/photography/camera/other.dm; `code/modules/mob/living/basic/space_fau; mob_movement.dm:190-252 ... |
+| antag: wizard | 5 | `wizard.dm:450`; `wizard.dm:68`; `teleport_rod.dm:129`, `:171`, `:181`; `slaughter_antag.dm:45`, `:69` ... |
 | antag: pirates | 3 | pirate_shuttle_equipment.dm:1-171, :423-; antagonists/pirate/ silverscales, deathm; pirates.dm map |
 | antag: cult constructs | 3 | code/modules/power/singularity/narsie.dm; code/modules/mob/living/basic/cult/const |
 | antag: slaughter demon | 3 | code/modules/reagents/chemistry/reagents; game/objects/effects/decals/cleanable/fo |
 | antag: spiders | 3 | code/modules/reagents/chemistry/reagents; spiderwebs.dm:137-end, spider_abilities/; slime_extracts.dm:140 (slimemobspawn/spi |
 | antag: spy | 3 | uplink_items.dm:188-218; spy_bounty.dm:228; guns/ballistic/shotgun.dm:121-190 |
-| antag: wizard spells | 3 | code/datums/diseases/wizarditis.dm:61; code/datums/diseases/wizarditis.dm:96; code/datums/diseases/wizarditis.dm:101 |
-| antags | 3 | dynamic_ruleset_roundstart.dm, dynamic_r; elements/nullrod_core.dm:39, living.dm:1; mod_types.dm (the ninja's, the wizard's, |
+| blob plan B7 | 3 | `code/modules/mob/living/brain/brain.dm:; cell_lines/common.dm blob spore, blobber; `code/modules/antagonists/blob/blob_anta |
+| antags | 2 | dynamic_ruleset_roundstart.dm, dynamic_r; mod_types.dm (the ninja's, the wizard's, |
 | antag: blood worms | 2 | code/modules/antagonists/changeling/powe; antagonists/blood_worm/blood_worm_mob.dm |
-| antag: cult and wizard constructs | 2 | /obj/item/soulstone transfer_to_construc; /obj/item/soulstone check_menu |
 | antag: nuclear operatives' minimap | 2 | code/modules/research/xenobiology/xenobi; code/modules/mob/living/basic/bots/medbo |
 | antag: nukies' battlecruiser | 2 | emags.dm:227-252, computer/communication; communications.dm:122-135 |
 | antag: space dragon | 2 | dna_probe.dm:189-193; space_dragon.dm:112-127, meteor_deflecti |
 | per type | 2 | `code/controllers/subsystem/points_of_in; `code/game/objects/effects/anomalies/ano |
 | the experimental cloner | 2 | experimental_cloning_record.dm:31, :66; game/machinery/experimental_cloner/exper |
-| blob | 2 | `code/modules/mob/living/brain/brain.dm:; `effects_chemspray.dm` (`blob_act`) |
 | the CTF minigame | 2 | `code/modules/admin/verbs/secrets.dm`; `code/modules/admin/verbs/debug.dm:658` |
-| antag: one item each | 39 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
-| one item each | 10 | the products of the genes and mutations ; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago; `code/modules/vending/custom.dm`, `runic ... |
+| antag: one item each | 34 | code/modules/antagonists/changeling/powe; code/modules/paperwork/paperwork.dm:65; code/controllers/subsystem/minor_mapping; `code/game/turfs/closed/wall/misc_walls. ... |
+| one item each | 8 | the products of the genes and mutations ; cannonball.dm:90-170; /obj/vehicle/sealed/car (base, speedwago; uplink_items/job.dm:88, :280 ... |
 
 ## 5. Never or not now (C)
 
@@ -1337,3 +1378,49 @@ timer invoked twice among the station's machine loops): DV1100 puts looping clie
 section 310 was needed. Tests: core `AnimalBloodTypeTests`, `FatSuckerTests` (seeds 18000-18011); server
 `FatSuckerGameplayTests` (two players on MetaStation: a player drained into meat and a cookie, then the emagged machine locked on
 a thin one and draining him to nothing).
+
+**A1, the sweep of the wizard and the blob: part 1, the audit (2026-12-09).** Docs only. Of the 58 group 4 items naming the
+wizard or the blob: 24 live now (removed: the summon rituals, the runic vendor, the wizard's events, the guardian deck and the
+time stop, the frog statue, the scrolls, the staves', wands' and bolts' bulk, the magic pie, the small supermatter, the blob's
+zap and chemical spray acts, the smoke and foam, and more; their not-translated rows closed), 13 class A for A1's parts 2-5
+(about 31 h, section 3), 10 kept B for the blob plan's B5 and B7, 2 kept B as the blob's port left them (Q7 moved to group 2's
+stat panel, Q8), 9 kept B with their owner corrected, 1 to C (space's `replace_floor`, unreachable in tg). Section 311 holds
+the midround wizard, the one item with no row. The stale fireman carry row of section 280 (live since LO26) closed too.
+
+**A1 part 2, the Die of Fate (2026-12-09).** `dice.dm:267-444` whole (the die and its one-use, cursed and stealth kinds: the
+cooldown, the human-only roll and pickup, the twenty outcomes), the servant summon (`spell_types/summon/servant.dm`, with its
+dice kind) and the magic servant antagonist, the mind's `make_wizard` and the random spellbook (`_spell_granter.dm:63`). The
+servant's poll runs detached from the grant (tg sleeps in it; the mind-transfer re-grant may not sleep). Inventory rows of the
+Die of Fate, its cold and `make_wizard` removed, the random spellbook's and the one-use die's parts of two rows dropped; their
+not-translated rows closed. Tests: `DieOfFateTests` (core), `DieOfFateGameplayTests` (server).
+
+**A1 part 3, the small pieces (2026-12-09).** The true random spellbook (`_spell_granter.dm:81`; it leaves out the spells still
+inert, DV1110) and the Summon Cheese book's recoil with its spell (`conjure/cheese.dm`: the ref-spelling invocation), Lesser Heal
+(`self/basic_heal.dm`; the ability disks' tier 1 programs are whole now), the staves of the honk, flying, necropotence and
+possession, the wands of safety (with its debug kind) and booze (`wands/wand_booze.dm`, with its bolt) and the holy staff's mimic
+(`wand.dm:378`), the paper robe's stickmen (`wiz_robe.dm:287-305`), and wizarditis' not-ported guards removed (DV560 retired).
+Inventory rows 342-344, 812, 1042, 1065, 1098, 1108 removed, the veil render row and the domains' maps row trimmed; their
+not-translated rows closed. Tests: `WizardSmallItemsTests` (core), `WizardSmallItemsGameplayTests` (server).
+
+**A1 part 4, the veil renders and the wish granter (2026-12-10).** `artefact.dm:3-160` whole: the veil, veal, honk and honk
+hulk renders' one blow, the rend that pours out its creatures while no mob stands in it (a null rod seals it; the singularity
+leaves it be), and the tear in reality, a stage-four singularity that eats within three tiles, whose telekinetic touch zeroes
+the sanity, gives every severe trauma and kills ten seconds later. The cube ruin's wish granter (`machinery/wishgranter.dm`: the
+stir, the wish, the antagonists spurned, the silence once spent), its avatar (`antagonists/wishgranter/wishgranter.dm`: the
+hijack objective, the hulk, X-ray, pressure adaptation and telekinesis) and the wish granter's gift (`buffs.dm:76`, which tg
+grants nowhere). The veil row of the inventory and its not-translated row closed. Tests: `VeilRenderAndWishGranterTests`
+(core), `VeilRenderAndWishGranterGameplayTests` (server).
+
+**A1 part 5, the soul shard core and the midround wizard (2026-12-10); the sweep done.** `mod_core.dm:501-656` whole: the soul
+shard core and its wizard kind draw on the wearer's sanity (a standard cell's charge is ten sanity), warn with a mood or torment
+a wearer the core's theme rejects (a cult or heretic core the ordinary crew, a holy core the cult, heretics and, less, the
+wizard; the cult's and heretic's checks read false while those antagonists are not ported), power nothing for the soulless,
+and take a crafted soulstone's theme, colour and description and eject its shade; the charge bar is red, blue, purple or green.
+The enchanted suit's TEMPORARY SEAM is lifted: the wizard's suit is made with its core and runs. The midround wizard
+(`dynamic_ruleset_midround.dm:288`) weighs 0 and a host executes it from the Dynamic panel (D380, DV1016): the ghost who signs
+up wakes as a wizard in the den. The wizard port's own untranslated pieces with no rows got rows in section 311 (8: two group 4
+reports, the minion's objectives, the flux particles, the roman outfit, and three never reached in tg: the academy wizard, the
+imp, the shuffle base). Tests: `SoulShardCoreAndMidroundWizardTests` (core), `SoulShardCoreGameplayTests` (server),
+`MidroundWizardGameplayTests` (server, Meta). A1 whole: of group 4's 58 wizard and blob items, 24 were live, 13 ported in
+parts 2-5 (about 31 h), 10 wait for the blob plan's B5 and B7, 2 stay as the blob's port left them, 9 stay blocked by other
+systems and 1 is never reached.

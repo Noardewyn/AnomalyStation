@@ -5204,7 +5204,7 @@ proc	/datum/mind	announce_objectives	code/datums/mind/antag.dm:216		yes	full	pro
 proc	/datum/mind	find_syndicate_uplink	code/datums/mind/antag.dm:226	check_unlocked	yes	full	proc root
 proc	/datum/mind	try_give_equipment_fallback	code/datums/mind/antag.dm:239		yes	full	proc root
 proc	/datum/mind	take_uplink	code/datums/mind/antag.dm:250		yes	full	proc root
-proc	/datum/mind	make_wizard	code/datums/mind/antag.dm:253		no	-	proc root
+proc	/datum/mind	make_wizard	code/datums/mind/antag.dm:253		yes	full	proc root
 proc	/datum/mind	get_hijack_speed	code/datums/mind/antag.dm:260		yes	full	proc root
 proc	/datum/mind	has_objective	code/datums/mind/antag.dm:265	objective_type	yes	full	proc root
 proc	/datum/mind	init_known_skills	code/datums/mind/skills.dm:1		yes	full	proc root
@@ -6507,8 +6507,8 @@ proc	/datum/action/cooldown/spell/conjure/wizard_summon_minions	post_summon	code
 proc	/datum/action/cooldown/spell/conjure/wizard_summon_minions	lost_minion	code/modules/mob/living/basic/space_fauna/paper_wizard/paper_abilities.dm:35	source	yes	full	proc root
 type	/datum/action/cooldown/spell/conjure/bee	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/bees.dm:2	live	datum_action_cooldown_spell_conjure_bee	0	0
 type	/datum/action/cooldown/spell/conjure/carp	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/carp.dm:2	live	datum_action_cooldown_spell_conjure_carp	0	0
-type	/datum/action/cooldown/spell/conjure/cheese	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/cheese.dm:2	inert	datum_action_cooldown_spell_conjure_cheese	0	0
-proc	/datum/action/cooldown/spell/conjure/cheese	New	code/modules/spells/spell_types/conjure/cheese.dm:19	Target,original	no	-	proc
+type	/datum/action/cooldown/spell/conjure/cheese	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/cheese.dm:2	live	datum_action_cooldown_spell_conjure_cheese	1	0
+proc	/datum/action/cooldown/spell/conjure/cheese	New	code/modules/spells/spell_types/conjure/cheese.dm:19	Target,original	yes	full	proc
 type	/datum/action/cooldown/spell/conjure/construct	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/constructs.dm:2	live	datum_action_cooldown_spell_conjure_construct	0	0
 type	/datum/action/cooldown/spell/conjure/construct/lesser	/datum/action/cooldown/spell/conjure/construct	code/modules/spells/spell_types/conjure/constructs.dm:18	live	datum_action_cooldown_spell_conjure_construct_lesser	0	0
 type	/datum/action/cooldown/spell/conjure/creature	/datum/action/cooldown/spell/conjure	code/modules/spells/spell_types/conjure/creatures.dm:2	live	datum_action_cooldown_spell_conjure_creature	0	0
@@ -7236,9 +7236,9 @@ type	/datum/action/cooldown/spell/forcewall/psychic_wall	/datum/action/cooldown/
 proc	/datum/action/cooldown/spell/forcewall/psychic_wall	spawn_wall	code/modules/religion/burdened/psyker.dm:401	cast_turf	yes	full	proc
 type	/datum/action/cooldown/spell/forcewall/cult	/datum/action/cooldown/spell/forcewall	code/modules/spells/spell_types/self/forcewall.dm:32	live	datum_action_cooldown_spell_forcewall_cult	0	0
 type	/datum/action/cooldown/spell/forcewall/mime	/datum/action/cooldown/spell/forcewall	code/modules/spells/spell_types/self/forcewall.dm:46	live	datum_action_cooldown_spell_forcewall_mime	0	0
-type	/datum/action/cooldown/spell/basic_heal	/datum/action/cooldown/spell	code/modules/spells/spell_types/self/basic_heal.dm:3	inert	datum_action_cooldown_spell_basic_heal	0	0
-proc	/datum/action/cooldown/spell/basic_heal	is_valid_target	code/modules/spells/spell_types/self/basic_heal.dm:20	cast_on	no	-	proc
-proc	/datum/action/cooldown/spell/basic_heal	cast	code/modules/spells/spell_types/self/basic_heal.dm:23	cast_on	no	-	proc
+type	/datum/action/cooldown/spell/basic_heal	/datum/action/cooldown/spell	code/modules/spells/spell_types/self/basic_heal.dm:3	live	datum_action_cooldown_spell_basic_heal	1	0
+proc	/datum/action/cooldown/spell/basic_heal	is_valid_target	code/modules/spells/spell_types/self/basic_heal.dm:20	cast_on	yes	full	proc
+proc	/datum/action/cooldown/spell/basic_heal	cast	code/modules/spells/spell_types/self/basic_heal.dm:23	cast_on	yes	full	proc
 type	/datum/action/cooldown/spell/charge	/datum/action/cooldown/spell	code/modules/spells/spell_types/self/charge.dm:2	live	datum_action_cooldown_spell_charge	1	0
 proc	/datum/action/cooldown/spell/charge	is_valid_target	code/modules/spells/spell_types/self/charge.dm:17	cast_on	yes	full	proc
 proc	/datum/action/cooldown/spell/charge	cast	code/modules/spells/spell_types/self/charge.dm:20	cast_on	yes	full	proc
@@ -7315,12 +7315,12 @@ proc	/datum/action/cooldown/spell/voice_of_god	before_cast	code/modules/spells/s
 proc	/datum/action/cooldown/spell/voice_of_god	cast	code/modules/spells/spell_types/self/voice_of_god.dm:35	cast_on	no	-	proc
 proc	/datum/action/cooldown/spell/voice_of_god	invocation	code/modules/spells/spell_types/self/voice_of_god.dm:41	invoker	no	-	proc
 type	/datum/action/cooldown/spell/voice_of_god/clown	/datum/action/cooldown/spell/voice_of_god	code/modules/spells/spell_types/self/voice_of_god.dm:45	inert	datum_action_cooldown_spell_voice_of_god_clown	0	0
-type	/datum/action/cooldown/spell/summon_mob	/datum/action/cooldown/spell	code/modules/spells/spell_types/summon/servant.dm:3	inert	datum_action_cooldown_spell_summon_mob	0	0
-proc	/datum/action/cooldown/spell/summon_mob	Grant	code/modules/spells/spell_types/summon/servant.dm:28	grant_to	no	-	proc
-proc	/datum/action/cooldown/spell/summon_mob	before_cast	code/modules/spells/spell_types/summon/servant.dm:33	invoker,feedback	no	-	proc
-proc	/datum/action/cooldown/spell/summon_mob	cast	code/modules/spells/spell_types/summon/servant.dm:49		no	-	proc
-proc	/datum/action/cooldown/spell/summon_mob	find_servant	code/modules/spells/spell_types/summon/servant.dm:65		no	-	proc root
-type	/datum/action/cooldown/spell/summon_mob/dice	/datum/action/cooldown/spell/summon_mob	code/modules/spells/spell_types/summon/servant.dm:95	inert	datum_action_cooldown_spell_summon_mob_dice	0	0
+type	/datum/action/cooldown/spell/summon_mob	/datum/action/cooldown/spell	code/modules/spells/spell_types/summon/servant.dm:3	live	datum_action_cooldown_spell_summon_mob	1	0
+proc	/datum/action/cooldown/spell/summon_mob	Grant	code/modules/spells/spell_types/summon/servant.dm:28	grant_to	yes	full	proc
+proc	/datum/action/cooldown/spell/summon_mob	before_cast	code/modules/spells/spell_types/summon/servant.dm:33	invoker,feedback	yes	full	proc
+proc	/datum/action/cooldown/spell/summon_mob	cast	code/modules/spells/spell_types/summon/servant.dm:49		yes	full	proc
+proc	/datum/action/cooldown/spell/summon_mob	find_servant	code/modules/spells/spell_types/summon/servant.dm:65		yes	full	proc root
+type	/datum/action/cooldown/spell/summon_mob/dice	/datum/action/cooldown/spell/summon_mob	code/modules/spells/spell_types/summon/servant.dm:95	live	datum_action_cooldown_spell_summon_mob_dice	0	0
 type	/datum/action/cooldown/guardian	/datum/action/cooldown	code/datums/actions/mobs/guardians.dm:2	live	datum_action_cooldown_guardian	1	0
 proc	/datum/action/cooldown/guardian	IsAvailable	code/datums/actions/mobs/guardians.dm:4	feedback	yes	full	proc
 type	/datum/action/cooldown/guardian/check_type	/datum/action/cooldown/guardian	code/datums/actions/mobs/guardians.dm:11	live	datum_action_cooldown_guardian_check_type	1	0
@@ -9571,8 +9571,8 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts	create_ruleset_body	code/contro
 proc	/datum/dynamic_ruleset/midround/from_ghosts	collect_candidates	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:254		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts	apply_prefs_to_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:276	body	yes	full	proc root
 proc	/datum/dynamic_ruleset/midround/from_ghosts	on_prefs_applied	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:285	body	yes	full	proc root
-type	/datum/dynamic_ruleset/midround/from_ghosts/wizard	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:289	inert	datum_dynamic_ruleset_midround_from_ghosts_wizard	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/wizard	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:308	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/wizard	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:289	live	datum_dynamic_ruleset_midround_from_ghosts_wizard	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/wizard	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:308	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/nukies	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:312	live	datum_dynamic_ruleset_midround_from_ghosts_nukies	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nukies	create_execute_args	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:332		yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nukies	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:338	candidate,nuke_team,most_experienced	yes	full	proc
@@ -12770,9 +12770,9 @@ proc	/datum/status_effect/his_grace	on_creation	code/datums/status_effects/buffs
 proc	/datum/status_effect/his_grace	on_apply	code/datums/status_effects/buffs.dm:44		yes	full	proc
 proc	/datum/status_effect/his_grace	on_remove	code/datums/status_effects/buffs.dm:52		yes	full	proc
 proc	/datum/status_effect/his_grace	tick	code/datums/status_effects/buffs.dm:55	seconds_between_ticks	yes	full	proc
-type	/datum/status_effect/wish_granters_gift	/datum/status_effect	code/datums/status_effects/buffs.dm:77	inert	datum_status_effect_wish_granters_gift	0	0
-proc	/datum/status_effect/wish_granters_gift	on_apply	code/datums/status_effects/buffs.dm:81		no	-	proc
-proc	/datum/status_effect/wish_granters_gift	on_remove	code/datums/status_effects/buffs.dm:85		no	-	proc
+type	/datum/status_effect/wish_granters_gift	/datum/status_effect	code/datums/status_effects/buffs.dm:77	live	datum_status_effect_wish_granters_gift	1	0
+proc	/datum/status_effect/wish_granters_gift	on_apply	code/datums/status_effects/buffs.dm:81		yes	full	proc
+proc	/datum/status_effect/wish_granters_gift	on_remove	code/datums/status_effects/buffs.dm:85		yes	full	proc
 type	/datum/status_effect/blooddrunk	/datum/status_effect	code/datums/status_effects/buffs.dm:96	live	datum_status_effect_blooddrunk	1	0
 proc	/datum/status_effect/blooddrunk	on_apply	code/datums/status_effects/buffs.dm:106		yes	full	proc
 proc	/datum/status_effect/blooddrunk	on_remove	code/datums/status_effects/buffs.dm:117		yes	full	proc
@@ -28972,9 +28972,9 @@ proc	/datum/antagonist/highlander/robot	greet	code/modules/antagonists/highlande
 proc	/datum/antagonist/highlander/robot	give_equipment	code/modules/antagonists/highlander/highlander.dm:94		no	-	proc
 type	/datum/antagonist/hypnotized	/datum/antagonist	code/modules/antagonists/hypnotized/hypnotized.dm:3	live	datum_antagonist_hypnotized	1	0
 proc	/datum/antagonist/hypnotized	Destroy	code/modules/antagonists/hypnotized/hypnotized.dm:17		yes	full	proc
-type	/datum/antagonist/magic_servant	/datum/antagonist	code/modules/antagonists/magic_servant/servant.dm:2	inert	datum_antagonist_magic_servant	0	0
-proc	/datum/antagonist/magic_servant	setup_master	code/modules/antagonists/magic_servant/servant.dm:7	M	no	-	proc root
-proc	/datum/antagonist/magic_servant	greet	code/modules/antagonists/magic_servant/servant.dm:12		no	-	proc
+type	/datum/antagonist/magic_servant	/datum/antagonist	code/modules/antagonists/magic_servant/servant.dm:2	live	datum_antagonist_magic_servant	1	0
+proc	/datum/antagonist/magic_servant	setup_master	code/modules/antagonists/magic_servant/servant.dm:7	M	yes	full	proc root
+proc	/datum/antagonist/magic_servant	greet	code/modules/antagonists/magic_servant/servant.dm:12		yes	full	proc
 type	/datum/antagonist/malf_ai	/datum/antagonist	code/modules/antagonists/malf_ai/malf_ai.dm:5	live	datum_antagonist_malf_ai	1	0
 proc	/datum/antagonist/malf_ai	New	code/modules/antagonists/malf_ai/malf_ai.dm:24	give_objectives	yes	full	proc
 proc	/datum/antagonist/malf_ai	on_gain	code/modules/antagonists/malf_ai/malf_ai.dm:28		yes	full	proc
@@ -29226,11 +29226,11 @@ proc	/datum/antagonist/voidwalker	greet	code/modules/antagonists/voidwalker/void
 proc	/datum/antagonist/voidwalker	on_gain	code/modules/antagonists/voidwalker/voidwalker.dm:18		no	-	proc
 proc	/datum/antagonist/voidwalker	get_preview_icon	code/modules/antagonists/voidwalker/voidwalker.dm:23		no	-	proc
 proc	/datum/antagonist/voidwalker	forge_objectives	code/modules/antagonists/voidwalker/voidwalker.dm:29		no	-	proc
-type	/datum/antagonist/wishgranter	/datum/antagonist	code/modules/antagonists/wishgranter/wishgranter.dm:2	inert	datum_antagonist_wishgranter	0	0
-proc	/datum/antagonist/wishgranter	forge_objectives	code/modules/antagonists/wishgranter/wishgranter.dm:8		no	-	proc
-proc	/datum/antagonist/wishgranter	on_gain	code/modules/antagonists/wishgranter/wishgranter.dm:13		no	-	proc
-proc	/datum/antagonist/wishgranter	greet	code/modules/antagonists/wishgranter/wishgranter.dm:18		no	-	proc
-proc	/datum/antagonist/wishgranter	give_powers	code/modules/antagonists/wishgranter/wishgranter.dm:23		no	-	proc root
+type	/datum/antagonist/wishgranter	/datum/antagonist	code/modules/antagonists/wishgranter/wishgranter.dm:2	live	datum_antagonist_wishgranter	1	0
+proc	/datum/antagonist/wishgranter	forge_objectives	code/modules/antagonists/wishgranter/wishgranter.dm:8		yes	full	proc
+proc	/datum/antagonist/wishgranter	on_gain	code/modules/antagonists/wishgranter/wishgranter.dm:13		yes	full	proc
+proc	/datum/antagonist/wishgranter	greet	code/modules/antagonists/wishgranter/wishgranter.dm:18		yes	full	proc
+proc	/datum/antagonist/wishgranter	give_powers	code/modules/antagonists/wishgranter/wishgranter.dm:23		yes	full	proc root
 type	/datum/antagonist/imp	/datum/antagonist	code/modules/antagonists/wizard/imp_antag.dm:8	inert	datum_antagonist_imp	0	0
 proc	/datum/antagonist/imp	on_gain	code/modules/antagonists/wizard/imp_antag.dm:14		no	-	proc
 proc	/datum/antagonist/imp	give_objectives	code/modules/antagonists/wizard/imp_antag.dm:18		no	-	proc root
@@ -58846,9 +58846,9 @@ type	/obj/item/clothing/suit/wizrobe/durathread/ice	/obj/item/clothing/suit/wizr
 type	/obj/item/clothing/suit/wizrobe/durathread/electric	/obj/item/clothing/suit/wizrobe/durathread	code/modules/antagonists/wizard/equipment/wiz_robe.dm:265	live	obj_item_clothing_suit_wizrobe_durathread_electric	0	0
 type	/obj/item/clothing/suit/wizrobe/durathread/earth	/obj/item/clothing/suit/wizrobe/durathread	code/modules/antagonists/wizard/equipment/wiz_robe.dm:270	live	obj_item_clothing_suit_wizrobe_durathread_earth	0	0
 type	/obj/item/clothing/suit/wizrobe/durathread/necro	/obj/item/clothing/suit/wizrobe/durathread	code/modules/antagonists/wizard/equipment/wiz_robe.dm:275	live	obj_item_clothing_suit_wizrobe_durathread_necro	0	0
-type	/obj/item/clothing/suit/wizrobe/paper	/obj/item/clothing/suit/wizrobe	code/modules/antagonists/wizard/equipment/wiz_robe.dm:280	inert	obj_item_clothing_suit_wizrobe_paper	0	0
-proc	/obj/item/clothing/suit/wizrobe/paper	ui_action_click	code/modules/antagonists/wizard/equipment/wiz_robe.dm:287	user,action	no	-	proc
-proc	/obj/item/clothing/suit/wizrobe/paper	conjure_stickmen	code/modules/antagonists/wizard/equipment/wiz_robe.dm:297	summoner	no	-	proc root
+type	/obj/item/clothing/suit/wizrobe/paper	/obj/item/clothing/suit/wizrobe	code/modules/antagonists/wizard/equipment/wiz_robe.dm:280	live	obj_item_clothing_suit_wizrobe_paper	1	0
+proc	/obj/item/clothing/suit/wizrobe/paper	ui_action_click	code/modules/antagonists/wizard/equipment/wiz_robe.dm:287	user,action	yes	full	proc
+proc	/obj/item/clothing/suit/wizrobe/paper	conjure_stickmen	code/modules/antagonists/wizard/equipment/wiz_robe.dm:297	summoner	yes	full	proc root
 type	/obj/item/clothing/suit/utility	/obj/item/clothing/suit	code/modules/clothing/suits/utility.dm:13	live	obj_item_clothing_suit_utility	0	0
 type	/obj/item/clothing/suit/utility/radiation	/obj/item/clothing/suit/utility	code/modules/clothing/suits/utility.dm:215	live	obj_item_clothing_suit_utility_radiation	1	0
 proc	/obj/item/clothing/suit/utility/radiation	Initialize	code/modules/clothing/suits/utility.dm:235	mapload	yes	full	proc
@@ -61795,18 +61795,18 @@ proc	/obj/item/gun/magic/wand/polymorph	do_suicide	code/modules/projectiles/guns
 type	/obj/item/gun/magic/wand/teleport	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:187	live	obj_item_gun_magic_wand_teleport	1	0
 proc	/obj/item/gun/magic/wand/teleport	zap_self	code/modules/projectiles/guns/magic/wand.dm:197	user,suicide	yes	full	proc
 proc	/obj/item/gun/magic/wand/teleport	do_suicide	code/modules/projectiles/guns/magic/wand.dm:203	user	yes	full	proc
-type	/obj/item/gun/magic/wand/safety	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:233	inert	obj_item_gun_magic_wand_safety	0	0
-proc	/obj/item/gun/magic/wand/safety	zap_self	code/modules/projectiles/guns/magic/wand.dm:243	user,suicide	no	-	proc
-proc	/obj/item/gun/magic/wand/safety	do_suicide	code/modules/projectiles/guns/magic/wand.dm:254	user	no	-	proc
-type	/obj/item/gun/magic/wand/safety/debug	/obj/item/gun/magic/wand/safety	code/modules/projectiles/guns/magic/wand.dm:259	inert	obj_item_gun_magic_wand_safety_debug	0	0
+type	/obj/item/gun/magic/wand/safety	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:233	live	obj_item_gun_magic_wand_safety	1	0
+proc	/obj/item/gun/magic/wand/safety	zap_self	code/modules/projectiles/guns/magic/wand.dm:243	user,suicide	yes	full	proc
+proc	/obj/item/gun/magic/wand/safety	do_suicide	code/modules/projectiles/guns/magic/wand.dm:254	user	yes	full	proc
+type	/obj/item/gun/magic/wand/safety/debug	/obj/item/gun/magic/wand/safety	code/modules/projectiles/guns/magic/wand.dm:259	live	obj_item_gun_magic_wand_safety_debug	0	0
 type	/obj/item/gun/magic/wand/door	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:268	live	obj_item_gun_magic_wand_door	1	0
 proc	/obj/item/gun/magic/wand/door	zap_self	code/modules/projectiles/guns/magic/wand.dm:278	user,suicide	yes	full	proc
 proc	/obj/item/gun/magic/wand/door	do_suicide	code/modules/projectiles/guns/magic/wand.dm:283	user	yes	full	proc
 type	/obj/item/gun/magic/wand/nothing	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:322	live	obj_item_gun_magic_wand_nothing	1	0
 proc	/obj/item/gun/magic/wand/nothing	do_suicide	code/modules/projectiles/guns/magic/wand.dm:356	user	yes	full	proc
 proc	/obj/item/gun/magic/wand/nothing	animate_atom_living	code/modules/projectiles/guns/magic/wand.dm:361	owner	yes	full	proc
-type	/obj/item/gun/magic/wand/nothing/fake_resurrection	/obj/item/gun/magic/wand/nothing	code/modules/projectiles/guns/magic/wand.dm:371	inert	obj_item_gun_magic_wand_nothing_fake_resurrection	0	0
-proc	/obj/item/gun/magic/wand/nothing/fake_resurrection	animate_atom_living	code/modules/projectiles/guns/magic/wand.dm:378	owner	no	-	proc
+type	/obj/item/gun/magic/wand/nothing/fake_resurrection	/obj/item/gun/magic/wand/nothing	code/modules/projectiles/guns/magic/wand.dm:371	live	obj_item_gun_magic_wand_nothing_fake_resurrection	1	0
+proc	/obj/item/gun/magic/wand/nothing/fake_resurrection	animate_atom_living	code/modules/projectiles/guns/magic/wand.dm:378	owner	yes	full	proc
 type	/obj/item/gun/magic/wand/disabler	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:328	live	obj_item_gun_magic_wand_disabler	0	0
 type	/obj/item/gun/magic/wand/missile	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:336	live	obj_item_gun_magic_wand_missile	0	0
 type	/obj/item/gun/magic/wand/arrow	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wand.dm:344	live	obj_item_gun_magic_wand_arrow	0	0
@@ -61825,10 +61825,10 @@ type	/obj/item/gun/magic/wand/bald	/obj/item/gun/magic/wand	code/modules/project
 proc	/obj/item/gun/magic/wand/bald	zap_self	code/modules/projectiles/guns/magic/wands/wand_bald.dm:12	user,suicide	yes	full	proc
 proc	/obj/item/gun/magic/wand/bald	do_suicide	code/modules/projectiles/guns/magic/wands/wand_bald.dm:21	user	yes	full	proc
 proc	/obj/item/gun/magic/wand/bald	process_fire	code/modules/projectiles/guns/magic/wands/wand_bald.dm:33	target,user,message,params,zone_override,bonus_spread	yes	full	proc
-type	/obj/item/gun/magic/wand/booze	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wands/wand_booze.dm:7	inert	obj_item_gun_magic_wand_booze	0	0
-proc	/obj/item/gun/magic/wand/booze	zap_self	code/modules/projectiles/guns/magic/wands/wand_booze.dm:17	user,suicide	no	-	proc
-proc	/obj/item/gun/magic/wand/booze	do_suicide	code/modules/projectiles/guns/magic/wands/wand_booze.dm:28	user	no	-	proc
-proc	/obj/item/gun/magic/wand/booze	flood_beer	code/modules/projectiles/guns/magic/wands/wand_booze.dm:39	flood_point	no	-	proc root
+type	/obj/item/gun/magic/wand/booze	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wands/wand_booze.dm:7	live	obj_item_gun_magic_wand_booze	1	0
+proc	/obj/item/gun/magic/wand/booze	zap_self	code/modules/projectiles/guns/magic/wands/wand_booze.dm:17	user,suicide	yes	full	proc
+proc	/obj/item/gun/magic/wand/booze	do_suicide	code/modules/projectiles/guns/magic/wands/wand_booze.dm:28	user	yes	full	proc
+proc	/obj/item/gun/magic/wand/booze	flood_beer	code/modules/projectiles/guns/magic/wands/wand_booze.dm:39	flood_point	yes	full	proc root
 type	/obj/item/gun/magic/wand/freeze	/obj/item/gun/magic/wand	code/modules/projectiles/guns/magic/wands/wand_freeze.dm:5	live	obj_item_gun_magic_wand_freeze	1	0
 proc	/obj/item/gun/magic/wand/freeze	zap_self	code/modules/projectiles/guns/magic/wands/wand_freeze.dm:14	user,suicide	yes	full	proc
 proc	/obj/item/gun/magic/wand/freeze	do_suicide	code/modules/projectiles/guns/magic/wands/wand_freeze.dm:23	user	yes	full	proc
@@ -61900,22 +61900,22 @@ type	/obj/item/gun/magic/staff/chaos/true_wabbajack	/obj/item/gun/magic/staff/ch
 proc	/obj/item/gun/magic/staff/chaos/true_wabbajack	Initialize	code/modules/projectiles/guns/magic/staff.dm:271	mapload	yes	full	proc
 type	/obj/item/gun/magic/staff/door	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:297	live	obj_item_gun_magic_staff_door	1	0
 proc	/obj/item/gun/magic/staff/door	do_suicide	code/modules/projectiles/guns/magic/staff.dm:308	user	yes	full	proc
-type	/obj/item/gun/magic/staff/honk	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:322	inert	obj_item_gun_magic_staff_honk	0	0
-proc	/obj/item/gun/magic/staff/honk	do_suicide	code/modules/projectiles/guns/magic/staff.dm:332	user	no	-	proc
+type	/obj/item/gun/magic/staff/honk	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:322	live	obj_item_gun_magic_staff_honk	1	0
+proc	/obj/item/gun/magic/staff/honk	do_suicide	code/modules/projectiles/guns/magic/staff.dm:332	user	yes	full	proc
 type	/obj/item/gun/magic/staff/spellblade	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:344	live	obj_item_gun_magic_staff_spellblade	1	0
 proc	/obj/item/gun/magic/staff/spellblade	Initialize	code/modules/projectiles/guns/magic/staff.dm:362	mapload	yes	full	proc
 proc	/obj/item/gun/magic/staff/spellblade	hit_reaction	code/modules/projectiles/guns/magic/staff.dm:371	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	yes	full	proc
 proc	/obj/item/gun/magic/staff/spellblade	do_suicide	code/modules/projectiles/guns/magic/staff.dm:376	user	yes	full	proc
 type	/obj/item/gun/magic/staff/locker	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:389	live	obj_item_gun_magic_staff_locker	1	0
 proc	/obj/item/gun/magic/staff/locker	do_suicide	code/modules/projectiles/guns/magic/staff.dm:400	user	yes	full	proc
-type	/obj/item/gun/magic/staff/flying	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:410	inert	obj_item_gun_magic_staff_flying	0	0
-proc	/obj/item/gun/magic/staff/flying	do_suicide	code/modules/projectiles/guns/magic/staff.dm:419	user	no	-	proc
+type	/obj/item/gun/magic/staff/flying	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:410	live	obj_item_gun_magic_staff_flying	1	0
+proc	/obj/item/gun/magic/staff/flying	do_suicide	code/modules/projectiles/guns/magic/staff.dm:419	user	yes	full	proc
 type	/obj/item/gun/magic/staff/babel	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:427	live	obj_item_gun_magic_staff_babel	1	0
 proc	/obj/item/gun/magic/staff/babel	do_suicide	code/modules/projectiles/guns/magic/staff.dm:436	user	yes	full	proc
-type	/obj/item/gun/magic/staff/necropotence	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:444	inert	obj_item_gun_magic_staff_necropotence	0	0
-proc	/obj/item/gun/magic/staff/necropotence	do_suicide	code/modules/projectiles/guns/magic/staff.dm:453	user	no	-	proc
-type	/obj/item/gun/magic/staff/wipe	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:463	inert	obj_item_gun_magic_staff_wipe	0	0
-proc	/obj/item/gun/magic/staff/wipe	do_suicide	code/modules/projectiles/guns/magic/staff.dm:472	user	no	-	proc
+type	/obj/item/gun/magic/staff/necropotence	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:444	live	obj_item_gun_magic_staff_necropotence	1	0
+proc	/obj/item/gun/magic/staff/necropotence	do_suicide	code/modules/projectiles/guns/magic/staff.dm:453	user	yes	full	proc
+type	/obj/item/gun/magic/staff/wipe	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:463	live	obj_item_gun_magic_staff_wipe	1	0
+proc	/obj/item/gun/magic/staff/wipe	do_suicide	code/modules/projectiles/guns/magic/staff.dm:472	user	yes	full	proc
 type	/obj/item/gun/magic/staff/shrink	/obj/item/gun/magic/staff	code/modules/projectiles/guns/magic/staff.dm:479	live	obj_item_gun_magic_staff_shrink	1	0
 proc	/obj/item/gun/magic/staff/shrink	do_suicide	code/modules/projectiles/guns/magic/staff.dm:492	user	yes	full	proc
 type	/obj/item/gun/magic/midas_hand	/obj/item/gun/magic	code/modules/projectiles/guns/special/hand_of_midas.dm:4	inert	obj_item_gun_magic_midas_hand	0	0
@@ -68281,23 +68281,23 @@ proc	/obj/item/mod/core/plasma/lavaland	install	code/modules/mod/mod_core.dm:467
 proc	/obj/item/mod/core/plasma/lavaland	uninstall	code/modules/mod/mod_core.dm:471	mod_unit	yes	full	proc
 proc	/obj/item/mod/core/plasma/lavaland	on_toggle	code/modules/mod/mod_core.dm:475		yes	full	proc root
 proc	/obj/item/mod/core/plasma/lavaland	spread_flowers	code/modules/mod/mod_core.dm:485	source,oldloc,dir,forced	yes	full	proc root
-type	/obj/item/mod/core/soul	/obj/item/mod/core	code/modules/mod/mod_core.dm:502	inert	obj_item_mod_core_soul	0	0
-proc	/obj/item/mod/core/soul	Initialize	code/modules/mod/mod_core.dm:512	mapload	no	-	proc
-proc	/obj/item/mod/core/soul	update_desc	code/modules/mod/mod_core.dm:517	updates	no	-	proc
-proc	/obj/item/mod/core/soul	update_greyscale	code/modules/mod/mod_core.dm:532		no	-	proc
-proc	/obj/item/mod/core/soul	on_craft_completion	code/modules/mod/mod_core.dm:544	components,current_recipe,crafter	no	-	proc
-proc	/obj/item/mod/core/soul	set_theme	code/modules/mod/mod_core.dm:552	new_theme	no	-	proc root
-proc	/obj/item/mod/core/soul	charge_source	code/modules/mod/mod_core.dm:557		no	-	proc
-proc	/obj/item/mod/core/soul	max_charge_amount	code/modules/mod/mod_core.dm:560		no	-	proc
-proc	/obj/item/mod/core/soul	charge_amount	code/modules/mod/mod_core.dm:563		no	-	proc
-proc	/obj/item/mod/core/soul	check_charge	code/modules/mod/mod_core.dm:572	amount	no	-	proc
-proc	/obj/item/mod/core/soul	subtract_charge	code/modules/mod/mod_core.dm:575	amount	no	-	proc
-proc	/obj/item/mod/core/soul	get_chargebar_string	code/modules/mod/mod_core.dm:586		no	-	proc
-proc	/obj/item/mod/core/soul	get_chargebar_color	code/modules/mod/mod_core.dm:592		no	-	proc
-proc	/obj/item/mod/core/soul	get_backlash_type	code/modules/mod/mod_core.dm:603	checked	no	-	proc root
-proc	/obj/item/mod/core/soul	get_charge_icon_state	code/modules/mod/mod_core.dm:617		no	-	proc
-proc	/obj/item/mod/core/soul	vv_edit_var	code/modules/mod/mod_core.dm:630	vname,vval	no	-	proc
-type	/obj/item/mod/core/soul/wizard	/obj/item/mod/core/soul	code/modules/mod/mod_core.dm:655	inert	obj_item_mod_core_soul_wizard	0	0
+type	/obj/item/mod/core/soul	/obj/item/mod/core	code/modules/mod/mod_core.dm:502	live	obj_item_mod_core_soul	1	0
+proc	/obj/item/mod/core/soul	Initialize	code/modules/mod/mod_core.dm:512	mapload	yes	full	proc
+proc	/obj/item/mod/core/soul	update_desc	code/modules/mod/mod_core.dm:517	updates	yes	full	proc
+proc	/obj/item/mod/core/soul	update_greyscale	code/modules/mod/mod_core.dm:532		yes	full	proc
+proc	/obj/item/mod/core/soul	on_craft_completion	code/modules/mod/mod_core.dm:544	components,current_recipe,crafter	yes	full	proc
+proc	/obj/item/mod/core/soul	set_theme	code/modules/mod/mod_core.dm:552	new_theme	yes	full	proc root
+proc	/obj/item/mod/core/soul	charge_source	code/modules/mod/mod_core.dm:557		yes	full	proc
+proc	/obj/item/mod/core/soul	max_charge_amount	code/modules/mod/mod_core.dm:560		yes	full	proc
+proc	/obj/item/mod/core/soul	charge_amount	code/modules/mod/mod_core.dm:563		yes	full	proc
+proc	/obj/item/mod/core/soul	check_charge	code/modules/mod/mod_core.dm:572	amount	yes	full	proc
+proc	/obj/item/mod/core/soul	subtract_charge	code/modules/mod/mod_core.dm:575	amount	yes	full	proc
+proc	/obj/item/mod/core/soul	get_chargebar_string	code/modules/mod/mod_core.dm:586		yes	full	proc
+proc	/obj/item/mod/core/soul	get_chargebar_color	code/modules/mod/mod_core.dm:592		yes	full	proc
+proc	/obj/item/mod/core/soul	get_backlash_type	code/modules/mod/mod_core.dm:603	checked	yes	full	proc root
+proc	/obj/item/mod/core/soul	get_charge_icon_state	code/modules/mod/mod_core.dm:617		yes	full	proc
+proc	/obj/item/mod/core/soul	vv_edit_var	code/modules/mod/mod_core.dm:630	vname,vval	yes	full	proc
+type	/obj/item/mod/core/soul/wizard	/obj/item/mod/core/soul	code/modules/mod/mod_core.dm:655	live	obj_item_mod_core_soul_wizard	0	0
 type	/obj/item/mod/core/candela	/obj/item/mod/core	code/modules/mod/mod_core.dm:659	live	obj_item_mod_core_candela	1	0
 proc	/obj/item/mod/core/candela	Initialize	code/modules/mod/mod_core.dm:672	mapload	yes	full	proc
 proc	/obj/item/mod/core/candela	Destroy	code/modules/mod/mod_core.dm:676		yes	full	proc
@@ -70061,10 +70061,10 @@ proc	/obj/item/book/granter/action/spell	can_learn	code/game/objects/items/grant
 proc	/obj/item/book/granter/action/spell	on_reading_start	code/game/objects/items/granters/magic/_spell_granter.dm:44	user	yes	full	proc
 proc	/obj/item/book/granter/action/spell	on_reading_finished	code/game/objects/items/granters/magic/_spell_granter.dm:48	user	yes	full	proc
 proc	/obj/item/book/granter/action/spell	recoil	code/game/objects/items/granters/magic/_spell_granter.dm:56	user	yes	full	proc
-type	/obj/item/book/granter/action/spell/random	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/_spell_granter.dm:61	inert	obj_item_book_granter_action_spell_random	0	0
-proc	/obj/item/book/granter/action/spell/random	Initialize	code/game/objects/items/granters/magic/_spell_granter.dm:63	mapload	no	-	proc
-type	/obj/item/book/granter/action/spell/true_random	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/_spell_granter.dm:76	inert	obj_item_book_granter_action_spell_true_random	0	0
-proc	/obj/item/book/granter/action/spell/true_random	Initialize	code/game/objects/items/granters/magic/_spell_granter.dm:81	mapload	no	-	proc
+type	/obj/item/book/granter/action/spell/random	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/_spell_granter.dm:61	live	obj_item_book_granter_action_spell_random	1	0
+proc	/obj/item/book/granter/action/spell/random	Initialize	code/game/objects/items/granters/magic/_spell_granter.dm:63	mapload	yes	full	proc
+type	/obj/item/book/granter/action/spell/true_random	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/_spell_granter.dm:76	live	obj_item_book_granter_action_spell_true_random	1	0
+proc	/obj/item/book/granter/action/spell/true_random	Initialize	code/game/objects/items/granters/magic/_spell_granter.dm:81	mapload	yes	full	proc
 type	/obj/item/book/granter/action/spell/barnyard	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/barnyard.dm:2	live	obj_item_book_granter_action_spell_barnyard	1	0
 proc	/obj/item/book/granter/action/spell/barnyard	recoil	code/game/objects/items/granters/magic/barnyard.dm:24	user	yes	full	proc
 type	/obj/item/book/granter/action/spell/blind	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/blind.dm:2	live	obj_item_book_granter_action_spell_blind	1	0
@@ -70095,8 +70095,8 @@ type	/obj/item/book/granter/action/spell/sacredflame	/obj/item/book/granter/acti
 type	/obj/item/book/granter/action/spell/smoke	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/smoke.dm:2	live	obj_item_book_granter_action_spell_smoke	1	1
 proc	/obj/item/book/granter/action/spell/smoke	recoil	code/game/objects/items/granters/magic/smoke.dm:16	user	yes	full	proc
 type	/obj/item/book/granter/action/spell/smoke/lesser	/obj/item/book/granter/action/spell/smoke	code/game/objects/items/granters/magic/smoke.dm:26	live	obj_item_book_granter_action_spell_smoke_lesser	0	1
-type	/obj/item/book/granter/action/spell/summon_cheese	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/summon_cheese.dm:2	inert	obj_item_book_granter_action_spell_summon_cheese	0	0
-proc	/obj/item/book/granter/action/spell/summon_cheese	recoil	code/game/objects/items/granters/magic/summon_cheese.dm:23	user	no	-	proc
+type	/obj/item/book/granter/action/spell/summon_cheese	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/summon_cheese.dm:2	live	obj_item_book_granter_action_spell_summon_cheese	1	0
+proc	/obj/item/book/granter/action/spell/summon_cheese	recoil	code/game/objects/items/granters/magic/summon_cheese.dm:23	user	yes	full	proc
 type	/obj/item/book/granter/action/spell/summonitem	/obj/item/book/granter/action/spell	code/game/objects/items/granters/magic/summon_item.dm:2	live	obj_item_book_granter_action_spell_summonitem	1	0
 proc	/obj/item/book/granter/action/spell/summonitem	recoil	code/game/objects/items/granters/magic/summon_item.dm:16	user	yes	full	proc
 type	/obj/item/book/granter/chuunibyou	/obj/item/book/granter	code/game/objects/items/granters/chuuni_granter.dm:3	live	obj_item_book_granter_chuunibyou	1	0
@@ -75171,17 +75171,17 @@ type	/obj/item/dice/d00	/obj/item/dice	code/game/objects/items/dice.dm:213	live	
 proc	/obj/item/dice/d00	manipulate_result	code/game/objects/items/dice.dm:218	original	yes	full	proc
 type	/obj/item/dice/d12	/obj/item/dice	code/game/objects/items/dice.dm:222	live	obj_item_dice_d12	0	0
 type	/obj/item/dice/d20	/obj/item/dice	code/game/objects/items/dice.dm:228	live	obj_item_dice_d20	0	1
-type	/obj/item/dice/d20/fate	/obj/item/dice/d20	code/game/objects/items/dice.dm:268	inert	obj_item_dice_d20_fate	0	0
-proc	/obj/item/dice/d20/fate	diceroll	code/game/objects/items/dice.dm:306	user,in_hand	no	-	proc
-proc	/obj/item/dice/d20/fate	equipped	code/game/objects/items/dice.dm:328	user,slot	no	-	proc
-proc	/obj/item/dice/d20/fate	effect	code/game/objects/items/dice.dm:335	user,roll	no	-	proc root
-type	/obj/item/dice/d20/fate/one_use	/obj/item/dice/d20/fate	code/game/objects/items/dice.dm:279	inert	obj_item_dice_d20_fate_one_use	0	0
-type	/obj/item/dice/d20/fate/cursed	/obj/item/dice/d20/fate	code/game/objects/items/dice.dm:282	inert	obj_item_dice_d20_fate_cursed	0	0
-type	/obj/item/dice/d20/fate/cursed/one_use	/obj/item/dice/d20/fate/cursed	code/game/objects/items/dice.dm:290	inert	obj_item_dice_d20_fate_cursed_one_use	0	0
-type	/obj/item/dice/d20/fate/stealth	/obj/item/dice/d20/fate	code/game/objects/items/dice.dm:293	inert	obj_item_dice_d20_fate_stealth	0	0
-type	/obj/item/dice/d20/fate/stealth/one_use	/obj/item/dice/d20/fate/stealth	code/game/objects/items/dice.dm:297	inert	obj_item_dice_d20_fate_stealth_one_use	0	0
-type	/obj/item/dice/d20/fate/stealth/cursed	/obj/item/dice/d20/fate/stealth	code/game/objects/items/dice.dm:300	inert	obj_item_dice_d20_fate_stealth_cursed	0	0
-type	/obj/item/dice/d20/fate/stealth/cursed/one_use	/obj/item/dice/d20/fate/stealth/cursed	code/game/objects/items/dice.dm:304	inert	obj_item_dice_d20_fate_stealth_cursed_one_use	0	0
+type	/obj/item/dice/d20/fate	/obj/item/dice/d20	code/game/objects/items/dice.dm:268	live	obj_item_dice_d20_fate	1	0
+proc	/obj/item/dice/d20/fate	diceroll	code/game/objects/items/dice.dm:306	user,in_hand	yes	full	proc
+proc	/obj/item/dice/d20/fate	equipped	code/game/objects/items/dice.dm:328	user,slot	yes	full	proc
+proc	/obj/item/dice/d20/fate	effect	code/game/objects/items/dice.dm:335	user,roll	yes	full	proc root
+type	/obj/item/dice/d20/fate/one_use	/obj/item/dice/d20/fate	code/game/objects/items/dice.dm:279	live	obj_item_dice_d20_fate_one_use	0	0
+type	/obj/item/dice/d20/fate/cursed	/obj/item/dice/d20/fate	code/game/objects/items/dice.dm:282	live	obj_item_dice_d20_fate_cursed	0	0
+type	/obj/item/dice/d20/fate/cursed/one_use	/obj/item/dice/d20/fate/cursed	code/game/objects/items/dice.dm:290	live	obj_item_dice_d20_fate_cursed_one_use	0	0
+type	/obj/item/dice/d20/fate/stealth	/obj/item/dice/d20/fate	code/game/objects/items/dice.dm:293	live	obj_item_dice_d20_fate_stealth	0	0
+type	/obj/item/dice/d20/fate/stealth/one_use	/obj/item/dice/d20/fate/stealth	code/game/objects/items/dice.dm:297	live	obj_item_dice_d20_fate_stealth_one_use	0	0
+type	/obj/item/dice/d20/fate/stealth/cursed	/obj/item/dice/d20/fate/stealth	code/game/objects/items/dice.dm:300	live	obj_item_dice_d20_fate_stealth_cursed	0	0
+type	/obj/item/dice/d20/fate/stealth/cursed/one_use	/obj/item/dice/d20/fate/stealth/cursed	code/game/objects/items/dice.dm:304	live	obj_item_dice_d20_fate_stealth_cursed_one_use	0	0
 type	/obj/item/dice/d100	/obj/item/dice	code/game/objects/items/dice.dm:234	live	obj_item_dice_d100	1	0
 proc	/obj/item/dice/d100	Initialize	code/game/objects/items/dice.dm:240	mapload	yes	full	proc
 type	/obj/item/dice/eightbd20	/obj/item/dice	code/game/objects/items/dice.dm:245	live	obj_item_dice_eightbd20	1	0
@@ -80345,11 +80345,11 @@ proc	/obj/item/energy_katana	dropped	code/modules/antagonists/space_ninja/equipm
 proc	/obj/item/energy_katana	Destroy	code/modules/antagonists/space_ninja/equipment/energy_katana.dm:66		no	-	proc
 type	/obj/item/void_eater	/obj/item	code/modules/antagonists/voidwalker/voidwalker_loot.dm:52	inert	obj_item_void_eater	0	0
 proc	/obj/item/void_eater	Initialize	code/modules/antagonists/voidwalker/voidwalker_loot.dm:71	mapload	no	-	proc
-type	/obj/item/veilrender	/obj/item	code/modules/antagonists/wizard/equipment/artefact.dm:7	inert	obj_item_veilrender	0	0
-proc	/obj/item/veilrender	attack_self	code/modules/antagonists/wizard/equipment/artefact.dm:29	user	no	-	proc
-type	/obj/item/veilrender/vealrender	/obj/item/veilrender	code/modules/antagonists/wizard/equipment/artefact.dm:81	inert	obj_item_veilrender_vealrender	0	0
-type	/obj/item/veilrender/honkrender	/obj/item/veilrender	code/modules/antagonists/wizard/equipment/artefact.dm:89	inert	obj_item_veilrender_honkrender	0	0
-type	/obj/item/veilrender/honkrender/honkhulkrender	/obj/item/veilrender/honkrender	code/modules/antagonists/wizard/equipment/artefact.dm:100	inert	obj_item_veilrender_honkrender_honkhulkrender	0	0
+type	/obj/item/veilrender	/obj/item	code/modules/antagonists/wizard/equipment/artefact.dm:7	live	obj_item_veilrender	1	0
+proc	/obj/item/veilrender	attack_self	code/modules/antagonists/wizard/equipment/artefact.dm:29	user	yes	full	proc
+type	/obj/item/veilrender/vealrender	/obj/item/veilrender	code/modules/antagonists/wizard/equipment/artefact.dm:81	live	obj_item_veilrender_vealrender	0	0
+type	/obj/item/veilrender/honkrender	/obj/item/veilrender	code/modules/antagonists/wizard/equipment/artefact.dm:89	live	obj_item_veilrender_honkrender	0	0
+type	/obj/item/veilrender/honkrender/honkhulkrender	/obj/item/veilrender/honkrender	code/modules/antagonists/wizard/equipment/artefact.dm:100	live	obj_item_veilrender_honkrender_honkhulkrender	0	0
 type	/obj/item/scrying	/obj/item	code/modules/antagonists/wizard/equipment/artefact.dm:166	live	obj_item_scrying	1	0
 proc	/obj/item/scrying	Initialize	code/modules/antagonists/wizard/equipment/artefact.dm:179	mapload	yes	full	proc
 proc	/obj/item/scrying	Destroy	code/modules/antagonists/wizard/equipment/artefact.dm:183		yes	full	proc
@@ -88390,8 +88390,8 @@ proc	/obj/machinery/washing_machine	attack_hand_secondary	code/game/machinery/wa
 proc	/obj/machinery/washing_machine	attack_ai_secondary	code/game/machinery/washing_machine.dm:454	user,modifiers	yes	full	proc
 proc	/obj/machinery/washing_machine	on_deconstruction	code/game/machinery/washing_machine.dm:457	disassembled	yes	full	proc
 proc	/obj/machinery/washing_machine	open_machine	code/game/machinery/washing_machine.dm:460	drop,density_to_set	yes	full	proc
-type	/obj/machinery/wish_granter	/obj/machinery	code/game/machinery/wishgranter.dm:2	inert	obj_machinery_wish_granter	0	0
-proc	/obj/machinery/wish_granter	attack_hand	code/game/machinery/wishgranter.dm:13	user,modifiers	no	-	proc
+type	/obj/machinery/wish_granter	/obj/machinery	code/game/machinery/wishgranter.dm:2	live	obj_machinery_wish_granter	1	0
+proc	/obj/machinery/wish_granter	attack_hand	code/game/machinery/wishgranter.dm:13	user,modifiers	yes	full	proc
 type	/obj/machinery/ai_law_rack	/obj/machinery	code/game/machinery/ai_core/law.dm:22	live	obj_machinery_ai_law_rack	1	1
 proc	/obj/machinery/ai_law_rack	Initialize	code/game/machinery/ai_core/law.dm:53	mapload	yes	full	proc
 proc	/obj/machinery/ai_law_rack	Destroy	code/game/machinery/ai_core/law.dm:62		yes	full	proc
@@ -97969,12 +97969,12 @@ proc	/obj/effect/wisp_mobile	Moved	code/modules/antagonists/voidwalker/voidwalke
 proc	/obj/effect/wisp_mobile	Exited	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:92	gone,direction	no	-	proc
 proc	/obj/effect/wisp_mobile	maybe_loop_us	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:100	movement_dir	no	-	proc root
 type	/obj/effect/wisp_food	/obj/effect	code/modules/antagonists/voidwalker/voidwalker_kidnap.dm:118	live	obj_effect_wisp_food	0	0
-type	/obj/effect/rend	/obj/effect	code/modules/antagonists/wizard/equipment/artefact.dm:38	inert	obj_effect_rend	0	0
-proc	/obj/effect/rend	Initialize	code/modules/antagonists/wizard/equipment/artefact.dm:48	mapload,spawn_type,spawn_amt,desc,spawn_fast	no	-	proc
-proc	/obj/effect/rend	process	code/modules/antagonists/wizard/equipment/artefact.dm:56		no	-	proc
-proc	/obj/effect/rend	item_interaction	code/modules/antagonists/wizard/equipment/artefact.dm:66	user,tool,modifiers	no	-	proc
-proc	/obj/effect/rend	singularity_act	code/modules/antagonists/wizard/equipment/artefact.dm:74		no	-	proc
-proc	/obj/effect/rend	singularity_pull	code/modules/antagonists/wizard/equipment/artefact.dm:77	singularity,current_size	no	-	proc
+type	/obj/effect/rend	/obj/effect	code/modules/antagonists/wizard/equipment/artefact.dm:38	live	obj_effect_rend	1	0
+proc	/obj/effect/rend	Initialize	code/modules/antagonists/wizard/equipment/artefact.dm:48	mapload,spawn_type,spawn_amt,desc,spawn_fast	yes	full	proc
+proc	/obj/effect/rend	process	code/modules/antagonists/wizard/equipment/artefact.dm:56		yes	full	proc
+proc	/obj/effect/rend	item_interaction	code/modules/antagonists/wizard/equipment/artefact.dm:66	user,tool,modifiers	yes	full	proc
+proc	/obj/effect/rend	singularity_act	code/modules/antagonists/wizard/equipment/artefact.dm:74		yes	full	proc
+proc	/obj/effect/rend	singularity_pull	code/modules/antagonists/wizard/equipment/artefact.dm:77	singularity,current_size	yes	full	proc
 type	/obj/effect/wizard_magnetism	/obj/effect	code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:161	live	obj_effect_wizard_magnetism	1	0
 proc	/obj/effect/wizard_magnetism	New	code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:167	loc	yes	full	proc
 proc	/obj/effect/wizard_magnetism	orbit	code/modules/antagonists/wizard/equipment/spellbook_entries/perks.dm:171	new_owner,radius,clockwise,rotation_speed,rotation_segments,pre_rotation	yes	full	proc
@@ -106844,9 +106844,9 @@ proc	/obj/projectile/magic/fireball	on_hit	code/modules/projectiles/projectile/m
 type	/obj/projectile/magic/fireball/lesser	/obj/projectile/magic/fireball	code/modules/mob/living/basic/ruin_defender/wizard/wizard_spells.dm:10	live	obj_projectile_magic_fireball_lesser	0	0
 type	/obj/projectile/magic/bald	/obj/projectile/magic	code/modules/projectiles/guns/magic/wands/wand_bald.dm:42	live	obj_projectile_magic_bald	1	0
 proc	/obj/projectile/magic/bald	on_hit	code/modules/projectiles/guns/magic/wands/wand_bald.dm:50	target,blocked,pierce_hit	yes	full	proc
-type	/obj/projectile/magic/booze	/obj/projectile/magic	code/modules/projectiles/guns/magic/wands/wand_booze.dm:51	inert	obj_projectile_magic_booze	0	0
-proc	/obj/projectile/magic/booze	Initialize	code/modules/projectiles/guns/magic/wands/wand_booze.dm:54	mapload	no	-	proc
-proc	/obj/projectile/magic/booze	on_hit	code/modules/projectiles/guns/magic/wands/wand_booze.dm:59	target,blocked,pierce_hit	no	-	proc
+type	/obj/projectile/magic/booze	/obj/projectile/magic	code/modules/projectiles/guns/magic/wands/wand_booze.dm:51	live	obj_projectile_magic_booze	1	0
+proc	/obj/projectile/magic/booze	Initialize	code/modules/projectiles/guns/magic/wands/wand_booze.dm:54	mapload	yes	full	proc
+proc	/obj/projectile/magic/booze	on_hit	code/modules/projectiles/guns/magic/wands/wand_booze.dm:59	target,blocked,pierce_hit	yes	full	proc
 type	/obj/projectile/magic/freeze	/obj/projectile/magic	code/modules/projectiles/guns/magic/wands/wand_freeze.dm:42	live	obj_projectile_magic_freeze	1	0
 proc	/obj/projectile/magic/freeze	on_hit	code/modules/projectiles/guns/magic/wands/wand_freeze.dm:47	target,blocked,pierce_hit	yes	full	proc
 type	/obj/projectile/magic/hallucination	/obj/projectile/magic	code/modules/projectiles/guns/magic/wands/wand_hallucination.dm:66	live	obj_projectile_magic_hallucination	1	0
@@ -107922,10 +107922,10 @@ type	/obj/docking_port/stationary/picked	/obj/docking_port/stationary	code/modul
 proc	/obj/docking_port/stationary/picked	Initialize	code/modules/shuttle/stationary_port/port_types.dm:71	mapload	yes	full	proc
 type	/obj/docking_port/stationary/picked/whiteship	/obj/docking_port/stationary/picked	code/modules/shuttle/stationary_port/port_types.dm:80	live	obj_docking_port_stationary_picked_whiteship	0	0
 type	/obj/pathfind_guy	/obj	(implied by a subtype's path)	live	obj_pathfind_guy	0	0
-type	/obj/tear_in_reality	/obj	code/modules/antagonists/wizard/equipment/artefact.dm:112	inert	obj_tear_in_reality	0	0
-proc	/obj/tear_in_reality	Initialize	code/modules/antagonists/wizard/equipment/artefact.dm:128	mapload	no	-	proc
-proc	/obj/tear_in_reality	attack_tk	code/modules/antagonists/wizard/equipment/artefact.dm:139	user	no	-	proc
-proc	/obj/tear_in_reality	deranged	code/modules/antagonists/wizard/equipment/artefact.dm:152	C	no	-	proc root
+type	/obj/tear_in_reality	/obj	code/modules/antagonists/wizard/equipment/artefact.dm:112	live	obj_tear_in_reality	1	0
+proc	/obj/tear_in_reality	Initialize	code/modules/antagonists/wizard/equipment/artefact.dm:128	mapload	yes	full	proc
+proc	/obj/tear_in_reality	attack_tk	code/modules/antagonists/wizard/equipment/artefact.dm:139	user	yes	full	proc
+proc	/obj/tear_in_reality	deranged	code/modules/antagonists/wizard/equipment/artefact.dm:152	C	yes	full	proc root
 type	/obj/starlight_appearance	/obj	code/modules/lighting/static_lighting_area.dm:8	live	obj_starlight_appearance	0	0
 type	/obj/mafia_game_board	/obj	code/modules/mafia/map_pieces.dm:12	live	obj_mafia_game_board	1	0
 proc	/obj/mafia_game_board	attack_ghost	code/modules/mafia/map_pieces.dm:18	user	yes	full	proc

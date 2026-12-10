@@ -9,14 +9,15 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps MO1 (D333): the file but the soul shard core. The MOD cores that power a control unit: the base core, the infinite core, the
+// Gaps MO1 (D333): the whole file. The MOD cores that power a control unit: the base core, the infinite core, the
 // standard core with its power cell (put in and taken out with an empty hand while the cover is open, charged by a cyborg
 // recharger), the ethereal core (it draws on its wearer's ethereal stomach), the plasma core refuelled with plasma ore and sheets,
-// the lavaland plasma flower core (flowers bloom where its wearer walks while the suit is on), the Candela core that recharges from
-// a powered mining beacon network; each with its charge level for the spacesuit HUD and its charge bar colour and text for the
-// MODsuit window. Left with rows (not-translated.md 219): the soul shard core and its wizard kind (:501-656: its charge is its
-// wearer's sanity (the moods, gaps MS1), but its soulstone and its backlash read the cult, heretic and wizard antagonists, paused by
-// D333). The lavaland core's pollen around its wearer is particles the client draws (DV687). The var blocks are generated (D111).
+// the lavaland plasma flower core (flowers bloom where its wearer walks while the suit is on), the soul shard core and its wizard
+// kind (it draws on its wearer's sanity and torments a wearer its soulstone's theme rejects; crafted from a soulstone, whose theme
+// and colour it takes), the Candela core that recharges from a powered mining beacon network; each with its charge level for the
+// spacesuit HUD and its charge bar colour and text for the MODsuit window. The soul core's backlash reads the cult and heretic
+// antagonists, false while those are not ported. The lavaland core's pollen around its wearer is particles the client draws
+// (DV687). The var blocks are generated (D111).
 
 // tg: code/modules/mod/mod_core.dm:1
 public partial class obj_item_mod_core : obj_item_mod
@@ -709,6 +710,209 @@ public partial class obj_item_mod_core_plasma_lavaland : obj_item_mod_core_plasm
 
     // tg: code/modules/mod/mod_core.dm:490  var/static/list/possible_flower_types
     private static ref DmList spread_flowers__possible_flower_types => ref TgState.Current.obj_item_mod_core_plasma_lavaland__spread_flowers__possible_flower_types;
+}
+
+// tg: code/modules/mod/mod_core.dm:501
+public partial class obj_item_mod_core_soul : obj_item_mod_core
+{
+    // tg: code/modules/mod/mod_core.dm:512
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        base_desc = desc;
+        update_appearance(UPDATE_DESC);
+        return dot;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:517
+    public override object update_desc(float? updates = null)
+    {
+        object dot = base.update_desc(updates);
+        desc = Dm.str(base_desc);
+        switch (theme)
+        {
+            case THEME_CULT:
+                desc += I18n.T(" You can feel unholy energies trying to tear something away from you.");
+                break;
+            case THEME_HOLY:
+                desc += I18n.T(" It emanates a divine aura that defies souls tainted by darker forces.");
+                break;
+            case THEME_WIZARD:
+                desc += I18n.T(" Yet another foray by the Wizard Federation into the dangerous field of soul magic.");
+                break;
+            case THEME_HERETIC:
+                desc += I18n.T(" The surface of the shard shines with glimpses of things which never were, yet have always been.");
+                break;
+            default:
+                desc += I18n.T(" Or at least, that's what it should be. <i>Somebody</i> must have set a variable incorrectly.");
+                break;
+        }
+        return dot;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:532
+    public override async DmTask update_greyscale()
+    {
+        switch (theme)
+        {
+            case THEME_CULT:
+                greyscale_colors = "#ff0000";
+                break;
+            case THEME_HOLY:
+                greyscale_colors = "#0000ff";
+                break;
+            case THEME_WIZARD:
+                greyscale_colors = "#ff00ff";
+                break;
+            case THEME_HERETIC:
+                greyscale_colors = "#00ff00";
+                break;
+        }
+        await base.update_greyscale();
+    }
+
+    // tg: code/modules/mod/mod_core.dm:544
+    public override async DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
+    {
+        obj_item_soulstone stone = Dm.locate<obj_item_soulstone>(components);
+        await set_theme(stone.theme);
+        foreach (mob_living_basic_shade shade in Dm.each<mob_living_basic_shade>(stone.contents))
+        {
+            await shade.forceMove(get_turf(this));
+            shade.visible_message(span_warning(I18n.T("[] is ejected from [] as it is inserted into []!", shade, stone, this)), span_warning(I18n.T("You are ejected from [] as it is inserted into []!", stone, this)));
+        }
+        await base.on_craft_completion(components, current_recipe, crafter);
+    }
+
+    // tg: code/modules/mod/mod_core.dm:552
+    public virtual async DmTask set_theme(string new_theme = null)
+    {
+        theme = new_theme;
+        update_appearance(UPDATE_DESC);
+        await update_greyscale();
+    }
+
+    // tg: code/modules/mod/mod_core.dm:557
+    public override object charge_source()
+    {
+        return mod.wearer?.mob_mood;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:560
+    [DmParams()]
+    public override object max_charge_amount(params object[] __extra)
+    {
+        return SANITY_MAXIMUM;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:563
+    public override object charge_amount()
+    {
+        mob_living wearer = mod.wearer;
+        if (wearer == null)
+            return 0;
+        if (HAS_TRAIT(wearer, TRAIT_NO_SOUL))
+            return 0; // Can't draw from something that isn't there.
+        datum_mood source = charge_source() as datum_mood;
+        return source?.sanity;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:572
+    public override object check_charge(object amount = null)
+    {
+        return Dm.num(Dm.ge(charge_amount(), Dm.num(amount) * 10 / STANDARD_CELL_CHARGE));
+    }
+
+    // tg: code/modules/mod/mod_core.dm:575
+    public override async DmTask<object> subtract_charge(object amount = null)
+    {
+        mob_living wearer = mod.wearer;
+        datum_mood source = charge_source() as datum_mood;
+        await source.adjust_sanity(-Dm.num(amount) * 10 / STANDARD_CELL_CHARGE);
+        Type backlash_type = get_backlash_type(wearer);
+        if (backlash_type != null)
+            await wearer.add_mood_event("soul_core", backlash_type);
+        else
+            await wearer.add_mood_event("soul_core", typeof(datum_mood_event_soul_core_warning));
+        return TRUE;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:586
+    public override object get_chargebar_string()
+    {
+        mob_living wearer = mod.wearer;
+        if (wearer == null || HAS_TRAIT(wearer, TRAIT_NO_SOUL))
+            return I18n.T("No power source detected.");
+        return Dm.text("[]%", round(Dm.num(Dm.div(charge_amount(), max_charge_amount())) * 100, 0.1f));
+    }
+
+    // tg: code/modules/mod/mod_core.dm:592
+    public override object get_chargebar_color()
+    {
+        switch (theme)
+        {
+            case THEME_CULT:
+                return "red";
+            case THEME_HOLY:
+                return "blue";
+            case THEME_WIZARD:
+                return "purple";
+            case THEME_HERETIC:
+                return "green";
+        }
+        return null;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:603
+    public virtual Type get_backlash_type(mob_living @checked = null)
+    {
+        switch (theme)
+        {
+            case THEME_CULT:
+                if (!(Dm.truthy(IS_CULTIST(@checked)) || IS_HERETIC(@checked) || HAS_MIND_TRAIT(@checked, TRAIT_MAGICALLY_GIFTED)))
+                    return typeof(datum_mood_event_soul_core_torment);
+                break;
+            case THEME_HERETIC:
+                if (!(Dm.truthy(IS_CULTIST(@checked)) || IS_HERETIC(@checked) || HAS_MIND_TRAIT(@checked, TRAIT_MAGICALLY_GIFTED)))
+                    return typeof(datum_mood_event_soul_core_torment_heretic);
+                break;
+            case THEME_HOLY:
+                if (Dm.truthy(IS_CULTIST(@checked)) || IS_HERETIC(@checked))
+                    return typeof(datum_mood_event_soul_core_torment);
+                if (Dm.truthy(IS_WIZARD(@checked)))
+                    return typeof(datum_mood_event_soul_core_discomfort);
+                break;
+        }
+        return null;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:617
+    public override object get_charge_icon_state()
+    {
+        float sw__1 = round(Dm.num(Dm.div(charge_amount(), max_charge_amount())), 0.01f);
+        if (sw__1 >= 0.75f && sw__1 <= INFINITY)
+            return SPACESUIT_CELL_HIGH;
+        else if (sw__1 >= 0.5f && sw__1 <= 0.75f)
+            return SPACESUIT_CELL_MID;
+        else if (sw__1 >= 0.25f && sw__1 <= 0.5f)
+            return SPACESUIT_CELL_LOW;
+        else if (sw__1 >= 0.02f && sw__1 <= 0.25f)
+            return SPACESUIT_CELL_VERY_LOW;
+
+        return SPACESUIT_CELL_EMPTY;
+    }
+
+    // tg: code/modules/mod/mod_core.dm:630
+    public override async DmTask<object> vv_edit_var(object vname = null, object vval = null)
+    {
+        object dot = await base.vv_edit_var(vname, vval);
+        if (Dm.eq(vname, nameof(theme)))
+        {
+            update_appearance(UPDATE_DESC);
+            await update_greyscale();
+        }
+        return dot;
+    }
 }
 
 // tg: code/modules/mod/mod_core.dm:658

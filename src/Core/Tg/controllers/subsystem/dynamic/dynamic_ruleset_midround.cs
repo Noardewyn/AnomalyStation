@@ -11,10 +11,10 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate package A3, D316): the midround base, the from-ghosts and from-living bases, the midround traitor and mass traitors;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
-// gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob.
-// Inert (DV346, never picked): spiders, pirates, the wizard, the blood worms, the nightmare, the space dragon, the abductors, the space
-// ninja, the revenant, the paradox clone, the voidwalker, the fugitives, the morph, the slaughter demon, the
-// malfunctioning AI, the blob infection and the obsessed.
+// gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob;
+// the wizard (weight 0: a host executes it, DV1016). Inert (DV346, never picked): spiders, pirates, the blood worms, the nightmare,
+// the space dragon, the abductors, the space ninja, the revenant, the paradox clone, the voidwalker, the fugitives, the morph, the
+// slaughter demon, the malfunctioning AI, the blob infection and the obsessed.
 
 // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1
 public partial class datum_dynamic_ruleset_midround : datum_dynamic_ruleset
@@ -123,6 +123,19 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts : datum_dynamic_
     public virtual void on_prefs_applied(mob_living_carbon_human body = null)
     {
         return;
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:288
+public partial class datum_dynamic_ruleset_midround_from_ghosts_wizard : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // DEVIATION(DV1016): the midround wizard, as the roundstart one, runs only when a host executes it from the Dynamic panel.
+    public override object get_weight(float? population_size = null, float? tier = null) => 0;
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:308
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        await candidate.add_antag_datum(typeof(datum_antagonist_wizard)); // moves to lair for us
     }
 }
 

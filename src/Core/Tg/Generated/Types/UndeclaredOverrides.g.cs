@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 203 rows over 115 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 202 rows over 114 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -34,7 +34,6 @@ internal static partial class UndeclaredOverrides
         (typeof(atom_movable_render_step), "ex_act"), // /atom/movable/render_step (tg: code/modules/visuals/render_steps.dm:26)
         (typeof(mob_living_carbon), "wash"), // /mob/living/carbon (tg: code/modules/mob/living/carbon/carbon.dm:1024)
         (typeof(mob_living_carbon_human), "wash"), // /mob/living/carbon/human (tg: code/modules/mob/living/carbon/human/human.dm:621)
-        (typeof(mob_living_basic_seedling), "item_interaction"), // /mob/living/basic/seedling (tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:141)
         (typeof(mob_living_basic_revenant), "ex_act"), // /mob/living/basic/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:333)
         (typeof(mob_living_basic_revenant), "projectile_hit"), // /mob/living/basic/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:345)
         (typeof(mob_living_basic_revenant), "singularity_act"), // /mob/living/basic/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:339)

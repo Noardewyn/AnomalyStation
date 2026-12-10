@@ -177,7 +177,7 @@ proc	/	add_girder_wall_recipe	code/_globalvars/lists/girder_wall_recipes.dm:126	
 proc	/	add_image_to_client	code/__HELPERS/game.dm:83	image_to_remove,add_to	yes	full	global
 proc	/	add_image_to_clients	code/__HELPERS/game.dm:87	image_to_remove,show_to	yes	full	global
 proc	/	add_item_to_steal	code/game/gamemodes/objective_items.dm:3	source,type	yes	full	global
-proc	/	add_keybinding	code/_globalvars/lists/keybindings.dm:11	instance	no	-	global
+proc	/	add_keybinding	code/_globalvars/lists/keybindings.dm:11	instance	yes	full	global
 proc	/	add_leading	code/__HELPERS/text.dm:324	text,count,char	yes	full	global
 proc	/	add_lua_editor_variants	code/__HELPERS/_lists.dm:1236	values,variants,visited,path	yes	full	global
 proc	/	add_lua_return_value_variants	code/__HELPERS/_lists.dm:1286	values,variants	yes	full	global
@@ -880,7 +880,7 @@ proc	/	init_common_words_by_frequency	code/_globalvars/lists/languages.dm:40		ye
 proc	/	init_crafting_recipes	code/__HELPERS/global_lists.dm:14		yes	full	global
 proc	/	init_crafting_recipes_atoms	code/__HELPERS/global_lists.dm:104		yes	full	global
 proc	/	init_discountable_packs	code/_globalvars/lists/cargo.dm:14		yes	full	global
-proc	/	init_emote_keybinds	code/_globalvars/lists/keybindings.dm:22		no	-	global
+proc	/	init_emote_keybinds	code/_globalvars/lists/keybindings.dm:22		yes	full	global
 proc	/	init_emote_list	code/_globalvars/lists/mobs.dm:125		yes	full	global
 proc	/	init_feature_block_types	code/_globalvars/lists/mobs.dm:163		yes	full	global
 proc	/	init_gas_id_to_canister	code/_globalvars/lists/canisters.dm:5		yes	full	global
@@ -891,7 +891,7 @@ proc	/	init_holographic_window	code/_globalvars/rcd.dm:7		yes	full	global
 proc	/	init_hotspot_reactions	code/modules/atmospherics/environmental/LINDA_fire.dm:2		yes	full	global
 proc	/	init_ice_cream_flavours	code/datums/components/food/ice_cream_holder.dm:190		yes	full	global
 proc	/	init_identity_block_types	code/_globalvars/lists/mobs.dm:154		yes	full	global
-proc	/	init_keybindings	code/_globalvars/lists/keybindings.dm:2		yes	deferred	global
+proc	/	init_keybindings	code/_globalvars/lists/keybindings.dm:2		yes	full	global
 proc	/	init_language_holder_prototypes	code/modules/language/_language_holder.dm:343		yes	full	global
 proc	/	init_language_prototypes	code/_globalvars/lists/languages.dm:14		yes	full	global
 proc	/	init_language_types_by_name	code/_globalvars/lists/languages.dm:26		yes	full	global
@@ -1342,7 +1342,7 @@ proc	/	sanitize_hexcolor	code/__HELPERS/sanitize_values.dm:54	color,desired_form
 proc	/	sanitize_inlist	code/__HELPERS/sanitize_values.dm:27	value,List,default	yes	full	global
 proc	/	sanitize_integer	code/__HELPERS/sanitize_values.dm:2	number,min,max,default	yes	full	global
 proc	/	sanitize_islist	code/__HELPERS/sanitize_values.dm:21	value,default	yes	full	global
-proc	/	sanitize_keybindings	code/modules/client/preferences_savefile.dm:494	value	no	-	global
+proc	/	sanitize_keybindings	code/modules/client/preferences_savefile.dm:494	value	yes	full	global
 proc	/	sanitize_name	code/__HELPERS/text.dm:25	target,allow_numbers,cap_after_symbols	yes	full	global
 proc	/	sanitize_text	code/__HELPERS/sanitize_values.dm:16	text,default	yes	full	global
 proc	/	save_admin_backup	code/modules/admin/admin_ranks.dm:403		no	-	global
@@ -1505,7 +1505,7 @@ proc	/	tgui_Topic	code/modules/tgui/external.dm:198	href_list	no	-	global
 proc	/	tgui_alert	code/modules/tgui_input/alert.dm:13	user,message,title,buttons,timeout,autofocus,ui_state	yes	full	global
 proc	/	tgui_color_picker	code/modules/tgui_input/color.dm:11	user,message,title,default,timeout,autofocus	yes	full	global
 proc	/	tgui_input_checkboxes	code/modules/tgui_input/checkboxes.dm:13	user,message,title,items,min_checked,max_checked,timeout,ui_state	no	-	global
-proc	/	tgui_input_keycombo	code/modules/tgui_input/keycombo.dm:13	user,message,title,default,timeout,ui_state	no	-	global
+proc	/	tgui_input_keycombo	code/modules/tgui_input/keycombo.dm:13	user,message,title,default,timeout,ui_state	yes	full	global
 proc	/	tgui_input_list	code/modules/tgui_input/list.dm:13	user,message,title,items,default,timeout,ui_state	yes	full	global
 proc	/	tgui_input_number	code/modules/tgui_input/number.dm:18	user,message,title,default,max_value,min_value,timeout,round_value,ui_state	yes	full	global
 proc	/	tgui_input_text	code/modules/tgui_input/text.dm:18	user,message,title,default,max_length,multiline,encode,timeout,ui_state	yes	full	global
@@ -2021,8 +2021,8 @@ proc	/datum/controller/global_vars	InitGlobaldiscountable_packs	code/_globalvars
 proc	/datum/controller/global_vars	InitGlobalexports_list	code/_globalvars/lists/cargo.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpack_discount_odds	code/_globalvars/lists/cargo.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsupplypod_loading_bays	code/_globalvars/lists/cargo.dm:11		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobaldefault_hotkeys	code/_globalvars/lists/client.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalkeybindings_by_name	code/_globalvars/lists/client.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobaldefault_hotkeys	code/_globalvars/lists/client.dm:1		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalkeybindings_by_name	code/_globalvars/lists/client.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbackpacklist	code/_globalvars/lists/clothing.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsuit_sensor_mode_to_defines	code/_globalvars/lists/clothing.dm:14		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcontrast_colors	code/_globalvars/lists/color.dm:1		no	-	proc root
@@ -2961,7 +2961,7 @@ proc	/datum/controller/subsystem/ticker	TriggerRoundEndTgsEvent	code/__HELPERS/r
 proc	/datum/controller/subsystem/ticker	standard_reboot	code/__HELPERS/roundend.dm:304		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	build_roundend_report	code/__HELPERS/roundend.dm:314		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	survivor_report	code/__HELPERS/roundend.dm:341	popcount	yes	full	proc root
-proc	/datum/controller/subsystem/ticker	log_roundend_report	code/__HELPERS/roundend.dm:385		no	-	proc root
+proc	/datum/controller/subsystem/ticker	log_roundend_report	code/__HELPERS/roundend.dm:385		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	show_roundend_report	code/__HELPERS/roundend.dm:401	C,report_type	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	personal_report	code/__HELPERS/roundend.dm:423	C,popcount	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	display_report	code/__HELPERS/roundend.dm:450	popcount	yes	full	proc root
@@ -2972,7 +2972,7 @@ proc	/datum/controller/subsystem/ticker	award_service	code/__HELPERS/roundend.dm
 proc	/datum/controller/subsystem/ticker	medal_report	code/__HELPERS/roundend.dm:584		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	hardcore_random_report	code/__HELPERS/roundend.dm:594		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	antag_report	code/__HELPERS/roundend.dm:614		yes	full	proc root
-proc	/datum/controller/subsystem/ticker	give_show_report_button	code/__HELPERS/roundend.dm:672	C	no	-	proc root
+proc	/datum/controller/subsystem/ticker	give_show_report_button	code/__HELPERS/roundend.dm:672	C	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	cheevo_report	code/__HELPERS/roundend.dm:742		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	New	code/controllers/subsystem/ticker.dm:4		yes	full	proc
 proc	/datum/controller/subsystem/ticker	Initialize	code/controllers/subsystem/ticker.dm:79		yes	full	proc
@@ -5314,10 +5314,10 @@ proc	/datum/action	is_action_active	code/datums/actions/action.dm:439	current_bu
 proc	/datum/action	begin_creating_bind	code/datums/actions/action.dm:442	current_button,user	yes	full	proc root
 proc	/datum/action	keydown	code/datums/actions/action.dm:452	source,key,client,full_key	yes	full	proc root
 proc	/datum/action	set_key	code/datums/actions/action.dm:464	new_full_key	yes	full	proc root
-type	/datum/action/report	/datum/action	code/__HELPERS/roundend.dm:679	inert	datum_action_report	0	0
-proc	/datum/action/report	Trigger	code/__HELPERS/roundend.dm:683	clicker,trigger_flags	no	-	proc
-proc	/datum/action/report	IsAvailable	code/__HELPERS/roundend.dm:690	feedback	no	-	proc
-proc	/datum/action/report	Topic	code/__HELPERS/roundend.dm:693	href,href_list	no	-	proc
+type	/datum/action/report	/datum/action	code/__HELPERS/roundend.dm:679	live	datum_action_report	1	0
+proc	/datum/action/report	Trigger	code/__HELPERS/roundend.dm:683	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/report	IsAvailable	code/__HELPERS/roundend.dm:690	feedback	yes	full	proc
+proc	/datum/action/report	Topic	code/__HELPERS/roundend.dm:693	href,href_list	yes	full	proc
 type	/datum/action/innate	/datum/action	code/datums/actions/innate_action.dm:3	live	datum_action_innate	1	0
 proc	/datum/action/innate	Trigger	code/datums/actions/innate_action.dm:15	clicker,trigger_flags	yes	full	proc
 proc	/datum/action/innate	is_action_active	code/datums/actions/innate_action.dm:40	current_button	yes	full	proc
@@ -5815,14 +5815,14 @@ proc	/datum/action/cooldown	process	code/datums/actions/cooldown_action.dm:294		
 proc	/datum/action/cooldown	set_click_ability	code/datums/actions/cooldown_action.dm:305	on_who	yes	full	proc root
 proc	/datum/action/cooldown	unset_click_ability	code/datums/actions/cooldown_action.dm:321	on_who,refund_cooldown	yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown	/datum/action/cooldown	code/datums/actions/mobs/mobcooldown.dm:2	live	datum_action_cooldown_mob_cooldown	0	0
-type	/datum/action/cooldown/mob_cooldown/assume_form	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/assume_form.dm:4	inert	datum_action_cooldown_mob_cooldown_assume_form	0	0
-proc	/datum/action/cooldown/mob_cooldown/assume_form	Grant	code/datums/actions/mobs/assume_form.dm:22	grant_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/assume_form	Remove	code/datums/actions/mobs/assume_form.dm:26	remove_from	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/assume_form	Activate	code/datums/actions/mobs/assume_form.dm:31	target_atom	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/assume_form	can_assume_form	code/datums/actions/mobs/assume_form.dm:39	target_atom	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/assume_form	determine_intent	code/datums/actions/mobs/assume_form.dm:46	target_atom	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/assume_form	assume_appearances	code/datums/actions/mobs/assume_form.dm:57	target_atom	no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/assume_form	reset_appearances	code/datums/actions/mobs/assume_form.dm:70		no	-	proc root
+type	/datum/action/cooldown/mob_cooldown/assume_form	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/assume_form.dm:4	live	datum_action_cooldown_mob_cooldown_assume_form	1	0
+proc	/datum/action/cooldown/mob_cooldown/assume_form	Grant	code/datums/actions/mobs/assume_form.dm:22	grant_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/assume_form	Remove	code/datums/actions/mobs/assume_form.dm:26	remove_from	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/assume_form	Activate	code/datums/actions/mobs/assume_form.dm:31	target_atom	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/assume_form	can_assume_form	code/datums/actions/mobs/assume_form.dm:39	target_atom	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/assume_form	determine_intent	code/datums/actions/mobs/assume_form.dm:46	target_atom	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/assume_form	assume_appearances	code/datums/actions/mobs/assume_form.dm:57	target_atom	yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/assume_form	reset_appearances	code/datums/actions/mobs/assume_form.dm:70		yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown/blood_warp	/datum/action/cooldown/mob_cooldown	code/datums/actions/mobs/blood_warp.dm:2	live	datum_action_cooldown_mob_cooldown_blood_warp	1	0
 proc	/datum/action/cooldown/mob_cooldown/blood_warp	Activate	code/datums/actions/mobs/blood_warp.dm:14	target_atom	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/blood_warp	blood_warp	code/datums/actions/mobs/blood_warp.dm:21	target	yes	full	proc root
@@ -5966,11 +5966,11 @@ proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/kinetic_ac
 proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/kinetic_accelerator	attack_sequence	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_actions.dm:71	firer,target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/kinetic_accelerator	shoot_projectile	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_actions.dm:76	origin,target,set_angle,firer,projectile_spread,speed_multiplier,override_projectile_type,override_homing	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/kinetic_accelerator/long_burst	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/kinetic_accelerator	code/modules/mob/living/basic/boss/blood_drunk_miner/blood_drunk_actions.dm:81	live	datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_kinetic_accelerator_long_burst	0	0
-type	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire	code/modules/mob/living/basic/jungle/seedling/seedling.dm:224	inert	datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_seedling	0	0
-proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	Grant	code/modules/mob/living/basic/jungle/seedling/seedling.dm:239	grant_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	IsAvailable	code/modules/mob/living/basic/jungle/seedling/seedling.dm:245	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	Activate	code/modules/mob/living/basic/jungle/seedling/seedling.dm:258	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	attack_sequence	code/modules/mob/living/basic/jungle/seedling/seedling.dm:266	firer,target	no	-	proc
+type	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire	code/modules/mob/living/basic/jungle/seedling/seedling.dm:224	live	datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_seedling	1	0
+proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	Grant	code/modules/mob/living/basic/jungle/seedling/seedling.dm:239	grant_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	IsAvailable	code/modules/mob/living/basic/jungle/seedling/seedling.dm:245	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	Activate	code/modules/mob/living/basic/jungle/seedling/seedling.dm:258	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling	attack_sequence	code/modules/mob/living/basic/jungle/seedling/seedling.dm:266	firer,target	yes	full	proc
 type	/datum/action/cooldown/mob_cooldown/projectile_attack/spiral_shots	/datum/action/cooldown/mob_cooldown/projectile_attack	code/datums/actions/mobs/projectileattack.dm:123	live	datum_action_cooldown_mob_cooldown_projectile_attack_spiral_shots	1	0
 proc	/datum/action/cooldown/mob_cooldown/projectile_attack/spiral_shots	attack_sequence	code/datums/actions/mobs/projectileattack.dm:133	firer,target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/projectile_attack/spiral_shots	create_spiral_attack	code/datums/actions/mobs/projectileattack.dm:141	firer,target,negative	yes	full	proc root
@@ -6230,15 +6230,15 @@ proc	/datum/action/cooldown/mob_cooldown/blood_rain	fall_effect	code/modules/mob
 type	/datum/action/cooldown/mob_cooldown/belly_flop	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:192	live	datum_action_cooldown_mob_cooldown_belly_flop	1	0
 proc	/datum/action/cooldown/mob_cooldown/belly_flop	Activate	code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:199	target	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/belly_flop	flop_on_turf	code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:209	target,original_pixel_y	yes	full	proc root
-type	/datum/action/cooldown/mob_cooldown/secrete_acid	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:41	inert	datum_action_cooldown_mob_cooldown_secrete_acid	0	0
-proc	/datum/action/cooldown/mob_cooldown/secrete_acid	Activate	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:48	target_atom	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/secrete_acid	release_acid	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:54		no	-	proc root
-proc	/datum/action/cooldown/mob_cooldown/secrete_acid	deactivate_ability	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:63		no	-	proc root
-type	/datum/action/cooldown/mob_cooldown/solarbeam	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/jungle/seedling/seedling.dm:276	inert	datum_action_cooldown_mob_cooldown_solarbeam	0	0
-proc	/datum/action/cooldown/mob_cooldown/solarbeam	Grant	code/modules/mob/living/basic/jungle/seedling/seedling.dm:287	grant_to	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/solarbeam	IsAvailable	code/modules/mob/living/basic/jungle/seedling/seedling.dm:293	feedback	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/solarbeam	Activate	code/modules/mob/living/basic/jungle/seedling/seedling.dm:306	target	no	-	proc
-proc	/datum/action/cooldown/mob_cooldown/solarbeam	launch_beam	code/modules/mob/living/basic/jungle/seedling/seedling.dm:325	firer,target_turf	no	-	proc root
+type	/datum/action/cooldown/mob_cooldown/secrete_acid	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:41	live	datum_action_cooldown_mob_cooldown_secrete_acid	1	0
+proc	/datum/action/cooldown/mob_cooldown/secrete_acid	Activate	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:48	target_atom	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/secrete_acid	release_acid	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:54		yes	full	proc root
+proc	/datum/action/cooldown/mob_cooldown/secrete_acid	deactivate_ability	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:63		yes	full	proc root
+type	/datum/action/cooldown/mob_cooldown/solarbeam	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/jungle/seedling/seedling.dm:276	live	datum_action_cooldown_mob_cooldown_solarbeam	1	0
+proc	/datum/action/cooldown/mob_cooldown/solarbeam	Grant	code/modules/mob/living/basic/jungle/seedling/seedling.dm:287	grant_to	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/solarbeam	IsAvailable	code/modules/mob/living/basic/jungle/seedling/seedling.dm:293	feedback	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/solarbeam	Activate	code/modules/mob/living/basic/jungle/seedling/seedling.dm:306	target	yes	full	proc
+proc	/datum/action/cooldown/mob_cooldown/solarbeam	launch_beam	code/modules/mob/living/basic/jungle/seedling/seedling.dm:325	firer,target_turf	yes	full	proc root
 type	/datum/action/cooldown/mob_cooldown/resurface	/datum/action/cooldown/mob_cooldown	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:2	live	datum_action_cooldown_mob_cooldown_resurface	1	0
 proc	/datum/action/cooldown/mob_cooldown/resurface	Grant	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:12	granted_to	yes	full	proc
 proc	/datum/action/cooldown/mob_cooldown/resurface	Activate	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:16	target_atom	yes	full	proc
@@ -8703,7 +8703,7 @@ type	/datum/verb_metadata/mob/living/carbon/human	/datum/verb_metadata/mob/livin
 type	/datum/verb_metadata/mob/living/carbon/human/toggle_hotkey_verbs	/datum/verb_metadata/mob/living/carbon/human	code/_onclick/hud/human.dm:74	live	datum_verb_metadata_mob_living_carbon_human_toggle_hotkey_verbs	0	0
 type	/datum/verb_metadata/mob/living/suicide	/datum/verb_metadata/mob/living	code/modules/client/verbs/suicide.dm:4	live	datum_verb_metadata_mob_living_suicide	0	0
 type	/datum/verb_metadata/mob/living/ghost	/datum/verb_metadata/mob/living	code/modules/mob/dead/observer/observer.dm:307	live	datum_verb_metadata_mob_living_ghost	0	0
-type	/datum/verb_metadata/mob/living/pulled	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:532	live	datum_verb_metadata_mob_living_pulled	0	0
+type	/datum/verb_metadata/mob/living/pulled	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:532	live	datum_verb_metadata_mob_living_pulled	1	0
 type	/datum/verb_metadata/mob/living/succumb	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:557	live	datum_verb_metadata_mob_living_succumb	0	0
 type	/datum/verb_metadata/mob/living/mob_sleep	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:616	live	datum_verb_metadata_mob_living_mob_sleep	0	0
 type	/datum/verb_metadata/mob/living/navigate	/datum/verb_metadata/mob/living	code/modules/mob/living/navigation.dm:13	live	datum_verb_metadata_mob_living_navigate	0	0
@@ -8755,7 +8755,7 @@ type	/datum/verb_metadata/mob/dead/observer/open_spawners_menu	/datum/verb_metad
 type	/datum/verb_metadata/mob/dead/observer/open_minigames_menu	/datum/verb_metadata/mob/dead/observer	code/modules/mob/dead/observer/observer.dm:973	live	datum_verb_metadata_mob_dead_observer_open_minigames_menu	0	0
 type	/datum/verb_metadata/mob/quick_equip	/datum/verb_metadata/mob	code/modules/mob/inventory.dm:648	live	datum_verb_metadata_mob_quick_equip	0	0
 type	/datum/verb_metadata/mob/Cell	/datum/verb_metadata/mob	code/modules/mob/mob.dm:202	live	datum_verb_metadata_mob_Cell	0	0
-type	/datum/verb_metadata/mob/examinate	/datum/verb_metadata/mob	code/modules/mob/mob.dm:551	live	datum_verb_metadata_mob_examinate	0	0
+type	/datum/verb_metadata/mob/examinate	/datum/verb_metadata/mob	code/modules/mob/mob.dm:551	live	datum_verb_metadata_mob_examinate	1	0
 type	/datum/verb_metadata/mob/abandon_mob	/datum/verb_metadata/mob	code/modules/mob/mob.dm:814	live	datum_verb_metadata_mob_abandon_mob	0	0
 type	/datum/verb_metadata/mob/cancel_camera	/datum/verb_metadata/mob	code/modules/mob/mob.dm:880	live	datum_verb_metadata_mob_cancel_camera	0	0
 type	/datum/verb_metadata/mob/reset_ui_positions_for_mob	/datum/verb_metadata/mob	code/modules/mob/mob.dm:887	live	datum_verb_metadata_mob_reset_ui_positions_for_mob	0	0
@@ -8769,7 +8769,7 @@ type	/datum/verb_metadata/mob/eye/ghost	/datum/verb_metadata/mob/eye	code/module
 type	/datum/verb_metadata/mob/eye/imaginary_friend	/datum/verb_metadata/mob/eye	(implied by a subtype's path)	live	datum_verb_metadata_mob_eye_imaginary_friend	0	0
 type	/datum/verb_metadata/mob/eye/imaginary_friend/dream_projection	/datum/verb_metadata/mob/eye/imaginary_friend	(implied by a subtype's path)	live	datum_verb_metadata_mob_eye_imaginary_friend_dream_projection	0	0
 type	/datum/verb_metadata/mob/eye/imaginary_friend/dream_projection/stop_projection	/datum/verb_metadata/mob/eye/imaginary_friend/dream_projection	code/modules/religion/dreams/dream_projection.dm:171	live	datum_verb_metadata_mob_eye_imaginary_friend_dream_projection_stop_projection	0	0
-type	/datum/verb_metadata/mob/pointed	/datum/verb_metadata/mob	code/modules/point/point.dm:109	live	datum_verb_metadata_mob_pointed	0	0
+type	/datum/verb_metadata/mob/pointed	/datum/verb_metadata/mob	code/modules/point/point.dm:109	live	datum_verb_metadata_mob_pointed	1	0
 type	/datum/verb_metadata/client	/datum/verb_metadata	(implied by a subtype's path)	live	datum_verb_metadata_client	0	0
 type	/datum/verb_metadata/client/ClearCredits	/datum/verb_metadata/client	code/_onclick/hud/screen_objects/credits.dm:27	live	datum_verb_metadata_client_ClearCredits	0	0
 type	/datum/verb_metadata/client/handle_popup_close	/datum/verb_metadata/client	code/_onclick/hud/screen_objects/map_popups.dm:131	live	datum_verb_metadata_client_handle_popup_close	0	0
@@ -9653,10 +9653,10 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	equip_fugitive	code/c
 proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	equip_fugitive_leader	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:969	fugitive	no	-	proc root
 proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	check_spawn_hunters	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:979	remaining_time	no	-	proc root
 proc	/datum/dynamic_ruleset/midround/from_ghosts/fugitives	spawn_hunters	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:986		no	-	proc root
-type	/datum/dynamic_ruleset/midround/from_ghosts/morph	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1066	inert	datum_dynamic_ruleset_midround_from_ghosts_morph	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1077		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1080		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1083	candidate	no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/morph	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1066	live	datum_dynamic_ruleset_midround_from_ghosts_morph	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1077		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1080		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/morph	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1083	candidate	yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1088	inert	datum_dynamic_ruleset_midround_from_ghosts_slaughter_demon	0	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1100		no	-	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/slaughter_demon	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1103		no	-	proc
@@ -23235,10 +23235,10 @@ proc	/datum/pet_command/use_ability	retrieve_command_text	code/datums/components
 type	/datum/pet_command/use_ability/flop	/datum/pet_command/use_ability	code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:11	live	datum_pet_command_use_ability_flop	0	0
 type	/datum/pet_command/use_ability/bubble	/datum/pet_command/use_ability	code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:19	live	datum_pet_command_use_ability_bubble	1	0
 proc	/datum/pet_command/use_ability/bubble	retrieve_command_text	code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:26	living_pet,target	yes	full	proc
-type	/datum/pet_command/use_ability/solarbeam	/datum/pet_command/use_ability	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:20	inert	datum_pet_command_use_ability_solarbeam	0	0
-proc	/datum/pet_command/use_ability/solarbeam	retrieve_command_text	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:27	living_pet,target	no	-	proc
-type	/datum/pet_command/use_ability/rapidseeds	/datum/pet_command/use_ability	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:32	inert	datum_pet_command_use_ability_rapidseeds	0	0
-proc	/datum/pet_command/use_ability/rapidseeds	retrieve_command_text	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:39	living_pet,target	no	-	proc
+type	/datum/pet_command/use_ability/solarbeam	/datum/pet_command/use_ability	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:20	live	datum_pet_command_use_ability_solarbeam	1	0
+proc	/datum/pet_command/use_ability/solarbeam	retrieve_command_text	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:27	living_pet,target	yes	full	proc
+type	/datum/pet_command/use_ability/rapidseeds	/datum/pet_command/use_ability	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:32	live	datum_pet_command_use_ability_rapidseeds	1	0
+proc	/datum/pet_command/use_ability/rapidseeds	retrieve_command_text	code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:39	living_pet,target	yes	full	proc
 type	/datum/pet_command/use_ability/lob_charge	/datum/pet_command/use_ability	code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:265	live	datum_pet_command_use_ability_lob_charge	1	0
 proc	/datum/pet_command/use_ability/lob_charge	set_command_target	code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:274	parent,target	yes	full	proc
 type	/datum/pet_command/use_ability/lob_charge/shrimp	/datum/pet_command/use_ability/lob_charge	(implied by a subtype's path)	live	datum_pet_command_use_ability_lob_charge_shrimp	0	0
@@ -25892,59 +25892,59 @@ proc	/datum/keybinding	New	code/datums/keybinding/_keybindings.dm:14		yes	full	p
 proc	/datum/keybinding	down	code/datums/keybinding/_keybindings.dm:22	user,target,mousepos_x,mousepos_y	yes	full	proc root
 proc	/datum/keybinding	up	code/datums/keybinding/_keybindings.dm:26	user,target	yes	full	proc root
 proc	/datum/keybinding	can_use	code/datums/keybinding/_keybindings.dm:31	user	yes	full	proc root
-type	/datum/keybinding/admin	/datum/keybinding	code/datums/keybinding/admin.dm:2	inert	datum_keybinding_admin	0	0
-proc	/datum/keybinding/admin	can_use	code/datums/keybinding/admin.dm:5	user	no	-	proc
-type	/datum/keybinding/admin/admin_say	/datum/keybinding/admin	code/datums/keybinding/admin.dm:9	inert	datum_keybinding_admin_admin_say	0	0
-type	/datum/keybinding/admin/admin_ghost	/datum/keybinding/admin	code/datums/keybinding/admin.dm:16	inert	datum_keybinding_admin_admin_ghost	0	0
-proc	/datum/keybinding/admin/admin_ghost	down	code/datums/keybinding/admin.dm:22	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/jump_to_ghost	/datum/keybinding/admin	code/datums/keybinding/admin.dm:30	inert	datum_keybinding_admin_jump_to_ghost	0	0
-proc	/datum/keybinding/admin/jump_to_ghost	down	code/datums/keybinding/admin.dm:36	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/player_panel_new	/datum/keybinding/admin	code/datums/keybinding/admin.dm:44	inert	datum_keybinding_admin_player_panel_new	0	0
-proc	/datum/keybinding/admin/player_panel_new	down	code/datums/keybinding/admin.dm:50	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/toggle_buildmode_self	/datum/keybinding/admin	code/datums/keybinding/admin.dm:58	inert	datum_keybinding_admin_toggle_buildmode_self	0	0
-proc	/datum/keybinding/admin/toggle_buildmode_self	down	code/datums/keybinding/admin.dm:64	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/stealthmode	/datum/keybinding/admin	code/datums/keybinding/admin.dm:72	inert	datum_keybinding_admin_stealthmode	0	0
-proc	/datum/keybinding/admin/stealthmode	down	code/datums/keybinding/admin.dm:78	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/invisimin	/datum/keybinding/admin	code/datums/keybinding/admin.dm:86	inert	datum_keybinding_admin_invisimin	0	0
-proc	/datum/keybinding/admin/invisimin	down	code/datums/keybinding/admin.dm:92	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/deadsay	/datum/keybinding/admin	code/datums/keybinding/admin.dm:100	inert	datum_keybinding_admin_deadsay	0	0
-proc	/datum/keybinding/admin/deadsay	down	code/datums/keybinding/admin.dm:106	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/deadmin	/datum/keybinding/admin	code/datums/keybinding/admin.dm:114	inert	datum_keybinding_admin_deadmin	0	0
-proc	/datum/keybinding/admin/deadmin	down	code/datums/keybinding/admin.dm:120	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/readmin	/datum/keybinding/admin	code/datums/keybinding/admin.dm:128	inert	datum_keybinding_admin_readmin	0	0
-proc	/datum/keybinding/admin/readmin	down	code/datums/keybinding/admin.dm:134	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/view_tags	/datum/keybinding/admin	code/datums/keybinding/admin.dm:142	inert	datum_keybinding_admin_view_tags	0	0
-proc	/datum/keybinding/admin/view_tags	down	code/datums/keybinding/admin.dm:148	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/admin/admin_verb_panel	/datum/keybinding/admin	code/datums/keybinding/admin.dm:156	inert	datum_keybinding_admin_admin_verb_panel	0	0
-proc	/datum/keybinding/admin/admin_verb_panel	down	code/datums/keybinding/admin.dm:162	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/artificial_intelligence	/datum/keybinding	code/datums/keybinding/artificial_intelligence.dm:2	inert	datum_keybinding_artificial_intelligence	0	0
-proc	/datum/keybinding/artificial_intelligence	can_use	code/datums/keybinding/artificial_intelligence.dm:5	user	no	-	proc
-type	/datum/keybinding/artificial_intelligence/reconnect	/datum/keybinding/artificial_intelligence	code/datums/keybinding/artificial_intelligence.dm:9	inert	datum_keybinding_artificial_intelligence_reconnect	0	0
-proc	/datum/keybinding/artificial_intelligence/reconnect	down	code/datums/keybinding/artificial_intelligence.dm:15	user,target,mousepos_x,mousepos_y	no	-	proc
+type	/datum/keybinding/admin	/datum/keybinding	code/datums/keybinding/admin.dm:2	live	datum_keybinding_admin	1	0
+proc	/datum/keybinding/admin	can_use	code/datums/keybinding/admin.dm:5	user	yes	full	proc
+type	/datum/keybinding/admin/admin_say	/datum/keybinding/admin	code/datums/keybinding/admin.dm:9	live	datum_keybinding_admin_admin_say	0	0
+type	/datum/keybinding/admin/admin_ghost	/datum/keybinding/admin	code/datums/keybinding/admin.dm:16	live	datum_keybinding_admin_admin_ghost	1	0
+proc	/datum/keybinding/admin/admin_ghost	down	code/datums/keybinding/admin.dm:22	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/jump_to_ghost	/datum/keybinding/admin	code/datums/keybinding/admin.dm:30	live	datum_keybinding_admin_jump_to_ghost	1	0
+proc	/datum/keybinding/admin/jump_to_ghost	down	code/datums/keybinding/admin.dm:36	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/player_panel_new	/datum/keybinding/admin	code/datums/keybinding/admin.dm:44	live	datum_keybinding_admin_player_panel_new	1	0
+proc	/datum/keybinding/admin/player_panel_new	down	code/datums/keybinding/admin.dm:50	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/toggle_buildmode_self	/datum/keybinding/admin	code/datums/keybinding/admin.dm:58	live	datum_keybinding_admin_toggle_buildmode_self	1	0
+proc	/datum/keybinding/admin/toggle_buildmode_self	down	code/datums/keybinding/admin.dm:64	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/stealthmode	/datum/keybinding/admin	code/datums/keybinding/admin.dm:72	live	datum_keybinding_admin_stealthmode	1	0
+proc	/datum/keybinding/admin/stealthmode	down	code/datums/keybinding/admin.dm:78	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/invisimin	/datum/keybinding/admin	code/datums/keybinding/admin.dm:86	live	datum_keybinding_admin_invisimin	1	0
+proc	/datum/keybinding/admin/invisimin	down	code/datums/keybinding/admin.dm:92	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/deadsay	/datum/keybinding/admin	code/datums/keybinding/admin.dm:100	live	datum_keybinding_admin_deadsay	1	0
+proc	/datum/keybinding/admin/deadsay	down	code/datums/keybinding/admin.dm:106	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/deadmin	/datum/keybinding/admin	code/datums/keybinding/admin.dm:114	live	datum_keybinding_admin_deadmin	1	0
+proc	/datum/keybinding/admin/deadmin	down	code/datums/keybinding/admin.dm:120	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/readmin	/datum/keybinding/admin	code/datums/keybinding/admin.dm:128	live	datum_keybinding_admin_readmin	1	0
+proc	/datum/keybinding/admin/readmin	down	code/datums/keybinding/admin.dm:134	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/view_tags	/datum/keybinding/admin	code/datums/keybinding/admin.dm:142	live	datum_keybinding_admin_view_tags	1	0
+proc	/datum/keybinding/admin/view_tags	down	code/datums/keybinding/admin.dm:148	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/admin/admin_verb_panel	/datum/keybinding/admin	code/datums/keybinding/admin.dm:156	live	datum_keybinding_admin_admin_verb_panel	1	0
+proc	/datum/keybinding/admin/admin_verb_panel	down	code/datums/keybinding/admin.dm:162	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/artificial_intelligence	/datum/keybinding	code/datums/keybinding/artificial_intelligence.dm:2	live	datum_keybinding_artificial_intelligence	1	0
+proc	/datum/keybinding/artificial_intelligence	can_use	code/datums/keybinding/artificial_intelligence.dm:5	user	yes	full	proc
+type	/datum/keybinding/artificial_intelligence/reconnect	/datum/keybinding/artificial_intelligence	code/datums/keybinding/artificial_intelligence.dm:9	live	datum_keybinding_artificial_intelligence_reconnect	1	0
+proc	/datum/keybinding/artificial_intelligence/reconnect	down	code/datums/keybinding/artificial_intelligence.dm:15	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/client	/datum/keybinding	code/datums/keybinding/client.dm:2	live	datum_keybinding_client	0	0
-type	/datum/keybinding/client/admin_help	/datum/keybinding/client	code/datums/keybinding/client.dm:7	inert	datum_keybinding_client_admin_help	0	0
-proc	/datum/keybinding/client/admin_help	down	code/datums/keybinding/client.dm:13	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/screenshot	/datum/keybinding/client	code/datums/keybinding/client.dm:22	inert	datum_keybinding_client_screenshot	0	0
-proc	/datum/keybinding/client/screenshot	down	code/datums/keybinding/client.dm:29	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/screenshot_loc	/datum/keybinding/client	code/datums/keybinding/client.dm:39	inert	datum_keybinding_client_screenshot_loc	0	0
-proc	/datum/keybinding/client/screenshot_loc	down	code/datums/keybinding/client.dm:46	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/toggle_fullscreen	/datum/keybinding/client	code/datums/keybinding/client.dm:55	inert	datum_keybinding_client_toggle_fullscreen	0	0
-proc	/datum/keybinding/client/toggle_fullscreen	down	code/datums/keybinding/client.dm:61	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/minimal_hud	/datum/keybinding/client	code/datums/keybinding/client.dm:69	inert	datum_keybinding_client_minimal_hud	0	0
-proc	/datum/keybinding/client/minimal_hud	down	code/datums/keybinding/client.dm:75	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/close_every_ui	/datum/keybinding/client	code/datums/keybinding/client.dm:89	inert	datum_keybinding_client_close_every_ui	0	0
-proc	/datum/keybinding/client/close_every_ui	down	code/datums/keybinding/client.dm:95	user,target,mousepos_x,mousepos_y	no	-	proc
+type	/datum/keybinding/client/admin_help	/datum/keybinding/client	code/datums/keybinding/client.dm:7	live	datum_keybinding_client_admin_help	1	0
+proc	/datum/keybinding/client/admin_help	down	code/datums/keybinding/client.dm:13	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/screenshot	/datum/keybinding/client	code/datums/keybinding/client.dm:22	live	datum_keybinding_client_screenshot	1	0
+proc	/datum/keybinding/client/screenshot	down	code/datums/keybinding/client.dm:29	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/screenshot_loc	/datum/keybinding/client	code/datums/keybinding/client.dm:39	live	datum_keybinding_client_screenshot_loc	1	0
+proc	/datum/keybinding/client/screenshot_loc	down	code/datums/keybinding/client.dm:46	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/toggle_fullscreen	/datum/keybinding/client	code/datums/keybinding/client.dm:55	live	datum_keybinding_client_toggle_fullscreen	1	0
+proc	/datum/keybinding/client/toggle_fullscreen	down	code/datums/keybinding/client.dm:61	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/minimal_hud	/datum/keybinding/client	code/datums/keybinding/client.dm:69	live	datum_keybinding_client_minimal_hud	1	0
+proc	/datum/keybinding/client/minimal_hud	down	code/datums/keybinding/client.dm:75	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/close_every_ui	/datum/keybinding/client	code/datums/keybinding/client.dm:89	live	datum_keybinding_client_close_every_ui	1	0
+proc	/datum/keybinding/client/close_every_ui	down	code/datums/keybinding/client.dm:95	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/client/communication	/datum/keybinding/client	code/datums/keybinding/communication.dm:2	live	datum_keybinding_client_communication	0	0
-type	/datum/keybinding/client/communication/say	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:5	inert	datum_keybinding_client_communication_say	0	0
-proc	/datum/keybinding/client/communication/say	down	code/datums/keybinding/communication.dm:10	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/communication/radio	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:22	inert	datum_keybinding_client_communication_radio	0	0
-proc	/datum/keybinding/client/communication/radio	down	code/datums/keybinding/communication.dm:27	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/communication/ooc	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:39	inert	datum_keybinding_client_communication_ooc	0	0
-proc	/datum/keybinding/client/communication/ooc	down	code/datums/keybinding/communication.dm:44	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/communication/me	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:56	inert	datum_keybinding_client_communication_me	0	0
-proc	/datum/keybinding/client/communication/me	down	code/datums/keybinding/communication.dm:61	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/client/communication/pray	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:73	inert	datum_keybinding_client_communication_pray	0	0
-proc	/datum/keybinding/client/communication/pray	down	code/datums/keybinding/communication.dm:79	user,target,mousepos_x,mousepos_y	no	-	proc
+type	/datum/keybinding/client/communication/say	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:5	live	datum_keybinding_client_communication_say	1	0
+proc	/datum/keybinding/client/communication/say	down	code/datums/keybinding/communication.dm:10	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/communication/radio	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:22	live	datum_keybinding_client_communication_radio	1	0
+proc	/datum/keybinding/client/communication/radio	down	code/datums/keybinding/communication.dm:27	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/communication/ooc	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:39	live	datum_keybinding_client_communication_ooc	1	0
+proc	/datum/keybinding/client/communication/ooc	down	code/datums/keybinding/communication.dm:44	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/communication/me	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:56	live	datum_keybinding_client_communication_me	1	0
+proc	/datum/keybinding/client/communication/me	down	code/datums/keybinding/communication.dm:61	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/client/communication/pray	/datum/keybinding/client/communication	code/datums/keybinding/communication.dm:73	live	datum_keybinding_client_communication_pray	1	0
+proc	/datum/keybinding/client/communication/pray	down	code/datums/keybinding/communication.dm:79	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/emote	/datum/keybinding	code/datums/keybinding/emote.dm:2	live	datum_keybinding_emote	1	0
 proc	/datum/keybinding/emote	link_to_emote	code/datums/keybinding/emote.dm:7	faketype	yes	full	proc root
 proc	/datum/keybinding/emote	down	code/datums/keybinding/emote.dm:14	user,target,mousepos_x,mousepos_y	yes	full	proc
@@ -25952,31 +25952,31 @@ type	/datum/keybinding/human	/datum/keybinding	code/datums/keybinding/human.dm:2
 proc	/datum/keybinding/human	can_use	code/datums/keybinding/human.dm:5	user	yes	full	proc
 type	/datum/keybinding/human/quick_equip	/datum/keybinding/human	code/datums/keybinding/human.dm:9	live	datum_keybinding_human_quick_equip	1	0
 proc	/datum/keybinding/human/quick_equip	down	code/datums/keybinding/human.dm:15	user,target,mousepos_x,mousepos_y	yes	full	proc
-type	/datum/keybinding/human/quick_equip_belt	/datum/keybinding/human	code/datums/keybinding/human.dm:24	inert	datum_keybinding_human_quick_equip_belt	0	0
-proc	/datum/keybinding/human/quick_equip_belt	down	code/datums/keybinding/human.dm:34	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/human/quick_equip_belt/quick_equip_bag	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:43	inert	datum_keybinding_human_quick_equip_belt_quick_equip_bag	0	0
-type	/datum/keybinding/human/quick_equip_belt/quick_equip_suit_storage	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:52	inert	datum_keybinding_human_quick_equip_belt_quick_equip_suit_storage	0	0
-type	/datum/keybinding/human/quick_equip_belt/quick_equip_lpocket	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:61	inert	datum_keybinding_human_quick_equip_belt_quick_equip_lpocket	0	0
-type	/datum/keybinding/human/quick_equip_belt/quick_equip_rpocket	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:70	inert	datum_keybinding_human_quick_equip_belt_quick_equip_rpocket	0	0
+type	/datum/keybinding/human/quick_equip_belt	/datum/keybinding/human	code/datums/keybinding/human.dm:24	live	datum_keybinding_human_quick_equip_belt	1	0
+proc	/datum/keybinding/human/quick_equip_belt	down	code/datums/keybinding/human.dm:34	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/human/quick_equip_belt/quick_equip_bag	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:43	live	datum_keybinding_human_quick_equip_belt_quick_equip_bag	0	0
+type	/datum/keybinding/human/quick_equip_belt/quick_equip_suit_storage	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:52	live	datum_keybinding_human_quick_equip_belt_quick_equip_suit_storage	0	0
+type	/datum/keybinding/human/quick_equip_belt/quick_equip_lpocket	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:61	live	datum_keybinding_human_quick_equip_belt_quick_equip_lpocket	0	0
+type	/datum/keybinding/human/quick_equip_belt/quick_equip_rpocket	/datum/keybinding/human/quick_equip_belt	code/datums/keybinding/human.dm:70	live	datum_keybinding_human_quick_equip_belt_quick_equip_rpocket	0	0
 type	/datum/keybinding/living	/datum/keybinding	code/datums/keybinding/living.dm:2	base	datum_keybinding_living	1	0
 proc	/datum/keybinding/living	can_use	code/datums/keybinding/living.dm:5	user	yes	full	proc
 type	/datum/keybinding/living/resist	/datum/keybinding/living	code/datums/keybinding/living.dm:9	live	datum_keybinding_living_resist	1	0
 proc	/datum/keybinding/living/resist	down	code/datums/keybinding/living.dm:15	user,target,mousepos_x,mousepos_y	yes	full	proc
 proc	/datum/keybinding/living/resist	up	code/datums/keybinding/living.dm:25	user,target	yes	full	proc
-type	/datum/keybinding/living/look_up	/datum/keybinding/living	code/datums/keybinding/living.dm:34	inert	datum_keybinding_living_look_up	0	0
-proc	/datum/keybinding/living/look_up	down	code/datums/keybinding/living.dm:40	user,target,mousepos_x,mousepos_y	no	-	proc
-proc	/datum/keybinding/living/look_up	up	code/datums/keybinding/living.dm:48	user,target	no	-	proc
-type	/datum/keybinding/living/look_down	/datum/keybinding/living	code/datums/keybinding/living.dm:55	inert	datum_keybinding_living_look_down	0	0
-proc	/datum/keybinding/living/look_down	down	code/datums/keybinding/living.dm:61	user,target,mousepos_x,mousepos_y	no	-	proc
-proc	/datum/keybinding/living/look_down	up	code/datums/keybinding/living.dm:69	user,target	no	-	proc
+type	/datum/keybinding/living/look_up	/datum/keybinding/living	code/datums/keybinding/living.dm:34	live	datum_keybinding_living_look_up	1	0
+proc	/datum/keybinding/living/look_up	down	code/datums/keybinding/living.dm:40	user,target,mousepos_x,mousepos_y	yes	full	proc
+proc	/datum/keybinding/living/look_up	up	code/datums/keybinding/living.dm:48	user,target	yes	full	proc
+type	/datum/keybinding/living/look_down	/datum/keybinding/living	code/datums/keybinding/living.dm:55	live	datum_keybinding_living_look_down	1	0
+proc	/datum/keybinding/living/look_down	down	code/datums/keybinding/living.dm:61	user,target,mousepos_x,mousepos_y	yes	full	proc
+proc	/datum/keybinding/living/look_down	up	code/datums/keybinding/living.dm:69	user,target	yes	full	proc
 type	/datum/keybinding/living/rest	/datum/keybinding/living	code/datums/keybinding/living.dm:76	base	datum_keybinding_living_rest	1	0
 proc	/datum/keybinding/living/rest	down	code/datums/keybinding/living.dm:82	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/living/toggle_combat_mode	/datum/keybinding/living	code/datums/keybinding/living.dm:91	base	datum_keybinding_living_toggle_combat_mode	1	0
 proc	/datum/keybinding/living/toggle_combat_mode	down	code/datums/keybinding/living.dm:98	user,target,mousepos_x,mousepos_y	yes	full	proc
-type	/datum/keybinding/living/enable_combat_mode	/datum/keybinding/living	code/datums/keybinding/living.dm:106	inert	datum_keybinding_living_enable_combat_mode	0	0
-proc	/datum/keybinding/living/enable_combat_mode	down	code/datums/keybinding/living.dm:112	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/living/disable_combat_mode	/datum/keybinding/living	code/datums/keybinding/living.dm:120	inert	datum_keybinding_living_disable_combat_mode	0	0
-proc	/datum/keybinding/living/disable_combat_mode	down	code/datums/keybinding/living.dm:126	user,target,mousepos_x,mousepos_y	no	-	proc
+type	/datum/keybinding/living/enable_combat_mode	/datum/keybinding/living	code/datums/keybinding/living.dm:106	live	datum_keybinding_living_enable_combat_mode	1	0
+proc	/datum/keybinding/living/enable_combat_mode	down	code/datums/keybinding/living.dm:112	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/living/disable_combat_mode	/datum/keybinding/living	code/datums/keybinding/living.dm:120	live	datum_keybinding_living_disable_combat_mode	1	0
+proc	/datum/keybinding/living/disable_combat_mode	down	code/datums/keybinding/living.dm:126	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/living/toggle_move_intent	/datum/keybinding/living	code/datums/keybinding/living.dm:134	base	datum_keybinding_living_toggle_move_intent	1	0
 proc	/datum/keybinding/living/toggle_move_intent	down	code/datums/keybinding/living.dm:140	user,target,mousepos_x,mousepos_y	yes	full	proc
 proc	/datum/keybinding/living/toggle_move_intent	up	code/datums/keybinding/living.dm:148	user,target	yes	full	proc
@@ -25991,8 +25991,8 @@ type	/datum/keybinding/living/give	/datum/keybinding/living	code/datums/keybindi
 proc	/datum/keybinding/living/give	can_use	code/datums/keybinding/living.dm:212	user	yes	full	proc
 proc	/datum/keybinding/living/give	down	code/datums/keybinding/living.dm:227	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/living/view_pet_data	/datum/keybinding/living	code/datums/keybinding/living.dm:240	live	datum_keybinding_living_view_pet_data	0	0
-type	/datum/keybinding/living/cancel_interactions	/datum/keybinding/living	code/datums/keybinding/living.dm:247	inert	datum_keybinding_living_cancel_interactions	0	0
-proc	/datum/keybinding/living/cancel_interactions	down	code/datums/keybinding/living.dm:253	user,target,mousepos_x,mousepos_y	no	-	proc
+type	/datum/keybinding/living/cancel_interactions	/datum/keybinding/living	code/datums/keybinding/living.dm:247	live	datum_keybinding_living_cancel_interactions	1	0
+proc	/datum/keybinding/living/cancel_interactions	down	code/datums/keybinding/living.dm:253	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/mob	/datum/keybinding	code/datums/keybinding/mob.dm:2	live	datum_keybinding_mob	0	0
 type	/datum/keybinding/mob/stop_pulling	/datum/keybinding/mob	code/datums/keybinding/mob.dm:6	live	datum_keybinding_mob_stop_pulling	1	0
 proc	/datum/keybinding/mob/stop_pulling	down	code/datums/keybinding/mob.dm:12	user,target,mousepos_x,mousepos_y	yes	full	proc
@@ -26006,23 +26006,23 @@ type	/datum/keybinding/mob/activate_inhand	/datum/keybinding/mob	code/datums/key
 proc	/datum/keybinding/mob/activate_inhand	down	code/datums/keybinding/mob.dm:75	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/mob/drop_item	/datum/keybinding/mob	code/datums/keybinding/mob.dm:84	live	datum_keybinding_mob_drop_item	1	0
 proc	/datum/keybinding/mob/drop_item	down	code/datums/keybinding/mob.dm:90	user,target,mousepos_x,mousepos_y	yes	full	proc
-type	/datum/keybinding/mob/drop_item_specific	/datum/keybinding/mob	code/datums/keybinding/mob.dm:105	inert	datum_keybinding_mob_drop_item_specific	0	0
-proc	/datum/keybinding/mob/drop_item_specific	down	code/datums/keybinding/mob.dm:111	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/mob/target	/datum/keybinding/mob	code/datums/keybinding/mob.dm:129	inert	datum_keybinding_mob_target	0	0
-proc	/datum/keybinding/mob/target	down	code/datums/keybinding/mob.dm:129	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/mob/target/head_cycle	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:162	inert	datum_keybinding_mob_target_head_cycle	0	0
-type	/datum/keybinding/mob/target/head	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:169	inert	datum_keybinding_mob_target_head	0	0
-type	/datum/keybinding/mob/target/eyes	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:176	inert	datum_keybinding_mob_target_eyes	0	0
-type	/datum/keybinding/mob/target/mouth	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:183	inert	datum_keybinding_mob_target_mouth	0	0
-type	/datum/keybinding/mob/target/r_arm	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:190	inert	datum_keybinding_mob_target_r_arm	0	0
-type	/datum/keybinding/mob/target/body_chest	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:197	inert	datum_keybinding_mob_target_body_chest	0	0
-type	/datum/keybinding/mob/target/left_arm	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:204	inert	datum_keybinding_mob_target_left_arm	0	0
-type	/datum/keybinding/mob/target/right_leg	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:211	inert	datum_keybinding_mob_target_right_leg	0	0
-type	/datum/keybinding/mob/target/body_groin	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:218	inert	datum_keybinding_mob_target_body_groin	0	0
-type	/datum/keybinding/mob/target/left_leg	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:225	inert	datum_keybinding_mob_target_left_leg	0	0
-type	/datum/keybinding/mob/prevent_movement	/datum/keybinding/mob	code/datums/keybinding/mob.dm:232	inert	datum_keybinding_mob_prevent_movement	0	0
-proc	/datum/keybinding/mob/prevent_movement	down	code/datums/keybinding/mob.dm:238	user,target,mousepos_x,mousepos_y	no	-	proc
-proc	/datum/keybinding/mob/prevent_movement	up	code/datums/keybinding/mob.dm:244	user,target	no	-	proc
+type	/datum/keybinding/mob/drop_item_specific	/datum/keybinding/mob	code/datums/keybinding/mob.dm:105	live	datum_keybinding_mob_drop_item_specific	1	0
+proc	/datum/keybinding/mob/drop_item_specific	down	code/datums/keybinding/mob.dm:111	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/mob/target	/datum/keybinding/mob	code/datums/keybinding/mob.dm:129	live	datum_keybinding_mob_target	1	0
+proc	/datum/keybinding/mob/target	down	code/datums/keybinding/mob.dm:129	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/mob/target/head_cycle	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:162	live	datum_keybinding_mob_target_head_cycle	0	0
+type	/datum/keybinding/mob/target/head	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:169	live	datum_keybinding_mob_target_head	0	0
+type	/datum/keybinding/mob/target/eyes	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:176	live	datum_keybinding_mob_target_eyes	0	0
+type	/datum/keybinding/mob/target/mouth	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:183	live	datum_keybinding_mob_target_mouth	0	0
+type	/datum/keybinding/mob/target/r_arm	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:190	live	datum_keybinding_mob_target_r_arm	0	0
+type	/datum/keybinding/mob/target/body_chest	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:197	live	datum_keybinding_mob_target_body_chest	0	0
+type	/datum/keybinding/mob/target/left_arm	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:204	live	datum_keybinding_mob_target_left_arm	0	0
+type	/datum/keybinding/mob/target/right_leg	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:211	live	datum_keybinding_mob_target_right_leg	0	0
+type	/datum/keybinding/mob/target/body_groin	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:218	live	datum_keybinding_mob_target_body_groin	0	0
+type	/datum/keybinding/mob/target/left_leg	/datum/keybinding/mob/target	code/datums/keybinding/mob.dm:225	live	datum_keybinding_mob_target_left_leg	0	0
+type	/datum/keybinding/mob/prevent_movement	/datum/keybinding/mob	code/datums/keybinding/mob.dm:232	live	datum_keybinding_mob_prevent_movement	1	0
+proc	/datum/keybinding/mob/prevent_movement	down	code/datums/keybinding/mob.dm:238	user,target,mousepos_x,mousepos_y	yes	full	proc
+proc	/datum/keybinding/mob/prevent_movement	up	code/datums/keybinding/mob.dm:244	user,target	yes	full	proc
 type	/datum/keybinding/movement	/datum/keybinding	code/datums/keybinding/movement.dm:2	live	datum_keybinding_movement	0	0
 type	/datum/keybinding/movement/north	/datum/keybinding/movement	code/datums/keybinding/movement.dm:6	live	datum_keybinding_movement_north	0	0
 type	/datum/keybinding/movement/south	/datum/keybinding/movement	code/datums/keybinding/movement.dm:13	live	datum_keybinding_movement_south	0	0
@@ -26032,18 +26032,18 @@ type	/datum/keybinding/movement/zlevel_upwards	/datum/keybinding/movement	code/d
 proc	/datum/keybinding/movement/zlevel_upwards	down	code/datums/keybinding/movement.dm:40	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/keybinding/movement/zlevel_downwards	/datum/keybinding/movement	code/datums/keybinding/movement.dm:48	live	datum_keybinding_movement_zlevel_downwards	1	0
 proc	/datum/keybinding/movement/zlevel_downwards	down	code/datums/keybinding/movement.dm:54	user,target,mousepos_x,mousepos_y	yes	full	proc
-type	/datum/keybinding/robot	/datum/keybinding	code/datums/keybinding/robot.dm:2	inert	datum_keybinding_robot	0	0
-proc	/datum/keybinding/robot	can_use	code/datums/keybinding/robot.dm:5	user	no	-	proc
-type	/datum/keybinding/robot/moduleone	/datum/keybinding/robot	code/datums/keybinding/robot.dm:9	inert	datum_keybinding_robot_moduleone	0	0
-proc	/datum/keybinding/robot/moduleone	down	code/datums/keybinding/robot.dm:15	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/robot/moduletwo	/datum/keybinding/robot	code/datums/keybinding/robot.dm:24	inert	datum_keybinding_robot_moduletwo	0	0
-proc	/datum/keybinding/robot/moduletwo	down	code/datums/keybinding/robot.dm:30	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/robot/modulethree	/datum/keybinding/robot	code/datums/keybinding/robot.dm:39	inert	datum_keybinding_robot_modulethree	0	0
-proc	/datum/keybinding/robot/modulethree	down	code/datums/keybinding/robot.dm:45	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/robot/unequip_module	/datum/keybinding/robot	code/datums/keybinding/robot.dm:54	inert	datum_keybinding_robot_unequip_module	0	0
-proc	/datum/keybinding/robot/unequip_module	down	code/datums/keybinding/robot.dm:60	user,target,mousepos_x,mousepos_y	no	-	proc
-type	/datum/keybinding/robot/undeploy	/datum/keybinding/robot	code/datums/keybinding/robot.dm:69	inert	datum_keybinding_robot_undeploy	0	0
-proc	/datum/keybinding/robot/undeploy	down	code/datums/keybinding/robot.dm:76	user,target,mousepos_x,mousepos_y	no	-	proc
+type	/datum/keybinding/robot	/datum/keybinding	code/datums/keybinding/robot.dm:2	live	datum_keybinding_robot	1	0
+proc	/datum/keybinding/robot	can_use	code/datums/keybinding/robot.dm:5	user	yes	full	proc
+type	/datum/keybinding/robot/moduleone	/datum/keybinding/robot	code/datums/keybinding/robot.dm:9	live	datum_keybinding_robot_moduleone	1	0
+proc	/datum/keybinding/robot/moduleone	down	code/datums/keybinding/robot.dm:15	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/robot/moduletwo	/datum/keybinding/robot	code/datums/keybinding/robot.dm:24	live	datum_keybinding_robot_moduletwo	1	0
+proc	/datum/keybinding/robot/moduletwo	down	code/datums/keybinding/robot.dm:30	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/robot/modulethree	/datum/keybinding/robot	code/datums/keybinding/robot.dm:39	live	datum_keybinding_robot_modulethree	1	0
+proc	/datum/keybinding/robot/modulethree	down	code/datums/keybinding/robot.dm:45	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/robot/unequip_module	/datum/keybinding/robot	code/datums/keybinding/robot.dm:54	live	datum_keybinding_robot_unequip_module	1	0
+proc	/datum/keybinding/robot/unequip_module	down	code/datums/keybinding/robot.dm:60	user,target,mousepos_x,mousepos_y	yes	full	proc
+type	/datum/keybinding/robot/undeploy	/datum/keybinding/robot	code/datums/keybinding/robot.dm:69	live	datum_keybinding_robot_undeploy	1	0
+proc	/datum/keybinding/robot/undeploy	down	code/datums/keybinding/robot.dm:76	user,target,mousepos_x,mousepos_y	yes	full	proc
 type	/datum/map_generator	/datum	code/modules/procedural_mapping/mapGenerator.dm:6	base	datum_map_generator	1	0
 proc	/datum/map_generator	New	code/modules/procedural_mapping/mapGenerator.dm:13		yes	full	proc
 proc	/datum/map_generator	Destroy	code/modules/procedural_mapping/mapGenerator.dm:19	force	yes	full	proc
@@ -28028,7 +28028,7 @@ proc	/datum/preference/choiced/tgui_layout	init_possible_values	code/modules/cli
 proc	/datum/preference/choiced/tgui_layout	create_default_value	code/modules/client/preferences/tgui.dm:41		yes	full	proc
 proc	/datum/preference/choiced/tgui_layout	apply_to_client	code/modules/client/preferences/tgui.dm:44	client,value	yes	full	proc
 proc	/datum/preference/choiced/tgui_layout	create_default_value	code/modules/client/preferences/tgui.dm:52		yes	full	proc
-type	/datum/preference/choiced/tgui_layout/smartfridge	/datum/preference/choiced/tgui_layout	code/modules/client/preferences/tgui.dm:50	live	datum_preference_choiced_tgui_layout_smartfridge	0	0
+type	/datum/preference/choiced/tgui_layout/smartfridge	/datum/preference/choiced/tgui_layout	code/modules/client/preferences/tgui.dm:50	live	datum_preference_choiced_tgui_layout_smartfridge	1	0
 type	/datum/preference/choiced/trans_prosthetic	/datum/preference/choiced	code/modules/client/preferences/trans_prosthetic.dm:2	live	datum_preference_choiced_trans_prosthetic	1	0
 proc	/datum/preference/choiced/trans_prosthetic	create_default_value	code/modules/client/preferences/trans_prosthetic.dm:6		yes	full	proc
 proc	/datum/preference/choiced/trans_prosthetic	init_possible_values	code/modules/client/preferences/trans_prosthetic.dm:9		yes	full	proc
@@ -28147,8 +28147,8 @@ proc	/datum/preference/numeric	serialize	code/modules/client/preferences/_prefer
 proc	/datum/preference/numeric	create_default_value	code/modules/client/preferences/_preference.dm:543		yes	full	proc
 proc	/datum/preference/numeric	is_valid	code/modules/client/preferences/_preference.dm:546	value,preferences	yes	full	proc
 proc	/datum/preference/numeric	compile_constant_data	code/modules/client/preferences/_preference.dm:549		yes	full	proc
-type	/datum/preference/numeric/min_recoil_multiplier	/datum/preference/numeric	code/modules/client/preferences/accessibility.dm:23	inert	datum_preference_numeric_min_recoil_multiplier	0	0
-proc	/datum/preference/numeric/min_recoil_multiplier	create_default_value	code/modules/client/preferences/accessibility.dm:29		no	-	proc
+type	/datum/preference/numeric/min_recoil_multiplier	/datum/preference/numeric	code/modules/client/preferences/accessibility.dm:23	live	datum_preference_numeric_min_recoil_multiplier	1	0
+proc	/datum/preference/numeric/min_recoil_multiplier	create_default_value	code/modules/client/preferences/accessibility.dm:29		yes	full	proc
 type	/datum/preference/numeric/age	/datum/preference/numeric	code/modules/client/preferences/age.dm:2	live	datum_preference_numeric_age	1	0
 proc	/datum/preference/numeric/age	apply_to_human	code/modules/client/preferences/age.dm:9	target,value,preferences	yes	full	proc
 proc	/datum/preference/numeric/age	create_informed_default_value	code/modules/client/preferences/age.dm:12	preferences	yes	full	proc
@@ -28202,7 +28202,7 @@ type	/datum/preference/toggle	/datum/preference	code/modules/client/preferences/
 proc	/datum/preference/toggle	create_default_value	code/modules/client/preferences/_preference.dm:563		yes	full	proc
 proc	/datum/preference/toggle	deserialize	code/modules/client/preferences/_preference.dm:566	input,preferences	yes	full	proc
 proc	/datum/preference/toggle	is_valid	code/modules/client/preferences/_preference.dm:569	value,preferences	yes	full	proc
-type	/datum/preference/toggle/darkened_flash	/datum/preference/toggle	code/modules/client/preferences/accessibility.dm:3	live	datum_preference_toggle_darkened_flash	0	0
+type	/datum/preference/toggle/darkened_flash	/datum/preference/toggle	code/modules/client/preferences/accessibility.dm:3	live	datum_preference_toggle_darkened_flash	1	0
 type	/datum/preference/toggle/screen_shake_darken	/datum/preference/toggle	code/modules/client/preferences/accessibility.dm:10	live	datum_preference_toggle_screen_shake_darken	0	0
 type	/datum/preference/toggle/remove_double_click	/datum/preference/toggle	code/modules/client/preferences/accessibility.dm:17	live	datum_preference_toggle_remove_double_click	1	0
 type	/datum/preference/toggle/stair_indicator	/datum/preference/toggle	code/modules/client/preferences/accessibility.dm:34	live	datum_preference_toggle_stair_indicator	1	0
@@ -28269,7 +28269,7 @@ proc	/datum/preference/toggle/fast_mc_refresh	is_accessible	code/modules/client/
 type	/datum/preference/toggle/statpanel	/datum/preference/toggle	code/modules/client/preferences/statpanel.dm:14	live	datum_preference_toggle_statpanel	1	0
 type	/datum/preference/toggle/status_bar	/datum/preference/toggle	code/modules/client/preferences/status_bar.dm:2	inert	datum_preference_toggle_status_bar	0	0
 proc	/datum/preference/toggle/status_bar	apply_to_client	code/modules/client/preferences/status_bar.dm:7	client,value	no	-	proc
-type	/datum/preference/toggle/tgui_input	/datum/preference/toggle	code/modules/client/preferences/tgui.dm:3	live	datum_preference_toggle_tgui_input	0	0
+type	/datum/preference/toggle/tgui_input	/datum/preference/toggle	code/modules/client/preferences/tgui.dm:3	live	datum_preference_toggle_tgui_input	1	0
 type	/datum/preference/toggle/tgui_input_large	/datum/preference/toggle	code/modules/client/preferences/tgui.dm:9	inert	datum_preference_toggle_tgui_input_large	0	0
 proc	/datum/preference/toggle/tgui_input_large	apply_to_client	code/modules/client/preferences/tgui.dm:14	client,value	no	-	proc
 type	/datum/preference/toggle/tgui_input_swapped	/datum/preference/toggle	code/modules/client/preferences/tgui.dm:21	inert	datum_preference_toggle_tgui_input_swapped	0	0
@@ -39954,7 +39954,7 @@ proc	/datum/preferences	validate_quirks	code/modules/client/preferences.dm:444		
 proc	/datum/preferences	safe_transfer_prefs_to	code/modules/client/preferences.dm:514	character,icon_updates,is_antag	yes	full	proc root
 proc	/datum/preferences	apply_prefs_to	code/modules/client/preferences.dm:527	character,icon_updates,do_not_apply	yes	full	proc root
 proc	/datum/preferences	should_be_random_hardcore	code/modules/client/preferences.dm:547	job,mind	yes	full	proc root
-proc	/datum/preferences	get_key_bindings_by_key	code/modules/client/preferences.dm:558	key_bindings	no	-	proc root
+proc	/datum/preferences	get_key_bindings_by_key	code/modules/client/preferences.dm:558	key_bindings	yes	full	proc root
 proc	/datum/preferences	get_default_randomization	code/modules/client/preferences.dm:568		yes	full	proc root
 proc	/datum/preferences	refresh_membership	code/modules/client/preferences.dm:578		no	-	proc root
 proc	/datum/preferences	get_save_data_for_savefile_identifier	code/modules/client/preferences/_preference.dm:237	savefile_identifier	yes	full	proc root
@@ -39984,8 +39984,8 @@ proc	/datum/preferences	update_tts_blip_prefs	code/modules/client/preferences/mi
 proc	/datum/preferences	check_savedata_version	code/modules/client/preferences_savefile.dm:37	save_data	yes	full	proc root
 proc	/datum/preferences	update_preferences	code/modules/client/preferences_savefile.dm:55	current_version,S	no	-	proc root
 proc	/datum/preferences	update_character	code/modules/client/preferences_savefile.dm:110	current_version,save_data	no	-	proc root
-proc	/datum/preferences	check_keybindings	code/modules/client/preferences_savefile.dm:172		no	-	proc root
-proc	/datum/preferences	announce_conflict	code/modules/client/preferences_savefile.dm:206	notadded	no	-	proc root
+proc	/datum/preferences	check_keybindings	code/modules/client/preferences_savefile.dm:172		yes	full	proc root
+proc	/datum/preferences	announce_conflict	code/modules/client/preferences_savefile.dm:206	notadded	yes	full	proc root
 proc	/datum/preferences	load_path	code/modules/client/preferences_savefile.dm:213	ckey,filename	yes	full	proc root
 proc	/datum/preferences	load_savefile	code/modules/client/preferences_savefile.dm:218		yes	full	proc root
 proc	/datum/preferences	load_preferences	code/modules/client/preferences_savefile.dm:223		yes	partial	proc root
@@ -48435,17 +48435,17 @@ proc	/datum/tgui_color_picker	ui_static_data	code/modules/tgui_input/color.dm:89
 proc	/datum/tgui_color_picker	ui_data	code/modules/tgui_input/color.dm:98	user	yes	full	proc
 proc	/datum/tgui_color_picker	ui_act	code/modules/tgui_input/color.dm:103	action,params	yes	full	proc
 proc	/datum/tgui_color_picker	set_choice	code/modules/tgui_input/color.dm:122	choice	yes	full	proc root
-type	/datum/tgui_input_keycombo	/datum	code/modules/tgui_input/keycombo.dm:43	inert	datum_tgui_input_keycombo	0	0
-proc	/datum/tgui_input_keycombo	New	code/modules/tgui_input/keycombo.dm:59	user,message,title,default,timeout,ui_state	no	-	proc
-proc	/datum/tgui_input_keycombo	Destroy	code/modules/tgui_input/keycombo.dm:69	force	no	-	proc
-proc	/datum/tgui_input_keycombo	wait	code/modules/tgui_input/keycombo.dm:78		no	-	proc root
-proc	/datum/tgui_input_keycombo	ui_interact	code/modules/tgui_input/keycombo.dm:82	user,ui	no	-	proc
-proc	/datum/tgui_input_keycombo	ui_close	code/modules/tgui_input/keycombo.dm:88	user	no	-	proc
-proc	/datum/tgui_input_keycombo	ui_state	code/modules/tgui_input/keycombo.dm:92	user	no	-	proc
-proc	/datum/tgui_input_keycombo	ui_static_data	code/modules/tgui_input/keycombo.dm:95	user	no	-	proc
-proc	/datum/tgui_input_keycombo	ui_data	code/modules/tgui_input/keycombo.dm:104	user	no	-	proc
-proc	/datum/tgui_input_keycombo	ui_act	code/modules/tgui_input/keycombo.dm:110	action,params,ui,state	no	-	proc
-proc	/datum/tgui_input_keycombo	set_entry	code/modules/tgui_input/keycombo.dm:125	entry	no	-	proc root
+type	/datum/tgui_input_keycombo	/datum	code/modules/tgui_input/keycombo.dm:43	live	datum_tgui_input_keycombo	1	0
+proc	/datum/tgui_input_keycombo	New	code/modules/tgui_input/keycombo.dm:59	user,message,title,default,timeout,ui_state	yes	full	proc
+proc	/datum/tgui_input_keycombo	Destroy	code/modules/tgui_input/keycombo.dm:69	force	yes	full	proc
+proc	/datum/tgui_input_keycombo	wait	code/modules/tgui_input/keycombo.dm:78		yes	full	proc root
+proc	/datum/tgui_input_keycombo	ui_interact	code/modules/tgui_input/keycombo.dm:82	user,ui	yes	full	proc
+proc	/datum/tgui_input_keycombo	ui_close	code/modules/tgui_input/keycombo.dm:88	user	yes	full	proc
+proc	/datum/tgui_input_keycombo	ui_state	code/modules/tgui_input/keycombo.dm:92	user	yes	full	proc
+proc	/datum/tgui_input_keycombo	ui_static_data	code/modules/tgui_input/keycombo.dm:95	user	yes	full	proc
+proc	/datum/tgui_input_keycombo	ui_data	code/modules/tgui_input/keycombo.dm:104	user	yes	full	proc
+proc	/datum/tgui_input_keycombo	ui_act	code/modules/tgui_input/keycombo.dm:110	action,params,ui,state	yes	full	proc
+proc	/datum/tgui_input_keycombo	set_entry	code/modules/tgui_input/keycombo.dm:125	entry	yes	full	proc root
 type	/datum/tgui_list_input	/datum	code/modules/tgui_input/list.dm:49	live	datum_tgui_list_input	1	0
 proc	/datum/tgui_list_input	New	code/modules/tgui_input/list.dm:71	user,message,title,items,default,timeout,ui_state	yes	full	proc
 proc	/datum/tgui_list_input	Destroy	code/modules/tgui_input/list.dm:97	force	yes	full	proc
@@ -51289,7 +51289,7 @@ proc	/mob	update_incapacitated	code/modules/mob/mob.dm:465		yes	full	proc root
 proc	/mob	build_incapacitated	code/modules/mob/mob.dm:476		yes	full	proc root
 proc	/mob	attack_ui	code/modules/mob/mob.dm:485	slot,params	yes	full	proc root
 proc	/mob	reset_perspective	code/modules/mob/mob.dm:507	new_eye	yes	full	proc root
-proc	/mob	examinate	code/modules/mob/mob.dm:551	__context_target	yes	partial	verb root
+proc	/mob	examinate	code/modules/mob/mob.dm:551	__context_target	yes	full	verb root
 proc	/mob	__gvb_examinate	code/modules/mob/mob.dm:551	structured_args	yes	full	proc root
 proc	/mob	run_examinate	code/modules/mob/mob.dm:556	examinify,force_examinate_more	yes	full	proc root
 proc	/mob	examining	code/modules/mob/mob.dm:607	target,result	yes	full	proc root
@@ -51467,7 +51467,7 @@ proc	/mob	get_movespeed_modifiers	code/modules/movespeed/_movespeed_modifier.dm:
 proc	/mob	make_pai	code/modules/pai/debug.dm:36	delete_old	yes	full	proc root
 proc	/mob	point_at	code/modules/point/point.dm:30	pointed_atom,intentional	yes	full	proc
 proc	/mob	__gvb_pointed	code/modules/point/point.dm:109	structured_args	yes	full	proc root
-proc	/mob	pointed	code/modules/point/point.dm:109	__context_target	yes	partial	verb root
+proc	/mob	pointed	code/modules/point/point.dm:109	__context_target	yes	full	verb root
 proc	/mob	_pointed	code/modules/point/point.dm:118	pointing_at	yes	full	proc root
 proc	/mob	onShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:316	newT,oldT,movement_force,move_dir,old_dock,moving_dock	yes	full	proc
 proc	/mob	afterShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:321	oldT,movement_force,shuttle_dir,shuttle_preferred_direction,move_dir,rotation	yes	full	proc
@@ -51740,7 +51740,7 @@ proc	/mob/living	PushAM	code/modules/mob/living/living.dm:334	AM,force	yes	full	
 proc	/mob/living	start_pulling	code/modules/mob/living/living.dm:392	AM,state,force,supress_message	yes	full	proc
 proc	/mob/living	set_pull_offsets	code/modules/mob/living/living.dm:487	mob_to_set,grab_state,animate	yes	full	proc root
 proc	/mob/living	reset_pull_offsets	code/modules/mob/living/living.dm:525	M,override	yes	full	proc root
-proc	/mob/living	pulled	code/modules/mob/living/living.dm:532	__context_target	yes	partial	verb root
+proc	/mob/living	pulled	code/modules/mob/living/living.dm:532	__context_target	yes	full	verb root
 proc	/mob/living	__gvb_pulled	code/modules/mob/living/living.dm:532	structured_args	yes	full	proc root
 proc	/mob/living	stop_pulling	code/modules/mob/living/living.dm:537		yes	full	proc
 proc	/mob/living	pointed	code/modules/mob/living/living.dm:545	A	yes	full	verb
@@ -52508,8 +52508,8 @@ proc	/mob/living/carbon/human	p_do	code/__HELPERS/pronouns.dm:450	temp_gender	no
 proc	/mob/living/carbon/human	p_s	code/__HELPERS/pronouns.dm:454	temp_gender	no	-	proc
 proc	/mob/living/carbon/human	p_es	code/__HELPERS/pronouns.dm:458	temp_gender	no	-	proc
 proc	/mob/living/carbon/human	p_themselves	code/__HELPERS/pronouns.dm:462	temp_gender	no	-	proc
-proc	/mob/living/carbon/human	__gvb_toggle_hotkey_verbs	code/_onclick/hud/human.dm:74	structured_args	yes	skeleton	proc root
-proc	/mob/living/carbon/human	toggle_hotkey_verbs	code/_onclick/hud/human.dm:74		yes	skeleton	verb root
+proc	/mob/living/carbon/human	__gvb_toggle_hotkey_verbs	code/_onclick/hud/human.dm:74	structured_args	yes	full	proc root
+proc	/mob/living/carbon/human	toggle_hotkey_verbs	code/_onclick/hud/human.dm:74		yes	full	verb root
 proc	/mob/living/carbon/human	attack_effects	code/_onclick/item_attack.dm:421	damage_done,hit_zone,armor_block,attacking_item,attacker	yes	full	proc
 proc	/mob/living/carbon/human	UnarmedAttack	code/_onclick/other_mobs.dm:58	attack_target,proximity_flag,modifiers	yes	full	proc
 proc	/mob/living/carbon/human	resolve_unarmed_attack	code/_onclick/other_mobs.dm:69	attack_target,modifiers	yes	full	proc
@@ -55074,24 +55074,24 @@ proc	/mob/living/basic/leaper	set_color_overlay	code/modules/mob/living/basic/ju
 proc	/mob/living/basic/leaper	update_overlays	code/modules/mob/living/basic/jungle/leaper/leaper.dm:86		yes	full	proc
 proc	/mob/living/basic/leaper	throw_at	code/modules/mob/living/basic/jungle/leaper/leaper.dm:95	target,range,speed,thrower,spin,diagonals_first,callback,force,gentle,quickstart,throw_type_path	yes	full	proc
 proc	/mob/living/basic/leaper	throw_impact	code/modules/mob/living/basic/jungle/leaper/leaper.dm:99	hit_atom,throwingdatum	yes	full	proc
-type	/mob/living/basic/mega_arachnid	/mob/living/basic	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:4	inert	mob_living_basic_mega_arachnid	0	0
-proc	/mob/living/basic/mega_arachnid	Initialize	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:38	mapload	no	-	proc
-proc	/mob/living/basic/mega_arachnid	Login	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:51		no	-	proc
-type	/mob/living/basic/seedling	/mob/living/basic	code/modules/mob/living/basic/jungle/seedling/seedling.dm:10	inert	mob_living_basic_seedling	0	0
-proc	/mob/living/basic/seedling	Initialize	code/modules/mob/living/basic/jungle/seedling/seedling.dm:58	mapload	no	-	proc
-proc	/mob/living/basic/seedling	early_melee_attack	code/modules/mob/living/basic/jungle/seedling/seedling.dm:86	target,modifiers,ignore_cooldown	no	-	proc
-proc	/mob/living/basic/seedling	treat_hydro_tray	code/modules/mob/living/basic/jungle/seedling/seedling.dm:104	hydro	no	-	proc root
-proc	/mob/living/basic/seedling	UnarmedAttack	code/modules/mob/living/basic/jungle/seedling/seedling.dm:125	attack_target,proximity_flag,modifiers	no	-	proc
-proc	/mob/living/basic/seedling	change_combatant_state	code/modules/mob/living/basic/jungle/seedling/seedling.dm:137	state	no	-	proc root
-proc	/mob/living/basic/seedling	item_interaction	code/modules/mob/living/basic/jungle/seedling/seedling.dm:141	user,tool,modifiers	no	-	proc
-proc	/mob/living/basic/seedling	Entered	code/modules/mob/living/basic/jungle/seedling/seedling.dm:148	arrived,old_loc,old_locs	no	-	proc
-proc	/mob/living/basic/seedling	update_overlays	code/modules/mob/living/basic/jungle/seedling/seedling.dm:155		no	-	proc
-proc	/mob/living/basic/seedling	update_icon_state	code/modules/mob/living/basic/jungle/seedling/seedling.dm:171		no	-	proc
-proc	/mob/living/basic/seedling	drop_can	code/modules/mob/living/basic/jungle/seedling/seedling.dm:183	user	no	-	proc root
-proc	/mob/living/basic/seedling	Exited	code/modules/mob/living/basic/jungle/seedling/seedling.dm:191	gone,direction	no	-	proc
-proc	/mob/living/basic/seedling	death	code/modules/mob/living/basic/jungle/seedling/seedling.dm:198	gibbed	no	-	proc
-proc	/mob/living/basic/seedling	Destroy	code/modules/mob/living/basic/jungle/seedling/seedling.dm:204		no	-	proc
-type	/mob/living/basic/seedling/meanie	/mob/living/basic/seedling	code/modules/mob/living/basic/jungle/seedling/seedling.dm:209	inert	mob_living_basic_seedling_meanie	0	0
+type	/mob/living/basic/mega_arachnid	/mob/living/basic	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:4	live	mob_living_basic_mega_arachnid	1	0
+proc	/mob/living/basic/mega_arachnid	Initialize	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:38	mapload	yes	full	proc
+proc	/mob/living/basic/mega_arachnid	Login	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:51		yes	full	proc
+type	/mob/living/basic/seedling	/mob/living/basic	code/modules/mob/living/basic/jungle/seedling/seedling.dm:10	live	mob_living_basic_seedling	1	0
+proc	/mob/living/basic/seedling	Initialize	code/modules/mob/living/basic/jungle/seedling/seedling.dm:58	mapload	yes	full	proc
+proc	/mob/living/basic/seedling	early_melee_attack	code/modules/mob/living/basic/jungle/seedling/seedling.dm:86	target,modifiers,ignore_cooldown	yes	full	proc
+proc	/mob/living/basic/seedling	treat_hydro_tray	code/modules/mob/living/basic/jungle/seedling/seedling.dm:104	hydro	yes	full	proc root
+proc	/mob/living/basic/seedling	UnarmedAttack	code/modules/mob/living/basic/jungle/seedling/seedling.dm:125	attack_target,proximity_flag,modifiers	yes	full	proc
+proc	/mob/living/basic/seedling	change_combatant_state	code/modules/mob/living/basic/jungle/seedling/seedling.dm:137	state	yes	full	proc root
+proc	/mob/living/basic/seedling	item_interaction	code/modules/mob/living/basic/jungle/seedling/seedling.dm:141	user,tool,modifiers	yes	full	proc
+proc	/mob/living/basic/seedling	Entered	code/modules/mob/living/basic/jungle/seedling/seedling.dm:148	arrived,old_loc,old_locs	yes	full	proc
+proc	/mob/living/basic/seedling	update_overlays	code/modules/mob/living/basic/jungle/seedling/seedling.dm:155		yes	full	proc
+proc	/mob/living/basic/seedling	update_icon_state	code/modules/mob/living/basic/jungle/seedling/seedling.dm:171		yes	full	proc
+proc	/mob/living/basic/seedling	drop_can	code/modules/mob/living/basic/jungle/seedling/seedling.dm:183	user	yes	full	proc root
+proc	/mob/living/basic/seedling	Exited	code/modules/mob/living/basic/jungle/seedling/seedling.dm:191	gone,direction	yes	full	proc
+proc	/mob/living/basic/seedling	death	code/modules/mob/living/basic/jungle/seedling/seedling.dm:198	gibbed	yes	full	proc
+proc	/mob/living/basic/seedling	Destroy	code/modules/mob/living/basic/jungle/seedling/seedling.dm:204		yes	full	proc
+type	/mob/living/basic/seedling/meanie	/mob/living/basic/seedling	code/modules/mob/living/basic/jungle/seedling/seedling.dm:209	live	mob_living_basic_seedling_meanie	0	0
 type	/mob/living/basic/hivelord_brood	/mob/living/basic	code/modules/mob/living/basic/lavaland/hivelord/hivelord.dm:71	live	mob_living_basic_hivelord_brood	1	0
 proc	/mob/living/basic/hivelord_brood	Initialize	code/modules/mob/living/basic/lavaland/hivelord/hivelord.dm:102	mapload	yes	full	proc
 proc	/mob/living/basic/hivelord_brood	death	code/modules/mob/living/basic/lavaland/hivelord/hivelord.dm:110	gibbed	yes	full	proc
@@ -55372,18 +55372,18 @@ type	/mob/living/basic/lightgeist	/mob/living/basic	code/modules/mob/living/basi
 proc	/mob/living/basic/lightgeist	Initialize	code/modules/mob/living/basic/space_fauna/lightgeist.dm:49	mapload	yes	full	proc
 proc	/mob/living/basic/lightgeist	melee_attack	code/modules/mob/living/basic/space_fauna/lightgeist.dm:63	target,modifiers,ignore_cooldown	yes	full	proc
 proc	/mob/living/basic/lightgeist	ghost	code/modules/mob/living/basic/space_fauna/lightgeist.dm:68		yes	full	verb
-type	/mob/living/basic/morph	/mob/living/basic	code/modules/mob/living/basic/space_fauna/morph.dm:3	inert	mob_living_basic_morph	0	0
-proc	/mob/living/basic/morph	Initialize	code/modules/mob/living/basic/space_fauna/morph.dm:51	mapload	no	-	proc
-proc	/mob/living/basic/morph	examine	code/modules/mob/living/basic/space_fauna/morph.dm:64	user	no	-	proc
-proc	/mob/living/basic/morph	med_hud_set_health	code/modules/mob/living/basic/space_fauna/morph.dm:75		no	-	proc
-proc	/mob/living/basic/morph	med_hud_set_status	code/modules/mob/living/basic/space_fauna/morph.dm:82		no	-	proc
-proc	/mob/living/basic/morph	death	code/modules/mob/living/basic/space_fauna/morph.dm:89	gibbed	no	-	proc
-proc	/mob/living/basic/morph	can_track	code/modules/mob/living/basic/space_fauna/morph.dm:98	user	no	-	proc
-proc	/mob/living/basic/morph	on_disguise	code/modules/mob/living/basic/space_fauna/morph.dm:104	user,target	no	-	proc root
-proc	/mob/living/basic/morph	on_undisguise	code/modules/mob/living/basic/space_fauna/morph.dm:123		no	-	proc root
-proc	/mob/living/basic/morph	trigger_ability	code/modules/mob/living/basic/space_fauna/morph.dm:142	source,target	no	-	proc root
-proc	/mob/living/basic/morph	early_melee_attack	code/modules/mob/living/basic/space_fauna/morph.dm:150	target,modifiers,ignore_cooldown	no	-	proc
-proc	/mob/living/basic/morph	eat	code/modules/mob/living/basic/space_fauna/morph.dm:180	eatable,delay,update_health	no	-	proc root
+type	/mob/living/basic/morph	/mob/living/basic	code/modules/mob/living/basic/space_fauna/morph.dm:3	live	mob_living_basic_morph	1	0
+proc	/mob/living/basic/morph	Initialize	code/modules/mob/living/basic/space_fauna/morph.dm:51	mapload	yes	full	proc
+proc	/mob/living/basic/morph	examine	code/modules/mob/living/basic/space_fauna/morph.dm:64	user	yes	full	proc
+proc	/mob/living/basic/morph	med_hud_set_health	code/modules/mob/living/basic/space_fauna/morph.dm:75		yes	full	proc
+proc	/mob/living/basic/morph	med_hud_set_status	code/modules/mob/living/basic/space_fauna/morph.dm:82		yes	full	proc
+proc	/mob/living/basic/morph	death	code/modules/mob/living/basic/space_fauna/morph.dm:89	gibbed	yes	full	proc
+proc	/mob/living/basic/morph	can_track	code/modules/mob/living/basic/space_fauna/morph.dm:98	user	yes	full	proc
+proc	/mob/living/basic/morph	on_disguise	code/modules/mob/living/basic/space_fauna/morph.dm:104	user,target	yes	full	proc root
+proc	/mob/living/basic/morph	on_undisguise	code/modules/mob/living/basic/space_fauna/morph.dm:123		yes	full	proc root
+proc	/mob/living/basic/morph	trigger_ability	code/modules/mob/living/basic/space_fauna/morph.dm:142	source,target	yes	full	proc root
+proc	/mob/living/basic/morph	early_melee_attack	code/modules/mob/living/basic/space_fauna/morph.dm:150	target,modifiers,ignore_cooldown	yes	full	proc
+proc	/mob/living/basic/morph	eat	code/modules/mob/living/basic/space_fauna/morph.dm:180	eatable,delay,update_health	yes	full	proc root
 type	/mob/living/basic/mushroom	/mob/living/basic	code/modules/mob/living/basic/space_fauna/mushroom.dm:2	live	mob_living_basic_mushroom	1	0
 proc	/mob/living/basic/mushroom	Initialize	code/modules/mob/living/basic/space_fauna/mushroom.dm:44	mapload	yes	full	proc
 proc	/mob/living/basic/mushroom	UnarmedAttack	code/modules/mob/living/basic/space_fauna/mushroom.dm:73	attack_target,proximity_flag,modifiers	yes	full	proc
@@ -56262,8 +56262,8 @@ proc	/mob/dead/observer	MouseWheelOn	code/_onclick/click.dm:511	A,delta_x,delta_
 proc	/mob/dead/observer	DblClickOn	code/_onclick/observer.dm:1	A,params	yes	full	proc
 proc	/mob/dead/observer	ClickOn	code/_onclick/observer.dm:13	A,params	yes	full	proc
 proc	/mob/dead/observer	sync_mind	code/datums/mind/_mind.dm:537		yes	full	proc
-proc	/mob/dead/observer	CtrlShiftClickOn	code/modules/admin/spawn_panel/admin_hotkeys.dm:2	target	stub	not_translated	proc
-proc	/mob/dead/observer	CtrlClickOn	code/modules/admin/spawn_panel/admin_hotkeys.dm:7	target	stub	not_translated	proc
+proc	/mob/dead/observer	CtrlShiftClickOn	code/modules/admin/spawn_panel/admin_hotkeys.dm:2	target	yes	full	proc
+proc	/mob/dead/observer	CtrlClickOn	code/modules/admin/spawn_panel/admin_hotkeys.dm:7	target	yes	full	proc
 proc	/mob/dead/observer	Login	code/modules/mob/dead/observer/login.dm:1		yes	full	proc
 proc	/mob/dead/observer	Logout	code/modules/mob/dead/observer/logout.dm:1		yes	full	proc
 proc	/mob/dead/observer	Initialize	code/modules/mob/dead/observer/observer.dm:80	mapload	yes	full	proc
@@ -56337,7 +56337,7 @@ proc	/mob/dead/observer	do_observe	code/modules/mob/dead/observer/observer.dm:89
 proc	/mob/dead/observer	on_observing_z_changed	code/modules/mob/dead/observer/observer.dm:918	source,old_turf,new_turf	yes	full	proc root
 proc	/mob/dead/observer	AltClickOn	code/modules/mob/dead/observer/observer.dm:926	target	yes	full	proc
 proc	/mob/dead/observer	AltClickSecondaryOn	code/modules/mob/dead/observer/observer.dm:929	target	stub	not_translated	proc
-proc	/mob/dead/observer	CtrlShiftClickOn	code/modules/mob/dead/observer/observer.dm:933	target	stub	not_translated	proc
+proc	/mob/dead/observer	CtrlShiftClickOn	code/modules/mob/dead/observer/observer.dm:933	target	yes	full	proc
 proc	/mob/dead/observer	examine	code/modules/mob/dead/observer/observer.dm:939	user	yes	full	proc
 proc	/mob/dead/observer	examine_more	code/modules/mob/dead/observer/observer.dm:944	user	yes	full	proc
 proc	/mob/dead/observer	set_invisibility	code/modules/mob/dead/observer/observer.dm:951	value	yes	full	proc root
@@ -56687,8 +56687,8 @@ proc	/obj/item	blob_act	code/game/objects/items.dm:370	B	yes	full	proc
 proc	/obj/item	suicide_act	code/game/objects/items.dm:380	user	yes	skeleton	proc root
 proc	/obj/item	set_greyscale	code/game/objects/items.dm:383	colors,new_config,new_worn_config,new_inhand_left,new_inhand_right	yes	full	proc
 proc	/obj/item	update_greyscale	code/game/objects/items.dm:393		yes	full	proc
-proc	/obj/item	move_to_top	code/game/objects/items.dm:404		yes	skeleton	verb root
-proc	/obj/item	__gvb_move_to_top	code/game/objects/items.dm:404	structured_args	yes	skeleton	proc root
+proc	/obj/item	move_to_top	code/game/objects/items.dm:404		yes	full	verb root
+proc	/obj/item	__gvb_move_to_top	code/game/objects/items.dm:404	structured_args	yes	full	proc root
 proc	/obj/item	examine_tags	code/game/objects/items.dm:418	user	yes	full	proc
 proc	/obj/item	examine_descriptor	code/game/objects/items.dm:435	user	yes	full	proc
 proc	/obj/item	examine	code/game/objects/items.dm:438	user	yes	full	proc
@@ -56722,8 +56722,8 @@ proc	/obj/item	equipped	code/game/objects/items.dm:763	user,slot,initial	yes	ful
 proc	/obj/item	give_item_action	code/game/objects/items.dm:783	action,to_who,slot	yes	full	proc root
 proc	/obj/item	item_action_slot_check	code/game/objects/items.dm:795	slot,user,action	yes	full	proc root
 proc	/obj/item	mob_can_equip	code/game/objects/items.dm:817	M,slot,disable_warning,bypass_equip_delay_self,ignore_equipped,indirect_action	yes	full	proc root
-proc	/obj/item	verb_pickup	code/game/objects/items.dm:823		yes	skeleton	verb root
-proc	/obj/item	__gvb_verb_pickup	code/game/objects/items.dm:823	structured_args	yes	skeleton	proc root
+proc	/obj/item	verb_pickup	code/game/objects/items.dm:823		yes	full	verb root
+proc	/obj/item	__gvb_verb_pickup	code/game/objects/items.dm:823	structured_args	yes	full	proc root
 proc	/obj/item	ui_action_click	code/game/objects/items.dm:841	user,actiontype	yes	full	proc root
 proc	/obj/item	IsReflect	code/game/objects/items.dm:848	def_zone	yes	full	proc root
 proc	/obj/item	singularity_pull	code/game/objects/items.dm:851	singularity,current_size	yes	full	proc
@@ -57737,8 +57737,8 @@ type	/obj/item/clothing/head/mothcap/original	/obj/item/clothing/head/mothcap	co
 proc	/obj/item/clothing/head/mothcap/original	Initialize	code/modules/clothing/head/moth.dm:15	mapload	yes	full	proc
 type	/obj/item/clothing/head/soft	/obj/item/clothing/head	code/modules/clothing/head/soft_caps.dm:2	live	obj_item_clothing_head_soft	1	1
 proc	/obj/item/clothing/head/soft	dropped	code/modules/clothing/head/soft_caps.dm:19		yes	full	proc
-proc	/obj/item/clothing/head/soft	flipcap	code/modules/clothing/head/soft_caps.dm:24		stub	deferred	verb root
-proc	/obj/item/clothing/head/soft	__gvb_flipcap	code/modules/clothing/head/soft_caps.dm:24	structured_args	stub	deferred	proc root
+proc	/obj/item/clothing/head/soft	flipcap	code/modules/clothing/head/soft_caps.dm:24		yes	full	verb root
+proc	/obj/item/clothing/head/soft	__gvb_flipcap	code/modules/clothing/head/soft_caps.dm:24	structured_args	yes	full	proc root
 proc	/obj/item/clothing/head/soft	click_alt	code/modules/clothing/head/soft_caps.dm:29	user	yes	full	proc
 proc	/obj/item/clothing/head/soft	flip	code/modules/clothing/head/soft_caps.dm:34	user	yes	full	proc root
 proc	/obj/item/clothing/head/soft	examine	code/modules/clothing/head/soft_caps.dm:46	user	yes	full	proc
@@ -57839,7 +57839,7 @@ type	/obj/item/clothing/shoes/magboots	/obj/item/clothing/shoes	code/modules/clo
 proc	/obj/item/clothing/shoes/magboots	Initialize	code/modules/clothing/shoes/magboots.dm:33	mapload	yes	full	proc
 proc	/obj/item/clothing/shoes/magboots	Initialize	code/modules/clothing/shoes/magboots.dm:37	mapload	yes	full	proc
 proc	/obj/item/clothing/shoes/magboots	on_speed_potioned	code/modules/clothing/shoes/magboots.dm:45	source	yes	full	proc root
-proc	/obj/item/clothing/shoes/magboots	toggle	code/modules/clothing/shoes/magboots.dm:57		yes	skeleton	verb root
+proc	/obj/item/clothing/shoes/magboots	toggle	code/modules/clothing/shoes/magboots.dm:57		yes	full	verb root
 proc	/obj/item/clothing/shoes/magboots	__gvb_toggle	code/modules/clothing/shoes/magboots.dm:57	structured_args	yes	full	proc root
 proc	/obj/item/clothing/shoes/magboots	attack_self	code/modules/clothing/shoes/magboots.dm:63	user	yes	full	proc
 proc	/obj/item/clothing/shoes/magboots	examine	code/modules/clothing/shoes/magboots.dm:87	user	yes	full	proc
@@ -61161,7 +61161,7 @@ proc	/obj/item/gun/ballistic/revolver	chamber_round	code/modules/projectiles/gun
 proc	/obj/item/gun/ballistic/revolver	shoot_with_empty_chamber	code/modules/projectiles/guns/ballistic/revolver.dm:39	user	yes	full	proc
 proc	/obj/item/gun/ballistic/revolver	click_alt	code/modules/projectiles/guns/ballistic/revolver.dm:43	user	yes	full	proc
 proc	/obj/item/gun/ballistic/revolver	fire_sounds	code/modules/projectiles/guns/ballistic/revolver.dm:47		yes	full	proc
-proc	/obj/item/gun/ballistic/revolver	spin	code/modules/projectiles/guns/ballistic/revolver.dm:60		yes	skeleton	verb root
+proc	/obj/item/gun/ballistic/revolver	spin	code/modules/projectiles/guns/ballistic/revolver.dm:60		yes	full	verb root
 proc	/obj/item/gun/ballistic/revolver	__gvb_spin	code/modules/projectiles/guns/ballistic/revolver.dm:60	structured_args	yes	full	proc root
 proc	/obj/item/gun/ballistic/revolver	spin_chamber	code/modules/projectiles/guns/ballistic/revolver.dm:63	user	yes	full	verb root
 proc	/obj/item/gun/ballistic/revolver	do_spin	code/modules/projectiles/guns/ballistic/revolver.dm:79		yes	full	proc root
@@ -69109,8 +69109,8 @@ proc	/obj/item/reagent_containers/spray	do_spray	code/modules/reagents/reagent_c
 proc	/obj/item/reagent_containers/spray	attack_self	code/modules/reagents/reagent_containers/spray.dm:123	user	yes	full	proc
 proc	/obj/item/reagent_containers/spray	attack_self_secondary	code/modules/reagents/reagent_containers/spray.dm:127	user	yes	full	proc
 proc	/obj/item/reagent_containers/spray	toggle_stream_mode	code/modules/reagents/reagent_containers/spray.dm:131	user	yes	full	proc root
-proc	/obj/item/reagent_containers/spray	empty	code/modules/reagents/reagent_containers/spray.dm:141		yes	skeleton	verb root
-proc	/obj/item/reagent_containers/spray	__gvb_empty	code/modules/reagents/reagent_containers/spray.dm:141	structured_args	yes	partial	proc root
+proc	/obj/item/reagent_containers/spray	empty	code/modules/reagents/reagent_containers/spray.dm:141		yes	full	verb root
+proc	/obj/item/reagent_containers/spray	__gvb_empty	code/modules/reagents/reagent_containers/spray.dm:141	structured_args	yes	full	proc root
 proc	/obj/item/reagent_containers/spray	on_mail_unwrap	code/modules/reagents/reagent_containers/spray.dm:153	source,user,letter	yes	full	proc root
 proc	/obj/item/reagent_containers/spray	on_reagent_change	code/modules/reagents/reagent_containers/spray.dm:164	holder	yes	full	proc
 type	/obj/item/reagent_containers/spray/mister	/obj/item/reagent_containers/spray	code/game/objects/items/tanks/watertank.dm:107	live	obj_item_reagent_containers_spray_mister	1	0
@@ -74748,8 +74748,8 @@ proc	/obj/item/pipe	make_from_existing	code/game/machinery/pipe/construction.dm:
 proc	/obj/item/pipe	dropped	code/game/machinery/pipe/construction.dm:197		yes	full	proc
 proc	/obj/item/pipe	set_piping_layer	code/game/machinery/pipe/construction.dm:202	new_layer	yes	full	proc root
 proc	/obj/item/pipe	update	code/game/machinery/pipe/construction.dm:212		yes	full	proc root
-proc	/obj/item/pipe	flip	code/game/machinery/pipe/construction.dm:220		yes	skeleton	verb root
-proc	/obj/item/pipe	__gvb_flip	code/game/machinery/pipe/construction.dm:220	structured_args	yes	skeleton	proc root
+proc	/obj/item/pipe	flip	code/game/machinery/pipe/construction.dm:220		yes	full	verb root
+proc	/obj/item/pipe	__gvb_flip	code/game/machinery/pipe/construction.dm:220	structured_args	yes	full	proc root
 proc	/obj/item/pipe	do_a_flip	code/game/machinery/pipe/construction.dm:227		yes	full	proc root
 proc	/obj/item/pipe	Move	code/game/machinery/pipe/construction.dm:234		yes	full	proc
 proc	/obj/item/pipe	fixed_dir	code/game/machinery/pipe/construction.dm:240		yes	full	proc root
@@ -75501,8 +75501,8 @@ proc	/obj/item/restraints/legcuffs/beartrap/energy	Initialize	code/game/objects/
 proc	/obj/item/restraints/legcuffs/beartrap/energy	dissipate	code/game/objects/items/handcuffs.dm:592		yes	full	proc root
 proc	/obj/item/restraints/legcuffs/beartrap/energy	attack_hand	code/game/objects/items/handcuffs.dm:597	user,modifiers	yes	full	proc
 type	/obj/item/restraints/legcuffs/beartrap/energy/cyborg	/obj/item/restraints/legcuffs/beartrap/energy	code/game/objects/items/handcuffs.dm:604	live	obj_item_restraints_legcuffs_beartrap_energy_cyborg	0	0
-type	/obj/item/restraints/legcuffs/beartrap/mega_arachnid	/obj/item/restraints/legcuffs/beartrap	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28	inert	obj_item_restraints_legcuffs_beartrap_mega_arachnid	0	0
-proc	/obj/item/restraints/legcuffs/beartrap/mega_arachnid	Initialize	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:35	mapload	no	-	proc
+type	/obj/item/restraints/legcuffs/beartrap/mega_arachnid	/obj/item/restraints/legcuffs/beartrap	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28	live	obj_item_restraints_legcuffs_beartrap_mega_arachnid	1	0
+proc	/obj/item/restraints/legcuffs/beartrap/mega_arachnid	Initialize	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:35	mapload	yes	full	proc
 type	/obj/item/restraints/legcuffs/bola	/obj/item/restraints/legcuffs	code/game/objects/items/handcuffs.dm:608	live	obj_item_restraints_legcuffs_bola	1	0
 proc	/obj/item/restraints/legcuffs/bola	throw_at	code/game/objects/items/handcuffs.dm:623	target,range,speed,thrower,spin,diagonals_first,callback,gentle,quickstart,throw_type_path	yes	full	proc
 proc	/obj/item/restraints/legcuffs/bola	throw_impact	code/game/objects/items/handcuffs.dm:628	hit_atom,throwingdatum	yes	full	proc
@@ -82748,8 +82748,8 @@ proc	/obj/item/photo	attack_self	code/modules/photography/photos/photo.dm:76	use
 proc	/obj/item/photo	item_interaction	code/modules/photography/photos/photo.dm:79	user,tool,modifiers	yes	full	proc
 proc	/obj/item/photo	examine	code/modules/photography/photos/photo.dm:91	user	yes	full	proc
 proc	/obj/item/photo	show	code/modules/photography/photos/photo.dm:99	user	yes	full	proc root
-proc	/obj/item/photo	rename	code/modules/photography/photos/photo.dm:115		stub	deferred	verb root
-proc	/obj/item/photo	__gvb_rename	code/modules/photography/photos/photo.dm:115	structured_args	stub	deferred	proc root
+proc	/obj/item/photo	rename	code/modules/photography/photos/photo.dm:115		yes	full	verb root
+proc	/obj/item/photo	__gvb_rename	code/modules/photography/photos/photo.dm:115	structured_args	yes	full	proc root
 type	/obj/item/photo/old	/obj/item/photo	code/modules/photography/photos/photo.dm:124	live	obj_item_photo_old	0	0
 type	/obj/item/solar_assembly	/obj/item	code/modules/power/solar.dm:260	live	obj_item_solar_assembly	1	1
 proc	/obj/item/solar_assembly	Initialize	code/modules/power/solar.dm:274	mapload	yes	full	proc
@@ -98933,8 +98933,8 @@ type	/obj/effect/immortality_talisman/void	/obj/effect/immortality_talisman	code
 type	/obj/effect/thing_acid	/obj/effect	code/modules/mob/living/basic/boss/thing/thing_objects.dm:110	live	obj_effect_thing_acid	1	0
 proc	/obj/effect/thing_acid	Initialize	code/modules/mob/living/basic/boss/thing/thing_objects.dm:119	mapload	yes	full	proc
 proc	/obj/effect/thing_acid	on_entered	code/modules/mob/living/basic/boss/thing/thing_objects.dm:127	source,victim	yes	full	proc root
-type	/obj/effect/slippery_acid	/obj/effect	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:67	inert	obj_effect_slippery_acid	0	0
-proc	/obj/effect/slippery_acid	Initialize	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:76	mapload	no	-	proc
+type	/obj/effect/slippery_acid	/obj/effect	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:67	live	obj_effect_slippery_acid	1	0
+proc	/obj/effect/slippery_acid	Initialize	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:76	mapload	yes	full	proc
 type	/obj/effect/bileworm_acid	/obj/effect	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:153	live	obj_effect_bileworm_acid	1	0
 proc	/obj/effect/bileworm_acid	Initialize	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:167	mapload,new_target	yes	full	proc
 proc	/obj/effect/bileworm_acid	Destroy	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:173	force	yes	full	proc
@@ -99193,8 +99193,8 @@ proc	/obj/structure/closet	attack_paw	code/game/objects/structures/crates_locker
 proc	/obj/structure/closet	attack_robot	code/game/objects/structures/crates_lockers/closets.dm:1051	user	yes	full	proc
 proc	/obj/structure/closet	attack_robot_secondary	code/game/objects/structures/crates_lockers/closets.dm:1055	user,modifiers	yes	full	proc
 proc	/obj/structure/closet	attack_self_tk	code/game/objects/structures/crates_lockers/closets.dm:1062	user	yes	full	proc
-proc	/obj/structure/closet	verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066		yes	skeleton	verb root
-proc	/obj/structure/closet	__gvb_verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066	structured_args	yes	skeleton	proc root
+proc	/obj/structure/closet	verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066		yes	full	verb root
+proc	/obj/structure/closet	__gvb_verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066	structured_args	yes	full	proc root
 proc	/obj/structure/closet	Exit	code/game/objects/structures/crates_lockers/closets.dm:1079	leaving,direction	yes	full	proc
 proc	/obj/structure/closet	container_resist_act	code/game/objects/structures/crates_lockers/closets.dm:1085	user,loc_required	yes	full	proc
 proc	/obj/structure/closet	relay_container_resist_act	code/game/objects/structures/crates_lockers/closets.dm:1118	user,container	yes	full	proc
@@ -107019,10 +107019,10 @@ proc	/obj/projectile/temp/pyro	on_range	code/modules/projectiles/projectile/spec
 type	/obj/projectile/leaper	/obj/projectile	code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:16	live	obj_projectile_leaper	1	0
 proc	/obj/projectile/leaper	on_hit	code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:25	target,blocked,pierce_hit	yes	full	proc
 proc	/obj/projectile/leaper	on_range	code/modules/mob/living/basic/jungle/leaper/leaper_abilities.dm:35		yes	full	proc
-type	/obj/projectile/mega_arachnid	/obj/projectile	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:16	inert	obj_projectile_mega_arachnid	0	0
-proc	/obj/projectile/mega_arachnid	on_hit	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:20	target,blocked,pierce_hit	no	-	proc
-type	/obj/projectile/seedling	/obj/projectile	code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:2	inert	obj_projectile_seedling	0	0
-proc	/obj/projectile/seedling	on_hit	code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:14	target,blocked,pierce_hit	no	-	proc
+type	/obj/projectile/mega_arachnid	/obj/projectile	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:16	live	obj_projectile_mega_arachnid	1	0
+proc	/obj/projectile/mega_arachnid	on_hit	code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:20	target,blocked,pierce_hit	yes	full	proc
+type	/obj/projectile/seedling	/obj/projectile	code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:2	live	obj_projectile_seedling	1	0
+proc	/obj/projectile/seedling	on_hit	code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:14	target,blocked,pierce_hit	yes	full	proc
 type	/obj/projectile/basilisk_hot	/obj/projectile	code/modules/mob/living/basic/lavaland/basilisk/basilisk_overheat.dm:74	live	obj_projectile_basilisk_hot	0	0
 type	/obj/projectile/tentacle_lash	/obj/projectile	code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:55	live	obj_projectile_tentacle_lash	1	0
 proc	/obj/projectile/tentacle_lash	fire	code/modules/mob/living/basic/lavaland/tendril/tendril_actions.dm:82	fire_angle,direct_target	yes	full	proc
@@ -110990,7 +110990,7 @@ proc	/client	p_do	code/__HELPERS/pronouns.dm:165	temp_gender	no	-	proc
 proc	/client	p_s	code/__HELPERS/pronouns.dm:172	temp_gender	no	-	proc
 proc	/client	p_es	code/__HELPERS/pronouns.dm:178	temp_gender	no	-	proc
 proc	/client	p_themselves	code/__HELPERS/pronouns.dm:184	temp_gender	no	-	proc
-proc	/client	roundend_report_file	code/__HELPERS/roundend.dm:373		no	-	proc root
+proc	/client	roundend_report_file	code/__HELPERS/roundend.dm:373		yes	full	proc root
 proc	/client	check_drag_proximity	code/_onclick/drag_drop.dm:69	dragging,over,src_location,over_location,src_control,over_control,params	yes	full	proc root
 proc	/client	is_drag_clickable	code/_onclick/drag_drop.dm:99	dragging,over,params	yes	full	proc root
 proc	/client	MouseDown	code/_onclick/drag_drop.dm:124	object,location,control,params	yes	full	proc root
@@ -111209,7 +111209,7 @@ proc	/client	__avd_change_command_name	code/modules/admin/verbs/commandreport.dm
 proc	/client	__avd_create_command_report	code/modules/admin/verbs/commandreport.dm:20		no	-	proc root
 proc	/client	__avd_generate_job_config	code/modules/admin/verbs/config_helpers.dm:3		no	-	proc root
 proc	/client	__avd_dsay	code/modules/admin/verbs/deadsay.dm:2		no	-	proc root
-proc	/client	get_dead_say	code/modules/admin/verbs/deadsay.dm:27		no	-	proc root
+proc	/client	get_dead_say	code/modules/admin/verbs/deadsay.dm:27		yes	full	proc root
 proc	/client	__avd_toggle_game_debug	code/modules/admin/verbs/debug.dm:1		no	-	proc root
 proc	/client	__avd_air_status	code/modules/admin/verbs/debug.dm:9		no	-	proc root
 proc	/client	__avd_cmd_admin_robotize	code/modules/admin/verbs/debug.dm:16		no	-	proc root
@@ -111395,14 +111395,14 @@ proc	/client	findJoinDate	code/modules/client/client_procs.dm:794		no	-	proc roo
 proc	/client	validate_key_in_db	code/modules/client/client_procs.dm:807		no	-	proc root
 proc	/client	add_system_note	code/modules/client/client_procs.dm:838	system_ckey,message	no	-	proc root
 proc	/client	Click	code/modules/client/client_procs.dm:866	object,location,control,params	yes	partial	proc root
-proc	/client	add_verbs_from_config	code/modules/client/client_procs.dm:945		no	-	proc root
+proc	/client	add_verbs_from_config	code/modules/client/client_procs.dm:945		yes	full	proc root
 proc	/client	is_afk	code/modules/client/client_procs.dm:958	duration	yes	full	proc root
 proc	/client	send_resources	code/modules/client/client_procs.dm:965		no	-	proc root
 proc	/client	setDir	code/modules/client/client_procs.dm:997	newdir	no	-	proc root
 proc	/client	vv_edit_var	code/modules/client/client_procs.dm:1000	var_name,var_value	yes	full	proc
 proc	/client	rescale_view	code/modules/client/client_procs.dm:1013	change,min,max	no	-	proc root
 proc	/client	set_eye	code/modules/client/client_procs.dm:1016	new_eye	yes	full	proc root
-proc	/client	update_special_keybinds	code/modules/client/client_procs.dm:1036	direct_prefs	yes	partial	proc root
+proc	/client	update_special_keybinds	code/modules/client/client_procs.dm:1036	direct_prefs	yes	full	proc root
 proc	/client	change_view	code/modules/client/client_procs.dm:1060	new_size	no	-	proc root
 proc	/client	generate_clickcatcher	code/modules/client/client_procs.dm:1074		no	-	proc root
 proc	/client	apply_clickcatcher	code/modules/client/client_procs.dm:1080		no	-	proc root
@@ -111455,10 +111455,10 @@ proc	/client	select_ignore	code/modules/client/verbs/ooc.dm:197		no	-	verb root
 proc	/client	__gvb_select_ignore	code/modules/client/verbs/ooc.dm:197	structured_args	no	-	proc root
 proc	/client	select_unignore	code/modules/client/verbs/ooc.dm:275		no	-	verb root
 proc	/client	__gvb_select_unignore	code/modules/client/verbs/ooc.dm:275	structured_args	no	-	proc root
-proc	/client	show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308		no	-	proc root
-proc	/client	__gvb_show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308	structured_args	no	-	proc root
-proc	/client	__gvb_show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312	structured_args	no	-	proc root
-proc	/client	show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312		no	-	proc root
+proc	/client	show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308		yes	full	proc root
+proc	/client	__gvb_show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308	structured_args	yes	full	proc root
+proc	/client	__gvb_show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312	structured_args	yes	full	proc root
+proc	/client	show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312		yes	full	proc root
 proc	/client	__gvb_fit_viewport	code/modules/client/verbs/ooc.dm:316	structured_args	no	-	proc root
 proc	/client	fit_viewport	code/modules/client/verbs/ooc.dm:316		no	-	verb root
 proc	/client	attempt_auto_fit_viewport	code/modules/client/verbs/ooc.dm:388		no	-	proc root
@@ -111521,27 +111521,27 @@ proc	/client	__gvb_drop_item	code/modules/mob/mob_movement.dm:6	structured_args	
 proc	/client	Move	code/modules/mob/mob_movement.dm:46	new_loc,direct	yes	full	proc root
 proc	/client	Process_Grab	code/modules/mob/mob_movement.dm:152		yes	full	proc root
 proc	/client	Process_Incorpmove	code/modules/mob/mob_movement.dm:180	direct	yes	partial	proc root
-proc	/client	check_has_body_select	code/modules/mob/mob_movement.dm:397		no	-	proc root
-proc	/client	body_toggle_head	code/modules/mob/mob_movement.dm:407		no	-	verb root
-proc	/client	__gvb_body_toggle_head	code/modules/mob/mob_movement.dm:407	structured_args	no	-	proc root
-proc	/client	body_head	code/modules/mob/mob_movement.dm:425		no	-	verb root
-proc	/client	__gvb_body_head	code/modules/mob/mob_movement.dm:425	structured_args	no	-	proc root
-proc	/client	body_eyes	code/modules/mob/mob_movement.dm:434		no	-	verb root
-proc	/client	__gvb_body_eyes	code/modules/mob/mob_movement.dm:434	structured_args	no	-	proc root
-proc	/client	body_mouth	code/modules/mob/mob_movement.dm:443		no	-	verb root
-proc	/client	__gvb_body_mouth	code/modules/mob/mob_movement.dm:443	structured_args	no	-	proc root
-proc	/client	__gvb_body_r_arm	code/modules/mob/mob_movement.dm:452	structured_args	no	-	proc root
-proc	/client	body_r_arm	code/modules/mob/mob_movement.dm:452		no	-	verb root
-proc	/client	body_chest	code/modules/mob/mob_movement.dm:461		no	-	verb root
-proc	/client	__gvb_body_chest	code/modules/mob/mob_movement.dm:461	structured_args	no	-	proc root
-proc	/client	body_l_arm	code/modules/mob/mob_movement.dm:470		no	-	verb root
-proc	/client	__gvb_body_l_arm	code/modules/mob/mob_movement.dm:470	structured_args	no	-	proc root
-proc	/client	body_r_leg	code/modules/mob/mob_movement.dm:479		no	-	verb root
-proc	/client	__gvb_body_r_leg	code/modules/mob/mob_movement.dm:479	structured_args	no	-	proc root
-proc	/client	body_groin	code/modules/mob/mob_movement.dm:488		no	-	verb root
-proc	/client	__gvb_body_groin	code/modules/mob/mob_movement.dm:488	structured_args	no	-	proc root
-proc	/client	body_l_leg	code/modules/mob/mob_movement.dm:497		no	-	verb root
-proc	/client	__gvb_body_l_leg	code/modules/mob/mob_movement.dm:497	structured_args	no	-	proc root
+proc	/client	check_has_body_select	code/modules/mob/mob_movement.dm:397		yes	full	proc root
+proc	/client	body_toggle_head	code/modules/mob/mob_movement.dm:407		yes	full	verb root
+proc	/client	__gvb_body_toggle_head	code/modules/mob/mob_movement.dm:407	structured_args	yes	full	proc root
+proc	/client	body_head	code/modules/mob/mob_movement.dm:425		yes	full	verb root
+proc	/client	__gvb_body_head	code/modules/mob/mob_movement.dm:425	structured_args	yes	full	proc root
+proc	/client	body_eyes	code/modules/mob/mob_movement.dm:434		yes	full	verb root
+proc	/client	__gvb_body_eyes	code/modules/mob/mob_movement.dm:434	structured_args	yes	full	proc root
+proc	/client	body_mouth	code/modules/mob/mob_movement.dm:443		yes	full	verb root
+proc	/client	__gvb_body_mouth	code/modules/mob/mob_movement.dm:443	structured_args	yes	full	proc root
+proc	/client	__gvb_body_r_arm	code/modules/mob/mob_movement.dm:452	structured_args	yes	full	proc root
+proc	/client	body_r_arm	code/modules/mob/mob_movement.dm:452		yes	full	verb root
+proc	/client	body_chest	code/modules/mob/mob_movement.dm:461		yes	full	verb root
+proc	/client	__gvb_body_chest	code/modules/mob/mob_movement.dm:461	structured_args	yes	full	proc root
+proc	/client	body_l_arm	code/modules/mob/mob_movement.dm:470		yes	full	verb root
+proc	/client	__gvb_body_l_arm	code/modules/mob/mob_movement.dm:470	structured_args	yes	full	proc root
+proc	/client	body_r_leg	code/modules/mob/mob_movement.dm:479		yes	full	verb root
+proc	/client	__gvb_body_r_leg	code/modules/mob/mob_movement.dm:479	structured_args	yes	full	proc root
+proc	/client	body_groin	code/modules/mob/mob_movement.dm:488		yes	full	verb root
+proc	/client	__gvb_body_groin	code/modules/mob/mob_movement.dm:488	structured_args	yes	full	proc root
+proc	/client	body_l_leg	code/modules/mob/mob_movement.dm:497		yes	full	verb root
+proc	/client	__gvb_body_l_leg	code/modules/mob/mob_movement.dm:497	structured_args	yes	full	proc root
 proc	/client	__gvb_toggle_walk_run	code/modules/mob/mob_movement.dm:506	structured_args	no	-	proc root
 proc	/client	toggle_walk_run	code/modules/mob/mob_movement.dm:506		no	-	verb root
 proc	/client	__avd_makepAI	code/modules/pai/debug.dm:1		no	-	proc root

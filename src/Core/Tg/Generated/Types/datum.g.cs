@@ -3920,9 +3920,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datu
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1066
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/morph"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_morph : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1066 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/morph")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_morph
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:1066
     public datum_dynamic_ruleset_midround_from_ghosts_morph()
@@ -12449,9 +12449,9 @@ public partial class datum_pet_command_use_ability_bubble
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:20
-[DmPath("/datum/pet_command/use_ability/solarbeam"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_use_ability_solarbeam : datum_pet_command_use_ability
+// tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/use_ability/solarbeam")]
+public partial class datum_pet_command_use_ability_solarbeam
 {
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:20
     public datum_pet_command_use_ability_solarbeam()
@@ -12471,9 +12471,9 @@ public partial class datum_pet_command_use_ability_solarbeam : datum_pet_command
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:32
-[DmPath("/datum/pet_command/use_ability/rapidseeds"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_command_use_ability_rapidseeds : datum_pet_command_use_ability
+// tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:32 (the var block of a hand-written class)
+[DmPath("/datum/pet_command/use_ability/rapidseeds")]
+public partial class datum_pet_command_use_ability_rapidseeds
 {
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling_ai.dm:32
     public datum_pet_command_use_ability_rapidseeds()

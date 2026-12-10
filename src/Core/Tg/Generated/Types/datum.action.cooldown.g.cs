@@ -60,9 +60,9 @@ public partial class datum_action_cooldown_mob_cooldown : datum_action_cooldown
     }
 }
 
-// tg: code/datums/actions/mobs/assume_form.dm:4
-[DmPath("/datum/action/cooldown/mob_cooldown/assume_form"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_assume_form : datum_action_cooldown_mob_cooldown
+// tg: code/datums/actions/mobs/assume_form.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/assume_form")]
+public partial class datum_action_cooldown_mob_cooldown_assume_form
 {
     // tg: code/datums/actions/mobs/assume_form.dm:4
     public datum_action_cooldown_mob_cooldown_assume_form()
@@ -778,9 +778,9 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:224
-[DmPath("/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_seedling : datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire
+// tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:224 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/projectile_attack/rapid_fire/seedling")]
+public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_fire_seedling
 {
     public float charge_up_timer = 30; // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:235
     public float is_seedling = 0; // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:237
@@ -2269,9 +2269,9 @@ public partial class datum_action_cooldown_mob_cooldown_belly_flop
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:41
-[DmPath("/datum/action/cooldown/mob_cooldown/secrete_acid"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_secrete_acid : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:41 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/secrete_acid")]
+public partial class datum_action_cooldown_mob_cooldown_secrete_acid
 {
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:41
     public datum_action_cooldown_mob_cooldown_secrete_acid()
@@ -2285,9 +2285,9 @@ public partial class datum_action_cooldown_mob_cooldown_secrete_acid : datum_act
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:276
-[DmPath("/datum/action/cooldown/mob_cooldown/solarbeam"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_mob_cooldown_solarbeam : datum_action_cooldown_mob_cooldown
+// tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:276 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/mob_cooldown/solarbeam")]
+public partial class datum_action_cooldown_mob_cooldown_solarbeam
 {
     public float beam_charge_up = 30; // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:283
     public float is_seedling = 0; // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:285

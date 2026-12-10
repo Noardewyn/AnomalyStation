@@ -8810,9 +8810,9 @@ public partial class mob_living_basic_leaper
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:4
-[DmPath("/mob/living/basic/mega_arachnid"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_mega_arachnid : mob_living_basic
+// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:4 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/mega_arachnid")]
+public partial class mob_living_basic_mega_arachnid
 {
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid.dm:4
     public mob_living_basic_mega_arachnid()
@@ -8856,9 +8856,9 @@ public partial class mob_living_basic_mega_arachnid : mob_living_basic
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:10
-[DmPath("/mob/living/basic/seedling"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_seedling : mob_living_basic
+// tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:10 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/seedling")]
+public partial class mob_living_basic_seedling
 {
     public float combatant_state = 0; // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:38
     public mutable_appearance petal_neutral; // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:42
@@ -8909,7 +8909,7 @@ public partial class mob_living_basic_seedling : mob_living_basic
 }
 
 // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:209
-[DmPath("/mob/living/basic/seedling/meanie"), DmGeneratedOnly, DmInert]
+[DmPath("/mob/living/basic/seedling/meanie"), DmGeneratedOnly]
 public partial class mob_living_basic_seedling_meanie : mob_living_basic_seedling
 {
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:209
@@ -10641,12 +10641,12 @@ public partial class mob_living_basic_lightgeist
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/morph.dm:3
-[DmPath("/mob/living/basic/morph"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_morph : mob_living_basic
+// tg: code/modules/mob/living/basic/space_fauna/morph.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/morph")]
+public partial class mob_living_basic_morph
 {
     public datum_weakref form_weakref; // tg: code/modules/mob/living/basic/space_fauna/morph.dm:40
-    public atom_movable form_typepath; // tg: code/modules/mob/living/basic/space_fauna/morph.dm:42
+    public Type form_typepath; // tg: code/modules/mob/living/basic/space_fauna/morph.dm:42
     public datum_action_cooldown_mob_cooldown_assume_form disguise_ability; // tg: code/modules/mob/living/basic/space_fauna/morph.dm:44
     public float melee_damage_disguised = 0; // tg: code/modules/mob/living/basic/space_fauna/morph.dm:47
     public float eat_while_disguised = 0; // tg: code/modules/mob/living/basic/space_fauna/morph.dm:49

@@ -1439,3 +1439,18 @@ What the space ruins' code brings (`spaceruin_code/`, `space_fauna/meteor_heart/
 - **The experimental cloner** (`machinery/experimental_cloner/`): the cloning pod, the scanner and the console.
 - **The minebot** (`basic/minebots/`): the drone with its colour overlays, its rocket, landmine and shield overlays, the remote
   control and the upgrade chips.
+
+## The morph and the jungle's creatures
+The morph (`space_fauna/morph.dm`) and the jungle's mega arachnid and seedling (`basic/jungle/`), drawn as tg's 2D sprites until their
+models exist:
+- **The morph** (`icons/mob/simple/animal.dmi` `morph`, `morph_dead`): a pulsating, glistening pile of green flesh, and its
+  collapsed corpse. Disguised, it is drawn as the thing it copied (DV1185), so it needs no disguise model of its own.
+- **The mega arachnid** (`icons/mob/simple/jungle/arachnid.dmi` `arachnid`, `arachnid_dead`, a 64 px sprite): a huge long-legged
+  jungle spider that hunts nearly invisible (alpha 40) until it aggroes. Its **fleshy snare** (`icons/obj/weapons/restraints.dmi`
+  `flesh_snare`, the projectile `icons/obj/weapons/guns/projectiles.dmi` `tentacle_end`): a sinewy loop round the legs; its **slippery
+  acid** (`icons/effects/acid.dmi` `default`): a green puddle on the floor.
+- **The seedling** (`icons/mob/simple/jungle/seedling.dmi` `seedling`, `seedling_charging`, `seedling_fire`, `seedling_dead`, with the
+  petal overlays `seedling_overlay`, `seedling_charging_overlay`, `seedling_fire_overlay`, `seedling_dead_overlay` tinted red, yellow,
+  olive or cyan, and `seedling_can_overlay`): a walking flower whose petals open as it charges and fires, holding a watering can. Its
+  **solar energy bolt** (`projectiles.dmi` `seedling`) and the **solar beam** (`icons/effects/beam.dmi` `solar_beam`: a column of
+  light stretching down onto the target tile).

@@ -258,6 +258,8 @@ internal sealed partial class Generator
         "/datum/scientific_paper:partner_path",
         // The deployable component's deployed object is the typepath its Initialize takes (deployable.dm:35), declared var/obj.
         "/datum/component/deployable:thing_to_be_deployed",
+        // The morph's form is the copied thing's type (morph.dm:120, form_typepath = target.type), declared var/atom/movable.
+        "/mob/living/basic/morph:form_typepath",
     };
 
     /// <summary>Vars whose number default (FALSE, 0) later holds a stoppable timer's id, which is a text (addtimer with TIMER_STOPPABLE,

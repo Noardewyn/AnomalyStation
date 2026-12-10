@@ -102,7 +102,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A7 | The loadout and the character page's last preferences | 1 | 1 d |
 | A8 | Persistence between rounds (after Q1) | 30 | 1.5 d |
 | A9 | The map rotation and the map vote (after A8, Q2) | 4 | 0.5 d |
-| A10 | The creatures: the morph, the mega arachnid, the seedling | 2 | 0.5 d |
+| A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
 | A11 | The away missions (after Q3) | 7 | 1.5 d |
 | A12 | IceBox and the ice moon (only if Q4 says now) | 1 | 2 d |
 
@@ -249,3 +249,15 @@ umbrellas rewritten to A5 and A6; not-translated.md 313 lists what is left. Test
 `NeutralAndPositiveQuirkTests` (with the add and remove sweep over the 42 quirks), tg's `unit_tests/quirks.dm` (adapted to skip the
 inert quirks), and the gameplay test `QuirksGameplayTests` (a player picks two quirks on the page, customizes the phobia, starts
 with them; a late joiner gets his; the dev command) (seeds 18350-18370).
+
+**A10 (done, 2026-12-10).** Ported: the morph whole (`space_fauna/morph.dm` and `actions/mobs/assume_form.dm`: the disguise copies
+the clicked object's or mob's look, name and description, with the weaker bite, the faster walk, tg's tell within three tiles on
+examine, the reset on itself, on a shift-click and on death; the eating of items and corpses that heal it), its Dynamic ruleset
+(weight 0 as tg ships it: a host executes it) and its `AntagInfoMorph` window; the transformation disease's morph form and the
+wabbajack's morph are live with it. A disguised morph is drawn by the clients as the thing it copied (DV1185: the entity is sent
+again with the copied type, the chameleon projector's seam of DV376). The mega arachnid (`jungle/mega_arachnid/`: its ambush at
+alpha 40, the acid trail, the fleshy snare's legcuff) and the seedling with its meanie (`jungle/seedling/`: the volley and the solar
+beam with the petal states, the tray tending, the watering can, the pet commands); the jungle cell line and the seedling seed packs
+grow live creatures. Inventory: the s228 and s242 rows removed, the morph and the seedling taken out of the s110 and s119 rows. Left
+(not-translated.md 319): the arachnid's see-through toggle (the inert component, DV460). Tests: `MorphTests` (seeds 18680-18688),
+`JungleCreatureTests` (18690-18697), server `MorphGameplayTests` (18698).

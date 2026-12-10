@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Quirks: the Character Setup's Quirks page offers the neutral and positive quirks, and the round gives the ones picked, late joiners too.
+- The morph hides as any object it sees and eats the unwary; the jungle's mega arachnid lurks and snares, and seedlings tend the trays.
 - Veterans of 5,000 hours can don their gamer cloak, the uplink's blackouts and job shuffle virus are for sale, and peg limbs attach by hand.
 - The lipid extractor drains a well fed occupant's nutrition into meat (an emag lowers its limits), and animals bleed their own blood.
 - Achievements: tg's achievements and scores are kept between rounds, shown in the Achievements window and listed at the round end.

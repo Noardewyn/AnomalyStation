@@ -1616,7 +1616,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `demon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (morph, revenant, dragon, demons, the spider nest, the meteor heart; the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
+| `space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (revenant, dragon, demons, the spider nest, the meteor heart; the morph came with group 3's A10, the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
 | `modules/mob/living/basic/slime/` | `_onclick/hud/slime.dm` and `screen_objects.dm:1359`: a player slime's HUD and power display | a player slime | P-science | `slime/slime.cs`, `slime/life.cs` |
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
@@ -1725,7 +1725,7 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 | `hydroponics.dm:494-513`, `biogenerator.dm:184-191` | the emissive twins of the tray's status lights and auto-grow overlay and of the biogenerator's screen (DV12) | always | DV12 | `hydroponics.cs`, `biogenerator.cs` |
 | `grown/replicapod.dm:224` | the investigate log of a podman cloned from a pod (the pod person is not made, `Dm.Deferred`) | a pod grown with a cloned mind | M10+ (admin logs) | `modules/hydroponics/grown/replicapod.cs` |
 | `germ_sensitive` (germs) | inert elements and components the package adds: they do nothing yet (the beekeeper suit's mesh came with leftovers LO5, the bug killer with LO8) | germs, the pest killer on bugs | their packages | (inert) |
-| the products of the genes and mutations that are other packages' types | the hunter spiderlings of a tray's mutation (the giant spiders) and the seedling of the jungle's seeds: inert mobs (the walking tree, the worms, raw opium, the chanterelle hat, imitation carp meat, the potato battery, the snap-pop, the pod organs and the lavaland flora's produce are live) | those plants | 4: the spiders; 3: the jungle's creatures | (inert) |
+| the products of the genes and mutations that are other packages' types | the hunter spiderlings of a tray's mutation (the giant spiders): inert mobs (the seedling and its meanie, the walking tree, the worms, raw opium, the chanterelle hat, imitation carp meat, the potato battery, the snap-pop, the pod organs and the lavaland flora's produce are live) | those plants | 4: the spiders | (inert) |
 | `research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543` | the designs' GAGS pictures and colour transforms (the sheet draws the file's state as it is, DV44); the research web's unlocking of biogenerator designs (DV306: every BIOGENERATOR design of the initial category is offered) | the biogenerator's window | research | `godot/scripts/Shared/Tgui/RapidDeviceSheets.cs`, `biogenerator.cs` |
 | `grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`) | a plant whose distill reagent is no booze (the barrelmelon's antihol) reads `initial(booze.boozepwr)` of a non-ethanol path: a runtime in tg; the port skips it (provisional, open question) | barrelmelon in a barrel | open question | `modules/hydroponics/grown.cs` |
 
@@ -3744,7 +3744,6 @@ nebula nausea's `stage_act` on `/datum/disease/advance/nebula_nausea`, the event
 type. Left:
 | `datums/diseases/asthma_attack.dm` | the asthma attack and its four severities (inert) | the asthma quirk | the quirks (D333) | (generated, inert) |
 | `datums/quirks/negative_quirks/chronic_illness.dm` | the chronic illness quirk's disease (the disease is live) | the quirk | the quirks (D333) | (inert) |
-| `transformation.dm:299` (`/datum/disease/transformation/morph`) | the morph form: the morph mob is inert, so its victim becomes an inert morph | an admin's disease | the morph (space fauna) | `datums/diseases/transformation.cs` |
 | `events/disease_outbreak.dm:73-247` | the outbreaks' admin setups (`/datum/event_admin_setup`, as every event's) | an admin forcing the event | the admin tools | (generated, inert) |
 | `abductor/equipment/glands/heal.dm`, `viral.dm` | the abductor glands' cure and random virus | an abductee | the abductors (D333) | (inert) |
 | `revenant/revenant_abilities.dm:371-376` | the revenant's blight ability (the blight is live) | a revenant | the revenant (D333) | (inert) |
@@ -4079,7 +4078,6 @@ spells "violently !". Left:
 |---|---|---|---|---|
 | `minebots/minebot_upgrades.dm:40` | the minebot's sentience potion (its `after_success`: the AI upgrade's health, damage and gun cooldown); the minebot itself (`/mob/living/basic/mining_drone`) and its upgrades are still inert | a mining sentience potion on a minebot | the minebots (Lavaland's gear, LV1-5, D353) | (generated) |
 | `cell_lines/common.dm` blob spore, blobbernaut | the independent blob spore and blobbernaut a cell line grows are inert | a grown blob cell line | the blob (antagonists, D333) | (generated) |
-| `cell_lines/common.dm` the tree, the mega arachnid | `basic/tree.dm` and `basic/jungle/mega_arachnid/` are inert | a grown tree or arachnid cell line | the jungle and the tree mobs (M10+) | (generated) |
 | `cell_lines/organs.dm` the corrupt heart | the heretic's corrupted heart is inert | a grown corrupt heart cell line | the heretic (antagonists, D333) | (generated) |
 | `slime_extracts.dm:140` (`slimemobspawn/spider`) | the gold extract's spider reaction summons the midwife giant spider, inert | a gold extract with spider extract | the spiders (antagonists, D333) | (generated) |
 | `__HELPERS/mobs.dm:327` (`create_random_mob`) | the gold extract's summoning picks among every `gold_core_spawnable` creature, the inert ones included: an inert one appears and stands | a gold extract's reaction | the creatures' packages | `__HELPERS/mobs.cs` |
@@ -4894,6 +4892,20 @@ types out), so each joins them when its package ports it. Left:
 | `code/datums/quirks/negative_quirks/*.dm` | the 54 negative quirks with their preferences (`csl_strength`, the prosthetics, the addicts' drug, the allergies, the glasses, the blindfold, the scarred eye, the paraplegics) are inert and not offered on the Quirks page, so a positive quirk can't be balanced yet with the quirk points on | the Quirks page; the round start | group 3's A5 | (generated) |
 | `CharacterPreferences/PersonalityPage.tsx`, `middleware/personality.dm` | the Personality half of the page (its tab shows, greyed) | the Quirks and Personality page | group 3's A6 | `PreferencesMenu.cs` |
 | `CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdowns.tsx` FeatureIconnedDropdownInput | the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and language dropdowns have no icons by their choices | the Quirks page | the tgui kit's floating panels | `PreferencesMenu.cs` |
+
+## 319. The creatures: the morph, the mega arachnid and the seedling (group 3's A10, D381)
+
+Translated: the morph whole (`space_fauna/morph.dm`: its disguise through `actions/mobs/assume_form.dm`, drawn by the clients as the
+thing it copied, DV1185; the examine's tell; the eating of items and corpses; the reset on death), its Dynamic ruleset
+(`dynamic_ruleset_midround.dm:1065`, weight 0 as tg ships it) and its info window (`AntagInfoMorph.tsx`), so the transformation
+disease's morph form and the wabbajack's morph are live; the mega arachnid (`jungle/mega_arachnid/` whole: the acid trail, the
+fleshy snare's legcuff, its ambush alpha) and the seedling with its meanie (`jungle/seedling/` whole: the volley and the solar beam
+with the petal states, the tray tending and the watering can, the pet commands), so the jungle cell line and the seedling seed
+packs grow live creatures. Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `jungle/mega_arachnid/mega_arachnid.dm:47` | the mega arachnid's see-through toggle (`/datum/component/seethrough_mob`, inert as for the other big mobs: a client image over the sprite for its own top-down view, DV460) | a player mega arachnid | with the component (M10+) | (inert) |
 
 ## 361. The award sites left (interface B2, D360)
 

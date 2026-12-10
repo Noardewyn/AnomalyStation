@@ -5360,9 +5360,9 @@ public partial class obj_projectile_leaper
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:16
-[DmPath("/obj/projectile/mega_arachnid"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_mega_arachnid : obj_projectile
+// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:16 (the var block of a hand-written class)
+[DmPath("/obj/projectile/mega_arachnid")]
+public partial class obj_projectile_mega_arachnid
 {
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:16
     public obj_projectile_mega_arachnid()
@@ -5373,9 +5373,9 @@ public partial class obj_projectile_mega_arachnid : obj_projectile
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:2
-[DmPath("/obj/projectile/seedling"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_seedling : obj_projectile
+// tg: code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/projectile/seedling")]
+public partial class obj_projectile_seedling
 {
     // tg: code/modules/mob/living/basic/jungle/seedling/seedling_projectiles.dm:2
     public obj_projectile_seedling()

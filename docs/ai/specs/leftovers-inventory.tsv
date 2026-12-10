@@ -603,13 +603,13 @@ not-translated s74		`__HELPERS/chat_filter.dm:67`, `:79`	B	2: chat word filter c
 not-translated s76		`negative_quirks/prosopagnosia.dm:1-20`	B	3: quirks (prosopagnosia)				
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				B8
-not-translated s77		the personalities and the quirks (the skills came with gaps SL1, section 221; th	B	3: the negative quirks (A5) and the personalities (A6); the quirk system and the neutral and positive quirks are live (A4, not-translated 313); the dreams (6 of 7 dream types live), memories, skills and moods are done (A3, 2026-12-10)				
+not-translated s77		the personalities and the negative quirks (the skills came with gaps SL1, sectio	B	3: the negative quirks (A5) and the personalities (A6); the quirk system and the neutral and positive quirks are live (A4, not-translated 313); the dreams (6 of 7 dream types live), memories, skills and moods are done (A3, 2026-12-10)				
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	3: offstation: away missions (gateway map view); NtOS camera app, advanced camera console live				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
-not-translated s79		the loadout, the quirks and personalities page and the game preferences window (	B	3: the Loadout page (A7) and the Personality half of the Quirks and Personality page (A6); the Quirks half is live (A4, not-translated 313); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
+not-translated s79		the loadout, the personalities' half of the Quirks and Personality page and the 	B	3: the Loadout page (A7) and the Personality half of the Quirks and Personality page (A6); the Quirks half is live (A4, not-translated 313); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
 not-translated s79		the persistent scars (BYOND's `/savefile`), the service awards (the bank account	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s79		the title screens of the config (SStitle; the default title is drawn) and the lo	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			SStitle; lobby_menu.cs, the sound tool	B9
 not-translated s80		the console's ninja drain and battlecruiser card, the cross-server messages (the	B	4: antag: ninja drain, nukies' battlecruiser card; cross-server messages (C)				
@@ -668,7 +668,7 @@ not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:1
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: antag: ninja drain (mop fantasy is A elsewhere)				B16
-not-translated s110		`space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: morph, revenant, space dragon, demons, meteor heart (Araneus live)				
+not-translated s110		`space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: revenant, space dragon, demons, meteor heart (Araneus live)				
 not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				B11
 not-translated s110		`space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/proj	SITE	carp.dm:232, :244, :250 sites (Cayenne)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
@@ -693,7 +693,7 @@ not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as 
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
-not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); 3: creatures (the jungle's seedling); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
+not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
 not-translated s118		`operation_asthma.dm:43`, `:57`	SITE	operation_asthma.dm:43, :57 sites				
@@ -912,7 +912,6 @@ not-translated s225		impure_medicine_reagents.dm:541, :553	C	logs: explosion cau
 not-translated s225		sacrifice_knowledge/sacrifice_buff.dm:1-100	B	4: antag: heretic				
 not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing.dmi frozen)	C	models: required-models.md (ice block)				
 not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game plane animations (presentation)				
-not-translated s226		neutral.dm:565	SITE					
 not-translated s226		other_reagents.dm:376	SITE					
 not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
 not-translated s227		datums/personality/ (every file), status_effects/neutral.dm:848-895 (moodlet_in_	B	3: personalities				
@@ -923,7 +922,6 @@ not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist
 not-translated s227		modules/mob/living/living.dm:2248	B	2: admin VV (Add Mood Event)				B17
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
 not-translated s228		datums/quirks/negative_quirks/chronic_illness.dm	B	3: quirks (chronic illness)				
-not-translated s228		transformation.dm:299 (/datum/disease/transformation/morph)	B	3: creatures: morph (/mob/living/basic/morph inert)				
 not-translated s228		events/disease_outbreak.dm:73-247	B	2: admin verbs (forced event options)				B20
 not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
 not-translated s228		revenant/revenant_abilities.dm:371-376	B	4: antag: revenant				
@@ -966,7 +964,6 @@ not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: delib
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
 not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot (/mob/living/basic/mining_drone) and its upgrades are still inert; the AI upgrade's after_success comes with them	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	
 not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: blob plan B7 (the independent spore), B5 (the blobbernaut)				
-not-translated s242		cell_lines/common.dm the tree, the mega arachnid	B	3: creatures: jungle mobs (tree, mega arachnid)				
 not-translated s242		cell_lines/organs.dm the corrupt heart	B	4: antag: heretic				
 not-translated s242		slime_extracts.dm:140 (slimemobspawn/spider)	B	4: antag: spiders				
 not-translated s242		__HELPERS/mobs.dm:327 (create_random_mob)	B	4: the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders (A3, 2026-12-10)				
@@ -1183,6 +1180,10 @@ not-translated s361		`vehicles/cars/clowncar.dm:86`, `:316`	B	2: interface: achi
 not-translated s361		`datums/components/style/style.dm:177`, `:183`	B	3: offstation: lavaland (the style meter's high score, with the style meter)		new since the plan: the style meter's high score	none	
 not-translated s361		`quirks/negative_quirks/indebted.dm:30`, `:39`	B	2: interface: achievements		new since the plan: the Debt Extinguished achievement of a paid-off debt	none	
 not-translated s312		`mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410`	B	3: offstation: space ruins		new since the plan: Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' c	(generated)	
+not-translated s313		`code/datums/quirks/negative_quirks/*.dm`	B	3: quirks		new since the plan: the 54 negative quirks with their preferences (`csl_strength`, the prosthetics, the addicts' drug, the allergies, the gl	(generated)	
+not-translated s313		`CharacterPreferences/PersonalityPage.tsx`, `middleware/personality.dm`	B	3: personalities		new since the plan: the Personality half of the page (its tab shows, greyed)	`PreferencesMenu.cs`	
+not-translated s313		`CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdow	B	3: quirks		new since the plan: the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and l	`PreferencesMenu.cs`	
+not-translated s319		`jungle/mega_arachnid/mega_arachnid.dm:47`	C	DV460: the 2D see-through of a big mob		new since the plan: the mega arachnid's see-through toggle (`/datum/component/seethrough_mob`, inert as for the other big mobs: a client ima	(inert)	
 not-translated s363		`code/modules/client/client_procs.dm:1151-1161`, `tgui-panel/verbs/CommandBar.tsx`: the verbs without a category	B	2: tg's command bar in the chat window (Pull, Examine, Point To without a target, Jump to Mob, Observe; out of the stat panel as in tg's init_verbs)			src/Core/Tg/modules/client/client_procs.cs	B6
 Dm.Deferred		code/datums/keybinding/mob.dm:159	C	logs, statistics and profiling (rules 13)		new since the plan: target down: log_manual_zone_selected_update (logging)	src/Core/Tg/datums/keybinding/mob.cs:172	
 Dm.Deferred		code/modules/client/client_procs.dm:953	B	3: character: preferences (the preferences file download)		new since the plan: add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)	src/Core/Tg/modules/client/client_procs.cs:77	

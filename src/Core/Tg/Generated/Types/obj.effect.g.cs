@@ -6724,9 +6724,9 @@ public partial class obj_effect_thing_acid
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:67
-[DmPath("/obj/effect/slippery_acid"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_slippery_acid : obj_effect
+// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:67 (the var block of a hand-written class)
+[DmPath("/obj/effect/slippery_acid")]
+public partial class obj_effect_slippery_acid
 {
     public float duration_time = 50; // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:74
 

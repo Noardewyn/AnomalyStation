@@ -11494,9 +11494,9 @@ public partial class obj_item_restraints_legcuffs_beartrap_energy_cyborg : obj_i
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28
-[DmPath("/obj/item/restraints/legcuffs/beartrap/mega_arachnid"), DmGeneratedOnly, DmInert]
-public partial class obj_item_restraints_legcuffs_beartrap_mega_arachnid : obj_item_restraints_legcuffs_beartrap
+// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/item/restraints/legcuffs/beartrap/mega_arachnid")]
+public partial class obj_item_restraints_legcuffs_beartrap_mega_arachnid
 {
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28
     public obj_item_restraints_legcuffs_beartrap_mega_arachnid()

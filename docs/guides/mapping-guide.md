@@ -80,6 +80,16 @@ look: the next crack or scorch mark, the next piece of tiling or the way it lies
 floor becomes an iron floor again, a rusted wall a plain one). The share starts at 100%; lower it to wear only some of
 the tiles, picked by chance. Undo takes a whole drag back.
 
+Grime (dirt, oil, old blood, vomit, glass, ash, debris) is placed from the palette's `Cleanables` and `Remains and
+debris` categories. The wear tool's `Clean` takes it away again, and `Next look` changes what a piece of grime looks
+like: tg gives old blood, vomit, gibs and the like a random picture each round, and a click with `Next look` picks the
+next one and keeps it. `Next look` also turns a broken or burnt floor and a piece of broken tiling to their next look.
+
+**Random dirt.** Each round the game itself puts dirt on about a third of the station's floors, as tg does: oil and dirt
+in engineering and maintenance, vomit in the toilets, old blood in medbay and security, flour and egg in the kitchen.
+It is not part of the map, so the view leaves it out. `Random dirt` on the view bar shows it; each tile keeps the same
+roll while you edit, though the game rolls it anew each round.
+
 **Which way it faces.** Under the palette, `Facing` shows the type turned each way: its own way, then the eight ways
 clockwise from north. Click one, or press R to turn it a quarter (a corner stays a corner). Each picture sits on a framed
 tile, so a tile decal's corner or edge shows where on the tile it lies. Pictures are drawn in the type's colour, as in

@@ -25,6 +25,8 @@ public partial class GameScene
             "Burnt floor: tg's burnt floor helper on a floor; the floor is scorched when the map loads.",
             "Damaged plating: a floor is torn up to its plating, with a piece of tg's broken tiling left on it.",
             "Repair: the wear taken away: the broken and burnt helpers and the broken tiling go (its plating becomes an iron floor), a rusted wall becomes the plain one.",
+            "Clean: tg's grime goes: dirt, blood, oil, vomit, glass, ash, debris (what the palette's Cleanables and Remains place).",
+            "Next look: what is on the tile shows its next picture: grime from the palette (blood, vomit, glass, debris) keeps the one chosen, a broken or burnt floor its next crack or scorch, broken tiling its next piece.",
         };
         for (int i = 0; i < MapWear.Names.Length; i++)
         {
@@ -73,6 +75,8 @@ public partial class GameScene
             {
                 WearKind.Rust => "Nothing rusted: rust takes plain and reinforced walls.",
                 WearKind.Repair => "Nothing to repair there.",
+                WearKind.Clean => "Nothing to clean there.",
+                WearKind.NextLook => "Nothing there has another look.",
                 _ => "Nothing worn: it takes floors.",
             }, 3);
             return;

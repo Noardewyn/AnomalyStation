@@ -13,8 +13,12 @@ public sealed class Rng
 
     public Rng(ulong seed) => _state = seed;
 
-    /// <summary>Current internal state; part of the world state hash.</summary>
-    public ulong State => _state;
+    /// <summary>Current internal state; part of the world state hash. Set only to draw a stream of its own and give the state back after.</summary>
+    public ulong State
+    {
+        get => _state;
+        set => _state = value;
+    }
 
     private const ulong Golden = 0x9E3779B97F4A7C15UL;
 

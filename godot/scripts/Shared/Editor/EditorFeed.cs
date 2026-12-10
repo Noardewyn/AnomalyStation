@@ -56,8 +56,8 @@ public sealed class EditorFeed : IWorldFeed, IDisposable
     private int _ticksOwed;
     private long _loadedRevision, _shownRevision; // the document's revision the world last took, and the one the replica shows
     private bool _disposed;
-    private bool _underFloor, _markers = true; // the layers asked for
-    private (bool UnderFloor, bool Markers) _layersGiven = (false, true); // the layers the world has
+    private bool _underFloor, _markers = true, _dirt; // the layers asked for
+    private (bool UnderFloor, bool Markers, bool Dirt) _layersGiven = (false, true, false); // the layers the world has
 
     // the things of one tile with their members, kept for the tick they were found in
     private (long Tick, int X, int Y, int Z) _foundAt;
@@ -115,6 +115,13 @@ public sealed class EditorFeed : IWorldFeed, IDisposable
     {
         get => _markers;
         set => _markers = value;
+    }
+
+    /// <summary>tg's random dirt of the station's floors, which the game rolls anew each round (5.30). Off when a map opens.</summary>
+    public bool RandomDirt
+    {
+        get => _dirt;
+        set => _dirt = value;
     }
 
     /// <summary>
@@ -241,7 +248,7 @@ public sealed class EditorFeed : IWorldFeed, IDisposable
     }
 
     /// <summary>True while the world has an edit to load or to show.</summary>
-    public bool Busy => _pending.Count > 0 || _previewPending.Count > 0 || _ticksOwed > 0 || (_loading is DmTask loading && !loading.IsCompleted) || (_host != null && _layersGiven != (_underFloor, _markers));
+    public bool Busy => _pending.Count > 0 || _previewPending.Count > 0 || _ticksOwed > 0 || (_loading is DmTask loading && !loading.IsCompleted) || (_host != null && _layersGiven != (_underFloor, _markers, _dirt));
 
     public FeedPhase Phase => _failure != null ? FeedPhase.Closed : _host == null ? (_start == null ? FeedPhase.Idle : FeedPhase.Connecting) : _client.Phase;
 
@@ -313,10 +320,10 @@ public sealed class EditorFeed : IWorldFeed, IDisposable
         }
 
         bool loading = _loading is DmTask task && !task.IsCompleted;
-        if (_client.Phase == FeedPhase.Playing && !loading && _layersGiven != (_underFloor, _markers))
+        if (_client.Phase == FeedPhase.Playing && !loading && _layersGiven != (_underFloor, _markers, _dirt))
         {
-            _layersGiven = (_underFloor, _markers);
-            _host.SetMapLayers(_underFloor, _markers);
+            _layersGiven = (_underFloor, _markers, _dirt);
+            _host.SetMapLayers(_underFloor, _markers, _dirt);
             _ticksOwed = Math.Max(_ticksOwed, EditTicks);
         }
         if (_client.Phase == FeedPhase.Playing && _pending.Count > 0 && !loading)

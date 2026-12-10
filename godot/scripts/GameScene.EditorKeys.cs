@@ -82,6 +82,7 @@ public partial class GameScene
             Add("View", "look." + LookKey(i), "Look: " + EditorLookParts[i].Name);
         Add("View", "view.under", "T-ray: under the floor");
         Add("View", "view.markers", "Markers");
+        Add("View", "view.dirt", "Random dirt");
         Add("View", "view.areas", "Areas");
         Add("View", "view.border", "Map border");
         Add("View", "view.docks", "Shuttle docks");
@@ -305,6 +306,7 @@ public partial class GameScene
                 break;
             case "view.under": _editor.Feed.UnderFloor = !_editor.Feed.UnderFloor; break;
             case "view.markers": _editor.Feed.Markers = !_editor.Feed.Markers; break;
+            case "view.dirt": _editor.Feed.RandomDirt = !_editor.Feed.RandomDirt; break;
             case "view.areas": _editorAreas = !_editorAreas; break;
             case "view.border": _editorBorderOn = !_editorBorderOn; break;
             case "view.docks": _editorDocksOn = !_editorDocksOn; break;

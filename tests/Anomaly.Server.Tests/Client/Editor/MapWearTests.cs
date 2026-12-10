@@ -80,6 +80,23 @@ public sealed class MapWearTests
     }
 
     [Fact]
+    public void NextLookFixesAGrimesLookAndCleanTakesTheGrimeAway()
+    {
+        MapDocument map = Map();
+        map.Edit("glass", new[] { (4, 1, 1, map.Model("/obj/effect/decal/cleanable/blood/old | /turf/open/floor/iron" + Area)) });
+        var cell = new[] { (4, 1, 1) };
+        map.Edit("look", MapWear.Worn(map, cell, WearKind.NextLook, 1, new Random(1)));
+        MapMember blood = map[4, 1, 1].Members[0];
+        Assert.Contains(blood.Overrides, o => o.Var == "random_icon_states" && o.Value.Kind == MapValueKind.Null);
+        string first = blood.Overrides.First(o => o.Var == "icon_state").Value.Text;
+        map.Edit("look", MapWear.Worn(map, cell, WearKind.NextLook, 1, new Random(1)));
+        Assert.NotEqual(first, map[4, 1, 1].Members[0].Overrides.First(o => o.Var == "icon_state").Value.Text);
+
+        map.Edit("clean", MapWear.Worn(map, cell, WearKind.Clean, 1, new Random(1)));
+        Assert.Equal(new[] { "/turf/open/floor/iron", "/area/station/hallway" }, map[4, 1, 1].Members.Select(m => m.Path));
+    }
+
+    [Fact]
     public void TheShareIsTheChanceOfEachTile()
     {
         MapDocument map = MapDocument.Create(100, 100, 1, "/turf/closed/wall" + Area);

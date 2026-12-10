@@ -22,6 +22,15 @@ public enum WearKind
 
     /// <summary>The wear taken away: the helpers and the broken tiling gone, a rusted wall the plain one.</summary>
     Repair,
+
+    /// <summary>tg's cleanables (dirt, blood, oil, vomit, glass, debris) taken away.</summary>
+    Clean,
+
+    /// <summary>
+    /// The next look of what is on the tile: a cleanable's next random state (fixed so it no longer changes each load), a broken or burnt
+    /// floor's next state, a piece of broken tiling's next piece or side.
+    /// </summary>
+    NextLook,
 }
 
 /// <summary>
@@ -50,7 +59,7 @@ public static class MapWear
     private static readonly byte[] Sides = { 1, 2, 4, 8 };
 
     /// <summary>The names the tool bar gives the kinds, in their order.</summary>
-    public static readonly string[] Names = { "Rust", "Broken floor", "Burnt floor", "Damaged plating", "Repair" };
+    public static readonly string[] Names = { "Rust", "Broken floor", "Burnt floor", "Damaged plating", "Repair", "Clean", "Next look" };
 
     /// <summary>
     /// The tiles of <paramref name="cells"/> worn: each is worn with the chance <paramref name="share"/> (0 to 1) when the kind fits it (rust on a
@@ -88,6 +97,13 @@ public static class MapWear
             return tile;
         if (kind == WearKind.Repair)
             return Repaired(map, tile, turf);
+        if (kind == WearKind.Clean)
+        {
+            List<MapMember> kept = tile.Members.Where(m => !IsCleanable(m.Path)).ToList();
+            return kept.Count == tile.Members.Count ? tile : map.Model(kept);
+        }
+        if (kind == WearKind.NextLook)
+            return NextLook(map, tile, rng);
         if (kind == WearKind.Rust)
         {
             int at = Array.FindIndex(Rusting, r => r.Wall == turf);
@@ -141,6 +157,63 @@ public static class MapWear
         string to = rusted >= 0 ? Rusting[rusted].Wall : torn ? "/turf/open/floor/iron" : null;
         return to == null ? left : MapEdits.Replace(map, left, members.Last(m => m.Path == turf), new MapMember(to, null));
     }
+
+    // The next look of each worn or dirty thing on the tile, by what it is; the tile itself when nothing on it has more than one look.
+    private static MapModel NextLook(MapDocument map, MapModel tile, Random rng)
+    {
+        if (tile.Members.Any(m => m.Path == BrokenHelper))
+            tile = Wear(map, tile, WearKind.Broken, rng);
+        else if (tile.Members.Any(m => m.Path == BurntHelper))
+            tile = Wear(map, tile, WearKind.Burnt, rng);
+        if (tile.Members.Any(m => IsPiece(m.Path)))
+            tile = Wear(map, tile, WearKind.Plating, rng);
+        for (int i = 0; i < tile.Members.Count; i++)
+        {
+            MapMember member = tile.Members[i];
+            string[] looks = IsCleanable(member.Path) ? LooksOf(member.Path) : Array.Empty<string>();
+            if (looks.Length < 2)
+                continue;
+            // tg's cleanable picks one of random_icon_states at every Initialize; with the list null on the map the icon_state given stays
+            bool fixedLook = member.Overrides?.Any(o => o.Var == "random_icon_states") == true;
+            string now = fixedLook ? member.Overrides.FirstOrDefault(o => o.Var == "icon_state").Value?.Text : null;
+            string next = looks[(Array.IndexOf(looks, now) + 1) % looks.Length];
+            tile = MapEdits.SetVar(map, tile, i, "icon_state", "\"" + next + "\"");
+            tile = MapEdits.SetVar(map, tile, i, "random_icon_states", "null");
+        }
+        return tile;
+    }
+
+    private static readonly Dictionary<string, string[]> Looks = new(StringComparer.Ordinal);
+
+    // A cleanable type's random_icon_states, read from its class as TypeVars reads a type's values.
+    private static string[] LooksOf(string path)
+    {
+        lock (Looks)
+        {
+            if (Looks.TryGetValue(path, out string[] known))
+                return known;
+            string[] looks = Array.Empty<string>();
+            try
+            {
+                if (Anomaly.Core.DmShim.DmTypes.FromPath(path) is { IsAbstract: false } type)
+                {
+                    // the constructor gives a type's plain values; its list values come from dm_init_vars, which a new datum runs in a world
+                    object instance = Activator.CreateInstance(type);
+                    type.GetMethod("dm_init_vars", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public)
+                        ?.Invoke(instance, null);
+                    if (type.GetField("random_icon_states")?.GetValue(instance) is Anomaly.Core.DmShim.DmList list)
+                        looks = Enumerable.Range(1, (int)list.len).Select(i => list[i] as string).Where(s => s != null).Distinct().ToArray();
+                }
+            }
+            catch (System.Reflection.TargetInvocationException)
+            {
+                // a class whose constructor needs a world: no looks known
+            }
+            return Looks[path] = looks;
+        }
+    }
+
+    private static bool IsCleanable(string path) => path.StartsWith("/obj/effect/decal/cleanable/", StringComparison.Ordinal);
 
     private static bool IsPiece(string path) => path.StartsWith("/obj/structure/broken_flooring/", StringComparison.Ordinal);
 

@@ -22,6 +22,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Map editor: a wear tool rusts walls and breaks, burns or tears up a chosen share of the floors with tg's own types.
 - Map editor: wearing a worn tile again changes its look, and the wear tool can repair tiles; it wears every tile by default.
 - Map editor: a view gizmo in the view's corner shows the axes and the compass; click an axis to look from that side.
+- Map editor: tg's random dirt no longer pops up while editing (a Random dirt toggle shows it); the wear tool can clean grime and change its look.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

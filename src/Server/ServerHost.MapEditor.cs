@@ -39,12 +39,13 @@ public sealed partial class ServerHost
     /// Shows or hides a layer of the editor's world (docs/ai/specs/map-editor.md 5.5): what the floor tiles cover, and the markers a mapper places.
     /// Call between ticks, on the thread that runs them; the next ticks send the change.
     /// </summary>
-    public void SetMapLayers(bool underFloor, bool markers)
+    public void SetMapLayers(bool underFloor, bool markers, bool dirt = false)
     {
         using (World.Enter())
         {
             MapEditSeam.ShowUnderFloor(underFloor);
             MapEditSeam.ShowMarkers(markers);
+            MapEditSeam.ShowDirt(dirt);
         }
     }
 

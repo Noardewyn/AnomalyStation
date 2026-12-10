@@ -26,6 +26,8 @@ public static class MapEditSeam
         internal bool On;
         internal bool UnderFloor; // what the floor tiles cover is shown
         internal bool NoMarkers; // the landmarks, the spawners and the mapping helpers are hidden
+        internal bool Dirt; // tg's random dirt of the station's floors is shown
+        internal readonly List<datum> DirtMade = new(); // what the shown dirt put on the floors
     }
 
     private static SeamState State(World world) => world.GetExtension(static _ => new SeamState());
@@ -77,6 +79,66 @@ public static class MapEditSeam
         {
             if (IsMarker(marker) && !QDELETED(marker))
                 marker.invisibility = MarkerInvisibility(marker);
+        }
+    }
+
+    /// <summary>
+    /// DEVIATION(DV1309): tg's random dirt in a map editor's world (floor.dm's <c>MakeDirty</c> at mapload, a new roll every time a square of the map
+    /// is loaded again after an edit). True when the world is an editor's: the floor does not roll it itself. The seam rolls it only while the dirt
+    /// is shown (<see cref="ShowDirt"/>), from a stream of the tile's own, so a tile's dirt stays the same through the edits.
+    /// </summary>
+    public static bool TakesDirt(turf_open_floor floor)
+    {
+        if (World.CurrentOrNull is not World world || !State(world).On)
+            return false;
+        if (State(world).Dirt)
+            RollDirt(floor);
+        return true;
+    }
+
+    /// <summary>Shows tg's random dirt on every floor, each tile rolled as it would be at mapload, or takes away what it put there; call in the world.</summary>
+    public static void ShowDirt(bool show)
+    {
+        SeamState state = State(World.Current);
+        if (state.Dirt == show)
+            return;
+        state.Dirt = show;
+        if (show)
+        {
+            foreach (turf_open_floor floor in Dm.each<turf_open_floor>(ALL_TURFS()))
+                RollDirt(floor);
+            return;
+        }
+        foreach (datum made in state.DirtMade)
+        {
+            if (!QDELETED(made))
+                qdel(made);
+        }
+        state.DirtMade.Clear();
+    }
+
+    // floor.dm:31-32 (prob(33), then MakeDirty) with the world's numbers drawn from the tile's own stream, then given back
+    private static void RollDirt(turf_open_floor floor)
+    {
+        Rng rng = World.Current.Rng;
+        ulong was = rng.State;
+        rng.State = Rng.Mix64(unchecked((ulong)floor.x * 0x9E3779B1UL ^ (ulong)floor.y * 0x85EBCA77UL << 20 ^ (ulong)floor.z * 0xC2B2AE3DUL << 40) ^ 0xD1B54A32D192ED03UL);
+        try
+        {
+            var before = new HashSet<atom_movable>(Dm.each<atom_movable>(floor.contents));
+            if (prob(33))
+                floor.MakeDirty();
+            List<datum> made = State(World.Current).DirtMade;
+            made.RemoveAll(QDELETED);
+            foreach (atom_movable thing in Dm.each<atom_movable>(floor.contents))
+            {
+                if (!before.Contains(thing))
+                    made.Add(thing);
+            }
+        }
+        finally
+        {
+            rng.State = was;
         }
     }
 

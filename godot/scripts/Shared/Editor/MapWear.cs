@@ -19,6 +19,9 @@ public enum WearKind
 
     /// <summary>A floor torn up to its plating, with a piece of tg's broken tiling left on it.</summary>
     Plating,
+
+    /// <summary>The wear taken away: the helpers and the broken tiling gone, a rusted wall the plain one.</summary>
+    Repair,
 }
 
 /// <summary>
@@ -47,11 +50,11 @@ public static class MapWear
     private static readonly byte[] Sides = { 1, 2, 4, 8 };
 
     /// <summary>The names the tool bar gives the kinds, in their order.</summary>
-    public static readonly string[] Names = { "Rust", "Broken floor", "Burnt floor", "Damaged plating" };
+    public static readonly string[] Names = { "Rust", "Broken floor", "Burnt floor", "Damaged plating", "Repair" };
 
     /// <summary>
     /// The tiles of <paramref name="cells"/> worn: each is worn with the chance <paramref name="share"/> (0 to 1) when the kind fits it (rust on a
-    /// plain or reinforced wall, the rest on a floor that is not worn so already); the others are left out. One rng draw a tile, in order.
+    /// plain or reinforced wall, the rest on a floor; a tile worn so already gets its next look); the others are left out. One rng draw a tile, in order.
     /// </summary>
     public static List<(int X, int Y, int Z, MapModel Model)> Worn(MapDocument map, IEnumerable<(int X, int Y, int Z)> cells, WearKind kind, double share, Random rng)
     {
@@ -71,14 +74,20 @@ public static class MapWear
         return worn;
     }
 
-    /// <summary>A tile worn by the kind; the tile itself when the kind does not fit it.</summary>
+    /// <summary>
+    /// A tile worn by the kind; the tile itself when the kind does not fit it. A tile worn so already gets the next look: the floor's next
+    /// broken or burnt state, the next piece of broken tiling or its next side. <see cref="WearKind.Repair"/> takes the wear away.
+    /// </summary>
     public static MapModel Wear(MapDocument map, MapModel tile, WearKind kind, Random rng)
     {
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(tile);
+        ArgumentNullException.ThrowIfNull(rng);
         string turf = MapEdits.TurfOf(tile);
         if (turf == null)
             return tile;
+        if (kind == WearKind.Repair)
+            return Repaired(map, tile, turf);
         if (kind == WearKind.Rust)
         {
             int at = Array.FindIndex(Rusting, r => r.Wall == turf);
@@ -86,23 +95,61 @@ public static class MapWear
         }
         if (!turf.StartsWith("/turf/open/floor/", StringComparison.Ordinal))
             return tile;
-        bool plating = turf == MapEdits.Plating || turf.StartsWith(MapEdits.Plating + "/", StringComparison.Ordinal);
-        if (tile.Members.Any(m => m.Path is BrokenHelper or BurntHelper || m.Path.StartsWith("/obj/structure/broken_flooring", StringComparison.Ordinal)))
-            return tile; // (worn already)
-        switch (kind)
+        List<MapMember> members = tile.Members.ToList();
+        if (kind is WearKind.Broken or WearKind.Burnt)
         {
-            case WearKind.Broken:
-                return MapEdits.Place(map, tile, new MapMember(BrokenHelper, null));
-            case WearKind.Burnt:
-                return MapEdits.Place(map, tile, new MapMember(BurntHelper, null));
-            default:
-                if (plating)
-                    return tile;
-                MapModel torn = MapEdits.Replace(map, tile, tile.Members.Last(m => m.Path == turf), new MapMember(MapEdits.Plating, null));
-                byte dir = Sides[rng.Next(Sides.Length)];
-                // (a member is read by the format's own reader inside a whole tile; south is tg's own dir)
-                string text = Pieces[rng.Next(Pieces.Length)] + (dir == 2 ? string.Empty : "{dir = " + dir + "}");
-                return MapEdits.Place(map, torn, map.Model(text + " | " + MapEdits.Plating + " | /area/space").Members[0]);
+            string helper = kind == WearKind.Broken ? BrokenHelper : BurntHelper;
+            int looks = kind == WearKind.Broken ? BrokenLooks : BurntLooks;
+            int had = members.FindIndex(m => m.Path == helper);
+            int pick = had < 0 ? rng.Next(looks) + 1 : (int)PickOf(members[had]) % looks + 1;
+            members.RemoveAll(m => m.Path is BrokenHelper or BurntHelper); // (tg draws the broken state over the burnt one: one of them a tile)
+            return MapEdits.Place(map, map.Model(members), Member(map, helper + "{damage_pick = " + pick + "}"));
         }
+        // damaged plating: 20 looks, five pieces each facing four ways
+        int piece = members.FindIndex(m => IsPiece(m.Path));
+        int look;
+        if (piece >= 0)
+        {
+            int was = Array.IndexOf(Pieces, members[piece].Path) * Sides.Length + Array.IndexOf(Sides, (byte)DirOf(members[piece]));
+            look = (Math.Max(was, -1) + 1) % (Pieces.Length * Sides.Length);
+            members.RemoveAt(piece);
+        }
+        else if (IsPlating(turf))
+            return tile;
+        else
+            look = rng.Next(Pieces.Length * Sides.Length);
+        MapModel torn = MapEdits.Replace(map, map.Model(members), members.Last(m => m.Path == turf), new MapMember(MapEdits.Plating, null));
+        byte dir = Sides[look % Sides.Length];
+        return MapEdits.Place(map, torn, Member(map, Pieces[look / Sides.Length] + (dir == 2 ? string.Empty : "{dir = " + dir + "}")));
     }
+
+    // shortcut: the looks cycled are iron's and plating's (5 broken states, 2 burnt); a wood floor's broken states 6 and 7 are not reached, the
+    // world wraps a pick over a shorter list. Upgrade when the editor knows each floor's lists.
+    private const int BrokenLooks = 5, BurntLooks = 2;
+
+    // The wear taken away: no helpers, no broken tiling (its plating an iron floor again: tg's crowbar gives an iron tile back for it), a
+    // rusted wall the plain one.
+    private static MapModel Repaired(MapDocument map, MapModel tile, string turf)
+    {
+        List<MapMember> members = tile.Members.ToList();
+        bool torn = members.Any(m => IsPiece(m.Path)) && IsPlating(turf);
+        int removed = members.RemoveAll(m => m.Path is BrokenHelper or BurntHelper || IsPiece(m.Path));
+        int rusted = Array.FindIndex(Rusting, r => r.Rusted == turf);
+        if (removed == 0 && rusted < 0)
+            return tile;
+        MapModel left = map.Model(members);
+        string to = rusted >= 0 ? Rusting[rusted].Wall : torn ? "/turf/open/floor/iron" : null;
+        return to == null ? left : MapEdits.Replace(map, left, members.Last(m => m.Path == turf), new MapMember(to, null));
+    }
+
+    private static bool IsPiece(string path) => path.StartsWith("/obj/structure/broken_flooring/", StringComparison.Ordinal);
+
+    private static bool IsPlating(string turf) => turf == MapEdits.Plating || turf.StartsWith(MapEdits.Plating + "/", StringComparison.Ordinal);
+
+    private static double PickOf(MapMember member) => member.Overrides?.FirstOrDefault(o => o.Var == "damage_pick").Value?.Number ?? 0;
+
+    private static double DirOf(MapMember member) => member.Overrides?.FirstOrDefault(o => o.Var == "dir").Value?.Number ?? 2;
+
+    // (a member is read by the format's own reader inside a whole tile)
+    private static MapMember Member(MapDocument map, string text) => map.Model(text + " | " + MapEdits.Plating + " | /area/space").Members[0];
 }

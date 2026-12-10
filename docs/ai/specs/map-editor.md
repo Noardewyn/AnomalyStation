@@ -1481,21 +1481,28 @@ Tests: `SpawnTreeTests` (a branch's folder before the single favourites, what it
 ### 5.28 The wear tool (E5, done; D440)
 
 A tool of its own (key 5), not an option of the erase tool. Beside it in the tool bar: the kind and the share of the
-tiles in percent (30 to start). It works by the shapes (Free is a filled rectangle for it, a click its one tile; Zone
+tiles in percent (100 to start). It works by the shapes (Free is a filled rectangle for it, a click its one tile; Zone
 the clicked zone) and by the height, and wears each tile of the shape with the share's chance: one `Edit`, one undo
 step. `MapWear` (engine-free) holds what each kind does, with tg's own types and helpers:
 
 - `Rust`: `/turf/closed/wall` and `/turf/closed/wall/r_wall` become their `rust` types (misc_walls.dm: tg's rust
   element on a wall); a wall of another kind is left.
 - `Broken floor`, `Burnt floor`: tg's `/obj/effect/mapping_helpers/broken_floor` and `burnt_floor` on a floor
-  (`/turf/open/floor/...`); at load they call the floor's `break_tile` or `burn_tile` and go.
+  (`/turf/open/floor/...`); at load they call the floor's `break_tile` or `burn_tile` and go. The helper carries
+  `damage_pick` (DV1308): which of the floor's broken or burnt states shows (1-based, wrapping over the floor's list),
+  where tg picks one at random on every overlay update; a new one gets a random pick, so the look is stable.
 - `Damaged plating`: a floor that is not plating becomes plating with one of tg's `/obj/structure/broken_flooring`
   pieces (singular, pile, side, corner, plating) facing a random side.
-- A floor that has a helper or a broken tiling piece is worn already and is left.
+- A tile worn so already gets its next look: the helper's next pick (5 broken, 2 burnt: iron's and plating's lists),
+  the next piece or side of the broken tiling (20 looks). Broken and burnt replace each other (tg draws one).
+- `Repair`: the helpers and the broken tiling go, a plating that had a piece becomes `/turf/open/floor/iron` (tg's
+  crowbar gives an iron tile back for one), a rusted wall becomes the plain one.
 
-Console: `editor wear rust|broken|burnt|plating PERCENT` sets the kind and the share. Checked in the real client by
+Console: `editor wear rust|broken|burnt|plating|repair PERCENT` sets the kind and the share. Checked in the real client by
 script: rust at 100% over a row of walls rusted them all, broken floor at 50% put the helper on about half a row of
-iron floors (the world showed them broken), damaged plating tore a row up with a piece on each tile.
+iron floors (the world showed them broken), damaged plating tore a row up with a piece on each tile; a second drag
+of broken floor moved each tile to its next pick (4 to 5, 2 to 3) and the world drew the picks, repair gave back the
+plain walls and an iron floor for the torn plating.
 
 Tests: `MapWearTests`.
 

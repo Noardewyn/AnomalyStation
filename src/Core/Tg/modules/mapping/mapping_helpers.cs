@@ -1088,10 +1088,14 @@ public partial class obj_effect_mapping_helpers_iannewyear : obj_effect_mapping_
 // tg: code/modules/mapping/mapping_helpers.dm:1272
 public partial class obj_effect_mapping_helpers_broken_floor : obj_effect_mapping_helpers
 {
+    public float damage_pick = 0; // DEVIATION(DV1308): the broken state the floor shows (turf_open.damage_pick)
+
     // tg: code/modules/mapping/mapping_helpers.dm:1279
     public override void LateInitialize(params object[] __extra)
     {
         turf floor = get_turf(this); // tg's var/turf/open/floor is not checked: the ruins put the helper on misc turfs too, and break_tile is every turf's
+        if (floor is turf_open open && damage_pick >= 1)
+            open.damage_pick = damage_pick;
         floor.break_tile();
         qdel(this);
     }
@@ -1100,10 +1104,14 @@ public partial class obj_effect_mapping_helpers_broken_floor : obj_effect_mappin
 // tg: code/modules/mapping/mapping_helpers.dm:1284
 public partial class obj_effect_mapping_helpers_burnt_floor : obj_effect_mapping_helpers
 {
+    public float damage_pick = 0; // DEVIATION(DV1308): the burnt state the floor shows (turf_open.damage_pick)
+
     // tg: code/modules/mapping/mapping_helpers.dm:1291
     public override void LateInitialize(params object[] __extra)
     {
         turf floor = get_turf(this); // tg's var/turf/open/floor is not checked: the ruins put the helper on misc turfs too, and burn_tile is every turf's
+        if (floor is turf_open open && damage_pick >= 1)
+            open.damage_pick = damage_pick;
         floor.burn_tile();
         qdel(this);
     }

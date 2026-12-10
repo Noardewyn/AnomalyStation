@@ -9,7 +9,7 @@ namespace Anomaly.Client;
 public partial class GameScene
 {
     private WearKind _wearKind = WearKind.Rust;
-    private int _wearShare = 30; // the share of the tiles worn, in percent
+    private int _wearShare = 100; // the share of the tiles worn, in percent
     private OptionButton _wearKindOption;
     private Label _wearShareLabel;
     private SpinBox _wearShareSpin;
@@ -24,6 +24,7 @@ public partial class GameScene
             "Broken floor: tg's broken floor helper on a floor; the floor is broken when the map loads.",
             "Burnt floor: tg's burnt floor helper on a floor; the floor is scorched when the map loads.",
             "Damaged plating: a floor is torn up to its plating, with a piece of tg's broken tiling left on it.",
+            "Repair: the wear taken away: the broken and burnt helpers and the broken tiling go (its plating becomes an iron floor), a rusted wall becomes the plain one.",
         };
         for (int i = 0; i < MapWear.Names.Length; i++)
         {
@@ -68,7 +69,12 @@ public partial class GameScene
         List<(int X, int Y, int Z, MapModel Model)> worn = MapWear.Worn(map, all, _wearKind, _wearShare / 100.0, Random.Shared);
         if (worn.Count == 0)
         {
-            EditorNotice(_wearKind == WearKind.Rust ? "Nothing rusted: rust takes plain and reinforced walls." : "Nothing worn: it takes floors that are not worn already.", 3);
+            EditorNotice(_wearKind switch
+            {
+                WearKind.Rust => "Nothing rusted: rust takes plain and reinforced walls.",
+                WearKind.Repair => "Nothing to repair there.",
+                _ => "Nothing worn: it takes floors.",
+            }, 3);
             return;
         }
         map.Edit(Inv($"Wear: {MapWear.Names[(int)_wearKind]} on {worn.Count} tiles"), worn);

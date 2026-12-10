@@ -75,8 +75,10 @@ loot, trash and mobs), `Landmarks and helpers`, and `Other effects`. Signs and p
 tiles, then drag a rectangle (or the shape chosen; a click wears one tile): that share of the tiles, picked by chance,
 is worn, with tg's own types. `Rust` turns plain and reinforced walls into tg's rusted ones; `Broken floor` and `Burnt
 floor` put tg's helpers on the floors, which break or scorch them when the map loads; `Damaged plating` tears a floor
-up to its plating and leaves a piece of broken tiling there. A tile worn already is left as it is. Undo takes a whole
-drag back; drag again for another roll of the dice.
+up to its plating and leaves a piece of broken tiling there. Wear a worn tile again with the same kind to change its
+look: the next crack or scorch mark, the next piece of tiling or the way it lies. `Repair` takes the wear away (a torn-up
+floor becomes an iron floor again, a rusted wall a plain one). The share starts at 100%; lower it to wear only some of
+the tiles, picked by chance. Undo takes a whole drag back.
 
 **Which way it faces.** Under the palette, `Facing` shows the type turned each way: its own way, then the eight ways
 clockwise from north. Click one, or press R to turn it a quarter (a corner stays a corner). Each picture sits on a framed

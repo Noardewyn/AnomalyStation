@@ -42,13 +42,41 @@ public sealed class MapWearTests
         Assert.Contains(broken[0].Model.Members, m => m.Path == MapWear.BrokenHelper);
         Assert.Contains(broken[0].Model.Members, m => m.Path == "/obj/machinery/light"); // what stood there stays
         map.Edit("broken", broken);
-        Assert.Empty(MapWear.Worn(map, Row, WearKind.Burnt, 1, new Random(1))); // (worn already)
+        var burnt = MapWear.Worn(map, Row, WearKind.Burnt, 1, new Random(1)); // one of them a tile: burnt takes broken's place
+        Assert.All(burnt, t => Assert.DoesNotContain(t.Model.Members, m => m.Path == MapWear.BrokenHelper));
 
         MapDocument fresh = Map();
         var torn = MapWear.Worn(fresh, Row, WearKind.Plating, 1, new Random(1));
         Assert.Single(torn); // the plating is plating already
         Assert.Equal(MapEdits.Plating, MapEdits.TurfOf(torn[0].Model));
         Assert.Contains(torn[0].Model.Members, m => m.Path.StartsWith("/obj/structure/broken_flooring/", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void WearingAWornTileAgainGivesItsNextLookAndRepairTakesTheWearAway()
+    {
+        MapDocument map = Map();
+        static double Pick(MapModel tile) => tile.Members.First(m => m.Path == MapWear.BrokenHelper).Overrides.First(o => o.Var == "damage_pick").Value.Number;
+        map.Edit("broken", MapWear.Worn(map, Row, WearKind.Broken, 1, new Random(1)));
+        double first = Pick(map[4, 1, 1]);
+        map.Edit("again", MapWear.Worn(map, Row, WearKind.Broken, 1, new Random(1)));
+        Assert.Equal(first % 5 + 1, Pick(map[4, 1, 1]));
+        Assert.Single(map[4, 1, 1].Members, m => m.Path == MapWear.BrokenHelper);
+
+        map.Edit("rust", MapWear.Worn(map, Row, WearKind.Rust, 1, new Random(1)));
+        map.Edit("repair", MapWear.Worn(map, Row, WearKind.Repair, 1, new Random(1)));
+        Assert.Equal("/turf/closed/wall", MapEdits.TurfOf(map[1, 1, 1]));
+        Assert.Equal("/turf/closed/wall/r_wall", MapEdits.TurfOf(map[2, 1, 1]));
+        Assert.Equal(new[] { "/obj/machinery/light", "/turf/open/floor/iron", "/area/station/hallway" }, map[4, 1, 1].Members.Select(m => m.Path));
+
+        MapDocument torn = Map();
+        torn.Edit("plating", MapWear.Worn(torn, Row, WearKind.Plating, 1, new Random(1)));
+        MapMember piece = torn[4, 1, 1].Members.First(m => m.Path.StartsWith("/obj/structure/broken_flooring/", StringComparison.Ordinal));
+        torn.Edit("again", MapWear.Worn(torn, Row, WearKind.Plating, 1, new Random(1)));
+        Assert.NotEqual(MapDocument.TextOf(new[] { piece }), MapDocument.TextOf(new[] { torn[4, 1, 1].Members.First(m => m.Path.StartsWith("/obj/structure/broken_flooring/", StringComparison.Ordinal)) }));
+        torn.Edit("repair", MapWear.Worn(torn, Row, WearKind.Repair, 1, new Random(1)));
+        Assert.Equal("/turf/open/floor/iron", MapEdits.TurfOf(torn[4, 1, 1])); // tg's crowbar gives an iron tile back
+        Assert.Equal(MapEdits.Plating, MapEdits.TurfOf(torn[5, 1, 1])); // plating with nothing on it stays
     }
 
     [Fact]

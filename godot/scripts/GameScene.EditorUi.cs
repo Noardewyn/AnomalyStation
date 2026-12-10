@@ -28,7 +28,7 @@ public partial class GameScene
         1 => Inv($"Place: click or drag to place the palette's type, by the shape chosen. A turf takes the tile's turf, an area its area; a floor, a lattice or a catwalk placed on a ceiling, from under it, is that ceiling. {KeyOf("edit.turn")} turns it. Ctrl + click picks what is under the mouse."),
         2 => "Erase: click or drag to take away what is highlighted: a thing, or one layer of the tile (a wall or a floor tile leaves its plating, plating leaves space, a ceiling's tile leaves its plating). A drag goes on with the same kind. With Shift the whole tile becomes the map's default tile.",
         3 => "Pick: click a thing, a turf or a ceiling to place more of it, with its vars.",
-        _ => "Wear: drag a rectangle (or the shape chosen; a click: one tile) to wear a share of its tiles by chance, with tg's own worn types: rusted walls, broken or burnt floors, floors torn up to their plating. The kind and the share are beside the tool.",
+        _ => "Wear: drag a rectangle (or the shape chosen; a click: one tile) to wear a share of its tiles by chance, with tg's own worn types: rusted walls, broken or burnt floors, floors torn up to their plating. A tile worn so already gets its next look; Repair takes the wear away. The kind and the share are beside the tool.",
     };
 
     // the status bar's short line for the armed tool (a button's tip says the rest)

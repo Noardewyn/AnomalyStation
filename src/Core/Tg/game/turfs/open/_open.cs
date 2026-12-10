@@ -85,6 +85,12 @@ public partial class turf_open : turf
     [DmPrivate]
     public float footprint_exit_dirs = NONE;
 
+    // DEVIATION(DV1308): which of the broken or burnt states shows, 1-based and wrapping over the turf's list, as the map
+    // editor's wear tool sets it on the helpers; 0 is tg's random pick
+    public float damage_pick = 0;
+
+    private object DamageState(DmList states) => damage_pick >= 1 && states.len > 0 ? states[(int)(damage_pick - 1) % (int)states.len + 1] : pick(states);
+
     /// Returns a list of every turf state considered "broken".
     /// Will be randomly chosen if a turf breaks at runtime.
     // tg: code/game/turfs/open/_open.dm:42
@@ -139,7 +145,7 @@ public partial class turf_open : turf
             else
             {
                 // M3 P4 (the floors' broken state; the broken_floor mapping helpers break tiles at init)
-                mutable_appearance broken_appearance = mutable_appearance(damaged_dmi, (string)pick(broken_states() as DmList)) as mutable_appearance;
+                mutable_appearance broken_appearance = mutable_appearance(damaged_dmi, (string)DamageState(broken_states() as DmList)) as mutable_appearance;
 
                 if (Dm.truthy(smoothing_flags) && !Dm.truthy(smooth_broken))
                 {
@@ -161,9 +167,9 @@ public partial class turf_open : turf
                 DmList burnt_states = this.burnt_states() as DmList;
                 mutable_appearance burnt_appearance = null;
                 if (Dm.truthy(burnt_states.len))
-                    burnt_appearance = mutable_appearance(damaged_dmi, (string)pick(burnt_states)) as mutable_appearance;
+                    burnt_appearance = mutable_appearance(damaged_dmi, (string)DamageState(burnt_states)) as mutable_appearance;
                 else
-                    burnt_appearance = mutable_appearance(damaged_dmi, (string)pick(broken_states() as DmList)) as mutable_appearance;
+                    burnt_appearance = mutable_appearance(damaged_dmi, (string)DamageState(broken_states() as DmList)) as mutable_appearance;
 
                 if (Dm.truthy(smoothing_flags) && !Dm.truthy(smooth_burnt))
                 {

@@ -5,8 +5,8 @@ namespace Anomaly.Protocol;
 
 public sealed partial class ReplicaWorld
 {
-    /// <summary>The own hotbar the server last sent, without its refusal; <see cref="HotbarMessage.None"/> before any.</summary>
-    public HotbarMessage Hotbar { get; private set; } = HotbarMessage.None;
+    /// <summary>The own hotbar the server last sent, without its refusal; <see cref="HotbarMessage.BeforeFirst"/> before any.</summary>
+    public HotbarMessage Hotbar { get; private set; } = HotbarMessage.BeforeFirst;
 
     /// <summary>How many refused presses the server reported to this replica.</summary>
     public int HotbarRefusals { get; private set; }

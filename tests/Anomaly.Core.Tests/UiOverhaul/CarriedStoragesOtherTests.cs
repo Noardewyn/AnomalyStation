@@ -511,7 +511,7 @@ public class CarriedStoragesOtherTests
                 Move(g, tool, MoveTarget.Floor);
                 expected = "floor";
                 break;
-            case "belt cell 3": // the belt hotbar's mode (the default): the wish is the bar's cell
+            case "belt cell 3": // the belt hotbar's mode (set in Build): the wish is the bar's cell
                 Move(g, tool, MoveTarget.Storage, g.Belt, index: 3);
                 expected = In(g.Belt);
                 Assert.Same(tool, g.R.In(() => BeltHotbar.Peek(g.Alice).ItemOf(3)));

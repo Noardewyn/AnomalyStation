@@ -49,9 +49,9 @@ public sealed class HotbarModel
     /// </summary>
     public void Apply(HotbarMessage message, int refusals, int refusedCell, double now)
     {
-        SlotKeys = message?.SlotKeys ?? true; // no Hotbar message yet: the slot keys, the default mode
-        message ??= HotbarMessage.None;
+        message ??= HotbarMessage.BeforeFirst;
         Bar = message.Bar;
+        SlotKeys = message.SlotKeys;
         BeltWorn = message.BeltWorn;
         Cells = message.Cells;
         LeftHand = message.LeftHand;

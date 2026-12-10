@@ -846,7 +846,7 @@ public class CarriedStoragesTests
         g.R.AssertNoRuntimes();
     }
 
-    // ---- with the belt hotbar's mode (the default) the hotbar and the moves agree ----
+    // ---- with the belt hotbar's mode (set in Build) the hotbar and the moves agree ----
 
     private static void TrackHotbar(Rig g) => g.R.World.AddPhase("hotbar tracking", _ => BeltHotbar.Track(g.Alice));
 

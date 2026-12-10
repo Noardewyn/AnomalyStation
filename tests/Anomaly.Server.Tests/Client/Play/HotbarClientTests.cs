@@ -465,18 +465,28 @@ public class HotbarClientTests
     {
         // the slot keys' server (protocol 106's flag): the held names and the mode, no cells; a message without the flag is the belt hotbar's
         var model = new HotbarModel();
-        Assert.False(model.Bar);
-        Assert.True(model.SlotKeys); // before the first message: the slot keys, the default mode
         model.Apply(new HotbarMessage { Bar = true, SlotKeys = true, LeftHand = "wrench" }, 0, 0, 0);
         Assert.True(model.Bar && model.SlotKeys);
         Assert.Equal("wrench", model.LeftHand);
         Assert.Null(model.RightHand);
         Assert.All(model.Cells, c => Assert.Equal(HotbarCellState.Empty, c.State));
-        model.Apply(null, 0, 0, 0);
-        Assert.False(model.Bar);
-        Assert.True(model.SlotKeys);
         model.Apply(new HotbarMessage { Bar = true, SlotKeys = false }, 0, 0, 0);
         Assert.False(model.SlotKeys); // a message without the flag is the belt hotbar's
         Assert.Null(model.LeftHand);
+    }
+
+    [Fact]
+    public void BeforeTheFirstHotbarMessageTheClientRunsTheSlotKeysAsTheReplicaHandsItOver()
+    {
+        // the production path (PlaySession.Frame): the model takes the replica's Hotbar, which is the pre-message state until the server's first message
+        var replica = new ReplicaWorld();
+        var model = new HotbarModel();
+        model.Apply(replica.Hotbar, replica.HotbarRefusals, replica.HotbarRefusedCell, 0);
+        Assert.False(model.Bar);
+        Assert.True(model.SlotKeys);
+        replica.Apply(new HotbarMessage { Bar = true, SlotKeys = false });
+        model.Apply(replica.Hotbar, replica.HotbarRefusals, replica.HotbarRefusedCell, 0);
+        Assert.True(model.Bar);
+        Assert.False(model.SlotKeys); // the server's own flag decides once it has spoken
     }
 }

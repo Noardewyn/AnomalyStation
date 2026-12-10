@@ -169,8 +169,8 @@ public interface IWorldFeed
     /// <summary>Protocol version 92 (DV96): how many times the own shots' hit count changed since the join (each change is a hit marker).</summary>
     int GunSightHits => 0;
 
-    /// <summary>Protocol version 100 also (DV693): the own hotbar the server last sent (its refusal field cleared), <see cref="HotbarMessage.None"/> before the first.</summary>
-    HotbarMessage Hotbar => HotbarMessage.None;
+    /// <summary>Protocol version 100 also (DV693): the own hotbar the server last sent (its refusal field cleared), <see cref="HotbarMessage.BeforeFirst"/> before the first.</summary>
+    HotbarMessage Hotbar => HotbarMessage.BeforeFirst;
 
     /// <summary>Protocol version 100 also (DV693): how many refused presses the server reported since the join (each is a blink of <see cref="HotbarRefusedCell"/>).</summary>
     int HotbarRefusals => 0;

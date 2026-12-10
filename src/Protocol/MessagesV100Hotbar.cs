@@ -47,6 +47,9 @@ public sealed class HotbarMessage : IEquatable<HotbarMessage>
     /// <summary>No bar (a mob without the human HUD) and nothing refused: what a client starts from.</summary>
     public static readonly HotbarMessage None = new();
 
+    /// <summary>What a client holds before the server's first Hotbar message: no bar, and the slot keys, the default mode (protocol.md section 110).</summary>
+    public static readonly HotbarMessage BeforeFirst = new() { SlotKeys = true };
+
     private readonly HotbarCell[] _cells = new HotbarCell[CellCount];
 
     /// <summary>The own mob is a human: it has the bar (else every cell is empty, no belt, no names).</summary>

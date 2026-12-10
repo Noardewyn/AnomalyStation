@@ -273,9 +273,10 @@ public sealed class FixtureModelTests
         Vector3[] points = Build(entry, entry.Parts["model"]).Positions
             .Select(p => new Vector3(0, placed.Height, 0) + Vector3.Transform(p + entry.Offset, rotation)).ToArray();
         Vector3 towardWall = new(dx, 0, -dy);
+        // the authored model is 0.339 m deep with its back on the wall, and its lowest point stands 0.414 m above the floor
         Assert.InRange(points.Max(p => Vector3.Dot(p, towardWall)), .994f, .996f);
-        Assert.InRange(points.Min(p => Vector3.Dot(p, towardWall)), .741f, .743f);
-        Assert.InRange(points.Min(p => p.Y), .399f, .401f);
+        Assert.InRange(points.Min(p => Vector3.Dot(p, towardWall)), .655f, .657f);
+        Assert.InRange(points.Min(p => p.Y), .413f, .415f);
         Assert.InRange(points.Max(p => p.Y), 1.299f, 1.301f);
     }
 

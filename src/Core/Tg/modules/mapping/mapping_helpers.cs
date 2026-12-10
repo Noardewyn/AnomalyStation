@@ -1088,7 +1088,7 @@ public partial class obj_effect_mapping_helpers_iannewyear : obj_effect_mapping_
 // tg: code/modules/mapping/mapping_helpers.dm:1272
 public partial class obj_effect_mapping_helpers_broken_floor : obj_effect_mapping_helpers
 {
-    public float damage_pick = 0; // DEVIATION(DV1308): the broken state the floor shows (turf_open.damage_pick)
+    public float damage_pick = 0; // DEVIATION(DV1430): the broken state the floor shows (turf_open.damage_pick)
 
     // tg: code/modules/mapping/mapping_helpers.dm:1279
     public override void LateInitialize(params object[] __extra)
@@ -1104,7 +1104,7 @@ public partial class obj_effect_mapping_helpers_broken_floor : obj_effect_mappin
 // tg: code/modules/mapping/mapping_helpers.dm:1284
 public partial class obj_effect_mapping_helpers_burnt_floor : obj_effect_mapping_helpers
 {
-    public float damage_pick = 0; // DEVIATION(DV1308): the burnt state the floor shows (turf_open.damage_pick)
+    public float damage_pick = 0; // DEVIATION(DV1430): the burnt state the floor shows (turf_open.damage_pick)
 
     // tg: code/modules/mapping/mapping_helpers.dm:1291
     public override void LateInitialize(params object[] __extra)

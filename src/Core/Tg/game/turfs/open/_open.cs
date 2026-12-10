@@ -85,7 +85,7 @@ public partial class turf_open : turf
     [DmPrivate]
     public float footprint_exit_dirs = NONE;
 
-    // DEVIATION(DV1308): which of the broken or burnt states shows, 1-based and wrapping over the turf's list, as the map
+    // DEVIATION(DV1430): which of the broken or burnt states shows, 1-based and wrapping over the turf's list, as the map
     // editor's wear tool sets it on the helpers; 0 is tg's random pick
     public float damage_pick = 0;
 

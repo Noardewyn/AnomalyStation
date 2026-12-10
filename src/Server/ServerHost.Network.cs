@@ -334,6 +334,8 @@ public sealed partial class ServerHost
             case ActionTake.KindLimit when action.Kind == ActionKind.Hover:
                 s.HoversDropped++; // a hover over its rate is dropped silently: sweeping the view over a crowd is normal (ActionLimits.Hover)
                 return;
+            case ActionTake.KindLimit when action.Kind == ActionKind.KeyCombo:
+                return; // a key over its rate is dropped silently (ActionLimits.KeyCombo)
             case ActionTake.KindLimit:
                 RateLimited(s);
                 return;
@@ -420,8 +422,8 @@ public sealed partial class ServerHost
         if (action.Aim is ShotAim aim && !aim.InRange) { why = "an aim out of range"; return false; }
         if (!clicked && action.Kind != ActionKind.Hover && action.AimZone != AimZone.None) { why = "an aim zone on an action that is not a click or a hover"; return false; }
         if (!dropped && (action.OverKind != TargetKind.None || action.OverTarget != 0 || action.OverX != 0 || action.OverY != 0 || action.OverZ != 0 || action.DragTime != 0)) { why = "a drop's fields on another action"; return false; }
-        if (!keyed && (action.Keybinding != KeybindingCode.None || action.KeyUp)) { why = "a keybinding on an action that is not one"; return false; }
-        if (action.Kind is not (ActionKind.DevCommand or ActionKind.Topic or ActionKind.Say or ActionKind.Emote or ActionKind.Verb or ActionKind.PopupClose or ActionKind.ContextPick) && action.Text != null) { why = "text on an action that has none"; return false; }
+        if (!keyed && action.Keybinding != KeybindingCode.None || !keyed && action.Kind != ActionKind.NamedKeybinding && action.KeyUp) { why = "a keybinding on an action that is not one"; return false; }
+        if (action.Kind is not (ActionKind.DevCommand or ActionKind.Topic or ActionKind.Say or ActionKind.Emote or ActionKind.Verb or ActionKind.PopupClose or ActionKind.ContextPick or ActionKind.NamedKeybinding or ActionKind.KeyCombo) && action.Text != null) { why = "text on an action that has none"; return false; }
         if (action.Kind != ActionKind.Say && (action.SayType != null || action.SayChannel != null || action.SayVisible)) { why = "a say's fields on another action"; return false; }
         if (action.Kind != ActionKind.RadialPick && (action.RadialMenu != 0 || action.RadialElement != 0)) { why = "a radial pick's fields on another action"; return false; }
         bool ui = action.Kind is ActionKind.UiAct or ActionKind.UiClose;
@@ -543,6 +545,14 @@ public sealed partial class ServerHost
             case ActionKind.Interact: // version 100 also (DV697): a thing or a turf of the world; tg's click checks are WorldInteract.Use's
                 if (action.EffectiveTargetKind is not (TargetKind.Entity or TargetKind.Turf)) { why = "a world interact on neither a thing nor a turf"; return false; }
                 return ValidTarget(action.EffectiveTargetKind, action.Target, action.TurfX, action.TurfY, action.TurfZ, out why);
+            case ActionKind.NamedKeybinding: // version 109: a datum's name and the crosshair's turf or none; whether a datum has the name is GLOB.keybindings_by_name's
+                if (!KeybindingNames.IsValid(action.Text)) { why = "a named keybinding with no valid name"; return false; }
+                if (action.EffectiveTargetKind == TargetKind.None) return true;
+                if (action.EffectiveTargetKind != TargetKind.Turf) { why = "a named keybinding whose target is not a turf"; return false; }
+                return ValidTarget(TargetKind.Turf, action.Target, action.TurfX, action.TurfY, action.TurfZ, out why);
+            case ActionKind.KeyCombo: // version 109: a key in tg's full_key form; what listens for it is the mob's
+                if (!KeybindingNames.IsValidKeyCombo(action.Text)) { why = "a key combo with no valid key"; return false; }
+                return true;
             case ActionKind.PopupClose: // version 78 (DV387): a popup's name; whether the client has it open is ClientSeam.ClosePopup's check
                 if (string.IsNullOrEmpty(action.Text) || Encoding.UTF8.GetByteCount(action.Text) > Limits.MaxPopupNameBytes) { why = "a popup close with no name or too long a one"; return false; }
                 return true;
@@ -591,7 +601,8 @@ public sealed partial class ServerHost
             ActionKind.Click or ActionKind.Throw or ActionKind.PutDown => s.ClickBucket.Take(tick),
             ActionKind.DevCommand => s.DevBucket.Take(tick),
             ActionKind.DevGasProbe => s.DevProbeBucket.Take(tick),
-            ActionKind.Keybinding => s.KeybindingBucket.Take(tick),
+            ActionKind.Keybinding or ActionKind.NamedKeybinding => s.KeybindingBucket.Take(tick), // version 109: a named one is a key too
+            ActionKind.KeyCombo => s.KeyComboBucket.Take(tick), // version 109
             ActionKind.Hover => s.HoverBucket.Take(tick),
             // Version 14: an Unhover takes only the overall bucket. Dropping it would leave tg's hover state on (the suit display's
             // percentage); the client sends hovers and unhovers at most HoverInterval apart, and one a tick is applied.
@@ -664,6 +675,7 @@ public sealed partial class ServerHost
             s.DevBucket.CreditStall(tick, delayed);
             s.KeybindingBucket.CreditStall(tick, delayed);
             s.HoverBucket.CreditStall(tick, delayed);
+            s.KeyComboBucket.CreditStall(tick, delayed);
         }
     }
 

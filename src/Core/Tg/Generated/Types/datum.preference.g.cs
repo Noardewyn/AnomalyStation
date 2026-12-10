@@ -1006,9 +1006,9 @@ public partial class datum_preference_choiced_tgui_layout
     }
 }
 
-// tg: code/modules/client/preferences/tgui.dm:50
-[DmPath("/datum/preference/choiced/tgui_layout/smartfridge"), DmGeneratedOnly]
-public partial class datum_preference_choiced_tgui_layout_smartfridge : datum_preference_choiced_tgui_layout
+// tg: code/modules/client/preferences/tgui.dm:50 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/tgui_layout/smartfridge")]
+public partial class datum_preference_choiced_tgui_layout_smartfridge
 {
     // tg: code/modules/client/preferences/tgui.dm:50
     public datum_preference_choiced_tgui_layout_smartfridge()
@@ -1405,9 +1405,9 @@ public partial class datum_preference_numeric
     }
 }
 
-// tg: code/modules/client/preferences/accessibility.dm:23
-[DmPath("/datum/preference/numeric/min_recoil_multiplier"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_numeric_min_recoil_multiplier : datum_preference_numeric
+// tg: code/modules/client/preferences/accessibility.dm:23 (the var block of a hand-written class)
+[DmPath("/datum/preference/numeric/min_recoil_multiplier")]
+public partial class datum_preference_numeric_min_recoil_multiplier
 {
     // tg: code/modules/client/preferences/accessibility.dm:23
     public datum_preference_numeric_min_recoil_multiplier()
@@ -1717,9 +1717,9 @@ public partial class datum_preference_toggle
     }
 }
 
-// tg: code/modules/client/preferences/accessibility.dm:3
-[DmPath("/datum/preference/toggle/darkened_flash"), DmGeneratedOnly]
-public partial class datum_preference_toggle_darkened_flash : datum_preference_toggle
+// tg: code/modules/client/preferences/accessibility.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/darkened_flash")]
+public partial class datum_preference_toggle_darkened_flash
 {
     // tg: code/modules/client/preferences/accessibility.dm:3
     public datum_preference_toggle_darkened_flash()
@@ -2233,9 +2233,9 @@ public partial class datum_preference_toggle_status_bar : datum_preference_toggl
     }
 }
 
-// tg: code/modules/client/preferences/tgui.dm:3
-[DmPath("/datum/preference/toggle/tgui_input"), DmGeneratedOnly]
-public partial class datum_preference_toggle_tgui_input : datum_preference_toggle
+// tg: code/modules/client/preferences/tgui.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/tgui_input")]
+public partial class datum_preference_toggle_tgui_input
 {
     // tg: code/modules/client/preferences/tgui.dm:3
     public datum_preference_toggle_tgui_input()

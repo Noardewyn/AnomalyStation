@@ -36,6 +36,7 @@ public static class TguiInterfaces
         ["NumberInputModal"] = NumberInputModal.Render,
         ["TextInputModal"] = TextInputModal.Render, // M8z (D241)
         ["ColorPickerModal"] = ColorPickerModal.Render, // M10x slice D5 (DV209)
+        ["KeyComboModal"] = KeyComboModal.Render,
         [Limits.BrowseUiInterface] = Browser.Render, // M10x slice G6 (DV216): tg's browse() pages
         ["Adminhelp"] = Adminhelp.Render, // M10x slice G6
         ["AlertModal"] = AlertModal.Render,
@@ -605,7 +606,7 @@ public sealed class TguiWindows
     private void Render(TguiWindow window, UiWindowState state)
     {
         var context = new TguiContext(window.Index, state.Interface, state.Title, state.Status, state.Merged,
-            (action, parameters) => Act(window.Index, action, parameters), window.Local) { Topic = SendTopic };
+            (action, parameters) => Act(window.Index, action, parameters), window.Local) { Topic = SendTopic, Layout = state.Layout };
         TguiInterface view = TguiInterfaces.Find(state.Interface) ?? TguiInterfaces.Missing;
         window.Local.WakeAt = double.PositiveInfinity; // the render asks again for what it still waits for
         window.Content = view(context);
@@ -775,6 +776,29 @@ public sealed class TguiWindows
         if (top?.Context?.OnArrow == null)
             return false;
         top.Context.OnArrow(step);
+        return true;
+    }
+
+    /// <summary>Alt with a letter ('a' to 'z'): the top window's own Alt keys (Spawn Search's toggles). False when it has none.</summary>
+    public bool AltLetter(char letter)
+    {
+        TguiWindow top = Top;
+        if (top?.Context?.OnAltLetter == null)
+            return false;
+        top.Context.OnAltLetter(letter);
+        return true;
+    }
+
+    /// <summary>Whether the top window takes the keys pressed (tg's KeyComboModal while it waits for a key).</summary>
+    public bool TakesKeys => Top?.Context?.OnKeyCombo != null;
+
+    /// <summary>A key pressed with its modifiers in tg's form ("ShiftF", "Escape" for Esc): the top window's own key input. False when it has none.</summary>
+    public bool KeyCombo(string combo)
+    {
+        TguiWindow top = Top;
+        if (top?.Context?.OnKeyCombo == null)
+            return false;
+        top.Context.OnKeyCombo(combo);
         return true;
     }
 

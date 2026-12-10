@@ -10,8 +10,8 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 //
 // The items' pictures are their tg icon and state (tgui's DmIcon). tgui reads the layout from the player's preference
-// (config.interface.layout, /datum/preference/choiced/tgui_layout/smartfridge, whose default is the grid), which the port sends as null:
-// the window starts as the preference's default, the grid, and the toggle switches it to the list.
+// (config.interface.layout, protocol 109; /datum/preference/choiced/tgui_layout/smartfridge, whose default is the grid); the toggle
+// switches it and tg's change_ui_state keeps the choice in the preference.
 
 public static class SmartVend
 {
@@ -23,8 +23,8 @@ public static class SmartVend
     {
         UiValue data = c.Data;
         string searchText = c.UseState("searchText", "");
-        // tg: :36  useState(getLayoutState()): the preference, null in the port, whose default is the grid (preferences/tgui.dm)
-        string displayMode = c.UseState("displayMode", LayoutGrid);
+        // tg: :36  useState(getLayoutState()): the player's layout preference (config.interface.layout), whose default is the grid
+        string displayMode = c.UseState("displayMode", c.Layout ?? LayoutGrid);
         Func<UiValue, bool> search = TguiFormat.CreateSearch<UiValue>(searchText, item => item.Str("name"));
         List<UiValue> all = data.Obj("contents").Select(pair => pair.Value).ToList();
         List<UiValue> contents = searchText.Length > 0 ? all.Where(search).ToList() : all;

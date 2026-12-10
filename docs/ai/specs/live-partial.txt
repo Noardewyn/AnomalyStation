@@ -152,8 +152,6 @@
 # The observer's overrides of procs the port declares on its ancestors, left out of the minimal scope (becoming a ghost,
 # flying, Re-enter Corpse, invisibility to the living); without a stub the ancestor's code would run for a ghost. The ghost's
 # Re-enter Corpse button is a screen object's own Click, so none of these stands in its way.
-/mob/dead/observer	CtrlClickOn	M10+	not_translated	an admin observer's control click (the admin spawn hotkeys, admin tooling)
-/mob/dead/observer	CtrlShiftClickOn	M10+	not_translated	an admin observer's control shift click (the admin spawn hotkeys and the admin's ghost interaction, admin tooling)
 /mob/dead/observer	AltClickSecondaryOn	M10+	not_translated	an admin observer's alt right click (admin tooling)
 /mob/dead/observer	mouse_drop_dragged	M10+	not_translated	an admin dragging a ghost into a body (admin tooling)
 

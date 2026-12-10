@@ -55892,9 +55892,9 @@ public partial class datum_tgui_color_picker
     public object closed; // tg: code/modules/tgui_input/color.dm:51
 }
 
-// tg: code/modules/tgui_input/keycombo.dm:43
-[DmPath("/datum/tgui_input_keycombo"), DmGeneratedOnly, DmInert]
-public partial class datum_tgui_input_keycombo : datum
+// tg: code/modules/tgui_input/keycombo.dm:43 (the var block of a hand-written class)
+[DmPath("/datum/tgui_input_keycombo")]
+public partial class datum_tgui_input_keycombo
 {
     public object closed; // tg: code/modules/tgui_input/keycombo.dm:43
     public object @default; // tg: code/modules/tgui_input/keycombo.dm:45

@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tg;
 // character's name, gender and age, D267; the looks and set_color_preference's colour picker, M10x slice D3). safe_read_pref and get_chat_toggles keep DV161: the player preferences (the toggles,
 // the chat settings) are not translated, so they read their defaults. M10x slice E: the character preview (char_preview,
 // create_character_preview_view, rotate, and the loadout's rotate_dummy, DV210) and the randomization middleware's data and acts.
-// Not translated: the quirks (SSquirks), the keybindings
-// (the port's client binds its own keys) and BYOND membership.
+// The default keybindings (key_bindings from GLOB.default_hotkeys, get_key_bindings_by_key). Not translated: the quirks (SSquirks),
+// the keybindings middleware (the port's client binds the keys on its Controls page) and BYOND membership.
 
 public partial class datum_controller_global_vars
 {
@@ -111,8 +111,9 @@ public partial class datum_preferences : datum
             throw Dm.CRASH("attempted to create a preferences datum without a client or mock!", "code/modules/client/preferences.dm", 125);
         load_savefile();
 
-        // give them default keybinds and update their movement keys: key_bindings = deep_copy_list(GLOB.default_hotkeys),
-        // key_bindings_by_key: DEVIATION(DV161), the port's client binds its own keys
+        // give them default keybinds and update their movement keys
+        key_bindings = deep_copy_list(GLOB.default_hotkeys) as DmList;
+        key_bindings_by_key = get_key_bindings_by_key(key_bindings);
         randomise = get_default_randomization();
 
         object loaded_preferences_successfully = load_preferences();
@@ -603,6 +604,26 @@ public partial class datum_preferences : datum
         if (Dm.truthy(length(mind.antag_datums)))
             Dm.NotTranslated("code/modules/client/preferences.dm:552", "should_be_random_hardcore: the team antagonists (antagonists, the alpha)");
         return TRUE;
+    }
+
+    /// Inverts the key_bindings list such that it can be used for key_bindings_by_key
+    // tg: code/modules/client/preferences.dm:558
+    public virtual DmList get_key_bindings_by_key(DmList key_bindings = null)
+    {
+        DmList output = Dm.list();
+
+        foreach (object action in Dm.each(key_bindings))
+        {
+            foreach (object key in Dm.each(key_bindings[action] as DmList))
+            {
+                // LAZYADD(output[key], action) (__HELPERS/_lists.dm:62), expanded inline: a list element takes no ref
+                DmList actions = output[key] as DmList;
+                LAZYADD(ref actions, action);
+                output[key] = actions;
+            }
+        }
+
+        return output;
     }
 
     /// Returns the default `randomise` variable ouptut

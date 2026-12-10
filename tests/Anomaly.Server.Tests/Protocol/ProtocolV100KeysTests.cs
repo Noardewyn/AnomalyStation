@@ -18,7 +18,7 @@ public class ProtocolV100KeysTests
         var onTurf = new ActionMessage(9, ActionKind.Interact, 0, ClickButton.None, ClickModifiers.None, null) { TargetKind = TargetKind.Turf, TurfX = 3, TurfY = 4, TurfZ = 2 };
         Assert.True(Codec.TryDecode(Codec.Encode(onTurf), out back, out error), error.ToString());
         Assert.Equal(onTurf, back);
-        Assert.Equal(ActionKind.Interact, ActionKinds.Last);
+        Assert.True(ActionKinds.Last >= ActionKind.Interact); // version 109's keybinding kinds follow it
 
         Assert.Throws<ProtocolException>(() => Codec.Encode(onThing with { TargetKind = TargetKind.Screen }));
         Assert.Throws<ProtocolException>(() => Codec.Encode(onThing with { Target = 0, TargetKind = TargetKind.None }));

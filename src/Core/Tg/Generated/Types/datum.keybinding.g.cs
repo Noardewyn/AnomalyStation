@@ -9,9 +9,9 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/datums/keybinding/admin.dm:2
-[DmPath("/datum/keybinding/admin"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin : datum_keybinding
+// tg: code/datums/keybinding/admin.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin")]
+public partial class datum_keybinding_admin
 {
     // tg: code/datums/keybinding/admin.dm:2
     public datum_keybinding_admin()
@@ -22,7 +22,7 @@ public partial class datum_keybinding_admin : datum_keybinding
 }
 
 // tg: code/datums/keybinding/admin.dm:9
-[DmPath("/datum/keybinding/admin/admin_say"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/admin/admin_say"), DmGeneratedOnly]
 public partial class datum_keybinding_admin_admin_say : datum_keybinding_admin
 {
     // tg: code/datums/keybinding/admin.dm:10
@@ -42,9 +42,9 @@ public partial class datum_keybinding_admin_admin_say : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:16
-[DmPath("/datum/keybinding/admin/admin_ghost"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_admin_ghost : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:16 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/admin_ghost")]
+public partial class datum_keybinding_admin_admin_ghost
 {
     // tg: code/datums/keybinding/admin.dm:17
     public datum_keybinding_admin_admin_ghost()
@@ -63,9 +63,9 @@ public partial class datum_keybinding_admin_admin_ghost : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:30
-[DmPath("/datum/keybinding/admin/jump_to_ghost"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_jump_to_ghost : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/jump_to_ghost")]
+public partial class datum_keybinding_admin_jump_to_ghost
 {
     // tg: code/datums/keybinding/admin.dm:31
     public datum_keybinding_admin_jump_to_ghost()
@@ -84,9 +84,9 @@ public partial class datum_keybinding_admin_jump_to_ghost : datum_keybinding_adm
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:44
-[DmPath("/datum/keybinding/admin/player_panel_new"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_player_panel_new : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/player_panel_new")]
+public partial class datum_keybinding_admin_player_panel_new
 {
     // tg: code/datums/keybinding/admin.dm:45
     public datum_keybinding_admin_player_panel_new()
@@ -105,9 +105,9 @@ public partial class datum_keybinding_admin_player_panel_new : datum_keybinding_
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:58
-[DmPath("/datum/keybinding/admin/toggle_buildmode_self"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_toggle_buildmode_self : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/toggle_buildmode_self")]
+public partial class datum_keybinding_admin_toggle_buildmode_self
 {
     // tg: code/datums/keybinding/admin.dm:59
     public datum_keybinding_admin_toggle_buildmode_self()
@@ -126,9 +126,9 @@ public partial class datum_keybinding_admin_toggle_buildmode_self : datum_keybin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:72
-[DmPath("/datum/keybinding/admin/stealthmode"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_stealthmode : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/stealthmode")]
+public partial class datum_keybinding_admin_stealthmode
 {
     // tg: code/datums/keybinding/admin.dm:73
     public datum_keybinding_admin_stealthmode()
@@ -147,9 +147,9 @@ public partial class datum_keybinding_admin_stealthmode : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:86
-[DmPath("/datum/keybinding/admin/invisimin"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_invisimin : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:86 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/invisimin")]
+public partial class datum_keybinding_admin_invisimin
 {
     // tg: code/datums/keybinding/admin.dm:87
     public datum_keybinding_admin_invisimin()
@@ -168,9 +168,9 @@ public partial class datum_keybinding_admin_invisimin : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:100
-[DmPath("/datum/keybinding/admin/deadsay"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_deadsay : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:100 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/deadsay")]
+public partial class datum_keybinding_admin_deadsay
 {
     // tg: code/datums/keybinding/admin.dm:101
     public datum_keybinding_admin_deadsay()
@@ -189,9 +189,9 @@ public partial class datum_keybinding_admin_deadsay : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:114
-[DmPath("/datum/keybinding/admin/deadmin"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_deadmin : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:114 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/deadmin")]
+public partial class datum_keybinding_admin_deadmin
 {
     // tg: code/datums/keybinding/admin.dm:115
     public datum_keybinding_admin_deadmin()
@@ -210,9 +210,9 @@ public partial class datum_keybinding_admin_deadmin : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:128
-[DmPath("/datum/keybinding/admin/readmin"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_readmin : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:128 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/readmin")]
+public partial class datum_keybinding_admin_readmin
 {
     // tg: code/datums/keybinding/admin.dm:129
     public datum_keybinding_admin_readmin()
@@ -231,9 +231,9 @@ public partial class datum_keybinding_admin_readmin : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:142
-[DmPath("/datum/keybinding/admin/view_tags"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_view_tags : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:142 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/view_tags")]
+public partial class datum_keybinding_admin_view_tags
 {
     // tg: code/datums/keybinding/admin.dm:143
     public datum_keybinding_admin_view_tags()
@@ -252,9 +252,9 @@ public partial class datum_keybinding_admin_view_tags : datum_keybinding_admin
     }
 }
 
-// tg: code/datums/keybinding/admin.dm:156
-[DmPath("/datum/keybinding/admin/admin_verb_panel"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_admin_admin_verb_panel : datum_keybinding_admin
+// tg: code/datums/keybinding/admin.dm:156 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/admin/admin_verb_panel")]
+public partial class datum_keybinding_admin_admin_verb_panel
 {
     // tg: code/datums/keybinding/admin.dm:157
     public datum_keybinding_admin_admin_verb_panel()
@@ -273,9 +273,9 @@ public partial class datum_keybinding_admin_admin_verb_panel : datum_keybinding_
     }
 }
 
-// tg: code/datums/keybinding/artificial_intelligence.dm:2
-[DmPath("/datum/keybinding/artificial_intelligence"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_artificial_intelligence : datum_keybinding
+// tg: code/datums/keybinding/artificial_intelligence.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/artificial_intelligence")]
+public partial class datum_keybinding_artificial_intelligence
 {
     // tg: code/datums/keybinding/artificial_intelligence.dm:2
     public datum_keybinding_artificial_intelligence()
@@ -285,9 +285,9 @@ public partial class datum_keybinding_artificial_intelligence : datum_keybinding
     }
 }
 
-// tg: code/datums/keybinding/artificial_intelligence.dm:9
-[DmPath("/datum/keybinding/artificial_intelligence/reconnect"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_artificial_intelligence_reconnect : datum_keybinding_artificial_intelligence
+// tg: code/datums/keybinding/artificial_intelligence.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/artificial_intelligence/reconnect")]
+public partial class datum_keybinding_artificial_intelligence_reconnect
 {
     // tg: code/datums/keybinding/artificial_intelligence.dm:10
     public datum_keybinding_artificial_intelligence_reconnect()
@@ -318,9 +318,9 @@ public partial class datum_keybinding_client : datum_keybinding
     }
 }
 
-// tg: code/datums/keybinding/client.dm:7
-[DmPath("/datum/keybinding/client/admin_help"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_admin_help : datum_keybinding_client
+// tg: code/datums/keybinding/client.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/admin_help")]
+public partial class datum_keybinding_client_admin_help
 {
     // tg: code/datums/keybinding/client.dm:8
     public datum_keybinding_client_admin_help()
@@ -339,9 +339,9 @@ public partial class datum_keybinding_client_admin_help : datum_keybinding_clien
     }
 }
 
-// tg: code/datums/keybinding/client.dm:22
-[DmPath("/datum/keybinding/client/screenshot"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_screenshot : datum_keybinding_client
+// tg: code/datums/keybinding/client.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/screenshot")]
+public partial class datum_keybinding_client_screenshot
 {
     // tg: code/datums/keybinding/client.dm:23
     public datum_keybinding_client_screenshot()
@@ -361,9 +361,9 @@ public partial class datum_keybinding_client_screenshot : datum_keybinding_clien
     }
 }
 
-// tg: code/datums/keybinding/client.dm:39
-[DmPath("/datum/keybinding/client/screenshot_loc"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_screenshot_loc : datum_keybinding_client
+// tg: code/datums/keybinding/client.dm:39 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/screenshot_loc")]
+public partial class datum_keybinding_client_screenshot_loc
 {
     // tg: code/datums/keybinding/client.dm:40
     public datum_keybinding_client_screenshot_loc()
@@ -383,9 +383,9 @@ public partial class datum_keybinding_client_screenshot_loc : datum_keybinding_c
     }
 }
 
-// tg: code/datums/keybinding/client.dm:55
-[DmPath("/datum/keybinding/client/toggle_fullscreen"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_toggle_fullscreen : datum_keybinding_client
+// tg: code/datums/keybinding/client.dm:55 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/toggle_fullscreen")]
+public partial class datum_keybinding_client_toggle_fullscreen
 {
     // tg: code/datums/keybinding/client.dm:56
     public datum_keybinding_client_toggle_fullscreen()
@@ -404,9 +404,9 @@ public partial class datum_keybinding_client_toggle_fullscreen : datum_keybindin
     }
 }
 
-// tg: code/datums/keybinding/client.dm:69
-[DmPath("/datum/keybinding/client/minimal_hud"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_minimal_hud : datum_keybinding_client
+// tg: code/datums/keybinding/client.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/minimal_hud")]
+public partial class datum_keybinding_client_minimal_hud
 {
     // tg: code/datums/keybinding/client.dm:70
     public datum_keybinding_client_minimal_hud()
@@ -425,9 +425,9 @@ public partial class datum_keybinding_client_minimal_hud : datum_keybinding_clie
     }
 }
 
-// tg: code/datums/keybinding/client.dm:89
-[DmPath("/datum/keybinding/client/close_every_ui"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_close_every_ui : datum_keybinding_client
+// tg: code/datums/keybinding/client.dm:89 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/close_every_ui")]
+public partial class datum_keybinding_client_close_every_ui
 {
     // tg: code/datums/keybinding/client.dm:90
     public datum_keybinding_client_close_every_ui()
@@ -457,9 +457,9 @@ public partial class datum_keybinding_client_communication : datum_keybinding_cl
     }
 }
 
-// tg: code/datums/keybinding/communication.dm:5
-[DmPath("/datum/keybinding/client/communication/say"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_communication_say : datum_keybinding_client_communication
+// tg: code/datums/keybinding/communication.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/communication/say")]
+public partial class datum_keybinding_client_communication_say
 {
     // tg: code/datums/keybinding/communication.dm:6
     public datum_keybinding_client_communication_say()
@@ -477,9 +477,9 @@ public partial class datum_keybinding_client_communication_say : datum_keybindin
     }
 }
 
-// tg: code/datums/keybinding/communication.dm:22
-[DmPath("/datum/keybinding/client/communication/radio"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_communication_radio : datum_keybinding_client_communication
+// tg: code/datums/keybinding/communication.dm:22 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/communication/radio")]
+public partial class datum_keybinding_client_communication_radio
 {
     // tg: code/datums/keybinding/communication.dm:23
     public datum_keybinding_client_communication_radio()
@@ -497,9 +497,9 @@ public partial class datum_keybinding_client_communication_radio : datum_keybind
     }
 }
 
-// tg: code/datums/keybinding/communication.dm:39
-[DmPath("/datum/keybinding/client/communication/ooc"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_communication_ooc : datum_keybinding_client_communication
+// tg: code/datums/keybinding/communication.dm:39 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/communication/ooc")]
+public partial class datum_keybinding_client_communication_ooc
 {
     // tg: code/datums/keybinding/communication.dm:40
     public datum_keybinding_client_communication_ooc()
@@ -517,9 +517,9 @@ public partial class datum_keybinding_client_communication_ooc : datum_keybindin
     }
 }
 
-// tg: code/datums/keybinding/communication.dm:56
-[DmPath("/datum/keybinding/client/communication/me"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_communication_me : datum_keybinding_client_communication
+// tg: code/datums/keybinding/communication.dm:56 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/communication/me")]
+public partial class datum_keybinding_client_communication_me
 {
     // tg: code/datums/keybinding/communication.dm:57
     public datum_keybinding_client_communication_me()
@@ -537,9 +537,9 @@ public partial class datum_keybinding_client_communication_me : datum_keybinding
     }
 }
 
-// tg: code/datums/keybinding/communication.dm:73
-[DmPath("/datum/keybinding/client/communication/pray"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_client_communication_pray : datum_keybinding_client_communication
+// tg: code/datums/keybinding/communication.dm:73 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/client/communication/pray")]
+public partial class datum_keybinding_client_communication_pray
 {
     // tg: code/datums/keybinding/communication.dm:74
     public datum_keybinding_client_communication_pray()
@@ -606,9 +606,9 @@ public partial class datum_keybinding_human_quick_equip
     }
 }
 
-// tg: code/datums/keybinding/human.dm:24
-[DmPath("/datum/keybinding/human/quick_equip_belt"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_human_quick_equip_belt : datum_keybinding_human
+// tg: code/datums/keybinding/human.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/human/quick_equip_belt")]
+public partial class datum_keybinding_human_quick_equip_belt
 {
     public float slot_type = 512; // tg: code/datums/keybinding/human.dm:29
     public string slot_item_name = "belt"; // tg: code/datums/keybinding/human.dm:31
@@ -631,7 +631,7 @@ public partial class datum_keybinding_human_quick_equip_belt : datum_keybinding_
 }
 
 // tg: code/datums/keybinding/human.dm:43
-[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_bag"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_bag"), DmGeneratedOnly]
 public partial class datum_keybinding_human_quick_equip_belt_quick_equip_bag : datum_keybinding_human_quick_equip_belt
 {
     // tg: code/datums/keybinding/human.dm:44
@@ -654,7 +654,7 @@ public partial class datum_keybinding_human_quick_equip_belt_quick_equip_bag : d
 }
 
 // tg: code/datums/keybinding/human.dm:52
-[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_suit_storage"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_suit_storage"), DmGeneratedOnly]
 public partial class datum_keybinding_human_quick_equip_belt_quick_equip_suit_storage : datum_keybinding_human_quick_equip_belt
 {
     // tg: code/datums/keybinding/human.dm:53
@@ -677,7 +677,7 @@ public partial class datum_keybinding_human_quick_equip_belt_quick_equip_suit_st
 }
 
 // tg: code/datums/keybinding/human.dm:61
-[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_lpocket"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_lpocket"), DmGeneratedOnly]
 public partial class datum_keybinding_human_quick_equip_belt_quick_equip_lpocket : datum_keybinding_human_quick_equip_belt
 {
     // tg: code/datums/keybinding/human.dm:62
@@ -700,7 +700,7 @@ public partial class datum_keybinding_human_quick_equip_belt_quick_equip_lpocket
 }
 
 // tg: code/datums/keybinding/human.dm:70
-[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_rpocket"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/human/quick_equip_belt/quick_equip_rpocket"), DmGeneratedOnly]
 public partial class datum_keybinding_human_quick_equip_belt_quick_equip_rpocket : datum_keybinding_human_quick_equip_belt
 {
     // tg: code/datums/keybinding/human.dm:71
@@ -743,9 +743,9 @@ public partial class datum_keybinding_living_resist
     }
 }
 
-// tg: code/datums/keybinding/living.dm:34
-[DmPath("/datum/keybinding/living/look_up"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_living_look_up : datum_keybinding_living
+// tg: code/datums/keybinding/living.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/living/look_up")]
+public partial class datum_keybinding_living_look_up
 {
     // tg: code/datums/keybinding/living.dm:35
     public datum_keybinding_living_look_up()
@@ -764,9 +764,9 @@ public partial class datum_keybinding_living_look_up : datum_keybinding_living
     }
 }
 
-// tg: code/datums/keybinding/living.dm:55
-[DmPath("/datum/keybinding/living/look_down"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_living_look_down : datum_keybinding_living
+// tg: code/datums/keybinding/living.dm:55 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/living/look_down")]
+public partial class datum_keybinding_living_look_down
 {
     // tg: code/datums/keybinding/living.dm:56
     public datum_keybinding_living_look_down()
@@ -785,9 +785,9 @@ public partial class datum_keybinding_living_look_down : datum_keybinding_living
     }
 }
 
-// tg: code/datums/keybinding/living.dm:106
-[DmPath("/datum/keybinding/living/enable_combat_mode"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_living_enable_combat_mode : datum_keybinding_living
+// tg: code/datums/keybinding/living.dm:106 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/living/enable_combat_mode")]
+public partial class datum_keybinding_living_enable_combat_mode
 {
     // tg: code/datums/keybinding/living.dm:107
     public datum_keybinding_living_enable_combat_mode()
@@ -806,9 +806,9 @@ public partial class datum_keybinding_living_enable_combat_mode : datum_keybindi
     }
 }
 
-// tg: code/datums/keybinding/living.dm:120
-[DmPath("/datum/keybinding/living/disable_combat_mode"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_living_disable_combat_mode : datum_keybinding_living
+// tg: code/datums/keybinding/living.dm:120 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/living/disable_combat_mode")]
+public partial class datum_keybinding_living_disable_combat_mode
 {
     // tg: code/datums/keybinding/living.dm:121
     public datum_keybinding_living_disable_combat_mode()
@@ -911,9 +911,9 @@ public partial class datum_keybinding_living_view_pet_data : datum_keybinding_li
     }
 }
 
-// tg: code/datums/keybinding/living.dm:247
-[DmPath("/datum/keybinding/living/cancel_interactions"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_living_cancel_interactions : datum_keybinding_living
+// tg: code/datums/keybinding/living.dm:247 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/living/cancel_interactions")]
+public partial class datum_keybinding_living_cancel_interactions
 {
     // tg: code/datums/keybinding/living.dm:247
     public datum_keybinding_living_cancel_interactions()
@@ -1070,9 +1070,9 @@ public partial class datum_keybinding_mob_drop_item
     }
 }
 
-// tg: code/datums/keybinding/mob.dm:105
-[DmPath("/datum/keybinding/mob/drop_item_specific"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_mob_drop_item_specific : datum_keybinding_mob
+// tg: code/datums/keybinding/mob.dm:105 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/mob/drop_item_specific")]
+public partial class datum_keybinding_mob_drop_item_specific
 {
     // tg: code/datums/keybinding/mob.dm:106
     public datum_keybinding_mob_drop_item_specific()
@@ -1091,12 +1091,12 @@ public partial class datum_keybinding_mob_drop_item_specific : datum_keybinding_
     }
 }
 
-// tg: code/datums/keybinding/mob.dm:129
-[DmPath("/datum/keybinding/mob/target"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_mob_target : datum_keybinding_mob { }
+// tg: code/datums/keybinding/mob.dm:129 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/mob/target")]
+public partial class datum_keybinding_mob_target { }
 
 // tg: code/datums/keybinding/mob.dm:162
-[DmPath("/datum/keybinding/mob/target/head_cycle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/head_cycle"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_head_cycle : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:163
@@ -1117,7 +1117,7 @@ public partial class datum_keybinding_mob_target_head_cycle : datum_keybinding_m
 }
 
 // tg: code/datums/keybinding/mob.dm:169
-[DmPath("/datum/keybinding/mob/target/head"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/head"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_head : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:170
@@ -1138,7 +1138,7 @@ public partial class datum_keybinding_mob_target_head : datum_keybinding_mob_tar
 }
 
 // tg: code/datums/keybinding/mob.dm:176
-[DmPath("/datum/keybinding/mob/target/eyes"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/eyes"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_eyes : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:177
@@ -1159,7 +1159,7 @@ public partial class datum_keybinding_mob_target_eyes : datum_keybinding_mob_tar
 }
 
 // tg: code/datums/keybinding/mob.dm:183
-[DmPath("/datum/keybinding/mob/target/mouth"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/mouth"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_mouth : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:184
@@ -1180,7 +1180,7 @@ public partial class datum_keybinding_mob_target_mouth : datum_keybinding_mob_ta
 }
 
 // tg: code/datums/keybinding/mob.dm:190
-[DmPath("/datum/keybinding/mob/target/r_arm"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/r_arm"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_r_arm : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:191
@@ -1201,7 +1201,7 @@ public partial class datum_keybinding_mob_target_r_arm : datum_keybinding_mob_ta
 }
 
 // tg: code/datums/keybinding/mob.dm:197
-[DmPath("/datum/keybinding/mob/target/body_chest"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/body_chest"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_body_chest : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:198
@@ -1222,7 +1222,7 @@ public partial class datum_keybinding_mob_target_body_chest : datum_keybinding_m
 }
 
 // tg: code/datums/keybinding/mob.dm:204
-[DmPath("/datum/keybinding/mob/target/left_arm"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/left_arm"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_left_arm : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:205
@@ -1243,7 +1243,7 @@ public partial class datum_keybinding_mob_target_left_arm : datum_keybinding_mob
 }
 
 // tg: code/datums/keybinding/mob.dm:211
-[DmPath("/datum/keybinding/mob/target/right_leg"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/right_leg"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_right_leg : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:212
@@ -1264,7 +1264,7 @@ public partial class datum_keybinding_mob_target_right_leg : datum_keybinding_mo
 }
 
 // tg: code/datums/keybinding/mob.dm:218
-[DmPath("/datum/keybinding/mob/target/body_groin"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/body_groin"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_body_groin : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:219
@@ -1285,7 +1285,7 @@ public partial class datum_keybinding_mob_target_body_groin : datum_keybinding_m
 }
 
 // tg: code/datums/keybinding/mob.dm:225
-[DmPath("/datum/keybinding/mob/target/left_leg"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/keybinding/mob/target/left_leg"), DmGeneratedOnly]
 public partial class datum_keybinding_mob_target_left_leg : datum_keybinding_mob_target
 {
     // tg: code/datums/keybinding/mob.dm:226
@@ -1305,9 +1305,9 @@ public partial class datum_keybinding_mob_target_left_leg : datum_keybinding_mob
     }
 }
 
-// tg: code/datums/keybinding/mob.dm:232
-[DmPath("/datum/keybinding/mob/prevent_movement"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_mob_prevent_movement : datum_keybinding_mob
+// tg: code/datums/keybinding/mob.dm:232 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/mob/prevent_movement")]
+public partial class datum_keybinding_mob_prevent_movement
 {
     // tg: code/datums/keybinding/mob.dm:233
     public datum_keybinding_mob_prevent_movement()
@@ -1464,9 +1464,9 @@ public partial class datum_keybinding_movement_zlevel_downwards
     }
 }
 
-// tg: code/datums/keybinding/robot.dm:2
-[DmPath("/datum/keybinding/robot"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_robot : datum_keybinding
+// tg: code/datums/keybinding/robot.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/robot")]
+public partial class datum_keybinding_robot
 {
     // tg: code/datums/keybinding/robot.dm:2
     public datum_keybinding_robot()
@@ -1476,9 +1476,9 @@ public partial class datum_keybinding_robot : datum_keybinding
     }
 }
 
-// tg: code/datums/keybinding/robot.dm:9
-[DmPath("/datum/keybinding/robot/moduleone"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_robot_moduleone : datum_keybinding_robot
+// tg: code/datums/keybinding/robot.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/robot/moduleone")]
+public partial class datum_keybinding_robot_moduleone
 {
     // tg: code/datums/keybinding/robot.dm:10
     public datum_keybinding_robot_moduleone()
@@ -1497,9 +1497,9 @@ public partial class datum_keybinding_robot_moduleone : datum_keybinding_robot
     }
 }
 
-// tg: code/datums/keybinding/robot.dm:24
-[DmPath("/datum/keybinding/robot/moduletwo"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_robot_moduletwo : datum_keybinding_robot
+// tg: code/datums/keybinding/robot.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/robot/moduletwo")]
+public partial class datum_keybinding_robot_moduletwo
 {
     // tg: code/datums/keybinding/robot.dm:25
     public datum_keybinding_robot_moduletwo()
@@ -1518,9 +1518,9 @@ public partial class datum_keybinding_robot_moduletwo : datum_keybinding_robot
     }
 }
 
-// tg: code/datums/keybinding/robot.dm:39
-[DmPath("/datum/keybinding/robot/modulethree"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_robot_modulethree : datum_keybinding_robot
+// tg: code/datums/keybinding/robot.dm:39 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/robot/modulethree")]
+public partial class datum_keybinding_robot_modulethree
 {
     // tg: code/datums/keybinding/robot.dm:40
     public datum_keybinding_robot_modulethree()
@@ -1539,9 +1539,9 @@ public partial class datum_keybinding_robot_modulethree : datum_keybinding_robot
     }
 }
 
-// tg: code/datums/keybinding/robot.dm:54
-[DmPath("/datum/keybinding/robot/unequip_module"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_robot_unequip_module : datum_keybinding_robot
+// tg: code/datums/keybinding/robot.dm:54 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/robot/unequip_module")]
+public partial class datum_keybinding_robot_unequip_module
 {
     // tg: code/datums/keybinding/robot.dm:55
     public datum_keybinding_robot_unequip_module()
@@ -1560,9 +1560,9 @@ public partial class datum_keybinding_robot_unequip_module : datum_keybinding_ro
     }
 }
 
-// tg: code/datums/keybinding/robot.dm:69
-[DmPath("/datum/keybinding/robot/undeploy"), DmGeneratedOnly, DmInert]
-public partial class datum_keybinding_robot_undeploy : datum_keybinding_robot
+// tg: code/datums/keybinding/robot.dm:69 (the var block of a hand-written class)
+[DmPath("/datum/keybinding/robot/undeploy")]
+public partial class datum_keybinding_robot_undeploy
 {
     // tg: code/datums/keybinding/robot.dm:69
     public datum_keybinding_robot_undeploy()

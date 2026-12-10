@@ -46,7 +46,7 @@ public static partial class Codec
         w.WriteVarUInt((ulong)message.Window);
         if (message.Kind == UiWindowKind.Close)
         {
-            if (message.Interface != null || message.Title != null || message.Status != 0 || message.Refreshing || message.Data != null || message.StaticData != null)
+            if (message.Interface != null || message.Title != null || message.Status != 0 || message.Refreshing || message.Data != null || message.StaticData != null || message.Layout != null)
                 throw Bad("a UI window close with an update's fields");
             return Finish(ref w, Limits.MaxUiWindowBytes);
         }
@@ -57,8 +57,10 @@ public static partial class Codec
         if (message.Status < -1 || message.Status > 2)
             throw Bad("a UI window status " + message.Status);
         w.WriteByte((byte)(message.Status + 1));
-        byte flags = (byte)((message.Refreshing ? 1 : 0) | (message.Data != null ? 2 : 0) | (message.StaticData != null ? 4 : 0));
+        byte flags = (byte)((message.Refreshing ? 1 : 0) | (message.Data != null ? 2 : 0) | (message.StaticData != null ? 4 : 0) | (message.Layout != null ? 8 : 0));
         w.WriteByte(flags);
+        if (message.Layout != null)
+            w.WriteString(message.Layout, Limits.MaxUiLayoutBytes); // version 109
         int budget = Limits.MaxUiValues;
         if (message.Data != null)
             WriteUiValue(ref w, message.Data, 0, ref budget);
@@ -101,9 +103,11 @@ public static partial class Codec
                     throw Bad("a UI window status " + (status - 1));
                 result.Status = status - 1;
                 byte flags = r.ReadByte();
-                if ((flags & ~7) != 0)
+                if ((flags & ~15) != 0)
                     throw Bad("a UI window update with unknown flag bits");
                 result.Refreshing = (flags & 1) != 0;
+                if ((flags & 8) != 0)
+                    result.Layout = r.ReadString(Limits.MaxUiLayoutBytes) ?? throw new ProtocolException(ProtocolError.BadString, "a UI window update with a null layout"); // version 109
                 int budget = Limits.MaxUiValues;
                 if ((flags & 2) != 0)
                     result.Data = ReadUiValue(ref r, 0, ref budget);

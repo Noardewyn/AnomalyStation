@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the level keys' procs (zlevel_upwards and zlevel_downwards, :33-61; DV422 binds them to Space and Ctrl). The four direction
-// bindings stay unported: a capsule mob moves by the bridge's frames (DV15), not by tg's keyLoop. The var blocks are generated.
+// The whole file. The four direction bindings are var-only: their down sends the signal, and the mob moves by the bridge's frames
+// (DV15) rather than by tg's keyLoop. DV422 binds the level keys to Space and Ctrl. The var blocks are generated.
 
 // tg: code/datums/keybinding/movement.dm:40
 public partial class datum_keybinding_movement_zlevel_upwards : datum_keybinding_movement

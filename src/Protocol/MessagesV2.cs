@@ -518,6 +518,22 @@ public enum ActionKind : byte
     /// hand on it, also while an item is held. The server makes tg's click checks and does nothing on a mob while in combat mode.
     /// </summary>
     Interact = 31,
+
+    // ---- protocol version 109 (MessagesV109.cs) ----
+
+    /// <summary>
+    /// Version 109: a tg keybinding datum pressed or released by its name (<see cref="ActionMessage.Text"/>, <see cref="KeybindingNames.IsValid"/>; tg's
+    /// <c>GLOB.keybindings_by_name</c>): its <c>down</c>, or its <c>up</c> with <see cref="ActionMessage.KeyUp"/>. The client sends it for the datums it has no
+    /// action of its own for, bound on its Controls page. The target is the turf under the crosshair (tg's keyDown passes the turf under the mouse), or none.
+    /// </summary>
+    NamedKeybinding = 32,
+
+    /// <summary>
+    /// Version 109: a key pressed with its modifiers in tg's form (<see cref="ActionMessage.Text"/>, <see cref="KeybindingNames.IsValidKeyCombo"/>: "ShiftF",
+    /// "CtrlNumpad1"), tg's <c>full_key</c>: the mob's <c>key_down</c> (<c>bindings_client.dm:80</c>), which tells the action buttons bound to that key
+    /// (<c>COMSIG_MOB_KEYDOWN</c>). No target, no release.
+    /// </summary>
+    KeyCombo = 33,
 }
 
 /// <summary>The mouse button of a click (tg's <c>params</c>: <c>button=left</c>, <c>right</c>, <c>middle</c>).</summary>
@@ -571,7 +587,7 @@ public readonly record struct ActionMessage(uint FrameSeq, ActionKind Kind, long
     public TargetKind EffectiveTargetKind => TargetKind != TargetKind.None ? TargetKind : (Kind is ActionKind.Click or ActionKind.Hover or ActionKind.DblClick or ActionKind.Throw or ActionKind.PutDown or ActionKind.ContextPick or ActionKind.Interact && Target > 0 ? TargetKind.Entity : TargetKind.None);
 
     /// <summary>Whether the kind names a target (a click, a hover; version 5: a dev gas probe, always a turf).</summary>
-    public bool IsTargeted => Kind is ActionKind.Click or ActionKind.Hover or ActionKind.DevGasProbe or ActionKind.Drop or ActionKind.DblClick or ActionKind.Throw or ActionKind.PutDown or ActionKind.ContextPick or ActionKind.Interact || IsMouse;
+    public bool IsTargeted => Kind is ActionKind.Click or ActionKind.Hover or ActionKind.DevGasProbe or ActionKind.Drop or ActionKind.DblClick or ActionKind.Throw or ActionKind.PutDown or ActionKind.ContextPick or ActionKind.Interact or ActionKind.NamedKeybinding || IsMouse;
 
     /// <summary>Version 34: a <see cref="ActionKind.MouseDown"/>, <see cref="ActionKind.MouseDrag"/> or <see cref="ActionKind.MouseUp"/> (their target may be none).</summary>
     public bool IsMouse => Kind is ActionKind.MouseDown or ActionKind.MouseDrag or ActionKind.MouseUp or ActionKind.MouseWheel; // version 70: the wheel
@@ -603,7 +619,7 @@ public readonly record struct ActionMessage(uint FrameSeq, ActionKind Kind, long
     /// <summary>Version 4: the keybinding of a <see cref="ActionKind.Keybinding"/> (<see cref="KeybindingCode"/>), else None.</summary>
     public KeybindingCode Keybinding { get; init; }
 
-    /// <summary>Version 4: a <see cref="ActionKind.Keybinding"/> is the key's release (tg's <c>up</c>) instead of its press (<c>down</c>).</summary>
+    /// <summary>Version 4: a <see cref="ActionKind.Keybinding"/> (version 109: or a <see cref="ActionKind.NamedKeybinding"/>) is the key's release (tg's <c>up</c>) instead of its press (<c>down</c>).</summary>
     public bool KeyUp { get; init; }
 
     /// <summary>Version 15: the radial menu of a <see cref="ActionKind.RadialPick"/> (<see cref="RadialMenuMessage.MenuId"/>, above 0), else 0.</summary>

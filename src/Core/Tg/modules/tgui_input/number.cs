@@ -61,7 +61,7 @@ public static partial class GlobalProcs
         if (user__mob.client == null)
             return null;
         // Client does NOT have tgui_input on: Returns regular input
-        // if(!user.client.prefs.read_preference(/datum/preference/toggle/tgui_input)): GAP(lead), the preference's default (TRUE).
+        // if(!user.client.prefs.read_preference(/datum/preference/toggle/tgui_input)) tg asks with BYOND's input(): DEVIATION(DV1323), the port has no input box, so the tgui window opens either way.
         datum_tgui_input_number number_input = Dm.@new<datum_tgui_input_number>(user__mob, message, title, @default, max_value, min_value, timeout, round_value, ui_state);
         await number_input.ui_interact(user__mob);
         await number_input.wait();

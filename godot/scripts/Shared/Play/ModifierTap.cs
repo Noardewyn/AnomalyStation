@@ -19,7 +19,8 @@ public sealed class ModifierTap
 
     /// <summary>The actions the client also handles on the key's release: held, they start on the press.</summary>
     public static bool IsHeld(PlayAction action) => action is PlayAction.HoldThrow or PlayAction.MoveUpLevel or PlayAction.Resist
-        or PlayAction.ViewPetCommands or PlayAction.Scoreboard or PlayAction.EmoteWheel or PlayAction.PushToTalk or PlayAction.PushToTalkTyping;
+        or PlayAction.ViewPetCommands or PlayAction.Scoreboard or PlayAction.EmoteWheel or PlayAction.PushToTalk or PlayAction.PushToTalkTyping
+        || TgKeybindings.Of(action) != null; // D430: a tg datum's down is its key's press and its up the release, as tg's keyDown and keyUp
 
     /// <summary>Whether a modifier key other than <paramref name="key"/> itself is down (an event's own Shift, Ctrl, Alt and Meta flags).</summary>
     public static bool OtherModifiers(string key, bool shift, bool ctrl, bool alt, bool meta)

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M5 slice 3 (D148, protocol version 16, DV44): the whole file. The window is the client's native window (tgui_window.cs);
 // send_assets has nothing to send (the client draws tg's interfaces from its own kit and icons), the ByondUi elements are
-// never opened, and the preferences the payload reads (layout, tgui_lock, ui_scale) are not translated (GAP: null). log_tgui
+// never opened, and of the preferences the payload reads the layout is read, tgui_lock and ui_scale are not (GAP: null). log_tgui
 // (the tgui log) is deferred with the game log (M10). The var block is generated.
 
 /**
@@ -290,9 +290,7 @@ public partial class datum_tgui : datum
             Dm.kv("status", status),
             Dm.kv("interface", Dm.list(
                 Dm.kv("name", @interface),
-                // user.client.prefs.read_preference(src_object.layout_prefs_used): GAP(lead, modules/client/preferences.cs), the
-                // preferences are not translated (the window's layout choice).
-                Dm.kv("layout", null)
+                Dm.kv("layout", user.client?.prefs?.read_preference(src_object.layout_prefs_used))
             )),
             Dm.kv("refreshing", refreshing),
             Dm.kv("window", Dm.list(

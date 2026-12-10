@@ -86,6 +86,12 @@ public static class ActionLimits
     public static readonly RateLimit Keybinding = new(10, 5);
 
     /// <summary>
+    /// Version 109: <see cref="Anomaly.Protocol.ActionKind.KeyCombo"/>, every key a player presses (typing a burst of keys is normal). Over
+    /// the rate a key is dropped silently, as a hover is: only an action button bound to that key misses it.
+    /// </summary>
+    public static readonly RateLimit KeyCombo = new(20, 10);
+
+    /// <summary>
     /// Version 4: <see cref="Anomaly.Protocol.ActionKind.Hover"/>, sent when the crosshair's target changes. Over the rate a hover
     /// is dropped silently (not a strike: sweeping the view over a crowded room is normal); the server also runs at most one
     /// hover per session and tick, the last one (tg's <c>SSmouse_entered</c> keeps the last hovered atom per client).

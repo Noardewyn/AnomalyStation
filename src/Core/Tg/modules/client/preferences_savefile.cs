@@ -11,8 +11,10 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F, D267): the savefile's version check, its path, and loading and saving the preferences and the character
 // through the json savefile (the world's file seam). Not translated: the version updaters (update_preferences, update_character:
-// the port never wrote an older version), the keybinding checks (the port's client binds its own keys), the slot removal (one
-// slot, the tgui menu's slot list is not translated). Syndicate A3: sanitize_be_special (the antagonists' preferences).
+// the port never wrote an older version), the slot removal (one slot, the tgui menu's slot list is not translated). Syndicate A3:
+// sanitize_be_special (the antagonists' preferences). The key bindings load, are checked for new keybindings (check_keybindings) and
+// sanitized as in tg; they press tg's keybinding datums for the keys the server sees (the movement keys), the client's Controls page
+// binds the rest by name (D430).
 
 public partial class datum_preferences : datum
 {
@@ -111,20 +113,75 @@ public partial class datum_preferences : datum
         hearted_until = savefile.get_entry("hearted_until", hearted_until);
         if (Dm.num(hearted_until) > world.realtime)
             hearted = TRUE;
-        // favorite outfits (the admin outfit menu) and the custom hotkeys: not translated
+        // favorite outfits (the admin outfit menu): not translated
+
+        // Custom hotkeys
+        key_bindings = savefile.get_entry("key_bindings", key_bindings) as DmList;
 
         //try to fix any outdated data if necessary
         if (SHOULD_UPDATE_DATA(data_validity_integer))
             Dm.NotTranslated("code/modules/client/preferences_savefile.dm:266", "load_preferences: update_preferences, the savefile version updaters (the port never wrote an older version)");
+
+        check_keybindings(); // this apparently fails every time and overwrites any unloaded prefs with the default values, so don't load anything after this line or it won't actually save
 
         //Sanitize
         lastchangelog = Dm.str(sanitize_text(lastchangelog, Dm.initial(this, (datum_preferences p) => p.lastchangelog)));
         default_slot = Dm.num(sanitize_integer(default_slot, 1, max_save_slots, Dm.initial(this, (datum_preferences p) => p.default_slot)));
         toggles = Dm.num(sanitize_integer(toggles, 0, SHORT_REAL_LIMIT - 1, Dm.initial(this, (datum_preferences p) => p.toggles)));
         be_special = sanitize_be_special(SANITIZE_LIST(be_special) as DmList) as DmList;
+        key_bindings = sanitize_keybindings(key_bindings);
         job_assigned_profiles = SANITIZE_LIST(job_assigned_profiles) as DmList;
 
+        key_bindings_by_key = get_key_bindings_by_key(key_bindings);
+
         return TRUE;
+    }
+
+    /// checks through keybindings for outdated unbound keys and updates them
+    // tg: code/modules/client/preferences_savefile.dm:172
+    public virtual void check_keybindings()
+    {
+        if (parent == null)
+            return;
+        DmList binds_by_key = get_key_bindings_by_key(key_bindings);
+        DmList notadded = Dm.list();
+        foreach (object name in Dm.each(GLOB.keybindings_by_name))
+        {
+            datum_keybinding kb = GLOB.keybindings_by_name[name] as datum_keybinding;
+            if (Dm.@in(kb.name, key_bindings))
+                continue; // key is unbound and or bound to something
+
+            bool addedbind = false;
+            DmList bound = Dm.list();
+            key_bindings[kb.name] = bound;
+
+            foreach (object keytobind in Dm.each(Dm.truthy(parent.hotkeys) ? kb.hotkey_keys : kb.classic_keys))
+            {
+                if (Dm.eq(keytobind, UNBOUND_KEY))
+                    addedbind = true;
+                else if (Dm.length(binds_by_key[keytobind]) == 0) //Only bind to the key if nothing else is bound
+                {
+                    if (!Dm.@in(keytobind, bound))
+                        bound.Add(keytobind);
+                    addedbind = true;
+                }
+            }
+
+            if (!addedbind)
+                notadded.Add(kb);
+        }
+        save_preferences(); //Save the players pref so that new keys that were set to UNBOUND_KEY as default are permanently stored
+        if (notadded.len > 0)
+            _addtimer(Dm.@new<datum_callback>(this, nameof(announce_conflict), notadded), 5 * SECONDS, file: "code/modules/client/preferences_savefile.dm", line: 204);
+    }
+
+    // tg: code/modules/client/preferences_savefile.dm:206
+    public virtual void announce_conflict(DmList notadded = null)
+    {
+        // DEVIATION(DV1324): tg links "keybindings" to its keybindings page; the port's key bindings are the client's Controls page
+        to_chat(parent, I18n.T("<span class='warningplain'><b><u>Keybinding Conflict</u></b></span>\n<span class='warningplain'><b>There are new keybindings that default to keys you've already bound. The new ones will be unbound.</b></span>"));
+        foreach (datum_keybinding conflicted in Dm.each<datum_keybinding>(notadded))
+            to_chat(parent, span_danger(I18n.T("[]: [] needs updating", conflicted.category, conflicted.full_name)));
     }
 
     // tg: code/modules/client/preferences_savefile.dm:308
@@ -353,5 +410,20 @@ public partial class datum_preferences : datum
         }
 
         return output.len == input_be_special.len ? input_be_special : output;
+    }
+}
+
+public static partial class GlobalProcs
+{
+    // tg: code/modules/client/preferences_savefile.dm:494
+    public static DmList sanitize_keybindings(object value = null)
+    {
+        DmList base_bindings = sanitize_islist(value, Dm.list()) as DmList;
+        foreach (object keybind_name in Dm.each(base_bindings))
+        {
+            if (!Dm.@in(keybind_name, GLOB.keybindings_by_name))
+                base_bindings.Remove(keybind_name);
+        }
+        return base_bindings;
     }
 }

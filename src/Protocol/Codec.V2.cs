@@ -160,9 +160,9 @@ public static partial class Codec
             throw Bad("an aim zone on an action that is not a click or a hover");
         if (message.Kind != ActionKind.Drop && (message.OverKind != TargetKind.None || message.OverTarget != 0 || message.OverX != 0 || message.OverY != 0 || message.OverZ != 0 || message.DragTime != 0))
             throw Bad("a drop's fields on an action that is not a drop");
-        if (message.Kind != ActionKind.Keybinding && (message.Keybinding != KeybindingCode.None || message.KeyUp))
+        if (message.Kind != ActionKind.Keybinding && message.Keybinding != KeybindingCode.None || message.Kind is not (ActionKind.Keybinding or ActionKind.NamedKeybinding) && message.KeyUp)
             throw Bad("a keybinding or a key release on an action that is not a keybinding");
-        if (message.Kind is not (ActionKind.DevCommand or ActionKind.Topic or ActionKind.Say or ActionKind.Emote or ActionKind.Verb or ActionKind.PopupClose or ActionKind.ContextPick) && message.Text != null)
+        if (message.Kind is not (ActionKind.DevCommand or ActionKind.Topic or ActionKind.Say or ActionKind.Emote or ActionKind.Verb or ActionKind.PopupClose or ActionKind.ContextPick or ActionKind.NamedKeybinding or ActionKind.KeyCombo) && message.Text != null)
             throw Bad("a text on an action that is not a dev command, a chat link, a say, an emote, a verb or a popup close");
         if (message.Kind != ActionKind.Say && (message.SayType != null || message.SayChannel != null || message.SayVisible))
             throw Bad("a say's fields on an action that is not a say");
@@ -311,6 +311,23 @@ public static partial class Codec
                 if (targetKind is not (TargetKind.Entity or TargetKind.Turf))
                     throw Bad("a world interact whose target is not an entity or a turf");
                 WriteTarget(ref w, targetKind, message.Target, message.TurfX, message.TurfY, message.TurfZ, "a world interact");
+                break;
+            case ActionKind.NamedKeybinding:
+                // version 109: the datum's name, a flags byte (bit 0 the release, bit 1 a turf follows) and the turf
+                if (!KeybindingNames.IsValid(message.Text))
+                    throw Bad("a named keybinding without a valid name");
+                if (targetKind is not (TargetKind.None or TargetKind.Turf))
+                    throw Bad("a named keybinding whose target is not a turf");
+                w.WriteString(message.Text, Limits.MaxKeybindingNameBytes);
+                w.WriteByte((byte)((message.KeyUp ? 1 : 0) | (targetKind == TargetKind.Turf ? 2 : 0)));
+                if (targetKind == TargetKind.Turf)
+                    WriteTarget(ref w, targetKind, message.Target, message.TurfX, message.TurfY, message.TurfZ, "a named keybinding");
+                break;
+            case ActionKind.KeyCombo:
+                // version 109: the key with its modifiers in tg's form
+                if (!KeybindingNames.IsValidKeyCombo(message.Text))
+                    throw Bad("a key combo without a valid key");
+                w.WriteString(message.Text, Limits.MaxKeyComboBytes);
                 break;
         }
 
@@ -506,6 +523,26 @@ public static partial class Codec
                     ReadTarget(ref r, out targetKind, out target, out turfX, out turfY, out turfZ, "a world interact"); // version 100 also (DV697)
                     if (targetKind is not (TargetKind.Entity or TargetKind.Turf))
                         throw Bad("a world interact whose target is not an entity or a turf");
+                    break;
+                case ActionKind.NamedKeybinding:
+                    text = r.ReadString(Limits.MaxKeybindingNameBytes); // version 109
+                    if (!KeybindingNames.IsValid(text))
+                        throw Bad("a named keybinding without a valid name");
+                    byte flags = r.ReadByte();
+                    if (flags > 3)
+                        throw Bad("a named keybinding with unknown flags");
+                    keyUp = (flags & 1) != 0;
+                    if ((flags & 2) != 0)
+                    {
+                        ReadTarget(ref r, out targetKind, out target, out turfX, out turfY, out turfZ, "a named keybinding");
+                        if (targetKind != TargetKind.Turf)
+                            throw Bad("a named keybinding whose target is not a turf");
+                    }
+                    break;
+                case ActionKind.KeyCombo:
+                    text = r.ReadString(Limits.MaxKeyComboBytes); // version 109
+                    if (!KeybindingNames.IsValidKeyCombo(text))
+                        throw Bad("a key combo without a valid key");
                     break;
             }
 

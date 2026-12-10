@@ -156,7 +156,7 @@ public class ProtocolV16Tests
             new byte[] { 16, 1, 1, 0 },                  // a close with a trailing byte
             new byte[] { 16, 0, 1, 1 },                  // an update with an empty interface
             new byte[] { 16, 0, 1, 2, 65, 1, 4, 0 },     // status 3
-            new byte[] { 16, 0, 1, 2, 65, 1, 3, 8 },     // unknown flag bits
+            new byte[] { 16, 0, 1, 2, 65, 1, 3, 16 },    // unknown flag bits
             new byte[] { 16, 0, 1, 2, 65, 1, 3, 2, 9 },  // an unknown value tag
             new byte[] { 16, 0, 1, 2, 65, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 240, 63 }, // the double 1.0: a whole number must be tag 3
             new byte[] { 16, 0, 1, 2, 65, 1, 3, 2, 7, 5 }, // an object of 5 fields with no bytes

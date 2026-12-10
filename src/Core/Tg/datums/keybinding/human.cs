@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: /datum/keybinding/human's can_use and quick_equip (M4a P2); quick_equip_belt and its subtypes (the belt and
-// bag bindings: smart_equip_targeted, M9) come with their mechanics. The var blocks are generated (types-converter.md 3.2).
+// The whole file. The var blocks are generated (types-converter.md 3.2).
 
 // tg: code/datums/keybinding/human.dm:5
 public partial class datum_keybinding_human : datum_keybinding
@@ -34,6 +33,21 @@ public partial class datum_keybinding_human_quick_equip : datum_keybinding_human
             return dot;
         mob_living_carbon_human H = user.mob as mob_living_carbon_human;
         H.quick_equip();
+        return TRUE;
+    }
+}
+
+// tg: code/datums/keybinding/human.dm:34
+public partial class datum_keybinding_human_quick_equip_belt : datum_keybinding_human
+{
+    // tg: code/datums/keybinding/human.dm:34
+    public override async DmTask<object> down(client user = null, turf target = null, object mousepos_x = null, object mousepos_y = null)
+    {
+        object dot = await base.down(user, target, mousepos_x, mousepos_y);
+        if (Dm.truthy(dot))
+            return dot;
+        mob_living_carbon_human H = user.mob as mob_living_carbon_human;
+        await H.smart_equip_targeted(slot_type, slot_item_name);
         return TRUE;
     }
 }

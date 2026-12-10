@@ -649,13 +649,8 @@ public partial class client : datum
     public virtual void update_special_keybinds(datum_preferences direct_prefs = null)
     {
         datum_preferences D = (prefs is var or__1 && Dm.truthy(or__1) ? or__1 : direct_prefs);
-        // DEVIATION(DV14): the preferences are not translated (M9: client/New's
-        // prefs is a deferred leaf), so D is null and tg would return here with no movement keys; until they are, the
-        // keybindings are tg's defaults, GLOB.default_hotkeys as init_keybindings builds them from the keybinding datums
-        // (_globalvars/lists/keybindings.dm:2-20), here only the four movement ones (datums/keybinding/movement.dm:5-31; the
-        // z-level keys bind no movement_keys entry).
-        // M10 slice F: the preferences exist, but their key_bindings stay empty (DV161: the port's client binds its own keys, so tg's
-        // deep_copy_list(GLOB.default_hotkeys) is not made); an empty list reads as these defaults.
+        // DEVIATION(DV14): a client without preferences or keybindings (a harness's) moves by tg's default movement hotkeys, the
+        // four movement entries of GLOB.default_hotkeys (datums/keybinding/movement.dm:5-31), where tg would return with no movement keys.
         DmList key_bindings = D != null && Dm.truthy(length(D.key_bindings)) ? D.key_bindings : Dm.list(
             Dm.kv("North", Dm.list("W", "North")),
             Dm.kv("South", Dm.list("S", "South")),
@@ -679,8 +674,8 @@ public partial class client : datum
                     movement_keys[key__1] = SOUTH;
                 else if (Dm.eq(sw__1, ADMIN_CHANNEL))
                 {
-                    // GAP(lead): tgui_say_create_open_command and winset (the UI seam) come with tgui say (M9).
-                    Dm.NotTranslated("code/modules/client/client_procs.dm:1052", "update_special_keybinds: the admin say channel macro (the admin tools, M10+)");
+                    // tg: :1053-1057  a BYOND skin macro on the key (winset "default-[REF(key)]") that opens tg's say modal in the admin
+                    // channel for a holder, and is emptied for anyone else. DEVIATION(DV1320): the port's client opens its own chat input.
                 }
             }
         }

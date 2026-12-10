@@ -304,6 +304,7 @@ public sealed class Session
     internal bool? DevAccessSent;
     internal TokenBucket KeybindingBucket = new(ActionLimits.Keybinding);
     internal TokenBucket HoverBucket = new(ActionLimits.Hover);
+    internal TokenBucket KeyComboBucket = new(ActionLimits.KeyCombo); // version 109
 
     // Version 34: the held button's drags (Limits.MouseDragRate), outside the overall action bucket.
     internal TokenBucket MouseDragBucket = new(Limits.MouseDragRate);

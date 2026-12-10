@@ -730,10 +730,7 @@ public partial class obj_item_gun : obj_item
         float used_min_recoil = min_recoil;
         if (Dm.truthy(user.client))
         {
-            // GAP(lead, modules/client/preferences.cs): user.client.prefs.read_preference(/datum/preference/numeric/min_recoil_multiplier):
-            // the preferences are not translated before M9 (client_procs.cs:105) and the preference's default is 100, so the
-            // multiplier is 100 / 100 (DV41 pattern; slice A's recoil path reads the same default).
-            used_min_recoil *= (100 / 100f);
+            used_min_recoil *= (Dm.num(user.client.prefs?.read_preference(typeof(datum_preference_numeric_min_recoil_multiplier)) ?? 100) / 100); // prefs is null only before client/New: the default, 100
         }
         return clamp(recoil_amount.Value, used_min_recoil, INFINITY);
     }

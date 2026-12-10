@@ -105,7 +105,7 @@ public class GlobalVarsTests
             // result leaves its base64 picture out (stack_recipe.dm:67). init_crafting_recipes (global_lists.dm:14) is
             // translated.
             "code/game/objects/items/stacks/stack_recipe.dm:67",
-            "code/_globalvars/lists/keybindings.dm:2",
+            // init_keybindings (keybindings.dm:2) is translated
             // M9 slice B: init_emote_list (mobs.dm:125) is translated
             // M5 slice 8: init_crafting_recipes_atoms (global_lists.dm:104) is translated
         }, sites);

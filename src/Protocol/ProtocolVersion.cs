@@ -249,7 +249,11 @@ public static class ProtocolVersion
     /// Version 108 (docs/ai/specs/protocol.md section 112): tg's stat panel, the window <see cref="Limits.StatPanelUiWindow"/> with the
     /// interface <see cref="Limits.StatPanelUiInterface"/> (tgui's pooled windows stop below it); its tab changes are acts on it, and an
     /// <see cref="ActionKind.Verb"/> whose text is no path is BYOND's command by name (a verb tab's click).
-    public const ushort Current = 108;
+    /// Version 109 (docs/ai/specs/protocol.md section 113; MessagesV109.cs): the <see cref="ActionKind.NamedKeybinding"/> action, a tg keybinding datum of
+    /// <c>GLOB.keybindings_by_name</c> pressed or released by its name, with the turf under the crosshair, for the datums the client has no action of its own for;
+    /// the <see cref="ActionKind.KeyCombo"/> action, a key in tg's form for the action buttons bound through tg's key-combo window; and a tgui window's layout
+    /// (<see cref="UiWindowMessage.Layout"/>).
+    public const ushort Current = 109;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

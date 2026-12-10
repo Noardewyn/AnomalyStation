@@ -494,6 +494,15 @@ public sealed partial class ServerHost
                 _clients.Keybinding(s.Client, (byte)command.Keybinding, !command.KeyUp);
                 s.KeybindingsApplied++;
                 break;
+            case ActionKind.NamedKeybinding:
+                // version 109: a keybinding datum by name; its target is the crosshair's turf when the player may see it, else none
+                _clients.NamedKeybinding(s.Client, command.Text, !command.KeyUp, command.TargetKind == TargetKind.Turf && TryResolveTarget(s, command, out atom under) ? under as turf : null);
+                s.KeybindingsApplied++;
+                break;
+            case ActionKind.KeyCombo:
+                _clients.KeyCombo(s.Client, command.Text); // version 109: the action buttons bound to the key
+                s.KeybindingsApplied++;
+                break;
             case ActionKind.DevCommand:
                 ApplyDevAction(s, command.Text);
                 break;

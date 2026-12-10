@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M9 slice B (D256): the whole file. tg makes one per emote key at init (init_emote_keybinds, a deferred leaf with the keybinding
-// preferences); the port makes the one of a key when the emote wheel first sends it (ClientSeam.Emote, protocol version 39).
+// The whole file. init_emote_keybinds (_globalvars/lists/keybindings.dm:22) makes one per emote key at world start; the emote
+// wheel presses the one of its key (ClientSeam.Emote).
 
 // tg: code/datums/keybinding/emote.dm:1
 public partial class datum_keybinding_emote : datum_keybinding

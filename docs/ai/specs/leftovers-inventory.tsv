@@ -2,7 +2,6 @@
 # a package that lands removes or reclassifies its rows. Columns: source, id, tg where (or type and proc), class (A portable now,
 # B blocked by a later group, C never or owner cut, D stale, SITE the register row of a current site, X a mechanism),
 # owner/reason/evidence, theme, note, port file, package
-Dm.Deferred	1	code/_globalvars/lists/keybindings.dm:2	B	2: interface: tg's keybinding datums (hotkeys)		init_keybindings: the keybinding datums (client input preferences, M10+)	src/Core/Tg/_globalvars/lists/keybindings.cs:21	B5
 Dm.Deferred	2	code/__HELPERS/roundend.dm:12	C	logs, statistics and profiling (rules 13)		gather_roundend_feedback: the round end data file and its mob data (the logs, not ported)	src/Core/Tg/__HELPERS/roundend.cs:38	
 Dm.Deferred	3	code/__HELPERS/game.dm:204	C	the BYOND skin and hub (rules 13)		window_flash: winset(flashed_client, SKIN_MAINWINDOW, \"flash=5\"), the game window's taskbar flash (the BYOND skin, not ported)	src/Core/Tg/__HELPERS/game.cs:484	
 Dm.Deferred	4	code/__HELPERS/guid.dm:6	C	the shim has no md5 or BYOND hub vars; only names a temporary log (rules 13)		GUID: needs md5 and BYOND's hub/address/port world vars (shim); only names the temporary config_error log in M0	src/Core/Tg/__HELPERS/guid.cs:26	
@@ -124,9 +123,6 @@ Dm.Deferred	272	code/modules/fishing/fish_mount.dm:80	B	3: round: persistence be
 Dm.Deferred	273	code/modules/fishing/fish_mount.dm:137	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:176	
 Dm.Deferred	276	code/modules/transport/elevator/elev_panel.dm:392	C	DV12: emissives are the client's lighting (D24)		update_overlays: the panel's light mask emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_panel.cs:463	
 Dm.Deferred	277	code/modules/transport/elevator/elev_indicator.dm:156	C	DV12: emissives are the client's lighting (D24)		update_overlays: the display's emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_indicator.cs:173	
-Dm.Deferred	278	code/modules/keybindings/bindings_client.dm:70	B	2: interface: tg's keybinding datums (hotkeys)		keyDown: the keybinding datums bound to the key (prefs.key_bindings_by_key, GLOB.keybindings_by_name and their down(), which send the COMSIG_KB_* signals; client preferen	src/Core/Tg/modules/keybindings/bindings_client.cs:125	B5
-Dm.Deferred	279	code/modules/keybindings/bindings_client.dm:100	B	2: interface: tg's keybinding datums (hotkeys)		keyUp: the keybinding datums bound to the key (prefs.key_bindings_by_key, GLOB.keybindings_by_name and their up(); client preferences and keybindings, M10+)	src/Core/Tg/modules/keybindings/bindings_client.cs:167	B5
-Dm.Deferred	280	code/modules/tgui/external.dm:107	B	2: interface: the game preferences (tgui layout)		ui_act: change_ui_state writes the tgui layout preference (the preferences, M10+)	src/Core/Tg/modules/tgui/external.cs:142	B5
 Dm.Deferred	281	code/modules/keybindings/setup.dm:14	C	the BYOND skin and hub (rules 13)		erase_all_macros: winget and winset of the skin's macros (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:53	
 Dm.Deferred	282	code/modules/keybindings/setup.dm:34	C	the BYOND skin and hub (rules 13)		set_macros: winset of one skin macro (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:75	
 Dm.Deferred	284	code/modules/lootpanel/search_object.dm:72	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_icon: costly_icon2html, the item's whole appearance as an inline picture (the chat icons; the window draws the base icon file and state)	src/Core/Tg/modules/lootpanel/search_object.cs:83	B7
@@ -294,7 +290,6 @@ Dm.Deferred	661	code/datums/elements/turf_transparency.dm:228	C	2D render planes
 Dm.Deferred	662	code/datums/elements/decals/blood.dm:40	C	DV12: emissives are the client's lighting (D24)		generate_appearance: the emissive splatter of glowing blood (emissives, D24)	src/Core/Tg/datums/elements/decals/blood.cs:82	
 Dm.Deferred	663	code/datums/elements/atmos_requirements.dm:96	C	logs, statistics and profiling (rules 13)		check_safe_environment: a tg unit test's map check (never called in production, PERFORM_ALL_TESTS)	src/Core/Tg/datums/elements/atmos_requirements.cs:133	
 Dm.Deferred	669	code/datums/proximity_monitor/fields/gravity.dm:109	C	DV12: emissives are the client's lighting (D24)		smoothed: the field tile's emissive_appearance (DEVIATION DV12)	src/Core/Tg/datums/proximity_monitor/fields/gravity.cs:160	
-Dm.Deferred	670	code/datums/actions/action.dm:449	B	2: interface: the key-combo input window		begin_creating_bind: tgui_input_keycombo, the key-combo input window (tgui, M10+)	src/Core/Tg/datums/actions/action.cs:545	B5
 Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the action type's own tg procs are not translated (D132, DV27)	src/Core/Tg/datums/actions/action.cs:580	
 Dm.Deferred	672	code/datums/actions/items/stealth_box.dm:58	C	logs, statistics and profiling (rules 13)		suicide_act: suicide_log (the suicide verb's logs, not ported)	src/Core/Tg/datums/actions/items/stealth_box.cs:77	
 Dm.Deferred	678	code/datums/status_effects/neutral.dm:565	B	3: quirks		eigenstasium wild ride: SSquirks.randomise_quirks(owner) (the quirks, D333)	src/Core/Tg/datums/status_effects/neutral.cs:824	
@@ -328,8 +323,6 @@ live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the spac
 live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	62	/obj/item/pipe get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
-live-partial	75	/mob/dead/observer CtrlClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control click (the admin spawn hotkeys, admin tooling)	src/Core/Tg/Generated/LivePartial	B13
-live-partial	76	/mob/dead/observer CtrlShiftClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control shift click (the admin spawn hotkeys and the admin's ghost interaction, admin tooling)	src/Core/Tg/Generated/LivePartial	B13
 live-partial	77	/mob/dead/observer AltClickSecondaryOn	B	2: admin: the admin ghost's alt right click		an admin observer's alt right click (admin tooling)	src/Core/Tg/Generated/LivePartial	B13
 live-partial	79	/mob/dead/observer mouse_drop_dragged	B	2: admin: dragging a ghost into a body		an admin dragging a ghost into a body (admin tooling)	src/Core/Tg/Generated/LivePartial	B13
 live-partial	80	/obj/machinery/power/smes ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -416,13 +409,11 @@ live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki ge
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 30	code/_globalvars/lists/keybindings.dm:2	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 31	code/controllers/configuration/configuration.dm:327	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 33	code/controllers/configuration/configuration.dm:378	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 34	code/controllers/configuration/configuration.dm:443	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 36	code/game/world.dm:263	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 37	code/controllers/subsystem/air.dm:217	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 39	code/modules/tgui/external.dm:107	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 42	code/controllers/subsystem/air.dm:456	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 43	code/controllers/subsystem/air.dm:609	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 45	code/modules/atmospherics/machinery/components/components_base.dm:70	SITE	the register row of a current Dm.Deferred site				
@@ -454,8 +445,6 @@ not-translated s1	line 81	code/modules/client/client_procs.dm:633	SITE	the regis
 not-translated s1	line 82	code/modules/client/client_procs.dm:647	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 83	code/modules/client/client_procs.dm:1024	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 85	code/modules/client/client_procs.dm:1181	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 86	code/modules/keybindings/bindings_client.dm:70	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 87	code/modules/keybindings/bindings_client.dm:100	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 88	code/modules/keybindings/setup.dm:14	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 89	code/modules/keybindings/setup.dm:34	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 90	code/modules/mob/login.dm:45	SITE	the register row of a current Dm.Deferred site				
@@ -478,7 +467,6 @@ not-translated s1	line 113	code/_onclick/hud/hud.dm:261	SITE	the register row of
 not-translated s1	line 114	code/_onclick/hud/hud.dm:307	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 115	code/_onclick/hud/hud.dm:308	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 116	code/_onclick/hud/hud.dm:620	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 117	code/datums/actions/action.dm:449	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 118	code/_onclick/hud/human.dm:9`, `:12	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 119	code/_onclick/hud/human.dm:12	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 120	code/_onclick/hud/living.dm:4	SITE	the register row of a current Dm.Deferred site				
@@ -578,7 +566,6 @@ not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor wor
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
-not-translated s47		`code/modules/projectiles/gun.dm:525`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			gun.dm:525; modules/projectiles/gun.cs	B5
 not-translated s47		`code/modules/projectiles/ammunition/_firing.dm:99`	C	never: nothing in tg calls the casing's spread(); the guns' spread is our own reworked 3D cone (ShotGeometry.Scatter), kept	shot spread		ammunition/_firing.dm:99; modules/projectiles/ammunition/_firing.cs	LO19
 not-translated s47		`code/modules/projectiles/guns/energy.dm:331`, `:574` (modules_ninja.dm)	B	2: admin VV; 4: antag: ninja (energy guns' vv_edit_var, ninjadrain_act)				B16
 not-translated s47		`code/game/gamemodes/objective_items.dm:374`, `:805`, `:840`	B	4: antag: traitor stealing objectives				
@@ -588,7 +575,6 @@ not-translated s49		`code/datums/components/fullauto.dm:128`, `:218`	C	first-per
 not-translated s49		`code/game/gamemodes/objective_items.dm:143`, `:386`, `:823`	B	4: antag: traitor stealing objectives				
 not-translated s49		`code/datums/components/scope.dm:59`, `:253`, `cursor_catcher.dm:41-66`, `scope.	C	2D scope view (pixel offset panning, cursor catcher): first-person client				
 not-translated s51		`code/_onclick/item_attack.dm` (`flick` of a held item)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			_onclick/item_attack.dm (flick); src/Protocol, godot view model	B9
-not-translated s52		`code/datums/status_effects/debuffs/heart_attack.dm:107`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			heart_attack.dm:107; datums/status_effects/debuffs/heart_attack.cs	B5
 not-translated s52		`code/datums/status_effects/debuffs/dizziness.dm:68-81`	C	DV106: dizziness wobble sent as a view turn				
 not-translated s53		`code/modules/mob/dead/observer/observer.dm:417`	SITE	observer.dm:417 site (window_flash)				
 not-translated s53		`code/game/gamemodes/objective_items.dm:922`	B	4: antag: traitor stealing objectives (CMO's defibrillator)				
@@ -600,17 +586,14 @@ not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:3
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	B9
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	B9
-not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:139`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			human_stripping.dm:139; modules/tgui_input/list.cs	B5
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
-not-translated s69		`code/_onclick/hud/screen_objects/screen_objects.dm:636`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			screen_objects.dm:636; _onclick/hud/screen_objects/screen_objects.cs	B5
 not-translated s70		`code/game/say.dm:178`, `datums/chatmessage.dm:177`	SITE	say.dm:178, chatmessage.dm:177 sites (language icon)				
 not-translated s70		`code/modules/emoji/emoji_parse.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s70		`code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/adm	B	2: admin speech tools (asay, dsay, mutes, bans, prayers); its sites listed separately				B14
 not-translated s70		`code/datums/status_effects/debuffs/speech_debuffs.dm:113`	B	3: quirks (social anxiety inert)				
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	B6
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
-not-translated s71		`code/_globalvars/lists/keybindings.dm:24`	B	2: hotkeys/keybinding preferences (init_emote_keybinds not declared)				B5
 not-translated s71		`code/modules/mob/living/emote.dm:756-763`, `:773-801`	B	2: admin mutes and bans; chat word filter config				B6
 not-translated s72		`tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` (add, remove, rename	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel ChatPageSettings.tsx; godot/scripts/Shared/Play/ChatLog.cs	B6
 not-translated s72		`tgui-panel/settings` (font, font size, line height, light theme, highlights and	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel settings, renderer.tsx; godot/scripts/Hud/ChatWindow.cs	B6
@@ -626,7 +609,6 @@ not-translated s76		`negative_quirks/prosopagnosia.dm:1-20`	B	3: quirks (prosopa
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				B8
 not-translated s77		the personalities and the quirks (the skills came with gaps SL1, section 221; th	B	3: the quirks (A4, A5) and the personalities (A6); the dreams (6 of 7 dream types live), memories, skills and moods are done (A3, 2026-12-10)				
-not-translated s77		client preferences, key bindings, the savefile, the lobby music, the changelog n	B	2: hotkeys/keybinding preferences, MOTD, lobby music (preferences menu ported)				B5
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
@@ -1139,7 +1121,6 @@ not-translated s286		`code/datums/outfit.dm:466`	SITE	the register row of a curr
 not-translated s286		`code/modules/admin/outfits.dm:14`	C	a seam, BYOND-only or never: none (the prompt stands in)		new since the plan: `load_outfit` reads an uploaded file (`input() as file`); here the JSON is pasted into a multiline prompt (DV1032)	`modules/admin/outfits.cs`	
 not-translated s286		`code/modules/admin/spawn_panel/spawn_panel.dm:78`	C	a seam, BYOND-only or never: none		new since the plan: "Select new icon file" uploads an icon; here a typed icon path, checked against the client's icon-state table (DV1032)	`modules/admin/spawn_panel/spawn_panel.cs`	
 not-translated s286		`code/modules/admin/spawn_panel/spawn_panel.dm`	C	a seam, BYOND-only or never: none		new since the plan: the `winset` of the map's right-click in precise mode, and the settings tg keeps in the browser's storage between openin	`modules/admin/spawn_panel/spawn_panel.cs`	
-not-translated s286		`code/modules/admin/spawn_panel/admin_hotkeys.dm`	B	2: interface: tg's keybinding datums		new since the plan: the admin hotkeys that open the Spawn Panel, and Spawn Search's Alt+R/N/F	none	B5
 not-translated s287		`code/modules/admin/verbs/secrets.dm`	B	4: the CTF minigame		new since the plan: the Secrets buttons whose systems are not translated: List Laws, the CTF toggle and Instagib, Reset Thunderdome, Anonymo	`modules/admin/verbs/secrets.cs`	
 not-translated s287		`code/modules/events/*.dm` (`/datum/event_admin_setup/...`)	B	2: admin: the admin campaign's leftovers		new since the plan: the admin setups of the events whose setups are not translated (bitrunning, disease outbreak, heart attack, immovable ro	`modules/events/_event_admin_setup.cs`	B20
 not-translated s287		`code/modules/admin/verbs/commandreport.dm`	C	a seam, BYOND-only or never: none (no file upload)		new since the plan: the custom announcement sound uploaded as a file: the standard sound is kept and the admin told	`modules/admin/verbs/commandreport.cs`	
@@ -1212,5 +1193,8 @@ not-translated s361		`datums/components/style/style.dm:177`, `:183`	B	3: offstat
 not-translated s361		`quirks/negative_quirks/indebted.dm:30`, `:39`	B	2: interface: achievements		new since the plan: the Debt Extinguished achievement of a paid-off debt	none	
 not-translated s312		`mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410`	B	3: offstation: space ruins		new since the plan: Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' c	(generated)	
 not-translated s363		`code/modules/client/client_procs.dm:1151-1161`, `tgui-panel/verbs/CommandBar.tsx`: the verbs without a category	B	2: tg's command bar in the chat window (Pull, Examine, Point To without a target, Jump to Mob, Observe; out of the stat panel as in tg's init_verbs)			src/Core/Tg/modules/client/client_procs.cs	B6
-Dm.Deferred		code/modules/client/client_procs.dm:953	B	?: to classify (new since the last recount)		new since the plan: add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)	src/Core/Tg/modules/client/client_procs.cs:77	
+Dm.Deferred		code/datums/keybinding/mob.dm:159	C	logs, statistics and profiling (rules 13)		new since the plan: target down: log_manual_zone_selected_update (logging)	src/Core/Tg/datums/keybinding/mob.cs:172	
+Dm.Deferred		code/modules/client/client_procs.dm:953	B	3: character: preferences (the preferences file download)		new since the plan: add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)	src/Core/Tg/modules/client/client_procs.cs:77	
 not-translated s363		`code/modules/client/client_procs.dm:953`	SITE	the register row of a current Dm.Deferred site		new since the plan: `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp	`modules/client/client_procs.cs`	
+not-translated s364		`code/datums/keybinding/mob.dm:159`	SITE	the register row of a current Dm.Deferred site		new since the plan: the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1)	`datums/keybinding/mob.cs`	
+not-translated s364		`code/datums/keybinding/client.dm:21`	C	a seam, BYOND-only or never: none		new since the plan: the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page	`datums/keybinding/client.cs`	

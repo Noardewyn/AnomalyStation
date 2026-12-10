@@ -3732,3 +3732,32 @@ dashes for spaces, the case aside; tg's skin button sends `toggle-stat-panel`): 
 mob's and the mob's things' verbs, hidden ones included.
 
 Tests: `Integration/StatPanelGameplayTests`; core `Interface/StatPanelTests`.
+
+## 113. Version 109 (D430, DV1321, DV1322, DV1324: tg's keybinding datums by name, the key-combo keys, a window's layout)
+
+One client to server action for tg's keybinding datums the client has no action of its own for: the client's Controls page binds them (in folding
+groups per tg category: the target keys, look up and down, the combat mode keys, cancel interactions, block movement, the hands, drop item specific,
+give, the robot's, the AI's and the admin keys, one per emote), and a bound key's press and release send the datum's name. The datums the client
+does with its own actions (moving, the say channels, the hands, the quick-equip keys, rest, combat mode, throw mode, resist, the pet commands, the admin
+help, the fullscreen, the minimal HUD, closing the windows) keep their version 4 codes and action kinds.
+
+**NamedKeybinding** (client to server, Control channel, action kind 32): `[str(32) name] [u8 flags: bit 0 the release, bit 1 a turf follows]`, then with
+bit 1 the target as a turf (`[u8 kind 2] [u8 x] [u8 y] [varuint z]`). The name is 1 to 32 ASCII letters, digits, underscores and spaces
+(`KeybindingNames.IsValid`: "target_head_cycle", "look up", "Admin", an emote's key); the turf is the one under the crosshair. The server runs tg's
+keyDown loop body for the datum `GLOB.keybindings_by_name[name]` (`can_use`, then `down(client, turf, 16, 16)`: the turf's centre, DV1322) or its
+`up`; a name no datum has does nothing. The turf is passed only when the player may see it (a click's target checks), else none. It takes the
+keybinding bucket, as the version 4 keybinding does, and is logged as any action (its name as the text).
+
+**KeyCombo** (client to server, Control channel, action kind 33, DV1324): `[str(32) key]`, a key pressed with its modifiers in tg's `full_key` form
+("ShiftF", "CtrlNumpad1", "North", "`": `KeybindingNames.IsValidKeyCombo`, ASCII letters, digits and the punctuation keys BYOND names by their
+character). The client sends every key pressed outside a text field, as BYOND's keyDown does; the server runs the end of tg's keyDown, the admin
+holder's and the mob's `key_down` (`COMSIG_MOB_KEYDOWN`), which an action button bound to that key through tg's key-combo window (`tgui_input_keycombo`,
+the KeyComboModal window) listens to. The keybinding datums are not looked up by the key (NamedKeybinding presses them). No target, no release; it
+has a bucket of its own (20, 10 a second), and a key over it is dropped silently, as a hover is.
+
+**UiWindow** (version 16's message) gets flag bit 3: `[str(16) layout]` after the flags, tg's `config.interface.layout` (the player's
+`tgui_layout` preference for the window, "grid" or "list"), which the Vending and SmartVend windows start in; a window's layout toggle
+(`change_ui_state`) writes the preference.
+
+Tests: `Protocol/ProtocolV109Tests`, `Client/Play/TgKeybindingKeysTests`, `Integration/KeybindingDatumGameplayTests`, core
+`Keybindings/PreferenceReadersTests`.

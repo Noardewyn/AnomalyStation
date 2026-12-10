@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 125 | 220 | 0 | 0 | 5 | 350 |
-| `live-partial.txt` rows | 0 | 89 | 29 | 0 | 0 | 0 | 118 |
-| `not-translated.md` rows | 2 | 307 | 213 | 0 | 216 | 0 | 738 |
+| `Dm.Deferred` sites | 0 | 120 | 221 | 0 | 0 | 5 | 346 |
+| `live-partial.txt` rows | 0 | 87 | 29 | 0 | 0 | 0 | 116 |
+| `not-translated.md` rows | 2 | 300 | 214 | 0 | 212 | 0 | 728 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 526 | 463 | 0 | 216 | 5 | 1212 |
+| All | 2 | 512 | 465 | 0 | 212 | 5 | 1196 |
 
 | `Dm.Deferred` sites | 0 | 177 | 220 | 0 | 0 | 5 | 402 |
 | `live-partial.txt` rows | 0 | 95 | 29 | 0 | 0 | 0 | 124 |
@@ -563,7 +563,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (245 items)
+### Group 2: the interface and the admin tools (231 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -582,8 +582,8 @@ D359); the achievements (D332's, allowed by D359).
 
 | System | Items | Examples |
 |---|---|---|
-| interface: the tgui kit and the client's presentation | 25 | `code/modules/mob/dead/observer/observer; tgui-core's `NumberInput` dragging (`ste; `tgui/packages/tgui/interfaces/common/Lo; `code/modules/projectiles/gun.dm:525` ... |
 | admin VV | 23 | `code/modules/mob/living/carbon/carbon.d; `code/game/objects/effects/anomalies/_an; `code/modules/projectiles/guns/energy.dm; `code/modules/projectiles/guns/ballistic ... |
+| interface: the tgui kit and the client's presentation | 21 | `code/modules/mob/dead/observer/observer; tgui-core's `NumberInput` dragging (`ste; `tgui/packages/tgui/interfaces/common/Lo; `code/_onclick/item_attack.dm` (`flick`  ... |
 | admin: the admin campaign's leftovers | 15 | code/modules/admin/known_alts.dm:78; code/modules/client/client_procs.dm:289; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218` ... |
 | admin verbs | 15 | pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d; code/modules/transport/admin.dm; events/market_crash.dm, admin_verbs new_ ... |
 | admin: map export | 14 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
@@ -596,29 +596,27 @@ D359); the achievements (D332's, allowed by D359).
 | interface: the floor changer HUD button | 6 | code/_onclick/hud/human.dm:12; code/_onclick/hud/robot.dm:27; code/_onclick/hud/ghost.dm:15; code/_onclick/hud/alien_larva.dm:7 ... |
 | interface: the chat window's leftovers | 5 | `code/modules/client/verbs/ooc.dm:77-93`; `tgui-panel/chat/ChatPageSettings.tsx`, ; `tgui-panel/settings` (font, font size, ; `tgui-panel/chat/use-chat-persistence.ts ... |
 | admin: asay | 4 | code/modules/tgui_input/say_modal/speech; code/modules/mob/dead/observer/observer_; code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
-| interface: tg's keybinding datums | 4 | code/_globalvars/lists/keybindings.dm:2; code/modules/keybindings/bindings_client; `code/modules/admin/spawn_panel/admin_ho |
 | interface: the navigate HUD button | 4 | code/_onclick/hud/robot.dm:9; code/_onclick/hud/pai.dm:9; code/_onclick/hud/alien_larva.dm:12; code/_onclick/hud/alien.dm:17 |
 | interface: other mobs' HUDs | 3 | code/_onclick/hud/living.dm:4; code/_onclick/hud/living.dm:6; _onclick/hud/soulscythe.dm |
 | admin tools | 2 | brain_damage/imaginary_friend.dm:274, :3; clothing/outfits/ (standard.dm, ert.dm,  |
 | admin: datum serialization | 2 | code/datums/martial/_martial.dm:46; /datum/memory serialize_list |
 | admin: dsay | 2 | code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
-| admin: the admin ghost's hotkeys | 2 | /mob/dead/observer CtrlClickOn; /mob/dead/observer CtrlShiftClickOn |
 | minigames: basketball | 2 | code/datums/minigames_menu.dm:58; modules/basketball/controller.dm, basket |
 | minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
 | admin tooling | 2 | `__HELPERS/hallucinations.dm:172`, `:225; devices/battle_royale.dm, implants/impla |
 | interface: the tgui chat panel at login | 2 | code/modules/client/client_procs.dm:274; code/modules/client/client_procs.dm:423 |
 | admin: the interviews | 2 | code/controllers/subsystem/statpanel.dm:; `code/controllers/subsystem/statpanel.dm |
 | admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
-| interface: one item each | 12 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
+| interface: one item each | 10 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
-| one item each | 15 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/_onclick/drag_drop.dm:128`, `:141`; the view's bounds of the HUD (screentip  ... |
+| one item each | 13 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/_onclick/drag_drop.dm:128`, `:141`; the view's bounds of the HUD (screentip  ... |
 
 | admin: one item each | 33 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
 | interface: one item each | 14 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (77 items; planned in `character-round.md`)
+### Group 3: jobs and the character, the creatures, the round, off-station (78 items; planned in `character-round.md`)
 
 D359 allows here what the owner had deferred: the quirks (the Quirks tab), the loadout and the personalities (jobs and the
 character); persistence between rounds (D332, the round: SSpersistence's paintings, photo albums and frames, trophy fish and
@@ -639,7 +637,7 @@ cases, piggy banks, messages in bottles, engravings and tattoos, the persistent 
 | round: map rotation and map vote | 2 | datums/votes/map_vote.dm, controllers/su; emergency.dm:245 |
 | offstation: one item each | 6 | structures/toiletbong.dm, museum.dm:174,; datums/mapgen/Cavegens/IcemoonCaves.dm, ; step_triggers.dm:47-190, :238-; code/controllers/subsystem/mapping.dm:15 ... |
 | quirks: one item each | 4 | code/game/objects/items/devices/scanners; code/modules/antagonists/obsessed/obsess; code/modules/jobs/job_types/station_trai; code/controllers/subsystem/ticker.dm:516 |
-| one item each | 4 | the personalities and the quirks (the sk; the loadout, the quirks and personalitie; transformation.dm:299 (/datum/disease/tr; cell_lines/common.dm the tree, the mega  |
+| one item each | 5 | the personalities and the quirks (the sk; the loadout, the quirks and personalitie; transformation.dm:299 (/datum/disease/tr; cell_lines/common.dm the tree, the mega  ... |
 
 ### Group 4: everything else, the antagonists last (201 items)
 

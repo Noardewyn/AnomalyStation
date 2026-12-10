@@ -32,6 +32,7 @@ public sealed partial class Replicator
             public string Title;
             public int Status;
             public bool Refreshing;
+            public string Layout; // version 109
             public string LastDataJson;
             public UiValue Data = UiValue.ObjectOf();
             public UiValue StaticData = UiValue.ObjectOf();
@@ -61,7 +62,7 @@ public sealed partial class Replicator
                     PendingUi.Add(new UiWindowMessage
                     {
                         Kind = UiWindowKind.Update, Window = index, Interface = shadow.Interface, Title = shadow.Title, Status = shadow.Status,
-                        Refreshing = shadow.Refreshing, Data = shadow.Data, StaticData = shadow.StaticData,
+                        Refreshing = shadow.Refreshing, Data = shadow.Data, StaticData = shadow.StaticData, Layout = shadow.Layout,
                     });
                 }
             }
@@ -374,6 +375,7 @@ public sealed partial class Replicator
             string title = Clip(Text(config.Get("title")), Limits.MaxUiTitleBytes);
             int status = (int)Math.Clamp(config.Get("status")?.Number ?? 0, -1, 2);
             bool refreshing = config.Get("refreshing")?.Truthy ?? false;
+            string layout = config.Get("interface")?.Get("layout") is UiValue { Kind: UiValueKind.String } shownAs ? Clip(shownAs.Text, Limits.MaxUiLayoutBytes) : null; // version 109
             UiValue data = ObjectOrNull(payload.Get("data"));
             UiValue statics = ObjectOrNull(payload.Get("static_data"));
             if (data != null) data = Sanitize(data, 0);
@@ -386,7 +388,7 @@ public sealed partial class Replicator
                 shadow = new UiShadow { Interface = Clip(@interface, Limits.MaxUiInterfaceBytes) };
                 _uiShadow[index] = shadow;
             }
-            else if (statics == null && shadow.Title == title && shadow.Status == status && shadow.Refreshing == refreshing
+            else if (statics == null && shadow.Title == title && shadow.Status == status && shadow.Refreshing == refreshing && shadow.Layout == layout
                 && (data == null || dataJson == shadow.LastDataJson))
             {
                 return; // SStgui's periodic update repeated what the client has
@@ -394,6 +396,7 @@ public sealed partial class Replicator
             shadow.Title = title;
             shadow.Status = status;
             shadow.Refreshing = refreshing;
+            shadow.Layout = layout;
             if (data != null)
             {
                 shadow.LastDataJson = dataJson;
@@ -404,7 +407,7 @@ public sealed partial class Replicator
             PendingUi.Add(new UiWindowMessage
             {
                 Kind = UiWindowKind.Update, Window = index, Interface = shadow.Interface, Title = title, Status = status, Refreshing = refreshing,
-                Data = data, StaticData = statics,
+                Data = data, StaticData = statics, Layout = layout,
             });
         }
 

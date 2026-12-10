@@ -9,8 +9,14 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10 slice F): the layout preference (a player preference, read when the preferences load). The other tgui preferences
-// keep DV161 (their defaults).
+// PARTIAL (M10 slice F): the layout preferences (the window's grid or list, read by every tgui window and written by its layout toggle) and
+// the tgui input switch (the input procs read it, DV1323). The other tgui preferences keep DV161 (their defaults).
+
+// Determines if input boxes are in tgui or old fashioned
+// tg: code/modules/client/preferences/tgui.dm:3
+public partial class datum_preference_toggle_tgui_input : datum_preference_toggle
+{
+}
 
 /// Changes layout in some UI's, like Vending, Smartfridge etc. Making it list or grid
 // tg: code/modules/client/preferences/tgui.dm:31
@@ -41,4 +47,9 @@ public partial class datum_preference_choiced_tgui_layout : datum_preference_cho
             Waiting.NoSleep(tgui.update_static_data(client.mob));
         }
     }
+}
+
+// tg: code/modules/client/preferences/tgui.dm:50
+public partial class datum_preference_choiced_tgui_layout_smartfridge : datum_preference_choiced_tgui_layout
+{
 }

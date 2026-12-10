@@ -150,10 +150,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
             human_owner.set_heartattack(TRUE);
             await owner.apply_status_effect(typeof(datum_status_effect_heart_desperation)); // To give the victim a final chance to shock their heart before losing consciousness
             Type flash_type = typeof(atom_movable_screen_fullscreen_flash);
-            // GAP(lead, modules/client/preferences.cs): owner.client?.prefs?.read_preference(/datum/preference/toggle/darkened_flash):
-            // the client's prefs stay null until the M9 preferences (as in shake_camera), so the null-conditional read is null.
-            object darkened_flash__gap = null;
-            if (Dm.truthy(darkened_flash__gap))
+            if (Dm.truthy(owner.client?.prefs?.read_preference(typeof(datum_preference_toggle_darkened_flash))))
                 flash_type = typeof(atom_movable_screen_fullscreen_flash_black);
             owner.overlay_fullscreen("flash", flash_type);
             _addtimer(Dm.@new<datum_callback>(owner, nameof(mob.clear_fullscreen), "flash", 1 * SECONDS), 1 * SECONDS, file: "code/datums/status_effects/debuffs/heart_attack.dm", line: 110);

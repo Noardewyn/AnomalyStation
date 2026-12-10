@@ -27,13 +27,11 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/controllers/subsystem/blackbox.dm:231` | `SSblackbox.record_feedback`: round statistics (feedback tallies) | `Master.init_subsystem` (`controllers/master.dm:508`) records each subsystem's init time | M10 (round loop; its SQL part never, rules 13) | `controllers/subsystem/blackbox.cs` |
 | `code/controllers/master.dm:251` | `SStgui.update_uis(src)` in `check_and_perform_fast_update`: refreshes the MC overview UI for its viewers | `Master.Loop` (`controllers/master.dm:792`), only when `overview_fast_update` is set, which only the UI does (never in M0) | M9-M10 (tgui) | `controllers/master.cs` |
 | `code/__HELPERS/guid.dm:6` | `GUID`: a GUID-like id from md5 of BYOND's hub, address and port vars (the shim has neither md5 nor those vars) | `/world/proc/Genesis` (`game/world.dm:91`), naming the temporary config_error log | when md5 and the hub/address world vars reach the shim (M1 server, or M10) | `__HELPERS/guid.cs` |
-| `code/_globalvars/lists/keybindings.dm:2` | `init_keybindings`: the keybinding datums (client input preferences) | `make_datum_reference_lists` (`__HELPERS/global_lists.dm:8`) | M9 (client preferences) | `_globalvars/lists/keybindings.cs` |
 | `code/controllers/configuration/configuration.dm:327` | `LoadMOTD`: the message of the day | `/datum/controller/configuration/proc/Load` (`configuration.dm:110`) | M9 (client login) | `controllers/configuration/configuration.cs` |
 | `code/controllers/configuration/configuration.dm:378` | `loadmaplist`: the map rotation list and its map configs (`maps.txt`) | `Load` (`configuration.dm:109`) | M10 (the map vote and rotation; M3 loads the host's selected map, D108) | `controllers/configuration/configuration.cs` |
 | `code/controllers/configuration/configuration.dm:443` | `LoadChatFilter`: the IC/OOC word filter (needs `/regex`) | `Load` (`configuration.dm:112`) | M9 (chat) | `controllers/configuration/configuration.cs` |
 | `code/game/world.dm:263` | `SetupLogs`: `log_runtime(GLOB.revdata.get_log_message())`, the commit info for the runtime log (`/datum/getrev`) | `SetupLogs` | M10 | `game/world.cs` |
 | `code/controllers/subsystem/air.dm:217` | `fire`: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10) | `fire` | M10 (tgui) | `controllers/subsystem/air.cs` |
-| `code/modules/tgui/external.dm:107` | `/datum/ui_act` "change_ui_state": writes the tgui layout preference (the preferences are not translated: a window's layout choice is not kept) | any window's layout toggle (no translated interface has one) | M9 (the preferences) | `modules/tgui/external.cs` |
 | `code/controllers/subsystem/air.dm:456` | `expand_pipeline`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `expand_pipeline` | M10 (the mapping log) | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:609` | `log_active_turfs`: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10) | `log_active_turfs` | M10 | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:728` | `setup_turf_visuals`: the excited groups' debug overlays (the admin atmos control panel, M10) | `setup_turf_visuals` | M10 (the admin atmos control panel) | `controllers/subsystem/air.cs` |
@@ -72,8 +70,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/client/client_procs.dm:647` | client/Destroy: `SSmouse_entered.hovers -= src`, `SSping.currentrun -= src` (neither declared) | `client/Destroy` | M2 (mouse hover), M9 (ping) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:1024` | set_eye: the parallax of the default map (`create_parallax("")`, `set_perspective(eye)`) | `mob/reset_perspective` (Login) | never as such (2D presentation; the 3D client has its own sky) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:1181` | set_right_click_menu_mode: `winset` of the map's right-click mode and the Shift macros | `client/New`, `mob/Login` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
-| `code/modules/keybindings/bindings_client.dm:70` | keyDown: the keybinding datums bound to the key (`get_loc_from_mousepos`, `prefs.key_bindings_by_key`, `GLOB.keybindings_by_name`, `kb.down()`, which send the `COMSIG_KB_*` signals) | `client/keyDown` (`ClientSeam.SetHeldDirections`) | M9 (client preferences and keybindings) | `modules/keybindings/bindings_client.cs` |
-| `code/modules/keybindings/bindings_client.dm:100` | keyUp: the keybinding datums bound to the key (`prefs.key_bindings_by_key`, `kb.up()`) | `client/keyUp` | M9 | `modules/keybindings/bindings_client.cs` |
 | `code/modules/keybindings/setup.dm:14` | erase_all_macros: `winget` and `winset` of the skin's macros (in tg `winget` sleeps here, so `set_macros` returns to its caller earlier) | `set_macros` (client/New, SSinput's Initialize) | never (the BYOND skin, rules 13) | `modules/keybindings/setup.cs` |
 | `code/modules/keybindings/setup.dm:34` | set_macros: `winset` of one skin macro of `SSinput.macro_set` | `set_macros` | never (the BYOND skin, rules 13) | `modules/keybindings/setup.cs` |
 | `code/modules/mob/login.dm:45` | Login: the parallax of the default map (`client.create_parallax("")`, `set_perspective(src)`) | `mob/Login` | never as such (2D presentation) | `modules/mob/login.cs` |
@@ -97,7 +93,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/_onclick/hud/hud.dm:307` | `show_hud`: `apply_clickcatcher` | `show_hud` (`create_mob_hud`, `mob/Login`) | never as such (the 3D client clicks by ray) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:308` | `show_hud`: `apply_parallax` | `show_hud` | never as such (the 3D client draws space) | `_onclick/hud/hud.cs` |
 | `code/_onclick/hud/hud.dm:620` | `view_audit_buttons`: fitting the action groups and the floating buttons into a changed client view (`check_against_view`, `view_to_pixels`, `screen_loc_to_offset`, `offset_to_screen_loc`; the view is a fixed 15 x 15) | `update_for_view` of the fullscreens' view change | M9 (the view) | `_onclick/hud/hud.cs` |
-| `code/datums/actions/action.dm:449` | `begin_creating_bind`: `tgui_input_keycombo`, the key-combo window of an alt-clicked action button (the key stays unbound) | an alt-click on an action button | M9 (tgui) | `datums/actions/action.cs` |
 | `code/_onclick/hud/human.dm:9`, `:12` | `/datum/hud/human/initialize_screen_objects`: the navigate, area creator and floor changer buttons (the language button: gaps L2) | `/datum/hud/New` of a human | M10+ (each with its system) | `_onclick/hud/human.cs` |
 | `code/_onclick/hud/human.dm:12` | `initialize_screen_objects`: the floor changer button (multi-z, after the core version) | `initialize_screen_objects` | after the core version | `_onclick/hud/human.cs` |
 | `code/_onclick/hud/living.dm:4` | `/datum/hud/living/initialize_screen_objects`: the combat toggle button (the pull button is translated, 2026-10-15) | `/datum/hud/New` of a non-carbon living mob | M10 (basic mobs) | `_onclick/hud/living.cs` |
@@ -761,7 +756,6 @@ types tool's `ObjectHoldingVars` (the pin holds its typepath until Initialize, t
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/modules/projectiles/gun.dm:525` | `calculate_recoil`: the player's `min_recoil_multiplier` preference reads its default, 100 (the preferences are not translated before M9; the DV41 pattern) | a client firing a gun | M9 (preferences) | `modules/projectiles/gun.cs` |
 | `code/modules/projectiles/ammunition/_firing.dm:99` | never: `spread` (`Dm.NotTranslated`), a 2D turf scatter that nothing in tg calls; the guns' spread is our own 3D cone (`ShotGeometry.Scatter`, `ShotSpread`), kept as it is | nothing | never | `modules/projectiles/ammunition/_firing.cs` |
 | `code/modules/projectiles/guns/energy.dm:331`, `:574` (modules_ninja.dm) | `vv_edit_var`, `ninjadrain_act` of the energy guns (live-partial stubs) | the admin variable editor, a ninja | M10 / M10+ | (generated stubs) |
 | `code/game/gamemodes/objective_items.dm:374`, `:805`, `:840` | `add_stealing_item_objective` of the HoS's gun, the laser and the security temperature gun (live-partial stubs) | the traitors' objectives | M10 | (generated stubs) |
@@ -842,7 +836,6 @@ set (they are given since gaps OG1, section 229). Leaves:
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/datums/status_effects/debuffs/heart_attack.dm:107` | the darkened flash preference of the stopped heart's flash (a GAP local read as null: the client's prefs stay null) | a heart attack's end | M9 (preferences) | `datums/status_effects/debuffs/heart_attack.cs` |
 | `code/datums/status_effects/debuffs/dizziness.dm:68-81` | the wobble's three `animate` steps of the client's `pixel_x` and `pixel_y` reach the player as a view turn (DV106) | a dizzy player | (DV106) | `src/Server/Replication/Replicator.CameraShake.cs`, `godot/scripts/Shared/Play/CameraLayer.cs` |
 
 ## 53. The defibrillator and revival left for later (M8 slice E)
@@ -982,7 +975,6 @@ Closed: nothing is left; the containers' `container_resist_act` came with them (
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/mob/living/carbon/human/human_stripping.dm:139` | the accessory and sensor choices go through `tgui_input_list`, which is translated; the text-mode `input` fallback (no tgui_input preference) is the preference's default (on) | a client with tgui input off | M9 (preferences) | `modules/tgui_input/list.cs` |
 | `code/datums/elements/strippable.dm:344` | `ui_assets`: the inventory asset datum (DV44; the client draws its copy of the pictures) | opening the window | never (DV150) | `datums/elements/strippable.cs` |
 
 ## 68. Climbing (M8z slice C, D238, D239)
@@ -1003,7 +995,6 @@ D244); the succumb alert's Click with `tgui_input_text` (`modules/tgui_input/tex
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/_onclick/hud/screen_objects/screen_objects.dm:636` | the sleep button's double click (the client sends none; the preference is taken as on, D241) | none | with the preferences (M9) | `_onclick/hud/screen_objects/screen_objects.cs` |
 
 ## 70. Speech: say, hearing, the say window and runechat (M9 slice A, D246-D256, DV160-DV162)
 
@@ -1037,7 +1028,6 @@ overlays), `init_emote_list`, the emote keybinding (`datums/keybinding/emote.dm`
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/_globalvars/lists/keybindings.dm:24` | `init_emote_keybinds`: the port makes an emote's keybinding when the wheel first sends it (ClientSeam) | the wheel | with the keybinding preferences (section 1) | `Infrastructure/ClientSeam.Actions.cs` |
 | `code/modules/mob/living/emote.dm:756-763`, `:773-801` | the custom emote's ban, mute and word filters (no ban database, admin mutes or word filter config, as `mob_say.cs`) | a custom emote | M10 (admin tools) | `modules/mob/living/emote.cs` |
 
 ## 72. The big chat window (M9 slice C, D247, D252, D259)
@@ -1128,9 +1118,11 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
 | sprite accessories (hair, facial hair, underwear, socks), species worn offsets, bodypart overlays and textures, eye colours, colour matrices (the markings, the digitigrade clothing and underwear and the lizard's and felinid's parts came with gaps SP1, section 223) | 61 | M10+ (the character setup and the 3D pass, C2) | `_species.cs`, `human_update_icons.cs`, `head_hair_and_lips.cs`, `dummy.cs` |
-| tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel, keycombo input; the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
+| tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel (the key-combo input is live since interface B5); the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
 | the personalities and the quirks (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227; the dreams, 6 of 7 types, and the memories are live) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
 | client preferences, key bindings, the savefile, the lobby music, the changelog notice, the message of the day | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
+| what is left of the client preferences, key bindings, the savefile, the lobby music, the changelog notice and the message of the day: the lobby music (interface B9) and the message of the day (interface B6); the game preferences window that would set the preferences (section 79) and the tgui inputs' size, button order, lock and scale preferences (`tgui_input_large`, `tgui_input_swapped`, `tgui_lock`, `ui_scale`: their defaults, DV161). The preferences and the savefile, the key bindings (loaded, checked and sanitized; tg's keybinding datums, section 364) and the changelog notice are live (interface B5) | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
+| verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, spray bottle and chamber verbs): the stat panel lists a mob's own command verbs since silicons SI4 (SSverbs, the Commands window); an object's verbs (`set src in view`) and a verb's arguments (the `VERB_ARG` registrations) are not there | 17 | M10 / M10+ | `living.cs`, `client_procs.cs`, the items' files |
 | leaning (the leanable component), the table slam, riding (the fireman carry and the piggyback came with leftovers LO26, section 8 of leftovers.md) | 10 | M10+ (D249) | `turf.g.cs`, `obj.g.cs`, `human.cs` |
 | vision: the field of view (eye damage into nearsightedness and blindness, the eye blur and washing the eyes are live, leftovers LO8) | 8 | C (first person) | `_eyes.cs`, `living.cs` |
 | the view's bounds of the HUD (screentip width, action buttons in a changed view) | 6 | M10+ | `hud.cs`, `action_button.cs` |
@@ -4698,7 +4690,6 @@ AD5's window slice made the Spawn Panel and Spawn Search, the Beaker Panel, Sele
 | `code/modules/admin/outfits.dm:14` | `load_outfit` reads an uploaded file (`input() as file`); here the JSON is pasted into a multiline prompt (DV1032) | Outfit Manager, Load | none (the prompt stands in) | `modules/admin/outfits.cs` |
 | `code/modules/admin/spawn_panel/spawn_panel.dm:78` | "Select new icon file" uploads an icon; here a typed icon path, checked against the client's icon-state table (DV1032) | Spawn Panel, advanced settings | none | `modules/admin/spawn_panel/spawn_panel.cs` |
 | `code/modules/admin/spawn_panel/spawn_panel.dm` | the `winset` of the map's right-click in precise mode, and the settings tg keeps in the browser's storage between openings | Spawn Panel, precise mode | none | `modules/admin/spawn_panel/spawn_panel.cs` |
-| `code/modules/admin/spawn_panel/admin_hotkeys.dm` | the admin hotkeys that open the Spawn Panel, and Spawn Search's Alt+R/N/F | keyboard | the keybindings pass | none |
 
 ## 287. The round-event admin tools (D362 AD6, D370)
 
@@ -4934,3 +4925,28 @@ inventory wheel and the command line; the report reopens from its button, and fr
 |---|---|---|---|---|
 | `code/modules/client/client_procs.dm:1151-1161`, `tgui/packages/tgui-panel/verbs/CommandBar.tsx` | tg's command bar in its chat panel (`verbs/init`: every verb with metadata that is not hidden or `src_based`, with its arguments): the verbs without a category (Pull, Examine and Point To without a target, Jump to Mob, Observe and the ghost's other verbs) stay out of the stat panel, as in tg's `init_verbs`, and are reached only there. The server runs them by name (`ClientSeam.RunVerb`, protocol 108); the client's command bar comes with the chat window | the chat window's command bar | B6 (the chat window's leftovers) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:953` | `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp) | a player's verbs | with the preferences download | `modules/client/client_procs.cs` |
+
+## 364. tg's keybinding datums (D430, interface.md B5)
+
+tg's keybinding registry runs on the server: `init_keybindings`, `add_keybinding` and `init_emote_keybinds` build
+`GLOB.keybindings_by_name` and `GLOB.default_hotkeys` at world start, every `/datum/keybinding` type is translated, a player's
+preferences start from the default keys (`key_bindings`, `key_bindings_by_key`), and `keyDown` and `keyUp` press the datums bound
+to a key; the client's actions press the datum by name (`ClientSeam.Keybinding`, `ClientSeam.Emote`). The datums whose tg body
+drives BYOND's skin (the say channels, the screenshot, the fullscreen window, the admin say macro) send their signal only (DV1320).
+The datums the client has no action of its own for are rows of its Controls page and are pressed by name (protocol version 109,
+`ClientSeam.NamedKeybinding`; Classic TG gives them tg's keys, DV1321); an admin's ghost opens a mob's player panel with Ctrl and a click
+and turns a ghost into a human with Ctrl, Shift and a click (`spawn_panel/admin_hotkeys.dm`, `observer.dm:933`), and Spawn Search
+takes tg's Alt+R, Alt+N and Alt+F. The preferences that were read as their defaults reach their readers: the darkened flash (a flash
+and a heart attack), the recoil multiplier (`calculate_recoil`), the double-click toggle (the sleep button: a double click sleeps, or with
+the toggle a click asks, as tg) and a window's layout (`change_ui_state` writes it, the window's payload reads it, protocol 109); the tgui
+input switch keeps the tgui window (DV1323). The savefile loads the key bindings, `check_keybindings` adds new datums' keys and
+`sanitize_keybindings` drops gone ones. The key-combo window (`tgui_input_keycombo`, KeyComboModal) binds a key to an action button with
+an alt-click, the key shows on the button, and the client sends every key in tg's form so the bound button fires (DV1324). Marked leaves
+and what is left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/datums/keybinding/mob.dm:159` | the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1) | a target key | M10 (the game logs) | `datums/keybinding/mob.cs` |
+| `code/datums/keybinding/client.dm:21` | the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page | never (the client's own feature) | none | `datums/keybinding/client.cs` |
+| `code/datums/keybinding/robot.dm`, `living.dm` (combat mode) | the robot's module keys and tg's combat mode keys have no key in Classic TG: tg shares 1 to 3 between them and a cyborg's modules, the client gives a key one action and keeps the number row the belt bar's (DV1321); a mob-aware share, as the blob overmind's keys have (DV918), would give them back | the Controls page | owner's choice | `godot/scripts/Shared/Play/TgKeybindings.cs` |
+

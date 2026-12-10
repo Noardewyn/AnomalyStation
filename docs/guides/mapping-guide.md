@@ -28,6 +28,7 @@ screen: its name, and a bar along the bottom that fills as the world starts, wit
 | Menus | File (new map, new shuttle, open, save, import a `.dmm`, export a package), Edit (undo, copy, paste, turn, find, Hotkeys), View (the levels, the layers, the arrows, the panels, the interface's size) |
 | Tool bar | The four tools, the shape, the place tool's mode, the height, the level with its two buttons, Lock, Above, undo and redo, Turn, Play |
 | View bar (over the 3D view) | Focus, Home, Top view, T-ray, Arrows, and the look's switches |
+| Corner box (the view's bottom right) | Facing and Offset: the way the selected thing faces, and its pixel offset |
 | Docks | The panels: Palette, Tile, Map, Properties, Log, Search, Checks. Drag a panel by its title to another dock; drag the borders to size them |
 | Status bar | What is under the mouse, the last notice, where the camera is |
 
@@ -153,6 +154,12 @@ Select a thing: the **Tile** panel lists what its tile holds, and the **Properti
 Type a value into a var's cell to set it on this thing (`"text"`, a number, `null`, a path, a `list(...)`); the cross
 gives the type's own value back.
 
+**The corner box** at the view's bottom right changes the selected thing quickly. `Facing` holds the eight ways around
+a dot, the type's own way; the pressed one is the way it faces now. With the place tool and nothing selected, it sets
+the way the next thing is placed. `Offset` moves the thing a pixel at a time (eight with Shift held); the cross puts it
+back where its type stands, and the title says the offset now. The numpad's keys face the thing the way they lie (8
+north, 9 north-east, 5 its own way), and the arrow keys move it.
+
 The Tile panel also sets the **ceiling** over the selected tile or rectangle: the game's rule (a ceiling over what is
 indoors), none (open to the sky), glass, a catwalk, any floor.
 
@@ -255,6 +262,8 @@ taken from it. Esc and the mouse are fixed.
 | 1, 2, 3, 4 | Select, place, erase, pick |
 | Tab | The place tool's next mode |
 | R | Turn what is placed a quarter; with the select tool, what is selected (Shift + R: the other way) |
+| Numpad 1 to 9 | Face the way the key lies (5: the type's own way) |
+| Arrow keys | Move the selected thing a pixel (Shift: eight) |
 | + and - (or Page Up, Page Down, or . and ,) | The level above, the level below |
 | L | Lock the tools to the edited level, or free them |
 | F, Home, T | Focus, the map's first tile, the top view |

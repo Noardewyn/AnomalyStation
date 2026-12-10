@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and clickable MC, Tickets and SDQL2 tabs for admins.
 - Achievements are now given in play, as in tg: from the swirlie and the vendor squish to the legendary miner and the Fishdex's catches.
 - Map editor: click or pick the floor decal under the mouse; the facing shows all eight ways on framed tiles; decals show their colour.
+- Map editor: a box in the view's corner turns the selected thing any of eight ways and moves it by pixels, with the numpad and arrow keys.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

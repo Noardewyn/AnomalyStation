@@ -392,6 +392,7 @@ public partial class GameScene
             }), "look." + LookKey(i), () => EditorLookParts[part].Tip);
             _shell.ViewBar.AddChild(_lookButtons[i]);
         }
+        BuildNudgeBox(s);
 
         _shell.AddPanel(_shell.LeftTopDock, "Palette", _shell.Padded(BuildPalettePanel(s)));
         _shell.AddPanel(_shell.RightTopDock, "Tile", _shell.Padded(BuildTilePanel(s)));
@@ -1147,6 +1148,7 @@ public partial class GameScene
         UpdatePalettePanel();
         UpdateTilePanel();
         UpdatePropertiesPanel();
+        UpdateNudgeBox();
         UpdateMapPanel();
         UpdateSearchPanel(now);
         UpdateChecksPanel(now);

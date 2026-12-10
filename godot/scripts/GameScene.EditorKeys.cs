@@ -14,7 +14,7 @@ public partial class GameScene
     private const string CameraKeys = "Camera (while the key is held)";
 
     // the functions that go on while their key is held down
-    private static readonly HashSet<string> EditorRepeats = new(StringComparer.Ordinal) { "edit.undo", "edit.redo", "level.up", "level.down" };
+    private static readonly HashSet<string> EditorRepeats = new(StringComparer.Ordinal) { "edit.undo", "edit.redo", "level.up", "level.down", "nudge.up", "nudge.down", "nudge.left", "nudge.right" };
 
     private HotkeyMap _editorKeys;
     private Dictionary<string, int> _editorActionIds; // a function's place in the table: its item's id in a menu
@@ -57,6 +57,7 @@ public partial class GameScene
         Add("Edit", "edit.turnback", "Turn left", On(Key.R, shift: true));
         Add("Edit", "edit.find", "Find on the map", Cmd(Key.F));
         Add("Edit", "edit.keys", "Hotkeys");
+        AddNudgeActions((section, id, title, keys) => Add(section, id, title, keys));
 
         for (int i = 0; i < EditorToolNames.Length; i++)
             Add("Tools", "tool." + EditorToolNames[i].ToLowerInvariant(), "Tool: " + EditorToolNames[i], On(Key.Key1 + i));
@@ -309,6 +310,8 @@ public partial class GameScene
             case "view.arrows": _editorArrowsOn = !_editorArrowsOn; break;
             case "play.start": EditorPlay(); break;
             default:
+                if (NudgeDo(action))
+                    break;
                 string name = action.Substring(action.IndexOf('.') + 1);
                 if (action.StartsWith("tool.", StringComparison.Ordinal))
                     _editorTool = Enum.Parse<EditorTool>(name, ignoreCase: true);

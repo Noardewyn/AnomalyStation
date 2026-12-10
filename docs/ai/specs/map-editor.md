@@ -1413,6 +1413,23 @@ Tests: `Client/Editor/DecalPickTests`.
 
 Not yet: decals ordered by their layer, not only by their place on the tile.
 
+### 5.25 The corner box: facing and pixel nudges (E2, done; D440)
+
+After StrongDMM's: a small box over the view's bottom right corner (`GameScene.EditorNudge.cs`), two grids of three by
+three.
+
+- **Facing**: the eight ways around a dot, the type's own way. It turns the member selected with the select tool (a
+  thing or a turf, through the Transform's own turn, so a wall mount moves to the wall that way); with the place tool
+  and nothing selected, the way it places (the palette's facing). The pressed button is the way the target faces now.
+- **Offset**: a pixel up, down, left or right, eight with Shift, and a cross that gives the type's own offset back;
+  both offsets change in one step of the undo. Its title says the offset. Only a thing has one.
+- **Keys**: the numpad's nine (the way they lie: 8 north, 9 north-east, 5 the type's own way) and the arrows (Shift:
+  eight), in the Hotkeys window's own section and held to repeat. A selected rectangle has no target: the box waits.
+
+Checked in the real client by script: a chair on an iron floor, selected; the right arrow set `pixel_x = 1`, Shift
+with the up arrow `pixel_y = 8`; the north-west button `dir = 9`, the dot took the dir away; the cross took both offsets
+away.
+
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 
 `godot-mono --path godot --resolution 1600x900 -- --fake-server --fake-map --fake-bots=0 --camera=free --view=128,128,110,0,-89 --quality=low`:

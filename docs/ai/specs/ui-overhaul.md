@@ -2416,7 +2416,13 @@ reporter most likely meant the wheel's "Things here", which works as designed; d
   own left-click entries (`HintExtras.Clicks`, DV694), which that click never reaches. Decided by the designer
   (2026-12-10): follow tg, not "crate actions only with an empty hand". An entry for a click that the held item
   takes first is not offered; the right click's entries stay wherever the held item's secondary use does nothing
-  (tg's right click still reaches the crate). With an empty hand nothing changes.
+  (tg's right click still reaches the crate). With an empty hand nothing changes. Scope as built: the held item
+  known to take the click is the export scanner (export and price-tag modes), and the hints know what the target's
+  own `item_interaction` returns first only for targets without one of their own and for the closet family (open,
+  shut, the user inside; a large crate's own handler keeps its entries). Any other target with its own
+  `item_interaction` (an airlock, a fire alarm) keeps its entries as before this fix, even where tg's handler would
+  return nothing and let the scanner scan; reaching those means reading each tg handler, and a wrong guess would
+  hide a click that acts. Open question for the designer: widen this, or accept it.
 - **#6, the window starts inside the usable screen area.** A normal start leaves the 1920 x 1080 window where the
   engine puts it, so with the taskbar at the top the window's title bar sits under it. On a normal start the window
   is placed inside the screen's usable rectangle (`DisplayServer.ScreenGetUsableRect`), as `App.ProjectWindow`

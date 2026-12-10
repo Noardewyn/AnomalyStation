@@ -23,6 +23,13 @@ fixes one removes its line.
   floats over the chat where tg docks it above (DV1311). The honk staff did not fire at a floor tile five tiles away, only at a mob.
 - The character and round leftovers (A3): the veteran cloak preference's checkbox and tooltip, and the Blood Brother's
   preference picture, need a real-client look.
+- The quirks (A4): the Character Setup's Quirks and Personality page (the quirk cards, the balance, a positive quirk's
+  "You need a negative quirk" tooltip, Phobia's cog and dropdown) needs a real-client look; roundstart quirks are now on
+  (ROUNDSTART_TRAITS), so joined characters carry their quirks. The quirk items' shot shows them small three tiles off.
+- The creatures (A10): the morph's disguise needs a hand check (spawn a morph and a toolbox, possess the morph from the dev menu,
+  Shift+click the toolbox: a second toolbox lies on the morph's tile; another player's examine within three tiles adds "It doesn't
+  look quite right..."). In the meanie shot the player held a "Wand of nothing" that nothing in the script gave (a roundstart
+  station trait or event, not traced).
 - Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.

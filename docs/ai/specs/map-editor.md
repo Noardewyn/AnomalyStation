@@ -1506,6 +1506,20 @@ plain walls and an iron floor for the torn plating.
 
 Tests: `MapWearTests`.
 
+### 5.29 The view gizmo (done)
+
+After Blender's navigation gizmo: `ViewGizmo` (a Control, 110 px times the UI scale) in the view's top right corner
+draws the map's axes as the camera's basis projects them: +X east red, +Y north green, +Z up blue, a lettered bubble
+at each positive end and a plain ring at each negative one, the nearer over the farther and the farther dimmer, with
+E, N, W, S beside the level ends. The mouse over it lights a disc and the bubble under it; a bubble's tip names its
+side. A click looks from that side at the floor point in the middle of the view, as far from it (`EditorViewFrom`):
++Z is the top view (T); a level end leaves the top view, turns the yaw to look across the map toward the middle and
+keeps the pitch, at least 20 degrees down; -Z looks up from below (pitch 86 degrees). No drag to orbit (the middle
+button orbits already).
+
+Checked in the real client by script: looking north and 55 degrees down the gizmo drew Z up, N away, E right; a click
+on E gave yaw 90 (looking west from the east side, the gizmo then N to the right), a click on Z the top view.
+
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 
 `godot-mono --path godot --resolution 1600x900 -- --fake-server --fake-map --fake-bots=0 --camera=free --view=128,128,110,0,-89 --quality=low`:

@@ -184,6 +184,11 @@ the way the next thing is placed. `Offset` moves the thing a pixel at a time (ei
 back where its type stands, and the title says the offset now. The numpad's keys face the thing the way they lie (8
 north, 9 north-east, 5 its own way), and the arrow keys move it.
 
+**The view gizmo** at the view's top right shows which way the camera looks: the map's axes, X to the east (red), Y
+to the north (green) and Z up (blue), with the compass letters beside them. Click an axis's end to look from that side:
+`X` from the east, the plain circle across from it from the west, `Z` is the top view, the one under it looks up from
+below. The view keeps looking at the same point from as far away.
+
 The Tile panel also sets the **ceiling** over the selected tile or rectangle: the game's rule (a ceiling over what is
 indoors), none (open to the sky), glass, a catwalk, any floor.
 

@@ -2370,3 +2370,75 @@ branch, laid out for a window 720 lines high.
   items and with enough to scroll.
 - The manager writes the deviation row (the next free DV number) and the `CHANGELOG.md` line; builders leave both.
 - Built in two rounds: W1 the wheel's look; W2 the "Things here" grid and the Nearby panel.
+
+## 19. Playtest fixes (issues from the playtest of 2026-12-06)
+
+The bugs players reported from the playtest of 2026-12-06 (GitHub issues #48 to #67) that are the interface's or
+targeting's, fixed as one pull request. tg's behaviour is the reference throughout: a fix may not show the player
+more than tg shows, let them act faster than tg allows, or reach further than tg lets them.
+
+Already fixed on `main` before this work (release 1.24.0, `79dd2031`): #48 and #52 (the R&D console's design icons
+in a column) and #59 for the bitrunning, mining and kitchen order consoles. Not bugs: #51 ("search" on lockers: the
+reporter most likely meant the wheel's "Things here", which works as designed; decided by the designer,
+2026-12-10); Headpat offered to a handcuffed player (tg offers it too, `carbon_context.dm:22-27`); a cyborg's binary
+`:b` line has no runechat (nor in tg, `silicon_say.dm`).
+
+### Round A (client): aiming at a missing limb, items on tables
+
+- **#65, a missing limb can be aimed at.** Today `BodyZoneAim.ZoneMap` builds the zone map only from the limb
+  overlays a body has, so where a lost arm or leg was there are no pixels: the look passes through, the server keeps
+  the zone selected before (often the chest), and tg's surgery to attach a limb (`operation_add_limb.dm:52-66` wants
+  the operated zone to be the limb's) is offered nothing; the player has to use tg's zone selector under Tab.
+  Decided by the designer (2026-12-10), revising section 8's "a part that cannot be seen need not be targetable" for
+  this case: the area a missing limb would cover is still that limb's zone. It is the area of the same limb picture
+  the body's other limbs come from (the same icon file and species prefix, e.g. `human_r_arm` beside the existing
+  `human_l_arm`), placed as tg would draw it, under the limbs the body has (where they overlap, the present limb
+  wins). A missing head likewise gives the head zone (its eyes and mouth need no area: a head that is not there
+  has none). This matches tg, where the selector picks any zone whether the limb is there or not.
+  - It counts for the click and hover pick on that mob (so the click lands on the mob, as in tg where the whole mob
+    takes the click and the zone comes from the selector). Shots are not changed: the server's shot geometry
+    (`ShotGeometry`, the naked body's hitbox) stays as it is, so a bullet through the empty air where an arm was
+    does not hit, and the client and server mirrors stay equal (`AimedShotGameplayTests`).
+  - If the missing limb's picture cannot be found (a body built otherwise), nothing changes for that body.
+- **#66, an item on a table takes the click before the table.** A table drawn as a plain box (`MapRenderer.BoxOf`)
+  can be nearer the crosshair's ray than an item standing on it, so the table takes the click and the item cannot
+  be picked up from some angles; a table drawn from its model yields (`Yields`), so it happens only sometimes.
+  BYOND gives the click to the object drawn on top, which on a table is the item: an item standing on a table top
+  (map-placed or moved there) takes the click over that table whichever is nearer along the ray, as a rack's items
+  already do (`OnTop`).
+
+### Round B (server and client): the held item's clicks in the hints, the window on start
+
+- **#57, the hints follow tg's click order with a held item.** With the export scanner in hand, a left click on a
+  crate scans it (`universal_scanner.dm:62-71`, run before the crate's own click by `base_item_interaction`,
+  `atom_tool_acts.dm:32-47`; the port already does this), but the world wheel and the prompt still list the crate's
+  own left-click entries (`HintExtras.Clicks`, DV694), which that click never reaches. Decided by the designer
+  (2026-12-10): follow tg, not "crate actions only with an empty hand". An entry for a click that the held item
+  takes first is not offered; the right click's entries stay wherever the held item's secondary use does nothing
+  (tg's right click still reaches the crate). With an empty hand nothing changes.
+- **#6, the window starts inside the usable screen area.** A normal start leaves the 1920 x 1080 window where the
+  engine puts it, so with the taskbar at the top the window's title bar sits under it. On a normal start the window
+  is placed inside the screen's usable rectangle (`DisplayServer.ScreenGetUsableRect`), as `App.ProjectWindow`
+  already does after the map editor: centred in it, maximised when it does not fit. A saved window place, if any,
+  is kept.
+
+### Round C: causes still to find
+
+Run before fixing; each joins this pull request if the fix is the interface's or targeting's, otherwise it gets its
+own: #64 aliens (and a patient buckled to the operating table) drawn upright instead of lying; #49 a held pipe's
+picture missing from the hand box; #62 a cyborg's spoken line with no runechat; #54 the survival pod's storage
+giving nothing back; #53 a wheelchair that cannot be re-buckled or driven; #50 the PDA's flashlight staying lit
+after it is turned off.
+
+### Proof
+
+- Round A: unit tests of the zone map with a limb removed (the missing limb's pixels give its zone, the present
+  limbs' are unchanged), of a body whose missing limb's picture is unknown (unchanged), and of the pick on a table
+  (an item on a plain-box table and on a model table takes the click from every side); a gameplay test on
+  `RealHeadlessWorld` that attaches a limb by aiming at the missing limb's area (`operation_add_limb`), and the
+  existing `AimedShotGameplayTests` and targeting tests unchanged.
+- Round B: a test that the context hints for a crate with the export scanner in hand hold no left-click entry of the
+  crate's and keep its right-click ones, and with an empty hand are unchanged; the window placement as a pure
+  function of the usable rectangle and the window size (top, bottom, left taskbar; a screen smaller than the window).
+- Each round is checked in the running client (`docs/ai/specs/apps.md`'s scripted runs and screenshots).
+- No protocol change in rounds A and B. The manager writes the deviation rows and the `CHANGELOG.md` line.

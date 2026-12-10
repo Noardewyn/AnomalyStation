@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 213 rows over 123 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 212 rows over 122 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -181,7 +181,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_machinery_dish_drive), "attack_hand"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:66)
         (typeof(obj_machinery_dish_drive), "click_alt"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:147)
         (typeof(obj_machinery_dish_drive), "item_interaction"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:89)
-        (typeof(obj_machinery_fat_sucker), "click_alt"), // /obj/machinery/fat_sucker (tg: code/game/machinery/fat_sucker.dm:100)
         (typeof(obj_machinery_wish_granter), "attack_hand"), // /obj/machinery/wish_granter (tg: code/game/machinery/wishgranter.dm:13)
         (typeof(obj_machinery_abductor_console), "attack_hand"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:65)
         (typeof(obj_machinery_abductor_console), "item_interaction"), // /obj/machinery/abductor/console (tg: code/modules/antagonists/abductor/machinery/console.dm:269)

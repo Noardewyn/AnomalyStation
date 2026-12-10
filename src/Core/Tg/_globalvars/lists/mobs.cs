@@ -488,8 +488,7 @@ public static partial class GlobalProcs
         // M2 P2: translated (the bodyparts' Initialize reads GLOB.blood_types for their blood DNA, _bodyparts.dm:275).
         object dot = null;
         dot = Dm.list();
-        // GAP(M3 P1 -> lead): generated-only types skipped until translated (DV25; types-converter.md 8).
-        foreach (object blood_type_path__it in Dm.each(typesof_written(valid_subtypesof(typeof(datum_blood_type)))))
+        foreach (object blood_type_path__it in Dm.each(valid_subtypesof(typeof(datum_blood_type))))
         {
             Type blood_type_path = blood_type_path__it as Type;
             datum_blood_type new_type = (datum_blood_type)Dm.@new(blood_type_path);

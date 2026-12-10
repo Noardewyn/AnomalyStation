@@ -200,6 +200,11 @@ the client draws meanwhile.
   `harvester-open`, `harvester-charging`, `harvester-active`, `harvester-o`): a body-sized pod whose lid opens, that charges and then
   works on the body inside. Meanwhile the client draws tg's sprites as a standing picture.
 
+- **Lipid extractor** (leftovers LO30, `game/machinery/fat_sucker.dm`, `icons/obj/machines/fat_sucker.dmi` state `fat` with the
+  overlays `fat_door_off`, `fat_door_on`, `fat_stack`, `fat_smoke`, `fat_green`, `fat_yellow`, `fat_red`, `fat_panel`): the kitchen's
+  body-sized pod with a hatch, its door shut or running, the fat stack and smoke while it drains, a green, yellow or red lamp and the
+  maintenance panel. Meanwhile the client draws tg's sprite with its overlays as a standing picture.
+
 - **Jukebox and radiant dance machine** (gaps H3, `game/machinery/dance_machine.dm`, `icons/obj/machines/music.dmi` states `jukebox`,
   `jukebox-active`, `disco`, `disco-active`): the bar's jukebox, its lights on while it plays, and the radiant dance machine, a disco
   ball machine whose top spins while it plays. Done (`machines/required_models/jukebox`, `radiant_dance_machine`): each plays its active frames.

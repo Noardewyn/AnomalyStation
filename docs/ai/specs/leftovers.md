@@ -41,9 +41,9 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 |---|---|---|---|---|---|---|---|
 | `Dm.Deferred` sites | 0 | 178 | 220 | 0 | 0 | 5 | 403 |
 | `live-partial.txt` rows | 0 | 97 | 29 | 0 | 0 | 0 | 126 |
-| `not-translated.md` rows | 3 | 393 | 211 | 0 | 255 | 0 | 862 |
+| `not-translated.md` rows | 2 | 393 | 211 | 0 | 255 | 0 | 861 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
-| All | 3 | 675 | 461 | 0 | 255 | 5 | 1399 |
+| All | 2 | 675 | 461 | 0 | 255 | 5 | 1398 |
 
 Counted after LO1 to LO29 (section 8), then recounted on 2026-12-09 against main after the campaigns that landed beside
 this one: the admin and debug tools (D362, AD1 to AD13), off-station (D367, OS0 to OS6), the wizard, the blob and the dwarf. 291
@@ -91,6 +91,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO27 | The sleeper (D359, revising D216) (**done**, section 8) | 3 | 3 h | yes |
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself (**done**, section 8) | 4 | 4 h | no |
 | LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture (**done**, section 8) | 3 | 3 h | yes |
+| LO30 | The fat sucker and the animal blood types (**done**, section 8) | 2 | 3 h | yes |
 
 About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
 owner design choice, proposed in their entries.
@@ -493,6 +494,25 @@ Each needs an owner design choice for first person; the proposed answers:
 - **Tests**: gameplay: a book uploaded and found next round; a MIDI instrument plays a note; a wanted poster with its photo.
 - **Sites and rows**:
   - not-translated.md rows (3): section 159: instrument_data/hardcoded.dm (the mid instruments), items.dm:131, :159, :190 (the MIDI instruments' sound (DV391; allowed by D359; a design choice)); section 198: effects/wanted_poster.dm:71 (DV498) (the wanted poster's picture size (DV498; allowed by D359)); section 204: library/random_books.dm:71-90 (the library archive without tg's SQL table (D332, D356 (3); allowed by D359; a storage choice))
+
+
+### LO30. The fat sucker and the animal blood types
+
+Two pieces found unassigned by LO23 (the fat sucker's emag, recounted in not-translated s134) and LO25 (the blood types the
+init skips), ported in two parts.
+
+- **The animal blood types** (`blood_types.dm:251-258`, `_globalvars/lists/mobs.dm:72`): `init_blood_types` took only the
+  written blood types (`typesof_written`), so the generated-only `/datum/blood_type/animal` and
+  `/datum/blood_type/universal/vampire` were never registered and every animal's `get_bloodtype` (`blood.dm:529`) was null: it
+  bled no blood and left no blood DNA. Both become written types and are registered as tg does.
+- **The fat sucker, whole** (`game/machinery/fat_sucker.dm`, the type inert until now): the machine and its occupant, the
+  nutrition it drains into its meat, the fat facts, its emag (`fat_sucker.dm:204`: it starts at 100 nutrition and drains to 0), its
+  icon states and overlays and its sounds (D142).
+- **Tests**: an animal bleeds with its type (Y-, "Animal DNA"); a mob in the fat sucker loses nutrition into meat; the emagged
+  fat sucker's effect; the lifecycle sweeps, RegenerationTests, the machinery, emag and blood tests.
+- **Sites and rows**:
+  - leftovers-inventory.tsv: not-translated s134, the fat sucker's emag_act (`fat_sucker.dm:204`).
+  - not-translated.md section 134: the fat sucker's part of the "2 `emag_act` procs of inert types" row.
 
 ## 4. Blocked (B): for the later groups' campaigns
 
@@ -1293,3 +1313,20 @@ trombone and the spectral instruments' doots are heard (DV391 retired). No row l
 committed renders); server `LibraryArchiveGameplayTests` (a book uploaded and found after a reboot), `WantedPosterGameplayTests`,
 `ProtocolV104ResourceTests`, `MidiInstrumentGameplayTests` (a violin's notes reach a listener as their `.mid` paths, which his index
 resolves to the renders).
+
+**LO30, the fat sucker and the animal blood types (2026-12-09).** In two parts; both pieces were found unassigned by LO23 and LO25.
+The animal blood types: `/datum/blood_type/animal` (Y-, "Animal DNA") and `/datum/blood_type/universal/vampire` (the hemovores' V)
+are written types and `init_blood_types` registers every concrete blood type as tg's `valid_subtypesof` does
+(`_globalvars/lists/mobs.dm:72`), so an animal bleeds and leaves its blood type and DNA (`blood.dm:529`, `_atom.dm:522`); DV25 no
+longer lists the init. The fat sucker (`game/machinery/fat_sucker.dm`) is live whole: the machine shuts a carbon in (anything else
+is put out), starts two seconds later when the subject is over 450 nutrition (else "Subject not fat enough." and a buzz), drains
+`bite_size` a second (7.5 plus 2.5 per micro laser tier) into its store with the microwave loop, a red light and a fat fact every
+ten processes with a chime, and opens at 150 nutrition (the microwave's end) or by a click when the hatch is free; the store comes
+out as slabs of the subject's meat and raw cutlets with mob-meat materials, a cookie in hand for twice a slab's worth. Alt-click
+locks the hatch for kitchen access, the breakout takes a minute, the screwdriver and crowbar act as tg's, and the emag
+(`fat_sucker.dm:204`) drops the access check and sets 100 and 0 as the thresholds. Its door, stack, smoke, lamp and panel overlays
+are drawn on tg's sprite (no model yet: required-models.md). Its gameplay test on MetaStation hit a timer bug of tg's (the microwave loop's start
+timer invoked twice among the station's machine loops): DV1100 puts looping client-time timers back after the walk. The not-translated s134 row keeps only the clown car's emag; no
+section 310 was needed. Tests: core `AnimalBloodTypeTests`, `FatSuckerTests` (seeds 18000-18011); server
+`FatSuckerGameplayTests` (two players on MetaStation: a player drained into meat and a cookie, then the emagged machine locked on
+a thin one and draining him to nothing).

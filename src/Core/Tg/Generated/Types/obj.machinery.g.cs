@@ -1979,9 +1979,9 @@ public partial class obj_machinery_ecto_sniffer
     }
 }
 
-// tg: code/game/machinery/fat_sucker.dm:2
-[DmPath("/obj/machinery/fat_sucker"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_fat_sucker : obj_machinery
+// tg: code/game/machinery/fat_sucker.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/fat_sucker")]
+public partial class obj_machinery_fat_sucker
 {
     public float processing = 0; // tg: code/game/machinery/fat_sucker.dm:10
     public float start_at = 450; // tg: code/game/machinery/fat_sucker.dm:11

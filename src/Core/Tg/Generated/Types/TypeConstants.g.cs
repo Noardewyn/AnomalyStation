@@ -5938,6 +5938,8 @@ public static partial class TypeOrder
 31901	sdouble
 31905	sdouble
 31906	sdouble
+#bite_size
+34467	f7.5
 #blackbox_key
 19100	n
 19101	smining_voucher_redeemed
@@ -103717,6 +103719,8 @@ public static partial class TypeOrder
 41112	f1
 41118	f1
 41131	f1
+#next_fact
+34467	f10
 #no_bonus_roll
 17756	f0
 #no_equip_flags
@@ -103748,6 +103752,8 @@ public static partial class TypeOrder
 1554	f2
 #number_of_hits
 6313	f15
+#nutrient_to_meat
+34467	f90
 #nutriment_factor
 12657	f1
 12658	f15

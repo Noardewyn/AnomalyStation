@@ -45786,8 +45786,8 @@ type	/datum/blood_type/human/o_minus	/datum/blood_type/human	code/modules/mob/li
 type	/datum/blood_type/human/o_plus	/datum/blood_type/human	code/modules/mob/living/blood_types.dm:236	base	datum_blood_type_human_o_plus	1	0
 type	/datum/blood_type/universal	/datum/blood_type	code/modules/mob/living/blood_types.dm:244	live	datum_blood_type_universal	1	0
 proc	/datum/blood_type/universal	New	code/modules/mob/living/blood_types.dm:247		yes	full	proc
-type	/datum/blood_type/universal/vampire	/datum/blood_type/universal	code/modules/mob/living/blood_types.dm:252	live	datum_blood_type_universal_vampire	0	0
-type	/datum/blood_type/animal	/datum/blood_type	code/modules/mob/living/blood_types.dm:256	live	datum_blood_type_animal	0	0
+type	/datum/blood_type/universal/vampire	/datum/blood_type/universal	code/modules/mob/living/blood_types.dm:252	live	datum_blood_type_universal_vampire	1	0
+type	/datum/blood_type/animal	/datum/blood_type	code/modules/mob/living/blood_types.dm:256	live	datum_blood_type_animal	1	0
 type	/datum/blood_type/lizard	/datum/blood_type	code/modules/mob/living/blood_types.dm:261	live	datum_blood_type_lizard	1	0
 type	/datum/blood_type/ethereal	/datum/blood_type	code/modules/mob/living/blood_types.dm:268	live	datum_blood_type_ethereal	1	0
 proc	/datum/blood_type/ethereal	get_default_blood_data	code/modules/mob/living/blood_types.dm:273		yes	full	proc
@@ -87209,24 +87209,24 @@ proc	/obj/machinery/ecto_sniffer	crowbar_act	code/game/machinery/ecto_sniffer.dm
 proc	/obj/machinery/ecto_sniffer	Destroy	code/game/machinery/ecto_sniffer.dm:73		yes	full	proc
 proc	/obj/machinery/ecto_sniffer	examine	code/game/machinery/ecto_sniffer.dm:77	user	yes	full	proc
 proc	/obj/machinery/ecto_sniffer	clear_residue	code/game/machinery/ecto_sniffer.dm:83	ghost_ckey	yes	full	proc root
-type	/obj/machinery/fat_sucker	/obj/machinery	code/game/machinery/fat_sucker.dm:2	inert	obj_machinery_fat_sucker	0	0
-proc	/obj/machinery/fat_sucker	Initialize	code/game/machinery/fat_sucker.dm:30	mapload	no	-	proc
-proc	/obj/machinery/fat_sucker	Destroy	code/game/machinery/fat_sucker.dm:35		no	-	proc
-proc	/obj/machinery/fat_sucker	RefreshParts	code/game/machinery/fat_sucker.dm:39		no	-	proc
-proc	/obj/machinery/fat_sucker	examine	code/game/machinery/fat_sucker.dm:47	user	no	-	proc
-proc	/obj/machinery/fat_sucker	close_machine	code/game/machinery/fat_sucker.dm:53	user,density_to_set	no	-	proc
-proc	/obj/machinery/fat_sucker	open_machine	code/game/machinery/fat_sucker.dm:68	user,density_to_set	no	-	proc
-proc	/obj/machinery/fat_sucker	container_resist_act	code/game/machinery/fat_sucker.dm:75	user	no	-	proc
-proc	/obj/machinery/fat_sucker	interact	code/game/machinery/fat_sucker.dm:92	user	no	-	proc
-proc	/obj/machinery/fat_sucker	click_alt	code/game/machinery/fat_sucker.dm:100	user	no	-	proc
-proc	/obj/machinery/fat_sucker	update_overlays	code/game/machinery/fat_sucker.dm:111		no	-	proc
-proc	/obj/machinery/fat_sucker	process	code/game/machinery/fat_sucker.dm:133	seconds_per_tick	no	-	proc
-proc	/obj/machinery/fat_sucker	start_extracting	code/game/machinery/fat_sucker.dm:156		no	-	proc root
-proc	/obj/machinery/fat_sucker	stop	code/game/machinery/fat_sucker.dm:171		no	-	proc root
-proc	/obj/machinery/fat_sucker	make_meat	code/game/machinery/fat_sucker.dm:176		no	-	proc root
-proc	/obj/machinery/fat_sucker	screwdriver_act	code/game/machinery/fat_sucker.dm:192	user,tool	no	-	proc
-proc	/obj/machinery/fat_sucker	crowbar_act	code/game/machinery/fat_sucker.dm:201	user,tool	no	-	proc
-proc	/obj/machinery/fat_sucker	emag_act	code/game/machinery/fat_sucker.dm:204	user,emag_card	no	-	proc
+type	/obj/machinery/fat_sucker	/obj/machinery	code/game/machinery/fat_sucker.dm:2	live	obj_machinery_fat_sucker	1	0
+proc	/obj/machinery/fat_sucker	Initialize	code/game/machinery/fat_sucker.dm:30	mapload	yes	full	proc
+proc	/obj/machinery/fat_sucker	Destroy	code/game/machinery/fat_sucker.dm:35		yes	full	proc
+proc	/obj/machinery/fat_sucker	RefreshParts	code/game/machinery/fat_sucker.dm:39		yes	full	proc
+proc	/obj/machinery/fat_sucker	examine	code/game/machinery/fat_sucker.dm:47	user	yes	full	proc
+proc	/obj/machinery/fat_sucker	close_machine	code/game/machinery/fat_sucker.dm:53	user,density_to_set	yes	full	proc
+proc	/obj/machinery/fat_sucker	open_machine	code/game/machinery/fat_sucker.dm:68	user,density_to_set	yes	full	proc
+proc	/obj/machinery/fat_sucker	container_resist_act	code/game/machinery/fat_sucker.dm:75	user	yes	full	proc
+proc	/obj/machinery/fat_sucker	interact	code/game/machinery/fat_sucker.dm:92	user	yes	full	proc
+proc	/obj/machinery/fat_sucker	click_alt	code/game/machinery/fat_sucker.dm:100	user	yes	full	proc
+proc	/obj/machinery/fat_sucker	update_overlays	code/game/machinery/fat_sucker.dm:111		yes	full	proc
+proc	/obj/machinery/fat_sucker	process	code/game/machinery/fat_sucker.dm:133	seconds_per_tick	yes	full	proc
+proc	/obj/machinery/fat_sucker	start_extracting	code/game/machinery/fat_sucker.dm:156		yes	full	proc root
+proc	/obj/machinery/fat_sucker	stop	code/game/machinery/fat_sucker.dm:171		yes	full	proc root
+proc	/obj/machinery/fat_sucker	make_meat	code/game/machinery/fat_sucker.dm:176		yes	full	proc root
+proc	/obj/machinery/fat_sucker	screwdriver_act	code/game/machinery/fat_sucker.dm:192	user,tool	yes	full	proc
+proc	/obj/machinery/fat_sucker	crowbar_act	code/game/machinery/fat_sucker.dm:201	user,tool	yes	full	proc
+proc	/obj/machinery/fat_sucker	emag_act	code/game/machinery/fat_sucker.dm:204	user,emag_card	yes	full	proc
 type	/obj/machinery/firealarm	/obj/machinery	code/game/machinery/firealarm.dm:21	live	obj_machinery_firealarm	1	1
 proc	/obj/machinery/firealarm	Initialize	code/game/machinery/firealarm.dm:59	mapload	yes	full	proc
 proc	/obj/machinery/firealarm	Destroy	code/game/machinery/firealarm.dm:90		yes	full	proc

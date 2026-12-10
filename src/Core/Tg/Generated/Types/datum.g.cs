@@ -48831,9 +48831,9 @@ public partial class datum_blood_type_universal
     }
 }
 
-// tg: code/modules/mob/living/blood_types.dm:252
-[DmPath("/datum/blood_type/universal/vampire"), DmGeneratedOnly]
-public partial class datum_blood_type_universal_vampire : datum_blood_type_universal
+// tg: code/modules/mob/living/blood_types.dm:252 (the var block of a hand-written class)
+[DmPath("/datum/blood_type/universal/vampire")]
+public partial class datum_blood_type_universal_vampire
 {
     // tg: code/modules/mob/living/blood_types.dm:252
     public datum_blood_type_universal_vampire()
@@ -48843,9 +48843,9 @@ public partial class datum_blood_type_universal_vampire : datum_blood_type_unive
     }
 }
 
-// tg: code/modules/mob/living/blood_types.dm:256
-[DmPath("/datum/blood_type/animal"), DmGeneratedOnly]
-public partial class datum_blood_type_animal : datum_blood_type
+// tg: code/modules/mob/living/blood_types.dm:256 (the var block of a hand-written class)
+[DmPath("/datum/blood_type/animal")]
+public partial class datum_blood_type_animal
 {
     // tg: code/modules/mob/living/blood_types.dm:256
     public datum_blood_type_animal()

@@ -170,6 +170,7 @@ public partial class datum_controller_subsystem_timer : datum_controller_subsyst
             clienttime_timers.Cut(1, next_clienttime_timer_index + 1);
             next_clienttime_timer_index = 0;
         }
+        var looping_reinsert = new System.Collections.Generic.List<datum_timedevent>(); // DEVIATION(DV1100), below
         for (float next_clienttime_timer_index__it = 1, next_clienttime_timer_index__end = length(clienttime_timers); next_clienttime_timer_index__it <= next_clienttime_timer_index__end; next_clienttime_timer_index__it++)
         {
             next_clienttime_timer_index = next_clienttime_timer_index__it;
@@ -197,37 +198,9 @@ public partial class datum_controller_subsystem_timer : datum_controller_subsyst
             {
                 if (QDELETED(ctime_timer)) // Don't re-insert timers deleted inside their callbacks.
                     continue;
-                ctime_timer.spent = 0;
-                ctime_timer.timeToRun = Dm.add(REALTIMEOFDAY(), ctime_timer.wait);
-                // BINARY_INSERT(ctime_timer, clienttime_timers, /datum/timedevent, ctime_timer, timeToRun, COMPARE_KEY)
-                // (__HELPERS/_lists.dm:142, inline by rules 11.1 (a), (b))
-                do
-                {
-                    DmList __BIN_LIST = clienttime_timers;
-                    float __BIN_CTTL = length(__BIN_LIST);
-                    if (!Dm.truthy(__BIN_CTTL))
-                        Dm.append(ref __BIN_LIST, ctime_timer);
-                    else
-                    {
-                        float __BIN_LEFT = 1;
-                        float __BIN_RIGHT = __BIN_CTTL;
-                        float __BIN_MID = Dm.shr(__BIN_LEFT + __BIN_RIGHT, 1);
-                        datum_timedevent __BIN_ITEM = null;
-                        while (__BIN_LEFT < __BIN_RIGHT)
-                        {
-                            __BIN_ITEM = __BIN_LIST[__BIN_MID] as datum_timedevent;
-                            if (Dm.le(__BIN_ITEM.timeToRun, ctime_timer.timeToRun))
-                                __BIN_LEFT = __BIN_MID + 1;
-                            else
-                                __BIN_RIGHT = __BIN_MID;
-                            __BIN_MID = Dm.shr(__BIN_LEFT + __BIN_RIGHT, 1);
-                        }
-                        __BIN_ITEM = __BIN_LIST[__BIN_MID] as datum_timedevent;
-                        __BIN_MID = (Dm.gt(__BIN_ITEM.timeToRun, ctime_timer.timeToRun) ? __BIN_MID : __BIN_MID + 1);
-                        __BIN_LIST.Insert(__BIN_MID, ctime_timer);
-                    }
-                }
-                while (Dm.truthy(FALSE));
+                // DEVIATION(DV1100): put back after the invoked timers are cut (below), not here: the list must stay sorted
+                // while it is walked, or a timer a callback adds lands before the walked ones and one is invoked twice.
+                looping_reinsert.Add(ctime_timer);
             }
             else
                 qdel(ctime_timer);
@@ -238,6 +211,43 @@ public partial class datum_controller_subsystem_timer : datum_controller_subsyst
         {
             clienttime_timers.Cut(1, next_clienttime_timer_index + 1);
             next_clienttime_timer_index = 0;
+        }
+        // DEVIATION(DV1100): the looping client timers invoked above go back into the list now that it is cut, a deleted one dropped.
+        foreach (datum_timedevent ctime_timer in looping_reinsert)
+        {
+            if (QDELETED(ctime_timer))
+                continue;
+            ctime_timer.spent = 0;
+            ctime_timer.timeToRun = Dm.add(REALTIMEOFDAY(), ctime_timer.wait);
+            // BINARY_INSERT(ctime_timer, clienttime_timers, /datum/timedevent, ctime_timer, timeToRun, COMPARE_KEY)
+            // (__HELPERS/_lists.dm:142, inline by rules 11.1 (a), (b))
+            do
+            {
+                DmList __BIN_LIST = clienttime_timers;
+                float __BIN_CTTL = length(__BIN_LIST);
+                if (!Dm.truthy(__BIN_CTTL))
+                    Dm.append(ref __BIN_LIST, ctime_timer);
+                else
+                {
+                    float __BIN_LEFT = 1;
+                    float __BIN_RIGHT = __BIN_CTTL;
+                    float __BIN_MID = Dm.shr(__BIN_LEFT + __BIN_RIGHT, 1);
+                    datum_timedevent __BIN_ITEM = null;
+                    while (__BIN_LEFT < __BIN_RIGHT)
+                    {
+                        __BIN_ITEM = __BIN_LIST[__BIN_MID] as datum_timedevent;
+                        if (Dm.le(__BIN_ITEM.timeToRun, ctime_timer.timeToRun))
+                            __BIN_LEFT = __BIN_MID + 1;
+                        else
+                            __BIN_RIGHT = __BIN_MID;
+                        __BIN_MID = Dm.shr(__BIN_LEFT + __BIN_RIGHT, 1);
+                    }
+                    __BIN_ITEM = __BIN_LIST[__BIN_MID] as datum_timedevent;
+                    __BIN_MID = (Dm.gt(__BIN_ITEM.timeToRun, ctime_timer.timeToRun) ? __BIN_MID : __BIN_MID + 1);
+                    __BIN_LIST.Insert(__BIN_MID, ctime_timer);
+                }
+            }
+            while (Dm.truthy(FALSE));
         }
 
         // Check for when we need to loop the buckets, this occurs when

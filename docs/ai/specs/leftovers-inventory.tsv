@@ -913,7 +913,6 @@ not-translated s137		his_grace.dm:316	SITE
 not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				B21
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				B12
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
-not-translated s134		the fat sucker's emag_act (fat_sucker.dm:204)	A	recounted by LO23: of the 54, every type but five is live now; the machine is portable whole (its emag act comes with it); the luxury shuttle's scanner gate's came with shuttle/misc/special.cs	emag acts		fat_sucker.dm; (generated)	
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s134		(client)	B	2: interface: the client's icon compositing (an open client bug, not a tg leftover: a just-picked chameleon look drawn as nothing for a moment under an EMP; needs a real-client repro)	chameleon client		godot/scripts/Shared/Icons/	B9
 not-translated s138		syndicate_contract.dm:256	SITE					

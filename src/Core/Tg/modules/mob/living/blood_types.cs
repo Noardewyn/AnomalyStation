@@ -470,6 +470,19 @@ public partial class datum_blood_type_universal : datum_blood_type
     }
 }
 
+// tg: code/modules/mob/living/blood_types.dm:251  (no procs of its own: its var block is generated). A written class so
+// GLOB.blood_types holds it: a hemovore's exotic blood.
+public partial class datum_blood_type_universal_vampire : datum_blood_type_universal
+{
+}
+
+// tg: code/modules/mob/living/blood_types.dm:255  (no procs of its own: its var block is generated). A written class so
+// GLOB.blood_types holds it: the blood of every living mob that is not a carbon and has no other biotype's blood
+// (blood.dm:529), so an animal bleeds Y- and leaves "Animal DNA".
+public partial class datum_blood_type_animal : datum_blood_type
+{
+}
+
 // tg: code/modules/mob/living/blood_types.dm:260  (no procs of its own: its var block is generated)
 public partial class datum_blood_type_lizard : datum_blood_type
 {

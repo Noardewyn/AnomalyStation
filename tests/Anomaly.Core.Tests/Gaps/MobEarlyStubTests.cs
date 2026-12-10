@@ -491,6 +491,7 @@ public class MobEarlyStubTests
         Assert.Equal(typeof(datum_blood_type_water), BloodOf(MOB_ORGANIC | MOB_PLANT));
         Assert.Equal(typeof(datum_blood_type_lizard), BloodOf(MOB_ORGANIC | MOB_REPTILE));
         Assert.Equal(typeof(datum_blood_type_oil), BloodOf(MOB_ROBOTIC));
+        Assert.Equal(typeof(datum_blood_type_animal), BloodOf(MOB_ORGANIC | MOB_BEAST)); // blood.dm:529, the rest
         r.AssertNoRuntimes();
     }
 }

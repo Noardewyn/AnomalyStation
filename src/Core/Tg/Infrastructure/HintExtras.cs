@@ -138,15 +138,29 @@ public static class HintExtras
         return clicks;
     }
 
-    // DEVIATION(DVnew-1): tg's order for a left click with a held item (item_attack.dm:32, base_item_interaction: the target's item_interaction, then
-    // the held item's interact_with_atom). An export scanner or a price tagger takes the click on an object there (universal_scanner.dm:62), so the
-    // object's own left-click entries are not offered. Asked from the scanner's mode without running it; the signals that would run first must have
-    // no listeners. Only this class is known so far: any other held item keeps its entries.
+    // DEVIATION(DVnew-2): tg's order for a left click with a held item (item_attack.dm:32, base_item_interaction): the target's item_interaction first,
+    // then the held item's interact_with_atom. An export scanner or a price tagger takes the click on an object there (universal_scanner.dm:62), so
+    // the object's own left-click entries are not offered, unless the target's item_interaction takes the click first (TargetLetsToolThrough). Asked
+    // from the scanner's mode and the target's state without running either proc; the signals that run first must have no listeners. Only this class
+    // is known so far: any other held item keeps its entries.
     private static bool HeldTakesLeftClick(mob user, obj_item held, atom target)
         => held != null && target is obj && InertSeam.TgDefiningClass(held, "interact_with_atom") == typeof(obj_item_universal_scanner)
             && (Dm.eq(((obj_item_universal_scanner)held).scanning_mode, SCAN_EXPORTS) || Dm.eq(((obj_item_universal_scanner)held).scanning_mode, SCAN_PRICE_TAG))
+            && TargetLetsToolThrough(user, target)
             && !Dm.truthy(target._listen_lookup?[COMSIG_ATOM_ITEM_INTERACTION]) && !Dm.truthy(held._listen_lookup?[COMSIG_ITEM_INTERACTING_WITH_ATOM])
             && !Dm.truthy(user._listen_lookup?[COMSIG_USER_ITEM_INTERACTION]);
+
+    // tg's closet item_interaction (closets.dm:695-810) returns NONE for a tool that is no painter, electronics, card reader or ID while the closet is
+    // shut and the user is outside it, and a scanner is none of those (its GetID is none). Open, or with the user inside, it returns a value first
+    // (SKIP_TO_ATTACK, BLOCKING or SUCCESS), so the scanner never gets the click. Any other class with its own item_interaction (a large crate
+    // blocks, a bin or a body bag may take the tool) may return a value first too, so it keeps its entries.
+    private static bool TargetLetsToolThrough(mob user, atom target)
+    {
+        Type defining = InertSeam.TgDefiningClass(target, "item_interaction");
+        if (defining == null || Generic.Contains(defining))
+            return true;
+        return target is obj_structure_closet closet && defining == typeof(obj_structure_closet) && !Dm.truthy(closet.opened) && !Dm.@in(user, closet.contents);
+    }
 
     // the held item used on the target: the target's handler for an item (or for the held tool's behaviour), or the held item's own
     private static bool UsedOn(obj_item held, atom target, string secondary)

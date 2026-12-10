@@ -537,8 +537,8 @@ public class WorldPickerTests
     [InlineData(2)] // an item the map draws from its model (a box)
     public void AnItemOnATableTopTakesTheClickFromEverySide(int kind)
     {
-        // The owner's report (#66, 2026-12-06): a table nearer the crosshair took the click from an item standing on its top, from a low angle. The table is
-        // a yielding piece; a model-drawn item on it is a yielding box too, which the table's click gave way to only for a plain picture.
+        // A table nearer the crosshair must not take the click from an item standing on its top, seen from a low angle. The table is a yielding
+        // piece; a model-drawn item on it is a yielding box too, which the table's click gave way to only for a plain picture.
         double east = PickFixture.CentreOf(4), north = PickFixture.CentreOf(3), top = WorldGeometry.TableTop;
         PickShape item;
         if (kind == 2)

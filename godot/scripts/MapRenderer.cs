@@ -597,7 +597,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     }
 
     // A tile's extra instances: the floor and the ceiling a diagonal wall's cut corner shows, and the station's outer skin (TileKitParts.Underside, Roof)
-    // where no turf of a linked level lies under a floor or a wall, or over a ceiling. Over a cut corner with its floor the underside and the roof are the
+    // where no turf of a linked level lies under a floor or a wall, or over a ceiling or a wall. Over a cut corner with its floor the underside and the roof are the
     // whole tile's, so the wall's triangle of them is not drawn there too.
     private void AddUnderlayAndHull(List<(TileCell Tile, int Page, int Layer, int Side, Color Faces)> list, TileCell tile, int page, int layer)
     {
@@ -621,14 +621,21 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             // glass is drawn to both sides already
             if (!tile.Ceiling.IsGlass && !TurfAbove(tile.X, tile.Y, tile.Z))
-                list.Add((tile with { Outside = true }, page, layer, -1, default));
+                list.Add((tile with { Hull = HullFace.Roof }, page, layer, -1, default));
             return;
+        }
+        // a wall has its ceiling too (CeilingSystem.DefaultPresent), drawn only as its roof: the wall's own top picture stayed in the hull's plating
+        if (tile.Shape == TileShape.Wall && !TurfAbove(tile.X, tile.Y, tile.Z) && _replica.CeilingAt(tile.X, tile.Y, tile.Z) is { Exists: true, IsGlass: false } ceiling)
+        {
+            TileCell over = new(tile.X, tile.Y, tile.Z, TileShape.Ceiling, _pictures ? _replica.CeilingLookAt(tile.X, tile.Y, tile.Z) : TableRef.None, tile.TypeIndex) { Ceiling = ceiling };
+            (int roofPage, int roofLayer) = _tileKit.LayerOf(over, _replica.TurfTypes);
+            list.Add((tile with { Hull = HullFace.Roof }, roofPage, roofLayer, -1, default));
         }
         if (TurfBelow(tile.X, tile.Y, tile.Z) || tile.Shape == TileShape.Floor && tile.TypeIndex >= 0 && tile.TypeIndex < _replica.TurfTypes.Count && TurfStyle.GlassFloor(_replica.TurfTypes[tile.TypeIndex]))
             return;
         // the underside is the plating a floor tile is laid on and a wall stands on (ChunkPlanner.UnderLevelAbove)
         (int platingPage, int platingLayer) = _tileKit.LayerOf(ChunkPlanner.UnderLevelAbove(tile.X, tile.Y, tile.Z, tile.TypeIndex), _replica.TurfTypes);
-        list.Add((tile with { Outside = true }, platingPage, platingLayer, -1, default));
+        list.Add((tile with { Hull = HullFace.Underside }, platingPage, platingLayer, -1, default));
     }
 
     // A turf of the linked level over or under level z at (x, y) that closes the tile off there (open space and space do not).
@@ -698,19 +705,20 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Vector3 at = TileCenter(t.X, t.Y, t.Z);
                 // x: the layer of the tile's own picture, y: the part, z: the layer of a wall's side picture plus one (0: the sides show the own picture).
                 // M4v slice 2: an animated picture's tile shows the layer of the frame its picture is at now (StepTurfFrames moves it on).
-                int group = t.Shape == TileShape.Ceiling || t.Outside ? -1 : _tileKit.GroupOf(page.Key.Page, items[i].Layer);
+                int group = t.Shape == TileShape.Ceiling || t.Hull != HullFace.None ? -1 : _tileKit.GroupOf(page.Key.Page, items[i].Layer);
                 int layer = group >= 0 ? _tileKit.Frames.LayerNow(group) : items[i].Layer;
                 // a diagonal corner wall is the triangle part, turned a quarter per step (clockwise from above: Godot's yaw by -90 degrees each)
                 int turns = _tileKit.DiagonalTurnsOf(t);
                 float c = turns is 1 or 3 ? 0f : turns == 2 ? -1f : 1f, s = turns == 1 ? -1f : turns == 3 ? 1f : 0f;
                 (v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8]) = (c, 0f, s, 0f, 1f, 0f, -s, 0f, c);
-                float part = t.Outside ? (t.Shape == TileShape.Ceiling ? TileKitParts.Roof : turns >= 0 ? TileKitParts.DiagonalUnderside : TileKitParts.Underside)
+                float part = t.Hull == HullFace.Roof ? (turns >= 0 ? TileKitParts.DiagonalRoof : TileKitParts.Roof)
+                    : t.Hull == HullFace.Underside ? (turns >= 0 ? TileKitParts.DiagonalUnderside : TileKitParts.Underside)
                     : turns >= 0 ? TileKitParts.DiagonalWall : t.Hatch ? (t.Shape == TileShape.Ceiling ? TileKitParts.HatchCeiling : TileKitParts.HatchFloor) : (float)t.Shape;
                 (v[9], v[10], v[11]) = (at.X, at.Y, at.Z);
                 // w: a ceiling's support (1, or -1 unsupported); a wet floor 2 (TileKit.IsWet); a wall with nothing over it 3 (its top at the full height, turf_kit.gdshader);
                 // a polished floor 4 (TurfStyle.Polished: it reflects the room); a floor or ceiling block that gives light glows, 5 (-5 unsupported; protocol 96)
                 bool glows = t.Shape is TileShape.Floor or TileShape.Ceiling && !_replica.TurfLightAt(t.X, t.Y, t.Z, t.Shape == TileShape.Ceiling).IsNone;
-                float condition = t.Outside ? 0f : t.Shape == TileShape.Ceiling ? (t.Ceiling.Supported ? 1f : -1f) * (glows ? 5f : 1f) : glows ? 5f : _tileKit.IsWet(t) ? 2f : t.Roofless ? 3f
+                float condition = t.Hull != HullFace.None ? 0f : t.Shape == TileShape.Ceiling ? (t.Ceiling.Supported ? 1f : -1f) * (glows ? 5f : 1f) : glows ? 5f : _tileKit.IsWet(t) ? 2f : t.Roofless ? 3f
                     : t.Shape == TileShape.Floor && t.TypeIndex >= 0 && t.TypeIndex < _replica.TurfTypes.Count && TurfStyle.Polished(_replica.TurfTypes[t.TypeIndex]) ? 4f : 0f;
                 // colour: a wall's side picture of each face (FaceLayers); custom: as above
                 Color faces = items[i].Faces;

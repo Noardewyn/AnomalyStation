@@ -212,7 +212,7 @@ indoors), none (open to the sky), glass, a catwalk, any floor.
   itself, and a click selects it.
 - **Arrows** (view bar): an arrow over every chair, closet, machine, mob, spawner and landmark, pointing the way it
   faces. A thing drawn as a flat picture shows you the same side wherever it faces: the arrow tells.
-- **Hull** (view bar): the station's outer skin as the game draws it: the roof over the ceilings with no level above
+- **Hull** (view bar): the station's outer skin as the game draws it: the roof over the rooms and walls with no level above
   them, and the underside of the floors and walls with nothing under them. Off (the default), you look into the rooms
   from above and from below.
 - **View, Markers**: the landmarks, spawners and mapping helpers. **Areas**: a colour over each area.

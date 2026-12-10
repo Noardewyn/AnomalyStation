@@ -48,10 +48,10 @@ public static class TileKitParts
 
     /// <summary>
     /// The station's outer skin, seen from outside it: the underside (6) of a floor or a wall with no turf of a linked level under it, a diagonal corner wall's
-    /// triangle of it (8), and the roof (7), the top of a ceiling with none over it. The tile parts above are one-sided, so without these the station was open
+    /// triangle of it (8), and the roof (7), over a ceiling or a wall with none over it (a diagonal corner wall's triangle of it, 9). The tile parts above are one-sided, so without these the station was open
     /// from under it and from over its top level. turf_kit.gdshader draws them while its <c>hull</c> switch is on.
     /// </summary>
-    public const int Underside = 6, Roof = 7, DiagonalUnderside = 8;
+    public const int Underside = 6, Roof = 7, DiagonalUnderside = 8, DiagonalRoof = 9;
 
     /// <summary>The quarter turns (clockwise from above) of the diagonal wall mesh for a junction number's cardinal bits (5 north and east, 6 south and east, 10 south and west, 9 north and west); -1 for any other.</summary>
     public static int TurnsOf(int junction) => (junction & 15) switch { 5 => 0, 6 => 1, 10 => 2, 9 => 3, _ => -1 };
@@ -145,6 +145,7 @@ public static class WorldGeometry
         quads.Add(new GeoQuad(TileKitParts.DiagonalUnderside, new(-h, 0, -h), new(h, 0, -h), new(h, 0, h), new(h, 0, h), -Vector3.UnitY, new(0, 0), new(1, 0), new(1, 1), new(1, 1)));
         float roof = height + RoofLift;
         quads.Add(new GeoQuad(TileKitParts.Roof, new(-h, roof, -h), new(-h, roof, h), new(h, roof, h), new(h, roof, -h), Vector3.UnitY, new(0, 0), new(0, 1), new(1, 1), new(1, 0)));
+        quads.Add(new GeoQuad(TileKitParts.DiagonalRoof, new(h, roof, h), new(h, roof, -h), new(-h, roof, -h), new(-h, roof, -h), Vector3.UnitY, new(1, 1), new(1, 0), new(0, 0), new(0, 0)));
         return quads;
     }
 

@@ -1263,7 +1263,7 @@ The owner: a setting that shows by an arrow which way the things of the map face
 picture shows one side to every viewer, and the way it faces cannot be read off it.
 
 `Hull` on the view bar (View's item; no key until one is given; kept in the settings) shows the station's outer skin,
-which the game draws whenever the ceilings show: the roof (`TileKitParts.Roof`) over a ceiling with no turf of a linked
+which the game draws whenever the ceilings show: the roof (`TileKitParts.Roof`, `DiagonalRoof`) over a ceiling or a wall with no turf of a linked
 level above it, and the plating underside (`Underside`, a diagonal wall's triangle `DiagonalUnderside`) of a floor or a
 wall with none under it. Off by default, so the rooms are seen from above and from below; the tools pick through it.
 

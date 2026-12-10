@@ -91,10 +91,12 @@ public sealed class WorldGeometryTests
             Assert.True(under.Normal.Y < -0.99f);
             Assert.All(under.Corners, c => Assert.Equal(0f, c.Y));
         }
-        GeoQuad roof = kit.Single(q => q.Part == TileKitParts.Roof);
-        Assert.True(roof.Normal.Y > 0.99f);
-        Assert.All(roof.Corners, c => Assert.True(c.Y > Wall));
-        Assert.True(IsUnitSquare(roof.Uvs));
+        foreach (GeoQuad roof in kit.Where(q => q.Part is TileKitParts.Roof or TileKitParts.DiagonalRoof))
+        {
+            Assert.True(roof.Normal.Y > 0.99f);
+            Assert.All(roof.Corners, c => Assert.True(c.Y > Wall));
+        }
+        Assert.True(IsUnitSquare(kit.Single(q => q.Part == TileKitParts.Roof).Uvs));
     }
 
     [Fact]
@@ -302,7 +304,7 @@ public sealed class WorldGeometryTests
                 Assert.Equal(wall, pieces.Where(q => q.Part == part).Max(q => q.Corners.Max(c => c.Y)));
             // The grille's frame stops a hair short of the ceiling; no part but the light box (placed at its mount height) and the hull's roof is above the ceiling.
             Assert.InRange(pieces.Where(q => q.Part == PieceParts.Grille).Max(q => q.Corners.Max(c => c.Y)), wall - 0.06f, wall);
-            Assert.All(kit.Where(q => q.Part != TileKitParts.Roof).Concat(pieces.Where(q => q.Part != PieceParts.Light)), q => Assert.All(q.Corners, c => Assert.InRange(c.Y, -0.0001f, wall + 0.0001f)));
+            Assert.All(kit.Where(q => q.Part is not (TileKitParts.Roof or TileKitParts.DiagonalRoof)).Concat(pieces.Where(q => q.Part != PieceParts.Light)), q => Assert.All(q.Corners, c => Assert.InRange(c.Y, -0.0001f, wall + 0.0001f)));
             // Whatever the height, a slab still shows its sprite once over its whole height (the one-sprite-per-face rule holds): a window's arms and post share it.
             foreach (GeoQuad q in pieces.Where(q => q.Part == PieceParts.FullWindow && (IsFront(q) || IsBack(q))))
             {

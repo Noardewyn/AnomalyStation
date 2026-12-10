@@ -10,7 +10,7 @@ render_mode cull_back, diffuse_burley;
 uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropic, repeat_disable;
 uniform float ceiling_dim = 0.55;
 uniform bool ceilings = true;
-uniform bool hull = true; // the station's outer skin: the undersides (6, 8) and the roofs (7)
+uniform bool hull = true; // the station's outer skin: the undersides (6, 8) and the roofs (7, 9)
 uniform float tile_glow = 1.6; // a glowing tile's own light over its picture (as a lit model piece's, prop_atlas): over 1 it blooms
 
 varying flat float v_layer;
@@ -23,7 +23,7 @@ void vertex() {
 	// a wall (UV2.y = 1) show its type's one straight east-west picture whatever junction its own picture (the top face's) has.
 	float want = floor(INSTANCE_CUSTOM.y + 0.5);
 	float part = floor(UV2.x + 0.5);
-	// DV397: a ladder hatch's floor (4) and ceiling (5) are drawn as the floor (0) and the ceiling (1); the hull's parts (6, 7, 8) are one kind, 6
+	// DV397: a ladder hatch's floor (4) and ceiling (5) are drawn as the floor (0) and the ceiling (1); the hull's parts (6 to 9) are one kind, 6
 	float kind = want > 5.5 ? 6.0 : want > 3.5 ? want - 4.0 : want;
 	v_layer = floor(INSTANCE_CUSTOM.x + 0.5);
 	if (kind > 1.5 && floor(UV2.y + 0.5) > 0.5 && INSTANCE_CUSTOM.z > 0.5) { // walls (2) and diagonal corner walls (3)

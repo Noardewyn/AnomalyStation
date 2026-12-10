@@ -19,6 +19,7 @@ public enum DevVerb : byte
     FullHeal,
     Kill,
     Revive,
+    Vomit,
     Knockdown,
     Stun,
     Bleed,
@@ -414,6 +415,7 @@ public static class DevCommandLine
         + "  heal WHO [brute|burn|tox|oxy]            adjust_*_loss(-loss) of the type, or all four\n"
         + "  fullheal WHO                             tg's admin heal without the revival: fully_heal(ADMIN_HEAL_ALL)\n"
         + "  kill WHO | revive WHO                    death() | revive(ADMIN_HEAL_ALL)\n"
+        + "  vomit WHO                                tg's vomit(), forced (an empty stomach throws up too)\n"
         + "  knockdown WHO S | stun WHO S             Knockdown | Stun for S seconds (0 to 60)\n"
         + "  bleed WHO ZONE STACKS                    the bodypart's adjustBleedStacks (-30 to 30)\n"
         + "  blood WHO ML                             set_blood_volume (0 to 2000)\n"
@@ -648,6 +650,7 @@ public static class DevCommandLine
             case DevVerb.FullHeal:
             case DevVerb.Kill:
             case DevVerb.Revive:
+            case DevVerb.Vomit:
             case DevVerb.Robotize:
             case DevVerb.Paiize:
             case DevVerb.Analyze:
@@ -1341,6 +1344,7 @@ public static class DevCommandLine
             case "fullheal": verb = DevVerb.FullHeal; return true;
             case "kill": verb = DevVerb.Kill; return true;
             case "revive": verb = DevVerb.Revive; return true;
+            case "vomit": verb = DevVerb.Vomit; return true;
             case "knockdown": verb = DevVerb.Knockdown; return true;
             case "stun": verb = DevVerb.Stun; return true;
             case "bleed": verb = DevVerb.Bleed; return true;

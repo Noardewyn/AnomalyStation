@@ -16,7 +16,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// M8 slice B through the real server with headless clients: Alice puts libital into the wounded Bob with the <c>reagent</c> dev verb
 /// (D195) and reads him with <c>analyze</c> and <c>reagents</c>; the brute damage her client reads drops by tg's 3 a metabolism (0.2u of
 /// libital each, cat2_medicine_reagents.dm:113). Morphine's drowsiness blurs Bob's own view (tg's eye blur on his game plane, protocol
-/// 29) and nobody else's; his dizziness sways his first-person view (the client's chain of view offsets, DV106).
+/// 29) and nobody else's; his dizziness sways his first-person view (DV1436).
 /// </summary>
 public class MedicineGameplayTests(ITestOutputHelper output)
 {
@@ -92,14 +92,13 @@ public class MedicineGameplayTests(ITestOutputHelper output)
         Assert.True(ViewBlur.Sigma(bob.Session.Replica.GamePlaneFilters, 1080) > 0f, "Bob's view is blurred");
         Assert.Empty(alice.Session.Replica.GamePlaneFilters);
 
-        // 3. Dizziness: tg's three relative steps of Bob's client, sent as a view turn that comes back to rest.
+        // 3. Dizziness: Bob's own view sways by the time left (DV1436), nobody else's, and no chain of view offsets is sent.
         bobShakes.Clear();
-        Do(w, () => Waiting.NoSleep(bobMob.set_dizzy_if_lower(10 * SECONDS)));
+        Do(w, () => Waiting.NoSleep(bobMob.set_dizzy_if_lower(30 * SECONDS)));
         w.Run(3 * Second);
-        CameraShakeMessage sway = Assert.Single(bobShakes.Where(m => m.Steps.Count == 3).Take(1));
-        Assert.Equal(CameraShakeKind.Recoil, sway.Kind);
-        Assert.All(sway.Steps, s => Assert.Equal(3, s.Time));
-        Assert.Equal((0, 0), (sway.Steps[2].PixelX, sway.Steps[2].PixelY));
+        Assert.True(bob.Session.Replica.Own.Params.Sway > 100, "Bob's view sways");
+        Assert.Equal(0, alice.Session.Replica.Own.Params.Sway);
+        Assert.DoesNotContain(bobShakes, m => m.Steps.Count == 3);
         Assert.Equal(0, w.World.RuntimeErrorCount);
     }
 }

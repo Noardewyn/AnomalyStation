@@ -185,7 +185,8 @@ public static partial class LocomotionSeam
                 if (canMove && c.GateDir != MotionDir.None)
                     moveDir = c.GateDir;
             }
-            else if (canMove && wishDir != MotionDir.None && Dm.truthy(mob._listen_lookup?[COMSIG_MOB_CLIENT_PRE_MOVE]))
+            // DEVIATION(DV1436): an unsteady player's capsule weaves by its motion parameters instead of taking tg's turned steps
+            else if (canMove && wishDir != MotionDir.None && Dm.truthy(mob._listen_lookup?[COMSIG_MOB_CLIENT_PRE_MOVE]) && ViewEffects.StaggerOf(mob as mob_living) == 0)
             {
                 if (world.Tick >= c.TurnAgainTick || wishDir != c.TurnWish)
                 {

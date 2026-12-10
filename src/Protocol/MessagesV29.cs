@@ -16,6 +16,12 @@ public sealed partial class OwnBlock
     /// has no hud.
     /// </summary>
     public TableRef GamePlane { get; set; }
+
+    /// <summary>
+    /// Version 109: the running <c>animate()</c> chains of the game plane's filters (a drug's hue turning, its wave moving), each
+    /// track naming its filter by position (<see cref="AnimationTrack.Filter"/>); null for none. Sent with <see cref="GamePlane"/>.
+    /// </summary>
+    public EntityAnimation GamePlaneAnimation { get; set; }
 }
 
 public sealed partial class ReplicaWorld
@@ -26,4 +32,7 @@ public sealed partial class ReplicaWorld
     /// <summary>Version 29: the filters on the own game plane (the eye blur's blur), in tg's order; empty for none.</summary>
     public IReadOnlyList<FilterEntry> GamePlaneFilters
         => !GamePlane.IsNone && TryGetAppearance(GamePlane, out AppearanceEntry plane) && plane.Filters != null ? plane.Filters : Array.Empty<FilterEntry>();
+
+    /// <summary>Version 109: the running chains of the own game plane's filters; null for none.</summary>
+    public EntityAnimation GamePlaneAnimation { get; private set; }
 }

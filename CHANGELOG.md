@@ -9,6 +9,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Drug trips move: the mushroom's colours turn and shimmer, the waves drift; cannabis, the plain high and stimulants each get their own look.
+- Being drunk or concussed doubles the picture in a turning circle, poisoning tints the view a pulsing sick green.
+- Dizziness sways the first-person view (and the aim with it); a drunk or confused walk weaves and drags instead of snapping sideways.
+- Settings, Camera: Reduce screen effects weakens the double vision, waves and streaking edges.
+- Throwing up pours a visible stream from the mouth for everyone, and bows your own first-person view to the floor.
 - Settings, Audio: pick the sound output device and the microphone used for speech to text.
 - The aquarium, the bioelectricity generator, the roulette table and the navigation gigabeacon are 3D models; the fish swim inside the tank.
 - The lipid extractor drains a well fed occupant's nutrition into meat (an emag lowers its limits), and animals bleed their own blood.

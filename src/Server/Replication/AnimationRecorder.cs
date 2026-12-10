@@ -45,6 +45,7 @@ internal sealed class AnimationRecorder
         public int Loop = 1;
         public byte Filter; // 0: the atom's own vars; else the filter's position (version 26)
         public string FilterType;
+        public string FilterName; // the filter's name, by which its track follows it to a new position (Refiltered)
         public FilterVars FilterStart;
         public bool Parallel;
         public bool Overflow;
@@ -104,6 +105,7 @@ internal sealed class AnimationRecorder
                 {
                     Parallel = (flags & Parallel) != 0, Loop = loop < 0 ? 0 : (int)Math.Clamp(loop, 1, Limits.MaxAnimationLoop), Filter = filter,
                     FilterType = (subject as dm_filter)?.type,
+                    FilterName = NameOf(subject as dm_filter),
                 };
                 entry.Tracks.Add(_chain);
                 if (entry.Tracks.Count > Limits.MaxAnimationTracks)
@@ -123,6 +125,47 @@ internal sealed class AnimationRecorder
             AddFilterStep(_chain, arguments, before);
         else
             AddStep(_chain, subject, arguments, before);
+    }
+
+    private static string NameOf(dm_filter filter) => filter != null && filter.Has("name") ? filter.Get("name") as string : null;
+
+    /// <summary>
+    /// The filters list of <paramref name="movable"/> was assigned (inside the world). An assignment makes new filters, and tg's
+    /// <c>add_filter</c> assigns the whole list to add one, which BYOND plays the others' animations through; so each named filter's
+    /// track follows its filter to its new position, and the track of a filter that is gone ends.
+    /// </summary>
+    public void Refiltered(atom_movable movable)
+    {
+        if (movable == null || !_current.TryGetValue(movable.dm_id, out Entry entry))
+            return;
+        var list = movable.filters as DmList;
+        bool changed = false;
+        for (int i = entry.Tracks.Count - 1; i >= 0; i--)
+        {
+            Track t = entry.Tracks[i];
+            if (t.Filter == 0 || t.FilterName == null)
+                continue;
+            byte at = 0;
+            for (int p = 1; list != null && p <= list.Count && p <= Limits.MaxAppearanceFilters; p++)
+            {
+                if (list[(float)p] is not dm_filter f || !string.Equals(NameOf(f), t.FilterName, StringComparison.Ordinal)) continue;
+                at = (byte)p;
+                break;
+            }
+            if (at == t.Filter)
+                continue;
+            changed = true;
+            if (at == 0)
+            {
+                entry.Tracks.RemoveAt(i);
+                if (ReferenceEquals(_chain, t)) _chain = null;
+                continue;
+            }
+            t.Filter = at;
+            t.Built = null;
+        }
+        if (changed)
+            _changed.Add(movable.dm_id);
     }
 
     // The replicated movable a subject animates: itself, or a filter's owner with the filter's position in its filters list.

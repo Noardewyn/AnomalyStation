@@ -3732,3 +3732,16 @@ dashes for spaces, the case aside; tg's skin button sends `toggle-stat-panel`): 
 mob's and the mob's things' verbs, hidden ones included.
 
 Tests: `Integration/StatPanelGameplayTests`; core `Interface/StatPanelTests`.
+
+## 113. Version 109 (DV553, DV1436: the view filters' chains and the unsteady mob)
+
+The private block's game plane (section 38, flags bit 6) is followed by `[varuint reference tick R] [animation]` (section 18's animation,
+section 35.2's filter tracks): the running `animate()` chains of the plane's filters, each track naming its filter by position, its start
+tick counted back from R (the latest start among them); 0 tracks for none, and none with no plane. The block names the plane again whenever
+the chains change. The client plays them over the plane's filters at its render tick (`ViewBlur.Playing`), as a screen entry's.
+
+The own motion parameters' handhold flags byte (section 89) gains bit 16, the unsteady mob: `[byte stagger] [byte sway] [byte tremor]` after the
+view's turn, not all zero. `stagger` is `MotionParams.Stagger`, which the server's step and the client's prediction both apply to the walking
+capsule's wish (`MotionStep.Staggered`, by the input frame's number); `sway` and `tremor` move the own first-person view only (`CameraLayer`).
+
+Tests: `Integration/DrugTripGameplayTests`, `Integration/ImpairedViewGameplayTests`, `Integration/MedicineGameplayTests`.

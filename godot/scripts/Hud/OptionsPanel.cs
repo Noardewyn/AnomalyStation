@@ -74,6 +74,7 @@ public partial class OptionsPanel : PanelContainer
         camera.AddChild(Slider("Field of view", PlayOptions.MinFov, PlayOptions.MaxFov, 1, options.FovDegrees, v => options.FovDegrees = (float)v, " deg"));
         camera.AddChild(Check("Head bob", options.HeadBob, v => options.HeadBob = v));
         camera.AddChild(Check("Camera shake", options.CameraShake, v => options.CameraShake = v));
+        camera.AddChild(Check("Reduce screen effects (double vision, waves)", options.ReduceScreenEffects, v => options.ReduceScreenEffects = v));
         VBoxContainer views = Group(gameplay, "gameplay.zero_gravity", I18n.T("Zero gravity and third person"), false);
         views.AddChild(Level("Zero gravity: the eye floats", options.ZeroGBob, v => options.ZeroGBob = v));
         views.AddChild(Level("Zero gravity: the view leans into a glide", options.ZeroGRoll, v => options.ZeroGRoll = v));

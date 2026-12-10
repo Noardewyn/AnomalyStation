@@ -93,25 +93,9 @@ public partial class datum_status_effect_dizziness : datum_status_effect
         float y_diff = clamp(amplitude * cos(amount * time), -view_range, view_range);
         pixel_x_diff += x_diff;
         pixel_y_diff += y_diff;
-        // DEVIATION(DV106): the chain that follows is a view turn (the replicator sends it as the client's recoil kind)
-        owner.client.dm_camera_recoil = true;
-        // Brief explanation. We're basically snapping between different pixel_x/ys instantly, with delays between
-        // Doing this with relative changes. This way we don't override any existing pixel_x/y values
-        // We use EASE_OUT here for similar reasons, we want to act at the end of the delay, not at its start
-        // Relative animations are weird, so we do actually need this
-        // (tg passes the time 3 positionally; in the two calls without an object the shim would take it for the object, so all
-        // three name it: BYOND continues the chain with time 3)
-        animate(owner.client, Dm.named("pixel_x", x_diff), Dm.named("pixel_y", y_diff), Dm.named("time", 3), Dm.named("easing", Dm.bitor(JUMP_EASING, EASE_OUT)), Dm.named("flags", ANIMATION_RELATIVE));
-        delay += 0.3f * SECONDS; // This counts as a 0.3 second wait, so we need to shift the sine wave by that much
-
-        x_diff = amplitude * sin(next_amount * (time + delay));
-        y_diff = amplitude * cos(next_amount * (time + delay));
-        pixel_x_diff += x_diff;
-        pixel_y_diff += y_diff;
-        animate(Dm.named("pixel_x", x_diff), Dm.named("pixel_y", y_diff), Dm.named("time", 3), Dm.named("easing", Dm.bitor(JUMP_EASING, EASE_OUT)), Dm.named("flags", ANIMATION_RELATIVE));
-
-        // Now we reset back to our old pixel_x/y, since these animates are relative
-        animate(Dm.named("pixel_x", -pixel_x_diff), Dm.named("pixel_y", -pixel_y_diff), Dm.named("time", 3), Dm.named("easing", Dm.bitor(JUMP_EASING, EASE_OUT)), Dm.named("flags", ANIMATION_RELATIVE));
+        // DEVIATION(DV1436): tg snaps the client's pixel_x and pixel_y between three points each tick (:68-81); in first person the
+        // own view sways by the time left instead (MotionParams.Sway, ViewEffects.Unsteady), so the three animate() calls are not made.
+        _ = (pixel_x_diff, pixel_y_diff, x_diff, y_diff, delay, next_amount);
         return null;
     }
 }

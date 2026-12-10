@@ -102,6 +102,7 @@ public static partial class LocomotionSeam
     // The wind and the pull that carry this capsule now (DV357), added to its parameters.
     internal static MotionParams Carried(MotionParams parameters, Capsule c)
     {
+        parameters = ViewEffects.Unsteady(parameters, c.Mob as mob_living); // DEVIATION(DV1436)
         if (c.WindSpeed == 0 && c.PullSpeed == 0)
             return parameters;
         bool walks = WalksOnGrid(c);

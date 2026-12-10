@@ -155,6 +155,7 @@ public partial class GameScene
             if (ImGui.Button("All-access ID")) OnConsoleSubmitted("give " + who + " /obj/item/card/id/advanced/debug");
         }
 
+        DrawIntoxication(who);
         DrawStatusEffects(who);
 
         foreach ((string name, List<MobInfoRow> rows) in _mobInfo.Sections)
@@ -182,6 +183,51 @@ public partial class GameScene
     }
 
     // The owner (2026-10-30): tp goes to the player, tp to me brings the player here (tg's Jump To Mob and Get Mob).
+    // The states that change the first-person view and the walk, each as the dev command that causes it: a reagent into the blood
+    // (the slider's units), a status effect (the slider's seconds, a drunk's level) or toxin damage.
+    private static readonly (string Label, string Command, bool NewRow)[] Intoxications =
+    {
+        ("Mushroom", "reagent {0} /datum/reagent/drug/mushroomhallucinogen {1}", true),
+        ("Cannabis", "reagent {0} /datum/reagent/drug/cannabis {1}", false),
+        ("Space drugs", "reagent {0} /datum/reagent/drug/space_drugs {1}", false),
+        ("Blastoff", "reagent {0} /datum/reagent/drug/blastoff {1}", false),
+        ("SaturnX", "reagent {0} /datum/reagent/drug/saturnx {1}", false),
+        ("Meth", "reagent {0} /datum/reagent/drug/methamphetamine {1}", true),
+        ("Bath salts", "reagent {0} /datum/reagent/drug/bath_salts {1}", false),
+        ("Kronkaine", "reagent {0} /datum/reagent/drug/kronkaine {1}", false),
+        ("Pump-up", "reagent {0} /datum/reagent/drug/pumpup {1}", false),
+        ("Ethanol", "reagent {0} /datum/reagent/consumable/ethanol {1}", false),
+        ("Drunk (level)", "effect {0} add inebriated/drunk {1}", true),
+        ("Dizzy (s)", "effect {0} add dizziness {1}", false),
+        ("Confused (s)", "effect {0} add confusion {1}", false),
+        ("Jitter (s)", "effect {0} add jitter {1}", false),
+        ("Toxin damage", "damage {0} tox {1}", false),
+        ("Vomit now", "vomit {0}", false),
+    };
+
+    private static readonly string[] IntoxicationEffects = { "inebriated/drunk", "dizziness", "confusion", "jitter", "stoned", "drugginess" };
+
+    private float _intoxicationAmount = 30f;
+
+    private void DrawIntoxication(string who)
+    {
+        if (!ImGui.CollapsingHeader("Intoxication (view and walk)##intox"))
+            return;
+        ImGui.SetNextItemWidth(165 * _imgui.UiScale);
+        ImGui.SliderFloat("units, seconds or level##intox", ref _intoxicationAmount, 1f, 100f, "%.0f");
+        foreach ((string label, string command, bool newRow) in Intoxications)
+        {
+            if (!newRow) ImGui.SameLine();
+            if (ImGui.Button(label + "##intox"))
+                OnConsoleSubmitted(string.Format(CultureInfo.InvariantCulture, command, who, _intoxicationAmount.ToString("0", CultureInfo.InvariantCulture)));
+        }
+        if (ImGui.Button("Clear effects##intox"))
+            foreach (string effect in IntoxicationEffects)
+                OnConsoleSubmitted("effect " + who + " remove " + effect);
+        ImGui.SameLine();
+        ImGui.TextDisabled("reagents wear off; Full heal clears damage");
+    }
+
     private void DrawOnlinePlayers()
     {
         if (!ImGui.BeginTable("##online", 3, ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit)) return;

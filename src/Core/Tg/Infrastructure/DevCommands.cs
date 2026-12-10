@@ -124,6 +124,16 @@ public static class DevCommands
     /// <c>revive</c>: tg's admin rejuvenate, <c>revive(ADMIN_HEAL_ALL)</c> (admin/verbs/debug.dm:475: the heal of everything
     /// and the getting up at once), with godmode lifted around it (<see cref="WithoutGodmode"/>).
     /// </summary>
+    /// <summary><c>vomit WHO</c>: tg's <c>vomit()</c> with <c>MOB_VOMIT_FORCE</c>, so an empty stomach throws up too.</summary>
+    public static string Vomit(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (target is not mob_living_carbon carbon)
+            return Inv($"{Label(target)} is no carbon: it cannot throw up");
+        Waiting.Detach(carbon.vomit(vomit_flags: Dm.num(Dm.bitor(MOB_VOMIT_MESSAGE, MOB_VOMIT_FORCE))));
+        return Inv($"{Label(target)}: vomit()");
+    }
+
     public static string Revive(mob_living target)
     {
         ArgumentNullException.ThrowIfNull(target);
@@ -2230,7 +2240,7 @@ public static class DevCommands
             args.Add(ADMIN_TRAIT);
         else if (number.HasValue && firstParam is "duration" or "set_duration")
             args.Add(number.Value * SECONDS);
-        else if (number.HasValue && firstParam == "new_stacks")
+        else if (number.HasValue && firstParam is "new_stacks" or "drunk_value") // a drunk's N is its drunk value
             args.Add(number.Value);
         string ignored = number.HasValue && args.Count == 0 ? Inv($" (it takes no duration or stacks: {number.Value:0.##} ignored)") : string.Empty;
         // tg: code/datums/status_effects/_status_effect_helpers.dm:13 apply_status_effect(new_effect, ...)

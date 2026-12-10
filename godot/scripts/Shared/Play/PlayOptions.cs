@@ -1034,6 +1034,12 @@ public sealed class PlayOptions
     /// <summary>The camera shakes when shoved, knocked down or hurt (D70: off switch).</summary>
     public bool CameraShake { get; set; } = true;
 
+    /// <summary>
+    /// The picture effects of an impaired character that can sicken a player (the waves, the double vision, the streaking edges) are
+    /// drawn much weaker. The dizzy view's sway and the unsteady walk are not changed: they are the character's, not decoration.
+    /// </summary>
+    public bool ReduceScreenEffects { get; set; }
+
     /// <summary>M4c slice 7 (D70, DV41): the eye floats up and down while weightless, as tg's floating animation bobs the body (2 pixels, 2 seconds a cycle).</summary>
     public ZeroGLevel ZeroGBob { get; set; } = ZeroGLevel.On;
 
@@ -1715,6 +1721,7 @@ public sealed class PlayOptions
         sb.Append("orbit_min_distance=").Append(OrbitMinDistance.ToString("0.###", c)).Append('\n');
         sb.Append("orbit_max_distance=").Append(OrbitMaxDistance.ToString("0.###", c)).Append('\n');
         sb.Append("camera_shake=").Append(CameraShake ? "true" : "false").Append('\n');
+        sb.Append("reduce_screen_effects=").Append(ReduceScreenEffects ? "true" : "false").Append('\n');
         sb.Append("zero_g_bob=").Append(ZeroGLevelId(ZeroGBob)).Append('\n');
         sb.Append("zero_g_roll=").Append(ZeroGLevelId(ZeroGRoll)).Append('\n');
         sb.Append("colorblind=").Append(ColorblindId(Colorblind)).Append('\n');
@@ -1929,6 +1936,8 @@ public sealed class PlayOptions
                 return TryMetres(value, v => OrbitMaxDistance = v, out problem);
             case "camera_shake":
                 return TryBool(value, v => CameraShake = v, out problem);
+            case "reduce_screen_effects":
+                return TryBool(value, v => ReduceScreenEffects = v, out problem);
             case "zero_g_bob":
                 return TryZeroGLevel(value, v => ZeroGBob = v, out problem);
             case "zero_g_roll":

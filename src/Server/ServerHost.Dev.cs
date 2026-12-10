@@ -475,6 +475,7 @@ public sealed partial class ServerHost
             case DevVerb.FullHeal: return DevCommands.FullHeal(target);
             case DevVerb.Kill: return DevCommands.Kill(target);
             case DevVerb.Revive: return DevCommands.Revive(target);
+            case DevVerb.Vomit: return DevCommands.Vomit(target);
             case DevVerb.Knockdown: return DevCommands.Knockdown(target, dev.Number);
             case DevVerb.Stun: return DevCommands.Stun(target, dev.Number);
             case DevVerb.Blood: return DevCommands.Blood(target, dev.Number);

@@ -182,8 +182,79 @@ public sealed class CameraLayer
     /// <summary>D285: tg's dizziness wobble (DV106) is turning the view.</summary>
     public bool Recoiling => _recoiling;
 
-    /// <summary>D285: tg's dizziness wobble (a chain of more than a kick's two steps, DV106) is turning the view.</summary>
-    public bool Wobbling => _recoiling;
+    /// <summary>D285: the view is swaying (dizziness, DV1436) or a chain of view offsets is turning it (DV106).</summary>
+    public bool Wobbling => _recoiling || _swayNow > 0.02f;
+
+    /// <summary>
+    /// DV1436: how dizzy the own mob is, 0 to 1 (<c>MotionParams.Sway</c>): the view turns slowly to and fro, up and down, and rolls,
+    /// up to <see cref="SwayYawRadians"/>, <see cref="SwayPitchRadians"/> and <see cref="SwayRollRadians"/>. The turn is the view's
+    /// own, so a click and a shot go where the swaying view points. Not the shake switch's: it is the dizziness, not decoration.
+    /// </summary>
+    public float Sway { get; set; }
+
+    /// <summary>DV1436: how much the own mob jitters, 0 to 1 (<c>MotionParams.Tremor</c>): a fine fast tremble of the view, up to <see cref="TremorRadians"/>.</summary>
+    public float Tremor { get; set; }
+
+    public const float SwayYawRadians = 0.122f, SwayPitchRadians = 0.07f, SwayRollRadians = 0.061f, TremorRadians = 0.004f;
+
+    private float _swayNow, _tremorNow, _swayClock, _swayPitch, _swayYaw;
+
+    // DV1437: the bow of a mob throwing up: down fast, held, back up slower
+    public const float HeaveDownSeconds = 0.22f, HeaveHoldSeconds = 0.7f, HeaveUpSeconds = 0.6f, HeavePitchRadians = -1.15f;
+
+    private float _heaveClock = -1f, _heaveBy, _heavePitch;
+
+    /// <summary>
+    /// DV1437: the own mob throws up: the view bows to <see cref="HeavePitchRadians"/> (looking at the floor ahead) from
+    /// <paramref name="viewPitch"/> (the view's own pitch now, up positive), quickly but not at once, stays, and comes back.
+    /// </summary>
+    public void Heave(float viewPitch)
+    {
+        _heaveBy = Math.Min(0f, HeavePitchRadians - viewPitch);
+        _heaveClock = 0f;
+    }
+
+    private void AdvanceHeave(float dt)
+    {
+        if (_heaveClock < 0f)
+            return;
+        _heaveClock += dt;
+        float t = _heaveClock, k;
+        if (t < HeaveDownSeconds) k = t / HeaveDownSeconds;
+        else if (t < HeaveDownSeconds + HeaveHoldSeconds) k = 1f;
+        else if (t < HeaveDownSeconds + HeaveHoldSeconds + HeaveUpSeconds) k = 1f - (t - HeaveDownSeconds - HeaveHoldSeconds) / HeaveUpSeconds;
+        else
+        {
+            k = 0f;
+            _heaveClock = -1f;
+        }
+        _heavePitch = _heaveBy * k * k * (3f - 2f * k); // eased at both ends
+    }
+
+    /// <summary>The sway's and the tremor's turn of the view now: pitch up and yaw right, radians.</summary>
+    public (float Pitch, float Yaw) SwayTurn => (_swayPitch, _swayYaw);
+
+    // The sway and the tremor ease to their strengths, so neither starts nor stops with a jerk; returns the roll they add.
+    private float AdvanceSway(float dt)
+    {
+        _swayNow += (Math.Clamp(Sway, 0f, 1f) - _swayNow) * Math.Min(1f, dt * 1.5f);
+        _tremorNow += (Math.Clamp(Tremor, 0f, 1f) - _tremorNow) * Math.Min(1f, dt * 3f);
+        if (_swayNow < 0.001f && _tremorNow < 0.001f)
+        {
+            _swayPitch = _swayYaw = 0f;
+            return 0f;
+        }
+        _swayClock += dt;
+        if (_swayClock > 10000f)
+            _swayClock -= 10000f;
+        float t = _swayClock + _seed;
+        // two unrelated slow sines to each axis: the view never traces the same loop twice
+        _swayYaw = SwayYawRadians * _swayNow * (MathF.Sin(t * 0.83f) * 0.65f + MathF.Sin(t * 1.57f + 1.1f) * 0.35f)
+            + TremorRadians * _tremorNow * (MathF.Sin(t * 71f) * 0.6f + MathF.Sin(t * 43f + 1f) * 0.4f);
+        _swayPitch = SwayPitchRadians * _swayNow * (MathF.Sin(t * 1.13f + 2f) * 0.7f + MathF.Sin(t * 0.47f + 0.4f) * 0.3f)
+            + TremorRadians * _tremorNow * (MathF.Sin(t * 67f + 2f) * 0.6f + MathF.Sin(t * 39f + 0.5f) * 0.4f);
+        return SwayRollRadians * _swayNow * MathF.Sin(t * 0.61f + 3f);
+    }
 
     /// <summary>D285: the head bob's phase, radians (a step every pi), and how much it bobs (0 to 1; 0 with the head bob off): the held things bob with it.</summary>
     public float BobPhase => _phase * 2f * MathF.PI;
@@ -194,10 +265,10 @@ public sealed class CameraLayer
     public float Stride => _bobAmount * Math.Max(1f, _speed / BobFullSpeed);
 
     /// <summary>The view turn's pitch now, radians (up positive): the wobble's and the kick's punch.</summary>
-    public float TurnPitch => _recoilPitch + Kick.PunchUp;
+    public float TurnPitch => _recoilPitch + Kick.PunchUp + _swayPitch + _heavePitch;
 
     /// <summary>The view turn's yaw now, radians (right positive).</summary>
-    public float TurnYaw => _recoilYaw + Kick.PunchRight;
+    public float TurnYaw => _recoilYaw + Kick.PunchRight + _swayYaw;
 
     /// <summary>
     /// Version 34 (DV96): tg's <c>recoil_camera</c> path (mob_helpers.dm:212: the view pushed by <c>pixel_x</c>, <c>pixel_y</c> away from the
@@ -403,11 +474,13 @@ public sealed class CameraLayer
         // Version 34 (DV96): the wobble and the gun kick's punch (its eye shove, wider field of view and roll when heavy)
         AdvanceRecoil(dt);
         Kick.Advance(dt);
+        roll += AdvanceSway(dt); // DV1436: the dizzy view's sway and the jitter's tremble
+        AdvanceHeave(dt); // DV1437
 
         return new CameraOffsets(right, _eye + up, Kick.Forward, roll + Kick.Roll)
         {
-            PitchRadians = _recoilPitch + Kick.PunchUp,
-            YawRadians = _recoilYaw + Kick.PunchRight,
+            PitchRadians = _recoilPitch + Kick.PunchUp + _swayPitch + _heavePitch,
+            YawRadians = _recoilYaw + Kick.PunchRight + _swayYaw,
             FovDegrees = Kick.FovDegrees,
         };
     }

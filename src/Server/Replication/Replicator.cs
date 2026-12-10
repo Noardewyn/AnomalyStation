@@ -482,7 +482,7 @@ public sealed partial class Replicator : IReplicator
         {
             _animationScratch.Clear();
             foreach (long animatedId in _animations.Changed)
-                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId) && !IsHudImageChild(animatedId)) _animationScratch.Add(animatedId);
+                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId) && !IsHudImageChild(animatedId) && !IsLiveGamePlane(animatedId)) _animationScratch.Add(animatedId);
             foreach (long gone in _animationScratch)
             {
                 KeepTextChain(gone, tick);
@@ -2540,6 +2540,9 @@ public sealed partial class Replicator : IReplicator
     // Version 11: a screen object's chain is kept for the private blocks, which read it after the tick's entities (SessionState.Update).
     private bool IsLiveScreenObject(long id) => _registry.TryGet(id, out object o) && o is atom_movable_screen { gc_destroyed: null };
 
+    // Version 109: a hud's game plane master controller, whose filter chains its player's private block reads (Replicator.GamePlane.cs).
+    private bool IsLiveGamePlane(long id) => _registry.TryGet(id, out object o) && o is atom_movable_plane_master_controller_game { gc_destroyed: null };
+
     // ---- the hint sink (inside the world: it records ids and nothing else) ----
 
     // The appearance sink the replicator wraps (presentation-seam.md 5): tg's update_light() becomes LightChanged, a hint for the
@@ -2596,7 +2599,12 @@ public sealed partial class Replicator : IReplicator
             _next = next;
         }
 
-        public void Changed(object atom, AppearanceAspect aspect) => _next.Changed(atom, aspect);
+        public void Changed(object atom, AppearanceAspect aspect)
+        {
+            if (aspect == AppearanceAspect.Filters && atom is atom_movable movable && movable.dm_id != 0)
+                _owner._animations.Refiltered(movable); // a filter's running chain follows it to its new place in the list
+            _next.Changed(atom, aspect);
+        }
 
         public void Animate(object target, DmList arguments)
         {

@@ -505,6 +505,55 @@ public partial class EntityLayer : Node3D
     /// shortcut: an attack image is the own one when the player clicked its target within <see cref="AimedHitSeconds"/> and it starts
     /// within a tile of the own mob (the wire does not name the attacker); a neighbour hitting the same target in that second loses theirs.
     /// </summary>
+    /// <summary>The type of the server's mark of a mob throwing up (the core's <c>ViewEffects.VomitStream</c>).</summary>
+    public const string VomitType = "/atom/movable/flick_visual/vomit";
+
+    /// <summary>The mouth's height as a share of the eye's (a human's mouth is about three sprite rows under its eyes).</summary>
+    public const float MouthShare = 0.9f;
+
+    /// <summary>DV1437: the own mob threw up: the first-person view bows over the floor.</summary>
+    public event Action OwnVomited;
+
+    // DV1437: the stream of the mob `host` throwing up, in the mark's colour: from its mouth forward and down. In first person the own
+    // stream starts just under the eye, along the view.
+    private void PourVomit(long host, ReplicaEntity mark)
+    {
+        if (host == 0 || !_entries.TryGetValue(host, out Entry h) || !h.HasPose)
+            return;
+        Color colour = new(0.64f, 0.66f, 0.23f);
+        if (_tables.TryGetAppearance(mark.State.Appearance, out AppearanceEntry look) && look.Rgba != 0xFFFFFFFF)
+            colour = new Color(((look.Rgba >> 24) & 0xFF) / 255f, ((look.Rgba >> 16) & 0xFF) / 255f, ((look.Rgba >> 8) & 0xFF) / 255f);
+        bool own = host == _ownId;
+        byte dir = h.Entity.State.Dir; // BYOND: north 1, south 2, east 4, west 8
+        var forward = new Vector3((TileSpace.WorldX(1) - TileSpace.WorldX(0)) * (((dir & 4) != 0 ? 1 : 0) - ((dir & 8) != 0 ? 1 : 0)), 0f,
+            (TileSpace.WorldZ(1) - TileSpace.WorldZ(0)) * (((dir & 1) != 0 ? 1 : 0) - ((dir & 2) != 0 ? 1 : 0)));
+        forward = forward.LengthSquared() > 0.0001f ? forward.Normalized() : Vector3.Forward;
+        // the mouth is just under the eye the first-person camera would have in this body (BodyEyes: by the picture's height, so a
+        // monkey, a dwarf or a large creature pours from its own head), lower when it lies
+        bool lying = PostureBits.IsLying(h.Entity.State.Posture);
+        float pictureTop = !lying && TryGetPictureTop(host, out float top) ? top : 0f;
+        int heightCut = _replica != null ? BodyEyes.HeightCut(_replica, h.Entity.State.Appearance) : 0;
+        float eye = BodyEyes.For(h.Entity.TypePath, pictureTop, true, heightCut) ?? CameraLayer.StandingEye;
+        if (lying)
+            eye = BodyEyes.Lying(eye);
+        Vector3 mouth = h.Node.GlobalPosition + Vector3.Up * (eye * MouthShare) + forward * Math.Min(0.18f, eye * 0.15f);
+        bool ownView = false;
+        if (own && _hideOwn && GetViewport()?.GetCamera3D() is Camera3D camera)
+        {
+            Vector3 ahead = -camera.GlobalBasis.Z;
+            ahead.Y = 0f;
+            if (ahead.LengthSquared() > 0.0001f)
+                forward = ahead.Normalized();
+            // the view bows to look steeply at the floor (CameraLayer.HeavePitchRadians), so a point ahead of the eye ends up above the
+            // view's middle; the stream starts almost straight under the eye, which is below the middle of the bowed view
+            mouth = camera.GlobalPosition + Vector3.Down * 0.4f + forward * 0.05f;
+            ownView = true;
+        }
+        Render.HitBurst.Stream(this, mouth, (ownView ? forward * 0.5f + Vector3.Down * 0.5f : forward * 0.75f + Vector3.Down * 0.25f).Normalized(), colour);
+        if (own && _hideOwn) // the first person only: a third-person camera stays where it is
+            OwnVomited?.Invoke();
+    }
+
     private bool IsOwnAttack(long target, Vector3 start, double now)
         => target != 0 && _aimedMelee.TryGetValue(target, out var clicked) && now - clicked.At <= AimedHitSeconds
             && _entries.TryGetValue(_ownId, out Entry own) && new Vector2(own.Node.Position.X - start.X, own.Node.Position.Z - start.Z).Length() < TileSpace.TileSize;
@@ -1333,6 +1382,17 @@ public partial class EntityLayer : Node3D
                         e.Billboard.Position -= new Vector3(0f, Math.Min(over, look.PixelZ * m), 0f);
                 }
                 e.Node.Visible = drawn;
+                continue;
+            }
+            // DV1437: the mark of a mob throwing up is no picture: a stream pours from the mob's mouth once
+            if (v.TypePath == VomitType)
+            {
+                e.Node.Visible = false;
+                if (!e.Poured)
+                {
+                    e.Poured = true;
+                    PourVomit(host, v);
+                }
                 continue;
             }
             // A thing a model draws with this overlay as a variant of it (a button's success light): the model shows it, not a picture of its own.
@@ -2620,6 +2680,7 @@ public partial class EntityLayer : Node3D
         public WalkSway Walk;
         public bool MeleeVisual;
         public double MeleeStart = -1;
+        public bool Poured; // DV1437: this vomit mark's stream has started
         public Vector3 AimOffset;
         public Vector3? PointSpot; // DV232: the arrow's aimed point (from the followed thing when PointFollow is set)
         public long PointFollow;

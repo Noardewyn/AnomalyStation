@@ -575,7 +575,7 @@ public static partial class Codec
     private const int OwnFlagImages = 8; // version 4: the private images
     private const int OwnFlagsAll = 255; // version 22: OwnFlagLayer (16), Codec.V22.cs; version 23: OwnFlagBody (32), Codec.V23.cs; version 29: OwnFlagGamePlane (64), Codec.V29.cs; version 31: OwnFlagVision (128), Codec.V31.cs
 
-    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10 + 3; // version 101: the pulled world id and the view's turn
+    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10 + 3 + 3; // version 101: the pulled world id and the view's turn; version 109: the unsteady mob's three bytes
     private const int MaxAppearanceFixedBytes = 5 + 5 + 5 + 1 + 4 + 80 + 1 + 4 + 5 + 10 + 10 + 24 + 5 + 1 + 5 + 5 + 5 + 5 + 5 + 5 + 5;
     private const int MaxScreenEntryFixedBytes = 10 + 5 + 5 + 1;
 
@@ -602,7 +602,7 @@ public static partial class Codec
         size += MaxImagesSize(own);
         size += MaxLayerSize(own);
         size += MaxBodyBytes;
-        size += MaxGamePlaneBytes;
+        size += MaxGamePlaneBytes(own);
         size += MaxVisionBytes;
         return size;
     }
@@ -833,7 +833,9 @@ public static partial class Codec
         w.WriteByte(parameters.PassesFlaps ? (byte)1 : (byte)0); // version 73 (DV360)
         // version 89 (DV534): the handhold flags; version 101: bit 4, what the mob pulls, [varuint world id] after the byte
         // version 101 (DV703): bit 8, Turn around's ask to turn the view, [byte number][u16 yaw] after the pulled world id
-        w.WriteByte((byte)((parameters.HaltsAtHandhold ? 1 : 0) | (parameters.SteersByHandhold ? 2 : 0) | (parameters.Pulling != 0 ? 4 : 0) | (parameters.TurnSeq != 0 ? 8 : 0)));
+        // version 109 (DV1436): bit 16, the unsteady mob, [byte stagger][byte sway][byte tremor] after the view's turn
+        bool unsteady = parameters.Stagger != 0 || parameters.Sway != 0 || parameters.Tremor != 0;
+        w.WriteByte((byte)((parameters.HaltsAtHandhold ? 1 : 0) | (parameters.SteersByHandhold ? 2 : 0) | (parameters.Pulling != 0 ? 4 : 0) | (parameters.TurnSeq != 0 ? 8 : 0) | (unsteady ? 16 : 0)));
         if (parameters.Pulling != 0)
         {
             if (parameters.Pulling < 0)
@@ -844,6 +846,12 @@ public static partial class Codec
         {
             w.WriteByte(parameters.TurnSeq);
             w.WriteUInt16(parameters.TurnYaw);
+        }
+        if (unsteady)
+        {
+            w.WriteByte(parameters.Stagger);
+            w.WriteByte(parameters.Sway);
+            w.WriteByte(parameters.Tremor);
         }
     }
 
@@ -935,8 +943,8 @@ public static partial class Codec
         if (passesFlaps > 1)
             throw Bad("the own flaps flag is not 0 or 1");
         byte handhold = r.ReadByte(); // version 89 (DV534); version 101: bit 4, the pulled thing, and bit 8, the view's turn
-        if (handhold > 15)
-            throw Bad("the own handhold flags have bits other than 1, 2, 4 and 8");
+        if (handhold > 31)
+            throw Bad("the own handhold flags have bits other than 1, 2, 4, 8 and 16");
         long pulling = (handhold & 4) != 0 ? ReadNonNegativeLong(ref r, "the pulled world id") : 0;
         if ((handhold & 4) != 0 && pulling == 0)
             throw Bad("the own motion flags a pull of world id 0");
@@ -949,10 +957,20 @@ public static partial class Codec
             if (turnSeq == 0)
                 throw Bad("the own motion flags a view turn numbered 0");
         }
+        byte stagger = 0, sway = 0, tremor = 0; // version 109 (DV1436)
+        if ((handhold & 16) != 0)
+        {
+            stagger = r.ReadByte();
+            sway = r.ReadByte();
+            tremor = r.ReadByte();
+            if (stagger == 0 && sway == 0 && tremor == 0)
+                throw Bad("the own motion flags an unsteady mob that is steady");
+        }
         parameters = parameters with
         {
             Wind = wind, PullX = pullX, PullY = pullY, PullSpeed = (short)pullSpeed, PassesFlaps = passesFlaps == 1,
             HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0, Pulling = pulling, TurnSeq = turnSeq, TurnYaw = turnYaw,
+            Stagger = stagger, Sway = sway, Tremor = tremor,
         };
         CheckParams(parameters);
     }

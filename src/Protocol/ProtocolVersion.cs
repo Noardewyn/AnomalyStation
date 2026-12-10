@@ -249,7 +249,10 @@ public static class ProtocolVersion
     /// Version 108 (docs/ai/specs/protocol.md section 112): tg's stat panel, the window <see cref="Limits.StatPanelUiWindow"/> with the
     /// interface <see cref="Limits.StatPanelUiInterface"/> (tgui's pooled windows stop below it); its tab changes are acts on it, and an
     /// <see cref="ActionKind.Verb"/> whose text is no path is BYOND's command by name (a verb tab's click).
-    public const ushort Current = 108;
+    /// Version 109 (docs/ai/specs/protocol.md section 113; MessagesV29.cs): the game plane's filter chains
+    /// (<see cref="OwnBlock.GamePlaneAnimation"/>), so tg's <c>animate()</c> of a view filter plays in the client: a drug's hue turns
+    /// and its wave moves.
+    public const ushort Current = 109;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

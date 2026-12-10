@@ -44,13 +44,19 @@ public partial class ViewBlurLayer : CanvasLayer
     /// <summary>The radial blur's size drawn now (gaps RG3), 0 for none.</summary>
     public float RadialSize { get; private set; }
 
-    /// <summary>Follows the game plane of <paramref name="replica"/> (null: none).</summary>
-    public void Update(ReplicaWorld replica)
+    /// <summary>The double vision's copies drawn now (DV1435): their offset from the true picture, screen pixels; zero for none.</summary>
+    public Vector2 Ghost { get; private set; }
+
+    /// <summary>The "reduce screen effects" option: the waves, the double vision and the radial blur are drawn weaker.</summary>
+    public bool Reduced { get; set; }
+
+    /// <summary>Follows the game plane of <paramref name="replica"/> (null: none), its filters' chains played at <paramref name="renderTick"/>.</summary>
+    public void Update(ReplicaWorld replica, double renderTick)
     {
         if (_rect == null)
             return;
         float height = GetViewport()?.GetVisibleRect().Size.Y ?? 0f;
-        IReadOnlyList<FilterEntry> filters = replica?.GamePlaneFilters;
+        IReadOnlyList<FilterEntry> filters = ViewBlur.Playing(replica, renderTick);
         float sigma = ViewBlur.Sigma(filters, height);
         Sigma = sigma;
         // protocol version 31 (DV81): the game plane's colour matrices (tg's client colours: the mesons' light green) tint the view as
@@ -59,10 +65,14 @@ public partial class ViewBlurLayer : CanvasLayer
         IReadOnlyList<(float[] Matrix, byte Space)> steps = ViewBlur.ColorSteps(filters);
         IReadOnlyList<ViewBlur.ViewWave> waves = ViewBlur.Waves(filters, height);
         (float radialSize, float radialX, float radialY, float radialOffset) = ViewBlur.Radial(filters, height);
+        (float ghostX, float ghostY) = ViewBlur.Ghost(filters, height);
+        float share = Reduced ? ViewBlur.ReducedShare : 1f;
+        radialSize *= share;
         Steps = steps;
         Waves = waves;
         RadialSize = radialSize;
-        _rect.Visible = sigma > 0f || steps.Count > 0 || waves.Count > 0 || radialSize > 0f;
+        Ghost = new Vector2(ghostX, ghostY) * share;
+        _rect.Visible = sigma > 0f || steps.Count > 0 || waves.Count > 0 || radialSize > 0f || Ghost.LengthSquared() > 0.01f;
         if (!_rect.Visible)
             return;
         _material.SetShaderParameter("sigma", sigma);
@@ -85,7 +95,7 @@ public partial class ViewBlurLayer : CanvasLayer
         for (int i = 0; i < waves.Count; i++)
         {
             ViewBlur.ViewWave w = waves[i];
-            waveA[i] = new Vector4(w.DirX, w.DirY, w.Period, w.Amplitude);
+            waveA[i] = new Vector4(w.DirX, w.DirY, w.Period, w.Amplitude * share);
             waveB[i] = new Vector4(w.Phase, w.Sideways ? 1f : 0f, 0f, 0f);
         }
         _material.SetShaderParameter("wave_count", waves.Count);
@@ -94,5 +104,6 @@ public partial class ViewBlurLayer : CanvasLayer
         _material.SetShaderParameter("radial_size", radialSize);
         _material.SetShaderParameter("radial_centre", new Vector2(radialX, radialY));
         _material.SetShaderParameter("radial_offset", radialOffset);
+        _material.SetShaderParameter("ghost", Ghost);
     }
 }

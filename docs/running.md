@@ -131,6 +131,7 @@ turf WHO faces, or on the turf at those map coordinates.
 | `damage WHO brute\|burn\|tox\|oxy N [ZONE]` | damage (zones: `head`, `chest`, `l_arm`, `r_arm`, `l_leg`, `r_leg`) |
 | `heal WHO [type]`, `fullheal WHO` | heal one damage type or all four; tg's full heal |
 | `kill WHO`, `revive WHO` | death; revival |
+| `vomit WHO` | makes WHO throw up at once (tg's `vomit()`, forced) |
 | `knockdown WHO S`, `stun WHO S` | knockdown or stun for S seconds |
 | `bleed WHO ZONE STACKS`, `blood WHO ML` | bleeding on a body part; the blood volume |
 | `analyze WHO` | tg's health scan, to you |

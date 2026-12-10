@@ -461,6 +461,7 @@ public sealed partial class ReplicaWorld
             if (block.GamePlaneChanged && !block.GamePlane.IsNone && !TryGetAppearance(block.GamePlane, out _))
                 throw Bad("the game plane names an appearance outside its table");
             GamePlane = block.GamePlaneChanged ? block.GamePlane : TableRef.None;
+            GamePlaneAnimation = block.GamePlaneChanged ? block.GamePlaneAnimation : null; // version 109
         }
         if (block.VisionChanged || isSnapshot) // version 31: a Snapshot's block names the vision or the mob sees as a person does
             OwnVision = block.VisionChanged ? block.Vision : VisionState.Normal;

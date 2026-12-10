@@ -80,11 +80,25 @@ public static class ViewBlur
         return m;
     }
 
+    /// <summary>
+    /// Protocol version 109: the own game plane's filters as their running <c>animate()</c> chains show them at
+    /// <paramref name="renderTick"/> (tg turns a drug's hue and moves its wave by animating the plane's filters); the filters as they
+    /// stand when no chain runs.
+    /// </summary>
+    public static IReadOnlyList<FilterEntry> Playing(ReplicaWorld replica, double renderTick)
+    {
+        IReadOnlyList<FilterEntry> filters = replica?.GamePlaneFilters ?? Array.Empty<FilterEntry>();
+        if (filters.Count == 0 || double.IsNaN(renderTick))
+            return filters;
+        return Icons.FilterPlayback.TryEvaluate(replica.GamePlaneAnimation, renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, filters, TableRef.None, out List<FilterEntry> shown)
+            ? shown : filters;
+    }
+
     /// <summary>The most colour steps the view draws (Render/ViewBlurLayer, shaders/view_blur.gdshader).</summary>
-    public const int MaxColorSteps = 4;
+    public const int MaxColorSteps = 6;
 
     /// <summary>The most waves the view draws.</summary>
-    public const int MaxWaves = 2;
+    public const int MaxWaves = 4;
 
     /// <summary>
     /// Gaps RG3 (the drugs' trips): the game plane's colour filters in tg's order as the view draws them, each a 4 x 5 matrix and the
@@ -164,6 +178,33 @@ public static class ViewBlur
         }
         return waves;
     }
+
+    /// <summary>
+    /// DV1435 (double vision): the game plane's motion blurs (BYOND "motion_blur": a blur along x, y) as the view draws them, a copy
+    /// of the picture that far to each side of the true one, in screen pixels (x right, y up), scaled from BYOND's 480-pixel-high
+    /// view; several add. A blur that would only smear reads as nothing in first person; a doubled picture reads as what it is.
+    /// </summary>
+    public static (float X, float Y) Ghost(IReadOnlyList<FilterEntry> filters, float viewHeight)
+    {
+        float x = 0f, y = 0f;
+        if (filters == null || !(viewHeight > 0))
+            return (0f, 0f);
+        float scale = viewHeight / ByondViewPixels;
+        foreach (FilterEntry f in filters)
+        {
+            if (f == null || f.Kind != FilterKind.MotionBlur)
+                continue;
+            x += f.X * scale;
+            y += f.Y * scale;
+        }
+        return (x, y);
+    }
+
+    /// <summary>
+    /// How much the picture effects that can sicken a player are drawn with the "reduce screen effects" option on: the waves'
+    /// amplitude, the double vision's reach and the radial blur's size times this. Colours and the plain blur are as they are.
+    /// </summary>
+    public const float ReducedShare = 0.3f;
 
     /// <summary>How far a point of the view, <paramref name="x"/> right and <paramref name="y"/> up from its centre in screen pixels,
     /// reads its colour from: the shader's sum of the waves' pushes.</summary>

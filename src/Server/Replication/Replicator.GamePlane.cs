@@ -15,6 +15,7 @@ public sealed partial class Replicator
     {
         private TableRef _gamePlaneSent;
         private long _gamePlaneId;
+        private EntityAnimation _gamePlaneAnimation; // version 109: the chains of the plane's filters as last sent
 
         private void UpdateGamePlane(Replicator owner, client player, long tick, bool full)
         {
@@ -25,16 +26,29 @@ public sealed partial class Replicator
                 long id = plane.dm_id;
                 bool look = full || id != _gamePlaneId || owner._appearanceHinted.Contains(id) || (_sweepPeriod > 0 && (tick + id) % _sweepPeriod == 0);
                 current = look ? InternPlane(plane) : _gamePlaneSent;
+                if (id != _gamePlaneId)
+                    _gamePlaneAnimation = null;
                 _gamePlaneId = id;
             }
             else
             {
                 _gamePlaneId = 0;
             }
+            // Version 109: the chains tg's animate() runs on the plane's filters (a drug's hue cycle, its wave's offset), as a screen
+            // object's; a plane with no filters left has none.
+            EntityAnimation animation = null;
+            bool animated = false;
+            if (plane != null)
+                animated = owner._animations.TryTake(plane.dm_id, tick, _gamePlaneAnimation, out animation);
+            if (current.IsNone)
+                animation = null;
+            animated |= !Equals(animation, _gamePlaneAnimation);
             OwnBlock block = Block;
-            block.GamePlaneChanged = full ? !current.IsNone : current != _gamePlaneSent;
+            block.GamePlaneChanged = full ? !current.IsNone : current != _gamePlaneSent || animated;
             block.GamePlane = current;
+            block.GamePlaneAnimation = animation;
             _gamePlaneSent = current;
+            _gamePlaneAnimation = animation;
         }
 
         private TableRef InternPlane(atom_movable plane)

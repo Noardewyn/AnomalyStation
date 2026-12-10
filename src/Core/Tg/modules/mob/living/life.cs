@@ -70,6 +70,8 @@ public partial class mob_living : mob
         if (QDELETED(this)) // signal handlers such as diseases could delete the mob
             return null;
 
+        ViewEffects.Refresh(this); // DEVIATION(DV1435): the first-person looks of the mob's state
+
         if (!HAS_TRAIT(this, TRAIT_STASIS))
         {
             if (stat != DEAD)

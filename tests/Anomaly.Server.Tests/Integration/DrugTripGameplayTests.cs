@@ -43,10 +43,23 @@ public class DrugTripGameplayTests(ITestOutputHelper output)
         Assert.Single(ViewBlur.Waves(filters, 1080));
         Assert.Null(ViewBlur.ColorMatrix(filters)); // no RGB tint: the hue turn is not a red screen
         Assert.Empty(alice.Session.Replica.GamePlaneFilters);
+        // the hue turns and the wave moves: tg's animate() chains of the two filters play in the client
+        ReplicaWorld replica = bob.Session.Replica;
+        Assert.NotNull(replica.GamePlaneAnimation);
+        Assert.Equal(2, replica.GamePlaneAnimation.Tracks.Select(t => t.Filter).Distinct().Count());
+        long tick = replica.Tick;
+        (float r1, float g1, float b1) = ViewBlur.ApplySteps(ViewBlur.ColorSteps(ViewBlur.Playing(replica, tick + 2 * Second)), 0.8f, 0.2f, 0.2f);
+        (float r2, float g2, float b2) = ViewBlur.ApplySteps(ViewBlur.ColorSteps(ViewBlur.Playing(replica, tick + 6 * Second)), 0.8f, 0.2f, 0.2f);
+        output.WriteLine($"red through the trip: {r1}, {g1}, {b1} then {r2}, {g2}, {b2}");
+        Assert.True(MathF.Abs(r1 - r2) + MathF.Abs(g1 - g2) + MathF.Abs(b1 - b2) > 0.3f, "the hue turns with time");
+        float phase1 = ViewBlur.Waves(ViewBlur.Playing(replica, tick + 2 * Second), 1080)[0].Phase;
+        float phase2 = ViewBlur.Waves(ViewBlur.Playing(replica, tick + 6 * Second), 1080)[0].Phase;
+        Assert.NotEqual(phase1, phase2);
 
         Do(w, () => Waiting.NoSleep(((datum_reagents)bobMob.reagents).clear_reagents()));
         w.Run(Second);
         Assert.Empty(bob.Session.Replica.GamePlaneFilters);
+        Assert.Null(bob.Session.Replica.GamePlaneAnimation);
 
         alice.Session.DevCommand("reagent Bob /datum/reagent/drug/blastoff 10");
         w.Run(3 * Second);

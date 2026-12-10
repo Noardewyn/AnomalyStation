@@ -269,6 +269,56 @@ public static class MotionStep
     /// </summary>
     public static void Step(ref MotionState state, in MotionInput input, in MotionParams parameters, ICollisionView view, MotionEvents events, long selfId)
     {
+        if (parameters.Stagger != 0 && state.Driver == MotionDriver.Grounded && (input.MoveX != 0 || input.MoveY != 0))
+        {
+            MotionInput unsteady = Staggered(in input, parameters.Stagger);
+            StepSteady(ref state, in unsteady, in parameters, view, events, selfId);
+            return;
+        }
+        StepSteady(ref state, in input, in parameters, view, events, selfId);
+    }
+
+    // A sine of a phase of 1024 to the turn, in 65536ths, by a parabola to each half (integers only: the determinism rule).
+    private static int Wave(uint phase)
+    {
+        int half = (int)(phase & 511);
+        int value = half * (512 - half); // 0 to 65536
+        return (phase & 512) == 0 ? value : -value;
+    }
+
+    /// <summary>
+    /// DV1436: the frame an unsteady mob walks by: the wish of <paramref name="input"/> swung to either side (up to about 35 degrees at
+    /// <paramref name="stagger"/> 255) and slowed (down to about half) in slow waves of the frame's number, so the walk weaves and
+    /// drags; the facing is the frame's. The frame's number is the wave's clock, so the server's step and the client's prediction of
+    /// the same frame agree.
+    /// </summary>
+    public static MotionInput Staggered(in MotionInput input, byte stagger)
+    {
+        if (stagger == 0 || (input.MoveX == 0 && input.MoveY == 0))
+            return input;
+        uint seq = input.Seq;
+        long swing = ((long)Wave(seq * 7) * 5 + (long)Wave(seq * 18 + 300) * 3) / 8; // 65536ths: about 7 and 3 seconds a turn
+        long side = swing * stagger * 179 / 255 / 256; // the sideways share of the wish, 65536ths (0.7 at the most)
+        long x = input.MoveX * 65536L - input.MoveY * side;
+        long y = input.MoveY * 65536L + input.MoveX * side;
+        long drag = 65536L - (65536L + Wave(seq * 11 + 500)) / 2 * stagger * 115 / 255 / 256; // the speed's share, 65536ths (0.55 to 1)
+        x = x / 65536 * drag / 65536;
+        y = y / 65536 * drag / 65536;
+        long longest = Math.Max(Math.Abs(x), Math.Abs(y));
+        if (longest > MotionInput.MaxMove)
+        {
+            x = x * MotionInput.MaxMove / longest;
+            y = y * MotionInput.MaxMove / longest;
+        }
+        if (x == 0 && y == 0)
+            x = input.MoveX > 0 ? 1 : input.MoveX < 0 ? -1 : 0; // a wish is never slowed to none
+        if (x == 0 && y == 0)
+            y = input.MoveY > 0 ? 1 : -1;
+        return input with { MoveX = (sbyte)x, MoveY = (sbyte)y };
+    }
+
+    private static void StepSteady(ref MotionState state, in MotionInput input, in MotionParams parameters, ICollisionView view, MotionEvents events, long selfId)
+    {
         ArgumentNullException.ThrowIfNull(view);
         if (state.PressTimer > 0)
             state.PressTimer--;

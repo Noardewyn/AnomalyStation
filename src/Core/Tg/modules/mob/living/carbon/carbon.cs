@@ -413,6 +413,7 @@ public partial class mob_living_carbon : mob_living
             await Knockdown(8 * SECONDS);
 
         playsound(this, Dm.resource("sound/effects/splat.ogg"), 50, TRUE); // tg: code/modules/mob/living/carbon/carbon.dm:349
+        ViewEffects.VomitStream(this, vomit_type, Dm.truthy(blood)); // DEVIATION(DV1437): the stream the client pours from the mouth
 
         object need_mob_update = FALSE;
         turf location = get_turf(this);

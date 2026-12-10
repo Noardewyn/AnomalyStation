@@ -246,6 +246,7 @@ public partial class GameScene : Node3D
         ClientArgs args = app.Args;
         _entities.Bind(_feed, textures, _map);
         _entities.Rest = _map.TryRest; // things at rest lie on shelves and table tops (docs/ai/specs/models.md)
+        _entities.OwnVomited += () => _session?.Camera.Heave(_rig.Pitch); // DV1437: the view bows as the own mob throws up
         _entities.LieOn = _map.TryLieOn; // DV127: bodies lie on beds, stretchers and tables
         _entities.StandOn = _map.TryStandOn; // D239: climbers stand on tables and crates
         _entities.RampOn = _map.TryRampOn; // D325: things on the stairs are drawn up the flight (DV370)
@@ -922,7 +923,8 @@ public partial class GameScene : Node3D
         bool limp = hasOwn && !ghost && PostureBits.IsLimp(posture);
         // D285: the held things are the own first person's: not a ghost's, nor while seeing through other eyes, lying limp or looking down a scope
         _handsShown = _rig.Mode == CameraMode.FirstPerson && hasOwn && !ghost && !observing && !limp && _scopeZoom < 1.01f;
-        _viewBlur.Update(corpse ? null : _feed.Replica);
+        _viewBlur.Reduced = _options.ReduceScreenEffects;
+        _viewBlur.Update(corpse ? null : _feed.Replica, _session.RenderTick);
         _mesonLayer.Update(_feed.Replica, pose.X, pose.Y, (int)pose.Z, hasOwn && ObserverVision.Mesons(vision, ghost, posture), delta);
         // DV900: the echolocation's view: black but for the pale outlines of what the echo reaches round the eye
         if (EditorOn || !hasOwn)

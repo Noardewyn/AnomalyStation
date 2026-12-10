@@ -15,6 +15,9 @@ namespace Anomaly.Client;
 /// <param name="Point">Where the ray met it.</param>
 public readonly record struct EntityPick(long EntityId, float Distance, Vector3 Point);
 
+/// <summary>A drawn picture for the anatomical focus (<see cref="EntityLayer.FocusOf"/>): its billboard, the picture shown and the zone of each of its pixels (null: no body-part map).</summary>
+public sealed record FocusPicture(Billboard Board, ComposedRaster Picture, AimZone[] Zones);
+
 /// <summary>
 /// One node per replicated entity (D104). A mob or an item with an appearance is a <see cref="Billboard"/>: tg's own picture composed from its
 /// appearance (<see cref="AppearanceTextures"/>), a Y-axis billboard whose frame is chosen by the angle between the viewer and the mob's facing
@@ -2237,6 +2240,29 @@ public partial class EntityLayer : Node3D
         return e.Mask;
     }
 
+    /// <summary>
+    /// ui-overhaul.md section 20 (anatomical focus): the drawn picture of entity <paramref name="id"/> and the body zone of each of its pixels, as it is
+    /// drawn now (<see cref="BodyZoneAim.PictureZones"/>). Zones is null for a drawn thing with no body-part map (a simple mob, a silicon, a
+    /// xenomorph); null overall for a thing not drawn as a picture.
+    /// </summary>
+    public FocusPicture FocusOf(long id)
+    {
+        if (Textures == null || _tables == null || !_entries.TryGetValue(id, out Entry e) || e.Billboard == null || !e.Billboard.Visible)
+            return null;
+        ComposedRaster raster = e.Billboard.Raster;
+        if (raster == null)
+            return null;
+        if (ZoneMapOf(e) == null)
+            return new FocusPicture(e.Billboard, raster, null);
+        TableRef look = e.Entity.State.Appearance;
+        if (!ReferenceEquals(raster, e.FocusRaster) || look != e.FocusLook || e.DrawnDir != e.FocusDir)
+        {
+            e.FocusZones = BodyZoneAim.PictureZones(_tables, Textures.Compositor, look, raster, e.ZoneMap);
+            (e.FocusRaster, e.FocusLook, e.FocusDir) = (raster, look, e.DrawnDir);
+        }
+        return new FocusPicture(e.Billboard, raster, e.FocusZones);
+    }
+
     // Package T, slice T4a: the zone map of a mob's drawn frame (BodyZoneAim.ZoneMap: the zone of each pixel, the eyes, mouth and groin included; null: no
     // body parts) and the hit mask made from it, made again only when the picture, the appearance or the frame changed.
     private BodyZoneMap ZoneMapOf(Entry e)
@@ -2595,6 +2621,10 @@ public partial class EntityLayer : Node3D
         public ComposedRaster MaskRaster;
         public TableRef MaskLook;
         public byte MaskDir;
+        public AimZone[] FocusZones; // FocusOf's cache: the zone of each pixel of FocusRaster, made for FocusLook in FocusDir
+        public ComposedRaster FocusRaster;
+        public TableRef FocusLook;
+        public byte FocusDir;
         public bool HitSeen;
         public double HitStart = double.NegativeInfinity;
         public WalkSway Walk;

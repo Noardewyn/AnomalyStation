@@ -573,6 +573,8 @@ public partial class GameScene
             _highlight.Show(dragOver, dragShape, camera.GlobalTransform.Basis, now);
         else
             _highlight.Show(default, null, Basis.Identity, now);
+        // ui-overhaul.md section 20: the anatomical focus, held over a mob, shows its body zones (GameScene.AnatomicalFocus.cs)
+        UpdateAnatomicalFocus(camera, aiming, _hit);
         // slice 4B-2: a drag of an inventory item ends, nothing sent, once a message took the item from where it was pressed (gone, moved, its
         // storage gone); while it goes on, the cell under the pointer has a light rim
         if (_drag.Pressed && _dragFrom.Item != 0 && !InventoryRules.DragHolds(_dragFrom, _hudLayer.PlaceOf(_drag.Source)))

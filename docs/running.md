@@ -80,6 +80,7 @@ for 1 to 6.
 | Ctrl+left click / H or Delete | pull what is under the crosshair (or the pointer in cursor mode) / stop pulling (also the HUD's pull button) |
 | T / , / ; / Shift+' / [ / Y | say / whisper / radio / me (an emote) / OOC / the emote wheel |
 | hold J / hold Caps Lock | pet commands (hover a friendly pet) / the deathmatch scoreboard |
+| hold V | anatomical focus: the mob under the crosshair (within 15 m) shows its body zones on its picture, each named beside it; the zone under the crosshair is outlined. Selects nothing. Not in cursor mode; the SS14 faithful preset gives V to the backpack, so the focus has no key there |
 | ` (backtick) | the dev console (the commands below) |
 | F1 / F2 / F3 / F4 | camera (first person, free fly, orbit) / ceiling / debug HUD / names |
 | Shift+F4 / F11 | hide the interface / fullscreen |

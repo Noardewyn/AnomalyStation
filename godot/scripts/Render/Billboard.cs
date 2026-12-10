@@ -362,7 +362,46 @@ public partial class Billboard : Node3D
             _instance.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
             return;
         }
-        _instance.MaterialOverride = picture.Standing;
+        _plainMaterial = picture.Standing;
+        _zonedFor = null;
+        _instance.MaterialOverride = _plainMaterial;
+    }
+
+    // ui-overhaul.md section 20: the picture's own material (SetPicture's), the same material over the zoned texture (ShowZones) and what it shows
+    private ShaderMaterial _plainMaterial;
+    private ShaderMaterial _zonedMaterial;
+    private ImageTexture _zonedTexture;
+    private ComposedRaster _zonedFor;
+
+    /// <summary>ui-overhaul.md section 20: whether the picture is drawn with its body zones painted over it (<see cref="ShowZones"/>).</summary>
+    public bool ZonesShown => _zonedFor != null;
+
+    /// <summary>
+    /// ui-overhaul.md section 20 (anatomical focus): draws the picture <paramref name="source"/> as <paramref name="painted"/>, the same pixels with the
+    /// body zones painted over them (Shared/Play/AnatomicalFocus.Tint); null puts the picture back. It is the picture's own billboard material with
+    /// another texture, so the placement, the sway and the light are the picture's.
+    /// </summary>
+    public void ShowZones(Raster painted, ComposedRaster source)
+    {
+        if (_instance == null)
+            _Ready();
+        if (painted == null || source == null || _plainMaterial == null)
+        {
+            _zonedFor = null;
+            if (_plainMaterial != null)
+                _instance.MaterialOverride = _plainMaterial;
+            return;
+        }
+        Image image = AppearanceTextures.ToImage(painted);
+        // the same texture while the picture keeps its size: the material keeps its shader's state (a new texture rebuilds it)
+        if (_zonedTexture == null || _zonedTexture.GetWidth() != image.GetWidth() || _zonedTexture.GetHeight() != image.GetHeight())
+            _zonedTexture = ImageTexture.CreateFromImage(image);
+        else
+            _zonedTexture.Update(image);
+        _zonedMaterial ??= new ShaderMaterial { Shader = _plainMaterial.Shader };
+        _zonedMaterial.SetShaderParameter("picture", _zonedTexture);
+        _instance.MaterialOverride = _zonedMaterial;
+        _zonedFor = source;
     }
 
     /// <summary>
@@ -390,6 +429,7 @@ public partial class Billboard : Node3D
     public void Clear()
     {
         _raster = null;
+        _zonedFor = null;
         if (_instance != null)
             _instance.MaterialOverride = null;
         SyncThroughWalls();

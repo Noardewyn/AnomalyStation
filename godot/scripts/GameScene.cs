@@ -411,6 +411,8 @@ public partial class GameScene : Node3D
         _bodyMarker = new Hud.BodyMarker { Name = "BodyMarker" };
         ui.AddChild(_bodyMarker);
         _bodyMarker.Bind((textures as AppearanceTextures)?.Library);
+        _focusView = new Hud.AnatomicalFocusView { Name = "AnatomicalFocus" }; // ui-overhaul.md section 20
+        ui.AddChild(_focusView);
         _crosshair = new Crosshair();
         _crosshair.SetScale(_options.CrosshairScalePercent / 100f);
         ui.AddChild(_crosshair);

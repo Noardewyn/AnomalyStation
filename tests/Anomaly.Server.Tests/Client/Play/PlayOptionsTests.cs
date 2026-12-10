@@ -651,6 +651,7 @@ public class PlayOptionsTests
         [PlayAction.BlobJumpToNode] = new[] { "E" },
         [PlayAction.BlobPlaceCore] = new[] { "R" },
         [PlayAction.BlobHelp] = new[] { "H" },
+        [PlayAction.AnatomicalFocus] = new[] { "V" }, // section 20: held; the SS14 preset gives V to the backpack
     };
 
     public static IEnumerable<object[]> KeysTableRows() => KeysTable.Select(row => new object[] { row.Key, string.Join(",", row.Value) });
@@ -808,7 +809,7 @@ public class PlayOptionsTests
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2 - 2 - 3, lines); // less the two ability page keys and the three escape menu keys (DV871), which are unbound
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2 - 2 - 3 - 1, lines); // less the two ability page keys and the three escape menu keys (DV871), which are unbound, and the anatomical focus (section 20), which this old file has no line for
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));
@@ -868,8 +869,8 @@ public class PlayOptionsTests
         Assert.Equal(PlayAction.QuickEquipRightPocket, keys.ActionOfPress("H", shift: true));
         Assert.Equal(PlayAction.QuickEquipSuitStorage, keys.ActionOfPress("F", shift: true));
         Assert.Equal(PlayAction.ToggleCombatMode, keys.ActionOfPress("F", shift: false));
-        Assert.Null(keys.ActionOfPress("V", shift: false)); // section 15: V and Shift+V are free by default
-        Assert.Null(keys.ActionOfPress("V", shift: true));
+        Assert.Equal(PlayAction.AnatomicalFocus, keys.ActionOfPress("V", shift: false)); // section 20: V is the anatomical focus (held); with no Shift_V of its own, Shift+V falls back to it
+        Assert.Equal(PlayAction.AnatomicalFocus, keys.ActionOfPress("V", shift: true));
         Assert.Equal(PlayAction.Whisper, keys.ActionOfPress("Comma", shift: false));
         Assert.Equal(ChatInputModel.Whisper, ChatInputModel.ChannelOfKey(PlayAction.Whisper)); // the chat input's whisper; tg's # in the say window
         Assert.Equal("#", ChatInputModel.WhisperKey);

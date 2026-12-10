@@ -27,4 +27,6 @@ public partial class datum_preference_toggle_fast_mc_refresh : datum_preference_
 // tg: code/modules/client/preferences/statpanel.dm:13
 public partial class datum_preference_toggle_statpanel : datum_preference_toggle
 {
+    // DEVIATION(DV1313): the stat panel starts closed (tg: default_value = TRUE); the player opens it with its button or F7
+    public override object create_default_value() => FALSE;
 }

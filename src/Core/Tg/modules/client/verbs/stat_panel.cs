@@ -42,7 +42,9 @@ public partial class client
     public virtual void set_stat_panel()
     {
         // winset(src, SKIN_INFOWINDOW_CHILD, "left=statwindow") or "left=null"
-        dm_stat_panel_shown = Dm.truthy(prefs?.read_preference(typeof(datum_preference_toggle_statpanel))) || Dm.truthy(needs_stat_panel());
+        // DEVIATION(DV1313): by the preference alone; tg also docks it for whoever needs_stat_panel() (an admin, a mob with status
+        // items), which opened the port's floating window over the view at every join
+        dm_stat_panel_shown = Dm.truthy(prefs?.read_preference(typeof(datum_preference_toggle_statpanel)));
     }
 
     ///Returns TRUE if the player has something that necessitates the stat panel.

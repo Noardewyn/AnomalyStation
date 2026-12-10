@@ -38,6 +38,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Two puddles or stains on the same floor tile no longer flicker through each other.
 
+### Changed
+
+- The stat panel starts closed; open it with F7 and it stays as you left it.
+
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol

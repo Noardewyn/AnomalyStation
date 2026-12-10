@@ -257,6 +257,7 @@ public sealed class AdminShuttleErtGameplayTests : IDisposable
         List<ServerText> chat = Listen(boss);
         w.Run(4 * Second);
         obj_docking_port_mobile_emergency shuttle = Emergency(w);
+        int before = In(w, () => shuttle.event_list.Count); // the shuttle's template may roll its own events (emergency.dm)
 
         boss.Session.DevCommand("admin-verb change_shuttle_events");
         w.Run(Second);
@@ -266,13 +267,13 @@ public sealed class AdminShuttleErtGameplayTests : IDisposable
             .Where(t => !Attribute.IsDefined(t, typeof(DmInertAttribute), inherit: false))
             .Select(t => "(Add)" + Dm.str(Dm.initial(t, (datum_shuttle_event e) => e.name))).First());
         Submit(w, boss, "ListInputWindow", UiValue.Of(add));
-        Assert.Equal(1, In(w, () => shuttle.event_list.Count));
+        Assert.Equal(before + 1, In(w, () => shuttle.event_list.Count));
         Assert.True(Heard(chat, "has added"));
 
         boss.Session.DevCommand("admin-verb change_shuttle_events");
         w.Run(Second);
         Submit(w, boss, "ListInputWindow", UiValue.Of(add.Replace("(Add)", "(Remove)")));
-        Assert.Equal(0, In(w, () => shuttle.event_list.Count));
+        Assert.Equal(before, In(w, () => shuttle.event_list.Count));
 
         Do(w, () => shuttle.add_shuttle_event(typeof(datum_shuttle_event_simple_spawner_black_hole_no_escape)));
         boss.Session.DevCommand("admin-verb change_shuttle_events");

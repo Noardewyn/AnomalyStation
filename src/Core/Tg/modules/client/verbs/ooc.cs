@@ -222,6 +222,19 @@ public partial class client : datum
     {
         Waiting.Detach(__gvb_self_playtime(Dm.list()));
     }
+
+    // tg: code/modules/client/verbs/ooc.dm:414  GAME_VERB_HIDDEN(/client, fix_stat_panel, "Fix Stat Panel"): the body
+    public virtual async DmTask __gvb_fix_stat_panel(DmList structured_args = null)
+    {
+        init_verbs();
+        await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/client/verbs/ooc.dm:414  the verb proc
+    public virtual void fix_stat_panel(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_fix_stat_panel(Dm.list()));
+    }
 }
 
 // tg: code/modules/client/verbs/ooc.dm:131 (interleaved types, rules 1.9; M10 slice F: the ticker turns OOC off at the round start)

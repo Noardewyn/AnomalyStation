@@ -21,14 +21,22 @@ public sealed class ChatLinks
     // page cannot push its own first links out; at most Limits.MaxUiWindows windows exist, so the memory stays bounded.
     private readonly Dictionary<int, HashSet<string>> _windows = new();
 
+    // The links of the stat panel's row lists (status, mc, tickets, sdql2), each replaced when its list is sent again.
+    private readonly Dictionary<string, HashSet<string>> _statPanel = new(StringComparer.Ordinal);
+
     /// <summary>How many hrefs are kept now.</summary>
     public int Count => _known.Count;
 
     /// <summary>Whether <paramref name="href"/> is one of the kept links.</summary>
-    public bool Contains(string href) => href != null && (_known.Contains(href) || _windows.Values.Any(w => w.Contains(href)));
+    public bool Contains(string href) => href != null && (_known.Contains(href) || _windows.Values.Any(w => w.Contains(href)) || _statPanel.Values.Any(w => w.Contains(href)));
 
     /// <summary>Keeps the links of the page a browse() window shows now, in place of the ones of its last page.</summary>
     public void RecordWindow(int window, string html) => _windows[window] = new HashSet<string>(Hrefs(html), StringComparer.Ordinal);
+
+    /// <summary>Keeps the links of one of the stat panel's row lists in place of its last ones (a Topic link within the size cap).</summary>
+    public void RecordStatPanel(string rows, IEnumerable<string> hrefs) =>
+        _statPanel[rows] = new HashSet<string>(hrefs.Where(h => h != null && h.StartsWith(ClientSeam.TopicLinkPrefix, StringComparison.Ordinal)
+            && System.Text.Encoding.UTF8.GetByteCount(h) <= Limits.MaxTopicHrefBytes), StringComparer.Ordinal);
 
     /// <summary>Keeps the BYOND links of a chat line's HTML (<see cref="Hrefs"/>).</summary>
     public void Record(string html)

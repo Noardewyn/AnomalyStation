@@ -246,7 +246,10 @@ public static class ProtocolVersion
     /// Version 107 (docs/ai/specs/protocol.md section 111; MessagesV107.cs): the InternetSound message (id 39), an Ogg Vorbis track the server fetched
     /// for tg's Play Internet Sound or the order to stop it, and the file prompt of tg's <c>input() as file</c>: the FilePrompt message (id 40, the
     /// server asks the client to pick a file) and the FilePart message (id 41, the picked file in parts, or the refusal to pick one).
-    public const ushort Current = 107;
+    /// Version 108 (docs/ai/specs/protocol.md section 112): tg's stat panel, the window <see cref="Limits.StatPanelUiWindow"/> with the
+    /// interface <see cref="Limits.StatPanelUiInterface"/> (tgui's pooled windows stop below it); its tab changes are acts on it, and an
+    /// <see cref="ActionKind.Verb"/> whose text is no path is BYOND's command by name (a verb tab's click).
+    public const ushort Current = 108;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

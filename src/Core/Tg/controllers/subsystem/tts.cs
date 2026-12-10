@@ -20,6 +20,13 @@ namespace Anomaly.Core.Tg;
 // tg: code/controllers/subsystem/tts.dm:4 SUBSYSTEM_DEF(tts)
 public partial class datum_controller_subsystem_tts : datum_controller_subsystem
 {
+    // tg: code/controllers/subsystem/tts.dm:63
+    public override object stat_entry(object msg = null)
+    {
+        msg = Dm.text("\n  Active:[]|Standby:[]|Avg:[]", length(in_process_http_messages), length(queued_http_messages?.L), average_tts_messages_time);
+        return base.stat_entry(msg);
+    }
+
     // tg: code/controllers/subsystem/tts.dm:1-2  #define TTS_REQUEST_REF, TTS_REQUEST_EXPIRE (file-local, #undef at the end)
     private const string TTS_REQUEST_REF = "ref";
     private const string TTS_REQUEST_EXPIRE = "expiry_time";

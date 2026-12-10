@@ -2164,6 +2164,7 @@ public sealed partial class Replicator : IReplicator
             UpdateVerbs(player, full); // version 78
             UpdateRadials(player, full);
             UpdateUiWindows(player, full);
+            UpdateStatPanelShown(player);
             UpdateTooltip(player, full);
             UpdateCameraShake(owner, player);
             UpdateHeldMotion(owner, inputs.OwnEntity); // version 54

@@ -57,6 +57,12 @@ public static partial class ClientSeam
         try
         {
             world.usr = player.mob;
+            // tg: client_procs.dm:91  the link of check_panel_loaded's warning: the stat panel's page again
+            if (Dm.truthy(href_list["reload_statbrowser"]))
+            {
+                player.stat_panel?.reinitialize();
+                return;
+            }
             // tg: client_procs.dm:107-127  M10x slice G6: the admin PM, ticket and tgui-less admin help links
             if (Dm.truthy(href_list["priv_msg"]))
             {

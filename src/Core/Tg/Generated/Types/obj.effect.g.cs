@@ -526,9 +526,9 @@ public partial class obj_effect_overlay_tracker : obj_effect_overlay
     }
 }
 
-// tg: code/controllers/admin.dm:3
-[DmPath("/obj/effect/statclick"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_statclick : obj_effect
+// tg: code/controllers/admin.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/effect/statclick")]
+public partial class obj_effect_statclick
 {
     public object target; // tg: code/controllers/admin.dm:5
 
@@ -540,38 +540,38 @@ public partial class obj_effect_statclick : obj_effect
     }
 }
 
-// tg: code/controllers/admin.dm:29
-[DmPath("/obj/effect/statclick/debug"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_statclick_debug : obj_effect_statclick
+// tg: code/controllers/admin.dm:29 (the var block of a hand-written class)
+[DmPath("/obj/effect/statclick/debug")]
+public partial class obj_effect_statclick_debug
 {
     public object @class; // tg: code/controllers/admin.dm:29
 }
 
-// tg: code/modules/admin/verbs/adminhelp.dm:144
-[DmPath("/obj/effect/statclick/ticket_list"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_statclick_ticket_list : obj_effect_statclick
+// tg: code/modules/admin/verbs/adminhelp.dm:144 (the var block of a hand-written class)
+[DmPath("/obj/effect/statclick/ticket_list")]
+public partial class obj_effect_statclick_ticket_list
 {
     public object current_state; // tg: code/modules/admin/verbs/adminhelp.dm:144
 }
 
-// tg: code/modules/admin/verbs/adminhelp.dm:687
-[DmPath("/obj/effect/statclick/ahelp"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_statclick_ahelp : obj_effect_statclick
+// tg: code/modules/admin/verbs/adminhelp.dm:687 (the var block of a hand-written class)
+[DmPath("/obj/effect/statclick/ahelp")]
+public partial class obj_effect_statclick_ahelp
 {
     public datum_admin_help ahelp_datum; // tg: code/modules/admin/verbs/adminhelp.dm:687
 }
 
-// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211
-[DmPath("/obj/effect/statclick/SDQL2_delete"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_statclick_SDQL2_delete : obj_effect_statclick { }
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211 (the var block of a hand-written class)
+[DmPath("/obj/effect/statclick/SDQL2_delete")]
+public partial class obj_effect_statclick_SDQL2_delete { }
 
-// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219
-[DmPath("/obj/effect/statclick/SDQL2_action"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_statclick_SDQL2_action : obj_effect_statclick { }
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219 (the var block of a hand-written class)
+[DmPath("/obj/effect/statclick/SDQL2_action")]
+public partial class obj_effect_statclick_SDQL2_action { }
 
-// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1228
-[DmPath("/obj/effect/statclick/sdql2_vv_all"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_statclick_sdql2_vv_all : obj_effect_statclick
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1228 (the var block of a hand-written class)
+[DmPath("/obj/effect/statclick/sdql2_vv_all")]
+public partial class obj_effect_statclick_sdql2_vv_all
 {
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1228
     public obj_effect_statclick_sdql2_vv_all()

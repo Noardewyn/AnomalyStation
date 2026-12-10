@@ -301,6 +301,9 @@ public enum PlayAction : byte
     /// <summary>DV871 (SS14's ShowEscapeMenu) [F10 in SS14 faithful; unbound elsewhere, Esc always works]: opens and closes the escape menu, as Esc does.</summary>
     EscapeMenu,
 
+    /// <summary>tg's skin button "Toggle Stat Panel" (its toggle_stat_panel verb, which docks the stat panel or takes it out) [F7].</summary>
+    StatPanel,
+
     /// <summary>
     /// DEVIATION(DV918): the blob overmind's keys (tg has none): each presses one of the overmind's HUD buttons, as a click on it does
     /// (<see cref="LiveHud.ButtonEntry"/>) [1 to 6, Q, E, R, H]. Live only while the own mob is the overmind, where they come before the body's keys
@@ -447,6 +450,7 @@ public sealed class KeyBindings
         b.Set(PlayAction.Scoreboard, "Capslock"); // section 15: K is the actions menu
         b.Set(PlayAction.ActionsMenu, "K");
         b.Set(PlayAction.Fullscreen, "F12");
+        b.Set(PlayAction.StatPanel, "F7");
         b.Set(PlayAction.QuickTransfer, "Ctrl_MouseLeft"); // slice 4B-2: on an inventory item under Tab; Pull keeps the same press elsewhere
         // DEVIATION(DV918): the overmind's keys, on the body's keys it has no use for (SharesKeys); 1 to 6 go along the HUD's bottom row from
         // the left (tg's screen_locs CENTER-3 to CENTER+2; the factory is on the left hand's box, CENTER-1 under DV212, the node on the right's)
@@ -908,6 +912,7 @@ public sealed class KeyBindings
         PlayAction.Options => "Settings",
         PlayAction.AdminHelp => "Admin help (create an admin ticket)",
         PlayAction.CharacterMenu => "Character menu",
+        PlayAction.StatPanel => "Stat panel (show or hide)",
         PlayAction.EscapeMenu => "Escape menu (Esc always does it)",
         PlayAction.CameraMode => "Camera mode",
         PlayAction.ThirdPersonView => "View: first person, third person",

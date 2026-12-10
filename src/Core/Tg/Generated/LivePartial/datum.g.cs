@@ -91,15 +91,6 @@ public partial class datum_controller_subsystem_shuttle
 // tg: code/controllers/subsystem/tts.dm:5
 public partial class datum_controller_subsystem_tts
 {
-    // tg: code/controllers/subsystem/tts.dm:63
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Speech
-    [DmGeneratedStub]
-    public override object stat_entry(object msg = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/tts.dm:63", "stat_entry: the MC tab's line (the admin tools) (M10+)");
-        return default;
-    }
-
     // tg: code/controllers/subsystem/tts.dm:72
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Speech
     [DmGeneratedStub]
@@ -125,19 +116,6 @@ public partial class datum_controller_subsystem_tts
     {
         Dm.Deferred("code/controllers/subsystem/tts.dm:247", "fire: polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/controllers/subsystem/verbs.dm:2
-public partial class datum_controller_subsystem_verbs
-{
-    // tg: code/controllers/subsystem/verbs.dm:77
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public virtual object serialize_verb(procpath verb_path = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/verbs.dm:77", "serialize_verb: the tgui panel's entry of a verb (the port's stat panel is the replicated command verb list, ClientSeam.Verbs.cs) (M10+)");
-        return default;
     }
 }
 

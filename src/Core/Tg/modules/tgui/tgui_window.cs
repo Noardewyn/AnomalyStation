@@ -141,6 +141,10 @@ public partial class datum_tgui_window : datum
         // client << browse(html, "window=[id];[options]"), is_browser = winexists(client, id) == "BROWSER", the on-close winset.
         // DEVIATION(DV44): the native window is made by the client; is_browser stays FALSE and its close button sends "close".
         client.dm_tgui_write(new TguiOutput(Dm.str(id), TguiOutputKind.Initialize, null));
+        // The stat panel's page is the client's own window: as tg's statbrowser.js, it says it loaded with its first messages (Set-Tab,
+        // Update-Verbs), so a client without that page (a headless one) never gets the panel's traffic (SSstatpanels checks is_ready).
+        if (Dm.eq(id, "statbrowser"))
+            return;
         // DEVIATION(DV44): the page's "ready" (sent by tgui once it has loaded) is answered here, at once.
         Waiting.NoSleep(on_message("ready"));
         // DEVIATION(DV44): and its "visible" (sent once the window shows), which the map views wait for (map_view.dm display_to; M10 slice D).

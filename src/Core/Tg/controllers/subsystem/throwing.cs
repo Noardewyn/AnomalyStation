@@ -39,8 +39,8 @@ public partial class datum_controller_subsystem_throwing : datum_controller_subs
     // tg: code/controllers/subsystem/throwing.dm:14
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/throwing.dm:14", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        msg = Dm.text("P:[]", length(processing));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/throwing.dm:18

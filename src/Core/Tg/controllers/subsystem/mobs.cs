@@ -65,8 +65,8 @@ public partial class datum_controller_subsystem_mobs : datum_controller_subsyste
     // tg: code/controllers/subsystem/mobs.dm:16
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mobs.dm:16", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("P:[]", length(GLOB.mob_living_list));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/mobs.dm:20

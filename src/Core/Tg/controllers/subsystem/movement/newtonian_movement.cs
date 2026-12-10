@@ -37,8 +37,8 @@ public partial class datum_controller_subsystem_movement_newtonian_movement : da
     // tg: code/controllers/subsystem/movement/newtonian_movement.dm:11
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/movement/newtonian_movement.dm:11", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        msg = Dm.text("[]:[]", stat_tag, length(processing));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/movement/newtonian_movement.dm:15

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Not translated: stat_entry (stat panels, rules 13). The [DmPath] of /datum/controller/global_vars is here: globals.dm declares the
+// The [DmPath] of /datum/controller/global_vars is here: globals.dm declares the
 // type in its own text, and the GLOBAL_* macro expansions in earlier files do not count (rules 2.3).
 
 // See initialization order in /code/game/world.dm
@@ -63,8 +63,8 @@ public partial class datum_controller_global_vars : datum_controller
     // tg: code/controllers/globals.dm:33
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/globals.dm:33", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = "Edit";
+        return msg;
     }
 
     // tg: code/controllers/globals.dm:48

@@ -234,7 +234,7 @@ public class TguiTests
         Take(bob);
         Pending first = Ask(r, () => tgui_input_number(bob, "How many?", "Split", 5, 50, 1));
         r.Step(4);
-        JsonElement payload = LastUpdate(Take(bob), out string window);
+        JsonElement payload = LastUpdate(Take(bob), out string window, withStaticData: true);
         Assert.Equal(5, payload.GetProperty("static_data").GetProperty("init_value").GetInt32());
         Assert.Equal(1, payload.GetProperty("static_data").GetProperty("round_value").GetInt32());
         r.Step(10 * Second);

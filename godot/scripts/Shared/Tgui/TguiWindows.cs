@@ -575,8 +575,8 @@ public sealed class TguiWindows
         }
         foreach ((int index, UiWindowState state) in states)
         {
-            if (state.Interface == Limits.EscapeMenuUiInterface)
-                continue; // G4: the Esc menu draws it (GameScene), it is no window
+            if (state.Interface is Limits.EscapeMenuUiInterface or Limits.StatPanelUiInterface)
+                continue; // G4: the Esc menu draws it (GameScene), it is no window; version 108: the stat panel draws its own (StatPanelWindow)
             if (!_windows.TryGetValue(index, out TguiWindow window))
             {
                 window = new TguiWindow(index, state.Interface);

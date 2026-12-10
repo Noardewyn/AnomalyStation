@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (M1 P1, the client layer), but stat_entry: stat panels are not translated (translation-rules.md 13), so
-// the override of :164 is not declared.
+// The whole file (M1 P1, the client layer).
 
 /**
  * SSverb_manager, a subsystem that runs every tick and runs through its entire queue without yielding like SSinput.
@@ -39,6 +38,15 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/controller/subsystem/verb_manager")]
 public partial class datum_controller_subsystem_verb_manager : datum_controller_subsystem
 {
+    // tg: code/controllers/subsystem/verb_manager.dm:164
+    public override object stat_entry(object msg = null)
+    {
+        object dot = base.stat_entry(msg);
+        if (Dm.truthy(use_default_stats))
+            dot = Dm.text("[]V/S: []", dot, round(verbs_executed_per_second, 0.01f));
+        return dot;
+    }
+
     // tg: code/controllers/subsystem/verb_manager.dm:23
     public datum_controller_subsystem_verb_manager()
     {

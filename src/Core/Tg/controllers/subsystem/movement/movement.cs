@@ -36,8 +36,11 @@ public partial class datum_controller_subsystem_movement : datum_controller_subs
     // tg: code/controllers/subsystem/movement/movement.dm:22
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/movement/movement.dm:22", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        float total_len = 0;
+        foreach (object bucket in Dm.each(sorted_buckets))
+            total_len += length((bucket as DmList)?[MOVEMENT_BUCKET_LIST]);
+        msg = Dm.text("B:[] E:[]", length(sorted_buckets), total_len);
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/movement/movement.dm:29

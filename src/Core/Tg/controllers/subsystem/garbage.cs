@@ -37,7 +37,7 @@ By using these methods of finding references, you can make your life far, far ea
 // from the world registry instead of queueing it; HardDelete never deletes, it only removes the datum from the registry
 // (and runs a client's Del, BYOND's del of a client: the player is disconnected).
 // fire and HandleQueue are translated and run on queues that stay empty (the refcount() branch of HandleQueue is
-// Dm.NotTranslated and unreachable); the stat panel, Shutdown's qdel log and Recover are Dm.NotTranslated. A qdel'd datum
+// Dm.NotTranslated and unreachable); Shutdown's qdel log and Recover are Dm.NotTranslated. A qdel'd datum
 // stays in memory while it is referenced and is freed by the C# GC.
 
 // tg: code/controllers/subsystem/garbage.dm:24 SUBSYSTEM_DEF(garbage)
@@ -120,8 +120,24 @@ public partial class datum_controller_subsystem_garbage : datum_controller_subsy
     // tg: code/controllers/subsystem/garbage.dm:62
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/garbage.dm:62", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return default;
+        DmList counts = Dm.list();
+        foreach (object L in Dm.each(queues))
+        {
+            if (L is DmList)
+                counts.Add(length(L));
+        }
+        msg = Dm.text("[]\n  Queue:[]|Dels:[]|GCs:[]|GR:", msg, counts.Join(","), delslasttick, gcedlasttick);
+        if (!Dm.truthy(delslasttick + gcedlasttick))
+            msg = Dm.text("[]n/a|", msg);
+        else
+            msg = Dm.text("[][]%|", msg, round((gcedlasttick / (delslasttick + gcedlasttick)) * 100, 0.01f));
+        msg = Dm.text("[]\n  TD:[]|TG:[]|", msg, totaldels, totalgcs);
+        if (!Dm.truthy(totaldels + totalgcs))
+            msg = Dm.text("[]n/a|", msg);
+        else
+            msg = Dm.text("[]TGR:[]%", msg, round((totalgcs / (totaldels + totalgcs)) * 100, 0.01f));
+        msg = Dm.text("[]\n  P:[]|F:[]", msg, pass_counts.Join(","), fail_counts.Join(","));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/garbage.dm:82

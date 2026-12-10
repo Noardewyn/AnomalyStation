@@ -20,6 +20,13 @@ namespace Anomaly.Core.Tg;
 [DmPath("/datum/controller/subsystem/dbcore")]
 public partial class datum_controller_subsystem_dbcore : datum_controller_subsystem
 {
+    // tg: code/controllers/subsystem/dbcore.dm:90
+    public override object stat_entry(object msg = null)
+    {
+        msg = Dm.text("\n  P:[]|Active:[]|Standby:[]", length(all_queries), length(queries_active), length(queries_standby));
+        return base.stat_entry(msg);
+    }
+
     // tg: code/controllers/subsystem/dbcore.dm:3
     public datum_controller_subsystem_dbcore()
     {

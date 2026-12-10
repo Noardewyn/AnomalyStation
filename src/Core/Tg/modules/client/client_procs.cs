@@ -161,9 +161,16 @@ public partial class client : datum
             persistent_client = Dm.@new<datum_persistent_client>(ckey);
         persistent_client.set_client(this);
 
-        // tg: :274-280  winset(src, null, list("browser-options" = "find,refresh")); stat_panel = new(src, "statbrowser") and
-        // its subscribe(src, PROC_REF(on_stat_panel_message)); tgui_panel = new(src, "browseroutput")
-        Dm.Deferred("code/modules/client/client_procs.dm:274", "client/New: the browser options, the stat panel, the tgui chat panel (the BYOND skin and tgui, M10+)");
+        // tg: :272  winset(src, null, list("browser-options" = "find,refresh")): BYOND's browser controls (the port's windows are its own)
+
+        // Instantiate stat panel
+        // tg: :275
+        stat_panel = Dm.@new<datum_tgui_window>(this, "statbrowser");
+        stat_panel.subscribe(this, nameof(on_stat_panel_message));
+
+        // Instantiate tgui panel
+        // tg: :279  tgui_panel = new(src, "browseroutput"): the tgui chat panel (the port's chat window, D366)
+        Dm.Deferred("code/modules/client/client_procs.dm:274", "client/New: the tgui chat panel (the port's chat window, D366)");
         tgui_say = Dm.@new<datum_tgui_say>(this, "tgui_say");
         // tg: :284  initialize_commandbar_spy(): the BYOND command bar's spy (the port has no command bar)
 
@@ -298,10 +305,15 @@ public partial class client : datum
             set_macros();
 
         // Initialize stat panel
-        // tg: :423-433  stat_panel.initialize(inline_html = file("html/statbrowser.html"), ...);
-        // addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS); INVOKE_ASYNC(src, PROC_REF(acquire_dpi));
-        // tgui_panel.initialize()
-        Dm.Deferred("code/modules/client/client_procs.dm:423", "client/New: the stat panel's initialization and its 30 s load check, the DPI query, the tgui chat panel (the BYOND skin and tgui, M10+)");
+        // tg: :423  the page (html/statbrowser.html, .js, .css) is the client's own stat panel window (DV44)
+        stat_panel.initialize();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(check_panel_loaded)), 30 * SECONDS, file: "code/modules/client/client_procs.dm", line: 428);
+
+        // tg: :431  INVOKE_ASYNC(src, PROC_REF(acquire_dpi)): BYOND's window scale (the client scales its own windows)
+
+        // Initialize tgui panel
+        // tg: :434  tgui_panel.initialize(): the tgui chat panel (the port's chat window, D366)
+        Dm.Deferred("code/modules/client/client_procs.dm:423", "client/New: the tgui chat panel's initialization (the port's chat window, D366)");
         Waiting.Detach(tgui_say.initialize());
         // tg: :437
         Waiting.Detach(initialize_escape_menu());
@@ -708,12 +720,67 @@ public partial class client : datum
         prefs.save_preferences();
     }
 
+    /// compiles a full list of verbs and sends it to the browser
     // tg: code/modules/client/client_procs.dm:1131
     public virtual void init_verbs()
     {
-        // tg: :1132-1150  if(IsAdminAdvancedProcCall()) return; the verbs of the client, its mob and the mob's contents, by
-        // category, into panel_tabs and the stat panel (stat_panel.send_message("init_verbs", ...))
-        Dm.Deferred("code/modules/client/client_procs.dm:1132", "init_verbs: the verb list of the stat panel (verbs and the stat panel, M10+)");
+        if (Dm.truthy(IsAdminAdvancedProcCall()))
+            return;
+        DmList verblist = Dm.list();
+        // verbs.Copy() + mob.verbs + each of mob.contents' verbs (BYOND's procpath vars: VerbPaths)
+        List<(datum Holder, string Path)> verbstoprocess = VerbPaths.OfClient(this);
+        panel_tabs.Cut(); // panel_tabs get reset in init_verbs on JS side anyway
+        foreach ((datum _, string verb_to_init) in verbstoprocess)
+        {
+            VerbPaths.Info procpath = VerbPaths.Of(verb_to_init);
+            if (procpath == null)
+                continue;
+            // a hidden verb has no category (VerbPaths)
+            if (!Dm.istext(procpath.Category))
+                continue;
+            Dm.combine(ref panel_tabs, procpath.Category);
+            verblist.Add(Dm.list(Dm.list(procpath.Category, procpath.Name)));
+        }
+        stat_panel.send_message("init_verbs", Dm.list(Dm.kv("panel_tabs", panel_tabs), Dm.kv("verblist", verblist)));
+        // tg: :1151-1161  the tgui chat panel's "verbs/init" (SSverbs.serialize_verb of each verb with metadata): the port's chat window
+        // has no verb list (the client has no tgui_panel)
+    }
+
+    // tg: code/modules/client/client_procs.dm:1164
+    public virtual void check_panel_loaded()
+    {
+        if (Dm.truthy(stat_panel.is_ready()))
+            return;
+        to_chat(this, span_userdanger(I18n.T("Statpanel failed to load, click <a href='byond://?src=[];reload_statbrowser=1'>here</a> to reload the panel ", REF(this))));
+    }
+
+    /**
+     * Handles incoming messages from the stat-panel TGUI.
+     */
+    // tg: code/modules/client/client_procs.dm:1201
+    public virtual object on_stat_panel_message(object type = null, object payload = null)
+    {
+        DmList data = payload as DmList;
+        switch (type)
+        {
+            case "Update-Verbs":
+                init_verbs();
+                break;
+            case "Remove-Tabs":
+                panel_tabs.Remove(data?["tab"]);
+                break;
+            case "Send-Tabs":
+                Dm.combine(ref panel_tabs, data?["tab"]);
+                break;
+            case "Reset-Tabs":
+                panel_tabs = Dm.list();
+                break;
+            case "Set-Tab":
+                stat_tab = data?["tab"];
+                SSstatpanels.immediate_send_stat_data(this);
+                break;
+        }
+        return null;
     }
 
     // tg: code/modules/client/client_procs.dm:1180

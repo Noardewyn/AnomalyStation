@@ -39,6 +39,21 @@ public class NewscasterTests
         return 0;
     });
 
+    // the act with its player's window data made right before it, in the same command: the newscaster's current user is the acting
+    // player's then, whenever SStgui refreshes the other player's open window
+    private static void ActAs(AudioRoom r, mob who, obj_machinery_newscaster caster, string window, string action, params (string Key, object Value)[] args)
+    {
+        r.Command(() =>
+        {
+            Waiting.NoSleep(caster.ui_data(who));
+            DmList payload = Dm.list();
+            foreach ((string key, object value) in args)
+                payload[key] = value;
+            ClientSeam.TguiMessage(who.client, window, "act/" + action, payload);
+        });
+        r.Step(4);
+    }
+
     private static string Open(AudioRoom r, mob who, atom caster)
     {
         Take(who);
@@ -95,7 +110,7 @@ public class NewscasterTests
         var (r, feed, bob, caster) = Room(9902);
         string holder = r.In(() => Dm.str(((obj_item_card_id)bob.wear_id).registered_account.account_holder));
         string window = Open(r, bob, caster);
-        JsonElement data = Data(r, bob, out _);
+        JsonElement data = Data(r, bob, out _, steps: Second); // SStgui's next refresh of the open window
         Assert.Equal(holder, data.GetProperty("user").GetProperty("name").GetString());
 
         GapsHarness.Act(r, bob, window, "startCreateChannel");
@@ -248,14 +263,12 @@ public class NewscasterTests
         object accNumber = r.In(() => request.req_number);
         // the newscaster keeps one current user, the last its window data was made for (ui_data, newscaster_machine.dm:136):
         // Alice's, right before her act, whenever SStgui last refreshed Bob's open window
-        r.In(() => Waiting.NoSleep(caster.ui_data(alice)));
-        GapsHarness.Act(r, alice, aliceWindow, "apply", ("request", accNumber));
+        ActAs(r, alice, caster, aliceWindow, "apply", ("request", accNumber));
         Assert.Same(alicesAccount, r.In(() => Dm.each<datum_bank_account>(request.applicants).Single()));
 
         // Bob pays her (his window's data right before his act, as for Alice's)
         Data(r, bob, out _);
-        r.In(() => Waiting.NoSleep(caster.ui_data(bob)));
-        GapsHarness.Act(r, bob, window, "payApplicant", ("request", accNumber), ("applicant", r.In(() => alicesAccount.account_id)));
+        ActAs(r, bob, caster, window, "payApplicant", ("request", accNumber), ("applicant", r.In(() => alicesAccount.account_id)));
         Assert.Equal(alicesStart + 150, r.In(() => alicesAccount.account_balance));
         Assert.Equal(bobsStart - 150, r.In(() => bobsAccount.account_balance));
         Assert.Equal(0, r.In(() => GLOB.request_list.len));

@@ -178,7 +178,7 @@ public partial class HudLayer
     /// <summary>DV790: the text size of the strip's buttons, for the Commands button to match Settings (<see cref="HudFrame.StripFont"/>).</summary>
     public int StripFontSize { get; private set; }
 
-    // DV790: "Settings" at the right end of the map pane's strip (or Status's header while the map floats), "Commands" left of it (CommandsWindow, InfoHeading); both
+    // DV790: "Settings" at the right end of the map pane's strip (or Status's header while the map floats), "Stat Panel" left of it (StatPanelWindow, InfoHeading); both
     // flat, one text size, one height and baseline (HudFrame.StripButton)
     private void PlaceSettings(in HudMetrics metrics)
     {

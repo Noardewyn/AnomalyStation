@@ -52,10 +52,10 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/atoms_movable.dm:284` | `/atom/movable/update_emissive_block`: the unique emissive blocker (`SET_PLANE` of `em_block`, or `render_target` and a new `em_block`, `:284-291`; DEVIATION DV12); returns the null `em_block` | `/atom/movable/update_overlays` (`atoms_movable.dm:346`) of an atom with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (the doors but the airlock) | never while DV12 stands (D24; lead decision D2); was `Dm.NotTranslated` until M3 P3 | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:293` | `/atom/movable/proc/update_emissive_block`: `fast_emissive_blocker(src)` (`__HELPERS/lighting.dm:36`), the generic emissive blocker appearance (returns null, so no overlay is inserted; DV12) | `/atom/movable/update_overlays` (`atoms_movable.dm:348`), from `update_appearance` | never while DV12 stands (D24; lead decision D2) | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:302` | `/proc/generate_space_underlay`: the underlay's 2D lighting (`generate_for.render_target`, an `/atom/movable/render_step/emissive_blocker` overlay, the `GLOB.starlight_objects` light masked by a `BLEND_MULTIPLY` copy of the turf and that mask on the `LIGHTING_PLANE`, `:302-342`); the space look (`space.dmi` `space` on `PLANE_SPACE`) is translated | a diagonal wall over space (`walls.dm:55`, the `/overspace` shuttle walls) and a space neighbour's `get_smooth_underlay_icon` (`space.dm:160`) | never as such (render relays, emissives and lighting planes are not ported, D24, DV12; the client's starlight, D116/DV22) | `game/atoms_movable.cs` |
-| `code/modules/client/client_procs.dm:274` | client/New: the browser options (winset), the stat panel window and its subscription, the tgui chat panel (tgui say is made, M9 slice A; the command bar spy has no command bar) | `ClientSeam.Connect` (BYOND runs `client/New` for a connecting player) | M9-M10 (the 3D client's own UI; the BYOND skin and tgui never, rules 13) | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:274` | client/New: the tgui chat panel (the stat panel's window and its subscription are translated) | `ClientSeam.Connect` (BYOND runs `client/New` for a connecting player) | B6 (the chat window) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:288` | client/New: `GLOB.interviews.client_login`, `GLOB.requests.client_login` (the tickets' `ClientLogin` is translated, M10x slice G6) | `client/New` | M10 (admin tooling) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:303` | client/New: the verbs that show the last round-end reports (`ASSIGN_GAME_VERB`) | `client/New` | M10 (verbs, the round end) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:423` | client/New: the stat panel's initialization and its 30 s load check (`check_panel_loaded`), the DPI query (`acquire_dpi`), the tgui chat panel and the escape and lobby menus (tgui say is initialized, M9 slice A) | `client/New` | M9-M10 (the 3D client's UI) | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:423` | client/New: the tgui chat panel's initialization (the stat panel's initialization and its load check are translated) | `client/New` | B6 (the chat window) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:462` | client/New: `winset(... ".configure graphics-hwmode on")` | `client/New` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:526` | client/New: `add_verbs_from_config` | `client/New` | M9-M10 (verbs) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:529` | client/New: the player's last-seen time and unread admin notes (`SSdbcore.NewQuery`, `display_unread_notes`) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
@@ -73,7 +73,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/client/client_procs.dm:633` | client/Destroy: `GLOB.interviews.client_logout`, `GLOB.requests.client_logout`, `SSserver_maint.UpdateHubStatus` (the tickets' `ClientLogout` is translated, M10x slice G6) | `client/Destroy` | M10 (admin tooling; the hub never) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:647` | client/Destroy: `SSmouse_entered.hovers -= src`, `SSping.currentrun -= src` (neither declared) | `client/Destroy` | M2 (mouse hover), M9 (ping) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:1024` | set_eye: the parallax of the default map (`create_parallax("")`, `set_perspective(eye)`) | `mob/reset_perspective` (Login) | never as such (2D presentation; the 3D client has its own sky) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:1132` | init_verbs: the verb list of the stat panel | `mob/Login` (login.dm:138) | M9-M10 (verbs, the stat panel) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:1181` | set_right_click_menu_mode: `winset` of the map's right-click mode and the Shift macros | `client/New`, `mob/Login` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/keybindings/bindings_client.dm:70` | keyDown: the keybinding datums bound to the key (`get_loc_from_mousepos`, `prefs.key_bindings_by_key`, `GLOB.keybindings_by_name`, `kb.down()`, which send the `COMSIG_KB_*` signals) | `client/keyDown` (`ClientSeam.SetHeldDirections`) | M9 (client preferences and keybindings) | `modules/keybindings/bindings_client.cs` |
 | `code/modules/keybindings/bindings_client.dm:100` | keyUp: the keybinding datums bound to the key (`prefs.key_bindings_by_key`, `kb.up()`) | `client/keyUp` | M9 | `modules/keybindings/bindings_client.cs` |
@@ -81,7 +80,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/keybindings/setup.dm:34` | set_macros: `winset` of one skin macro of `SSinput.macro_set` | `set_macros` | never (the BYOND skin, rules 13) | `modules/keybindings/setup.cs` |
 | `code/modules/mob/login.dm:45` | Login: the parallax of the default map (`client.create_parallax("")`, `set_perspective(src)`) | `mob/Login` | never as such (2D presentation) | `modules/mob/login.cs` |
 | `code/modules/mob/login.dm:94` | Login: `add_click_catcher()` | `mob/Login` | M2 (clicks) | `modules/mob/login.cs` |
-| `code/modules/mob/login.dm:129` | Login: `client.set_stat_panel()` | `mob/Login` | M9-M10 (the stat panel) | `modules/mob/login.cs` |
 | `code/game/world.dm:393` | update_status: the BYOND hub status line (`world.status`, `game_state`) | `mob/Login`, `client/New` (the first host) | never (the BYOND hub, rules 13) | `game/world.cs` |
 | `code/modules/mapping/space_management/traits.dm:5` | `SSmapping.level_trait` without `z_list` (tg's `DEFAULT_MAP_TRAITS` branch, the compiled-in CentCom level): returns null, so a world SSmapping manages no level of (the host-built test and toy rooms) has no trait (no secret, CentCom or away level). The `z_list` branch is translated (M3 P2) | the `is_*_level` macros (`__HELPERS/_level_traits.dm`) in `/mob/abstract_move` and `client/Move` (M1, M2), `generate_linkages_for_z_level`, `calculate_z_level_gravity` | never for the host-built rooms; a map world has `z_list` (D108) | `modules/mapping/space_management/traits.cs` |
 | `code/controllers/subsystem/mapping.dm:108` | `SSmapping/Initialize`: `current_map = config.defaultmap` when the loaded config is defaulted (the `maps.txt` default) | `SSmapping/Initialize`, only when `load_map_config` fell back to the default config | M10 (the map vote and rotation; the host's map selection is tg's FORCE_MAP, D108) | `controllers/subsystem/mapping.cs` |
@@ -148,9 +146,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/objects/structures/crates_lockers/closets.dm:275` | `closet_update_overlays`: emissive_appearance of the broken lock (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
 | `code/game/objects/structures/crates_lockers/closets.dm:282` | `closet_update_overlays`: emissive_appearance of the lock light (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
 | `code/game/objects/structures/crates_lockers/closets.dm:314` | `animate_door`: the contents' masked clones during the closing animation (the clone, `/obj/effect/appearance_clone`, assigns BYOND's `appearance`; the client draws a closet as a 3D model, which shows no `vis_contents` pictures) | `animate_door` | never as such (presentation) | `game/objects/structures/crates_lockers/closets.cs` |
-| `code/controllers/subsystem/movement/movement.dm:22` | `stat_entry`: the MC stat panel line (stat panels, translation-rules.md 13) | `stat_entry` | never (stat panels, rules 13) | `controllers/subsystem/movement/movement.cs` |
-| `code/controllers/subsystem/movement/newtonian_movement.dm:11` | `stat_entry`: the MC stat panel line (stat panels, translation-rules.md 13) | `stat_entry` | never (stat panels, rules 13) | `controllers/subsystem/movement/newtonian_movement.cs` |
-| `code/controllers/subsystem/throwing.dm:14` | `stat_entry`: the MC stat panel line (stat panels, translation-rules.md 13) | `stat_entry` | never (stat panels, rules 13) | `controllers/subsystem/throwing.cs` |
 | `code/game/objects/effects/decals/decal.dm:16` | `/obj/effect/decal/Initialize`: the `stack_trace` of a decal mapped on a bad turf (its `AREACOORD`, `__DEFINES/admin.dm:67`, needs `Admin_Coordinates_Readable`); the decal still deletes itself | a mapped decal on a closed or groundless turf | M10 (admin tools) | `game/objects/effects/decals/decal.cs` |
 | generated: every class marked `[DmInert]` (`src/Core/Tg/Generated/Types/**`, listed with `inert` in `docs/ai/specs/generated/types-index.tsv`) | an inert type's own procs, and those of its ancestors below its nearest live ancestor (D112): its `Initialize` is replaced by the presentation part of `/atom/Initialize` (`atom.dm_inert_initialize`, `docs/ai/specs/types-converter.md` section 7), its other procs dispatch to its translated ancestors | `SSatoms.InitAtom` (`atoms_initializing_EXPENSIVE.dm:2`) for every inert atom (M3: every map object whose type is not translated) | the milestone that translates the type (the tracker's totals per milestone: `tools/Anomaly.Tools.Types --summary`) | `Tg/Infrastructure/InertSeam.cs`, `Tg/Builtin/atom.inert.builtin.cs` |
 | generated: every stub of `docs/ai/specs/live-partial.txt` (`src/Core/Tg/Generated/LivePartial/**`) | a proc of a live type that its package leaves untranslated: `Dm.Deferred` or `Dm.NotTranslated` per row, with its milestone | the live types' callers (M3: doors, lights, windows, grilles, tables, railings, flaps, spawners, decals) | the row's milestone | `src/Core/Tg/Generated/LivePartial/**` |
@@ -292,7 +287,6 @@ The explosion engine (`controllers/subsystem/explosions.dm`, `EX_ACT`, the `/ato
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/controllers/subsystem/explosions.dm:47` | `stat_entry`: the MC stat panel line of SSexplosions (stat panels, translation-rules.md 13) | the MC's stat panel | M10 (admin tooling) | `controllers/subsystem/explosions.cs` |
 | `code/controllers/subsystem/explosions.dm:375` | `propagate_blastwave`: `SSblackbox.record_feedback("associative", "explosion", ...)` | every explosion | M10 (round statistics) | `controllers/subsystem/explosions.cs` |
 | `code/controllers/subsystem/explosions.dm:470` | `propagate_blastwave`: `debug_world`, the explosion's timing line in the world chat, shown only while `GLOB.debugging_enabled` (the admins' DebugGame verb) | never (the flag is never set) | M10 (admin tooling) | `controllers/subsystem/explosions.cs` |
 
@@ -698,7 +692,7 @@ and the callers that wait for their systems:
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/lighting/lighting_source.dm:297`, `:322` | `print_sheet` and `/proc/read_sheet`: a light sheet dumped to chat for debugging | admin debug | never (debug) | `modules/lighting/lighting_source.cs` |
-| `code/controllers/subsystem/lighting.dm:18`, `:133` | `stat_entry` and `Recover` (NotTranslated, rules 13) | the MC stat panel, a Master recovery | never (rules 13) | `controllers/subsystem/lighting.cs` |
+| `code/controllers/subsystem/lighting.dm:133` | `Recover` (NotTranslated, rules 13) | a Master recovery | never (rules 13) | `controllers/subsystem/lighting.cs` |
 | `code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/lighting.dm:11`, `:109-131`, `code/modules/lighting/lighting_corner.dm:156-174` | the lighting object itself, its `update` (the appearance from the corners' `cache_*`), `objects_queue` and fire's third phase: the turf's mark stands for the object (DEVIATION(DV85)) | every corner update | never (the client draws the light, D24) | `modules/lighting/lighting_object.cs` |
 
 ## 43. The rapid pipe dispenser left for later (M7 slice D172)
@@ -1605,7 +1599,6 @@ The live-partial rows are in `live-partial.txt`'s C1 section.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/controllers/subsystem/ai_controllers.dm:66`, `:85-146` | the MC panel line and the pass statistics that feed it (rules 13) | the MC panel | none | `controllers/subsystem/ai_controllers.cs` |
 | `code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63` | the path maps and `get_swarm_path_to`, `get_sssp` (only tg's admin path debugger calls them at the snapshot) | none | M10+ | none |
 | `code/datums/ai/generic_behaviors/hunt_target.dm:76`, `pet_commands/pet_use_targeted_ability.dm` | the leaves that fire `/datum/action/cooldown` abilities at a target (`InterceptClickOn`; the shapeshift variant of `use_mob_ability` is live since gaps XB2): `/datum/action/cooldown` is live since C2, each ability's own procs stay inert with its spell | a creature with an ability (the leaves `targeted_mob_ability`, `use_mob_ability` themselves are translated and fall back on `/datum/action`) | C3-C5, spells | none |
 | `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm`, `heal_eye_damage.dm`, `basic_ai_behaviors/ventcrawling.dm`, `write_on_paper.dm` | inert leaves whose hosts are not live (instruments, the eyeball, `/datum/pet_command`, ventcrawling, paper); a tree that uses one blocks there (no `perform`, RUNNING) | none yet | C4 (ventcrawling), S3 (paper); `stuff_in_disposal.dm` done with the disposal system (D325); `issue_pet_command.dm` done by C2 | none |
@@ -1699,7 +1692,6 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `spell_types/pointed/_pointed.dm:103` projectile, `elements/effect_trail.dm:46` cosmic field (the conjure's `limit_summons` is live since gaps LV3, the ice demon's afterimages and the leaper's toads), the 190 spells with their own procs | the projectile spells and the rest: the base is live, each spell comes with its wizard, heretic, cultist or other host (var-only spells went live with the base; nothing live grants them) | their antagonists | with them | `modules/spells/` |
-| `modules/spells/spell.dm:112`, `:116` | the stat panel's spell list (no stat panel), a spell's smoke (`do_smoke`: the chemistry's smoke): no live spell uses them | a heretic or cult spell | with them | `modules/spells/spell.cs` |
 | `datums/components/seethrough_mob.dm` | the fugu's and a glanded mob's see-through toggle: an image for the mob's own client over a big sprite; AddComponent does nothing while inert | a player fugu | M10+ | inert |
 | `surgery_tools.dm:269`, `wiz_robe.dm:280`, `collectable.dm:37`, `dna_injector.dm:276`, `piano_synth.dm`, `pistol.dm:251`, `butcher_results` ants | the things these mobs drop or eat stay inert objects: the saw, the paper robe with its summoning, the paper hat, Frosty's injector, Hatsune's synth, the stickman's pistol; the mushroom's and eyeball's food works by type | those packages | surgery, wizard | none |
 | `gorilla.dm:144`, `obj/item/ectoplasm/revenant` | the Kong achievement; the revenant's ectoplasm (the atmos resin and the foam fluid are live since gaps F1) | a player gorilla, a revenant | M10+ | the mob files |
@@ -1941,7 +1933,6 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `polling.dm:98` | `window_flash`, the taskbar flash of a polled player's game window (`Dm.Deferred`) | every poll | the client window (M10+) | `polling.cs` |
-| `polling.dm:330` | the subsystem's stat line | the MC panel | rules 13 | `polling.cs` |
 | `polling.dm:298-300` the role bans | `is_banned_from` answers no (DV194), so a role-banned ghost is polled | every poll with `check_jobban` | the role bans (not ported) | (`sql_ban_system.cs`) |
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
 | `leash.dm:182` | the blackbox tally of a forced leash teleport (`SSblackbox.record_feedback`; `Dm.Deferred`) | a forced leash teleport | statistics (M10+) | `leash.cs` |
@@ -2526,7 +2517,6 @@ display clicks, the AI's loot panel, the AI shell, `AI_notify_hack`, the AI job'
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `silicon/ai/ai.dm:476` | `Topic`'s `ai_take_control`: the AI's domination of an exosuit (`Dm.Deferred`) | a mech's link | the mechs (M10+) | `silicon/ai/ai.cs` |
-| `controllers/subsystem/verbs.dm:77` | `serialize_verb`: the tgui panel's entry of a verb (`live-partial.txt`; the port's stat panel is the replicated command verb list) | the tgui panel | M10+ | (generated stub) |
 
 ## 157. The paintings (silicons SI4d, D326)
 
@@ -4905,7 +4895,6 @@ AD13b made tg's SDQL2 queries live (the verb, the parser, the query datum, the w
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/controllers/subsystem/statpanel.dm:143`, `code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211-1236` | the SDQL2 stat panel tab, `generate_stat` and the statclick objects (links in chat stand in, DV1054) | a running query | the stat panel | `modules/admin/verbs/SDQL2/SDQL_2.cs` |
 | `code/modules/admin/chat_commands.dm:99` | the TGS `sdql` chat command | TGS chat | TGS | (inert) |
 | `code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm` | `_link`, `_output`, `_winset`, `_winget`, `_animate_filter`, `_walk`, `_walk_away`, `_walk_rand`, `_walk_to`, `_walk_towards` (DV1055) | a query calling them | none | `modules/admin/verbs/SDQL2/SDQL_2_wrappers.cs` |
 
@@ -4954,3 +4943,13 @@ AD13e made Play Internet Sound (the server runs yt-dlp), Request Internet Sound 
 | `code/modules/admin/verbs/jukebox_moderation.dm:57` | Browse's Download, giving the admin a track to save (it tells the admin it is not available) | the Browse window | none | `modules/admin/verbs/jukebox_moderation.cs` |
 | `code/datums/components/jukebox.dm` | the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients | a jukebox playing a config track | the jukebox sound pass | `datums/components/jukebox.cs` |
 | `code/controllers/subsystem/ticker.dm:786`, `:849` | the round end sound Set Round End Sound would choose | the round end | the round end sound pass | `controllers/subsystem/ticker.cs` |
+
+## 362. tg's stat panel (B3, D430)
+
+B3 made tg's stat panel live: SSstatpanels, every live subsystem's `stat_entry`, the statclick objects, the Tickets and SDQL2 tabs, the
+verb tabs and the client's stat panel window (DV1310-DV1312). What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/controllers/subsystem/statpanel.dm:115-141` | the Tickets tab's interviews (the open, queued and closed counts, `update_interviews`) | an admin on the Tickets tab | the panic bunker's interviews | `controllers/subsystem/statpanel.cs` |
+| `stat_entry` of SSaugury, SSipintel, SSping, SSprofiler | their MC tab lines: the subsystems are generated only, not in `Master.subsystems` | an admin on the MC tab | each subsystem's port | (generated) |

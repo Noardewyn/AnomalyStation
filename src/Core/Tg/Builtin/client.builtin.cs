@@ -9,6 +9,7 @@
 // /client/Move and (M2) /client/Click that tg's `..()` reaches (New__d0, Del__d0, Move__d0, Click__d0, rules 7.5), the client.mob assignment, and what the
 // engine does when tg deletes a client (BYOND's del: the player is disconnected). Pinned in docs/ai/specs/dm-conformance.md,
 // section "The /client engine part (M1 P1)".
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -176,11 +177,11 @@ public partial class client : datum
     }
 
     /// <summary>
-    /// BYOND <c>verbs</c>, M10x slice G6: the verbs tg adds and removes at run time (add_verb, remove_verb), by their proc paths. The
-    /// port's other verbs are the client's typed commands (rules 7.10), always there; of those tg removes only the admin help's while a
-    /// ticket waits, so a client starts with it.
+    /// BYOND <c>verbs</c>: the client's verbs by their proc paths, those its type declares (BYOND starts the list with them) and those tg
+    /// adds and removes at run time (add_verb, remove_verb). The stat panel lists them (init_verbs); the port's typed commands (rules
+    /// 7.10) do not read them.
     /// </summary>
-    public DmList verbs { get; } = Dm.list(ADMINHELP_VERB);
+    public DmList verbs { get; } = Dm.list(VerbPaths.Declared(typeof(client)).ToArray<object>());
 
     // BYOND bounds and virtual_eye: not declared until a translated caller needs them. CGI, script (compile-time skin settings) and pixel_step_size (renamed glide_size) are not ported.
 

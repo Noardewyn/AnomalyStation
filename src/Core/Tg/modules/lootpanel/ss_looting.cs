@@ -36,8 +36,8 @@ public partial class datum_controller_subsystem_looting : datum_controller_subsy
     // tg: code/modules/lootpanel/ss_looting.dm:12
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/modules/lootpanel/ss_looting.dm:12", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("P:[]", length(backlog));
+        return base.stat_entry(msg);
     }
 
     // tg: code/modules/lootpanel/ss_looting.dm:17

@@ -153,7 +153,8 @@ public partial class datum_admins : datum
             // tg: :122  ASSIGN_GAME_VERB(client, /client, readmin): the console's readmin command, open to every player (client.readmin checks GLOB.deadmins)
             client.disable_combo_hud();
             client.update_special_keybinds();
-            // tg: :125  client.set_stat_panel(): the stat panel (not ported)
+            // tg: :125
+            client.set_stat_panel();
         }
     }
 
@@ -197,11 +198,13 @@ public partial class datum_admins : datum
         owner = client;
         owner.holder = this;
         owner.add_admin_verbs();
-        // tg: :162-163  UNASSIGN_GAME_VERB(owner, /client, readmin), owner.init_verbs(): the console's readmin command is open to every
-        // player, and the stat panel's verb list is BYOND's (rules 13)
+        // tg: :162  UNASSIGN_GAME_VERB(owner, /client, readmin): the console's readmin command is open to every player (the verb is never
+        // assigned)
+        owner.init_verbs(); //re-initialize the verb list
         owner.update_special_keybinds();
         Dm.combine(ref GLOB.admins, client);
-        // tg: :166  client.set_stat_panel(): the stat panel (not ported)
+        // tg: :166
+        client.set_stat_panel();
 
         // tg: :168  try_give_profiling(): BYOND's profiler access (world.SetConfig, not ported)
     }

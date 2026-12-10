@@ -9,7 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the stat panel's "check_spells" message (no stat panel in the 3D client) (gaps package C6).
+// The whole file (gaps package C6). The stat panel's "check_spells" message has no handler in tg's statbrowser.js (the spell
+// tabs are gone; spells are action buttons), so the client's stat panel ignores it too.
 
 /// The base action of the game's spells: cooldown-based, cast through before_cast, spell_feedback, cast, after_cast.
 // tg: code/modules/spells/spell.dm:44
@@ -37,12 +38,16 @@ public partial class datum_action_cooldown_spell : datum_action_cooldown
             RegisterSignals(owner, Dm.list(SIGNAL_ADDTRAIT(TRAIT_MUTE), SIGNAL_REMOVETRAIT(TRAIT_MUTE)), nameof(update_status_on_signal));
 
         RegisterSignals(owner, Dm.list(COMSIG_MOB_ENTER_JAUNT, COMSIG_MOB_AFTER_EXIT_JAUNT), nameof(update_status_on_signal));
+        // tg: :111
+        (owner as mob)?.client?.stat_panel?.send_message("check_spells");
         return dot;
     }
 
     // tg: code/modules/spells/spell.dm:114
     public override async DmTask Remove(mob removed_from = null)
     {
+
+        removed_from?.client?.stat_panel?.send_message("check_spells");
         UnregisterSignal(removed_from, Dm.list(
             COMSIG_MOB_AFTER_EXIT_JAUNT,
             COMSIG_MOB_ENTER_JAUNT,

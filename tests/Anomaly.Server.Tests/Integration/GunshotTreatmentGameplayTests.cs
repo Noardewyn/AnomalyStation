@@ -58,7 +58,8 @@ public class GunshotTreatmentGameplayTests(ITestOutputHelper output)
     [Fact]
     public void Carol_shoots_Bobs_arm_and_chest_and_Alice_finds_both_with_the_analyzer_and_stops_the_bleeding()
     {
-        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 177, TimeoutSteps = 20000 });
+        // a world whose .38 round does not embed in the arm (the embed is a roll), so the suture and gauze stop all the bleeding
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 177, TimeoutSteps = 20000 }, new ServerConfig { Seed = 11, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f });
         Do(w, () => DevCommands.ProjectileSpeed(1f)); // DV211: tg's flight, so a bullet's per-tile falloff is tg's number
         RealHeadlessWorld.Player alice = w.Join("Alice");
         RealHeadlessWorld.Player bob = w.Join("Bob");

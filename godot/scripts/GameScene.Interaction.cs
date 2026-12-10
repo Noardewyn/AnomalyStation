@@ -27,6 +27,7 @@ public partial class GameScene
     private Hud.TooltipView _tooltipView; // protocol version 19: tg's tooltip of the hovered HUD object
 
     /// <summary>M5 slice 3: a tgui window is open (the mouse is free for it, as for the dev menu).</summary>
+    private StatPanelWindow _statPanel;
     private bool TguiOpen => _tguiWindows?.AnyShown == true; // slice 4D-1: a withheld strip window holds no pointer, as a withheld storage window does not
     private readonly InventoryExpander _inventoryExpander = new(); // slice 4A: keeps tg's inventory expanded on the human HUD
     private readonly RadialModel _radialModel = new();
@@ -178,9 +179,12 @@ public partial class GameScene
         _radial = new Radial { BindingsOf = () => _options.Bindings };
         ui.AddChild(_radial);
         _radial.Bind(_radialModel, replica, textures);
-        // protocol version 78: the own mob's command verbs (the AI's "AI Commands" tab)
-        var commands = new CommandsWindow();
-        commands.Bind(replica, path => _session?.RunVerb(path), ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f);
+        // protocol version 108: tg's stat panel, its verb tabs the command verbs (the AI's "AI Commands" tab) among the others
+        var commands = new StatPanelWindow();
+        commands.Bind(replica, command => _session?.RunVerb(command), (action, parameters) => _session?.UiAct(Limits.StatPanelUiWindow, action, parameters),
+            href => _session?.Topic(href),
+            ui, _options, SaveOptions, () => _hudLayer?.TopLeftRowRight(48f) ?? 0f);
+        _statPanel = commands;
         commands.DockedIn = () => _hudLayer?.InfoHeading is HudRect head ? new Rect2(head.Left, head.Top, head.Width, head.Height) : null; // DV785
         commands.DockedFont = () => _hudLayer?.StripFontSize ?? 14; // DV790: as the Settings button beside it
         // protocol version 78 (DV387): the popup windows and the AI's multicamera windows

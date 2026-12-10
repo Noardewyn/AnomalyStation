@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 177 | 220 | 0 | 0 | 5 | 402 |
-| `live-partial.txt` rows | 0 | 95 | 29 | 0 | 0 | 0 | 124 |
-| `not-translated.md` rows | 2 | 356 | 211 | 0 | 254 | 0 | 823 |
+| `Dm.Deferred` sites | 0 | 167 | 220 | 0 | 0 | 5 | 392 |
+| `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
+| `not-translated.md` rows | 2 | 354 | 210 | 0 | 247 | 0 | 813 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
-| All | 2 | 635 | 461 | 0 | 254 | 5 | 1357 |
+| All | 2 | 621 | 460 | 0 | 247 | 5 | 1335 |
 
 | `Dm.Deferred` sites | 0 | 177 | 220 | 0 | 0 | 5 | 402 |
 | `live-partial.txt` rows | 0 | 95 | 29 | 0 | 0 | 0 | 124 |
@@ -528,7 +528,7 @@ The tables are generated from the inventory (recount of 2026-12-09). Systems por
 the wizard's 27 and the blob's 12 in group 4 still have their sites, so a sweep of those two (port or reclassify) comes
 before group 4 is planned; the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (306 items)
+### Group 2: the interface and the admin tools (292 items)
 
 D359 adds to this group: the chat window's leftovers and the tgui kit's (planned as LO21 and LO22 before D359: tg's chat page
 editor, the chat settings and highlights, the log kept across sessions, the lines' tooltips and links, the Radio list and
@@ -550,7 +550,6 @@ D359); the achievements (D332's, allowed by D359).
 | admin VV | 23 | `code/modules/mob/living/carbon/carbon.d; `code/game/objects/effects/anomalies/_an; `code/modules/projectiles/guns/energy.dm; `code/modules/projectiles/guns/ballistic ... |
 | admin: the admin campaign's leftovers | 15 | code/modules/admin/known_alts.dm:78; code/modules/client/client_procs.dm:289; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218` ... |
 | admin verbs | 15 | pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d; code/modules/transport/admin.dm; events/market_crash.dm, admin_verbs new_ ... |
-| tg's stat panel | 14 | code/modules/mob/login.dm:129; code/modules/client/client_procs.dm:1132; code/controllers/subsystem/npcpool.dm:9; code/controllers/subsystem/pathfinder.dm ... |
 | admin: map export | 13 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
 | interface: chat icons | 12 | code/game/objects/items/tcg/tcg.dm:69; code/game/objects/items/storage/wallets.; code/game/objects/effects/decals/crayon.; code/modules/antagonists/changeling/powe ... |
 | interface: verbs | 9 | code/modules/mob/living/living.dm:17; code/modules/mob/living/living.dm:3169; code/modules/mob/living/living.dm:3171; code/modules/client/client_procs.dm:303 ... |
@@ -571,12 +570,13 @@ D359); the achievements (D332's, allowed by D359).
 | admin: the admin ghost's hotkeys | 2 | /mob/dead/observer CtrlClickOn; /mob/dead/observer CtrlShiftClickOn |
 | minigames: basketball | 2 | code/datums/minigames_menu.dm:58; modules/basketball/controller.dm, basket |
 | minigames: deathmatch | 2 | code/datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
-| stat panel | 2 | `modules/spells/spell.dm:112`, `:116`; controllers/subsystem/verbs.dm:77 |
 | admin tooling | 2 | `__HELPERS/hallucinations.dm:172`, `:225; devices/battle_royale.dm, implants/impla |
+| interface: the tgui chat panel at login | 2 | code/modules/client/client_procs.dm:274; code/modules/client/client_procs.dm:423 |
+| admin: the interviews | 2 | code/controllers/subsystem/statpanel.dm:; `code/controllers/subsystem/statpanel.dm |
 | admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
-| interface: one item each | 13 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
-| debug: one item each | 3 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2 |
-| one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
+| interface: one item each | 12 | code/_onclick/hud/human.dm:9; code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; code/_onclick/hud/hud.dm:620 ... |
+| debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
+| one item each | 19 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
 ### Group 3: jobs and the character, the creatures, the round, off-station (97 items; planned in `character-round.md`)
 

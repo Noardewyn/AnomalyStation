@@ -2173,9 +2173,9 @@ public partial class datum_controller_subsystem_accessories
     }
 }
 
-// tg: code/controllers/subsystem/statpanel.dm:2
-[DmPath("/datum/controller/subsystem/statpanels"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_statpanels : datum_controller_subsystem
+// tg: code/controllers/subsystem/statpanel.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/statpanels")]
+public partial class datum_controller_subsystem_statpanels
 {
     public DmList currentrun; // tg: code/controllers/subsystem/statpanel.dm:7
     public DmList global_data; // tg: code/controllers/subsystem/statpanel.dm:8

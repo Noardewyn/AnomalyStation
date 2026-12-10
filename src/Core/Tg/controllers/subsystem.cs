@@ -413,8 +413,11 @@ public partial class datum_controller_subsystem : datum_controller
     // tg: code/controllers/subsystem.dm:292
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem.dm:292", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        if (Dm.truthy(can_fire) && !Dm.truthy(SS_NO_FIRE & (int)ss_flags) && Dm.le(init_stage, datum_controller_master.init_stage_completed))
+            msg = Dm.text("[]ms|[]%([]%)|[] []", round(cost, 1), round(tick_usage, 1), round(tick_overrun, 1), round(ticks, 0.1f), msg);
+        else
+            msg = Dm.text("OFFLINE\t[]", msg);
+        return msg;
     }
 
     // tg: code/controllers/subsystem.dm:299

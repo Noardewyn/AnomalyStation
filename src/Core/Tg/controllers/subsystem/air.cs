@@ -97,8 +97,14 @@ public partial class datum_controller_subsystem_air : datum_controller_subsystem
     // tg: code/controllers/subsystem/air.dm:65
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/air.dm:65", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("[]\n  Cost:{AT:[]|HS:[]|EG:[]|HP:[]|SC:[]|PN:[]|AM:[]|AO:[]|RB:[]|AJ:[]|} ", msg, round(cost_turfs, 1), round(cost_hotspots, 1),
+            round(cost_groups, 1), round(cost_highpressure, 1), round(cost_superconductivity, 1), round(cost_pipenets, 1), round(cost_atmos_machinery, 1),
+            round(cost_atoms, 1), round(cost_rebuilds, 1), round(cost_adjacent, 1));
+        msg = Dm.text("[]\n  Count:{AT:[]|HS:[]|EG:[]|HP:[]|SC:[]|PN:[]|AM:[]|AO:[]|RB:[]|EP:[]|AJ:[]|AT/MS:[]}", msg, length(active_turfs), length(hotspots),
+            length(excited_groups), length(high_pressure_delta), length(active_super_conductivity), length(networks), length(atmos_machinery),
+            length(atom_process), length(rebuild_queue), length(expansion_queue), length(adjacent_rebuild),
+            round(Dm.truthy(cost) ? length(active_turfs) / cost : 0, 0.1f));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/air.dm:94

@@ -59,8 +59,8 @@ public partial class datum_controller_subsystem_processing : datum_controller_su
     // tg: code/controllers/subsystem/processing/processing.dm:13
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/processing/processing.dm:13", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("[]:[]", stat_tag, length(processing));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/processing/processing.dm:17

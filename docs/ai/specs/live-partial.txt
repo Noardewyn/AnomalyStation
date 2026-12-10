@@ -320,7 +320,6 @@
 /obj/machinery/ore_silo	on_object_saved	M10+	deferred	the admin map export (the silo's stored sheets written as map text)
 
 ## Speech D307: text to speech on the clients (DV262)
-/datum/controller/subsystem/tts	stat_entry	M10+	deferred	the MC tab's line (the admin tools)
 /datum/controller/subsystem/tts	establish_connection_to_tts	M10+	deferred	the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices
 /datum/controller/subsystem/tts	Shutdown	M10+	deferred	the HTTP requests in flight: none (DV262)
 /datum/controller/subsystem/tts	fire	M10+	deferred	polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio
@@ -382,7 +381,6 @@
 
 
 ## Silicons SI4 (D326): the AI, the camera net, holopads and the verb registry.
-/datum/controller/subsystem/verbs	serialize_verb	M10+	deferred	the tgui panel's entry of a verb (the port's stat panel is the replicated command verb list, ClientSeam.Verbs.cs)
 
 ## Silicons SI4d (D326): the paintings, the canvases and the AI portrait picker.
 

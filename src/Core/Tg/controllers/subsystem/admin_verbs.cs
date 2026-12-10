@@ -68,8 +68,8 @@ public partial class datum_controller_subsystem_admin_verbs : datum_controller_s
     // tg: code/controllers/subsystem/admin_verbs.dm:26
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/admin_verbs.dm:26", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        msg = Dm.text("V:[]", length(admin_verbs_by_type));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/admin_verbs.dm:30

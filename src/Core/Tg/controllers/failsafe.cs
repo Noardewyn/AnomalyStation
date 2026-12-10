@@ -106,15 +106,14 @@ public partial class datum_controller_failsafe : datum_controller // This thing 
     // tg: code/controllers/failsafe.dm:180
     public virtual object defcon_pretty()
     {
-        Dm.NotTranslated("code/controllers/failsafe.dm:180", "defcon_pretty: the Failsafe is not ported (translation-rules.md 13, DV10)");
-        return null;
+        return defcon;
     }
 
     // tg: code/controllers/failsafe.dm:183
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/failsafe.dm:183", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("Defcon: [] (Interval: [] | Iteration: [])", defcon_pretty(), Failsafe.processing_interval, Failsafe.master_iteration);
+        return msg;
     }
 }
 

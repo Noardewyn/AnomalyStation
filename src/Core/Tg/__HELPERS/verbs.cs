@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10x slice G6: the admin help's verb; silicons SI4, D326: a mob's verbs): add_verb and remove_verb on a mob's or a client's
-// verb list and their signals. Not translated: the stat panel's and the tgui panel's messages (the port's stat panel is the replicated
-// command verb list, Infrastructure/ClientSeam.Verbs.cs, which reads the lists) and the verb sorting helpers below them.
+// PARTIAL: add_verb and remove_verb on a mob's or a client's verb list, the stat panel's messages and their signals. Not translated:
+// the tgui chat panel's messages (the port's chat window has no verb list) and the verb sorting helpers below them.
 
 public static partial class GlobalProcs
 {
@@ -43,7 +42,8 @@ public static partial class GlobalProcs
         }
         else
             client_target.verbs.Add(verbs_list);
-        // the stat panel's "add_verb_list" and the tgui panel's "verbs/add": no stat panel (above)
+        client_target.stat_panel?.send_message("add_verb_list", procpath_list(verbs_list));
+        // tg: :50-56  the tgui chat panel's "verbs/add" (SSverbs.serialize_verb): the port's chat window has no verb list
         if (Dm.truthy(client_target._listen_lookup?[COMSIG_CLIENT_VERB_ADDED]))
             client_target._SendSignal(COMSIG_CLIENT_VERB_ADDED, Dm.list(client_target, verbs_list));
     }
@@ -74,8 +74,22 @@ public static partial class GlobalProcs
         }
         else
             client_target.verbs.Remove(verbs_list);
+        client_target.stat_panel?.send_message("remove_verb_list", procpath_list(verbs_list));
+        // tg: :106-110  the tgui chat panel's "verbs/remove": the port's chat window has no verb list
         if (Dm.truthy(client_target._listen_lookup?[COMSIG_CLIENT_VERB_REMOVED]))
             client_target._SendSignal(COMSIG_CLIENT_VERB_REMOVED, Dm.list(client_target, verbs_list));
+    }
+
+    // tg: code/__HELPERS/verbs.dm:43-46 and :99-102  output_list: list(verb.category, verb.name) of each verb (BYOND's procpath vars: VerbPaths)
+    private static DmList procpath_list(DmList verbs_list)
+    {
+        DmList output_list = Dm.list();
+        foreach (object thing in Dm.each(verbs_list))
+        {
+            VerbPaths.Info verb = VerbPaths.Of(thing);
+            output_list.Add(Dm.list(Dm.list(verb?.Category, verb?.Name)));
+        }
+        return output_list;
     }
 
     // tg: code/__HELPERS/verbs.dm:21-32 and :77-88 (the same loop in both procs): a verb, or the verbs of a list of lists

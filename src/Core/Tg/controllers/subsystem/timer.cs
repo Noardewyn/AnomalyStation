@@ -128,8 +128,8 @@ public partial class datum_controller_subsystem_timer : datum_controller_subsyst
     // tg: code/controllers/subsystem/timer.dm:57
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/timer.dm:57", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("\n  B:[] P:[] H:[] C:[] S:[] RST:[]", bucket_count, length(second_queue), length(hashes), length(clienttime_timers), length(timer_id_dict), bucket_reset_count);
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/timer.dm:61

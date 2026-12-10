@@ -20,6 +20,9 @@ public sealed partial class Replicator
     /// <summary>M10x slice G4: tg's escape menu's window id (escape_menu.dm:40, <c>new(client, "escape_menu")</c>).</summary>
     public const string EscapeMenuWindowId = "escape_menu";
 
+    /// <summary>tg's stat panel's window id (client_procs.dm:275, <c>new(src, "statbrowser")</c>).</summary>
+    public const string StatPanelWindowId = "statbrowser";
+
     private sealed partial class SessionState
     {
         // What the client has of each open window: the merged state, and the last update's config and data (for the repeats).
@@ -67,7 +70,9 @@ public sealed partial class Replicator
             foreach (TguiOutput output in player.dm_tgui_output)
             {
                 int index;
-                if (output.WindowId == LobbyWindowId)
+                if (output.WindowId == StatPanelWindowId)
+                    index = Limits.StatPanelUiWindow;
+                else if (output.WindowId == LobbyWindowId)
                     index = Limits.LobbyUiWindow;
                 else if (output.WindowId == EscapeMenuWindowId)
                     index = Limits.EscapeMenuUiWindow;
@@ -79,7 +84,7 @@ public sealed partial class Replicator
                 else
                 {
                     float? at = datum_tgui_window.TGUI_WINDOW_INDEX(output.WindowId);
-                    if (at is not float found || found < 1 || found >= Limits.BrowseUiWindowFirst || found != MathF.Floor(found))
+                    if (at is not float found || found < 1 || found >= Limits.StatPanelUiWindow || found != MathF.Floor(found))
                         continue;
                     index = (int)found;
                 }
@@ -96,6 +101,134 @@ public sealed partial class Replicator
             }
             player.dm_tgui_output.Clear();
         }
+
+        // tg's set_stat_panel docks the stat panel in the skin or takes it out (client.dm_stat_panel_shown): the window's "shown"
+        private void UpdateStatPanelShown(client player)
+        {
+            if (player == null || !_uiShadow.TryGetValue(Limits.StatPanelUiWindow, out UiShadow shadow))
+                return;
+            UiValue shown = shadow.Data.Get("shown");
+            if (shown == null || shown.Truthy != player.dm_stat_panel_shown)
+                ChangeStatPanel(shadow, UiValue.ObjectOf(("shown", UiValue.Of(player.dm_stat_panel_shown))));
+        }
+
+        // tg's stat panel page (html/statbrowser.js) keeps the state its messages bring (its Byond.subscribeTo handlers, :792-945); here
+        // that state is the window's data, which the client's stat panel draws: the Status lines, the verbs, the MC, ticket and SDQL2 rows,
+        // the admin flags and the debug tab. Each row list comes with its links ("<rows>_links", an href or null per row), built here as
+        // the page builds them, so the client sends back only hrefs the server made (ServerHost records them, DV59). The page's
+        // "check_spells" has no handler there; "update_interviews" draws a tab the port does not have yet.
+        private void TakeStatPanelMessage(string type, UiValue payload)
+        {
+            bool fresh = !_uiShadow.TryGetValue(Limits.StatPanelUiWindow, out UiShadow shadow);
+            UiValue verbs = fresh ? null : shadow.Data.Get("verbs");
+            UiValue change;
+            switch (type)
+            {
+                case "update_stat": // :828  global_data then other_str, without the nulls
+                    change = WithLinks("status", Items(payload?.Get("global_data")).Concat(Items(payload?.Get("other_str"))).Where(i => i.Kind != UiValueKind.Null),
+                        StatusHref);
+                    break;
+                case "update_mc": // :848  the location line first
+                    change = WithLinks("mc", Items(payload?.Get("mc_data"))
+                        .Prepend(UiValue.ListOf(new[] { UiValue.Of(""), UiValue.Of("Location:"), payload?.Get("coord_entry") ?? UiValue.Null })), McHref);
+                    break;
+                case "remove_mc":
+                    change = WithLinks("mc", null, null);
+                    break;
+                case "update_tickets":
+                    change = WithLinks("tickets", Items(payload), TicketHref);
+                    break;
+                case "update_sdql2":
+                    change = WithLinks("sdql2", Items(payload), Sdql2Href);
+                    break;
+                case "remove_sdql2":
+                    change = WithLinks("sdql2", null, null);
+                    break;
+                case "add_admin_tabs": // :914  the MC and Tickets tabs; the payload is the admin's href token
+                    _statPanelToken = payload?.Text;
+                    change = UiValue.ObjectOf(("admin", UiValue.True));
+                    break;
+                case "remove_admin_tabs": // :878
+                    _statPanelToken = null;
+                    change = UiValue.ObjectOf(("admin", UiValue.False), ("mc", UiValue.Null), ("mc_links", UiValue.Null), ("tickets", UiValue.Null),
+                        ("tickets_links", UiValue.Null), ("sdql2", UiValue.Null), ("sdql2_links", UiValue.Null));
+                    break;
+                case "create_debug": // :863  the Debug Stat Panel tab comes and goes
+                    change = UiValue.ObjectOf(("debug", UiValue.Of(!(shadow?.Data.Get("debug")?.Truthy ?? false))));
+                    break;
+                case "update_split_admin_tabs":
+                    change = UiValue.ObjectOf(("split_admin_tabs", UiValue.Of(payload?.Truthy ?? false)));
+                    break;
+                case "init_verbs": // :804  the verbs replace the old ones; the tabs are their categories
+                    change = UiValue.ObjectOf(("verbs", UiValue.ListOf(Items(payload?.Get("verblist")))));
+                    break;
+                case "add_verb_list": // :754  a verb whose name is listed already is not added again
+                    {
+                        var list = Items(verbs).ToList();
+                        foreach (UiValue part in Items(payload))
+                            if (!list.Exists(v => VerbName(v) == VerbName(part)))
+                                list.Add(part);
+                        change = UiValue.ObjectOf(("verbs", UiValue.ListOf(list)));
+                        break;
+                    }
+                case "remove_verb_list": // :792  every verb of a listed name goes
+                    {
+                        var names = Items(payload).Select(VerbName).ToHashSet();
+                        change = UiValue.ObjectOf(("verbs", UiValue.ListOf(Items(verbs).Where(v => !names.Contains(VerbName(v))))));
+                        break;
+                    }
+                default:
+                    return;
+            }
+            if (fresh)
+            {
+                shadow = new UiShadow { Interface = Limits.StatPanelUiInterface, Title = "", Status = 2 };
+                _uiShadow[Limits.StatPanelUiWindow] = shadow;
+            }
+            ChangeStatPanel(shadow, Sanitize(change, 0));
+        }
+
+        private void ChangeStatPanel(UiShadow shadow, UiValue change)
+        {
+            shadow.Data = shadow.Data.MergedWith(change);
+            PendingUi.Add(new UiWindowMessage
+            {
+                Kind = UiWindowKind.Update, Window = Limits.StatPanelUiWindow, Interface = shadow.Interface, Title = shadow.Title,
+                Status = shadow.Status, Refreshing = false, Data = change, StaticData = null,
+            });
+        }
+
+        private static IEnumerable<UiValue> Items(UiValue v) => v?.Kind == UiValueKind.Array ? v.Items : Enumerable.Empty<UiValue>();
+
+        // the admin's href token of add_admin_tabs (statbrowser.js href_token), which the MC and ticket links carry
+        private string _statPanelToken;
+
+        private static UiValue WithLinks(string key, IEnumerable<UiValue> rows, Func<UiValue, string> href)
+        {
+            if (rows == null)
+                return UiValue.ObjectOf((key, UiValue.Null), (key + "_links", UiValue.Null));
+            List<UiValue> list = rows.ToList();
+            return UiValue.ObjectOf((key, UiValue.ListOf(list)),
+                (key + "_links", UiValue.ListOf(list.Select(row => href(row) is string link ? UiValue.Of(link) : UiValue.Null))));
+        }
+
+        private static string Part(UiValue row, int i) => Items(row).ElementAtOrDefault(i) is UiValue v && v.Truthy ? Text(v) : null;
+
+        // draw_status :344-357: a [text, link text, href] line, or "same_line"'s link
+        private static string StatusHref(UiValue row) => Part(row, 2) is string query ? ClientSeam.TopicLinkPrefix + query : null;
+
+        // draw_mc :384: the view variables of the row's ref
+        private string McHref(UiValue row) => Part(row, 3) is string target ? $"{ClientSeam.TopicLinkPrefix}_src_=vars;admin_token={_statPanelToken};Vars={target}" : null;
+
+        // draw_tickets :555-567: a ticket's panel through the admin holder, or a statclick's Click
+        private string TicketHref(UiValue row) => Part(row, 2) is string ahelp
+            ? $"{ClientSeam.TopicLinkPrefix}_src_=holder;admin_token={_statPanelToken};ahelp={ahelp};ahelp_action=ticket;statpanel_item_click=left;action=ticket"
+            : Part(row, 3) is string target ? $"{ClientSeam.TopicLinkPrefix}src={target};statpanel_item_click=left" : null;
+
+        // draw_sdql2 :530: a statclick's Click
+        private static string Sdql2Href(UiValue row) => Part(row, 2) is string target ? $"{ClientSeam.TopicLinkPrefix}src={target};statpanel_item_click=left" : null;
+
+        private static string VerbName(UiValue part) => Items(part).ElementAtOrDefault(1)?.Text;
 
         // M10 slice F (DV44): tg's lobby page takes "init" (its whole state) and "state" (the fields that changed, merged), its
         // reducer's serverInit and serverUpdate (tgui-lobby LobbyMenu.tsx); both become an update of the lobby's window, its data the
@@ -219,6 +352,11 @@ public sealed partial class Replicator
             if (type == "suspend")
             {
                 CloseUi(index);
+                return;
+            }
+            if (index == Limits.StatPanelUiWindow)
+            {
+                TakeStatPanelMessage(type, message.Get("payload"));
                 return;
             }
             if (index == Limits.LobbyUiWindow || index == Limits.EscapeMenuUiWindow)

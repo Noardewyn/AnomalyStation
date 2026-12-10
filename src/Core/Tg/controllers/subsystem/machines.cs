@@ -122,8 +122,8 @@ public partial class datum_controller_subsystem_machines : datum_controller_subs
     // tg: code/controllers/subsystem/machines.dm:88
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/machines.dm:88", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("\n  M:[]|MT:[]|PM:[]|PN:[]", length(all_machines), length(machines_by_type), length(processing), length(powernets));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/machines.dm:92

@@ -650,6 +650,7 @@ public class PlayOptionsTests
         [PlayAction.BlobJumpToNode] = new[] { "E" },
         [PlayAction.BlobPlaceCore] = new[] { "R" },
         [PlayAction.BlobHelp] = new[] { "H" },
+        [PlayAction.StatPanel] = new[] { "F7" }, // tg's Toggle Stat Panel button
     };
 
     public static IEnumerable<object[]> KeysTableRows() => KeysTable.Select(row => new object[] { row.Key, string.Join(",", row.Value) });
@@ -807,7 +808,7 @@ public class PlayOptionsTests
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
         // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
         // give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2 - 2 - 3, lines); // less the two ability page keys and the three escape menu keys (DV871), which are unbound
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2 - 2 - 3 - 1, lines); // less the two ability page keys and the three escape menu keys (DV871), which are unbound, and the stat panel key
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));

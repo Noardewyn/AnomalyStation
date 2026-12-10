@@ -51,19 +51,92 @@ public static class CommandVerbs
         return all.OrderBy(v => v.Category, StringComparer.Ordinal).ThenBy(v => v.Name, StringComparer.Ordinal).ToList();
     }
 
-    private static Dictionary<string, CommandVerb> Load()
+    // the runnable verbs a mob owns (a client's and a thing's are listed in tg's stat panel through VerbPaths and init_verbs)
+    private static Dictionary<string, CommandVerb> Load() => VerbPaths.All
+        .Where(kv => kv.Value.Runnable && !string.IsNullOrEmpty(kv.Value.Category) && !kv.Value.Admin && typeof(mob).IsAssignableFrom(kv.Value.Owner))
+        .ToDictionary(kv => kv.Key, kv => new CommandVerb(kv.Value.Category, kv.Value.Name, kv.Key, kv.Value.Owner), StringComparer.Ordinal);
+}
+
+/// <summary>
+/// BYOND's procpath vars for the port's verb lists, which hold a verb's path: the verb's <c>set name</c> and <c>set category</c> are its
+/// GAME_VERB metadata's (/datum/verb_metadata) or its ADMIN_VERB datum's (/datum/admin_verb), which the macros set from the same
+/// arguments (__DEFINES/verb.dm, admin_verb.dm); a hidden verb has no category there (GAME_VERB_HIDDEN, the native verbs,
+/// ADMIN_CATEGORY_HIDDEN). BYOND's verbs list of an object holds the verbs its type declares too (<see cref="Declared"/>).
+/// </summary>
+public static class VerbPaths
+{
+    /// <summary>
+    /// A verb: its category (null: hidden), name, owner type (an admin verb's: its /datum/admin_verb type), whether it is an admin
+    /// verb, and whether a click can run it (a GAME_VERB whose verb proc takes no target and whose body is translated; an admin verb).
+    /// </summary>
+    public sealed record Info(string Category, string Name, Type Owner, bool Admin, bool Runnable);
+
+    private static readonly Lazy<Dictionary<string, Info>> s_byPath = new(Load);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Type, string[]> s_declared = new();
+
+    /// <summary>Every verb with metadata, by its path.</summary>
+    public static IReadOnlyDictionary<string, Info> All => s_byPath.Value;
+
+    /// <summary>The verb <paramref name="path"/> (null: not a verb the port knows).</summary>
+    public static Info Of(object path) => path is string p && s_byPath.Value.TryGetValue(p, out Info info) ? info : null;
+
+    /// <summary>The verbs (<c>/owner/verb/x</c>) that <paramref name="type"/> and its ancestors declare, by path.</summary>
+    public static IReadOnlyList<string> Declared(Type type) => s_declared.GetOrAdd(type, static t => s_byPath.Value
+        .Where(kv => !kv.Value.Admin && kv.Key.Contains("/verb/", StringComparison.Ordinal) && kv.Value.Owner.IsAssignableFrom(t))
+        .Select(kv => kv.Key).OrderBy(p => p, StringComparer.Ordinal).ToArray());
+
+    /// <summary>
+    /// tg's init_verbs' verbs (client_procs.dm:1135-1139): the client's, its mob's and those of each thing in the mob, each with the
+    /// object whose verb it is, without repeats.
+    /// </summary>
+    public static List<(datum Holder, string Path)> OfClient(client player)
     {
-        var verbs = new Dictionary<string, CommandVerb>(StringComparer.Ordinal);
+        var all = new List<(datum, string)>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        Add(all, seen, player, player.verbs);
+        if (player.mob != null)
+        {
+            Add(all, seen, player.mob, player.mob.verbs);
+            foreach (object thing in Dm.each(player.mob.contents))
+                if (thing is atom_movable movable)
+                    Add(all, seen, movable, null);
+        }
+        return all;
+    }
+
+    private static void Add(List<(datum, string)> all, HashSet<string> seen, datum holder, DmList verbs)
+    {
+        if (holder is not client) // a client's list starts with its declared verbs (client.verbs)
+            foreach (string path in Declared(holder.GetType()))
+                if (seen.Add(path))
+                    all.Add((holder, path));
+        if (verbs == null)
+            return;
+        foreach (object item in Dm.each(verbs))
+            if (item is string path && seen.Add(path))
+                all.Add((holder, path));
+    }
+
+    private static Dictionary<string, Info> Load()
+    {
+        var verbs = new Dictionary<string, Info>(StringComparer.Ordinal);
         foreach (Type type in typeof(datum_verb_metadata).Assembly.GetTypes())
         {
-            if (!type.IsSubclassOf(typeof(datum_verb_metadata)) || type.IsAbstract)
+            if (type.IsAbstract)
                 continue;
-            string category = Dm.initial(type, (datum_verb_metadata m) => m.category) as string;
+            if (type.IsSubclassOf(typeof(datum_admin_verb)))
+            {
+                if (Dm.initial(type, (datum_admin_verb m) => m.verb_path) is string adminPath && Dm.initial(type, (datum_admin_verb m) => m.name) is string adminName)
+                    verbs[adminPath] = new Info(Dm.initial(type, (datum_admin_verb m) => m.category) as string, adminName, type, true, true);
+                continue;
+            }
+            if (!type.IsSubclassOf(typeof(datum_verb_metadata)))
+                continue;
             string name = Dm.initial(type, (datum_verb_metadata m) => m.name) as string;
             string path = Dm.initial(type, (datum_verb_metadata m) => m.verb_path) as string;
-            if (string.IsNullOrEmpty(category) || string.IsNullOrEmpty(name) || string.IsNullOrEmpty(path))
+            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(path))
                 continue;
-            // GAME_VERB's /owner/verb/x, GAME_VERB_PROC's /owner/proc/x
+            // GAME_VERB's /owner/verb/x, GAME_VERB_PROC's /owner/proc/x (a global verb, /proc/x, belongs to no type)
             int at = path.IndexOf("/verb/", StringComparison.Ordinal);
             int length = "/verb/".Length;
             if (at <= 0)
@@ -74,19 +147,16 @@ public static class CommandVerbs
             if (at <= 0)
                 continue;
             Type owner = DmTypes.FromPath(path.Substring(0, at));
-            if (owner == null || !typeof(mob).IsAssignableFrom(owner))
-                continue; // the stat panel of a mob: its own verbs (a client's are the port's menus)
-            // the verb proc, `X(params object[] __extra)`: a context verb (`X(atom __context_target = null, params object[] __extra)`)
-            // is not listed
-            MethodInfo proc = owner.GetMethod(path.Substring(at + length), BindingFlags.Public | BindingFlags.Instance, new[] { typeof(object[]) });
-            if (proc == null || proc.GetParameters().Length != 1)
+            if (owner == null)
                 continue;
-            // and its body (/owner/proc/__gvb_x), which SSverbs.invoke_verb calls: a verb whose body is not translated is not listed
+            // the verb proc, `X(params object[] __extra)` (a context verb, `X(atom __context_target = null, params object[] __extra)`, takes
+            // its target from a right click), and its body (/owner/proc/__gvb_x), which SSverbs.invoke_verb calls
+            MethodInfo proc = owner.GetMethod(path.Substring(at + length), BindingFlags.Public | BindingFlags.Instance, new[] { typeof(object[]) });
             string body = Dm.initial(type, (datum_verb_metadata m) => m.body_path) as string;
             int bodyAt = body?.IndexOf("/proc/", StringComparison.Ordinal) ?? -1;
-            if (bodyAt <= 0 || owner.GetMember(body.Substring(bodyAt + "/proc/".Length), MemberTypes.Method, BindingFlags.Public | BindingFlags.Instance).Length == 0)
-                continue;
-            verbs[path] = new CommandVerb(category, name, path, owner);
+            bool runnable = proc != null && proc.GetParameters().Length == 1 && bodyAt > 0
+                && owner.GetMember(body.Substring(bodyAt + "/proc/".Length), MemberTypes.Method, BindingFlags.Public | BindingFlags.Instance).Length > 0;
+            verbs[path] = new Info(Dm.initial(type, (datum_verb_metadata m) => m.category) as string, name, owner, false, runnable);
         }
         return verbs;
     }
@@ -189,10 +259,16 @@ public static partial class ClientSeam
     /// <summary>
     /// Version 78: the player clicked the command verb <paramref name="path"/> in the stat panel: BYOND runs the verb with <c>usr</c> the
     /// client's mob, and the verb hands itself to SSverbs (INVOKE_ASYNC(SSverbs, invoke_verb, src, path, args, usr), __DEFINES/verb.dm:12).
-    /// A verb the mob does not have (its type changed since, a stale click) is a click on nothing.
+    /// A verb the mob does not have (its type changed since, a stale click) is a click on nothing. A text that is no path is BYOND's
+    /// command by name: the stat panel's verb tabs run a verb so (statbrowser.js make_verb_onclick, its name with dashes for spaces).
     /// </summary>
     public static void RunVerb(client player, string path)
     {
+        if (path != null && !path.StartsWith('/'))
+        {
+            RunCommand(player, path);
+            return;
+        }
         ArgumentNullException.ThrowIfNull(player);
         if (!player.dm_connected || player.gc_destroyed != null || player.mob == null || string.IsNullOrEmpty(path) || GlobalProcs.SSverbs == null)
             return;
@@ -221,6 +297,43 @@ public static partial class ClientSeam
             world.usr = caller_usr;
         }
     }
+
+    /// <summary>
+    /// BYOND's command <paramref name="command"/>: the client's verb of that name (case aside, dashes for spaces), among the client's, its
+    /// mob's and the mob's things' verbs (tg's init_verbs lists them in the stat panel), hidden ones too. A GAME_VERB's proc hands itself
+    /// to SSverbs (INVOKE_ASYNC(SSverbs, invoke_verb, src, path, args, usr), __DEFINES/verb.dm:27), an admin verb's to SSadmin_verbs
+    /// (dynamic_invoke_verb(usr, type), __DEFINES/admin_verb.dm:36). No verb of that name, or one the port cannot run, is a click on nothing.
+    /// </summary>
+    public static void RunCommand(client player, string command)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        if (!player.dm_connected || player.gc_destroyed != null || player.mob == null || string.IsNullOrEmpty(command) || GlobalProcs.SSverbs == null)
+            return;
+        string wanted = CommandName(command);
+        foreach ((datum holder, string path) in VerbPaths.OfClient(player))
+        {
+            VerbPaths.Info verb = VerbPaths.Of(path);
+            if (verb == null || CommandName(verb.Name) != wanted)
+                continue;
+            if (!verb.Runnable)
+                return;
+            World world = World.Current;
+            object caller_usr = world.usr;
+            try
+            {
+                world.usr = player.mob;
+                Waiting.Detach(verb.Admin ? GlobalProcs.SSadmin_verbs.dynamic_invoke_verb(player.mob, verb.Owner)
+                    : GlobalProcs.SSverbs.invoke_verb(holder, path, Dm.list(), player.mob));
+            }
+            finally
+            {
+                world.usr = caller_usr;
+            }
+            return;
+        }
+    }
+
+    private static string CommandName(string name) => string.Join('-', name.Split((char[])null, StringSplitOptions.RemoveEmptyEntries)).ToLowerInvariant();
 
     /// <summary>
     /// Version 78 (DV387): the player closed the popup window <paramref name="name"/>: tg's on-close command, the client's native verb

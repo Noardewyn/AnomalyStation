@@ -11,8 +11,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the stat panel's part (the SDQL2 tab, the three /obj/effect/statclick types and generate_stat: the port has no stat panel;
-// the admin gets the same halt, run, delete and view actions as links in the chat line that starts the query, which open the same procs).
+// The whole file, with the stat panel's SDQL2 tab (generate_stat and the three /obj/effect/statclick types). The chat line that starts a
+// query also carries the tab's halt, run, delete and view actions as links, which open the same procs.
 // The query is the admin's own: its text and the objects it prints are html-encoded for the admins' chat and the result window.
 //
 // DEVIATION(DV1054): tg's CHECK_TICK reads the real tick usage, and the port's is virtual (DV33), so it never yields. The query counts its own
@@ -22,7 +22,7 @@ namespace Anomaly.Core.Tg;
 // (tg lets it go on). A runtime in the query leaves it in the error state with the runtime reported to the admin (tg leaves a thread dead in the
 // middle of a state and SDQL2_query waits for it for ever). The query text is bounded, a query nested deeper than the stack allows is a
 // parse error or, when it is only too deep to print, an error that deletes the queries made, the queries kept (autogc off, halted, errored)
-// are bounded, and the printed result is bounded. The stat panel's actions are the links of the chat line (see above).
+// are bounded, and the printed result is bounded.
 
 public sealed partial class TgState
 {
@@ -46,7 +46,14 @@ public partial class datum_controller_global_vars
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:309  GLOBAL_DATUM_INIT(sdql2_vv_statobj, /obj/effect/statclick/sdql2_vv_all, new(null, "VIEW VARIABLES (all)", null))
-    // Not translated: the stat panel's clickable (the links of the query's chat line open the same list).
+    public obj_effect_statclick_sdql2_vv_all sdql2_vv_statobj;
+
+    // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:309
+    public virtual void InitGlobalsdql2_vv_statobj()
+    {
+        sdql2_vv_statobj = Dm.@new<obj_effect_statclick_sdql2_vv_all>(null, "VIEW VARIABLES (all)", null);
+        Dm.append(ref gvars_datum_init_order, "sdql2_vv_statobj");
+    }
 }
 
 // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:198  ADMIN_VERB(sdql2_query, R_DEBUG, "SDQL2 Query", "Run a SDQL2 query.", ADMIN_CATEGORY_DEBUG)
@@ -235,14 +242,25 @@ public partial class datum_sdql2_query : datum
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:423
-    public virtual async DmTask<object> generate_stat()
+    public virtual object generate_stat()
     {
-        Dm.Deferred("code/modules/admin/verbs/SDQL2/SDQL_2.dm:423", "generate_stat: the stat panel's SDQL2 tab and its statclick lines are not translated (the query's chat line has links for the same actions)");
-        await DmTask.CompletedTask;
-        return null;
+        if (!Dm.truthy(allow_admin_interact))
+            return null;
+        if (delete_click == null)
+            delete_click = Dm.@new<obj_effect_statclick_SDQL2_delete>(null, "INITIALIZING", this);
+        if (action_click == null)
+            action_click = Dm.@new<obj_effect_statclick_SDQL2_action>(null, "INITIALIZNG", this);
+        DmList L = Dm.list();
+        L.Add(Dm.list(Dm.list(Dm.text("[] ", id), delete_click.update(Dm.text("DELETE QUERY | STATE : [] | ALL/ELIG/FIN []/[]/[] - []", text_state(),
+            CountText(obj_count_all), CountText(obj_count_eligible), CountText(obj_count_finished), get_query_text())).name, REF(delete_click))));
+        L.Add(Dm.list(Dm.list(" ", action_click.update(SDQL2_IS_RUNNING() ? "HALT" : "RUN").name, REF(action_click))));
+        return L;
     }
 
-    /// The admin links of the query's chat line (the port's stand-in for the statclick lines of the stat panel: Topic's sdql2 key).
+    // generate_stat's [islist(x)? length(x) : (isnull(x)? "0" : x)]
+    private static object CountText(object count) => count is DmList list ? list.len : count ?? "0";
+
+    /// The admin links of the query's chat line, the stat panel's SDQL2 actions in chat (Topic's sdql2 key).
     public virtual string admin_links()
     {
         if (usr?.client == null) // the links are the admin's: a userless query has none to give them to
@@ -1716,5 +1734,60 @@ public static partial class GlobalProcs
         if (word != "")
             Dm.append(query_list, word);
         return query_list;
+    }
+}
+
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211
+public partial class obj_effect_statclick_SDQL2_delete : obj_effect_statclick
+{
+    // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        if (usr.client?.holder == null)
+        {
+            message_admins(Dm.text("[] non-holder clicked on a statclick! ([])", key_name_admin(usr), this));
+            usr.log_message(Dm.text("non-holder clicked on a statclick! ([])", this), LOG_ADMIN);
+            return null;
+        }
+        var Q = target as datum_sdql2_query;
+        Q.delete_click__proc();
+        await DmTask.CompletedTask;
+        return null;
+    }
+}
+
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219
+public partial class obj_effect_statclick_SDQL2_action : obj_effect_statclick
+{
+    // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        if (usr.client?.holder == null)
+        {
+            message_admins(Dm.text("[] non-holder clicked on a statclick! ([])", key_name_admin(usr), this));
+            usr.log_message(Dm.text("non-holder clicked on a statclick! ([])", this), LOG_ADMIN);
+            return null;
+        }
+        var Q = target as datum_sdql2_query;
+        Q.action_click__proc();
+        await DmTask.CompletedTask;
+        return null;
+    }
+}
+
+// tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1227
+public partial class obj_effect_statclick_sdql2_vv_all : obj_effect_statclick
+{
+    // tg: code/modules/admin/verbs/SDQL2/SDQL_2.dm:1230
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        if (usr.client?.holder == null)
+        {
+            message_admins(Dm.text("[] non-holder clicked on a statclick! ([])", key_name_admin(usr), this));
+            usr.log_message(Dm.text("non-holder clicked on a statclick! ([])", this), LOG_ADMIN);
+            return null;
+        }
+        await usr.client.debug_variables(GLOB.sdql2_queries);
+        return null;
     }
 }

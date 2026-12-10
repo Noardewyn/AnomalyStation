@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI4 (D326): the whole file but serialize_verb, the tgui panel's entry of a verb (procpath's name and category; the port's
-// stat panel is the replicated command verb list, Infrastructure/ClientSeam.Verbs.cs). The var block is generated.
+// The whole file. The var block is generated.
 
 // tg: code/controllers/subsystem/verbs.dm:1 SUBSYSTEM_DEF(verbs)
 public partial class datum_controller_subsystem_verbs : datum_controller_subsystem
@@ -121,6 +120,39 @@ public partial class datum_controller_subsystem_verbs : datum_controller_subsyst
         if (meta == null)
             throw Dm.CRASH($"Attempted to unassign unknown verb '{Dm.str(verb_type)}'.", "code/controllers/subsystem/verbs.dm", 74);
         meta.unassign_from(target);
+    }
+
+    // tg: code/controllers/subsystem/verbs.dm:77  (BYOND's procpath vars of the verb: VerbPaths)
+    public virtual DmList serialize_verb(object verb_path = null)
+    {
+        DmList arg_data = Dm.list();
+        VerbPaths.Info procpath = VerbPaths.Of(verb_path);
+        DmList entry = Dm.list(
+            Dm.kv("name", procpath?.Name),
+            Dm.kv("category", procpath?.Category),
+            Dm.kv("type", Dm.str(verb_path)),
+            Dm.kv("args", arg_data));
+
+        DmList arguments = null;
+        if (verbs_by_verb_path[verb_path] is datum_verb_metadata meta)
+        {
+            entry["type"] = Dm.str(meta.verb_path);
+            arguments = meta.arguments;
+        }
+        else if (SSadmin_verbs?.admin_verbs_by_verb_path[verb_path] is datum_admin_verb av)
+        {
+            entry["type"] = Dm.str(av.get_verb_path());
+            arguments = av.arguments;
+        }
+        foreach (datum_verb_arg_metadata arg in Dm.each_cast<datum_verb_arg_metadata>(arguments))
+        {
+            DmList arg_entry = Dm.list(Dm.kv("name", arg.name), Dm.kv("arg_type", arg.arg_type), Dm.kv("source", arg.source));
+            if (Dm.length(arg.options) > 0)
+                arg_entry["options"] = arg.options;
+            arg_data.Add(Dm.list(arg_entry));
+        }
+
+        return entry;
     }
 }
 

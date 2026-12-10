@@ -28871,7 +28871,7 @@ public partial class datum_command_footnote : datum
 }
 
 // tg: code/modules/admin/verbs/adminhelp.dm:13 (the var block of a hand-written class)
-[DmPath("/datum/admin_help_tickets"), DmInert]
+[DmPath("/datum/admin_help_tickets")]
 public partial class datum_admin_help_tickets
 {
     public DmList active_tickets; // tg: code/modules/admin/verbs/adminhelp.dm:13

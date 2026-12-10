@@ -1183,6 +1183,9 @@ public partial class GameScene : Node3D
             case PlayAction.EscapeMenu:
                 ToggleEscMenu();
                 break;
+            case PlayAction.StatPanel:
+                _statPanel?.Toggle();
+                break;
             case PlayAction.ToggleCombatMode:
                 _session.ToggleCombatMode();
                 break;

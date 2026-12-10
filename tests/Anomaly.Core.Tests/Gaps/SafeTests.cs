@@ -217,7 +217,7 @@ public class SafeTests
         r.Step(Second);
         r.In(() => Waiting.NoSleep(bob.put_in_hands(wrench)));
         Click(r, bob, safe);
-        Assert.DoesNotContain(Take(bob), o => o.Kind == TguiOutputKind.Initialize && o.WindowId != "lobby_menu"); // "must be open!": no number input
+        Assert.DoesNotContain(Take(bob), o => o.Kind == TguiOutputKind.Initialize && o.WindowId != "lobby_menu" && o.WindowId != "statbrowser"); // "must be open!": no number input
         r.In(() => Assert.Same(wrench, bob.get_active_held_item()));
         r.AssertNoRuntimes();
     }

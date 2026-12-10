@@ -33,6 +33,8 @@ public class NoStaticStateTests
         (typeof(CommandVerbs), "s_byType"),
         // DV694: a thing type's src verbs, computed from the types alone
         (typeof(TargetVerbs), "s_byType"),
+        // a type's declared verbs (BYOND's verbs list), computed from the types alone
+        (typeof(VerbPaths), "s_declared"),
         // DV723: whether an item type has an interface of its own for the use in hand, computed from the types alone
         (typeof(ClientSeam), "OwnInterfaces"),
     };

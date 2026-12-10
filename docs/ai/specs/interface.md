@@ -52,7 +52,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 |---|---|---|---|---|
 | B1 | The achievements system: SSachievements, the awards and scores, the Achievements window, the round end's lines | 11 | 6 | **done**, section 7 |
 | B2 | The achievements given in play: the award sites | 37 | 5 | |
-| B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | |
+| B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | **done**, section 7 |
 | B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | |
 | B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | |
 | B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 | |
@@ -503,6 +503,7 @@ found themes, the maintenance theme's award; the `kill_achievement` element and 
 of section 5 are closed. tg at this snapshot has no hub medals, so nothing is left as a seam. The other award sites are B2's; the
 client's entry to the verb waits for B3's OOC tab. Tests: core `AchievementsTests`, `AchievementsRoundEndTests`; server
 `AchievementsDatabaseTests`, `AchievementsClientTests`, `AchievementsGameplayTests`.
+**B3, tg's stat panel (D430; DV1310-DV1312).** SSstatpanels is live whole but the interviews (the panic bunker's, not ported): each client gets the "statbrowser" tgui window at login with its load check, the Status tab (the round, the map, the times and the mob's own `get_status_tab_items`), the verb tabs (`init_verbs`, `serialize_verb`, `add_verb`/`remove_verb`'s lists), and for an admin the MC tab (every live `stat_entry`), the Tickets tab (`admin_help_tickets.stat_entry` with the ticket and ticket list statclicks) and the SDQL2 tab (`generate_stat` and its statclicks); the Debug Stat Panel admin verb toggles the debug tab. The client draws the page as one window toggled by F7 and the HUD strip's button (the Commands window became its verb tabs); the server keeps the page's state as the window's data and builds its links as statbrowser.js does, and the client follows only those (DV1312). The old version-78 verb list stays on the wire. Left: the interviews in the Tickets tab (statpanel.dm:115, waits for the interviews); the generated-only subsystems with a `stat_entry` that are not live (augury, ipintel, ping, profiler) have no MC line until they are. Tests: `StatPanelTests` (seeds 19040-19049), `StatPanelGameplayTests` (seed 19050).
 
 ## Progress
 

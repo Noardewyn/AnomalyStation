@@ -86,8 +86,12 @@ public partial class datum_controller_subsystem_explosions : datum_controller_su
     // tg: code/controllers/subsystem/explosions.dm:47
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/explosions.dm:47", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        msg = Dm.text("[]\n  Cost:{LT:[]|MT:[]|HT:[]|FT:[]||LO:[]|MO:[]|HO:[]|TO:[]} ", msg, round(cost_lowturf, 1), round(cost_medturf, 1),
+            round(cost_highturf, 1), round(cost_flameturf, 1), round(cost_low_mov_atom, 1), round(cost_med_mov_atom, 1), round(cost_high_mov_atom, 1),
+            round(cost_throwturf, 1));
+        msg = Dm.text("[]\n  Count:{LT:[]|MT:[]|HT:[]|FT:[]||LO:[]|MO:[]|HO:[]|TO:[]HTO:[]}", msg, length(lowturf), length(medturf), length(highturf),
+            length(flameturf), length(low_mov_atom), length(med_mov_atom), length(high_mov_atom), length(throwturf), length(held_throwturf));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/explosions.dm:77

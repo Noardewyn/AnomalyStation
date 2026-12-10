@@ -44,8 +44,8 @@ public partial class datum_controller_subsystem_lighting : datum_controller_subs
     // tg: code/controllers/subsystem/lighting.dm:18
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/lighting.dm:18", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("\n  Sources:[]|Corners:[]|Objects:[]", length(sources_queue), length(corners_queue), 0); // the lighting objects are not created (DV85): their queue is always empty
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/lighting.dm:23

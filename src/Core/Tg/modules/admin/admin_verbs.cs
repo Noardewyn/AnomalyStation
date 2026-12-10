@@ -547,6 +547,16 @@ public partial class datum_admin_verb_atmos_control : datum_admin_verb
     }
 }
 
+// tg: code/modules/admin/admin_verbs.dm:565  ADMIN_VERB(debug_statpanel, R_DEBUG, "Debug Stat Panel", "Toggles local debug of the stat panel", ADMIN_CATEGORY_DEBUG)
+public partial class datum_admin_verb_debug_statpanel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.stat_panel.send_message("create_debug");
+        await DmTask.CompletedTask;
+    }
+}
+
 // tg: code/modules/admin/admin_verbs.dm:664  ADMIN_VERB(load_lazy_template, R_ADMIN, "Load/Jump Lazy Template", ...)
 public partial class datum_admin_verb_load_lazy_template : datum_admin_verb
 {

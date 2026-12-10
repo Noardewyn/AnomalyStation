@@ -89,8 +89,8 @@ public partial class datum_controller_subsystem_pathfinder : datum_controller_su
     // tg: code/controllers/subsystem/pathfinder.dm:20
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/pathfinder.dm:20", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        msg = Dm.text("P:[]", length(active_pathing));
+        return base.stat_entry(msg);
     }
 
     // This is another one of those subsystems (hey lighting) in which one "Run" means fully processing a queue

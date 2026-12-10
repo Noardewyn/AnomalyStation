@@ -59,8 +59,8 @@ public partial class datum_controller_subsystem_radiation : datum_controller_sub
     // tg: code/controllers/subsystem/radiation.dm:28
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/radiation.dm:28", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("Pulses:[]", length(processing));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/radiation.dm:32

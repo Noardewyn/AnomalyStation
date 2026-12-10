@@ -1205,8 +1205,9 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:898
     public virtual object get_status_tab_items()
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:898", "get_status_tab_items: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        DmList dot = Dm.list(""); //we want to offset unique stuff from standard stuff
+        SEND_SIGNAL(COMSIG_MOB_GET_STATUS_TAB_ITEMS, Dm.list(this, dot));
+        return dot;
     }
 
     // tg: code/modules/mob/mob.dm:904

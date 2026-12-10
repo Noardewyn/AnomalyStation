@@ -56,7 +56,7 @@ public class VendingTests
     {
         Take(who);
         Click(r, who, vendor);
-        JsonElement payload = LastUpdate(Take(who), out string window);
+        JsonElement payload = LastFullUpdate(Take(who), out string window);
         Assert.Equal("Vending", InterfaceOf(payload));
         data = payload.GetProperty("data");
         staticData = payload.GetProperty("static_data");

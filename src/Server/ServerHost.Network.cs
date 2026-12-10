@@ -533,7 +533,7 @@ public sealed partial class ServerHost
             case ActionKind.Emote: // version 39: an emote key; whether an emote has it is /mob/proc/emote's check
                 if (!EmoteKeys.IsValid(action.Text)) { why = "an emote with no valid key"; return false; }
                 return true;
-            case ActionKind.Verb: // version 78: a verb path; whether the mob has it is ClientSeam.RunVerb's check
+            case ActionKind.Verb: // version 78: a verb path (version 108: or a command name); whether the player has it is ClientSeam.RunVerb's check
                 if (string.IsNullOrEmpty(action.Text) || Encoding.UTF8.GetByteCount(action.Text) > Limits.MaxVerbPathBytes) { why = "a verb with no path or too long a one"; return false; }
                 return true;
             case ActionKind.ContextPick: // version 86 (DV503): a target and a label; whether the entry is offered for it now is RadialExtras.Pick's check
@@ -847,6 +847,10 @@ public sealed partial class ServerHost
         {
             if (window.Interface == Limits.BrowseUiInterface && window.Data?.Get("html") is UiValue html)
                 s.ChatLinks.RecordWindow(window.Window, string.Concat(System.Linq.Enumerable.Select(html.Items, p => p.Text))); // DV216: a browse() page's links are tg's chat links (DV59)
+            if (window.Interface == Limits.StatPanelUiInterface && window.Data != null)
+                foreach (var field in window.Data.Fields) // the stat panel's row links (Replicator.TakeStatPanelMessage)
+                    if (field.Key.EndsWith("_links", StringComparison.Ordinal))
+                        s.ChatLinks.RecordStatPanel(field.Key, System.Linq.Enumerable.Select(field.Value.Items, h => h.Text));
             List<byte[]> parts;
             try
             {

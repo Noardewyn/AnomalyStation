@@ -9,14 +9,20 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (M1 P1, the client layer), but stat_entry (:96: stat panels are not translated, translation-rules.md 13,
-// so the override is not declared). /atom/_Click came with M5 slice 9 (the click client/Click queues to SSinput when the tick
+// The whole file (M1 P1, the client layer). /atom/_Click came with M5 slice 9 (the click client/Click queues to SSinput when the tick
 // is over VERB_HIGH_PRIORITY_QUEUE_THRESHOLD: the M5 demo's clicks during SSair's charged work reached it). The skin macros it sets (set_macros) are deferred there.
 
 // tg: code/controllers/subsystem/input.dm:1  VERB_MANAGER_SUBSYSTEM_DEF(input)
 [DmPath("/datum/controller/subsystem/verb_manager/input")]
 public partial class datum_controller_subsystem_verb_manager_input : datum_controller_subsystem_verb_manager
 {
+    // tg: code/controllers/subsystem/input.dm:96
+    public override object stat_entry(object msg = null)
+    {
+        msg = Dm.text("\n  M/S:[] | C/S:[] ([] | CD: [])", round(movements_per_second, 0.01f), round(clicks_per_second, 0.01f), round(delayed_clicks_per_second, 0.01f), round(average_click_delay / (1 * SECONDS), 0.01f));
+        return base.stat_entry(msg);
+    }
+
     // tg: code/controllers/subsystem/input.dm:2
     public datum_controller_subsystem_verb_manager_input()
     {

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the admins' speed test (speed_test, cmp_wardrobe_performance: a debugging window) and the stat panel line.
+// The whole file but the admins' speed test (speed_test, cmp_wardrobe_performance: a debugging window).
 // The wardrobe preloads the items of the job outfits, the species' organs and the preloaded storages (the belts) while players
 // sit in the lobby, hands them out through provide_type, and takes back what the preference preview's dummies shed.
 // DEVIATION(DV850): a world without a station map (the toy and harness worlds) does not stock it; provide_type then makes every
@@ -149,8 +149,12 @@ public partial class datum_controller_subsystem_wardrobe : datum_controller_subs
     // tg: code/controllers/subsystem/wardrobe.dm:73
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/wardrobe.dm:73", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        float total_provided = max(stock_hit + stock_miss, 1);
+        float current_max_store = (one_go_master * cache_intensity) + (overflow_lienency * length(canon_minimum));
+        msg = Dm.text("[]\n  P:[] Q:[] S:[] I:[] O:[] MAX:[]", msg, length(canon_minimum), length(order_list), length(preloaded_stock), cache_intensity, overflow_lienency, current_max_store);
+        msg = Dm.text("[]\n  H:[] M:[] T:[] H/T:[]% M/T:[]%", msg, stock_hit, stock_miss, total_provided, PERCENT(stock_hit / total_provided), PERCENT(stock_miss / total_provided));
+        msg = Dm.text("[]\n  ID:[] NI:[]", msg, inspect_delay, last_inspect_time + inspect_delay);
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/wardrobe.dm:81

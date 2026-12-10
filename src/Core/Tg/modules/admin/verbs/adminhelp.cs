@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10x slice G6 (D282): tg's admin help, the tickets, their panels (browse() pages, DV216) and the player's Adminhelp window. Not
-// translated: the stat panel (stat_entry and the statclick objects' Click: the port has no stat panel; the admins list the tickets
-// with the console's "tickets"), the blackbox (SSblackbox.LogAhelp and record_feedback: the feedback database), TGS (send2adminchat,
+// M10x slice G6 (D282): tg's admin help, the tickets, their panels (browse() pages, DV216), the stat panel's Tickets tab with its
+// statclick lines and the player's Adminhelp window. Not translated: the blackbox (SSblackbox.LogAhelp and record_feedback: the feedback database), TGS (send2adminchat,
 // send2otherserver and the cross-server comms, tgsadminwho: no TGS bot; the Discord webhook is translated), window_flash (BYOND's
 // taskbar flash) and check_asay_links (the admin say's links); get_mob_by_name came with gaps R5 (the commendations). BYOND's input() for the ticket's title is
 // tgui_input_text (DV217).
@@ -148,7 +147,31 @@ public partial class datum_admin_help_tickets : datum
         ClientSeam.Browse(usr, dat.Join(""), Dm.text("window=ahelp_list[];size=600x480", state)); // usr << browse(...)
     }
 
-    // tg: code/modules/admin/verbs/adminhelp.dm:95  stat_entry: the stat panel (not translated)
+    // tg: code/modules/admin/verbs/adminhelp.dm:95
+    [ShouldNotSleep]
+    public virtual object stat_entry()
+    {
+        // the counts are the statclicks' names: BYOND's "[]" of an atom would put "The " before a name that starts with a digit
+        DmList L = Dm.list();
+        float num_disconnected = 0;
+        L.Add(Dm.list(Dm.list("Active Tickets:", astatclick.update(Dm.text("[]", active_tickets.len)).name, null, REF(astatclick))));
+        astatclick.update(Dm.text("[]", active_tickets.len));
+        foreach (datum_admin_help AH in Dm.each<datum_admin_help>(active_tickets))
+        {
+            if (AH.initiator != null)
+            {
+                obj_effect_statclick updated = AH.statclick.update();
+                L.Add(Dm.list(Dm.list(Dm.text("#[]. []:", AH.id, AH.initiator_key_name), Dm.text("[]", updated.name), REF(AH))));
+            }
+            else
+                ++num_disconnected;
+        }
+        if (Dm.truthy(num_disconnected))
+            L.Add(Dm.list(Dm.list("Disconnected:", astatclick.update(Dm.text("[]", num_disconnected)).name, null, REF(astatclick))));
+        L.Add(Dm.list(Dm.list("Closed Tickets:", cstatclick.update(Dm.text("[]", closed_tickets.len)).name, null, REF(cstatclick))));
+        L.Add(Dm.list(Dm.list("Resolved Tickets:", rstatclick.update(Dm.text("[]", resolved_tickets.len)).name, null, REF(rstatclick))));
+        return L;
+    }
 
     //Reassociate still open ticket if one exists
     // tg: code/modules/admin/verbs/adminhelp.dm:116
@@ -186,6 +209,46 @@ public partial class datum_admin_help_tickets : datum
                 return AH;
         }
         return null;
+    }
+}
+
+//
+//TICKET LIST STATCLICK
+//
+
+// tg: code/modules/admin/verbs/adminhelp.dm:143
+public partial class obj_effect_statclick_ticket_list : obj_effect_statclick
+{
+    // tg: code/modules/admin/verbs/adminhelp.dm:146
+    [DmParams("mapload", "name", "state")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object state = Dm.arg(__extra, 1);
+        object dot = base.Initialize(mapload, __extra);
+        current_state = state;
+        return dot;
+    }
+
+    // tg: code/modules/admin/verbs/adminhelp.dm:150
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        if (usr.client?.holder == null)
+        {
+            message_admins(Dm.text("[] non-holder clicked on a ticket list statclick! ([])", key_name_admin(usr), this));
+            usr.log_message(Dm.text("non-holder clicked on a ticket list statclick! ([])", this), LOG_ADMIN);
+            return null;
+        }
+
+        GLOB.ahelp_tickets.BrowseTickets(current_state);
+        await DmTask.CompletedTask;
+        return null;
+    }
+
+    //called by admin topic
+    // tg: code/modules/admin/verbs/adminhelp.dm:159
+    public virtual async DmTask Action()
+    {
+        await Click();
     }
 }
 
@@ -249,7 +312,7 @@ public partial class datum_admin_help : datum
 
         TimeoutVerb();
 
-        // statclick = new(null, src): the stat panel (not translated)
+        statclick = Dm.@new<obj_effect_statclick_ahelp>(null, this);
         ticket_interactions = Dm.list();
         player_interactions = Dm.list();
 
@@ -499,7 +562,7 @@ public partial class datum_admin_help : datum
             return;
         }
 
-        // statclick = new(null, src): the stat panel (not translated)
+        statclick = Dm.@new<obj_effect_statclick_ahelp>(null, this);
         Dm.append(ref GLOB.ahelp_tickets.active_tickets, this);
         Dm.remove(ref GLOB.ahelp_tickets.closed_tickets, this);
         Dm.remove(ref GLOB.ahelp_tickets.resolved_tickets, this);
@@ -784,6 +847,50 @@ public partial class datum_admin_help : datum
         var player_panel = Dm.@new<datum_browser>(usr, Dm.text("ahelp[]", id), 0, 620, 480);
         player_panel.set_content(dat.Join(""));
         player_panel.open();
+    }
+}
+
+//
+// TICKET STATCLICK
+//
+
+// tg: code/modules/admin/verbs/adminhelp.dm:686
+public partial class obj_effect_statclick_ahelp : obj_effect_statclick
+{
+    // tg: code/modules/admin/verbs/adminhelp.dm:689
+    [DmParams("mapload", "AH")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        ahelp_datum = Dm.arg(__extra, 0) as datum_admin_help;
+        return base.Initialize(mapload, __extra);
+    }
+
+    // tg: code/modules/admin/verbs/adminhelp.dm:693
+    public override obj_effect_statclick update(object text = null)
+    {
+        return base.update(ahelp_datum.name);
+    }
+
+    // tg: code/modules/admin/verbs/adminhelp.dm:696
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        if (usr.client?.holder == null)
+        {
+            message_admins(Dm.text("[] non-holder clicked on an ahelp statclick! ([])", key_name_admin(usr), this));
+            usr.log_message(Dm.text("non-holder clicked on an ahelp statclick! ([])", this), LOG_ADMIN);
+            return null;
+        }
+
+        ahelp_datum.TicketPanel();
+        await DmTask.CompletedTask;
+        return null;
+    }
+
+    // tg: code/modules/admin/verbs/adminhelp.dm:704
+    public override object Destroy(float? force = null)
+    {
+        ahelp_datum = null;
+        return base.Destroy(force);
     }
 }
 

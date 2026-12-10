@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // RemoveEntry, LoadEntries, Get, Set and DelayedMessageAdmins. Deferred leaves (rules 1.4; nothing in M0 reads what they
 // set): loadmaplist (M3, map rotation), LoadMOTD, LoadPolicy, LoadChatFilter (M9, client login and chat) and
 // validate_job_config (M10, jobs). Not translated: the
-// chat filter internals (they compile /regex, which the shim does not have yet, M9), stat_entry (stat panels, rules 13) and the
+// chat filter internals (they compile /regex, which the shim does not have yet, M9) and the
 // VV procs can_vv_get and vv_edit_var (VV, rules 13; their /datum roots do not exist in the port).
 
 // tg: code/controllers/configuration/configuration.dm:1
@@ -439,8 +439,8 @@ public partial class datum_controller_configuration : datum_controller
     // tg: code/controllers/configuration/configuration.dm:297
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/configuration/configuration.dm:297", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = "Edit";
+        return msg;
     }
 
     // tg: code/controllers/configuration/configuration.dm:301

@@ -45,7 +45,10 @@ public class MobSeamTests
             // run_examinate and the living handle_eye_contact are translated (M4a P2, D128)
             // M6 slice 3b: Topic is translated (D154: a chat link reaches it through ClientSeam.Topic)
             AssertSeam(mobdm, () => m.check_respawn_delay());
-            AssertSeam(mobdm, () => m.get_status_tab_items());
+            // get_status_tab_items is translated (the stat panel's Status tab): tg's offset line only
+            var items = (DmList)m.get_status_tab_items();
+            Assert.Equal(1, items.len);
+            Assert.Equal("", items[1]);
             // The ghosts (D151): get_ghost and grab_ghost are translated (mob.dm:960-966); a mob without a mind has no ghost.
             Assert.Null(m.get_ghost());
             Assert.Null(m.grab_ghost());

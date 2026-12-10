@@ -2192,9 +2192,9 @@ public partial class datum_preference_toggle_sound_tts_hear_self_radio : datum_p
     }
 }
 
-// tg: code/modules/client/preferences/statpanel.dm:2
-[DmPath("/datum/preference/toggle/fast_mc_refresh"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_fast_mc_refresh : datum_preference_toggle
+// tg: code/modules/client/preferences/statpanel.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/fast_mc_refresh")]
+public partial class datum_preference_toggle_fast_mc_refresh
 {
     // tg: code/modules/client/preferences/statpanel.dm:2
     public datum_preference_toggle_fast_mc_refresh()
@@ -2206,9 +2206,9 @@ public partial class datum_preference_toggle_fast_mc_refresh : datum_preference_
     }
 }
 
-// tg: code/modules/client/preferences/statpanel.dm:14
-[DmPath("/datum/preference/toggle/statpanel"), DmGeneratedOnly]
-public partial class datum_preference_toggle_statpanel : datum_preference_toggle
+// tg: code/modules/client/preferences/statpanel.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/statpanel")]
+public partial class datum_preference_toggle_statpanel
 {
     // tg: code/modules/client/preferences/statpanel.dm:14
     public datum_preference_toggle_statpanel()

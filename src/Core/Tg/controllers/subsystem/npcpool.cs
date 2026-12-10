@@ -33,8 +33,9 @@ public partial class datum_controller_subsystem_npcpool : datum_controller_subsy
     // tg: code/controllers/subsystem/npcpool.dm:9
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/npcpool.dm:9", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        DmList activelist = GLOB.simple_animals[AI_ON] as DmList;
+        msg = Dm.text("NPCS:[]", length(activelist));
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/npcpool.dm:14

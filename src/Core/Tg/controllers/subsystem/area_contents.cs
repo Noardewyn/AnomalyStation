@@ -63,8 +63,22 @@ public partial class datum_controller_subsystem_area_contents : datum_controller
     // tg: code/controllers/subsystem/area_contents.dm:16
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/area_contents.dm:16", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        float total_clearing_from = 0;
+        float total_to_clear = 0;
+        foreach (area to_clear in Dm.each<area>(marked_for_clearing))
+        {
+            for (int area_zlevel = 1; area_zlevel <= length(to_clear.turfs_to_uncontain_by_zlevel); area_zlevel++)
+            {
+                if (Dm.truthy(length(to_clear.turfs_to_uncontain_by_zlevel[area_zlevel])))
+                {
+                    total_to_clear += length(to_clear.turfs_to_uncontain_by_zlevel[area_zlevel]);
+                    if (length(to_clear.turfs_by_zlevel) >= area_zlevel) //this should always be true, but stat_entry is no place for runtimes. fire() can handle that
+                        total_clearing_from += length(to_clear.turfs_by_zlevel[area_zlevel]);
+                }
+            }
+        }
+        msg = Dm.text("\n  A:[] MR:[] TC:[] CF:[]", length(currentrun), length(marked_for_clearing), total_to_clear, total_clearing_from);
+        return base.stat_entry(msg);
     }
 
 

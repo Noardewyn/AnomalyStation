@@ -93,6 +93,9 @@ public class AdminRankTests
         {
             var trial = (datum_admins)GLOB.admin_datums["trialguy"];
             var c = new client { ckey = "trialguy" };
+            // what client/New gives every client: its var block's lists and its stat panel, whose verb list associate refreshes
+            c.dm_init_vars();
+            c.stat_panel = Dm.@new<datum_tgui_window>(c, "statbrowser");
             trial.associate(c);
             Assert.Same(trial, c.holder);
             Assert.Contains(c, Dm.each_cast<client>(GLOB.admins));

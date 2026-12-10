@@ -2364,7 +2364,7 @@ proc	/datum/controller/global_vars	InitGlobalpalette_removed_matrix	code/_onclic
 proc	/datum/controller/global_vars	InitGlobalradial_menus	code/_onclick/hud/screen_objects/radial.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	New	code/controllers/globals.dm:11		yes	full	proc
 proc	/datum/controller/global_vars	Destroy	code/controllers/globals.dm:28	force	yes	full	proc
-proc	/datum/controller/global_vars	stat_entry	code/controllers/globals.dm:33	msg	yes	skeleton	proc
+proc	/datum/controller/global_vars	stat_entry	code/controllers/globals.dm:33	msg	yes	full	proc
 proc	/datum/controller/global_vars	vv_edit_var	code/controllers/globals.dm:37	var_name,var_value	yes	full	proc
 proc	/datum/controller/global_vars	vv_get_var	code/controllers/globals.dm:42	var_name	yes	full	proc
 proc	/datum/controller/global_vars	Initialize	code/controllers/globals.dm:48		yes	full	proc
@@ -2590,7 +2590,7 @@ proc	/datum/controller/global_vars	InitGlobalknown_alts	code/modules/admin/known
 proc	/datum/controller/global_vars	InitGlobalcustom_outfits	code/modules/admin/outfits.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpermission_action_types	code/modules/admin/permissionedit.dm:8		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsdql2_queries	code/modules/admin/verbs/SDQL2/SDQL_2.dm:308		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalsdql2_vv_statobj	code/modules/admin/verbs/SDQL2/SDQL_2.dm:309		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalsdql2_vv_statobj	code/modules/admin/verbs/SDQL2/SDQL_2.dm:309		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalahelp_tickets	code/modules/admin/verbs/adminhelp.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_help_ui_handler	code/modules/admin/verbs/adminhelp.dm:717		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltriple_ai_controller	code/modules/admin/verbs/ai_triumvirate.dm:3		no	-	proc root
@@ -2942,7 +2942,7 @@ proc	/datum/controller/subsystem	dequeue	code/controllers/subsystem.dm:261		yes	
 proc	/datum/controller/subsystem	pause	code/controllers/subsystem.dm:275		yes	full	proc root
 proc	/datum/controller/subsystem	OnConfigLoad	code/controllers/subsystem.dm:284		yes	full	proc root
 proc	/datum/controller/subsystem	Initialize	code/controllers/subsystem.dm:289		yes	full	proc
-proc	/datum/controller/subsystem	stat_entry	code/controllers/subsystem.dm:292	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem	stat_entry	code/controllers/subsystem.dm:292	msg	yes	full	proc
 proc	/datum/controller/subsystem	state_letter	code/controllers/subsystem.dm:299		yes	full	proc root
 proc	/datum/controller/subsystem	postpone	code/controllers/subsystem.dm:313	cycles	yes	full	proc root
 proc	/datum/controller/subsystem	prune_rolling_usage	code/controllers/subsystem.dm:318		yes	full	proc root
@@ -3073,7 +3073,7 @@ proc	/datum/controller/subsystem/admin_verbs	Write	code/controllers/subsystem/ad
 proc	/datum/controller/subsystem/admin_verbs	New	code/controllers/subsystem/admin_verbs.dm:3		yes	full	proc
 proc	/datum/controller/subsystem/admin_verbs	Initialize	code/controllers/subsystem/admin_verbs.dm:18		yes	full	proc
 proc	/datum/controller/subsystem/admin_verbs	Recover	code/controllers/subsystem/admin_verbs.dm:23		yes	full	proc
-proc	/datum/controller/subsystem/admin_verbs	stat_entry	code/controllers/subsystem/admin_verbs.dm:26	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/admin_verbs	stat_entry	code/controllers/subsystem/admin_verbs.dm:26	msg	yes	full	proc
 proc	/datum/controller/subsystem/admin_verbs	process_pending_admins	code/controllers/subsystem/admin_verbs.dm:30		yes	full	proc root
 proc	/datum/controller/subsystem/admin_verbs	setup_verb_list	code/controllers/subsystem/admin_verbs.dm:36		yes	full	proc root
 proc	/datum/controller/subsystem/admin_verbs	get_valid_verbs_for_admin	code/controllers/subsystem/admin_verbs.dm:55	admin	yes	full	proc root
@@ -3086,7 +3086,7 @@ type	/datum/controller/subsystem/ai_controllers	/datum/controller/subsystem	code
 proc	/datum/controller/subsystem/ai_controllers	New	code/controllers/subsystem/ai_controllers.dm:5		yes	full	proc
 proc	/datum/controller/subsystem/ai_controllers	Recover	code/controllers/subsystem/ai_controllers.dm:54		yes	full	proc
 proc	/datum/controller/subsystem/ai_controllers	Initialize	code/controllers/subsystem/ai_controllers.dm:60		yes	full	proc
-proc	/datum/controller/subsystem/ai_controllers	stat_entry	code/controllers/subsystem/ai_controllers.dm:66	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/ai_controllers	stat_entry	code/controllers/subsystem/ai_controllers.dm:66	msg	yes	full	proc
 proc	/datum/controller/subsystem/ai_controllers	fire	code/controllers/subsystem/ai_controllers.dm:75	resumed	yes	full	proc
 proc	/datum/controller/subsystem/ai_controllers	on_max_z_changed	code/controllers/subsystem/ai_controllers.dm:147		yes	full	proc root
 proc	/datum/controller/subsystem/ai_controllers	setup_targeting_strats	code/controllers/subsystem/ai_controllers.dm:154		yes	full	proc root
@@ -3097,7 +3097,7 @@ proc	/datum/controller/subsystem/ai_controllers/low_priority_ai_controllers	New	
 proc	/datum/controller/subsystem/ai_controllers/low_priority_ai_controllers	fire	code/controllers/subsystem/ai_controllers_low_priority.dm:2		yes	full	proc
 type	/datum/controller/subsystem/air	/datum/controller/subsystem	code/controllers/subsystem/air.dm:2	base	datum_controller_subsystem_air	1	0
 proc	/datum/controller/subsystem/air	New	code/controllers/subsystem/air.dm:1		yes	full	proc
-proc	/datum/controller/subsystem/air	stat_entry	code/controllers/subsystem/air.dm:65	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/air	stat_entry	code/controllers/subsystem/air.dm:65	msg	yes	full	proc
 proc	/datum/controller/subsystem/air	Initialize	code/controllers/subsystem/air.dm:94		yes	full	proc
 proc	/datum/controller/subsystem/air	fire	code/controllers/subsystem/air.dm:108	resumed	yes	full	proc
 proc	/datum/controller/subsystem/air	Recover	code/controllers/subsystem/air.dm:233		yes	full	proc
@@ -3142,7 +3142,7 @@ proc	/datum/controller/subsystem/ambience	fire	code/controllers/subsystem/ambien
 proc	/datum/controller/subsystem/ambience	remove_ambience_client	code/controllers/subsystem/ambience.dm:74	to_remove	yes	full	proc root
 type	/datum/controller/subsystem/area_contents	/datum/controller/subsystem	code/controllers/subsystem/area_contents.dm:10	base	datum_controller_subsystem_area_contents	1	0
 proc	/datum/controller/subsystem/area_contents	New	code/controllers/subsystem/area_contents.dm:9		yes	full	proc
-proc	/datum/controller/subsystem/area_contents	stat_entry	code/controllers/subsystem/area_contents.dm:16	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/area_contents	stat_entry	code/controllers/subsystem/area_contents.dm:16	msg	yes	full	proc
 proc	/datum/controller/subsystem/area_contents	fire	code/controllers/subsystem/area_contents.dm:29	resumed	yes	full	proc
 type	/datum/controller/subsystem/asset_loading	/datum/controller/subsystem	code/controllers/subsystem/asset_loading.dm:5	inert	datum_controller_subsystem_asset_loading	0	0
 proc	/datum/controller/subsystem/asset_loading	New	code/controllers/subsystem/asset_loading.dm:4		no	-	proc
@@ -3205,7 +3205,7 @@ proc	/datum/controller/subsystem/blackbox	update_exp	code/modules/jobs/job_exp.d
 proc	/datum/controller/subsystem/blackbox	update_exp_db	code/modules/jobs/job_exp.dm:75		yes	full	proc root
 type	/datum/controller/subsystem/processing	/datum/controller/subsystem	code/controllers/subsystem/processing/processing.dm:4	base	datum_controller_subsystem_processing	1	0
 proc	/datum/controller/subsystem/processing	New	code/controllers/subsystem/processing/processing.dm:3		yes	full	proc
-proc	/datum/controller/subsystem/processing	stat_entry	code/controllers/subsystem/processing/processing.dm:13	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/processing	stat_entry	code/controllers/subsystem/processing/processing.dm:13	msg	yes	full	proc
 proc	/datum/controller/subsystem/processing	fire	code/controllers/subsystem/processing/processing.dm:17	resumed	yes	full	proc
 type	/datum/controller/subsystem/processing/blood_drying	/datum/controller/subsystem/processing	code/controllers/subsystem/blood_drying.dm:7	live	datum_controller_subsystem_processing_blood_drying	1	0
 proc	/datum/controller/subsystem/processing/blood_drying	New	code/controllers/subsystem/blood_drying.dm:6		yes	full	proc
@@ -3384,7 +3384,7 @@ type	/datum/controller/subsystem/dbcore	/datum/controller/subsystem	code/control
 proc	/datum/controller/subsystem/dbcore	New	code/controllers/subsystem/dbcore.dm:2		yes	full	proc
 proc	/datum/controller/subsystem/dbcore	Initialize	code/controllers/subsystem/dbcore.dm:51		no	-	proc
 proc	/datum/controller/subsystem/dbcore	OnConfigLoad	code/controllers/subsystem/dbcore.dm:64		no	-	proc
-proc	/datum/controller/subsystem/dbcore	stat_entry	code/controllers/subsystem/dbcore.dm:90	msg	no	-	proc
+proc	/datum/controller/subsystem/dbcore	stat_entry	code/controllers/subsystem/dbcore.dm:90	msg	yes	full	proc
 proc	/datum/controller/subsystem/dbcore	reset_tracking	code/controllers/subsystem/dbcore.dm:95		no	-	proc root
 proc	/datum/controller/subsystem/dbcore	fire	code/controllers/subsystem/dbcore.dm:100	resumed	no	-	proc
 proc	/datum/controller/subsystem/dbcore	create_active_query	code/controllers/subsystem/dbcore.dm:135	query	no	-	proc root
@@ -3461,7 +3461,7 @@ proc	/datum/controller/subsystem/events	toggleWizardmode	code/controllers/subsys
 proc	/datum/controller/subsystem/events	resetFrequency	code/controllers/subsystem/events.dm:148		yes	full	proc root
 type	/datum/controller/subsystem/explosions	/datum/controller/subsystem	code/controllers/subsystem/explosions.dm:9	live	datum_controller_subsystem_explosions	1	0
 proc	/datum/controller/subsystem/explosions	New	code/controllers/subsystem/explosions.dm:8		yes	full	proc
-proc	/datum/controller/subsystem/explosions	stat_entry	code/controllers/subsystem/explosions.dm:47	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/explosions	stat_entry	code/controllers/subsystem/explosions.dm:47	msg	yes	full	proc
 proc	/datum/controller/subsystem/explosions	is_exploding	code/controllers/subsystem/explosions.dm:78		yes	full	proc root
 proc	/datum/controller/subsystem/explosions	wipe_turf	code/controllers/subsystem/explosions.dm:81	T	yes	full	proc root
 proc	/datum/controller/subsystem/explosions	explode	code/controllers/subsystem/explosions.dm:236	origin,devastation_range,heavy_impact_range,light_impact_range,flame_range,flash_range,adminlog,ignorecap,silent,smoke,protect_epicenter,explosion_cause,explosion_direction,explosion_arc	yes	full	proc root
@@ -3488,7 +3488,7 @@ proc	/datum/controller/subsystem/fluids/foam	fire	code/controllers/subsystem/flu
 type	/datum/controller/subsystem/garbage	/datum/controller/subsystem	code/controllers/subsystem/garbage.dm:25	base	datum_controller_subsystem_garbage	1	0
 proc	/datum/controller/subsystem/garbage	New	code/controllers/subsystem/garbage.dm:24		yes	full	proc
 proc	/datum/controller/subsystem/garbage	PreInit	code/controllers/subsystem/garbage.dm:59		yes	full	proc
-proc	/datum/controller/subsystem/garbage	stat_entry	code/controllers/subsystem/garbage.dm:62	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/garbage	stat_entry	code/controllers/subsystem/garbage.dm:62	msg	yes	full	proc
 proc	/datum/controller/subsystem/garbage	Shutdown	code/controllers/subsystem/garbage.dm:82		yes	full	proc
 proc	/datum/controller/subsystem/garbage	fire	code/controllers/subsystem/garbage.dm:117		yes	full	proc
 proc	/datum/controller/subsystem/garbage	InitQueues	code/controllers/subsystem/garbage.dm:137		yes	full	proc root
@@ -3521,7 +3521,7 @@ proc	/datum/controller/subsystem/verb_manager	can_queue_verb	code/controllers/su
 proc	/datum/controller/subsystem/verb_manager	queue_verb	code/controllers/subsystem/verb_manager.dm:136	incoming_callback	yes	full	proc root
 proc	/datum/controller/subsystem/verb_manager	fire	code/controllers/subsystem/verb_manager.dm:143	resumed	yes	full	proc
 proc	/datum/controller/subsystem/verb_manager	run_verb_queue	code/controllers/subsystem/verb_manager.dm:149		yes	full	proc root
-proc	/datum/controller/subsystem/verb_manager	stat_entry	code/controllers/subsystem/verb_manager.dm:164	msg	no	-	proc
+proc	/datum/controller/subsystem/verb_manager	stat_entry	code/controllers/subsystem/verb_manager.dm:164	msg	yes	full	proc
 type	/datum/controller/subsystem/verb_manager/input	/datum/controller/subsystem/verb_manager	code/controllers/subsystem/input.dm:2	base	datum_controller_subsystem_verb_manager_input	1	0
 proc	/datum/controller/subsystem/verb_manager/input	New	code/controllers/subsystem/input.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/verb_manager/input	fire	code/controllers/subsystem/input.dm:1		yes	full	proc
@@ -3531,7 +3531,7 @@ proc	/datum/controller/subsystem/verb_manager/input	refresh_client_macro_sets	co
 proc	/datum/controller/subsystem/verb_manager/input	can_queue_verb	code/controllers/subsystem/input.dm:50	incoming_callback,control	yes	full	proc
 proc	/datum/controller/subsystem/verb_manager/input	fire	code/controllers/subsystem/input.dm:67		yes	full	proc
 proc	/datum/controller/subsystem/verb_manager/input	run_verb_queue	code/controllers/subsystem/input.dm:76		yes	full	proc
-proc	/datum/controller/subsystem/verb_manager/input	stat_entry	code/controllers/subsystem/input.dm:96	msg	no	-	proc
+proc	/datum/controller/subsystem/verb_manager/input	stat_entry	code/controllers/subsystem/input.dm:96	msg	yes	full	proc
 type	/datum/controller/subsystem/verb_manager/speech_controller	/datum/controller/subsystem/verb_manager	code/controllers/subsystem/speech_controller.dm:3	inert	datum_controller_subsystem_verb_manager_speech_controller	0	0
 proc	/datum/controller/subsystem/verb_manager/speech_controller	New	code/controllers/subsystem/speech_controller.dm:2		no	-	proc
 proc	/datum/controller/subsystem/verb_manager/speech_controller	fire	code/controllers/subsystem/speech_controller.dm:2		no	-	proc
@@ -3565,7 +3565,7 @@ proc	/datum/controller/subsystem/library	prepare_official_posters	code/controlle
 proc	/datum/controller/subsystem/library	prepare_library_areas	code/controllers/subsystem/library.dm:64		yes	full	proc root
 type	/datum/controller/subsystem/lighting	/datum/controller/subsystem	code/controllers/subsystem/lighting.dm:2	live	datum_controller_subsystem_lighting	1	0
 proc	/datum/controller/subsystem/lighting	New	code/controllers/subsystem/lighting.dm:1		yes	full	proc
-proc	/datum/controller/subsystem/lighting	stat_entry	code/controllers/subsystem/lighting.dm:18	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/lighting	stat_entry	code/controllers/subsystem/lighting.dm:18	msg	yes	full	proc
 proc	/datum/controller/subsystem/lighting	Initialize	code/controllers/subsystem/lighting.dm:23		yes	full	proc
 proc	/datum/controller/subsystem/lighting	create_all_lighting_objects	code/controllers/subsystem/lighting.dm:33		yes	full	proc root
 proc	/datum/controller/subsystem/lighting	fire	code/controllers/subsystem/lighting.dm:45	resumed,init_tick_checks	yes	full	proc
@@ -3580,7 +3580,7 @@ proc	/datum/controller/subsystem/machines	get_machines_by_type_and_subtypes	code
 proc	/datum/controller/subsystem/machines	get_machines_by_type	code/controllers/subsystem/machines.dm:65	machine_type	yes	full	proc root
 proc	/datum/controller/subsystem/machines	get_all_machines	code/controllers/subsystem/machines.dm:74		yes	full	proc root
 proc	/datum/controller/subsystem/machines	makepowernets	code/controllers/subsystem/machines.dm:77		yes	full	proc root
-proc	/datum/controller/subsystem/machines	stat_entry	code/controllers/subsystem/machines.dm:88	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/machines	stat_entry	code/controllers/subsystem/machines.dm:88	msg	yes	full	proc
 proc	/datum/controller/subsystem/machines	fire	code/controllers/subsystem/machines.dm:92	resumed	yes	full	proc
 proc	/datum/controller/subsystem/machines	setup_template_powernets	code/controllers/subsystem/machines.dm:170	cables	yes	full	proc root
 proc	/datum/controller/subsystem/machines	Recover	code/controllers/subsystem/machines.dm:179		yes	full	proc
@@ -3691,7 +3691,7 @@ proc	/datum/controller/subsystem/minor_mapping	place_weakpoints	code/controllers
 proc	/datum/controller/subsystem/minor_mapping	get_blacklist_areas	code/controllers/subsystem/minor_mapping.dm:125		yes	full	proc root
 type	/datum/controller/subsystem/mobs	/datum/controller/subsystem	code/controllers/subsystem/mobs.dm:2	base	datum_controller_subsystem_mobs	1	0
 proc	/datum/controller/subsystem/mobs	New	code/controllers/subsystem/mobs.dm:1		yes	full	proc
-proc	/datum/controller/subsystem/mobs	stat_entry	code/controllers/subsystem/mobs.dm:16	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/mobs	stat_entry	code/controllers/subsystem/mobs.dm:16	msg	yes	full	proc
 proc	/datum/controller/subsystem/mobs	MaxZChanged	code/controllers/subsystem/mobs.dm:20		yes	full	proc root
 proc	/datum/controller/subsystem/mobs	fire	code/controllers/subsystem/mobs.dm:30	resumed	yes	full	proc
 proc	/datum/controller/subsystem/mobs	register_relic_mob	code/controllers/subsystem/mobs.dm:47	spawned	yes	full	proc root
@@ -3701,7 +3701,7 @@ proc	/datum/controller/subsystem/mouse_entered	New	code/controllers/subsystem/mo
 proc	/datum/controller/subsystem/mouse_entered	fire	code/controllers/subsystem/mouse_entered.dm:11		yes	full	proc
 type	/datum/controller/subsystem/npcpool	/datum/controller/subsystem	code/controllers/subsystem/npcpool.dm:2	live	datum_controller_subsystem_npcpool	1	0
 proc	/datum/controller/subsystem/npcpool	New	code/controllers/subsystem/npcpool.dm:1		yes	full	proc
-proc	/datum/controller/subsystem/npcpool	stat_entry	code/controllers/subsystem/npcpool.dm:9	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/npcpool	stat_entry	code/controllers/subsystem/npcpool.dm:9	msg	yes	full	proc
 proc	/datum/controller/subsystem/npcpool	fire	code/controllers/subsystem/npcpool.dm:14	resumed	yes	full	proc
 type	/datum/controller/subsystem/ore_generation	/datum/controller/subsystem	code/controllers/subsystem/ore_generation.dm:3	live	datum_controller_subsystem_ore_generation	1	0
 proc	/datum/controller/subsystem/ore_generation	New	code/controllers/subsystem/ore_generation.dm:2		yes	full	proc
@@ -3733,7 +3733,7 @@ proc	/datum/controller/subsystem/parallax	get_parallax_color	code/controllers/su
 type	/datum/controller/subsystem/pathfinder	/datum/controller/subsystem	code/controllers/subsystem/pathfinder.dm:3	live	datum_controller_subsystem_pathfinder	1	0
 proc	/datum/controller/subsystem/pathfinder	New	code/controllers/subsystem/pathfinder.dm:2		yes	full	proc
 proc	/datum/controller/subsystem/pathfinder	Initialize	code/controllers/subsystem/pathfinder.dm:16		yes	full	proc
-proc	/datum/controller/subsystem/pathfinder	stat_entry	code/controllers/subsystem/pathfinder.dm:20	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/pathfinder	stat_entry	code/controllers/subsystem/pathfinder.dm:20	msg	yes	full	proc
 proc	/datum/controller/subsystem/pathfinder	fire	code/controllers/subsystem/pathfinder.dm:26	resumed	yes	full	proc
 proc	/datum/controller/subsystem/pathfinder	pathfind	code/controllers/subsystem/pathfinder.dm:60	requester,end,max_distance,mintargetdist,access,simulated_only,exclude,skip_first,diagonal_handling,on_finish	yes	full	proc root
 proc	/datum/controller/subsystem/pathfinder	swarmed_pathfind	code/controllers/subsystem/pathfinder.dm:70	requester,end,max_distance,mintargetdist,age,access,simulated_only,exclude,skip_first,on_finish	stub	deferred	proc root
@@ -3782,7 +3782,7 @@ proc	/datum/controller/subsystem/polling	poll_ghosts_for_target	code/controllers
 proc	/datum/controller/subsystem/polling	poll_ghosts_for_targets	code/controllers/subsystem/polling.dm:263	question,role,check_jobban,poll_time,checked_targets,ignore_category,flashwindow,alert_pic,jump_target,role_name_text,custom_response_messages,start_signed_up,chat_text_border_icon	yes	full	proc root
 proc	/datum/controller/subsystem/polling	is_eligible	code/controllers/subsystem/polling.dm:286	potential_candidate,role,check_jobban,the_ignore_category	yes	full	proc root
 proc	/datum/controller/subsystem/polling	polling_finished	code/controllers/subsystem/polling.dm:304	finishing_poll	yes	full	proc root
-proc	/datum/controller/subsystem/polling	stat_entry	code/controllers/subsystem/polling.dm:330	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/polling	stat_entry	code/controllers/subsystem/polling.dm:330	msg	yes	full	proc
 proc	/datum/controller/subsystem/polling	duplicate_message_check	code/controllers/subsystem/polling.dm:338	poll_to_check	yes	full	proc root
 proc	/datum/controller/subsystem/polling	get_next_poll_to_finish	code/controllers/subsystem/polling.dm:344		yes	full	proc root
 type	/datum/controller/subsystem/profiler	/datum/controller/subsystem	code/controllers/subsystem/profiler.dm:2	inert	datum_controller_subsystem_profiler	0	0
@@ -3802,7 +3802,7 @@ proc	/datum/controller/subsystem/queuelinks	pop_link	code/controllers/subsystem/
 type	/datum/controller/subsystem/radiation	/datum/controller/subsystem	code/controllers/subsystem/radiation.dm:2	live	datum_controller_subsystem_radiation	1	0
 proc	/datum/controller/subsystem/radiation	New	code/controllers/subsystem/radiation.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/radiation	fire	code/controllers/subsystem/radiation.dm:11	resumed	yes	full	proc
-proc	/datum/controller/subsystem/radiation	stat_entry	code/controllers/subsystem/radiation.dm:28	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/radiation	stat_entry	code/controllers/subsystem/radiation.dm:28	msg	yes	full	proc
 proc	/datum/controller/subsystem/radiation	pulse	code/controllers/subsystem/radiation.dm:32	source,pulse_information	yes	full	proc root
 proc	/datum/controller/subsystem/radiation	irradiate	code/controllers/subsystem/radiation.dm:103	target	yes	full	proc root
 proc	/datum/controller/subsystem/radiation	irradiate_after_basic_checks	code/controllers/subsystem/radiation.dm:110	target	yes	full	proc root
@@ -3821,7 +3821,7 @@ proc	/datum/controller/subsystem/restaurant	Initialize	code/controllers/subsyste
 type	/datum/controller/subsystem/timer	/datum/controller/subsystem	code/controllers/subsystem/timer.dm:18	base	datum_controller_subsystem_timer	1	0
 proc	/datum/controller/subsystem/timer	New	code/controllers/subsystem/timer.dm:17		yes	full	proc
 proc	/datum/controller/subsystem/timer	PreInit	code/controllers/subsystem/timer.dm:52		yes	full	proc
-proc	/datum/controller/subsystem/timer	stat_entry	code/controllers/subsystem/timer.dm:57	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/timer	stat_entry	code/controllers/subsystem/timer.dm:57	msg	yes	full	proc
 proc	/datum/controller/subsystem/timer	dump_timer_buckets	code/controllers/subsystem/timer.dm:61	full	yes	skeleton	proc root
 proc	/datum/controller/subsystem/timer	fire	code/controllers/subsystem/timer.dm:85	resumed	yes	full	proc
 proc	/datum/controller/subsystem/timer	get_timer_debug_string	code/controllers/subsystem/timer.dm:221	TE	yes	skeleton	proc root
@@ -3960,15 +3960,15 @@ proc	/datum/controller/subsystem/accessories	setup_lists	code/controllers/subsys
 proc	/datum/controller/subsystem/accessories	init_hair_gradients	code/controllers/subsystem/sprite_accessories.dm:106		yes	full	proc root
 proc	/datum/controller/subsystem/accessories	init_hair_masks	code/controllers/subsystem/sprite_accessories.dm:116		yes	full	proc root
 proc	/datum/controller/subsystem/accessories	init_sprite_accessory_subtypes	code/controllers/subsystem/sprite_accessories.dm:124	prototype,add_blank	yes	full	proc root
-type	/datum/controller/subsystem/statpanels	/datum/controller/subsystem	code/controllers/subsystem/statpanel.dm:2	inert	datum_controller_subsystem_statpanels	0	0
-proc	/datum/controller/subsystem/statpanels	New	code/controllers/subsystem/statpanel.dm:1		no	-	proc
-proc	/datum/controller/subsystem/statpanels	fire	code/controllers/subsystem/statpanel.dm:20	resumed	no	-	proc
-proc	/datum/controller/subsystem/statpanels	set_status_tab	code/controllers/subsystem/statpanel.dm:96	target	no	-	proc root
-proc	/datum/controller/subsystem/statpanels	set_MC_tab	code/controllers/subsystem/statpanel.dm:104	target	no	-	proc root
-proc	/datum/controller/subsystem/statpanels	set_tickets_tab	code/controllers/subsystem/statpanel.dm:111	target	no	-	proc root
-proc	/datum/controller/subsystem/statpanels	set_SDQL2_tab	code/controllers/subsystem/statpanel.dm:143	target	no	-	proc root
-proc	/datum/controller/subsystem/statpanels	generate_mc_data	code/controllers/subsystem/statpanel.dm:153		no	-	proc root
-proc	/datum/controller/subsystem/statpanels	immediate_send_stat_data	code/controllers/subsystem/statpanel.dm:187	target	no	-	proc root
+type	/datum/controller/subsystem/statpanels	/datum/controller/subsystem	code/controllers/subsystem/statpanel.dm:2	live	datum_controller_subsystem_statpanels	1	0
+proc	/datum/controller/subsystem/statpanels	New	code/controllers/subsystem/statpanel.dm:1		yes	full	proc
+proc	/datum/controller/subsystem/statpanels	fire	code/controllers/subsystem/statpanel.dm:20	resumed	yes	full	proc
+proc	/datum/controller/subsystem/statpanels	set_status_tab	code/controllers/subsystem/statpanel.dm:96	target	yes	full	proc root
+proc	/datum/controller/subsystem/statpanels	set_MC_tab	code/controllers/subsystem/statpanel.dm:104	target	yes	full	proc root
+proc	/datum/controller/subsystem/statpanels	set_tickets_tab	code/controllers/subsystem/statpanel.dm:111	target	yes	full	proc root
+proc	/datum/controller/subsystem/statpanels	set_SDQL2_tab	code/controllers/subsystem/statpanel.dm:143	target	yes	full	proc root
+proc	/datum/controller/subsystem/statpanels	generate_mc_data	code/controllers/subsystem/statpanel.dm:153		yes	full	proc root
+proc	/datum/controller/subsystem/statpanels	immediate_send_stat_data	code/controllers/subsystem/statpanel.dm:187	target	yes	full	proc root
 type	/datum/controller/subsystem/stickyban	/datum/controller/subsystem	code/controllers/subsystem/stickyban.dm:2	inert	datum_controller_subsystem_stickyban	0	0
 proc	/datum/controller/subsystem/stickyban	New	code/controllers/subsystem/stickyban.dm:1		no	-	proc
 proc	/datum/controller/subsystem/stickyban	Initialize	code/controllers/subsystem/stickyban.dm:11		no	-	proc
@@ -4009,7 +4009,7 @@ proc	/datum/controller/subsystem/tgui	New	code/controllers/subsystem/tgui.dm:13	
 proc	/datum/controller/subsystem/tgui	PreInit	code/controllers/subsystem/tgui.dm:27		yes	full	proc
 proc	/datum/controller/subsystem/tgui	OnConfigLoad	code/controllers/subsystem/tgui.dm:42		yes	full	proc
 proc	/datum/controller/subsystem/tgui	Shutdown	code/controllers/subsystem/tgui.dm:62		no	-	proc
-proc	/datum/controller/subsystem/tgui	stat_entry	code/controllers/subsystem/tgui.dm:65	msg	no	-	proc
+proc	/datum/controller/subsystem/tgui	stat_entry	code/controllers/subsystem/tgui.dm:65	msg	yes	full	proc
 proc	/datum/controller/subsystem/tgui	fire	code/controllers/subsystem/tgui.dm:69	resumed	yes	full	proc
 proc	/datum/controller/subsystem/tgui	request_pooled_window	code/controllers/subsystem/tgui.dm:94	user	yes	full	proc root
 proc	/datum/controller/subsystem/tgui	force_close_all_windows	code/controllers/subsystem/tgui.dm:131	user	yes	full	proc root
@@ -4028,7 +4028,7 @@ proc	/datum/controller/subsystem/tgui	on_logout	code/controllers/subsystem/tgui.
 proc	/datum/controller/subsystem/tgui	on_transfer	code/controllers/subsystem/tgui.dm:382	source,target	yes	full	proc root
 type	/datum/controller/subsystem/throwing	/datum/controller/subsystem	code/controllers/subsystem/throwing.dm:5	live	datum_controller_subsystem_throwing	1	0
 proc	/datum/controller/subsystem/throwing	New	code/controllers/subsystem/throwing.dm:4		yes	full	proc
-proc	/datum/controller/subsystem/throwing	stat_entry	code/controllers/subsystem/throwing.dm:14	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/throwing	stat_entry	code/controllers/subsystem/throwing.dm:14	msg	yes	full	proc
 proc	/datum/controller/subsystem/throwing	fire	code/controllers/subsystem/throwing.dm:19	resumed	yes	full	proc
 type	/datum/controller/subsystem/time_track	/datum/controller/subsystem	code/controllers/subsystem/time_track.dm:2	inert	datum_controller_subsystem_time_track	0	0
 proc	/datum/controller/subsystem/time_track	New	code/controllers/subsystem/time_track.dm:1		no	-	proc
@@ -4046,7 +4046,7 @@ proc	/datum/controller/subsystem/traitor	Initialize	code/controllers/subsystem/t
 type	/datum/controller/subsystem/tts	/datum/controller/subsystem	code/controllers/subsystem/tts.dm:5	live	datum_controller_subsystem_tts	1	0
 proc	/datum/controller/subsystem/tts	New	code/controllers/subsystem/tts.dm:4		yes	full	proc
 proc	/datum/controller/subsystem/tts	vv_edit_var	code/controllers/subsystem/tts.dm:57	var_name,var_value	yes	full	proc
-proc	/datum/controller/subsystem/tts	stat_entry	code/controllers/subsystem/tts.dm:63	msg	stub	deferred	proc
+proc	/datum/controller/subsystem/tts	stat_entry	code/controllers/subsystem/tts.dm:63	msg	yes	full	proc
 proc	/datum/controller/subsystem/tts	establish_connection_to_tts	code/controllers/subsystem/tts.dm:72		stub	deferred	proc root
 proc	/datum/controller/subsystem/tts	Initialize	code/controllers/subsystem/tts.dm:116		yes	full	proc
 proc	/datum/controller/subsystem/tts	play_tts	code/controllers/subsystem/tts.dm:126	target,listeners,audio,audio_blips,language,range,volume_offset,ignore_observers,source_speaker,audio_length,audio_length_blips,volume_preference,volume_signal	yes	full	proc root
@@ -4072,7 +4072,7 @@ proc	/datum/controller/subsystem/verbs	invoke	code/controllers/subsystem/verbs.d
 proc	/datum/controller/subsystem/verbs	invoke_verb	code/controllers/subsystem/verbs.dm:36	target,verb_path,positional_args,invoker	yes	full	proc root
 proc	/datum/controller/subsystem/verbs	assign_verb	code/controllers/subsystem/verbs.dm:61	target,verb_type	yes	full	proc root
 proc	/datum/controller/subsystem/verbs	unassign_verb	code/controllers/subsystem/verbs.dm:71	target,verb_type	yes	full	proc root
-proc	/datum/controller/subsystem/verbs	serialize_verb	code/controllers/subsystem/verbs.dm:77	verb_path	stub	deferred	proc root
+proc	/datum/controller/subsystem/verbs	serialize_verb	code/controllers/subsystem/verbs.dm:77	verb_path	yes	full	proc root
 type	/datum/controller/subsystem/vis_overlays	/datum/controller/subsystem	code/controllers/subsystem/vis_overlays.dm:2	base	datum_controller_subsystem_vis_overlays	1	0
 proc	/datum/controller/subsystem/vis_overlays	New	code/controllers/subsystem/vis_overlays.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/vis_overlays	fire	code/controllers/subsystem/vis_overlays.dm:10	resumed	yes	full	proc
@@ -4101,7 +4101,7 @@ type	/datum/controller/subsystem/wardrobe	/datum/controller/subsystem	code/contr
 proc	/datum/controller/subsystem/wardrobe	New	code/controllers/subsystem/wardrobe.dm:8		yes	full	proc
 proc	/datum/controller/subsystem/wardrobe	Initialize	code/controllers/subsystem/wardrobe.dm:52		yes	full	proc
 proc	/datum/controller/subsystem/wardrobe	hard_refresh_queue	code/controllers/subsystem/wardrobe.dm:63		yes	full	proc root
-proc	/datum/controller/subsystem/wardrobe	stat_entry	code/controllers/subsystem/wardrobe.dm:73	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/wardrobe	stat_entry	code/controllers/subsystem/wardrobe.dm:73	msg	yes	full	proc
 proc	/datum/controller/subsystem/wardrobe	fire	code/controllers/subsystem/wardrobe.dm:81	resumed	yes	full	proc
 proc	/datum/controller/subsystem/wardrobe	stock_wardrobe	code/controllers/subsystem/wardrobe.dm:96		yes	full	proc root
 proc	/datum/controller/subsystem/wardrobe	run_inspection	code/controllers/subsystem/wardrobe.dm:113		yes	full	proc root
@@ -4161,7 +4161,7 @@ proc	/datum/controller/subsystem/dynamic	force_extended	code/controllers/subsyst
 proc	/datum/controller/subsystem/dynamic	Topic	code/controllers/subsystem/dynamic/dynamic.dm:643	href,href_list	yes	full	proc
 type	/datum/controller/subsystem/movement	/datum/controller/subsystem	code/controllers/subsystem/movement/movement.dm:2	live	datum_controller_subsystem_movement	1	0
 proc	/datum/controller/subsystem/movement	New	code/controllers/subsystem/movement/movement.dm:1		yes	full	proc
-proc	/datum/controller/subsystem/movement	stat_entry	code/controllers/subsystem/movement/movement.dm:22	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/movement	stat_entry	code/controllers/subsystem/movement/movement.dm:22	msg	yes	full	proc
 proc	/datum/controller/subsystem/movement	Recover	code/controllers/subsystem/movement/movement.dm:29		yes	skeleton	proc
 proc	/datum/controller/subsystem/movement	fire	code/controllers/subsystem/movement/movement.dm:39	resumed	yes	full	proc
 proc	/datum/controller/subsystem/movement	pour_bucket	code/controllers/subsystem/movement/movement.dm:50	bucket_info	yes	full	proc root
@@ -4189,7 +4189,7 @@ proc	/datum/controller/subsystem/movement/hyperspace_drift	fire	code/controllers
 type	/datum/controller/subsystem/movement/newtonian_movement	/datum/controller/subsystem/movement	code/controllers/subsystem/movement/newtonian_movement.dm:3	live	datum_controller_subsystem_movement_newtonian_movement	1	0
 proc	/datum/controller/subsystem/movement/newtonian_movement	New	code/controllers/subsystem/movement/newtonian_movement.dm:2		yes	full	proc
 proc	/datum/controller/subsystem/movement/newtonian_movement	fire	code/controllers/subsystem/movement/newtonian_movement.dm:2		yes	full	proc
-proc	/datum/controller/subsystem/movement/newtonian_movement	stat_entry	code/controllers/subsystem/movement/newtonian_movement.dm:11	msg	yes	deferred	proc
+proc	/datum/controller/subsystem/movement/newtonian_movement	stat_entry	code/controllers/subsystem/movement/newtonian_movement.dm:11	msg	yes	full	proc
 proc	/datum/controller/subsystem/movement/newtonian_movement	fire	code/controllers/subsystem/movement/newtonian_movement.dm:15	resumed	yes	full	proc
 proc	/datum/controller/subsystem/movement/newtonian_movement	fire_moveloop	code/controllers/subsystem/movement/newtonian_movement.dm:40	loop	yes	full	proc root
 type	/datum/controller/subsystem/movement/conveyors	/datum/controller/subsystem/movement	code/controllers/subsystem/processing/conveyors.dm:2	live	datum_controller_subsystem_movement_conveyors	1	0
@@ -4304,7 +4304,7 @@ proc	/datum/controller/subsystem/persistence	load_trophy_fish	code/controllers/s
 proc	/datum/controller/subsystem/persistence	save_trophy_fish	code/controllers/subsystem/persistence/trophy_fishes.dm:49	mount	no	-	proc root
 type	/datum/controller/subsystem/looting	/datum/controller/subsystem	code/modules/lootpanel/ss_looting.dm:4	live	datum_controller_subsystem_looting	1	0
 proc	/datum/controller/subsystem/looting	New	code/modules/lootpanel/ss_looting.dm:3		yes	full	proc
-proc	/datum/controller/subsystem/looting	stat_entry	code/modules/lootpanel/ss_looting.dm:15	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/looting	stat_entry	code/modules/lootpanel/ss_looting.dm:15	msg	yes	full	proc
 proc	/datum/controller/subsystem/looting	fire	code/modules/lootpanel/ss_looting.dm:20	resumed	yes	full	proc
 type	/datum/controller/failsafe	/datum/controller	code/controllers/failsafe.dm:11	base	datum_controller_failsafe	1	0
 proc	/datum/controller/failsafe	New	code/controllers/failsafe.dm:26		yes	full	proc
@@ -4312,8 +4312,8 @@ proc	/datum/controller/failsafe	Initialize	code/controllers/failsafe.dm:37		yes	
 proc	/datum/controller/failsafe	Destroy	code/controllers/failsafe.dm:59		yes	skeleton	proc
 proc	/datum/controller/failsafe	Loop	code/controllers/failsafe.dm:64		yes	skeleton	proc root
 proc	/datum/controller/failsafe	emergency_loop	code/controllers/failsafe.dm:131		yes	skeleton	proc root
-proc	/datum/controller/failsafe	defcon_pretty	code/controllers/failsafe.dm:180		yes	skeleton	proc root
-proc	/datum/controller/failsafe	stat_entry	code/controllers/failsafe.dm:183	msg	yes	skeleton	proc
+proc	/datum/controller/failsafe	defcon_pretty	code/controllers/failsafe.dm:180		yes	full	proc root
+proc	/datum/controller/failsafe	stat_entry	code/controllers/failsafe.dm:183	msg	yes	full	proc
 type	/datum/controller/master	/datum/controller	code/controllers/master.dm:13	base	datum_controller_master	1	0
 proc	/datum/controller/master	New	code/controllers/master.dm:84		yes	full	proc
 proc	/datum/controller/master	Destroy	code/controllers/master.dm:130		yes	full	proc
@@ -4334,7 +4334,7 @@ proc	/datum/controller/master	CheckQueue	code/controllers/master.dm:796	subsyste
 proc	/datum/controller/master	RunQueue	code/controllers/master.dm:831		yes	partial	proc root
 proc	/datum/controller/master	SoftReset	code/controllers/master.dm:961	ticker_SS,runlevel_SS	yes	full	proc root
 proc	/datum/controller/master	laggy_byond_map_update_incoming	code/controllers/master.dm:1003		yes	full	proc root
-proc	/datum/controller/master	stat_entry	code/controllers/master.dm:1008	msg	yes	skeleton	proc
+proc	/datum/controller/master	stat_entry	code/controllers/master.dm:1008	msg	yes	full	proc
 proc	/datum/controller/master	StartLoadingMap	code/controllers/master.dm:1013		yes	full	proc
 proc	/datum/controller/master	StopLoadingMap	code/controllers/master.dm:1022	bounds	yes	full	proc
 proc	/datum/controller/master	UpdateTickRate	code/controllers/master.dm:1029		yes	full	proc root
@@ -4353,7 +4353,7 @@ proc	/datum/controller/configuration	RemoveEntry	code/controllers/configuration/
 proc	/datum/controller/configuration	LoadEntries	code/controllers/configuration/configuration.dm:176	filename,stack	yes	full	proc root
 proc	/datum/controller/configuration	can_vv_get	code/controllers/configuration/configuration.dm:290	var_name	no	-	proc
 proc	/datum/controller/configuration	vv_edit_var	code/controllers/configuration/configuration.dm:293	var_name,var_value	yes	full	proc
-proc	/datum/controller/configuration	stat_entry	code/controllers/configuration/configuration.dm:297	msg	yes	skeleton	proc
+proc	/datum/controller/configuration	stat_entry	code/controllers/configuration/configuration.dm:297	msg	yes	full	proc
 proc	/datum/controller/configuration	Get	code/controllers/configuration/configuration.dm:301	entry_type	yes	full	proc root
 proc	/datum/controller/configuration	Set	code/controllers/configuration/configuration.dm:314	entry_type,new_val	yes	full	proc root
 proc	/datum/controller/configuration	LoadMOTD	code/controllers/configuration/configuration.dm:327		yes	deferred	proc root
@@ -4596,8 +4596,8 @@ type	/datum/admin_verb/populate_world	/datum/admin_verb	code/modules/admin/admin
 proc	/datum/admin_verb/populate_world	__avd_do_verb	code/modules/admin/admin_verbs.dm:547	user,structured_args	no	-	proc
 type	/datum/admin_verb/toggle_ai_interact	/datum/admin_verb	code/modules/admin/admin_verbs.dm:555	inert	datum_admin_verb_toggle_ai_interact	0	0
 proc	/datum/admin_verb/toggle_ai_interact	__avd_do_verb	code/modules/admin/admin_verbs.dm:555	user,structured_args	no	-	proc
-type	/datum/admin_verb/debug_statpanel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:565	inert	datum_admin_verb_debug_statpanel	0	0
-proc	/datum/admin_verb/debug_statpanel	__avd_do_verb	code/modules/admin/admin_verbs.dm:565	user,structured_args	no	-	proc
+type	/datum/admin_verb/debug_statpanel	/datum/admin_verb	code/modules/admin/admin_verbs.dm:565	live	datum_admin_verb_debug_statpanel	1	0
+proc	/datum/admin_verb/debug_statpanel	__avd_do_verb	code/modules/admin/admin_verbs.dm:565	user,structured_args	yes	full	proc
 type	/datum/admin_verb/display_sendmaps	/datum/admin_verb	code/modules/admin/admin_verbs.dm:568	inert	datum_admin_verb_display_sendmaps	0	0
 proc	/datum/admin_verb/display_sendmaps	__avd_do_verb	code/modules/admin/admin_verbs.dm:568	user,structured_args	no	-	proc
 type	/datum/admin_verb/spawn_debug_full_crew	/datum/admin_verb	code/modules/admin/admin_verbs.dm:571	inert	datum_admin_verb_spawn_debug_full_crew	0	0
@@ -28264,9 +28264,9 @@ proc	/datum/preference/toggle/sound_breathing	apply_to_client_updated	code/modul
 type	/datum/preference/toggle/sound_announcements	/datum/preference/toggle	code/modules/client/preferences/sounds.dm:30	live	datum_preference_toggle_sound_announcements	1	0
 type	/datum/preference/toggle/sound_combatmode	/datum/preference/toggle	code/modules/client/preferences/sounds.dm:36	live	datum_preference_toggle_sound_combatmode	1	0
 type	/datum/preference/toggle/sound_tts_hear_self_radio	/datum/preference/toggle	code/modules/client/preferences/sounds.dm:80	live	datum_preference_toggle_sound_tts_hear_self_radio	0	0
-type	/datum/preference/toggle/fast_mc_refresh	/datum/preference/toggle	code/modules/client/preferences/statpanel.dm:2	inert	datum_preference_toggle_fast_mc_refresh	0	0
-proc	/datum/preference/toggle/fast_mc_refresh	is_accessible	code/modules/client/preferences/statpanel.dm:7	preferences	no	-	proc
-type	/datum/preference/toggle/statpanel	/datum/preference/toggle	code/modules/client/preferences/statpanel.dm:14	live	datum_preference_toggle_statpanel	0	0
+type	/datum/preference/toggle/fast_mc_refresh	/datum/preference/toggle	code/modules/client/preferences/statpanel.dm:2	live	datum_preference_toggle_fast_mc_refresh	1	0
+proc	/datum/preference/toggle/fast_mc_refresh	is_accessible	code/modules/client/preferences/statpanel.dm:7	preferences	yes	full	proc
+type	/datum/preference/toggle/statpanel	/datum/preference/toggle	code/modules/client/preferences/statpanel.dm:14	live	datum_preference_toggle_statpanel	1	0
 type	/datum/preference/toggle/status_bar	/datum/preference/toggle	code/modules/client/preferences/status_bar.dm:2	inert	datum_preference_toggle_status_bar	0	0
 proc	/datum/preference/toggle/status_bar	apply_to_client	code/modules/client/preferences/status_bar.dm:7	client,value	no	-	proc
 type	/datum/preference/toggle/tgui_input	/datum/preference/toggle	code/modules/client/preferences/tgui.dm:3	live	datum_preference_toggle_tgui_input	0	0
@@ -33685,13 +33685,13 @@ proc	/datum/newspanel	create_story	code/modules/admin/verbs/admin_newscaster.dm:
 proc	/datum/newspanel	toggle_photo	code/modules/admin/verbs/admin_newscaster.dm:360		yes	full	proc root
 proc	/datum/newspanel	clear_wanted_issue	code/modules/admin/verbs/admin_newscaster.dm:368	user	yes	full	proc root
 type	/datum/command_footnote	/datum	code/modules/admin/verbs/adminevents.dm:193	live	datum_command_footnote	0	0
-type	/datum/admin_help_tickets	/datum	code/modules/admin/verbs/adminhelp.dm:13	inert	datum_admin_help_tickets	1	0
+type	/datum/admin_help_tickets	/datum	code/modules/admin/verbs/adminhelp.dm:13	live	datum_admin_help_tickets	1	0
 proc	/datum/admin_help_tickets	Destroy	code/modules/admin/verbs/adminhelp.dm:23		yes	full	proc
 proc	/datum/admin_help_tickets	TicketByID	code/modules/admin/verbs/adminhelp.dm:32	id	yes	full	proc root
 proc	/datum/admin_help_tickets	TicketsByCKey	code/modules/admin/verbs/adminhelp.dm:40	ckey	yes	full	proc root
 proc	/datum/admin_help_tickets	ListInsert	code/modules/admin/verbs/adminhelp.dm:50	new_ticket	yes	full	proc root
 proc	/datum/admin_help_tickets	BrowseTickets	code/modules/admin/verbs/adminhelp.dm:71	state	yes	full	proc root
-proc	/datum/admin_help_tickets	stat_entry	code/modules/admin/verbs/adminhelp.dm:95		no	-	proc root
+proc	/datum/admin_help_tickets	stat_entry	code/modules/admin/verbs/adminhelp.dm:95		yes	full	proc root
 proc	/datum/admin_help_tickets	ClientLogin	code/modules/admin/verbs/adminhelp.dm:116	C	yes	full	proc root
 proc	/datum/admin_help_tickets	ClientLogout	code/modules/admin/verbs/adminhelp.dm:124	C	yes	full	proc root
 proc	/datum/admin_help_tickets	CKey2ActiveTicket	code/modules/admin/verbs/adminhelp.dm:133	ckey	yes	full	proc root
@@ -33910,7 +33910,7 @@ proc	/datum/sdql2_query	New	code/modules/admin/verbs/SDQL2/SDQL_2.dm:342	tree,SU
 proc	/datum/sdql2_query	Destroy	code/modules/admin/verbs/SDQL2/SDQL_2.dm:354		yes	full	proc
 proc	/datum/sdql2_query	get_query_text	code/modules/admin/verbs/SDQL2/SDQL_2.dm:365		yes	full	proc root
 proc	/datum/sdql2_query	text_state	code/modules/admin/verbs/SDQL2/SDQL_2.dm:406		yes	full	proc root
-proc	/datum/sdql2_query	generate_stat	code/modules/admin/verbs/SDQL2/SDQL_2.dm:423		yes	deferred	proc root
+proc	/datum/sdql2_query	generate_stat	code/modules/admin/verbs/SDQL2/SDQL_2.dm:423		yes	full	proc root
 proc	/datum/sdql2_query	delete_click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:438		yes	full	proc root
 proc	/datum/sdql2_query	action_click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:441		yes	full	proc root
 proc	/datum/sdql2_query	admin_halt	code/modules/admin/verbs/SDQL2/SDQL_2.dm:447	user	yes	full	proc root
@@ -51315,7 +51315,7 @@ proc	/mob	__gvb_DisClick	code/modules/mob/mob.dm:891	argu,sec,number1,number2	no
 proc	/mob	DisClick	code/modules/mob/mob.dm:891	argu,sec,number1,number2	no	-	verb root
 proc	/mob	DisDblClick	code/modules/mob/mob.dm:894	argu,sec,number1,number2	no	-	verb root
 proc	/mob	__gvb_DisDblClick	code/modules/mob/mob.dm:894	argu,sec,number1,number2	no	-	proc root
-proc	/mob	get_status_tab_items	code/modules/mob/mob.dm:898		yes	skeleton	proc root
+proc	/mob	get_status_tab_items	code/modules/mob/mob.dm:898		yes	full	proc root
 proc	/mob	swap_hand	code/modules/mob/mob.dm:904	held_index,silent	yes	full	proc root
 proc	/mob	perform_hand_swap	code/modules/mob/mob.dm:920	held_index	yes	full	proc root
 proc	/mob	activate_hand	code/modules/mob/mob.dm:937	selected_hand	yes	full	proc root
@@ -94325,29 +94325,29 @@ type	/obj/effect/overlay/ai_detect_hud	/obj/effect/overlay	code/modules/mob/livi
 type	/obj/effect/overlay/ai_detect_hud/camera_unseen	/obj/effect/overlay/ai_detect_hud	code/modules/mob/living/silicon/ai/freelook/eye.dm:236	live	obj_effect_overlay_ai_detect_hud_camera_unseen	0	0
 type	/obj/effect/overlay/solar_panel	/obj/effect/overlay	code/modules/power/solar.dm:64	live	obj_effect_overlay_solar_panel	0	0
 type	/obj/effect/overlay/tracker	/obj/effect/overlay	code/modules/power/tracker.dm:49	live	obj_effect_overlay_tracker	0	0
-type	/obj/effect/statclick	/obj/effect	code/controllers/admin.dm:3	inert	obj_effect_statclick	0	0
-proc	/obj/effect/statclick	New	code/controllers/admin.dm:7	loc	no	-	proc
-proc	/obj/effect/statclick	Initialize	code/controllers/admin.dm:9	mapload,text,target	no	-	proc
-proc	/obj/effect/statclick	Destroy	code/controllers/admin.dm:16		no	-	proc
-proc	/obj/effect/statclick	cleanup	code/controllers/admin.dm:20		no	-	proc root
-proc	/obj/effect/statclick	update	code/controllers/admin.dm:24	text	no	-	proc root
-type	/obj/effect/statclick/debug	/obj/effect/statclick	code/controllers/admin.dm:29	inert	obj_effect_statclick_debug	0	0
-proc	/obj/effect/statclick/debug	Click	code/controllers/admin.dm:31		no	-	proc
-type	/obj/effect/statclick/ticket_list	/obj/effect/statclick	code/modules/admin/verbs/adminhelp.dm:144	inert	obj_effect_statclick_ticket_list	0	0
-proc	/obj/effect/statclick/ticket_list	Initialize	code/modules/admin/verbs/adminhelp.dm:146	mapload,name,state	no	-	proc
-proc	/obj/effect/statclick/ticket_list	Click	code/modules/admin/verbs/adminhelp.dm:150		no	-	proc
-proc	/obj/effect/statclick/ticket_list	Action	code/modules/admin/verbs/adminhelp.dm:159		no	-	proc root
-type	/obj/effect/statclick/ahelp	/obj/effect/statclick	code/modules/admin/verbs/adminhelp.dm:687	inert	obj_effect_statclick_ahelp	0	0
-proc	/obj/effect/statclick/ahelp	Initialize	code/modules/admin/verbs/adminhelp.dm:689	mapload,AH	no	-	proc
-proc	/obj/effect/statclick/ahelp	update	code/modules/admin/verbs/adminhelp.dm:693		no	-	proc
-proc	/obj/effect/statclick/ahelp	Click	code/modules/admin/verbs/adminhelp.dm:696		no	-	proc
-proc	/obj/effect/statclick/ahelp	Destroy	code/modules/admin/verbs/adminhelp.dm:704		no	-	proc
-type	/obj/effect/statclick/SDQL2_delete	/obj/effect/statclick	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211	inert	obj_effect_statclick_SDQL2_delete	0	0
-proc	/obj/effect/statclick/SDQL2_delete	Click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211		no	-	proc
-type	/obj/effect/statclick/SDQL2_action	/obj/effect/statclick	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219	inert	obj_effect_statclick_SDQL2_action	0	0
-proc	/obj/effect/statclick/SDQL2_action	Click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219		no	-	proc
-type	/obj/effect/statclick/sdql2_vv_all	/obj/effect/statclick	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1228	inert	obj_effect_statclick_sdql2_vv_all	0	0
-proc	/obj/effect/statclick/sdql2_vv_all	Click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1230		no	-	proc
+type	/obj/effect/statclick	/obj/effect	code/controllers/admin.dm:3	live	obj_effect_statclick	1	0
+proc	/obj/effect/statclick	New	code/controllers/admin.dm:7	loc	yes	full	proc
+proc	/obj/effect/statclick	Initialize	code/controllers/admin.dm:9	mapload,text,target	yes	full	proc
+proc	/obj/effect/statclick	Destroy	code/controllers/admin.dm:16		yes	full	proc
+proc	/obj/effect/statclick	cleanup	code/controllers/admin.dm:20		yes	full	proc root
+proc	/obj/effect/statclick	update	code/controllers/admin.dm:24	text	yes	full	proc root
+type	/obj/effect/statclick/debug	/obj/effect/statclick	code/controllers/admin.dm:29	live	obj_effect_statclick_debug	1	0
+proc	/obj/effect/statclick/debug	Click	code/controllers/admin.dm:31		yes	full	proc
+type	/obj/effect/statclick/ticket_list	/obj/effect/statclick	code/modules/admin/verbs/adminhelp.dm:144	live	obj_effect_statclick_ticket_list	1	0
+proc	/obj/effect/statclick/ticket_list	Initialize	code/modules/admin/verbs/adminhelp.dm:146	mapload,name,state	yes	full	proc
+proc	/obj/effect/statclick/ticket_list	Click	code/modules/admin/verbs/adminhelp.dm:150		yes	full	proc
+proc	/obj/effect/statclick/ticket_list	Action	code/modules/admin/verbs/adminhelp.dm:159		yes	full	proc root
+type	/obj/effect/statclick/ahelp	/obj/effect/statclick	code/modules/admin/verbs/adminhelp.dm:687	live	obj_effect_statclick_ahelp	1	0
+proc	/obj/effect/statclick/ahelp	Initialize	code/modules/admin/verbs/adminhelp.dm:689	mapload,AH	yes	full	proc
+proc	/obj/effect/statclick/ahelp	update	code/modules/admin/verbs/adminhelp.dm:693		yes	full	proc
+proc	/obj/effect/statclick/ahelp	Click	code/modules/admin/verbs/adminhelp.dm:696		yes	full	proc
+proc	/obj/effect/statclick/ahelp	Destroy	code/modules/admin/verbs/adminhelp.dm:704		yes	full	proc
+type	/obj/effect/statclick/SDQL2_delete	/obj/effect/statclick	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211	live	obj_effect_statclick_SDQL2_delete	1	0
+proc	/obj/effect/statclick/SDQL2_delete	Click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1211		yes	full	proc
+type	/obj/effect/statclick/SDQL2_action	/obj/effect/statclick	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219	live	obj_effect_statclick_SDQL2_action	1	0
+proc	/obj/effect/statclick/SDQL2_action	Click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1219		yes	full	proc
+type	/obj/effect/statclick/sdql2_vv_all	/obj/effect/statclick	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1228	live	obj_effect_statclick_sdql2_vv_all	1	0
+proc	/obj/effect/statclick/sdql2_vv_all	Click	code/modules/admin/verbs/SDQL2/SDQL_2.dm:1230		yes	full	proc
 type	/obj/effect/ebeam	/obj/effect	code/datums/beam.dm:443	live	obj_effect_ebeam	1	0
 proc	/obj/effect/ebeam	Initialize	code/datums/beam.dm:450	mapload,beam_owner	yes	full	proc
 proc	/obj/effect/ebeam	Destroy	code/datums/beam.dm:454		yes	full	proc
@@ -111414,13 +111414,13 @@ proc	/client	AnnouncePR	code/modules/client/client_procs.dm:1108	announcement	no
 proc	/client	give_award	code/modules/client/client_procs.dm:1113	achievement_type,user,value	yes	full	proc root
 proc	/client	get_award_status	code/modules/client/client_procs.dm:1117	achievement_type	yes	full	proc root
 proc	/client	adjust_heart	code/modules/client/client_procs.dm:1121	duration	yes	full	proc root
-proc	/client	init_verbs	code/modules/client/client_procs.dm:1131		yes	deferred	proc root
-proc	/client	check_panel_loaded	code/modules/client/client_procs.dm:1164		no	-	proc root
+proc	/client	init_verbs	code/modules/client/client_procs.dm:1131		yes	full	proc root
+proc	/client	check_panel_loaded	code/modules/client/client_procs.dm:1164		yes	full	proc root
 proc	/client	open_filter_editor	code/modules/client/client_procs.dm:1169	in_atom	yes	full	proc root
 proc	/client	open_particle_editor	code/modules/client/client_procs.dm:1175	in_atom	no	-	proc root
 proc	/client	set_right_click_menu_mode	code/modules/client/client_procs.dm:1180	shift_only	yes	deferred	proc root
 proc	/client	update_ambience_pref	code/modules/client/client_procs.dm:1190	value	yes	full	proc root
-proc	/client	on_stat_panel_message	code/modules/client/client_procs.dm:1201	type,payload	no	-	proc root
+proc	/client	on_stat_panel_message	code/modules/client/client_procs.dm:1201	type,payload	yes	full	proc root
 proc	/client	get_remaining_days	code/modules/client/client_procs.dm:1218	days_needed	yes	full	proc root
 proc	/client	admin_follow	code/modules/client/client_procs.dm:1232	target	yes	full	proc root
 proc	/client	__gvb_stop_client_sounds	code/modules/client/client_procs.dm:1241	structured_args	no	-	proc root
@@ -111464,8 +111464,8 @@ proc	/client	fit_viewport	code/modules/client/verbs/ooc.dm:316		no	-	verb root
 proc	/client	attempt_auto_fit_viewport	code/modules/client/verbs/ooc.dm:388		no	-	proc root
 proc	/client	policy	code/modules/client/verbs/ooc.dm:395		no	-	verb root
 proc	/client	__gvb_policy	code/modules/client/verbs/ooc.dm:395	structured_args	no	-	proc root
-proc	/client	fix_stat_panel	code/modules/client/verbs/ooc.dm:414		no	-	verb root
-proc	/client	__gvb_fix_stat_panel	code/modules/client/verbs/ooc.dm:414	structured_args	no	-	proc root
+proc	/client	fix_stat_panel	code/modules/client/verbs/ooc.dm:414		yes	full	verb root
+proc	/client	__gvb_fix_stat_panel	code/modules/client/verbs/ooc.dm:414	structured_args	yes	full	proc root
 proc	/client	export_preferences	code/modules/client/verbs/ooc.dm:417		no	-	proc root
 proc	/client	__gvb_export_preferences	code/modules/client/verbs/ooc.dm:417	structured_args	no	-	proc root
 proc	/client	map_vote_tally_count	code/modules/client/verbs/ooc.dm:423		no	-	verb root
@@ -111475,10 +111475,10 @@ proc	/client	linkforumaccount	code/modules/client/verbs/ooc.dm:427		no	-	verb ro
 proc	/client	generate_account_link_token	code/modules/client/verbs/ooc.dm:454		no	-	proc root
 proc	/client	random_string	code/modules/client/verbs/ooc.dm:480		no	-	proc root
 proc	/client	random_string_args	code/modules/client/verbs/ooc.dm:483	entropychain	no	-	proc root
-proc	/client	toggle_stat_panel	code/modules/client/verbs/stat_panel.dm:1		no	-	verb root
-proc	/client	__gvb_toggle_stat_panel	code/modules/client/verbs/stat_panel.dm:1	structured_args	no	-	proc root
-proc	/client	set_stat_panel	code/modules/client/verbs/stat_panel.dm:8		no	-	proc root
-proc	/client	needs_stat_panel	code/modules/client/verbs/stat_panel.dm:15		no	-	proc root
+proc	/client	toggle_stat_panel	code/modules/client/verbs/stat_panel.dm:1		yes	full	verb root
+proc	/client	__gvb_toggle_stat_panel	code/modules/client/verbs/stat_panel.dm:1	structured_args	yes	full	proc root
+proc	/client	set_stat_panel	code/modules/client/verbs/stat_panel.dm:8		yes	full	proc root
+proc	/client	needs_stat_panel	code/modules/client/verbs/stat_panel.dm:15		yes	full	proc root
 proc	/client	initialize_commandbar_spy	code/modules/client/verbs/typing.dm:6		no	-	proc root
 proc	/client	handle_commandbar_typing	code/modules/client/verbs/typing.dm:9	href_list	no	-	proc root
 proc	/client	start_thinking	code/modules/client/verbs/typing.dm:32		yes	full	proc root

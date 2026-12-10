@@ -3717,3 +3717,18 @@ reads from the jukebox's folder (`config/jukebox_music/`: the listing, whether a
 in a replay, which has no folder. The parts of a refused file and parts for no prompt that the server drops are rate limited (`Limits.FilePartDropRate`); past it the sender is flooding.
 
 Tests: `Protocol/ProtocolV107Tests`, `Integration/AdminSoundUploadGameplayTests`, `Client/FilePromptClientTests`.
+
+## 112. Version 108 (DV1311: tg's stat panel)
+
+tg's stat panel, the client's tgui window `"statbrowser"` (client_procs.dm:275), is the UiWindow `Limits.StatPanelUiWindow` (the one below the
+browse() windows; tgui's pooled windows stop below it) with the interface `Limits.StatPanelUiInterface` ("StatPanel"). No message changes shape. The
+server keeps the page's state (statbrowser.js's message handlers) as the window's data and sends what a message changed: `status` (the Status tab's
+lines: a text, or `[text, link text, href]`), `verbs` (`[category, name]` pairs; the client makes a tab of each category, "Admin.Game" being "Admin" or,
+with `split_admin_tabs`, "Game"), `mc` (`[state, name, line, ref]` rows, the location row first), `tickets`, `sdql2` (rows), `admin` (the admin tabs),
+`split_admin_tabs`, and `shown` (tg's set_stat_panel: whether the panel is docked, from the statpanel preference). The page's own messages are UiAct
+on that window with the action `Set-Tab`, `Send-Tabs`, `Remove-Tabs`, `Reset-Tabs` or `Update-Verbs` and their parameters (`{"tab": name}`); the
+server takes no other action there. A `Verb` action whose text does not start with `/` is BYOND's command by name (a verb tab's click, the name with
+dashes for spaces, the case aside; tg's skin button sends `toggle-stat-panel`): the server runs the player's verb of that name among the client's, its
+mob's and the mob's things' verbs, hidden ones included.
+
+Tests: `Integration/StatPanelGameplayTests`; core `Interface/StatPanelTests`.

@@ -1281,8 +1281,8 @@ public partial class datum_controller_master : datum_controller
     // tg: code/controllers/master.dm:1008
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/master.dm:1008", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("(TickRate:[]) (Iteration:[]) (TickLimit: [])", Master.processing, Master.iteration, round(datum_controller_master.current_ticklimit, 0.1f));
+        return msg;
     }
 
 

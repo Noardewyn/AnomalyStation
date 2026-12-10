@@ -52,8 +52,13 @@ public partial class datum_controller_subsystem_ai_controllers : datum_controlle
     // tg: code/controllers/subsystem/ai_controllers.dm:66
     public override object stat_entry(object msg = null)
     {
-        Dm.Deferred("code/controllers/subsystem/ai_controllers.dm:66", "stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)");
-        return null;
+        msg = Dm.text("\n  Active:[]|Off:[]", length(SSai_controllers.ai_controllers_by_status[planning_status]), length(SSai_controllers.ai_controllers_by_status[AI_STATUS_OFF]));
+        msg = Dm.text("[]\n  Pass:[]/[]|AvgPass:[]s|WorstGap:[]s", msg, Dm.num(pass_size) - length(currentrun), pass_size, round(Dm.num(average_pass_time) * 0.1f, 0.1f), round(Dm.num(longest_tick_gap) * 0.1f, 0.1f));
+        if (Dm.truthy(length(most_expensive)))
+            msg = Dm.text("[]\n  Top: []", msg, most_expensive.Join(" | "));
+        if (Dm.truthy(worst_controller_name))
+            msg = Dm.text("[]\n  Slowest bozo of the round: []", msg, worst_controller_name);
+        return base.stat_entry(msg);
     }
 
     // tg: code/controllers/subsystem/ai_controllers.dm:75

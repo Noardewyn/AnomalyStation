@@ -15,9 +15,7 @@ public partial class datum_controller : datum
 {
     // tg: code/controllers/controller.dm:2
     public object name;
-    // The object used for the clickable stat() button.
-    // tg: code/controllers/controller.dm:4  var/obj/effect/statclick/statclick: not declared, the stat panel is not
-    // translated (rules 13) and /obj/effect/statclick has no class yet.
+    // The object used for the clickable stat() button (tg: code/controllers/controller.dm:4, var statclick: generated).
 
     // tg: code/controllers/controller.dm:6
     public virtual async DmTask<object> Initialize(params object[] __extra)
@@ -51,6 +49,6 @@ public partial class datum_controller : datum
     // tg: code/controllers/controller.dm:19
     public virtual object stat_entry(object msg = null)
     {
-        return null;
+        return SS_INIT_NONE;
     }
 }

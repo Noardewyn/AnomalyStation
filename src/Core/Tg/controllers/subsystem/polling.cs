@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign X2 (D316): the whole file but the stat line (stat panels, rules 13) and the taskbar flash (window_flash, the
+// The syndicate campaign X2 (D316): the whole file but the taskbar flash (window_flash, the
 // client window). The var block is generated.
 
 // tg: code/controllers/subsystem/polling.dm:1 SUBSYSTEM_DEF(polling)
@@ -372,8 +372,11 @@ public partial class datum_controller_subsystem_polling : datum_controller_subsy
     // tg: code/controllers/subsystem/polling.dm:330
     public override object stat_entry(object msg = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/polling.dm:330", "stat_entry: stat panels are not translated (translation-rules.md 13)");
-        return null;
+        msg = Dm.text("\n  Active: [] | Total: []", length(currently_polling), total_polls);
+        datum_candidate_poll soonest_to_complete = get_next_poll_to_finish() as datum_candidate_poll;
+        if (Dm.truthy(soonest_to_complete))
+            msg = Dm.text("[] | Next: [] ([] candidates)", msg, DisplayTimeText(soonest_to_complete.time_left()), length(soonest_to_complete.signed_up));
+        return base.stat_entry(msg);
     }
 
     ///Is there a multiple of the given event type running right now?

@@ -952,9 +952,9 @@ public partial class datum_admin_verb_toggle_ai_interact : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/admin_verbs.dm:565
-[DmPath("/datum/admin_verb/debug_statpanel"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_debug_statpanel : datum_admin_verb
+// tg: code/modules/admin/admin_verbs.dm:565 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/debug_statpanel")]
+public partial class datum_admin_verb_debug_statpanel
 {
     // tg: code/modules/admin/admin_verbs.dm:565
     public datum_admin_verb_debug_statpanel()

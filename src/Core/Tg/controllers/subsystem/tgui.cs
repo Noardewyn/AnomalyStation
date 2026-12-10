@@ -11,14 +11,20 @@ namespace Anomaly.Core.Tg;
 
 // M5 slice 3 (D148, protocol version 16, DV44): the whole file. PreInit and OnConfigLoad build basehtml, the browser page
 // with tgui's helpers and the storage CDN iframe; the native window has no page (DEVIATION(DV44): basehtml stays null).
-// Shutdown (close_all_uis at world shutdown) and stat_entry (the MC stat panel) are not declared: the port's Master does not
-// call Shutdown on subsystems yet and has no stat panel. The var block (name, wait 9, SS_NO_INIT, priority, runlevels,
+// Shutdown (close_all_uis at world shutdown) is not declared: the port's Master does not call Shutdown on subsystems yet. The var block (name, wait 9, SS_NO_INIT, priority, runlevels,
 // current_run, all_uis, basehtml) is generated.
 
 // tg: code/controllers/subsystem/tgui.dm:14  SUBSYSTEM_DEF(tgui)
 [DmPath("/datum/controller/subsystem/tgui")]
 public partial class datum_controller_subsystem_tgui : datum_controller_subsystem
 {
+    // tg: code/controllers/subsystem/tgui.dm:65
+    public override object stat_entry(object msg = null)
+    {
+        msg = Dm.text("P:[]", length(all_uis));
+        return base.stat_entry(msg);
+    }
+
     // The New() that SUBSYSTEM_DEF(tgui) defines (__DEFINES/MC.dm), with NEW_SS_GLOBAL(SStgui) (__DEFINES/MC.dm:29) expanded
     // inline (it reads src).
     // tg: code/controllers/subsystem/tgui.dm:14

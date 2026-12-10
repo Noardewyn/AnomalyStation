@@ -419,6 +419,20 @@ public static class Limits
     public const int BrowseUiWindows = 16;
 
     /// <summary>
+    /// Version 108: the window index of tg's stat panel (the client's tgui window <c>"statbrowser"</c>, client_procs.dm:275, not one of
+    /// tgui's pooled windows): the one below the browse() windows; tgui's pooled windows stop below it. Its interface is
+    /// <see cref="StatPanelUiInterface"/>.
+    /// </summary>
+    public const int StatPanelUiWindow = BrowseUiWindowFirst - 1;
+
+    /// <summary>
+    /// Version 108: the interface of the stat panel's window. Its data is the page's state (statbrowser.js): <c>status</c> (the Status
+    /// tab's lines), <c>verb_tabs</c> and <c>verbs</c> (<c>[category, name]</c> pairs), <c>mc</c>, <c>tickets</c>, <c>sdql2</c> (rows),
+    /// <c>admin</c> and <c>split_admin_tabs</c> (flags), <c>shown</c> (whether the panel is shown, tg's statpanel preference).
+    /// </summary>
+    public const string StatPanelUiInterface = "StatPanel";
+
+    /// <summary>
     /// M10x slice G6: the interface of a browse() window: its data is <c>{"html": [the page in pieces of at most
     /// <see cref="MaxUiStringBytes"/>], "width", "height"}</c>, its title the page's.
     /// </summary>

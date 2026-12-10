@@ -159,8 +159,8 @@ public partial class mob : atom_movable
             auto_deadmin_on_login();
 
             //Check if they should have a stat panel, after they deadmined.
-            // tg: :129  client.set_stat_panel()
-            Dm.Deferred("code/modules/mob/login.dm:129", "Login: client.set_stat_panel() (the stat panel, M10+)");
+            // tg: :129
+            client.set_stat_panel();
 
             //Update the chat panel's job/character info for conditional highlights.
             // tg: :132  client.tgui_panel?.send_player_info() (the panel's proc is the client's, modules/tgui_panel/tgui_panel.cs)

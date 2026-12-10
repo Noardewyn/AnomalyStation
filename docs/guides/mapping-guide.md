@@ -69,6 +69,14 @@ loot, trash and mobs), `Landmarks and helpers`, and `Other effects`. Signs and p
 | Place | 2 | Click or drag to place the palette's type. R turns it |
 | Erase | 3 | Click or drag to take away what is highlighted, a layer at a time (below); with Shift the whole tile becomes the level's empty tile |
 | Pick | 4 | Click a thing, a turf or a ceiling to place more of it, with its vars. Ctrl + click does it with any tool |
+| Wear | 5 | Drag over tiles to wear a share of them: rusted walls, broken or burnt floors, floors torn up to plating (below) |
+
+**Wear and tear.** The wear tool makes a station look lived in. Choose the kind beside the tool and the share of the
+tiles, then drag a rectangle (or the shape chosen; a click wears one tile): that share of the tiles, picked by chance,
+is worn, with tg's own types. `Rust` turns plain and reinforced walls into tg's rusted ones; `Broken floor` and `Burnt
+floor` put tg's helpers on the floors, which break or scorch them when the map loads; `Damaged plating` tears a floor
+up to its plating and leaves a piece of broken tiling there. A tile worn already is left as it is. Undo takes a whole
+drag back; drag again for another roll of the dice.
 
 **Which way it faces.** Under the palette, `Facing` shows the type turned each way: its own way, then the eight ways
 clockwise from north. Click one, or press R to turn it a quarter (a corner stays a corner). Each picture sits on a framed
@@ -273,7 +281,7 @@ taken from it. Esc and the mouse are fixed.
 
 | Key | Does |
 |---|---|
-| 1, 2, 3, 4 | Select, place, erase, pick |
+| 1, 2, 3, 4, 5 | Select, place, erase, pick, wear |
 | Tab | The place tool's next mode |
 | R | Turn what is placed a quarter; with the select tool, what is selected (Shift + R: the other way) |
 | Numpad 1 to 9 | Face the way the key lies (5: the type's own way) |

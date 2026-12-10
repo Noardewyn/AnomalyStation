@@ -19,7 +19,7 @@ namespace Anomaly.Client;
 // files: new, open, save as, a .dmm import, and the question about changes that are not saved.
 public partial class GameScene
 {
-    private static readonly string[] EditorToolNames = { "Select", "Place", "Erase", "Pick" };
+    private static readonly string[] EditorToolNames = { "Select", "Place", "Erase", "Pick", "Wear" };
 
     // a tool's tip (its key follows it: Keyed)
     private string EditorToolHint(int tool) => tool switch
@@ -27,7 +27,8 @@ public partial class GameScene
         0 => Inv($"Select: click a thing, a floor, a wall or (from under it) a ceiling; drag over tiles (Shift: from a thing's tile too) to select a rectangle. Drag the selection to move it. {KeyOf("edit.delete")} takes it away, {KeyOf("edit.turn")} turns it."),
         1 => Inv($"Place: click or drag to place the palette's type, by the shape chosen. A turf takes the tile's turf, an area its area; a floor, a lattice or a catwalk placed on a ceiling, from under it, is that ceiling. {KeyOf("edit.turn")} turns it. Ctrl + click picks what is under the mouse."),
         2 => "Erase: click or drag to take away what is highlighted: a thing, or one layer of the tile (a wall or a floor tile leaves its plating, plating leaves space, a ceiling's tile leaves its plating). A drag goes on with the same kind. With Shift the whole tile becomes the map's default tile.",
-        _ => "Pick: click a thing, a turf or a ceiling to place more of it, with its vars.",
+        3 => "Pick: click a thing, a turf or a ceiling to place more of it, with its vars.",
+        _ => "Wear: drag a rectangle (or the shape chosen; a click: one tile) to wear a share of its tiles by chance, with tg's own worn types: rusted walls, broken or burnt floors, floors torn up to their plating. The kind and the share are beside the tool.",
     };
 
     // the status bar's short line for the armed tool (a button's tip says the rest)
@@ -36,7 +37,8 @@ public partial class GameScene
         0 => "Select: click a thing or a tile, drag to select tiles, drag the selection to move it.",
         1 => Inv($"Place: click or drag by the shape chosen. {KeyOf("edit.turn")} turns it. Against a wall it hangs there."),
         2 => "Erase: click or drag takes away what is highlighted, by the shape chosen. Shift: the whole tile.",
-        _ => "Pick: click a thing or a turf to place more of it.",
+        3 => "Pick: click a thing or a turf to place more of it.",
+        _ => Inv($"Wear: drag over tiles to wear {_wearShare}% of them: {MapWear.Names[(int)_wearKind]}."),
     };
 
     // the shapes of the place and the erase tools, in MapShape's order
@@ -309,6 +311,7 @@ public partial class GameScene
         }
         _modeOption.ItemSelected += index => _editorPlaceMode = (EditorPlaceMode)index;
         _shell.Tools.AddChild(_modeOption);
+        BuildWearOptions(s);
         _heightSpin = ToolSpin("Height", "The levels a click, a stroke or a shape of the place and the erase tools goes up through: 1 is the level clicked alone, 3 that one and the two over it (a wall three levels high, a floor on each of three levels)", value => _editorHeight = value);
         _shell.Tools.AddChild(new VSeparator());
         // the edited level: two buttons large enough to hit, with the level between them (the owner, 2026-11-17: the number box's arrows were too small)
@@ -1104,7 +1107,8 @@ public partial class GameScene
         _turnButton.Disabled = !turns;
         if (_shapeOption.Selected != (int)_editorDraw)
             _shapeOption.Selected = (int)_editorDraw;
-        _shapeOption.Disabled = _editorTool is not (EditorTool.Place or EditorTool.Erase);
+        _shapeOption.Disabled = _editorTool is not (EditorTool.Place or EditorTool.Erase or EditorTool.Wear);
+        UpdateWearOptions();
         if (_modeOption.Selected != (int)_editorPlaceMode)
             _modeOption.Selected = (int)_editorPlaceMode;
         _modeOption.Disabled = _editorTool != EditorTool.Place;
@@ -1113,7 +1117,7 @@ public partial class GameScene
             _heightSpin.MaxValue = map.Levels;
         if ((int)_heightSpin.Value != _editorHeight)
             _heightSpin.SetValueNoSignal(_editorHeight);
-        _heightSpin.Editable = map.Levels > 1 && _editorTool is EditorTool.Place or EditorTool.Erase;
+        _heightSpin.Editable = map.Levels > 1 && _editorTool is EditorTool.Place or EditorTool.Erase or EditorTool.Wear;
         _levelCount.Text = Inv($"{_editorLevel} of {map.Levels}");
         _levelDown.Disabled = _editorLevel <= 1;
         _levelUp.Disabled = _editorLevel >= map.Levels;

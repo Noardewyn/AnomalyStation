@@ -1478,6 +1478,27 @@ palette's settings; the favourites showed it as a folder of 48 types with its st
 Tests: `SpawnTreeTests` (a branch's folder before the single favourites, what it holds, a prefix a whole step),
 `SpawnCatalogTests` (the new categories).
 
+### 5.28 The wear tool (E5, done; D440)
+
+A tool of its own (key 5), not an option of the erase tool. Beside it in the tool bar: the kind and the share of the
+tiles in percent (30 to start). It works by the shapes (Free is a filled rectangle for it, a click its one tile; Zone
+the clicked zone) and by the height, and wears each tile of the shape with the share's chance: one `Edit`, one undo
+step. `MapWear` (engine-free) holds what each kind does, with tg's own types and helpers:
+
+- `Rust`: `/turf/closed/wall` and `/turf/closed/wall/r_wall` become their `rust` types (misc_walls.dm: tg's rust
+  element on a wall); a wall of another kind is left.
+- `Broken floor`, `Burnt floor`: tg's `/obj/effect/mapping_helpers/broken_floor` and `burnt_floor` on a floor
+  (`/turf/open/floor/...`); at load they call the floor's `break_tile` or `burn_tile` and go.
+- `Damaged plating`: a floor that is not plating becomes plating with one of tg's `/obj/structure/broken_flooring`
+  pieces (singular, pile, side, corner, plating) facing a random side.
+- A floor that has a helper or a broken tiling piece is worn already and is left.
+
+Console: `editor wear rust|broken|burnt|plating PERCENT` sets the kind and the share. Checked in the real client by
+script: rust at 100% over a row of walls rusted them all, broken floor at 50% put the helper on about half a row of
+iron floors (the world showed them broken), damaged plating tore a row up with a piece on each tile.
+
+Tests: `MapWearTests`.
+
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 
 `godot-mono --path godot --resolution 1600x900 -- --fake-server --fake-map --fake-bots=0 --camera=free --view=128,128,110,0,-89 --quality=low`:

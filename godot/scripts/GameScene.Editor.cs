@@ -30,6 +30,7 @@ public partial class GameScene
         Place,
         Erase,
         Pick,
+        Wear,
     }
 
     // how the place tool puts the palette's type on what is clicked (5.8)
@@ -1012,9 +1013,9 @@ public partial class GameScene
         {
             bool run = EditorDrawsRun();
             foreach (int level in EditorLevels(from.Z))
-                parts.Add((Inv($"shape {_editorDraw} {from} {to} {run} {level}"), () => MapShapes.Cells(_editorDraw, from.X, from.Y, to.X, to.Y, run), level, erasing ? MarkErased : MarkPlaced));
+                parts.Add((Inv($"shape {EditorShapeNow} {from} {to} {run} {level}"), () => MapShapes.Cells(EditorShapeNow, from.X, from.Y, to.X, to.Y, run), level, erasing ? MarkErased : MarkPlaced));
         }
-        else if (_editorDraw == MapShape.Zone && _editorOnMap && !_editorPasting && (erasing || _editorTool == EditorTool.Place && EditorBrush() != null))
+        else if (_editorDraw == MapShape.Zone && _editorOnMap && !_editorPasting && (erasing || _editorTool == EditorTool.Wear || _editorTool == EditorTool.Place && EditorBrush() != null))
         {
             (int x, int y, int z) = _editorCell;
             foreach (int level in EditorLevels(z))
@@ -1584,6 +1585,18 @@ public partial class GameScene
                     EditorPickMember(map[picked.X, picked.Y, picked.Z].Members[picked.Member]);
                 }
                 break;
+            case EditorTool.Wear:
+                if (_editorDraw == MapShape.Zone)
+                {
+                    List<(int X, int Y)> zone = MapShapes.Zone(map, x, y, z);
+                    if (zone == null)
+                        EditorNotice(Inv($"The zone has more than {MapShapes.ZoneLimit} tiles: use a rectangle."));
+                    else
+                        EditorWearCells(zone, z);
+                }
+                else
+                    _editorDragFrom = _editorCell; // the release wears the shape
+                break;
             case EditorTool.Place when EditorBrush() != null:
             case EditorTool.Erase:
                 // (on a ceiling the place tool changes it with what makes one, or in the replace mode; anything else it places under it, as on any tile)
@@ -1642,7 +1655,10 @@ public partial class GameScene
         if (_editorDragFrom is { } from)
         {
             _editorDragFrom = null;
-            EditorShape(MapShapes.Cells(_editorDraw, from.X, from.Y, to.X, to.Y, EditorDrawsRun()), from.Z);
+            if (_editorTool == EditorTool.Wear)
+                EditorWearCells(MapShapes.Cells(EditorShapeNow, from.X, from.Y, to.X, to.Y, false), from.Z);
+            else
+                EditorShape(MapShapes.Cells(_editorDraw, from.X, from.Y, to.X, to.Y, EditorDrawsRun()), from.Z);
         }
         if (_editorBandFrom is { } band)
         {
@@ -2080,6 +2096,7 @@ public partial class GameScene
     //   editor level N | editor above on|off | editor lock on|off | editor mode add|replace|attach | editor height N | editor setting KEY [VALUE] | editor ceiling VALUE | editor gas MIX|own|window
     //   editor key FUNCTION KEY|none|default | editor keys | editor do FUNCTION | editor autosave | editor restore [N] | editor state
     //   editor checks | editor package ZIP | editor panel TITLE | editor size WEST EAST SOUTH NORTH BELOW ABOVE
+    //   editor wear rust|broken|burnt|plating PERCENT
     //   editor view X Y EYE YAW PITCH | editor top on|off | editor focus | editor home | editor look simple|lighting|shadows|dark|bloom on|off
     //   editor play [X Y [Z] | arrival | start] (and, in the round: editor stop)
     private bool EditorCommand(string command)
@@ -2146,6 +2163,15 @@ public partial class GameScene
                     break;
                 }
                 case "rotate": EditorRotate(clockwise: rest != "ccw"); break;
+                case "wear":
+                {
+                    string[] p = rest.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    _wearKind = Enum.Parse<WearKind>(p[0], ignoreCase: true);
+                    if (p.Length > 1)
+                        _wearShare = Math.Clamp(int.Parse(p[1], CultureInfo.InvariantCulture), 1, 100);
+                    _wearShareSpin?.SetValueNoSignal(_wearShare);
+                    break;
+                }
                 case "size":
                 {
                     int[] p = rest.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(word => int.Parse(word, CultureInfo.InvariantCulture)).ToArray();

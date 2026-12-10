@@ -2961,7 +2961,7 @@ proc	/datum/controller/subsystem/ticker	TriggerRoundEndTgsEvent	code/__HELPERS/r
 proc	/datum/controller/subsystem/ticker	standard_reboot	code/__HELPERS/roundend.dm:304		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	build_roundend_report	code/__HELPERS/roundend.dm:314		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	survivor_report	code/__HELPERS/roundend.dm:341	popcount	yes	full	proc root
-proc	/datum/controller/subsystem/ticker	log_roundend_report	code/__HELPERS/roundend.dm:385		no	-	proc root
+proc	/datum/controller/subsystem/ticker	log_roundend_report	code/__HELPERS/roundend.dm:385		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	show_roundend_report	code/__HELPERS/roundend.dm:401	C,report_type	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	personal_report	code/__HELPERS/roundend.dm:423	C,popcount	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	display_report	code/__HELPERS/roundend.dm:450	popcount	yes	full	proc root
@@ -2972,7 +2972,7 @@ proc	/datum/controller/subsystem/ticker	award_service	code/__HELPERS/roundend.dm
 proc	/datum/controller/subsystem/ticker	medal_report	code/__HELPERS/roundend.dm:584		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	hardcore_random_report	code/__HELPERS/roundend.dm:594		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	antag_report	code/__HELPERS/roundend.dm:614		yes	full	proc root
-proc	/datum/controller/subsystem/ticker	give_show_report_button	code/__HELPERS/roundend.dm:672	C	no	-	proc root
+proc	/datum/controller/subsystem/ticker	give_show_report_button	code/__HELPERS/roundend.dm:672	C	yes	full	proc root
 proc	/datum/controller/subsystem/ticker	cheevo_report	code/__HELPERS/roundend.dm:742		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	New	code/controllers/subsystem/ticker.dm:4		yes	full	proc
 proc	/datum/controller/subsystem/ticker	Initialize	code/controllers/subsystem/ticker.dm:79		yes	full	proc
@@ -5314,10 +5314,10 @@ proc	/datum/action	is_action_active	code/datums/actions/action.dm:439	current_bu
 proc	/datum/action	begin_creating_bind	code/datums/actions/action.dm:442	current_button,user	yes	full	proc root
 proc	/datum/action	keydown	code/datums/actions/action.dm:452	source,key,client,full_key	yes	full	proc root
 proc	/datum/action	set_key	code/datums/actions/action.dm:464	new_full_key	yes	full	proc root
-type	/datum/action/report	/datum/action	code/__HELPERS/roundend.dm:679	inert	datum_action_report	0	0
-proc	/datum/action/report	Trigger	code/__HELPERS/roundend.dm:683	clicker,trigger_flags	no	-	proc
-proc	/datum/action/report	IsAvailable	code/__HELPERS/roundend.dm:690	feedback	no	-	proc
-proc	/datum/action/report	Topic	code/__HELPERS/roundend.dm:693	href,href_list	no	-	proc
+type	/datum/action/report	/datum/action	code/__HELPERS/roundend.dm:679	live	datum_action_report	1	0
+proc	/datum/action/report	Trigger	code/__HELPERS/roundend.dm:683	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/report	IsAvailable	code/__HELPERS/roundend.dm:690	feedback	yes	full	proc
+proc	/datum/action/report	Topic	code/__HELPERS/roundend.dm:693	href,href_list	yes	full	proc
 type	/datum/action/innate	/datum/action	code/datums/actions/innate_action.dm:3	live	datum_action_innate	1	0
 proc	/datum/action/innate	Trigger	code/datums/actions/innate_action.dm:15	clicker,trigger_flags	yes	full	proc
 proc	/datum/action/innate	is_action_active	code/datums/actions/innate_action.dm:40	current_button	yes	full	proc
@@ -8703,7 +8703,7 @@ type	/datum/verb_metadata/mob/living/carbon/human	/datum/verb_metadata/mob/livin
 type	/datum/verb_metadata/mob/living/carbon/human/toggle_hotkey_verbs	/datum/verb_metadata/mob/living/carbon/human	code/_onclick/hud/human.dm:74	live	datum_verb_metadata_mob_living_carbon_human_toggle_hotkey_verbs	0	0
 type	/datum/verb_metadata/mob/living/suicide	/datum/verb_metadata/mob/living	code/modules/client/verbs/suicide.dm:4	live	datum_verb_metadata_mob_living_suicide	0	0
 type	/datum/verb_metadata/mob/living/ghost	/datum/verb_metadata/mob/living	code/modules/mob/dead/observer/observer.dm:307	live	datum_verb_metadata_mob_living_ghost	0	0
-type	/datum/verb_metadata/mob/living/pulled	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:532	live	datum_verb_metadata_mob_living_pulled	0	0
+type	/datum/verb_metadata/mob/living/pulled	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:532	live	datum_verb_metadata_mob_living_pulled	1	0
 type	/datum/verb_metadata/mob/living/succumb	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:557	live	datum_verb_metadata_mob_living_succumb	0	0
 type	/datum/verb_metadata/mob/living/mob_sleep	/datum/verb_metadata/mob/living	code/modules/mob/living/living.dm:616	live	datum_verb_metadata_mob_living_mob_sleep	0	0
 type	/datum/verb_metadata/mob/living/navigate	/datum/verb_metadata/mob/living	code/modules/mob/living/navigation.dm:13	live	datum_verb_metadata_mob_living_navigate	0	0
@@ -8755,7 +8755,7 @@ type	/datum/verb_metadata/mob/dead/observer/open_spawners_menu	/datum/verb_metad
 type	/datum/verb_metadata/mob/dead/observer/open_minigames_menu	/datum/verb_metadata/mob/dead/observer	code/modules/mob/dead/observer/observer.dm:973	live	datum_verb_metadata_mob_dead_observer_open_minigames_menu	0	0
 type	/datum/verb_metadata/mob/quick_equip	/datum/verb_metadata/mob	code/modules/mob/inventory.dm:648	live	datum_verb_metadata_mob_quick_equip	0	0
 type	/datum/verb_metadata/mob/Cell	/datum/verb_metadata/mob	code/modules/mob/mob.dm:202	live	datum_verb_metadata_mob_Cell	0	0
-type	/datum/verb_metadata/mob/examinate	/datum/verb_metadata/mob	code/modules/mob/mob.dm:551	live	datum_verb_metadata_mob_examinate	0	0
+type	/datum/verb_metadata/mob/examinate	/datum/verb_metadata/mob	code/modules/mob/mob.dm:551	live	datum_verb_metadata_mob_examinate	1	0
 type	/datum/verb_metadata/mob/abandon_mob	/datum/verb_metadata/mob	code/modules/mob/mob.dm:814	live	datum_verb_metadata_mob_abandon_mob	0	0
 type	/datum/verb_metadata/mob/cancel_camera	/datum/verb_metadata/mob	code/modules/mob/mob.dm:880	live	datum_verb_metadata_mob_cancel_camera	0	0
 type	/datum/verb_metadata/mob/reset_ui_positions_for_mob	/datum/verb_metadata/mob	code/modules/mob/mob.dm:887	live	datum_verb_metadata_mob_reset_ui_positions_for_mob	0	0
@@ -8769,7 +8769,7 @@ type	/datum/verb_metadata/mob/eye/ghost	/datum/verb_metadata/mob/eye	code/module
 type	/datum/verb_metadata/mob/eye/imaginary_friend	/datum/verb_metadata/mob/eye	(implied by a subtype's path)	live	datum_verb_metadata_mob_eye_imaginary_friend	0	0
 type	/datum/verb_metadata/mob/eye/imaginary_friend/dream_projection	/datum/verb_metadata/mob/eye/imaginary_friend	(implied by a subtype's path)	live	datum_verb_metadata_mob_eye_imaginary_friend_dream_projection	0	0
 type	/datum/verb_metadata/mob/eye/imaginary_friend/dream_projection/stop_projection	/datum/verb_metadata/mob/eye/imaginary_friend/dream_projection	code/modules/religion/dreams/dream_projection.dm:171	live	datum_verb_metadata_mob_eye_imaginary_friend_dream_projection_stop_projection	0	0
-type	/datum/verb_metadata/mob/pointed	/datum/verb_metadata/mob	code/modules/point/point.dm:109	live	datum_verb_metadata_mob_pointed	0	0
+type	/datum/verb_metadata/mob/pointed	/datum/verb_metadata/mob	code/modules/point/point.dm:109	live	datum_verb_metadata_mob_pointed	1	0
 type	/datum/verb_metadata/client	/datum/verb_metadata	(implied by a subtype's path)	live	datum_verb_metadata_client	0	0
 type	/datum/verb_metadata/client/ClearCredits	/datum/verb_metadata/client	code/_onclick/hud/screen_objects/credits.dm:27	live	datum_verb_metadata_client_ClearCredits	0	0
 type	/datum/verb_metadata/client/handle_popup_close	/datum/verb_metadata/client	code/_onclick/hud/screen_objects/map_popups.dm:131	live	datum_verb_metadata_client_handle_popup_close	0	0
@@ -51289,7 +51289,7 @@ proc	/mob	update_incapacitated	code/modules/mob/mob.dm:465		yes	full	proc root
 proc	/mob	build_incapacitated	code/modules/mob/mob.dm:476		yes	full	proc root
 proc	/mob	attack_ui	code/modules/mob/mob.dm:485	slot,params	yes	full	proc root
 proc	/mob	reset_perspective	code/modules/mob/mob.dm:507	new_eye	yes	full	proc root
-proc	/mob	examinate	code/modules/mob/mob.dm:551	__context_target	yes	partial	verb root
+proc	/mob	examinate	code/modules/mob/mob.dm:551	__context_target	yes	full	verb root
 proc	/mob	__gvb_examinate	code/modules/mob/mob.dm:551	structured_args	yes	full	proc root
 proc	/mob	run_examinate	code/modules/mob/mob.dm:556	examinify,force_examinate_more	yes	full	proc root
 proc	/mob	examining	code/modules/mob/mob.dm:607	target,result	yes	full	proc root
@@ -51467,7 +51467,7 @@ proc	/mob	get_movespeed_modifiers	code/modules/movespeed/_movespeed_modifier.dm:
 proc	/mob	make_pai	code/modules/pai/debug.dm:36	delete_old	yes	full	proc root
 proc	/mob	point_at	code/modules/point/point.dm:30	pointed_atom,intentional	yes	full	proc
 proc	/mob	__gvb_pointed	code/modules/point/point.dm:109	structured_args	yes	full	proc root
-proc	/mob	pointed	code/modules/point/point.dm:109	__context_target	yes	partial	verb root
+proc	/mob	pointed	code/modules/point/point.dm:109	__context_target	yes	full	verb root
 proc	/mob	_pointed	code/modules/point/point.dm:118	pointing_at	yes	full	proc root
 proc	/mob	onShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:316	newT,oldT,movement_force,move_dir,old_dock,moving_dock	yes	full	proc
 proc	/mob	afterShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:321	oldT,movement_force,shuttle_dir,shuttle_preferred_direction,move_dir,rotation	yes	full	proc
@@ -51740,7 +51740,7 @@ proc	/mob/living	PushAM	code/modules/mob/living/living.dm:334	AM,force	yes	full	
 proc	/mob/living	start_pulling	code/modules/mob/living/living.dm:392	AM,state,force,supress_message	yes	full	proc
 proc	/mob/living	set_pull_offsets	code/modules/mob/living/living.dm:487	mob_to_set,grab_state,animate	yes	full	proc root
 proc	/mob/living	reset_pull_offsets	code/modules/mob/living/living.dm:525	M,override	yes	full	proc root
-proc	/mob/living	pulled	code/modules/mob/living/living.dm:532	__context_target	yes	partial	verb root
+proc	/mob/living	pulled	code/modules/mob/living/living.dm:532	__context_target	yes	full	verb root
 proc	/mob/living	__gvb_pulled	code/modules/mob/living/living.dm:532	structured_args	yes	full	proc root
 proc	/mob/living	stop_pulling	code/modules/mob/living/living.dm:537		yes	full	proc
 proc	/mob/living	pointed	code/modules/mob/living/living.dm:545	A	yes	full	verb
@@ -52508,8 +52508,8 @@ proc	/mob/living/carbon/human	p_do	code/__HELPERS/pronouns.dm:450	temp_gender	no
 proc	/mob/living/carbon/human	p_s	code/__HELPERS/pronouns.dm:454	temp_gender	no	-	proc
 proc	/mob/living/carbon/human	p_es	code/__HELPERS/pronouns.dm:458	temp_gender	no	-	proc
 proc	/mob/living/carbon/human	p_themselves	code/__HELPERS/pronouns.dm:462	temp_gender	no	-	proc
-proc	/mob/living/carbon/human	__gvb_toggle_hotkey_verbs	code/_onclick/hud/human.dm:74	structured_args	yes	skeleton	proc root
-proc	/mob/living/carbon/human	toggle_hotkey_verbs	code/_onclick/hud/human.dm:74		yes	skeleton	verb root
+proc	/mob/living/carbon/human	__gvb_toggle_hotkey_verbs	code/_onclick/hud/human.dm:74	structured_args	yes	full	proc root
+proc	/mob/living/carbon/human	toggle_hotkey_verbs	code/_onclick/hud/human.dm:74		yes	full	verb root
 proc	/mob/living/carbon/human	attack_effects	code/_onclick/item_attack.dm:421	damage_done,hit_zone,armor_block,attacking_item,attacker	yes	full	proc
 proc	/mob/living/carbon/human	UnarmedAttack	code/_onclick/other_mobs.dm:58	attack_target,proximity_flag,modifiers	yes	full	proc
 proc	/mob/living/carbon/human	resolve_unarmed_attack	code/_onclick/other_mobs.dm:69	attack_target,modifiers	yes	full	proc
@@ -56687,8 +56687,8 @@ proc	/obj/item	blob_act	code/game/objects/items.dm:370	B	yes	full	proc
 proc	/obj/item	suicide_act	code/game/objects/items.dm:380	user	yes	skeleton	proc root
 proc	/obj/item	set_greyscale	code/game/objects/items.dm:383	colors,new_config,new_worn_config,new_inhand_left,new_inhand_right	yes	full	proc
 proc	/obj/item	update_greyscale	code/game/objects/items.dm:393		yes	full	proc
-proc	/obj/item	move_to_top	code/game/objects/items.dm:404		yes	skeleton	verb root
-proc	/obj/item	__gvb_move_to_top	code/game/objects/items.dm:404	structured_args	yes	skeleton	proc root
+proc	/obj/item	move_to_top	code/game/objects/items.dm:404		yes	full	verb root
+proc	/obj/item	__gvb_move_to_top	code/game/objects/items.dm:404	structured_args	yes	full	proc root
 proc	/obj/item	examine_tags	code/game/objects/items.dm:418	user	yes	full	proc
 proc	/obj/item	examine_descriptor	code/game/objects/items.dm:435	user	yes	full	proc
 proc	/obj/item	examine	code/game/objects/items.dm:438	user	yes	full	proc
@@ -56722,8 +56722,8 @@ proc	/obj/item	equipped	code/game/objects/items.dm:763	user,slot,initial	yes	ful
 proc	/obj/item	give_item_action	code/game/objects/items.dm:783	action,to_who,slot	yes	full	proc root
 proc	/obj/item	item_action_slot_check	code/game/objects/items.dm:795	slot,user,action	yes	full	proc root
 proc	/obj/item	mob_can_equip	code/game/objects/items.dm:817	M,slot,disable_warning,bypass_equip_delay_self,ignore_equipped,indirect_action	yes	full	proc root
-proc	/obj/item	verb_pickup	code/game/objects/items.dm:823		yes	skeleton	verb root
-proc	/obj/item	__gvb_verb_pickup	code/game/objects/items.dm:823	structured_args	yes	skeleton	proc root
+proc	/obj/item	verb_pickup	code/game/objects/items.dm:823		yes	full	verb root
+proc	/obj/item	__gvb_verb_pickup	code/game/objects/items.dm:823	structured_args	yes	full	proc root
 proc	/obj/item	ui_action_click	code/game/objects/items.dm:841	user,actiontype	yes	full	proc root
 proc	/obj/item	IsReflect	code/game/objects/items.dm:848	def_zone	yes	full	proc root
 proc	/obj/item	singularity_pull	code/game/objects/items.dm:851	singularity,current_size	yes	full	proc
@@ -57737,8 +57737,8 @@ type	/obj/item/clothing/head/mothcap/original	/obj/item/clothing/head/mothcap	co
 proc	/obj/item/clothing/head/mothcap/original	Initialize	code/modules/clothing/head/moth.dm:15	mapload	yes	full	proc
 type	/obj/item/clothing/head/soft	/obj/item/clothing/head	code/modules/clothing/head/soft_caps.dm:2	live	obj_item_clothing_head_soft	1	1
 proc	/obj/item/clothing/head/soft	dropped	code/modules/clothing/head/soft_caps.dm:19		yes	full	proc
-proc	/obj/item/clothing/head/soft	flipcap	code/modules/clothing/head/soft_caps.dm:24		stub	deferred	verb root
-proc	/obj/item/clothing/head/soft	__gvb_flipcap	code/modules/clothing/head/soft_caps.dm:24	structured_args	stub	deferred	proc root
+proc	/obj/item/clothing/head/soft	flipcap	code/modules/clothing/head/soft_caps.dm:24		yes	full	verb root
+proc	/obj/item/clothing/head/soft	__gvb_flipcap	code/modules/clothing/head/soft_caps.dm:24	structured_args	yes	full	proc root
 proc	/obj/item/clothing/head/soft	click_alt	code/modules/clothing/head/soft_caps.dm:29	user	yes	full	proc
 proc	/obj/item/clothing/head/soft	flip	code/modules/clothing/head/soft_caps.dm:34	user	yes	full	proc root
 proc	/obj/item/clothing/head/soft	examine	code/modules/clothing/head/soft_caps.dm:46	user	yes	full	proc
@@ -57839,7 +57839,7 @@ type	/obj/item/clothing/shoes/magboots	/obj/item/clothing/shoes	code/modules/clo
 proc	/obj/item/clothing/shoes/magboots	Initialize	code/modules/clothing/shoes/magboots.dm:33	mapload	yes	full	proc
 proc	/obj/item/clothing/shoes/magboots	Initialize	code/modules/clothing/shoes/magboots.dm:37	mapload	yes	full	proc
 proc	/obj/item/clothing/shoes/magboots	on_speed_potioned	code/modules/clothing/shoes/magboots.dm:45	source	yes	full	proc root
-proc	/obj/item/clothing/shoes/magboots	toggle	code/modules/clothing/shoes/magboots.dm:57		yes	skeleton	verb root
+proc	/obj/item/clothing/shoes/magboots	toggle	code/modules/clothing/shoes/magboots.dm:57		yes	full	verb root
 proc	/obj/item/clothing/shoes/magboots	__gvb_toggle	code/modules/clothing/shoes/magboots.dm:57	structured_args	yes	full	proc root
 proc	/obj/item/clothing/shoes/magboots	attack_self	code/modules/clothing/shoes/magboots.dm:63	user	yes	full	proc
 proc	/obj/item/clothing/shoes/magboots	examine	code/modules/clothing/shoes/magboots.dm:87	user	yes	full	proc
@@ -61161,7 +61161,7 @@ proc	/obj/item/gun/ballistic/revolver	chamber_round	code/modules/projectiles/gun
 proc	/obj/item/gun/ballistic/revolver	shoot_with_empty_chamber	code/modules/projectiles/guns/ballistic/revolver.dm:39	user	yes	full	proc
 proc	/obj/item/gun/ballistic/revolver	click_alt	code/modules/projectiles/guns/ballistic/revolver.dm:43	user	yes	full	proc
 proc	/obj/item/gun/ballistic/revolver	fire_sounds	code/modules/projectiles/guns/ballistic/revolver.dm:47		yes	full	proc
-proc	/obj/item/gun/ballistic/revolver	spin	code/modules/projectiles/guns/ballistic/revolver.dm:60		yes	skeleton	verb root
+proc	/obj/item/gun/ballistic/revolver	spin	code/modules/projectiles/guns/ballistic/revolver.dm:60		yes	full	verb root
 proc	/obj/item/gun/ballistic/revolver	__gvb_spin	code/modules/projectiles/guns/ballistic/revolver.dm:60	structured_args	yes	full	proc root
 proc	/obj/item/gun/ballistic/revolver	spin_chamber	code/modules/projectiles/guns/ballistic/revolver.dm:63	user	yes	full	verb root
 proc	/obj/item/gun/ballistic/revolver	do_spin	code/modules/projectiles/guns/ballistic/revolver.dm:79		yes	full	proc root
@@ -69109,8 +69109,8 @@ proc	/obj/item/reagent_containers/spray	do_spray	code/modules/reagents/reagent_c
 proc	/obj/item/reagent_containers/spray	attack_self	code/modules/reagents/reagent_containers/spray.dm:123	user	yes	full	proc
 proc	/obj/item/reagent_containers/spray	attack_self_secondary	code/modules/reagents/reagent_containers/spray.dm:127	user	yes	full	proc
 proc	/obj/item/reagent_containers/spray	toggle_stream_mode	code/modules/reagents/reagent_containers/spray.dm:131	user	yes	full	proc root
-proc	/obj/item/reagent_containers/spray	empty	code/modules/reagents/reagent_containers/spray.dm:141		yes	skeleton	verb root
-proc	/obj/item/reagent_containers/spray	__gvb_empty	code/modules/reagents/reagent_containers/spray.dm:141	structured_args	yes	partial	proc root
+proc	/obj/item/reagent_containers/spray	empty	code/modules/reagents/reagent_containers/spray.dm:141		yes	full	verb root
+proc	/obj/item/reagent_containers/spray	__gvb_empty	code/modules/reagents/reagent_containers/spray.dm:141	structured_args	yes	full	proc root
 proc	/obj/item/reagent_containers/spray	on_mail_unwrap	code/modules/reagents/reagent_containers/spray.dm:153	source,user,letter	yes	full	proc root
 proc	/obj/item/reagent_containers/spray	on_reagent_change	code/modules/reagents/reagent_containers/spray.dm:164	holder	yes	full	proc
 type	/obj/item/reagent_containers/spray/mister	/obj/item/reagent_containers/spray	code/game/objects/items/tanks/watertank.dm:107	live	obj_item_reagent_containers_spray_mister	1	0
@@ -74748,8 +74748,8 @@ proc	/obj/item/pipe	make_from_existing	code/game/machinery/pipe/construction.dm:
 proc	/obj/item/pipe	dropped	code/game/machinery/pipe/construction.dm:197		yes	full	proc
 proc	/obj/item/pipe	set_piping_layer	code/game/machinery/pipe/construction.dm:202	new_layer	yes	full	proc root
 proc	/obj/item/pipe	update	code/game/machinery/pipe/construction.dm:212		yes	full	proc root
-proc	/obj/item/pipe	flip	code/game/machinery/pipe/construction.dm:220		yes	skeleton	verb root
-proc	/obj/item/pipe	__gvb_flip	code/game/machinery/pipe/construction.dm:220	structured_args	yes	skeleton	proc root
+proc	/obj/item/pipe	flip	code/game/machinery/pipe/construction.dm:220		yes	full	verb root
+proc	/obj/item/pipe	__gvb_flip	code/game/machinery/pipe/construction.dm:220	structured_args	yes	full	proc root
 proc	/obj/item/pipe	do_a_flip	code/game/machinery/pipe/construction.dm:227		yes	full	proc root
 proc	/obj/item/pipe	Move	code/game/machinery/pipe/construction.dm:234		yes	full	proc
 proc	/obj/item/pipe	fixed_dir	code/game/machinery/pipe/construction.dm:240		yes	full	proc root
@@ -82748,8 +82748,8 @@ proc	/obj/item/photo	attack_self	code/modules/photography/photos/photo.dm:76	use
 proc	/obj/item/photo	item_interaction	code/modules/photography/photos/photo.dm:79	user,tool,modifiers	yes	full	proc
 proc	/obj/item/photo	examine	code/modules/photography/photos/photo.dm:91	user	yes	full	proc
 proc	/obj/item/photo	show	code/modules/photography/photos/photo.dm:99	user	yes	full	proc root
-proc	/obj/item/photo	rename	code/modules/photography/photos/photo.dm:115		stub	deferred	verb root
-proc	/obj/item/photo	__gvb_rename	code/modules/photography/photos/photo.dm:115	structured_args	stub	deferred	proc root
+proc	/obj/item/photo	rename	code/modules/photography/photos/photo.dm:115		yes	full	verb root
+proc	/obj/item/photo	__gvb_rename	code/modules/photography/photos/photo.dm:115	structured_args	yes	full	proc root
 type	/obj/item/photo/old	/obj/item/photo	code/modules/photography/photos/photo.dm:124	live	obj_item_photo_old	0	0
 type	/obj/item/solar_assembly	/obj/item	code/modules/power/solar.dm:260	live	obj_item_solar_assembly	1	1
 proc	/obj/item/solar_assembly	Initialize	code/modules/power/solar.dm:274	mapload	yes	full	proc
@@ -99193,8 +99193,8 @@ proc	/obj/structure/closet	attack_paw	code/game/objects/structures/crates_locker
 proc	/obj/structure/closet	attack_robot	code/game/objects/structures/crates_lockers/closets.dm:1051	user	yes	full	proc
 proc	/obj/structure/closet	attack_robot_secondary	code/game/objects/structures/crates_lockers/closets.dm:1055	user,modifiers	yes	full	proc
 proc	/obj/structure/closet	attack_self_tk	code/game/objects/structures/crates_lockers/closets.dm:1062	user	yes	full	proc
-proc	/obj/structure/closet	verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066		yes	skeleton	verb root
-proc	/obj/structure/closet	__gvb_verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066	structured_args	yes	skeleton	proc root
+proc	/obj/structure/closet	verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066		yes	full	verb root
+proc	/obj/structure/closet	__gvb_verb_toggleopen	code/game/objects/structures/crates_lockers/closets.dm:1066	structured_args	yes	full	proc root
 proc	/obj/structure/closet	Exit	code/game/objects/structures/crates_lockers/closets.dm:1079	leaving,direction	yes	full	proc
 proc	/obj/structure/closet	container_resist_act	code/game/objects/structures/crates_lockers/closets.dm:1085	user,loc_required	yes	full	proc
 proc	/obj/structure/closet	relay_container_resist_act	code/game/objects/structures/crates_lockers/closets.dm:1118	user,container	yes	full	proc
@@ -110990,7 +110990,7 @@ proc	/client	p_do	code/__HELPERS/pronouns.dm:165	temp_gender	no	-	proc
 proc	/client	p_s	code/__HELPERS/pronouns.dm:172	temp_gender	no	-	proc
 proc	/client	p_es	code/__HELPERS/pronouns.dm:178	temp_gender	no	-	proc
 proc	/client	p_themselves	code/__HELPERS/pronouns.dm:184	temp_gender	no	-	proc
-proc	/client	roundend_report_file	code/__HELPERS/roundend.dm:373		no	-	proc root
+proc	/client	roundend_report_file	code/__HELPERS/roundend.dm:373		yes	full	proc root
 proc	/client	check_drag_proximity	code/_onclick/drag_drop.dm:69	dragging,over,src_location,over_location,src_control,over_control,params	yes	full	proc root
 proc	/client	is_drag_clickable	code/_onclick/drag_drop.dm:99	dragging,over,params	yes	full	proc root
 proc	/client	MouseDown	code/_onclick/drag_drop.dm:124	object,location,control,params	yes	full	proc root
@@ -111395,7 +111395,7 @@ proc	/client	findJoinDate	code/modules/client/client_procs.dm:794		no	-	proc roo
 proc	/client	validate_key_in_db	code/modules/client/client_procs.dm:807		no	-	proc root
 proc	/client	add_system_note	code/modules/client/client_procs.dm:838	system_ckey,message	no	-	proc root
 proc	/client	Click	code/modules/client/client_procs.dm:866	object,location,control,params	yes	partial	proc root
-proc	/client	add_verbs_from_config	code/modules/client/client_procs.dm:945		no	-	proc root
+proc	/client	add_verbs_from_config	code/modules/client/client_procs.dm:945		yes	full	proc root
 proc	/client	is_afk	code/modules/client/client_procs.dm:958	duration	yes	full	proc root
 proc	/client	send_resources	code/modules/client/client_procs.dm:965		no	-	proc root
 proc	/client	setDir	code/modules/client/client_procs.dm:997	newdir	no	-	proc root
@@ -111455,10 +111455,10 @@ proc	/client	select_ignore	code/modules/client/verbs/ooc.dm:197		no	-	verb root
 proc	/client	__gvb_select_ignore	code/modules/client/verbs/ooc.dm:197	structured_args	no	-	proc root
 proc	/client	select_unignore	code/modules/client/verbs/ooc.dm:275		no	-	verb root
 proc	/client	__gvb_select_unignore	code/modules/client/verbs/ooc.dm:275	structured_args	no	-	proc root
-proc	/client	show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308		no	-	proc root
-proc	/client	__gvb_show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308	structured_args	no	-	proc root
-proc	/client	__gvb_show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312	structured_args	no	-	proc root
-proc	/client	show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312		no	-	proc root
+proc	/client	show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308		yes	full	proc root
+proc	/client	__gvb_show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308	structured_args	yes	full	proc root
+proc	/client	__gvb_show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312	structured_args	yes	full	proc root
+proc	/client	show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312		yes	full	proc root
 proc	/client	__gvb_fit_viewport	code/modules/client/verbs/ooc.dm:316	structured_args	no	-	proc root
 proc	/client	fit_viewport	code/modules/client/verbs/ooc.dm:316		no	-	verb root
 proc	/client	attempt_auto_fit_viewport	code/modules/client/verbs/ooc.dm:388		no	-	proc root

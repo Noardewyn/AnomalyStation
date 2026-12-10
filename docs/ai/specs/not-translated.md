@@ -54,10 +54,8 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/atoms_movable.dm:302` | `/proc/generate_space_underlay`: the underlay's 2D lighting (`generate_for.render_target`, an `/atom/movable/render_step/emissive_blocker` overlay, the `GLOB.starlight_objects` light masked by a `BLEND_MULTIPLY` copy of the turf and that mask on the `LIGHTING_PLANE`, `:302-342`); the space look (`space.dmi` `space` on `PLANE_SPACE`) is translated | a diagonal wall over space (`walls.dm:55`, the `/overspace` shuttle walls) and a space neighbour's `get_smooth_underlay_icon` (`space.dm:160`) | never as such (render relays, emissives and lighting planes are not ported, D24, DV12; the client's starlight, D116/DV22) | `game/atoms_movable.cs` |
 | `code/modules/client/client_procs.dm:274` | client/New: the tgui chat panel (the stat panel's window and its subscription are translated) | `ClientSeam.Connect` (BYOND runs `client/New` for a connecting player) | B6 (the chat window) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:288` | client/New: `GLOB.interviews.client_login`, `GLOB.requests.client_login` (the tickets' `ClientLogin` is translated, M10x slice G6) | `client/New` | M10 (admin tooling) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:303` | client/New: the verbs that show the last round-end reports (`ASSIGN_GAME_VERB`) | `client/New` | M10 (verbs, the round end) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:423` | client/New: the tgui chat panel's initialization (the stat panel's initialization and its load check are translated) | `client/New` | B6 (the chat window) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:462` | client/New: `winset(... ".configure graphics-hwmode on")` | `client/New` | never (the BYOND skin, rules 13) | `modules/client/client_procs.cs` |
-| `code/modules/client/client_procs.dm:526` | client/New: `add_verbs_from_config` | `client/New` | M9-M10 (verbs) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:529` | client/New: the player's last-seen time and unread admin notes (`SSdbcore.NewQuery`, `display_unread_notes`) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:538` | client/New: `set_client_age_from_db(tdata)`, the player's age and related accounts (null without a database, as in tg, :719) | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
 | `code/modules/client/client_procs.dm:565` | client/New: `scream_about_watchlists`, `validate_key_in_db` | `client/New` | never (SQL, rules 13) | `modules/client/client_procs.cs` |
@@ -249,7 +247,6 @@ grab and pull, the HUD's pull button (`/atom/movable/screen/pull`) on the human 
 
 | Where (tg) | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/modules/mob/living/living.dm:532` | the `pulled` verb without a context target: typed in the command bar, its argument chosen by the verb manager (`Dm.NotTranslated`); the verb panel and the right-click verb menu's "Pull" (the `set` statements, SSverbs' argument collection) | the verb panel | M9 (verbs) | `modules/mob/living/living.cs` |
 | `code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227`, the spiders' and the repair bot's `start_pulling`, the supermatter sliver's, the ritual totem's, the orbie's and the worms' `can_be_pulled` | the pull rules of types that are not translated | pulling such a mob or thing | with each type's milestone | (none) |
 
 ## 9. Airlocks and windoors left for later (M5 slice 6, 2026-10-15)
@@ -264,7 +261,6 @@ for its milestone. The generated live-partial stubs are rows of `docs/ai/specs/l
 | Where (tg) | What | Reached from | Milestone | Port file |
 |---|---|---|---|---|
 | `code/game/objects/structures/beds_chairs/chair.dm:106` | the armrest's emissive blocker (DV12; its colour filter is translated, M6 slice 7b) | a chair's init and overlays | as noted | `game/objects/structures/beds_chairs/chair.cs` |
-| `code/game/machinery/pipe/construction.dm:220` | the Invert Pipe verb (`Dm.NotTranslated`) | the verb | M9 (verbs) | `game/machinery/pipe/construction.cs` |
 
 ## 11. Crafting left for later (M5 slice 8, 2026-10-15)
 
@@ -319,7 +315,6 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/modules/mob/dead/observer/observer.dm:469-495`, `:538-565` | Jump to Mob and the Observe verb: translated (M10x slice C), but tg reaches them only from the verb panel and the command bar | nothing (no verb layer) | M10+ (verbs) | `modules/mob/dead/observer/observer.cs` |
 | `code/controllers/subsystem/points_of_interest.dm` callers | `make_point_of_interest` and `remove_point_of_interest` of the cult runes, the heretic's final lock (`lock_final.dm`) and CTF (the nuke and its disk, mechs, eye mobs, the immovable rod, his grace, the eightball, the blob core, mob spawners, the deadchat control component, the horrific necktie, the infiltrator shuttle, the colossus and ash drake loot, the pulse rifle, the greentext and the phylactery are live) | their files are not translated | with their files | — |
 | `_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `live-partial.txt` "Ghosts" | the admin ghost's clicks and AI interaction (`isAdminGhostAI` reads FALSE), the teleporter hub's click-through; a ghost's single click (`ClickOn`, tg's `attack_ghost`: examine, machine windows to observers, the scans) is translated since E2 (D287), `DblClickOn` and `Topic` since M10x slice C | an admin ghost's clicks (the `Dm.NotTranslated` stubs of the control clicks) | M10+ (admin tooling) | `_onclick/observer.cs`, `Generated/LivePartial/mob.g.cs` |
 | `code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676` | the View Range and Add View Range verbs (DV390: the client has no view size); the ghost-see, darkness and manifest verbs and `_pointed` are translated (leftovers LO1), boo, possess, the darkness and HUD switches and the manifest are the ghost menu's (silicons SI6) | nothing (no command bar) | never as such (DV390) | `modules/mob/dead/observer/observer.cs` |
@@ -787,7 +782,6 @@ blocks (D111; the .38, .357, 9mm and 10mm casings and bullets, the speed loaders
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/modules/projectiles/guns/ballistic/revolver.dm:60` | the `spin` verb (`GAME_VERB`, `Dm.NotTranslated`; its body `__gvb_spin` and `spin_chamber` are translated, the alt-click and the use-in-hand reach them), and the `verbs -= ...` line of `spin_chamber` for a revolver without a cylinder | the Spin Chamber verb of the right-click menu | M9 (verbs) | `modules/projectiles/guns/ballistic/revolver.cs` |
 | `code/modules/projectiles/guns/ballistic.dm:256`, `objective_items.dm:255` | `vv_edit_var` of the ballistic guns and `add_stealing_item_objective` of the detective's revolver (live-partial stubs) | the admin variable editor, the traitors' objectives | M10 | (generated stubs) |
 
 ## 49. Shotguns, pellet clouds, full auto, the battle rifle, the scope, the tase and the hold-up left for later (M7x slice D)
@@ -887,7 +881,6 @@ the living's container flags, the item's `doMove` out of an inventory (`items.dm
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/modules/reagents/reagent_containers/syringes.dm:29` | `Initialize`: the `dart_insert` component (`Dm.Deferred`) | a syringe in a foam dart | toys, later | `syringes.cs:26` |
-| `code/modules/reagents/reagent_containers/spray.dm:144`, `:147` | the Empty Spray Bottle verb and its `tgui_alert` (`Dm.NotTranslated`) | the verb | M9 (verbs) | `spray.cs:185`, `:194` |
 | `crate/freezer` `process_internal_air`, `gun/syringe/dna` (`Initialize`, `item_interaction`), phlogiston's `on_spark_act` | live-partial stubs (`docs/ai/specs/live-partial.txt`, M8 slice C; the cyborgs' self-filling sprays came with silicons SI2) | the suicide verb, a freezer's air, genetics, a spark in a container | M9 to M10+ | (generated) |
 | `code/game/objects/items/storage/medkit.dm:32` | `Initialize`: the `cuffable_item` element (`Dm.Deferred`) | a medkit made | later (the element) | `game/objects/items/storage/medkit.cs:25` |
 
@@ -1138,7 +1131,6 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel, keycombo input; the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
 | the personalities and the quirks (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227; the dreams, 6 of 7 types, and the memories are live) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
 | client preferences, key bindings, the savefile, the lobby music, the changelog notice, the message of the day | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
-| verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, spray bottle and chamber verbs): the stat panel lists a mob's own command verbs since silicons SI4 (SSverbs, the Commands window); an object's verbs (`set src in view`) and a verb's arguments (the `VERB_ARG` registrations) are not there | 17 | M10 / M10+ | `living.cs`, `client_procs.cs`, the items' files |
 | leaning (the leanable component), the table slam, riding (the fireman carry and the piggyback came with leftovers LO26, section 8 of leftovers.md) | 10 | M10+ (D249) | `turf.g.cs`, `obj.g.cs`, `human.cs` |
 | vision: the field of view (eye damage into nearsightedness and blindness, the eye blur and washing the eyes are live, leftovers LO8) | 8 | C (first person) | `_eyes.cs`, `living.cs` |
 | the view's bounds of the HUD (screentip width, action buttons in a changed view) | 6 | M10+ | `hud.cs`, `action_button.cs` |
@@ -1231,7 +1223,7 @@ Not translated, each recorded at its site:
 ## 82. The round's end and restart (M10 slice H)
 
 Translated: `declare_completion` with `gather_roundend_feedback`'s counts, `survivor_report`, `personal_report`, `display_report`
-(DV192) and `standard_reboot` (`__HELPERS/roundend.dm`); the station integrity (`station_integrity.dm`, `GLOB.start_state` at the
+with the report's browser window, its action button, its files and the last-round verbs (B4; DV192 retired) and `standard_reboot` (`__HELPERS/roundend.dm`); the station integrity (`station_integrity.dm`, `GLOB.start_state` at the
 round's setup); the ticker's `Reboot`, `reboot_callback`, `cancel_reboot` and the reboot HUD's countdown; `world/Reboot` (BYOND's
 reboot is the host's restart, D15); `set_observer_default_invisibility`; `onCentCom`, `onSyndieBase`, `on_escaped_shuttle` (DV190);
 `return_map_name`.
@@ -1241,8 +1233,7 @@ Not translated, each recorded at its site:
 | What | When | Where |
 |---|---|---|
 | the antagonists' round-end data and report, the antagonist HUD for all (SSdynamic's round result and its report lines: syndicate A3) | the alpha | `roundend.cs` |
-| the round's data file, the blackbox's counts and first death, the report files, the logs, the TGS events | not ported (section 83; the round id is translated) | `roundend.cs`, `ticker.cs`, `world.cs` |
-| the report's action button and its browser window (DV192) | after M10 | `roundend.cs` |
+| the round's data file, the blackbox's counts and first death, the logs, the TGS events | not ported (section 83; the round id is translated) | `roundend.cs`, `ticker.cs`, `world.cs` |
 | the hard reboot through TGS | not ported | `world.cs` |
 
 ## 83. Admin tools (M10 slice I, D275)
@@ -1570,7 +1561,6 @@ scrubs. Deferred leaves (`Dm.Deferred`) and `live-partial.txt` rows (section "Ga
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471` | the engineering winter coat's and hood's and the atmospherics overalls' `emissive_appearance` lights (DEVIATION DV12) | a worn coat, hood or overalls | never as such (emissives, DV12) | `modules/clothing/suits/wintercoats.cs`, `jobs.cs` |
-| `code/modules/clothing/head/soft_caps.dm:24` | the Flip cap verb (`flipcap`, `__gvb_flipcap`, live-partial rows); the alt-click flip is translated | the verbs tab | M10+ (verbs) | (generated stubs) |
 | `code/game/gamemodes/objective_items.dm:267`, `:437` | `add_stealing_item_objective` of the lawyer's badge and the captain's medal (live-partial rows) | the traitors' steal objectives | M10+ (antagonists) | (generated stubs) |
 | `code/datums/components/bubble_icon_override.dm`, `badges.dm:17` | the lawyer's badge's `accessory_equipped` does not call its parent in tg, so the badge's bubble is registered only when it is already worn at init; the port keeps it. The speech bubble itself is the client's `bubble_icon` (not drawn yet) | speaking in the badge | (tg's own, the client's speech bubbles) | `datums/components/bubble_icon_override.cs` |
 
@@ -1604,7 +1594,7 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:92` | the message thrown into the sea kept between rounds (`SSpersistence.save_message_bottle`) | a bottled message and water | M10+ (persistence) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/photography/camera/other.dm:12` | the camera obscura's revenant statuses | a revenant on a photo | M10+ (antagonists) | `modules/photography/camera/other.cs` |
-| live-partial rows of section "Gaps J3" | the key's `manual_suicide`, the balloon's `vv_edit_var`, the photo's Rename verb and `get_save_vars`, the picture's `Copy`, `log_to_file` and (de)serialization (the screentips are translated, leftovers LO3) | the verbs tab, admin tooling, persistence | M10+ | (generated stubs) |
+| live-partial rows of section "Gaps J3" | the photo's `get_save_vars` (map export), the picture's `log_to_file` and (de)serialization (the key's `manual_suicide`, the balloon's `vv_edit_var`, the picture's `Copy` and the screentips are translated) | admin tooling, persistence | M10+ | (generated stubs) |
 
 ## 108. Meta's pets (C2, D298)
 
@@ -4922,3 +4912,25 @@ verb tabs and the client's stat panel window (DV1310-DV1312). What waits:
 |---|---|---|---|---|
 | `code/controllers/subsystem/statpanel.dm:115-141` | the Tickets tab's interviews (the open, queued and closed counts, `update_interviews`) | an admin on the Tickets tab | the panic bunker's interviews | `controllers/subsystem/statpanel.cs` |
 | `stat_entry` of SSaugury, SSipintel, SSping, SSprofiler | their MC tab lines: the subsystems are generated only, not in `Master.subsystems` | an admin on the MC tab | each subsystem's port | (generated) |
+
+## 363. Verbs (B4, D430)
+
+B4 (done) ports tg's verbs onto the stat panel's verb tabs (section 362) and the right-click radial: the object verbs (Flip cap, Rename
+photo, Invert Pipe, Spin Chamber, Empty Spray Bottle, Toggle Open, Move To Top, Pick up) on the radial and as typed commands, and an
+obj's own `verbs` list (a revolver without a cylinder drops Spin Chamber). The mob's verbs: a mob's `verbs` list starting with its type's
+(BYOND's, shared with the obj's on `/atom/movable`), the Pull verb removed and given back by the pull force (`living.dm:17`, `:3169`,
+`:3171`), the context verbs Pull, Examine and Point To typed without a target (`living.dm:532`, `mob.dm:551`, `point.dm:107`: their
+VERB_ARG statics run from the metadata's `register_args`, and SSverbs asks for the argument), Jump to Mob and Observe by name, the
+character's verbs on a mind transfer (`_mind.dm:220`) and `add_verbs_from_config` (`client_procs.dm:945`). The round end: the report
+opens in tg's "roundend" browser window (the client's browse window, DV216) and is kept in the player's and the server's files, which
+outlive the reboot as BYOND's data folder does (the host keeps them in memory, so not over a restart of the server); the "Show roundend
+report" action button and its chat link open it again once the round is over (`roundend.dm:385-458`, `:672-698`); a player who connects
+with those files gets the Your Last Round and Server's Last Round verbs (`client_procs.dm:303`, `ooc.dm:308-314`). Section 77's
+umbrella row is closed with the Toggle Magboots verb (`magboots.dm:57`) and Toggle hotkey buttons (`human.dm:74`). Tests: core
+`ObjectVerbsTests`, `MobVerbsTests`, `RoundEndReportTests`; server `VerbsGameplayTests` (a player flips a cap and renames a photo from the
+inventory wheel and the command line; the report reopens from its button, and from Your Last Round in the next round). What waits:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/client/client_procs.dm:1151-1161`, `tgui/packages/tgui-panel/verbs/CommandBar.tsx` | tg's command bar in its chat panel (`verbs/init`: every verb with metadata that is not hidden or `src_based`, with its arguments): the verbs without a category (Pull, Examine and Point To without a target, Jump to Mob, Observe and the ghost's other verbs) stay out of the stat panel, as in tg's `init_verbs`, and are reached only there. The server runs them by name (`ClientSeam.RunVerb`, protocol 108); the client's command bar comes with the chat window | the chat window's command bar | B6 (the chat window's leftovers) | `modules/client/client_procs.cs` |
+| `code/modules/client/client_procs.dm:953` | `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp) | a player's verbs | with the preferences download | `modules/client/client_procs.cs` |

@@ -268,8 +268,6 @@
 /obj/machinery/vending	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## Gaps J1 (D298): the clothing every job starts in
-/obj/item/clothing/head/soft	flipcap	M10+	deferred	the Flip cap verb (verbs, M10+); the alt-click flips the cap
-/obj/item/clothing/head/soft	__gvb_flipcap	M10+	deferred	the Flip cap verb (verbs, M10+); the alt-click flips the cap
 
 ## Gaps C1 (D298): the creatures' AI core
 /datum/can_pass_info	compare_against	M10+	deferred	only the path maps read it (sssp.dm, tg's admin path debugger at this snapshot)
@@ -283,8 +281,6 @@
 
 ## Gaps J3 (D298): smoking and the service tools
 /obj/item/photo	get_save_vars	M10+	deferred	map saving (admin tooling)
-/obj/item/photo	rename	M10+	deferred	the Rename photo verb (verbs, M10+)
-/obj/item/photo	__gvb_rename	M10+	deferred	the Rename photo verb (verbs, M10+)
 /datum/picture	log_to_file	M10+	deferred	the pictures' log on the disk (the picture has no image)
 /datum/picture	serialize_list	M10+	deferred	the pictures kept between rounds (persistence, M10+)
 /datum/picture	deserialize_list	M10+	deferred	the pictures kept between rounds (persistence, M10+)

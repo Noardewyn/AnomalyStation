@@ -586,15 +586,31 @@ public partial class obj_item : obj
     }
 
     // tg: code/game/objects/items.dm:404
+    // GAME_VERB_SRC(/obj/item, move_to_top, oview(1), "Move To Top", null): the body
     public virtual async DmTask __gvb_move_to_top(DmList structured_args = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:404", "__gvb_move_to_top: M2 P2 (skeleton)");
+        if (!isturf(loc) || IS_UNCONSCIOUS_OR_CRIT(usr) || HAS_TRAIT(usr, TRAIT_HANDS_BLOCKED) || Dm.truthy(anchored))
+            return;
+
+        if (isliving(usr))
+        {
+            mob_living L = (mob_living)usr;
+            if (!Dm.truthy(Dm.bitand(L.mobility_flags, MOBILITY_PICKUP)))
+                return;
+        }
+
+        turf T = (turf)loc;
+        await abstract_move(null);
+        await forceMove(T);
     }
 
-    // tg: code/game/objects/items.dm:404
+    // tg: code/game/objects/items.dm:404  the verb proc
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (iv_drip.cs's eject_beaker).
     public virtual void move_to_top(params object[] __extra)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:404", "move_to_top: M2 P2 (skeleton)");
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_move_to_top(Dm.list()));
     }
 
     // tg: code/game/objects/items.dm:445
@@ -992,15 +1008,30 @@ public partial class obj_item : obj
     }
 
     // tg: code/game/objects/items.dm:823
+    // GAME_VERB_SRC(/obj/item, verb_pickup, oview(1), "Pick up", null): the body
     public virtual async DmTask __gvb_verb_pickup(DmList structured_args = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:823", "__gvb_verb_pickup: M2 P2 (skeleton)");
+        if (Dm.truthy(usr.incapacitated) || !Dm.truthy(await Adjacent(usr)))
+            return;
+
+        if (isliving(usr))
+        {
+            mob_living L = (mob_living)usr;
+            if (!Dm.truthy(Dm.bitand(L.mobility_flags, MOBILITY_PICKUP)))
+                return;
+        }
+
+        if (usr.get_active_held_item() == null) // Let me know if this has any problems -Yota
+            await usr.UnarmedAttack(this, TRUE);
     }
 
-    // tg: code/game/objects/items.dm:823
+    // tg: code/game/objects/items.dm:823  the verb proc
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (iv_drip.cs's eject_beaker).
     public virtual void verb_pickup(params object[] __extra)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:823", "verb_pickup: M2 P2 (skeleton)");
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_verb_pickup(Dm.list()));
     }
 
     /**

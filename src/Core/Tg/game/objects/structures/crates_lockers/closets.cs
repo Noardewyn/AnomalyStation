@@ -16,7 +16,7 @@ namespace Anomaly.Core.Tg;
 // atom_break (bust_open), anchoring, the airlock electronics and the card reader (install, unscrew, pry out, the
 // multitool's access panel) and the crafted closet's access. M7 EMP: emp_act. Gaps ST5: get_save_vars, vv_edit_var, attack_self_tk
 // and get_remote_view_fullscreens. The later procs stay Dm.NotTranslated roots or docs/ai/specs/live-partial.txt rows with their
-// milestone: air (M4b), resisting and shaking (M9), the verb (M9). A shove into the closet's tile pushes the target into it
+// milestone: air (M4b), resisting and shaking (M9). The Toggle Open verb is translated. A shove into the closet's tile pushes the target into it
 // (locker_living), and the knock spell unlocks and opens it. Sounds are translated (M4b audio slice 6); emissives are DV12's; the paint
 // and access pickers are tgui (M9).
 
@@ -1331,16 +1331,26 @@ public partial class obj_structure_closet : obj_structure
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets.dm:1066
+    // GAME_VERB_SRC(/obj/structure/closet, verb_toggleopen, view(1), "Toggle Open", null): the body
     public virtual async DmTask<object> __gvb_verb_toggleopen(DmList structured_args = null)
     {
-        Dm.NotTranslated("code/game/objects/structures/crates_lockers/closets.dm:1066", "__gvb_verb_toggleopen: the Toggle Open verb (verbs, M10+)");
-        return default;
+        if (!Dm.truthy(await usr.can_perform_action(this)) || !isturf(loc))
+            return null;
+
+        if (iscarbon(usr) || issilicon(usr) || isdrone(usr))
+            return await toggle(usr as mob_living);
+        else
+            to_chat(usr, span_warning(I18n.T("This mob type can't use this verb.")));
+        return null;
     }
 
-    // tg: code/game/objects/structures/crates_lockers/closets.dm:1066
+    // tg: code/game/objects/structures/crates_lockers/closets.dm:1066  the verb proc
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (iv_drip.cs's eject_beaker).
     public virtual void verb_toggleopen(params object[] __extra)
     {
-        Dm.NotTranslated("code/game/objects/structures/crates_lockers/closets.dm:1066", "verb_toggleopen: the Toggle Open verb (verbs, M10+)");
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_verb_toggleopen(Dm.list()));
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets.dm:1079

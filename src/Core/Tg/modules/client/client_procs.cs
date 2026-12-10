@@ -62,6 +62,22 @@ public partial class client : datum
     // (rules 10.6: a proc-level static, its TgState field below)
     private static ref DmList is_localhost__localhost_addresses => ref TgState.Current.client__is_localhost__localhost_addresses;
 
+    // tg: code/modules/client/client_procs.dm:945
+    public virtual void add_verbs_from_config()
+    {
+        if (Dm.truthy(interviewee))
+            return;
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_see_own_notes))))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_self_notes)); // ASSIGN_GAME_VERB(src, /client, self_notes)
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_self_playtime)); // ASSIGN_GAME_VERB(src, /client, self_playtime)
+        if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_forbid_preferences_export))))
+        {
+            // tg: :953  ASSIGN_GAME_VERB(src, /client, export_preferences): the verb's body sends the savefile as a download (json_savefile.dm:90, ftp)
+            Dm.Deferred("code/modules/client/client_procs.dm:953", "add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)");
+        }
+    }
+
     //checks if a client is afk
     //3000 frames = 5 minutes
     // tg: code/modules/client/client_procs.dm:958  (M10x slice G6: the admin counts of the admin help)
@@ -201,9 +217,11 @@ public partial class client : datum
         prefs.last_ip = address; //these are gonna be used for banning
         prefs.last_id = computer_id; //these are gonna be used for banning
 
-        // tg: :303-307  if(fexists(roundend_report_file())) ASSIGN_GAME_VERB(src, /client, show_previous_roundend_report);
-        // if(fexists("data/server_last_roundend_report.html")) ASSIGN_GAME_VERB(src, /client, show_servers_last_roundend_report)
-        Dm.Deferred("code/modules/client/client_procs.dm:303", "client/New: the verbs that show the last round-end reports (verbs and the round end, M10+)");
+        if (Dm.truthy(Dm.fexists(roundend_report_file())))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_show_previous_roundend_report)); // ASSIGN_GAME_VERB(src, /client, show_previous_roundend_report)
+
+        if (Dm.truthy(Dm.fexists("data/server_last_roundend_report.html")))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_show_servers_last_roundend_report)); // ASSIGN_GAME_VERB(src, /client, show_servers_last_roundend_report)
 
         string full_version = Dm.text("[].[]", byond_version, Dm.truthy(byond_build) ? (object)byond_build : "xxx");
         log_access(Dm.text("Login: [] from []-[] || BYOND v[]", key_name(this), Dm.truthy(address) ? address : "localhost", computer_id, full_version));
@@ -432,8 +450,8 @@ public partial class client : datum
             if (!Dm.truthy(stealth_admin))
                 deadchat_broadcast(I18n.T(" has reconnected."), Dm.text("<b>[][]</b>", mob, mob.get_realname_string()), follow_target: mob, turf_target: get_turf(mob), message_type: DEADCHAT_LOGIN_LOGOUT, admin_only: Dm.truthy(announce_leave) ? FALSE : TRUE);
         }
-        // tg: :526  add_verbs_from_config()
-        Dm.Deferred("code/modules/client/client_procs.dm:526", "client/New: add_verbs_from_config (the verbs that the configuration enables, verbs, M10+)");
+        // tg: :516
+        add_verbs_from_config();
 
         // This needs to be before the client age from db is updated as it'll be updated by then.
         // tg: :529-536  the lastseen query and display_unread_notes(src, time_stamp): the host answers with the key's connection before this one

@@ -13,6 +13,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The lipid extractor drains a well fed occupant's nutrition into meat (an emag lowers its limits), and animals bleed their own blood.
 - Achievements: tg's achievements and scores are kept between rounds, shown in the Achievements window and listed at the round end.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and the MC and Tickets tabs for admins.
+- Object verbs like Flip cap and Rename photo on the right-click wheel; the round-end report opens in a window you can reopen, also next round.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and clickable MC, Tickets and SDQL2 tabs for admins.
 - Achievements are now given in play, as in tg: from the swirlie and the vendor squish to the legendary miner and the Fishdex's catches.
 - The Die of Fate works: roll it for one of twenty fates, from dust or a monkey's body to a free gun, a dice servant or becoming the wizard.

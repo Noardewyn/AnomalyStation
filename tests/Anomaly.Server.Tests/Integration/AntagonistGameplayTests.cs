@@ -133,15 +133,15 @@ public sealed class AntagonistGameplayTests : IDisposable
         Assert.Contains("Other antagonists", Html(status));
         Assert.Contains("(Saboteur)", Html(status));
 
-        // the round's end: the report in every player's chat shows the antagonist and its green text
+        // the round's end: every player's report window shows the antagonist and its green text
         using (w.World.Enter())
             Waiting.Detach(GlobalProcs.SSticker.declare_completion());
         w.Run(Second);
-        string report = Assert.Single(bossTexts, t => t.Contains("boxed_message", StringComparison.Ordinal));
-        Assert.Contains("The other antagonists were:", report);
+        string report = Html(Page(boss, "The other antagonists were:"));
         Assert.Contains("<b>Bob</b> was <b>", report);
         Assert.Contains("The Saboteur was successful!", report);
-        Assert.Contains(bobTexts, t => t.Contains("The Saboteur was successful!", StringComparison.Ordinal));
+        Assert.Contains("The Saboteur was successful!", Html(Page(bob, "The other antagonists were:")));
+        Assert.Contains(bobTexts, t => t.Contains("Show roundend report again", StringComparison.Ordinal));
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
     }
 }

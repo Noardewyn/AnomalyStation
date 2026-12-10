@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: the human HUD's screen objects (M2 P3: the walk/run button and the health displays; M4a P2, D126: the hands, swap,
 // drop, the inventory toggle, the zone selector, resist, throw and the combat toggle; pulling, 2026-10-15: the pull button; gaps package G4: the memories button; gaps S1: the hunger display) and the locked slots (M4a P2); the
-// hotkey verb (toggle_hotkey_verbs: verbs, M9) is not translated. The slot datums of the file are generated (var-only).
+// hotkey verb (toggle_hotkey_verbs). The slot datums of the file are generated (var-only).
 
 // tg: code/_onclick/hud/human.dm:1 (the [DmPath] is on hud.cs, hud.dm:401)
 public partial class datum_hud_human : datum_hud
@@ -110,16 +110,27 @@ public partial class datum_hud_human : datum_hud
 // tg: code/_onclick/hud/human.dm:74
 public partial class mob_living_carbon_human : mob_living_carbon
 {
-    // tg: code/_onclick/hud/human.dm:74
+    // tg: code/_onclick/hud/human.dm:74  GAME_VERB_DESC(/mob/living/carbon/human, toggle_hotkey_verbs, "Toggle hotkey buttons", ...): the body
     public virtual void __gvb_toggle_hotkey_verbs(DmList structured_args = null)
     {
-        Dm.NotTranslated("code/_onclick/hud/human.dm:74", "__gvb_toggle_hotkey_verbs: M2 P3 (skeleton)");
+        if (Dm.truthy(hud_used.hotkey_ui_hidden))
+        {
+            Dm.append(client.screen, hud_used.screen_groups[HUD_GROUP_HOTKEYS]);
+            hud_used.hotkey_ui_hidden = FALSE;
+        }
+        else
+        {
+            client.screen.Remove(hud_used.screen_groups[HUD_GROUP_HOTKEYS]);
+            hud_used.hotkey_ui_hidden = TRUE;
+        }
     }
 
-    // tg: code/_onclick/hud/human.dm:74
+    // tg: code/_onclick/hud/human.dm:74  the verb proc: SSverbs.invoke_verb runs the body for a caller with a client
     public virtual void toggle_hotkey_verbs(params object[] __extra)
     {
-        Dm.NotTranslated("code/_onclick/hud/human.dm:74", "toggle_hotkey_verbs: M2 P3 (skeleton)");
+        if (usr?.client == null)
+            return;
+        __gvb_toggle_hotkey_verbs(Dm.list());
     }
 }
 

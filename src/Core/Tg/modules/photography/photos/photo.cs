@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the persistence (gaps J3, D298); the shown picture is the photographer's client's render (DV685). The var blocks are generated.
+// The whole file but the persistence (gaps J3, D298) and the map saving (get_save_vars); the shown picture is the photographer's client's render (DV685). The var blocks are generated.
 
 /*
  * Photo
@@ -159,5 +159,24 @@ public partial class obj_item_photo : obj_item
             + (Dm.truthy(scribble) ? Dm.text("<br>Written on the back:<br><i>[]</i>", scribble) : "")
             + "</body></html>", Dm.text("window=photo_showing;size=[]x[]", width, Dm.truthy(scribble) ? height + 100 : height));
         // onclose(user, "[name]"): the window's close callback (browse()'s onclose, not ported: the Browser window closes by itself)
+    }
+
+    // tg: code/modules/photography/photos/photo.dm:115  GAME_VERB_SRC(/obj/item/photo, rename, usr, "Rename photo", null)
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (iv_drip.cs's eject_beaker).
+    public virtual void rename(params object[] __extra)
+    {
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_rename(Dm.list()));
+    }
+
+    // tg: code/modules/photography/photos/photo.dm:115  (the verb's body, __gvb_rename)
+    public virtual async DmTask __gvb_rename(DmList structured_args = null)
+    {
+        object n_name = await tgui_input_text(usr, I18n.T("What would you like to label the photo?"), I18n.T("Photo Labelling"), max_length: MAX_NAME_LEN);
+        //loc.loc check is for making possible renaming photos in clipboards
+        if (Dm.truthy(n_name) && (loc == usr || loc?.loc != null && loc.loc == usr) && !IS_UNCONSCIOUS_OR_CRIT(usr) && !Dm.truthy(usr.incapacitated))
+            name = I18n.T("photo[]", Dm.truthy(n_name) ? I18n.T("- '[]'", n_name) : null);
+        add_fingerprint(usr);
     }
 }

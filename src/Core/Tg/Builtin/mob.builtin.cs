@@ -56,13 +56,6 @@ public partial class mob : atom_movable
         set => dm_set_key(value, keyText: true);
     }
 
-    /// <summary>
-    /// BYOND <c>verbs</c> of a mob (silicons SI4, D326): the verbs tg adds and removes at run time (add_verb, remove_verb and SSverbs'
-    /// assign_verb), by their verb paths. BYOND's list also starts with the verbs the mob's type declares; the port reads those from the
-    /// type (<see cref="CommandVerbs"/>), so the list holds the run-time ones only.
-    /// </summary>
-    public DmList verbs { get; } = Dm.list();
-
     /// <summary>BYOND <c>client</c>: the player's client, null for a mob without a player. Kept by the client's engine part (<c>client.dm_attach</c>); tg never assigns a mob's client.</summary>
     public client client;
     /// <summary>BYOND <c>sight</c>.</summary>

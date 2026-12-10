@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4c slice 2: the magboots (the mag-pulse toggle in hand, its traits, slowdown, icon state and rigstep footsteps). The
-// "Toggle Magboots" verb itself waits for the verbs (M9; its body __gvb_toggle is translated); the item action button
+// "Toggle Magboots" verb (on the right-click radial and as a command); the item action button
 // ("Toggle magboots", the generic toggle) came with M4c slice 3. The fishing difficulty element comes and goes with the mag-pulse. The advanced and
 // blood-red magboots are var-only. The var blocks are generated.
 
@@ -59,11 +59,12 @@ public partial class obj_item_clothing_shoes_magboots : obj_item_clothing_shoes
     }
 
     // tg: code/modules/clothing/shoes/magboots.dm:57  GAME_VERB_SRC(/obj/item/clothing/shoes/magboots, toggle, usr, "Toggle Magboots", null)
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (soft_caps.cs's flipcap).
     public virtual void toggle(params object[] __extra)
     {
-        // The verb queues its body (__gvb_toggle, below) through SSverb_manager: the verbs reach the client with the command
-        // layer (rules 7.10, M9).
-        Dm.NotTranslated("code/modules/clothing/shoes/magboots.dm:57", "toggle: the Toggle Magboots verb (verbs, M10+)");
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_toggle(Dm.list()));
     }
 
     // tg: code/modules/clothing/shoes/magboots.dm:57  (the verb's body, __gvb_toggle)

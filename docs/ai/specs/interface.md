@@ -53,7 +53,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B1 | The achievements system: SSachievements, the awards and scores, the Achievements window, the round end's lines | 11 | 6 | **done**, section 7 |
 | B2 | The achievements given in play: the award sites | 37 | 5 | **done**, section 7 |
 | B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | **done**, section 7 |
-| B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | |
+| B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | **done**, section 7 |
 | B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | |
 | B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 | |
 | B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | |
@@ -519,6 +519,20 @@ catches. DV1305 (clever girl gives the mob, where tg passes the element), DV1306
 the Indebted quirk) are rows of not-translated section 361. Tests: core `AchievementsInPlayTests`; server
 `AchievementsInPlayGameplayTests` (the swirlie, the vendor squish, the self-ouch and the samaritan, each once and saved).
 
+**B4, verbs (no deviation; DV192 retired).** BYOND's `verbs` list on `/atom/movable` (lazy, from the type's declared verbs), read by
+the stat panel's verb tabs and the right-click radial. The object verbs (`set src in`): Flip cap, Rename photo, Invert Pipe, Spin
+Chamber, Empty Spray Bottle, Toggle Open, Move To Top, Pick up and Toggle Magboots on the radial and as typed commands; an obj's own
+`verbs` list. The mob's: the Pull verb taken away and given back by the pull force, the context verbs (Pull, Examine, Point To) typed
+without a target with SSverbs asking for the argument (`VERB_ARG` metadata), Jump to Mob and Observe by name, the verbs after a mind
+transfer, `add_verbs_from_config`, Toggle hotkey buttons. The round end: the report in tg's "roundend" browser window, kept in the
+player's and the server's files (over a reboot, in the host's memory), the "Show roundend report" action button (`round_end` of
+`actions.dmi`) and its chat link, and the Your Last Round and Server's Last Round verbs. The verbs without a category stay out of the
+stat panel as in tg's `init_verbs`: tg's command bar is B6's. Left: Export Preferences (the preferences download); section 107's
+J3 umbrella row held no verb and went to B18 (the photo's `get_save_vars`). Tests: core `ObjectVerbsTests`, `MobVerbsTests`,
+`RoundEndReportTests` (seeds 19060-19077); server `VerbsGameplayTests` (19078-19079: a cap flipped and a photo renamed from the
+inventory wheel and the command line, the report reopened from its button and from Your Last Round in the next round), and
+`AntagonistGameplayTests`, `TraitorGameplayTests`, `RoundEndGameplayTests` read the report window.
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3.
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4.

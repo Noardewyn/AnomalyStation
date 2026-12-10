@@ -250,7 +250,7 @@ public class DragGestureTests
 
         Assert.Equal(new[] { RadialExtra.Buckle }, Of(chair)); // a chair is anchored: not pulled
         Assert.Empty(Of(far));
-        Assert.Equal(new[] { RadialExtra.Climb, RadialExtra.Pull }, Of(crate)); // M8z (D238): a closed crate is climbable
+        Assert.Equal(new[] { RadialExtra.Verb, RadialExtra.Climb, RadialExtra.Pull }, Of(crate)); // M8z (D238): a closed crate is climbable; DV694: its tg verb Toggle Open first
 
         Drop(g, g.Bob, chair); // the radial's Buckle: tg's drag of himself onto it
         g.R.In(() => Assert.Same(chair, g.Bob.buckled));
@@ -269,7 +269,7 @@ public class DragGestureTests
         g.R.Command(() => ClientSeam.Click(g.Bob.client, crate, "left=1;ctrl=1;button=left;icon-x=16;icon-y=16"));
         g.R.Step(2);
         g.R.In(() => Assert.Same(crate, g.Bob.pulling));
-        Assert.Equal(new[] { RadialExtra.Climb, RadialExtra.StopPulling }, Of(crate));
+        Assert.Equal(new[] { RadialExtra.Verb, RadialExtra.Climb, RadialExtra.StopPulling }, Of(crate));
         g.R.AssertNoRuntimes();
     }
 }

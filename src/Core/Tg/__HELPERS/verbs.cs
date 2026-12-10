@@ -36,12 +36,12 @@ public static partial class GlobalProcs
         DmList verbs_list = flatten_verbs(verb_or_list_to_add);
         if (mob_target != null)
         {
-            mob_target.verbs.Add(verbs_list);
+            add_verbs_once(mob_target.verbs, verbs_list);
             if (client_target == null)
                 return; //Our work is done.
         }
         else
-            client_target.verbs.Add(verbs_list);
+            add_verbs_once(client_target.verbs, verbs_list);
         client_target.stat_panel?.send_message("add_verb_list", procpath_list(verbs_list));
         // tg: :50-56  the tgui chat panel's "verbs/add" (SSverbs.serialize_verb): the port's chat window has no verb list
         if (Dm.truthy(client_target._listen_lookup?[COMSIG_CLIENT_VERB_ADDED]))
@@ -78,6 +78,14 @@ public static partial class GlobalProcs
         // tg: :106-110  the tgui chat panel's "verbs/remove": the port's chat window has no verb list
         if (Dm.truthy(client_target._listen_lookup?[COMSIG_CLIENT_VERB_REMOVED]))
             client_target._SendSignal(COMSIG_CLIENT_VERB_REMOVED, Dm.list(client_target, verbs_list));
+    }
+
+    // BYOND's verbs list holds a verb once: adding one it has changes nothing (so one remove_verb takes it away)
+    private static void add_verbs_once(DmList verbs, DmList verbs_list)
+    {
+        foreach (object verb in Dm.each(verbs_list))
+            if (!Dm.@in(verb, verbs))
+                verbs.Add(verb);
     }
 
     // tg: code/__HELPERS/verbs.dm:43-46 and :99-102  output_list: list(verb.category, verb.name) of each verb (BYOND's procpath vars: VerbPaths)

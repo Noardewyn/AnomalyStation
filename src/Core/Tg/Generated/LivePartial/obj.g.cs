@@ -24,27 +24,6 @@ public partial class obj_item_clothing_head_utility_hardhat_welding_atmos
     }
 }
 
-// tg: code/modules/clothing/head/soft_caps.dm:2
-public partial class obj_item_clothing_head_soft
-{
-    // tg: code/modules/clothing/head/soft_caps.dm:24
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void flipcap(params object[] __extra)
-    {
-        Dm.Deferred("code/modules/clothing/head/soft_caps.dm:24", "flipcap: the Flip cap verb (verbs, M10+); the alt-click flips the cap (M10+)");
-    }
-
-    // tg: code/modules/clothing/head/soft_caps.dm:24
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask __gvb_flipcap(DmList structured_args = null)
-    {
-        Dm.Deferred("code/modules/clothing/head/soft_caps.dm:24", "__gvb_flipcap: the Flip cap verb (verbs, M10+); the alt-click flips the cap (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/modules/clothing/suits/utility.dm:18
 public partial class obj_item_clothing_suit_utility_fire
 {
@@ -173,23 +152,6 @@ public partial class obj_item_photo
     {
         Dm.Deferred("code/modules/photography/photos/photo.dm:20", "get_save_vars: map saving (admin tooling) (M10+)");
         return default;
-    }
-
-    // tg: code/modules/photography/photos/photo.dm:115
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void rename(params object[] __extra)
-    {
-        Dm.Deferred("code/modules/photography/photos/photo.dm:115", "rename: the Rename photo verb (verbs, M10+) (M10+)");
-    }
-
-    // tg: code/modules/photography/photos/photo.dm:115
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask __gvb_rename(DmList structured_args = null)
-    {
-        Dm.Deferred("code/modules/photography/photos/photo.dm:115", "__gvb_rename: the Rename photo verb (verbs, M10+) (M10+)");
-        return DmTask.CompletedTask;
     }
 }
 

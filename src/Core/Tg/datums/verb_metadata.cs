@@ -9,9 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI4 (D326): the whole file. The var blocks are generated. The VERB_ARG statics that call ____register_verb_arg from the
-// game verb bodies stay out (rules 10.6, living.cs's __gvb_succumb), so a game verb's arguments are empty and invoke_verb prompts for none;
-// an admin verb registers its own from __avd_register_args (D362, DV911).
+// Silicons SI4 (D326): the whole file. The var blocks are generated. The VERB_ARG statics that call ____register_verb_arg from a game
+// verb's body run from its metadata's register_args (the context verbs Pull, Examine and Point To, whose argument SSverbs asks for when
+// the verb is typed without a target); the other game verbs' stay out (rules 10.6, living.cs's __gvb_succumb), so invoke_verb prompts
+// for none of theirs. An admin verb registers its own from __avd_register_args (D362, DV911).
 
 // tg: code/datums/verb_metadata.dm:1
 public partial class datum_verb_metadata : datum
@@ -26,6 +27,15 @@ public partial class datum_verb_metadata : datum
     public virtual void unassign_from(object target = null)
     {
         remove_verb(target, verb_path);
+    }
+
+    /// <summary>
+    /// The port's home of the VERB_ARG statics in the verb's body (<c>var/static/____reg_x = ____register_verb_arg(__TYPE__, __PROC__, ...)</c>,
+    /// __DEFINES/verb.dm:179-189): BYOND evaluates them at world start; SSverbs' initialize_verb_types calls this once, just before it reads
+    /// <c>GLOB.____pending_verb_args</c>. A verb with arguments overrides it with one register call per VERB_ARG line, in order.
+    /// </summary>
+    public virtual void register_args()
+    {
     }
 }
 

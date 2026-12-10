@@ -306,6 +306,10 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     // Gaps R2: the old world's tg FUTURE_STATION_TRAITS_FILE between a reboot and the next world (BYOND's data folder outlives a reboot).
     private string _futureStationTraits;
     private string _forcedNukies; // DV704: the forcenukies flag file over the reboot
+    // tg's round-end reports (roundend.dm:373, :397) live in BYOND's data folder, which outlives the reboot: the players' last reports
+    // are one folder every world mounts, the server's last report goes over each reboot as the station traits do
+    private readonly DmMemoryFiles _roundendReports = new();
+    private string _serverLastRoundendReport;
 
     private World CreateWorld()
     {
@@ -346,6 +350,10 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             if (_forcedNukies != null)
                 state.Files.WriteText(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE, _forcedNukies);
             _forcedNukies = null;
+            state.Files = new DmMountedFiles(state.Files, "data/roundend_reports/", _roundendReports);
+            if (_serverLastRoundendReport != null)
+                state.Files.WriteText(ServerLastRoundendReportFile, _serverLastRoundendReport);
+            _serverLastRoundendReport = null;
             // tg's strings (M2 F1): the name and word lists that world start reads with world.file2list (names.dm,
             // languages.dm), from the tgstation clone (TgStrings.Locate, as the icons tool finds it). Without them a crew
             // member keeps tg's "Unknown" (CrewStandIn.Name).
@@ -450,6 +458,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
 
     private string _changelogText;
     private (string Name, string Text)[] _tgConfigFiles;
+    private const string ServerLastRoundendReportFile = "data/server_last_roundend_report.html"; // roundend.dm:397
+
     private static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt" };
 
     // M10x slice H (DV200): the port's changelog, CHANGELOG.md (found as the model catalog is), for tg's changelog window and its

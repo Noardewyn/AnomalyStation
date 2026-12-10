@@ -537,14 +537,14 @@ public class WorldPickerTests
     [InlineData(2)] // an item the map draws from its model (a box)
     public void AnItemOnATableTopTakesTheClickFromEverySide(int kind)
     {
-        // The owner's report (#66, 2026-12-06): a table nearer the crosshair took the click from an item standing on its top, from some angles. An item on a
-        // table's top is drawn over the table (as a rack's items are), so a ray that meets the item takes the click from it.
+        // The owner's report (#66, 2026-12-06): a table nearer the crosshair took the click from an item standing on its top, from a low angle. The table is
+        // a yielding piece; a model-drawn item on it is a yielding box too, which the table's click gave way to only for a plain picture.
         double east = PickFixture.CentreOf(4), north = PickFixture.CentreOf(3), top = WorldGeometry.TableTop;
         PickShape item;
         if (kind == 2)
         {
             item = PickShape.BoxOf(40, PickSurface.StaticProp, 4, 3, 1, east - 0.2, north - 0.2, top, east + 0.2, north + 0.2, top + 0.3, 2.0);
-            item.Yields = true;
+            item.Yields = true; // as MapRenderer.AddModelBoxes makes a model's box
         }
         else
         {
@@ -552,7 +552,6 @@ public class WorldPickerTests
                 SpriteRect.Of(32, 32, 0, 0).AsItem(0.5, 8), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0);
             item.FacesEye = true;
         }
-        item.OnTop = true; // as MapRenderer (a picture, a model) and EntityLayer (a moved item) mark an item on a table's top
         var world = new PickFixture();
         world.AddPiece(30, RenderKind.Table, 4, 3, 0);
         foreach (PickShape piece in world.Static[(4, 3, 1)].Where(s => s.EntityId == 30))
@@ -571,5 +570,24 @@ public class WorldPickerTests
                     Assert.Equal(40, picker.Pick(ray, exclude: 1).Id);
                 }
         Assert.True(hits > 0, "the item is met from some side");
+    }
+
+    [Fact]
+    public void ANearerModelBoxKeepsTheClickFromAnotherModelBoxOnItsTile()
+    {
+        // Guard for the table rule above: a yielding table gives the click to a model's box, but two model boxes on one tile keep the nearest one.
+        double east = PickFixture.CentreOf(4), north = PickFixture.CentreOf(3);
+        var world = new PickFixture();
+        PickShape near = PickShape.BoxOf(40, PickSurface.StaticProp, 4, 3, 1, east - 0.2, north - 0.2, WorldGeometry.TableTop, east + 0.2, north + 0.2, WorldGeometry.TableTop + 0.3, 2.0);
+        near.Yields = true;
+        PickShape far = PickShape.BoxOf(41, PickSurface.StaticProp, 4, 3, 1, east - 0.2, north + 0.5, WorldGeometry.TableTop, east + 0.2, north + 0.9, WorldGeometry.TableTop + 0.3, 2.0);
+        far.Yields = true;
+        world.AddStatic(far);
+        world.AddStatic(near);
+        // looking south from the north side: the far box (north + 0.5 .. 0.9) is met first, from the south the near one is
+        PickRay fromNorth = PickFixture.RayTo(4, 5, east, north + 0.7, WorldGeometry.TableTop + 0.15);
+        Assert.Equal(41, new WorldPicker(world).Pick(fromNorth, exclude: 1).Id);
+        PickRay fromSouth = PickFixture.RayTo(4, 1, east, north - 0.1, WorldGeometry.TableTop + 0.15);
+        Assert.Equal(40, new WorldPicker(world).Pick(fromSouth, exclude: 1).Id);
     }
 }

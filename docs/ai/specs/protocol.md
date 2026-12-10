@@ -3659,8 +3659,8 @@ Tests: `Protocol/ProtocolV105PlayerInfoTests`, `Integration/PlayerInfoGameplayTe
 
 ## 110. Version 106 (ui-overhaul.md section 10, DV693: the inventory key mode)
 
-The server runs one of two inventory key modes (`ServerConfig.InventoryKeys`, the key `inventory_keys`): the belt hotbar (`belt_hotbar`, the
-default) or tg's bottom-bar slot keys (`slot_keys`). The **Hotbar** message (id 34, section 99) tells the client which: its flags byte gains
+The server runs one of two inventory key modes (`ServerConfig.InventoryKeys`, the key `inventory_keys`): tg's bottom-bar slot keys (`slot_keys`,
+the default) or the belt hotbar (`belt_hotbar`). The **Hotbar** message (id 34, section 99) tells the client which: its flags byte gains
 **bit 2, the slot keys** (`HotbarMessage.SlotKeys`); bits 3-7 stay zero.
 
 ```
@@ -3677,7 +3677,7 @@ default) or tg's bottom-bar slot keys (`slot_keys`). The **Hotbar** message (id 
   screen entry (tg's slot `Click` with the active hand), and an InventoryMove of a stored item to the active hand (the scroll strip's draw).
 
 A client of 105 or earlier is refused, so no client misreads bit 2 or a slot keys' server. The client takes the mode from the last Hotbar
-message (`HotbarModel.SlotKeys`, false before the first: the default mode): only that mode's keys are live (`KeyBindings.SlotKeysLive`), and the
+message (`HotbarModel.SlotKeys`, true before the first: the default mode): only that mode's keys are live (`KeyBindings.SlotKeysLive`), and the
 HUD's bottom row is the ten cells or the six slots (`HudMetrics.BeltHotbar`). The command log records the slot keys as `inventorykeys slot_keys`
 (none for the belt hotbar, as every earlier log ran) and a replay keeps the mode.
 

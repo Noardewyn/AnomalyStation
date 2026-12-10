@@ -1380,11 +1380,11 @@ the belt shown in the inventory like the backpack.
 The owner asked for the change to be optional, for a playtest of both with players. The server chooses (`ServerConfig.InventoryKeys`,
 the key `inventory_keys` or `--inventory-keys`):
 
-- `belt_hotbar` (**the default**, the behaviour before this change): the number keys 1 to 9 and 0 are the belt hotbar's ten cells (1 to 7
+- `belt_hotbar` (the behaviour before this change): the number keys 1 to 9 and 0 are the belt hotbar's ten cells (1 to 7
   the worn belt's contents, 8 and 9 the pockets, 0 the ID slot) with the five press rules and the quick swap (`BeltHotbar`); the bottom row is
   the ten cells between the hands (DV780's together arrangement and the backpack, belt and suit storage slots at the row's ends,
   `hud.storage_slots`, as before); the belt's inventory panel holds only its slots beyond the seven cells.
-- `slot_keys`: everything below in this section: tg's six bottom slots on 1 to 6, the scroll strip, the belt's full panel.
+- `slot_keys` (**the default**): everything below in this section: tg's six bottom slots on 1 to 6, the scroll strip, the belt's full panel.
 
 The server tells the client in the Hotbar message (protocol 106, flag bit 2: protocol.md section 110). Both key sets exist in the keybindings
 and are rebindable; they share their keys (a slot key and hotbar cell N on the same digit) and only the server's mode is live

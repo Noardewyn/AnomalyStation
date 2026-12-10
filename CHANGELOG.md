@@ -9,7 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
-- With an item in hand, the crosshair's prompt and the wheel offer only tg's own lines for it, no longer a generic left or right click.
+- The number keys now default to tg's bottom-bar slots, with hold-and-scroll to draw from the belt and backpack; servers can still choose the belt hotbar.
+- With an item in hand, the crosshair's prompt and the wheel no longer offer a generic left or right click on what you look at; tg's own lines and named actions such as loading a gun stay.
 
 ### Fixed
 

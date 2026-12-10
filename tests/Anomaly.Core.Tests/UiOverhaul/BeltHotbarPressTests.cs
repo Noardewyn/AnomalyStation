@@ -22,6 +22,7 @@ public class BeltHotbarPressTests
     private static Rig Build(ulong seed)
     {
         var r = new AudioRoom(9, 7, seed: seed);
+        InventoryKeys.Of(r.World).Mode = InventoryKeyMode.BeltHotbar; // the belt hotbar's server (the default is the slot keys)
         mob_living_carbon_human alice = r.Join(4, 3, "Alice");
         r.World.AddPhase("hotbar tracking", _ => BeltHotbar.Track(alice)); // the server's command phase (ServerHost.TrackHotbars)
         r.Step(Second);

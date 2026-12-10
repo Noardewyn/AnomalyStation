@@ -25,8 +25,9 @@ public partial class client
     public virtual async DmTask __gvb_toggle_stat_panel(DmList structured_args = null)
     {
         //Flip it
-        prefs.write_preference(GLOB.preference_entries[typeof(datum_preference_toggle_statpanel)] as datum_preference, Dm.truthy(prefs.read_preference(typeof(datum_preference_toggle_statpanel))) ? FALSE : TRUE);
-        set_stat_panel();
+        // DEVIATION(DV1313): flips what the player sees, and needs_stat_panel does not keep it open, so the close button closes it for admins too
+        prefs.write_preference(GLOB.preference_entries[typeof(datum_preference_toggle_statpanel)] as datum_preference, dm_stat_panel_shown ? FALSE : TRUE);
+        dm_stat_panel_shown = Dm.truthy(prefs.read_preference(typeof(datum_preference_toggle_statpanel)));
         await DmTask.CompletedTask;
     }
 

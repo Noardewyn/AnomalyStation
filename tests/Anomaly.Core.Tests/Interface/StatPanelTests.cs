@@ -137,9 +137,13 @@ public class StatPanelTests
         r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
         Assert.True(c.dm_stat_panel_shown);
 
-        // an admin always needs it
+        // admin rights open it, as in tg; DV1313: the toggle (the window's close button) still closes it, and opens it again
         r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
         MakeAdmin(r, bob);
+        Assert.True(c.dm_stat_panel_shown);
+        r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
+        Assert.False(c.dm_stat_panel_shown);
+        r.In(() => Waiting.NoSleep(c.__gvb_toggle_stat_panel()));
         Assert.True(c.dm_stat_panel_shown);
         r.AssertNoRuntimes();
     }

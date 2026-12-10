@@ -36,6 +36,12 @@ fixes one removes its line.
 - Persistence (A8): round one's shots need tg's photo customization dialog answered (a camera click asks first). Round two's
   shots need the round to end before the reboot: the showroom has no escape shuttle, and there is no dev command for tg's End
   Round admin verb yet (the persistence gameplay test sets force_ending itself).
+- The personalities (A6): the Personality tab works in the real client (the random picks, the count, the trash button, a
+  click on a card). The Character Setup window's background is see-through there (the lobby's buttons show behind the "You
+  are..." line) and the "N / max" count is faint grey text with no visible box. A new character's random picks can hold two
+  clashing personalities (Compassionate and Misanthropic): tg's inverted `is_incompatible` test, kept on purpose.
+- Persistence (A8): the photo clicked into a picture frame draws as a black square in the frame, not the photographed scene.
+  Needs a look: the picture's PNG, or the frame's overlay.
 - Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.

@@ -802,8 +802,16 @@ public partial class EntityLayer : Node3D
         }
         if (e.InModel)
         {
-            appearance = _insetLooks.WithoutIcon(appearance);
+            appearance = e.InTank ? _insetLooks.Blank(appearance) : _insetLooks.WithoutIcon(appearance);
             tables = _insetLooks;
+            if (e.InTank && _insets.TryGetValue(e.Entity.VisHost, out List<Entry> tank))
+            {
+                foreach (Entry inset in tank)
+                {
+                    if (Inset(inset, appearance, out TableRef withInset))
+                        appearance = withInset;
+                }
+            }
         }
         bool lying = PostureBits.IsLying(pose.Posture);
         // The type's own look (WorldLooks, the dev menu's world things): standing or flat, its size, its move. A thing of the floor's layers lies flat
@@ -991,7 +999,7 @@ public partial class EntityLayer : Node3D
         }
         ApplyThrow(e, picture, lying, now);
         ApplyLunge(e, picture, lying, scale, now);
-        if (!pointArrow)
+        if (!pointArrow && !e.InTank) // (the tank's picture has each helper's chain drawn into it already)
             ApplyAnimation(e, picture, lying, item, scale, hasRoot ? root : null);
         ApplyHit(e, now);
         UpdateParticles(e, tables, appearance, ground + new Vector3(0, (float)(e.Billboard.Rect.Bottom + e.Billboard.Rect.Top) / 2f, 0));
@@ -1171,18 +1179,29 @@ public partial class EntityLayer : Node3D
 
     // DV921: the cryo occupant visual of a cell drawn as a model is a billboard of its own at the model's occupant point, at the mob scale: tg's
     // 22-pixel lift onto the sprite's floor is the point's height, and its chain's bob (22 <-> 24 while the cell is on) lifts it from there.
-    private bool UpdateOccupant(Entry e, Vector3 feet, Vector3 eye, double now)
+    // DV1440: an aquarium drawn as a model: its fish and props are tg's picture of the tank's inside (the helpers drawn into one picture, each where its chain
+    // swims it now, Inset), shown by its first helper standing at the tank's point and turned to the eye; the others draw nothing.
+    private bool UpdateOccupant(Entry e, Vector3 feet, float scale, Vector3 eye, double now)
     {
         if (_hideOwn && new Vector2(eye.X - feet.X, eye.Z - feet.Z).Length() < OccupantEyeClearance)
+            return false;
+        e.InTank = IsPath(e.Entity.TypePath, AquariumVisualType);
+        if (e.InTank && (!_insets.TryGetValue(e.Entity.VisHost, out List<Entry> tank) || tank.Min(i => i.Entity.Id) != e.Entity.Id))
             return false;
         EntityState state = e.Entity.State;
         e.Node.Position = feet;
         e.Node.Rotation = Vector3.Zero;
         e.VisualFlat = false;
-        e.VisualScale = WorldScale.MobScale;
+        e.VisualScale = scale;
+        e.HostTrim = e.InTank ? 0 : null; // the tank's picture stands on its frame's bottom row, as tg's sprite on the tank's, not on its lowest drawn pixel
         e.InModel = true;
         if (!UpdateVisual(e, new RenderPose(state.X, state.Y, state.Z, state.Dir, 0, 0), feet, now, false, 0, 0))
             return false;
+        if (e.InTank)
+        {
+            e.Billboard.Position = Vector3.Zero;
+            return true;
+        }
         double bob = 0;
         if (e.Entity.Animation != null && _tables.TryGetAppearance(state.Appearance, out AppearanceEntry root)
             && AnimationPlayback.TryEvaluate(e.Entity.Animation, _renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, AnimatedBase.Of(root), out AnimatedLook moved, 255))
@@ -1262,9 +1281,10 @@ public partial class EntityLayer : Node3D
             long host = v.VisHost;
             if (IsVisualHelper(v.TypePath))
             {
-                // drawn into its host's picture (FindInsets); a host drawn as a model has no picture: the cryo cell's patient stands at its model's point
-                e.Node.Visible = host != 0 && map != null && !_entries.ContainsKey(host) && map.TryOccupantPoint(host, out Vector3 feet)
-                    && UpdateOccupant(e, feet, eye, now);
+                // drawn into its host's picture (FindInsets); a host drawn as a model has no picture: the cryo cell's patient stands at its model's point,
+                // an aquarium's fish and props are drawn together in its tank (UpdateOccupant)
+                e.Node.Visible = host != 0 && map != null && !_entries.ContainsKey(host) && map.TryOccupantPoint(host, out Vector3 feet, out float scale)
+                    && UpdateOccupant(e, feet, scale, eye, now);
                 continue;
             }
             // DV900: in the echolocation's view tg's colour matrix turns every private image on the game planes black (the view draws
@@ -2651,6 +2671,7 @@ public partial class EntityLayer : Node3D
         public float VisualScale = 1f; // its host's scale (VisualAnchor)
         public int? HostTrim; // a data HUD image: its mob's dropped rows (Billboard.BottomTrim), so it keeps its rows in the mob's cell
         public bool InModel; // a visual helper drawn on its own in its host's model (UpdateOccupant), without its own icon
+        public bool InTank; // an aquarium's first helper drawn in its tank's model: the picture of every helper in it (UpdateOccupant)
         public long AbsorbedBy; // the static thing whose model draws this visual as its overlay (MapRenderer.TryAbsorbVisual), else 0
         public bool VisualFlat; // on a wall decal's face, not turned to the viewer
         public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade)

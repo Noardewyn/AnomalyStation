@@ -1235,10 +1235,8 @@ Gaps KT1 (D339), `food_and_drinks/restaurant/`. Meanwhile tg's sprites.
 ## Recreation
 Gaps RC1 (D339): the holodeck, the arcades, the slot machines, the roulette and the trading card game. The arcade cabinet, the slot
 machine and the computers (the holodeck console) have their models already. Meanwhile tg's sprites.
-- **The roulette table** (`machinery/roulette_machine.dm`, `icons/obj/machines/roulette.dmi` `idle`, `rolling`, `open`, the
-  `flick_up` and `flick_down` flicks, the number and colour overlays of its last spin): a green felt table with a sunken wheel that
-  rises on its piston to spin; the winning number lit on its rim. Its prize beacon (`icons/obj/machines/floor.dmi` `floor_beacon`) is a
-  small floor beacon.
+- **The roulette's prize beacon** (`machinery/roulette_machine.dm`, `icons/obj/machines/floor.dmi` `floor_beacon`): a small floor
+  beacon. The roulette table has its model; its wheel does not rise on tg's `flick_up` yet.
 - **The trading card holder** (`items/tcg/tcg_machines.dm`, `icons/obj/toys/tcgmisc.dmi` `card_holder_inactive`,
   `card_holder_active`, the red team's kind): a low floor plinth with a card slot that lights when a card is in.
 - **The summon hologram** (`tcg_machines.dm`, `icons/obj/toys/tcgsummons.dmi` `hologram`, with the card's own summon sprite on it): a
@@ -1349,12 +1347,6 @@ Gaps FI2 (D339), `fishing/fishing_rod.dm`, `fishing_equipment.dm`, `bait.dm`, `f
 ## Aquariums
 Gaps FI3 (D339), `fishing/aquarium/`, `gloves/special.dm`, `boxes/fishing_boxes.dm` (the tanks' states in `icons/obj/aquarium/tanks.dmi`,
 the kits' in `supplies.dmi`). Meanwhile tg's sprites, with the fish drawn into the tank's picture.
-- **The aquarium** (`aquarium_base`, with `aquarium_glass_water`, `_glass_air`, `_glass_water_broken`, `_glass_air_broken`,
-  `_glass_cracks`, `aquarium_borders`, `aquarium_panel`): a waist-high glass tank on a metal stand with a lid, the water inside, a
-  control panel that opens on the side; the fish and props swim and stand inside, behind the glass (the model needs an inner volume
-  the fish visuals are drawn in, and a cracked-glass state).
-- **The bioelectricity generator** (`bioelec_base` and its glass, borders and panel states): the aquarium with copper coils and
-  electrodes around the tank.
 - **The fish tank** (`fish_tank`, `fish_tank_water`, `fish_tank_air`, `fish_tank_borders`, `fish_tank_panel`, `_panel_open`;
   the bluespace tank `fish_tank_bluespace` and its states): a carriable rectangular plastic tank with a handle, the bluespace one
   smaller with a blue glow.
@@ -1395,9 +1387,8 @@ The null rod's forms (leftovers LO11, `jobs/job_types/chaplain/chaplain_nullrod.
 
 ## The off-station shuttles' fittings
 What the whiteship and the emergency catalogue's odd shuttles bring (`shuttle/misc/`), drawn as tg's 2D sprites until their models exist:
-- **Navigation gigabeacon** (`spaceship_navigation_beacon.dm`, `icons/obj/machines/navigation_beacon.dmi` `beacon_active`,
-  `beacon_locked`, folded `beacon_folded`): a waist-high beacon machine with its locked and active lights, and the folded case a
-  player carries and deploys.
+- **Folded navigation gigabeacon** (`spaceship_navigation_beacon.dm`, `icons/obj/machines/navigation_beacon.dmi` `beacon_folded`):
+  the folded case a player carries and deploys. The deployed beacon has its model.
 - **Shuttle remote** (`shuttle_remote.dm`, `icons/obj/devices/remote.dmi` `shuttleremote`): the handheld remote that sends a
   linked shuttle home or away.
 - **Wabbajack statue and altars** (`special.dm:30`, `icons/obj/machines/magic_emitter.dmi` `wabbajack_statue` with its open-eyed

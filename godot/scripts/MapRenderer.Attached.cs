@@ -250,10 +250,11 @@ public partial class MapRenderer
     }
 
     /// <summary>Where the model of the static thing <paramref name="entityId"/> shows the one inside it (its <see cref="AttachPoints.Occupant"/> point, the
-    /// cryo cell's patient's feet) in the world; false when it has no model or the model no such point.</summary>
-    public bool TryOccupantPoint(long entityId, out Vector3 feet)
+    /// cryo cell's patient's feet) in the world and the scale it is drawn at; false when it has no model or the model no such point.</summary>
+    public bool TryOccupantPoint(long entityId, out Vector3 feet, out float scale)
     {
         feet = default;
+        scale = 1f;
         if (_models == null || !_records.TryGetValue(entityId, out StaticRecord record) || record.Model == null)
             return false;
         foreach (AttachPoint p in _models.AttachPointsOf(record.Model))
@@ -263,6 +264,7 @@ public partial class MapRenderer
             Vector3 origin = record.ModelOrigin + record.CarryOffset;
             System.Numerics.Vector3 at = AttachPoints.Placed(p, new System.Numerics.Vector3(origin.X, origin.Y, origin.Z), record.ModelYaw).Position;
             feet = new Vector3(at.X, at.Y, at.Z);
+            scale = record.Model.OccupantScale;
             return true;
         }
         return false;

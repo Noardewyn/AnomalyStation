@@ -56,6 +56,7 @@ public sealed class VisInsets : IAppearanceSource
         {
             _made.Clear(); // a copy is never reused once forgotten: the next one has a new reference, so no cache holds a stale picture
             _bare.Clear();
+            _blank.Clear();
             _entries.Clear();
         }
         AppearanceEntry moved = visual.WithOverlays(_ => true);
@@ -94,6 +95,7 @@ public sealed class VisInsets : IAppearanceSource
         {
             _made.Clear();
             _bare.Clear();
+            _blank.Clear();
             _entries.Clear();
         }
         AppearanceEntry copy = entry.WithOverlays(_ => true);
@@ -105,6 +107,30 @@ public sealed class VisInsets : IAppearanceSource
     }
 
     private readonly Dictionary<TableRef, TableRef> _bare = new();
+
+    /// <summary>
+    /// An empty picture in <paramref name="look"/>'s place (its dir, plane and layer; no icon, overlays, offsets or transform): the ground an aquarium drawn as a
+    /// model draws its fish and props into (<see cref="With"/>), as tg draws them into the tank's sprite; <paramref name="look"/> itself while it is unknown.
+    /// </summary>
+    public TableRef Blank(TableRef look)
+    {
+        if (_blank.TryGetValue(look, out TableRef known))
+            return known;
+        if (!TryGetAppearance(look, out AppearanceEntry entry))
+            return look;
+        if (_entries.Count >= MaxCopies)
+        {
+            _made.Clear();
+            _bare.Clear();
+            _blank.Clear();
+            _entries.Clear();
+        }
+        var blank = new TableRef(unchecked(Base + (uint)Interlocked.Increment(ref _count)), true);
+        _entries[blank] = new AppearanceEntry { Dir = entry.Dir, Plane = entry.Plane, Layer = entry.Layer };
+        return _blank[look] = blank;
+    }
+
+    private readonly Dictionary<TableRef, TableRef> _blank = new();
 
     public bool TryGetAppearance(TableRef reference, out AppearanceEntry entry)
         => _entries.TryGetValue(reference, out entry) || _inner.TryGetAppearance(reference, out entry);

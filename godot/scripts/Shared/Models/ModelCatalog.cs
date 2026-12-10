@@ -326,6 +326,12 @@ public sealed class ModelEntry
     /// </summary>
     public AttachPoint[] AttachPoints = Array.Empty<AttachPoint>();
 
+    /// <summary>
+    /// The scale tg's pictures shown at the model's <see cref="AttachPoints.Occupant"/> point are drawn at (the catalog's <c>occupantScale</c>): the mob scale for
+    /// the cryo cell's patient; an aquarium's fish and props at the size that puts tg's swimming zone inside the tank's water.
+    /// </summary>
+    public float OccupantScale = WorldScale.MobScale;
+
     /// <summary>DV1030: where the things this machine makes fly out and their sound (<c>output</c>, read by the server too); null: the default.</summary>
     public Anomaly.Core.Motion.MachineOutput Output;
 
@@ -659,6 +665,8 @@ public sealed class ModelCatalog
             }
             if (e.TryGetProperty("offset", out JsonElement offset))
                 entry.Offset = new System.Numerics.Vector3(offset[0].GetSingle(), offset[1].GetSingle(), offset[2].GetSingle());
+            if (e.TryGetProperty("occupantScale", out JsonElement occupantScale))
+                entry.OccupantScale = occupantScale.GetSingle();
             if (e.TryGetProperty("span", out JsonElement span))
                 (entry.SpanWidth, entry.SpanHeight) = (span[0].GetInt32(), span[1].GetInt32());
             if (e.TryGetProperty("turn", out JsonElement turn))

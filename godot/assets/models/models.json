@@ -15345,6 +15345,106 @@
       }
     },
     {
+      // spaceship_navigation_beacon.dm: beacon_active or beacon_locked, its front lamp lit green or red by the state (two frames: it blinks)
+      "id": "navigation_gigabeacon",
+      "icons": ["icons/obj/machines/navigation_beacon.dmi"],
+      "states": ["beacon_active", "beacon_locked"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/transport_wave/navigation_gigabeacon.glb", "node": "Signal housing"},
+        "Anchor foot": {"file": "machines/transport_wave/navigation_gigabeacon.glb", "node": "Anchor foot"},
+        "Mounting stem": {"file": "machines/transport_wave/navigation_gigabeacon.glb", "node": "Mounting stem"},
+        "Antenna collar": {"file": "machines/transport_wave/navigation_gigabeacon.glb", "node": "Antenna collar"},
+        "Receiver aerial": {"file": "machines/transport_wave/navigation_gigabeacon.glb", "node": "Receiver aerial"},
+        "beacon_active lamp": {"file": "machines/transport_wave/navigation_gigabeacon.glb", "node": "beacon_active lamp", "states": ["beacon_active"]},
+        "beacon_locked lamp": {"file": "machines/transport_wave/navigation_gigabeacon.glb", "node": "beacon_locked lamp", "states": ["beacon_locked"]}
+      }
+    },
+    {
+      // roulette_machine.dm: idle, rolling (with its flick_up and flick_down) and open (the top welded off: no wheel). The betting display shows
+      // the machine's own picture there (live), so tg's last-spin digits and colour ring overlays and the spinning random_numbers appear on it
+      "id": "roulette_table",
+      "icons": ["icons/obj/machines/roulette.dmi"],
+      "states": ["idle", "rolling", "flick_up", "flick_down", "open"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/service_wave/roulette_table.glb", "node": "Walnut drum"},
+        "Betting display": {"file": "machines/service_wave/roulette_table.glb", "node": "Betting display"},
+        "Number wheel": {"file": "machines/service_wave/roulette_table.glb", "node": "Number wheel", "states": ["idle", "rolling", "flick_up", "flick_down"]},
+        "Wheel lift": {"file": "machines/service_wave/roulette_table.glb", "node": "Wheel lift", "states": ["idle", "rolling", "flick_up", "flick_down"]}
+      }
+    },
+    {
+      // aquarium.dm /obj/structure/aquarium: the glass by tg's aquarium_glass_water or _glass_air overlay (broken: their _broken states and the cracks), the water by
+      // _glass_water, the open control panel by aquarium_panel; the fish and props are tg's picture of the tank's inside at the occupant point, at the
+      // scale that puts tg's swimming zone (aquarium.dm: pixels 2-31 across, 10-28 up) in the water (EntityLayer.UpdateOccupant)
+      "id": "aquarium",
+      "icons": ["icons/obj/aquarium/tanks.dmi"],
+      "states": ["aquarium_base", "aquarium_map"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "attachPoints": [{"name": "occupant", "at": [0.0, 0.063, 0.0], "normal": [0.0, 1.0, 0.0]}],
+      "occupantScale": 0.667,
+      "parts": {
+        "model": {"file": "machines/service_wave/aquarium.glb", "node": "Tank pedestal"},
+        "Tank bottom rail": {"file": "machines/service_wave/aquarium.glb", "node": "Tank bottom rail"},
+        "Upper perimeter aquarium": {"file": "machines/service_wave/aquarium.glb", "node": "Upper perimeter aquarium"},
+        "aquarium upright 0": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium upright 0"},
+        "aquarium upright 1": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium upright 1"},
+        "aquarium upright 2": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium upright 2"},
+        "aquarium upright 3": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium upright 3"},
+        "aquarium glass": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium glass", "overlays": ["aquarium_glass_water", "aquarium_glass_air"]},
+        "aquarium water": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium water", "overlays": ["aquarium_glass_water"]},
+        "aquarium broken glass": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium broken glass", "overlays": ["aquarium_glass_water_broken", "aquarium_glass_air_broken"]},
+        "aquarium fractures": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium fractures", "overlays": ["aquarium_glass_cracks"]},
+        "aquarium service hatch": {"file": "machines/service_wave/aquarium.glb", "node": "aquarium service hatch", "overlays": ["aquarium_panel"]}
+      }
+    },
+    {
+      // aquarium_upgrades.dm /obj/structure/aquarium/bioelec_gen, the aquarium with its electrodes and collector windings: the glass by tg's bioelec_glass_water or _glass_air overlay (broken: their _broken states and the cracks), the water by
+      // _glass_water, the open control panel by bioelec_panel; the fish and props are tg's picture of the tank's inside at the occupant point, at the
+      // scale that puts tg's swimming zone (aquarium.dm: pixels 2-31 across, 10-28 up) in the water (EntityLayer.UpdateOccupant)
+      "id": "bioelectricity_generator",
+      "icons": ["icons/obj/aquarium/tanks.dmi"],
+      "states": ["bioelec_base", "bioelec_map"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "attachPoints": [{"name": "occupant", "at": [0.0, 0.063, 0.0], "normal": [0.0, 1.0, 0.0]}],
+      "occupantScale": 0.667,
+      "parts": {
+        "model": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Generator pedestal"},
+        "Tank bottom rail.001": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Tank bottom rail.001"},
+        "Upper perimeter bioelec": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Upper perimeter bioelec"},
+        "bioelec upright 0": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec upright 0"},
+        "bioelec upright 1": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec upright 1"},
+        "bioelec upright 2": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec upright 2"},
+        "bioelec upright 3": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec upright 3"},
+        "Electrode 0": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Electrode 0"},
+        "Electrode 1": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Electrode 1"},
+        "Collector winding 0 0": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Collector winding 0 0"},
+        "Collector winding 0 1": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Collector winding 0 1"},
+        "Collector winding 0 2": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Collector winding 0 2"},
+        "Collector winding 1 0": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Collector winding 1 0"},
+        "Collector winding 1 1": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Collector winding 1 1"},
+        "Collector winding 1 2": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "Collector winding 1 2"},
+        "bioelec glass": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec glass", "overlays": ["bioelec_glass_water", "bioelec_glass_air"]},
+        "bioelec water": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec water", "overlays": ["bioelec_glass_water"]},
+        "bioelec broken glass": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec broken glass", "overlays": ["bioelec_glass_water_broken", "bioelec_glass_air_broken"]},
+        "bioelec fractures": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec fractures", "overlays": ["bioelec_glass_cracks"]},
+        "bioelec service hatch": {"file": "machines/science_wave/bioelectricity_generator.glb", "node": "bioelec service hatch", "overlays": ["bioelec_panel"]}
+      }
+    },
+    {
       "id": "titanium_airlock",
       "icons": ["icons/obj/doors/airlocks/shuttle/shuttle.dmi"],
       "states": [],

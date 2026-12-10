@@ -308,7 +308,7 @@ public partial class GameScene
             // (the select tool's is fainter: what is selected has its own mark, and the mouse's is not to be taken for it)
             bool faint = _editorTool == EditorTool.Select && !_editorPasting;
             _highlight.Strength = faint ? 0.45f : 1f;
-            PickShape around = thing ? _editorShape : previewed;
+            PickShape around = thing ? EditorWholeShape(_editorShape) : previewed;
             _highlight.Show(shown, around, camera.GlobalTransform.Basis, App.NowSeconds);
             // and a thin frame around it: the slab alone is lost on a thing as thin as a cable, and on a bright floor
             HoverHighlight.BoxOf(shown, around, camera.GlobalTransform.Basis, camera.GlobalPosition.Y, out Vector3 size, out Vector3 centre, out Basis turn);
@@ -1299,6 +1299,36 @@ public partial class GameScene
         bool wall = TurfStyle.Classify(MapEdits.TurfOf(_editor.Document[on.X, on.Y, on.Z])) == TurfKind.Closed;
         return new PickHit(wall ? PickSurface.Wall : PickSurface.Floor, TargetKind.Turf, 0, on.X, on.Y, on.Z, along, point.X, -point.Z, y - TileSpace.WorldY(z), 1, 1);
     }
+
+    // The box around every piece of the thing a shape is one piece of (a model's parts, a door's panels): the mouse marks the thing, not the piece
+    // the ray met. A picture stays its own shape, and so does a thing with a picture among its pieces.
+    private PickShape EditorWholeShape(PickShape shape)
+    {
+        if (shape == null || shape.Kind != PickShapeKind.Box)
+            return shape;
+        var key = (shape.EntityId, shape.TileX, shape.TileY, shape.TileZ, _editor.Feed.Tick);
+        if (key == _editorWholeKey)
+            return _editorWhole;
+        _editorWholeKey = key;
+        _editorWholeShapes.Clear();
+        _map.CollectStatic(shape.TileX, shape.TileY, shape.TileZ, _editorWholeShapes);
+        _entities.CollectPickShapes(_editorWholeShapes, 0);
+        PickShape whole = shape;
+        foreach (PickShape piece in _editorWholeShapes)
+        {
+            if (piece.EntityId != shape.EntityId || piece == shape)
+                continue;
+            if (piece.Kind != PickShapeKind.Box)
+                return _editorWhole = shape;
+            whole = PickShape.BoxOf(shape.EntityId, shape.Surface, shape.TileX, shape.TileY, shape.TileZ, Math.Min(whole.MinEast, piece.MinEast), Math.Min(whole.MinNorth, piece.MinNorth),
+                Math.Min(whole.MinUp, piece.MinUp), Math.Max(whole.MaxEast, piece.MaxEast), Math.Max(whole.MaxNorth, piece.MaxNorth), Math.Max(whole.MaxUp, piece.MaxUp), shape.WallHeight);
+        }
+        return _editorWhole = whole;
+    }
+
+    private (long, int, int, int, long) _editorWholeKey;
+    private PickShape _editorWhole;
+    private readonly List<PickShape> _editorWholeShapes = new();
 
     private void EditorPick(in PickRay ray)
     {

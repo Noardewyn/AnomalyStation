@@ -1645,9 +1645,9 @@ public partial class datum_status_effect_spotlight_light_divine : datum_status_e
     }
 }
 
-// tg: code/datums/status_effects/neutral.dm:848
-[DmPath("/datum/status_effect/moodlet_in_area"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_moodlet_in_area : datum_status_effect
+// tg: code/datums/status_effects/neutral.dm:848 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/moodlet_in_area")]
+public partial class datum_status_effect_moodlet_in_area
 {
     public Type moodlet_type; // tg: code/datums/status_effects/neutral.dm:854
     public DmList allowed_areas; // tg: code/datums/status_effects/neutral.dm:856

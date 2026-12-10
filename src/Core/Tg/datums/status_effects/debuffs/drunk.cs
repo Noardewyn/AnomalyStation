@@ -13,8 +13,8 @@ namespace Anomaly.Core.Tg;
 // Gaps RG1 (D333, D339): the whole file. The drunk value that falls by 4% and 0.01 every two seconds; tipsy below 6 and drunk from
 // 6 with the psychotic sound environment and the "drunk" alert, the slurring, the dizziness and confusion, the vomiting, the
 // fearlessness, the blurry eyes, the toxin and brain damage and the blackout. The client draws the dizziness, the blur, the alert
-// and the reverb it already knew. The moodlets are live since gaps MS1; the personalities are owner-deferred, so no
-// one is bibulous or whimsical. The var blocks are generated (D111).
+// and the reverb it already knew. The moodlets are live since gaps MS1, the bibulous's and the whimsical's with
+// the personalities. The var blocks are generated (D111).
 
 /**
  * The drunk status effect.

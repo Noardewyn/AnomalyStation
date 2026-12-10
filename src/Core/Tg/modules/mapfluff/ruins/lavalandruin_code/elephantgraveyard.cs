@@ -116,8 +116,7 @@ public partial class obj_structure_closet_crate_grave : obj_structure_closet_cra
         if (!Dm.truthy(await tool.use_tool(this, user, delay: 1.5f * SECONDS, volume: 40)))
             return ITEM_INTERACT_BLOCKING;
 
-        // HAS_PERSONALITY(user, callous/misanthrope): the personalities, not ported; the morbid mind only
-        bool is_chill_with_robbing = HAS_MIND_TRAIT(user, TRAIT_MORBID);
+        bool is_chill_with_robbing = HAS_MIND_TRAIT(user, TRAIT_MORBID) || Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_callous))) || Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_misanthropic)));
         if (Dm.truthy(opened))
         {
             dug_closed = TRUE;

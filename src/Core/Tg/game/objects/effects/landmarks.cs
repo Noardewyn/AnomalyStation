@@ -299,8 +299,8 @@ public partial class obj_effect_landmark_start_nukeop_elevator : obj_effect_land
 }
 
 // Gaps R2 (D327): the hangover spawn whole, the Hangover and the Employee Birthday station traits' party and hangover debris and the
-// hangover of who joins here (its drunkenness and drugginess since gaps RG1). The personalities are not ported: nobody is teetotal or
-// bibulous.
+// hangover of who joins here (its drunkenness and drugginess since gaps RG1; the teetotaler's and the bibulous's moods since the
+// personalities).
 // tg: code/game/objects/effects/landmarks.dm:514
 public partial class obj_effect_landmark_start_hangover : obj_effect_landmark_start
 {

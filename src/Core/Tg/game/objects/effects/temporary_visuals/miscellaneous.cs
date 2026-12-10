@@ -17,7 +17,7 @@ namespace Anomaly.Core.Tg;
 // gravitational anomaly's detonation); E13: the RCD family's constructing effect (:518); syndicate X2: the decoys (:236-262); gaps R1: the
 // bluespace artillery's splash (:173); gaps B1: the bluespace fissure (:310, the bluespace prophet's streams); gaps OD2: the focus ring (:823, the
 // House Edge's wind-up); gaps MO2: the sonar ping (:613, the MOD active sonar's pings, DV541); the Lavaland fauna: the withering spawn (:720, the despawn
-// of the hivelord's and the legion's minions); the megafauna: the cleaving saw's bleed and its burst (:456-480); the tendrils' loot: the warp cube's flash (:483). The other visuals of the file come with their mechanics.
+// of the hivelord's and the legion's minions); the megafauna: the cleaving saw's bleed and its burst (:456-480); the tendrils' loot: the warp cube's flash (:483); the personalities: the annoyed mark (:444). The other visuals of the file come with their mechanics.
 
 // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:691
 [DmPath("/obj/effect/temp_visual/block")]
@@ -624,6 +624,21 @@ public partial class obj_effect_temp_visual_warp_cube : obj_effect_temp_visual
         }
         else
             return INITIALIZE_HINT_QDEL;
+        return dot;
+    }
+}
+
+// The personalities: the aloof's annoyed mark when touched.
+// tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:444
+public partial class obj_effect_temp_visual_annoyed : obj_effect_temp_visual
+{
+    // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:450
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        pixel_x = rand(-4, 0);
+        pixel_y = rand(8, 12);
+        animate(this, Dm.named("pixel_y", pixel_y + 16), Dm.named("alpha", 0), Dm.named("time", duration));
         return dot;
     }
 }

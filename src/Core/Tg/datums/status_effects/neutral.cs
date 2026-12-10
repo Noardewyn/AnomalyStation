@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // surrender effect, whose alert's click is the emote that M9 translates) and their alerts; the offering and its subtypes (M9 slice F,
 // the give key and the hand items); gaps R3 the in-love effect; gaps H1 the washing effect (the showers) and the hot spring's; gaps RG1 (D339) the soothed throat and
 // headache and the Cherenkov radiation of the drinks, and the tinea luxor's glow; gaps RG3 the eigenstasium wild ride; the gutted corpse of the bitrunning domains; the crusher's
-// damage tally and the spawner waves' heads-up arrow (the Lavaland fauna). The rest of neutral.dm (caltropped, ...) comes
+// damage tally and the spawner waves' heads-up arrow (the Lavaland fauna); the moodlet in an area (the personalities). The rest of neutral.dm (caltropped, ...) comes
 // with its users. The var blocks are generated (D111), but the washing effect's.
 
 // heldup is for the person being aimed at
@@ -1006,5 +1006,68 @@ public partial class datum_status_effect_spotlight_light : datum_status_effect
     {
         SET_PLANE(beam_from_above_a, Dm.num(PLANE_TO_TRUE(beam_from_above_a.plane)), new_turf);
         SET_PLANE(beam_from_above_b, Dm.num(PLANE_TO_TRUE(beam_from_above_b.plane)), new_turf);
+    }
+}
+
+// The personalities: the moodlet while in some areas (the department and slacking personalities).
+// tg: code/datums/status_effects/neutral.dm:848
+public partial class datum_status_effect_moodlet_in_area : datum_status_effect
+{
+    // tg: code/datums/status_effects/neutral.dm:860
+    public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
+    {
+        this.moodlet_type = Dm.arg(__extra, 0) as Type;
+        this.allowed_areas = typecacheof(Dm.arg(__extra, 1)) as DmList;
+        this.special_check = Dm.arg(__extra, 2) as datum_callback;
+        return await base.on_creation(new_owner, __extra);
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:866
+    [DmParams("moodlet_type")]
+    public override object before_remove(params object[] __extra)
+    {
+        object moodlet_type = Dm.arg(__extra, 0);
+        return Dm.num(Dm.eq(moodlet_type, this.moodlet_type));
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:869
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        await DmTask.CompletedTask;
+        if (!Dm.truthy(length(allowed_areas)))
+            return FALSE;
+
+        foreach (datum_status_effect_moodlet_in_area other_effect in Dm.each<datum_status_effect_moodlet_in_area>(owner.status_effects))
+        {
+            if (Dm.eq(other_effect.moodlet_type, moodlet_type))
+                return FALSE;
+        }
+
+        owner.become_area_sensitive(Dm.text("[]_[]", id, moodlet_type));
+        RegisterSignal(owner, COMSIG_ENTER_AREA, nameof(check_area));
+        return TRUE;
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:881
+    public override async DmTask<object> on_remove()
+    {
+        await DmTask.CompletedTask;
+        UnregisterSignal(owner, COMSIG_ENTER_AREA);
+        owner.lose_area_sensitivity(Dm.text("[]_[]", id, moodlet_type));
+        owner.clear_mood_event(Dm.text("[]_[]", id, moodlet_type));
+        return null;
+    }
+
+    // tg: code/datums/status_effects/neutral.dm:886
+    [SignalHandler]
+    public virtual void check_area(datum source = null, area new_area = null)
+    {
+        if (special_check != null && !Dm.truthy(Waiting.NoSleep(special_check.Invoke(owner, new_area))))
+            return;
+
+        if (Dm.truthy(is_type_in_typecache(new_area, allowed_areas)))
+            Waiting.NoSleep(owner.add_mood_event(Dm.text("[]_[]", id, moodlet_type), moodlet_type));
+        else
+            owner.clear_mood_event(Dm.text("[]_[]", id, moodlet_type));
     }
 }

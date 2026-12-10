@@ -31,9 +31,9 @@ public partial class datum_preference
     }
 }
 
-// tg: code/datums/personality/personality_preference.dm:2
-[DmPath("/datum/preference/personality"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_personality : datum_preference
+// tg: code/datums/personality/personality_preference.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/personality")]
+public partial class datum_preference_personality
 {
     // tg: code/datums/personality/personality_preference.dm:2
     public datum_preference_personality()

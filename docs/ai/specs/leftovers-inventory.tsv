@@ -98,7 +98,6 @@ Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4:
 Dm.Deferred	236	code/modules/antagonists/changeling/powers/spiders.dm:22	B	4: antag: spider ghost roles		sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not	src/Core/Tg/modules/antagonists/changeling/powers/spiders.cs:38	
 Dm.Deferred	238	code/modules/antagonists/changeling/powers/transform.dm:161	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon of the flesh ID, its picture in chat (chat icons, the presentation's)	src/Core/Tg/modules/antagonists/changeling/powers/transform.cs:251	B7
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
-Dm.Deferred	245	code/modules/antagonists/nukeop/datums/operative.dm:48	B	3: personalities		on_gain: add_personality(/datum/personality/callous), the personalities (M10+)	src/Core/Tg/modules/antagonists/nukeop/datums/operative.cs:31	
 Dm.Deferred	250	code/modules/power/apc/apc_appearance.dm:50	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:91	
 Dm.Deferred	251	code/modules/power/apc/apc_appearance.dm:52	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the charge light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:94	
 Dm.Deferred	252	code/modules/power/apc/apc_appearance.dm:57	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the equipment light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:100	
@@ -575,13 +574,12 @@ not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `se
 not-translated s74		`__HELPERS/chat_filter.dm:67`, `:79`	B	2: chat word filter config (LoadChatFilter, /regex)				B6
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				B8
-not-translated s77		the personalities (the skills came with gaps SL1, section 221; the moods and the	B	3: the personalities (A6, with the Erratic quirk, not-translated 314); the quirk system and every other quirk are live (A4 and A5, not-translated 313 and 314); the dreams (6 of 7 dream types live), memories, skills and moods are done (A3, 2026-12-10)				
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	3: offstation: away missions (gateway map view); NtOS camera app, advanced camera console live				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
-not-translated s79		the loadout, the personalities' half of the Quirks and Personality page and the 	B	3: the Loadout page (A7) and the Personality half of the Quirks and Personality page (A6); the Quirks half is live (A4, not-translated 313); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
+not-translated s79		the loadout and the game preferences window (every species feature preference is	B	3: the Loadout page (A7); the Quirks and Personality page is live (A4, not-translated 313; A6, 315); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
 not-translated s79		the title screens of the config (SStitle; the default title is drawn) and the lo	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			SStitle; lobby_menu.cs, the sound tool	B9
 not-translated s80		the console's ninja drain and battlecruiser card, the cross-server messages (the	B	4: antag: ninja drain, nukies' battlecruiser card; cross-server messages (C)				
 not-translated s80		the talk logs, the admins' links and the requests manager of the console and the	B	2: admin logs, links and requests manager				B15
@@ -726,21 +724,18 @@ not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props:
 not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships, heretic room, voidwalker; the nukie base and the wizard den are converted)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
 not-translated s148		_nuclear_bomb.dm:600-604; nuclear_authentication_disk.dm:30	B	2: minimap (blips)				B12
-not-translated s148		operative.dm:48	SITE					
 not-translated s148		outfits.dm:19, :44, :101; implants/implant_tacmap.dm	B	2: minimap (tg's tacmap vs D315's own minimap: owner question)				B12
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
 not-translated s150		implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				B12
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
-not-translated s150		fearful.dm:88	B	3: personalities				
 not-translated s150		_sources.dm:43-209	B	4: antag: nightmare (its terrify)				
 not-translated s152		ion.dm:51	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				B16
 not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highlander_datum.dm:99	B	2: minimap (syndicate models' blip), admin highlander				B12
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s154		_onclick/hud/robot.dm:9, :27	SITE					
-not-translated s154		art/statues.dm:416-419, :79, :94	B	3: personalities (sculptors' moods); the glowing eyes are DV12				
-not-translated s157		art/paintings.dm:651-654	B	3: personalities				
+not-translated s154		art/statues.dm:79, :94	C	DV12: the drake's and dragonman's glowing eyes are emissive overlays, not created (the sculptors' moods, :416-419, are live with the personalities)				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
 not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
 not-translated s158		pai/card.dm:92	B	2: admin VV				B16
@@ -788,7 +783,6 @@ not-translated s181		vine_controller.dm:49, :54	B	2: admin VV (vv_get_dropdown)	
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
 not-translated s184		neutral_traits.dm:558, :566, basic/pets/pet_designer.dm	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
-not-translated s184		__DEFINES/mood.dm:109 (landmarks.dm:577, :584)	B	3: personalities				
 not-translated s184		wallets.dm:79, :83	SITE					
 not-translated s186		emergency.dm:245	B	3: round: map rotation and map vote				
 not-translated s185		brain_damage/imaginary_friend.dm:234, :238	SITE					
@@ -798,7 +792,6 @@ not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the 
 not-translated s187		helper_datums/icon_snapshot.dm:14, powers/transform.dm:161, :167, :170	SITE					
 not-translated s187		powers/spiders.dm:22	SITE					
 not-translated s187		powers/expel_worm.dm:28	SITE					
-not-translated s188		revolution_handler.dm:76-79, :106-109	B	3: personalities				
 not-translated s189		alien/adult/queen.dm:25	SITE					
 not-translated s189		alien/adult/adult_update_icons.dm:68, :87, :97	SITE					
 not-translated s189		_onclick/hud/alien.dm:15, :17, alien_larva.dm:7, :12	SITE					
@@ -860,7 +853,6 @@ not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim
 not-translated s223		admin/topic.dm:824 species_cookie	B	2: admin topics (species cookie)				
 not-translated s223		antagonists/pirate/ silverscales, deathmatch/deathmatch_loadouts.dm:779, :885, e	B	4: antag: pirates (silverscales); 2: minigames: deathmatch; 4: experimental cloner				
 not-translated s223		_species.dm:1975	C	DV7: SSgarbage hard deletes not ported				
-not-translated s224		drunk.dm:122, :169	B	3: personalities				
 not-translated s224		alcohol_reagents.dm:1091, :1096	SITE					
 not-translated s224		alcohol_reagents.dm:3457	SITE					
 not-translated s224		game/objects/effects/decals/cleanable/food.dm	B	4: antag: slaughter demon (can_bloodcrawl_in)				
@@ -872,7 +864,6 @@ not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing
 not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game plane animations (presentation)				
 not-translated s226		other_reagents.dm:376	SITE					
 not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
-not-translated s227		datums/personality/ (every file), status_effects/neutral.dm:848-895 (moodlet_in_	B	3: personalities				
 not-translated s227		modules/unit_tests/antag_moodlets.dm	B	4: antag: heretic (test)				
 not-translated s227		modules/antagonists/heretic/ (influences.dm, items/ corrupted organs, crimson cl	B	4: antag: heretic (moods)				
 not-translated s227		modules/antagonists/nightmare/nightmare.dm	B	4: antag: nightmare (moods)				
@@ -1040,7 +1031,6 @@ not-translated s277		`datums/storage/subtypes/pockets.dm:220-235`, `heretic/item
 not-translated s281		`game/objects/items.dm:487-538`	B	2: admin VV		new since the plan: the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the s	`game/objects/items.cs` (not declared)	B17
 not-translated s280		`code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:	C	a seam, BYOND-only or never: C: DV882 (the first-person camera's pitch looks at the levels the client draws)		new since the plan: looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down	`modules/mob/living/living.cs`	
 not-translated s280		`code/modules/mob/living/living.dm:2972`, `:2988`, `:3002`	B	2: admin VV		new since the plan: `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucinati	`modules/mob/living/living.cs`	B17
-not-translated s280		`code/modules/mob/living/status_procs.dm:541`, `:546`, `:551`, `:561`	B	3: personalities		new since the plan: `add_personality`, `add_personalities`, `remove_personality`, `get_parsonality_string`: the personalities	`modules/mob/living/status_procs.cs`	
 not-translated s280		`code/modules/mob/living/carbon/life.dm:145`, `:401`	C	a seam, BYOND-only or never: C: never		new since the plan: the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both o	`modules/mob/living/carbon/life.cs`	
 not-translated s280		`code/__HELPERS/logging/manifest.dm:10`, `code/datums/records/manifest.dm:24`	C	a seam, BYOND-only or never: C: never (the SQL database, translation-rules 13)		new since the plan: `SSblackbox.ReportManifest` and `ReportRoundstartManifest`: the crew manifest's rows in the database's manifest table (c	`__HELPERS/logging/manifest.cs`, `datums/records/manifest.cs`	
 not-translated s282		`code/modules/antagonists/blob/structures/factory.dm:50`	SITE	the register row of a current Dm.Deferred site		new since the plan: `Be_Pulsed`'s spore: a pulsed factory makes no spore (`Dm.Deferred`; the spores, their AI and the `blob_minion` componen	`modules/antagonists/blob/structures/factory.cs`	
@@ -1129,7 +1119,6 @@ not-translated s361		`space_fauna/space_dragon/space_dragon.dm:104`, `:128`	B	2:
 not-translated s361		`vehicles/cars/clowncar.dm:86`, `:316`	B	2: interface: achievements		new since the plan: the clown car's Round and Full and The Best Driver achievements	none	
 not-translated s361		`datums/components/style/style.dm:177`, `:183`	B	3: offstation: lavaland (the style meter's high score, with the style meter)		new since the plan: the style meter's high score	none	
 not-translated s312		`mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410`	B	3: offstation: space ruins		new since the plan: Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' c	(generated)	
-not-translated s313		`CharacterPreferences/PersonalityPage.tsx`, `middleware/personality.dm`	B	3: personalities		new since the plan: the Personality half of the page (its tab shows, greyed)	`PreferencesMenu.cs`	
 not-translated s313		`CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdow	B	3: quirks		new since the plan: the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and l	`PreferencesMenu.cs`	
 not-translated s319		`jungle/mega_arachnid/mega_arachnid.dm:47`	C	DV460: the 2D see-through of a big mob		new since the plan: the mega arachnid's see-through toggle (`/datum/component/seethrough_mob`, inert as for the other big mobs: a client ima	(inert)	
 not-translated s363		`code/modules/client/client_procs.dm:1151-1161`, `tgui-panel/verbs/CommandBar.tsx`: the verbs without a category	B	2: tg's command bar in the chat window (Pull, Examine, Point To without a target, Jump to Mob, Observe; out of the stat panel as in tg's init_verbs)			src/Core/Tg/modules/client/client_procs.cs	B6
@@ -1138,5 +1127,4 @@ Dm.Deferred		code/modules/client/client_procs.dm:953	B	3: character: preferences
 not-translated s363		`code/modules/client/client_procs.dm:953`	SITE	the register row of a current Dm.Deferred site		new since the plan: `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp	`modules/client/client_procs.cs`	
 not-translated s364		`code/datums/keybinding/mob.dm:159`	SITE	the register row of a current Dm.Deferred site		new since the plan: the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1)	`datums/keybinding/mob.cs`	
 not-translated s364		`code/datums/keybinding/client.dm:21`	C	a seam, BYOND-only or never: none		new since the plan: the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page	`datums/keybinding/client.cs`	
-not-translated s314		`code/datums/quirks/negative_quirks/erratic.dm`	B	3: personalities		new since the plan: the Erratic quirk (inert, not offered): it rolls a random personality and its opposite through SSpersonalities, which is	(generated, inert)	
 not-translated s317		`persistence/_persistence.dm:98`	C	a seam, BYOND-only or never: never		new since the plan: `load_poly`: tg's `twitterize` exports Poly's phrases to `data/npc_saves/polytalk.json`, a log nothing reads back, only 	`_persistence.cs`	

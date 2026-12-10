@@ -18997,9 +18997,9 @@ public partial class datum_personality
     public float processes = 0; // tg: code/datums/personality/_personality.dm:36
 }
 
-// tg: code/datums/personality/reaction_generic.dm:2
-[DmPath("/datum/personality/apathetic"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_apathetic : datum_personality
+// tg: code/datums/personality/reaction_generic.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/personality/apathetic")]
+public partial class datum_personality_apathetic
 {
     // tg: code/datums/personality/reaction_generic.dm:2
     public datum_personality_apathetic()
@@ -19018,9 +19018,9 @@ public partial class datum_personality_apathetic : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_generic.dm:17
-[DmPath("/datum/personality/sensitive"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_sensitive : datum_personality
+// tg: code/datums/personality/reaction_generic.dm:17 (the var block of a hand-written class)
+[DmPath("/datum/personality/sensitive")]
+public partial class datum_personality_sensitive
 {
     // tg: code/datums/personality/reaction_generic.dm:17
     public datum_personality_sensitive()
@@ -19039,9 +19039,9 @@ public partial class datum_personality_sensitive : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_generic.dm:32
-[DmPath("/datum/personality/resilient"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_resilient : datum_personality
+// tg: code/datums/personality/reaction_generic.dm:32 (the var block of a hand-written class)
+[DmPath("/datum/personality/resilient")]
+public partial class datum_personality_resilient
 {
     // tg: code/datums/personality/reaction_generic.dm:32
     public datum_personality_resilient()
@@ -19060,9 +19060,9 @@ public partial class datum_personality_resilient : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_generic.dm:47
-[DmPath("/datum/personality/brooding"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_brooding : datum_personality
+// tg: code/datums/personality/reaction_generic.dm:47 (the var block of a hand-written class)
+[DmPath("/datum/personality/brooding")]
+public partial class datum_personality_brooding
 {
     // tg: code/datums/personality/reaction_generic.dm:47
     public datum_personality_brooding()
@@ -19081,9 +19081,9 @@ public partial class datum_personality_brooding : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_generic.dm:62
-[DmPath("/datum/personality/hopeful"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_hopeful : datum_personality
+// tg: code/datums/personality/reaction_generic.dm:62 (the var block of a hand-written class)
+[DmPath("/datum/personality/hopeful")]
+public partial class datum_personality_hopeful
 {
     // tg: code/datums/personality/reaction_generic.dm:62
     public datum_personality_hopeful()
@@ -19102,9 +19102,9 @@ public partial class datum_personality_hopeful : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_generic.dm:77
-[DmPath("/datum/personality/pessimistic"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_pessimistic : datum_personality
+// tg: code/datums/personality/reaction_generic.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/personality/pessimistic")]
+public partial class datum_personality_pessimistic
 {
     // tg: code/datums/personality/reaction_generic.dm:77
     public datum_personality_pessimistic()
@@ -19453,9 +19453,9 @@ public partial class datum_personality_extrovert : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_to_groups.dm:20
-[DmPath("/datum/personality/paranoid"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_paranoid : datum_personality
+// tg: code/datums/personality/reaction_to_groups.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/personality/paranoid")]
+public partial class datum_personality_paranoid
 {
     // tg: code/datums/personality/reaction_to_groups.dm:20
     public datum_personality_paranoid()
@@ -19476,9 +19476,9 @@ public partial class datum_personality_paranoid : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_to_job.dm:2
-[DmPath("/datum/personality/department"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_department : datum_personality
+// tg: code/datums/personality/reaction_to_job.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/personality/department")]
+public partial class datum_personality_department
 {
     public DmList applicable_areas; // tg: code/datums/personality/reaction_to_job.dm:4
 
@@ -19491,7 +19491,7 @@ public partial class datum_personality_department : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_job.dm:25
-[DmPath("/datum/personality/department/analytical"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/department/analytical"), DmGeneratedOnly]
 public partial class datum_personality_department_analytical : datum_personality_department
 {
     // tg: code/datums/personality/reaction_to_job.dm:25
@@ -19512,7 +19512,7 @@ public partial class datum_personality_department_analytical : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_job.dm:36
-[DmPath("/datum/personality/department/impulsive"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/department/impulsive"), DmGeneratedOnly]
 public partial class datum_personality_department_impulsive : datum_personality_department
 {
     // tg: code/datums/personality/reaction_to_job.dm:36
@@ -19532,9 +19532,9 @@ public partial class datum_personality_department_impulsive : datum_personality_
     }
 }
 
-// tg: code/datums/personality/reaction_to_nt.dm:2
-[DmPath("/datum/personality/nt"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_nt : datum_personality
+// tg: code/datums/personality/reaction_to_nt.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/personality/nt")]
+public partial class datum_personality_nt
 {
     public Type mood_event_type; // tg: code/datums/personality/reaction_to_nt.dm:5
 
@@ -19553,7 +19553,7 @@ public partial class datum_personality_nt : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_nt.dm:27
-[DmPath("/datum/personality/nt/loyalist"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/nt/loyalist"), DmGeneratedOnly]
 public partial class datum_personality_nt_loyalist : datum_personality_nt
 {
     // tg: code/datums/personality/reaction_to_nt.dm:27
@@ -19568,7 +19568,7 @@ public partial class datum_personality_nt_loyalist : datum_personality_nt
 }
 
 // tg: code/datums/personality/reaction_to_nt.dm:34
-[DmPath("/datum/personality/nt/disillusioned"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/nt/disillusioned"), DmGeneratedOnly]
 public partial class datum_personality_nt_disillusioned : datum_personality_nt
 {
     // tg: code/datums/personality/reaction_to_nt.dm:34
@@ -19670,9 +19670,9 @@ public partial class datum_personality_misanthropic : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_to_others.dm:34
-[DmPath("/datum/personality/aloof"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_aloof : datum_personality
+// tg: code/datums/personality/reaction_to_others.dm:34 (the var block of a hand-written class)
+[DmPath("/datum/personality/aloof")]
+public partial class datum_personality_aloof
 {
     // tg: code/datums/personality/reaction_to_others.dm:34
     public datum_personality_aloof()
@@ -19699,9 +19699,9 @@ public partial class datum_personality_gambler : datum_personality
     }
 }
 
-// tg: code/datums/personality/reaction_to_recreation.dm:9
-[DmPath("/datum/personality/slacking"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_slacking : datum_personality
+// tg: code/datums/personality/reaction_to_recreation.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/personality/slacking")]
+public partial class datum_personality_slacking
 {
     public DmList slacker_areas; // tg: code/datums/personality/reaction_to_recreation.dm:9
     public Type mood_event_type; // tg: code/datums/personality/reaction_to_recreation.dm:19
@@ -19715,7 +19715,7 @@ public partial class datum_personality_slacking : datum_personality
 }
 
 // tg: code/datums/personality/reaction_to_recreation.dm:40
-[DmPath("/datum/personality/slacking/lazy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/personality/slacking/lazy"), DmGeneratedOnly]
 public partial class datum_personality_slacking_lazy : datum_personality_slacking
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:40
@@ -19736,9 +19736,9 @@ public partial class datum_personality_slacking_lazy : datum_personality_slackin
     }
 }
 
-// tg: code/datums/personality/reaction_to_recreation.dm:48
-[DmPath("/datum/personality/slacking/diligent"), DmGeneratedOnly, DmInert]
-public partial class datum_personality_slacking_diligent : datum_personality_slacking
+// tg: code/datums/personality/reaction_to_recreation.dm:48 (the var block of a hand-written class)
+[DmPath("/datum/personality/slacking/diligent")]
+public partial class datum_personality_slacking_diligent
 {
     // tg: code/datums/personality/reaction_to_recreation.dm:48
     public datum_personality_slacking_diligent()

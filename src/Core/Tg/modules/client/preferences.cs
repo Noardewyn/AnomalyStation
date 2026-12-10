@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // the chat settings) are not translated, so they read their defaults. M10x slice E: the character preview (char_preview,
 // create_character_preview_view, rotate, and the loadout's rotate_dummy, DV210) and the randomization middleware's data and acts.
 // The default keybindings (key_bindings from GLOB.default_hotkeys, get_key_bindings_by_key). The quirks middleware
-// (middleware/quirks.cs) is called where tg loops over its middleware. Not translated: the keybindings middleware (the port's
+// (middleware/quirks.cs) and the personalities' (middleware/personality.cs) are called where tg loops over its middleware. Not translated: the keybindings middleware (the port's
 // client binds the keys on its Controls page) and BYOND membership.
 
 public partial class datum_controller_global_vars
@@ -206,6 +206,7 @@ public partial class datum_preferences : datum
         data["name_to_use"] = names_get_name_to_use();
         data.Add(jobs_get_ui_data(user));
         data.Add(quirks_get_ui_data(user)); // middleware/quirks.cs
+        data.Add(personality_get_ui_data(user)); // middleware/personality.cs
         // DEVIATION(DV210): the loadout middleware's get_ui_data (loadout_menu.dm:94), its preview's Job Clothes checkbox
         data["job_clothes"] = character_preview_view?.show_job_clothes;
 
@@ -238,6 +239,7 @@ public partial class datum_preferences : datum
         constant_data["names"] = names_get_constant_data();
         constant_data["random"] = random_get_constant_data();
         constant_data["quirks"] = quirks_get_constant_data();
+        constant_data["personality"] = personality_get_constant_data();
         data["constant_data"] = constant_data;
 
         // the middleware's get_ui_static_data (preferences.dm:209): the jobs' and the antagonists' (syndicate A3)
@@ -246,6 +248,7 @@ public partial class datum_preferences : datum
             data.Add(jobs_static);
         data.Add(antags_get_ui_static_data(user));
         data.Add(quirks_get_ui_static_data(user));
+        data.Add(personality_get_ui_static_data(user));
         // DEVIATION(DV44): the antagonists middleware's get_ui_assets, its spritesheet's pictures (middleware/antags.cs)
         data["antagonist_icons"] = await antagonist_preview_icons();
         // DEVIATION(DV44): the species middleware's get_ui_assets, its spritesheet's pictures (gaps SP1, middleware/species.cs)
@@ -385,6 +388,10 @@ public partial class datum_preferences : datum
             return await quirks_give_quirk(@params, ui?.user);
         if (Dm.eq(action, "remove_quirk"))
             return await quirks_remove_quirk(@params, ui?.user);
+        if (Dm.eq(action, "handle_personality")) // the personalities' (middleware/personality.cs)
+            return personality_handle_personality(@params, ui?.user);
+        if (Dm.eq(action, "clear_personalities"))
+            return personality_clear_personalities(@params, ui?.user);
 
         if (Dm.eq(action, "randomize_character"))
             return await random_randomize_character();

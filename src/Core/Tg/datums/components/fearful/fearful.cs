@@ -133,8 +133,13 @@ public partial class datum_component_fearful : datum_component
     public virtual object get_fear_multiplier()
     {
         float multiplier = 1;
-        // HAS_PERSONALITY(parent_mob, cowardly / paranoid / brave): x1.25, x1.10, x0.75; the personalities are not ported (M10+, with the
-        // moods), so no mob has one
+        var parent_mob = parent as mob_living;
+        if (Dm.truthy(HAS_PERSONALITY(parent_mob, typeof(datum_personality_cowardly))))
+            multiplier *= 1.25f;
+        if (Dm.truthy(HAS_PERSONALITY(parent_mob, typeof(datum_personality_paranoid))))
+            multiplier *= 1.10f;
+        if (Dm.truthy(HAS_PERSONALITY(parent_mob, typeof(datum_personality_brave))))
+            multiplier *= 0.75f;
         return multiplier;
     }
 

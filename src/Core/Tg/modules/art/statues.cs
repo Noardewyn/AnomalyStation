@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI2 (D326): the statues, the chisel (the service cyborg's), the carving block and the custom statue, whole but one leaf (the
-// chisel shaping a wet concrete floor came with the concrete, the MetaStation leftovers): the sculptors'
-// personality moods (personalities are not ported, as elephantgraveyard.cs). The drake's and dragonman's glowing eyes are emissive
-// overlays (DV12: not created). The var blocks are generated (D111).
+// Silicons SI2 (D326): the statues, the chisel (the service cyborg's), the carving block and the custom statue, whole (the chisel
+// shaping a wet concrete floor came with the concrete, the MetaStation leftovers; the sculptors' personality moods with the
+// personalities). The drake's and dragonman's glowing eyes are emissive overlays (DV12: not created). The var blocks are generated (D111).
 
 /// This controls the delay for the sculpt rock breaking sound
 /// Every 4th iterator while sculpting will emit a sound (rougly every couple of seconds)
@@ -242,7 +241,10 @@ public partial class obj_item_chisel : obj_item
         {
             prepared_block.create_statue();
             user.balloon_alert(user, I18n.T("statue finished"));
-            // HAS_PERSONALITY(user, creative/unimaginative): the sculptors' moods (personalities are not ported)
+            if (Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_creative))))
+                await user.add_mood_event("creative_sculpting", typeof(datum_mood_event_creative_sculpting));
+            if (Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_unimaginative))))
+                await user.add_mood_event("unimaginative_sculpting", typeof(datum_mood_event_unimaginative_sculpting));
         }
         stop_sculpting(silent: !interrupted ? TRUE : FALSE);
     }

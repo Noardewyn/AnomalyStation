@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate N1b, D316) but the leaf of the callous personality (the personalities, M10+). The var block is generated (D111).
+// The whole file (syndicate N1b, D316; the callous personality since the personalities). The var block is generated (D111).
 
 // tg: code/modules/antagonists/nukeop/datums/operative.dm:1
 public partial class datum_antagonist_nukeop : datum_antagonist
@@ -27,8 +27,8 @@ public partial class datum_antagonist_nukeop : datum_antagonist
     {
         await give_alias();
         await forge_objectives();
-        // owner.current.add_personality(/datum/personality/callous): the personalities (status_procs.dm:541) are not translated (M10+)
-        Dm.Deferred("code/modules/antagonists/nukeop/datums/operative.dm:48", "on_gain: add_personality(/datum/personality/callous), the personalities (M10+)");
+        if (owner.current is mob_living living)
+            await living.add_personality(typeof(datum_personality_callous));
         await base.on_gain();
         owner.set_assigned_role(SSjob.get_job_type(job_type) as datum_job);
         await equip_op();

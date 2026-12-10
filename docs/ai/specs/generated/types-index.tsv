@@ -3287,13 +3287,13 @@ proc	/datum/controller/subsystem/processing/newplayer_info	fire	code/controllers
 type	/datum/controller/subsystem/processing/obj	/datum/controller/subsystem/processing	code/controllers/subsystem/processing/obj.dm:2	base	datum_controller_subsystem_processing_obj	1	0
 proc	/datum/controller/subsystem/processing/obj	New	code/controllers/subsystem/processing/obj.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/processing/obj	fire	code/controllers/subsystem/processing/obj.dm:1		yes	full	proc
-type	/datum/controller/subsystem/processing/personalities	/datum/controller/subsystem/processing	code/controllers/subsystem/processing/personality.dm:2	inert	datum_controller_subsystem_processing_personalities	1	0
+type	/datum/controller/subsystem/processing/personalities	/datum/controller/subsystem/processing	code/controllers/subsystem/processing/personality.dm:2	live	datum_controller_subsystem_processing_personalities	1	0
 proc	/datum/controller/subsystem/processing/personalities	New	code/controllers/subsystem/processing/personality.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/processing/personalities	fire	code/controllers/subsystem/processing/personality.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/processing/personalities	Initialize	code/controllers/subsystem/processing/personality.dm:16		yes	full	proc
 proc	/datum/controller/subsystem/processing/personalities	init_personalities	code/controllers/subsystem/processing/personality.dm:21		yes	full	proc root
-proc	/datum/controller/subsystem/processing/personalities	is_incompatible	code/controllers/subsystem/processing/personality.dm:49	personality_types,new_personality_type	no	-	proc root
-proc	/datum/controller/subsystem/processing/personalities	select_random_personalities	code/controllers/subsystem/processing/personality.dm:69	lower_end,upper_end	no	-	proc root
+proc	/datum/controller/subsystem/processing/personalities	is_incompatible	code/controllers/subsystem/processing/personality.dm:49	personality_types,new_personality_type	yes	full	proc root
+proc	/datum/controller/subsystem/processing/personalities	select_random_personalities	code/controllers/subsystem/processing/personality.dm:69	lower_end,upper_end	yes	full	proc root
 type	/datum/controller/subsystem/processing/plumbing	/datum/controller/subsystem/processing	code/controllers/subsystem/processing/plumbing.dm:2	live	datum_controller_subsystem_processing_plumbing	1	0
 proc	/datum/controller/subsystem/processing/plumbing	New	code/controllers/subsystem/processing/plumbing.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/processing/plumbing	fire	code/controllers/subsystem/processing/plumbing.dm:1		yes	full	proc
@@ -5187,7 +5187,7 @@ proc	/datum/mind	remove_addiction_points	code/datums/mind/_mind.dm:482	type,amou
 proc	/datum/mind	set_assigned_role	code/datums/mind/_mind.dm:491	new_role	yes	full	proc root
 proc	/datum/mind	set_holy_role	code/datums/mind/_mind.dm:503	new_holy_role	yes	full	proc root
 proc	/datum/mind	set_assigned_role_with_greeting	code/datums/mind/_mind.dm:521	new_role,incoming_client	yes	full	proc root
-proc	/datum/mind	get_work_areas	code/datums/mind/_mind.dm:541		no	-	proc root
+proc	/datum/mind	get_work_areas	code/datums/mind/_mind.dm:541		yes	full	proc root
 proc	/datum/mind	witnessed_death	code/datums/mind/_mind.dm:551	dead_mob	yes	full	proc root
 proc	/datum/mind	experienced_death	code/datums/mind/_mind.dm:564		yes	full	proc root
 proc	/datum/mind	add_antag_datum	code/datums/mind/antag.dm:2	datum_type_or_instance,team	yes	full	proc root
@@ -13018,12 +13018,12 @@ proc	/datum/status_effect/spotlight_light	on_apply	code/datums/status_effects/ne
 proc	/datum/status_effect/spotlight_light	on_remove	code/datums/status_effects/neutral.dm:825		yes	full	proc
 proc	/datum/status_effect/spotlight_light	on_z_change	code/datums/status_effects/neutral.dm:837	source,old_turf,new_turf,same_z_layer	yes	full	proc root
 type	/datum/status_effect/spotlight_light/divine	/datum/status_effect/spotlight_light	code/datums/status_effects/neutral.dm:843	live	datum_status_effect_spotlight_light_divine	0	0
-type	/datum/status_effect/moodlet_in_area	/datum/status_effect	code/datums/status_effects/neutral.dm:848	inert	datum_status_effect_moodlet_in_area	0	0
-proc	/datum/status_effect/moodlet_in_area	on_creation	code/datums/status_effects/neutral.dm:860	new_owner,moodlet_type,allowed_areas,special_check	no	-	proc
-proc	/datum/status_effect/moodlet_in_area	before_remove	code/datums/status_effects/neutral.dm:866	moodlet_type	no	-	proc
-proc	/datum/status_effect/moodlet_in_area	on_apply	code/datums/status_effects/neutral.dm:869		no	-	proc
-proc	/datum/status_effect/moodlet_in_area	on_remove	code/datums/status_effects/neutral.dm:881		no	-	proc
-proc	/datum/status_effect/moodlet_in_area	check_area	code/datums/status_effects/neutral.dm:886	source,new_area	no	-	proc root
+type	/datum/status_effect/moodlet_in_area	/datum/status_effect	code/datums/status_effects/neutral.dm:848	live	datum_status_effect_moodlet_in_area	1	0
+proc	/datum/status_effect/moodlet_in_area	on_creation	code/datums/status_effects/neutral.dm:860	new_owner,moodlet_type,allowed_areas,special_check	yes	full	proc
+proc	/datum/status_effect/moodlet_in_area	before_remove	code/datums/status_effects/neutral.dm:866	moodlet_type	yes	full	proc
+proc	/datum/status_effect/moodlet_in_area	on_apply	code/datums/status_effects/neutral.dm:869		yes	full	proc
+proc	/datum/status_effect/moodlet_in_area	on_remove	code/datums/status_effects/neutral.dm:881		yes	full	proc
+proc	/datum/status_effect/moodlet_in_area	check_area	code/datums/status_effects/neutral.dm:886	source,new_area	yes	full	proc root
 type	/datum/status_effect/admin_esp	/datum/status_effect	code/datums/status_effects/neutral.dm:898	live	datum_status_effect_admin_esp	1	0
 proc	/datum/status_effect/admin_esp	on_apply	code/datums/status_effects/neutral.dm:906		yes	full	proc
 proc	/datum/status_effect/admin_esp	on_remove	code/datums/status_effects/neutral.dm:912		yes	full	proc
@@ -27637,24 +27637,24 @@ proc	/datum/personality	apply_to_mob	code/datums/personality/_personality.dm:61	
 proc	/datum/personality	remove_from_mob	code/datums/personality/_personality.dm:77	who	yes	full	proc root
 proc	/datum/personality	process	code/datums/personality/_personality.dm:85	seconds_per_tick	yes	full	proc
 proc	/datum/personality	on_tick	code/datums/personality/_personality.dm:99	subject,seconds_per_tick	yes	full	proc root
-type	/datum/personality/apathetic	/datum/personality	code/datums/personality/reaction_generic.dm:2	inert	datum_personality_apathetic	0	0
-proc	/datum/personality/apathetic	apply_to_mob	code/datums/personality/reaction_generic.dm:8	who	no	-	proc
-proc	/datum/personality/apathetic	remove_from_mob	code/datums/personality/reaction_generic.dm:12	who	no	-	proc
-type	/datum/personality/sensitive	/datum/personality	code/datums/personality/reaction_generic.dm:17	inert	datum_personality_sensitive	0	0
-proc	/datum/personality/sensitive	apply_to_mob	code/datums/personality/reaction_generic.dm:23	who	no	-	proc
-proc	/datum/personality/sensitive	remove_from_mob	code/datums/personality/reaction_generic.dm:27	who	no	-	proc
-type	/datum/personality/resilient	/datum/personality	code/datums/personality/reaction_generic.dm:32	inert	datum_personality_resilient	0	0
-proc	/datum/personality/resilient	apply_to_mob	code/datums/personality/reaction_generic.dm:38	who	no	-	proc
-proc	/datum/personality/resilient	remove_from_mob	code/datums/personality/reaction_generic.dm:42	who	no	-	proc
-type	/datum/personality/brooding	/datum/personality	code/datums/personality/reaction_generic.dm:47	inert	datum_personality_brooding	0	0
-proc	/datum/personality/brooding	apply_to_mob	code/datums/personality/reaction_generic.dm:53	who	no	-	proc
-proc	/datum/personality/brooding	remove_from_mob	code/datums/personality/reaction_generic.dm:57	who	no	-	proc
-type	/datum/personality/hopeful	/datum/personality	code/datums/personality/reaction_generic.dm:62	inert	datum_personality_hopeful	0	0
-proc	/datum/personality/hopeful	apply_to_mob	code/datums/personality/reaction_generic.dm:68	who	no	-	proc
-proc	/datum/personality/hopeful	remove_from_mob	code/datums/personality/reaction_generic.dm:72	who	no	-	proc
-type	/datum/personality/pessimistic	/datum/personality	code/datums/personality/reaction_generic.dm:77	inert	datum_personality_pessimistic	0	0
-proc	/datum/personality/pessimistic	apply_to_mob	code/datums/personality/reaction_generic.dm:83	who	no	-	proc
-proc	/datum/personality/pessimistic	remove_from_mob	code/datums/personality/reaction_generic.dm:87	who	no	-	proc
+type	/datum/personality/apathetic	/datum/personality	code/datums/personality/reaction_generic.dm:2	live	datum_personality_apathetic	1	0
+proc	/datum/personality/apathetic	apply_to_mob	code/datums/personality/reaction_generic.dm:8	who	yes	full	proc
+proc	/datum/personality/apathetic	remove_from_mob	code/datums/personality/reaction_generic.dm:12	who	yes	full	proc
+type	/datum/personality/sensitive	/datum/personality	code/datums/personality/reaction_generic.dm:17	live	datum_personality_sensitive	1	0
+proc	/datum/personality/sensitive	apply_to_mob	code/datums/personality/reaction_generic.dm:23	who	yes	full	proc
+proc	/datum/personality/sensitive	remove_from_mob	code/datums/personality/reaction_generic.dm:27	who	yes	full	proc
+type	/datum/personality/resilient	/datum/personality	code/datums/personality/reaction_generic.dm:32	live	datum_personality_resilient	1	0
+proc	/datum/personality/resilient	apply_to_mob	code/datums/personality/reaction_generic.dm:38	who	yes	full	proc
+proc	/datum/personality/resilient	remove_from_mob	code/datums/personality/reaction_generic.dm:42	who	yes	full	proc
+type	/datum/personality/brooding	/datum/personality	code/datums/personality/reaction_generic.dm:47	live	datum_personality_brooding	1	0
+proc	/datum/personality/brooding	apply_to_mob	code/datums/personality/reaction_generic.dm:53	who	yes	full	proc
+proc	/datum/personality/brooding	remove_from_mob	code/datums/personality/reaction_generic.dm:57	who	yes	full	proc
+type	/datum/personality/hopeful	/datum/personality	code/datums/personality/reaction_generic.dm:62	live	datum_personality_hopeful	1	0
+proc	/datum/personality/hopeful	apply_to_mob	code/datums/personality/reaction_generic.dm:68	who	yes	full	proc
+proc	/datum/personality/hopeful	remove_from_mob	code/datums/personality/reaction_generic.dm:72	who	yes	full	proc
+type	/datum/personality/pessimistic	/datum/personality	code/datums/personality/reaction_generic.dm:77	live	datum_personality_pessimistic	1	0
+proc	/datum/personality/pessimistic	apply_to_mob	code/datums/personality/reaction_generic.dm:83	who	yes	full	proc
+proc	/datum/personality/pessimistic	remove_from_mob	code/datums/personality/reaction_generic.dm:87	who	yes	full	proc
 type	/datum/personality/whimsical	/datum/personality	code/datums/personality/reaction_generic.dm:92	live	datum_personality_whimsical	0	0
 type	/datum/personality/snob	/datum/personality	code/datums/personality/reaction_generic.dm:98	live	datum_personality_snob	0	0
 type	/datum/personality/animal_friend	/datum/personality	code/datums/personality/reaction_to_animals.dm:2	live	datum_personality_animal_friend	0	0
@@ -27671,40 +27671,40 @@ type	/datum/personality/teetotal	/datum/personality	code/datums/personality/reac
 type	/datum/personality/bibulous	/datum/personality	code/datums/personality/reaction_to_food.dm:25	live	datum_personality_bibulous	0	0
 type	/datum/personality/introvert	/datum/personality	code/datums/personality/reaction_to_groups.dm:2	live	datum_personality_introvert	0	0
 type	/datum/personality/extrovert	/datum/personality	code/datums/personality/reaction_to_groups.dm:11	live	datum_personality_extrovert	0	0
-type	/datum/personality/paranoid	/datum/personality	code/datums/personality/reaction_to_groups.dm:20	inert	datum_personality_paranoid	0	0
-proc	/datum/personality/paranoid	remove_from_mob	code/datums/personality/reaction_to_groups.dm:28	who	no	-	proc
-proc	/datum/personality/paranoid	on_tick	code/datums/personality/reaction_to_groups.dm:32	subject,seconds_per_tick	no	-	proc
-proc	/datum/personality/paranoid	is_dangerous_mob	code/datums/personality/reaction_to_groups.dm:49	subject,target	no	-	proc root
-type	/datum/personality/department	/datum/personality	code/datums/personality/reaction_to_job.dm:2	inert	datum_personality_department	0	0
-proc	/datum/personality/department	apply_to_mob	code/datums/personality/reaction_to_job.dm:6	who	no	-	proc
-proc	/datum/personality/department	remove_from_mob	code/datums/personality/reaction_to_job.dm:12	who	no	-	proc
-proc	/datum/personality/department	update_effect	code/datums/personality/reaction_to_job.dm:18	source	no	-	proc root
-type	/datum/personality/department/analytical	/datum/personality/department	code/datums/personality/reaction_to_job.dm:25	inert	datum_personality_department_analytical	0	0
-type	/datum/personality/department/impulsive	/datum/personality/department	code/datums/personality/reaction_to_job.dm:36	inert	datum_personality_department_impulsive	0	0
-type	/datum/personality/nt	/datum/personality	code/datums/personality/reaction_to_nt.dm:2	inert	datum_personality_nt	0	0
-proc	/datum/personality/nt	can_see_nt_propaganda	code/datums/personality/reaction_to_nt.dm:7	subject	no	-	proc root
-proc	/datum/personality/nt	on_tick	code/datums/personality/reaction_to_nt.dm:16	subject,seconds_per_tick	no	-	proc
-proc	/datum/personality/nt	remove_from_mob	code/datums/personality/reaction_to_nt.dm:22	who	no	-	proc
-type	/datum/personality/nt/loyalist	/datum/personality/nt	code/datums/personality/reaction_to_nt.dm:27	inert	datum_personality_nt_loyalist	0	0
-type	/datum/personality/nt/disillusioned	/datum/personality/nt	code/datums/personality/reaction_to_nt.dm:34	inert	datum_personality_nt_disillusioned	0	0
+type	/datum/personality/paranoid	/datum/personality	code/datums/personality/reaction_to_groups.dm:20	live	datum_personality_paranoid	1	0
+proc	/datum/personality/paranoid	remove_from_mob	code/datums/personality/reaction_to_groups.dm:28	who	yes	full	proc
+proc	/datum/personality/paranoid	on_tick	code/datums/personality/reaction_to_groups.dm:32	subject,seconds_per_tick	yes	full	proc
+proc	/datum/personality/paranoid	is_dangerous_mob	code/datums/personality/reaction_to_groups.dm:49	subject,target	yes	full	proc root
+type	/datum/personality/department	/datum/personality	code/datums/personality/reaction_to_job.dm:2	live	datum_personality_department	1	0
+proc	/datum/personality/department	apply_to_mob	code/datums/personality/reaction_to_job.dm:6	who	yes	full	proc
+proc	/datum/personality/department	remove_from_mob	code/datums/personality/reaction_to_job.dm:12	who	yes	full	proc
+proc	/datum/personality/department	update_effect	code/datums/personality/reaction_to_job.dm:18	source	yes	full	proc root
+type	/datum/personality/department/analytical	/datum/personality/department	code/datums/personality/reaction_to_job.dm:25	live	datum_personality_department_analytical	0	0
+type	/datum/personality/department/impulsive	/datum/personality/department	code/datums/personality/reaction_to_job.dm:36	live	datum_personality_department_impulsive	0	0
+type	/datum/personality/nt	/datum/personality	code/datums/personality/reaction_to_nt.dm:2	live	datum_personality_nt	1	0
+proc	/datum/personality/nt	can_see_nt_propaganda	code/datums/personality/reaction_to_nt.dm:7	subject	yes	full	proc root
+proc	/datum/personality/nt	on_tick	code/datums/personality/reaction_to_nt.dm:16	subject,seconds_per_tick	yes	full	proc
+proc	/datum/personality/nt	remove_from_mob	code/datums/personality/reaction_to_nt.dm:22	who	yes	full	proc
+type	/datum/personality/nt/loyalist	/datum/personality/nt	code/datums/personality/reaction_to_nt.dm:27	live	datum_personality_nt_loyalist	0	0
+type	/datum/personality/nt/disillusioned	/datum/personality/nt	code/datums/personality/reaction_to_nt.dm:34	live	datum_personality_nt_disillusioned	0	0
 type	/datum/personality/callous	/datum/personality	code/datums/personality/reaction_to_others.dm:2	live	datum_personality_callous	0	0
 type	/datum/personality/compassionate	/datum/personality	code/datums/personality/reaction_to_others.dm:10	live	datum_personality_compassionate	0	0
 type	/datum/personality/empathetic	/datum/personality	code/datums/personality/reaction_to_others.dm:18	live	datum_personality_empathetic	0	0
 type	/datum/personality/misanthropic	/datum/personality	code/datums/personality/reaction_to_others.dm:26	live	datum_personality_misanthropic	0	0
-type	/datum/personality/aloof	/datum/personality	code/datums/personality/reaction_to_others.dm:34	inert	datum_personality_aloof	0	0
-proc	/datum/personality/aloof	apply_to_mob	code/datums/personality/reaction_to_others.dm:40	who	no	-	proc
-proc	/datum/personality/aloof	remove_from_mob	code/datums/personality/reaction_to_others.dm:44	who	no	-	proc
-proc	/datum/personality/aloof	uncomfortable_touch	code/datums/personality/reaction_to_others.dm:49	source	no	-	proc root
+type	/datum/personality/aloof	/datum/personality	code/datums/personality/reaction_to_others.dm:34	live	datum_personality_aloof	1	0
+proc	/datum/personality/aloof	apply_to_mob	code/datums/personality/reaction_to_others.dm:40	who	yes	full	proc
+proc	/datum/personality/aloof	remove_from_mob	code/datums/personality/reaction_to_others.dm:44	who	yes	full	proc
+proc	/datum/personality/aloof	uncomfortable_touch	code/datums/personality/reaction_to_others.dm:49	source	yes	full	proc root
 type	/datum/personality/gambler	/datum/personality	code/datums/personality/reaction_to_recreation.dm:2	live	datum_personality_gambler	0	0
-type	/datum/personality/slacking	/datum/personality	code/datums/personality/reaction_to_recreation.dm:9	inert	datum_personality_slacking	0	0
-proc	/datum/personality/slacking	apply_to_mob	code/datums/personality/reaction_to_recreation.dm:21	who	no	-	proc
-proc	/datum/personality/slacking	remove_from_mob	code/datums/personality/reaction_to_recreation.dm:25	who	no	-	proc
-proc	/datum/personality/slacking	is_slacking	code/datums/personality/reaction_to_recreation.dm:30	who,new_area	no	-	proc root
-type	/datum/personality/slacking/lazy	/datum/personality/slacking	code/datums/personality/reaction_to_recreation.dm:40	inert	datum_personality_slacking_lazy	0	0
-type	/datum/personality/slacking/diligent	/datum/personality/slacking	code/datums/personality/reaction_to_recreation.dm:48	inert	datum_personality_slacking_diligent	0	0
-proc	/datum/personality/slacking/diligent	apply_to_mob	code/datums/personality/reaction_to_recreation.dm:56	who	no	-	proc
-proc	/datum/personality/slacking/diligent	remove_from_mob	code/datums/personality/reaction_to_recreation.dm:62	who	no	-	proc
-proc	/datum/personality/slacking/diligent	update_effect	code/datums/personality/reaction_to_recreation.dm:68	source	no	-	proc root
+type	/datum/personality/slacking	/datum/personality	code/datums/personality/reaction_to_recreation.dm:9	live	datum_personality_slacking	1	0
+proc	/datum/personality/slacking	apply_to_mob	code/datums/personality/reaction_to_recreation.dm:21	who	yes	full	proc
+proc	/datum/personality/slacking	remove_from_mob	code/datums/personality/reaction_to_recreation.dm:25	who	yes	full	proc
+proc	/datum/personality/slacking	is_slacking	code/datums/personality/reaction_to_recreation.dm:30	who,new_area	yes	full	proc root
+type	/datum/personality/slacking/lazy	/datum/personality/slacking	code/datums/personality/reaction_to_recreation.dm:40	live	datum_personality_slacking_lazy	0	0
+type	/datum/personality/slacking/diligent	/datum/personality/slacking	code/datums/personality/reaction_to_recreation.dm:48	live	datum_personality_slacking_diligent	1	0
+proc	/datum/personality/slacking/diligent	apply_to_mob	code/datums/personality/reaction_to_recreation.dm:56	who	yes	full	proc
+proc	/datum/personality/slacking/diligent	remove_from_mob	code/datums/personality/reaction_to_recreation.dm:62	who	yes	full	proc
+proc	/datum/personality/slacking/diligent	update_effect	code/datums/personality/reaction_to_recreation.dm:68	source	yes	full	proc root
 type	/datum/personality/industrious	/datum/personality	code/datums/personality/reaction_to_recreation.dm:75	live	datum_personality_industrious	0	0
 type	/datum/personality/athletic	/datum/personality	code/datums/personality/reaction_to_recreation.dm:82	live	datum_personality_athletic	0	0
 type	/datum/personality/erudite	/datum/personality	code/datums/personality/reaction_to_recreation.dm:90	live	datum_personality_erudite	0	0
@@ -27733,12 +27733,12 @@ proc	/datum/preference	should_show_on_page	code/modules/client/preferences/_pref
 proc	/datum/preference	highest_priority_job_is	code/modules/client/preferences/_preference.dm:375	preferences,job_type_or_types	yes	full	proc root
 proc	/datum/preference	get_spritesheet_key	code/modules/client/preferences/assets.dm:34	value	no	-	proc root
 proc	/datum/preference	included_in_randomization_flags	code/modules/client/preferences/middleware/random.dm:77	randomize_flags	yes	full	proc root
-type	/datum/preference/personality	/datum/preference	code/datums/personality/personality_preference.dm:2	inert	datum_preference_personality	0	0
-proc	/datum/preference/personality	apply_to_human	code/datums/personality/personality_preference.dm:8	target,value,preferences	no	-	proc
-proc	/datum/preference/personality	is_valid	code/datums/personality/personality_preference.dm:17	value,preferences	no	-	proc
-proc	/datum/preference/personality	deserialize	code/datums/personality/personality_preference.dm:20	input,preferences	no	-	proc
-proc	/datum/preference/personality	create_default_value	code/datums/personality/personality_preference.dm:40		no	-	proc
-proc	/datum/preference/personality	create_random_value	code/datums/personality/personality_preference.dm:43	preferences	no	-	proc
+type	/datum/preference/personality	/datum/preference	code/datums/personality/personality_preference.dm:2	live	datum_preference_personality	1	0
+proc	/datum/preference/personality	apply_to_human	code/datums/personality/personality_preference.dm:8	target,value,preferences	yes	full	proc
+proc	/datum/preference/personality	is_valid	code/datums/personality/personality_preference.dm:17	value,preferences	yes	full	proc
+proc	/datum/preference/personality	deserialize	code/datums/personality/personality_preference.dm:20	input,preferences	yes	full	proc
+proc	/datum/preference/personality	create_default_value	code/datums/personality/personality_preference.dm:40		yes	full	proc
+proc	/datum/preference/personality	create_random_value	code/datums/personality/personality_preference.dm:43	preferences	yes	full	proc
 type	/datum/preference/choiced	/datum/preference	code/modules/client/preferences/_preference.dm:386	base	datum_preference_choiced	1	0
 proc	/datum/preference/choiced	get_choices	code/modules/client/preferences/_preference.dm:401		yes	full	proc root
 proc	/datum/preference/choiced	get_choices_serialized	code/modules/client/preferences/_preference.dm:412		yes	full	proc root
@@ -29485,13 +29485,13 @@ proc	/datum/quirk/cursed	on_death	code/datums/quirks/negative_quirks/cursed.dm:2
 type	/datum/quirk/depression	/datum/quirk	code/datums/quirks/negative_quirks/depression.dm:2	live	datum_quirk_depression	1	0
 proc	/datum/quirk/depression	process	code/datums/quirks/negative_quirks/depression.dm:14	seconds_per_tick	yes	full	proc
 proc	/datum/quirk/depression	remove	code/datums/quirks/negative_quirks/depression.dm:20		yes	full	proc
-type	/datum/quirk/erratic	/datum/quirk	code/datums/quirks/negative_quirks/erratic.dm:2	inert	datum_quirk_erratic	0	0
-proc	/datum/quirk/erratic	add	code/datums/quirks/negative_quirks/erratic.dm:20	client_source	no	-	proc
-proc	/datum/quirk/erratic	remove	code/datums/quirks/negative_quirks/erratic.dm:24		no	-	proc
-proc	/datum/quirk/erratic	process	code/datums/quirks/negative_quirks/erratic.dm:29	seconds_per_tick	no	-	proc
-proc	/datum/quirk/erratic	randomize_personalities	code/datums/quirks/negative_quirks/erratic.dm:38		no	-	proc root
-proc	/datum/quirk/erratic	replace_personalities	code/datums/quirks/negative_quirks/erratic.dm:53	new_personalities	no	-	proc root
-proc	/datum/quirk/erratic	announce_personality_change	code/datums/quirks/negative_quirks/erratic.dm:57		no	-	proc root
+type	/datum/quirk/erratic	/datum/quirk	code/datums/quirks/negative_quirks/erratic.dm:2	live	datum_quirk_erratic	1	0
+proc	/datum/quirk/erratic	add	code/datums/quirks/negative_quirks/erratic.dm:20	client_source	yes	full	proc
+proc	/datum/quirk/erratic	remove	code/datums/quirks/negative_quirks/erratic.dm:24		yes	full	proc
+proc	/datum/quirk/erratic	process	code/datums/quirks/negative_quirks/erratic.dm:29	seconds_per_tick	yes	full	proc
+proc	/datum/quirk/erratic	randomize_personalities	code/datums/quirks/negative_quirks/erratic.dm:38		yes	full	proc root
+proc	/datum/quirk/erratic	replace_personalities	code/datums/quirks/negative_quirks/erratic.dm:53	new_personalities	yes	full	proc root
+proc	/datum/quirk/erratic	announce_personality_change	code/datums/quirks/negative_quirks/erratic.dm:57		yes	full	proc root
 type	/datum/quirk/frail	/datum/quirk	code/datums/quirks/negative_quirks/frail.dm:2	live	datum_quirk_frail	0	0
 type	/datum/quirk/glass_jaw	/datum/quirk	code/datums/quirks/negative_quirks/glass_jaw.dm:2	live	datum_quirk_glass_jaw	1	0
 proc	/datum/quirk/glass_jaw	New	code/datums/quirks/negative_quirks/glass_jaw.dm:15		yes	full	proc
@@ -94665,8 +94665,8 @@ type	/obj/effect/temp_visual/impact_effect/ink_spit	/obj/effect/temp_visual/impa
 type	/obj/effect/temp_visual/impact_effect/blood_worm_spit	/obj/effect/temp_visual/impact_effect	code/modules/antagonists/blood_worm/actions/spit_blood.dm:257	live	obj_effect_temp_visual_impact_effect_blood_worm_spit	0	0
 type	/obj/effect/temp_visual/heart	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:433	live	obj_effect_temp_visual_heart	1	0
 proc	/obj/effect/temp_visual/heart	Initialize	code/game/objects/effects/temporary_visuals/miscellaneous.dm:438	mapload	yes	full	proc
-type	/obj/effect/temp_visual/annoyed	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:445	inert	obj_effect_temp_visual_annoyed	0	0
-proc	/obj/effect/temp_visual/annoyed	Initialize	code/game/objects/effects/temporary_visuals/miscellaneous.dm:450	mapload	no	-	proc
+type	/obj/effect/temp_visual/annoyed	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:445	live	obj_effect_temp_visual_annoyed	1	0
+proc	/obj/effect/temp_visual/annoyed	Initialize	code/game/objects/effects/temporary_visuals/miscellaneous.dm:450	mapload	yes	full	proc
 type	/obj/effect/temp_visual/bleed	/obj/effect/temp_visual	code/game/objects/effects/temporary_visuals/miscellaneous.dm:457	live	obj_effect_temp_visual_bleed	1	0
 proc	/obj/effect/temp_visual/bleed	Initialize	code/game/objects/effects/temporary_visuals/miscellaneous.dm:463	mapload,size_calc_target	yes	full	proc
 type	/obj/effect/temp_visual/bleed/explode	/obj/effect/temp_visual/bleed	code/game/objects/effects/temporary_visuals/miscellaneous.dm:478	live	obj_effect_temp_visual_bleed_explode	0	0

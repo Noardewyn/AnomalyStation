@@ -642,7 +642,7 @@ public partial class datum_controller_subsystem_processing_newplayer_info : datu
 }
 
 // tg: code/controllers/subsystem/processing/personality.dm:2 (the var block of a hand-written class)
-[DmPath("/datum/controller/subsystem/processing/personalities"), DmInert]
+[DmPath("/datum/controller/subsystem/processing/personalities")]
 public partial class datum_controller_subsystem_processing_personalities
 {
     public DmList personalities_by_type; // tg: code/controllers/subsystem/processing/personality.dm:8

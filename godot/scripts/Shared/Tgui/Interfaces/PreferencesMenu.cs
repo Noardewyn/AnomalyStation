@@ -25,8 +25,9 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // diet, perks, the preview and the lore) and CharacterControls' species button, which hides the gender for a species without sexes;
 // the lizard's and the felinid's feature names (species_features.tsx).
 // The Quirks half of the Quirks and Personality page (CharacterPreferences/QuirksPage.tsx: the positive quirks' count, the balance, the
-// available and current quirk lists with their search, and the customization popups of the quirks' own preferences).
-// Not translated (not-translated.md 79): the other pages (loadout, personality) and the game preferences window.
+// available and current quirk lists with their search, and the customization popups of the quirks' own preferences); its Personality
+// half (CharacterPreferences/PersonalityPage.tsx: the selected personalities, their maximum, the search and the cards).
+// Not translated (not-translated.md 79): the loadout page and the game preferences window.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class PreferencesMenu
@@ -879,16 +880,170 @@ public static class PreferencesMenu
 
     // ---- QuirksPage.tsx ----
 
-    // QuirkPersonalityPage: the Quirks and Personality buttons over the page they pick (the personalities are not ported yet)
+    // QuirkPersonalityPage: the Quirks and Personality buttons over the page they pick (contentPage in useState, the quirks first)
     private static UiNode QuirkPersonalityPage(TguiContext c)
-        => new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Stack).With(
-                new UiNode(UiKind.StackItem) { Key = "quirks", Grow = 1 }.With(new UiNode(UiKind.Button) { Text = "Quirks", Selected = true, Fluid = true, TextAlign = "center", FontSize = "14px" }),
-                new UiNode(UiKind.StackItem) { Key = "personality", Grow = 1 }.With(new UiNode(UiKind.Button)
+    {
+        string contentPage = c.UseState("contentPage", "quirks");
+        UiNode Tab(string key, string text) => new UiNode(UiKind.StackItem) { Key = key, Grow = 1 }.With(new UiNode(UiKind.Button)
+        {
+            Text = text, Selected = contentPage == key, Fluid = true, TextAlign = "center", FontSize = "14px",
+            OnClick = () => c.SetState("contentPage", key),
+        });
+        return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Stack).With(Tab("quirks", "Quirks"), Tab("personality", "Personality"))),
+            contentPage == "personality"
+                ? new UiNode(UiKind.StackItem) { Key = "personalityPage", Grow = 1 }.With(PersonalityPage(c))
+                : new UiNode(UiKind.StackItem) { Key = "quirkPage", Grow = 1 }.With(QuirkPage(c)));
+    }
+
+    // ---- PersonalityPage.tsx ----
+
+    // PersonalityPage: the sentence naming the selected personalities, their count against the maximum, the trash button that clears
+    // them, the search, and the personalities' cards, the selected first, then by name. A click on a card selects or deselects it
+    // (handle_personality); the server checks the maximum again (its incompatibility check never refuses, a tg bug kept in
+    // SSpersonalities.is_incompatible), so the page's own check is what keeps two clashing personalities apart.
+    private static UiNode PersonalityPage(TguiContext c)
+    {
+        UiValue serverData = c.Data.Get("constant_data")?.Get("personality");
+        if (serverData == null)
+            return null;
+        List<UiValue> personalities = serverData.Arr("personalities").ToList();
+        UiValue incompatibilities = serverData.Get("personality_incompatibilities");
+        List<string> selected = c.Data.Arr("selected_personalities").Select(v => v.AsStr()).ToList();
+        double maxPersonalities = c.Data.Num("max_personalities", 0);
+
+        string searchQuery = c.UseState("personalitySearch", "");
+        Func<UiValue, bool> personalitySearch = TguiFormat.CreateSearch<UiValue>(searchQuery, p =>
+            p.Str("name") + p.Str("description") + p.Str("pos_gameplay_description") + p.Str("neg_gameplay_description") + p.Str("neut_gameplay_description"));
+        var filtered = personalities.Where(personalitySearch).ToList();
+        // sortPersonalities: the selected first, then by name
+        filtered.Sort((a, b) =>
+        {
+            bool aSelected = selected.Contains(a.Str("path")), bSelected = selected.Contains(b.Str("path"));
+            if (aSelected && !bSelected)
+                return -1;
+            if (!aSelected && bSelected)
+                return 1;
+            return string.CompareOrdinal(a.Str("name"), b.Str("name")) < 0 ? -1 : 1;
+        });
+
+        string NameOf(string path) => personalities.FirstOrDefault(p => p.Str("path") == path)?.Str("name");
+
+        // isIncompatible: the name of a selected personality one of this personality's groups excludes, else null
+        string IsIncompatible(UiValue personality)
+        {
+            foreach (UiValue group in personality.Arr("groups"))
+                foreach (string selectedPath in selected)
                 {
-                    Text = "Personality", Fluid = true, TextAlign = "center", FontSize = "14px", Disabled = true, Tooltip = "Not ported yet",
-                }))),
-            new UiNode(UiKind.StackItem) { Key = "quirkPage", Grow = 1 }.With(QuirkPage(c)));
+                    if (selectedPath == personality.Str("path"))
+                        continue;
+                    if (incompatibilities.Arr(group.AsStr()).Any(v => v.AsStr() == selectedPath) == true)
+                        return NameOf(selectedPath) ?? "an unknown personality";
+                }
+            return null;
+        }
+
+        // isDisabled: at the maximum, every personality not selected is disabled. tg's check also disables them when the maximum is
+        // unlimited (-1), which would stop a second pick; here an unlimited maximum disables none.
+        bool IsDisabled(UiValue personality)
+        {
+            if (maxPersonalities == -1 || selected.Count < maxPersonalities)
+                return false;
+            return !selected.Contains(personality.Str("path"));
+        }
+
+        // getAllSelectedPersonalitiesString: "You are A, B and C." in name order
+        string AllSelected()
+        {
+            var names = personalities.Where(p => selected.Contains(p.Str("path"))).Select(p => p.Str("name")).ToList();
+            if (names.Count == 0)
+                return "You have no personality.";
+            names.Sort(string.CompareOrdinal);
+            var final = new System.Text.StringBuilder();
+            for (int i = 0; i < names.Count; i++)
+            {
+                final.Append(names[i]);
+                if (i < names.Count - 1 && names.Count > 2)
+                    final.Append(", ");
+                if (i == names.Count - 2)
+                {
+                    if (final[^1] != ' ')
+                        final.Append(' ');
+                    final.Append("and ");
+                }
+            }
+            return $"You are {final}.";
+        }
+
+        int selectedCount = selected.Count;
+        var header = new UiNode(UiKind.Stack) { Fill = true, Align = "center" }.With(
+            new UiNode(UiKind.StackItem) { Key = "selected", Grow = 1 }.With(new UiNode(UiKind.Box)
+            {
+                Text = AllSelected(), Bold = true, FontSize = "20px", TextAlign = "center", Wrap = true,
+            }),
+            new UiNode(UiKind.StackItem) { Key = "count", Width = "120px" }.With(new UiNode(UiKind.Box)
+            {
+                Background = "white", Color = "black", Bold = true, FontSize = "20px", TextAlign = "center",
+                Text = $"{selectedCount} / {(maxPersonalities == -1 ? "∞" : TguiFormat.JsNumber(maxPersonalities))}",
+            }),
+            new UiNode(UiKind.StackItem) { Key = "clear" }.With(new UiNode(UiKind.Button)
+            {
+                Color = "red", Icon = "trash", Disabled = selectedCount == 0,
+                OnClick = () => c.Act("clear_personalities"),
+            }));
+
+        var grid = new UiNode(UiKind.Stack) { Key = "grid", Wrap = true };
+        foreach (UiValue personality in filtered)
+        {
+            string path = personality.Str("path");
+            grid.With(new UiNode(UiKind.StackItem) { Key = "personality:" + personality.Str("name"), Width = "32.9%" }.With(PersonalityButton(
+                personality, selected.Contains(path), IsIncompatible(personality), IsDisabled(personality),
+                () => c.Act("handle_personality", ("personality_type", path)))));
+        }
+
+        return new UiNode(UiKind.Section) { Key = "personalities", Fill = true }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "header", Height = "50px" }.With(header),
+            new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
+            {
+                Key = "personalitySearch", Tooltip = "Search...", Fluid = true, TextValue = searchQuery, OnInput = v => c.SetState("personalitySearch", v),
+            }),
+            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "cards", Fill = true, Scrollable = true }.With(grid))));
+    }
+
+    // PersonalityButton: the personality's 180 px card, its name over its description and its good (green), bad (red) and neutral
+    // (yellow) effects; getButtonColors colours its background and border by its state, and an invalid or disabled card says why in
+    // its tooltip and takes no click (tg leaves its onClick undefined rather than disabling the button, so the colours stay).
+    private static UiNode PersonalityButton(UiValue personality, bool selected, string invalid, bool disabled, Action onClick)
+    {
+        (string background, string border, string tooltip) = invalid != null
+            ? ("rgba(64, 34, 34, 0.5)", "darkred", $"You cannot select this personality with {invalid}.")
+            : disabled ? ("rgba(64, 64, 64, 0.5)", "#666666", "You are at the maximum number of personalities.")
+            : selected ? ("rgba(34, 64, 34, 0.5)", "#008000", null) // the border's CSS green, not tgui's
+            : ("rgba(34, 34, 34, 0.5)", "#444444", (string)null);
+        bool isDisabled = disabled || invalid != null;
+
+        var content = new UiNode(UiKind.Stack) { Vertical = true, Justify = "center" }.With(
+            new UiNode(UiKind.StackItem) { Key = "name" }.With(new UiNode(UiKind.Box)
+            {
+                Text = personality.Str("name"), Bold = true, FontSize = "16px", TextAlign = "center", Wrap = true,
+            }),
+            new UiNode(UiKind.StackItem) { Key = "description" }.With(new UiNode(UiKind.Box) { Text = personality.Str("description"), Color = "#999999", Wrap = true }));
+        void Effect(string key, string field, string color, string mark)
+        {
+            string text = personality.Str(field);
+            if (!string.IsNullOrEmpty(text))
+                content.With(new UiNode(UiKind.StackItem) { Key = key }.With(new UiNode(UiKind.Box) { Text = $"{mark} {text}", Color = color, Wrap = true }));
+        }
+        Effect("positive", "pos_gameplay_description", "green", "+");
+        Effect("negative", "neg_gameplay_description", "red", "-");
+        Effect("neutral", "neut_gameplay_description", "yellow", "±");
+
+        return new UiNode(UiKind.Button)
+        {
+            Key = "card", Fluid = true, Height = "180px", Background = background, StrokeColor = border, Tooltip = tooltip,
+            OnClick = isDisabled ? null : onClick,
+        }.With(content);
+    }
 
     // QuirkPage: the quirks sorted by value then name; the balance starts at minus the default balance and adds each selected quirk's
     // value. tg locks the lists for 200 ms after a click (withQuirkDebounce); the kit redraws a window only on new data or state, so

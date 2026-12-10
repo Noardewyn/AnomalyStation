@@ -2021,9 +2021,9 @@ public partial class obj_effect_temp_visual_heart
     }
 }
 
-// tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:445
-[DmPath("/obj/effect/temp_visual/annoyed"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_annoyed : obj_effect_temp_visual
+// tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:445 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/annoyed")]
+public partial class obj_effect_temp_visual_annoyed
 {
     // tg: code/game/objects/effects/temporary_visuals/miscellaneous.dm:445
     public obj_effect_temp_visual_annoyed()

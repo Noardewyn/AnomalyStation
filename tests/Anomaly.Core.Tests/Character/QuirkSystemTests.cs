@@ -48,7 +48,7 @@ public class QuirkSystemTests
             Assert.Equal(4f, Dm.num(SSquirks.hardcore_quirks[typeof(datum_quirk_mute)]));
             Assert.False(Dm.@in(typeof(datum_quirk_clumsy), SSquirks.hardcore_quirks)); // no hardcore value
             // a quirk whose own procs are not ported (still inert) is not offered
-            Assert.False(Dm.@in("Erratic", quirks)); // it waits for the personalities
+            Assert.True(Dm.@in("Erratic", quirks));
             Assert.False(Dm.@in(typeof(datum_quirk_item_quirk), SSquirks.quirk_prototypes)); // abstract
 
             // positive first, then negative, then neutral (cmp_quirk_asc)
@@ -81,8 +81,8 @@ public class QuirkSystemTests
         Assert.True(feed.Any("You feel your IQ sink"));
         // a second copy is refused
         Assert.Equal(FALSE, Dm.num(Add(r, bob, typeof(datum_quirk_clumsy))));
-        // a quirk that is not offered is refused
-        Assert.Equal(FALSE, Dm.num(Add(r, bob, typeof(datum_quirk_erratic))));
+        // a quirk type that is not offered (the abstract item quirk, which has no name) is refused
+        Assert.Equal(FALSE, Dm.num(Add(r, bob, typeof(datum_quirk_item_quirk))));
 
         r.In(() =>
         {

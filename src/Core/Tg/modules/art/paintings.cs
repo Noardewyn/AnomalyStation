@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI4d (D326): the whole file but the framers' personality moods; the patronage's payment came with the economy (gaps P4a).
+// Silicons SI4d (D326): the whole file (the framers' personality moods with the personalities); the patronage's payment came with the economy (gaps P4a).
 // A finished painting's picture is the PNG tg writes (rust-g's dmi_create_png through the file seam); the client gets it as
 // a runtime resource (protocol 79). The var blocks are generated.
 
@@ -749,7 +749,10 @@ public partial class obj_structure_sign_painting : obj_structure_sign
             to_chat(user, span_notice(I18n.T("You frame [].", current_canvas)));
             add_art_element();
             update_appearance();
-            // HAS_PERSONALITY(user, creative/unimaginative): the framers' moods (personalities are not ported)
+            if (Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_creative))))
+                await user.add_mood_event("creative_framing", typeof(datum_mood_event_creative_framing));
+            if (Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_unimaginative))))
+                await user.add_mood_event("unimaginative_framing", typeof(datum_mood_event_unimaginative_framing));
             return TRUE;
         }
         return FALSE;

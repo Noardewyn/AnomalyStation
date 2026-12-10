@@ -98,7 +98,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A3 | The stale rows and the portable-now items (done) | 22 | 0.5 d |
 | A4 | Quirks: the system, the page, the neutral and positive quirks (done) | 9 | 1 d |
 | A5 | Quirks: the negative quirks and their preferences (done) | 12 | 1.5 d |
-| A6 | Personalities | 9 | 0.5 d |
+| A6 | Personalities (done) | 9 | 0.5 d |
 | A7 | The loadout and the character page's last preferences | 1 | 1 d |
 | A8 | Persistence between rounds (done) | 30 | 1.5 d |
 | A9 | The map rotation and the map vote (after A8, Q2) | 4 | 0.5 d |
@@ -293,3 +293,20 @@ without a client, the alcoholic's remove without `..()`. Tests: `NegativeQuirkTe
 and the gameplay tests `NegativeQuirksGameplayTests` (a paraplegic picked on the page with a positive quirk starts in a
 wheelchair; a surgeon's bronchial dilatation takes the inflammation off an asthmatic's windpipe) (seeds 18460-18461). Open:
 whether GunSight's spread cone should show Stormtrooper Aim's spread (our rework of the guns' sight, not tg).
+
+**A6 (done, 2026-12-10).** Ported: `datums/personality/` whole (the 17 personalities: the mood power and length ones change the
+mood modifiers, the paranoid counts the people in view, the loyalist and the disillusioned see the company's signs, the aloof
+dislikes a helping hand with the annoyed mark, the department and slacking ones get their moodlets in their areas, with the moodlet
+in an area status effect and the mind's work areas), SSpersonalities' incompatibility check and random pick, the preference
+(a new character gets random personalities, as tg's), the middleware and the Personality half of the Quirks and Personality page
+(the sentence naming the picks, the count against the maximum, the trash button, the search, the cards coloured by state with the
+reason a card can't be picked as its tooltip), the Erratic quirk (now offered), and the sites (the operative's callous, the fear
+multipliers, the sculptors' and framers' moods, the grave robbing). Found done before: the personality procs of
+`status_procs.dm`, the revolution handler's, the landmarks' and the drinks' personality reads (their rows reclassified stale).
+tg bugs: SSpersonalities' inverted incompatibility test kept and commented (the server never refuses two clashing
+personalities; the page keeps them apart); the page's unlimited maximum, which in tg disables every unselected card, disables
+none here. Inventory: s148 (`operative.dm:48`), s150, s157, s227, s313's Personality row, s314's Erratic and the s77 umbrella
+removed; s184, s188, s224, s280 stale; s154 rewritten to the glowing eyes (DV12); the s79 umbrella rewritten to the loadout
+(A7). not-translated.md 315: nothing is left. No deviation. Tests: `PersonalityTests` (seeds 18490-18499), and the gameplay test
+`PersonalitiesGameplayTests` (a player clears the random personalities, picks Apathetic on the page, sees Sensitive refused, and
+starts the round with the dulled mood) (seed 18500).

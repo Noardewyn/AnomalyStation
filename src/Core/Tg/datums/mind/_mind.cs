@@ -12,9 +12,9 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: only what a player's mind and its ghost need (the ghosts, 2026-10-16, D151): New, Destroy, set_current,
 // clear_current, set_original_character, set_death_time, get_ghost, grab_ghost, set_assigned_role and sync_mind (with its
 // new player and observer overrides); M6 slice 5 (a gibbed player's brain): transfer_to. The rest of the file (serialize_list,
-// set_holy_role, the greeting, get_work_areas) waits for minds' later users (docs/ai/specs/not-translated.md section 16); gaps RG2
+// set_holy_role, the greeting) waits for minds' later users (docs/ai/specs/not-translated.md section 16); gaps RG2
 // (D339): the addiction points (add_addiction_points, remove_addiction_points). Gaps package G4: witnessed_death and experienced_death. Syndicate A1 (D316): the traitor panel's Topic and the antagonist
-// HUD and body transfer of transfer_to. Syndicate A2: the traitor panel's uplink and telecrystal links.
+// HUD and body transfer of transfer_to. Syndicate A2: the traitor panel's uplink and telecrystal links. The personalities: get_work_areas.
 
 // tg: code/datums/mind/_mind.dm:32
 public partial class datum_mind : datum
@@ -253,6 +253,20 @@ public partial class datum_mind : datum
 // tg: code/datums/mind/_mind.dm:551 (interleaved types, rules 1.9; gaps package G4: the deaths a mind lives through)
 public partial class datum_mind : datum
 {
+    /// Returns a list of the primary work areas of the departments of our assigned role
+    // tg: code/datums/mind/_mind.dm:541
+    public virtual DmList get_work_areas()
+    {
+        var work_areas = Dm.list();
+        foreach (object department in Dm.each(assigned_role.departments_list))
+        {
+            var dep = SSjob.joinable_departments_by_type[department] as datum_job_department;
+            if (dep.primary_work_area != null)
+                work_areas.Add(dep.primary_work_area);
+        }
+        return work_areas;
+    }
+
     /// Called when we witness the death of a humanoid mob.
     // tg: code/datums/mind/_mind.dm:551
     public virtual void witnessed_death(mob_living dead_mob = null)

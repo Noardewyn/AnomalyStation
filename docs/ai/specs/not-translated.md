@@ -1113,7 +1113,6 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
 | sprite accessories (hair, facial hair, underwear, socks), species worn offsets, bodypart overlays and textures, eye colours, colour matrices (the markings, the digitigrade clothing and underwear and the lizard's and felinid's parts came with gaps SP1, section 223) | 61 | M10+ (the character setup and the 3D pass, C2) | `_species.cs`, `human_update_icons.cs`, `head_hair_and_lips.cs`, `dummy.cs` |
-| the personalities (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227; the dreams, 6 of 7 types, and the memories are live; the quirk system and the neutral and positive quirks with group 3's A4, section 313, the negative quirks with A5, section 314) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
 | tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel (the key-combo input is live since interface B5); the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
 | client preferences, key bindings, the savefile, the lobby music, the changelog notice, the message of the day | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
 | what is left of the client preferences, key bindings, the savefile, the lobby music, the changelog notice and the message of the day: the lobby music (interface B9) and the message of the day (interface B6); the game preferences window that would set the preferences (section 79) and the tgui inputs' size, button order, lock and scale preferences (`tgui_input_large`, `tgui_input_swapped`, `tgui_lock`, `ui_scale`: their defaults, DV161). The preferences and the savefile, the key bindings (loaded, checked and sanitized; tg's keybinding datums, section 364) and the changelog notice are live (interface B5) | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
@@ -1168,7 +1167,7 @@ Not translated, each recorded at its site:
 |---|---|---|
 | the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
 | the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
-| the loadout, the personalities' half of the Quirks and Personality page and the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half with its middleware with group 3's A4, section 313) | after M10 | `_preference.cs`, `preferences.cs`, `loadout_helpers.cs`, `PreferencesMenu.cs` |
+| the loadout and the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315) | after M10 | `_preference.cs`, `preferences.cs`, `loadout_helpers.cs`, `PreferencesMenu.cs` |
 | the title screens of the config (SStitle; the default title is drawn) and the lobby's tracker music (`title1.mod`, not converted) | after M10 | `lobby_menu.cs`, the sound tool |
 
 ## 80. Shuttles (M10 slice G, D272, D273)
@@ -2281,7 +2280,6 @@ are hidden shuttles), `get_overlap`, `ISINRANGE_EX`, `get_linked_z_levels_in_ran
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `_nuclear_bomb.dm:600-604`; `nuclear_authentication_disk.dm:30` | the minimap blips of the nuke and the disk (`add_minimap_blip`) | a nuke, a disk | the minimap | `_nuclear_bomb.cs`, `nuclear_authentication_disk.cs` |
-| `operative.dm:48` | the operatives' callous personality (`add_personality`, the personalities) | an operative's gain | M10+ (personalities) | `operative.cs` |
 | `outfits.dm:19`, `:44`, `:101`; `implants/implant_tacmap.dm` | the operatives' tactical map implant and its minimap blips (the operatives, the disk, the nuke): tg's minimap HUD (`modules/minimap/`) is not ported; the port's minimap is D315's own; the implant is inert in the operatives' bodies | an operative's outfit | the owner's decision (D315's minimap) | (generated) |
 | `_event.dm:167` | an admin-forced event's options (`/datum/event_admin_setup`: the admin's prompts) | an admin forcing an event | the admin tools | `_event.cs` |
 | `camera_advanced.dm:150`; `construction_console.dm` | the abductor's and the base construction consoles (their own types, inert; the human AI's came with gaps JB1) | Meta's aux base console | their departments | (generated) |
@@ -2342,7 +2340,6 @@ lighter test harnesses; the server, ToyScenario and TgTestWorld mount them) gets
 |---|---|---|---|---|
 | `implant_tacmap.dm` | the operatives' tacmap implant stays inert (the minimap against D315: the owner's question) | the outfits | the owner | (inert) |
 | `effects.dm:123`, `:133`, `:140`, `:146` | the panic attack's tunnel vision (`add_fov_trait`, `remove_fov_trait`: the 2D field of view cone, living_fov.dm; the 3D view is the client's) | a panicking mob | never as such (presentation) | `effects.cs` |
-| `fearful.dm:88` | the cowardly, paranoid and brave personalities' fear multipliers | any fear | M10+ (personalities) | `fearful.cs` |
 | `_sources.dm:43-209` | the nyctophobia, claustrophobia, clausophobia, monophobia and pyrophobia sources and the quirks that add them are live; the nightmare's spell that adds one is not | the nightmare | the nightmare | `_sources.cs` |
 
 ## 151. The brig cell timers and the greenscreen camera (syndicate campaign, D316, from gaps W1)
@@ -2423,7 +2420,7 @@ of stacks, the reagents the cyborgs synthesize; `notify_ghosts`, `on_saboteur`'s
 | `modules_ninja.dm:494`, `:502` | the space ninja draining a cyborg (`live-partial.txt`) | the ninja | M10+ | (generated stubs) |
 | `_onclick/hud/robot.dm:9`, `:27` | the HUD's navigate and floor changer buttons (as the human's HUD; the language button: gaps L2) | the HUD | M10+ | `_onclick/hud/robot.cs` |
 | `robot.dm` (`GLOB.current_anonymous_theme`), `robot/death.dm` (`SSblackbox.ReportDeath`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the round statistics, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
-| `art/statues.dm:416-419`, `:79`, `:94` | the sculptors' personality moods (personalities are not ported), the drake's and dragonman's glowing eyes (DV12) | a chisel, sculptors | M10+ | `art/statues.cs` |
+| `art/statues.dm:79`, `:94` | the drake's and dragonman's glowing eyes (DV12; the sculptors' personality moods, `:416-419`, are live with the personalities, section 315) | a chisel, sculptors | M10+ | `art/statues.cs` |
 
 ## 155. Research and the exosuit fabricator (silicons SI3, D326)
 
@@ -2461,7 +2458,6 @@ portrait picker, the Art Galaxy program, `split_color`, `blend_color`, `endswith
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `art/paintings.dm:651-654` | the framers' moods (`HAS_PERSONALITY`): the personalities | framing a canvas | the personalities (owner-deferred) | `modules/art/paintings.cs` |
 | `sprite_editing/workspace.dm:271` | `to_icon`: a workspace as an icon (`live-partial.txt`) | NanoPaint's image files | M10+ | (generated stub) |
 | `programs/portrait_printer.dm:83` | the painting's download as an image file (`Dm.Deferred`) | Art Galaxy's download | M10+ (NanoPaint's image files) | `programs/portrait_printer.cs` |
 
@@ -2919,7 +2915,6 @@ reboot.
 | `negative_traits.dm:477`, `station.dm:29` | the nebulas' parallax layer and its green starlight (`SSparallax`) | the nebula traits | the 3D space view (no parallax) | `negative_traits.cs` |
 | `neutral_traits.dm:558`, `:566`, `basic/pets/pet_designer.dm` | the pet day's customization window and pets (`/datum/pet_customization` is inert): the trait waits out of the pool | a round with the trait | the pet designer | `neutral_traits.cs` |
 | `job_traits.dm:180` | `GLOB.triple_ai_controller`: the AI triumvirate's admin verb (`admin/verbs/ai_triumvirate.dm`) is not ported, so the human AI keeps one position | the human AI trait | the admin tools | `job_traits.cs` |
-| `__DEFINES/mood.dm:109` (`landmarks.dm:577`, `:584`) | the teetotal and bibulous personalities at a hangover spawn (not ported: nobody has one); the hangover's drunkenness and drugginess are tg's since gaps RG1 | a join at a hangover spawn | the personalities (owner-deferred) | `landmarks.cs` |
 ## 186. The round end's commendations and credits (gaps R5, D327)
 
 Translated whole: `__HELPERS/hearted.dm` (`poll_hearts`, `handle_hearts`, `query_heart`, `receive_heart`), `client/adjust_heart`
@@ -2985,11 +2980,9 @@ latejoin revolution rulesets (`dynamic_ruleset_roundstart.dm:392-469`, `dynamic_
 `get_living_heads`, `get_living_sec` and `get_all_sec`, the AntagInfoRevolution window, and the readers: the blunt trauma deconversion
 (`item_attack.dm:449-450`), the mind's `remove_antags_for_borging` and `enslave_mind_to_creator` (section 130's two rows), the ticker's
 `check_finished` and Dynamic's `set_round_result`, the shuttle console's warning (`shuttle_console.dm:46-49`) and the revolutionaries'
-art (`elements/art.dm:54-66`).
+art (`elements/art.dm:54-66`). The loyalists' and the disillusioned's moods at the end are live with the personalities (section 315).
+Nothing is left.
 
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `revolution_handler.dm:76-79`, `:106-109` | the loyalists' and the disillusioned's moods at the revolution's end (`add_personality_mood_to_viewers`) | either side's victory | with the personalities (M10+, as the slip's) | `antagonists/revolution/revolution_handler.cs` |
 ## 189. The xenomorphs (gaps X5, D333)
 
 Translated: `modules/mob/living/carbon/alien` whole (the carbon alien base with its hand-written var block, its defense, damage,
@@ -3626,7 +3619,6 @@ alcohol content (`status_procs.dm`, `blood.dm`). The hangover spawn's drunkennes
 types (cut, puncture, burn) are live. The client already drew what a drunk player sees: the dizziness's view turn (DV106), the eye
 blur, the held items' float, the alert and the reverb. Leaves:
 | `alcohol_reagents.dm:51` (`addiction_types`), `holder/mob_life.dm:124` | the alcohol addiction points (`/datum/addiction/alcohol`): the data is set as tg does, the points wait for the addictions | drinking any alcohol | RG2 (the addictions) | `reagents/drinks/alcohol_reagents.cs` |
-| `drunk.dm:122`, `:169` | the bibulous personality's after-drink moodlet and the whimsical scientist's Ballmer peak lines (`HAS_PERSONALITY` reads the personalities, which nobody has) | a drunk scientist or bibulous drinker | the personalities (owner-deferred) | `datums/status_effects/debuffs/drunk.cs` |
 | `alcohol_reagents.dm:1091`, `:1096` | the devil's kiss's blood crawl exit effect (`crawl.exit_blood_effect`, `Dm.Deferred`): the crawler is still expelled and hurt | a slaughter demon or a blood crawler who drank devil's kiss | the antagonists (D333): the slaughter demon and the blood crawl spell | `reagents/drinks/alcohol_reagents.cs` |
 | `alcohol_reagents.dm:3457` | the poet's dream's heretic dreams (`/datum/status_effect/grouped/heretic_dreams`, inert: `Dm.Deferred`) | drinking a poet's dream | the antagonists (D333): the heretic | `reagents/drinks/alcohol_reagents.cs` |
 | `game/objects/effects/decals/cleanable/food.dm` | the file is PARTIAL: the salt pile and the squid ink (gaps KT1); the tomato smudge's `can_bloodcrawl_in` is left | a blood crawler | the antagonists (D333) | `game/objects/effects/decals/cleanable/food.cs` |
@@ -3697,7 +3689,6 @@ read); the helped-up moodlet's `can_effect_mob` reads its `owner` before `on_add
 reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's first argument; the mallet, the psy lens beam,
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
-| `datums/personality/` (every file), `status_effects/neutral.dm:848-895` (`moodlet_in_area`, inert), `art/paintings.dm:650`, `art/statues.dm:419` | the personalities: `HAS_PERSONALITY` reads a mob's `personalities`, which nobody has, so the mood events' personality multipliers and branches, the empathetic and misanthropic viewers' moods, the framers' and sculptors' moods and the work-area moodlets never apply; `print_mood`'s personality line is never shown | a personality | the personalities (owner-deferred) | `datums/mood.cs`, `datums/mood_events/` |
 | `modules/unit_tests/antag_moodlets.dm` | tg's antagonist moodlet test (a heretic's moodlet): the heretic is not ported; `death_moodlets.dm`'s cases are in `MoodsMS1Tests` | the tests | the heretics (D333) | (tests) |
 | `modules/antagonists/heretic/` (`influences.dm`, `items/` corrupted organs, crimson cleaver, eldritch painting, forbidden book, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
 | `modules/antagonists/nightmare/nightmare.dm` | the nightmare's moods | a nightmare | the nightmare (antagonist-only, D333) | (not translated) |
@@ -4591,7 +4582,6 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 |---|---|---|---|---|
 | `code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:3044`, `:3061` | looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down verbs | the keys, the verbs, the floor changer's right click | C: DV882 (the first-person camera's pitch looks at the levels the client draws) | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:2972`, `:2988`, `:3002` | `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucination, delusion and guardian spirit (their tgui pickers, the ghost poll) | an admin | B, 2: admin VV | `modules/mob/living/living.cs` |
-| `code/modules/mob/living/status_procs.dm:541`, `:546`, `:551`, `:561` | `add_personality`, `add_personalities`, `remove_personality`, `get_parsonality_string`: the personalities | the preferences, a nuclear operative, a clone, the mood window | B, 3: personalities (D359) | `modules/mob/living/status_procs.cs` |
 | `code/modules/mob/living/carbon/life.dm:145`, `:401` | the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both override `check_breath`; section 227's row) | nothing | C: never | `modules/mob/living/carbon/life.cs` |
 | `code/__HELPERS/logging/manifest.dm:10`, `code/datums/records/manifest.dm:24` | `SSblackbox.ReportManifest` and `ReportRoundstartManifest`: the crew manifest's rows in the database's manifest table (comments) | a latejoin, the round start | C: never (the SQL database, translation-rules 13) | `__HELPERS/logging/manifest.cs`, `datums/records/manifest.cs` |
 
@@ -4862,23 +4852,18 @@ types out), so each joins them when its package ports it. Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `CharacterPreferences/PersonalityPage.tsx`, `middleware/personality.dm` | the Personality half of the page (its tab shows, greyed) | the Quirks and Personality page | group 3's A6 | `PreferencesMenu.cs` |
 | `CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdowns.tsx` FeatureIconnedDropdownInput | the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and language dropdowns have no icons by their choices | the Quirks page | the tgui kit's floating panels | `PreferencesMenu.cs` |
 
 ## 314. The quirks, second part: the negative quirks (group 3's A5, D381)
 
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `code/datums/quirks/negative_quirks/erratic.dm` | the Erratic quirk (inert, not offered): it rolls a random personality and its opposite through SSpersonalities, which is not ported | the Quirks page; the round start | group 3's A6 (the personalities) | (generated, inert) |
-
-Translated: every negative quirk of `code/datums/quirks/negative_quirks/` but Erratic, with its preferences (`glasses.dm`,
+Translated: every negative quirk of `code/datums/quirks/negative_quirks/` (Erratic with the personalities, section 315), with its preferences (`glasses.dm`,
 `blindfold_color.dm`, `rds_limit.dm`, `paraplegic.dm`, `hemiplegic.dm`, `prosthetic_limb.dm`, `prosthetic_organ.dm`,
 `scarred_eye.dm`, `food_allergy.dm`, `addict.dm`, `language.dm`'s `csl_strength`), the lists of `_globalvars/lists/quirks.dm`
 (the whole file now, with the junkie's drugs, the smoker's brands and the alcoholic's drinks), `datums/components/manual_blinking.dm`,
 `datums/components/heirloom.dm`, `datums/diseases/asthma_attack.dm`, the sites (`operation_asthma.dm:43`, `:57`,
 `speech_debuffs.dm:113`, `veteran_advisor.dm:57`, `obsessed.dm:290`, the species' and jobs' `family_heirlooms`, `indebted.dm`'s
 debt), and the names and popups of the new preferences on the Quirks page. The negative quirks are offered on the page, so a
-positive quirk can be balanced with the quirk points on. Left:
+positive quirk can be balanced with the quirk points on. Nothing is left.
 ## 317. Persistence between rounds (group 3's A8, D381)
 The host keeps tg's persistence files at tg's paths in one folder, `--persistence-saves` (D381; `src/Server/PersistenceFiles.cs`:
 the files under `data/` that SSpersistence and the paintings write, the picture logs, the engravings' folder, and DV220's counters at
@@ -4903,6 +4888,21 @@ its path), with `collect_data` waiting for the scars' save as tg's does. The pai
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `persistence/_persistence.dm:98` | `load_poly`: tg's `twitterize` exports Poly's phrases to `data/npc_saves/polytalk.json`, a log nothing reads back, only with `LOG_TWITTER`, which tgstation ships off | never (a log export, rules 13) | never | `_persistence.cs` |
+
+## 315. The personalities (group 3's A6, D381)
+
+Translated: `code/datums/personality/` whole (the datum with its processing, the preference `personality_preference.dm` and the
+17 personalities of the `reaction_*` files: the mood power and length ones change the mood modifiers, the paranoid counts the
+people in view, the loyalist and the disillusioned see the company's signs, the aloof dislikes a helping hand with the annoyed mark
+`temp_visual/annoyed`, the department and slacking ones get their moodlets in their areas), SSpersonalities
+(`processing/personality.dm`: its incompatibility check, tg's inverted test kept and commented, and the random pick), the moodlet in
+an area status effect (`neutral.dm:848-895`), the mind's work areas (`_mind.dm:541`), the Erratic quirk (section 314), the
+personality middleware (`middleware/personality.dm` whole) and the Personality half of the Quirks and Personality page
+(`PersonalityPage.tsx`: the selected personalities' sentence, the count against the maximum, the trash button, the search and the
+cards with their colours and the reason a card can't be picked as its tooltip; tg's page disables every unselected card when the
+maximum is unlimited, here it disables none), and the sites (`operative.dm:48`, `fearful.dm:88`, `statues.dm:416-419`,
+`paintings.dm:651-654`, `elephantgraveyard.dm:271`). The personality procs of `status_procs.dm`, the revolution handler's, the
+landmarks' and the drinks' personality reads were done before; with them section 77's personalities row is closed. Nothing is left.
 
 ## 319. The creatures: the morph, the mega arachnid and the seedling (group 3's A10, D381)
 

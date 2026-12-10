@@ -906,9 +906,9 @@ public partial class datum_quirk_depression
     }
 }
 
-// tg: code/datums/quirks/negative_quirks/erratic.dm:2
-[DmPath("/datum/quirk/erratic"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_erratic : datum_quirk
+// tg: code/datums/quirks/negative_quirks/erratic.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/erratic")]
+public partial class datum_quirk_erratic
 {
     public float randomize_cooldown = 0; // tg: code/datums/quirks/negative_quirks/erratic.dm:14
     public DmList base_personalities; // tg: code/datums/quirks/negative_quirks/erratic.dm:16

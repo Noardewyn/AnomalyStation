@@ -44,8 +44,11 @@ public sealed class HotbarMessage : IEquatable<HotbarMessage>
     /// <summary>The belt's cells.</summary>
     public const int BeltCells = 7;
 
-    /// <summary>No bar (a mob without the human HUD) and nothing refused: what a client starts from.</summary>
+    /// <summary>No bar (a mob without the human HUD) and nothing refused, in the belt hotbar mode: what the server sends such a mob on a belt_hotbar server.</summary>
     public static readonly HotbarMessage None = new();
+
+    /// <summary>What a client holds before the server's first Hotbar message: no bar, and the slot keys, the default mode (protocol.md section 110).</summary>
+    public static readonly HotbarMessage BeforeFirst = new() { SlotKeys = true };
 
     private readonly HotbarCell[] _cells = new HotbarCell[CellCount];
 

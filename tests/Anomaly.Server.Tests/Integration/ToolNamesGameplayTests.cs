@@ -12,7 +12,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// <summary>
 /// DV764's held-tool rows, through a real server and a headless client: a gun in the other hand, a tool in the active one, and the gun's hand box
 /// looked at. The left click tg's item_interaction gives that tool is named by what it does (ballistic.dm:549), and the click does it; a tool tg
-/// refuses keeps upstream's label.
+/// refuses gets no left entry at all, since a generic click with an item in hand is not offered.
 /// </summary>
 public class ToolNamesGameplayTests
 {
@@ -88,10 +88,10 @@ public class ToolNamesGameplayTests
         Press(pistol);
         Assert.True(In(w, () => Dm.truthy(pistol.suppressed)), "the click named Attach suppressor attached it");
 
-        // a second suppressor on the suppressed gun: tg refuses, so the click keeps upstream's label
+        // a second suppressor on the suppressed gun: tg refuses, so no name and no generic left entry
         Hold(pistol, () => Dm.@new<obj_item_suppressor>(body.loc));
         w.Run(Second);
-        Assert.Equal("Left click Click", LeftClick(Look(Box(pistol))));
+        Assert.Null(LeftClick(Look(Box(pistol))));
 
         // a magazine of the gun's type into its empty well: "Load magazine", and the click loads it
         obj_item_ammo_box_magazine first = null;
@@ -109,10 +109,10 @@ public class ToolNamesGameplayTests
         Press(pistol);
         Assert.Same(second, In(w, () => pistol.magazine));
 
-        // a magazine of another type: tg's insert refuses it, so the click keeps upstream's label
+        // a magazine of another type: tg's insert refuses it, so no name and no generic left entry
         Hold(pistol, () => Dm.@new<obj_item_ammo_box_magazine_m10mm>(body.loc));
         w.Run(Second);
-        Assert.Equal("Left click Click", LeftClick(Look(Box(pistol))));
+        Assert.Null(LeftClick(Look(Box(pistol))));
 
         // a .357 round into a revolver with an empty chamber: "Load bullets", and the click loads it
         var revolver = In(w, () =>
@@ -130,10 +130,10 @@ public class ToolNamesGameplayTests
         Assert.Equal("Load bullets Click", LeftClick(Look(Box(revolver))));
         Press(revolver);
         Assert.Equal(rounds + 1, Rounds());
-        // the cylinder full again: a round has no chamber to go in, so the click keeps upstream's label
+        // the cylinder full again: a round has no chamber to go in, so no name and no generic left entry
         Hold(revolver, () => Dm.@new<obj_item_ammo_casing_c357>(body.loc));
         w.Run(Second);
-        Assert.Equal("Left click Click", LeftClick(Look(Box(revolver))));
+        Assert.Null(LeftClick(Look(Box(revolver))));
 
         // a speedloader on the revolver with two chambers emptied: "Load bullets" from its first round, read without making its rounds (the
         // looked-at box keeps its stored type paths), and the click loads

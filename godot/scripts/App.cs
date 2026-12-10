@@ -341,6 +341,10 @@ public partial class App : Node
             _windowBeforeSplash = made ? ProjectWindow(screen) : now;
         if (!splash)
         {
+            // The engine's --position is not in OS.GetCmdlineArgs(), which leaves the engine's arguments out; the process's own command line has it.
+            // shortcut: checked on Windows only (a run on Linux was not made), where a --position the engine does not see would be overridden as before.
+            if (!noted && now.Mode == DisplayServer.WindowMode.Windowed && !WindowPlacement.PositionGiven(System.Environment.GetCommandLineArgs()))
+                PlaceStartWindow(screen, now.Size); // (the game's own start: the engine's window is put inside the usable area, unless --position placed it)
             EndSplashWindow(); // (the game after the map editor: the note's window becomes the project's)
             return;
         }
@@ -383,9 +387,25 @@ public partial class App : Node
     private static (DisplayServer.WindowMode Mode, Vector2I Size, Vector2I Position) ProjectWindow(int screen)
     {
         var size = new Vector2I(ProjectSettings.GetSetting("display/window/size/viewport_width").AsInt32(), ProjectSettings.GetSetting("display/window/size/viewport_height").AsInt32());
+        return Placed(screen, size, 0);
+    }
+
+    // The game's own start: the engine stands its window in the middle of the screen, and a taskbar at the top or the side may lie under the title bar.
+    // The window keeps its size (a --resolution of the command line is the engine's) and is placed in the usable area with its title bar counted.
+    private static void PlaceStartWindow(int screen, Vector2I size)
+    {
+        int titleBar = Math.Max(0, DisplayServer.WindowGetPosition().Y - DisplayServer.WindowGetPositionWithDecorations().Y);
+        var placed = Placed(screen, size, titleBar);
+        DisplayServer.WindowSetPosition(placed.Position);
+        DisplayServer.WindowSetMode(placed.Mode);
+    }
+
+    // The window of this client-area size in the screen's usable rectangle, placed by WindowPlacement: centred, or maximised when it does not fit.
+    private static (DisplayServer.WindowMode Mode, Vector2I Size, Vector2I Position) Placed(int screen, Vector2I size, int titleBar)
+    {
         Rect2I room = DisplayServer.ScreenGetUsableRect(screen);
-        bool fits = size.X <= room.Size.X && size.Y < room.Size.Y;
-        return (fits ? DisplayServer.WindowMode.Windowed : DisplayServer.WindowMode.Maximized, size, room.Position + (room.Size - size) / 2);
+        WindowFrame frame = WindowPlacement.Place(room.Position.X, room.Position.Y, room.Size.X, room.Size.Y, size.X, size.Y, titleBar);
+        return (frame.Maximized ? DisplayServer.WindowMode.Maximized : DisplayServer.WindowMode.Windowed, size, new Vector2I(frame.X, frame.Y));
     }
 
     private CanvasLayer _splashHeld; // the loading screen's last picture, over the scene that is made under it

@@ -148,10 +148,10 @@ public sealed class ServerConfig
 
     /// <summary>
     /// ui-overhaul.md section 10, DV693: how the number keys reach a human's inventory (key <c>inventory_keys</c>, <c>--inventory-keys</c>): the belt hotbar
-    /// (<c>belt_hotbar</c>, the default) or tg's bottom-bar slot keys and the scroll strip (<c>slot_keys</c>); the world's <c>InventoryKeys</c>, told to
+    /// (<c>slot_keys</c>, the default) or the belt hotbar (<c>belt_hotbar</c>); the world's <c>InventoryKeys</c>, told to
     /// the clients in the Hotbar message (protocol.md section 110).
     /// </summary>
-    public Anomaly.Core.Tg.InventoryKeyMode InventoryKeys { get; init; } = Anomaly.Core.Tg.InventoryKeyMode.BeltHotbar;
+    public Anomaly.Core.Tg.InventoryKeyMode InventoryKeys { get; init; } = Anomaly.Core.Tg.InventoryKeyMode.SlotKeys;
 
     /// <summary>
     /// DEVIATION(DV263): the walking capsules' speed ramp and slower backward and sideways speeds (the owner, 2026-11-03); the dev command
@@ -467,7 +467,7 @@ public sealed class ServerConfig
         + "  --move-speed-scale F  D106: the scale of every capsule's speed, tg's tiles per second times F (default 1; 0 to 4, above 0)\n"
         + "  --wall-height M       the height of every level's walls and ceiling in metres, 2 to 4 (default 2); the clients build their world with it\n"
         + "  --spread-scale F      the share of tg's gun spread an aimed shot keeps, 0 to 2 (default 0.5; 1 is tg's)\n"
-        + "  --inventory-keys M    the number keys: belt_hotbar (default: the belt's seven items, the pockets and the ID) or slot_keys (tg's bottom slots)\n"
+        + "  --inventory-keys M    the number keys: slot_keys (default: tg's bottom slots) or belt_hotbar (the belt's seven items, the pockets and the ID)\n"
         + "  --run-delay D        tg's RUN_DELAY: the run speed's move delay in deciseconds (default 1.5, tg's game_options.txt)\n"
         + "  --walk-delay D        tg's WALK_DELAY: the walk speed's move delay in deciseconds (default 4)\n"
         + "  --dev-commands        let players send dev commands (damage, heal, kill, gas, ...); the default is on only for a loopback bind\n"

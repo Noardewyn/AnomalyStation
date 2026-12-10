@@ -13,8 +13,9 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. The token index is a float (tg leaves it untyped), a missing token is null and a text read of one ("token(i)[1]") is
 // the empty text, so a query that ends early is a parse error and never a runtime error. A query nested deeper than the stack allows is a
-// parse error too (the port's addition: the parser is recursive and the query is typed by an admin). The text of a parse error is
-// html-encoded: it echoes the tokens of the query.
+// parse error too (the port's addition: the parser is recursive and the query is typed by an admin). The depth is capped at MAX_NESTING
+// levels, the same on every thread; the stack check in Nest is only the backstop, since the depth a stack allows depends on its size.
+// The text of a parse error is html-encoded: it echoes the tokens of the query.
 
 // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:69
 public partial class datum_sdql_parser : datum
@@ -54,6 +55,30 @@ public partial class datum_sdql_parser : datum
         if (Dm.truthy(error))
             return Dm.list();
         return tree;
+    }
+
+    // The deepest nesting of a query: each recursive rule below takes one level for as long as it runs.
+    // DEVIATION(DV1079): tg has no nesting limit; a deeper query is a parse error here, not a runtime error in BYOND.
+    private const int MAX_NESTING = 1000;
+    private int nesting;
+
+    // Enters a level of nesting; past MAX_NESTING the query is too deep, and the level ends when its scope is disposed.
+    private Level Nest()
+    {
+        RuntimeHelpers.EnsureSufficientExecutionStack();
+        if (nesting >= MAX_NESTING)
+            throw new InsufficientExecutionStackException();
+        nesting++;
+        return new Level(this);
+    }
+
+    private readonly struct Level : IDisposable
+    {
+        private readonly datum_sdql_parser _parser;
+
+        public Level(datum_sdql_parser parser) => _parser = parser;
+
+        public void Dispose() => _parser.nesting--;
     }
 
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:97
@@ -101,7 +126,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:114
     public virtual void query_options(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         DmList options = Dm.list();
         if (tokl(pos) == "using")
@@ -133,7 +158,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:136
     public virtual object option_assignments(object i = null, DmList node = null, DmList store = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(option_assignment(i, node, store));
 
         if (tok(pos) == ",")
@@ -146,7 +171,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:145
     public virtual void query__proc(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         query_type = tokl(pos);
 
@@ -287,7 +312,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:258
     public virtual object select_list(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(select_item(i, node));
 
         if (tok(pos) == ",")
@@ -300,7 +325,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:267
     public virtual object assignments(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(assignment(i, node, null));
 
         if (tok(pos) == ",")
@@ -383,7 +408,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:329
     public virtual object bool_expression(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         DmList @bool = Dm.list();
         float pos = Dm.num(expression(i, @bool));
 
@@ -402,7 +427,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:344
     public virtual object assignment(object i = null, DmList node = null, DmList assignment_list = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         assignment_list ??= Dm.list();
         Dm.append(assignment_list, token(pos));
@@ -428,7 +453,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:363
     public virtual object variable(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         DmList L = Dm.list(new object[] { token(pos) });
         add_slot(node, L);
@@ -549,7 +574,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:461
     public virtual object array(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         // Arrays get turned into this: list("[", list(exp_1a = exp_1b, ...), ...), "[" is to mark the next node as an array.
         if (tok1(pos) != "[")
@@ -619,7 +644,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:514
     public virtual object selectors_array(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         if (tok(pos) == "@[")
         {
@@ -645,7 +670,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:531
     public virtual object call_function(object i = null, DmList node = null, DmList arguments = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         arguments ??= Dm.list();
         if (Dm.truthy(Dm.length(tokl(pos))))
@@ -691,7 +716,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:561
     public virtual object expression(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
 
         if (Dm.@in(tok(pos), unary_operators))
@@ -723,7 +748,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:586
     public virtual object unary_expression(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
 
         if (Dm.@in(tok(pos), unary_operators))
@@ -767,7 +792,7 @@ public partial class datum_sdql_parser : datum
     // tg: code/modules/admin/verbs/SDQL2/SDQL_2_parser.dm:622
     public virtual object value(object i = null, DmList node = null)
     {
-        RuntimeHelpers.EnsureSufficientExecutionStack();
+        using var level = Nest();
         float pos = Dm.num(i);
         string text = tok(pos);
         if (text == "null")

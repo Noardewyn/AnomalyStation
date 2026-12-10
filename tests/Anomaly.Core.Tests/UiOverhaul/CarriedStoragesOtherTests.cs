@@ -39,6 +39,7 @@ public class CarriedStoragesOtherTests
     private static Rig Build(ulong seed, bool pocketBox = false, bool heldBox = false, bool bob = false)
     {
         var r = new AudioRoom(9, 7, seed: seed);
+        InventoryKeys.Of(r.World).Mode = InventoryKeyMode.BeltHotbar; // the belt hotbar's server (the default is the slot keys)
         mob_living_carbon_human alice = r.Join(4, 3, "Alice");
         var chat = new ChatCapture();
         PresentationSinks.Of(r.World).Messages = chat;
@@ -510,7 +511,7 @@ public class CarriedStoragesOtherTests
                 Move(g, tool, MoveTarget.Floor);
                 expected = "floor";
                 break;
-            case "belt cell 3": // the belt hotbar's mode (the default): the wish is the bar's cell
+            case "belt cell 3": // the belt hotbar's mode (set in Build): the wish is the bar's cell
                 Move(g, tool, MoveTarget.Storage, g.Belt, index: 3);
                 expected = In(g.Belt);
                 Assert.Same(tool, g.R.In(() => BeltHotbar.Peek(g.Alice).ItemOf(3)));

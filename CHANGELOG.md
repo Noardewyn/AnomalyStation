@@ -64,6 +64,20 @@ client's top-right corner, in its window title and in the first line of the serv
 - The veil renders open rends that pour out cows, clowns or a tear in reality, and the cube ruin's wish granter grants its wish.
 - The wizard's MODsuit runs on its wearer's sanity through its soul shard core, and hosts can call a midround wizard from the ghosts.
 - Settings > Controls binds tg's other keys (targeting, emotes, robot and admin keys); alt-click an action button to bind it to a key.
+### Changed
+
+- The number keys now default to tg's bottom-bar slots, with hold-and-scroll to draw from the belt and backpack; servers can still choose the belt hotbar.
+- With an item in hand, the crosshair's prompt and the wheel no longer offer a generic left or right click on what you look at; tg's own lines and named actions such as loading a gun stay.
+
+### Fixed
+
+- Looking where a lost arm, leg or head would be now aims at that limb, so a surgeon can attach a new one.
+- An item lying on a table takes the click before the table, from any side and angle.
+- The game window now opens inside the usable screen area, clear of the taskbar.
+
+### Fixed
+
+- An admin SDQL query nested too deeply is refused as a parse error on every server, whatever its operating system, before it can run.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

@@ -117,7 +117,7 @@ void fragment() {
     private TableRef _spriteMapLook;
     private int _spriteMapSnapshots;
     private readonly MaptextNode[] _cellTexts = new MaptextNode[HotbarMessage.CellCount]; // the belt hotbar's mode: a stack's amount on its cell's item
-    private bool _beltMode = true; // the server runs the belt hotbar (HudMetrics.BeltHotbar), as the last frame drew it
+    private bool _beltMode; // the server runs the belt hotbar (HudMetrics.BeltHotbar), as the last frame drew it; false until the first frame: the slot keys are the default
 
     /// <summary>The Hotbar message as the server last sent it: the names of the held items, which the hint strip leads with. Set by the scene each frame.</summary>
     public HotbarModel Hotbar { get; set; }

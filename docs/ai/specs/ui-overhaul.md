@@ -1380,11 +1380,11 @@ the belt shown in the inventory like the backpack.
 The owner asked for the change to be optional, for a playtest of both with players. The server chooses (`ServerConfig.InventoryKeys`,
 the key `inventory_keys` or `--inventory-keys`):
 
-- `belt_hotbar` (**the default**, the behaviour before this change): the number keys 1 to 9 and 0 are the belt hotbar's ten cells (1 to 7
+- `belt_hotbar` (the behaviour before this change): the number keys 1 to 9 and 0 are the belt hotbar's ten cells (1 to 7
   the worn belt's contents, 8 and 9 the pockets, 0 the ID slot) with the five press rules and the quick swap (`BeltHotbar`); the bottom row is
   the ten cells between the hands (DV780's together arrangement and the backpack, belt and suit storage slots at the row's ends,
   `hud.storage_slots`, as before); the belt's inventory panel holds only its slots beyond the seven cells.
-- `slot_keys`: everything below in this section: tg's six bottom slots on 1 to 6, the scroll strip, the belt's full panel.
+- `slot_keys` (**the default**): everything below in this section: tg's six bottom slots on 1 to 6, the scroll strip, the belt's full panel.
 
 The server tells the client in the Hotbar message (protocol 106, flag bit 2: protocol.md section 110). Both key sets exist in the keybindings
 and are rebindable; they share their keys (a slot key and hotbar cell N on the same digit) and only the server's mode is live
@@ -2370,3 +2370,85 @@ branch, laid out for a window 720 lines high.
   items and with enough to scroll.
 - The manager writes the deviation row (the next free DV number) and the `CHANGELOG.md` line; builders leave both.
 - Built in two rounds: W1 the wheel's look; W2 the "Things here" grid and the Nearby panel.
+
+## 19. Playtest fixes (issues from the playtest of 2026-12-06)
+
+The bugs players reported from the playtest of 2026-12-06 (GitHub issues #48 to #67) that are the interface's or
+targeting's, fixed as one pull request. tg's behaviour is the reference throughout: a fix may not show the player
+more than tg shows, let them act faster than tg allows, or reach further than tg lets them.
+
+Already fixed on `main` before this work (release 1.24.0, `79dd2031`): #48 and #52 (the R&D console's design icons
+in a column) and #59 for the bitrunning, mining and kitchen order consoles. Not bugs: #51 ("search" on lockers: the
+reporter most likely meant the wheel's "Things here", which works as designed; decided by the designer,
+2026-12-10); Headpat offered to a handcuffed player (tg offers it too, `carbon_context.dm:22-27`); a cyborg's binary
+`:b` line has no runechat (nor in tg, `silicon_say.dm`).
+
+### Round A (client): aiming at a missing limb, items on tables
+
+- **#65, a missing limb can be aimed at.** Today `BodyZoneAim.ZoneMap` builds the zone map only from the limb
+  overlays a body has, so where a lost arm or leg was there are no pixels: the look passes through, the server keeps
+  the zone selected before (often the chest), and tg's surgery to attach a limb (`operation_add_limb.dm:52-66` wants
+  the operated zone to be the limb's) is offered nothing; the player has to use tg's zone selector under Tab.
+  Decided by the designer (2026-12-10), revising section 8's "a part that cannot be seen need not be targetable" for
+  this case: the area a missing limb would cover is still that limb's zone. It is the area of the same limb picture
+  the body's other limbs come from (the same icon file and species prefix, e.g. `human_r_arm` beside the existing
+  `human_l_arm`), placed as tg would draw it, under the limbs the body has (where they overlap, the present limb
+  wins). A missing head likewise gives the head zone (its eyes and mouth need no area: a head that is not there
+  has none). This matches tg, where the selector picks any zone whether the limb is there or not.
+  - It counts for the click and hover pick on that mob (so the click lands on the mob, as in tg where the whole mob
+    takes the click and the zone comes from the selector). Shots are not changed: the server's shot geometry
+    (`ShotGeometry`, the naked body's hitbox) stays as it is, so a bullet through the empty air where an arm was
+    does not hit, and the client and server mirrors stay equal (`AimedShotGameplayTests`).
+  - If the missing limb's picture cannot be found (a body built otherwise), nothing changes for that body.
+- **#66, an item on a table takes the click before the table.** BYOND gives the click to the object drawn on top,
+  which on a table is the item. As built (the cause found by running the picker): every table piece yields
+  (`MapRenderer`, `Yields`), and the picker's second pass let a yielding table give the click only to a thing that
+  does not yield itself, a plain picture; an item drawn from a 3D model is a yielding box (`AddModelBoxes`), so from
+  low angles the table kept the click. A model box on a yielding table's tile now takes the click from the table
+  (`WorldPicker`); of two model boxes on one tile the nearer still wins. The rack-style `OnTop` marking first tried
+  for this changed nothing and is not used.
+
+### Round B (server and client): the held item's clicks in the hints, the window on start
+
+- **#57, with an item in hand the hints are tg's own.** With the export scanner in hand, a left click on a crate scans
+  it (`universal_scanner.dm:62-71`, reached through `base_item_interaction`, `atom_tool_acts.dm:31-47`; the port
+  already does this), but the world wheel and the prompt still offered the crate's own click entries (the generic
+  clicks of `HintExtras.Clicks`, DV694), which with an item in hand say nothing true about what the click does.
+  Decided by the designer (2026-12-10): with an item in the active hand, follow tg's screentips strictly. tg's
+  contextual lines for the held item on the target (the target's `add_context` and the held item's
+  `add_item_context`, which `HintExtras.Context` already asks) are offered as now; every other click entry that
+  DV694 adds from the item-in-hand handlers (the target's `attackby`, `item_interaction` or a tool act, the held
+  item's `interact_with_atom` or `pre_attack`, and their `_secondary` forms) is no longer offered, on the prompt or on
+  the world wheel, since tg names no line for it. A click tg names no line for still does what tg does when made.
+  Unchanged: everything with an empty hand (DV694's clicks included), the interact key's line for the empty hand
+  (`EmptyHand`), the held item's own in-hand lines (`HeldUse`, `HeldAlt`, `HeldEquips`), and the clicks that need no
+  item (the Alt, Ctrl and Ctrl+Shift clicks of the target). The scanner-only rule built first
+  (`HeldTakesLeftClick`, `TargetLetsToolThrough`) is removed, since this covers it.
+- **#6, the window starts inside the usable screen area.** A normal start leaves the 1920 x 1080 window where the
+  engine puts it, so with the taskbar at the top the window's title bar sits under it. On a normal start the window
+  is placed inside the screen's usable rectangle (`DisplayServer.ScreenGetUsableRect`), as `App.ProjectWindow`
+  already does after the map editor: centred in it, maximised when it does not fit. A saved window place, if any,
+  is kept.
+
+### Round C: causes still to find
+
+Run before fixing; each joins this pull request if the fix is the interface's or targeting's, otherwise it gets its
+own: #64 aliens (and a patient buckled to the operating table) drawn upright instead of lying; #49 a held pipe's
+picture missing from the hand box; #62 a cyborg's spoken line with no runechat; #54 the survival pod's storage
+giving nothing back; #53 a wheelchair that cannot be re-buckled or driven; #50 the PDA's flashlight staying lit
+after it is turned off.
+
+### Proof
+
+- Round A: unit tests of the zone map with a limb removed (the missing limb's pixels give its zone, the present
+  limbs' are unchanged), of a body whose missing limb's picture is unknown (unchanged), and of the pick on a table
+  (an item drawn as a picture, as a moved billboard and as a model box on a table takes the click from every side;
+  every table piece yields, so there is no plain-box table to test); a gameplay test on
+  `RealHeadlessWorld` in which a surgeon's look at the missing arm's area selects the arm's zone on the server and
+  tg's add-limb surgery then attaches a new arm through tg's own steps with the real tools, and the existing `AimedShotGameplayTests` and targeting tests unchanged.
+- Round B: gameplay tests that with an item in hand the context hints of a target hold tg's lines only (the export
+  scanner on a crate: no click entries; a beaker on a sink: tg's Fill container line; a wrench on an airlock: no
+  entry for the wrench), that the target's Alt/Ctrl clicks stay, and that with an empty hand they are unchanged; the window placement as a pure
+  function of the usable rectangle and the window size (top, bottom, left taskbar; a screen smaller than the window).
+- Each round is checked in the running client (`docs/ai/specs/apps.md`'s scripted runs and screenshots).
+- No protocol change in rounds A and B. The manager writes the deviation rows and the `CHANGELOG.md` line.

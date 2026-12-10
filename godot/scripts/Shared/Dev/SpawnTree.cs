@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace Anomaly.Client.Shared.Dev;
 
 /// <summary>One row of a list of types: a type of the list, or a branch of the tree of their paths that holds some of them.</summary>
@@ -106,6 +108,46 @@ public sealed class SpawnTree
             over.Add(up.Path);
         over.Reverse();
         return over;
+    }
+
+    /// <summary>
+    /// The favourites' rows (<paramref name="entries"/>: the list they filtered, <see cref="SpawnCatalog.IsFavourite"/>): each branch starred as a
+    /// whole is a folder, the type of its path itself if it is one, that shows every type of the list under it when it is open; then the types
+    /// starred one by one.
+    /// </summary>
+    public static void Favourites(IReadOnlyList<SpawnEntry> entries, IReadOnlySet<string> favourites, IReadOnlySet<string> open, List<SpawnRow> into)
+    {
+        ArgumentNullException.ThrowIfNull(entries);
+        ArgumentNullException.ThrowIfNull(favourites);
+        ArgumentNullException.ThrowIfNull(open);
+        ArgumentNullException.ThrowIfNull(into);
+        into.Clear();
+        foreach (string branch in favourites.Where(f => f.EndsWith('/')).Select(f => f.TrimEnd('/')).OrderBy(f => f, StringComparer.Ordinal))
+        {
+            SpawnEntry own = null;
+            var under = new List<SpawnEntry>();
+            foreach (SpawnEntry e in entries)
+            {
+                if (e.Path == branch)
+                    own = e;
+                else if (e.Path.Length > branch.Length && e.Path[branch.Length] == '/' && e.Path.StartsWith(branch, StringComparison.Ordinal))
+                    under.Add(e);
+            }
+            if (own == null && under.Count == 0)
+                continue; // (none of it in the category or the tab shown)
+            bool shown = open.Contains(branch);
+            into.Add(new SpawnRow(branch, own, 0, true, shown, under.Count));
+            if (shown)
+            {
+                foreach (SpawnEntry e in under)
+                    into.Add(new SpawnRow(e.Path, e, 1, false, false, 0));
+            }
+        }
+        foreach (SpawnEntry e in entries)
+        {
+            if (favourites.Contains(e.Path))
+                into.Add(new SpawnRow(e.Path, e, 0, false, false, 0));
+        }
     }
 
     /// <summary>The same list with no tree, a row a type: a search's matches, the favourites.</summary>

@@ -91,4 +91,31 @@ public class SpawnTreeTests
         var areas = new SpawnTree(list);
         Assert.Equal(new[] { "/area/station", "/area/station/engineering" }, areas.Over("/area/station/engineering/main"));
     }
+
+    [Fact]
+    public void ABranchStarredAsAWholeIsAFolderOfItsTypesBeforeTheTypesStarredOneByOne()
+    {
+        SpawnCatalog catalog = SpawnCatalog.Of(new[]
+        {
+            Type("/obj/effect/turf_decal/tile"), Type("/obj/effect/turf_decal/tile/blue"), Type("/obj/effect/turf_decal/tile/blue/half"),
+            Type("/obj/effect/turf_decal/tile/red"), Type("/obj/effect/turf_decal/stripes"), Type("/obj/item/wrench"), Type("/obj/item/wrenchset"),
+        });
+        var favourites = new HashSet<string>(StringComparer.Ordinal) { "/obj/effect/turf_decal/tile/", "/obj/item/wrench" };
+        Assert.True(SpawnCatalog.IsFavourite(favourites, "/obj/effect/turf_decal/tile/blue/half"));
+        Assert.True(SpawnCatalog.IsFavourite(favourites, "/obj/effect/turf_decal/tile"));
+        Assert.False(SpawnCatalog.IsFavourite(favourites, "/obj/effect/turf_decal/stripes"));
+        Assert.False(SpawnCatalog.IsFavourite(favourites, "/obj/item/wrenchset")); // (a prefix is a whole step of the path)
+
+        var list = new List<SpawnEntry>();
+        catalog.Filter(SpawnTab.Objects, -1, "", mapping: false, abstracts: false, list, favourites);
+        var rows = new List<SpawnRow>();
+        SpawnTree.Favourites(list, favourites, new HashSet<string>(), rows);
+        Assert.Equal(new[] { ("/obj/effect/turf_decal/tile", true, 3), ("/obj/item/wrench", false, 0) }, rows.Select(r => (r.Path, r.Branch, r.Types)));
+        Assert.Equal("/obj/effect/turf_decal/tile", rows[0].Entry?.Path); // the folder is the branch's own type too
+
+        SpawnTree.Favourites(list, favourites, new HashSet<string> { "/obj/effect/turf_decal/tile" }, rows);
+        Assert.Equal(new[] { "/obj/effect/turf_decal/tile", "/obj/effect/turf_decal/tile/blue", "/obj/effect/turf_decal/tile/blue/half", "/obj/effect/turf_decal/tile/red", "/obj/item/wrench" },
+            rows.Select(r => r.Path));
+        Assert.Equal(new[] { 0, 1, 1, 1, 0 }, rows.Select(r => r.Depth));
+    }
 }

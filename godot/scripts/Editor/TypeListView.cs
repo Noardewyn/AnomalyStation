@@ -25,8 +25,8 @@ public sealed partial class TypeListView : Control
     /// <summary>The colour a type's picture is drawn in (tg tints a white tile decal by its color var).</summary>
     public Func<SpawnEntry, Color> Tint { get; set; } = _ => Colors.White;
 
-    /// <summary>Whether a type is a favourite (its star is filled).</summary>
-    public Func<SpawnEntry, bool> IsFavourite { get; set; } = _ => false;
+    /// <summary>Whether a row is a favourite (its star is filled): a type's, or a branch's whole.</summary>
+    public Func<SpawnRow, bool> IsFavourite { get; set; } = _ => false;
 
     /// <summary>The rows are a tree's: a row is named by the last part of its path under its name, and a branch says how many types it holds.</summary>
     public bool Tree { get; set; }
@@ -34,8 +34,8 @@ public sealed partial class TypeListView : Control
     /// <summary>A type's row was clicked.</summary>
     public event Action<SpawnEntry> Picked;
 
-    /// <summary>A row's star was clicked.</summary>
-    public event Action<SpawnEntry> StarClicked;
+    /// <summary>A row's star was clicked: a branch's stars the branch, any other the row's type.</summary>
+    public event Action<SpawnRow> StarClicked;
 
     /// <summary>A branch was clicked on its arrow (anywhere, when it is no type itself) or twice on its row: it folds or unfolds.</summary>
     public event Action<string> Toggled;
@@ -46,7 +46,10 @@ public sealed partial class TypeListView : Control
     private float Step => RowHeight * 0.42f;
 
     // Where a row's picture begins: after the levels it stands under and its arrow's place.
-    private float LeftOf(SpawnRow row) => Tree ? (row.Depth + 1) * Step : 0;
+    private float LeftOf(SpawnRow row) => Tree || Indented ? (row.Depth + 1) * Step : 0;
+
+    /// <summary>A flat list that has folders (the favourites' starred branches): the rows stand by their depth, with room for a branch's arrow.</summary>
+    public bool Indented { get; set; }
 
     public override void _Ready()
     {
@@ -144,12 +147,12 @@ public sealed partial class TypeListView : Control
             float textWidth = Math.Max(10, width - tx - star - 10);
             // flat: the name over the whole path. In a tree the path is the way down to the row: the last part of it, and what a branch holds
             string held = shown.Types == 1 ? "1 type" : shown.Types + " types";
-            string under = !Tree ? entry?.Path : !shown.Branch ? shown.Leaf : entry == null ? held : shown.Leaf + "  ·  " + held;
+            string under = !Tree ? (shown.Branch ? shown.Path + "  ·  " + held : entry?.Path) : !shown.Branch ? shown.Leaf : entry == null ? held : shown.Leaf + "  ·  " + held;
             DrawString(font, new Vector2(tx, y + row * 0.42f), entry?.Name ?? shown.Leaf, HorizontalAlignment.Left, textWidth, size, text);
             DrawString(font, new Vector2(tx, y + row * 0.86f), under ?? string.Empty, HorizontalAlignment.Left, textWidth, Math.Max(9, size - 2), dim);
-            if (entry == null)
+            if (entry == null && !shown.Branch)
                 continue;
-            bool favourite = IsFavourite(entry);
+            bool favourite = IsFavourite(shown);
             if (favourite || i == _hovered)
                 DrawStar(new Vector2(width - star * 0.5f - 6, y + row / 2), star * 0.42f, favourite);
         }
@@ -208,12 +211,12 @@ public sealed partial class TypeListView : Control
                 SpawnRow hit = _rows[at];
                 float width = Size.X - (_scroll.Visible ? _scroll.Size.X : 0);
                 // a branch folds by its arrow, by its whole row when it is no type itself, and by a second click on a type's row (the first picked it)
-                if (hit.Branch && (hit.Entry == null || click.Position.X < LeftOf(hit) || click.DoubleClick))
+                if ((hit.Entry != null || hit.Branch) && click.Position.X > width - row * 0.5f - 12)
+                    StarClicked?.Invoke(hit);
+                else if (hit.Branch && (hit.Entry == null || click.Position.X < LeftOf(hit) || click.DoubleClick))
                     Toggled?.Invoke(hit.Path);
                 else if (hit.Entry == null)
                     break;
-                else if (click.Position.X > width - row * 0.5f - 12)
-                    StarClicked?.Invoke(hit.Entry);
                 else
                     Picked?.Invoke(hit.Entry);
                 QueueRedraw();

@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Map editor: click or pick the floor decal under the mouse; the facing shows all eight ways on framed tiles; decals show their colour.
 - Map editor: a box in the view's corner turns the selected thing any of eight ways and moves it by pixels, with the numpad and arrow keys.
 - Map editor: change an open map's size: add or crop levels, columns and rows on any side, with undo.
+- Map editor: star a whole branch of the palette into a favourites folder; effects split into cleanables, debris, spawners, helpers; posters.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

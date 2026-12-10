@@ -55,6 +55,14 @@ branch's arrow to unfold it; a branch says how many types it holds. A branch tha
 row, and a second click on the row unfolds it. A search, and the favourites, list their types flat, each with its
 whole path. A type picked off the map (Ctrl + click) is unfolded to in the list.
 
+**Favourites.** A row's star (at its right end, shown when the mouse is over it) stars the type; a branch's star stars
+the whole branch, every type under it. `Favourites` lists what is starred: each starred branch as a folder that
+unfolds to its types, then the types starred one by one.
+
+The objects' categories split tg's effects as a mapper looks for them: `Floor decals`, `Cleanables` (dirt, blood, oil,
+vomit), `Remains and debris` (glass, rubble, shreds, ash, robot debris, remains), `Spawners` (tg's random spawners of
+loot, trash and mobs), `Landmarks and helpers`, and `Other effects`. Signs and posters have a category of their own.
+
 | Tool | Key | Does |
 |---|---|---|
 | Select | 1 | Click a thing or a tile; drag over tiles to select a rectangle, and with Shift one more; drag the selection to move it; R turns it; Delete takes it away. What is selected keeps an orange frame |

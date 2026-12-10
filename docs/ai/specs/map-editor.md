@@ -1457,6 +1457,27 @@ on level 2, shown again in 3 s; undo gave 8 x 8 x 1 with the chair at 1, 1.
 Tests: `MapDocumentTests` (the resize and its undo among other steps; a size outside the format), `MapSizeTests` (the
 traits of levels added above and below and taken away, the reopened session, a shuttle's noop tiles).
 
+### 5.27 The palette: branches in the favourites, effects split (E4, done; D440)
+
+- **A branch starred whole**: a branch row's star stars the branch (kept in the favourites as its path with a slash,
+  `/obj/effect/turf_decal/tile/`); a leaf row's stars its type. `SpawnCatalog.IsFavourite` matches a path named there
+  or under a branch named there (a whole step of the path), and the favourites' filter uses it.
+- **The favourites as folders** (`SpawnTree.Favourites`): each starred branch is a folder row (the branch's own type
+  if it is one, and how many types stand under it) that unfolds to its types, one level in; then the types starred
+  one by one. The list is flat otherwise, its rows indented only when it has a folder.
+- **The objects' categories**: tg's `/obj/effect` is split into `Floor decals`, `Cleanables`
+  (`/obj/effect/decal/cleanable`), `Remains and debris` (`/obj/effect/decal/remains` and the cleanables that are what
+  is left of something: glass, rubble, shreds, molten objects, garbage, plastic, wrapping, can bits, concrete dust,
+  ash, robot debris), `Spawners` (`/obj/effect/spawner`, `/obj/effect/mob_spawn`), `Landmarks and helpers`
+  (`/obj/effect/landmark`, `/obj/effect/mapping_helpers`) and `Other effects`; `Signs and posters` (`/obj/structure/sign`,
+  tg's posters among them) stands before `Structures`. A category holds the longest prefix's types, as before.
+
+Checked in the real client by script: the star of the docking port branch saved `/obj/docking_port/` with the
+palette's settings; the favourites showed it as a folder of 48 types with its star filled, and a click unfolded it.
+
+Tests: `SpawnTreeTests` (a branch's folder before the single favourites, what it holds, a prefix a whole step),
+`SpawnCatalogTests` (the new categories).
+
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 
 `godot-mono --path godot --resolution 1600x900 -- --fake-server --fake-map --fake-bots=0 --camera=free --view=128,128,110,0,-89 --quality=low`:

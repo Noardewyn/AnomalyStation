@@ -642,7 +642,7 @@ public partial class GameScene
         column.AddChild(filter);
 
         var boxes = new HFlowContainer(); // (they go onto a second line in a narrow dock)
-        _paletteFavourites = Check("Favourites", "Only the types starred in this list (click a row's star)", on => _spawnFavouritesOnly = on);
+        _paletteFavourites = Check("Favourites", "Only the types starred in this list (click a row's star). A branch's star stars all of it: it shows here as a folder of its types.", on => _spawnFavouritesOnly = on);
         _paletteHelpers = Check("Helpers", "Only the mapping helpers, the landmarks, the spawners and the docking ports (they are in the whole list too)", on => _paletteHelpersOnly = on);
         _paletteAbstract = Check("Abstract", "The base types that are not meant to be placed", on => _spawnAbstract = on);
         boxes.AddChild(_paletteFavourites);
@@ -650,12 +650,14 @@ public partial class GameScene
         boxes.AddChild(_paletteAbstract);
         column.AddChild(boxes);
 
-        _paletteList = new TypeListView { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Thumbs = _thumbs, Tint = e => TypeTint(e.Path), IsFavourite = e => _favourites[(int)e.Tab].Contains(e.Path) };
+        _paletteList = new TypeListView { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Thumbs = _thumbs, Tint = e => TypeTint(e.Path), IsFavourite = row => _favourites[(int)_spawnTab].Contains(row.Branch ? row.Path + "/" : row.Entry.Path) };
         _paletteList.Picked += Select;
-        _paletteList.StarClicked += e =>
+        // (a branch's star stars the branch: its path with a slash, which the favourites show as a folder of every type under it)
+        _paletteList.StarClicked += row =>
         {
-            if (!_favourites[(int)e.Tab].Remove(e.Path))
-                _favourites[(int)e.Tab].Add(e.Path);
+            string key = row.Branch ? row.Path + "/" : row.Entry.Path;
+            if (!_favourites[(int)_spawnTab].Remove(key))
+                _favourites[(int)_spawnTab].Add(key);
             _favouritesVersion++;
         };
         _paletteList.Toggled += path =>
@@ -1217,6 +1219,7 @@ public partial class GameScene
                 _spawnList.RemoveAll(entry => !entry.Mapping);
             SpawnRowsOfList();
             _paletteList.Tree = _spawnTree != null;
+            _paletteList.Indented = _spawnRows.Exists(r => r.Branch);
             _paletteList.SetRows(_spawnRows, keepScroll: sameList);
             _paletteCount.Text = Inv($"{_spawnList.Count} types");
         }

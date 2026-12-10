@@ -76,6 +76,15 @@ public class SpawnCatalogTests
         Assert.Equal("Doors and windows", Name("/obj/machinery/door/airlock"));
         Assert.Equal("Machinery", Name("/obj/machinery/vending/cola"));
         Assert.Equal("Other objects", Name("/obj/vehicle"));
+        Assert.Equal("Cleanables", Name("/obj/effect/decal/cleanable/blood/splatter"));
+        Assert.Equal("Remains and debris", Name("/obj/effect/decal/cleanable/glass/plasma"));
+        Assert.Equal("Remains and debris", Name("/obj/effect/decal/cleanable/blood/gibs/robot_debris"));
+        Assert.Equal("Remains and debris", Name("/obj/effect/decal/remains/human"));
+        Assert.Equal("Signs and posters", Name("/obj/structure/sign/poster/official/random"));
+        Assert.Equal("Spawners", Name("/obj/effect/spawner/random/trash"));
+        Assert.Equal("Landmarks and helpers", Name("/obj/effect/mapping_helpers/broken_floor"));
+        Assert.Equal("Floor decals", Name("/obj/effect/turf_decal/tile/blue"));
+        Assert.Equal("Other effects", Name("/obj/effect/overlay"));
         Assert.Equal("Other items", Name("/obj/item/toy"));
         Assert.Equal("Other items", Name("/obj/item/clothingx")); // a prefix is a whole segment
         Assert.Null(SpawnCatalog.TabOf("/datum/gas"));

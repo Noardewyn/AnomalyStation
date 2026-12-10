@@ -78,9 +78,19 @@ public sealed class SpawnCatalog
         new("Machinery", "/obj/machinery"),
         new("Furniture", "/obj/structure/table", "/obj/structure/chair", "/obj/structure/bed", "/obj/structure/rack", "/obj/structure/closet", "/obj/structure/dresser",
             "/obj/structure/sink", "/obj/structure/toilet", "/obj/structure/shower", "/obj/structure/mirror", "/obj/structure/displaycase", "/obj/structure/filingcabinet"),
+        new("Signs and posters", "/obj/structure/sign"),
         new("Structures", "/obj/structure"),
         new("Floor decals", "/obj/effect/turf_decal"),
-        new("Effects", "/obj/effect"),
+        // tg's dirt and stains, then what is left of things (a mapper's wear and tear)
+        new("Cleanables", "/obj/effect/decal/cleanable"),
+        new("Remains and debris", "/obj/effect/decal/remains", "/obj/effect/decal/cleanable/glass", "/obj/effect/decal/cleanable/rubble",
+            "/obj/effect/decal/cleanable/shreds", "/obj/effect/decal/cleanable/molten_object", "/obj/effect/decal/cleanable/grand_remains",
+            "/obj/effect/decal/cleanable/garbage", "/obj/effect/decal/cleanable/plastic", "/obj/effect/decal/cleanable/wrapping",
+            "/obj/effect/decal/cleanable/can_bits", "/obj/effect/decal/cleanable/concrete_dust", "/obj/effect/decal/cleanable/ash",
+            "/obj/effect/decal/cleanable/blood/gibs/robot_debris"),
+        new("Spawners", "/obj/effect/spawner", "/obj/effect/mob_spawn"),
+        new("Landmarks and helpers", "/obj/effect/landmark", "/obj/effect/mapping_helpers"),
+        new("Other effects", "/obj/effect"),
         new("Other objects", "/obj"),
     };
 
@@ -300,7 +310,7 @@ public sealed class SpawnCatalog
         {
             if (tab.HasValue && e.Tab != tab.Value) continue;
             if (category >= 0 && e.Category != category) continue;
-            if (only != null && !only.Contains(e.Path)) continue;
+            if (only != null && !IsFavourite(only, e.Path)) continue;
             if (e.Mapping && !mapping && only == null) continue;
             if (e.Abstract && !abstracts && only == null) continue;
             bool all = true;
@@ -314,6 +324,22 @@ public sealed class SpawnCatalog
             }
             if (all) into.Add(e);
         }
+    }
+
+    /// <summary>
+    /// Whether a path is among the favourites: named there, or under a branch named there (the branch's path with a slash after it, which the
+    /// map editor's palette stars as a whole).
+    /// </summary>
+    public static bool IsFavourite(IReadOnlySet<string> favourites, string path)
+    {
+        if (favourites.Contains(path))
+            return true;
+        for (int at = path.LastIndexOf('/'); at > 0; at = path.LastIndexOf('/', at - 1))
+        {
+            if (favourites.Contains(path.Substring(0, at + 1)))
+                return true;
+        }
+        return false;
     }
 
     /// <summary>The entry of a path, the one in <paramref name="tab"/> when it is in two (a full-tile window), or null.</summary>

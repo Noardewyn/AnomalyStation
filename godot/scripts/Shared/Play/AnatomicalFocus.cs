@@ -5,7 +5,7 @@ using Anomaly.Protocol;
 namespace Anomaly.Client.Shared;
 
 // Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
-// ui-overhaul.md section 20 (package 6a): the anatomical focus. While its key is held, the mob under the crosshair shows tg's body zones on its own
+// DEVIATION(DV1080): ui-overhaul.md section 20 (package 6a), not in tg: the anatomical focus. While its key is held, the mob under the crosshair shows tg's body zones on its own
 // picture: every pixel of a zone is painted in the zone's colour over the picture, the zone under the crosshair more strongly and outlined, and a tag
 // names each zone beside the picture. It selects and locks nothing: the zone still comes from where the player looks (BodyZoneAim).
 

@@ -1153,8 +1153,12 @@ tiles, the place a moved or a turned selection leaves, the Tile panel's `Empty t
 area, and the console's `erase`. It is the map's default tile with the level's base turf for its turf, where the map
 json names one (tg's `Baseturf` trait, 5.10), and the default tile itself on a level that names none. The default
 tile's area stays. So a tile emptied on a level over another is open space again, where it had been the default
-tile's plain space, which nothing falls or looks through. A shuttle's map (its default tile is tg's noop tile) leaves
-the noop tile on every level, whatever its json says. `MapDocument.Empty(z)` gives the tile; the editor's session
+tile's plain space, which nothing falls or looks through. A shuttle's or a ruin's map (`EditorSession.Template`: its
+default tile is tg's noop tile, or it has a noop tile or a shuttle's own docking port, told when it is opened) leaves the
+noop tile on every level, whatever its json says, and a turf taken away there takes the area with it (no part of the
+shuttle is left on the tile). A converted tg shuttle's default tile is its most common one, its hull wall: before, an
+erase there put the wall back. In the editor's world a noop tile an edit loads is space (`MapEditSeam`): tg's loader
+leaves the tile it is loaded over as it is, so an erased wall stayed in the view. `MapDocument.Empty(z)` gives the tile; the editor's session
 supplies it from the json as it is, saved or not (`EditorSession.EmptyOf`), so a base turf changed in the Map panel,
 or taken back by undo, holds for the next erase. The tiles that are empty already are not changed with it.
 Checked in the real client by script: on a new map of two levels the console's `erase` of a floor's turf and Delete

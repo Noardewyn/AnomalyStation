@@ -99,8 +99,13 @@ public static class MapEdits
         }
         foreach (MapMember fallback in (empty ?? map.Default).Members)
         {
-            if (!IsThing(fallback.Path) && IsTurf(fallback.Path) == IsTurf(path))
-                return Place(map, tile, fallback);
+            if (IsThing(fallback.Path) || IsTurf(fallback.Path) != IsTurf(path))
+                continue;
+            MapModel left = Place(map, tile, fallback);
+            // a shuttle's tile taken away is no part of the shuttle: tg's noop turf leaves the dock's turf, and the shuttle's area would still carry it
+            if (fallback.Path == "/turf/template_noop" && (empty ?? map.Default).Members.FirstOrDefault(m => IsArea(m.Path)) is { } area)
+                left = Place(map, left, area);
+            return left;
         }
         return tile;
     }

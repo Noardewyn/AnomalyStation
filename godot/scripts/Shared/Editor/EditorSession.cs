@@ -56,18 +56,41 @@ public sealed class EditorSession : IDisposable
             _jsonText = null; // (its file is left as it is: SaveAs writes no json over one that could not be read)
         Settings = MapSettings.Read(_jsonText);
         _savedSettings = (Settings, _jsonText);
+        Template = IsTemplate(document);
         document.EmptyTile = EmptyOf;
         Feed = new EditorFeed(document, onDisk ? filePath : null, Path.GetFileName(filePath), () => (JsonText, SkyImagePath), fileIsOlder: restored || fileIsOlder);
     }
 
     private (string Json, MapModel[] Tiles) _empty; // the levels' empty tiles as the json has them
 
+    /// <summary>
+    /// True for a map loaded over another as a template, a shuttle's or a ruin's: its default tile is tg's noop tile, or it has noop tiles or a
+    /// shuttle's own docking port. Its empty tile is the noop tile. Told when the map is opened: a station a shuttle is pasted into stays a station.
+    /// </summary>
+    public bool Template { get; }
+
+    // (the file's default tile is its most common one: a converted shuttle's is its hull wall, which an erase is not to leave)
+    private static bool IsTemplate(MapDocument map)
+    {
+        var seen = new HashSet<MapModel>(ReferenceEqualityComparer.Instance);
+        for (int z = 1; z <= map.Levels; z++)
+            for (int y = 1; y <= map.Height; y++)
+                for (int x = 1; x <= map.Width; x++)
+                {
+                    if (seen.Add(map[x, y, z]) && map[x, y, z].Members.Any(m => m.Path == "/turf/template_noop" || MapDocks.IsMobile(m.Path)))
+                        return true;
+                }
+        return MapEdits.TurfOf(map.Default) == "/turf/template_noop";
+    }
+
     // A level's empty tile (docs/ai/specs/map-editor.md 5.17), which the tools leave where they take a tile away: the map's default tile with the level's
     // base turf (tg's Baseturf trait) for its turf, so that a tile emptied on a level over another is open space again and not plain space. Null (the
-    // default tile) for a level with no base turf, and for a shuttle's map, whose every empty tile is tg's noop tile.
+    // default tile) for a level with no base turf. A shuttle's or a ruin's map (Template) has tg's noop tile.
     private MapModel EmptyOf(int level)
     {
-        if (level < 1 || level > Document.Levels || MapEdits.TurfOf(Document.Default) == "/turf/template_noop")
+        if (Template)
+            return Document.Model(NewShuttleMembers);
+        if (level < 1 || level > Document.Levels)
             return null;
         if (_empty.Tiles == null || !ReferenceEquals(_empty.Json, _jsonText) || _empty.Tiles.Length != Document.Levels + 1)
             _empty = (_jsonText, new MapModel[Document.Levels + 1]);
@@ -296,7 +319,7 @@ public sealed class EditorSession : IDisposable
     public void Resize(int west, int east, int south, int north, int below, int above)
     {
         int levels = Document.Levels;
-        bool station = MapEdits.TurfOf(Document.Default) != "/turf/template_noop";
+        bool station = !Template;
         MapModel Fill(int z)
         {
             int old = z - below;

@@ -159,6 +159,16 @@ public static class MapEditSeam
         listener.RegisterSignal(SSdcs, COMSIG_GLOB_ATOM_AFTER_POST_INIT, nameof(MapEditListener.on_atom_initialized));
     }
 
+    // A changed tile of tg's "leave what is there" (a shuttle's or a ruin's map has them around its hull) is loaded as space: the loader skips such a
+    // tile, so a wall or a floor erased from the map would stay in the world. The map's first load shows them as space (the level's empty turf) too.
+    private static string Cleared(string tile) => !tile.Contains("_noop", StringComparison.Ordinal) ? tile
+        : string.Join(" | ", tile.Split(" | ").Select(member => member switch
+        {
+            "/turf/template_noop" => "/turf/open/space/basic",
+            "/area/template_noop" => "/area/space",
+            _ => member,
+        }));
+
     /// <summary>
     /// Gives tiles of the loaded map their new models; call in the world. Per square of the map: what stands on the changed tiles is deleted
     /// (ghosts stay), then tg loads a template that holds the changed tiles and leaves the ring around them as it is. The ring is inside the
@@ -177,7 +187,7 @@ public static class MapEditSeam
             int x0 = Math.Max(1, square.Min(t => t.X) - 1), x1 = Math.Min((int)Dm.world.maxx, square.Max(t => t.X) + 1);
             int y0 = Math.Max(1, square.Min(t => t.Y) - 1), y1 = Math.Min((int)Dm.world.maxy, square.Max(t => t.Y) + 1);
             MapDocument cut = MapDocument.Create(x1 - x0 + 1, y1 - y0 + 1, 1, Noop);
-            cut.Edit("cut", square.Select(t => (t.X - x0 + 1, t.Y - y0 + 1, 1, cut.Model(t.Model.Text))));
+            cut.Edit("cut", square.Select(t => (t.X - x0 + 1, t.Y - y0 + 1, 1, cut.Model(Cleared(t.Model.Text)))));
 
             foreach ((int x, int y, _, _) in square)
             {

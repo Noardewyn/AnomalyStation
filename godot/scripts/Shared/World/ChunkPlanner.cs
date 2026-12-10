@@ -591,7 +591,7 @@ public static class ChunkPlanner
             float floorLift = FloorLayers.TunedLift;
             if (look.Mode == WorldLookMode.Floor || look.Mode == WorldLookMode.Auto && FloorLayers.TryLift(e.Plane, e.Layer, e.TypePath, out floorLift, e.IconState))
             {
-                placed = new Placed(e.Id, PlacedKind.FloorDecal, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, 0, floorLift,
+                placed = new Placed(e.Id, PlacedKind.FloorDecal, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, 0, floorLift + FloorLayers.Tie(e.Id),
                     Math.Clamp(offsetX, -MaxGroundOffset, MaxGroundOffset) + look.X, Math.Clamp(offsetY, -MaxGroundOffset, MaxGroundOffset) + look.Z, e.Appearance, e.Light, e.IconState,
                     Scale: look.Size);
                 return true;

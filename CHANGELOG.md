@@ -34,6 +34,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Map editor: a shuttle map opened alone joins its walls (a diagonal corner on the map's edge stopped the smoothing).
 - A duct joined to a plumbing machine runs on under it; holding a plumbing constructor, duct stack or plunger marks free inputs (red) and outputs (blue) with arrows.
 
+### Fixed
+
+- Two puddles or stains on the same floor tile no longer flicker through each other.
+
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol

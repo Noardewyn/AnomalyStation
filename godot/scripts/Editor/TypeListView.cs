@@ -22,6 +22,9 @@ public sealed partial class TypeListView : Control
     /// <summary>The selected type (drawn highlighted), or null.</summary>
     public SpawnEntry Selected { get; set; }
 
+    /// <summary>The colour a type's picture is drawn in (tg tints a white tile decal by its color var).</summary>
+    public Func<SpawnEntry, Color> Tint { get; set; } = _ => Colors.White;
+
     /// <summary>Whether a type is a favourite (its star is filled).</summary>
     public Func<SpawnEntry, bool> IsFavourite { get; set; } = _ => false;
 
@@ -129,7 +132,7 @@ public sealed partial class TypeListView : Control
                     // tg's pixel art at the largest whole scale that fits
                     float fit = icon / Math.Max(thumb.Width, thumb.Height), scale = fit >= 1 ? Mathf.Floor(fit) : fit;
                     var drawn = new Vector2(thumb.Width * scale, thumb.Height * scale);
-                    DrawTextureRect(thumb.Texture, new Rect2(new Vector2(left + 3, y + 3) + (new Vector2(icon, icon) - drawn) / 2, drawn), false);
+                    DrawTextureRect(thumb.Texture, new Rect2(new Vector2(left + 3, y + 3) + (new Vector2(icon, icon) - drawn) / 2, drawn), false, Tint(entry));
                 }
             }
             else if (entry != null)

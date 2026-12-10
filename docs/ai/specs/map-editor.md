@@ -1383,6 +1383,36 @@ Checked in the real editor by script: a rectangle of floors with a wall in it se
 kept, the tile outside untouched, undo and redo), the window, and plasma set and taken away in a sealed room, the haze
 coming and going at once.
 
+### 5.24 Floor decals and the brush's facing (E1, done; D440)
+
+A community mapper could not select a floor decal with the select or the pick tool, and found no corner ways in the
+palette: tg makes a turf decal part of its floor at init (decal.dm:82, the decal element on the turf), so no ray hits
+it, and the palette's facing had the four sides only.
+
+- **A click takes the decal under it** (`DecalPick`): on a floor, the decals whose picture, in their icon state and
+  dir as the floor draws them, has a drawn pixel at the clicked point of the tile, the one drawn on top first; else the
+  top turf. A click again on that point goes to the next of them, then the turf; a click again on bare floor goes from
+  the turf through the tile's other decals, so one hidden under another or too thin to hit is reached. A turf selected
+  by a click elsewhere on the tile does not count as the click before: a click on a decal takes the decal. The select
+  tool, the pick (Ctrl + click), the replace mode's target and the line at the mouse all read it.
+- **The palette's facing is pictures**: the type's own way and the eight ways clockwise from north, each a button with
+  the type's picture that way (`IconThumbs` makes a picture of any dir), tinted by the type's `color`, as tg colours a
+  tile decal drawn white, on a dark tile with a frame so a corner or an edge shows where on the tile it lies. The turn's key turns a quarter: the type's own way gives north, a diagonal stays a diagonal.
+  The dev menu's spawn panel gains the diagonals with it.
+- **Pictures carry the type's `color`** wherever the editor lists types (the palette's list, the picked type, the Tile
+  panel): BYOND multiplies a picture by it, and the thumbnails are the bare pictures.
+- **The Tile panel names each decal's way** and draws it that way. Its dir is set in the Properties
+  panel's Transform, which already had the eight ways.
+
+Checked in the real client by script: on a new map, an iron floor with three tile decals in three corners, seen from
+the top; a click on each corner selected its decal, on the bare corner the floor, on a decal after the floor that
+decal, and again on it the floor; Ctrl + click picked a decal with its dir; the Tile panel said each way, the
+Transform said west for the west one; the facing buttons showed the yellow corner in each way.
+
+Tests: `Client/Editor/DecalPickTests`.
+
+Not yet: decals ordered by their layer, not only by their place on the tile.
+
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 
 `godot-mono --path godot --resolution 1600x900 -- --fake-server --fake-map --fake-bots=0 --camera=free --view=128,128,110,0,-89 --quality=low`:

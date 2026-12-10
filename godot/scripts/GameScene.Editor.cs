@@ -6,6 +6,7 @@ using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Dev;
 using Anomaly.Client.Shared.Editor;
+using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.World;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
@@ -1962,7 +1963,7 @@ public partial class GameScene
     }
 
     // The tile and the member of what is under the mouse: a thing's own member, else the tile's turf.
-    // (cycle: a click again on a floor whose decal or turf is selected selects the next of them, as the decals are drawn into the floor and are not hit)
+    // On a floor, the decal whose picture covers the clicked pixel, else the turf (DecalPick); cycle: a click again on that point takes the next of them.
     private (int X, int Y, int Z, int Member)? EditorMemberUnderMouse(bool cycle = false)
     {
         MapDocument map = _editor.Document;
@@ -1980,25 +1981,21 @@ public partial class GameScene
         // (from under a level: the tile laid under its plating is the ceiling of the tile under it; with none laid, the turf of the level above)
         if (_editorSlab && map.Contains(_editorRoom.X, _editorRoom.Y, _editorRoom.Z) && MapEdits.LaidCeiling(map[_editorRoom.X, _editorRoom.Y, _editorRoom.Z]) != null)
             return (_editorRoom.X, _editorRoom.Y, _editorRoom.Z, EditorCeilingMember);
-        IReadOnlyList<MapMember> members = map[cx, cy, cz].Members;
-        var choices = new List<int>();
-        for (int i = 0; i < members.Count; i++)
-        {
-            if (members[i].Path.StartsWith("/obj/effect/turf_decal", StringComparison.Ordinal))
-                choices.Add(i);
-        }
-        for (int i = 0; i < members.Count; i++)
-        {
-            if (MapEdits.IsTurf(members[i].Path))
-                choices.Add(i);
-        }
-        if (choices.Count == 0)
-            return (cx, cy, cz, -1);
-        // the turf first, the decals on it at the next clicks
-        choices.Insert(0, choices[^1]);
-        choices.RemoveAt(choices.Count - 1);
-        int at = cycle && _editorSelected is { } now && (now.X, now.Y, now.Z) == (cx, cy, cz) ? choices.IndexOf(now.Member) : -1;
-        return (cx, cy, cz, choices[(at + 1) % choices.Count]);
+        int? selected = cycle && _editorSelected is { } now && (now.X, now.Y, now.Z) == (cx, cy, cz) ? now.Member : null;
+        return (cx, cy, cz, DecalPick.Pick(map[cx, cy, cz].Members, EditorDecalPicture,
+            PickGrid.PixelIn(_editorHit.HitEast, cx), PickGrid.PixelIn(_editorHit.HitNorth, cy), selected));
+    }
+
+    // A decal's picture as its floor draws it: its icon state in its dir (tg's decal element, decal.dm:82); null while its icon loads.
+    private Raster EditorDecalPicture(MapMember decal)
+    {
+        SpawnEntry entry = _catalog?.Find(decal.Path);
+        if (entry == null || _icons == null || !_icons.TryGetIcon(entry.Icon, out IIcon icon))
+            return null;
+        string state = MapEdits.VarOf(decal, "icon_state") is { Length: > 1 } set ? set.Trim('"') : entry.IconState;
+        if (!icon.TryGetShown(state, out IIconState shown))
+            return null;
+        return shown.Get(ByondDir.Index((byte)XformInt(decal, "dir"), shown.Dirs), 0);
     }
 
     private string EditorBrushName() => EditorBrush() is { } brush ? (_catalog?.Find(brush.Path)?.Name ?? brush.Path) : string.Empty;

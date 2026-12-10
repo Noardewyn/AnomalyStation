@@ -61,6 +61,17 @@ whole path. A type picked off the map (Ctrl + click) is unfolded to in the list.
 | Erase | 3 | Click or drag to take away what is highlighted, a layer at a time (below); with Shift the whole tile becomes the level's empty tile |
 | Pick | 4 | Click a thing, a turf or a ceiling to place more of it, with its vars. Ctrl + click does it with any tool |
 
+**Which way it faces.** Under the palette, `Facing` shows the type turned each way: its own way, then the eight ways
+clockwise from north. Click one, or press R to turn it a quarter (a corner stays a corner). Each picture sits on a framed
+tile, so a tile decal's corner or edge shows where on the tile it lies. Pictures are drawn in the type's colour, as in
+the game.
+
+**Floor decals** (tile colours, stripes, corners, warning lines) become part of their floor when the map loads, as in
+tg. Click on a decal's drawn part to select it, or Ctrl + click to pick it with its way; click there again for the
+decal under it, then the floor. A click on bare floor selects the floor, and a click again goes through the tile's
+other decals. The Tile panel lists each decal with the way it faces; select one there and set its `Dir` in the
+Properties panel's Transform.
+
 **The erase tool takes what the mouse marks.** On a thing: that thing. On a wall or a floor tile: the wall or the
 tile, and its plating stays with all that stands there. On plating: the floor, and space is left. So a tile comes
 apart a layer at a click. Held and dragged it goes on with the same kind (walls, or floor tiles), and a mouse that
@@ -243,7 +254,7 @@ taken from it. Esc and the mouse are fixed.
 |---|---|
 | 1, 2, 3, 4 | Select, place, erase, pick |
 | Tab | The place tool's next mode |
-| R | Turn what is placed; with the select tool, what is selected (Shift + R: the other way) |
+| R | Turn what is placed a quarter; with the select tool, what is selected (Shift + R: the other way) |
 | + and - (or Page Up, Page Down, or . and ,) | The level above, the level below |
 | L | Lock the tools to the edited level, or free them |
 | F, Home, T | Focus, the map's first tile, the top view |

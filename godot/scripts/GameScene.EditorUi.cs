@@ -7,6 +7,7 @@ using Anomaly.Client.Editor;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Dev;
 using Anomaly.Client.Shared.Editor;
+using Anomaly.Client.Shared.Icons;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
 
@@ -107,7 +108,10 @@ public partial class GameScene
 
     // the palette
     private TabBar _paletteTabs;
-    private OptionButton _paletteCategory, _paletteDir;
+    private OptionButton _paletteCategory;
+    private Button[] _paletteDirs;
+    private readonly Dictionary<(Texture2D, Color), Texture2D> _framed = new();
+    private static readonly string[] DirShort = { "Own", "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
     private LineEdit _paletteSearch;
     private CheckBox _paletteFavourites, _paletteHelpers, _paletteAbstract;
     private bool _paletteHelpersOnly; // the palette lists the mapping helpers alone
@@ -639,7 +643,7 @@ public partial class GameScene
         boxes.AddChild(_paletteAbstract);
         column.AddChild(boxes);
 
-        _paletteList = new TypeListView { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Thumbs = _thumbs, IsFavourite = e => _favourites[(int)e.Tab].Contains(e.Path) };
+        _paletteList = new TypeListView { SizeFlagsVertical = Control.SizeFlags.ExpandFill, Thumbs = _thumbs, Tint = e => TypeTint(e.Path), IsFavourite = e => _favourites[(int)e.Tab].Contains(e.Path) };
         _paletteList.Picked += Select;
         _paletteList.StarClicked += e =>
         {
@@ -672,17 +676,25 @@ public partial class GameScene
         chosen.AddChild(_paletteIcon);
         chosen.AddChild(names);
         column.AddChild(chosen);
-        var facing = new HBoxContainer();
-        facing.AddChild(new Label { Text = "Facing" });
-        _paletteDir = Keyed(new OptionButton { FocusMode = Control.FocusModeEnum.None }, "edit.turn", () => "The way what the place tool places faces. The turn's key goes to the next way.");
-        foreach (string dir in DirNames)
-            _paletteDir.AddItem(dir);
-        _paletteDir.ItemSelected += index =>
+        // the way what the place tool places faces, each shown as the type's picture that way (a corner decal's four corners)
+        column.AddChild(new Label { Text = "Facing" });
+        var facing = new HFlowContainer();
+        var ways = new ButtonGroup();
+        _paletteDirs = new Button[DirNames.Length];
+        for (int i = 0; i < DirNames.Length; i++)
         {
-            _spawnDirIndex = (int)index;
-            _editorBrush = null;
-        };
-        facing.AddChild(_paletteDir);
+            int index = i;
+            var way = Keyed(new Button { Text = DirShort[i], ToggleMode = true, ButtonGroup = ways, FocusMode = Control.FocusModeEnum.None, IconAlignment = HorizontalAlignment.Center,
+                VerticalIconAlignment = VerticalAlignment.Top, CustomMinimumSize = new Vector2(40 * s, 0), TextureFilter = CanvasItem.TextureFilterEnum.Nearest },
+                "edit.turn", () => DirNames[index] + ": the way what the place tool places faces. The turn's key turns it a quarter.");
+            way.AddThemeConstantOverride("icon_max_width", Mathf.RoundToInt(32 * s));
+            way.Pressed += () =>
+            {
+                _spawnDirIndex = index;
+                _editorBrush = null;
+            };
+            facing.AddChild(_paletteDirs[i] = way);
+        }
         column.AddChild(facing);
         FillPaletteCategories();
         return column;
@@ -894,6 +906,47 @@ public partial class GameScene
         _propsShown = default;
     }
 
+    // A facing button's picture: the type's picture, tinted, on a dark tile with a frame, so a corner or an edge decal shows where on the tile it lies.
+    private Texture2D FramedPicture(Texture2D picture, Color tint)
+    {
+        if (picture == null)
+            return null;
+        if (_framed.TryGetValue((picture, tint), out Texture2D made))
+            return made;
+        if (_framed.Count > 64)
+            _framed.Clear();
+        Image source = picture.GetImage();
+        source.Decompress();
+        int w = source.GetWidth(), h = source.GetHeight();
+        Image framed = Image.CreateEmpty(w, h, false, Image.Format.Rgba8);
+        framed.Fill(new Color(0, 0, 0, 0.45f));
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                Color under = framed.GetPixel(x, y), over = source.GetPixel(x, y) * tint;
+                framed.SetPixel(x, y, under.Blend(over));
+            }
+        }
+        var edge = new Color(0.75f, 0.77f, 0.82f, 0.7f);
+        for (int i = 0; i < w; i++)
+        {
+            framed.SetPixel(i, 0, framed.GetPixel(i, 0).Blend(edge));
+            framed.SetPixel(i, h - 1, framed.GetPixel(i, h - 1).Blend(edge));
+        }
+        for (int i = 1; i < h - 1; i++)
+        {
+            framed.SetPixel(0, i, framed.GetPixel(0, i).Blend(edge));
+            framed.SetPixel(w - 1, i, framed.GetPixel(w - 1, i).Blend(edge));
+        }
+        return _framed[(picture, tint)] = ImageTexture.CreateFromImage(framed);
+    }
+
+    // A type's color var as a colour (white where it sets none, or sets one that is no #rrggbb): BYOND multiplies the picture by it, and
+    // the thumbnails are the bare pictures (tg's tile decals are white, coloured only by it).
+    private static Color TypeTint(string path)
+        => TypeVars.Of(path).FirstOrDefault(v => v.Name == "color")?.Default?.Trim('"') is { } html && html.StartsWith('#') && Color.HtmlIsValid(html) ? Color.FromHtml(html) : Colors.White;
+
     private static int XformTypeInt(string path, string name)
         => int.TryParse(TypeVars.Of(path).FirstOrDefault(v => v.Name == name)?.Default, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : 0;
 
@@ -1035,7 +1088,7 @@ public partial class GameScene
         // (with the system's clipboard in use another editor's copy may be there: Paste looks, and says when there is none)
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.paste"), _editorClip == null && !_editorClipboard);
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.delete"), _editorRegion == null && _editorSelected is not { Member: >= 0 or EditorCeilingMember });
-        // (with nothing selected the turn is the place tool's: what it places faces the next way)
+        // (with nothing selected the turn is the place tool's: what it places turns a quarter)
         bool turns = selection || _editorTool == EditorTool.Place;
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.turn"), !turns);
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.turnback"), !turns);
@@ -1134,8 +1187,16 @@ public partial class GameScene
         _paletteFavourites.SetPressedNoSignal(_spawnFavouritesOnly);
         _paletteHelpers.SetPressedNoSignal(_paletteHelpersOnly);
         _paletteAbstract.SetPressedNoSignal(_spawnAbstract);
-        if (_paletteDir.Selected != _spawnDirIndex)
-            _paletteDir.Selected = _spawnDirIndex;
+        // (the type's own way is pictured as its own dir, south where it sets none)
+        byte own = _spawnSelected != null && XformTypeInt(_spawnSelected.Path, "dir") is int typed and > 0 ? (byte)typed : ByondDir.South;
+        for (int i = 0; i < _paletteDirs.Length; i++)
+        {
+            if (_paletteDirs[i].ButtonPressed != (i == _spawnDirIndex))
+                _paletteDirs[i].SetPressedNoSignal(i == _spawnDirIndex);
+            Texture2D picture = _spawnSelected is { } chosen && _thumbs.TryGet(chosen.Icon, chosen.IconState, out Thumb wayThumb, i == 0 ? own : DirValues[i]) ? FramedPicture(wayThumb.Texture, TypeTint(chosen.Path)) : null;
+            if (_paletteDirs[i].Icon != picture)
+                _paletteDirs[i].Icon = picture;
+        }
 
         string key = Inv($"{_spawnTab}|{_spawnCategory}|{_paletteHelpersOnly}|{_spawnAbstract}|{_spawnQuery}|{_spawnFavouritesOnly}|{_favouritesVersion}");
         if (key != _paletteShownKey)
@@ -1165,6 +1226,7 @@ public partial class GameScene
             _paletteName.Text = entry.Name;
             _palettePath.Text = entry.Path;
             _paletteIcon.Texture = _thumbs.TryGet(entry.Icon, entry.IconState, out Thumb thumb) ? thumb.Texture : null;
+            _paletteIcon.SelfModulate = TypeTint(entry.Path);
         }
         _paletteBrush.Text = _editorBrush is { } brush ? Inv($"picked with {brush.Overrides?.Count ?? 0} vars set (choose a type for the bare one)") : string.Empty;
     }
@@ -1300,15 +1362,20 @@ public partial class GameScene
                 TreeItem item = _tileTree.CreateItem(root);
                 int set = member.Overrides?.Count ?? 0;
                 string onPlating = MapEdits.IsTurf(member.Path) && MapEdits.LayerOf(member.Path) != TurfLayer.Base ? "   (on plating)" : string.Empty;
-                item.SetText(0, (entry?.Name ?? member.Path.Substring(member.Path.LastIndexOf('/') + 1)) + (set > 0 ? Inv($"   ({set} vars set)") : string.Empty) + onPlating + "\n" + member.Path);
+                // a decal is drawn into its floor by its dir: its row says the way and shows it that way
+                bool decal = DecalPick.IsDecal(member.Path);
+                byte dir = decal && XformInt(member, "dir") is int way and > 0 ? (byte)way : ByondDir.South;
+                string facing = decal ? "   facing " + (Array.Find(XformDirs, d => d.Dir == dir).Name ?? Inv($"dir {dir}")) : string.Empty;
+                item.SetText(0, (entry?.Name ?? member.Path.Substring(member.Path.LastIndexOf('/') + 1)) + facing + (set > 0 ? Inv($"   ({set} vars set)") : string.Empty) + onPlating + "\n" + member.Path);
                 item.SetTooltipText(0, member.Path);
                 item.SetMetadata(0, i);
                 if (entry != null)
                 {
-                    if (!_thumbs.TryGet(entry.Icon, entry.IconState, out Thumb thumb))
+                    if (!_thumbs.TryGet(entry.Icon, entry.IconState, out Thumb thumb, dir))
                         _tilePicturesWaiting = true;
                     else if (thumb.Texture != null)
                         item.SetIcon(0, thumb.Texture);
+                    item.SetIconModulate(0, TypeTint(member.Path));
                 }
                 if (MapEdits.IsThing(member.Path))
                     item.AddButton(0, _crossIcon, i, false, "Take it away");

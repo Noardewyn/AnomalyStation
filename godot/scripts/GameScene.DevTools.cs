@@ -43,8 +43,9 @@ public partial class GameScene
 
     private static readonly string[] GasOpNames = { "Add", "Remove", "Remove all", "Temperature", "Fill", "Ignite" };
     private static readonly string[] FillNames = { "Normal air", "Vacuum", "The gas, pure, at one atmosphere", "A gas string" };
-    private static readonly string[] DirNames = { "The type's own", "North", "South", "East", "West" };
-    private static readonly byte[] DirValues = { 0, ByondDir.North, ByondDir.South, ByondDir.East, ByondDir.West };
+    // the type's own, then the eight ways clockwise from north (a quarter turn is two steps)
+    private static readonly string[] DirNames = { "The type's own", "North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest" };
+    private static readonly byte[] DirValues = { 0, ByondDir.North, ByondDir.NorthEast, ByondDir.East, ByondDir.SouthEast, ByondDir.South, ByondDir.SouthWest, ByondDir.West, ByondDir.NorthWest };
     private static readonly string[] TabNames = { "Objects", "Turfs", "Mobs", "Areas" }; // the fourth is the map editor's (SpawnTab.Areas)
 
     // the dev menu's map tools at most 8 a second (the server's dev command bucket)

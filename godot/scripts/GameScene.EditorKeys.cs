@@ -337,7 +337,7 @@ public partial class GameScene
     }
 
     // The turn's key: what is selected turns a quarter; with nothing selected, or with another tool than the select one, what the place tool
-    // places faces the next way (north, south, east, west and round again).
+    // places turns a quarter (the type's own way first gives north; a diagonal stays a diagonal, as a corner decal turns).
     private void EditorTurn(bool clockwise)
     {
         if (_editorTool == EditorTool.Select && !_editorPasting && (_editorRegion != null || _editorSelected != null))
@@ -346,7 +346,7 @@ public partial class GameScene
             return;
         }
         int ways = DirNames.Length - 1;
-        _spawnDirIndex = clockwise ? _spawnDirIndex % ways + 1 : _spawnDirIndex <= 1 ? ways : _spawnDirIndex - 1;
+        _spawnDirIndex = _spawnDirIndex == 0 ? 1 : (_spawnDirIndex - 1 + (clockwise ? 2 : ways - 2)) % ways + 1;
         _editorBrush = null;
     }
 

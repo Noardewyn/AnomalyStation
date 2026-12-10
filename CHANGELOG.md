@@ -42,6 +42,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Two puddles or stains on the same floor tile no longer flicker through each other.
+- Rolling a rollie and adding ingredients to custom food (sandwiches, bowls, pizzas and the rest) did nothing.
 
 ### Changed
 

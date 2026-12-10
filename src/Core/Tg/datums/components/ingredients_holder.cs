@@ -137,11 +137,9 @@ public partial class datum_component_ingredients_holder : datum_component
     ///Handles when the customizable food is attacked by something.
     // tg: code/datums/components/ingredients_holder.dm:121
     [SignalHandler]
-    public virtual object customizable_attack(datum source = null, obj ingredient = null, mob attacker = null, float? silent = null, float? force = null)
+    public virtual object customizable_attack(datum source = null, obj ingredient = null, mob attacker = null, object silent = null, object force = null)
     {
-        silent ??= FALSE;
-        force ??= FALSE;
-
+        // silent and force are unused: the attack signal puts its click modifiers (lists) there, so they must not be typed as numbers.
         if (!Dm.truthy(valid_ingredient(ingredient)))
         {
             if (Dm.truthy(ingredient.is_drainable())) // For stuff like adding flour from a flour sack into a bowl, we handle the transfer of the reagent elsewhere, but we shouldn't regard it beyond some user feedback.

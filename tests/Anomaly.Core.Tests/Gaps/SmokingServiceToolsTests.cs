@@ -108,6 +108,22 @@ public class SmokingServiceToolsTests
     }
 
     [Fact]
+    public void CannabisUsedOnARollingPaperRollsARollie()
+    {
+        var (r, _, bob) = Room(9910);
+        obj_item_food_grown_cannabis_ultimate leaf = Hold<obj_item_food_grown_cannabis_ultimate>(r, bob);
+        obj_item_rollingpaper paper = Make<obj_item_rollingpaper>(r, bob.loc as atom);
+
+        // the real click chain, so the signal arrives with its modifier lists
+        r.In(() => Waiting.NoSleep(leaf.melee_attack_chain(bob, paper)));
+        r.Step(2);
+
+        Assert.True(r.In(() => Dm.truthy(QDELETED(paper))));
+        Assert.True(r.In(() => leaf.loc is obj_item_cigarette_rollie));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void AZippoLightsACigaretteInTheMouthThatBurnsDownFeedsItsReagentsAndLeavesItsButt()
     {
         var (r, feed, bob) = Room(9902);

@@ -72,6 +72,39 @@ public class BodyZoneAbsentTests
     }
 
     [Fact]
+    public void WithBothArmsMissingEachArmIsAimedAtItsOwnArea()
+    {
+        // No arm is left to copy, so the arms' pictures come from the chest's file: human_chest_m gives the prefix, and an arm's state has no gender suffix.
+        var (tables, compositor, look) = Body(new[] { "human_head_m", "human_chest_m", "human_l_leg", "human_r_leg" }, AllStates);
+        BodyZoneMap map = BodyZoneAim.ZoneMap(tables, compositor, look, South);
+
+        Assert.Equal(AimZone.RightArm, BodyZoneAim.ZoneAtPixel(tables, compositor, look, South, 25, 17)); // where the right arm was
+        Assert.True(map.IsAbsent(25, 17));
+        Assert.Equal(AimZone.LeftArm, BodyZoneAim.ZoneAtPixel(tables, compositor, look, South, 6, 17)); // where the left arm was
+        Assert.True(map.IsAbsent(6, 17));
+        Assert.Equal(AimZone.Chest, BodyZoneAim.ZoneAtPixel(tables, compositor, look, South, 16, 18)); // the chest is drawn there, it keeps the pixel
+        Assert.False(map.IsAbsent(16, 18));
+
+        Assert.True(compositor.TryCompose(tables, look, South, 0, out ComposedRaster picture));
+        Raster mask = BodyZoneAim.BodyMask(tables, compositor, look, South, picture);
+        Assert.Equal(255, Alpha(picture, mask, 25, 17)); // the pick meets the body where the right arm was
+        Assert.Equal(255, Alpha(picture, mask, 6, 17));
+    }
+
+    [Fact]
+    public void WithBothLegsMissingEachLegIsAimedAtItsOwnArea()
+    {
+        var (tables, compositor, look) = Body(new[] { "human_head_m", "human_chest_m", "human_l_arm", "human_r_arm" }, AllStates);
+        BodyZoneMap map = BodyZoneAim.ZoneMap(tables, compositor, look, South);
+
+        Assert.Equal(AimZone.LeftLeg, BodyZoneAim.ZoneAtPixel(tables, compositor, look, South, 12, 6));
+        Assert.True(map.IsAbsent(12, 6));
+        Assert.Equal(AimZone.RightLeg, BodyZoneAim.ZoneAtPixel(tables, compositor, look, South, 20, 6));
+        Assert.True(map.IsAbsent(20, 6));
+        Assert.Equal(AimZone.Chest, BodyZoneAim.ZoneAtPixel(tables, compositor, look, South, 16, 18));
+    }
+
+    [Fact]
     public void WhereAPresentPartIsDrawnItKeepsThePixelOfTheMissingArm()
     {
         // The missing arm's box reaches under the chest's columns 20 to 22: the chest, drawn there, is what a click finds.

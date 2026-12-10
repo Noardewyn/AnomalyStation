@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Protocol;
 
@@ -45,8 +46,8 @@ public static class BodyZoneAim
     /// <summary>
     /// Package T, slice T4a: the zone map of <paramref name="root"/>'s picture in direction <paramref name="dir"/>: each body part composed once,
     /// the one drawn on top at each pixel of the untransformed icon square (slice T2's order), refined by tg's eyes, mouth and groin
-    /// (<see cref="BodyZoneMap.Build"/>). A body part the body lacks (a head, an arm, a leg) gets its area from its own limb picture where the body has
-    /// one of the same kind (<see cref="AbsentParts"/>): a missing part is no picture in the frame, but it is aimed at. Null when the picture has no
+    /// (<see cref="BodyZoneMap.Build"/>). A body part the body lacks (a head, an arm, a leg) gets its area from its own limb picture, taken from a body part
+    /// the body has (<see cref="AbsentParts"/>): a missing part is no picture in the frame, but it is aimed at. Null when the picture has no
     /// body-part pictures (a simple mob, a silicon, a xenomorph). The caller keeps it per picture and frame.
     /// </summary>
     public static BodyZoneMap ZoneMap(IAppearanceSource tables, AppearanceCompositor compositor, TableRef root, byte dir)
@@ -146,10 +147,10 @@ public static class BodyZoneAim
     private static readonly AimZone[] AbsentZones = { AimZone.Head, AimZone.LeftArm, AimZone.RightArm, AimZone.LeftLeg, AimZone.RightLeg };
 
     // DEVIATION(DVnew-1): tg's zone selector picks a lost limb's zone with no picture under the pointer; here the area is the limb picture the body's
-    // other limb of its kind would have (tg has no picture of a stump, carbon_update_icons.dm).
+    // other limb of its kind would have, or with none left the one of the chest's or head's file (tg has no picture of a stump, carbon_update_icons.dm).
     // The area of the body parts the body lacks, in the untransformed icon square (BodyZoneMap.Build's absentParts); null when none is found. A missing
-    // part's picture is the same limb file as one of its kind's present parts, in the state that part would have with its zone renamed (see AbsentPicture),
-    // placed as the icon square draws it. Where a present part is drawn it keeps the pixel: BodyZoneMap.Build fills only the pixels no present part covers.
+    // part's picture is in the same limb file as a present part (its kind's first, see AbsentPicture), in the state that part would have with its zone
+    // renamed, placed as the icon square draws it. Where a present part is drawn it keeps the pixel: BodyZoneMap.Build fills only the pixels no present part covers.
     private static AimZone[] AbsentParts(IAppearanceSource tables, AppearanceCompositor compositor, List<TableRef> limbs, byte dir)
     {
         var present = new List<(AimZone Zone, string Resource, string State)>();
@@ -175,13 +176,14 @@ public static class BodyZoneAim
     }
 
     // The picture a missing part would be drawn with, at its frame in <paramref name="dir"/> from the file of a present part that can stand in for it: a
-    // head from the chest (human_chest_m becomes human_head_m, the gender kept), an arm from the other arm, a leg from the other leg. The state must exist
+    // head from the chest (human_chest_m becomes human_head_m, the gender kept); an arm or a leg from the other limb of its kind, else from any other present
+    // body part of the file (a body with no arm left gets its arms from the chest: human_chest_m gives the prefix, human_r_arm the state). The state must exist
     // in the file (IIcon.TryGetState, not the default state BYOND shows for a missing one): a body built otherwise gets no picture, so no area.
     private static ComposedRaster AbsentPicture(AppearanceCompositor compositor, List<(AimZone Zone, string Resource, string State)> present, AimZone missing, byte dir)
     {
         if (compositor.Library == null)
             return null;
-        foreach ((AimZone zone, string resource, string state) in present)
+        foreach ((AimZone zone, string resource, string state) in present.OrderBy(p => SameKind(p.Zone, missing) ? 0 : 1))
         {
             if (!CanStandIn(zone, missing))
                 continue;
@@ -195,6 +197,14 @@ public static class BodyZoneAim
     private static bool CanStandIn(AimZone present, AimZone missing) => missing switch
     {
         AimZone.Head => present == AimZone.Chest,
+        // an arm or a leg: any present body part of the file gives the prefix, and the other limb of its kind is tried first
+        AimZone.LeftArm or AimZone.RightArm or AimZone.LeftLeg or AimZone.RightLeg => true,
+        _ => false,
+    };
+
+    // The other limb of the missing part's kind: an arm for an arm, a leg for a leg.
+    private static bool SameKind(AimZone present, AimZone missing) => missing switch
+    {
         AimZone.LeftArm or AimZone.RightArm => present is AimZone.LeftArm or AimZone.RightArm,
         AimZone.LeftLeg or AimZone.RightLeg => present is AimZone.LeftLeg or AimZone.RightLeg,
         _ => false,
@@ -212,8 +222,9 @@ public static class BodyZoneAim
         _ => null,
     };
 
-    // The state with the zone's name swapped for the other one, the gender suffix kept: "human_l_arm" to "human_r_arm", "human_chest_m" to "human_head_m".
-    // Null when the state does not end in the zone's name ("human_l_hand" is an arm's hand, not its arm).
+    // The state with the zone's name swapped for the other one: "human_l_arm" to "human_r_arm", "human_chest_m" to "human_head_m". The gender suffix is kept
+    // for a head only (tg draws the head and the chest by gender, is_dimorphic; its arms and legs have none: "human_chest_m" to "human_r_arm"). Null when the state does not end in the zone's name
+    // ("human_l_hand" is an arm's hand, not its arm).
     private static string RenameZone(string state, AimZone from, AimZone to)
     {
         string name = ZoneName(from), target = ZoneName(to);
@@ -223,7 +234,7 @@ public static class BodyZoneAim
         string body = state.Substring(0, stem);
         if (!body.EndsWith("_" + name, StringComparison.Ordinal))
             return null;
-        return body.Substring(0, body.Length - name.Length) + target + state.Substring(stem);
+        return body.Substring(0, body.Length - name.Length) + target + (to == AimZone.Head ? state.Substring(stem) : "");
     }
 
     /// <summary>

@@ -285,7 +285,7 @@ public partial class mob_dead_new_player : mob_dead
             if (Dm.truthy(Dm.bitand(job.job_flags, JOB_ASSIGN_QUIRKS)))
             {
                 if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_roundstart_traits))))
-                    Dm.Deferred("code/modules/mob/dead/new_player/new_player.dm:247", "AttemptLateSpawn: SSquirks.AssignQuirks (the quirks)");
+                    await SSquirks.AssignQuirks(humanc, humanc.client);
             }
             else // clear any personalities the prefs added since our job clearly does not want them
                 humanc.clear_personalities();

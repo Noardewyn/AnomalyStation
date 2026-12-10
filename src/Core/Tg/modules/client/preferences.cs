@@ -10,12 +10,13 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice F, D267): GLOB.preferences_datums, New, the job preference level, safe_transfer_prefs_to, apply_prefs_to,
-// should_be_random_hardcore, get_default_randomization, and the tgui menu's data and acts for the translated preferences (the
+// should_be_random_hardcore, the quirk balance and validate_quirks, get_default_randomization, and the tgui menu's data and acts for the translated preferences (the
 // character's name, gender and age, D267; the looks and set_color_preference's colour picker, M10x slice D3). safe_read_pref and get_chat_toggles keep DV161: the player preferences (the toggles,
 // the chat settings) are not translated, so they read their defaults. M10x slice E: the character preview (char_preview,
 // create_character_preview_view, rotate, and the loadout's rotate_dummy, DV210) and the randomization middleware's data and acts.
-// The default keybindings (key_bindings from GLOB.default_hotkeys, get_key_bindings_by_key). Not translated: the quirks (SSquirks),
-// the keybindings middleware (the port's client binds the keys on its Controls page) and BYOND membership.
+// The default keybindings (key_bindings from GLOB.default_hotkeys, get_key_bindings_by_key). The quirks middleware
+// (middleware/quirks.cs) is called where tg loops over its middleware. Not translated: the keybindings middleware (the port's
+// client binds the keys on its Controls page) and BYOND membership.
 
 public partial class datum_controller_global_vars
 {
@@ -93,7 +94,8 @@ public partial class datum_preferences : datum
         this.parent = parent;
 
         // for (var/middleware_type in subtypesof(/datum/preference_middleware)) middleware += new middleware_type(src): the tgui menu's
-        // middleware (antags, jobs, keybindings, names, quirks, random, species, tts, loadout) is not translated
+        // middleware (antags, jobs, keybindings, names, quirks, random, species, tts, loadout) is not made: the translated ones are the
+        // preferences' own procs (middleware/*.cs)
 
         if (IS_CLIENT_OR_MOCK(parent_or_mock))
         {
@@ -203,6 +205,7 @@ public partial class datum_preferences : datum
         // and the jobs' (middleware/jobs.cs)
         data["name_to_use"] = names_get_name_to_use();
         data.Add(jobs_get_ui_data(user));
+        data.Add(quirks_get_ui_data(user)); // middleware/quirks.cs
         // DEVIATION(DV210): the loadout middleware's get_ui_data (loadout_menu.dm:94), its preview's Job Clothes checkbox
         data["job_clothes"] = character_preview_view?.show_job_clothes;
 
@@ -234,6 +237,7 @@ public partial class datum_preferences : datum
         constant_data["jobs"] = jobs_get_constant_data();
         constant_data["names"] = names_get_constant_data();
         constant_data["random"] = random_get_constant_data();
+        constant_data["quirks"] = quirks_get_constant_data();
         data["constant_data"] = constant_data;
 
         // the middleware's get_ui_static_data (preferences.dm:209): the jobs' and the antagonists' (syndicate A3)
@@ -241,6 +245,7 @@ public partial class datum_preferences : datum
         if (jobs_static != null)
             data.Add(jobs_static);
         data.Add(antags_get_ui_static_data(user));
+        data.Add(quirks_get_ui_static_data(user));
         // DEVIATION(DV44): the antagonists middleware's get_ui_assets, its spritesheet's pictures (middleware/antags.cs)
         data["antagonist_icons"] = await antagonist_preview_icons();
         // DEVIATION(DV44): the species middleware's get_ui_assets, its spritesheet's pictures (gaps SP1, middleware/species.cs)
@@ -302,7 +307,9 @@ public partial class datum_preferences : datum
             object requested_preference_key = @params["preference"];
             object value = @params["value"];
 
-            // the middleware's pre_set_preference (the quirks' and the legacy toggles'): not translated
+            // the middleware's pre_set_preference: the quirks' (middleware/quirks.cs); the legacy toggles' is not translated
+            if (Dm.truthy(await quirks_pre_set_preference(ui?.user, requested_preference_key, value)))
+                return TRUE;
 
             datum_preference requested_preference = GLOB.preference_entries_by_key[requested_preference_key] as datum_preference;
             if (requested_preference == null)
@@ -324,6 +331,8 @@ public partial class datum_preferences : datum
             if (requested_preference is datum_preference_name)
                 tainted_character_profiles = TRUE;
 
+            // the middleware's post_set_preference: the quirks'
+            quirks_post_set_preference(ui?.user, requested_preference_key, value);
             return TRUE;
         }
         if (Dm.eq(action, "set_color_preference"))
@@ -372,6 +381,10 @@ public partial class datum_preferences : datum
             return jobs_set_job_to_profile(@params, ui?.user);
         if (Dm.eq(action, "set_antags")) // the antagonists' (middleware/antags.cs, syndicate A3)
             return antags_set_antags(@params, ui?.user);
+        if (Dm.eq(action, "give_quirk")) // the quirks' (middleware/quirks.cs)
+            return await quirks_give_quirk(@params, ui?.user);
+        if (Dm.eq(action, "remove_quirk"))
+            return await quirks_remove_quirk(@params, ui?.user);
 
         if (Dm.eq(action, "randomize_character"))
             return await random_randomize_character();
@@ -544,6 +557,60 @@ public partial class datum_preferences : datum
         return TRUE;
     }
 
+    // tg: code/modules/client/preferences.dm:431
+    public virtual float GetQuirkBalance()
+    {
+        float bal = Dm.num(SSquirks.default_quirk_points);
+        foreach (object V in Dm.each(all_quirks))
+        {
+            var T = SSquirks.quirks[V] as Type;
+            bal -= Dm.initial(T, (datum_quirk p) => p.value) ?? 0;
+        }
+        return bal;
+    }
+
+    // tg: code/modules/client/preferences.dm:438
+    public virtual float GetPositiveQuirkCount()
+    {
+        float dot = 0;
+        foreach (object q in Dm.each(all_quirks))
+        {
+            if (Dm.num(SSquirks.quirk_points[q]) > 0)
+                dot++;
+        }
+        return dot;
+    }
+
+    // tg: code/modules/client/preferences.dm:444
+    public virtual void validate_quirks()
+    {
+        object species_type = read_preference(typeof(datum_preference_choiced_species));
+        DmList quirks_removed = null;
+        foreach (object quirk_name in Dm.each(all_quirks))
+        {
+            object quirk_path = SSquirks.quirks[quirk_name];
+            var quirk_prototype = SSquirks.quirk_prototypes[quirk_path] as datum_quirk;
+            if (!Dm.truthy(quirk_prototype.is_species_appropriate(species_type)))
+            {
+                Dm.remove(ref all_quirks, quirk_name);
+                LAZYADD(ref quirks_removed, quirk_name);
+            }
+        }
+        DmList feedback = null;
+        if (Dm.truthy(LAZYLEN(quirks_removed)))
+        {
+            LAZYADD(ref feedback, I18n.T("The following quirks are incompatible with your species:"));
+            LAZYADD(ref feedback, quirks_removed);
+        }
+        if (Dm.truthy(SSquirks.points_enabled) && GetQuirkBalance() < 0)
+        {
+            LAZYADD(ref feedback, I18n.T("Your quirks have been reset."));
+            all_quirks = Dm.list();
+        }
+        if (Dm.truthy(LAZYLEN(feedback)))
+            to_chat(parent, boxed_message(span_greentext(feedback.Join("\n"))));
+    }
+
     // tg: code/modules/client/preferences.dm:514
     public virtual void safe_transfer_prefs_to(mob_living_carbon_human character = null, object icon_updates = null, object is_antag = null)
     {
@@ -599,10 +666,11 @@ public partial class datum_preferences : datum
             return FALSE;
         if (Dm.truthy(Dm.bitand(job.job_flags, JOB_HEAD_OF_STAFF))) //No heads of staff
             return FALSE;
-        // for(var/datum/antagonist/antag as anything in mind.antag_datums) if(antag.get_team()) return FALSE //No team antags:
-        // the antagonists are the alpha's (ROADMAP M10, not-translated.md)
-        if (Dm.truthy(length(mind.antag_datums)))
-            Dm.NotTranslated("code/modules/client/preferences.dm:552", "should_be_random_hardcore: the team antagonists (antagonists, the alpha)");
+        foreach (datum_antagonist antag in Dm.each<datum_antagonist>(mind.antag_datums))
+        {
+            if (Dm.truthy(antag.get_team())) //No team antags
+                return FALSE;
+        }
         return TRUE;
     }
 

@@ -96,7 +96,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | Id | What | Items | Size |
 |---|---|---|---|
 | A3 | The stale rows and the portable-now items (done) | 22 | 0.5 d |
-| A4 | Quirks: the system, the page, the neutral and positive quirks | 9 | 1 d |
+| A4 | Quirks: the system, the page, the neutral and positive quirks (done) | 9 | 1 d |
 | A5 | Quirks: the negative quirks and their preferences | 12 | 1.5 d |
 | A6 | Personalities | 9 | 0.5 d |
 | A7 | The loadout and the character page's last preferences | 1 | 1 d |
@@ -232,3 +232,20 @@ gold extracts, the bioscramble organs and the drag receivers to group 4, the ine
 s77 and s79 umbrellas to A4-A7). Section 84's parity tier has no beacon, safe, planet, alternate appearance, holodeck or shelter
 stub left. Found: Hilbert's hotel door is inert though the hotel is translated (not-translated.md 312). Tests:
 `CharacterRoundLeftoverTests` (seeds 18300-18306).
+
+**A4 (done, 2026-12-10).** Ported: the quirk datum whole with the item quirks, the constant data, SSquirks (the setup, the
+assignment, the reroll, the blacklists and the balance), `status_procs`' add, remove and transfer, the hardcore random setup and
+its notice, every site (the round start, the late join, the eigenstasium, the health analyzer, the admin's `applyquirks`, the
+savefile's validation, the lost crew), the 16 neutral and 26 positive quirks (phobia included: its fears were live) with their
+preferences and the poster boy's posters, the quirks middleware and the Quirks half of the Quirks and Personality page (the
+positive count, the balance, the search, the cards with the reason a quirk can't be given or removed as their tooltip, the
+customization popups of the quirks' own preferences, opened under the card). SSquirks leaves out the quirk types whose own procs
+are not translated, so the negative quirks (A5) join the page as their package ports them; until then a positive quirk can't be
+balanced with the quirk points on. The server's tg config turns on `ROUNDSTART_TRAITS` as tgstation ships it (off, the round start and the late join gave no quirks). A dev console command, `quirk [WHO] TYPE`, is tg's admin Add/Remove Quirks. tg bugs kept and
+commented: the reroll's blacklist and point checks that never hold, filter_invalid_quirks comparing typepaths with names, the bald
+quirk's `any_head`, the transhumanist's removal, the empathy component's p_s(). Chipped returns when no chip was picked (tg runtimes
+on `new null`): no gameplay difference, a comment only. Inventory: 8 rows closed in part 1, 1 in part 2, the s77 and s79
+umbrellas rewritten to A5 and A6; not-translated.md 313 lists what is left. Tests: `QuirkSystemTests`,
+`NeutralAndPositiveQuirkTests` (with the add and remove sweep over the 42 quirks), tg's `unit_tests/quirks.dm` (adapted to skip the
+inert quirks), and the gameplay test `QuirksGameplayTests` (a player picks two quirks on the page, customizes the phobia, starts
+with them; a late joiner gets his; the dev command) (seeds 18350-18370).

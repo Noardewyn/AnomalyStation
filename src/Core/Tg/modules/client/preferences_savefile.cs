@@ -297,7 +297,11 @@ public partial class datum_preferences : datum
                 Dm.remove(ref job_preferences, job);
         }
 
-        // all_quirks = SSquirks.filter_invalid_quirks(...); validate_quirks(): the quirks (SSquirks) are not translated
+        if (SSquirks != null) // a harness world without the quirks keeps the saved names
+        {
+            all_quirks = SSquirks.filter_invalid_quirks(SANITIZE_LIST(all_quirks) as DmList);
+            validate_quirks();
+        }
 
         return TRUE;
     }
@@ -356,7 +360,8 @@ public partial class datum_preferences : datum
         }
 
         // for (var/datum/preference_middleware/preference_middleware as anything in middleware) preference_middleware.on_new_character(usr):
-        // of the translated middleware (the names', the jobs') none has on_new_character
+        // of the translated middleware only the quirks' has one
+        quirks_on_new_character(null);
         Waiting.NoSleep(character_preview_view.update_body());
     }
 

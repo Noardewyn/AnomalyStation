@@ -99,7 +99,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/_onclick/hud/living.dm:6` | `/datum/hud/living/initialize_screen_objects`: the stamina and floor changer buttons (the language button: gaps L2) | `/datum/hud/New` of a non-carbon living mob | M10+ | `_onclick/hud/living.cs` |
 | `code/_onclick/hud/screen_objects/screen_objects.dm:829` | `set_selected_zone`: log_manual_zone_selected_update (logging) | `set_selected_zone` | M10 (the game logs) | `_onclick/hud/screen_objects/screen_objects.cs` |
 | `code/_onclick/item_attack.dm:79` | `melee_attack_chain`: SStutorials.suggest_tutorial (the switch_hands and drop tutorials; SStutorials is not declared; tutorials, M9) | `melee_attack_chain` | M9 | `_onclick/item_attack.cs` |
-| `code/game/objects/items/devices/scanners/health_analyzer.dm:215` | `healthscan`: the quirk lines | the dev analyzer | M9 (quirks) | `game/objects/items/devices/scanners/health_analyzer.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:343` | `update_worn_handcuffs`: the emissive blocker of the handcuff overlay | `update_worn_handcuffs` (restraints) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:360` | `worn_overlays`: the emissive blocker of a worn item | `build_worn_icon` (every worn item) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/human/human_update_icons.dm:980` | human `update_body_parts`: the overlays' cached icon dimensions (`get_icon_dimensions`) | `update_body_parts` | M9 (runechat and atom HUD heights; .dmi metadata) | `modules/mob/living/carbon/human/human_update_icons.cs` |
@@ -1118,8 +1117,8 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
 | sprite accessories (hair, facial hair, underwear, socks), species worn offsets, bodypart overlays and textures, eye colours, colour matrices (the markings, the digitigrade clothing and underwear and the lizard's and felinid's parts came with gaps SP1, section 223) | 61 | M10+ (the character setup and the 3D pass, C2) | `_species.cs`, `human_update_icons.cs`, `head_hair_and_lips.cs`, `dummy.cs` |
+| the personalities and the negative quirks (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227; the dreams, 6 of 7 types, and the memories are live; the quirk system and the neutral and positive quirks with group 3's A4, section 313) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
 | tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel (the key-combo input is live since interface B5); the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
-| the personalities and the quirks (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227; the dreams, 6 of 7 types, and the memories are live) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
 | client preferences, key bindings, the savefile, the lobby music, the changelog notice, the message of the day | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
 | what is left of the client preferences, key bindings, the savefile, the lobby music, the changelog notice and the message of the day: the lobby music (interface B9) and the message of the day (interface B6); the game preferences window that would set the preferences (section 79) and the tgui inputs' size, button order, lock and scale preferences (`tgui_input_large`, `tgui_input_swapped`, `tgui_lock`, `ui_scale`: their defaults, DV161). The preferences and the savefile, the key bindings (loaded, checked and sanitized; tg's keybinding datums, section 364) and the changelog notice are live (interface B5) | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
 | verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, spray bottle and chamber verbs): the stat panel lists a mob's own command verbs since silicons SI4 (SSverbs, the Commands window); an object's verbs (`set src in view`) and a verb's arguments (the `VERB_ARG` registrations) are not there | 17 | M10 / M10+ | `living.cs`, `client_procs.cs`, the items' files |
@@ -1173,7 +1172,7 @@ Not translated, each recorded at its site:
 |---|---|---|
 | the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
 | the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
-| the loadout, the quirks and personalities page and the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223) | after M10 | `_preference.cs`, `preferences.cs`, `loadout_helpers.cs`, `PreferencesMenu.cs` |
+| the loadout, the personalities' half of the Quirks and Personality page and the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half with its middleware with group 3's A4, section 313) | after M10 | `_preference.cs`, `preferences.cs`, `loadout_helpers.cs`, `PreferencesMenu.cs` |
 | the persistent scars (BYOND's `/savefile`), the service awards (the bank account and the mail goodies came with gaps P4a and P4b; the skills with gaps SL1) | after M10 | `human_helpers.cs`, `_job.cs` |
 | the title screens of the config (SStitle; the default title is drawn) and the lobby's tracker music (`title1.mod`, not converted) | after M10 | `lobby_menu.cs`, the sound tool |
 
@@ -3690,7 +3689,6 @@ client: the game plane's colour filters in their colour spaces (HSL, HCY), its w
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `drug_reagents.dm:568-579`, `:632-643`, `:755-765` | the loops of the trips' `animate()` on the game plane's filters (the hue cycle, the waves' phase, saturnX's pulse and blur): the private block's game plane carries no animation tracks, so the client draws each filter as it stands (DV553) | a drugged player | a protocol version with the game plane's animations | `godot/scripts/Shared/Play/ViewBlur.cs` |
-| `neutral.dm:565` | the eigenstasium wild ride's reroll of the quirks (`SSquirks.randomise_quirks`, `Dm.Deferred`) | the wild ride's end | the quirks (D333) | `datums/status_effects/neutral.cs` |
 | `other_reagents.dm:376` | holy water draining a heretic's spells (`Dm.Deferred`); the cultist's branches of holy and unholy water run, for whoever is a cultist | a heretic | the heretic (D333) | `other_reagents.cs` |
 | `elements/rust.dm:97-139` | the heretic's rust (its corruption of whoever walks on it) | the heretic's rust spreading | the heretic (D333) | `datums/elements/rust.cs` |
 ## 227. The moods (gaps MS1, D333, D339)
@@ -3717,7 +3715,7 @@ read); the helped-up moodlet's `can_effect_mob` reads its `owner` before `on_add
 reproduced); `add_personality_mood_to_viewers` passes its range on as the mood's first argument; the mallet, the psy lens beam,
 sweet coffee and tea and sadness end where tg's unguarded `mob_mood` read would runtime on a moodless mob. The friendly hug of a
 moodless hugger is DV555. Left:
-| `datums/quirks/negative_quirks/` (`depression.dm`, `addict.dm`, `all_nighter.dm`, `bad_back.dm`, `body_purist.dm`, `csl.dm`, `family_heirloom.dm`, `hypersensitive.dm`, `photophobia.dm`, `social_anxiety.dm`), `neutral_quirks/` (`bald.dm`, `gamer.dm`, `transhumanist.dm`), `positive_quirks/` (`jolly.dm`, `spacer.dm`, `pyromania.dm`'s quirk), `components/empathy.dm`, `taste.dm:158` (the allergic meal), `poster_motivational.dm` (the quirk posters' department mood) | the quirks' moods and the mood quirks themselves (the depression's and the jolly's mood swings, the empath's reads, the quirk posters) | a quirk | the quirks (owner-deferred, D332, D333) | (not translated; the events are live) |
+| `datums/quirks/negative_quirks/` (`depression.dm`, `addict.dm`, `all_nighter.dm`, `bad_back.dm`, `body_purist.dm`, `csl.dm`, `family_heirloom.dm`, `hypersensitive.dm`, `photophobia.dm`, `social_anxiety.dm`), `taste.dm:158` (the allergic meal) | the negative quirks' moods and the mood quirks themselves (the depression's mood swings) | a quirk | the negative quirks | (not translated; the events are live) |
 | `datums/personality/` (every file), `status_effects/neutral.dm:848-895` (`moodlet_in_area`, inert), `art/paintings.dm:650`, `art/statues.dm:419` | the personalities: `HAS_PERSONALITY` reads a mob's `personalities`, which nobody has, so the mood events' personality multipliers and branches, the empathetic and misanthropic viewers' moods, the framers' and sculptors' moods and the work-area moodlets never apply; `print_mood`'s personality line is never shown | a personality | the personalities (owner-deferred) | `datums/mood.cs`, `datums/mood_events/` |
 | `modules/unit_tests/antag_moodlets.dm` | tg's antagonist moodlet test (a heretic's moodlet): the heretic is not ported; `death_moodlets.dm`'s cases are in `MoodsMS1Tests` | the tests | the heretics (D333) | (tests) |
 | `modules/antagonists/heretic/` (`influences.dm`, `items/` corrupted organs, crimson cleaver, eldritch painting, forbidden book, armour, necks, labyrinth handbook, madness mask, `knowledge/moon_lore.dm`, `sacrifice_knowledge.dm`, `magic/` flesh ascension, madness touch, mind gate, moon parade and ringleader, `status_effects/`, `structures/carving_knife.dm`) | the heretics' moods (the events are live) | a heretic | the heretics (antagonist-only, D333) | (not translated) |
@@ -3781,7 +3779,6 @@ the binary's), the ethereal heart's examine with no line between 300 and 600 sec
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `lost_crew/character/flavor.dm:11` | `add_quirk` (`Dm.NotTranslated` in `status_procs.cs`): the quirk flavour is never rolled while its quirk is inert (DV561) | a lost crew body | the quirks (D333) | `lost_crew/character/flavor.cs` |
 | `demon_items.dm:3`, the abductor glands (`abductor/equipment/glands/`), `heretic/items/corrupted_organs.dm` | the antagonists' organs, the only organs still inert (24: the slaughter demon's heart, 16 abductor glands, 7 heretic corrupted organs); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
 | `implants/implant_abductor.dm`, `implant_tacmap.dm`, `implant_battle_royale.dm` | the abductors' recall implant, the tactical map implants (no minimap), the battle royale's | the abductors, the nuclear operatives' map, an admin event | section 216's rows | (generated) |
 | `surgery/organs/internal/eyes/_eyes.dm:130`, `:146` | the native field of view (`add_fov_trait`, `Dm.Deferred` when the config's `native_fov` is on) | eyes with a native FOV | the 2D field of view (not in first person) | `eyes/_eyes.cs` |
@@ -4581,7 +4578,6 @@ storages with numerical stacking show). Found done already: the crate mimic's
 loot, the puzzle plates, the table slam signals (`elements/table_smash.dm` sends them), and the snail shell, the music tape box and the
 Easter basket among the storage types outside `items/storage/`. Left, each waiting for its owner:
 | `datums/storage/subtypes/pockets.dm:220-235`, `heretic/items/unfathomable_curio.dm` | the void cloak's pockets and the heretic's curio belt | a heretic | the heretic (D333) | (generated, inert) |
-| `quirks/positive_quirks/poster_boy.dm:15-30` | the poster boy's box of posters (`add_quirk_posters`) | the Poster Boy quirk | the quirks (D359) | (generated, inert) |
 
 ## 281. Fantasy affixes left (leftovers LO25, D358)
 
@@ -4623,7 +4619,6 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 | `code/modules/mob/living/carbon/human/human_helpers.dm:222` | `save_persistent_scars`: the scars written to the player's savefile at the round end (BYOND's `/savefile`), with section 79's persistent scars | the round end | B, 3: round: persistence between rounds (SSpersistence) | `modules/mob/living/carbon/human/human_helpers.cs` |
 | `code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:3044`, `:3061` | looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down verbs | the keys, the verbs, the floor changer's right click | C: DV882 (the first-person camera's pitch looks at the levels the client draws) | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:2972`, `:2988`, `:3002` | `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucination, delusion and guardian spirit (their tgui pickers, the ghost poll) | an admin | B, 2: admin VV | `modules/mob/living/living.cs` |
-| `code/modules/mob/living/status_procs.dm:458`, `:470`, `:529` | `add_quirk`, `remove_quirk`, `transfer_quirk_datums`: the quirks (their datums are skeletons; every caller finds the quirks list empty) | the quirks, a clone, a slime's body swap | B, 3: quirks (D359) | `modules/mob/living/status_procs.cs` |
 | `code/modules/mob/living/status_procs.dm:541`, `:546`, `:551`, `:561` | `add_personality`, `add_personalities`, `remove_personality`, `get_parsonality_string`: the personalities | the preferences, a nuclear operative, a clone, the mood window | B, 3: personalities (D359) | `modules/mob/living/status_procs.cs` |
 | `code/modules/mob/living/carbon/life.dm:145`, `:401` | the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both override `check_breath`; section 227's row) | nothing | C: never | `modules/mob/living/carbon/life.cs` |
 | `code/__HELPERS/logging/manifest.dm:10`, `code/datums/records/manifest.dm:24` | `SSblackbox.ReportManifest` and `ReportRoundstartManifest`: the crew manifest's rows in the database's manifest table (comments) | a latejoin, the round start | C: never (the SQL database, translation-rules 13) | `__HELPERS/logging/manifest.cs`, `datums/records/manifest.cs` |
@@ -4652,7 +4647,6 @@ callees belong to later slices log once and return (`Dm.Deferred`):
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/topic.dm:75` | `editrights`: `edit_rights_topic` (the permissions panel) | the panel's rank link | AD8 | `modules/admin/topic.cs` |
-| `code/modules/admin/topic.dm:413` | `applyquirks`: SSquirks is not ported; the checks run, nothing is assigned | the panel's quirks link | group 3 (quirks) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1142` | `centcomlookup`: the CentCom ban database over outside HTTP | the panel's Search link | never (outside services, D61) | `modules/admin/topic.cs` |
 | `code/modules/admin/topic.dm:1218` | `newbankey`: the Ban Panel verb (the panel's Ban button tells the admin it is not available yet and logs nothing; the console's `ban` bans) | the panel's Ban link | AD9 (bans) | `modules/admin/topic.cs` |
 
@@ -4880,6 +4874,26 @@ to what is left. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410` | Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' clicks) is inert, though the rest of the hotel is translated | a room of Hilbert's hotel | the space ruins' leftovers | (generated) |
+
+## 313. The quirks, first part (group 3's A4, D381)
+
+Translated: the quirk datum whole (`_quirk.dm`: add, remove, the process signals, the item quirks' give and post_add, the medical
+record), `_quirk_constant_data.dm`, SSquirks (`processing/quirks.dm`: SetupQuirks, AssignQuirks, randomise_quirks,
+filter_invalid_quirks, the two blacklists, the balance), `status_procs.dm`'s add_quirk, remove_quirk and transfer_quirk_datums,
+the hardcore random setup (`preferences_setup.dm:27-82`, the ticker's notice), the sites (`new_player.dm:247` late join,
+`ticker.dm:537` round start, the eigenstasium's `randomise_quirks`, the health analyzer's quirk lines, the admin's `applyquirks`,
+the savefile's validate_quirks, the lost crew's `add_quirk`), the 16 neutral and 26 positive quirks with their preferences
+(chipped, heterochromatic, paint colour, spacer height, transhumanist's augment, phobia, the foreigner's language, its skill and
+speakability), the poster boy's posters, the quirks middleware (`middleware/quirks.dm` whole) and the Quirks half of the
+Quirks and Personality page (`QuirksPage.tsx`: the balance, the lists, the customization popups). The quirks whose own procs
+are not translated yet stay out of the page, the reroll and the hardcore draw (SSquirks' SetupQuirks leaves inert quirk
+types out), so each joins them when its package ports it. Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/datums/quirks/negative_quirks/*.dm` | the 54 negative quirks with their preferences (`csl_strength`, the prosthetics, the addicts' drug, the allergies, the glasses, the blindfold, the scarred eye, the paraplegics) are inert and not offered on the Quirks page, so a positive quirk can't be balanced yet with the quirk points on | the Quirks page; the round start | group 3's A5 | (generated) |
+| `CharacterPreferences/PersonalityPage.tsx`, `middleware/personality.dm` | the Personality half of the page (its tab shows, greyed) | the Quirks and Personality page | group 3's A6 | `PreferencesMenu.cs` |
+| `CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdowns.tsx` FeatureIconnedDropdownInput | the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and language dropdowns have no icons by their choices | the Quirks page | the tgui kit's floating panels | `PreferencesMenu.cs` |
 
 ## 361. The award sites left (interface B2, D360)
 

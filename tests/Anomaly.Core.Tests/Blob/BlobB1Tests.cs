@@ -340,9 +340,13 @@ public class BlobB1Tests
         Assert.Null(r.In(() => displays.Last));
         // 75 counted tiles (the overmind counts itself, as tg adds src to blobs_legit at placement, plus every tile grown on the
         // station), grown by the overmind's clicks; the core reinforces the tiles beside it into strong blobs, which tg's change_to
-        // leaves out of the count, so the core's own growth rarely gets there
-        GrowByHand(r, om, 75);
-        r.Step(2 * Second + 1);
+        // leaves out of the count, so the core's own growth rarely gets there. A reinforcement can also take the count back under
+        // 75 before the overmind's next process (SSobj, every 2 s) reads it, so the clicks top it up until a process finds 75.
+        for (int round = 0; round < 5 && !r.In(() => Dm.truthy(om.has_announced)); round++)
+        {
+            GrowByHand(r, om, 75);
+            r.Step(2 * Second + 1);
+        }
         Assert.True(r.In(() => Dm.truthy(om.has_announced)));
         Assert.True(r.In(() => world.time) < due, "the alert came by size, before the 10-minute timer");
         Assert.True(feed.Any("Confirmed outbreak of level 5 biohazard aboard"));

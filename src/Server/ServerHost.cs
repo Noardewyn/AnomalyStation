@@ -498,7 +498,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     /// file) and <c>ALLOW_VOTE_RESTART</c> (config.txt:117, likewise). Silicons SI4 (D326): <c>ALLOW_AI</c> (:171, the AI job) and
     /// <c>ALLOW_AI_MULTICAM</c> (:174, the AI's multicamera mode), as tgstation ships them. Gaps R5: <c>COMMENDATION_PERCENT_POLL 0.05</c>
     /// (game_options.txt:24, the end-of-round commendations), as tgstation ships it. Gaps SP1 (D338): <c>ROUNDSTART_RACES</c> (:365-377) of the
-    /// roundstart species that are ported, the human, the felinid and the lizard.
+    /// roundstart species that are ported, the human, the felinid and the lizard. <c>ROUNDSTART_TRAITS</c> (:484): the characters' quirks.
     /// </summary>
     /// <summary>Gaps R6 (D332): the wall clock as <c>world.realtime</c> counts it, whole deciseconds since 2000-01-01 00:00 UTC (DV3).</summary>
     public static double RealDateNow()
@@ -540,6 +540,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + "EMERGENCY_SHUTTLE_AUTOCALL_THRESHOLD 0.2\nALLOW_VOTE_RESTART\n" // the owner (2026-11-08): tg's crew-death shuttle call at its suggested 20% (game_options.txt:480) and players' restart votes (config.txt:117)
             + "EMOJIS\n" // :emoji: words become tg's emoji pictures in OOC, dead chat and PDA messages, as tgstation ships it (game_options.txt:20)
             + "COMMENDATION_PERCENT_POLL 0.05\n" // gaps R5: the end-of-round commendations' poll, as tgstation ships it (game_options.txt:24)
+            + "ROUNDSTART_TRAITS\n" // the quirks picked on the Quirks page given at the round start and the late join, as tgstation ships it (game_options.txt:484)
             + RoundstartRaces(config)
             + (config.StationTraits ? "" : "FORBID_STATION_TRAITS\n") // gaps R2: tg's station traits only when the config turns them on (game_options.txt:158)
             + (config.RealDate || config.RealtimeStart != 0d ? "ALLOW_HOLIDAYS\n" : "") // gaps R6 (D332): tg's holidays with the real date (config.txt:260)

@@ -9,7 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The quirk helpers retain their individual translation markers.
 
 // tg: code/modules/mob/living/status_procs.dm:9
 public partial class mob_living : mob
@@ -635,24 +634,49 @@ public partial class mob_living : mob
         return null;
     }
 
+    /**
+     * Adds the passed quirk to the mob
+     *
+     * Arguments
+     * * quirktype - Quirk typepath to add to the mob
+     * If not passed, defaults to this mob's client.
+     *
+     * Returns TRUE on success, FALSE on failure (already has the quirk, etc)
+     */
     // tg: code/modules/mob/living/status_procs.dm:458
     public virtual async DmTask<object> add_quirk(Type quirktype = null, client override_client = null, float? add_unique = null, float? announce = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:458", "add_quirk: the quirks (their datums are skeletons)");
-        return default;
+        add_unique ??= TRUE;
+        announce ??= TRUE;
+        if (Dm.truthy(has_quirk(quirktype)))
+            return FALSE;
+        string qname = Dm.initial(quirktype, (datum_quirk p) => p.name);
+        if (SSquirks == null || !Dm.truthy(SSquirks.quirks[qname]))
+            return FALSE;
+        var quirk = Dm.@new(quirktype) as datum_quirk;
+        if (Dm.truthy(await quirk.add_to_holder(new_holder: this, client_source: override_client, unique: add_unique, announce: announce)))
+            return TRUE;
+        qdel(quirk);
+        return FALSE;
     }
 
     // tg: code/modules/mob/living/status_procs.dm:470
     public virtual object remove_quirk(object quirktype = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:470", "remove_quirk: the quirks (their datums are skeletons)");
-        return default;
+        foreach (datum_quirk quirk in Dm.each<datum_quirk>(quirks))
+        {
+            if (Dm.eq(quirk.type, quirktype))
+            {
+                qdel(quirk);
+                return TRUE;
+            }
+        }
+        return FALSE;
     }
 
     // tg: code/modules/mob/living/status_procs.dm:477
     public virtual object has_quirk(object quirktype = null)
     {
-        // M9 slice B: the deathgasp asks it (no quirk is given yet, so the list is empty)
         foreach (datum_quirk quirk in Dm.each<datum_quirk>(quirks))
         {
             if (Dm.eq(quirk.type, quirktype))
@@ -664,7 +688,6 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/status_procs.dm:491
     public virtual object get_quirk(object quirktype = null)
     {
-        // Gaps S1: an eater's food allergy asks it (no quirk is given yet, so the list is empty)
         foreach (datum_quirk quirk in Dm.each<datum_quirk>(quirks))
         {
             if (Dm.eq(quirk.type, quirktype))
@@ -717,10 +740,16 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/status_procs.dm:529
     public virtual async DmTask transfer_quirk_datums(mob_living to_mob = null)
     {
-        // no quirk datum is translated, so a mob's quirks list is always empty and the loop of tg has nothing to move (gaps SP2c)
-        if (length(quirks) == 0)
-            return;
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:529", "transfer_quirk_datums: the quirks (their datums are skeletons)");
+        // We could be done before the client was moved or after the client was moved
+        client to_pass = client ?? to_mob.client;
+
+        foreach (datum_quirk quirk in Dm.each<datum_quirk>(quirks))
+        {
+            if (Dm.truthy(Dm.bitand(quirk.quirk_flags, QUIRK_NO_TRANSFER)))
+                continue;
+            await quirk.remove_from_current_holder(quirk_transfer: TRUE);
+            await quirk.add_to_holder(to_mob, quirk_transfer: TRUE, client_source: to_pass);
+        }
     }
 
     // tg: code/modules/mob/living/status_procs.dm:541

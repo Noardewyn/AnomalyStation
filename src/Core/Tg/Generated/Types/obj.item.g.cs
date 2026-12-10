@@ -7597,9 +7597,9 @@ public partial class obj_item_poster_traitor : obj_item_poster
     }
 }
 
-// tg: code/game/objects/effects/poster_motivational.dm:4
-[DmPath("/obj/item/poster/quirk"), DmGeneratedOnly, DmInert]
-public partial class obj_item_poster_quirk : obj_item_poster
+// tg: code/game/objects/effects/poster_motivational.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/poster/quirk")]
+public partial class obj_item_poster_quirk
 {
     public object quirk_poster_department = 0; // tg: code/game/objects/effects/poster_motivational.dm:8
 
@@ -7613,7 +7613,7 @@ public partial class obj_item_poster_quirk : obj_item_poster
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:112
-[DmPath("/obj/item/poster/quirk/random"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/random"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_random : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:112
@@ -7624,11 +7624,11 @@ public partial class obj_item_poster_quirk_random : obj_item_poster_quirk
 }
 
 // tg: (implied by a subtype's path)
-[DmPath("/obj/item/poster/quirk/crew"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/crew"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_crew : obj_item_poster_quirk { }
 
 // tg: code/game/objects/effects/poster_motivational.dm:119
-[DmPath("/obj/item/poster/quirk/crew/random"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/crew/random"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_crew_random : obj_item_poster_quirk_crew
 {
     // tg: code/game/objects/effects/poster_motivational.dm:119
@@ -7639,7 +7639,7 @@ public partial class obj_item_poster_quirk_crew_random : obj_item_poster_quirk_c
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:158
-[DmPath("/obj/item/poster/quirk/cargo_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/cargo_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_cargo_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:158
@@ -7651,7 +7651,7 @@ public partial class obj_item_poster_quirk_cargo_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:168
-[DmPath("/obj/item/poster/quirk/cargo_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/cargo_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_cargo_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:168
@@ -7663,7 +7663,7 @@ public partial class obj_item_poster_quirk_cargo_slogan : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:178
-[DmPath("/obj/item/poster/quirk/engineering_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/engineering_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_engineering_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:178
@@ -7675,7 +7675,7 @@ public partial class obj_item_poster_quirk_engineering_logo : obj_item_poster_qu
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:188
-[DmPath("/obj/item/poster/quirk/engineering_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/engineering_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_engineering_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:188
@@ -7687,7 +7687,7 @@ public partial class obj_item_poster_quirk_engineering_slogan : obj_item_poster_
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:198
-[DmPath("/obj/item/poster/quirk/medical_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/medical_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_medical_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:198
@@ -7699,7 +7699,7 @@ public partial class obj_item_poster_quirk_medical_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:208
-[DmPath("/obj/item/poster/quirk/medical_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/medical_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_medical_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:208
@@ -7711,7 +7711,7 @@ public partial class obj_item_poster_quirk_medical_slogan : obj_item_poster_quir
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:218
-[DmPath("/obj/item/poster/quirk/science_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/science_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_science_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:218
@@ -7723,7 +7723,7 @@ public partial class obj_item_poster_quirk_science_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:228
-[DmPath("/obj/item/poster/quirk/science_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/science_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_science_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:228
@@ -7735,7 +7735,7 @@ public partial class obj_item_poster_quirk_science_slogan : obj_item_poster_quir
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:238
-[DmPath("/obj/item/poster/quirk/security_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/security_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_security_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:248
@@ -7747,7 +7747,7 @@ public partial class obj_item_poster_quirk_security_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:258
-[DmPath("/obj/item/poster/quirk/service_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/service_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_service_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:258
@@ -7759,7 +7759,7 @@ public partial class obj_item_poster_quirk_service_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:268
-[DmPath("/obj/item/poster/quirk/service_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/service_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_service_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:268

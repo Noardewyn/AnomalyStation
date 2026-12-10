@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (syndicate N3b, D316: the fear system's pyrophobia counts the fires nearby): /atom/proc/count_nearby_fire_sources; the
-// pyromania quirk comes with the quirks; gaps MS1: its mood event's procs.
+// The whole file (the fear system's pyrophobia counts the fires nearby with count_nearby_fire_sources). The var blocks are
+// generated.
 
 public partial class atom
 {
@@ -52,7 +52,7 @@ public partial class atom
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/pyromania.dm:92  (gaps MS1: the mood event's procs; the quirk is owner-deferred, D332)
+// tg: code/datums/quirks/positive_quirks/pyromania.dm:92
 public partial class datum_mood_event_pyromania : datum_mood_event
 {
     // tg: code/datums/quirks/positive_quirks/pyromania.dm:96
@@ -72,5 +72,76 @@ public partial class datum_mood_event_pyromania : datum_mood_event
         fire_size ??= 0f;
         mood_change = max(mood_change, Dm.num(fire_size));
         return BLOCK_NEW_MOOD;
+    }
+}
+
+// tg: code/datums/quirks/positive_quirks/pyromania.dm:1
+public partial class datum_quirk_pyromania : datum_quirk
+{
+    // tg: code/datums/quirks/positive_quirks/pyromania.dm:18
+    public override DmTask post_add()
+    {
+        object pyro_policy = get_policy(Dm.text("[]", type)) is var policy && Dm.truthy(policy)
+            ? policy
+            : I18n.T("Please note that your [] does NOT give you any additional right to spread fires.", LOWER_TEXT(name));
+        to_chat(quirk_holder, span_info(Dm.str(pyro_policy)));
+        return DmTask.CompletedTask;
+    }
+
+    // tg: code/datums/quirks/positive_quirks/pyromania.dm:22
+    public override async DmTask add(client client_source = null)
+    {
+        await base.add(client_source);
+        MODIFY_PHYSIOLOGY(quirk_holder, PHYS_COEFF_HEAT, damage_mod);
+        RegisterSignal(quirk_holder, COMSIG_MOB_APPLY_DAMAGE, nameof(damage_taken));
+    }
+
+    // tg: code/datums/quirks/positive_quirks/pyromania.dm:27
+    public override async DmTask remove(params object[] __extra)
+    {
+        await base.remove(__extra);
+        UnregisterSignal(quirk_holder, COMSIG_MOB_APPLY_DAMAGE);
+        if (QDELING(quirk_holder))
+            return;
+        MODIFY_PHYSIOLOGY(quirk_holder, PHYS_COEFF_HEAT, 1 / damage_mod);
+        quirk_holder.clear_mood_event("pyromania_fire");
+    }
+
+    // tg: code/datums/quirks/positive_quirks/pyromania.dm:36
+    public override object process(object seconds_per_tick = null, params object[] __extra)
+    {
+        float fire_size = Dm.num(quirk_holder.count_nearby_fire_sources());
+        if (fire_size != last_fire_size)
+        {
+            if (fire_size >= 1)
+                Waiting.NoSleep(quirk_holder.add_mood_event("pyromania_fire", typeof(datum_mood_event_pyromania), round(fire_size)));
+            else
+                quirk_holder.clear_mood_event("pyromania_fire");
+        }
+        last_fire_size = fire_size;
+
+        // COOLDOWN_FINISHED(src, start_fire_cd)
+        if (start_fire_cd <= world.time && SPT_PROB((SANITY_NEUTRAL - Dm.num(quirk_holder.mob_mood?.sanity)) / 5, Dm.num(seconds_per_tick)))
+        {
+            foreach (obj_item_lighter lighter in Dm.each<obj_item_lighter>(quirk_holder.held_items))
+            {
+                if (Dm.truthy(lighter.lit))
+                    continue;
+                to_chat(quirk_holder, span_warning(I18n.T("You impulsively strike [], trying to start a flame...", lighter)));
+                Waiting.NoSleep(lighter.attack_self(quirk_holder));
+                start_fire_cd = world.time + 4 * SECONDS; // COOLDOWN_START
+                break;
+            }
+        }
+        return null;
+    }
+
+    /// Tracks when we're taking damage to temporarily pause attempts to strike up a flame
+    // tg: code/datums/quirks/positive_quirks/pyromania.dm:55
+    [SignalHandler]
+    public virtual void damage_taken(datum source = null, object damage_amount = null, object damage_type = null, params object[] __extra)
+    {
+        if (Dm.num(damage_amount) >= 5 && (Dm.eq(damage_type, BRUTE) || Dm.eq(damage_type, BURN) || Dm.eq(damage_type, STAMINA)))
+            start_fire_cd = world.time + 12 * SECONDS; // COOLDOWN_START
     }
 }

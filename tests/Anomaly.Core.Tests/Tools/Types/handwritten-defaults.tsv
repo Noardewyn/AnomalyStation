@@ -1187,6 +1187,16 @@
 /datum/quirk	name	decl	code/datums/quirks/_quirk.dm:6	{"K":"str","N":0,"S":"Test Quirk"}
 /datum/quirk	value	decl	code/datums/quirks/_quirk.dm:10	{"K":"num","N":0}
 /datum/quirk	abstract_type	override	code/datums/quirks/_quirk.dm:4	{"K":"type","N":0,"S":"/datum/quirk"}
+/datum/quirk/gamer	gaming_withdrawal_timer	decl	code/datums/quirks/neutral_quirks/gamer.dm:13	{"K":"num","N":-1}
+/datum/quirk/gamer	name	override	code/datums/quirks/neutral_quirks/gamer.dm:3	{"K":"str","N":0,"S":"Gamer"}
+/datum/quirk/gamer	desc	override	code/datums/quirks/neutral_quirks/gamer.dm:4	{"K":"str","N":0,"S":"You are a hardcore gamer, and you have a need to game. You love winning and hate losing. You only like gamer food."}
+/datum/quirk/gamer	icon	override	code/datums/quirks/neutral_quirks/gamer.dm:5	{"K":"str","N":0,"S":"fa-gamepad"}
+/datum/quirk/gamer	value	override	code/datums/quirks/neutral_quirks/gamer.dm:6	{"K":"num","N":0}
+/datum/quirk/gamer	gain_text	override	code/datums/quirks/neutral_quirks/gamer.dm:7	{"K":"str","N":0,"S":"\u003Cspan class=\u0027notice\u0027\u003EYou feel the sudden urge to game.\u003C/span\u003E"}
+/datum/quirk/gamer	lose_text	override	code/datums/quirks/neutral_quirks/gamer.dm:8	{"K":"str","N":0,"S":"\u003Cspan class=\u0027notice\u0027\u003EYou\u0027ve lost all interest in gaming.\u003C/span\u003E"}
+/datum/quirk/gamer	medical_record_text	override	code/datums/quirks/neutral_quirks/gamer.dm:9	{"K":"str","N":0,"S":"Patient has a severe video game addiction."}
+/datum/quirk/gamer	mob_trait	override	code/datums/quirks/neutral_quirks/gamer.dm:10	{"K":"str","N":0,"S":"gamer"}
+/datum/quirk/gamer	mail_goodies	init	code/datums/quirks/neutral_quirks/gamer.dm:11	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/obj/item/toy/intento"}},{"Value":{"K":"type","N":0,"S":"/obj/item/clothing/head/fedora"}}]}
 /datum/data/vending_product	price	decl	code/modules/vending/vendor/_vending.dm:16	{"K":"null","N":0}
 /datum/data/vending_product	category	decl	code/modules/vending/vendor/_vending.dm:23	{"K":"null","N":0}
 /datum/data/vending_product	name	override	code/modules/vending/vendor/_vending.dm:8	{"K":"str","N":0,"S":"generic"}
@@ -4707,6 +4717,12 @@
 /obj/structure/glowshroom	icon_state	override	code/game/objects/effects/glowshroom.dm:11	{"K":"str","N":0,"S":"glowshroom"}
 /obj/structure/glowshroom	layer	override	code/game/objects/effects/glowshroom.dm:12	{"K":"num","N":2.08}
 /obj/structure/glowshroom	max_integrity	override	code/game/objects/effects/glowshroom.dm:13	{"K":"num","N":60}
+/obj/structure/sign/poster/quirk	quirk_poster_department	decl	code/game/objects/effects/poster_motivational.dm:47	{"K":"num","N":0}
+/obj/structure/sign/poster/quirk	name	override	code/game/objects/effects/poster_motivational.dm:42	{"K":"str","N":0,"S":"quirk poster"}
+/obj/structure/sign/poster/quirk	desc	override	code/game/objects/effects/poster_motivational.dm:43	{"K":"str","N":0,"S":"A large piece of homemade space-resistant printed paper."}
+/obj/structure/sign/poster/quirk	poster_item_name	override	code/game/objects/effects/poster_motivational.dm:44	{"K":"str","N":0,"S":"homemade poster"}
+/obj/structure/sign/poster/quirk	poster_item_desc	override	code/game/objects/effects/poster_motivational.dm:45	{"K":"str","N":0,"S":"A poster made with love, some people will enjoy seeing it."}
+/obj/structure/sign/poster/quirk	poster_item_icon_state	override	code/game/objects/effects/poster_motivational.dm:46	{"K":"str","N":0,"S":"rolled_legit"}
 /obj/structure/puzzle_blockade	id	decl	code/game/objects/items/puzzle_pieces.dm:483	{"K":"null","N":0}
 /obj/structure/puzzle_blockade	name	override	code/game/objects/items/puzzle_pieces.dm:473	{"K":"str","N":0,"S":"shield gate"}
 /obj/structure/puzzle_blockade	desc	override	code/game/objects/items/puzzle_pieces.dm:474	{"K":"str","N":0,"S":"A wall of solid light, likely defending something important. Virtually indestructible, must be a way around, or to disable it."}

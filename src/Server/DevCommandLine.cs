@@ -313,6 +313,10 @@ public enum DevVerb : byte
     /// <summary>DV992: <c>clean [RADIUS] | clean X Y Z [RADIUS] | clean all [Z] | clean stop</c>, the area cleaner
     /// for testing (<see cref="DevCommands.Clean"/>).</summary>
     Clean,
+
+    /// <summary><c>quirk [WHO] TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with one <c>/datum/quirk</c> type picked: WHO loses
+    /// the quirk if it has it and gains it otherwise (WHO defaults to <c>me</c>).</summary>
+    Quirk,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -903,6 +907,13 @@ public static class DevCommandLine
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }
+            case DevVerb.Quirk:
+            {
+                if (w.Length != 2 && w.Length != 3) return Fail("usage: quirk [WHO] TYPE", out error);
+                if (!IsTypePath(w[^1], "/datum/quirk")) return Fail($"'{w[^1]}' is not a type path (/datum/quirk/...)", out error);
+                command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
+                return true;
+            }
             case DevVerb.Antag:
             {
                 // syndicate X1a: [WHO] TYPE; the type's kind is DevCommands' check
@@ -1386,6 +1397,7 @@ public static class DevCommandLine
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
+            case "quirk": verb = DevVerb.Quirk; return true;
             case "robotize": verb = DevVerb.Robotize; return true;
             case "aiize": verb = DevVerb.Aiize; return true;
             case "paiize": verb = DevVerb.Paiize; return true;

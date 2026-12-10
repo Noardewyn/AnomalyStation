@@ -652,8 +652,7 @@ public partial class datum_status_effect_tinlux_light : datum_status_effect
 }
 
 // Gaps RG3 (D339): the eigenstasium wild ride (the overdose of eigenstasium; bluespace dust, the stabilizing agent and unoverdosed
-// eigenstasium hold it back). Its last phase's quirk reroll waits for the quirks (D333); its dropped temporary moods are
-// live since gaps MS1 (gaps train 11).
+// eigenstasium hold it back). Its last phase rerolls the quirks and drops the temporary moods.
 // tg: code/datums/status_effects/neutral.dm:431
 public partial class datum_status_effect_eigenstasium : datum_status_effect
 {
@@ -821,7 +820,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
             await owner.emote("me", 1, I18n.T("flashes into reality suddenly, gasping as they gaze around in a bewildered and highly confused fashion!"), TRUE);
             owner.log_message("has become an alternative universe version of themselves via EIGENSTASIUM.", LOG_GAME);
             //new you new stuff
-            Dm.Deferred("code/datums/status_effects/neutral.dm:565", "eigenstasium wild ride: SSquirks.randomise_quirks(owner) (the quirks, D333)");
+            await SSquirks.randomise_quirks(owner);
             await (owner.reagents as datum_reagents).remove_all(1000);
             owner.mob_mood.remove_temp_moods(); //New you, new moods. (gaps MS1 and RG3 met in gaps train 11)
             var human_mob = owner as mob_living_carbon_human;

@@ -401,9 +401,9 @@ public partial class datum_preference_choiced_body_type
     }
 }
 
-// tg: code/modules/client/preferences/chipped.dm:2
-[DmPath("/datum/preference/choiced/chipped"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_chipped : datum_preference_choiced
+// tg: code/modules/client/preferences/chipped.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/chipped")]
+public partial class datum_preference_choiced_chipped
 {
     // tg: code/modules/client/preferences/chipped.dm:2
     public datum_preference_choiced_chipped()
@@ -645,9 +645,9 @@ public partial class datum_preference_choiced_jobless_role
     }
 }
 
-// tg: code/modules/client/preferences/language.dm:2
-[DmPath("/datum/preference/choiced/language"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_language : datum_preference_choiced
+// tg: code/modules/client/preferences/language.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/language")]
+public partial class datum_preference_choiced_language
 {
     // tg: code/modules/client/preferences/language.dm:2
     public datum_preference_choiced_language()
@@ -660,9 +660,9 @@ public partial class datum_preference_choiced_language : datum_preference_choice
     }
 }
 
-// tg: code/modules/client/preferences/language.dm:66
-[DmPath("/datum/preference/choiced/language_skill"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_language_skill : datum_preference_choiced
+// tg: code/modules/client/preferences/language.dm:66 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/language_skill")]
+public partial class datum_preference_choiced_language_skill
 {
     // tg: code/modules/client/preferences/language.dm:66
     public datum_preference_choiced_language_skill()
@@ -743,9 +743,9 @@ public partial class datum_preference_choiced_pda_theme : datum_preference_choic
     }
 }
 
-// tg: code/modules/client/preferences/phobia.dm:2
-[DmPath("/datum/preference/choiced/phobia"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_phobia : datum_preference_choiced
+// tg: code/modules/client/preferences/phobia.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/phobia")]
+public partial class datum_preference_choiced_phobia
 {
     // tg: code/modules/client/preferences/phobia.dm:2
     public datum_preference_choiced_phobia()
@@ -969,9 +969,9 @@ public partial class datum_preference_choiced_sound_ghost_poll_prompt
     }
 }
 
-// tg: code/modules/client/preferences/spacer_born.dm:2
-[DmPath("/datum/preference/choiced/spacer_height"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_spacer_height : datum_preference_choiced
+// tg: code/modules/client/preferences/spacer_born.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/spacer_height")]
+public partial class datum_preference_choiced_spacer_height
 {
     // tg: code/modules/client/preferences/spacer_born.dm:2
     public datum_preference_choiced_spacer_height()
@@ -1017,9 +1017,9 @@ public partial class datum_preference_choiced_tgui_layout_smartfridge
     }
 }
 
-// tg: code/modules/client/preferences/trans_prosthetic.dm:2
-[DmPath("/datum/preference/choiced/trans_prosthetic"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_trans_prosthetic : datum_preference_choiced
+// tg: code/modules/client/preferences/trans_prosthetic.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/trans_prosthetic")]
+public partial class datum_preference_choiced_trans_prosthetic
 {
     // tg: code/modules/client/preferences/trans_prosthetic.dm:2
     public datum_preference_choiced_trans_prosthetic()
@@ -1230,9 +1230,9 @@ public partial class datum_preference_color_blindfold_color : datum_preference_c
     }
 }
 
-// tg: code/modules/client/preferences/heterochromatic.dm:2
-[DmPath("/datum/preference/color/heterochromatic"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_color_heterochromatic : datum_preference_color
+// tg: code/modules/client/preferences/heterochromatic.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/color/heterochromatic")]
+public partial class datum_preference_color_heterochromatic
 {
     // tg: code/modules/client/preferences/heterochromatic.dm:2
     public datum_preference_color_heterochromatic()
@@ -1255,9 +1255,9 @@ public partial class datum_preference_color_ooc_color
     }
 }
 
-// tg: code/modules/client/preferences/paint_color.dm:3
-[DmPath("/datum/preference/color/paint_color"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_color_paint_color : datum_preference_color
+// tg: code/modules/client/preferences/paint_color.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/preference/color/paint_color")]
+public partial class datum_preference_color_paint_color
 {
     // tg: code/modules/client/preferences/paint_color.dm:3
     public datum_preference_color_paint_color()
@@ -1927,9 +1927,9 @@ public partial class datum_preference_toggle_item_outlines : datum_preference_to
     }
 }
 
-// tg: code/modules/client/preferences/language.dm:49
-[DmPath("/datum/preference/toggle/language_speakable"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_language_speakable : datum_preference_toggle
+// tg: code/modules/client/preferences/language.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/language_speakable")]
+public partial class datum_preference_toggle_language_speakable
 {
     // tg: code/modules/client/preferences/language.dm:49
     public datum_preference_toggle_language_speakable()

@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // walk_delay; M2 P1, the living core: walk and run take their speeds from game_options.txt's RUN_DELAY and WALK_DELAY);
 // and grey_assistants (:334; M2 F1: the assistant outfit's jumpsuit colour, colorful_assistants.dm); bombcap (:369, M5x slice 1:
 // the explosions' caps);
-// the other entries of game_options.dm are translated with the systems that read them. Their vv_edit_var overrides
+// the quirk entries (:476-501, with the quirks); the other entries of game_options.dm are translated with the systems that read them. Their vv_edit_var overrides
 // (:227) are View Variables, not translated (rules 13).
 
 // tg: code/controllers/configuration/entries/game_options.dm:17
@@ -116,6 +116,49 @@ public partial class datum_config_entry_number_bombcap : datum_config_entry_numb
             GLOB.MAX_EX_FLASH_RANGE = Dm.num(config_entry_value);
             GLOB.MAX_EX_FLAME_RANGE = Dm.num(config_entry_value);
         }
+        return dot;
+    }
+}
+
+// The quirk system's entries: each pushes its new value into SSquirks (read again by SSquirks' Initialize).
+// tg: code/controllers/configuration/entries/game_options.dm:476  (the var block is generated)
+public partial class datum_config_entry_flag_disable_quirk_points : datum_config_entry_flag
+{
+    // tg: code/controllers/configuration/entries/game_options.dm:478
+    public override async DmTask<object> ValidateAndSet(object str_val = null)
+    {
+        object dot = null;
+        dot = await base.ValidateAndSet(str_val);
+        if (Dm.truthy(dot) && SSquirks != null)
+            SSquirks.points_enabled = !Dm.truthy(config_entry_value) ? TRUE : FALSE;
+        return dot;
+    }
+}
+
+// tg: code/controllers/configuration/entries/game_options.dm:484  (the var block is generated)
+public partial class datum_config_entry_number_max_positive_quirks : datum_config_entry_number
+{
+    // tg: code/controllers/configuration/entries/game_options.dm:488
+    public override async DmTask<object> ValidateAndSet(object str_val = null)
+    {
+        object dot = null;
+        dot = await base.ValidateAndSet(str_val);
+        if (Dm.truthy(dot) && SSquirks != null)
+            SSquirks.max_positive_quirks = config_entry_value;
+        return dot;
+    }
+}
+
+// tg: code/controllers/configuration/entries/game_options.dm:494  (the var block is generated)
+public partial class datum_config_entry_number_default_quirk_points : datum_config_entry_number
+{
+    // tg: code/controllers/configuration/entries/game_options.dm:498
+    public override async DmTask<object> ValidateAndSet(object str_val = null)
+    {
+        object dot = null;
+        dot = await base.ValidateAndSet(str_val);
+        if (Dm.truthy(dot) && SSquirks != null)
+            SSquirks.default_quirk_points = config_entry_value;
         return dot;
     }
 }

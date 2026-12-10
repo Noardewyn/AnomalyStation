@@ -28,9 +28,9 @@ public partial class datum_quirk
     public DmList no_process_traits; // tg: code/datums/quirks/_quirk.dm:44
 }
 
-// tg: code/datums/quirks/_quirk.dm:210
-[DmPath("/datum/quirk/item_quirk"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk : datum_quirk
+// tg: code/datums/quirks/_quirk.dm:210 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk")]
+public partial class datum_quirk_item_quirk
 {
     public DmList where_items_spawned; // tg: code/datums/quirks/_quirk.dm:210
     public float open_backpack = 0; // tg: code/datums/quirks/_quirk.dm:212
@@ -192,7 +192,7 @@ public partial class datum_quirk_item_quirk_allergic : datum_quirk_item_quirk
 }
 
 // tg: code/datums/quirks/negative_quirks/anosmia.dm:2
-[DmPath("/datum/quirk/item_quirk/anosmia"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/quirk/item_quirk/anosmia"), DmGeneratedOnly]
 public partial class datum_quirk_item_quirk_anosmia : datum_quirk_item_quirk
 {
     // tg: code/datums/quirks/negative_quirks/anosmia.dm:2
@@ -561,9 +561,9 @@ public partial class datum_quirk_item_quirk_scarred_eye : datum_quirk_item_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/bald.dm:2
-[DmPath("/datum/quirk/item_quirk/bald"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_bald : datum_quirk_item_quirk
+// tg: code/datums/quirks/neutral_quirks/bald.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/bald")]
+public partial class datum_quirk_item_quirk_bald
 {
     public object old_hair; // tg: code/datums/quirks/neutral_quirks/bald.dm:13
 
@@ -589,9 +589,9 @@ public partial class datum_quirk_item_quirk_bald : datum_quirk_item_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/photographer.dm:2
-[DmPath("/datum/quirk/item_quirk/photographer"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_photographer : datum_quirk_item_quirk
+// tg: code/datums/quirks/neutral_quirks/photographer.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/photographer")]
+public partial class datum_quirk_item_quirk_photographer
 {
     // tg: code/datums/quirks/neutral_quirks/photographer.dm:2
     public datum_quirk_item_quirk_photographer()
@@ -614,9 +614,9 @@ public partial class datum_quirk_item_quirk_photographer : datum_quirk_item_quir
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/clown_enjoyer.dm:2
-[DmPath("/datum/quirk/item_quirk/clown_enjoyer"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_clown_enjoyer : datum_quirk_item_quirk
+// tg: code/datums/quirks/positive_quirks/clown_enjoyer.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/clown_enjoyer")]
+public partial class datum_quirk_item_quirk_clown_enjoyer
 {
     // tg: code/datums/quirks/positive_quirks/clown_enjoyer.dm:2
     public datum_quirk_item_quirk_clown_enjoyer()
@@ -639,9 +639,9 @@ public partial class datum_quirk_item_quirk_clown_enjoyer : datum_quirk_item_qui
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/mime_fan.dm:2
-[DmPath("/datum/quirk/item_quirk/mime_fan"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_mime_fan : datum_quirk_item_quirk
+// tg: code/datums/quirks/positive_quirks/mime_fan.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/mime_fan")]
+public partial class datum_quirk_item_quirk_mime_fan
 {
     // tg: code/datums/quirks/positive_quirks/mime_fan.dm:2
     public datum_quirk_item_quirk_mime_fan()
@@ -664,9 +664,9 @@ public partial class datum_quirk_item_quirk_mime_fan : datum_quirk_item_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/musician.dm:2
-[DmPath("/datum/quirk/item_quirk/musician"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_musician : datum_quirk_item_quirk
+// tg: code/datums/quirks/positive_quirks/musician.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/musician")]
+public partial class datum_quirk_item_quirk_musician
 {
     // tg: code/datums/quirks/positive_quirks/musician.dm:2
     public datum_quirk_item_quirk_musician()
@@ -689,9 +689,9 @@ public partial class datum_quirk_item_quirk_musician : datum_quirk_item_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/poster_boy.dm:2
-[DmPath("/datum/quirk/item_quirk/poster_boy"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_poster_boy : datum_quirk_item_quirk
+// tg: code/datums/quirks/positive_quirks/poster_boy.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/poster_boy")]
+public partial class datum_quirk_item_quirk_poster_boy
 {
     // tg: code/datums/quirks/positive_quirks/poster_boy.dm:2
     public datum_quirk_item_quirk_poster_boy()
@@ -712,9 +712,9 @@ public partial class datum_quirk_item_quirk_poster_boy : datum_quirk_item_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/signer.dm:2
-[DmPath("/datum/quirk/item_quirk/signer"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_signer : datum_quirk_item_quirk
+// tg: code/datums/quirks/positive_quirks/signer.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/signer")]
+public partial class datum_quirk_item_quirk_signer
 {
     // tg: code/datums/quirks/positive_quirks/signer.dm:2
     public datum_quirk_item_quirk_signer()
@@ -735,9 +735,9 @@ public partial class datum_quirk_item_quirk_signer : datum_quirk_item_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/tagger.dm:2
-[DmPath("/datum/quirk/item_quirk/tagger"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_item_quirk_tagger : datum_quirk_item_quirk
+// tg: code/datums/quirks/positive_quirks/tagger.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/item_quirk/tagger")]
+public partial class datum_quirk_item_quirk_tagger
 {
     // tg: code/datums/quirks/positive_quirks/tagger.dm:2
     public datum_quirk_item_quirk_tagger()
@@ -1686,9 +1686,9 @@ public partial class datum_quirk_touchy : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/deviant_tastes.dm:2
-[DmPath("/datum/quirk/deviant_tastes"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_deviant_tastes : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/deviant_tastes.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/deviant_tastes")]
+public partial class datum_quirk_deviant_tastes
 {
     // tg: code/datums/quirks/neutral_quirks/deviant_tastes.dm:2
     public datum_quirk_deviant_tastes()
@@ -1710,9 +1710,9 @@ public partial class datum_quirk_deviant_tastes : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/evil.dm:2
-[DmPath("/datum/quirk/evil"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_evil : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/evil.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/evil")]
+public partial class datum_quirk_evil
 {
     // tg: code/datums/quirks/neutral_quirks/evil.dm:2
     public datum_quirk_evil()
@@ -1735,9 +1735,9 @@ public partial class datum_quirk_evil : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/foreigner.dm:2
-[DmPath("/datum/quirk/foreigner"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_foreigner : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/foreigner.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/foreigner")]
+public partial class datum_quirk_foreigner
 {
     // tg: code/datums/quirks/neutral_quirks/foreigner.dm:2
     public datum_quirk_foreigner()
@@ -1759,36 +1759,13 @@ public partial class datum_quirk_foreigner : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/gamer.dm:3
-[DmPath("/datum/quirk/gamer"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_gamer : datum_quirk
-{
-    public float gaming_withdrawal_timer = -1; // tg: code/datums/quirks/neutral_quirks/gamer.dm:13
+// tg: code/datums/quirks/neutral_quirks/gamer.dm:3 (the vars the hand-written class does not declare)
+[DmPath("/datum/quirk/gamer")]
+public partial class datum_quirk_gamer { }
 
-    // tg: code/datums/quirks/neutral_quirks/gamer.dm:3
-    public datum_quirk_gamer()
-    {
-        name = "Gamer";
-        desc = "You are a hardcore gamer, and you have a need to game. You love winning and hate losing. You only like gamer food.";
-        icon = "fa-gamepad";
-        value = 0;
-        gain_text = "<span class='notice'>You feel the sudden urge to game.</span>";
-        lose_text = "<span class='notice'>You've lost all interest in gaming.</span>";
-        medical_record_text = "Patient has a severe video game addiction.";
-        mob_trait = "gamer";
-    }
-
-    // tg: code/datums/quirks/neutral_quirks/gamer.dm:11
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        mail_goodies = Dm.list(typeof(obj_item_toy_intento), typeof(obj_item_clothing_head_fedora)); // tg: code/datums/quirks/neutral_quirks/gamer.dm:11
-    }
-}
-
-// tg: code/datums/quirks/neutral_quirks/heretochromatic.dm:2
-[DmPath("/datum/quirk/heterochromatic"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_heterochromatic : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/heretochromatic.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/heterochromatic")]
+public partial class datum_quirk_heterochromatic
 {
     // tg: code/datums/quirks/neutral_quirks/heretochromatic.dm:2
     public datum_quirk_heterochromatic()
@@ -1809,9 +1786,9 @@ public partial class datum_quirk_heterochromatic : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/monochromatic.dm:2
-[DmPath("/datum/quirk/monochromatic"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_monochromatic : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/monochromatic.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/monochromatic")]
+public partial class datum_quirk_monochromatic
 {
     // tg: code/datums/quirks/neutral_quirks/monochromatic.dm:2
     public datum_quirk_monochromatic()
@@ -1856,9 +1833,9 @@ public partial class datum_quirk_no_taste : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/phobia.dm:2
-[DmPath("/datum/quirk/phobia"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_phobia : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/phobia.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/phobia")]
+public partial class datum_quirk_phobia
 {
     // tg: code/datums/quirks/neutral_quirks/phobia.dm:2
     public datum_quirk_phobia()
@@ -1878,9 +1855,9 @@ public partial class datum_quirk_phobia : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/pineapple_hater.dm:2
-[DmPath("/datum/quirk/pineapple_hater"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_pineapple_hater : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/pineapple_hater.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/pineapple_hater")]
+public partial class datum_quirk_pineapple_hater
 {
     // tg: code/datums/quirks/neutral_quirks/pineapple_hater.dm:2
     public datum_quirk_pineapple_hater()
@@ -1902,9 +1879,9 @@ public partial class datum_quirk_pineapple_hater : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/pineapple_liker.dm:2
-[DmPath("/datum/quirk/pineapple_liker"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_pineapple_liker : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/pineapple_liker.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/pineapple_liker")]
+public partial class datum_quirk_pineapple_liker
 {
     // tg: code/datums/quirks/neutral_quirks/pineapple_liker.dm:2
     public datum_quirk_pineapple_liker()
@@ -1949,9 +1926,9 @@ public partial class datum_quirk_shifty_eyes : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/thanatorenasia.dm:2
-[DmPath("/datum/quirk/death_dnr_poll"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_death_dnr_poll : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/thanatorenasia.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/death_dnr_poll")]
+public partial class datum_quirk_death_dnr_poll
 {
     public string you_are_text = "You are a deceased crewmember, afflicted with Thanatorenasia - a condition which alters personality and causes memory loss upon death and revival."; // tg: code/datums/quirks/neutral_quirks/thanatorenasia.dm:14
     public string flavor_text = "Something feels... different. You're not entirely sure who you are or what happened - All you remember is your name and that you work here. Oh well, better get back to work - the last thing you want is to be both unemployed AND an amnesiac."; // tg: code/datums/quirks/neutral_quirks/thanatorenasia.dm:16
@@ -1970,9 +1947,9 @@ public partial class datum_quirk_death_dnr_poll : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/neutral_quirks/transhumanist.dm:17
-[DmPath("/datum/quirk/transhumanist"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_transhumanist : datum_quirk
+// tg: code/datums/quirks/neutral_quirks/transhumanist.dm:17 (the var block of a hand-written class)
+[DmPath("/datum/quirk/transhumanist")]
+public partial class datum_quirk_transhumanist
 {
     public object slot_string; // tg: code/datums/quirks/neutral_quirks/transhumanist.dm:31
     public obj_item old_part; // tg: code/datums/quirks/neutral_quirks/transhumanist.dm:32
@@ -2048,9 +2025,9 @@ public partial class datum_quirk_alcohol_tolerance : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/bilingual.dm:2
-[DmPath("/datum/quirk/bilingual"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_bilingual : datum_quirk
+// tg: code/datums/quirks/positive_quirks/bilingual.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/bilingual")]
+public partial class datum_quirk_bilingual
 {
     // tg: code/datums/quirks/positive_quirks/bilingual.dm:2
     public datum_quirk_bilingual()
@@ -2072,9 +2049,9 @@ public partial class datum_quirk_bilingual : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/chip_connector.dm:2
-[DmPath("/datum/quirk/chip_connector"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_chip_connector : datum_quirk
+// tg: code/datums/quirks/positive_quirks/chip_connector.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/chip_connector")]
+public partial class datum_quirk_chip_connector
 {
     public obj_item_organ_cyberimp_brain_connector connector; // tg: code/datums/quirks/positive_quirks/chip_connector.dm:10
 
@@ -2098,9 +2075,9 @@ public partial class datum_quirk_chip_connector : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/chipped.dm:2
-[DmPath("/datum/quirk/chipped"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_chipped : datum_quirk
+// tg: code/datums/quirks/positive_quirks/chipped.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/chipped")]
+public partial class datum_quirk_chipped
 {
     public obj_item_skillchip installed_chip; // tg: code/datums/quirks/positive_quirks/chipped.dm:15
 
@@ -2148,9 +2125,9 @@ public partial class datum_quirk_death_mimicry : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/drunk_healing.dm:2
-[DmPath("/datum/quirk/drunkhealing"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_drunkhealing : datum_quirk
+// tg: code/datums/quirks/positive_quirks/drunk_healing.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/drunkhealing")]
+public partial class datum_quirk_drunkhealing
 {
     // tg: code/datums/quirks/positive_quirks/drunk_healing.dm:2
     public datum_quirk_drunkhealing()
@@ -2173,9 +2150,9 @@ public partial class datum_quirk_drunkhealing : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/empath.dm:2
-[DmPath("/datum/quirk/empath"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_empath : datum_quirk
+// tg: code/datums/quirks/positive_quirks/empath.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/empath")]
+public partial class datum_quirk_empath
 {
     // tg: code/datums/quirks/positive_quirks/empath.dm:2
     public datum_quirk_empath()
@@ -2222,9 +2199,9 @@ public partial class datum_quirk_freerunning : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/friendly.dm:2
-[DmPath("/datum/quirk/friendly"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_friendly : datum_quirk
+// tg: code/datums/quirks/positive_quirks/friendly.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/friendly")]
+public partial class datum_quirk_friendly
 {
     // tg: code/datums/quirks/positive_quirks/friendly.dm:2
     public datum_quirk_friendly()
@@ -2247,9 +2224,9 @@ public partial class datum_quirk_friendly : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/jolly.dm:2
-[DmPath("/datum/quirk/jolly"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_jolly : datum_quirk
+// tg: code/datums/quirks/positive_quirks/jolly.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/jolly")]
+public partial class datum_quirk_jolly
 {
     // tg: code/datums/quirks/positive_quirks/jolly.dm:2
     public datum_quirk_jolly()
@@ -2314,9 +2291,9 @@ public partial class datum_quirk_light_step : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/pyromania.dm:2
-[DmPath("/datum/quirk/pyromania"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_pyromania : datum_quirk
+// tg: code/datums/quirks/positive_quirks/pyromania.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/pyromania")]
+public partial class datum_quirk_pyromania
 {
     public float damage_mod = 0.67f; // tg: code/datums/quirks/positive_quirks/pyromania.dm:12
     public float last_fire_size = -1; // tg: code/datums/quirks/positive_quirks/pyromania.dm:14
@@ -2360,9 +2337,9 @@ public partial class datum_quirk_selfaware : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/settler.dm:2
-[DmPath("/datum/quirk/settler"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_settler : datum_quirk
+// tg: code/datums/quirks/positive_quirks/settler.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/quirk/settler")]
+public partial class datum_quirk_settler
 {
     public DmList settler_traits; // tg: code/datums/quirks/positive_quirks/settler.dm:18
 
@@ -2412,9 +2389,9 @@ public partial class datum_quirk_skittish : datum_quirk
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/spacer.dm:6
-[DmPath("/datum/quirk/spacer_born"), DmGeneratedOnly, DmInert]
-public partial class datum_quirk_spacer_born : datum_quirk
+// tg: code/datums/quirks/positive_quirks/spacer.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/quirk/spacer_born")]
+public partial class datum_quirk_spacer_born
 {
     public float planet_period = 1800; // tg: code/datums/quirks/positive_quirks/spacer.dm:21
     public object planetside_timer; // tg: code/datums/quirks/positive_quirks/spacer.dm:23

@@ -11,7 +11,6 @@
 /datum/controller/failsafe	processing_interval	decl	code/controllers/failsafe.dm:15	20	0
 /datum/map_template/ruin	name	override	code/datums/ruins.dm:3	null	"Default Template Name"
 /datum/brain_trauma	abstract_type	override	code/datums/brain_damage/brain_trauma.dm:8	/datum/brain_trauma	/datum
-/datum/quirk	abstract_type	override	code/datums/quirks/_quirk.dm:4	/datum/quirk	/datum
 /datum/admin_help	id	decl	code/modules/admin/verbs/adminhelp.dm:171	null	0
 /datum/reagent	abstract_type	override	code/modules/reagents/chemistry/reagents.dm:3	/datum/reagent	/datum
 /datum/heretic_knowledge	abstract_type	override	code/modules/antagonists/heretic/heretic_knowledge.dm:13	/datum/heretic_knowledge	/datum

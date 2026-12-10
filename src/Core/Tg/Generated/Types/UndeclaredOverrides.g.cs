@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 204 rows over 116 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 203 rows over 115 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -117,7 +117,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_knife_butcher_heretic), "afterattack"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:115)
         (typeof(obj_item_knife_butcher_heretic), "equipped"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:26)
         (typeof(obj_item_knife_butcher_heretic), "throw_impact"), // /obj/item/knife/butcher/heretic (tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:48)
-        (typeof(obj_item_poster_quirk), "item_interaction"), // /obj/item/poster/quirk (tg: code/game/objects/effects/poster_motivational.dm:20)
         (typeof(obj_item_loot_table_maker), "attack_self"), // /obj/item/loot_table_maker (tg: code/game/objects/effects/spawners/random/_random.dm:166)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "attack_hand"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:544)
         (typeof(obj_item_restraints_legcuffs_bola_cult), "throw_impact"), // /obj/item/restraints/legcuffs/bola/cult (tg: code/modules/antagonists/cult/cult_items.dm:561)

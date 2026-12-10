@@ -78,9 +78,27 @@ public class WindowPlacementTests
     }
 
     [Fact]
+    public void A_window_as_wide_as_the_room_fits_and_as_tall_as_the_room_is_maximised()
+    {
+        // the width edge is inclusive; the height edge is strict (see WindowPlacement.Place)
+        Assert.Equal(new WindowFrame(false, 0, 100), WindowPlacement.Place(0, 40, 1280, 720, 1280, 600, 0));
+        Assert.True(WindowPlacement.Place(0, 40, 1280, 720, 1000, 720, 0).Maximized);
+    }
+
+    [Fact]
     public void A_screen_smaller_than_the_window_and_a_room_exactly_its_size_are_maximised()
     {
         Assert.True(WindowPlacement.Place(0, 0, 800, 600, 1920, 1080, 0).Maximized);
         Assert.True(WindowPlacement.Place(0, 40, 1280, 720, 1280, 720, 0).Maximized, "a window that fills the room has no room left for itself");
+    }
+
+    [Fact]
+    public void PositionGiven_finds_position_among_the_engine_arguments_only()
+    {
+        Assert.True(WindowPlacement.PositionGiven(new[] { "exe", "--path", "godot", "--resolution", "1280x720", "--position", "30,80", "--", "--connect=x" }));
+        Assert.True(WindowPlacement.PositionGiven(new[] { "exe", "--position=30,80" }));
+        Assert.False(WindowPlacement.PositionGiven(new[] { "exe", "--path", "godot", "--", "--position=30,80" }), "after -- the game's own argument");
+        Assert.False(WindowPlacement.PositionGiven(new[] { "exe", "--resolution", "1280x720", "--positional", "--connect=x" }));
+        Assert.False(WindowPlacement.PositionGiven(Array.Empty<string>()));
     }
 }

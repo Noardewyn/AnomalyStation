@@ -109,13 +109,14 @@ public static class HintExtras
     /// <paramref name="user"/>, each with a plain label naming the click, in tg's order of lines: every click whose tg handler, where tg's click
     /// would land now, the target's class (or, for the held item's own right click, that item's class) has code of its own for, beyond the generic
     /// definitions of atoms, objects, items, machines, structures, turfs and mobs. With the active hand empty: "Left click" for <c>attack_hand</c>,
-    /// <c>interact</c> or <c>ui_interact</c>, "Right click" for <c>attack_hand_secondary</c>. With an item in it no left or right click is listed:
+    /// <c>interact</c> or <c>ui_interact</c>, "Right click" for <c>attack_hand_secondary</c>. With an item in it no generic left or right click is listed:
     /// tg names no line for the target's <c>attackby</c>, <c>item_interaction</c> or tool act, nor for the held item's <c>interact_with_atom</c> or
-    /// <c>pre_attack</c> (and their <c>_secondary</c> forms), so those clicks are not offered; the exception is the held item's own right click on
-    /// itself, <c>attack_self_secondary</c> (activate in hand is its own entry). "Ctrl-click" (<c>click_ctrl</c>, an item's <c>item_ctrl_click</c>),
-    /// "Alt-click" (<c>click_alt</c>), "Alt+right click" (<c>click_alt_secondary</c>), "Ctrl+Shift-click" (<c>click_ctrl_shift</c>) need no item and
-    /// are listed either way. tg's screentip names few of them here, its <c>add_context</c> being deferred (D291); the caller leaves out a click tg's
-    /// own context names. Pure: no world access but the hands.
+    /// <c>pre_attack</c> (and their <c>_secondary</c> forms), so those clicks are not offered, unless a written name (DV764, <see cref="HintNames.Of"/>)
+    /// names the click for this user and state (a gun's magazine or suppressor click), which lists it as that name; the held item's own right click on
+    /// itself, <c>attack_self_secondary</c>, is its own entry (activate in hand is the other). "Ctrl-click" (<c>click_ctrl</c>, an item's
+    /// <c>item_ctrl_click</c>), "Alt-click" (<c>click_alt</c>), "Alt+right click" (<c>click_alt_secondary</c>), "Ctrl+Shift-click" (<c>click_ctrl_shift</c>)
+    /// need no item and are listed either way. tg's screentip names few of them here, its <c>add_context</c> being deferred (D291); the caller leaves out
+    /// a click tg's own context names. Reads the hands and the written names only; nothing is acted on.
     /// </summary>
     public static List<ScreentipHint> Clicks(mob user, atom target)
     {
@@ -123,10 +124,12 @@ public static class HintExtras
         if (user == null || target == null || QDELETED(target))
             return clicks;
         obj_item held = user.get_active_held_item() as obj_item;
-        if (held == null && Handles(target, "attack_hand", "interact", "ui_interact"))
-            clicks.Add(new ScreentipHint(LEFT_CLICK, false, false, false, I18n.T("Left click")));
-        if (held == target ? Handles(target, "attack_self_secondary") : held == null && Handles(target, "attack_hand_secondary"))
-            clicks.Add(new ScreentipHint(RIGHT_CLICK, false, false, false, I18n.T("Right click")));
+        var left = new ScreentipHint(LEFT_CLICK, false, false, false, I18n.T("Left click"));
+        var right = new ScreentipHint(RIGHT_CLICK, false, false, false, I18n.T("Right click"));
+        if (held == null ? Handles(target, "attack_hand", "interact", "ui_interact") : held != target && HintNames.Of(user, target, left) != null)
+            clicks.Add(left);
+        if (held == target ? Handles(target, "attack_self_secondary") : held == null ? Handles(target, "attack_hand_secondary") : HintNames.Of(user, target, right) != null)
+            clicks.Add(right);
         if (Handles(target, "click_ctrl", "item_ctrl_click"))
             clicks.Add(new ScreentipHint(LEFT_CLICK, false, true, false, I18n.T("Ctrl-click")));
         if (Handles(target, "click_alt"))

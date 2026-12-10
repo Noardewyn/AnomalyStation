@@ -341,8 +341,10 @@ public partial class App : Node
             _windowBeforeSplash = made ? ProjectWindow(screen) : now;
         if (!splash)
         {
-            if (!noted && now.Mode == DisplayServer.WindowMode.Windowed)
-                PlaceStartWindow(screen, now.Size); // (the game's own start: the engine's window is put inside the usable area)
+            // The engine's --position is not in OS.GetCmdlineArgs(), which leaves the engine's arguments out; the process's own command line has it.
+            // shortcut: checked on Windows only (a run on Linux was not made), where a --position the engine does not see would be overridden as before.
+            if (!noted && now.Mode == DisplayServer.WindowMode.Windowed && !WindowPlacement.PositionGiven(System.Environment.GetCommandLineArgs()))
+                PlaceStartWindow(screen, now.Size); // (the game's own start: the engine's window is put inside the usable area, unless --position placed it)
             EndSplashWindow(); // (the game after the map editor: the note's window becomes the project's)
             return;
         }

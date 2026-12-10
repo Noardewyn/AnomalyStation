@@ -10,9 +10,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// ui-overhaul.md section 19, round B: a gun in the other hand, a tool in the active one, and the gun's hand box looked at. With an item in the active
-/// hand the hints name only tg's own lines (ballistic.dm:549's item_interaction names none), so the gun's left click is no entry, whatever tool is held.
-/// The click itself still does what tg's item_interaction does, which these tests press through the real click path.
+/// DV764's held-tool rows, through a real server and a headless client: a gun in the other hand, a tool in the active one, and the gun's hand box
+/// looked at. The left click tg's item_interaction gives that tool is named by what it does (ballistic.dm:549), and the click does it; a tool tg
+/// refuses gets no left entry at all, since a generic click with an item in hand is not offered.
 /// </summary>
 public class ToolNamesGameplayTests
 {
@@ -25,7 +25,7 @@ public class ToolNamesGameplayTests
     }
 
     [Fact]
-    public void A_held_tool_on_a_gun_gives_no_left_entry_and_its_click_still_does_tgs_act()
+    public void A_held_tool_on_a_gun_names_what_its_click_does()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 4613, TimeoutSteps = 15000 });
         RealHeadlessWorld.Player alice = w.Join("Alice");
@@ -80,41 +80,41 @@ public class ToolNamesGameplayTests
             w.Run(Second);
         }
 
-        // a suppressor in hand on a Makarov: no left entry, and the click attaches it (tg's item_interaction, ballistic.dm:575-594)
+        // a suppressor on a Makarov: "Attach suppressor", and the click attaches it
         var pistol = In(w, () => Dm.@new<obj_item_gun_ballistic_automatic_pistol_no_mag>(body.loc));
         Hold(pistol, () => Dm.@new<obj_item_suppressor>(body.loc));
         w.Run(Second);
-        Assert.Null(LeftClick(Look(Box(pistol))));
+        Assert.Equal("Attach suppressor Click", LeftClick(Look(Box(pistol))));
         Press(pistol);
-        Assert.True(In(w, () => Dm.truthy(pistol.suppressed)), "the click attached the suppressor");
+        Assert.True(In(w, () => Dm.truthy(pistol.suppressed)), "the click named Attach suppressor attached it");
 
-        // a second suppressor on the suppressed gun: no left entry either
+        // a second suppressor on the suppressed gun: tg refuses, so no name and no generic left entry
         Hold(pistol, () => Dm.@new<obj_item_suppressor>(body.loc));
         w.Run(Second);
         Assert.Null(LeftClick(Look(Box(pistol))));
 
-        // a magazine of the gun's type into its empty well: no left entry, and the click loads it
+        // a magazine of the gun's type into its empty well: "Load magazine", and the click loads it
         obj_item_ammo_box_magazine first = null;
         Hold(pistol, () => first = Dm.@new<obj_item_ammo_box_magazine_m9mm>(body.loc));
         w.Run(Second);
-        Assert.Null(LeftClick(Look(Box(pistol))));
+        Assert.Equal("Load magazine Click", LeftClick(Look(Box(pistol))));
         Press(pistol);
         Assert.Same(first, In(w, () => pistol.magazine));
 
-        // another of its type with one in: no left entry, and the click swaps them
+        // another of its type with one in: "Swap magazine", and the click swaps them
         obj_item_ammo_box_magazine second = null;
         Hold(pistol, () => second = Dm.@new<obj_item_ammo_box_magazine_m9mm>(body.loc));
         w.Run(Second);
-        Assert.Null(LeftClick(Look(Box(pistol))));
+        Assert.Equal("Swap magazine Click", LeftClick(Look(Box(pistol))));
         Press(pistol);
         Assert.Same(second, In(w, () => pistol.magazine));
 
-        // a magazine of another type: no left entry, and tg's insert refuses it
+        // a magazine of another type: tg's insert refuses it, so no name and no generic left entry
         Hold(pistol, () => Dm.@new<obj_item_ammo_box_magazine_m10mm>(body.loc));
         w.Run(Second);
         Assert.Null(LeftClick(Look(Box(pistol))));
 
-        // a .357 round into a revolver with an empty chamber: no left entry, and the click loads it
+        // a .357 round into a revolver with an empty chamber: "Load bullets", and the click loads it
         var revolver = In(w, () =>
         {
             qdel(pistol);
@@ -127,16 +127,16 @@ public class ToolNamesGameplayTests
         long rounds = Rounds();
         Hold(revolver, () => Dm.@new<obj_item_ammo_casing_c357>(body.loc));
         w.Run(Second);
-        Assert.Null(LeftClick(Look(Box(revolver))));
+        Assert.Equal("Load bullets Click", LeftClick(Look(Box(revolver))));
         Press(revolver);
         Assert.Equal(rounds + 1, Rounds());
-        // the cylinder full again: a round has no chamber to go in, and still no left entry
+        // the cylinder full again: a round has no chamber to go in, so no name and no generic left entry
         Hold(revolver, () => Dm.@new<obj_item_ammo_casing_c357>(body.loc));
         w.Run(Second);
         Assert.Null(LeftClick(Look(Box(revolver))));
 
-        // a speedloader on the revolver with two chambers emptied: no left entry; looking at the gun must make no rounds (the looked-at box
-        // keeps its stored type paths), and the click loads
+        // a speedloader on the revolver with two chambers emptied: "Load bullets" from its first round, read without making its rounds (the
+        // looked-at box keeps its stored type paths), and the click loads
         In(w, () =>
         {
             foreach (int i in new[] { 1, 2 })
@@ -151,12 +151,12 @@ public class ToolNamesGameplayTests
         w.Run(Second);
         Assert.True(In(w, () => speedloader.stored_ammo[1] is Type), "the box keeps its rounds as type paths until it loads");
         rounds = Rounds();
-        Assert.Null(LeftClick(Look(Box(revolver))));
+        Assert.Equal("Load bullets Click", LeftClick(Look(Box(revolver))));
         Assert.True(In(w, () => speedloader.stored_ammo[1] is Type), "looking at the gun made no rounds");
         Press(revolver);
-        Assert.True(Rounds() > rounds, "the click loaded from the box");
+        Assert.True(Rounds() > rounds, "the click named Load bullets loaded from the box");
 
-        // a pump shotgun, its tube full with one spent shell: no left entry, and the click does tg's load (its internal magazine replaces a spent round)
+        // a pump shotgun, its tube full with one spent shell: "Load shells" (tg's internal magazine replaces a spent round), and the click does it
         var shotgun = In(w, () =>
         {
             qdel(revolver);
@@ -171,9 +171,9 @@ public class ToolNamesGameplayTests
         Assert.True(AnySpent());
         Hold(shotgun, () => Dm.@new<obj_item_ammo_casing_shotgun_buckshot>(body.loc));
         w.Run(Second);
-        Assert.Null(LeftClick(Look(Box(shotgun))));
+        Assert.Equal("Load shells Click", LeftClick(Look(Box(shotgun))));
         Press(shotgun);
-        Assert.False(AnySpent(), "the click replaced the spent shell");
+        Assert.False(AnySpent(), "the click named Load shells replaced the spent shell");
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 }

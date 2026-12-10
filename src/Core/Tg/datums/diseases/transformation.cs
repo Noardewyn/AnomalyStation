@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps VI1, D341): the transformation base and its jungle flu, robotic, xenomorph, slime, corgi, morph and gondola
-// forms. The var blocks are generated (D111). Two targets are not ported yet (not-translated.md section 228): the morph mob (its
-// victim becomes an inert morph, D132) and the jellypeople species the slime form sets at stage 3.
+// forms. The var blocks are generated (D111). One target is not ported yet (not-translated.md section 228): the jellypeople species
+// the slime form sets at stage 3.
 
 // tg: code/datums/diseases/transformation.dm:1
 public partial class datum_disease_transformation : datum_disease

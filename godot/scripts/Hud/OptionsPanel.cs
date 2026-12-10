@@ -150,13 +150,22 @@ public partial class OptionsPanel : PanelContainer
             ShowBindingRows();
         };
         controls.AddChild(bothModes);
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        VBoxContainer rows = controls;
+        string category = null;
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (action == PlayAction.BlobBlobbernaut) // DV918: the blob keys, a group of their own
                 controls.AddChild(Tip(Heading("Blob"), "Only while you are the blob's overmind, where they come before the keys above; they may share a key with what only a body does (drop, interact, quick equip, stop pulling, the belt bar)."));
+            // D430: tg's keybinding datums the game has no key of its own for, a folding group per tg category (the emotes are many: folded at first)
+            if (TgKeybindings.Of(action) is TgKeybinding kb && kb.Category != category)
+            {
+                category = kb.Category;
+                rows = Group(controls, "controls.tg." + category.ToLowerInvariant(), TgKeybindings.CategoryTitle(category), category != TgKeybindings.EmoteCategory);
+            }
             var row = new HBoxContainer();
             row.AddChild(new Label { Text = KeyBindings.TitleOf(action), CustomMinimumSize = new Vector2(240, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var button = new Button { CustomMinimumSize = new Vector2(200, 0), Text = KeysText(action) };
+            button.SetMeta(KeyRowMeta, true); // a folded group counts its keys as settings
             PlayAction captured = action;
             button.Pressed += () => BeginCapture(captured);
             row.AddChild(button);
@@ -165,7 +174,7 @@ public partial class OptionsPanel : PanelContainer
             // two small buttons: back to the preset's own keys for this action, and no key at all
             row.AddChild(SmallButton("↺", "Restore this action's keys of the control preset", () => RestoreKeys(captured)));
             row.AddChild(SmallButton("✕", "Unbind: no key does this action", () => UnbindKeys(captured)));
-            controls.AddChild(row);
+            rows.AddChild(row);
         }
         _hint = new Label { Text = string.Empty };
         controls.AddChild(_hint);
@@ -373,6 +382,8 @@ public partial class OptionsPanel : PanelContainer
     // A named group of rows that folds: the header has the heading's look with ▾ (open) or ▸ (folded), takes a click across its full width and
     // turns gold under the pointer as a button does; folded, it says how many settings are inside. The rows go in the returned box.
     // The window remembers a group the player opened or folded against how it starts (PlayOptions.GroupsOpen, by the id).
+    private const string KeyRowMeta = "key_row";
+
     private VBoxContainer Group(VBoxContainer page, string id, string title, bool startsOpen)
     {
         bool open = _options.GroupsOpen.GetValueOrDefault(id, startsOpen);
@@ -388,7 +399,7 @@ public partial class OptionsPanel : PanelContainer
         page.AddChild(header);
         VBoxContainer body = Framed(page);
         var frame = (Control)body.GetParent();
-        static int Settings(Node node) => node is CheckButton or CheckBox or Godot.Range or OptionButton ? 1 : node.GetChildren().Sum(Settings);
+        static int Settings(Node node) => node is CheckButton or CheckBox or Godot.Range or OptionButton || node.HasMeta(KeyRowMeta) ? 1 : node.GetChildren().Sum(Settings);
         void Show()
         {
             name.Text = SettingsGroups.Title(title, open);

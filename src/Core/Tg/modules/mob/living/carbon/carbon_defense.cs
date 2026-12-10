@@ -916,7 +916,8 @@ public partial class mob_living_carbon : mob_living
         obj_item_organ replaced = get_organ_slot(Dm.initial(new_organ_type, (obj_item_organ p) => p.slot)) as obj_item_organ;
         // tg reads new_organ.zone off the typepath, which DM reads as the type's default (rules 10.3)
         // DEVIATION(DV89): an organ or bodypart type whose own tg code is not translated (inert, D112) is not put in: that slot is left
-        // as it is, as DV27 refuses an inert type's interactions (238 of tg's 311 organ types and 46 of its 140 bodypart types)
+        // as it is, as DV27 refuses an inert type's interactions (every bodypart type is live; the inert organs left are the abductors'
+        // glands, the heretic's corrupt organs and the slaughter demon's heart)
         if ((!Dm.truthy(replaced) || (!Dm.truthy(Dm.bitand(replaced.organ_flags, ORGAN_BIOSCRAMBLE_INCOMPATIBLE)) && !Dm.truthy(Dm.bitand(replaced.flags_1, HOLOGRAM_1)))) && Dm.truthy(get_bodypart((string)deprecise_zone(Dm.initial(new_organ_type, (obj_item_organ p) => p.zone)))) && !InertSeam.IsInertType(new_organ_type))
         {
             changed_something = TRUE;

@@ -98,10 +98,7 @@ public partial class mob_living : mob
         // tg: :15
         add_ally(this);
         if (!Dm.truthy(pull_force))
-        {
-            // GAP(lead): remove_verb (__HELPERS/verbs.dm) and /mob/living/verb/pulled are verbs, the player command layer (rules 7.10, M9-M10).
-            Dm.Deferred("code/modules/mob/living/living.dm:17", "Initialize: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)");
-        }
+            remove_verb(this, "/mob/living/verb/pulled");
         Dm.append(ref GLOB.mob_living_list, this);
         Waiting.NoSleep(SSpoints_of_interest.make_point_of_interest(this)); // tg: :19 (M10x slice C: the ghosts' orbit menu)
         // GAP(lead): /mob/living/proc/update_fov (modules/mob/living/living_fov.dm) is not declared; the field of view cone (M9).
@@ -727,7 +724,7 @@ public partial class mob_living : mob
     public virtual async DmTask __gvb_pulled(DmList structured_args = null)
     {
         // VERB_ARG_TYPED_RANGE(thing_pulled, VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ, VERB_ARG_SOURCE_VIEW, /atom/movable, 1)
-        // (__DEFINES/verb.dm): the static registration of the argument for the verb panel is left out (rules 10.6, 7.10)
+        // (__DEFINES/verb.dm:187): its static registration is the metadata's register_args (below)
         object thing_pulled = structured_args?["thing_pulled"];
         if (thing_pulled is atom_movable movable && Dm.truthy(await Adjacent(movable)))
             await start_pulling(movable);
@@ -735,18 +732,16 @@ public partial class mob_living : mob
 
     // tg: code/modules/mob/living/living.dm:532  the verb /mob/living/verb/pulled(atom/movable/__context_target in oview(1))
     // (__DEFINES/verb.dm:48-57), which tg's own code calls as a proc (base_click_ctrl). As examinate (mob.cs, rules 7.10's M4a
-    // exception, D128): the set statements (the verb panel and the right-click verb menu) stay M9, and so does SSverbs; the
-    // verb's INVOKE_ASYNC(SSverbs, invoke_verb, src, /mob/living/verb/pulled, args + list(VERB_ARG_CONTEXT_TARGET_KEY =
-    // __context_target), usr) is a detached call of the body with the context target as thing_pulled. invoke_verb's own
-    // checks (controllers/subsystem/verbs.dm:43-55): a caller without a client does nothing; the argument's range check
-    // (____collect_verb_args: one tile in view) is the body's Adjacent here.
+    // exception, D128): with a context target, the verb's INVOKE_ASYNC(SSverbs, invoke_verb, src, /mob/living/verb/pulled, args +
+    // list(VERB_ARG_CONTEXT_TARGET_KEY = __context_target), usr) is a detached call of the body with the context target as
+    // thing_pulled. invoke_verb's own checks (controllers/subsystem/verbs.dm:43-55): a caller without a client does nothing; the
+    // argument's range check (____collect_verb_args: one tile in view) is the body's Adjacent here.
     public virtual void pulled(atom_movable __context_target = null, params object[] __extra)
     {
         if (!Dm.truthy(__context_target))
         {
-            // else INVOKE_ASYNC(SSverbs, invoke_verb, src, /mob/living/verb/pulled, args, usr): the verb typed in the command
-            // bar with its argument chosen by the verb manager (M9)
-            Dm.NotTranslated("code/modules/mob/living/living.dm:532", "pulled: the verb without a context target (the verb manager, M10+)");
+            // the verb typed without a target: SSverbs asks for thing_pulled among the movables one tile away
+            Waiting.Detach(SSverbs.invoke_verb(this, "/mob/living/verb/pulled", Dm.list(), usr));
             return;
         }
         mob resolved_caller = usr ?? this;
@@ -3430,13 +3425,9 @@ public partial class mob_living : mob
     public virtual void pull_force_change()
     {
         if (!Dm.truthy(pull_force) || HAS_TRAIT(this, TRAIT_PULL_BLOCKED))
-        {
-            // GAP(lead): remove_verb and add_verb (__HELPERS/verbs.dm) and /mob/living/verb/pulled are verbs, the player
-            // command layer (rules 7.10, M9-M10); pulling is M9.
-            Dm.Deferred("code/modules/mob/living/living.dm:3169", "pull_force_change: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)");
-        }
+            remove_verb(this, "/mob/living/verb/pulled");
         else
-            Dm.Deferred("code/modules/mob/living/living.dm:3171", "pull_force_change: add_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)");
+            add_verb(this, "/mob/living/verb/pulled");
     }
 
     // tg: code/modules/mob/living/living.dm:3174
@@ -3768,4 +3759,14 @@ public sealed partial class TgState
 {
     // tg: code/modules/mob/living/living.dm:3131  var/static/list/icon/blocking_overlay
     internal DmList mob_living__block_projectile_effects_blocking_overlay;
+}
+
+// tg: code/modules/mob/living/living.dm:533  the Pull verb body's VERB_ARG_TYPED_RANGE(thing_pulled, VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ,
+// VERB_ARG_SOURCE_VIEW, /atom/movable, 1): its var/static ____reg_thing_pulled (__DEFINES/verb.dm:187)
+public partial class datum_verb_metadata_mob_living_pulled : datum_verb_metadata_mob_living
+{
+    public override void register_args()
+    {
+        ____register_verb_arg(typeof(mob_living), "/mob/living/proc/__gvb_pulled", "thing_pulled", VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ, typeof(atom_movable), VERB_ARG_SOURCE_VIEW, 1);
+    }
 }

@@ -81,7 +81,7 @@ public static class ViewBlur
     }
 
     /// <summary>
-    /// Protocol version 109: the own game plane's filters as their running <c>animate()</c> chains show them at
+    /// Protocol version 110: the own game plane's filters as their running <c>animate()</c> chains show them at
     /// <paramref name="renderTick"/> (tg turns a drug's hue and moves its wave by animating the plane's filters); the filters as they
     /// stand when no chain runs.
     /// </summary>

@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10 slice F, D267): the character's randomisation; M10x slice E1: the highest priority job and the preview appearance.
-// Not translated: the hardcore random setup (the quirks, SSquirks).
+// The character's randomisation, the hardcore random setup, the highest priority job and the preview appearance.
 
 public partial class datum_preferences : datum
 {
@@ -51,6 +50,81 @@ public partial class datum_preferences : datum
             if (Dm.truthy(should_randomize(preference, antag_override)))
                 write_preference(preference, preference.create_random_value(this));
         }
+    }
+
+    ///Setup the random hardcore quirks and give the character the new score prize.
+    // tg: code/modules/mob/dead/new_player/preferences_setup.dm:28
+    public virtual async DmTask hardcore_random_setup(mob_living_carbon_human character = null)
+    {
+        float next_hardcore_score = select_hardcore_quirks((character.dna.species as datum_species).type);
+        character.hardcore_survival_score = (float)Math.Pow(next_hardcore_score, 1.2); //30 points would be about 60 score
+        log_game(Dm.text("[] started hardcore random with [], for a score of [].", character, english_list(all_quirks), next_hardcore_score));
+
+        //Add a sixpack because honestly
+        var chest = character.get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart_chest;
+        await chest.add_bodypart_overlay(Dm.@new<datum_bodypart_overlay_simple_sixpack>());
+    }
+
+    /**
+     * Goes through all quirks that can be used in hardcore mode and select some based on a random budget.
+     * Returns the new value to be gained with this setup, plus the previously earned score.
+     **/
+    // tg: code/modules/mob/dead/new_player/preferences_setup.dm:41
+    public virtual float select_hardcore_quirks(object species = null)
+    {
+        float dot = 0;
+
+        float quirk_budget = rand(8, 35);
+
+        all_quirks = Dm.list(); //empty it out
+
+        DmList available_hardcore_quirks = SSquirks.hardcore_quirks.Copy();
+
+        while (quirk_budget > 0)
+        {
+            foreach (object quirk in Dm.each(available_hardcore_quirks)) //Remove from available quirks if its too expensive.
+            {
+                var quirk_prototype = SSquirks.quirk_prototypes[quirk] as datum_quirk;
+                if (Dm.num(available_hardcore_quirks[quirk]) > quirk_budget || !Dm.truthy(quirk_prototype.is_species_appropriate(species)))
+                    Dm.remove(ref available_hardcore_quirks, quirk);
+            }
+
+            if (!Dm.truthy(available_hardcore_quirks.len))
+                break;
+
+            var picked_quirk = pick(available_hardcore_quirks) as Type;
+
+            bool picked_quirk_blacklisted = false;
+            foreach (object bl in Dm.each(GLOB.quirk_blacklist)) //Check if the quirk is blacklisted with our current quirks. quirk_blacklist is a list of lists.
+            {
+                var blacklist = bl as DmList;
+                if (!Dm.@in(picked_quirk, blacklist))
+                    continue;
+                foreach (object quirk_name in Dm.each(all_quirks)) //Go through all the quirks we've already selected to see if theres a blacklist match
+                {
+                    object selected_quirk = SSquirks.quirks[quirk_name];
+                    if (Dm.@in(selected_quirk, blacklist) && !Dm.eq(selected_quirk, picked_quirk)) //two quirks have lined up in the list of the list of quirks that conflict with each other, so return (see quirks.dm for more details)
+                    {
+                        picked_quirk_blacklisted = true;
+                        break;
+                    }
+                }
+                if (picked_quirk_blacklisted)
+                    break;
+            }
+
+            if (picked_quirk_blacklisted)
+            {
+                Dm.remove(ref available_hardcore_quirks, picked_quirk);
+                continue;
+            }
+
+            Dm.append(ref all_quirks, Dm.initial(picked_quirk, (datum_quirk p) => p.name));
+            quirk_budget -= Dm.num(available_hardcore_quirks[picked_quirk]);
+            dot += Dm.num(available_hardcore_quirks[picked_quirk]);
+            Dm.remove(ref available_hardcore_quirks, picked_quirk);
+        }
+        return dot;
     }
 
     /// Returns what job is marked as highest
@@ -111,7 +185,20 @@ public partial class datum_preferences : datum
                 await mannequin.equip_to_slot_or_del(await SSwardrobe.provide_type(worn.type, mannequin) as obj_item, wearer.get_slot_by_item(worn), TRUE, indirect_action: TRUE);
         }
 
-        // Apply visual quirks: if(SSquirks?.initialized), the quirks are not translated (SSquirks): none to apply
+        // Apply visual quirks
+        // Yes we do it every time because it needs to be done after job gear
+        if (Dm.truthy(SSquirks?.initialized))
+        {
+            // And yes we need to clean all the quirk datums every time
+            mannequin.cleanse_quirk_datums();
+            foreach (object quirk_name in Dm.each(all_quirks))
+            {
+                var quirk_type = SSquirks.quirks[quirk_name] as Type;
+                if (quirk_type == null || !Dm.truthy(Dm.bitand(Dm.initial(quirk_type, (datum_quirk p) => p.quirk_flags), QUIRK_CHANGES_APPEARANCE)))
+                    continue;
+                await mannequin.add_quirk(quirk_type, parent, announce: FALSE);
+            }
+        }
 
         // Height is applied universally once to save on filters
         // mannequin.apply_height(mannequin, ENTIRE_BODY): the port's apply_height takes an image; this is its ENTIRE_BODY branch on the mob.

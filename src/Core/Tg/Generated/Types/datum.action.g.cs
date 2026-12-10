@@ -42,9 +42,9 @@ public partial class datum_action
     }
 }
 
-// tg: code/__HELPERS/roundend.dm:679
-[DmPath("/datum/action/report"), DmGeneratedOnly, DmInert]
-public partial class datum_action_report : datum_action
+// tg: code/__HELPERS/roundend.dm:679 (the var block of a hand-written class)
+[DmPath("/datum/action/report")]
+public partial class datum_action_report
 {
     // tg: code/__HELPERS/roundend.dm:679
     public datum_action_report()

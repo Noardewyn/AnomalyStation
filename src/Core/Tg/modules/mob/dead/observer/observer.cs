@@ -1105,6 +1105,17 @@ public partial class mob_dead_observer : mob_dead
         await client.loot_panel.open(get_turf(target));
     }
 
+    // tg: code/modules/mob/dead/observer/observer.dm:933  (it overrides admin_hotkeys.dm:2's View Variables, which is dead code in tg: the later file wins)
+    public override async DmTask CtrlShiftClickOn(atom target = null)
+    {
+        if (isobserver(target) && Dm.truthy(check_rights(R_SPAWN)))
+        {
+            var target_ghost = (mob_dead_observer)target;
+
+            await target_ghost.change_mob_type(typeof(mob_living_carbon_human), null, null, TRUE); //always delmob, ghosts shouldn't be left lingering
+        }
+    }
+
     // tg: code/modules/mob/dead/observer/observer.dm:939
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

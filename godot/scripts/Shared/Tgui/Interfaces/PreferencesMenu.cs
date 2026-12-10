@@ -24,7 +24,9 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Gaps SP1 (D338): the species page (CharacterPreferences/SpeciesPage.tsx: the species' 64 px pictures, DV44, their description,
 // diet, perks, the preview and the lore) and CharacterControls' species button, which hides the gender for a species without sexes;
 // the lizard's and the felinid's feature names (species_features.tsx).
-// Not translated (not-translated.md 79): the other pages (loadout, quirks) and the game preferences window.
+// The Quirks half of the Quirks and Personality page (CharacterPreferences/QuirksPage.tsx: the positive quirks' count, the balance, the
+// available and current quirk lists with their search, and the customization popups of the quirks' own preferences).
+// Not translated (not-translated.md 79): the other pages (loadout, personality) and the game preferences window.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class PreferencesMenu
@@ -64,13 +66,14 @@ public static class PreferencesMenu
             new UiNode(UiKind.StackItem) { Key = "profiles" }.With(CharacterProfiles(c)),
             new UiNode(UiKind.Divider) { Key = "profilesDivider" },
             new UiNode(UiKind.StackItem) { Key = "pages" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
-                Page("Character", true), Page("Loadout", false), Page("Occupations", true), Page("Antagonists", true), Page("Quirks and Personality", false))),
+                Page("Character", true), Page("Loadout", false), Page("Occupations", true), Page("Antagonists", true), Page("Quirks and Personality", true))),
             new UiNode(UiKind.Divider) { Key = "divider" },
             new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(current switch
             {
                 "Occupations" => JobsPage(c),
                 "Antagonists" => AntagsPage(c),
                 "Species" => SpeciesPage(c),
+                "Quirks and Personality" => QuirkPersonalityPage(c),
                 _ => MainPage(c),
             }));
         if (c.Data.Get("read_only")?.Truthy == true)
@@ -581,6 +584,31 @@ public static class PreferencesMenu
         ["feature_fish_tail_color"] = "Fish tail color", // FeatureColorInput
         ["feature_cerulean_frills"] = "Fish frills", // CheckboxInput
         ["heterochromatic"] = "Heterochromatic (Right Eye) color", // FeatureColorInput
+        // the quirks' own preferences, shown in their customization popups (blindfold_color.tsx, chipped.tsx, food_allergy.tsx,
+        // glasses.tsx, hemiplegic.tsx, junkie.tsx, language.tsx, paint_color.tsx, paraplegic.tsx, phobia.tsx, prosthetic_limb.tsx,
+        // prosthetic_organ.tsx, rds_limit.tsx, scarred_eye.tsx, spacer_born.tsx, trans_prosthetic.tsx); the iconned dropdowns
+        // (chipped, glasses, language) are drawn as plain dropdowns
+        ["alcoholic"] = "Favorite Drink",
+        ["blindfold_color"] = "Blindfold color", // FeatureColorInput
+        ["chipped"] = "Chipped",
+        ["csl_strength"] = "Language Skill",
+        ["food_allergy"] = "Food Allergy",
+        ["glasses"] = "Glasses",
+        ["hemiplegic"] = "Hemiplegic",
+        ["junkie"] = "Addiction",
+        ["language"] = "Language",
+        ["language_skill"] = "Language Skill",
+        ["language_speakable"] = "Language Speakable", // CheckboxInput
+        ["paint_color"] = "Spray paint color", // FeatureColorInput
+        ["paraplegic"] = "Paraplegic",
+        ["phobia"] = "Phobia",
+        ["prosthetic"] = "Prosthetic",
+        ["prosthetic_organ"] = "Prosthetic Organ",
+        ["rds_limit"] = "Unlimit Hallucinations", // CheckboxInput
+        ["scarred_eye"] = "Scarred Eye",
+        ["smoker"] = "Favorite Brand",
+        ["spacer_height"] = "Character Height",
+        ["trans_prosthetic"] = "Augment",
         ["facial_hair_color"] = "Facial hair color",
         ["facial_hair_gradient"] = "Facial hair gradient",
         ["facial_hair_gradient_color"] = "Facial hair gradient color",
@@ -588,6 +616,8 @@ public static class PreferencesMenu
         ["hair_gradient"] = "Hair gradient",
         ["hair_gradient_color"] = "Hair gradient color",
         ["underwear_color"] = "Underwear color",
+        ["playtime_reward_cloak"] = "Don gamer cloak", // playtime_reward_cloak.tsx, CheckboxInput
+        ["persistent_scars"] = "Persistent Scars", // persistent_scars.tsx, CheckboxInput
         ["prefered_security_department"] = "Security department",
         ["prisoner_crime"] = "Prisoner crime",
         ["random_body"] = "Random body",
@@ -599,8 +629,20 @@ public static class PreferencesMenu
         ["uplink_loc"] = "Uplink Spawn Location", // syndicate A2: uplink_loc.tsx, FeatureDropdownInput
     };
 
+    // the features' descriptions, the tooltip of their label (character_preferences/*.tsx)
+    private static readonly Dictionary<string, string> FeatureDescriptions = new(StringComparer.Ordinal)
+    {
+        ["playtime_reward_cloak"] = "Your reward for playing 5k+ hours. Don a fancy cloak only wearable by fellow super-veterans.",
+        ["persistent_scars"] = "If checked, scars will persist across rounds if you survive to the end.",
+        ["language_speakable"] = "If unchecked, you'll only be able to understand the language, but not speak it.",
+        ["language_skill"] = "The percentage of the language you can understand.",
+        ["csl_strength"] = "The percentage of Common you can understand.",
+        ["rds_limit"] = "Checking this box will remove limitations on hallucinations, causing them to be more frequent, intrusive, and (generally) wacky.",
+    };
+
     private static bool IsColorFeature(string key) => key is "eye_color" or "facial_hair_color" or "facial_hair_gradient_color" or "hair_color"
-        or "hair_gradient_color" or "underwear_color" or "feature_mcolor" or "feature_fish_tail_color" or "heterochromatic";
+        or "hair_gradient_color" or "underwear_color" or "feature_mcolor" or "feature_fish_tail_color" or "heterochromatic" or "paint_color"
+        or "blindfold_color";
 
     // A choice's picture (the constant data's icons: list(resource, state), DV44) in a box of 32 px times size.
     private static UiNode Picture(UiValue catalog, string choice, double size)
@@ -729,7 +771,10 @@ public static class PreferencesMenu
                     new UiNode(UiKind.StackItem) { Key = "random" }.With(RandomizationButton(featureId, randomSetting, v => SetRandomization(c, featureId, v))),
                     new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(input))
                 : input;
-            list.With(new UiNode(UiKind.LabeledItem) { Key = preference.Key, Label = name }.With(row));
+            var item = new UiNode(UiKind.LabeledItem) { Key = preference.Key, Label = name };
+            if (FeatureDescriptions.TryGetValue(featureId, out string description)) // LabeledList.Item's tooltip
+                item.LabelNode = new UiNode(UiKind.Box) { Key = "label", Color = "label", Text = name + ":", Tooltip = description };
+            list.With(item.With(row));
         }
         return new UiNode(UiKind.StackItem) { Key = key, Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "list:" + key, Fill = true, Scrollable = true }.With(list));
     }
@@ -784,6 +829,10 @@ public static class PreferencesMenu
             }
             case "random_hardcore": // CheckboxInput
             case "feature_cerulean_frills":
+            case "playtime_reward_cloak":
+            case "persistent_scars":
+            case "language_speakable":
+            case "rds_limit":
                 return new UiNode(UiKind.Button) { Key = key, Checkbox = value.Truthy, OnClick = () => Set(value.Truthy ? 0 : 1) };
             case "random_name": // randomization.tsx random_name: the RandomizationButton
                 return RandomizationButton(key, (int)value.Number, v => Set(v));
@@ -826,6 +875,197 @@ public static class PreferencesMenu
             Disabled = serverData == null,
             OnSelected = text => Set(choices.FirstOrDefault(v => Display(v) == text) ?? text),
         };
+    }
+
+    // ---- QuirksPage.tsx ----
+
+    // QuirkPersonalityPage: the Quirks and Personality buttons over the page they pick (the personalities are not ported yet)
+    private static UiNode QuirkPersonalityPage(TguiContext c)
+        => new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "tabs" }.With(new UiNode(UiKind.Stack).With(
+                new UiNode(UiKind.StackItem) { Key = "quirks", Grow = 1 }.With(new UiNode(UiKind.Button) { Text = "Quirks", Selected = true, Fluid = true, TextAlign = "center", FontSize = "14px" }),
+                new UiNode(UiKind.StackItem) { Key = "personality", Grow = 1 }.With(new UiNode(UiKind.Button)
+                {
+                    Text = "Personality", Fluid = true, TextAlign = "center", FontSize = "14px", Disabled = true, Tooltip = "Not ported yet",
+                }))),
+            new UiNode(UiKind.StackItem) { Key = "quirkPage", Grow = 1 }.With(QuirkPage(c)));
+
+    // QuirkPage: the quirks sorted by value then name; the balance starts at minus the default balance and adds each selected quirk's
+    // value. tg locks the lists for 200 ms after a click (withQuirkDebounce); the kit redraws a window only on new data or state, so
+    // the lock could not lift on a timer: a click is sent at once and the server's answer redraws the lists.
+    private static UiNode QuirkPage(TguiContext c)
+    {
+        UiValue serverData = c.Data.Get("constant_data");
+        UiValue quirksData = serverData?.Get("quirks");
+        if (quirksData == null)
+            return null;
+        double maxPositiveQuirks = quirksData.Num("max_positive_quirks", 0);
+        bool pointsEnabled = quirksData.Truthy("points_enabled");
+        UiValue quirkInfo = quirksData.Get("quirk_info");
+        var blacklists = quirksData.Arr("quirk_blacklist").Select(b => b.Items.Select(i => i.AsStr()).ToList()).ToList();
+        string searchQuery = c.UseState("quirkSearch", "");
+        Func<UiValue, bool> quirkSearch = TguiFormat.CreateSearch<UiValue>(searchQuery, q => q.Str("name"));
+
+        var quirks = (quirkInfo?.Fields ?? []).ToList();
+        quirks.Sort((a, b) =>
+        {
+            double va = a.Value.Num("value", 0), vb = b.Value.Num("value", 0);
+            return va == vb ? (string.CompareOrdinal(a.Value.Str("name"), b.Value.Str("name")) > 0 ? 1 : -1) : va.CompareTo(vb);
+        });
+
+        List<string> selectedQuirks = c.Data.Arr("selected_quirks").Select(v => v.AsStr()).ToList();
+        double balance = -c.Data.Num("default_quirk_balance", 0);
+        int positiveQuirks = 0;
+        foreach (string selectedQuirkName in selectedQuirks)
+        {
+            UiValue selectedQuirk = quirkInfo?.Get(selectedQuirkName);
+            if (selectedQuirk == null)
+                continue;
+            if (selectedQuirk.Num("value", 0) > 0)
+                positiveQuirks += 1;
+            balance += selectedQuirk.Num("value", 0);
+        }
+        List<string> speciesDisallowed = c.Data.Arr("species_disallowed_quirks").Select(v => v.AsStr()).ToList();
+
+        string GetReasonToNotAdd(string quirkName)
+        {
+            UiValue quirk = quirkInfo.Get(quirkName);
+            double value = quirk.Num("value", 0);
+            if (value > 0)
+            {
+                if (maxPositiveQuirks != -1 && positiveQuirks >= maxPositiveQuirks)
+                    return "You can't have any more positive quirks!";
+                if (pointsEnabled && balance + value > 0)
+                    return "You need a negative quirk to balance this out!";
+            }
+            string name = quirk.Str("name");
+            var selectedQuirkNames = selectedQuirks.Select(k => quirkInfo.Get(k)?.Str("name")).ToList();
+            foreach (List<string> blacklist in blacklists)
+            {
+                if (!blacklist.Contains(name))
+                    continue;
+                foreach (string incompatibleQuirk in blacklist)
+                    if (incompatibleQuirk != name && selectedQuirkNames.Contains(incompatibleQuirk))
+                        return $"This is incompatible with {incompatibleQuirk}!";
+            }
+            if (speciesDisallowed.Contains(name))
+                return "This quirk is incompatible with your selected species.";
+            return null;
+        }
+
+        string GetReasonToNotRemove(string quirkName)
+            => pointsEnabled && balance - quirkInfo.Get(quirkName).Num("value", 0) > 0 ? "You need to remove a positive quirk first!" : null;
+
+        // the customization popups read the quirks' own preferences from the manually rendered features, with the main page's
+        // randomization buttons while the body is random (getRandomization)
+        UiValue prefs = c.Data.Get("character_preferences");
+        string gender = prefs?.Get("misc")?.Str("gender", "male") ?? "male";
+        bool randomToggle = c.UseState("randomToggle", false);
+        bool randomBodyEnabled = (prefs?.Get("non_contextual")?.Get("random_body") is UiValue randomBody && randomBody.Number != RandomDisabled) || randomToggle;
+        UiValue randomizable = serverData.Get("random")?.Get("randomizable");
+        int? Randomization(string key) => randomBodyEnabled && randomizable != null && randomizable.Items.Any(i => i.Text == key)
+            ? (int)(prefs?.Get("randomization")?.Num(key, RandomDisabled) ?? RandomDisabled) : null;
+        UiValue manuallyRendered = prefs?.Get("manually_rendered_features");
+
+        UiNode QuirkList(bool selected, IEnumerable<(string Key, UiValue Quirk, string FailTooltip)> entries, Action<string, UiValue> handleClick)
+            => new UiNode(UiKind.Section) { Key = selected ? "current" : "available", Fill = true, Scrollable = true }.With(
+                new UiNode(UiKind.Stack) { Vertical = true }.With(entries.Select(e => new UiNode(UiKind.StackItem) { Key = "quirk:" + e.Key }.With(
+                    QuirkDisplay(c, e.Key, e.Quirk, e.FailTooltip, selected, handleClick, serverData, manuallyRendered, gender, Randomization)))));
+
+        var available = quirks.Where(q => !selectedQuirks.Contains(q.Key) && quirkSearch(q.Value))
+            .Select(q => (q.Key, q.Value, GetReasonToNotAdd(q.Key)));
+        var current = quirks.Where(q => selectedQuirks.Contains(q.Key))
+            .Select(q => (q.Key, q.Value, GetReasonToNotRemove(q.Key)));
+
+        UiNode Header(string text) => new UiNode(UiKind.Box) { Text = text, FontSize = "1.3em" };
+        UiNode StatDisplay(string text) => new UiNode(UiKind.Box) { Background = "#eeeeee" }.With(
+            new UiNode(UiKind.Box) { Bold = true, Color = "black", FontSize = "1.2em", Text = text, TextAlign = "center" });
+        UiNode Spacer(bool shown) => new UiNode(UiKind.Box) { Height = shown ? "34px" : "0px" };
+
+        var left = new UiNode(UiKind.Stack) { Vertical = true, Fill = true, Align = "center" }.With(
+            new UiNode(UiKind.StackItem) { Key = "positiveHeader" }.With(maxPositiveQuirks > 0 ? Header("Positive Quirks") : Spacer(pointsEnabled)),
+            new UiNode(UiKind.StackItem) { Key = "positiveCount" }.With(maxPositiveQuirks > 0 ? StatDisplay($"{positiveQuirks} / {TguiFormat.JsNumber(maxPositiveQuirks)}") : Spacer(pointsEnabled)),
+            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Text = "Available Quirks", Bold = true, FontSize = "1.6em" }),
+            new UiNode(UiKind.StackItem) { Key = "search" }.With(new UiNode(UiKind.Input)
+            {
+                Key = "quirkSearch", Tooltip = "Search quirks...", Width = "200px", TextValue = searchQuery, OnInput = v => c.SetState("quirkSearch", v),
+            }),
+            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(QuirkList(false, available, (quirkName, quirk) =>
+            {
+                if (GetReasonToNotAdd(quirkName) != null)
+                    return;
+                c.Act("give_quirk", ("quirk", quirk.Str("name")));
+            })));
+
+        var right = new UiNode(UiKind.Stack) { Vertical = true, Fill = true, Align = "center" }.With(
+            new UiNode(UiKind.StackItem) { Key = "balanceHeader" }.With(pointsEnabled ? Header("Quirk Balance") : Spacer(maxPositiveQuirks > 0)),
+            new UiNode(UiKind.StackItem) { Key = "balance" }.With(pointsEnabled ? StatDisplay(TguiFormat.JsNumber(balance)) : Spacer(maxPositiveQuirks > 0)),
+            new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Text = "Current Quirks", Bold = true, FontSize = "1.6em" }),
+            new UiNode(UiKind.StackItem) { Key = "filler", Height = "24px" },
+            new UiNode(UiKind.StackItem) { Key = "list", Grow = 1 }.With(QuirkList(true, current, (quirkName, quirk) =>
+            {
+                if (GetReasonToNotRemove(quirkName) != null)
+                    return;
+                c.Act("remove_quirk", ("quirk", quirk.Str("name")));
+            })));
+
+        return new UiNode(UiKind.Stack) { Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "availableColumn", Grow = 1 }.With(left),
+            new UiNode(UiKind.StackItem) { Key = "exchange", Align = "center" }.With(new UiNode(UiKind.Icon) { Icon = "exchange-alt", Size = 1.5 }),
+            new UiNode(UiKind.StackItem) { Key = "currentColumn", Grow = 1 }.With(right));
+    }
+
+    // QuirkDisplay: the quirk's card (its icon, its name and value on a band of its quality's colour, its description); a click gives or
+    // removes it, and a quirk that can't be given or removed shows why in the card's tooltip. A selected customizable quirk has the
+    // Customize cog; tg floats its PreferenceList under the cog, here it opens under the card (the kit's Floating opens on hover).
+    private static UiNode QuirkDisplay(TguiContext c, string quirkKey, UiValue quirk, string failTooltip, bool selected, Action<string, UiValue> handleClick,
+        UiValue serverData, UiValue manuallyRendered, string gender, Func<string, int?> randomizations)
+    {
+        double value = quirk.Num("value", 0);
+        string quality = value > 0 ? "green" : value < 0 ? "red" : "white";
+        string icon = quirk.Str("icon");
+        if (icon.StartsWith("fa-", StringComparison.Ordinal)) // FA_ICON_* names come as Font Awesome classes; the kit's are without the prefix
+            icon = icon[3..];
+        string expandedKey = "quirkCustomize:" + quirkKey;
+        bool expanded = c.UseState(expandedKey, false);
+        bool customizationExpanded = selected && expanded;
+        List<string> options = quirk.Arr("customization_options").Select(i => i.AsStr()).ToList();
+        bool hasExpandableCustomization = quirk.Truthy("customizable") && selected && options.Count > 0;
+
+        var description = new UiNode(UiKind.Stack) { Vertical = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "band" }.With(new UiNode(UiKind.Box) { Background = quality }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
+                new UiNode(UiKind.StackItem) { Key = "name", Grow = 1 }.With(new UiNode(UiKind.Box) { Text = quirk.Str("name"), Bold = true, Color = "black", FontSize = "1.2em" }),
+                new UiNode(UiKind.StackItem) { Key = "value" }.With(new UiNode(UiKind.Box) { Text = TguiFormat.JsNumber(value), Bold = true, Color = "black", FontSize = "1.2em" })))),
+            new UiNode(UiKind.StackItem) { Key = "description" }.With(new UiNode(UiKind.Box) { Text = quirk.Str("description"), Color = "black", Wrap = true }));
+        if (quirk.Truthy("customizable") && selected)
+            description.With(new UiNode(UiKind.StackItem) { Key = "customize", Align = "flex-end" }.With(new UiNode(UiKind.Button)
+            {
+                Icon = "cog", Tooltip = "Customize", Selected = customizationExpanded,
+                OnClick = () => c.SetState(expandedKey, !customizationExpanded),
+            }));
+
+        var card = new UiNode(UiKind.Button)
+        {
+            Key = "card", Fluid = true, Color = "white", Tooltip = failTooltip,
+            OnClick = () =>
+            {
+                if (selected)
+                    c.SetState(expandedKey, false);
+                handleClick(quirkKey, quirk);
+            },
+        }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "icon", Width = "15%", Align = "center" }.With(new UiNode(UiKind.Icon) { Icon = icon, Color = "#333333", Size = 3 }),
+            new UiNode(UiKind.StackItem) { Key = "text", Grow = 1 }.With(description)));
+        if (!(hasExpandableCustomization && customizationExpanded))
+            return card;
+
+        // getCorrespondingPreferences: the quirk's options among the manually rendered features
+        var corresponding = (manuallyRendered?.Fields ?? []).Where(f => options.Contains(f.Key)).ToList();
+        UiNode popup = new UiNode(UiKind.Box) { Key = "popup", Background = "black", Width = "300px" }.With(
+            PreferenceList(c, "customization:" + quirkKey, corresponding, serverData, gender, key => corresponding.Any(f => f.Key == key) ? randomizations(key) : null));
+        return new UiNode(UiKind.Stack) { Vertical = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "card" }.With(card),
+            new UiNode(UiKind.StackItem) { Key = "popup" }.With(popup));
     }
 
     // ---- SpeciesPage.tsx (gaps SP1) ----

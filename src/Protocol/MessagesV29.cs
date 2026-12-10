@@ -18,7 +18,7 @@ public sealed partial class OwnBlock
     public TableRef GamePlane { get; set; }
 
     /// <summary>
-    /// Version 109: the running <c>animate()</c> chains of the game plane's filters (a drug's hue turning, its wave moving), each
+    /// Version 110: the running <c>animate()</c> chains of the game plane's filters (a drug's hue turning, its wave moving), each
     /// track naming its filter by position (<see cref="AnimationTrack.Filter"/>); null for none. Sent with <see cref="GamePlane"/>.
     /// </summary>
     public EntityAnimation GamePlaneAnimation { get; set; }
@@ -33,6 +33,6 @@ public sealed partial class ReplicaWorld
     public IReadOnlyList<FilterEntry> GamePlaneFilters
         => !GamePlane.IsNone && TryGetAppearance(GamePlane, out AppearanceEntry plane) && plane.Filters != null ? plane.Filters : Array.Empty<FilterEntry>();
 
-    /// <summary>Version 109: the running chains of the own game plane's filters; null for none.</summary>
+    /// <summary>Version 110: the running chains of the own game plane's filters; null for none.</summary>
     public EntityAnimation GamePlaneAnimation { get; private set; }
 }

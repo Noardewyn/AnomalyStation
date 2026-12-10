@@ -696,9 +696,9 @@ public partial class obj_effect_spawner_holiday_bar_keg : obj_effect_spawner_hol
     }
 }
 
-// tg: code/game/objects/effects/spawners/message_in_a_bottle.dm:2
-[DmPath("/obj/effect/spawner/message_in_a_bottle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_spawner_message_in_a_bottle : obj_effect_spawner
+// tg: code/game/objects/effects/spawners/message_in_a_bottle.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/effect/spawner/message_in_a_bottle")]
+public partial class obj_effect_spawner_message_in_a_bottle
 {
     public float probability = 100; // tg: code/game/objects/effects/spawners/message_in_a_bottle.dm:6
 
@@ -713,7 +713,7 @@ public partial class obj_effect_spawner_message_in_a_bottle : obj_effect_spawner
 }
 
 // tg: code/game/objects/effects/spawners/message_in_a_bottle.dm:25
-[DmPath("/obj/effect/spawner/message_in_a_bottle/low_prob"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/spawner/message_in_a_bottle/low_prob"), DmGeneratedOnly]
 public partial class obj_effect_spawner_message_in_a_bottle_low_prob : obj_effect_spawner_message_in_a_bottle
 {
     // tg: code/game/objects/effects/spawners/message_in_a_bottle.dm:25

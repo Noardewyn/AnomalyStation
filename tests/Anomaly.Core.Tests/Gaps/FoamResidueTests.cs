@@ -211,6 +211,9 @@ public class FoamResidueTests
     {
         var r = Room(8608);
         var bob = r.Dummy(X, Y);
+        // stasis holds the juice's metabolism (carbon/life.dm: only REAGENT_IGNORE_STASIS reagents metabolize), so the trace's
+        // rises are the doses alone: whether a Life tick lands on a dose tick follows the subsystems' seeded phases
+        r.In(() => ADD_TRAIT(bob, TRAIT_STASIS, "foam_dose_test"));
         r.In(() => Waiting.NoSleep(do_foam(2, null, locate(X, Y, 1), carry: Carry((Juice, 50)))));
         int size = r.In(Foams);
         var trace = new List<float> { 0 };
@@ -220,10 +223,9 @@ public class FoamResidueTests
             trace.Add(r.In(() => Dm.num(((datum_reagents)bob.reagents).get_reagent_amount(Juice))));
             size = Math.Max(size, r.In(Foams));
         }
-        // Measure the dose separately from metabolism, which removes juice between doses. Which tick the first dose lands on and
-        // the foam's last tick (167-170) follow the phase of the fluid subsystem's fires against the spawn, which the seeded
-        // first-fire offsets set; the dosing itself does not: 39 doses of 4 units, one every 4 ticks with none missing, the
-        // last 14 ticks before the foam is gone.
+        // Which tick the first dose lands on and the foam's last tick (167-170) follow the phase of the fluid subsystem's fires
+        // against the spawn, which the seeded first-fire offsets set; the dosing itself does not: 39 doses of 4 units, one every
+        // 4 ticks with none missing, the last 14 ticks before the foam is gone.
         var doses = Enumerable.Range(1, trace.Count - 1).Where(t => trace[t] - trace[t - 1] > 0.001f).ToList();
         Assert.Equal(39, doses.Count);
         Assert.InRange(doses[0], 1, 4);

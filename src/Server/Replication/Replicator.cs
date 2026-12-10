@@ -791,6 +791,14 @@ public sealed partial class Replicator : IReplicator
             _pending.Add(new Candidate(id, FromHint));
             return NetField.None;
         }
+        if (known && movable is IShownAsType shown && !IsTypeIndex(shown.ShownType ?? movable.GetType(), _slots[slot].Type))
+        {
+            // DV1185: an atom drawn as another type changed the type it is drawn as (a morph took or dropped a disguise); the type is
+            // sent only at a spawn, so the entity is despawned and spawned again in the next read.
+            Despawn(id, slot);
+            _pending.Add(new Candidate(id, FromHint));
+            return NetField.None;
+        }
         if (!known)
         {
             Spawn(id, movable, on, tick, record: true, visual, visHost);
@@ -1306,6 +1314,9 @@ public sealed partial class Replicator : IReplicator
         else if (_interest == null)
             _delta.Despawned.Add(id);
     }
+
+    // True when the type table already holds the type at that index (an unknown type was never sent, so it differs).
+    private bool IsTypeIndex(Type type, int index) => _typeIndex.TryGetValue(type, out int known) && known == index;
 
     private int TypeIndexOf(Type type, bool record)
     {
@@ -2540,7 +2551,7 @@ public sealed partial class Replicator : IReplicator
     // Version 11: a screen object's chain is kept for the private blocks, which read it after the tick's entities (SessionState.Update).
     private bool IsLiveScreenObject(long id) => _registry.TryGet(id, out object o) && o is atom_movable_screen { gc_destroyed: null };
 
-    // Version 109: a hud's game plane master controller, whose filter chains its player's private block reads (Replicator.GamePlane.cs).
+    // Version 110: a hud's game plane master controller, whose filter chains its player's private block reads (Replicator.GamePlane.cs).
     private bool IsLiveGamePlane(long id) => _registry.TryGet(id, out object o) && o is atom_movable_plane_master_controller_game { gc_destroyed: null };
 
     // ---- the hint sink (inside the world: it records ids and nothing else) ----

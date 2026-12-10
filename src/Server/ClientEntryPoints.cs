@@ -98,6 +98,12 @@ public interface IClientEntryPoints
     /// <summary>Version 39: the emote wheel's pick (<see cref="ClientSeam.Emote"/>: tg's emote keybinding, <c>mob.emote(key, intentional = TRUE)</c>).</summary>
     void Emote(client player, string key) => ClientSeam.Emote(player, key);
 
+    /// <summary>Version 109: a tg keybinding datum pressed or released by its name (<see cref="ClientSeam.NamedKeybinding"/>: tg's keyDown or keyUp for that datum).</summary>
+    void NamedKeybinding(client player, string name, bool down, turf target) => ClientSeam.NamedKeybinding(player, name, down, target);
+
+    /// <summary>Version 109: a key pressed with its modifiers in tg's form (<see cref="ClientSeam.KeyCombo"/>: the mob's key_down).</summary>
+    void KeyCombo(client player, string fullKey) => ClientSeam.KeyCombo(player, fullKey);
+
     /// <summary>Version 86 (DV503): the radial's entry that is no click (<see cref="RadialExtras.Pick"/>: the table's Flip).</summary>
     void ContextPick(client player, atom target, string label) => RadialExtras.Pick(player, target, label);
 

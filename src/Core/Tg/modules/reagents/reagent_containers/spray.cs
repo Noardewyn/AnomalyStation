@@ -177,11 +177,12 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
     }
 
     // tg: code/modules/reagents/reagent_containers/spray.dm:144  GAME_VERB_SRC(/obj/item/reagent_containers/spray, empty, usr, "Empty Spray Bottle", null)
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (iv_drip.cs's eject_beaker).
     public virtual void empty(params object[] __extra)
     {
-        // The verb queues its body (__gvb_empty, below) through SSverb_manager: the verbs reach the client with the command
-        // layer (rules 7.10, M9).
-        Dm.NotTranslated("code/modules/reagents/reagent_containers/spray.dm:144", "empty: the Empty Spray Bottle verb (verbs, M10+)");
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_empty(Dm.list()));
     }
 
     // tg: code/modules/reagents/reagent_containers/spray.dm:144  (the verb's body, __gvb_empty)
@@ -189,8 +190,8 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
     {
         if (Dm.truthy(usr.incapacitated))
             return;
-        // if (tgui_alert(usr, "Are you sure you want to empty that?", "Empty Bottle:", list("Yes", "No")) != "Yes") return
-        Dm.NotTranslated("code/modules/reagents/reagent_containers/spray.dm:147", "empty: the confirmation's tgui_alert (verbs, M10+)");
+        if (!Dm.eq(await tgui_alert(usr, I18n.T("Are you sure you want to empty that?"), I18n.T("Empty Bottle:"), Dm.list("Yes", "No")), "Yes"))
+            return;
         if (isturf(usr.loc) && loc == usr)
         {
             to_chat(usr, span_notice(I18n.T("You empty \\the [] onto the floor.", this)));

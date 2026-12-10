@@ -16,7 +16,7 @@ namespace Anomaly.Core.Tg;
 // report and Shutdown wait.
 // Syndicate A3 (D316): the antagonists' selection (SSdynamic's roundstart rulesets in setup, run in PostSetup) and the round-start
 // command report's queue. Not translated: the security
-// officers' departments (no security job is joinable in M10), the quirks,
+// officers' departments (no security job is joinable in M10),
 // the TGS chat relays (send2chat, send2adminchat), and the roundstart logout report and
 // the suicide roles' reopening (admin tooling).
 
@@ -389,7 +389,10 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
 
             if (!Dm.truthy(iter_human.hardcore_survival_score))
                 continue;
-            Dm.NotTranslated("code/controllers/subsystem/ticker.dm:349", "PostSetup: the hardcore random score's notice (the quirks' hardcore mode)");
+            if (Dm.truthy(iter_human.is_antag()))
+                to_chat(iter_human, span_notice(I18n.T("You will gain [] hardcore random points if you greentext this round!", round(iter_human.hardcore_survival_score) * 2)));
+            else
+                to_chat(iter_human, span_notice(I18n.T("You will gain [] hardcore random points if you survive this round!", round(iter_human.hardcore_survival_score))));
         }
     }
 
@@ -550,7 +553,11 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
                 if (Dm.truthy(Dm.bitand(player_assigned_role.job_flags, JOB_ASSIGN_QUIRKS)))
                 {
                     if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_roundstart_traits))))
-                        Dm.Deferred("code/controllers/subsystem/ticker.dm:516", "equip_characters: the hardcore random setup and SSquirks.AssignQuirks (the quirks)");
+                    {
+                        if (Dm.truthy(new_player_mob.client?.prefs?.should_be_random_hardcore(player_assigned_role, new_player_living.mind)))
+                            await new_player_mob.client.prefs.hardcore_random_setup(new_player_living as mob_living_carbon_human);
+                        await SSquirks.AssignQuirks(new_player_living, new_player_mob.client);
+                    }
                 }
                 else // clear any personalities the prefs added since our job clearly does not want them
                     ((mob_living_carbon_human)new_player_living).clear_personalities();

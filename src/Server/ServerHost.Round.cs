@@ -146,6 +146,8 @@ public sealed partial class ServerHost
                 _futureStationTraits = DmWorldState.Of(World).Files.ReadText(Defines.FUTURE_STATION_TRAITS_FILE);
             using (World.Enter())
                 _forcedNukies = DmWorldState.Of(World).Files.ReadText(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE);
+            using (World.Enter())
+                _serverLastRoundendReport = DmWorldState.Of(World).Files.ReadText(ServerLastRoundendReportFile);
             // Gaps R6 (D332): the next round's date goes on from where this one ended (world.realtime keeps running over BYOND's reboot)
             if (_realtimeStart != 0d)
                 _realtimeStart = DmWorldState.Of(World).RealtimeStart + World.Time;

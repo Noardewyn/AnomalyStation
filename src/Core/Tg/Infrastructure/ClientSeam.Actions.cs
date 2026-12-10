@@ -201,9 +201,63 @@ public static partial class ClientSeam
         ArgumentNullException.ThrowIfNull(player);
         if (!player.dm_connected || player.gc_destroyed != null)
             return;
-        datum_keybinding_emote kb = Keybindings.Of(World.Current).Emote(key);
-        if (kb != null)
+        // init_emote_keybinds made one per emote key, named by the key
+        if (GLOB.keybindings_by_name?[key] is datum_keybinding_emote kb)
             PressKeybinding(player, kb);
+    }
+
+    /// <summary>
+    /// Version 109: the player pressed (<paramref name="down"/>) or released the keybinding datum <paramref name="name"/> of
+    /// <c>GLOB.keybindings_by_name</c>, a key bound on the client's Controls page to a datum the client has no action of its own for:
+    /// tg's <c>keyDown</c> loop body for that datum (<c>bindings_client.dm:73-77</c>), or its <c>keyUp</c>. <paramref name="target"/> is the turf under
+    /// the crosshair (tg's <c>get_loc_from_mousepos</c>), or null. A name no datum has does nothing.
+    /// </summary>
+    public static void NamedKeybinding(client player, string name, bool down, turf target)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        if (!player.dm_connected || player.gc_destroyed != null)
+            return;
+        if (GLOB.keybindings_by_name?[name] is datum_keybinding kb)
+            PressKeybinding(player, kb, down, target);
+    }
+
+    /// <summary>
+    /// Version 109: the player pressed a key, <paramref name="fullKey"/> in tg's <c>full_key</c> form ("ShiftF"): the end of tg's <c>keyDown</c>
+    /// (<c>bindings_client.dm:79-80</c>), <c>holder?.key_down</c> and <c>mob.focus?.key_down</c>, which an action button bound to that key
+    /// through tg's key-combo window listens to (<c>COMSIG_MOB_KEYDOWN</c>). The keybinding datums are pressed by name
+    /// (<see cref="NamedKeybinding"/>), so the key is not looked up in the preferences' key bindings here.
+    /// </summary>
+    // DEVIATION(DV1324): the key's modifiers come with the key; tg's keys_held bookkeeping (and the AI's Ctrl check that reads it) is not kept.
+    public static void KeyCombo(client player, string fullKey)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        if (!player.dm_connected || player.gc_destroyed != null || player.mob == null)
+            return;
+        string key = KeyOfCombo(fullKey);
+        World world = World.Current;
+        object caller_usr = world.usr;
+        try
+        {
+            world.usr = player.mob;
+            player.holder?.key_down(key, player, fullKey);
+            player.mob.focus?.key_down(key, player, fullKey);
+        }
+        finally
+        {
+            world.usr = caller_usr;
+        }
+    }
+
+    /// <summary>The key of a <c>full_key</c> without its modifiers ("ShiftF" is "F"); a modifier pressed alone is itself.</summary>
+    public static string KeyOfCombo(string fullKey)
+    {
+        string key = fullKey ?? "";
+        foreach (string modifier in new[] { "Alt", "Ctrl", "Shift" })
+        {
+            if (key.Length > modifier.Length && key.StartsWith(modifier, StringComparison.Ordinal))
+                key = key.Substring(modifier.Length);
+        }
+        return key;
     }
 
     // Version 37 (M8z, D244): codes 11 and 12 are the hidden verbs Sleep and Succumb, which a tg player runs from the verb panel or the
@@ -230,79 +284,32 @@ public static partial class ClientSeam
         }
     }
 
-    // tg's keyDown loop body for one keybinding (bindings_client.dm:70-80, deferred there with the preferences, M9):
-    // `if(kb.can_use(src) && kb.down(src, ...))`. Until GLOB.keybindings_by_name exists (init_keybindings is a deferred
-    // leaf, M9), the world keeps one instance per keybinding type, made at its first use (Dm.@new, a registered datum
-    // like tg's own, so the world's hash covers it).
+    // tg's keyDown loop body for one keybinding (bindings_client.dm:73-77): `if(kb.can_use(src) && kb.down(src, ...))`, the datum
+    // GLOB.keybindings_by_name holds under the type's name (init_keybindings made it at world start).
     private static void PressKeybinding(client player, Type kind, bool down = true)
     {
         ArgumentNullException.ThrowIfNull(player);
         if (!player.dm_connected || player.gc_destroyed != null)
             return;
-        PressKeybinding(player, Keybindings.Of(World.Current).Get(kind), down);
+        if (GLOB.keybindings_by_name?[Dm.initial(kind, (datum_keybinding p) => p.name)] is datum_keybinding kb)
+            PressKeybinding(player, kb, down);
     }
 
-    private static void PressKeybinding(client player, datum_keybinding kb, bool down = true)
+    private static void PressKeybinding(client player, datum_keybinding kb, bool down = true, turf target = null)
     {
         World world = World.Current;
         object caller_usr = world.usr;
+        // tg's mouse position within the target turf; the client sends the turf alone, so its centre (drop_item_specific puts the item there)
+        object mouse = target != null ? ICON_SIZE_X / 2 : null;
         try
         {
             world.usr = player.mob;
             if (Dm.truthy(kb.can_use(player)))
-                Waiting.Detach(kb is datum_keybinding_human_quick_equip_belt equip && down ? QuickEquipSlotDown(player, equip)
-                    : down ? kb.down(player, null, null, null) : kb.up(player, null)); // BYOND: a verb call per key event, its own call
+                Waiting.Detach(down ? kb.down(player, target, mouse, mouse) : kb.up(player, target)); // BYOND: a verb call per key event, its own call
         }
         finally
         {
             world.usr = caller_usr;
-        }
-    }
-
-    // tg: code/datums/keybinding/human.dm:34 (/datum/keybinding/human/quick_equip_belt/down, the five subtypes' slot and name): written here, not as
-    // the type's own down, because declaring it in the Tg tree changes the generated index and inert marks, which only the types tool rewrites.
-    // shortcut: a host-side copy of tg's down, move it into datums/keybinding/human.cs at the next types-tool run.
-    private static async DmTask<object> QuickEquipSlotDown(client user, datum_keybinding_human_quick_equip_belt kb)
-    {
-        object dot = await kb.down(user, null, null, null);
-        if (Dm.truthy(dot))
-            return dot;
-        if (user.mob is not mob_living_carbon_human H)
-            return Dm.FALSE;
-        await H.smart_equip_targeted(kb.slot_type, kb.slot_item_name);
-        return Dm.TRUE;
-    }
-
-    // The per-world keybinding instances (World.GetExtension: no static state). A datum is created inside the world, in
-    // the command phase that runs the action.
-    private sealed class Keybindings
-    {
-        private readonly Dictionary<Type, datum_keybinding> _byType = new();
-        private readonly Dictionary<string, datum_keybinding_emote> _emotes = new();
-
-        internal static Keybindings Of(World world) => world.GetExtension(static _ => new Keybindings());
-
-        internal datum_keybinding Get(Type kind)
-        {
-            if (!_byType.TryGetValue(kind, out datum_keybinding kb) || kb.gc_destroyed != null)
-            {
-                kb = (datum_keybinding)Dm.@new(kind);
-                _byType[kind] = kb;
-            }
-            return kb;
-        }
-
-        // tg's init_emote_keybinds: a keybinding linked to the emote type of the key (the first in GLOB.emote_list), null for none
-        internal datum_keybinding_emote Emote(string key)
-        {
-            if (_emotes.TryGetValue(key, out datum_keybinding_emote kb) && kb.gc_destroyed == null)
-                return kb;
-            if ((GLOB.emote_list?[key] as DmList)?[1] is not datum_emote emote)
-                return null;
-            kb = Dm.@new<datum_keybinding_emote>();
-            kb.link_to_emote(emote.GetType());
-            _emotes[key] = kb;
-            return kb;
         }
     }
 }

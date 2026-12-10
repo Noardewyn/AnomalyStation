@@ -59,16 +59,23 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
     private static float Burn(RealHeadlessWorld w, mob_living_carbon mob, string zone)
         => In(w, () => Dm.num(((obj_item_bodypart)mob.get_bodypart(zone)).burn_dam));
 
-    // Runs `ticks` ticks; the head's burn at the first tick it is no longer `before` (the tick a beam lands, before tg's wound code heals any of it), else `before`.
+    // Runs `ticks` ticks; `before` plus the burn the first hit on the head dealt (tg's COMSIG_MOB_AFTER_APPLY_DAMAGE, damage_procs.dm:98), else
+    // `before`. The hit is read from the damage itself, not from the limb afterwards: a wound's determination (_wounds.dm:483) is metabolised
+    // in Life and heals the limb a little, in the tick the beam lands when Life runs after it
     private static float HeadBurnWhenItLands(RealHeadlessWorld w, mob_living_carbon mob, float before, int ticks)
     {
-        float landed = before;
-        w.Run(ticks, _ =>
+        var probe = In(w, () =>
         {
-            if (landed == before)
-                landed = Burn(w, mob, BODY_ZONE_HEAD);
+            var p = Dm.@new<datum_test_bridge_head_burn_probe>();
+            p.RegisterSignal(mob, COMSIG_MOB_AFTER_APPLY_DAMAGE, nameof(p.OnDamage));
+            return p;
         });
-        return landed;
+        w.Run(ticks);
+        return In(w, () =>
+        {
+            probe.UnregisterSignal(mob, COMSIG_MOB_AFTER_APPLY_DAMAGE);
+            return before + (probe.First ?? 0);
+        });
     }
 
     private static float OtherBurn(RealHeadlessWorld w, mob_living_carbon mob)
@@ -144,8 +151,8 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         Assert.Equal(head, Burn(w, r.BobMob, BODY_ZONE_HEAD));
         Assert.DoesNotContain(r.AliceTexts, t => t.Contains("pulls the trigger", StringComparison.Ordinal));
 
-        // the do-after ends: the trigger, the beam times five (gun.dm:694) on the head (zone_override BODY_ZONE_HEAD). The head's burn is read at the
-        // tick the beam lands, before tg's wound code acts on it (a burn wound gives determination, which heals the limb a little each second)
+        // the do-after ends: the trigger, the beam times five (gun.dm:694) on the head (zone_override BODY_ZONE_HEAD), read as the burn the hit dealt,
+        // before tg's wound code acts on it (a burn wound gives determination, which heals the limb a little each second)
         float landed = HeadBurnWhenItLands(w, r.BobMob, head, 2 * Second);
         Assert.Contains(r.AliceTexts, t => t.Contains($"{r.A} pulls the trigger!", StringComparison.Ordinal));
         Assert.Contains(r.BobTexts, t => t.Contains($"{r.A} pulls the trigger!", StringComparison.Ordinal));
@@ -316,5 +323,23 @@ public class GunInMouthGameplayTests(ITestOutputHelper output)
         Assert.Same(stands, In(w, () => get_turf(monkey)));
         Assert.Contains(r.AliceTexts, t => t.Contains($"{r.A} pulls the trigger!", StringComparison.Ordinal));
         Assert.Equal(5 * beam, landed, 2);
+    }
+}
+
+/// The burn the first hit on a mob's head deals, from tg's COMSIG_MOB_AFTER_APPLY_DAMAGE.
+public class datum_test_bridge_head_burn_probe : datum
+{
+    public float? First;
+
+    [SignalHandler]
+    public void OnDamage(mob_living source = null, object damage_dealt = null, object damagetype = null, object def_zone = null, object blocked = null,
+        object wound_bonus = null, object exposed_wound_bonus = null, object sharpness = null, object attack_direction = null, object attacking_item = null,
+        object wound_clothing = null)
+    {
+        if (First != null || !Dm.eq(damagetype, BURN))
+            return;
+        object zone = def_zone is obj_item_bodypart part ? part.body_zone : check_zone(def_zone);
+        if (Dm.eq(zone, BODY_ZONE_HEAD))
+            First = Dm.num(damage_dealt);
     }
 }

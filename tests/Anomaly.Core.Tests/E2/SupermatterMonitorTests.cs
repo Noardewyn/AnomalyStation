@@ -213,7 +213,7 @@ public class SupermatterMonitorTests
             Assert.Equal((12f, 30f, "display_normal"), (display.last_delam, display.delam_record, display.icon_state));
 
             // the round's end writes one more shift; the record stays while it is not beaten (counter_delamination.dm:14)
-            SSpersistence.collect_data();
+            Waiting.NoSleep(SSpersistence.collect_data());
             Assert.Equal(("13", "30"), (files.ReadText(Count), files.ReadText(Record)));
 
             // a main engine's delamination: the record takes the count, the count goes to -1 (_sm_delam.dm:28-29), and the next
@@ -222,12 +222,12 @@ public class SupermatterMonitorTests
             sm.is_main_engine = TRUE;
             Waiting.NoSleep(Dm.@new<datum_sm_delam>().delaminate(sm));
             Assert.Equal((-1f, 12f), (SSpersistence.rounds_since_engine_exploded, SSpersistence.delam_highscore));
-            SSpersistence.collect_data();
+            Waiting.NoSleep(SSpersistence.collect_data());
             Assert.Equal(("0", "30"), (files.ReadText(Count), files.ReadText(Record)));
 
             // a count past the record raises it
             SSpersistence.rounds_since_engine_exploded = 30;
-            SSpersistence.collect_data();
+            Waiting.NoSleep(SSpersistence.collect_data());
             Assert.Equal(("31", "31"), (files.ReadText(Count), files.ReadText(Record)));
         });
         r.AssertNoRuntimes();

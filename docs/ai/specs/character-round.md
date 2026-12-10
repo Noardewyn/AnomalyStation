@@ -95,14 +95,14 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 
 | Id | What | Items | Size |
 |---|---|---|---|
-| A3 | The stale rows and the portable-now items | 22 | 0.5 d |
-| A4 | Quirks: the system, the page, the neutral and positive quirks | 9 | 1 d |
-| A5 | Quirks: the negative quirks and their preferences | 12 | 1.5 d |
+| A3 | The stale rows and the portable-now items (done) | 22 | 0.5 d |
+| A4 | Quirks: the system, the page, the neutral and positive quirks (done) | 9 | 1 d |
+| A5 | Quirks: the negative quirks and their preferences (done) | 12 | 1.5 d |
 | A6 | Personalities | 9 | 0.5 d |
 | A7 | The loadout and the character page's last preferences | 1 | 1 d |
-| A8 | Persistence between rounds (after Q1) | 30 | 1.5 d |
+| A8 | Persistence between rounds (done) | 30 | 1.5 d |
 | A9 | The map rotation and the map vote (after A8, Q2) | 4 | 0.5 d |
-| A10 | The creatures: the morph, the mega arachnid, the seedling | 2 | 0.5 d |
+| A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
 | A11 | The away missions (after Q3) | 7 | 1.5 d |
 | A12 | IceBox and the ice moon (only if Q4 says now) | 1 | 2 d |
 
@@ -220,3 +220,76 @@ takes them. The admin goggles' blueprint view stays with the blueprints.
 ## 6. Results
 
 (one paragraph per package as it lands)
+
+**A3 (done, 2026-12-10).** Ported: the three uplink entries that force a round event (the telecomms blackout, the grid check,
+the bureaucratic error: no longer hidden by DV343), the Blood Brother's preference picture, the veteran's playtime reward cloak
+with its preference on the Character page (the checkbox and tg's description as the label's tooltip; offered from 5,000 hours
+living), an outfit's undershirt, underwear and socks (`outfit.dm:221`, found by section 84's recheck), the peg limbs
+(`ghetto_parts.dm`: they attach without surgery; tg's bioscrambler leaves the peg body type out, so they never were in its list,
+and every bodypart type it can pick is live now). Inventory: 6 rows removed (the uplink pair, the brother, the cloak pair, the
+duplicate drag row), 11 reclassified stale (D) with the file that does each now, 7 rewritten to what is left and its owner (the
+gold extracts, the bioscramble organs and the drag receivers to group 4, the inert `attack_ghost` types to groups 2 and 4, the
+s77 and s79 umbrellas to A4-A7). Section 84's parity tier has no beacon, safe, planet, alternate appearance, holodeck or shelter
+stub left. Found: Hilbert's hotel door is inert though the hotel is translated (not-translated.md 312). Tests:
+`CharacterRoundLeftoverTests` (seeds 18300-18306).
+
+**A4 (done, 2026-12-10).** Ported: the quirk datum whole with the item quirks, the constant data, SSquirks (the setup, the
+assignment, the reroll, the blacklists and the balance), `status_procs`' add, remove and transfer, the hardcore random setup and
+its notice, every site (the round start, the late join, the eigenstasium, the health analyzer, the admin's `applyquirks`, the
+savefile's validation, the lost crew), the 16 neutral and 26 positive quirks (phobia included: its fears were live) with their
+preferences and the poster boy's posters, the quirks middleware and the Quirks half of the Quirks and Personality page (the
+positive count, the balance, the search, the cards with the reason a quirk can't be given or removed as their tooltip, the
+customization popups of the quirks' own preferences, opened under the card). SSquirks leaves out the quirk types whose own procs
+are not translated, so the negative quirks (A5) join the page as their package ports them; until then a positive quirk can't be
+balanced with the quirk points on. The server's tg config turns on `ROUNDSTART_TRAITS` as tgstation ships it (off, the round start and the late join gave no quirks). A dev console command, `quirk [WHO] TYPE`, is tg's admin Add/Remove Quirks. tg bugs kept and
+commented: the reroll's blacklist and point checks that never hold, filter_invalid_quirks comparing typepaths with names, the bald
+quirk's `any_head`, the transhumanist's removal, the empathy component's p_s(). Chipped returns when no chip was picked (tg runtimes
+on `new null`): no gameplay difference, a comment only. Inventory: 8 rows closed in part 1, 1 in part 2, the s77 and s79
+umbrellas rewritten to A5 and A6; not-translated.md 313 lists what is left. Tests: `QuirkSystemTests`,
+`NeutralAndPositiveQuirkTests` (with the add and remove sweep over the 42 quirks), tg's `unit_tests/quirks.dm` (adapted to skip the
+inert quirks), and the gameplay test `QuirksGameplayTests` (a player picks two quirks on the page, customizes the phobia, starts
+with them; a late joiner gets his; the dev command) (seeds 18350-18370).
+
+**A8 (done, 2026-12-10).** Ported: `json_database.dm` whole and the host storage (tg's `data/` persistence paths
+in the `--persistence-saves` folder, `src/Server/PersistenceFiles.cs`); SSpersistence's `Initialize` and `collect_data` with the
+recent maps; the piggy banks (DV1170); the photo frames and albums with the picture logs (DV1171); the bar's trophy fish
+(`trophy_fishes.dm`); the messages in bottles (`message_bottles.dm`, the bottle tossed in the sea, the papers' and photos' queue, the
+message in a bottle spawner of the fishing catches and the beach); the wall engravings (`engravings.dm`, 15 to 25 a round on the
+walls of maintenance and the prison) and the prisoner tattoos (`tattoos.dm`, put on a prisoner by the crime's count); the trophy
+cases' trophies (`trophies.dm`); the randomized recipes (`recipes.dm`: saved at the round's end, read back by the reactions'
+build until they expire) with the rock and uranium recipe papers live; the admins' custom outfits (`custom_outfits.dm`, back in the
+outfit manager); the persistent scars (`scars.dm`, `human_helpers.dm:149-240` and the character's Persistent Scars toggle on the
+preferences page: a survivor's scars are back on that character next round, a dead one's slot is wiped; DV1172, a JSON savefile in
+place of BYOND's), with `collect_data` waiting for the scars' save at the round's end as tg's does. Inventory: the closed rows of
+sections 79, 120, 154, 280 and 317 removed. Left (not-translated.md 317): Poly's phrase export, a log tg ships off. Tests:
+`PersistenceTests` (seeds 18570-18593), server `PersistenceGameplayTests` (18580).
+
+**A10 (done, 2026-12-10).** Ported: the morph whole (`space_fauna/morph.dm` and `actions/mobs/assume_form.dm`: the disguise copies
+the clicked object's or mob's look, name and description, with the weaker bite, the faster walk, tg's tell within three tiles on
+examine, the reset on itself, on a shift-click and on death; the eating of items and corpses that heal it), its Dynamic ruleset
+(weight 0 as tg ships it: a host executes it) and its `AntagInfoMorph` window; the transformation disease's morph form and the
+wabbajack's morph are live with it. A disguised morph is drawn by the clients as the thing it copied (DV1185: the entity is sent
+again with the copied type, the chameleon projector's seam of DV376). The mega arachnid (`jungle/mega_arachnid/`: its ambush at
+alpha 40, the acid trail, the fleshy snare's legcuff) and the seedling with its meanie (`jungle/seedling/`: the volley and the solar
+beam with the petal states, the tray tending, the watering can, the pet commands); the jungle cell line and the seedling seed packs
+grow live creatures. Inventory: the s228 and s242 rows removed, the morph and the seedling taken out of the s110 and s119 rows. Left
+(not-translated.md 319): the arachnid's see-through toggle (the inert component, DV460). Tests: `MorphTests` (seeds 18680-18688),
+`JungleCreatureTests` (18690-18697), server `MorphGameplayTests` (18698).
+
+**A5 (done, 2026-12-10).** Ported: 53 of the 54 negative quirks whole with their preferences and the lists of
+`_globalvars/lists/quirks.dm` (the whole file): the sensory, illness, mood and trauma quirks (part 1, with
+`components/manual_blinking.dm`), the body and item quirks (part 2: the paraplegic in the veteran advisor's wheelchair too, the
+prosthetics, the scarred eye, the family heirloom with `components/heirloom.dm` and the obsessed's heirloom target, the medicine
+and food allergies, prosopagnosia, pyrophobia), the addicts (the junkie's drug, the smoker's brand and smoker lungs, the
+alcoholic's drink and weaker liver, their wrong brand moods), asthma with `diseases/asthma_attack.dm` and the bronchial
+dilatation's inflammation (`operation_asthma.dm:43`, `:57`), the common second language (`csl_strength`) and social anxiety with
+the anxious stutter (`speech_debuffs.dm:113`); the Quirks page names and draws every new preference (13 of them) in its popups.
+With the negative quirks offered, a positive quirk can be balanced with the quirk points on. Left (not-translated.md 314):
+Erratic, which needs SSpersonalities (A6). Outside the quirk files: the steal objective's target holds an item too
+(`objective.dm`), the outfit's fingerprints cover the held items (`outfit.dm:351`). tg bugs kept and commented: bad back's
+remove, insanity's remove, the paraplegic's cerulean check, the heirloom's obsessed examine line, the food allergy's dogtag
+without a client, the alcoholic's remove without `..()`. Tests: `NegativeQuirkTests`, `BodyAndItemQuirkTests`,
+`AddictionBreathingSpeechQuirkTests` (seeds 18420-18449, with tg's `blood_deficiency_mail` and `quirk_initial_medical_records`)
+and the gameplay tests `NegativeQuirksGameplayTests` (a paraplegic picked on the page with a positive quirk starts in a
+wheelchair; a surgeon's bronchial dilatation takes the inflammation off an asthmatic's windpipe) (seeds 18460-18461). Open:
+whether GunSight's spread cone should show Stormtrooper Aim's spread (our rework of the guns' sight, not tg).

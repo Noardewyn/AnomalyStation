@@ -1115,6 +1115,14 @@ public partial class GameScene : Node3D
                 _sayModel.Close();
             return;
         }
+        if (_tguiWindows?.TakesKeys == true && !_console.IsOpen && !KeyboardTaken)
+        {
+            // tg's KeyComboModal waits for a key: the next one pressed (Esc too) is the window's, a modifier alone waits on
+            string combo = key.PhysicalKeycode == Key.Escape ? "Escape" : Shared.Tgui.Interfaces.KeyComboModal.Format(key.PhysicalKeycode.ToString(), key.AltPressed, key.CtrlPressed, key.ShiftPressed);
+            if (combo != null)
+                _tguiWindows.KeyCombo(combo);
+            return;
+        }
         if (key.PhysicalKeycode == Key.Escape && _slotKeys.Cancel())
             return; // ui-overhaul.md section 10: Esc cancels a held slot key's strip, nothing taken
         if (key.PhysicalKeycode == Key.Escape)
@@ -1139,6 +1147,8 @@ public partial class GameScene : Node3D
             return; // version 16: Enter submits the top input modal
         if (key.PhysicalKeycode is Key.Up or Key.Down && !_console.IsOpen && _tguiWindows?.Arrow(key.PhysicalKeycode == Key.Up ? -1 : 1) == true)
             return; // the list input's selection moves with the arrow keys
+        if (key.AltPressed && key.PhysicalKeycode is >= Key.A and <= Key.Z && !_console.IsOpen && _tguiWindows?.AltLetter((char)('a' + (key.PhysicalKeycode - Key.A))) == true)
+            return; // a window's own Alt keys (Spawn Search's Alt+R, Alt+N, Alt+F)
         if (key.CtrlPressed && !_console.IsOpen && _tguiHost?.Typing != true && WindowScaleKey(key.PhysicalKeycode))
             return;
         if (!_console.IsOpen && !_optionsPanel.IsOpen && OnThingsHereKey(key))
@@ -1151,6 +1161,10 @@ public partial class GameScene : Node3D
                 _optionsPanel.Visible = false;
             return;
         }
+        // version 109: every key pressed goes to the server in tg's form too, as BYOND's keyDown does: an action button bound to it through tg's
+        // key-combo window fires (the keybinding datums go by name, below)
+        if (!KeyboardTaken && Shared.Tgui.Interfaces.KeyComboModal.Format(key.PhysicalKeycode.ToString(), key.AltPressed, key.CtrlPressed, key.ShiftPressed) is string pressedCombo)
+            _session?.KeyCombo(pressedCombo);
         // ui-overhaul.md section 5, a press does one thing: Ctrl+Q throws and does not also drop (the pair's action first, else the key's), and
         // Ctrl alone (down a level) waits for its release with nothing else pressed, and does nothing while a text field has the keyboard (ModifierTap)
         string name = key.PhysicalKeycode.ToString();
@@ -1174,6 +1188,12 @@ public partial class GameScene : Node3D
     private void RunKeyAction(PlayAction? action, string key)
     {
         _pressKey = key; // ui-overhaul.md section 10: the physical key a slot key's hold ends on
+        if (action is PlayAction bound && TgKeybindings.Of(bound) is TgKeybinding kb)
+        {
+            // D430: a tg keybinding datum bound on the Controls page: the server runs it (version 109), with the tile under the crosshair
+            _session?.NamedKeybinding(kb.Name, tile: TileOfTarget(_target, out (int X, int Y, int Z) tile) ? tile : null);
+            return;
+        }
         switch (action)
         {
             case PlayAction.Rest:

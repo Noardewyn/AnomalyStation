@@ -87,14 +87,16 @@ public partial class obj_item_gun_ballistic_revolver : obj_item_gun_ballistic
         }
     }
 
-    // tg: code/modules/projectiles/guns/ballistic/revolver.dm:68  GAME_VERB(/obj/item/gun/ballistic/revolver, spin, "Spin Chamber", null)
+    // tg: code/modules/projectiles/guns/ballistic/revolver.dm:60  GAME_VERB(/obj/item/gun/ballistic/revolver, spin, "Spin Chamber", null)
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (iv_drip.cs's eject_beaker).
     public virtual void spin(params object[] __extra)
     {
-        // The verb queues its body (__gvb_spin) through SSverb_manager: the verbs reach the client with the command layer (rules 7.10, M9).
-        Dm.NotTranslated("code/modules/projectiles/guns/ballistic/revolver.dm:68", "spin: the Spin Chamber verb (verbs, M10+)");
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_spin(Dm.list()));
     }
 
-    // tg: code/modules/projectiles/guns/ballistic/revolver.dm:68  (the verb's body, __gvb_spin)
+    // tg: code/modules/projectiles/guns/ballistic/revolver.dm:60  (the verb's body, __gvb_spin)
     public virtual async DmTask __gvb_spin(DmList structured_args = null)
     {
         await spin_chamber(usr as mob_living);
@@ -116,9 +118,7 @@ public partial class obj_item_gun_ballistic_revolver : obj_item_gun_ballistic
             balloon_alert(user, I18n.T("chamber spun"));
         }
         else
-        {
-            // verbs -= /obj/item/gun/ballistic/revolver/verb/spin: the verb list is not translated (verbs, M9)
-        }
+            verbs.Remove("/obj/item/gun/ballistic/revolver/verb/spin");
     }
 
     // tg: code/modules/projectiles/guns/ballistic/revolver.dm:79

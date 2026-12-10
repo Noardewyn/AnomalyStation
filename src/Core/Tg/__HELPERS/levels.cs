@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: only is_valid_z_level (M3 R4: the gravity generator's shake_everyone) and get_linked_z_levels_in_range (syndicate N1c: a
-// navigation computer's eye crossing to a linked level) and get_linked_z_angle (silicons SI2: the GPS); the planet and the other level helpers come with their users.
+// navigation computer's eye crossing to a linked level), get_linked_z_angle (silicons SI2: the GPS) and is_on_a_planet (the spacer quirk); the other level helpers come with their users.
 
 public static partial class GlobalProcs
 {
@@ -90,5 +90,66 @@ public static partial class GlobalProcs
             total_search_distance++;
         }
         return @checked;
+    }
+
+    /**
+     * Checks if the passed non-area atom is on a "planet".
+     *
+     * A planet is defined as anything with planetary atmos that has gravity, with some hardcoded exceptions.
+     *
+     * * Nullspace counts as "not a planet", so you may want to check that separately.
+     * * The mining z-level (Lavaland) is always considered a planet.
+     * * The station z-level is considered a planet if the map config says so.
+     * * Central Command is always not a planet.
+     * * Syndicate recon outpost is always on a planet.
+     *
+     * Returns TRUE if we are on a planet.
+     * Returns FALSE if we are not in a planet, or otherwise, "in space".
+     */
+    // tg: code/__HELPERS/levels.dm:35
+    public static object is_on_a_planet(atom what = null)
+    {
+        if (isarea(what))
+            throw Dm.CRASH("assertion failed: !isarea(what)", "code/__HELPERS/levels.dm", 36);
+
+        var what_turf = get_turf(what) as turf;
+        if (what_turf == null)
+        {
+            // Nullspace is, well, not a planet?
+            return FALSE;
+        }
+
+        if (Dm.truthy(is_mining_level(what_turf.z)))
+        {
+            // Always assume Lavaland / mining level is a planet. (Asteroid mining crying right now)
+            return TRUE;
+        }
+
+        if (Dm.truthy(is_station_level(what_turf.z)))
+        {
+            // Station levels rely on the map config, I.E. Icebox is planetary but Meta is not
+            return SSmapping?.is_planetary() ?? FALSE;
+        }
+
+        if (Dm.truthy(is_centcom_level(what_turf.z)))
+        {
+            // Central Command is definitely in space
+            return FALSE;
+        }
+
+        if (Dm.truthy(what.onSyndieBase()) && !Dm.truthy(what.on_escaped_shuttle()))
+        {
+            // Syndicate recon outpost is on some moon or something
+            return TRUE;
+        }
+
+        if (Dm.truthy(is_reserved_level(what_turf.z)))
+        {
+            // Reserved levels are primarily shuttles aside from syndie base
+            return FALSE;
+        }
+
+        // Finally, more specific checks are ran for edge cases, such as lazily loaded map templates or away missions. Not perfect.
+        return istype(what_turf, typeof(turf_open)) && Dm.truthy(((turf_open)what_turf).planetary_atmos) && Dm.truthy(what_turf.has_gravity()) ? TRUE : FALSE;
     }
 }

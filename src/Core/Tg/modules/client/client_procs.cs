@@ -62,6 +62,22 @@ public partial class client : datum
     // (rules 10.6: a proc-level static, its TgState field below)
     private static ref DmList is_localhost__localhost_addresses => ref TgState.Current.client__is_localhost__localhost_addresses;
 
+    // tg: code/modules/client/client_procs.dm:945
+    public virtual void add_verbs_from_config()
+    {
+        if (Dm.truthy(interviewee))
+            return;
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_see_own_notes))))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_self_notes)); // ASSIGN_GAME_VERB(src, /client, self_notes)
+        if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_use_exp_tracking))))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_self_playtime)); // ASSIGN_GAME_VERB(src, /client, self_playtime)
+        if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_forbid_preferences_export))))
+        {
+            // tg: :953  ASSIGN_GAME_VERB(src, /client, export_preferences): the verb's body sends the savefile as a download (json_savefile.dm:90, ftp)
+            Dm.Deferred("code/modules/client/client_procs.dm:953", "add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)");
+        }
+    }
+
     //checks if a client is afk
     //3000 frames = 5 minutes
     // tg: code/modules/client/client_procs.dm:958  (M10x slice G6: the admin counts of the admin help)
@@ -201,9 +217,11 @@ public partial class client : datum
         prefs.last_ip = address; //these are gonna be used for banning
         prefs.last_id = computer_id; //these are gonna be used for banning
 
-        // tg: :303-307  if(fexists(roundend_report_file())) ASSIGN_GAME_VERB(src, /client, show_previous_roundend_report);
-        // if(fexists("data/server_last_roundend_report.html")) ASSIGN_GAME_VERB(src, /client, show_servers_last_roundend_report)
-        Dm.Deferred("code/modules/client/client_procs.dm:303", "client/New: the verbs that show the last round-end reports (verbs and the round end, M10+)");
+        if (Dm.truthy(Dm.fexists(roundend_report_file())))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_show_previous_roundend_report)); // ASSIGN_GAME_VERB(src, /client, show_previous_roundend_report)
+
+        if (Dm.truthy(Dm.fexists("data/server_last_roundend_report.html")))
+            SSverbs.assign_verb(this, typeof(datum_verb_metadata_client_show_servers_last_roundend_report)); // ASSIGN_GAME_VERB(src, /client, show_servers_last_roundend_report)
 
         string full_version = Dm.text("[].[]", byond_version, Dm.truthy(byond_build) ? (object)byond_build : "xxx");
         log_access(Dm.text("Login: [] from []-[] || BYOND v[]", key_name(this), Dm.truthy(address) ? address : "localhost", computer_id, full_version));
@@ -432,8 +450,8 @@ public partial class client : datum
             if (!Dm.truthy(stealth_admin))
                 deadchat_broadcast(I18n.T(" has reconnected."), Dm.text("<b>[][]</b>", mob, mob.get_realname_string()), follow_target: mob, turf_target: get_turf(mob), message_type: DEADCHAT_LOGIN_LOGOUT, admin_only: Dm.truthy(announce_leave) ? FALSE : TRUE);
         }
-        // tg: :526  add_verbs_from_config()
-        Dm.Deferred("code/modules/client/client_procs.dm:526", "client/New: add_verbs_from_config (the verbs that the configuration enables, verbs, M10+)");
+        // tg: :516
+        add_verbs_from_config();
 
         // This needs to be before the client age from db is updated as it'll be updated by then.
         // tg: :529-536  the lastseen query and display_unread_notes(src, time_stamp): the host answers with the key's connection before this one
@@ -631,13 +649,8 @@ public partial class client : datum
     public virtual void update_special_keybinds(datum_preferences direct_prefs = null)
     {
         datum_preferences D = (prefs is var or__1 && Dm.truthy(or__1) ? or__1 : direct_prefs);
-        // DEVIATION(DV14): the preferences are not translated (M9: client/New's
-        // prefs is a deferred leaf), so D is null and tg would return here with no movement keys; until they are, the
-        // keybindings are tg's defaults, GLOB.default_hotkeys as init_keybindings builds them from the keybinding datums
-        // (_globalvars/lists/keybindings.dm:2-20), here only the four movement ones (datums/keybinding/movement.dm:5-31; the
-        // z-level keys bind no movement_keys entry).
-        // M10 slice F: the preferences exist, but their key_bindings stay empty (DV161: the port's client binds its own keys, so tg's
-        // deep_copy_list(GLOB.default_hotkeys) is not made); an empty list reads as these defaults.
+        // DEVIATION(DV14): a client without preferences or keybindings (a harness's) moves by tg's default movement hotkeys, the
+        // four movement entries of GLOB.default_hotkeys (datums/keybinding/movement.dm:5-31), where tg would return with no movement keys.
         DmList key_bindings = D != null && Dm.truthy(length(D.key_bindings)) ? D.key_bindings : Dm.list(
             Dm.kv("North", Dm.list("W", "North")),
             Dm.kv("South", Dm.list("S", "South")),
@@ -661,8 +674,8 @@ public partial class client : datum
                     movement_keys[key__1] = SOUTH;
                 else if (Dm.eq(sw__1, ADMIN_CHANNEL))
                 {
-                    // GAP(lead): tgui_say_create_open_command and winset (the UI seam) come with tgui say (M9).
-                    Dm.NotTranslated("code/modules/client/client_procs.dm:1052", "update_special_keybinds: the admin say channel macro (the admin tools, M10+)");
+                    // tg: :1053-1057  a BYOND skin macro on the key (winset "default-[REF(key)]") that opens tg's say modal in the admin
+                    // channel for a holder, and is emptied for anyone else. DEVIATION(DV1320): the port's client opens its own chat input.
                 }
             }
         }

@@ -12,8 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: healthscan (M2 P3, the dev analyzer; M8 slice D: its organ table), the analyzer's item procs (modes, the scan with
 // its flick and sound, the wound scan, the chemical scan), chemscan, woundscan and the simple (wound) analyzer (M8 slice D).
 // The readout report's printing came with the paperwork (gaps S3); diseasescan and the disease analyzer with gaps DV2 (D333);
-// the report's disease lines with the diseases (gaps VI1); the husk lines and the time since death run. The quirk lines are
-// Dm.Deferred at the statement.
+// the report's disease lines with the diseases (gaps VI1); the husk lines, the time since death and the quirk lines run.
 
 // tg: code/game/objects/items/devices/scanners/health_analyzer.dm:6
 [DmPath("/obj/item/healthanalyzer")]
@@ -367,8 +366,9 @@ public static partial class GlobalProcs
             mob_living_carbon carbontarget = target as mob_living_carbon;
             if (Dm.truthy(LAZYLEN(carbontarget.quirks)))
             {
-                // the quirk lines (:215-218, get_quirk_string): quirks are M9
-                Dm.Deferred("code/game/objects/items/devices/scanners/health_analyzer.dm:215", "healthscan: the quirk lines (quirks, M10+)");
+                Dm.append(ref render_list, I18n.T("<span class='info ml-1'>Subject Major Disabilities: [].</span><br>", carbontarget.get_quirk_string(FALSE, CAT_QUIRK_MAJOR_DISABILITY, from_scan: TRUE)));
+                if (scanpower >= SCANPOWER_ADVANCED)
+                    Dm.append(ref render_list, I18n.T("<span class='info ml-1'>Subject Minor Disabilities: [].</span><br>", carbontarget.get_quirk_string(FALSE, CAT_QUIRK_MINOR_DISABILITY, TRUE)));
             }
         }
 

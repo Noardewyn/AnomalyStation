@@ -73,14 +73,15 @@ public class ControlPresetTests
         // the port's actions on the keys tg uses for something else are left for the player to bind (tg's E, M, L and K)
         foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu })
             Assert.Empty(classic.KeysOf(freed));
-        // the number row stays the hotbar's and the slots' (tg has combat mode there, which the game has no key for), the action buttons on Shift
-        Assert.Equal(new[] { "Key1", "Kp1" }, classic.KeysOf(PlayAction.Hotbar1));
+        // the number row stays the hotbar's and the slots' (tg has combat mode there, whose datums stay unbound), the action buttons on Shift; the keypad
+        // is tg's target keys (DV1321) but its 0
+        Assert.Equal(new[] { "Key1" }, classic.KeysOf(PlayAction.Hotbar1));
         Assert.Equal(new[] { "Key0", "Kp0" }, classic.KeysOf(PlayAction.Hotbar10));
         Assert.Equal(new[] { "Shift_Key1" }, classic.KeysOf(PlayAction.ActionButton1));
         Assert.Equal(new[] { "Alt_E" }, classic.KeysOf(PlayAction.AltInteract));
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, classic.KeysOf(PlayAction.QuickTransfer));
         var seen = new Dictionary<string, PlayAction>();
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
             foreach (string key in classic.KeysOf(action))
                 Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice"); // DV918: a blob key may share a body key
         // a press finds tg's action: Ctrl+1 is the left pocket, not the hotbar's cell 1, and the plain key is still the cell

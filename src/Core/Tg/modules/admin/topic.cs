@@ -903,8 +903,8 @@ public partial class datum_admins : datum
                 to_chat(usr, Dm.text("[] has no client!", target), confidential: TRUE);
                 return null;
             }
-            // SSquirks.AssignQuirks(target, target.client): the quirks are not ported; the log lines wait with the assignment
-            admin_deferred("code/modules/admin/topic.dm:422", "applyquirks: SSquirks.AssignQuirks (the quirks)");
+            await SSquirks.AssignQuirks(target, target.client);
+            log_admin(Dm.text("[] applied client quirks to [].", key_name(usr), key_name(target)));
         }
 
         // tg: code/modules/admin/topic.dm:428

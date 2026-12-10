@@ -593,10 +593,7 @@ public partial class mob_living : mob
         // this forces any kind of flash (namely normal and static) to use a black screen for photosensitive players
         // it absolutely isn't an ideal solution since sudden flashes to black can apparently still trigger epilepsy, but byond apparently doesn't let you freeze screens
         // and this is apparently at least less likely to trigger issues than a full white/static flash
-        // DEVIATION(DV41): client?.prefs?.read_preference(/datum/preference/toggle/darkened_flash) is read as the preference's
-        // default, FALSE (modules/client/preferences/accessibility.dm:4): the preferences are not translated (M9).
-        object darkened_flash = FALSE;
-        if (Dm.truthy(client) && Dm.truthy(darkened_flash))
+        if (Dm.truthy(client?.prefs?.read_preference(typeof(datum_preference_toggle_darkened_flash))))
             type = typeof(atom_movable_screen_fullscreen_flash_black);
 
         overlay_fullscreen("flash", type);

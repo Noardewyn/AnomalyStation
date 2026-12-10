@@ -755,9 +755,9 @@ public partial class datum_status_effect_his_grace
     }
 }
 
-// tg: code/datums/status_effects/buffs.dm:77
-[DmPath("/datum/status_effect/wish_granters_gift"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_wish_granters_gift : datum_status_effect
+// tg: code/datums/status_effects/buffs.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/wish_granters_gift")]
+public partial class datum_status_effect_wish_granters_gift
 {
     // tg: code/datums/status_effects/buffs.dm:77
     public datum_status_effect_wish_granters_gift()
@@ -3130,9 +3130,9 @@ public partial class datum_status_effect_silenced
     }
 }
 
-// tg: code/datums/status_effects/debuffs/spacer.dm:4
-[DmPath("/datum/status_effect/spacer"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_spacer : datum_status_effect
+// tg: code/datums/status_effects/debuffs/spacer.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/spacer")]
+public partial class datum_status_effect_spacer
 {
     public float nerfed_effects_because_planetary = 0; // tg: code/datums/status_effects/debuffs/spacer.dm:9
 
@@ -3145,9 +3145,9 @@ public partial class datum_status_effect_spacer : datum_status_effect
     }
 }
 
-// tg: code/datums/status_effects/debuffs/spacer.dm:20
-[DmPath("/datum/status_effect/spacer/gravity_wellness"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_spacer_gravity_wellness : datum_status_effect_spacer
+// tg: code/datums/status_effects/debuffs/spacer.dm:20 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/spacer/gravity_wellness")]
+public partial class datum_status_effect_spacer_gravity_wellness
 {
     public float disgust_healing_per_second = 0.5f; // tg: code/datums/status_effects/debuffs/spacer.dm:23
     public float stamina_heal_per_second = 4; // tg: code/datums/status_effects/debuffs/spacer.dm:25
@@ -3164,9 +3164,9 @@ public partial class datum_status_effect_spacer_gravity_wellness : datum_status_
     }
 }
 
-// tg: code/datums/status_effects/debuffs/spacer.dm:74
-[DmPath("/datum/status_effect/spacer/gravity_sickness"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_spacer_gravity_sickness : datum_status_effect_spacer
+// tg: code/datums/status_effects/debuffs/spacer.dm:74 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/spacer/gravity_sickness")]
+public partial class datum_status_effect_spacer_gravity_sickness
 {
     public float disgust_per_tick = 1; // tg: code/datums/status_effects/debuffs/spacer.dm:77
     public float max_disgust = 30; // tg: code/datums/status_effects/debuffs/spacer.dm:79

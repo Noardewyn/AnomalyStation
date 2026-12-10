@@ -236,8 +236,8 @@ public class UrcSourceTests
             Waiting.NoSleep(subject.dna.add_mutation(typeof(datum_mutation_headless), MUTATION_SOURCE_ACTIVATED));
             return Dm.num(subject.get_blood_volume());
         });
-        // tg's own loss when the head comes off (the dismember's bleeding), the same before RF: the gibs take nothing more
-        const float Dismembered = 522;
+        // tg's own loss when the head comes off (the dismember's bleed(rand(20, 40)), dismemberment.dm:38), the same before RF: the
+        // gibs take nothing more. The roll's draw depends on how many draws came before it in the tick, so the range, not one value
         r.Step(5 * Second);
         r.In(() =>
         {
@@ -245,7 +245,7 @@ public class UrcSourceTests
             _output.WriteLine($"R8: head {(subject.get_bodypart(BODY_ZONE_HEAD) == null ? "gone" : "kept")}; {gibs.Count} gibs holding {string.Join(", ", gibs.Select(g => g.dm_rot_stock.ToString("0.###")))} u; blood {after} u");
             Assert.NotEmpty(gibs);
             Assert.All(gibs, g => Assert.Equal(0, g.dm_rot_stock));
-            Assert.Equal(Dismembered, after, 0.01f);
+            Assert.InRange(after, Blood - 40, Blood - 20);
         });
         r.AssertNoRuntimes();
     }

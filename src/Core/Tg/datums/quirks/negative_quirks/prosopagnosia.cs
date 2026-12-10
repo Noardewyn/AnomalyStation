@@ -1,5 +1,5 @@
-// Translated from tgstation (snapshot 1d99bd7f): code/datums/quirks/negative_quirks/prosopagnosia.dm, the status effect (M9 slice G:
-// the knocked out mob sees no names). The quirk itself (/datum/quirk/prosopagnosia) comes with the quirks (M10).
+// Translated from tgstation (snapshot 1d99bd7f): code/datums/quirks/negative_quirks/prosopagnosia.dm, the whole file: the quirk and
+// its status effect (a knocked out mob sees no names with it too).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -9,6 +9,24 @@ using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
+
+// tg: code/datums/quirks/negative_quirks/prosopagnosia.dm:1
+public partial class datum_quirk_prosopagnosia : datum_quirk
+{
+    // tg: code/datums/quirks/negative_quirks/prosopagnosia.dm:14
+    public override async DmTask add(client client_source = null)
+    {
+        await base.add(client_source);
+        await quirk_holder.apply_status_effect(typeof(datum_status_effect_grouped_see_no_names_allow_ids), REF(this));
+    }
+
+    // tg: code/datums/quirks/negative_quirks/prosopagnosia.dm:18
+    public override async DmTask remove(params object[] __extra)
+    {
+        await base.remove(__extra);
+        quirk_holder.remove_status_effect(typeof(datum_status_effect_grouped_see_no_names_allow_ids), REF(this));
+    }
+}
 
 /// Conceals the names of other mobs
 // tg: code/datums/quirks/negative_quirks/prosopagnosia.dm:22

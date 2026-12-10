@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only init_keybindings, as a deferred leaf (rules 1.4): make_datum_reference_lists calls it at world start (boot
-// package, wave 3); the keybinding datums and their lists are client input preferences, which nothing in M0 reads (M9).
+// The whole file. The keybinding datums run on the server; the client's Controls page binds the keys and names the datum
+// a key presses (ClientSeam.Keybinding, ClientSeam.Emote).
 
 public static partial class GlobalProcs
 {
@@ -18,6 +18,50 @@ public static partial class GlobalProcs
     // tg: code/_globalvars/lists/keybindings.dm:2
     public static void init_keybindings()
     {
-        Dm.Deferred("code/_globalvars/lists/keybindings.dm:2", "init_keybindings: the keybinding datums (client input preferences, M10+)");
+        foreach (Type KB in Dm.each<Type>(subtypesof(typeof(datum_keybinding))))
+        {
+            if (!Dm.truthy(Dm.initial(KB, (datum_keybinding p) => p.keybind_signal)) || !Dm.truthy(Dm.initial(KB, (datum_keybinding p) => p.name)))
+                continue;
+            add_keybinding((datum_keybinding)Dm.@new(KB));
+        }
+        init_emote_keybinds();
+    }
+
+    /// Adds an instanced keybinding to the global tracker
+    // tg: code/_globalvars/lists/keybindings.dm:11
+    public static void add_keybinding(datum_keybinding instance = null)
+    {
+        GLOB.keybindings_by_name[instance.name] = instance;
+
+        // Hotkey
+        if (Dm.truthy(LAZYLEN(instance.hotkey_keys)))
+        {
+            foreach (object bound_key in Dm.each(instance.hotkey_keys))
+            {
+                // LAZYADD(GLOB.default_hotkeys[instance.name], ...) (__HELPERS/_lists.dm:62), expanded inline: a list element takes no ref
+                DmList keys = GLOB.default_hotkeys[instance.name] as DmList;
+                if (!Dm.truthy(keys))
+                    keys = Dm.list();
+                if (Dm.eq(bound_key, UNBOUND_KEY))
+                    Dm.append(ref keys, Dm.list());
+                else
+                    Dm.append(ref keys, Dm.list(bound_key));
+                GLOB.default_hotkeys[instance.name] = keys;
+            }
+        }
+    }
+
+    // tg: code/_globalvars/lists/keybindings.dm:22
+    public static void init_emote_keybinds()
+    {
+        foreach (Type i in Dm.each<Type>(valid_subtypesof(typeof(datum_emote))))
+        {
+            Type faketype = i;
+            if (!Dm.truthy(Dm.initial(faketype, (datum_emote p) => p.key)))
+                continue;
+            datum_keybinding_emote emote_kb = Dm.@new<datum_keybinding_emote>();
+            emote_kb.link_to_emote(faketype);
+            add_keybinding(emote_kb);
+        }
     }
 }

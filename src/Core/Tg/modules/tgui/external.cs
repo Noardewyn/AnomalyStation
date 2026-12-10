@@ -136,10 +136,9 @@ public partial class datum
             return TRUE;
         if (Dm.eq(action, "change_ui_state"))
         {
-            // var/mob/living/user = ui.user
-            // user.client.prefs.write_preference(GLOB.preference_entries[layout_prefs_used], params["new_state"])
-            // GAP(lead, modules/client/preferences.cs): the preferences are not translated; a window's layout choice is not kept.
-            Dm.Deferred("code/modules/tgui/external.dm:107", "ui_act: change_ui_state writes the tgui layout preference (the preferences, M10+)");
+            mob user = ui.user;
+            //write_preferences will make sure it's valid for href exploits.
+            user.client.prefs.write_preference(GLOB.preference_entries[layout_prefs_used] as datum_preference, @params?["new_state"]);
         }
         return null;
     }

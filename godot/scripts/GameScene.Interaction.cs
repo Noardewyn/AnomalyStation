@@ -1911,6 +1911,12 @@ public partial class GameScene
             _session.Keybinding(KeybindingCode.ViewPetCommands, up: true);
         if (_options.Bindings.Has(PlayAction.Scoreboard, key.PhysicalKeycode.ToString()))
             _session.Keybinding(KeybindingCode.Scoreboard, up: true);
+        // D430: tg's up of a datum bound on the Controls page (block movement's release lets the mob move); the emotes have none
+        foreach (TgKeybinding kb in TgKeybindings.All)
+        {
+            if (kb.Category != TgKeybindings.EmoteCategory && _options.Bindings.Has(kb.Action, name))
+                _session.NamedKeybinding(kb.Name, up: true);
+        }
     }
 
     // DV782: the hold-to-free key was let go while a dock grip was dragged: the drag ends (and saves its width) before the mouse goes back to the view

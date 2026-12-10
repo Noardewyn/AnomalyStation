@@ -16,7 +16,7 @@ public enum RadioSpeech : byte
     Off,
 }
 
-public enum PlayAction : byte
+public enum PlayAction : ushort // D430: tg's keybinding datums are actions past the named ones (TgKeybindings.FirstAction)
 {
     MoveForward,
     MoveBack,
@@ -369,11 +369,14 @@ public enum ColorblindMode : byte
 /// </summary>
 public sealed class KeyBindings
 {
+    /// <summary>Every bindable action: the named <see cref="PlayAction"/> members, then tg's keybinding datums the client has no action of its own for (<see cref="TgKeybindings"/>).</summary>
+    public static readonly PlayAction[] AllActions = Enum.GetValues<PlayAction>().Concat(TgKeybindings.Actions).ToArray();
+
     private readonly Dictionary<PlayAction, List<string>> _keys = new();
 
     public KeyBindings()
     {
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
             _keys[action] = new List<string>();
     }
 
@@ -547,6 +550,13 @@ public sealed class KeyBindings
         b.Claim(PlayAction.Flashlight, "L");
         b.Claim(PlayAction.Scoreboard, "K");
         b.Claim(PlayAction.AdminHelp, "F1"); // tg's admin_help; the dev camera mode loses F1 here
+        // D430, DEVIATION(DV1321): tg's datums the client has no action of its own for take tg's keys over the port's own (the target keys take the keypad
+        // from the belt bar, look up L from the flashlight, block movement Alt from push to talk, the admin keys F3 to F10), but the number row, Q and `
+        foreach (TgKeybinding kb in TgKeybindings.All)
+        {
+            if (kb.ClassicKeys.Length > 0)
+                b.Claim(kb.Action, kb.ClassicKeys);
+        }
         return b;
     }
 
@@ -570,7 +580,7 @@ public sealed class KeyBindings
     {
         string[] keys = stock.KeysOf(action).ToArray();
         var losers = new List<PlayAction>();
-        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        foreach (PlayAction other in KeyBindings.AllActions)
         {
             if (other != action && !SharesKeys(action, other) && _keys[other].Any(keys.Contains))
                 losers.Add(other);
@@ -615,7 +625,7 @@ public sealed class KeyBindings
     public PlayAction? LiveActionOf(string key, bool overmind = false)
     {
         PlayAction? other = null;
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (!Live(action) || !_keys[action].Contains(key))
                 continue;
@@ -630,7 +640,7 @@ public sealed class KeyBindings
     /// <summary>Whether <paramref name="key"/> is free for <paramref name="action"/>: no action holds it but those that share keys with it (<see cref="SharesKeys"/>).</summary>
     public bool FreeFor(PlayAction action, string key)
     {
-        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        foreach (PlayAction other in KeyBindings.AllActions)
         {
             if (other != action && !SharesKeys(action, other) && _keys[other].Contains(key))
                 return false;
@@ -659,7 +669,7 @@ public sealed class KeyBindings
     {
         foreach (string key in keys)
         {
-            foreach (PlayAction other in Enum.GetValues<PlayAction>())
+            foreach (PlayAction other in KeyBindings.AllActions)
             {
                 if (other != action && !SharesKeys(action, other))
                     _keys[other].Remove(key);
@@ -677,7 +687,7 @@ public sealed class KeyBindings
         if (!IsValidKeyName(key))
             throw new ArgumentException("not a key name: " + key, nameof(key));
         var displaced = new List<PlayAction>();
-        foreach (PlayAction other in Enum.GetValues<PlayAction>())
+        foreach (PlayAction other in KeyBindings.AllActions)
         {
             if (other != action && !SharesKeys(action, other) && _keys[other].Remove(key))
                 displaced.Add(other);
@@ -703,7 +713,7 @@ public sealed class KeyBindings
     public PlayAction? ActionOf(string key, bool overmind = false)
     {
         PlayAction? other = null;
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (!_keys[action].Contains(key))
                 continue;
@@ -823,6 +833,8 @@ public sealed class KeyBindings
     /// <summary>The snake_case id of an action (the option file's <c>bind.ID</c> and <c>--bind=ID=KEY</c>).</summary>
     public static string IdOf(PlayAction action)
     {
+        if (TgKeybindings.Of(action) is TgKeybinding kb)
+            return "tg_" + kb.Name.Replace(' ', '_'); // D430: a tg datum by its name ("look up": tg_look_up)
         var sb = new StringBuilder();
         string name = action.ToString();
         for (int i = 0; i < name.Length; i++)
@@ -852,7 +864,7 @@ public sealed class KeyBindings
     {
         if (id != null && LegacyIds.TryGetValue(id, out PlayAction legacy))
             return legacy;
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
         {
             if (string.Equals(IdOf(action), id, StringComparison.Ordinal))
                 return action;
@@ -861,7 +873,7 @@ public sealed class KeyBindings
     }
 
     /// <summary>The words for the options panel.</summary>
-    public static string TitleOf(PlayAction action) => action switch
+    public static string TitleOf(PlayAction action) => TgKeybindings.Of(action)?.Title ?? action switch
     {
         PlayAction.MoveForward => "Move forward",
         PlayAction.MoveBack => "Move back",
@@ -962,7 +974,7 @@ public sealed class KeyBindings
     public KeyBindings Clone()
     {
         var copy = new KeyBindings();
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
             copy._keys[action] = new List<string>(_keys[action]);
         return copy;
     }
@@ -1549,7 +1561,7 @@ public sealed class PlayOptions
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
     /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>).
     /// </summary>
-    public const int FileVersion = 9;
+    public const int FileVersion = 10;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1615,6 +1627,8 @@ public sealed class PlayOptions
             UpgradeTo8();
         if (ReadVersion < 9)
             UpgradeTo9();
+        if (ReadVersion < 10)
+            UpgradeTo10();
         ReadVersion = FileVersion;
     }
 
@@ -1630,11 +1644,22 @@ public sealed class PlayOptions
             RestoreBlobKeys(_ss14Keys, KeyBindings.Ss14());
     }
 
-    private static void RestoreBlobKeys(KeyBindings bindings, KeyBindings stock)
+    private static void RestoreBlobKeys(KeyBindings bindings, KeyBindings stock) => RestoreNewKeys(bindings, stock, KeyBindings.IsBlob);
+
+    // the actions a file from before them names none of: each gets back those of its preset's keys that no action it clashes with holds now
+    private static void RestoreNewKeys(KeyBindings bindings, KeyBindings stock, Func<PlayAction, bool> which)
     {
-        PlayAction[] all = Enum.GetValues<PlayAction>();
-        foreach (PlayAction blob in all.Where(KeyBindings.IsBlob))
-            bindings.Set(blob, stock.KeysOf(blob).Where(key => !all.Any(other => other != blob && !KeyBindings.SharesKeys(blob, other) && bindings.Has(other, key))).ToArray());
+        PlayAction[] all = KeyBindings.AllActions;
+        foreach (PlayAction added in all.Where(which))
+            bindings.Set(added, stock.KeysOf(added).Where(key => !all.Any(other => other != added && !KeyBindings.SharesKeys(added, other) && bindings.Has(other, key))).ToArray());
+    }
+
+    // D430: a file from before tg's keybinding datums names none of them; in Classic TG's layout each takes back the tg keys that no other action
+    // holds there now (a key the player gave another action stays that action's)
+    private void UpgradeTo10()
+    {
+        if (_classicKeys != null)
+            RestoreNewKeys(_classicKeys, KeyBindings.ClassicTg(), action => TgKeybindings.Of(action) != null);
     }
 
     // ui-overhaul.md section 15: the scoreboard moves from K to Caps Lock when the file kept the old default and Caps Lock is free, and K then opens
@@ -1809,13 +1834,13 @@ public sealed class PlayOptions
             sb.Append("window_scale.").Append(window.Key).Append('=').Append(window.Value.ToString(c)).Append('\n');
         if (GroupsOpen.Count > 0)
             sb.Append("settings_groups=").Append(string.Join(',', GroupsOpen.OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => (g.Value ? "+" : "-") + g.Key))).Append('\n');
-        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+        foreach (PlayAction action in KeyBindings.AllActions)
             sb.Append("bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _defaultKeys.KeysOf(action))).Append('\n');
         if (_classicKeys != null) // DV720: Classic TG's layout, once it was chosen
-            foreach (PlayAction action in Enum.GetValues<PlayAction>())
+            foreach (PlayAction action in KeyBindings.AllActions)
                 sb.Append("classic_tg_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _classicKeys.KeysOf(action))).Append('\n');
         if (_ss14Keys != null) // DV871: the SS14 faithful layout, once it was chosen
-            foreach (PlayAction action in Enum.GetValues<PlayAction>())
+            foreach (PlayAction action in KeyBindings.AllActions)
                 sb.Append("ss14_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _ss14Keys.KeysOf(action))).Append('\n');
         return sb.ToString();
     }

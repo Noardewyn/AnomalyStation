@@ -15,7 +15,7 @@ public sealed partial class Replicator
     {
         private TableRef _gamePlaneSent;
         private long _gamePlaneId;
-        private EntityAnimation _gamePlaneAnimation; // version 109: the chains of the plane's filters as last sent
+        private EntityAnimation _gamePlaneAnimation; // version 110: the chains of the plane's filters as last sent
 
         private void UpdateGamePlane(Replicator owner, client player, long tick, bool full)
         {
@@ -34,7 +34,7 @@ public sealed partial class Replicator
             {
                 _gamePlaneId = 0;
             }
-            // Version 109: the chains tg's animate() runs on the plane's filters (a drug's hue cycle, its wave's offset), as a screen
+            // Version 110: the chains tg's animate() runs on the plane's filters (a drug's hue cycle, its wave's offset), as a screen
             // object's; a plane with no filters left has none.
             EntityAnimation animation = null;
             bool animated = false;

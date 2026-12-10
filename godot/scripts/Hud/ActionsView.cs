@@ -342,6 +342,16 @@ public partial class ActionsView : Control
             DrawStringOutline(font, new Vector2(cell.Left + inset, cell.Bottom - inset), count, HorizontalAlignment.Left, -1, size, Math.Max(1, (int)Math.Round(3 * _unit)), Colors.Black);
             DrawString(font, new Vector2(cell.Left + inset, cell.Bottom - inset), count, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
         }
+        if (picture && _replica != null && _replica.Screen.TryGetValue(button, out ScreenEntry keyed) && ActionsMenu.KeyOf(_replica, keyed.Appearance) is string boundKey)
+        {
+            // tg's update_keybind_maptext: the key bound through the key-combo window, right-aligned at the button's top
+            int size = FontPx(UiTokens.SwapCapFont, _unit);
+            float inset = MathF.Round(UiTokens.SwapCapInset * _unit);
+            var at = new Vector2(cell.Left + inset, cell.Top + inset + size);
+            float width = cell.Width - 2 * inset;
+            DrawStringOutline(font, at, boundKey, HorizontalAlignment.Right, width, size, Math.Max(1, (int)Math.Round(3 * _unit)), Colors.Black);
+            DrawString(font, at, boundKey, HorizontalAlignment.Right, width, size, ChatLines.Rgba(UiTokens.LocalText));
+        }
     }
 
     // A cooldown: a dark wheel over the square from twelve o'clock, clockwise over the share still to run, so it shrinks as the cooldown runs down

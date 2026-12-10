@@ -542,6 +542,16 @@ public static class Limits
     /// <summary>Version 39: the most bytes of an <see cref="ActionKind.Emote"/>'s key (tg's keys are short words: "scratchhead").</summary>
     public const int MaxEmoteKeyBytes = 32;
 
+    /// <summary>Version 109: the most bytes of an <see cref="ActionKind.NamedKeybinding"/>'s name (tg's are short: "target_body_chest", "toggle_buildmode_self").</summary>
+    public const int MaxKeybindingNameBytes = 32;
+
+    /// <summary>Version 109: the most bytes of an <see cref="ActionKind.KeyCombo"/>'s key: tg's key (at most <c>MAX_KEYPRESS_COMMANDLENGTH</c>, 16) after
+    /// "AltCtrlShift".</summary>
+    public const int MaxKeyComboBytes = 32;
+
+    /// <summary>Version 109: the most bytes of a <see cref="UiWindowMessage.Layout"/> (tg's layouts are "grid" and "list").</summary>
+    public const int MaxUiLayoutBytes = 16;
+
     /// <summary>Version 38: the largest <see cref="SayModalMessage"/>.</summary>
     public const int MaxSayModalBytes = 1 + 1 + 3 + 1;
 

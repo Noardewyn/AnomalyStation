@@ -2,7 +2,7 @@ namespace Anomaly.Protocol;
 
 // Version 29 (the eye blur, MessagesV29.cs, protocol.md section 38): the private block's game plane.
 //   flags bit 6: [tableref appearance] (a varuint (index << 1) | private, 0 for none)
-//   version 109: then [varuint reference tick R] [animation] (Codec.V9.cs: the chains of the plane's filters, their start ticks counted
+//   version 110: then [varuint reference tick R] [animation] (Codec.V9.cs: the chains of the plane's filters, their start ticks counted
 //   back from R, the latest of them; 0 tracks for none)
 
 public static partial class Codec

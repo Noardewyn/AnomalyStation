@@ -250,4 +250,7 @@ public sealed class UiWindowMessage
 
     /// <summary>tg's <c>static_data</c> (ui_static_data), an object, or null when the update has none.</summary>
     public UiValue StaticData { get; set; }
+
+    /// <summary>Version 109: tg's <c>config.interface.layout</c>, the player's layout preference for the window ("grid" or "list"), or null.</summary>
+    public string Layout { get; set; }
 }

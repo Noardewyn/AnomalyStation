@@ -9,10 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only /datum/keybinding/living (with can_use) and the rest, toggle_combat_mode, toggle_move_intent and
-// toggle_move_intent_alternative bindings translated (M2 P1: the client's actions, scope 2f); resist (M4b slice 3: stop,
-// drop and roll); give (M9 slice F: the offering); the other living bindings (look up and down, ...) come with their mechanics; the throw mode
-// bindings are M4a P2's (below).
+// The whole file.
 
 // tg: code/datums/keybinding/living.dm:1
 [DmPath("/datum/keybinding/living")]
@@ -302,3 +299,98 @@ public partial class datum_keybinding_living_give : datum_keybinding_living
     }
 }
 
+// tg: code/datums/keybinding/living.dm:40
+public partial class datum_keybinding_living_look_up : datum_keybinding_living
+{
+    // tg: code/datums/keybinding/living.dm:40
+    public override async DmTask<object> down(client user = null, turf target = null, object mousepos_x = null, object mousepos_y = null)
+    {
+        object dot = await base.down(user, target, mousepos_x, mousepos_y);
+        if (Dm.truthy(dot))
+            return dot;
+        mob_living L = user.mob as mob_living;
+        await L.look_up();
+        return TRUE;
+    }
+
+    // tg: code/datums/keybinding/living.dm:48
+    public override async DmTask<object> up(client user = null, turf target = null)
+    {
+        object dot = await base.up(user, target);
+        mob_living L = user.mob as mob_living;
+        await L.end_look();
+        return TRUE;
+    }
+}
+
+// tg: code/datums/keybinding/living.dm:61
+public partial class datum_keybinding_living_look_down : datum_keybinding_living
+{
+    // tg: code/datums/keybinding/living.dm:61
+    public override async DmTask<object> down(client user = null, turf target = null, object mousepos_x = null, object mousepos_y = null)
+    {
+        object dot = await base.down(user, target, mousepos_x, mousepos_y);
+        if (Dm.truthy(dot))
+            return dot;
+        mob_living L = user.mob as mob_living;
+        await L.look_down();
+        return TRUE;
+    }
+
+    // tg: code/datums/keybinding/living.dm:69
+    public override async DmTask<object> up(client user = null, turf target = null)
+    {
+        object dot = await base.up(user, target);
+        mob_living L = user.mob as mob_living;
+        await L.end_look();
+        return TRUE;
+    }
+}
+
+// tg: code/datums/keybinding/living.dm:112
+public partial class datum_keybinding_living_enable_combat_mode : datum_keybinding_living
+{
+    // tg: code/datums/keybinding/living.dm:112
+    public override async DmTask<object> down(client user = null, turf target = null, object mousepos_x = null, object mousepos_y = null)
+    {
+        object dot = await base.down(user, target, mousepos_x, mousepos_y);
+        if (Dm.truthy(dot))
+            return dot;
+        mob_living user_mob = user.mob as mob_living;
+        user_mob.set_combat_mode(TRUE, silent: FALSE);
+        return dot;
+    }
+}
+
+// tg: code/datums/keybinding/living.dm:126
+public partial class datum_keybinding_living_disable_combat_mode : datum_keybinding_living
+{
+    // tg: code/datums/keybinding/living.dm:126
+    public override async DmTask<object> down(client user = null, turf target = null, object mousepos_x = null, object mousepos_y = null)
+    {
+        object dot = await base.down(user, target, mousepos_x, mousepos_y);
+        if (Dm.truthy(dot))
+            return dot;
+        mob_living user_mob = user.mob as mob_living;
+        user_mob.set_combat_mode(FALSE, silent: FALSE);
+        return dot;
+    }
+}
+
+// tg: code/datums/keybinding/living.dm:253
+public partial class datum_keybinding_living_cancel_interactions : datum_keybinding_living
+{
+    // tg: code/datums/keybinding/living.dm:253
+    public override async DmTask<object> down(client user = null, turf target = null, object mousepos_x = null, object mousepos_y = null)
+    {
+        object dot = await base.down(user, target, mousepos_x, mousepos_y);
+        if (Dm.truthy(dot))
+            return dot;
+        mob_living mob_user = user.mob as mob_living;
+        if (!Dm.truthy(LAZYLEN(mob_user.do_afters)) || HAS_TRAIT(mob_user, TRAIT_INCAPACITATED))
+            return dot;
+        // this is currently the best way to stop all ongoing doafters
+        await mob_user.incapacitate(0.1f * SECONDS, ignore_canstun: TRUE);
+        return dot;
+    }
+}

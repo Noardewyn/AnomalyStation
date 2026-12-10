@@ -46,6 +46,9 @@ public partial class datum_controller_subsystem_verbs : datum_controller_subsyst
         foreach (Type verb_type in Dm.each_cast<Type>(subtypesof(typeof(datum_verb_metadata))))
         {
             var meta = Dm.@new(verb_type) as datum_verb_metadata;
+            // the VERB_ARG statics of the verb's body, which BYOND runs once at world start (this proc may run more than once)
+            if (GLOB.____pending_verb_args[meta.body_path] == null)
+                meta.register_args();
             var pending = GLOB.____pending_verb_args[meta.body_path] as DmList;
             if (Dm.truthy(pending))
                 meta.arguments = pending;

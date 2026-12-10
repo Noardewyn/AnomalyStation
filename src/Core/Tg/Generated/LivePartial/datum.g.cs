@@ -362,33 +362,3 @@ public partial class datum_parsed_map
         return default;
     }
 }
-
-// tg: code/modules/photography/_pictures.dm:2
-public partial class datum_picture
-{
-    // tg: code/modules/photography/_pictures.dm:172
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual void log_to_file()
-    {
-        Dm.Deferred("code/modules/photography/_pictures.dm:172", "log_to_file: the pictures' log on the disk (the picture has no image) (M10+)");
-    }
-
-    // tg: code/modules/photography/_pictures.dm:70
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object serialize_list(DmList options = null, DmList semvers = null)
-    {
-        Dm.Deferred("code/modules/photography/_pictures.dm:70", "serialize_list: the pictures kept between rounds (persistence, M10+) (M10+)");
-        return default;
-    }
-
-    // tg: code/modules/photography/_pictures.dm:85
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object deserialize_list(object json = null, DmList options = null)
-    {
-        Dm.Deferred("code/modules/photography/_pictures.dm:85", "deserialize_list: the pictures kept between rounds (persistence, M10+) (M10+)");
-        return default;
-    }
-}

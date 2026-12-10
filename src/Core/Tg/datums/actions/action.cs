@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M4c slice 3 (D146: action buttons move from M9 into M4c): the whole file. The key-combo input window of
-// begin_creating_bind (tgui_input_keycombo) is a deferred leaf (tgui, M9). The var block is generated.
+// M4c slice 3 (D146: action buttons move from M9 into M4c): the whole file. The var block is generated.
 
 /**
  * # Action system
@@ -540,9 +539,7 @@ public partial class datum_action : datum
             await update_button_status(current_button);
             return;
         }
-        // full_key = tgui_input_keycombo(user, "Please bind a key for this action.") (:449): the key-combo input window is
-        // tgui (M9); full_key stays null, as when the player closes the window.
-        Dm.Deferred("code/datums/actions/action.dm:449", "begin_creating_bind: tgui_input_keycombo, the key-combo input window (tgui, M10+)");
+        full_key = await tgui_input_keycombo(user, I18n.T("Please bind a key for this action."));
         await update_button_status(current_button);
     }
 

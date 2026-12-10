@@ -3413,9 +3413,9 @@ public partial class obj_item_clothing_suit_wizrobe_durathread_necro : obj_item_
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:280
-[DmPath("/obj/item/clothing/suit/wizrobe/paper"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_wizrobe_paper : obj_item_clothing_suit_wizrobe
+// tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:280 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/wizrobe/paper")]
+public partial class obj_item_clothing_suit_wizrobe_paper
 {
     public float summoning_cooldown = 0; // tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:284
 

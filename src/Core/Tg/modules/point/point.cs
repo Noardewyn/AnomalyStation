@@ -158,7 +158,7 @@ public partial class mob : atom_movable
     public virtual async DmTask<object> __gvb_pointed(DmList structured_args = null)
     {
         // VERB_ARG_TYPED(A, VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_TURF, VERB_ARG_SOURCE_VIEW, /atom) (__DEFINES/verb.dm:183):
-        // the static registration of the argument for the verb panel is left out (rules 10.6, 7.10)
+        // its static registration is the metadata's register_args (the end of this file)
         atom A = structured_args?["A"] as atom;
 
         if (A == null || A is obj_effect_temp_visual_point || isarea(A))
@@ -171,12 +171,12 @@ public partial class mob : atom_movable
     }
 
     // tg: code/modules/point/point.dm:107  the verb /mob/verb/pointed(atom/__context_target), as examinate (mob.cs): the context
-    // target's call of the body; the verb typed in the command bar with its argument chosen by the verb manager is M9's.
+    // target's call of the body; typed without a target, the verb hands itself to SSverbs, which asks for A.
     public virtual async DmTask<object> pointed(atom __context_target = null, params object[] __extra)
     {
         if (!Dm.truthy(__context_target))
         {
-            Dm.NotTranslated("code/modules/point/point.dm:107", "pointed: the verb without a context target (the verb manager, M10+)");
+            Waiting.Detach(SSverbs.invoke_verb(this, "/mob/verb/pointed", Dm.list(), usr));
             return null;
         }
         return await __gvb_pointed(Dm.list(Dm.kv("A", __context_target)));
@@ -243,5 +243,15 @@ public partial class mob_living : mob
         log_message(Dm.text("points at []", pointing_at), LOG_EMOTE);
         visible_message(span_infoplain(I18n.T("[] points at [].", span_name(Dm.text("[]", this)), pointing_at)), span_notice(I18n.T("You point at [].", pointing_at)));
         return null;
+    }
+}
+
+// tg: code/modules/point/point.dm:110  the Point To verb body's VERB_ARG_TYPED(A, VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_TURF,
+// VERB_ARG_SOURCE_VIEW, /atom): its var/static ____reg_A (__DEFINES/verb.dm:183)
+public partial class datum_verb_metadata_mob_pointed : datum_verb_metadata_mob
+{
+    public override void register_args()
+    {
+        ____register_verb_arg(typeof(mob), "/mob/proc/__gvb_pointed", "A", VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_TURF, typeof(atom), VERB_ARG_SOURCE_VIEW);
     }
 }

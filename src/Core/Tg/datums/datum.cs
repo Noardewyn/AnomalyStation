@@ -233,8 +233,13 @@ public partial class datum
     [ShouldCallParent]
     public virtual object serialize_list(DmList options = null, DmList semvers = null)
     {
-        Dm.NotTranslated("code/datums/datum.dm:217", "serialize_list: datum serialization has no M0 consumer");
-        return default;
+        DmList dot = Dm.list();
+        dot["tag"] = tag;
+
+        // SET_SERIALIZATION_SEMVER(semvers, "1.0.0") (__HELPERS/logging/_logging.dm:13)
+        if (semvers != null)
+            semvers[type] = "1.0.0";
+        return dot;
     }
 
     ///Accepts a LIST from deserialize_datum. Should return whether or not the deserialization was successful.
@@ -242,24 +247,30 @@ public partial class datum
     [ShouldCallParent]
     public virtual object deserialize_list(object json = null, DmList options = null)
     {
-        Dm.NotTranslated("code/datums/datum.dm:227", "deserialize_list: datum serialization has no M0 consumer");
-        return default;
+        return TRUE;
     }
 
     ///Serializes into JSON. Does not encode type.
     // tg: code/datums/datum.dm:232
     public virtual object serialize_json(DmList options = null)
     {
-        Dm.NotTranslated("code/datums/datum.dm:232", "serialize_json: datum serialization has no M0 consumer");
-        return default;
+        object dot = serialize_list(options, Dm.list());
+        if (!Dm.islist(dot))
+            dot = null;
+        else
+            dot = Dm.json_encode(dot);
+        return dot;
     }
 
     ///Deserializes from JSON. Does not parse type.
     // tg: code/datums/datum.dm:240
-    public virtual object deserialize_json(DmList input = null, DmList options = null)
+    public virtual object deserialize_json(object input = null, DmList options = null)
     {
-        Dm.NotTranslated("code/datums/datum.dm:240", "deserialize_json: datum serialization has no M0 consumer");
-        return default;
+        var jsonlist = Dm.json_decode(input) as DmList;
+        object dot = deserialize_list(jsonlist);
+        if (!istype(dot, typeof(datum)))
+            dot = null;
+        return dot;
     }
 
     ///Generate a tag for this /datum, if it implements one

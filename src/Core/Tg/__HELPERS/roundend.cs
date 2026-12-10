@@ -10,10 +10,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice H): the round's end (declare_completion), the round-end feedback's counts, the survivor and personal reports and
-// their display (DV192: in chat, the port's client has no browser window), standard_reboot. Syndicate A1 (D316): the antagonists' data
+// their display in the report's browser window, its action button and its files (the player's and the server's last report), standard_reboot. Syndicate A1 (D316): the antagonists' data
 // and report (gather_antag_data, antag_report, cmp_antag_category, printplayer, printplayerlist, printobjectives), the antagonist HUD for
 // all and the antagonists in the game log at the round's end, build_roundend_report as far as its antagonists. Not here: the nuke disk
-// (N1), the newscaster, the report button and the report files (the statistics and the logs: not ported). The achievements: the
+// (N1), the newscaster, the round's statistics. The achievements: the
 // speed round, the hardcore random score and its report, the service awards and the achievements' report. The AI laws' report came
 // with silicons SI5; the economic summary (market_report) with gaps P4d, its
 // restaurant venues' lines with the restaurant; the station goals' report (goal_report) with gaps R1; the end credits' roll and
@@ -26,6 +26,9 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
     private const string POPCOUNT_SURVIVORS = "survivors"; //Not dead at roundend
     private const string POPCOUNT_ESCAPEES = "escapees"; //Not dead and on centcom/shuttles marked as escaped
     private const string POPCOUNT_SHUTTLE_ESCAPEES = "shuttle_escapees"; //Emergency shuttle only.
+    // tg: code/__HELPERS/roundend.dm:4  #define PERSONAL_LAST_ROUND, SERVER_LAST_ROUND (show_roundend_report's report types, the OOC verbs')
+    public const string PERSONAL_LAST_ROUND = "personal last round";
+    public const string SERVER_LAST_ROUND = "server last round";
 
     // #define PERCENT(val) (round((val)*100, 0.1)) (__DEFINES/maths.dm)
     private static float PERCENT(float val) => (float)Math.Round(val * 100 / 0.1, MidpointRounding.AwayFromZero) * 0.1f;
@@ -219,7 +222,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         }
 
         DmList popcount = gather_roundend_feedback();
-        display_report(popcount);
+        await display_report(popcount);
 
         CHECK_TICK();
 
@@ -273,7 +276,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         await SSdbcore.SetRoundEnd();
 
         //Collects persistence features
-        SSpersistence.collect_data();
+        await SSpersistence.collect_data();
         SSpersistent_paintings.save_paintings();
         // tg: :292-296  SSblackbox.Seal and the TGS round-end event (not ported)
 
@@ -650,14 +653,59 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         return result.Join("");
     }
 
-    // tg: code/__HELPERS/roundend.dm:401
-    public virtual void show_roundend_report(client C = null, object report_type = null)
+    // tg: code/__HELPERS/roundend.dm:385
+    /**
+     * Log the round-end report as an HTML file
+     *
+     * Composits the roundend report, and saves it in two locations.
+     * The report is first saved along with the round's logs
+     * Then, the report is copied to a fixed directory specifically for
+     * housing the server's last roundend report. In this location,
+     * the file will be overwritten at the end of each shift.
+     */
+    public virtual void log_roundend_report()
     {
-        // DEVIATION(DV192): the report in the player's chat as a boxed message. tg opens it in a browser window ("roundend", 800 x 600,
-        // with roundend.css), and keeps the player's and the server's last reports in files for the report button's "last round";
-        // the port's client has no browser window and the files are the logs (not ported).
-        object content = Dm.list(personal_report(C), GLOB.common_report).Join("");
-        to_chat(C, Dm.text("<div class='boxed_message'>[]</div>", content));
+        DmFileRef roundend_file = Dm.file(Dm.text("[]/round_end_data.html", GLOB.log_directory));
+        DmList parts = Dm.list();
+        Dm.append(ref parts, "<div class='panel stationborder'>");
+        Dm.append(ref parts, GLOB.survivor_report);
+        Dm.append(ref parts, "</div>");
+        Dm.append(ref parts, GLOB.common_report);
+        string content = parts.Join("");
+        //Log the rendered HTML in the round log directory
+        Dm.fdel(roundend_file);
+        Dm.output_to(roundend_file, content); // WRITE_FILE
+        //Place a copy in the root folder, to be overwritten each round.
+        roundend_file = Dm.file("data/server_last_roundend_report.html");
+        Dm.fdel(roundend_file);
+        Dm.output_to(roundend_file, content); // WRITE_FILE
+    }
+
+    // tg: code/__HELPERS/roundend.dm:401
+    public virtual async DmTask show_roundend_report(client C = null, object report_type = null)
+    {
+        datum_browser roundend_report = Dm.@new<datum_browser>(C, "roundend");
+        roundend_report.width = 800;
+        roundend_report.height = 600;
+        object content;
+        object filename = C.roundend_report_file();
+        if (Dm.eq(report_type, PERSONAL_LAST_ROUND)) //Look at this player's last round
+            content = Dm.file2text(filename);
+        else if (Dm.eq(report_type, SERVER_LAST_ROUND)) //Look at the last round that this server has seen
+            content = Dm.file2text("data/server_last_roundend_report.html");
+        else //report_type is null, so make a new report based on the current round and show that to the player
+        {
+            DmList report_parts = Dm.list(personal_report(C), GLOB.common_report);
+            content = report_parts.Join("");
+            Dm.fdel(filename);
+            Dm.text2file(content, filename);
+        }
+
+        roundend_report.set_content(content);
+        // tg: :418-420  stylesheets = list(), add_stylesheet("roundend", roundend.css), add_stylesheet("font-awesome", ...): the asset
+        // cache's stylesheets are not translated (browser.cs); the client draws the page's text classes in the chat's styles
+        roundend_report.open(FALSE);
+        await DmTask.CompletedTask;
     }
 
     // tg: code/__HELPERS/roundend.dm:423
@@ -706,17 +754,26 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
     }
 
     // tg: code/__HELPERS/roundend.dm:450
-    public virtual void display_report(DmList popcount = null)
+    public virtual async DmTask display_report(object popcount = null)
     {
         GLOB.common_report = build_roundend_report();
-        GLOB.survivor_report = survivor_report(popcount);
-        // tg: :453  log_roundend_report(): the report's files (the logs, not ported)
+        GLOB.survivor_report = survivor_report(popcount as DmList);
+        log_roundend_report();
         foreach (client C in Dm.each<client>(GLOB.clients))
         {
-            show_roundend_report(C);
-            // tg: :456  give_show_report_button(C): the action button that opens the report again (the browser window, DV192)
+            await show_roundend_report(C);
+            await give_show_report_button(C);
             CHECK_TICK();
         }
+    }
+
+    // tg: code/__HELPERS/roundend.dm:672
+    public virtual async DmTask give_show_report_button(client C = null)
+    {
+        datum_action_report R = Dm.@new<datum_action_report>();
+        Dm.append(ref C.persistent_client.player_actions, R);
+        await R.Grant(C.mob);
+        to_chat(C, span_infoplain(I18n.T("<a href='byond://?src=[];report=1'>Show roundend report again</a>", REF(R))));
     }
 }
 
@@ -788,4 +845,44 @@ public sealed partial class TgState
 {
     // tg: code/__HELPERS/roundend.dm:519  market_report's var/static/list/typecache_bank (a proc static, rules 10.6)
     internal DmList datum_controller_subsystem_ticker__market_report__typecache_bank;
+}
+
+public partial class client
+{
+    // tg: code/__HELPERS/roundend.dm:373
+    public virtual object roundend_report_file() => Dm.text("data/roundend_reports/[].html", ckey);
+}
+
+// tg: code/__HELPERS/roundend.dm:678
+public partial class datum_action_report : datum_action
+{
+    // tg: code/__HELPERS/roundend.dm:683
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (Dm.truthy(GLOB.common_report) && Dm.eq(SSticker.current_state, GAME_STATE_FINISHED))
+            await SSticker.show_roundend_report(owner.client);
+        return dot;
+    }
+
+    // tg: code/__HELPERS/roundend.dm:690
+    public override async DmTask<object> IsAvailable(float? feedback = null)
+    {
+        return TRUE;
+    }
+
+    // tg: code/__HELPERS/roundend.dm:693
+    public override async DmTask<object> Topic(object href = null, DmList href_list = null)
+    {
+        if (usr != owner)
+            return null;
+        if (Dm.truthy(href_list["report"]))
+        {
+            await Trigger();
+            return null;
+        }
+        return null;
+    }
 }

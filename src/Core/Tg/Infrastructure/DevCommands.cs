@@ -797,6 +797,26 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>quirk WHO TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with the quirk picked: a quirk WHO has is removed
+    /// (<c>remove_quirk</c>), any other added (<c>add_quirk</c>, with WHO's client as its source, so a quirk that reads the character's
+    /// preferences reads them).
+    /// </summary>
+    public static string Quirk(mob_living target, string typePath)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        Type type = DmTypes.FromPath(typePath);
+        if (type == null || !typeof(datum_quirk).IsAssignableFrom(type))
+            return Inv($"quirk: {typePath} is no /datum/quirk type of tg's");
+        if (Dm.truthy(target.has_quirk(type)))
+        {
+            target.remove_quirk(type);
+            return Inv($"{Label(target)}: {typePath} removed");
+        }
+        Waiting.Detach(target.add_quirk(type)); // an item quirk's give may sleep (the item's equip): the quirk is held before that
+        return Inv($"{Label(target)}: {typePath} {(Dm.truthy(target.has_quirk(type)) ? "added" : "refused by tg")}");
+    }
+
+    /// <summary>
     /// Silicons SI2 (D326): <c>robotize WHO</c> is tg's admin "Make Cyborg" (admin/verbs/debug.dm:16): a silicon is refused ("They are already a
     /// cyborg."), anyone else is turned into a cyborg by <c>Robotize</c> (INVOKE_ASYNC), who then picks a model with the module button.
     /// </summary>

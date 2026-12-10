@@ -306,6 +306,10 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     // Gaps R2: the old world's tg FUTURE_STATION_TRAITS_FILE between a reboot and the next world (BYOND's data folder outlives a reboot).
     private string _futureStationTraits;
     private string _forcedNukies; // DV704: the forcenukies flag file over the reboot
+    // tg's round-end reports (roundend.dm:373, :397) live in BYOND's data folder, which outlives the reboot: the players' last reports
+    // are one folder every world mounts, the server's last report goes over each reboot as the station traits do
+    private readonly DmMemoryFiles _roundendReports = new();
+    private string _serverLastRoundendReport;
 
     private World CreateWorld()
     {
@@ -325,8 +329,9 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             state.Files = new DmMountedFiles(state.Files, "config/jukebox_music/", JukeboxFolder());
             if (_config.NpcSavesFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/npc_saves/", new DmDirectoryFiles(_config.NpcSavesFolder));
+            // what a round keeps for the next ones (D381): tg's persistence files under data/ are the persistence folder's
             if (_config.PersistenceSavesFolder != null)
-                state.Files = new DmMountedFiles(state.Files, "data/persistence/", new DmDirectoryFiles(_config.PersistenceSavesFolder));
+                state.Files = new PersistenceFiles(state.Files, new DmDirectoryFiles(_config.PersistenceSavesFolder));
             // tg's round logs (world/SetupLogs names data/logs/DATE/round-N); TgConfigText turns tg's logging flags on with it
             if (_logsFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/logs/", new RoundLogFiles(new DmDirectoryFiles(_logsFolder),
@@ -346,6 +351,10 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             if (_forcedNukies != null)
                 state.Files.WriteText(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE, _forcedNukies);
             _forcedNukies = null;
+            state.Files = new DmMountedFiles(state.Files, "data/roundend_reports/", _roundendReports);
+            if (_serverLastRoundendReport != null)
+                state.Files.WriteText(ServerLastRoundendReportFile, _serverLastRoundendReport);
+            _serverLastRoundendReport = null;
             // tg's strings (M2 F1): the name and word lists that world start reads with world.file2list (names.dm,
             // languages.dm), from the tgstation clone (TgStrings.Locate, as the icons tool finds it). Without them a crew
             // member keeps tg's "Unknown" (CrewStandIn.Name).
@@ -450,6 +459,8 @@ public sealed partial class ServerHost : IClientHost, IDisposable
 
     private string _changelogText;
     private (string Name, string Text)[] _tgConfigFiles;
+    private const string ServerLastRoundendReportFile = "data/server_last_roundend_report.html"; // roundend.dm:397
+
     private static readonly string[] TgConfigFiles = { "dynamic.toml", "silicon_laws.txt" };
 
     // M10x slice H (DV200): the port's changelog, CHANGELOG.md (found as the model catalog is), for tg's changelog window and its
@@ -488,7 +499,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     /// file) and <c>ALLOW_VOTE_RESTART</c> (config.txt:117, likewise). Silicons SI4 (D326): <c>ALLOW_AI</c> (:171, the AI job) and
     /// <c>ALLOW_AI_MULTICAM</c> (:174, the AI's multicamera mode), as tgstation ships them. Gaps R5: <c>COMMENDATION_PERCENT_POLL 0.05</c>
     /// (game_options.txt:24, the end-of-round commendations), as tgstation ships it. Gaps SP1 (D338): <c>ROUNDSTART_RACES</c> (:365-377) of the
-    /// roundstart species that are ported, the human, the felinid and the lizard.
+    /// roundstart species that are ported, the human, the felinid and the lizard. <c>ROUNDSTART_TRAITS</c> (:484): the characters' quirks.
     /// </summary>
     /// <summary>Gaps R6 (D332): the wall clock as <c>world.realtime</c> counts it, whole deciseconds since 2000-01-01 00:00 UTC (DV3).</summary>
     public static double RealDateNow()
@@ -530,6 +541,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + "EMERGENCY_SHUTTLE_AUTOCALL_THRESHOLD 0.2\nALLOW_VOTE_RESTART\n" // the owner (2026-11-08): tg's crew-death shuttle call at its suggested 20% (game_options.txt:480) and players' restart votes (config.txt:117)
             + "EMOJIS\n" // :emoji: words become tg's emoji pictures in OOC, dead chat and PDA messages, as tgstation ships it (game_options.txt:20)
             + "COMMENDATION_PERCENT_POLL 0.05\n" // gaps R5: the end-of-round commendations' poll, as tgstation ships it (game_options.txt:24)
+            + "ROUNDSTART_TRAITS\n" // the quirks picked on the Quirks page given at the round start and the late join, as tgstation ships it (game_options.txt:484)
             + RoundstartRaces(config)
             + (config.StationTraits ? "" : "FORBID_STATION_TRAITS\n") // gaps R2: tg's station traits only when the config turns them on (game_options.txt:158)
             + (config.RealDate || config.RealtimeStart != 0d ? "ALLOW_HOLIDAYS\n" : "") // gaps R6 (D332): tg's holidays with the real date (config.txt:260)
@@ -540,7 +552,14 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : "") // M10x slice G6: tg's admin help relay
             + (config.YtDlp != null ? "INVOKE_YOUTUBEDL yt-dlp\n" + TgInternetRequestText : "") // DV1070: Play Internet Sound and the players' requests exist only with a yt-dlp
             + string.Concat(config.TgConfig.Select(line => line + "\n")) // the playtime tracking and the VPN check: tg's own entries of the same name
-            + (config.RoundLogsEnabled ? TgLoggingText : "");
+            + (config.RoundLogsEnabled ? TgLoggingText : "")
+            + (config.PersistenceSavesFolder != null ? TgPictureLoggingText : "");
+
+    /// <summary>
+    /// tg's picture logging, as tgstation ships it (logging.txt:60, config.txt:86): a camera's photos are written to data/picture_logs/,
+    /// where the picture frames and albums kept between rounds find them. Only with a persistence folder, which keeps them.
+    /// </summary>
+    public const string TgPictureLoggingText = "LOG_PICTURES\nPICTURE_LOGGING_CAMERA\n";
 
     /// <summary>tg's players' internet sound requests with the sites tg's config.txt allows (config.txt:233, :238; its youtube pattern's <c>?</c> is escaped, as it matches no watch address otherwise): they come with a yt-dlp that can play them.</summary>
     public const string TgInternetRequestText = "REQUEST_INTERNET_SOUND\nREQUEST_INTERNET_ALLOWED youtube\\.com\\/watch\\?v=,youtu\\.be\\/,soundcloud\\.com\\/,bandcamp\\.com\\/track\\/\nLOG_INTERNET_REQUEST\n";

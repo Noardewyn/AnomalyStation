@@ -134,6 +134,14 @@ public static class PhotoSeam
         picture.picture_image = Dm.icon(Dm.resource(path));
         picture.picture_icon = null;
         picture.regenerate_small_icon();
+        // DV1171: a camera's picture is logged when its image comes, so a frame or an album that keeps it between rounds can find it
+        bool logged = false;
+        if (picture.dm_log_when_developed)
+        {
+            picture.dm_log_when_developed = false;
+            picture.log_to_file();
+            logged = Dm.truthy(picture.id);
+        }
         datum_computer_file_image.dm_picture_developed(picture); // the NtOS image files made from it before it came (DV843)
         foreach (obj_item_photo photo in Dm.each<obj_item_photo>())
         {
@@ -143,6 +151,11 @@ public static class PhotoSeam
             // a frame draws its photo as an overlay, a copy of the photo's look when it was framed
             if (photo.loc is obj_structure_sign_picture_frame or obj_item_wallframe_picture)
                 (photo.loc as atom).update_appearance();
+            // DV1171: a photo framed or put in an album before its image came is saved again, now with its id
+            if (logged && photo.loc is obj_structure_sign_picture_frame frame && frame.framed == photo)
+                frame.set_and_save_framed(photo);
+            if (logged && photo.loc is obj_item_storage_photo_album album && album.persistence_id != null)
+                (album.atom_storage as datum_storage_photo_album)?.save_everything();
         }
         return null;
     }

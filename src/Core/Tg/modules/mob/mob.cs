@@ -799,7 +799,7 @@ public partial class mob : atom_movable
     public virtual void __gvb_examinate(DmList structured_args = null)
     {
         // VERB_ARG_TYPED(examinify, VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_TURF, VERB_ARG_SOURCE_VIEW, /atom)
-        // (__DEFINES/verb.dm:183): the static registration of the argument for the verb panel is left out (rules 10.6, 7.10)
+        // (__DEFINES/verb.dm:183): its static registration is the metadata's register_args (the end of this file)
         atom examinify = structured_args?["examinify"] as atom;
 
         // DEFAULT_QUEUE_OR_CALL_VERB(VERB_CALLBACK(src, PROC_REF(run_examinate), examinify)) (__DEFINES/verb_manager.dm:32,
@@ -2350,11 +2350,20 @@ public partial class mob : atom_movable
     {
         if (!Dm.truthy(__context_target))
         {
-            // else INVOKE_ASYNC(SSverbs, invoke_verb, src, /mob/verb/examinate, args, usr): the verb typed in the command bar
-            // with its argument chosen by the verb manager (M9)
-            Dm.NotTranslated("code/modules/mob/mob.dm:551", "examinate: the verb without a context target (the verb manager, M10+)");
+            // the verb typed without a target: SSverbs asks for examinify among what the player sees
+            Waiting.Detach(SSverbs.invoke_verb(this, "/mob/verb/examinate", Dm.list(), usr));
             return;
         }
         __gvb_examinate(Dm.list(Dm.kv("examinify", __context_target)));
+    }
+}
+
+// tg: code/modules/mob/mob.dm:552  the Examine verb body's VERB_ARG_TYPED(examinify, VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_TURF,
+// VERB_ARG_SOURCE_VIEW, /atom): its var/static ____reg_examinify (__DEFINES/verb.dm:183)
+public partial class datum_verb_metadata_mob_examinate : datum_verb_metadata_mob
+{
+    public override void register_args()
+    {
+        ____register_verb_arg(typeof(mob), "/mob/proc/__gvb_examinate", "examinify", VERB_ARG_TYPE_MOB | VERB_ARG_TYPE_OBJ | VERB_ARG_TYPE_TURF, typeof(atom), VERB_ARG_SOURCE_VIEW);
     }
 }

@@ -1,6 +1,7 @@
 // Engine ("BYOND builtin") part of tg's /atom/movable (docs/ai/translation-rules.md 1.1; docs/ai/specs/object-model.md
 // section 2). Not translated from a tg file: BYOND declares /atom/movable and its builtin vars; tg's own vars and procs
 // are in game/atoms_movable.cs and the other mirror files.
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
@@ -24,6 +25,22 @@ public partial class atom_movable : atom
 
     // tg's overrides of /atom/movable's defaults, implemented in game/atoms_movable.cs (rules 10.2, "Builtin types").
     private partial void dm_tg_vars();
+
+    private DmList _verbs;
+
+    /// <summary>
+    /// BYOND <c>verbs</c> of an obj or a mob: its verbs by their verb paths, starting with those its type declares, and those tg adds and
+    /// removes at run time (add_verb, remove_verb, SSverbs' assign_verb; an obj's <c>verbs -= </c>). Made on first use, as few things
+    /// ever change theirs (a revolver without a cylinder drops Spin Chamber, a mob without pull force drops Pull); until then the
+    /// type's are read.
+    /// </summary>
+    public DmList verbs => _verbs ??= Dm.list(VerbPaths.Declared(GetType()).ToArray<object>());
+
+    /// <summary><see cref="verbs"/> if it was made, null while the thing has its type's verbs.</summary>
+    public DmList dm_own_verbs => _verbs;
+
+    /// <summary>Whether the verb <paramref name="path"/> is in <see cref="verbs"/>, without making the list.</summary>
+    public bool dm_has_verb(string path) => _verbs == null ? VerbPaths.Declared(GetType()).Contains(path) : Dm.@in(path, _verbs);
 
     private float _glide_size;
     /// <summary>BYOND <c>glide_size</c> (default 0); an assignment to a registered atom notifies <c>Changed(Glide)</c>.</summary>

@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // get_spacemove_backup (M4b slice 1, the zero-gravity drift), has_gravity, mob_negates_gravity,
 // abstract_move and Moved (wave 4, package C); client/Move (:46-150) whole and Process_Grab (M1 P1, the client layer;
 // its resist_grab call since the 2026-10-13 movement fixes), with Process_Incorpmove (its basic kind since syndicate X2; the shadow and jaunt kinds,
-// M2+); slip of /mob and /mob/living (M4b slice 3: wet floors). The drop_item verb, the other /mob/living procs and
+// M2+); slip of /mob and /mob/living (M4b slice 3: wet floors); the client's body target verbs (:397-503, the target keybindings). The drop_item verb, the other /mob/living procs and
 // up/down (z movement by players) come with their mechanics.
 
 // tg: code/modules/mob/mob_movement.dm:46 (interleaved types, rules 1.9)
@@ -596,5 +596,195 @@ public partial class mob : atom_movable
         if (Dm.truthy(client) && Dm.truthy(LAZYLEN(sound_tokens)))
             SSsound_tokens.clients_needing_update[client] = TRUE;
         return dot;
+    }
+}
+
+// tg: code/modules/mob/mob_movement.dm:397 (interleaved types, rules 1.9)
+public partial class client : datum
+{
+    ///Validate the client's mob has a valid zone selected
+    // tg: code/modules/mob/mob_movement.dm:397
+    public virtual bool check_has_body_select()
+    {
+        return mob?.hud_used?.screen_objects[HUD_MOB_ZONE_SELECTOR] is atom_movable_screen_zone_sel;
+    }
+
+    ///Hidden verb to cycle through head zone with repeated presses, head - eyes - mouth. Bound to 8
+    // tg: code/modules/mob/mob_movement.dm:407  GAME_VERB_HIDDEN(/client, body_toggle_head, "body-toggle-head"): the body
+    public virtual async DmTask __gvb_body_toggle_head(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        object next_in_line;
+        object sw__1 = mob.zone_selected;
+        if (Dm.eq(sw__1, BODY_ZONE_HEAD))
+            next_in_line = BODY_ZONE_PRECISE_EYES;
+        else if (Dm.eq(sw__1, BODY_ZONE_PRECISE_EYES))
+            next_in_line = BODY_ZONE_PRECISE_MOUTH;
+        else
+            next_in_line = BODY_ZONE_HEAD;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(next_in_line, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:407  the verb proc
+    public virtual void body_toggle_head(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_toggle_head(Dm.list()));
+    }
+
+    ///Hidden verb to target the head, unbound by default.
+    // tg: code/modules/mob/mob_movement.dm:425  GAME_VERB_HIDDEN(/client, body_head, "body-head"): the body
+    public virtual async DmTask __gvb_body_head(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_HEAD, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:425  the verb proc
+    public virtual void body_head(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_head(Dm.list()));
+    }
+
+    ///Hidden verb to target the eyes, bound to 7
+    // tg: code/modules/mob/mob_movement.dm:434  GAME_VERB_HIDDEN(/client, body_eyes, "body-eyes"): the body
+    public virtual async DmTask __gvb_body_eyes(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_PRECISE_EYES, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:434  the verb proc
+    public virtual void body_eyes(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_eyes(Dm.list()));
+    }
+
+    ///Hidden verb to target the mouth, bound to 9
+    // tg: code/modules/mob/mob_movement.dm:443  GAME_VERB_HIDDEN(/client, body_mouth, "body-mouth"): the body
+    public virtual async DmTask __gvb_body_mouth(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_PRECISE_MOUTH, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:443  the verb proc
+    public virtual void body_mouth(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_mouth(Dm.list()));
+    }
+
+    ///Hidden verb to target the right arm, bound to 4
+    // tg: code/modules/mob/mob_movement.dm:452  GAME_VERB_HIDDEN(/client, body_r_arm, "body-r-arm"): the body
+    public virtual async DmTask __gvb_body_r_arm(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_R_ARM, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:452  the verb proc
+    public virtual void body_r_arm(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_r_arm(Dm.list()));
+    }
+
+    ///Hidden verb to target the chest, bound to 5
+    // tg: code/modules/mob/mob_movement.dm:461  GAME_VERB_HIDDEN(/client, body_chest, "body-chest"): the body
+    public virtual async DmTask __gvb_body_chest(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_CHEST, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:461  the verb proc
+    public virtual void body_chest(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_chest(Dm.list()));
+    }
+
+    ///Hidden verb to target the left arm, bound to 6
+    // tg: code/modules/mob/mob_movement.dm:470  GAME_VERB_HIDDEN(/client, body_l_arm, "body-l-arm"): the body
+    public virtual async DmTask __gvb_body_l_arm(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_L_ARM, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:470  the verb proc
+    public virtual void body_l_arm(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_l_arm(Dm.list()));
+    }
+
+    ///Hidden verb to target the right leg, bound to 1
+    // tg: code/modules/mob/mob_movement.dm:479  GAME_VERB_HIDDEN(/client, body_r_leg, "body-r-leg"): the body
+    public virtual async DmTask __gvb_body_r_leg(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_R_LEG, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:479  the verb proc
+    public virtual void body_r_leg(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_r_leg(Dm.list()));
+    }
+
+    ///Hidden verb to target the groin, bound to 2
+    // tg: code/modules/mob/mob_movement.dm:488  GAME_VERB_HIDDEN(/client, body_groin, "body-groin"): the body
+    public virtual async DmTask __gvb_body_groin(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_PRECISE_GROIN, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:488  the verb proc
+    public virtual void body_groin(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_groin(Dm.list()));
+    }
+
+    ///Hidden verb to target the left leg, bound to 3
+    // tg: code/modules/mob/mob_movement.dm:497  GAME_VERB_HIDDEN(/client, body_l_leg, "body-l-leg"): the body
+    public virtual async DmTask __gvb_body_l_leg(DmList structured_args = null)
+    {
+        if (!check_has_body_select())
+            return;
+
+        atom_movable_screen_zone_sel selector = (atom_movable_screen_zone_sel)mob.hud_used.screen_objects[HUD_MOB_ZONE_SELECTOR];
+        selector.set_selected_zone(BODY_ZONE_L_LEG, mob);
+    }
+
+    // tg: code/modules/mob/mob_movement.dm:497  the verb proc
+    public virtual void body_l_leg(params object[] __extra)
+    {
+        Waiting.Detach(__gvb_body_l_leg(Dm.list()));
     }
 }

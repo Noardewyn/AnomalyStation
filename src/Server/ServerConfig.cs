@@ -328,9 +328,10 @@ public sealed class ServerConfig
     public string NpcSavesFolder { get; init; }
 
     /// <summary>
-    /// The folder of tg's round counters, the world's <c>data/persistence/</c> (the shifts since the last delamination and their record,
-    /// DV220; <c>--persistence-saves DIR</c>, <c>PERSISTENCE_SAVES</c>; the shipped config/server.txt names data/persistence); null: in
-    /// memory, every round starts at 0 (the tests).
+    /// The folder of what a round keeps for the next ones (D381): tg's persistence files under the world's <c>data/</c> (the paintings,
+    /// the framed and album photos with their picture logs, the piggy banks and the rest, <see cref="PersistenceFiles"/>) and its round
+    /// counters, <c>data/persistence/</c> (the shifts since the last delamination and their record, DV220); <c>--persistence-saves DIR</c>,
+    /// <c>PERSISTENCE_SAVES</c>; the shipped config/server.txt names data/persistence; null: in memory, nothing outlives the round (the tests).
     /// </summary>
     public string PersistenceSavesFolder { get; init; }
 
@@ -445,7 +446,7 @@ public sealed class ServerConfig
         + "  --database FILE       the SQLite file of the keys, bans, notes and round ids (default: in memory)\n"
         + "  --player-saves DIR    the folder of the players' characters and preferences (default: in memory)\n"
         + "  --npc-saves DIR       the folder of the pets' memories between rounds (default: in memory)\n"
-        + "  --persistence-saves DIR  the folder of the round counters, the shifts since the last delamination (default: in memory)\n"
+        + "  --persistence-saves DIR  the folder of what rounds keep: paintings, framed photos, piggy banks, counters (default: in memory)\n"
         + "  --logs DIR            the folder of tg's round logs, chat with each speaker's key included (default: not written to disk)\n"
         + "  --bug-reports DIR     the folder the Esc menu's bug reports are saved in (default: not saved)\n"
         + "  --bug-report-webhook URL  a Discord webhook each bug report is posted to (default: none)\n"

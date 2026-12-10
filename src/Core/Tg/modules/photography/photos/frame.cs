@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Picture frames. Keeping the framed photos between rounds (SSpersistence's photo frames database and its queue of mapped frames) is
-// owner-deferred (D332): those calls are marked leaves, so a frame works for the round and the showroom and bar frames start empty.
+// Picture frames. A frame with a persistence id (the bar's and the mapped ones) keeps its photo between rounds: SSpersistence's photo
+// frames database names the photo's id, and the photo is loaded back from the picture logs.
 
 // Picture frames
 
@@ -107,14 +107,16 @@ public partial class obj_structure_sign_picture_frame : obj_structure_sign
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_art), art_value));
-        Dm.Deferred("code/modules/photography/photos/frame.dm:80", "Initialize: LAZYADD(SSpersistence.queued_photo_frames, src), the framed photo loaded from the last round (persistence is owner-deferred, D332)");
+        if (SSpersistence != null && !Dm.truthy(SSpersistence.initialized))
+            LAZYADD(ref SSpersistence.queued_photo_frames, this);
         return dot;
     }
 
     // tg: code/modules/photography/photos/frame.dm:83
     public override object Destroy(float? force = null)
     {
-        // LAZYREMOVE(SSpersistence.queued_photo_frames, src): the queue is not kept (D332)
+        if (SSpersistence != null)
+            LAZYREMOVE(ref SSpersistence.queued_photo_frames, this);
         return base.Destroy(force);
     }
 
@@ -130,13 +132,24 @@ public partial class obj_structure_sign_picture_frame : obj_structure_sign
     // tg: code/modules/photography/photos/frame.dm:92
     public virtual void persistence_load()
     {
-        Dm.Deferred("code/modules/photography/photos/frame.dm:93", "persistence_load: SSpersistence.photo_frames_database, the photo kept between rounds (persistence is owner-deferred, D332)");
+        var data = SSpersistence?.photo_frames_database?.get_key(persistence_id);
+        if (data != null)
+            load_from_id(data);
     }
 
     // tg: code/modules/photography/photos/frame.dm:97
     public virtual void load_from_id(object id = null)
     {
-        Dm.Deferred("code/modules/photography/photos/frame.dm:98", "load_from_id: load_photo_from_disk, the photo kept between rounds (persistence is owner-deferred, D332)");
+        obj_item_photo_old P = load_photo_from_disk(id);
+        if (istype(P, typeof(obj_item_photo_old)))
+        {
+            if (istype(framed, typeof(obj_item_photo)))
+                Waiting.NoSleep(framed.forceMove(drop_location() as atom));
+            else
+                qdel(framed);
+            framed = P;
+            update_appearance();
+        }
     }
 
     /// Given a photo (or null), will change the contained picture, and queue a persistent save.
@@ -148,7 +161,7 @@ public partial class obj_structure_sign_picture_frame : obj_structure_sign
         if (persistence_id == null)
             return;
 
-        Dm.Deferred("code/modules/photography/photos/frame.dm:113", "set_and_save_framed: SSpersistence.photo_frames_database.set_key, the photo kept for the next round (persistence is owner-deferred, D332)");
+        SSpersistence?.photo_frames_database?.set_key(persistence_id, photo?.picture?.id);
     }
 
     // tg: code/modules/photography/photos/frame.dm:115

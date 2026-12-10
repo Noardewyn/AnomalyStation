@@ -691,9 +691,9 @@ public partial class datum_controller_subsystem_processing_projectiles
     }
 }
 
-// tg: code/controllers/subsystem/processing/quirks.dm:47
-[DmPath("/datum/controller/subsystem/processing/quirks"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_processing_quirks : datum_controller_subsystem_processing
+// tg: code/controllers/subsystem/processing/quirks.dm:47 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/processing/quirks")]
+public partial class datum_controller_subsystem_processing_quirks
 {
     public DmList quirks; // tg: code/controllers/subsystem/processing/quirks.dm:52
     public DmList quirk_prototypes; // tg: code/controllers/subsystem/processing/quirks.dm:53
@@ -2983,7 +2983,7 @@ public partial class datum_controller_subsystem_wiremod_composite
 }
 
 // tg: code/controllers/subsystem/persistence/_persistence.dm:5 (the var block of a hand-written class)
-[DmPath("/datum/controller/subsystem/persistence"), DmInert]
+[DmPath("/datum/controller/subsystem/persistence")]
 public partial class datum_controller_subsystem_persistence
 {
     public DmList wall_engravings; // tg: code/controllers/subsystem/persistence/_persistence.dm:13

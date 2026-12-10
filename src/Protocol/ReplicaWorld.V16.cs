@@ -27,6 +27,9 @@ public sealed class UiWindowState
 
     public bool Refreshing { get; internal set; }
 
+    /// <summary>Version 109: tg's <c>config.interface.layout</c> ("grid" or "list"), or null.</summary>
+    public string Layout { get; internal set; }
+
     /// <summary>The merged ui_data (an object; empty before any).</summary>
     public UiValue Data { get; internal set; } = UiValue.ObjectOf();
 
@@ -83,6 +86,7 @@ public sealed partial class ReplicaWorld
         state.Title = message.Title ?? "";
         state.Status = message.Status;
         state.Refreshing = message.Refreshing;
+        state.Layout = message.Layout;
         if (message.StaticData != null)
             state.StaticData = state.StaticData.MergedWith(message.StaticData);
         if (message.Data != null)

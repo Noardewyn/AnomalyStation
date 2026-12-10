@@ -2,7 +2,6 @@
 # a package that lands removes or reclassifies its rows. Columns: source, id, tg where (or type and proc), class (A portable now,
 # B blocked by a later group, C never or owner cut, D stale, SITE the register row of a current site, X a mechanism),
 # owner/reason/evidence, theme, note, port file, package
-Dm.Deferred	1	code/_globalvars/lists/keybindings.dm:2	B	2: interface: tg's keybinding datums (hotkeys)		init_keybindings: the keybinding datums (client input preferences, M10+)	src/Core/Tg/_globalvars/lists/keybindings.cs:21	B5
 Dm.Deferred	2	code/__HELPERS/roundend.dm:12	C	logs, statistics and profiling (rules 13)		gather_roundend_feedback: the round end data file and its mob data (the logs, not ported)	src/Core/Tg/__HELPERS/roundend.cs:38	
 Dm.Deferred	3	code/__HELPERS/game.dm:204	C	the BYOND skin and hub (rules 13)		window_flash: winset(flashed_client, SKIN_MAINWINDOW, \"flash=5\"), the game window's taskbar flash (the BYOND skin, not ported)	src/Core/Tg/__HELPERS/game.cs:484	
 Dm.Deferred	4	code/__HELPERS/guid.dm:6	C	the shim has no md5 or BYOND hub vars; only names a temporary log (rules 13)		GUID: needs md5 and BYOND's hub/address/port world vars (shim); only names the temporary config_error log in M0	src/Core/Tg/__HELPERS/guid.cs:26	
@@ -38,9 +37,6 @@ Dm.Deferred	63	code/game/objects/structures/crates_lockers/closets.dm:275	C	DV12
 Dm.Deferred	64	code/game/objects/structures/crates_lockers/closets.dm:282	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:275	
 Dm.Deferred	65	code/game/objects/structures/crates_lockers/closets.dm:314	C	a closet is a 3D model: the door animation's masked clones are 2D		animate_door: the contents' masked clones during the closing animation (appearance_clone needs BYOND's appearance assignment; a closet is a 3D model)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:295	
 Dm.Deferred	66	code/game/objects/structures/beds_chairs/chair.dm:105	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_blocker of the armrest (DEVIATION DV12)	src/Core/Tg/game/objects/structures/beds_chairs/chair.cs:177	
-Dm.Deferred	73	code/game/objects/items/piggy_bank.dm:47	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: SSpersistence.load_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:53	
-Dm.Deferred	74	code/game/objects/items/piggy_bank.dm:64	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		save_cash: SSpersistence.save_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:78	
-Dm.Deferred	75	code/game/objects/items/piggy_bank.dm:98	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		atom_deconstruct: LAZYADD(SSpersistence.queued_broken_piggy_ids), a broken persistent piggy bank starting empty next round (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:122	
 Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's REJECT link and admin message		attack_self: the message to the admins with the REJECT link and the adminhelp sound (admin tooling; the name is approved by its timer)	src/Core/Tg/game/objects/items/charter.cs:77	B14
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
@@ -49,7 +45,6 @@ Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: ch
 Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
 Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
 Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
-Dm.Deferred	146	code/game/objects/items/devices/scanners/health_analyzer.dm:215	B	3: quirks: the analyzer's quirk lines		healthscan: the quirk lines (quirks, M10+)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:358	
 Dm.Deferred	154	code/game/objects/effects/anomalies/_anomalies.dm:102	C	logs, statistics and profiling (rules 13)		anomalyNeutralize: the blackbox tally (statistics, M10+)	src/Core/Tg/game/objects/effects/anomalies/_anomalies.cs:141	
 Dm.Deferred	158	code/game/objects/effects/decals/decal.dm:16	C	logs, statistics and profiling (rules 13)		Initialize: the mapping error of a decal mapped on a bad turf (AREACOORD, the admin coordinates, M10+)	src/Core/Tg/game/objects/effects/decals/decal.cs:57	
 Dm.Deferred	159	code/game/objects/effects/decals/cleanable/blood.dm:122	C	DV12: emissives are the client's lighting (D24)		update_overlays: blood_emissive, the glow of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:147	
@@ -99,10 +94,8 @@ Dm.Deferred	230	code/inert guard: " + path + " " + proc	X	the inert guard's dyna
 Dm.Deferred	231	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg code is not translated, so its Initialize, which " + proc + " needs, did not run (D112, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:192	
 Dm.Deferred	232	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is a live-partial stub (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:283	
 Dm.Deferred	233	code/modules/research/xenobiology/xenobiology.dm:826	B	4: antag: nuclear operatives' minimap (tacmap)		after_success: the tactical map implant /obj/item/implant/tacmap/nuclear/cayenne (the nuclear operatives' minimap, N1)	src/Core/Tg/modules/research/xenobiology/xenobiology.cs:457	
-Dm.Deferred	234	code/modules/antagonists/brother/brother.dm:136	B	3: species: ethereal and moth dummies for the antag preview		get_preview_icon: the ethereal and moth dummies (the species are not live); the lobby shows no Blood Brother picture until they are	src/Core/Tg/modules/antagonists/brother/brother.cs:214	
 Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4: antag: blood worms		Trigger: invader.leave_host(), the blood worm leaving its host (the blood worms are not ported)	src/Core/Tg/modules/antagonists/changeling/powers/expel_worm.cs:43	
 Dm.Deferred	236	code/modules/antagonists/changeling/powers/spiders.dm:22	B	4: antag: spider ghost roles		sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not	src/Core/Tg/modules/antagonists/changeling/powers/spiders.cs:38	
-Dm.Deferred	237	code/modules/antagonists/obsessed/obsessed.dm:290	B	3: quirks: the family heirloom		find_target: the heirloom as the steal target (the port's steal_target holds a typepath, objective.cs DV340; the family heirloom quirk is inert, quirks)	src/Core/Tg/modules/antagonists/obsessed/obsessed.cs:390	
 Dm.Deferred	238	code/modules/antagonists/changeling/powers/transform.dm:161	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon of the flesh ID, its picture in chat (chat icons, the presentation's)	src/Core/Tg/modules/antagonists/changeling/powers/transform.cs:251	B7
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
 Dm.Deferred	245	code/modules/antagonists/nukeop/datums/operative.dm:48	B	3: personalities		on_gain: add_personality(/datum/personality/callous), the personalities (M10+)	src/Core/Tg/modules/antagonists/nukeop/datums/operative.cs:31	
@@ -120,14 +113,8 @@ Dm.Deferred	263	code/modules/wiremod/core/integrated_circuit.dm:778	C	BYOND's ft
 Dm.Deferred	264	code/modules/mapping/space_management/traits.dm:5	C	the host-built rooms have no map traits (a test seam)		level_trait: a world without SSmapping's z-levels (the host-built rooms) reads no DEFAULT_MAP_TRAITS: its levels have no trait (the compiled-in CentCom level is not loade	src/Core/Tg/modules/mapping/space_management/traits.cs:40	
 Dm.Deferred	266	code/modules/wiremod/core/admin_panel.dm:62	B	2: admin: view variables		ui_act vv_circuit: the variable editor (debug_variables, D275)	src/Core/Tg/modules/wiremod/core/admin_panel.cs:120	B17
 Dm.Deferred	270	code/modules/hallucination/station_message.dm:85	B	4: antag: heretic (the fake ascension text)		do_fake_alert: priority_announce(the fake ascension, players = list(hallucinator)), whose text is the heretics' (generate_heretic_text: the heretics, M10+)	src/Core/Tg/modules/hallucination/station_message.cs:104	
-Dm.Deferred	271	code/modules/fishing/fish_mount.dm:56	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_trophy_fish: SSpersistence.load_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:62	
-Dm.Deferred	272	code/modules/fishing/fish_mount.dm:80	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_first_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:94	
-Dm.Deferred	273	code/modules/fishing/fish_mount.dm:137	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:176	
 Dm.Deferred	276	code/modules/transport/elevator/elev_panel.dm:392	C	DV12: emissives are the client's lighting (D24)		update_overlays: the panel's light mask emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_panel.cs:463	
 Dm.Deferred	277	code/modules/transport/elevator/elev_indicator.dm:156	C	DV12: emissives are the client's lighting (D24)		update_overlays: the display's emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_indicator.cs:173	
-Dm.Deferred	278	code/modules/keybindings/bindings_client.dm:70	B	2: interface: tg's keybinding datums (hotkeys)		keyDown: the keybinding datums bound to the key (prefs.key_bindings_by_key, GLOB.keybindings_by_name and their down(), which send the COMSIG_KB_* signals; client preferen	src/Core/Tg/modules/keybindings/bindings_client.cs:125	B5
-Dm.Deferred	279	code/modules/keybindings/bindings_client.dm:100	B	2: interface: tg's keybinding datums (hotkeys)		keyUp: the keybinding datums bound to the key (prefs.key_bindings_by_key, GLOB.keybindings_by_name and their up(); client preferences and keybindings, M10+)	src/Core/Tg/modules/keybindings/bindings_client.cs:167	B5
-Dm.Deferred	280	code/modules/tgui/external.dm:107	B	2: interface: the game preferences (tgui layout)		ui_act: change_ui_state writes the tgui layout preference (the preferences, M10+)	src/Core/Tg/modules/tgui/external.cs:142	B5
 Dm.Deferred	281	code/modules/keybindings/setup.dm:14	C	the BYOND skin and hub (rules 13)		erase_all_macros: winget and winset of the skin's macros (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:53	
 Dm.Deferred	282	code/modules/keybindings/setup.dm:34	C	the BYOND skin and hub (rules 13)		set_macros: winset of one skin macro (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:75	
 Dm.Deferred	284	code/modules/lootpanel/search_object.dm:72	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_icon: costly_icon2html, the item's whole appearance as an inline picture (the chat icons; the window draws the base icon file and state)	src/Core/Tg/modules/lootpanel/search_object.cs:83	B7
@@ -138,22 +125,12 @@ Dm.Deferred	293	code/modules/clothing/suits/jobs.dm:471	C	DV12: emissives are th
 Dm.Deferred	294	code/modules/clothing/suits/wintercoats.dm:551	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering coat's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:282	
 Dm.Deferred	295	code/modules/clothing/suits/wintercoats.dm:564	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering hood's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:300	
 Dm.Deferred	311	code/modules/photography/camera/other.dm:12	B	4: antag: revenant		steal_souls: the revenant's revealed and paralyzed statuses (the revenant, antagonists)	src/Core/Tg/modules/photography/camera/other.cs:28	
-Dm.Deferred	312	code/modules/photography/photos/frame.dm:80	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_photo_frames, src), the framed photo loaded from the last round (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:110	
-Dm.Deferred	313	code/modules/photography/photos/frame.dm:93	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		persistence_load: SSpersistence.photo_frames_database, the photo kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:133	
-Dm.Deferred	314	code/modules/photography/photos/frame.dm:98	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_from_id: load_photo_from_disk, the photo kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:139	
-Dm.Deferred	315	code/modules/photography/photos/frame.dm:113	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		set_and_save_framed: SSpersistence.photo_frames_database.set_key, the photo kept for the next round (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:151	
-Dm.Deferred	316	code/modules/photography/photos/album.dm:20	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: SSpersistence.queued_photo_albums and persistence_load: albums kept between rounds (persistence of pictures, whose image is section 107)	src/Core/Tg/modules/photography/photos/album.cs:21	
-Dm.Deferred	317	code/modules/photography/photos/album.dm:45	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		persistence_load: albums kept between rounds	src/Core/Tg/modules/photography/photos/album.cs:56	
-Dm.Deferred	318	code/modules/photography/photos/album.dm:50	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		populate_from_id_list: load_photo_from_disk, albums kept between rounds	src/Core/Tg/modules/photography/photos/album.cs:62	
-Dm.Deferred	319	code/modules/photography/photos/album.dm:75	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		save_everything: SSpersistence.photo_albums_database, albums kept between rounds	src/Core/Tg/modules/photography/photos/album.cs:79	
 Dm.Deferred	320	code/modules/photography/camera/camera_image_capturing.dm:18	C	DV685: the client renders the photo in 3D		camera_get_icon: the seen atoms' sprites composed on one icon (DV685: the client renders the picture in 3D, PhotoSeam)	src/Core/Tg/modules/photography/camera/camera_image_capturing.cs:21	
 Dm.Deferred	321	code/modules/manufactorio/_manufacturing.dm:76	C	DV12: emissives are the client's lighting (D24)		generate_io_overlays: emissive_appearance of the arrow (DEVIATION DV12)	src/Core/Tg/modules/manufactorio/_manufacturing.cs:129	
 Dm.Deferred	331	code/modules/surgery/organs/internal/eyes/_eyes.dm:130	C	2D field of view: the first-person view is its own FOV (presentation)		refresh: affected_human.add_fov_trait(type, native_fov): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:205	
 Dm.Deferred	332	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	C	2D field of view: the first-person view is its own FOV (presentation)		on_mob_remove: organ_owner.remove_fov_trait(type): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:697	
 Dm.Deferred	333	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:73	C	DV12: emissives are the client's lighting (D24)		get_overlay: the augment's emissive appearance (emissives, DV12)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:100	
 Dm.Deferred	334	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:439	B	4: antag: heretic (forced combat)		emp_act: owner.apply_status_effect(/datum/status_effect/forced_combat, ...) (the heretic's forced combat status effect is inert)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:585	
-Dm.Deferred	338	code/modules/surgery/operations/operation_asthma.dm:43	B	3: quirks: asthma		on_success: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:54	
-Dm.Deferred	339	code/modules/surgery/operations/operation_asthma.dm:57	B	3: quirks: asthma		on_failure: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:73	
 Dm.Deferred	346	code/modules/surgery/bodyparts/_bodyparts.dm:1363	C	D104: .dmi metadata is the client's		get_limb_icon: icon_exists_or_scream (logs a missing icon state; .dmi metadata is the client's, D104)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:268	
 Dm.Deferred	347	code/modules/surgery/bodyparts/_bodyparts.dm:1386	C	DV12: emissives are the client's lighting (D24)		get_limb_icon: the limb's (and hand's) emissive blockers (DV12)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:301	
 Dm.Deferred	348	code/modules/surgery/bodyparts/_bodyparts.dm:1398	C	DV12: emissives are the client's lighting (D24)		get_limb_icon: the limb's emissive appearances (DV12)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.icons.cs:307	
@@ -177,19 +154,12 @@ Dm.Deferred	392	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	
 Dm.Deferred	393	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a second sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:904	
 Dm.Deferred	395	code/modules/lighting/lighting_area.dm:39	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		update_base_lighting: the area's base lighting overlays are lighting, not ported (D24, rules 13); area_has_base_lighting stays FALSE	src/Core/Tg/modules/lighting/lighting_area.cs:37	
 Dm.Deferred	397	code/modules/projectiles/projectile.dm:809	C	2D field of view: the first-person view is its own FOV (presentation)		fire: play_fov_effect, the field-of-view flash of a shot (the FOV component, not in the port)	src/Core/Tg/modules/projectiles/projectile.cs:826	
-Dm.Deferred	401	code/modules/jobs/job_types/_job.dm:388	B	3: jobs: playtime rewards		pre_equip: the veteran's playtime reward cloak (playtime and preferences, M10+)	src/Core/Tg/modules/jobs/job_types/_job.cs:137	
-Dm.Deferred	402	code/modules/jobs/job_types/prisoner.dm:77	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		post_equip: the prison tattoos (SSpersistence, /datum/component/tattoo)	src/Core/Tg/modules/jobs/job_types/prisoner.cs:75	
-Dm.Deferred	403	code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57	B	3: quirks: paraplegic		after_spawn: the paraplegic quirk and its wheelchair wait for the quirks	src/Core/Tg/modules/jobs/job_types/station_trait/veteran_advisor.cs:47	
 Dm.Deferred	427	code/modules/mob/login.dm:45	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: the parallax of the default map (/atom/movable/screen/parallax_home; 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/mob/login.cs:64	
 Dm.Deferred	428	code/modules/mob/login.dm:94	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: add_click_catcher() (the screen's click catcher; the 3D client clicks by ray, M2)	src/Core/Tg/modules/mob/login.cs:119	
 Dm.Deferred	432	code/modules/mob/dead/observer/observer_say.dm:42	B	2: admin: asay, dsay and puppet keys		say: a ghost admin's asay, dsay and puppet keys (the admin tools, M10+)	src/Core/Tg/modules/mob/dead/observer/observer_say.cs:52	B14
-Dm.Deferred	433	code/modules/mob/living/living.dm:17	B	2: interface: verbs (the Pull verb)		Initialize: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:102	B4
 Dm.Deferred	434	code/modules/mob/living/living.dm:20	C	2D field of view: the first-person view is its own FOV (presentation)		Initialize: update_fov(), the field of view cone (living_fov.dm, M10+)	src/Core/Tg/modules/mob/living/living.cs:107	
 Dm.Deferred	437	code/modules/mob/living/living.dm:1930	C	DV12: emissives are the client's lighting (D24)		make_fire_emissive: emissive_appearance (the emissive plane, D24)	src/Core/Tg/modules/mob/living/living.cs:2117	
 Dm.Deferred	438	code/modules/mob/living/ventcrawling.dm:139	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		update_pipe_vision: the ventcrawler's pipe images and plane masters (ventcrawling)	src/Core/Tg/modules/mob/living/living.cs:2449	
-Dm.Deferred	439	code/modules/mob/living/living.dm:3169	B	2: interface: verbs (the Pull verb)		pull_force_change: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:3283	B4
-Dm.Deferred	440	code/modules/mob/living/living.dm:3171	B	2: interface: verbs (the Pull verb)		pull_force_change: add_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:3286	B4
-Dm.Deferred	442	code/modules/mob/dead/new_player/new_player.dm:247	B	3: quirks		AttemptLateSpawn: SSquirks.AssignQuirks (the quirks)	src/Core/Tg/modules/mob/dead/new_player/new_player.cs:285	
 Dm.Deferred	445	code/modules/mob/dead/observer/observer.dm:417	C	the BYOND skin and hub (rules 13)		send_revival_notification: window_flash(client), the game window's taskbar flash (the client window, M10+)	src/Core/Tg/modules/mob/dead/observer/observer.cs:486	
 Dm.Deferred	448	code/modules/mob/living/login.dm:21	C	2D field of view: the first-person view is its own FOV (presentation)		Login: update_fov_client (the 2D field of view)	src/Core/Tg/modules/mob/living/login.cs:43	
 Dm.Deferred	450	code/modules/mob/living/living_say.dm:123	B	2: admin: asay		say: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/mob/living/living_say.cs:178	B14
@@ -197,8 +167,6 @@ Dm.Deferred	451	code/modules/mob/living/living_say.dm:127	B	2: admin: dsay		say:
 Dm.Deferred	454	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:68	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the alien's handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:117	
 Dm.Deferred	455	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:87	C	DV12: emissives are the client's lighting (D24)		update_held_items: the emissive blocker of the royal's left inhand (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:145	
 Dm.Deferred	456	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:97	C	DV12: emissives are the client's lighting (D24)		update_held_items: the emissive blocker of the royal's right inhand (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:157	
-Dm.Deferred	458	code/modules/mob/living/carbon/human/human_helpers.dm:149	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		increment_scar_slot: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:201	
-Dm.Deferred	459	code/modules/mob/living/carbon/human/human_helpers.dm:196	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_persistent_scars: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:223	
 Dm.Deferred	460	code/modules/mob/living/carbon/carbon_update_icons.dm:343	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:299	
 Dm.Deferred	461	code/modules/mob/living/carbon/carbon_update_icons.dm:360	C	DV12: emissives are the client's lighting (D24)		worn_overlays: the emissive blocker of a worn item (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:654	
 Dm.Deferred	464	code/modules/mob/living/carbon/alien/adult/queen.dm:25	C	DV460: the 2D see-through of a big mob		Initialize: AddComponent(/datum/component/seethrough_mob), the royal's see-through for its own top-down view (DV460)	src/Core/Tg/modules/mob/living/carbon/alien/adult/queen.cs:30	
@@ -231,13 +199,10 @@ Dm.Deferred	522	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents
 Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457	B	4: antag: heretic (dreams)		on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:2299	
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
-Dm.Deferred	534	code/modules/reagents/reagent_containers/cups/glassbottle.dm:92	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		interact_with_atom_secondary: SSpersistence.save_message_bottle (the messages kept between rounds)	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:95	
 Dm.Deferred	535	code/modules/reagents/reagent_containers/cups/glassbottle.dm:243	C	no icon operations on the server (D104): the broken bottle outline		mimic_broken: the torn outline blended on the bottle's sprite (an icon operation the client has no replica of): the broken bottle draws the whole bottle	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:255	
 Dm.Deferred	538	code/modules/client/client_procs.dm:274	B	2: interface: the tgui chat panel at login		client/New: the tgui chat panel (the stat panel is done with B3)	src/Core/Tg/modules/client/client_procs.cs:166	B6
-Dm.Deferred	540	code/modules/client/client_procs.dm:303	B	2: interface: verbs (round-end reports)		client/New: the verbs that show the last round-end reports (verbs and the round end, M10+)	src/Core/Tg/modules/client/client_procs.cs:198	B4
 Dm.Deferred	543	code/modules/client/client_procs.dm:423	B	2: interface: the tgui chat panel at login		client/New: the tgui chat panel's initialization (the stat panel's is done with B3)	src/Core/Tg/modules/client/client_procs.cs:303	B6
 Dm.Deferred	544	code/modules/client/client_procs.dm:462	C	the BYOND skin and hub (rules 13)		client/New: winset .configure graphics-hwmode on (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:344	
-Dm.Deferred	546	code/modules/client/client_procs.dm:526	B	2: interface: verbs from config		client/New: add_verbs_from_config (the verbs that the configuration enables, verbs, M10+)	src/Core/Tg/modules/client/client_procs.cs:422	B4
 Dm.Deferred	548	code/modules/client/client_procs.dm:538	C	the database (rules 13, D76)		client/New: set_client_age_from_db(tdata), the player's age and related accounts from the database (never, rules 13; null without a database, as in tg)	src/Core/Tg/modules/client/client_procs.cs:431	
 Dm.Deferred	550	code/modules/client/client_procs.dm:569	B	2: admin: SSban_cache		client/New: the ban cache build request (SSban_cache; bans, M10+)	src/Core/Tg/modules/client/client_procs.cs:457	B14
 Dm.Deferred	551	code/modules/client/client_procs.dm:572	C	the asset cache: the client has its assets (DV44)		client/New: send_resources (the asset cache, M10+)	src/Core/Tg/modules/client/client_procs.cs:460	
@@ -251,13 +216,11 @@ Dm.Deferred	560	code/modules/client/client_procs.dm:642	B	2: admin: logout notic
 Dm.Deferred	561	code/modules/client/client_procs.dm:647	C	SSmouse_entered and SSping are BYOND client presentation and latency		client/Destroy: SSmouse_entered's hovers and SSping's run (mouse hover and ping are not declared; M2, M10+)	src/Core/Tg/modules/client/client_procs.cs:569	
 Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_eye: the parallax of the default map follows the eye (/atom/movable/screen/parallax_home; parallax is 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/client/client_procs.cs:594	
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
-Dm.Deferred	569	code/modules/paperwork/paper.dm:83	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_message_bottles, src), the message in a bottle kept between rounds (SSpersistence is not translated)	src/Core/Tg/modules/paperwork/paper.cs:44	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
 Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	B7
 Dm.Deferred	576	code/controllers/configuration/configuration.dm:327	B	2: interface: the MOTD		LoadMOTD: the message of the day (client login, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:470	B6
 Dm.Deferred	578	code/controllers/configuration/configuration.dm:378	B	3: round: the map rotation and vote		loadmaplist: the map rotation list (map configs, M3)	src/Core/Tg/controllers/configuration/configuration.cs:501	
 Dm.Deferred	579	code/controllers/configuration/configuration.dm:443	B	2: interface: the chat filter		LoadChatFilter: the IC/OOC word filter (chat, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:507	B6
-Dm.Deferred	584	code/controllers/subsystem/ticker.dm:516	B	3: quirks and the hardcore random		equip_characters: the hardcore random setup and SSquirks.AssignQuirks (the quirks)	src/Core/Tg/controllers/subsystem/ticker.cs:553	
 Dm.Deferred	585	code/controllers/subsystem/polling.dm:98	C	the BYOND skin and hub (rules 13)		poll_candidates: window_flash(client), the game window's taskbar flash (the client window)	src/Core/Tg/controllers/subsystem/polling.cs:123	
 Dm.Deferred	587	code/controllers/subsystem/air.dm:217	B	2: admin: the atmos control panel		fire: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10+)	src/Core/Tg/controllers/subsystem/air.cs:266	B23
 Dm.Deferred	588	code/controllers/subsystem/air.dm:456	C	logs, statistics and profiling (rules 13)		expand_pipeline: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)	src/Core/Tg/controllers/subsystem/air.cs:613	
@@ -300,15 +263,9 @@ Dm.Deferred	660	code/datums/elements/turf_transparency.dm:201	C	2D render planes
 Dm.Deferred	661	code/datums/elements/turf_transparency.dm:228	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		clear_multiz: the z pillars and underlays that draw the level below (presentation, rules 13: the 3D client draws the stack, D325)	src/Core/Tg/datums/elements/turf_transparency.cs:66	
 Dm.Deferred	662	code/datums/elements/decals/blood.dm:40	C	DV12: emissives are the client's lighting (D24)		generate_appearance: the emissive splatter of glowing blood (emissives, D24)	src/Core/Tg/datums/elements/decals/blood.cs:82	
 Dm.Deferred	663	code/datums/elements/atmos_requirements.dm:96	C	logs, statistics and profiling (rules 13)		check_safe_environment: a tg unit test's map check (never called in production, PERFORM_ALL_TESTS)	src/Core/Tg/datums/elements/atmos_requirements.cs:133	
-Dm.Deferred	664	code/datums/diseases/wizarditis.dm:61	B	4: antag: wizard spells (DV560)		stage_act: casting a wizard's spell whose code is not ported (DV560, D333)	src/Core/Tg/datums/diseases/wizarditis.cs:72	
-Dm.Deferred	665	code/datums/diseases/wizarditis.dm:96	B	4: antag: wizard spells (DV560)		stage_act: casting a wizard's targeted spell whose code is not ported (DV560, D333)	src/Core/Tg/datums/diseases/wizarditis.cs:129	
-Dm.Deferred	666	code/datums/diseases/wizarditis.dm:101	B	4: antag: wizard spells (DV560)		stage_act: casting a wizard's spell whose code is not ported (DV560, D333)	src/Core/Tg/datums/diseases/wizarditis.cs:139	
 Dm.Deferred	669	code/datums/proximity_monitor/fields/gravity.dm:109	C	DV12: emissives are the client's lighting (D24)		smoothed: the field tile's emissive_appearance (DEVIATION DV12)	src/Core/Tg/datums/proximity_monitor/fields/gravity.cs:160	
-Dm.Deferred	670	code/datums/actions/action.dm:449	B	2: interface: the key-combo input window		begin_creating_bind: tgui_input_keycombo, the key-combo input window (tgui, M10+)	src/Core/Tg/datums/actions/action.cs:545	B5
 Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the action type's own tg procs are not translated (D132, DV27)	src/Core/Tg/datums/actions/action.cs:580	
 Dm.Deferred	672	code/datums/actions/items/stealth_box.dm:58	C	logs, statistics and profiling (rules 13)		suicide_act: suicide_log (the suicide verb's logs, not ported)	src/Core/Tg/datums/actions/items/stealth_box.cs:77	
-Dm.Deferred	674	code/datums/mind/_mind.dm:220	B	2: interface: verbs		transfer_to: client.init_verbs(), the character's verbs (verbs, M10+)	src/Core/Tg/datums/mind/_mind.cs:135	B4
-Dm.Deferred	678	code/datums/status_effects/neutral.dm:565	B	3: quirks		eigenstasium wild ride: SSquirks.randomise_quirks(owner) (the quirks, D333)	src/Core/Tg/datums/status_effects/neutral.cs:824	
 Dm.Deferred	679	code/datums/status_effects/debuffs/fire_stacks.dm:299	C	DV12: emissives are the client's lighting (D24)		add_fire_overlay: make_fire_emissive (the emissive plane, D24)	src/Core/Tg/datums/status_effects/debuffs/fire_stacks.cs:452	
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
 Dm.Deferred	690	code/datums/station_traits/neutral_traits.dm:558	B	2: interface: the pet customization window		pet_day on_lobby_button_click: the pet customization window (not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:592	B8
@@ -339,8 +296,6 @@ live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the spac
 live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	62	/obj/item/pipe get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
-live-partial	75	/mob/dead/observer CtrlClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control click (the admin spawn hotkeys, admin tooling)	src/Core/Tg/Generated/LivePartial	B13
-live-partial	76	/mob/dead/observer CtrlShiftClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control shift click (the admin spawn hotkeys and the admin's ghost interaction, admin tooling)	src/Core/Tg/Generated/LivePartial	B13
 live-partial	77	/mob/dead/observer AltClickSecondaryOn	B	2: admin: the admin ghost's alt right click		an admin observer's alt right click (admin tooling)	src/Core/Tg/Generated/LivePartial	B13
 live-partial	79	/mob/dead/observer mouse_drop_dragged	B	2: admin: dragging a ghost into a body		an admin dragging a ghost into a body (admin tooling)	src/Core/Tg/Generated/LivePartial	B13
 live-partial	80	/obj/machinery/power/smes ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -371,8 +326,6 @@ live-partial	165	/turf/open/floor/carpet narsie_act	B	4: antag: cult		antagonist
 live-partial	168	/turf/closed/wall/mineral/plastitanium rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	169	/datum/memory serialize_list	B	2: admin: datum serialization		the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs)	src/Core/Tg/Generated/LivePartial	B23
 live-partial	170	/obj/machinery/vending ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	176	/obj/item/clothing/head/soft flipcap	B	2: interface: verbs (Flip cap)		the Flip cap verb (verbs, M10+); the alt-click flips the cap	src/Core/Tg/Generated/LivePartial	B4
-live-partial	177	/obj/item/clothing/head/soft __gvb_flipcap	B	2: interface: verbs (Flip cap)		the Flip cap verb (verbs, M10+); the alt-click flips the cap	src/Core/Tg/Generated/LivePartial	B4
 live-partial	184	/datum/can_pass_info compare_against	B	2: admin: the path debugger's path maps		only the path maps read it (sssp.dm, tg's admin path debugger at this snapshot)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	185	/datum/controller/subsystem/pathfinder swarmed_pathfind	B	2: admin: the path debugger's path maps		the path maps (sssp.dm): only tg's admin path debugger reaches them at this snapshot	src/Core/Tg/Generated/LivePartial	B19
 live-partial	186	/datum/controller/subsystem/pathfinder path_map_cache	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
@@ -382,11 +335,6 @@ live-partial	189	/datum/controller/subsystem/pathfinder can_pass_build_map	B	2: 
 live-partial	190	/datum/controller/subsystem/pathfinder get_valid_map	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	191	/datum/controller/subsystem/pathfinder get_valid_maps	B	2: admin: the path debugger's path maps		the path maps (sssp.dm)	src/Core/Tg/Generated/LivePartial	B19
 live-partial	204	/obj/item/photo get_save_vars	B	2: admin: map export		map saving (admin tooling)	src/Core/Tg/Generated/LivePartial	B18
-live-partial	205	/obj/item/photo rename	B	2: interface: verbs (Rename photo)		the Rename photo verb (verbs, M10+)	src/Core/Tg/Generated/LivePartial	B4
-live-partial	206	/obj/item/photo __gvb_rename	B	2: interface: verbs (Rename photo)		the Rename photo verb (verbs, M10+)	src/Core/Tg/Generated/LivePartial	B4
-live-partial	207	/datum/picture log_to_file	C	logs on disk (rules 13)		the pictures' log on the disk (the picture has no image)	src/Core/Tg/Generated/LivePartial	
-live-partial	208	/datum/picture serialize_list	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		the pictures kept between rounds (persistence, M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	209	/datum/picture deserialize_list	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		the pictures kept between rounds (persistence, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	240	/obj/item/clothing/suit/utility/fire worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
@@ -420,8 +368,8 @@ live-partial	366	/obj/machinery/computer/records/security ninjadrain_act	B	4: an
 live-partial	367	/obj/machinery/computer/records/security ninjadrain_charge	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	368	/obj/machinery/computer/records/security can_hack	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	377	/obj/item/soulstone corrupt	B	4: antag: cult		the cult's corruption of a soulstone and its shade (the cult, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	378	/obj/item/soulstone transfer_to_construct	B	4: antag: cult and wizard constructs		a shade put into a construct shell becomes a construct (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	379	/obj/item/soulstone check_menu	B	4: antag: cult and wizard constructs		the construct shell's radial menu check (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
+live-partial	378	/obj/item/soulstone transfer_to_construct	B	4: antag: cult (the wraith and artificer constructs; the wizard's mystic juggernaut is live)		a shade put into a construct shell becomes a construct (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
+live-partial	379	/obj/item/soulstone check_menu	B	4: antag: cult (the wraith and artificer constructs; the wizard's mystic juggernaut is live)		the construct shell's radial menu check (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	383	/datum/fish_source generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	384	/datum/fish_source/holographic generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	385	/datum/fish_source/hydro_tray generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
@@ -431,13 +379,11 @@ live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki ge
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 30	code/_globalvars/lists/keybindings.dm:2	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 31	code/controllers/configuration/configuration.dm:327	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 33	code/controllers/configuration/configuration.dm:378	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 34	code/controllers/configuration/configuration.dm:443	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 36	code/game/world.dm:263	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 37	code/controllers/subsystem/air.dm:217	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 39	code/modules/tgui/external.dm:107	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 42	code/controllers/subsystem/air.dm:456	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 43	code/controllers/subsystem/air.dm:609	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 45	code/modules/atmospherics/machinery/components/components_base.dm:70	SITE	the register row of a current Dm.Deferred site				
@@ -455,10 +401,8 @@ not-translated s1	line 59	code/game/atoms_movable.dm:284	SITE	the register row o
 not-translated s1	line 60	code/game/atoms_movable.dm:293	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 61	code/game/atoms_movable.dm:302	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 62	code/modules/client/client_procs.dm:274	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 64	code/modules/client/client_procs.dm:303	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 66	code/modules/client/client_procs.dm:423	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 67	code/modules/client/client_procs.dm:462	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 68	code/modules/client/client_procs.dm:526	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 70	code/modules/client/client_procs.dm:538	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 72	code/modules/client/client_procs.dm:569	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 73	code/modules/client/client_procs.dm:572	SITE	the register row of a current Dm.Deferred site				
@@ -471,8 +415,6 @@ not-translated s1	line 81	code/modules/client/client_procs.dm:633	SITE	the regis
 not-translated s1	line 82	code/modules/client/client_procs.dm:647	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 83	code/modules/client/client_procs.dm:1024	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 85	code/modules/client/client_procs.dm:1181	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 86	code/modules/keybindings/bindings_client.dm:70	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 87	code/modules/keybindings/bindings_client.dm:100	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 88	code/modules/keybindings/setup.dm:14	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 89	code/modules/keybindings/setup.dm:34	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 90	code/modules/mob/login.dm:45	SITE	the register row of a current Dm.Deferred site				
@@ -495,14 +437,12 @@ not-translated s1	line 113	code/_onclick/hud/hud.dm:261	SITE	the register row of
 not-translated s1	line 114	code/_onclick/hud/hud.dm:307	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 115	code/_onclick/hud/hud.dm:308	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 116	code/_onclick/hud/hud.dm:620	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 117	code/datums/actions/action.dm:449	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 118	code/_onclick/hud/human.dm:9`, `:12	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 119	code/_onclick/hud/human.dm:12	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 120	code/_onclick/hud/living.dm:4	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 121	code/_onclick/hud/living.dm:6	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 122	code/_onclick/hud/screen_objects/screen_objects.dm:829	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 123	code/_onclick/item_attack.dm:79	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 126	code/game/objects/items/devices/scanners/health_analyzer.dm:215	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 136	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 137	code/modules/mob/living/carbon/carbon_update_icons.dm:360	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 138	code/modules/mob/living/carbon/human/human_update_icons.dm:980	SITE	the register row of a current Dm.Deferred site				
@@ -513,12 +453,8 @@ not-translated s1	line 142	code/modules/surgery/bodyparts/_bodyparts.dm:1513	SIT
 not-translated s1	line 143	code/modules/surgery/bodyparts/_bodyparts.dm:1832	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 144	code/game/objects/items.dm:1167	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 148	code/modules/mob/living/carbon/human/death.dm:33	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 153	code/modules/mob/living/living.dm:17	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 154	code/modules/mob/living/living.dm:20	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 157	code/modules/mob/living/living.dm:3169	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 158	code/modules/mob/living/living.dm:3171	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 160	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 176	code/modules/jobs/job_types/_job.dm:388	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 177	code/modules/mob/living/carbon/human/human_update_icons.dm:441	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 181	code/datums/screentips/screentips.dm:8	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 182	code/datums/screentips/screentips.dm:30	SITE	the register row of a current Dm.Deferred site				
@@ -541,21 +477,15 @@ not-translated s1	line 229	code/modules/mob/living/living.dm:1930	SITE	the regis
 not-translated s1	line 230	code/game/machinery/buttons.dm:118	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 234	code/datums/materials/_material.dm:265	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SITE	the register row of a current Dm.Deferred site				
-not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: per-type receivers (sleeper inert, others per milestone); DNA scanner, implant chair, pet carrier live				
-not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: duplicate of the row above (per-type receivers)				
+not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	4: the receivers left (Generated/Types/UndeclaredOverrides.g.cs) are the abductors' experiment machine and the fugitive hunters' capture device (group 4) and the inert car's kidnapping (car.dm:27, with the cars) (A3, 2026-12-10)				
 not-translated s7		`code/game/turfs/closed/wall/misc_walls.dm:22-30`	B	4: antagonists: the cult (D333): the artificer's runed stone wall; the other mineral, cult, bronze, rust and material walls are live (LO6)	mineral walls		mineral_walls.dm; Generated/Types/turf.closed.g.cs	
-not-translated s7		`code/game/turfs/open/_open.dm:647`	B	3: offstation: shuttle construction (shuttle_construction_lattice inert)				
-not-translated s7		`code/game/turfs/open/_open.dm:664`	B	3: offstation: shuttle construction (baseturf skipover)				
-not-translated s7		`code/game/turfs/open/space/space.dm:307`	B	4: dimensional reactive armour themes, antag: wizard conjure spells (space replace_floor not declared)				
-not-translated s8		`code/modules/mob/living/living.dm:532`	B	2: verb panel/command bar argument picker (living.dm:532 NotTranslated)				B4
+not-translated s7		`code/game/turfs/open/space/space.dm:307`	C	never reached in tg: the dimension theme's transform_floor, the only caller, takes floors (isfloorturf), never space				
 not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: spiderlings/young spiders, supermatter sliver (theft), ritual totem; pAI, repairbot, slime done				
-not-translated s10		`code/game/machinery/pipe/construction.dm:220`	B	2: verb panel/right-click verb menu (Invert Pipe GAME_VERB NotTranslated; the client has no verb menu)				B4
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
 not-translated s12		`code/controllers/subsystem/explosions.dm:375`	SITE	explosions.dm:375 site				
 not-translated s12		`code/controllers/subsystem/explosions.dm:470`	SITE	explosions.dm:470 site				
 not-translated s14		`code/game/objects/items/grenades/_grenade.dm:183`	SITE	_grenade.dm:183 site (heretic cosmic field)				
-not-translated s16		`code/modules/mob/dead/observer/observer.dm:469-495`, `:538-565`	B	2: stat/verb panel (Jump to Mob, Observe reached only from the verb panel and command bar)				B4
-not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (nuke disk, blob core, cult runes, his grace, CTF, deadchat control...)				
+not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (cult runes, the heretic's final lock, CTF; the blob core's and the others are live)				
 not-translated s16		`_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `li	B	2: admin ghost clicks and AI interaction (admin tooling)				B13
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676`	C	DV390: the view range verbs (no client view size); the ghost-see, darkness and manifest verbs and _pointed translated by LO1	ghost toggles		observer.dm:497-536,:753; modules/mob/dead/observer/observer.cs	
 not-translated s16		`_onclick/hud/ghost.dm:15`, `:17`	SITE	_onclick/hud/ghost.dm:15, :17 sites				
@@ -568,8 +498,7 @@ not-translated s17		`code/game/objects/effects/decals/cleanable/blood.dm:122`, `
 not-translated s17		`code/modules/clothing/clothing.dm:669`	SITE	clothing.dm:669 site (emissive)				
 not-translated s20		`code/modules/client/client_procs.dm:37-160`	C	tg /client/Topic replaced by ClientSeam.Topic (rules 13, D154, DV59)				
 not-translated s21		`code/modules/mob/living/carbon/carbon.dm:955`, `:972`	B	2: admin VV (carbon vv_do_topic not declared)				B16
-not-translated s22		`code/datums/mind/_mind.dm:220`	SITE	_mind.dm:220 site (init_verbs)				
-not-translated s22		`code/modules/mob/living/brain/brain.dm:55`, `:94`, `:104`	B	4: blob (blob_act); the mouse pointer in a mech is the 2D client's cursor and the policy keywords the server's policy config (2: admin); the suicide procs are translated (LO9)	brain mob suicide		brain.dm:43-50,:55; modules/mob/living/brain/brain.cs	
+not-translated s22		`code/modules/mob/living/brain/brain.dm:55`, `:94`, `:104`	B	4: blob plan B7 (the brain's blob_act); the mouse pointer in a mech is the 2D client's cursor and the policy keywords the server's policy config (2: admin); the suicide procs are translated (LO9)	brain mob suicide		brain.dm:43-50,:55; modules/mob/living/brain/brain.cs	
 not-translated s23		`code/modules/plumbing/ducts.dm:21`	C	mapping-test overlap log under PERFORM_ALL_TESTS (logs; never in production)				
 not-translated s24		(client)	C	plane master filters: the 3D client draws no planes (D24, rules 13)				
 not-translated s24		(client)	C	3D client: batched map decals keep one picture; no ported caller animates one				
@@ -583,20 +512,17 @@ not-translated s30		`code/modules/atmospherics/machinery/other/meter.dm:153`	SIT
 not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				B22
 not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: heretic beams; /datum/beam/held and ebeam/reacting live				
 not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive overlay (no emissive plane)				
-not-translated s33		`code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:13`, `blob/structures	B	4: antag: blob; bicycle inert (ridden vehicles and the nuke are live)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
 not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531`	C	DV12: supermatter emissive masks				
-not-translated s36		`code/modules/power/supermatter/supermatter_variants.dm:67`	B	4: antag: wizard (small supermatter crystal)				
 not-translated s36		`code/game/objects/effects/anomalies/_anomalies.dm:59`	B	2: admin VV (anomaly vv_edit_var)				B16
 not-translated s36		`code/game/objects/effects/anomalies/anomalies_flux.dm:27`	C	DV12: flux anomaly emissive overlay				
 not-translated s36		the client	C	models: required-models.md (supermatter crystal)				
 not-translated s37		`code/_onclick/hud/rendering/render_plate.dm:337`	C	plane masters not ported (rules 13, D24); cutoffs go to the client as vision (DV81)				
 not-translated s37		`code/modules/mob/living/living.dm:2060`	C	D24: 3D client draws no see-invisible layers beyond the observer layer				
-not-translated s37		`code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm`	B	3: offstation: space ruins (haunted trading post AI shield)				
 not-translated s38		`code/modules/security_levels/keycard_authentication.dm:178`	SITE	keycard_authentication.dm:178 site (blackbox)				
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508`	B	4: per type (remaining inert theme floors, walls and airlocks: abductor, bronze...)				
-not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	3: species/organs: remaining inert organ and limb types (DV89, carbon_defense.cs:906)				
+not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	4: the last inert organ types are the antagonists': the abductors' glands, the heretic's corrupt organs, the slaughter demon's heart (DV89); every bodypart type is live since the peg limbs (A3, 2026-12-10)				
 not-translated s39		`code/game/machinery/lightswitch.dm:71`	SITE	lightswitch.dm:71 site (emissive DV12)				
 not-translated s41		`code/modules/clothing/glasses/engine_goggles.dm:189`	B	2: admin item (admin goggles' blueprint view)				B22
 not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	debug only: light sheet dump (never)				
@@ -609,43 +535,33 @@ not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor wor
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
-not-translated s47		`code/modules/projectiles/gun.dm:525`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			gun.dm:525; modules/projectiles/gun.cs	B5
 not-translated s47		`code/modules/projectiles/ammunition/_firing.dm:99`	C	never: nothing in tg calls the casing's spread(); the guns' spread is our own reworked 3D cone (ShotGeometry.Scatter), kept	shot spread		ammunition/_firing.dm:99; modules/projectiles/ammunition/_firing.cs	LO19
 not-translated s47		`code/modules/projectiles/guns/energy.dm:331`, `:574` (modules_ninja.dm)	B	2: admin VV; 4: antag: ninja (energy guns' vv_edit_var, ninjadrain_act)				B16
 not-translated s47		`code/game/gamemodes/objective_items.dm:374`, `:805`, `:840`	B	4: antag: traitor stealing objectives				
 not-translated s47		`code/game/machinery/recharger.dm:231`	C	DV12: recharger emissive overlay				
-not-translated s48		`code/modules/projectiles/guns/ballistic/revolver.dm:60`	B	2: verb panel/right-click verb menu (Spin Chamber verb; body, alt-click and use-in-hand translated)				B4
 not-translated s48		`code/modules/projectiles/guns/ballistic.dm:256`, `objective_items.dm:255`	B	2: admin VV; 4: antag: traitor stealing objectives				B16
 not-translated s49		`code/datums/components/fullauto.dm:128`, `:218`	C	first-person client sends the thing under the crosshair: no click catcher (2D only)				
 not-translated s49		`code/game/gamemodes/objective_items.dm:143`, `:386`, `:823`	B	4: antag: traitor stealing objectives				
 not-translated s49		`code/datums/components/scope.dm:59`, `:253`, `cursor_catcher.dm:41-66`, `scope.	C	2D scope view (pixel offset panning, cursor catcher): first-person client				
 not-translated s51		`code/_onclick/item_attack.dm` (`flick` of a held item)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			_onclick/item_attack.dm (flick); src/Protocol, godot view model	B9
-not-translated s52		`code/datums/status_effects/debuffs/heart_attack.dm:107`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			heart_attack.dm:107; datums/status_effects/debuffs/heart_attack.cs	B5
 not-translated s52		`code/datums/status_effects/debuffs/dizziness.dm:68-81`	C	DV106: dizziness wobble sent as a view turn				
 not-translated s53		`code/modules/mob/dead/observer/observer.dm:417`	SITE	observer.dm:417 site (window_flash)				
 not-translated s53		`code/game/gamemodes/objective_items.dm:922`	B	4: antag: traitor stealing objectives (CMO's defibrillator)				
-not-translated s54		`code/modules/reagents/reagent_containers/spray.dm:144`, `:147`	B	2: verb panel/right-click verb menu (Empty Spray Bottle verb; spray empty proc translated)				B4
-not-translated s54		`effects_chemspray.dm` (`blob_act`)	B	4: blob (the chem puff's blob_act); the suicide_acts are translated (LO9); the freezer air, the DNA syringe gun and phlogiston's spark are live				
 not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sanity (tests)				
 not-translated s56		`__HELPERS/hallucinations.dm:172`, `:225`, `:238`	B	2: admin tooling (hallucination debug pickers, tgui)				B23
 not-translated s56		`modules/hallucination/eyes_in_dark.dm:75-76`	C	DV12: emissive eyes in the dark				
-not-translated s56		`modules/spells/spell_types/right_and_wrong.dm`	B	4: antag: wizard (summon spells, spellbook summon entries inert)				
 not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
 not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:374`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			beds_chairs/chair.dm:335,:374; godot/scripts/EntityLayer.cs	B9
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	B9
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	B9
-not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:139`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			human_stripping.dm:139; modules/tgui_input/list.cs	B5
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
-not-translated s69		`code/_onclick/hud/screen_objects/screen_objects.dm:636`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			screen_objects.dm:636; _onclick/hud/screen_objects/screen_objects.cs	B5
 not-translated s70		`code/game/say.dm:178`, `datums/chatmessage.dm:177`	SITE	say.dm:178, chatmessage.dm:177 sites (language icon)				
 not-translated s70		`code/modules/emoji/emoji_parse.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s70		`code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/adm	B	2: admin speech tools (asay, dsay, mutes, bans, prayers); its sites listed separately				B14
-not-translated s70		`code/datums/status_effects/debuffs/speech_debuffs.dm:113`	B	3: quirks (social anxiety inert)				
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	B6
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
-not-translated s71		`code/_globalvars/lists/keybindings.dm:24`	B	2: hotkeys/keybinding preferences (init_emote_keybinds not declared)				B5
 not-translated s71		`code/modules/mob/living/emote.dm:756-763`, `:773-801`	B	2: admin mutes and bans; chat word filter config				B6
 not-translated s72		`tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` (add, remove, rename	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel ChatPageSettings.tsx; godot/scripts/Shared/Play/ChatLog.cs	B6
 not-translated s72		`tgui-panel/settings` (font, font size, line height, light theme, highlights and	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel settings, renderer.tsx; godot/scripts/Hud/ChatWindow.cs	B6
@@ -657,19 +573,15 @@ not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBro
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
 not-translated s74		`__HELPERS/chat_filter.dm:67`, `:79`	B	2: chat word filter config (LoadChatFilter, /regex)				B6
-not-translated s76		`negative_quirks/prosopagnosia.dm:1-20`	B	3: quirks (prosopagnosia)				
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				B8
-not-translated s77		memories, personalities, dreams and quirks (the skills came with gaps SL1, secti	B	3: quirks, personalities, dreams (memories, skills, moods done)				
-not-translated s77		client preferences, key bindings, the savefile, the lobby music, the changelog n	B	2: hotkeys/keybinding preferences, MOTD, lobby music (preferences menu ported)				B5
-not-translated s77		verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, s	B	2: stat panel and verb menu				B4
+not-translated s77		the personalities (the skills came with gaps SL1, section 221; the moods and the	B	3: the personalities (A6, with the Erratic quirk, not-translated 314); the quirk system and every other quirk are live (A4 and A5, not-translated 313 and 314); the dreams (6 of 7 dream types live), memories, skills and moods are done (A3, 2026-12-10)				
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	3: offstation: away missions (gateway map view); NtOS camera app, advanced camera console live				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
-not-translated s79		the other species features (the hair, facial hair, underwear and eyes, the chara	B	3: character: species features page (lizard, felinid features)				
-not-translated s79		the persistent scars (BYOND's `/savefile`), the service awards (the bank account	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
+not-translated s79		the loadout, the personalities' half of the Quirks and Personality page and the 	B	3: the Loadout page (A7) and the Personality half of the Quirks and Personality page (A6); the Quirks half is live (A4, not-translated 313); every species feature preference is live (gaps SP1; A3, 2026-12-10)				
 not-translated s79		the title screens of the config (SStitle; the default title is drawn) and the lo	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			SStitle; lobby_menu.cs, the sound tool	B9
 not-translated s80		the console's ninja drain and battlecruiser card, the cross-server messages (the	B	4: antag: ninja drain, nukies' battlecruiser card; cross-server messages (C)				
 not-translated s80		the talk logs, the admins' links and the requests manager of the console and the	B	2: admin logs, links and requests manager				B15
@@ -677,20 +589,16 @@ not-translated s80		the round's shuttle name in the database, the admins' fly-sh
 not-translated s80		the hulks' and rust's effect on titanium walls	B	4: antag: heretic rust (titanium wall rust_turf stub); hulk				
 not-translated s81		the HoP's traitor objective and mail goodies, the rust heretic on the spare ID s	B	4: antag: HoP traitor objective, rust heretic on the spare ID safe; safe frame emag				
 not-translated s82		the antagonists' round-end data and report, the antagonist HUD for all (SSdynami	B	4: antagonists' round-end data and report				
-not-translated s82		the round's data file, the blackbox's counts and first death, the report files, 	C	logs, blackbox, round data files, TGS events				
-not-translated s82		the report's action button and its browser window (DV192)	B	2: round-end report action button and browser window (DV192)				B4
 not-translated s82		the hard reboot through TGS	C	TGS hard reboot (rules 13)				
 not-translated s83		the admin verbs and panels (the player panel, the ban and unban panels, the perm	B	2: admin verbs and panels (console commands stand in, D275)				B15
 not-translated s83		the database's admin tables, their sync and backup, the 2FA of admin connections	C	SQL: database admin tables, 2FA (DV193)				
 not-translated s83		the talk logs (log_talk), the blackbox statistics, the round's data and log file	C	logs, blackbox, round data files, TGS relays				
+not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink (the blob and the wizard are live)				
 not-translated s84		admin tooling: view variables and map saving, the admin verbs and panels, debug 	B	2: admin VV, map saving, admin verbs and panels, debug items (226 sites)				B17
-not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink, blob, wizard				
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				B23
-not-translated s84		shuttle consoles and navigation computers, shuttle construction, the goggles' sh	B	3: offstation: shuttle construction and navigation leftovers (DV188-DV190)				
-not-translated s84		the rest: the parity tier's beacons, safes and planets, alternate appearances, t	B	3: offstation: beacons, planets; alternate appearances; TGS hard reboot is C				
-not-translated s85		`controllers/subsystem/persistence/*.dm` but `counter_delamination.dm`, `inciden	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
+not-translated s85		`controllers/subsystem/persistence/*.dm` but `_persistence.dm`, `photo_albums.dm`, `piggy_banks.dm`, `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355`	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_appearance` sites	C	DV12: incident displays' emissive glow				
-not-translated s85		the inert types' own `attack_ghost` (portals, ladders, the gateway, the spawners	B	3/4: per inert type (gateway, portals, spawners) attack_ghost; live types already route it				
+not-translated s85		the inert types' own `attack_ghost`: the sound emitter (admin), the CTF spawner 	B	2/4: the inert types left with an attack_ghost of their own are the sound emitter (admin, 2), the CTF spawner (minigames, 2), the carp rift, the lock tear and the spider egg cluster (antagonists, 4) and Hilbert's hotel door (the space ruin's leftover); the portals, ladders and gateway are live (A3, 2026-12-10)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
 not-translated s88		`turbine.dm:445`, `circulator.dm:76`	C	DV12: turbine rotor and circulator emissives				
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
@@ -713,19 +621,16 @@ not-translated s99		`code/game/turfs/closed/minerals.dm:216`	SITE	minerals.dm:21
 not-translated s101		the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427	B	4: antagonists and other hosts' memory callers (revolution, brother, battlecruiser...)				
 not-translated s103		`code/modules/vending/vendor/_vending.dm:396`	C	DV12: vendor light mask emissive				
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
-not-translated s103		`code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui	B	4: wizard: the runic vendor (the custom, subtype and museum vendors are live, LO13)	custom vendor		vending/custom.dm; (inert)	
 not-translated s105		`code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471`	SITE	wintercoats.dm:551, :564, suits/jobs.dm:471 sites (emissive DV12)				
-not-translated s105		`code/modules/clothing/head/soft_caps.dm:24`	B	2: verb menu (Flip cap verb; the alt-click flip translated)				B4
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
 not-translated s105		`code/datums/components/bubble_icon_override.dm`, `badges.dm:17`	C	tg's own behaviour kept (badge's accessory_equipped skips its parent)				
 not-translated s104		`code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63`	B	2: admin path debugger (get_swarm_path_to, get_sssp not declared)				B19
 not-translated s104		`code/datums/ai/telegraph_effects.dm:13`	C	DV12: telegraph emissive overlay				
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
 not-translated s107		`code/game/objects/items/charter.dm:60`	SITE	charter.dm:60 site (admin reject link)				
-not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:92`	SITE	glassbottle.dm:92 site (persistence)				
 not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:243`	SITE	glassbottle.dm:243 site (broken bottle outline)				
 not-translated s107		`code/modules/photography/camera/other.dm:12`	SITE	camera/other.dm:12 site (revenant)				
-not-translated s107		live-partial rows of section "Gaps J3"	B	2: verbs (photo Rename), admin VV and logs; screentips are D264; suicides portable				B4
+not-translated s107		live-partial rows of section "Gaps J3"	B	2: admin: map export (the photo's get_save_vars); the picture's log_to_file (class C) and (de)serialization (group 3's persistence) are live-partial rows 207-209; the key's manual_suicide, the balloon's vv_edit_var and the picture's Copy are live				B18
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s109		`modules/mob/living/basic/bots/medbot/medbot.dm:478`	SITE	medbot.dm:478 site (nukie tactical map)				
@@ -733,57 +638,44 @@ not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:1
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: antag: ninja drain (mop fantasy is A elsewhere)				B16
-not-translated s110		`space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: morph, revenant, space dragon, demons, meteor heart (Araneus live)				
+not-translated s110		`space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: revenant, space dragon, demons, meteor heart (Araneus live)				
 not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				B11
-not-translated s110		`components/riding/riding_mob.dm` `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `g	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is live (LO26: riding_mob.cs creature/human); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
-not-translated s110		`components/riding/riding_mob.dm` `mulebot`, `ed_bot`, `guardian`, `goldgrub`, `	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is live (LO26: riding_mob.cs creature/human); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
 not-translated s110		`space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/proj	SITE	carp.dm:232, :244, :250 sites (Cayenne)				
-not-translated s110		`modules/events/wizard/petsplosion.dm`, `magicarp.dm`	B	4: antag: wizard events (petsplosion inert)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
-not-translated s112		`code/modules/photography/photos/album.dm:20`, `:45`, `:50`, `:75`	SITE	album.dm:20, :45, :50, :75 sites (persistence)				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
 not-translated s112		live-partial rows of section "Gaps J4"	B	4: antag: traitor objectives; screentips D264; fantasy grenades and megaphone suicide portable				
 not-translated s113		`spell_types/pointed/_pointed.dm:103` projectile, `elements/effect_trail.dm:46` 	B	4: antagonists' spells (projectile spell base live)				
 not-translated s113		`datums/components/seethrough_mob.dm`	C	DV460: the 2D see-through of a big mob			datums/components/seethrough_mob.dm; (inert)	
-not-translated s113		`surgery_tools.dm:269`, `wiz_robe.dm:280`, `collectable.dm:37`, `dna_injector.dm	B	4: antag: wizard (paper robe); per-item drops				
 not-translated s113		`obj/item/ectoplasm/revenant`	B	4: antag: revenant ectoplasm				
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
-not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
 not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui MarkdownViewer.tsx; godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs	B8
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
-not-translated s114		not translated, not starting items proper	B	3: quirks (family heirloom; the heirloom items are live)				
 not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: beacons' and radio's emissive glow				
 not-translated s116		`heretic_grenade.dm` (`rust_sower`), `clown_weapons.dm:216` (`teargas/moustache`	B	4: antag: heretic rust sower, clown ops' moustache grenade				
-not-translated s116		`wizard` colourful smoke, `blob` foam, foam darts, Foam Force toys	B	4: antag: wizard smoke, blob foam; foam darts with the toys				
 not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as a 3D volume				
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
-not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); 3: creatures (the jungle's seedling); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
+not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
-not-translated s118		`operation_asthma.dm:43`, `:57`	SITE	operation_asthma.dm:43, :57 sites				
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	B8
-not-translated s117		`paper.dm:83`, `:91`	SITE	paper.dm:83 site (message bottle queue)				
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
 not-translated s117		`ticketmachine.dm:171`, `:256`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ticketmachine.dm:171,:256; paperwork/ticketmachine.cs, protocol	B9
 not-translated s117		live-partial rows of section "Gaps S3"	B	2: admin VV, map export; screentips D264; 4: traitor stealing objectives				B16
 not-translated s117		`mail.dm:365`, `stationCollision.dm:87-106`, `forgottenship.dm:62`, `abductor_it	B	3: offstation: away missions, ruins; 4: antag: abductors (their papers)				
 not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and logo tgui assets				
 not-translated s130		antag_datum.dm:308	C	DV194: role bans are SQL bans, not ported				
-not-translated s130		antag.dm:253	B	4: antag: wizard				
-not-translated s130		objective.dm:937-961	B	4: antag: wizard (summon magic)				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
-not-translated s131		uplink_items/stealthy_tools.dm:124, :138, uplink_items/job.dm:41	B	3: round: random events (blackouts, bureaucratic error force_event)				
 not-translated s131		uplink_purchase_log.dm:88, datum_traitor.dm:277	SITE					
 not-translated s131		uplink_items.dm:188-218	B	4: antag: spy (the only caller left is spy_uplink.dm:161)				
-not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, wizard, cult, blob, ninja, spies, nations, pirates, spiders...)				
+not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, cult, ninja, spies, nations, pirates, spiders...); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
 not-translated s132		dynamic_admin.dm:137	SITE					
 not-translated s132		_dynamic_ruleset.dm:120, dynamic_ruleset_latejoin.dm:11, _dynamic_tier.dm:106, t	B	2: admin VV (vv_edit_var)				B16
 not-translated s132		universal_icon.dm:443-452, :466-479	C	D104: the server reads no .dmi				
@@ -793,16 +685,12 @@ not-translated s139		polling.dm:98	SITE
 not-translated s139		polling.dm:298-300 the role bans	C	DV194: role bans (SQL) not ported				
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
 not-translated s139		leash.dm:182	SITE					
-not-translated s139		guardian_creator.dm:184	B	4: antag: wizard				
-not-translated s139		guardian.dm:255-259	B	4: antag: wizard (time stop)				
 not-translated s139		guardian.dm:4, generic_dextrous.dm:24	SITE					
 not-translated s139		ranged_mob_full_auto.dm:118, :160	C	2D click catcher; the first-person client sends the thing under the crosshair				
-not-translated s139		mob_movement.dm:190-252	B	4: antags: wizard jaunt, nightmare shadow walk				
+not-translated s139		mob_movement.dm:190-252	B	4: antag: revenant (the jaunt kind; tg sets the shadow kind nowhere, and the wizard's jaunt is its own phased mob, live)				
 not-translated s139		leash.dm:189	B	2: debug tooling (debug spawner)				B22
-not-translated s139		assistance.dm:69, the necropolis chests	B	4: antag: wizard (spellbook entry); the miner creator is live				
 not-translated spower-leftovers		code/modules/power/singularity/narsie.dm:131, :145, :153	SITE					
 not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult				
-not-translated s133		brother.dm:136	SITE					
 not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card texts strings/cas_black	C	D343: Cards Against Spess taken out (license)				
 not-translated s136		stealth_box.dm:58	SITE					
 not-translated s136		cosmetics.dm:26	B	2: admin VV (lipstick vv_edit_var); /obj/item/razor is live				B16
@@ -813,8 +701,6 @@ not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST
 not-translated s120		chem_master.dm:127, chem_separator.dm:144	C	DV12: emissives				
 not-translated s120		_globalvars/lists/reagents.dm:50 (GLOB.chemical_reagents_list)	C	DV309: lazy chemical_reagents_list, deliberate deviation				
 not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is tgui's text prompt				
-not-translated s120		persistence/recipes.dm:2 (save_randomized_recipes)	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
-not-translated s120		special.dm:230-311 (/obj/item/paper/secretrecipe, gorgium, metalgen)	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				
 not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)				
 not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja				
@@ -827,7 +713,6 @@ not-translated s144		code/game/objects/structures/stairs.dm:126-164, ladders.dm:
 not-translated s145		code/modules/transport/transport_module.dm:731	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
 not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164, elev_panel.dm:392	SITE					
-not-translated s137		uplink_items/job.dm:41	B	3: round: random events (bureaucratic error force_event)				
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
 not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				B16
 not-translated s137		pneumatic_cannon.dm:86	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			pneumatic_cannon.dm:86; pneumatic_cannon.cs	B9
@@ -838,7 +723,7 @@ not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: a
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s134		(client)	B	2: interface: the client's icon compositing (an open client bug, not a tg leftover: a just-picked chameleon look drawn as nothing for a moment under an EMP; needs a real-client repro)	chameleon client		godot/scripts/Shared/Icons/	B9
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
-not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (nukie base, wizard den, abductor ships, heretic room, voidwalker)				
+not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships, heretic room, voidwalker; the nukie base and the wizard den are converted)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
 not-translated s148		_nuclear_bomb.dm:600-604; nuclear_authentication_disk.dm:30	B	2: minimap (blips)				B12
 not-translated s148		operative.dm:48	SITE					
@@ -848,14 +733,13 @@ not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballist
 not-translated s150		implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				B12
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
 not-translated s150		fearful.dm:88	B	3: personalities				
-not-translated s150		_sources.dm:43-209	B	3: quirks (phobias)				
+not-translated s150		_sources.dm:43-209	B	4: antag: nightmare (its terrify)				
 not-translated s152		ion.dm:51	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				B16
 not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highlander_datum.dm:99	B	2: minimap (syndicate models' blip), admin highlander				B12
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s154		_onclick/hud/robot.dm:9, :27	SITE					
 not-translated s154		art/statues.dm:416-419, :79, :94	B	3: personalities (sculptors' moods); the glowing eyes are DV12				
-not-translated s154		_persistence.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s157		art/paintings.dm:651-654	B	3: personalities				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
 not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
@@ -871,7 +755,6 @@ not-translated s163		the emissive overlays of the cabinet, the rectifier, the co
 not-translated s164		procedural_mapping/mapGenerator.dm:139-206	B	2: debug verbs (map generator)				B23
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
 not-translated s165		spiderwebs.dm:137-end, spider_abilities/web.dm:81-end	B	4: antag: spiders (very sticky, passage, cocoon, spikes, effigy webs and abilities not declared)				
-not-translated s165		quirks/negative_quirks/allergic.dm:25-end	B	3: quirks (medicine allergy)				
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s168		budgetordering.dm:48	B	2: admin ghost AI (isAdminGhostAI)				B13
@@ -907,17 +790,14 @@ not-translated s184		neutral_traits.dm:558, :566, basic/pets/pet_designer.dm	SIT
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s184		__DEFINES/mood.dm:109 (landmarks.dm:577, :584)	B	3: personalities				
 not-translated s184		wallets.dm:79, :83	SITE					
-not-translated s184		(the traits' gear)	B	4: wizard: the magician's wand of nothing (the wands); the skater's skateboard and the rollerskater's roller skates live since LO18	station trait gear		station traits' gear; (generated, inert)	
 not-translated s186		emergency.dm:245	B	3: round: map rotation and map vote				
 not-translated s185		brain_damage/imaginary_friend.dm:234, :238	SITE					
 not-translated s185		brain_damage/imaginary_friend.dm:274, :366-373	B	2: admin tools (lag switch, mutes); the ban checks are SQL (DV194)				B14
-not-translated s185		antagonists/obsessed/obsessed.dm:290	SITE					
 not-translated s185		antagonists/voidwalker/voidwalker_traumas.dm	B	4: antag: voidwalker				
-not-translated s185		the quirks (phobia, insanity, narcolepsy, monophobia, paraplegic, hemiplegic), t	B	3: quirks; 4: heretic, wizard, abductors (their trauma calls)				
+not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
 not-translated s187		helper_datums/icon_snapshot.dm:14, powers/transform.dm:161, :167, :170	SITE					
 not-translated s187		powers/spiders.dm:22	SITE					
 not-translated s187		powers/expel_worm.dm:28	SITE					
-not-translated s188		spell_types/pointed/mind_transfer.dm:113	B	4: antag: wizard				
 not-translated s188		revolution_handler.dm:76-79, :106-109	B	3: personalities				
 not-translated s189		alien/adult/queen.dm:25	SITE					
 not-translated s189		alien/adult/adult_update_icons.dm:68, :87, :97	SITE					
@@ -931,7 +811,6 @@ not-translated s192		admin/verbs/jukebox_moderation.dm	B	2: admin verbs (jukebox
 not-translated s194		_production.dm:458, autolathe.dm:448	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s194		_production.dm:238-256, autolathe.dm:142-184	C	DV44: the client's own design sheet				
 not-translated s196		mod/modules/modules_ninja.dm:346-382	B	4: antag: ninja				
-not-translated s196		mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm	B	3: offstation: space ruins (old station)				
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				
 not-translated s198		security.dm:228, :240, :258, :265, warrant.dm:132, carbon/human/human.dm:340, :3	C	SQL: the citation table (rules 13)				
 not-translated s198		computer/records/records.dm:11	B	2: admin ghost AI (isAdminGhostAI)				B13
@@ -940,29 +819,23 @@ not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja
 not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
 not-translated s200		communications.dm:122-135	B	4: antag: nukies' battlecruiser				
 not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja				
-not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antags (wizard's wabbajack, zombies, blob); the chaplain's null rod core				
-not-translated s202		projectile/magic.dm:31-490, :529-623	B	4: antags: wizard, cult (magic bolts)				
+not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antag: cult (the null rod erasing a cult rune unlocks Shuttle 667; the wabbajack's, the zombies' and the blob's unlocks are live)				
 not-translated s203		structures/flora.dm:318, :1122 (DV499)	SITE					
 not-translated s203		structures/flora.dm:1144 (DV12)	SITE					
-not-translated s204		controllers/subsystem/persistence/trophies.dm:78-89	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s204		modules/basketball/controller.dm, basketball_map_loading.dm, basketball_teams.dm	B	2: minigames: basketball				B25
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				
 not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case.dm, misc.dm's Easter	A	storage kinds outside items/storage (carpskin bag and Easter basket live now; recount)	storage kinds		datums/storage/subtypes/others/; storage subtypes	LO19
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				B22
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
-not-translated s212		items/frog_statue.dm	B	4: antag: wizard				
 not-translated s213		signboards/_signboard.dm:173-200 (MouseEntered, MouseExited, update_text)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			signboards/_signboard.dm:173-200; client	B9
 not-translated s213		traps.dm:99-181	B	4: antag: fugitives				
 not-translated s213		antagonists/fugitive/hunters/hunter_gear.dm (all but the bouncy castle); antagon	B	4: antags: fugitive hunters, cult				
 not-translated s213		billboard.dm:16, containers.dm:17	SITE					
-not-translated s213		staff.dm, wand.dm, wand_animate.dm, wand_rebel.dm (the item's, gun's and bodypart's animate_atom_living came with LO16)	B	4: antag: wizard (animate)				
 not-translated s213		structures/cannons/ (cannon.dm, cannonballs.dm, mounted_guns/mounted_gun.dm), sp	B	4: antags: pirates (cannons), cult (gateway); 3: offstation: Ice Box mounted guns				
 not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)				
 not-translated s214		tiles/tile_types.dm:497, :507, :1335, :1339	C	DV12: emissives				
-not-translated s215		modules/projectiles/guns/magic/ (staff.dm, wand.dm, wands/*.dm, arcane_barrage.d	B	4: antag: wizard				
 not-translated s215		guns/special/hand_of_midas.dm	B	4: antags: pirates, heretics				
-not-translated s215		guns/ballistic/rifle.dm:449-470	B	4: antag: wizard				
 not-translated s215		guns/ballistic/shotgun.dm:121-190	B	4: antag: spy (spy_unique uplink), fugitive hunters				
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
 not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/mission_code/stationCollision.dm	B	2: minigames: CTF; 3: offstation: away missions; 4: heretic, cult, abductor guns				B24
@@ -970,26 +843,21 @@ not-translated s216		implants/implant_tacmap.dm	B	2: minimap (tacmap implant; ow
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
 not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm	B	2: admin tooling (battle royale)				B22
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
-not-translated s217		items/scrolls.dm	B	4: antag: wizard (teleport scroll)				
 not-translated s217		puzzle_pieces.dm:266	SITE					
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
-not-translated s218		piggy_bank.dm:47, :64, :98	SITE					
 not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)				
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
-not-translated s219		mod_core.dm:501-656, mod_types.dm:18 (TEMPORARY SEAM, D132)	B	4: antags: cult, heretic, wizard (soul shard core)				
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
 not-translated s219		mod_theme.dm:94-104	C	UNIT_TESTS-only check, inactive as in tg				
-not-translated s219		mod_types.dm (the ninja's, the wizard's, the syndicate's, the ERT's and the admi	B	4: antags (ninja, wizard outfits); 3: offstation: ERT				
+not-translated s219		mod_types.dm (the ninja's, the wizard's, the syndicate's, the ERT's and the admi	B	4: antags (the ninja's outfit); 3: offstation: ERT (the wizard's suit is live)				
 not-translated s219		suit_storage_unit.dm:736	C	tg runtime skipped on purpose				
 not-translated s220		ash_flora.dm:219	SITE					
 not-translated s220		elephantgraveyard.dm:15	C	DV499: see-through fade (first-person view)				
-not-translated s221		granters/magic/barnyard.dm:24, blind.dm:16, charge.dm:17, fireball.dm:16, forcew	B	4: antag: wizard (spellbooks)				
-not-translated s221		playtime_reward_cloak.dm:9, :15	B	3: character: preferences (playtime reward cloak)				
 not-translated s221		experimental_cloning_record.dm:31, :66	B	4: the experimental cloner (inert)				
 not-translated s221		space_dragon.dm:112-127, meteor_deflection.dm:33, :61	B	4: antag: space dragon; meteor deflection's athletics (recheck)				
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				B26
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
-not-translated s223		_species.dm family_heirlooms, admin/topic.dm:824 species_cookie	B	3: quirks (family heirloom); 2: admin topics (species cookie)				
+not-translated s223		admin/topic.dm:824 species_cookie	B	2: admin topics (species cookie)				
 not-translated s223		antagonists/pirate/ silverscales, deathmatch/deathmatch_loadouts.dm:779, :885, e	B	4: antag: pirates (silverscales); 2: minigames: deathmatch; 4: experimental cloner				
 not-translated s223		_species.dm:1975	C	DV7: SSgarbage hard deletes not ported				
 not-translated s224		drunk.dm:122, :169	B	3: personalities				
@@ -1002,40 +870,27 @@ not-translated s225		impure_medicine_reagents.dm:541, :553	C	logs: explosion cau
 not-translated s225		sacrifice_knowledge/sacrifice_buff.dm:1-100	B	4: antag: heretic				
 not-translated s225		crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing.dmi frozen)	C	models: required-models.md (ice block)				
 not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game plane animations (presentation)				
-not-translated s226		neutral.dm:565	SITE					
 not-translated s226		other_reagents.dm:376	SITE					
 not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
 not-translated s227		datums/personality/ (every file), status_effects/neutral.dm:848-895 (moodlet_in_	B	3: personalities				
 not-translated s227		modules/unit_tests/antag_moodlets.dm	B	4: antag: heretic (test)				
 not-translated s227		modules/antagonists/heretic/ (influences.dm, items/ corrupted organs, crimson cl	B	4: antag: heretic (moods)				
 not-translated s227		modules/antagonists/nightmare/nightmare.dm	B	4: antag: nightmare (moods)				
-not-translated s227		antagonists/wizard/equipment/artefact.dm, grand_ritual/finales/cheese.dm, projec	B	4: antag: wizard (moods)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: pirates, survivalists, blood worm, abductors (moods)				
 not-translated s227		modules/mob/living/living.dm:2248	B	2: admin VV (Add Mood Event)				B17
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
-not-translated s228		datums/quirks/negative_quirks/chronic_illness.dm	B	3: quirks (chronic illness)				
-not-translated s228		transformation.dm:299 (/datum/disease/transformation/morph)	B	3: creatures: morph (/mob/living/basic/morph inert)				
-not-translated s228		wizarditis.dm:61, :96, :101	SITE					
 not-translated s228		events/disease_outbreak.dm:73-247	B	2: admin verbs (forced event options)				B20
 not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
 not-translated s228		revenant/revenant_abilities.dm:371-376	B	4: antag: revenant				
-not-translated s228		wands/wand_plague.dm	B	4: antag: wizard				
-not-translated s228		items/dice.dm:384	B	4: antag: wizard (Die of Fate)				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
-not-translated s229		lost_crew/character/flavor.dm:11	B	3: quirks (add_quirk)				
 not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 24 (the slaughter demon's heart, 16 abductor glands, 7 heretic corrupted organs)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
 not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				
 not-translated s229		surgery/organs/internal/eyes/_eyes.dm:130, :146	SITE					
-not-translated s230		objects/disks.dm:93-113	B	4: antag: wizard (spells)				
-not-translated s230		objects/disks.dm:93-113	B	4: antag: wizard (spells)				
-not-translated s230		objects/gimmick_disks/dungeon_disk.dm:166	B	4: antag: wizard (untie shoes)				
 not-translated s230		event.dm:38-69	B	2: admin verbs (forced event options)				B20
 not-translated s230		heretic_hunt.dm map, heretic_summon/raw_prophet	B	4: antag: heretic				
 not-translated s230		abductor_ship.dm map	B	4: antag: abductors				
 not-translated s230		pirates.dm map	B	4: antag: pirates				
-not-translated s230		syndicate_assault.dm map, mapfluff/ruins/spaceruin_code/forgottenship.dm:2-14	B	3: offstation: space ruins (Cybersun vault door, GLOB.fscpassword)				
-not-translated s230		stairs_and_cliffs.dm:22, turfs/open/lava.dm:463-490	B	3: offstation: ice moon terrain (plasma lava)				
-not-translated s230		the domains' maps	B	left after LO20's recount: the clown planet's staff of the honk (the wizard, D333) and the beach bar's Cards Against Spess decks (s240's recreation row, LO18); the hoverboard and the wheelchair are live with the vehicles; every other prop is live	domain props		bitrunning maps; (generated)	
+not-translated s230		the domains' maps	B	left after LO20's recount: the beach bar's Cards Against Spess decks (s240's recreation row, LO18); the clown planet's staff of the honk is live with the wizard sweep (A1), the hoverboard and the wheelchair with the vehicles; every other prop is live	domain props		bitrunning maps; (generated)	
 not-translated s231		wiremod/core/integrated_circuit.dm:417, :680 (isAdminGhostAI)	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s232		wiremod/components/admin/proccall.dm	B	2: admin proc call				B21
 not-translated s232		wiremod/components/admin/sdql.dm	C	SDQL2 not ported (admin query language)				
@@ -1065,11 +920,10 @@ not-translated s237		create_legion_turrets.dm:81	C	DV623: deliberate fix of a tg
 not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: deliberate deviation				
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
 not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot (/mob/living/basic/mining_drone) and its upgrades are still inert; the AI upgrade's after_success comes with them	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	
-not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: antag: blob				
-not-translated s242		cell_lines/common.dm the tree, the mega arachnid	B	3: creatures: jungle mobs (tree, mega arachnid)				
+not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: blob plan B7 (the independent spore), B5 (the blobbernaut)				
 not-translated s242		cell_lines/organs.dm the corrupt heart	B	4: antag: heretic				
 not-translated s242		slime_extracts.dm:140 (slimemobspawn/spider)	B	4: antag: spiders				
-not-translated s242		__HELPERS/mobs.dm:327 (create_random_mob)	B	3: creatures (inert gold_core_spawnable mobs)				
+not-translated s242		__HELPERS/mobs.dm:327 (create_random_mob)	B	4: the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders (A3, 2026-12-10)				
 not-translated s242		vatgrower.dm:140	C	DV12: emissives				
 not-translated s242		the 3D models	C	models: required-models.md (xenobiology)				
 not-translated s244		psyker.dm:403	SITE					
@@ -1080,7 +934,7 @@ not-translated s238		tendril.dm:120	SITE
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				
 not-translated s238		structures/spawner.dm:253-297	B	4: antag: cult (eldritch gateway)				
 not-translated s238		the tendrils', elites' and loot's 3D models	C	models: required-models.md (tendrils, elites, loot)				
-not-translated s243		stabilized.dm:130	B	3: creatures (inert gold_core_spawnable mobs)				
+not-translated s243		stabilized.dm:130	B	4: the only inert gold_core_spawnable mobs are six giant spider subtypes, group 4's spiders (A3, 2026-12-10)				
 not-translated s243		heretic/magic/ascended_shapeshift.dm, flesh_ascension.dm	B	4: antag: heretic				
 not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut), spiders				
 not-translated s243		the client	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			crossbreeding/*; client	B9
@@ -1092,9 +946,7 @@ not-translated s245		tgui/.../LibraryConsole/screens/Forbidden.tsx	B	2: interfac
 not-translated s245		the 3D models	C	models: required-models.md (library scanner)				
 not-translated s240		cult/runes.dm, cult/cult_items.dm, cult/cult_structure_pylon.dm	B	4: antag: cult				
 not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
-not-translated s240		wizard/equipment/artefact.dm:29, guns/magic/staff.dm, items/dice.dm:279, machine	B	4: antag: wizard (artefacts, staff of honk, die of fate, wish granter)				
 not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	C	CAS decks (C, D343); the arcade, slots and dodgeball live, the hoverboard live since LO18	hoverboard		items/skateboards.dm:17; (inert)	
-not-translated s240		spawners/message_in_a_bottle.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
 not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps (step triggers)				
 not-translated s240		mission_code/Cabin.dm:89-140	B	3: offstation: away missions (cabin)				
@@ -1106,9 +958,7 @@ not-translated s247		the client	B	2: interface: the tgui kit and the client's pr
 not-translated s247		the 3D models	C	models: required-models.md (recreation)				
 not-translated s249		tgui/.../ExodroneConsole.tsx	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ExodroneConsole.tsx; godot/scripts/Shared/Tgui/Interfaces/ExodroneConsole	B8
 not-translated s249		the 3D models	C	models: required-models.md (exploration drone)				
-not-translated s253		veteran_advisor.dm:57, negative_quirks/paraplegic.dm, quirks/_quirk.dm, mob/livi	SITE					
 not-translated s253		awaymissions/mission_code/heretic/naval_cannon.dm:33	B	3: offstation: away missions (heretic mission's naval cannon shell)				
-not-translated s250		fish_mount.dm:56, :80, :137	SITE					
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
 not-translated s250		types/air_space.dm, types/rift.dm:71	C	DV12: emissives				
 not-translated s250		the fish's 3D models	C	models: required-models.md (fish)				
@@ -1119,12 +969,10 @@ not-translated s251		sources/subtypes/rifts.dm:155, :158, :162	B	4: antag: heret
 not-translated s251		the fishing models	C	models: required-models.md (fishing)				
 not-translated s252		components/aquarium_content.dm:87	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			components/aquarium_content.dm:87; client ReplicatedFields	B9
 not-translated s252		fish_analyzer.dm:63	C	DV12: emissives				
-not-translated s252		mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm	B	3: offstation: space ruins (haunted trading post)				
 not-translated s252		the aquariums' 3D models	C	models: required-models.md (aquariums)				
 not-translated s255		effects/landmarks.dm:621-635	B	2: navigate verb and HUD button				B10
 not-translated s256		awaymissions/gateway.dm:239	C	DV12: emissives				
 not-translated s257		camera_image_capturing.dm:18	SITE					
-not-translated s257		frame.dm:80, :93, :98, :113, camera.dm:386	SITE					
 not-translated s257		(client)	C	DV683: deliberate deviation				
 not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686				
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
@@ -1132,14 +980,12 @@ not-translated s258		concrete_walls.dm:118	B	4: antag: heretic (rust_turf stubs)
 PORT-CHECKLIST/types		/obj/item/toy/cards/deck/cas, /black (Cards Against Spess)	C	D343: Cards Against Spess taken out (licence)				
 PORT-CHECKLIST/types		/obj/vehicle/sealed/car/clowncar	B	4: antag: the clown car (traitor clown)				
 PORT-CHECKLIST/types		/obj/vehicle/sealed/car (base, speedwagon)	B	4: the cars come with the clown car (admin speedwagon)				
-PORT-CHECKLIST/types		/obj/item/dice/d20/fate (8 types)	B	4: antag: wizard (the Die of Fate)				
 PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/beaker/unholywater	B	4: antag: cult				
 PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/phylactery (eldritch flask)	B	4: antag: heretic				
 PORT-CHECKLIST/types		/obj/item/food/grown/flower/poppy/blessed	B	4: antag: heretic				
-PORT-CHECKLIST/types		/obj/item/food/pie/cream/magical	B	4: antag: wizard				
 Dm.Deferred		code/game/objects/items.dm:491	B	2: admin VV (the fantasy affix hook; the affixes are ported)		new since the plan: VV_HK_ADD_FANTASY_AFFIX: the fantasy affixes (datum/fantasy_affix validate and the fantasy component) are not translated	src/Core/Tg/game/objects/items.cs:2649	B17
 Dm.Deferred		code/modules/antagonists/wizard/grand_ritual/grand_rune.dm:360	B	2: interface: achievements		new since the plan: client.give_award(grand_ritual_finale), shared achievements (D332)	src/Core/Tg/modules/antagonists/wizard/grand_ritual/grand_rune.cs:340	
-Dm.Deferred		code/modules/antagonists/blob/structures/factory.dm:50	B	4: antag: blob (the spores, B5)		new since the plan: Be_Pulsed: the factory's spore (the blob's minions, B5)	src/Core/Tg/modules/antagonists/blob/structures/factory.cs:58	
+Dm.Deferred		code/modules/antagonists/blob/structures/factory.dm:50	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: Be_Pulsed: the factory's spore (the blob's minions, B5)	src/Core/Tg/modules/antagonists/blob/structures/factory.cs:58	
 Dm.Deferred		code/modules/cargo/centcom_podlauncher.dm:358	C	a seam or BYOND-only (rules 13): pod sounds: the sound file an admin uploads for the pod's falling, landing, opening and le		new since the plan: pod sounds: the sound file an admin uploads for the pod's falling, landing, opening and leaving sounds	src/Core/Tg/modules/cargo/centcom_podlauncher.cs:646	
 Dm.Deferred		code/modules/buildmode/submodes/mapgen.dm:16	C	a seam or BYOND-only (rules 13): mapgen: the map generators of mapGenerators/ are not translated (left out of the list)		new since the plan: mapgen: the map generators of mapGenerators/ are not translated (left out of the list)	src/Core/Tg/modules/buildmode/submodes/mapgen.cs:35	
 Dm.Deferred		code/modules/admin/view_variables/filterrific.dm:92	C	a seam or BYOND-only (rules 13): modify_icon_value: BYOND's file prompt for an icon		new since the plan: modify_icon_value: BYOND's file prompt for an icon	src/Core/Tg/modules/admin/view_variables/filterrific.cs:258	
@@ -1167,7 +1013,6 @@ Dm.Deferred		code/modules/admin/smites/become_object.dm:30	C	a seam or BYOND-onl
 Dm.Deferred		code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:15	C	a seam or BYOND-only (rules 13): Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-do		new since the plan: Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-down viewer behind it (DV499)	src/Core/Tg/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.cs:185	
 Dm.Deferred		code/modules/mob/living/carbon/human/human.dm:742	B	2: admin VV (the outfit copy)		new since the plan: VV_HK_COPY_OUTFIT: copy_outfit (the outfit copy into a custom outfit) comes with the admin tools' later slices	src/Core/Tg/modules/mob/living/carbon/human/human.cs:791	B17
 Dm.Deferred		code/modules/mob/living/carbon/human/human.dm:823	B	2: admin VV (the DNA infusion picker)		new since the plan: VV_HK_APPLY_DNA_INFUSION: client.grant_dna_infusion (the infusion picker) comes with the admin tools' later slices	src/Core/Tg/modules/mob/living/carbon/human/human.cs:891	B17
-Dm.Deferred		code/modules/mob/living/carbon/human/human_helpers.dm:222	B	3: round: persistence between rounds		new since the plan: save_persistent_scars: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:257	
 Dm.Deferred		code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:63	C	a seam or BYOND-only (rules 13): update_overlays: emissive_appearance(icon, lights_state, src), the lights' glow in the dar		new since the plan: update_overlays: emissive_appearance(icon, lights_state, src), the lights' glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/ruin_defender/cybersun_aicore.cs:56	
 Dm.Deferred		code/modules/mob/living/basic/ruin_defender/cybersun_aicore.dm:73	C	a seam or BYOND-only (rules 13): update_overlays: emissive_appearance(icon, screen_state, src), the screen's glow in the da		new since the plan: update_overlays: emissive_appearance(icon, screen_state, src), the screen's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/ruin_defender/cybersun_aicore.cs:67	
 Dm.Deferred		code/modules/mob/living/basic/cult/constructs/_construct.dm:87	B	4: antag: cult constructs		new since the plan: Initialize: grant_actions_by_list(construct_spells) for the artificer, juggernaut, wraith, harvester and proteon lines, 	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:33	
@@ -1185,29 +1030,24 @@ Dm.Deferred		code/controllers/subsystem/blackbox.dm:119	C	a seam or BYOND-only (
 Dm.Deferred		code/controllers/admin.dm:51	C	a seam or BYOND-only (rules 13): Restart Controller: the Master's Recover (a new Master takes over the old one's subsystems		new since the plan: Restart Controller: the Master's Recover (a new Master takes over the old one's subsystems) is not translated	src/Core/Tg/controllers/admin.cs:31	
 Dm.Deferred		code/datums/outfit.dm:466	C	a seam or BYOND-only (rules 13): save_to_file: the outfit's json is made, the file download to the admin's client (ftp) is 		new since the plan: save_to_file: the outfit's json is made, the file download to the admin's client (ftp) is not translated	src/Core/Tg/datums/outfit.cs:607	
 Dm.Deferred		code/datums/ai/basic_mobs/admin_ai_templates.dm:140	C	a seam or BYOND-only (rules 13): Hostile Ranged: the firing sound is picked from an uploaded sound file (input() as null|so		new since the plan: Hostile Ranged: the firing sound is picked from an uploaded sound file (input() as null|sound); the projectile keeps its	src/Core/Tg/datums/ai/basic_mobs/admin_ai_templates.cs:207	
-live-partial		/mob/eye/blob create_spore	B	4: antag: blob (the minions, B5)		new since the plan: B5 deferred the blob spores (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/mob/eye/blob create_blobbernaut	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/mob/eye/blob pick_blobbernaut_candidate	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/mob/eye/blob on_poll_concluded	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/obj/structure/blob/special/factory register_mob	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the factory's spores and zombies (the blob's minions)	src/Core/Tg/Generated/LivePartial	
-live-partial		/obj/structure/blob/special/factory assign_blobbernaut	B	4: antag: blob (the minions, B5)		new since the plan: B5 not_translated the factory's blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
+live-partial		/mob/eye/blob create_spore	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 deferred the blob spores (the blob's minions)	src/Core/Tg/Generated/LivePartial	
+live-partial		/mob/eye/blob create_blobbernaut	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
+live-partial		/mob/eye/blob pick_blobbernaut_candidate	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
+live-partial		/mob/eye/blob on_poll_concluded	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
+live-partial		/obj/structure/blob/special/factory register_mob	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the factory's spores and zombies (the blob's minions)	src/Core/Tg/Generated/LivePartial	
+live-partial		/obj/structure/blob/special/factory assign_blobbernaut	B	4: blob plan B5 (spores, zombies, blobbernauts)		new since the plan: B5 not_translated the factory's blobbernaut (the blob's minions)	src/Core/Tg/Generated/LivePartial	
 not-translated s277		`datums/storage/subtypes/pockets.dm:220-235`, `heretic/items/unfathomable_curio.	B	4: antag: heretic		new since the plan: the void cloak's pockets and the heretic's curio belt	(generated, inert)	
-not-translated s277		`quirks/positive_quirks/poster_boy.dm:15-30`	B	3: quirks		new since the plan: the poster boy's box of posters (`add_quirk_posters`)	(generated, inert)	
 not-translated s281		`game/objects/items.dm:487-538`	B	2: admin VV		new since the plan: the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the s	`game/objects/items.cs` (not declared)	B17
-not-translated s281		`modules/events/wizard/rpgloot.dm`	B	4: antag: wizard		new since the plan: the RPG loot event (every item gets a random fantasy component) and its upgrade scroll	(generated, inert)	
-not-translated s280		`code/modules/mob/living/carbon/human/human_helpers.dm:222`	SITE	the register row of a current Dm.Deferred site		new since the plan: `save_persistent_scars`: the scars written to the player's savefile at the round end (BYOND's `/savefile`), with section	`modules/mob/living/carbon/human/human_helpers.cs`	
 not-translated s280		`code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:	C	a seam, BYOND-only or never: C: DV882 (the first-person camera's pitch looks at the levels the client draws)		new since the plan: looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down	`modules/mob/living/living.cs`	
 not-translated s280		`code/modules/mob/living/living.dm:2972`, `:2988`, `:3002`	B	2: admin VV		new since the plan: `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucinati	`modules/mob/living/living.cs`	B17
-not-translated s280		`code/modules/mob/living/status_procs.dm:458`, `:470`, `:529`	B	3: quirks		new since the plan: `add_quirk`, `remove_quirk`, `transfer_quirk_datums`: the quirks (their datums are skeletons; every caller finds the qui	`modules/mob/living/status_procs.cs`	
 not-translated s280		`code/modules/mob/living/status_procs.dm:541`, `:546`, `:551`, `:561`	B	3: personalities		new since the plan: `add_personality`, `add_personalities`, `remove_personality`, `get_parsonality_string`: the personalities	`modules/mob/living/status_procs.cs`	
 not-translated s280		`code/modules/mob/living/carbon/life.dm:145`, `:401`	C	a seam, BYOND-only or never: C: never		new since the plan: the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both o	`modules/mob/living/carbon/life.cs`	
 not-translated s280		`code/__HELPERS/logging/manifest.dm:10`, `code/datums/records/manifest.dm:24`	C	a seam, BYOND-only or never: C: never (the SQL database, translation-rules 13)		new since the plan: `SSblackbox.ReportManifest` and `ReportRoundstartManifest`: the crew manifest's rows in the database's manifest table (c	`__HELPERS/logging/manifest.cs`, `datums/records/manifest.cs`	
 not-translated s282		`code/modules/antagonists/blob/structures/factory.dm:50`	SITE	the register row of a current Dm.Deferred site		new since the plan: `Be_Pulsed`'s spore: a pulsed factory makes no spore (`Dm.Deferred`; the spores, their AI and the `blob_minion` componen	`modules/antagonists/blob/structures/factory.cs`	
-not-translated s282		`code/modules/antagonists/blob/blob_antag.dm:83`	B	4: antag: blob		new since the plan: `apply_innate_effects`' Pop action of an infected host (`Dm.NotTranslated`; the overmind's own branch is translated)	`modules/antagonists/blob/blob_antag.cs`	
-not-translated s282		`code/modules/antagonists/blob/overmind.dm:369`	B	4: antag: blob		new since the plan: the overmind's stat panel: `get_status_tab_items` is translated (critical mass progress, the placement timers, the rerol	`modules/antagonists/blob/overmind.cs`	
-not-translated s282		`code/modules/antagonists/blob/overmind.dm:260`	B	4: antag: blob		new since the plan: the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server,	`modules/antagonists/blob/overmind.cs`	
+not-translated s282		`code/modules/antagonists/blob/blob_antag.dm:83`	B	4: blob plan B7 (blob infection and the rest)		new since the plan: `apply_innate_effects`' Pop action of an infected host (`Dm.NotTranslated`; the overmind's own branch is translated)	`modules/antagonists/blob/blob_antag.cs`	
+not-translated s282		`code/modules/antagonists/blob/overmind.dm:369`	B	2: interface: tg's stat panel (left out by the blob's port, blob.md Q7)		new since the plan: the overmind's stat panel: `get_status_tab_items` is translated (critical mass progress, the placement timers, the rerol	`modules/antagonists/blob/overmind.cs`	
+not-translated s282		`code/modules/antagonists/blob/overmind.dm:260`	B	4: blob: an area appearance on the wire (left out by the blob's port as a gap row, blob.md Q8)		new since the plan: the victory's area recolour: `victory_sequence` gives each station area the blob's colour, icon and layer on the server,	`modules/antagonists/blob/overmind.cs`	
 not-translated s283		`code/modules/admin/topic.dm:75`	B	2: admin: the admin campaign's leftovers		new since the plan: `editrights`: `edit_rights_topic` (the permissions panel)	`modules/admin/topic.cs`	B15
-not-translated s283		`code/modules/admin/topic.dm:413`	B	3: quirks		new since the plan: `applyquirks`: SSquirks is not ported; the checks run, nothing is assigned	`modules/admin/topic.cs`	
 not-translated s283		`code/modules/admin/topic.dm:1142`	C	a seam, BYOND-only or never: never (outside services, D61)		new since the plan: `centcomlookup`: the CentCom ban database over outside HTTP	`modules/admin/topic.cs`	
 not-translated s283		`code/modules/admin/topic.dm:1218`	B	2: admin: the admin campaign's leftovers		new since the plan: `newbankey`: the Ban Panel verb (the panel's Ban button tells the admin it is not available yet and logs nothing; the co	`modules/admin/topic.cs`	B15
 not-translated s284		`code/modules/admin/smites/become_object.dm:30`	SITE	the register row of a current Dm.Deferred site		new since the plan: `transformation_animation` (`__HELPERS/icons.dm:1091`: an alpha-mask filter wipes the victim's icon into the object's un	`modules/admin/smites/become_object.cs`	
@@ -1220,7 +1060,6 @@ not-translated s286		`code/datums/outfit.dm:466`	SITE	the register row of a curr
 not-translated s286		`code/modules/admin/outfits.dm:14`	C	a seam, BYOND-only or never: none (the prompt stands in)		new since the plan: `load_outfit` reads an uploaded file (`input() as file`); here the JSON is pasted into a multiline prompt (DV1032)	`modules/admin/outfits.cs`	
 not-translated s286		`code/modules/admin/spawn_panel/spawn_panel.dm:78`	C	a seam, BYOND-only or never: none		new since the plan: "Select new icon file" uploads an icon; here a typed icon path, checked against the client's icon-state table (DV1032)	`modules/admin/spawn_panel/spawn_panel.cs`	
 not-translated s286		`code/modules/admin/spawn_panel/spawn_panel.dm`	C	a seam, BYOND-only or never: none		new since the plan: the `winset` of the map's right-click in precise mode, and the settings tg keeps in the browser's storage between openin	`modules/admin/spawn_panel/spawn_panel.cs`	
-not-translated s286		`code/modules/admin/spawn_panel/admin_hotkeys.dm`	B	2: interface: tg's keybinding datums		new since the plan: the admin hotkeys that open the Spawn Panel, and Spawn Search's Alt+R/N/F	none	B5
 not-translated s287		`code/modules/admin/verbs/secrets.dm`	B	4: the CTF minigame		new since the plan: the Secrets buttons whose systems are not translated: List Laws, the CTF toggle and Instagib, Reset Thunderdome, Anonymo	`modules/admin/verbs/secrets.cs`	
 not-translated s287		`code/modules/events/*.dm` (`/datum/event_admin_setup/...`)	B	2: admin: the admin campaign's leftovers		new since the plan: the admin setups of the events whose setups are not translated (bitrunning, disease outbreak, heart attack, immovable ro	`modules/events/_event_admin_setup.cs`	B20
 not-translated s287		`code/modules/admin/verbs/commandreport.dm`	C	a seam, BYOND-only or never: none (no file upload)		new since the plan: the custom announcement sound uploaded as a file: the standard sound is kept and the admin told	`modules/admin/verbs/commandreport.cs`	
@@ -1233,7 +1072,6 @@ not-translated s290		`code/modules/admin/verbs/admingame.dm:395`	C	a seam, BYOND
 not-translated s290		`code/modules/admin/verbs/playsound.dm` (`set_round_end_sound`)	B	2: admin: the admin campaign's leftovers		new since the plan: Set Round End Sound: the round end plays no sound yet	`modules/admin/verbs/playsound.cs`	B21
 not-translated s290		`code/modules/admin/IsBanned.dm:35`, `code/modules/client/client_procs.dm:700`	C	a seam, BYOND-only or never: none		new since the plan: the panic bunker's connection checks: the bunker's switches change but no connecting player is held	`src/Server/ServerHost.Admin.cs`	
 not-translated s290		`code/controllers/subsystem/lag_switch.dm:117`	SITE	the register row of a current Dm.Deferred site		new since the plan: the parallax measure toggles and announces, but nothing changes	`controllers/subsystem/lag_switch.cs`	
-not-translated s291		`code/controllers/subsystem/persistence/trophies.dm`	B	3: round: persistence between rounds		new since the plan: `load_trophies`, `set_up_trophies`, `collect_trophies`: no trophy is loaded or saved between rounds	`controllers/subsystem/persistence/trophies.cs`	
 not-translated s291		`code/modules/client/client_procs.dm:289`, `:633`	SITE	the register row of a current Dm.Deferred site		new since the plan: the interviews' login and logout hooks	`modules/client/client_procs.cs`	
 not-translated s292		`code/modules/buildmode/submodes/map_export.dm`	C	a seam, BYOND-only or never: none		new since the plan: the map export mode (it writes BYOND `.dmm`; the port's maps are `.as3dmap`)	`modules/buildmode/bm_mode.cs`	
 not-translated s292		`code/modules/buildmode/submodes/mapgen.dm:16`	SITE	the register row of a current Dm.Deferred site		new since the plan: the map generators other than the cave generator (not translated), and the station map reload check	`modules/buildmode/submodes/mapgen.cs`	
@@ -1272,6 +1110,14 @@ not-translated s299		`code/modules/admin/IsBanned.dm` (sticky branch)	C	a seam, 
 not-translated s299		`code/controllers/subsystem/ipintel.dm` (`OnConfigLoad`)	C	a seam, BYOND-only or never: none		new since the plan: the admin message when ipintel fails to start; tg's "rate limited" state (the host's limit answers a query error)	`controllers/subsystem/ipintel.cs`	
 not-translated s299		`code/modules/mob/dead/new_player/login.dm` (VPN refusal)	C	a seam, BYOND-only or never: none		new since the plan: the refusal's chat line (the player sees only that the world ended the connection)	`modules/client/client_procs.cs`	
 not-translated s300		`code/modules/admin/verbs/jukebox_moderation.dm:57`	SITE	the register row of a current Dm.Deferred site		new since the plan: Browse's Download, giving the admin a track to save (it tells the admin it is not available)	`modules/admin/verbs/jukebox_moderation.cs`	
+not-translated s311		`wizard.dm:450`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the wizard team's round-end report (`/datum/team/wizard roundend_report`, its type inert): the master wizard's report, t	(generated, inert)	
+not-translated s311		`wizard.dm:68`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the wizard minion's objectives (`/datum/antagonist/wizard_minion create_objectives`, the type inert): "Serve" the master	(generated, inert); `wizard.minion.cs`	
+not-translated s311		`teleport_rod.dm:129`, `:171`, `:181`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the teleport rod's flux: the flash's `Initialize` (`/obj/effect/temp_visual/teleport_flux`: its direction, the flux part	(generated, inert)	
+not-translated s311		`wizard.dm:383-412`	C	never: no caller in tg (registered by the sweep A1, D380)		the wizard port's own leftover: the academy wizard (`/datum/antagonist/wizard/academy`, inert): its spells, exile implant and "Protect Wizard Academy" o	(generated, inert)	
+not-translated s311		`imp_antag.dm:8-30`	C	never: no caller in tg (registered by the sweep A1, D380)		the wizard port's own leftover: the imp antagonist (`/datum/antagonist/imp`, inert): its objective and its AntagInfoDemon data	(generated, inert)	
+not-translated s311		`slaughter_antag.dm:45`, `:69`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the slaughter demon's round-end report (`/datum/antagonist/slaughter roundend_report`: the bodies consumed, vanquished o	(generated, inert)	
+not-translated s311		`shuffle.dm:1`	C	never: no caller in tg (registered by the sweep A1, D380)		the wizard port's own leftover: `/datum/round_event/wizard/shuffle`'s empty `start` (the type inert): the base of the three live shuffle events	(generated, inert)	
+not-translated s311		`artefact.dm:308`	B	4: antag: wizard (the wizard port's own leftovers, registered by the sweep A1 without a port, D380)		the wizard port's own leftover: the roman outfit's `pre_equip` (`/datum/outfit/roman`, inert): the helmet picked between the roman and the legionnaire h	(generated, inert)	
 not-translated s300		`code/datums/components/jukebox.dm`	B	2: admin: the admin campaign's leftovers		new since the plan: the jukebox machines playing an uploaded track to the players near them: the track's file is not sent to clients	`datums/components/jukebox.cs`	B21
 not-translated s300		`code/controllers/subsystem/ticker.dm:786`, `:849`	B	2: admin: the admin campaign's leftovers		new since the plan: the round end sound Set Round End Sound would choose	`controllers/subsystem/ticker.cs`	B21
 Dm.Deferred		code/controllers/subsystem/statpanel.dm:115	B	2: admin: the interviews (the panic bunker's queue; the stat panel's Tickets tab shows their counts once they are ported)		new since the plan: set_tickets_tab: the interviews' counts and queue (the panic bunker's interviews)	src/Core/Tg/controllers/subsystem/statpanel.cs:146	B14
@@ -1282,4 +1128,15 @@ not-translated s361		`antagonists/heretic/heretic_knowledge.dm:847`, `heretic/kn
 not-translated s361		`space_fauna/space_dragon/space_dragon.dm:104`, `:128`	B	2: interface: achievements		new since the plan: the space dragon's shark form, unlocked by the Shark Dragon achievement, and the award	none	
 not-translated s361		`vehicles/cars/clowncar.dm:86`, `:316`	B	2: interface: achievements		new since the plan: the clown car's Round and Full and The Best Driver achievements	none	
 not-translated s361		`datums/components/style/style.dm:177`, `:183`	B	3: offstation: lavaland (the style meter's high score, with the style meter)		new since the plan: the style meter's high score	none	
-not-translated s361		`quirks/negative_quirks/indebted.dm:30`, `:39`	B	2: interface: achievements		new since the plan: the Debt Extinguished achievement of a paid-off debt	none	
+not-translated s312		`mapfluff/ruins/spaceruin_code/hilbertshotel.dm:306-410`	B	3: offstation: space ruins		new since the plan: Hilbert's hotel door (`/turf/closed/indestructible/hoteldoor`: the peek, the exit prompt, the ghost's and telekinesis' c	(generated)	
+not-translated s313		`CharacterPreferences/PersonalityPage.tsx`, `middleware/personality.dm`	B	3: personalities		new since the plan: the Personality half of the page (its tab shows, greyed)	`PreferencesMenu.cs`	
+not-translated s313		`CharacterPreferences/QuirksPage.tsx` QuirkPopper, `preferences/features/dropdow	B	3: quirks		new since the plan: the customization popup opens under the quirk's card, not floated (the kit's Floating opens on hover); the chipped and l	`PreferencesMenu.cs`	
+not-translated s319		`jungle/mega_arachnid/mega_arachnid.dm:47`	C	DV460: the 2D see-through of a big mob		new since the plan: the mega arachnid's see-through toggle (`/datum/component/seethrough_mob`, inert as for the other big mobs: a client ima	(inert)	
+not-translated s363		`code/modules/client/client_procs.dm:1151-1161`, `tgui-panel/verbs/CommandBar.tsx`: the verbs without a category	B	2: tg's command bar in the chat window (Pull, Examine, Point To without a target, Jump to Mob, Observe; out of the stat panel as in tg's init_verbs)			src/Core/Tg/modules/client/client_procs.cs	B6
+Dm.Deferred		code/datums/keybinding/mob.dm:159	C	logs, statistics and profiling (rules 13)		new since the plan: target down: log_manual_zone_selected_update (logging)	src/Core/Tg/datums/keybinding/mob.cs:172	
+Dm.Deferred		code/modules/client/client_procs.dm:953	B	3: character: preferences (the preferences file download)		new since the plan: add_verbs_from_config: the Export Preferences verb (the preferences file download, ftp)	src/Core/Tg/modules/client/client_procs.cs:77	
+not-translated s363		`code/modules/client/client_procs.dm:953`	SITE	the register row of a current Dm.Deferred site		new since the plan: `add_verbs_from_config`'s Export Preferences verb: its body sends the savefile as a download (`json_savefile.dm:90`, ftp	`modules/client/client_procs.cs`	
+not-translated s364		`code/datums/keybinding/mob.dm:159`	SITE	the register row of a current Dm.Deferred site		new since the plan: the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1)	`datums/keybinding/mob.cs`	
+not-translated s364		`code/datums/keybinding/client.dm:21`	C	a seam, BYOND-only or never: none		new since the plan: the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page	`datums/keybinding/client.cs`	
+not-translated s314		`code/datums/quirks/negative_quirks/erratic.dm`	B	3: personalities		new since the plan: the Erratic quirk (inert, not offered): it rolls a random personality and its opposite through SSpersonalities, which is	(generated, inert)	
+not-translated s317		`persistence/_persistence.dm:98`	C	a seam, BYOND-only or never: never		new since the plan: `load_poly`: tg's `twitterize` exports Poly's phrases to `data/npc_saves/polytalk.json`, a log nothing reads back, only 	`_persistence.cs`	

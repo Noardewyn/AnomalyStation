@@ -70,7 +70,8 @@ public class HintsCompleteGameplayTests
             Assert.True(hints.Count > before, "the server answered the look");
             return hints.Last(h => h.TargetKind == TargetKind.Entity && h.Target == item.dm_id);
         }
-        static bool PickUp(ContextHintsMessage m) => m.Hints.Exists(h => h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None && h.Label == "Pick up");
+        // the click's line; tg's verb Pick up (DV694) is a wheel entry, offered on an anchored item too, as BYOND's verb menu would
+        static bool PickUp(ContextHintsMessage m) => m.Hints.Exists(h => h.Action == ContextHintAction.Click && h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None && h.Label == "Pick up");
 
         ContextHintsMessage onFloor = Look(wrench);
         Assert.True(PickUp(onFloor), "an empty hand's click would pick the wrench up");

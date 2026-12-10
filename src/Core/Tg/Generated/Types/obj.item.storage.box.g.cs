@@ -32,9 +32,9 @@ public partial class obj_item_storage_box
     }
 }
 
-// tg: code/datums/quirks/positive_quirks/poster_boy.dm:17
-[DmPath("/obj/item/storage/box/posterbox"), DmGeneratedOnly, DmInert]
-public partial class obj_item_storage_box_posterbox : obj_item_storage_box
+// tg: code/datums/quirks/positive_quirks/poster_boy.dm:17 (the var block of a hand-written class)
+[DmPath("/obj/item/storage/box/posterbox")]
+public partial class obj_item_storage_box_posterbox
 {
     // tg: code/datums/quirks/positive_quirks/poster_boy.dm:17
     public obj_item_storage_box_posterbox()

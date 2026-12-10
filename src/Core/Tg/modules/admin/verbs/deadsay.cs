@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// get_dead_say (deadsay.dm:27) is BYOND's say-box hotkey (rules 13): the console's admin-verb dsay TEXT stands for it.
+// get_dead_say (deadsay.dm:27) is the deadsay keybinding's prompt; the console's admin-verb dsay TEXT also runs the verb.
 
 // tg: code/modules/admin/verbs/deadsay.dm:2  ADMIN_VERB(dsay, R_NONE, "DSay", "Speak to the dead.", ADMIN_CATEGORY_GAME)
 //  VERB_ARG(message, VERB_ARG_TYPE_TEXT, VERB_ARG_SOURCE_INPUT)
@@ -50,5 +50,18 @@ public partial class datum_admin_verb_dsay : datum_admin_verb
 
         // BLACKBOX_LOG_ADMIN_VERB("Dsay"): the blackbox (not translated)
         await DmTask.CompletedTask;
+    }
+}
+
+public partial class client : datum
+{
+    // tg: code/modules/admin/verbs/deadsay.dm:27
+    public virtual async DmTask get_dead_say()
+    {
+        // DEVIATION(DV1320): BYOND's input() text prompt is the port's tgui text input (the input() shim has no window)
+        object msg = await tgui_input_text(this, null, "dsay \"text\"");
+        if (msg == null)
+            return;
+        await SSadmin_verbs.dynamic_invoke_verb(this, typeof(datum_admin_verb_dsay), msg);
     }
 }

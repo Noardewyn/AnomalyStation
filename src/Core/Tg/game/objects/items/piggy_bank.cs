@@ -11,9 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps OD2 (D333): the file whole. A piggy bank (one of six greyscale colours) takes cash, holochips and coins up to its maximum,
 // rattles in hand to tell how full it is, shatters as a weapon or when broken, spilling its money, and squashes its chips into one
-// past 35 items. The museum's Pigston Swinelord VI stays in its area; the vault piggy bank saves at most its shift's limit. Keeping
-// the money between rounds (SSpersistence's load, save and broken-piggy queue) is owner-deferred (D333): those three calls are
-// Dm.Deferred leaves (not-translated.md 218), so a persistent piggy bank starts a round with its initial money. The var block is
+// past 35 items. The museum's Pigston Swinelord VI stays in its area; the vault piggy bank saves at most its shift's limit. A piggy bank
+// with a persistence id keeps its money between rounds (SSpersistence's piggy banks database) until it is broken. The var block is
 // generated (D111).
 
 /**
@@ -50,7 +49,7 @@ public partial class obj_item_piggy_bank : obj_item
             return dot;
         }
 
-        Dm.Deferred("code/game/objects/items/piggy_bank.dm:47", "Initialize: SSpersistence.load_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)");
+        SSpersistence?.load_piggy_bank(this);
         persistence_cb = Dm.@new<datum_callback>(this, nameof(save_cash));
         SSticker.OnRoundend(persistence_cb);
 
@@ -75,7 +74,7 @@ public partial class obj_item_piggy_bank : obj_item
     public virtual void save_cash()
     {
         sanitize_piggy_bank_contents_len();
-        Dm.Deferred("code/game/objects/items/piggy_bank.dm:64", "save_cash: SSpersistence.save_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)");
+        SSpersistence?.save_piggy_bank(this);
     }
 
     ///This prevents the piggy bank from becoming laggy as hell if broken with hundred upon hundreds of chips inside it.
@@ -118,8 +117,8 @@ public partial class obj_item_piggy_bank : obj_item
         foreach (obj_item thing in Dm.each_cast<obj_item>(contents))
             await thing.forceMove(loc);
         //Smashing the piggy after the round is over doesn't count.
-        if (Dm.truthy(persistence_id) && SSticker.current_state < GAME_STATE_FINISHED)
-            Dm.Deferred("code/game/objects/items/piggy_bank.dm:98", "atom_deconstruct: LAZYADD(SSpersistence.queued_broken_piggy_ids), a broken persistent piggy bank starting empty next round (persistence is owner-deferred, D333)");
+        if (Dm.truthy(persistence_id) && SSticker.current_state < GAME_STATE_FINISHED && SSpersistence != null)
+            LAZYADD(ref SSpersistence.queued_broken_piggy_ids, persistence_id);
         await base.atom_deconstruct(disassembled);
     }
 

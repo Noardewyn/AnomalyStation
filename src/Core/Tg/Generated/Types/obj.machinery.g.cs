@@ -5800,9 +5800,9 @@ public partial class obj_machinery_washing_machine
     }
 }
 
-// tg: code/game/machinery/wishgranter.dm:2
-[DmPath("/obj/machinery/wish_granter"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_wish_granter : obj_machinery
+// tg: code/game/machinery/wishgranter.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/wish_granter")]
+public partial class obj_machinery_wish_granter
 {
     public float charges = 1; // tg: code/game/machinery/wishgranter.dm:10
     public float insisting = 0; // tg: code/game/machinery/wishgranter.dm:11

@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // unwrenched atmospherics device (make_from_existing) or by the iron stack's "pipe" recipe (the crafted pipe), turned in hand
 // and flipped, set to a piping layer with a right click, wrenched down into the device it stands for (the conflict check and
 // the smart pipes' reconfiguration, build_pipe, on_construction joining the pipenet), welded in two. The RPD (M7 slice D172,
-// game/objects/items/rcd/RPD.cs) dispenses these fittings; the pipe dispenser machine (pipe_dispenser.dm) is left out. M7 slice 4: the meter fitting (/obj/item/pipe_meter, with the meter machine). Generated live-partial stubs: the Invert Pipe verb (verbs, M9), get_save_vars
+// game/objects/items/rcd/RPD.cs) dispenses these fittings; the pipe dispenser machine (pipe_dispenser.dm) is left out. M7 slice 4: the meter fitting (/obj/item/pipe_meter, with the meter machine). The Invert Pipe verb is translated. Generated live-partial stub: get_save_vars
 // (M10). The examines are translated (X1). The var blocks are generated.
 
 /*CONTENTS
@@ -130,14 +130,18 @@ public partial class obj_item_pipe : obj_item
     // tg: code/game/machinery/pipe/construction.dm:220  GAME_VERB_SRC(/obj/item/pipe, flip, view(1), "Invert Pipe", null)
     public virtual async DmTask<object> __gvb_flip(DmList structured_args = null)
     {
-        Dm.NotTranslated("code/game/machinery/pipe/construction.dm:220", "__gvb_flip: the Invert Pipe verb (verbs, M10+)");
-        return default;
+        if (Dm.truthy(usr.incapacitated))
+            return null;
+        do_a_flip();
+        return null;
     }
 
-    // tg: code/game/machinery/pipe/construction.dm:220
+    // tg: code/game/machinery/pipe/construction.dm:220  the verb proc, which hands its arguments to SSverbs.invoke_verb (iv_drip.cs's eject_beaker)
     public virtual void flip(params object[] __extra)
     {
-        Dm.NotTranslated("code/game/machinery/pipe/construction.dm:220", "flip: the Invert Pipe verb (verbs, M10+)");
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_flip(Dm.list()));
     }
 
     // tg: code/game/machinery/pipe/construction.dm:227

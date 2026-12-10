@@ -7597,9 +7597,9 @@ public partial class obj_item_poster_traitor : obj_item_poster
     }
 }
 
-// tg: code/game/objects/effects/poster_motivational.dm:4
-[DmPath("/obj/item/poster/quirk"), DmGeneratedOnly, DmInert]
-public partial class obj_item_poster_quirk : obj_item_poster
+// tg: code/game/objects/effects/poster_motivational.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/poster/quirk")]
+public partial class obj_item_poster_quirk
 {
     public object quirk_poster_department = 0; // tg: code/game/objects/effects/poster_motivational.dm:8
 
@@ -7613,7 +7613,7 @@ public partial class obj_item_poster_quirk : obj_item_poster
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:112
-[DmPath("/obj/item/poster/quirk/random"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/random"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_random : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:112
@@ -7624,11 +7624,11 @@ public partial class obj_item_poster_quirk_random : obj_item_poster_quirk
 }
 
 // tg: (implied by a subtype's path)
-[DmPath("/obj/item/poster/quirk/crew"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/crew"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_crew : obj_item_poster_quirk { }
 
 // tg: code/game/objects/effects/poster_motivational.dm:119
-[DmPath("/obj/item/poster/quirk/crew/random"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/crew/random"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_crew_random : obj_item_poster_quirk_crew
 {
     // tg: code/game/objects/effects/poster_motivational.dm:119
@@ -7639,7 +7639,7 @@ public partial class obj_item_poster_quirk_crew_random : obj_item_poster_quirk_c
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:158
-[DmPath("/obj/item/poster/quirk/cargo_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/cargo_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_cargo_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:158
@@ -7651,7 +7651,7 @@ public partial class obj_item_poster_quirk_cargo_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:168
-[DmPath("/obj/item/poster/quirk/cargo_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/cargo_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_cargo_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:168
@@ -7663,7 +7663,7 @@ public partial class obj_item_poster_quirk_cargo_slogan : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:178
-[DmPath("/obj/item/poster/quirk/engineering_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/engineering_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_engineering_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:178
@@ -7675,7 +7675,7 @@ public partial class obj_item_poster_quirk_engineering_logo : obj_item_poster_qu
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:188
-[DmPath("/obj/item/poster/quirk/engineering_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/engineering_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_engineering_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:188
@@ -7687,7 +7687,7 @@ public partial class obj_item_poster_quirk_engineering_slogan : obj_item_poster_
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:198
-[DmPath("/obj/item/poster/quirk/medical_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/medical_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_medical_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:198
@@ -7699,7 +7699,7 @@ public partial class obj_item_poster_quirk_medical_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:208
-[DmPath("/obj/item/poster/quirk/medical_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/medical_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_medical_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:208
@@ -7711,7 +7711,7 @@ public partial class obj_item_poster_quirk_medical_slogan : obj_item_poster_quir
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:218
-[DmPath("/obj/item/poster/quirk/science_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/science_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_science_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:218
@@ -7723,7 +7723,7 @@ public partial class obj_item_poster_quirk_science_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:228
-[DmPath("/obj/item/poster/quirk/science_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/science_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_science_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:228
@@ -7735,7 +7735,7 @@ public partial class obj_item_poster_quirk_science_slogan : obj_item_poster_quir
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:238
-[DmPath("/obj/item/poster/quirk/security_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/security_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_security_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:248
@@ -7747,7 +7747,7 @@ public partial class obj_item_poster_quirk_security_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:258
-[DmPath("/obj/item/poster/quirk/service_logo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/service_logo"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_service_logo : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:258
@@ -7759,7 +7759,7 @@ public partial class obj_item_poster_quirk_service_logo : obj_item_poster_quirk
 }
 
 // tg: code/game/objects/effects/poster_motivational.dm:268
-[DmPath("/obj/item/poster/quirk/service_slogan"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/poster/quirk/service_slogan"), DmGeneratedOnly]
 public partial class obj_item_poster_quirk_service_slogan : obj_item_poster_quirk
 {
     // tg: code/game/objects/effects/poster_motivational.dm:268
@@ -10263,9 +10263,9 @@ public partial class obj_item_dice_d20 : obj_item_dice
     }
 }
 
-// tg: code/game/objects/items/dice.dm:268
-[DmPath("/obj/item/dice/d20/fate"), DmGeneratedOnly, DmInert]
-public partial class obj_item_dice_d20_fate : obj_item_dice_d20
+// tg: code/game/objects/items/dice.dm:268 (the var block of a hand-written class)
+[DmPath("/obj/item/dice/d20/fate")]
+public partial class obj_item_dice_d20_fate
 {
     public float reusable = 1; // tg: code/game/objects/items/dice.dm:273
     public float used = 0; // tg: code/game/objects/items/dice.dm:274
@@ -10283,7 +10283,7 @@ public partial class obj_item_dice_d20_fate : obj_item_dice_d20
 }
 
 // tg: code/game/objects/items/dice.dm:279
-[DmPath("/obj/item/dice/d20/fate/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_one_use : obj_item_dice_d20_fate
 {
     // tg: code/game/objects/items/dice.dm:279
@@ -10294,7 +10294,7 @@ public partial class obj_item_dice_d20_fate_one_use : obj_item_dice_d20_fate
 }
 
 // tg: code/game/objects/items/dice.dm:282
-[DmPath("/obj/item/dice/d20/fate/cursed"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/cursed"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_cursed : obj_item_dice_d20_fate
 {
     // tg: code/game/objects/items/dice.dm:282
@@ -10309,7 +10309,7 @@ public partial class obj_item_dice_d20_fate_cursed : obj_item_dice_d20_fate
 }
 
 // tg: code/game/objects/items/dice.dm:290
-[DmPath("/obj/item/dice/d20/fate/cursed/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/cursed/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_cursed_one_use : obj_item_dice_d20_fate_cursed
 {
     // tg: code/game/objects/items/dice.dm:290
@@ -10320,7 +10320,7 @@ public partial class obj_item_dice_d20_fate_cursed_one_use : obj_item_dice_d20_f
 }
 
 // tg: code/game/objects/items/dice.dm:293
-[DmPath("/obj/item/dice/d20/fate/stealth"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth : obj_item_dice_d20_fate
 {
     // tg: code/game/objects/items/dice.dm:293
@@ -10332,7 +10332,7 @@ public partial class obj_item_dice_d20_fate_stealth : obj_item_dice_d20_fate
 }
 
 // tg: code/game/objects/items/dice.dm:297
-[DmPath("/obj/item/dice/d20/fate/stealth/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth_one_use : obj_item_dice_d20_fate_stealth
 {
     // tg: code/game/objects/items/dice.dm:297
@@ -10343,7 +10343,7 @@ public partial class obj_item_dice_d20_fate_stealth_one_use : obj_item_dice_d20_
 }
 
 // tg: code/game/objects/items/dice.dm:300
-[DmPath("/obj/item/dice/d20/fate/stealth/cursed"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth/cursed"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth_cursed : obj_item_dice_d20_fate_stealth
 {
     // tg: code/game/objects/items/dice.dm:300
@@ -10355,7 +10355,7 @@ public partial class obj_item_dice_d20_fate_stealth_cursed : obj_item_dice_d20_f
 }
 
 // tg: code/game/objects/items/dice.dm:304
-[DmPath("/obj/item/dice/d20/fate/stealth/cursed/one_use"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/dice/d20/fate/stealth/cursed/one_use"), DmGeneratedOnly]
 public partial class obj_item_dice_d20_fate_stealth_cursed_one_use : obj_item_dice_d20_fate_stealth_cursed
 {
     // tg: code/game/objects/items/dice.dm:304
@@ -11494,9 +11494,9 @@ public partial class obj_item_restraints_legcuffs_beartrap_energy_cyborg : obj_i
     }
 }
 
-// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28
-[DmPath("/obj/item/restraints/legcuffs/beartrap/mega_arachnid"), DmGeneratedOnly, DmInert]
-public partial class obj_item_restraints_legcuffs_beartrap_mega_arachnid : obj_item_restraints_legcuffs_beartrap
+// tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/item/restraints/legcuffs/beartrap/mega_arachnid")]
+public partial class obj_item_restraints_legcuffs_beartrap_mega_arachnid
 {
     // tg: code/modules/mob/living/basic/jungle/mega_arachnid/mega_arachnid_abilities.dm:28
     public obj_item_restraints_legcuffs_beartrap_mega_arachnid()
@@ -31356,9 +31356,9 @@ public partial class obj_item_void_eater : obj_item
     }
 }
 
-// tg: code/modules/antagonists/wizard/equipment/artefact.dm:7
-[DmPath("/obj/item/veilrender"), DmGeneratedOnly, DmInert]
-public partial class obj_item_veilrender : obj_item
+// tg: code/modules/antagonists/wizard/equipment/artefact.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/item/veilrender")]
+public partial class obj_item_veilrender
 {
     public float charges = 1; // tg: code/modules/antagonists/wizard/equipment/artefact.dm:22
     public Type spawn_type = typeof(obj_tear_in_reality); // tg: code/modules/antagonists/wizard/equipment/artefact.dm:23
@@ -31389,7 +31389,7 @@ public partial class obj_item_veilrender : obj_item
 }
 
 // tg: code/modules/antagonists/wizard/equipment/artefact.dm:81
-[DmPath("/obj/item/veilrender/vealrender"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/veilrender/vealrender"), DmGeneratedOnly]
 public partial class obj_item_veilrender_vealrender : obj_item_veilrender
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:81
@@ -31405,7 +31405,7 @@ public partial class obj_item_veilrender_vealrender : obj_item_veilrender
 }
 
 // tg: code/modules/antagonists/wizard/equipment/artefact.dm:89
-[DmPath("/obj/item/veilrender/honkrender"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/veilrender/honkrender"), DmGeneratedOnly]
 public partial class obj_item_veilrender_honkrender : obj_item_veilrender
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:89
@@ -31424,7 +31424,7 @@ public partial class obj_item_veilrender_honkrender : obj_item_veilrender
 }
 
 // tg: code/modules/antagonists/wizard/equipment/artefact.dm:100
-[DmPath("/obj/item/veilrender/honkrender/honkhulkrender"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/veilrender/honkrender/honkhulkrender"), DmGeneratedOnly]
 public partial class obj_item_veilrender_honkrender_honkhulkrender : obj_item_veilrender_honkrender
 {
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:100

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: tasting reagents translated (M8 slice A: a mob that swallows or breathes reagents tastes them,
 // living_defense.dm:782): get_taste_sensitivity, taste_container, taste_list, check_tasting_blocks and send_taste_message.
 // Gaps S1 (D291): the food type likes and dislikes, allergies and the food taste reaction (:88-187); the anaphylaxis of an
-// allergic eater came with the diseases (gaps VI1; only the inert food allergy quirk reaches it). The vars last_taste_time and
+// allergic eater came with the diseases (gaps VI1; the food allergy quirk reaches it). The vars last_taste_time and
 // last_taste_text are generated (D111).
 
 // tg: code/modules/mob/living/taste.dm:3
@@ -186,7 +186,6 @@ public partial class mob_living : mob
             return FALSE;
         if (!prob(chance.Value))
             return FALSE;
-        // gaps VI1: the food allergy quirk, which alone gives get_allergic_foodtypes a value, is inert, so nothing reaches this yet
         if (Dm.truthy(await ForceContractDisease(Dm.@new<datum_disease_anaphylaxis>(), make_copy: FALSE, del_on_fail: TRUE)))
         {
             to_chat(this, span_warning(I18n.T("You feel your throat start to itch.")));

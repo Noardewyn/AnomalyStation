@@ -109,7 +109,7 @@ public class WorldWheelRadialGameplayTests
     }
 
     [Fact]
-    public void The_world_wheel_keeps_a_closets_own_lines_with_no_twin_and_offers_no_stub_verb()
+    public void The_world_wheel_keeps_a_closets_own_lines_with_no_twin_and_offers_its_verb()
     {
         using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7622, TimeoutSteps = 8000 });
         RealHeadlessWorld.Player alice = w.Join("Alice");
@@ -130,8 +130,8 @@ public class WorldWheelRadialGameplayTests
         Assert.DoesNotContain(wheel, e => e.Label is "Left click" or "Right click" or "Alt-click" or "Alt+right click");
         Assert.Contains(wheel, e => e.Label == "Pull"); // the wheel's Pull is the ctrl-click: no Ctrl-click beside it
         Assert.DoesNotContain(wheel, e => e.Label == "Ctrl-click");
-        // tg's verb Toggle Open has no C# body yet (a stub), so it is not offered
-        Assert.DoesNotContain(wheel, e => e.Label == "Toggle Open");
+        // tg's verb Toggle Open is offered once, as DV694's verb entry
+        Assert.Single(wheel, e => e.Label == "Toggle Open");
         AssertOneEntryEach(wheel);
 
         // tg's Open is its left click, as the scene sends a click entry
@@ -141,11 +141,13 @@ public class WorldWheelRadialGameplayTests
         w.Run(Second);
         Assert.True(In(w, () => Dm.truthy(closet.opened)), "the left click opens it");
 
-        // a label the wheel does not offer runs nothing: the stub verb's name, a click the closet does not handle
+        // the verb entry runs tg's verb (it closes the closet); a label the wheel does not offer, a click the closet does not handle, runs nothing
         Assert.True(alice.Session.ContextPick(On(closet), "Toggle Open"));
+        w.Run(Second);
+        Assert.False(In(w, () => Dm.truthy(closet.opened)), "Toggle Open closes it");
         Assert.True(alice.Session.ContextPick(On(closet), "Ctrl+Shift-click"));
         w.Run(Second);
-        Assert.True(In(w, () => Dm.truthy(closet.opened)));
+        Assert.False(In(w, () => Dm.truthy(closet.opened)));
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 }

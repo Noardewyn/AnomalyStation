@@ -90,9 +90,9 @@ public partial class datum_verb_metadata_mob_living_ghost : datum_verb_metadata_
     }
 }
 
-// tg: code/modules/mob/living/living.dm:532
-[DmPath("/datum/verb_metadata/mob/living/pulled"), DmGeneratedOnly]
-public partial class datum_verb_metadata_mob_living_pulled : datum_verb_metadata_mob_living
+// tg: code/modules/mob/living/living.dm:532 (the var block of a hand-written class)
+[DmPath("/datum/verb_metadata/mob/living/pulled")]
+public partial class datum_verb_metadata_mob_living_pulled
 {
     // tg: code/modules/mob/living/living.dm:532
     public datum_verb_metadata_mob_living_pulled()
@@ -793,9 +793,9 @@ public partial class datum_verb_metadata_mob_Cell : datum_verb_metadata_mob
     }
 }
 
-// tg: code/modules/mob/mob.dm:551
-[DmPath("/datum/verb_metadata/mob/examinate"), DmGeneratedOnly]
-public partial class datum_verb_metadata_mob_examinate : datum_verb_metadata_mob
+// tg: code/modules/mob/mob.dm:551 (the var block of a hand-written class)
+[DmPath("/datum/verb_metadata/mob/examinate")]
+public partial class datum_verb_metadata_mob_examinate
 {
     // tg: code/modules/mob/mob.dm:551
     public datum_verb_metadata_mob_examinate()
@@ -968,9 +968,9 @@ public partial class datum_verb_metadata_mob_eye_imaginary_friend_dream_projecti
     }
 }
 
-// tg: code/modules/point/point.dm:109
-[DmPath("/datum/verb_metadata/mob/pointed"), DmGeneratedOnly]
-public partial class datum_verb_metadata_mob_pointed : datum_verb_metadata_mob
+// tg: code/modules/point/point.dm:109 (the var block of a hand-written class)
+[DmPath("/datum/verb_metadata/mob/pointed")]
+public partial class datum_verb_metadata_mob_pointed
 {
     // tg: code/modules/point/point.dm:109
     public datum_verb_metadata_mob_pointed()

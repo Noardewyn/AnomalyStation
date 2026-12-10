@@ -465,6 +465,35 @@ public sealed class PlaySession
         Send(new ActionMessage(Prediction.NewestSeq, ActionKind.Keybinding, 0, ClickButton.None, ClickModifiers.None, null) { Keybinding = code, KeyUp = up });
     }
 
+    /// <summary>
+    /// Protocol version 109 (D430): a tg keybinding datum the client has no action of its own for (<see cref="TgKeybindings"/>), pressed or let go
+    /// (<paramref name="up"/>) by its name, with the tile under the crosshair (tg's keyDown target) when there is one.
+    /// </summary>
+    public void NamedKeybinding(string name, bool up = false, (int X, int Y, int Z)? tile = null)
+    {
+        if (!KeybindingNames.IsValid(name))
+            return;
+        bool turf = tile is { } t && t.X >= 1 && t.X <= Limits.MaxMapSize && t.Y >= 1 && t.Y <= Limits.MaxMapSize && t.Z >= 1 && t.Z <= Limits.MaxMapLevels;
+        Send(Make(ActionKind.NamedKeybinding, text: name) with
+        {
+            KeyUp = up,
+            TargetKind = turf ? TargetKind.Turf : TargetKind.None,
+            TurfX = turf ? tile.Value.X : 0,
+            TurfY = turf ? tile.Value.Y : 0,
+            TurfZ = turf ? tile.Value.Z : 0,
+        });
+    }
+
+    /// <summary>
+    /// Protocol version 109: a key pressed, with its modifiers in tg's form ("ShiftF", <c>KeyComboModal.Format</c>), as BYOND's keyDown sends every key:
+    /// the server fires the action buttons bound to it through tg's key-combo window.
+    /// </summary>
+    public void KeyCombo(string combo)
+    {
+        if (KeybindingNames.IsValidKeyCombo(combo))
+            Send(Make(ActionKind.KeyCombo, text: combo));
+    }
+
     // The keybindings the scene also sends on the key's release (GameScene.OnKeyUp): tg acts on both, and keeps a state while one is held.
     private static bool HasRelease(KeybindingCode code) => code is KeybindingCode.HoldThrowMode or KeybindingCode.ZLevelUp or KeybindingCode.Resist
         or KeybindingCode.ViewPetCommands or KeybindingCode.Scoreboard;

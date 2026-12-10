@@ -281,12 +281,14 @@ public partial class datum_outfit : datum
         if (Dm.truthy(suit_store))
             await EQUIP_OUTFIT_ITEM(user, visuals_only, suit_store, ITEM_SLOT_SUITSTORE);
 
-        if (Dm.truthy(undershirt) || Dm.truthy(underwear) || Dm.truthy(socks))
-        {
-            // user.undershirt = initial(undershirt.name) and the same for underwear and socks (:221-228): the clothing
-            // sprite accessories are not declared (sprite accessories, M9)
-            Dm.NotTranslated("code/datums/outfit.dm:221", "equip: the outfit's undershirt, underwear and socks (sprite accessories, M10+)");
-        }
+        if (Dm.truthy(undershirt))
+            user.undershirt = Dm.str(Dm.initial(undershirt, (datum_sprite_accessory a) => a.name));
+
+        if (Dm.truthy(underwear))
+            user.underwear = Dm.str(Dm.initial(underwear, (datum_sprite_accessory a) => a.name));
+
+        if (Dm.truthy(socks))
+            user.socks = Dm.str(Dm.initial(socks, (datum_sprite_accessory a) => a.name));
 
         if (Dm.truthy(accessory))
         {
@@ -422,7 +424,7 @@ public partial class datum_outfit : datum
     {
         if (!(user is mob_living_carbon_human))
             return null;
-        // tg: code/datums/outfit.dm:317-347
+        // tg: code/datums/outfit.dm:317-353
         if (user.back != null)
         {
             ((atom)user.back).add_fingerprint(user, ignoregloves: TRUE);
@@ -461,7 +463,9 @@ public partial class datum_outfit : datum
             ((atom)user.l_store).add_fingerprint(user, ignoregloves: TRUE);
         if (user.r_store != null)
             ((atom)user.r_store).add_fingerprint(user, ignoregloves: TRUE);
-        return null;
+        foreach (obj_item item in Dm.each<obj_item>(user.held_items))
+            item.add_fingerprint(user, ignoregloves: TRUE);
+        return TRUE;
     }
 }
 

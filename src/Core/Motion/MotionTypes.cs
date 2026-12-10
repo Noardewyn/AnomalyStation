@@ -212,10 +212,10 @@ public struct MotionState
 /// <param name="TurnSeq">Protocol version 101 (DV703): Turn around's ask to the own client, a number that changes with each ask (0 for none yet): the
 /// client turns its view to <see cref="TurnYaw"/> once per new number.</param>
 /// <param name="TurnYaw">Protocol version 101 (DV703): the compass yaw the view is turned to (<see cref="TurnSeq"/>).</param>
-/// <param name="Stagger">DV1436 (protocol version 109): how unsteadily the mob walks, 0 (steady) to 255: the walking capsule's wish swings
+/// <param name="Stagger">DV1436 (protocol version 110): how unsteadily the mob walks, 0 (steady) to 255: the walking capsule's wish swings
 /// to either side and slows in waves (<see cref="MotionStep.Staggered"/>), the same in the server's step and the client's prediction.</param>
-/// <param name="Sway">DV1436 (protocol version 109): how dizzy the mob is, 0 to 255: the own first-person view sways by it.</param>
-/// <param name="Tremor">DV1436 (protocol version 109): how much the mob jitters, 0 to 255: the own first-person view trembles by it.</param>
+/// <param name="Sway">DV1436 (protocol version 110): how dizzy the mob is, 0 to 255: the own first-person view sways by it.</param>
+/// <param name="Tremor">DV1436 (protocol version 110): how much the mob jitters, 0 to 255: the own first-person view trembles by it.</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule enters a flaps tile (<see cref="ICollisionView.IsFlaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool OnClimbable = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,

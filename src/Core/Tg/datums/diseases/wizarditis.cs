@@ -9,16 +9,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps VI1, D341). The var block is generated (D111). DV560: a spell the disease picks whose own code is not
-// ported yet (the wizard's spells wait with the antagonists, D333) is not cast: its cast is a Dm.Deferred, so an inert spell never
-// runs the base spell's code where tg runs its own (D112). The ported ones (the teleports, blink, smoke, repulse) cast as in tg.
+// The whole file (gaps VI1, D341). The var block is generated (D111).
 
 // tg: code/datums/diseases/wizarditis.dm:1
 public partial class datum_disease_wizarditis : datum_disease
 {
-    /// DV560: whether a spell's own code is ported (its class is not [DmInert]).
-    private static bool spell_is_ported(datum spell) => spell != null && !spell.GetType().IsDefined(typeof(DmInertAttribute), false);
-
     // tg: code/datums/diseases/wizarditis.dm:31
     public override async DmTask after_add()
     {
@@ -67,11 +62,6 @@ public partial class datum_disease_wizarditis : datum_disease
         if (stage >= 3 && SPT_PROB(0.15f * stage, seconds_per_tick))
         {
             datum_action_cooldown_spell picked = (datum_action_cooldown_spell)pick(random_spells);
-            if (!spell_is_ported(picked))
-            {
-                Dm.Deferred("code/datums/diseases/wizarditis.dm:61", "stage_act: casting a wizard's spell whose code is not ported (DV560, D333)");
-                return dot;
-            }
             if (!Dm.truthy(await picked.try_invoke(affected_mob, feedback: FALSE)))
             {
                 to_chat(affected_mob, span_danger(I18n.T("You feel something building up inside... but the feeling passes.")));
@@ -123,36 +113,28 @@ public partial class datum_disease_wizarditis : datum_disease
 
                     if (Dm.truthy(length(targets)))
                     {
-                        if (spell_is_ported(target_picked))
+                        var cough_target = pick(targets) as atom;
+                        // DEVIATION(DV1003): Give this ownerless Swap or Lightning Bolt cast the afflicted mob as its caster.
+                        var needs_caster = target_picked.owner == null
+                            && target_picked is (datum_action_cooldown_spell_pointed_swap or datum_action_cooldown_spell_pointed_projectile_lightningbolt);
+                        if (needs_caster)
+                            target_picked.owner = affected_mob;
+                        try
                         {
-                            var cough_target = pick(targets) as atom;
-                            // DEVIATION(DV1003): Give this ownerless Swap or Lightning Bolt cast the afflicted mob as its caster.
-                            var needs_caster = target_picked.owner == null
-                                && target_picked is (datum_action_cooldown_spell_pointed_swap or datum_action_cooldown_spell_pointed_projectile_lightningbolt);
-                            if (needs_caster)
-                                target_picked.owner = affected_mob;
-                            try
-                            {
-                                await target_picked.Activate(cough_target);
-                            }
-                            finally
-                            {
-                                if (needs_caster)
-                                    target_picked.owner = null;
-                            }
+                            await target_picked.Activate(cough_target);
                         }
-                        else
-                            Dm.Deferred("code/datums/diseases/wizarditis.dm:96", "stage_act: casting a wizard's targeted spell whose code is not ported (DV560, D333)");
+                        finally
+                        {
+                            if (needs_caster)
+                                target_picked.owner = null;
+                        }
                         await affected_mob.emote("cough");
                         return dot;
                     }
                 }
 
                 datum_action_cooldown_spell picked = (datum_action_cooldown_spell)pick(random_spells);
-                if (spell_is_ported(picked))
-                    await picked.Activate(affected_mob);
-                else
-                    Dm.Deferred("code/datums/diseases/wizarditis.dm:101", "stage_act: casting a wizard's spell whose code is not ported (DV560, D333)");
+                await picked.Activate(affected_mob);
                 await affected_mob.emote("sneeze");
                 return dot;
             }

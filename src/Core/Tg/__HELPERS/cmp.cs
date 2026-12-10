@@ -273,7 +273,7 @@ public static partial class GlobalProcs
     }
 
     // tg: code/__HELPERS/cmp.dm:126
-    public static object cmp_quirk_asc(datum_quirk A = null, datum_quirk B = null)
+    public static object cmp_quirk_asc(object A = null, object B = null)
     {
         float a_sign = sign(Dm.num(Dm.initial(A, (datum_quirk p) => p.value)) * -1);
         float b_sign = sign(Dm.num(Dm.initial(B, (datum_quirk p) => p.value)) * -1);

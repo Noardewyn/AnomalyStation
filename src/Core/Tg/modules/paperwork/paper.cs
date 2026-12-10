@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps S3, D298). Left out: the message in a bottle's queue (SSpersistence is not translated) and the paper shown
-// through a camera, whose camera holder nothing sets (the AI and the camera's paper note are not ported); both are translated as
-// tg wrote them where they only read state. The var blocks are generated, but datum_paper_field's field_index (text in tg).
+// The whole file (gaps S3, D298). Left out: the paper shown through a camera, whose camera holder nothing sets (the AI and the
+// camera's paper note are not ported); it is translated as tg wrote it where it only reads state. The var blocks are generated, but datum_paper_field's field_index (text in tg).
 
 /**
  * Paper
@@ -41,7 +40,8 @@ public partial class obj_item_paper : obj_item
         update_appearance();
 
         if (Dm.truthy(can_become_message_in_bottle) && !Dm.truthy(mapload) && prob(MESSAGE_BOTTLE_CHANCE))
-            Dm.Deferred("code/modules/paperwork/paper.dm:83", "Initialize: LAZYADD(SSpersistence.queued_message_bottles, src), the message in a bottle kept between rounds (SSpersistence is not translated)");
+            if (SSpersistence != null) // PORT(harness): the toy worlds run without the subsystem
+                LAZYADD(ref SSpersistence.queued_message_bottles, this);
 
         Waiting.NoSleep(AddElement(typeof(datum_element_burn_on_item_ignition)));
         RegisterSignal(this, COMSIG_ATOM_IGNITED_BY_ITEM, nameof(close_paper_ui));
@@ -53,7 +53,8 @@ public partial class obj_item_paper : obj_item
     {
         camera_holder = null;
         clear_paper();
-        // LAZYREMOVE(SSpersistence.queued_message_bottles, src): never queued (Initialize)
+        if (SSpersistence != null)
+            LAZYREMOVE(ref SSpersistence.queued_message_bottles, this);
         return base.Destroy(force);
     }
 

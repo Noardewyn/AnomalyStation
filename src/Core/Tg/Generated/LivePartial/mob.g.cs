@@ -71,24 +71,6 @@ public partial class mob_living_basic_bot_medbot
 // tg: code/modules/mob/dead/observer/observer.dm:7
 public partial class mob_dead_observer
 {
-    // tg: code/modules/admin/spawn_panel/admin_hotkeys.dm:7
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Ghosts
-    [DmGeneratedStub]
-    public override DmTask CtrlClickOn(atom A = null)
-    {
-        Dm.NotTranslated("code/modules/admin/spawn_panel/admin_hotkeys.dm:7", "CtrlClickOn: an admin observer's control click (the admin spawn hotkeys, admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/mob/dead/observer/observer.dm:933
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Ghosts
-    [DmGeneratedStub]
-    public override DmTask CtrlShiftClickOn(atom A = null)
-    {
-        Dm.NotTranslated("code/modules/mob/dead/observer/observer.dm:933", "CtrlShiftClickOn: an admin observer's control shift click (the admin spawn hotkeys and the admin's ghost interaction, admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
     // tg: code/modules/mob/dead/observer/observer.dm:929
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Ghosts
     [DmGeneratedStub]

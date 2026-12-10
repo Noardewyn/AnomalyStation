@@ -7,7 +7,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // that match the search bar, the search bar with its regex toggle, and the three toggles of the window's title bar (abstract types, name
 // search, fancy type display). DEVIATION: the TSX fetches the JSON asset of every atom type and filters it itself; the atoms are too
 // many for a window's data, so the server runs the same filter and sends the first matches (the search text goes to it as the "search"
-// act). The title bar's buttons are the first row of the window. Alt+R, Alt+N and Alt+F are not bound.
+// act). The title bar's buttons are the first row of the window.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class SpawnSearch
@@ -45,6 +45,17 @@ public static class SpawnSearch
             c.SetState("selected", step > 0 ? (now >= len ? 0 : now + 1) : (now <= 0 ? len : now - 1));
         };
         c.OnEnter = () => HandleSelect(Selected());
+
+        // tg: :214-224, handleKeyDown's Alt+R, Alt+N and Alt+F: the regex search, the name search and the fancy type display toggled
+        c.OnAltLetter = letter =>
+        {
+            if (letter == 'r')
+                c.Act("setRegexSearch", ("regexSearch", !regexSearch));
+            else if (letter == 'n')
+                c.Act("setNameSearch", ("searchNames", !searchNames));
+            else if (letter == 'f')
+                c.Act("setFancyTypes", ("fancyTypes", !fancyTypes));
+        };
 
         // tg: :207 handleSearch
         void HandleSearch(string newQuery)

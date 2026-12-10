@@ -93,15 +93,16 @@ public class UnnamedClicksGameplayTests
         static void NoClickNames(ContextHintsMessage m)
         {
             foreach (HintMode mode in new[] { HintMode.Basic, HintMode.All })
-                Assert.DoesNotContain(Lines(m, mode), l => l.StartsWith("Hold ") || l.EndsWith(" click") || l.EndsWith("-click"));
+                Assert.DoesNotContain(Lines(m, mode), l => l.EndsWith(" click") || l.EndsWith("-click"));
         }
 
 
-        // the empty flamethrower on the floor: Pick up on the left click, its Alt click as Use in All
+        // the empty flamethrower on the floor: Pick up on the left click, its Alt click as Use in All, and tg's item verb Move To Top on the
+        // wheel's key (DV694), which Basic shows before the pull
         ContextHintsMessage floor = Look(On(patch));
         NoClickNames(floor);
-        Assert.Equal(new[] { "LMB Pick up", "Ctrl+LMB Pull" }, Lines(floor, HintMode.Basic));
-        Assert.Equal(new[] { "LMB Pick up", "Alt+E Use", "Ctrl+LMB Pull", "Shift+LMB Examine" }, Lines(floor, HintMode.All));
+        Assert.Equal(new[] { "LMB Pick up", "Hold RMB Move To Top" }, Lines(floor, HintMode.Basic));
+        Assert.Equal(new[] { "LMB Pick up", "Alt+E Use", "Ctrl+LMB Pull", "Shift+LMB Examine", "Hold RMB Move To Top" }, Lines(floor, HintMode.All));
         // Classic is upstream's: no Pick up; the wheel keeps upstream's entries labelled by the click, the left click's too
         Assert.DoesNotContain(Lines(floor, HintMode.Classic), l => l.EndsWith(" Pick up"));
         ContextHintsMessage floorUpstream = Upstream(floor);

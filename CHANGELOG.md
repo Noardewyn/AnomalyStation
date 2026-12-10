@@ -16,9 +16,15 @@ client's top-right corner, in its window title and in the first line of the serv
 - Throwing up pours a visible stream from the mouth for everyone, and bows your own first-person view to the floor.
 - Settings, Audio: pick the sound output device and the microphone used for speech to text.
 - The aquarium, the bioelectricity generator, the roulette table and the navigation gigabeacon are 3D models; the fish swim inside the tank.
+- Rounds keep things for the next: piggy bank money, framed photos, trophies, bottled messages, engravings, chem recipes and your scars.
+- Quirks: the Character Setup's Quirks page offers the neutral and positive quirks, and the round gives the ones picked, late joiners too.
+- The morph hides as any object it sees and eats the unwary; the jungle's mega arachnid lurks and snares, and seedlings tend the trays.
+- Negative quirks: from asthma, addictions and a wheelchair to a family heirloom, each with tg's effects; they balance the positive ones.
+- Veterans of 5,000 hours can don their gamer cloak, the uplink's blackouts and job shuffle virus are for sale, and peg limbs attach by hand.
 - The lipid extractor drains a well fed occupant's nutrition into meat (an emag lowers its limits), and animals bleed their own blood.
 - Achievements: tg's achievements and scores are kept between rounds, shown in the Achievements window and listed at the round end.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and the MC and Tickets tabs for admins.
+- Object verbs like Flip cap and Rename photo on the right-click wheel; the round-end report opens in a window you can reopen, also next round.
 - tg's stat panel: a window (F7) with the round's status, a tab for each verb category, and clickable MC, Tickets and SDQL2 tabs for admins.
 - Achievements are now given in play, as in tg: from the swirlie and the vendor squish to the legendary miner and the Fishdex's catches.
 - Map editor: click or pick the floor decal under the mouse; the facing shows all eight ways on framed tiles; decals show their colour.
@@ -53,6 +59,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - The wires window names each wire in its own colour, has the Attach button for a signaler and fits its rows without resizing.
 - Machine windows take the interface theme's frame, button and hover colours, as Settings does.
 - In the SS14 faithful keys Space holds the throw mode until a click again, as before 1.24.0.
+- The Die of Fate works: roll it for one of twenty fates, from dust or a monkey's body to a free gun, a dice servant or becoming the wizard.
+- The cheese spellbook, Lesser Heal, the honk and flying staves, the party and safety wands and the paper robe's stickmen work.
+- The veil renders open rends that pour out cows, clowns or a tear in reality, and the cube ruin's wish granter grants its wish.
+- The wizard's MODsuit runs on its wearer's sanity through its soul shard core, and hosts can call a midround wizard from the ghosts.
+- Settings > Controls binds tg's other keys (targeting, emotes, robot and admin keys); alt-click an action button to bind it to a key.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

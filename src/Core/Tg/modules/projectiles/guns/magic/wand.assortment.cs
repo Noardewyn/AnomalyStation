@@ -247,3 +247,43 @@ public partial class obj_item_gun_magic_wand_nothing : obj_item_gun_magic_wand
         return await animated_wand.animate_atom_living(owner);
     }
 }
+
+/// Wand of go somewhere else which is safe-ish
+// tg: code/modules/projectiles/guns/magic/wand.dm:232
+public partial class obj_item_gun_magic_wand_safety : obj_item_gun_magic_wand
+{
+    // tg: code/modules/projectiles/guns/magic/wand.dm:243
+    public override async DmTask zap_self(mob_living user = null, float? suicide = null)
+    {
+        var origin = get_turf(user);
+        var destination = find_safe_turf(extended_safety_checks: TRUE) as turf;
+
+        if (!Dm.truthy(await do_teleport(user, destination, channel: TELEPORT_CHANNEL_MAGIC)))
+        {
+            await base.zap_self(user, suicide);
+            return;
+        }
+
+        foreach (turf smoke_turf in Dm.each<turf>(Dm.list(origin, destination)))
+            await do_smoke(0, this, smoke_turf);
+        await base.zap_self(user, suicide);
+    }
+
+    // tg: code/modules/projectiles/guns/magic/wand.dm:254
+    public override async DmTask<object> do_suicide(mob_living user = null)
+    {
+        await base.do_suicide(user);
+        return SHAME; // It's a safety wand sorry
+    }
+}
+
+/// Also wand of doing fuck all
+// tg: code/modules/projectiles/guns/magic/wand.dm:370
+public partial class obj_item_gun_magic_wand_nothing_fake_resurrection : obj_item_gun_magic_wand_nothing
+{
+    // tg: code/modules/projectiles/guns/magic/wand.dm:378
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        return Dm.@new<mob_living_basic_mimic_copy_ranged>(drop_location(), this, owner);
+    }
+}

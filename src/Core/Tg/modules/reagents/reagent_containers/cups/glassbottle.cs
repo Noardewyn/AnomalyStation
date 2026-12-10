@@ -115,8 +115,7 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
             return ITEM_INTERACT_BLOCKING;
         }
         user.visible_message(span_notice(I18n.T("[] tosses [] in []", user, this, interacting_with)), span_notice(I18n.T("You toss [] in []", this, interacting_with)), span_notice(I18n.T("you hear a splash.")));
-        // SSpersistence.save_message_bottle(message_in_a_bottle, type): the bottles kept between rounds (persistence, M10+)
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/glassbottle.dm:92", "interact_with_atom_secondary: SSpersistence.save_message_bottle (the messages kept between rounds)");
+        SSpersistence?.save_message_bottle(message_in_a_bottle, type);
         playsound(interacting_with, Dm.resource("sound/effects/bigsplash.ogg"), 70);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;

@@ -1072,7 +1072,7 @@ public partial class atom_movable_screen_rest : atom_movable_screen
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/screen_objects.dm:611  (M8z, D234, D241: the var block is generated)
+// tg: code/_onclick/hud/screen_objects/screen_objects.dm:611  (M8z, D234: the var block is generated)
 public partial class atom_movable_screen_sleep : atom_movable_screen
 {
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:619
@@ -1090,9 +1090,11 @@ public partial class atom_movable_screen_sleep : atom_movable_screen
     {
         if (!isliving(usr) || IS_UNCONSCIOUS(usr))
             return null;
-        // if(!usr.client?.prefs.read_preference(/datum/preference/toggle/remove_double_click)) { flick("[base_icon_state]_flick", src); return }:
-        // DEVIATION (D241): the preferences are M9's and the client sends no double clicks (DblClick below is never reached), so the
-        // button takes tg's path for remove_double_click on: a single click asks.
+        if (!Dm.truthy(usr.client?.prefs.read_preference(typeof(datum_preference_toggle_remove_double_click))))
+        {
+            flick(Dm.text("[]_flick", base_icon_state), this);
+            return null;
+        }
 
         object tgui_answer = await tgui_alert(usr, I18n.T("You sure you want to sleep for a while?"), I18n.T("Sleeping"), Dm.list(I18n.T("Yes"), I18n.T("No")));
         if (Dm.eq(tgui_answer, I18n.T("Yes")) && !IS_UNCONSCIOUS(usr))
@@ -1103,12 +1105,16 @@ public partial class atom_movable_screen_sleep : atom_movable_screen
         return null;
     }
 
-    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:636  (the client sends no double clicks, D241: only a host that does reaches it)
+    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:636
     public override async DmTask DblClick(object location = null, object control = null, object @params = null)
     {
-        // if(!isliving(usr) || usr.client?.prefs.read_preference(/datum/preference/toggle/remove_double_click)) return: the preference is
-        // taken as on (D241, as Click above), so the double click's own L.Sleeping(400) is never reached
-        return;
+        if (!isliving(usr) || Dm.truthy(usr.client?.prefs.read_preference(typeof(datum_preference_toggle_remove_double_click))))
+            return;
+        if (isliving(usr))
+        {
+            mob_living L = usr as mob_living;
+            await L.Sleeping(400);
+        }
     }
 }
 

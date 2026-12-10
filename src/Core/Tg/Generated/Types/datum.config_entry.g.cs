@@ -902,9 +902,9 @@ public partial class datum_config_entry_number_tts_http_timeout_seconds : datum_
     }
 }
 
-// tg: code/controllers/configuration/entries/game_options.dm:485
-[DmPath("/datum/config_entry/number/max_positive_quirks"), DmGeneratedOnly, DmInert]
-public partial class datum_config_entry_number_max_positive_quirks : datum_config_entry_number
+// tg: code/controllers/configuration/entries/game_options.dm:485 (the var block of a hand-written class)
+[DmPath("/datum/config_entry/number/max_positive_quirks")]
+public partial class datum_config_entry_number_max_positive_quirks
 {
     // tg: code/controllers/configuration/entries/game_options.dm:485
     public datum_config_entry_number_max_positive_quirks()
@@ -914,9 +914,9 @@ public partial class datum_config_entry_number_max_positive_quirks : datum_confi
     }
 }
 
-// tg: code/controllers/configuration/entries/game_options.dm:495
-[DmPath("/datum/config_entry/number/default_quirk_points"), DmGeneratedOnly, DmInert]
-public partial class datum_config_entry_number_default_quirk_points : datum_config_entry_number
+// tg: code/controllers/configuration/entries/game_options.dm:495 (the var block of a hand-written class)
+[DmPath("/datum/config_entry/number/default_quirk_points")]
+public partial class datum_config_entry_number_default_quirk_points
 {
     // tg: code/controllers/configuration/entries/game_options.dm:495
     public datum_config_entry_number_default_quirk_points()
@@ -1339,9 +1339,9 @@ public partial class datum_config_entry_flag_disallow_circuit_sounds : datum_con
 [DmPath("/datum/config_entry/flag/give_tutorials_without_db"), DmGeneratedOnly]
 public partial class datum_config_entry_flag_give_tutorials_without_db : datum_config_entry_flag { }
 
-// tg: code/controllers/configuration/entries/game_options.dm:478
-[DmPath("/datum/config_entry/flag/disable_quirk_points"), DmGeneratedOnly, DmInert]
-public partial class datum_config_entry_flag_disable_quirk_points : datum_config_entry_flag { }
+// tg: code/controllers/configuration/entries/game_options.dm:478 (the var block of a hand-written class)
+[DmPath("/datum/config_entry/flag/disable_quirk_points")]
+public partial class datum_config_entry_flag_disable_quirk_points { }
 
 // tg: code/controllers/configuration/entries/lua.dm:5
 [DmPath("/datum/config_entry/flag/auxtools_enabled"), DmGeneratedOnly]

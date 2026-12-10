@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (syndicate packages A1 and A2, D316): the whole file but make_wizard (the wizard, no package yet; give_uplink is A2's); the
+// The whole file (the syndicate packages, D316; make_wizard with the Die of Fate, its only caller); the
 // revolutionary's deconversion in remove_antags_for_borging and conversion in enslave_mind_to_creator came with gaps V1.
 
 // Datum antag mind procs
@@ -175,6 +175,15 @@ public partial class datum_mind : datum
     public virtual void take_uplink()
     {
         qdel(find_syndicate_uplink());
+    }
+
+    // tg: code/datums/mind/antag.dm:253
+    public virtual async DmTask make_wizard()
+    {
+        if (Dm.truthy(has_antag_datum(typeof(datum_antagonist_wizard))))
+            return;
+        set_assigned_role(SSjob.get_job_type(typeof(datum_job_space_wizard)) as datum_job);
+        await add_antag_datum(typeof(datum_antagonist_wizard));
     }
 
     /**

@@ -555,9 +555,9 @@ public partial class obj_item_bodypart_leg_left_alien : obj_item_bodypart_leg_le
     }
 }
 
-// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:54
-[DmPath("/obj/item/bodypart/leg/left/ghetto"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_leg_left_ghetto : obj_item_bodypart_leg_left
+// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:54 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/leg/left/ghetto")]
+public partial class obj_item_bodypart_leg_left_ghetto
 {
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:54
     public obj_item_bodypart_leg_left_ghetto()
@@ -1058,9 +1058,9 @@ public partial class obj_item_bodypart_leg_right_alien : obj_item_bodypart_leg_r
     }
 }
 
-// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:78
-[DmPath("/obj/item/bodypart/leg/right/ghetto"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_leg_right_ghetto : obj_item_bodypart_leg_right
+// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:78 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/leg/right/ghetto")]
+public partial class obj_item_bodypart_leg_right_ghetto
 {
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:78
     public obj_item_bodypart_leg_right_ghetto()
@@ -2086,9 +2086,9 @@ public partial class obj_item_bodypart_arm_left_alien : obj_item_bodypart_arm_le
     }
 }
 
-// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:2
-[DmPath("/obj/item/bodypart/arm/left/ghetto"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_arm_left_ghetto : obj_item_bodypart_arm_left
+// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/arm/left/ghetto")]
+public partial class obj_item_bodypart_arm_left_ghetto
 {
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:2
     public obj_item_bodypart_arm_left_ghetto()
@@ -2677,9 +2677,9 @@ public partial class obj_item_bodypart_arm_right_alien : obj_item_bodypart_arm_r
     }
 }
 
-// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:28
-[DmPath("/obj/item/bodypart/arm/right/ghetto"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bodypart_arm_right_ghetto : obj_item_bodypart_arm_right
+// tg: code/modules/surgery/bodyparts/ghetto_parts.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/item/bodypart/arm/right/ghetto")]
+public partial class obj_item_bodypart_arm_right_ghetto
 {
     // tg: code/modules/surgery/bodyparts/ghetto_parts.dm:28
     public obj_item_bodypart_arm_right_ghetto()

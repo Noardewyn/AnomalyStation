@@ -53,8 +53,8 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B1 | The achievements system: SSachievements, the awards and scores, the Achievements window, the round end's lines | 11 | 6 | **done**, section 7 |
 | B2 | The achievements given in play: the award sites | 37 | 5 | **done**, section 7 |
 | B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | **done**, section 7 |
-| B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | |
-| B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | |
+| B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | **done**, section 7 |
+| B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | **done**, section 7 |
 | B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 | |
 | B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | |
 | B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 | |
@@ -519,6 +519,35 @@ catches. DV1305 (clever girl gives the mob, where tg passes the element), DV1306
 the Indebted quirk) are rows of not-translated section 361. Tests: core `AchievementsInPlayTests`; server
 `AchievementsInPlayGameplayTests` (the swirlie, the vendor squish, the self-ouch and the samaritan, each once and saved).
 
+**B4, verbs (no deviation; DV192 retired).** BYOND's `verbs` list on `/atom/movable` (lazy, from the type's declared verbs), read by
+the stat panel's verb tabs and the right-click radial. The object verbs (`set src in`): Flip cap, Rename photo, Invert Pipe, Spin
+Chamber, Empty Spray Bottle, Toggle Open, Move To Top, Pick up and Toggle Magboots on the radial and as typed commands; an obj's own
+`verbs` list. The mob's: the Pull verb taken away and given back by the pull force, the context verbs (Pull, Examine, Point To) typed
+without a target with SSverbs asking for the argument (`VERB_ARG` metadata), Jump to Mob and Observe by name, the verbs after a mind
+transfer, `add_verbs_from_config`, Toggle hotkey buttons. The round end: the report in tg's "roundend" browser window, kept in the
+player's and the server's files (over a reboot, in the host's memory), the "Show roundend report" action button (`round_end` of
+`actions.dmi`) and its chat link, and the Your Last Round and Server's Last Round verbs. The verbs without a category stay out of the
+stat panel as in tg's `init_verbs`: tg's command bar is B6's. Left: Export Preferences (the preferences download); section 107's
+J3 umbrella row held no verb and went to B18 (the photo's `get_save_vars`). Tests: core `ObjectVerbsTests`, `MobVerbsTests`,
+`RoundEndReportTests` (seeds 19060-19077); server `VerbsGameplayTests` (19078-19079: a cap flipped and a photo renamed from the
+inventory wheel and the command line, the report reopened from its button and from Your Last Round in the next round), and
+`AntagonistGameplayTests`, `TraitorGameplayTests`, `RoundEndGameplayTests` read the report window.
+
+**B5, tg's keybinding datums and the preferences still read as defaults (D430; DV1320-DV1324).** tg's keybinding registry runs on the
+server: `init_keybindings`, `init_emote_keybinds`, `GLOB.keybindings_by_name` and `GLOB.default_hotkeys`, every `/datum/keybinding` type,
+`keyDown` and `keyUp` over the bound datums; the datums that drive BYOND's skin send their signal only (DV1320). The client's Controls page
+stays the binding UI (DV720): the datums it has no action of its own for are its rows, in a folding group per tg category (the target keys,
+look up and down, combat mode, block movement, the hands, give, the robot's, the AI's and the admin keys, one per emote), and their key
+sends the datum's name with the crosshair's turf (protocol 109's NamedKeybinding, DV1322); Classic TG gives them tg's keys where the port
+does not need the key to play (DV1321). The admin ghost's hotkeys (the player panel, a ghost made human) and Spawn Search's Alt keys work.
+The preferences reach their readers: the darkened flash, the recoil multiplier, the double-click toggle (the sleep button as tg: a double
+click sleeps) and the window layout (written by the layout toggle, read into the window's config, protocol 109); the tgui input switch keeps
+the tgui window (DV1323). The savefile loads the key bindings, checks them for new datums and sanitizes them. The key-combo window
+(`tgui_input_keycombo`, the client's KeyComboModal) binds a key to an action button with an alt-click; the key shows on the button and
+fires it (the client sends every key in tg's form, protocol 109's KeyCombo, DV1324). Left: the target keys' game log (section 364), the
+lobby music and the message of the day (B9, B6), the game preferences window (section 79). Tests: core `KeybindingRegistryTests`,
+`PreferenceReadersTests`; server `ProtocolV109Tests`, `TgKeybindingKeysTests`, `ControlPresetTests`, `KeybindingDatumGameplayTests`.
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3.
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5.

@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (M1 P1, the client layer): the keysend flood check (:5-36) and the movement branches (:43-53, :93-99)
-// are translated; the dispatch to the keybinding datums of the player's preferences (:70-77, :100-109) is Dm.Deferred
-// (client preferences and keybindings, M9; docs/ai/specs/not-translated.md), and the chat focus failsafe's winset is
-// Dm.NotTranslated (hotkeys stays TRUE without preferences).
+// The whole file: the keysend flood check (:5-36), the movement branches (:43-53, :93-99) and the dispatch to the keybinding
+// datums bound to the key in the player's preferences (:70-77, :100-109); the chat focus failsafe's winset is Dm.NotTranslated
+// (hotkeys stays TRUE without preferences).
 
 // Clients aren't datums so we have to define these procs indpendently.
 // These verbs are called for all key press and release events
@@ -118,11 +117,18 @@ public partial class client : datum
                 full_key = _key;
         }
 
-        // tg: :70-77  var/list/click_data = get_loc_from_mousepos(mousepos_x, mousepos_y, sizex, sizey, src); var/keycount = 0;
-        // for(var/kb_name in prefs.key_bindings_by_key[full_key]) { keycount++; var/datum/keybinding/kb =
-        // GLOB.keybindings_by_name[kb_name]; if(kb.can_use(src) && kb.down(src, click_data[1], click_data[2], click_data[3])
-        // && keycount >= MAX_COMMANDS_PER_KEY) break }
-        Dm.Deferred("code/modules/keybindings/bindings_client.dm:70", "keyDown: the keybinding datums bound to the key (prefs.key_bindings_by_key, GLOB.keybindings_by_name and their down(), which send the COMSIG_KB_* signals; client preferences and keybindings, M10+)");
+        // DEVIATION(DV1320): the port's key events carry no mouse position on a BYOND map (first person has a crosshair), so the click
+        // data is get_loc_from_mousepos's answer for a context without one (__HELPERS/turfs.dm:308): no turf, no pixel offsets.
+        DmList click_data = Dm.list(null, 0, 0);
+
+        float keycount = 0;
+        foreach (object kb_name in Dm.each(prefs?.key_bindings_by_key?[full_key] as DmList))
+        {
+            keycount++;
+            datum_keybinding kb = GLOB.keybindings_by_name[kb_name] as datum_keybinding;
+            if (Dm.truthy(kb.can_use(this)) && Dm.truthy(await kb.down(this, click_data[1] as turf, click_data[2], click_data[3])) && keycount >= MAX_COMMANDS_PER_KEY)
+                break;
+        }
 
         holder?.key_down(_key, this, full_key);
         mob.focus?.key_down(_key, this, full_key);
@@ -159,12 +165,19 @@ public partial class client : datum
             if (!Dm.truthy(movement_locked) && !Dm.truthy(Dm.bitand(next_move_dir_add, movement)))
                 Dm.combine(ref next_move_dir_sub, movement);
         }
-        // tg: :100-109  var/list/click_data; //manual calls of keyup: if(mousepos_x && mousepos_y) click_data =
-        // get_loc_from_mousepos(mousepos_x, mousepos_y, sizex, sizey, src); then (no full key for release, because for mod
-        // keys you can hold different keys and releasing any should be handled by the key binding specifically)
-        // for (var/kb_name in prefs.key_bindings_by_key[_key]) { var/datum/keybinding/kb = GLOB.keybindings_by_name[kb_name];
-        // if(kb.can_use(src) && kb.up(src, click_data?[1])) break }
-        Dm.Deferred("code/modules/keybindings/bindings_client.dm:100", "keyUp: the keybinding datums bound to the key (prefs.key_bindings_by_key, GLOB.keybindings_by_name and their up(); client preferences and keybindings, M10+)");
+        DmList click_data = null;
+        //manual calls of keyup
+        // DEVIATION(DV1320): no mouse position, as in keyDown: the click data of a context without one
+        if (Dm.truthy(mousepos_x) && Dm.truthy(mousepos_y))
+            click_data = Dm.list(null, 0, 0);
+        // We don't do full key for release, because for mod keys you
+        // can hold different keys and releasing any should be handled by the key binding specifically
+        foreach (object kb_name in Dm.each(prefs?.key_bindings_by_key?[_key] as DmList))
+        {
+            datum_keybinding kb = GLOB.keybindings_by_name[kb_name] as datum_keybinding;
+            if (Dm.truthy(kb.can_use(this)) && Dm.truthy(await kb.up(this, click_data?[1] as turf)))
+                break;
+        }
         holder?.key_up(_key, this);
         mob.focus?.key_up(_key, this);
         mob.update_mouse_pointer();

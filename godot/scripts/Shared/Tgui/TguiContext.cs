@@ -108,6 +108,16 @@ public sealed class TguiContext
     /// <summary>Up (-1) or Down (+1) in the window (the list input's selection, tgui's onKeyDown of its section).</summary>
     public Action<int> OnArrow { get; set; }
 
+    /// <summary>A key pressed in the window with its modifiers in tg's form ("ShiftF"; "Escape" for Esc): tgui's onKeyDown of KeyComboModal's
+    /// content, which waits for a key. Null when the window takes no keys.</summary>
+    public Action<string> OnKeyCombo { get; set; }
+
+    /// <summary>Version 109: tg's <c>config.interface.layout</c>, the player's layout preference for the window ("grid" or "list"), or null.</summary>
+    public string Layout { get; set; }
+
+    /// <summary>A letter pressed with Alt in the window ('a' to 'z'; tgui's onKeyDown with <c>event.altKey</c>, Spawn Search's Alt+R, Alt+N and Alt+F).</summary>
+    public Action<char> OnAltLetter { get; set; }
+
     /// <summary>tgui's <c>&lt;Window width height title&gt;&lt;Window.Content&gt;...</c>: sets the size and title and returns the content.</summary>
     public UiNode Window(double width, double height, string title = null, params UiNode[] content)
     {

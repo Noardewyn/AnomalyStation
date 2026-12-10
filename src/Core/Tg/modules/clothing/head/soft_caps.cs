@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: /obj/item/clothing/head/soft's dropped (M4a clothing: a cap is put on and taken off, and comes off facing forward
-// again) and, J1 (D298), flipping the cap (click_alt, flip) and its examine. The Flip cap verb is a live-partial row (verbs, M10+).
+// again) and, J1 (D298), flipping the cap (click_alt, flip, the Flip cap verb) and its examine.
 // Gaps CL1 (D333): the fishing hat (its crustacean speech and, since gaps SL1, the fishing skill's reward, the fishing difficulty) and the propeller hat (its spinning propeller's worn state, its mood and its suicide).
 
 // tg: code/modules/clothing/head/soft_caps.dm:1
@@ -24,6 +24,21 @@ public partial class obj_item_clothing_head_soft : obj_item_clothing_head
         flipped = FALSE;
         await base.dropped(user, silent, __extra);
         return null;
+    }
+
+    // tg: code/modules/clothing/head/soft_caps.dm:24  GAME_VERB(/obj/item/clothing/head/soft, flipcap, "Flip cap", null)
+    // The verb hands its arguments to SSverbs.invoke_verb, which runs the body for a caller with a client (iv_drip.cs's eject_beaker).
+    public virtual void flipcap(params object[] __extra)
+    {
+        if (usr?.client == null)
+            return;
+        Waiting.Detach(__gvb_flipcap(Dm.list()));
+    }
+
+    // tg: code/modules/clothing/head/soft_caps.dm:24  (the verb's body, __gvb_flipcap)
+    public virtual async DmTask __gvb_flipcap(DmList structured_args = null)
+    {
+        await flip(usr);
     }
 
     // tg: code/modules/clothing/head/soft_caps.dm:29

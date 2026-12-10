@@ -288,6 +288,8 @@ public class AnomalyCoreTests
 
         // it scans a simple animal and then gives its holder that animal's shape
         var roach = r.In(() => Dm.@new<mob_living_basic_cockroach>(locate(5, 5, 1)));
+        // the roach's AI wanders at random, and a step during the five second scan breaks its do_after (the target moved): held still
+        r.In(() => Waiting.NoSleep((roach.ai_controller as datum_ai_controller).set_ai_status(AI_STATUS_OFF)));
         r.Step(2);
         r.In(() => Waiting.Detach(belt.attack__proc(roach, bob)));
         r.Step(6 * Second);

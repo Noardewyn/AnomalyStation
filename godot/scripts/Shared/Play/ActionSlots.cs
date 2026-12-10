@@ -367,6 +367,23 @@ public static class ActionsMenu
         return string.IsNullOrEmpty(text) ? null : text;
     }
 
+    /// <summary>
+    /// The key bound to an action button through tg's key-combo window: the text of the button's overlay that carries maptext (tg's
+    /// <c>update_keybind_maptext</c>, <c>action_button.dm</c>: "ShiftF" right-aligned on the button); null for none.
+    /// </summary>
+    public static string KeyOf(ReplicaWorld replica, TableRef appearance)
+    {
+        if (replica == null || !replica.TryGetAppearance(appearance, out AppearanceEntry look) || look.OverlayCount == 0)
+            return null;
+        foreach (TableRef overlay in look.Overlays)
+        {
+            if (replica.TryGetAppearance(overlay, out AppearanceEntry over) && !over.Maptext.IsNone
+                && HtmlText.ToPlain(replica.ResolveString(over.Maptext))?.Trim() is { Length: > 0 } key)
+                return key;
+        }
+        return null;
+    }
+
     /// <summary>Whether the point is in <paramref name="r"/> (its left and top edges in, its right and bottom out).</summary>
     public static bool Inside(in HudRect r, float x, float y) => x >= r.Left && x < r.Right && y >= r.Top && y < r.Bottom;
 }

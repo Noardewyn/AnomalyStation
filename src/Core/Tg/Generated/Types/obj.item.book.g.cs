@@ -572,9 +572,9 @@ public partial class obj_item_book_granter_action_origami : obj_item_book_grante
 [DmPath("/obj/item/book/granter/action/spell")]
 public partial class obj_item_book_granter_action_spell { }
 
-// tg: code/game/objects/items/granters/magic/_spell_granter.dm:61
-[DmPath("/obj/item/book/granter/action/spell/random"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_random : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/_spell_granter.dm:61 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/random")]
+public partial class obj_item_book_granter_action_spell_random
 {
     // tg: code/game/objects/items/granters/magic/_spell_granter.dm:61
     public obj_item_book_granter_action_spell_random()
@@ -583,9 +583,9 @@ public partial class obj_item_book_granter_action_spell_random : obj_item_book_g
     }
 }
 
-// tg: code/game/objects/items/granters/magic/_spell_granter.dm:76
-[DmPath("/obj/item/book/granter/action/spell/true_random"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_true_random : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/_spell_granter.dm:76 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/true_random")]
+public partial class obj_item_book_granter_action_spell_true_random
 {
     // tg: code/game/objects/items/granters/magic/_spell_granter.dm:76
     public obj_item_book_granter_action_spell_true_random()
@@ -902,9 +902,9 @@ public partial class obj_item_book_granter_action_spell_smoke_lesser : obj_item_
     }
 }
 
-// tg: code/game/objects/items/granters/magic/summon_cheese.dm:2
-[DmPath("/obj/item/book/granter/action/spell/summon_cheese"), DmGeneratedOnly, DmInert]
-public partial class obj_item_book_granter_action_spell_summon_cheese : obj_item_book_granter_action_spell
+// tg: code/game/objects/items/granters/magic/summon_cheese.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/book/granter/action/spell/summon_cheese")]
+public partial class obj_item_book_granter_action_spell_summon_cheese
 {
     // tg: code/game/objects/items/granters/magic/summon_cheese.dm:2
     public obj_item_book_granter_action_spell_summon_cheese()

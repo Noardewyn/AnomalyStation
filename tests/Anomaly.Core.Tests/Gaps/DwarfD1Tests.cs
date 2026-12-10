@@ -369,6 +369,9 @@ public class DwarfD1Tests
         r.In(() =>
         {
             Waiting.NoSleep(bob.set_drunk_effect(STOUT_SPAWN_DRUNK));
+            // the drink's good moodlet would lift his sanity and with it tg's high-sanity action speed (mood.dm:656), a tenth off
+            // every do_after from the next mood tick on: not the species' speed this compares
+            bob.clear_mood_event("drunk");
             Waiting.NoSleep(((obj_item_organ_liver_dwarf)bob.get_organ_slot(ORGAN_SLOT_LIVER)).update_tier(bob));
             Waiting.NoSleep(bob.put_in_active_hand(welder));
         });

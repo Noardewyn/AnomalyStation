@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M9 slice A: the whole file, the speech impediments (stutter, derpspeech, slurring) that treat_message applies to what a living
-// mob says. The social anxiety quirk's mood (anxiety stutter) is the quirks' (get_quirk is a not-ported leaf, M8 quirks); the TTS
-// filter rides with the message as tg's and is spoken by nothing until text to speech (D254). The var blocks are generated (D111).
+// mob says. The TTS filter rides with the message as tg's and is spoken by nothing until text to speech (D254). The var blocks are
+// generated (D111).
 
 // tg: code/datums/status_effects/debuffs/speech_debuffs.dm:1
 public partial class datum_status_effect_speech : datum_status_effect
@@ -139,10 +139,8 @@ public partial class datum_status_effect_speech_stutter_anxiety : datum_status_e
             stutter_prob = 0;
         else
         {
-            // var/datum/quirk/social_anxiety/host_quirk = owner.get_quirk(/datum/quirk/social_anxiety): the quirks are not ported
-            // (get_quirk is a not-ported leaf that finds none), so host_quirk?.calculate_mood_mod() is null
-            owner.get_quirk(typeof(datum_quirk_social_anxiety));
-            stutter_prob = Dm.clamp(0f * 0.5f, 5, 50);
+            var host_quirk = owner.get_quirk(typeof(datum_quirk_social_anxiety)) as datum_quirk_social_anxiety;
+            stutter_prob = Dm.clamp((host_quirk?.calculate_mood_mod() ?? 0) * 0.5f, 5, 50);
         }
         base.handle_message(source, message_args);
     }

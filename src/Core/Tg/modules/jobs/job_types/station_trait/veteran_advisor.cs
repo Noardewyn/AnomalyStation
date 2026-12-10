@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: the Veteran Security Advisor's job, which the Veteran Advisor station trait opens. The player who signs up in the
 // lobby starts on a security officer's spot with the outfit's gear (the M1911 holster, the telescopic baton, the cane, the cigar, the
-// mindshield) and the PTSD trauma. The paraplegic quirk tg gives him at spawn waits for the quirks (docs/ai/specs/not-translated.md),
-// so he walks. The job's and the outfit's var blocks are generated.
+// mindshield), the paraplegic quirk with its wheelchair and the PTSD trauma. The job's and the outfit's var blocks are generated.
 
 // tg: code/modules/jobs/job_types/station_trait/veteran_advisor.dm:1
 public partial class datum_job_veteran_advisor : datum_job
@@ -43,8 +42,7 @@ public partial class datum_job_veteran_advisor : datum_job
     {
         await base.after_spawn(spawned, player_client);
         var veteran = spawned as mob_living_carbon;
-        // spawned.add_quirk(/datum/quirk/paraplegic) //Even in 2300s veterans are getting it bad
-        Dm.Deferred("code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57", "after_spawn: the paraplegic quirk and its wheelchair wait for the quirks");
+        await spawned.add_quirk(typeof(datum_quirk_paraplegic)); //Even in 2300s veterans are getting it bad
         if (veteran != null)
             await veteran.gain_trauma(typeof(datum_brain_trauma_special_ptsd)); //War, war never changes...
     }

@@ -11,8 +11,8 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 //
 // The products' pictures are their tg icon and state (tgui's DmIcon); a GAGS product comes with its client-composed GAGS name (DV44's way,
-// ui_data.cs). tgui reads the layout from the player's preference (config.interface.layout), which the port sends as null: as in tg with no
-// layout, the products are a grid and the toggle offers the grid; a click switches the window to the list.
+// ui_data.cs). tgui reads the layout from the player's preference (config.interface.layout, protocol 109); the toggle switches it and tg's
+// change_ui_state keeps the choice in the preference.
 
 public static class Vending
 {
@@ -96,8 +96,8 @@ public static class Vending
         bool allProductsFree = data.Truthy("all_products_free");
         UiValue user = data.Get("user") is { Kind: UiValueKind.Object } u ? u : null;
         string currencyName = data.Str("displayed_currency_name");
-        // tg: :205  useState(getLayoutState(LAYOUT.Grid)): the player's layout preference, null in the port
-        string toggleLayout = c.UseState<string>("layout", null);
+        // tg: :205  useState(getLayoutState(LAYOUT.Grid)): the player's layout preference (config.interface.layout)
+        string toggleLayout = c.UseState("layout", c.Layout);
         bool fluid = toggleLayout == LayoutList;
 
         var buttons = new UiNode(UiKind.Stack) { Key = "buttons" };

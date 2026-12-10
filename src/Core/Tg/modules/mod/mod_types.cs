@@ -18,8 +18,8 @@ namespace Anomaly.Core.Tg;
 // the ninja's cloak, hacker, weapon recall, energy net, adrenaline boost, EMP pulse, reinforced DNA lock and camera vision, which
 // the ninja's and the administrative suits carry), so those module types are inert (the research suit's circuit module,
 // wiremod/shell/module.dm, is live with the circuit shells). Initialize below skips an inert applied module
-// (InertSeam.IsInertType) rather than make it and install it as a base module, and an inert applied core (the soul shard cores,
-// the antagonists', D333) likewise; not-translated.md 219 and 222 have the rows, ModsuitsMO1Tests and ModsuitsMO2Tests pin them.
+// (InertSeam.IsInertType) rather than make it and install it as a base module; not-translated.md 219 and 222 have the rows,
+// ModsuitsMO1Tests and ModsuitsMO2Tests pin them.
 
 // tg: code/modules/mod/mod_types.dm:1
 public partial class obj_item_mod_control_pre_equipped : obj_item_mod_control
@@ -34,9 +34,7 @@ public partial class obj_item_mod_control_pre_equipped : obj_item_mod_control
         foreach (object module_to_pin in Dm.each(default_pins))
             default_pins[module_to_pin] = Dm.list();
         new_skin = applied_skin;
-        // TEMPORARY SEAM (gaps MO1, D132; removed with the soul shard cores, the antagonists' (D333)): an inert core (the wizard's
-        // enchanted suit's soul shard core) is not made and installed as if it were the base core: the suit is made coreless.
-        new_core = InertSeam.IsInertType(applied_core as Type) ? null : Dm.@new(applied_core, this);
+        new_core = Dm.@new(applied_core, this);
         if (istype(new_core, typeof(obj_item_mod_core_standard)))
         {
             obj_item_mod_core_standard cell_core = new_core as obj_item_mod_core_standard;

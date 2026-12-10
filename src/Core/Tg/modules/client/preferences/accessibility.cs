@@ -7,12 +7,30 @@ using static Anomaly.Core.Tg.Defines;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10 slice F): the double-click toggle (examine reads it), the stair indicator toggle (D325: the stairs read it); the flash, screen-shake and recoil preferences keep DV161.
+// PARTIAL (M10 slice F): the double-click toggle (examine and the sleep button read it), the stair indicator toggle (D325: the stairs
+// read it), the darkened flash (a flash and a heart attack read it) and the recoil multiplier (a gun's recoil reads it); the screen-shake
+// darkening keeps DV161.
+
+/// When toggled, being flashed will show a dark screen rather than a light one.
+// tg: code/modules/client/preferences/accessibility.dm:3
+public partial class datum_preference_toggle_darkened_flash : datum_preference_toggle
+{
+}
 
 /// When toggled, removes some double-click reliant actions.
 // tg: code/modules/client/preferences/accessibility.dm:16
 public partial class datum_preference_toggle_remove_double_click : datum_preference_toggle
 {
+}
+
+// tg: code/modules/client/preferences/accessibility.dm:23
+public partial class datum_preference_numeric_min_recoil_multiplier : datum_preference_numeric
+{
+    // tg: code/modules/client/preferences/accessibility.dm:29
+    public override object create_default_value()
+    {
+        return 100;
+    }
 }
 
 /// When toggled, enables staircase indicators

@@ -139,8 +139,7 @@ public sealed class TraitorGameplayTests : IDisposable
         using (w.World.Enter())
             Waiting.Detach(GlobalProcs.SSticker.declare_completion());
         w.Run(Second);
-        string report = Assert.Single(bossTexts, t => t.Contains("boxed_message", StringComparison.Ordinal));
-        Assert.Contains("The traitors were:", report);
+        string report = Html(boss.Session.Replica.UiWindows.Values.Single(v => v.Interface == Limits.BrowseUiInterface && Html(v).Contains("The traitors were:", StringComparison.Ordinal)));
         Assert.Contains("(used 1 TC)", report);
         Assert.Contains("Composition C-4", report);
         Assert.Contains("The code phrases were:", report);

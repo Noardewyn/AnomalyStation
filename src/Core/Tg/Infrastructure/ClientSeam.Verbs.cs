@@ -27,8 +27,8 @@ public static class CommandVerbs
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<Type, IReadOnlyList<CommandVerb>> s_byType = new();
 
     /// <summary>
-    /// The command verbs of <paramref name="holder"/>: those its type (and its ancestors) declares and those tg gave it at run time
-    /// (its <see cref="mob.verbs"/>), by category then name.
+    /// The command verbs of <paramref name="holder"/>: those in its <see cref="atom_movable.verbs"/> (its type's and its ancestors', less the
+    /// ones tg took away, and those tg gave it at run time), by category then name.
     /// </summary>
     public static IReadOnlyList<CommandVerb> For(mob holder)
     {
@@ -38,16 +38,15 @@ public static class CommandVerbs
         IReadOnlyList<CommandVerb> declared = s_byType.GetOrAdd(type, static t => s_byPath.Value.Values
             .Where(v => v.Path.Contains("/verb/", StringComparison.Ordinal) && v.Owner.IsAssignableFrom(t))
             .OrderBy(v => v.Category, StringComparer.Ordinal).ThenBy(v => v.Name, StringComparer.Ordinal).ToList());
-        if (holder.verbs.len == 0)
+        DmList own = holder.dm_own_verbs; // null: the mob still has its type's verbs
+        if (own == null)
             return declared;
-        var all = new List<CommandVerb>(declared);
-        foreach (object item in Dm.each(holder.verbs))
+        var all = declared.Where(v => Dm.@in(v.Path, own)).ToList();
+        foreach (object item in Dm.each(own))
         {
             if (item is string path && s_byPath.Value.TryGetValue(path, out CommandVerb verb) && verb.Owner.IsAssignableFrom(type) && !all.Contains(verb))
                 all.Add(verb);
         }
-        if (all.Count == declared.Count)
-            return declared;
         return all.OrderBy(v => v.Category, StringComparer.Ordinal).ThenBy(v => v.Name, StringComparer.Ordinal).ToList();
     }
 
@@ -67,7 +66,8 @@ public static class VerbPaths
 {
     /// <summary>
     /// A verb: its category (null: hidden), name, owner type (an admin verb's: its /datum/admin_verb type), whether it is an admin
-    /// verb, and whether a click can run it (a GAME_VERB whose verb proc takes no target and whose body is translated; an admin verb).
+    /// verb, and whether a click can run it (a GAME_VERB whose verb proc takes no argument but a context target and whose body is
+    /// translated; an admin verb).
     /// </summary>
     public sealed record Info(string Category, string Name, Type Owner, bool Admin, bool Runnable);
 
@@ -96,7 +96,7 @@ public static class VerbPaths
         Add(all, seen, player, player.verbs);
         if (player.mob != null)
         {
-            Add(all, seen, player.mob, player.mob.verbs);
+            Add(all, seen, player.mob, player.mob.dm_own_verbs);
             foreach (object thing in Dm.each(player.mob.contents))
                 if (thing is atom_movable movable)
                     Add(all, seen, movable, null);
@@ -108,7 +108,7 @@ public static class VerbPaths
     {
         if (holder is not client) // a client's list starts with its declared verbs (client.verbs)
             foreach (string path in Declared(holder.GetType()))
-                if (seen.Add(path))
+                if ((holder is not atom_movable thing || thing.dm_has_verb(path)) && seen.Add(path))
                     all.Add((holder, path));
         if (verbs == null)
             return;
@@ -149,12 +149,14 @@ public static class VerbPaths
             Type owner = DmTypes.FromPath(path.Substring(0, at));
             if (owner == null)
                 continue;
-            // the verb proc, `X(params object[] __extra)` (a context verb, `X(atom __context_target = null, params object[] __extra)`, takes
-            // its target from a right click), and its body (/owner/proc/__gvb_x), which SSverbs.invoke_verb calls
-            MethodInfo proc = owner.GetMethod(path.Substring(at + length), BindingFlags.Public | BindingFlags.Instance, new[] { typeof(object[]) });
+            // the verb proc, `X(params object[] __extra)` or a context verb's `X(atom __context_target = null, params object[] __extra)`
+            // (typed without a target, SSverbs' argument picker asks for it), and its body (/owner/proc/__gvb_x), which SSverbs.invoke_verb calls
+            bool proc = owner.GetMember(path.Substring(at + length), MemberTypes.Method, BindingFlags.Public | BindingFlags.Instance)
+                .Cast<MethodInfo>().Any(m => m.GetParameters() is var ps && ps.Length > 0 && ps[^1].ParameterType == typeof(object[])
+                    && (ps.Length == 1 || ps.Length == 2 && ps[0].Name == "__context_target"));
             string body = Dm.initial(type, (datum_verb_metadata m) => m.body_path) as string;
             int bodyAt = body?.IndexOf("/proc/", StringComparison.Ordinal) ?? -1;
-            bool runnable = proc != null && proc.GetParameters().Length == 1 && bodyAt > 0
+            bool runnable = proc && bodyAt > 0
                 && owner.GetMember(body.Substring(bodyAt + "/proc/".Length), MemberTypes.Method, BindingFlags.Public | BindingFlags.Instance).Length > 0;
             verbs[path] = new Info(Dm.initial(type, (datum_verb_metadata m) => m.category) as string, name, owner, false, runnable);
         }
@@ -169,7 +171,7 @@ public sealed record TargetVerb(string Name, string Path, Type Owner, string Src
 /// DEVIATION(DV694): the verbs tg gives a thing (GAME_VERB_SRC: a /datum/verb_metadata with <c>src_based</c>) that the wheels list, as BYOND's
 /// right-click verb menu would show them: the thing's type has the verb, its body is translated (<see cref="SrcSettings"/>), and BYOND's <c>set src in</c> setting admits
 /// the thing for the player (<c>usr</c>: in his contents; <c>usr.loc</c>: beside him in his container or on his turf; <c>view(1)</c>: in his
-/// contents or on a turf within a tile; <c>oview(1)</c>: the same but not his own contents). Verbs given at run time to a thing are not read.
+/// contents or on a turf within a tile; <c>oview(1)</c>: the same but not his own contents). A verb taken out of the thing's own <c>verbs</c> is not listed.
 /// </summary>
 public static class TargetVerbs
 {
@@ -179,11 +181,14 @@ public static class TargetVerbs
     public static readonly FrozenDictionary<string, string> SrcSettings = new Dictionary<string, string>
     {
         ["/obj/machinery/iv_drip/verb/eject_beaker"] = "view(1)",
+        // a GAME_VERB of an obj has BYOND's default setting for an obj verb, `set src in usr`
+        ["/obj/item/clothing/head/soft/verb/flipcap"] = "usr",
+        ["/obj/item/gun/ballistic/revolver/verb/spin"] = "usr",
         ["/obj/machinery/iv_drip/verb/toggle_mode"] = "view(1)",
-        ["/obj/item/pipe/verb/flip"] = null, // view(1); its body is a stub
-        ["/obj/item/verb/move_to_top"] = null, // oview(1); its body is a stub
-        ["/obj/item/verb/verb_pickup"] = null, // oview(1); its body is a stub
-        ["/obj/structure/closet/verb/verb_toggleopen"] = null, // view(1); its body is a stub
+        ["/obj/item/pipe/verb/flip"] = "view(1)",
+        ["/obj/item/verb/move_to_top"] = "oview(1)",
+        ["/obj/item/verb/verb_pickup"] = "oview(1)",
+        ["/obj/structure/closet/verb/verb_toggleopen"] = "view(1)",
         ["/obj/item/clothing/mask/gas/sechailer/verb/halt"] = "usr",
         ["/obj/item/clothing/shoes/magboots/verb/toggle"] = "usr",
         ["/obj/item/clothing/under/verb/toggle"] = "usr",
@@ -212,7 +217,7 @@ public static class TargetVerbs
             .Where(v => v.Src != null && v.Owner.IsAssignableFrom(t)).OrderBy(v => v.Name, StringComparer.Ordinal).ToList());
         if (declared.Count == 0)
             return declared;
-        return declared.Where(v => Admits(v.Src, user, target)).ToList();
+        return declared.Where(v => Admits(v.Src, user, target) && (target is not obj thing || thing.dm_has_verb(v.Path))).ToList();
     }
 
     private static bool Admits(string src, mob user, atom target)
@@ -233,10 +238,13 @@ public static class TargetVerbs
         var verbs = new List<TargetVerb>();
         foreach (Type type in typeof(datum_verb_metadata).Assembly.GetTypes())
         {
-            if (!type.IsSubclassOf(typeof(datum_verb_metadata)) || type.IsAbstract || !Dm.truthy(Dm.initial(type, (datum_verb_metadata m) => m.src_based)))
+            if (!type.IsSubclassOf(typeof(datum_verb_metadata)) || type.IsAbstract)
                 continue;
             string name = Dm.initial(type, (datum_verb_metadata m) => m.name) as string;
             string path = Dm.initial(type, (datum_verb_metadata m) => m.verb_path) as string;
+            // GAME_VERB_SRC's verbs, and the plain GAME_VERBs of an obj that the table lists (GAME_VERB_HIDDEN's are no menu's)
+            if (!Dm.truthy(Dm.initial(type, (datum_verb_metadata m) => m.src_based)) && (path == null || !SrcSettings.ContainsKey(path)))
+                continue;
             string body = Dm.initial(type, (datum_verb_metadata m) => m.body_path) as string;
             int at = path?.IndexOf("/verb/", StringComparison.Ordinal) ?? -1;
             int bodyAt = body?.IndexOf("/proc/", StringComparison.Ordinal) ?? -1;

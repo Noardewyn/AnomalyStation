@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file: the fish mount, a wall trophy that shows a fish off with its catcher and date, and its frame. Keeping the
-// bar's trophy between rounds (SSpersistence's trophy fish) is owner-deferred (D332): a persistent mount starts with tg's
-// first fish, as it does on an empty database. The var blocks are generated (D111).
+// The whole file: the fish mount, a wall trophy that shows a fish off with its catcher and date, and its frame. A mount with a
+// persistence id (the bar's) keeps its fish between rounds through SSpersistence's trophy fish. The var blocks are generated (D111).
 
 // tg: code/modules/fishing/fish_mount.dm:1
 public partial class obj_item_wallframe_fish : obj_item_wallframe
@@ -59,7 +58,8 @@ public partial class obj_structure_fish_mount : obj_structure
     [SignalHandler]
     public virtual void load_trophy_fish(datum source = null)
     {
-        Dm.Deferred("code/modules/fishing/fish_mount.dm:56", "load_trophy_fish: SSpersistence.load_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)");
+        if (SSpersistence != null) // PORT(harness): the toy worlds run without the subsystem
+            Waiting.NoSleep(SSpersistence.load_trophy_fish(this));
         if (SSfishing != null)
             UnregisterSignal(SSfishing, COMSIG_SUBSYSTEM_POST_INITIALIZE);
         if (mounted_fish == null)
@@ -91,7 +91,8 @@ public partial class obj_structure_fish_mount : obj_structure
         await add_fish(await Dm.new_async(fish_path, loc) as obj_item_fish, from_persistence: TRUE, catcher: fluff_name);
         await mounted_fish.randomize_size_and_weight();
         await mounted_fish.set_status(FISH_DEAD);
-        Dm.Deferred("code/modules/fishing/fish_mount.dm:80", "add_first_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)");
+        if (SSpersistence != null)
+            await SSpersistence.save_trophy_fish(this);
     }
 
     // tg: code/modules/fishing/fish_mount.dm:82
@@ -172,8 +173,8 @@ public partial class obj_structure_fish_mount : obj_structure
             persistence_loaded_fish = TRUE;
             fish.add_traits(Dm.list(TRAIT_NO_FISHING_ACHIEVEMENT, TRAIT_FISH_LOW_PRICE), INNATE_TRAIT);
         }
-        else if (Dm.truthy(persistence_id))
-            Dm.Deferred("code/modules/fishing/fish_mount.dm:137", "add_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)");
+        else if (Dm.truthy(persistence_id) && SSpersistence != null)
+            await SSpersistence.save_trophy_fish(this);
     }
 
     // tg: code/modules/fishing/fish_mount.dm:139

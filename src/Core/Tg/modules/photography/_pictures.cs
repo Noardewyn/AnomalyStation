@@ -9,8 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps J3, D298): the picture, its small icon and its copies; its image is the photographer's client's render (DV685, PhotoSeam). The logging and
-// persistence of pictures on the disk are rows (D332). The var blocks are generated.
+// The picture, its small icon and its copies; its image is the photographer's client's render (DV685, PhotoSeam). A camera's picture is
+// logged to data/picture_logs/ (with LOG_PICTURES and PICTURE_LOGGING_CAMERA) once its image has come, and the frames and albums kept
+// between rounds load their photos back from there by the picture's id. The var blocks are generated.
 
 // tg: code/modules/photography/_pictures.dm:2
 public partial class datum_picture : datum
@@ -124,5 +125,208 @@ public partial class datum_picture : datum
             P.regenerate_small_icon();
         }
         return P;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV1171): the picture's log waits for its image. tg logs a camera's picture as it is taken (camera.dm:386); here the image
+    /// comes a moment later from the photographer's client (DV685), so a log asked for before it is made when PhotoSeam develops it.
+    /// </summary>
+    [NotHashed]
+    public bool dm_log_when_developed;
+
+    // tg: code/modules/photography/_pictures.dm:70
+    public override object serialize_list(DmList options = null, DmList semvers = null)
+    {
+        var dot = base.serialize_list(options, semvers) as DmList;
+
+        dot["id"] = id;
+        dot["desc"] = picture_desc;
+        dot["name"] = picture_name;
+        dot["caption"] = caption;
+        dot["pixel_size_x"] = psize_x;
+        dot["pixel_size_y"] = psize_y;
+        dot["logpath"] = logpath;
+        dot["author"] = author_ckey;
+
+        // SET_SERIALIZATION_SEMVER(semvers, "1.0.1") (__HELPERS/logging/_logging.dm:13)
+        if (semvers != null)
+            semvers[type] = "1.0.1";
+        return dot;
+    }
+
+    // tg: code/modules/photography/_pictures.dm:85
+    public override object deserialize_list(object json = null, DmList options = null)
+    {
+        var input = json as DmList;
+        if (Dm.@in(SCHEMA_VERSION, options))
+        {
+            switch (Dm.str(options[SCHEMA_VERSION]))
+            {
+                case "1.0.0":
+                    author_ckey = null;
+                    break;
+                case "1.0.1":
+                    if (Dm.truthy(input["author"]))
+                        author_ckey = input["author"];
+                    break;
+                default:
+                    throw Dm.CRASH(Dm.text("Invalid schema version for datum/picture: [] (expected 1.0.0 or 1.0.1)", options[SCHEMA_VERSION]), "code/modules/photography/_pictures.dm", 95);
+            }
+        }
+        object dot = base.deserialize_list(json, options);
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (!Dm.truthy(input["logpath"]) || !Dm.truthy(fexists(input["logpath"])) || !Dm.truthy(input["id"]) || !Dm.truthy(input["pixel_size_x"]) || !Dm.truthy(input["pixel_size_y"]))
+            return FALSE;
+
+        picture_image = Dm.icon(Dm.file(Dm.str(input["logpath"])));
+        logpath = input["logpath"];
+        id = input["id"];
+        psize_x = Dm.num(input["pixel_size_x"]);
+        psize_y = Dm.num(input["pixel_size_y"]);
+        if (Dm.truthy(input["caption"]))
+            caption = input["caption"];
+        if (Dm.truthy(input["desc"]))
+            picture_desc = Dm.str(input["desc"]);
+        if (Dm.truthy(input["name"]))
+            picture_name = Dm.str(input["name"]);
+        return dot;
+    }
+
+    //BE VERY CAREFUL WITH THIS PROC, TO AVOID DUPLICATION.
+    // tg: code/modules/photography/_pictures.dm:172
+    public virtual void log_to_file()
+    {
+        if (picture_image == null)
+        {
+            dm_log_when_developed = true; // DV1171: PhotoSeam logs it when the client's render comes
+            return;
+        }
+        if (!Dm.truthy(config.Get(typeof(datum_config_entry_flag_log_pictures))))
+            return;
+        if (Dm.truthy(logpath))
+            return; //we're already logged
+        // fcopy(icon(picture_image, dir = SOUTH, frame = 1), finalpath): the picture's PNG, the client's render (DV685); an image the
+        // server changed with icon operations (a photocopy's crop or greyscale) has no PNG on the server and is not logged (D104)
+        byte[] png = picture_png();
+        if (png == null)
+            return;
+        float number = Dm.num(GLOB.picture_logging_id);
+        GLOB.picture_logging_id = number + 1;
+        string finalpath = Dm.text("[]/[].png", GLOB.picture_log_directory, number);
+        DmWorldState.Current.Files.WriteBytes(finalpath, png);
+        logpath = finalpath;
+        id = Dm.text("[][]", GLOB.picture_logging_prefix, number);
+        DmFileRef jsonpath = Dm.file(Dm.text("[]/metadata.json", GLOB.picture_log_directory));
+        DmList json;
+        if (Dm.truthy(fexists(jsonpath)))
+        {
+            json = Dm.json_decode(file2text(jsonpath)) as DmList;
+            fdel(jsonpath);
+        }
+        else
+            json = Dm.list();
+        json[id] = serialize_list(semvers: Dm.list());
+        Dm.output_to(jsonpath, Dm.json_encode(json));
+    }
+
+    // The PNG of the picture's image as the client sent it, or null when the image is not one the world holds as a file.
+    private byte[] picture_png()
+    {
+        if (picture_image == null || picture_image.dm_ops.Count > 0)
+            return null;
+        string path = picture_image.dm_file switch
+        {
+            DmResource r => r.Path,
+            DmFileRef f => f.Path,
+            string text => text,
+            _ => null,
+        };
+        if (path == null)
+            return null;
+        DmWorldState state = DmWorldState.Current;
+        return state.RuntimeResources.TryGetValue(path, out byte[] bytes) ? bytes : state.Files.ReadBytes(path);
+    }
+}
+
+public static partial class GlobalProcs
+{
+    // tg: code/modules/photography/_pictures.dm:114
+    public static obj_item_photo_old load_photo_from_disk(object id, object location = null)
+    {
+        datum_picture P = load_picture_from_disk(id);
+        if (istype(P, typeof(datum_picture)))
+        {
+            var p = Dm.@new<obj_item_photo_old>(location, P);
+            return p;
+        }
+        return null;
+    }
+
+    // tg: code/modules/photography/_pictures.dm:120
+    public static datum_picture load_picture_from_disk(object id)
+    {
+        string pathstring = log_path_from_picture_ID(id);
+        if (!Dm.truthy(pathstring))
+            return null;
+        DmFileRef path = Dm.file(pathstring);
+        if (!Dm.truthy(fexists(path)))
+            return null;
+        float dir_index = findlasttext(pathstring, "/");
+        string dir = copytext(pathstring, 1, dir_index);
+        DmFileRef json_path = Dm.file(Dm.text("[]/metadata.json", dir));
+        if (!Dm.truthy(fexists(json_path)))
+            return null;
+        var json = Dm.json_decode(file2text(json_path)) as DmList;
+        if (!Dm.truthy(json[id]))
+            return null;
+        datum_picture P = Dm.@new<datum_picture>();
+
+        // Old photos were saved as, and I shit you not, encoded JSON strings.
+        if (istext(json[id]))
+            P.deserialize_json(json[id]);
+        else
+            P.deserialize_list(json[id]);
+
+        return P;
+    }
+
+    // tg: code/modules/photography/_pictures.dm:145
+    public static string log_path_from_picture_ID(object id)
+    {
+        if (!istext(id))
+            return null;
+        string dot = "data/picture_logs/";
+        DmList data = splittext(id, "_") as DmList;
+        if (data.len < 3)
+            return null;
+        object mode = data[1];
+        switch (Dm.str(mode))
+        {
+            case "L":
+            {
+                if (data.len < 5)
+                    return null;
+                string timestamp = Dm.str(data[2]);
+                string year = copytext_char(timestamp, 1, 5);
+                string month = copytext_char(timestamp, 5, 7);
+                string day = copytext_char(timestamp, 7, 9);
+                object round = data[4];
+                dot += Dm.text("[]/[]/[]/round-[]", year, month, day, round);
+                break;
+            }
+            case "O":
+            {
+                DmList path = data.Copy(2, data.len);
+                dot += path.Join("");
+                break;
+            }
+            default:
+                return null;
+        }
+        object n = data[data.len];
+        dot += Dm.text("/[].png", n);
+        return dot;
     }
 }

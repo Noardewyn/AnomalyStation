@@ -882,6 +882,9 @@ dye: a greyscale model tinted at run time).
   `moth_*`, `moth_wings.dmi` `m_moth_wings_<style>_FRONT/BEHIND`, `moth_antennae.dmi`, `moth_markings.dmi`): the fuzzy head, chest and
   limbs with their body markings, the large **wings** (about 25 styles, including the burnt-off one, opening and closing for the flap)
   and the feathery **antennae**; the wings are the part that matters in 3D (they show the drift in zero gravity). Meanwhile tg's sprites.
+- **Peg limbs** (A3, `surgery/bodyparts/ghetto_parts.dm`, `icons/mob/human/species/ghetto.dmi` states `peg_l_arm`, `peg_r_arm`,
+  `peg_l_leg`, `peg_r_leg`): the wooden peg arms and legs a player makes from planks and fits by hand, worn in place of the body's
+  limb (rough unpainted wood, one model per side) and lying as items when not worn. Meanwhile tg's sprites.
 - **Plasmaman body and envirosuits** (gaps SP2a, `species_parts/plasmaman_bodyparts.dm`, `icons/mob/human/species/plasmaman/bodyparts.dmi`;
   `icons/mob/clothing/under/plasmaman.dmi`, `icons/mob/clothing/head/plasmaman_head.dmi`): the skeleton's bones, one **envirosuit** and
   one **helmet** per job (with the welding visor, the torch light and the crayon smile overlay) and the envirogloves. Meanwhile tg's sprites.
@@ -1126,6 +1129,18 @@ Gaps CH1 (D339), `modules/religion`. Meanwhile tg's sprites.
   `icons/mob/nonhuman-player/cult.dmi` `shade_cult`, `shade_holy`, `shade_wizard`; the ectoplasm `icons/effects/magic.dmi`
   `ectoplasm`, `angelplasm`, `mysticplasm`): a red, blue or purple crystal shard, glowing when it holds a soul; the shade, a
   hooded, translucent spirit in the theme's colour; the ectoplasm a shapeless goo.
+- **The wizard's last staves, wands and the paper robe** (`projectiles/guns/magic/staff.dm`, `wand.dm`, `wands/wand_booze.dm`;
+  `icons/obj/weapons/guns/magic.dmi` states `honker`, `staffofflight`, `staffofnecropotence`, `staffofwipe`, `telewand`,
+  `beerwand`, `revivewand` with their charge states; `wiz_robe.dm`, `icons/obj/clothing/suits/wizard.dmi` `wizard-paper`): the
+  staff of the honkmother (a clown-horn headed staff), of flying, of necropotence and of possession; the wand of safety, the party
+  wand (a beer bottle on a stick) and the holy staff; the papier-mache robe, a wizard's robe of taped paper. Meanwhile the client
+  draws tg's sprites.
+- **The veil renders, the rend, the tear in reality and the wish granter** (`antagonists/wizard/equipment/artefact.dm`;
+  `icons/obj/weapons/khopesh.dmi` `bone_blade`, `banana_blade`; `icons/effects/effects.dmi` `rift`; `icons/effects/224x224.dmi`
+  `reality`; `game/machinery/wishgranter.dm`, `icons/obj/machines/beacon.dmi` `syndbeacon`): the veil render, a curved bone
+  khopesh, and the honk renders, the same blade in banana yellow; the rend, a floor-standing tear of swirling colour one tile
+  wide; the tear in reality, a vast (seven by seven tiles) churning hole in space whose edges pull inward, best as a shader on a
+  billboard or sphere like the singularity's; the wish granter, a tall dark beacon. Meanwhile the client draws tg's sprites.
 
 ## The tendrils, the necropolis and the elites
 The necropolis tendrils, the ice moon's nests, the necropolis chests' loot and Lavaland's elites with their tumor, all drawn as tg's
@@ -1415,3 +1430,18 @@ What the space ruins' code brings (`spaceruin_code/`, `space_fauna/meteor_heart/
 - **The experimental cloner** (`machinery/experimental_cloner/`): the cloning pod, the scanner and the console.
 - **The minebot** (`basic/minebots/`): the drone with its colour overlays, its rocket, landmine and shield overlays, the remote
   control and the upgrade chips.
+
+## The morph and the jungle's creatures
+The morph (`space_fauna/morph.dm`) and the jungle's mega arachnid and seedling (`basic/jungle/`), drawn as tg's 2D sprites until their
+models exist:
+- **The morph** (`icons/mob/simple/animal.dmi` `morph`, `morph_dead`): a pulsating, glistening pile of green flesh, and its
+  collapsed corpse. Disguised, it is drawn as the thing it copied (DV1185), so it needs no disguise model of its own.
+- **The mega arachnid** (`icons/mob/simple/jungle/arachnid.dmi` `arachnid`, `arachnid_dead`, a 64 px sprite): a huge long-legged
+  jungle spider that hunts nearly invisible (alpha 40) until it aggroes. Its **fleshy snare** (`icons/obj/weapons/restraints.dmi`
+  `flesh_snare`, the projectile `icons/obj/weapons/guns/projectiles.dmi` `tentacle_end`): a sinewy loop round the legs; its **slippery
+  acid** (`icons/effects/acid.dmi` `default`): a green puddle on the floor.
+- **The seedling** (`icons/mob/simple/jungle/seedling.dmi` `seedling`, `seedling_charging`, `seedling_fire`, `seedling_dead`, with the
+  petal overlays `seedling_overlay`, `seedling_charging_overlay`, `seedling_fire_overlay`, `seedling_dead_overlay` tinted red, yellow,
+  olive or cyan, and `seedling_can_overlay`): a walking flower whose petals open as it charges and fires, holding a watering can. Its
+  **solar energy bolt** (`projectiles.dmi` `seedling`) and the **solar beam** (`icons/effects/beam.dmi` `solar_beam`: a column of
+  light stretching down onto the target tile).

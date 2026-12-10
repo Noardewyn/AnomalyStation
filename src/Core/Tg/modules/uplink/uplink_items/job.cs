@@ -9,9 +9,18 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Syndicate package A2 (D316): the entries' procs (the entries and their categories are the generated var blocks; the job-locked items
-// are G4's). The organic capital disturbance virus's spawn_item (force_event of the round events, not ported) is not translated, so it
-// stays hidden (DV343; not-translated.md section 131).
+// The entries' procs (the entries and their categories are the generated var blocks).
+
+// tg: code/modules/uplink/uplink_items/job.dm:31
+public partial class datum_uplink_item_role_restricted_bureaucratic_error : datum_uplink_item_role_restricted
+{
+    // tg: code/modules/uplink/uplink_items/job.dm:41
+    public override async DmTask<object> spawn_item(object spawn_path = null, mob user = null, datum_uplink_handler uplink_handler = null, atom_movable source = null)
+    {
+        await force_event(typeof(datum_round_event_control_bureaucratic_error), "a syndicate virus");
+        return source;
+    }
+}
 
 // tg: code/modules/uplink/uplink_items/job.dm:265
 public partial class datum_uplink_item_role_restricted_clown_bomb : datum_uplink_item_role_restricted

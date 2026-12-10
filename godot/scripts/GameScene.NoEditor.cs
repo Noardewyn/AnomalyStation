@@ -23,6 +23,7 @@ public partial class GameScene
     private static EditorCamera _editorCamera => EditorCamera.Fly;
     private static bool EditorUnder => false;
     private static int EditorHideAbove => 0;
+    private static bool _editorHullOn => false;
     private static (float R, float G, float B) EditorLightFloor => default;
 
     private static bool EditorHeld(string action) => false;

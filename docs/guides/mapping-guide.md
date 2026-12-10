@@ -27,7 +27,7 @@ screen: its name, and a bar along the bottom that fills as the world starts, wit
 |---|---|
 | Menus | File (new map, new shuttle, open, save, import a `.dmm`, export a package), Edit (undo, copy, paste, turn, find, map size, Hotkeys), View (the levels, the layers, the arrows, the panels, the interface's size) |
 | Tool bar | The four tools, the shape, the place tool's mode, the height, the level with its two buttons, Size, Lock, Above, undo and redo, Turn, Play |
-| View bar (over the 3D view) | Focus, Home, Top view, T-ray, Arrows, and the look's switches |
+| View bar (over the 3D view) | Focus, Home, Top view, T-ray, Arrows, Hull, and the look's switches |
 | Corner box (the view's bottom right) | Facing and Offset: the way the selected thing faces, and its pixel offset |
 | Docks | The panels: Palette, Tile, Map, Properties, Log, Search, Checks. Drag a panel by its title to another dock; drag the borders to size them |
 | Status bar | What is under the mouse, the last notice, where the camera is |
@@ -211,6 +211,9 @@ indoors), none (open to the sky), glass, a catwalk, any floor.
   itself, and a click selects it.
 - **Arrows** (view bar): an arrow over every chair, closet, machine, mob, spawner and landmark, pointing the way it
   faces. A thing drawn as a flat picture shows you the same side wherever it faces: the arrow tells.
+- **Hull** (view bar): the station's outer skin as the game draws it: the roof over the ceilings with no level above
+  them, and the underside of the floors and walls with nothing under them. Off (the default), you look into the rooms
+  from above and from below.
 - **View, Markers**: the landmarks, spawners and mapping helpers. **Areas**: a colour over each area.
   **Shuttle docks**: where a docked shuttle stands.
 - **Search** (Edit, Find on the map): type words of a type's name or path, or a var the map sets

@@ -87,6 +87,7 @@ public partial class GameScene
         Add("View", "view.docks", "Shuttle docks");
         Add("View", "view.preview", "Preview of what the place tool places");
         Add("View", "view.arrows", "Arrows: the way things face");
+        Add("View", "view.hull", "Hull: the roof and the underside");
         foreach (string title in EditorPanels)
             Add("View", PanelAction(title), "Panel: " + title);
         Add("View", "play.start", "Play the map", On(Key.F5));
@@ -310,6 +311,7 @@ public partial class GameScene
             case "view.docks": _editorDocksOn = !_editorDocksOn; break;
             case "view.preview": _editorPreviewOn = !_editorPreviewOn; break;
             case "view.arrows": _editorArrowsOn = !_editorArrowsOn; break;
+            case "view.hull": _editorHullOn = !_editorHullOn; break;
             case "play.start": EditorPlay(); break;
             default:
                 if (NudgeDo(action))

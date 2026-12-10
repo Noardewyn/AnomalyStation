@@ -10,6 +10,7 @@ render_mode cull_back, diffuse_burley;
 uniform sampler2DArray pictures : source_color, filter_nearest_mipmap_anisotropic, repeat_disable;
 uniform float ceiling_dim = 0.55;
 uniform bool ceilings = true;
+uniform bool hull = true; // the station's outer skin: the undersides (6, 8) and the roofs (7)
 uniform float tile_glow = 1.6; // a glowing tile's own light over its picture (as a lit model piece's, prop_atlas): over 1 it blooms
 
 varying flat float v_layer;
@@ -22,8 +23,8 @@ void vertex() {
 	// a wall (UV2.y = 1) show its type's one straight east-west picture whatever junction its own picture (the top face's) has.
 	float want = floor(INSTANCE_CUSTOM.y + 0.5);
 	float part = floor(UV2.x + 0.5);
-	// DV397: a ladder hatch's floor (4) and ceiling (5) are drawn as the floor (0) and the ceiling (1)
-	float kind = want > 3.5 ? want - 4.0 : want;
+	// DV397: a ladder hatch's floor (4) and ceiling (5) are drawn as the floor (0) and the ceiling (1); the hull's parts (6, 7, 8) are one kind, 6
+	float kind = want > 5.5 ? 6.0 : want > 3.5 ? want - 4.0 : want;
 	v_layer = floor(INSTANCE_CUSTOM.x + 0.5);
 	if (kind > 1.5 && floor(UV2.y + 0.5) > 0.5 && INSTANCE_CUSTOM.z > 0.5) { // walls (2) and diagonal corner walls (3)
 		v_layer = floor(INSTANCE_CUSTOM.z + 0.5) - 1.0;
@@ -34,7 +35,7 @@ void vertex() {
 		float face = NORMAL.z > 0.5 ? COLOR.r : NORMAL.x > 0.5 ? COLOR.g : NORMAL.z < -0.5 ? COLOR.b : COLOR.a;
 		if (face > 0.5) { v_layer = floor(face + 0.5) - 1.0; }
 	}
-	if (kind > 2.5 && floor(UV2.y + 0.5) < 0.5) {
+	if (kind > 2.5 && kind < 3.5 && floor(UV2.y + 0.5) < 0.5) {
 		// The top of a diagonal corner wall: its picture already is the one turned for its junction, so the mesh's turn (the instance's basis) must not turn it again:
 		// the uv follows the vertex's place in the unturned tile (north up).
 		vec3 turned = (MODEL_MATRIX * vec4(VERTEX, 0.0)).xyz;
@@ -44,11 +45,11 @@ void vertex() {
 	v_condition = INSTANCE_CUSTOM.w;
 	// A wall with nothing over it (w = 3) has its top at the full height, level with its sides: sunk TopSink (WorldGeometry.TopSink) the sides of the walls beside it
 	// stood over it as lines between the blocks (the owner, 2026-11-10); the sink only keeps the top under the floor of a level above.
-	if (kind > 1.5 && floor(UV2.y + 0.5) < 0.5 && v_condition > 2.5 && NORMAL.y > 0.5) {
+	if (kind > 1.5 && kind < 3.5 && floor(UV2.y + 0.5) < 0.5 && v_condition > 2.5 && NORMAL.y > 0.5) {
 		VERTEX.y += 0.02;
 	}
 	// D288: a hidden ceiling still shades the station from the sun (its shadow pass is the one drawn with an orthographic projection).
-	if (part != want || (kind == 1.0 && !ceilings && PROJECTION_MATRIX[3][3] < 0.5)) {
+	if (part != want || (kind == 1.0 && !ceilings && PROJECTION_MATRIX[3][3] < 0.5) || (kind > 5.5 && !hull)) {
 		// The other parts of the shared mesh collapse to a point: degenerate triangles are never drawn.
 		VERTEX = vec3(0.0);
 	}

@@ -1256,6 +1256,11 @@ it); a rectangle of tiles; and the saved map opened again.
 The owner: a setting that shows by an arrow which way the things of the map face; a thing still drawn as a flat
 picture shows one side to every viewer, and the way it faces cannot be read off it.
 
+`Hull` on the view bar (View's item; no key until one is given; kept in the settings) shows the station's outer skin,
+which the game draws whenever the ceilings show: the roof (`TileKitParts.Roof`) over a ceiling with no turf of a linked
+level above it, and the plating underside (`Underside`, a diagonal wall's triangle `DiagonalUnderside`) of a floor or a
+wall with none under it. Off by default, so the rooms are seen from above and from below; the tools pick through it.
+
 `Arrows` on the view bar (View's item; no key until one is given; kept in the settings) draws a flat arrow over each
 thing of the shown levels that has a way to face, pointing that way, through what stands on its tile
 (`FacingArrows`, one draw call). The way is the one the world shows, so a closet the game turned away from its wall

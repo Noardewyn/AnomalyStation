@@ -44,6 +44,9 @@ public readonly record struct TileCell(int X, int Y, int Z, TileShape Shape, Tab
 
     /// <summary>DV397: a floor or a ceiling with a ladder hatch's opening cut out (<see cref="TileKitParts.HatchFloor"/>, <see cref="TileKitParts.HatchCeiling"/>).</summary>
     public bool Hatch { get; init; }
+
+    /// <summary>The station's outer skin of this tile (<see cref="TileKitParts.Underside"/>, <see cref="TileKitParts.Roof"/>): a floor's or a wall's underside, a ceiling's roof.</summary>
+    public bool Outside { get; init; }
 }
 
 /// <summary>How an entity is drawn.</summary>

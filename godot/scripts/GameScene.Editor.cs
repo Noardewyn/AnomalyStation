@@ -94,6 +94,7 @@ public partial class GameScene
     private bool _editorAbove; // the levels over the edited one are shown too (5.8)
     private bool _editorLevelLock; // the tools work on the edited level alone (5.17); off, on what is under the mouse on any level shown
     private bool _editorArrowsOn; // an arrow over every thing that has a way to face (5.19)
+    private bool _editorHullOn; // the station's outer skin: the roof over the top ceilings and the underside of the lowest floors and walls
     private const int EditorCeilingMember = -2; // _editorSelected's member for the ceiling over the tile (-1: the tile alone)
     private Func<float, float, int, bool> _editorInSight; // the things' part of the same rule, made once
     private EditorPlaceMode _editorPlaceMode;

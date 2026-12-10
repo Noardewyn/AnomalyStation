@@ -107,15 +107,15 @@ public static class HintExtras
     /// <summary>
     /// DEVIATION(DV694): the wheels' clicks on <paramref name="target"/> (an item of the own inventory, or a thing in the view) for
     /// <paramref name="user"/>, each with a plain label naming the click, in tg's order of lines: every click whose tg handler, where tg's click
-    /// would land now, the target's class (or, for a click with the held item, that item's class) has code of its own for, beyond the generic
-    /// definitions of atoms, objects, items, machines, structures, turfs and mobs. "Left click": with the active hand empty <c>attack_hand</c>,
-    /// <c>interact</c> or <c>ui_interact</c>; with an item in it the target's <c>attackby</c>, <c>item_interaction</c> or the held tool's act
-    /// (<c>wrench_act</c>), or the held item's <c>interact_with_atom</c> or <c>pre_attack</c>; none on the held item itself (activate in hand is its
-    /// own entry). "Right click": the same procs' <c>_secondary</c> ones, and on the active hand's own item <c>attack_self_secondary</c>.
-    /// "Ctrl-click" (<c>click_ctrl</c>, an item's <c>item_ctrl_click</c>), "Alt-click" (<c>click_alt</c>), "Alt+right click"
-    /// (<c>click_alt_secondary</c>), "Ctrl+Shift-click" (<c>click_ctrl_shift</c>). tg's screentip names few of them here, its <c>add_context</c>
-    /// being deferred (D291); the caller leaves out a click tg's own context names. A left click the held item takes first (<see cref="HeldTakesLeftClick"/>)
-    /// is not one of the target's. Pure: no world access but the hands.
+    /// would land now, the target's class (or, for the held item's own right click, that item's class) has code of its own for, beyond the generic
+    /// definitions of atoms, objects, items, machines, structures, turfs and mobs. With the active hand empty: "Left click" for <c>attack_hand</c>,
+    /// <c>interact</c> or <c>ui_interact</c>, "Right click" for <c>attack_hand_secondary</c>. With an item in it no left or right click is listed:
+    /// tg names no line for the target's <c>attackby</c>, <c>item_interaction</c> or tool act, nor for the held item's <c>interact_with_atom</c> or
+    /// <c>pre_attack</c> (and their <c>_secondary</c> forms), so those clicks are not offered; the exception is the held item's own right click on
+    /// itself, <c>attack_self_secondary</c> (activate in hand is its own entry). "Ctrl-click" (<c>click_ctrl</c>, an item's <c>item_ctrl_click</c>),
+    /// "Alt-click" (<c>click_alt</c>), "Alt+right click" (<c>click_alt_secondary</c>), "Ctrl+Shift-click" (<c>click_ctrl_shift</c>) need no item and
+    /// are listed either way. tg's screentip names few of them here, its <c>add_context</c> being deferred (D291); the caller leaves out a click tg's
+    /// own context names. Pure: no world access but the hands.
     /// </summary>
     public static List<ScreentipHint> Clicks(mob user, atom target)
     {
@@ -123,9 +123,9 @@ public static class HintExtras
         if (user == null || target == null || QDELETED(target))
             return clicks;
         obj_item held = user.get_active_held_item() as obj_item;
-        if (held != target && !HeldTakesLeftClick(user, held, target) && (held == null ? Handles(target, "attack_hand", "interact", "ui_interact") : UsedOn(held, target, "")))
+        if (held == null && Handles(target, "attack_hand", "interact", "ui_interact"))
             clicks.Add(new ScreentipHint(LEFT_CLICK, false, false, false, I18n.T("Left click")));
-        if (held == target ? Handles(target, "attack_self_secondary") : held == null ? Handles(target, "attack_hand_secondary") : UsedOn(held, target, "_secondary"))
+        if (held == target ? Handles(target, "attack_self_secondary") : held == null && Handles(target, "attack_hand_secondary"))
             clicks.Add(new ScreentipHint(RIGHT_CLICK, false, false, false, I18n.T("Right click")));
         if (Handles(target, "click_ctrl", "item_ctrl_click"))
             clicks.Add(new ScreentipHint(LEFT_CLICK, false, true, false, I18n.T("Ctrl-click")));
@@ -137,35 +137,6 @@ public static class HintExtras
             clicks.Add(new ScreentipHint(LEFT_CLICK, true, true, false, I18n.T("Ctrl+Shift-click")));
         return clicks;
     }
-
-    // DEVIATION(DVnew-2): tg's order for a left click with a held item (item_attack.dm:32, base_item_interaction): the target's item_interaction first,
-    // then the held item's interact_with_atom. An export scanner or a price tagger takes the click on an object there (universal_scanner.dm:62), so
-    // the object's own left-click entries are not offered, unless the target's item_interaction takes the click first (TargetLetsToolThrough). Asked
-    // from the scanner's mode and the target's state without running either proc; the signals that run first must have no listeners. Only this class
-    // is known so far: any other held item keeps its entries.
-    private static bool HeldTakesLeftClick(mob user, obj_item held, atom target)
-        => held != null && target is obj && InertSeam.TgDefiningClass(held, "interact_with_atom") == typeof(obj_item_universal_scanner)
-            && (Dm.eq(((obj_item_universal_scanner)held).scanning_mode, SCAN_EXPORTS) || Dm.eq(((obj_item_universal_scanner)held).scanning_mode, SCAN_PRICE_TAG))
-            && TargetLetsToolThrough(user, target)
-            && !Dm.truthy(target._listen_lookup?[COMSIG_ATOM_ITEM_INTERACTION]) && !Dm.truthy(held._listen_lookup?[COMSIG_ITEM_INTERACTING_WITH_ATOM])
-            && !Dm.truthy(user._listen_lookup?[COMSIG_USER_ITEM_INTERACTION]);
-
-    // tg's closet item_interaction (closets.dm:695-810) returns NONE for a tool that is no painter, electronics, card reader or ID while the closet is
-    // shut and the user is outside it, and a scanner is none of those (its GetID is none). Open, or with the user inside, it returns a value first
-    // (SKIP_TO_ATTACK, BLOCKING or SUCCESS), so the scanner never gets the click. Any other class with its own item_interaction (a large crate
-    // blocks, a bin or a body bag may take the tool) may return a value first too, so it keeps its entries.
-    private static bool TargetLetsToolThrough(mob user, atom target)
-    {
-        Type defining = InertSeam.TgDefiningClass(target, "item_interaction");
-        if (defining == null || Generic.Contains(defining))
-            return true;
-        return target is obj_structure_closet closet && defining == typeof(obj_structure_closet) && !Dm.truthy(closet.opened) && !Dm.@in(user, closet.contents);
-    }
-
-    // the held item used on the target: the target's handler for an item (or for the held tool's behaviour), or the held item's own
-    private static bool UsedOn(obj_item held, atom target, string secondary)
-        => Handles(target, "attackby" + secondary, "item_interaction" + secondary) || held.tool_behaviour is string { Length: > 0 } tool && Handles(target, tool + "_act" + secondary)
-            || Handles(held, "interact_with_atom" + secondary, "pre_attack" + secondary);
 
     // The generic definitions: a handler defined only there does what tg does for any such thing, not something of this one's own.
     private static readonly System.Collections.Frozen.FrozenSet<Type> Generic = System.Collections.Frozen.FrozenSet.ToFrozenSet(new[]

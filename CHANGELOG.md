@@ -18,6 +18,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - An item lying on a table takes the click before the table, from any side and angle.
 - The game window now opens inside the usable screen area, clear of the taskbar.
 
+### Fixed
+
+- An admin SDQL query nested too deeply is refused as a parse error on every server, whatever its operating system, before it can run.
+
 ## [1.24.0-pre-alpha] - 2026-12-09
 
 ### Protocol

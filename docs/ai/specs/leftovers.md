@@ -92,6 +92,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself (**done**, section 8) | 4 | 4 h | no |
 | LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture (**done**, section 8) | 3 | 3 h | yes |
 | LO30 | The fat sucker and the animal blood types (**done**, section 8) | 2 | 3 h | yes |
+| A2 | The plan of group 3 | 3 | 0.5 d | yes |
 
 About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
 owner design choice, proposed in their entries.
@@ -571,7 +572,7 @@ D359); the achievements (D332's, allowed by D359).
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; chem_recipe_debug.dm (/obj/machinery/che; procedural_mapping/mapGenerator.dm:139-2 |
 | one item each | 21 | code/datums/minigames_menu.dm:52; capture_the_flag/ctf_equipment.dm, awaym; `code/modules/mob/living/living.dm:532`; `code/modules/clothing/head/soft_caps.dm ... |
 
-### Group 3: jobs and the character, the creatures, the round, off-station (97 items)
+### Group 3: jobs and the character, the creatures, the round, off-station (97 items; planned in `character-round.md`)
 
 D359 allows here what the owner had deferred: the quirks (the Quirks tab), the loadout and the personalities (jobs and the
 character); persistence between rounds (D332, the round: SSpersistence's paintings, photo albums and frames, trophy fish and

@@ -334,7 +334,7 @@ public partial class GameScene
                     MouseFilter = Control.MouseFilterEnum.Stop, TooltipText = "The shuttle this dock loads at the round's start: the dock's roundstart_template var names it." });
             }
             var show = new CheckBox { Text = "Show", ButtonPressed = _editorShuttlesOn.Contains(key), FocusMode = Control.FocusModeEnum.None,
-                TooltipText = "Shows the shuttle on the map where it docks, with a pink line around what it takes. It is no part of the map: nothing of it is saved, and no tool acts on it." };
+                TooltipText = "Shows the shuttle on the map where it docks, see-through, with a pink line around what it takes. It is no part of the map: nothing of it is saved, and no tool acts on it." };
             show.Toggled += on => EditorShowShuttle(key, show, on);
             row.AddChild(show);
             _mapShuttles.AddChild(row);

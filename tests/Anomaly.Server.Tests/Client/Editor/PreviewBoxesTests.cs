@@ -67,4 +67,24 @@ public sealed class PreviewBoxesTests
         PreviewBoxes.AddThings(shapes, _ => true, boxes);
         Assert.Equal(PreviewBoxes.Most, boxes.Count);
     }
+
+    [Fact]
+    public void A_shown_shuttles_tiles_are_a_few_boxes_that_hold_them_and_no_other()
+    {
+        // an L: a 3 x 2 block (x 2..4, y 1..2) and one tile more north at x 2; a lone tile on level 2
+        var tiles = new List<(int X, int Y, int Z)> { (2, 1, 1), (3, 1, 1), (4, 1, 1), (2, 2, 1), (3, 2, 1), (4, 2, 1), (2, 3, 1), (7, 7, 2) };
+        List<PreviewBox> boxes = PreviewBoxes.OfTiles(tiles);
+        Assert.Equal(3, boxes.Count);
+        float t = TileSpace.TileSize;
+        bool Inside(float east, float up, float north) => boxes.Any(b => east >= b.MinX && east <= b.MaxX && up >= b.MinY && up <= b.MaxY && -north >= b.MinZ && -north <= b.MaxZ);
+        foreach ((int x, int y, int z) in tiles)
+        {
+            float floor = TileSpace.WorldY(z);
+            Assert.True(Inside((x - 0.5f) * t, floor + 0.1f, (y - 0.5f) * t)); // its floor
+            Assert.True(Inside((x - 0.5f) * t, floor + TileSpace.LevelHeight, (y - 0.5f) * t)); // its wall's top
+        }
+        Assert.False(Inside(3.5f * t, TileSpace.WorldY(1) + 0.1f, 2.5f * t)); // x 4, y 3: beside the L
+        Assert.False(Inside(4.5f * t, TileSpace.WorldY(1) + 0.1f, 0.5f * t)); // x 5, y 1
+        Assert.False(Inside(6.5f * t, TileSpace.WorldY(1) + 0.1f, 6.5f * t)); // the lone tile's place on level 1
+    }
 }

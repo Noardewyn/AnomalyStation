@@ -10,14 +10,22 @@ namespace Anomaly.Client.Editor;
 /// </summary>
 public sealed class PreviewTint
 {
-    private const string Boxes = "anomaly_preview_boxes", Count = "anomaly_preview_count", Min = "anomaly_preview_min", Max = "anomaly_preview_max";
+    private readonly string Boxes, Count, Min, Max;
+
+    /// <param name="globals">The prefix of the shaders' globals: <c>anomaly_preview</c> for the preview's blue, <c>anomaly_ghost</c> for a shuttle shown
+    /// see-through at its dock (light_grid.gdshaderinc, anomaly_ghosted).</param>
+    public PreviewTint(string globals = "anomaly_preview") => (Boxes, Count, Min, Max) = (globals + "_boxes", globals + "_count", globals + "_min", globals + "_max");
 
     private Image _image; // one column a box: its least corner over its greatest
     private readonly List<PreviewBox> _shown = new();
     private ImageTexture _texture;
 
     /// <summary>No box is tinted: the game's state, and a new scene's (the globals outlive a scene).</summary>
-    public static void Clear() => RenderingServer.GlobalShaderParameterSet(Count, 0f);
+    public static void Clear()
+    {
+        RenderingServer.GlobalShaderParameterSet("anomaly_preview_count", 0f);
+        RenderingServer.GlobalShaderParameterSet("anomaly_ghost_count", 0f);
+    }
 
     /// <summary>The boxes that are tinted from now on (at most <see cref="PreviewBoxes.Most"/>); none takes the tint away.</summary>
     public void Show(IReadOnlyList<PreviewBox> boxes)

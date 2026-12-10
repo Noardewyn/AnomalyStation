@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace Anomaly.Client.Shared.Editor;
 
 // Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
@@ -67,6 +69,52 @@ public static class PreviewBoxes
                 into.Add(box);
             }
         }
+    }
+
+    /// <summary>
+    /// The boxes of whole tiles, floor to the level's top, that hold these tiles and no other (a shuttle shown at its dock, drawn see-through):
+    /// each row's runs of tiles side by side, a run joined with the same run of the rows next to it. Stops at <see cref="Most"/> boxes.
+    /// </summary>
+    public static List<PreviewBox> OfTiles(IEnumerable<(int X, int Y, int Z)> tiles)
+    {
+        ArgumentNullException.ThrowIfNull(tiles);
+        var runs = new List<(int Z, int Y, int X0, int X1)>();
+        foreach (var row in tiles.Distinct().GroupBy(t => (t.Z, t.Y)).OrderBy(g => g.Key.Z).ThenBy(g => g.Key.Y))
+        {
+            int[] xs = row.Select(t => t.X).OrderBy(x => x).ToArray();
+            for (int i = 0, start = 0; i < xs.Length; i++)
+            {
+                if (i + 1 == xs.Length || xs[i + 1] != xs[i] + 1)
+                {
+                    runs.Add((row.Key.Z, row.Key.Y, xs[start], xs[i]));
+                    start = i + 1;
+                }
+            }
+        }
+        var boxes = new List<PreviewBox>();
+        var open = new Dictionary<(int Z, int X0, int X1), (int Y0, int Y1)>(); // a run of the row before, grown north as the rows repeat it
+        void Close((int Z, int X0, int X1) key, (int Y0, int Y1) ys)
+        {
+            if (boxes.Count >= Most)
+                return;
+            float floor = TileSpace.WorldY(key.Z), west = (key.X0 - 1) * TileSpace.TileSize, east = key.X1 * TileSpace.TileSize;
+            boxes.Add(new PreviewBox(west - Edge, floor - Skin, -(ys.Y1 * TileSpace.TileSize) - Edge, east + Edge, floor + TileSpace.LevelHeight + OverTop + Skin,
+                -((ys.Y0 - 1) * TileSpace.TileSize) + Edge, true));
+        }
+        foreach ((int z, int y, int x0, int x1) in runs)
+        {
+            if (open.TryGetValue((z, x0, x1), out var ys) && ys.Y1 == y - 1)
+            {
+                open[(z, x0, x1)] = (ys.Y0, y);
+                continue;
+            }
+            if (open.Remove((z, x0, x1), out ys))
+                Close((z, x0, x1), ys);
+            open[(z, x0, x1)] = (y, y);
+        }
+        foreach (var run in open)
+            Close(run.Key, run.Value);
+        return boxes;
     }
 
     /// <summary>The box of a previewed turf of tile (x, y) of level z: the tile's whole block for a wall (<paramref name="closed"/>), the floor's plane for a floor.</summary>

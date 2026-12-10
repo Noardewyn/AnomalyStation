@@ -106,6 +106,8 @@ public partial class GameScene
     private double _editorPreviewSince; // when the wanted preview last changed: it is given once it has stood a moment
     private readonly List<PickShape> _editorPreviewShapes = new();
     private readonly PreviewTint _editorTint = new(); // the preview's blue, by the shaders
+    private readonly PreviewTint _editorGhost = new("anomaly_ghost"); // a shuttle shown at its dock, see-through
+    private string _editorGhostKey; // the shown shuttles and the tool's tiles over them that the ghost's boxes were made for
     private readonly List<PreviewBox> _editorTintBoxes = new();
     private FacingArrows _editorArrows; // the arrows over the things that have a way to face
     private (long Tick, long Revision, int Level, bool Above, int Beat) _editorArrowsKey; // what they were found for
@@ -762,6 +764,14 @@ public partial class GameScene
                 || !_editor.Feed.Replica.TryGet(id, out ReplicaEntity thing) || !EditorShuttleOnly(thing.State.X, thing.State.Y, thing.State.Z)), _editorTintBoxes);
         }
         _editorTint.Show(_editorTintBoxes);
+        // a shuttle shown at its dock is none of the map's: it is drawn see-through, but for a tile a tool previews on
+        string ghostKey = _editorShuttleCells.Count == 0 ? null
+            : _editorShuttleTiles.Key + "|" + string.Join(",", _editorPreviewTool.Where(_editorShuttleCells.Contains).Select(c => Inv($"{c.X}.{c.Y}.{c.Z}")));
+        if (ghostKey != _editorGhostKey)
+        {
+            _editorGhostKey = ghostKey;
+            _editorGhost.Show(ghostKey == null ? Array.Empty<PreviewBox>() : PreviewBoxes.OfTiles(_editorShuttleCells.Where(c => !_editorPreviewTool.Contains(c))));
+        }
     }
 
     // The shape of the previewed thing on the tile under the mouse, once the world shows it: the highlight is drawn around it, as around a thing the
@@ -2213,6 +2223,22 @@ public partial class GameScene
                 case "keys": EditorPrintKeys(); break;
                 case "do": EditorDo(_editorActionIds.ContainsKey(rest) ? rest : throw new ArgumentException("no such function: " + rest)); break; // a function by its id, as its key runs it
                 case "lock": _editorLevelLock = rest == "on"; break;
+                case "showshuttle":
+                {
+                    // editor showshuttle KEY|all on|off: a shuttle row's Show box (a slot's name, or "dock X,Y,Z,MEMBER" for a dock's own shuttle)
+                    int cut = rest.LastIndexOf(' ');
+                    string key = rest.Substring(0, cut);
+                    bool on = rest.Substring(cut + 1) == "on";
+                    _editorShuttleRows = default;
+                    foreach (ShuttleRow row in EditorShuttleRows().Where(row => key == "all" || row.Key == key))
+                    {
+                        if (!on)
+                            _editorShuttlesOn.Remove(row.Key);
+                        else if (row.Docked != null)
+                            _editorShuttlesOn.Add(row.Key);
+                    }
+                    break;
+                }
                 case "clipboard": _editorClipboard = rest == "on"; break;
                 case "copy": EditorCopy(cut: false); break;
                 case "cut": EditorCopy(cut: true); break;

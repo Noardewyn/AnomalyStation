@@ -166,3 +166,19 @@ anomaly_preview_max={
 "type": "vec3",
 "value": Vector3(0, 0, 0)
 }
+anomaly_ghost_boxes={
+"type": "sampler2D",
+"value": ""
+}
+anomaly_ghost_count={
+"type": "float",
+"value": 0.0
+}
+anomaly_ghost_min={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+anomaly_ghost_max={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}

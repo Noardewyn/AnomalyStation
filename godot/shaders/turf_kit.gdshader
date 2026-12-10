@@ -76,6 +76,7 @@ void fragment() {
 	// a floor or a ceiling's block that gives light (w = 5, a ceiling's -5 unsupported: a light floor, lava) shines by itself
 	bool glows = v_part < 1.5 && abs(v_condition) > 4.5;
 	if (wet) { albedo *= vec3(0.55, 0.6, 0.68); }
+	if (anomaly_ghosted(v_world, FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 	albedo = anomaly_previewed(albedo, v_world, 1.0); // the editor's preview of a turf
 	ALBEDO = albedo;
 	ROUGHNESS = wet ? 0.12 : polished ? 0.45 : 1.0;

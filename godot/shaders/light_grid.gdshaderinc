@@ -47,6 +47,30 @@ vec3 anomaly_previewed(vec3 colour, vec3 world_pos, float turf) {
 	return colour;
 }
 
+// The map editor's ghost (map-editor.md 5.11): a shuttle shown at its dock is no part of the map, so it is drawn see-through, every other pixel
+// left out (a screen door, so the opaque materials need no blending). Its boxes are kept as the preview's are, in anomaly_ghost_boxes.
+global uniform sampler2D anomaly_ghost_boxes;
+global uniform float anomaly_ghost_count;
+global uniform vec3 anomaly_ghost_min;
+global uniform vec3 anomaly_ghost_max;
+
+// Whether the fragment at frag (FRAGCOORD.xy) of a surface at world_pos is left out: half of the pixels inside a ghost's box. The caller discards it.
+bool anomaly_ghosted(vec3 world_pos, vec2 frag) {
+	if (anomaly_ghost_count < 0.5 || (int(frag.x) + int(frag.y)) % 2 == 0
+		|| any(lessThan(world_pos, anomaly_ghost_min)) || any(greaterThan(world_pos, anomaly_ghost_max))) {
+		return false;
+	}
+	int count = int(anomaly_ghost_count + 0.5);
+	for (int i = 0; i < count; i++) {
+		vec3 low = texelFetch(anomaly_ghost_boxes, ivec2(i, 0), 0).rgb;
+		vec3 high = texelFetch(anomaly_ghost_boxes, ivec2(i, 1), 0).rgb;
+		if (all(greaterThanEqual(world_pos, low)) && all(lessThanEqual(world_pos, high))) {
+			return true;
+		}
+	}
+	return false;
+}
+
 // D325: which block of rows (the level of the stack, 0 the lowest) a point at world_pos reads; rows per block of a texture `rows` high in all.
 int anomaly_stack_block(vec3 world_pos) {
 	float n = max(anomaly_light_grid_levels, 1.0);

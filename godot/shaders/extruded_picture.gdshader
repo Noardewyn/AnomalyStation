@@ -20,6 +20,7 @@ void vertex() {
 
 void fragment() {
 	vec4 texel = texture(picture, UV);
+	if (anomaly_ghosted(v_world, FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 	vec3 shown = anomaly_previewed(texel.rgb, v_world, 0.0); // the editor's preview
 	ALBEDO = shown;
 	ALPHA = texel.a;

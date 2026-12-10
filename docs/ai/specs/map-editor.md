@@ -820,9 +820,13 @@ each slot, and the station's map has a dock for each (a stationary docking port)
   has none of it: nothing of a shown shuttle is saved, no tool acts on it and no click meets it (a click goes to the
   map's own tile under it). The editor's world itself loads no shuttle at a dock of the map (DV1433): one loaded there
   was no part of the map, so a dock pasted beside it left a second shuttle that neither undo nor a tool could take away.
-  It is drawn as it is, with none of the preview's blue, and the rectangle it takes has a pink
+  It is drawn see-through, so it is not taken for the map's (none of the preview's blue: every other pixel of what stands on
+  its tiles is left out, a screen door the opaque materials need no blending for; `PreviewBoxes.OfTiles` makes a few boxes
+  of its tiles, which reach the shaders as the preview's do, `anomaly_ghost_*`, `anomaly_ghosted`; a tile a tool previews
+  on is solid), and the rectangle it takes has a pink
   border (the dock's own is blue). The tiles are made again when the map, the shuttle's file or the slot's choice
-  changes; a tile a tool previews on shows the tool's preview while it does.
+  changes; a tile a tool previews on shows the tool's preview while it does. Console: `editor showshuttle KEY|all on|off`
+  (a slot's name, or `dock X,Y,Z,MEMBER`).
 - **What is wrong with a shuttle at its dock** is found for every row, shown or not: no dock, no file of it in the maps
   folder, more ports of its own than one, a shuttle that does not fit (tg's `canDock`), tiles that would stand past the
   map's edge. The row's line says it in red, and ticking Show opens a window that says each thing in a line; a shuttle

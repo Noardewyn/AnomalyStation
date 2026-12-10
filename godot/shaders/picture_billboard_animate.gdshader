@@ -71,6 +71,7 @@ void fragment() {
 	if (c.a < (modulate.a < 0.999 ? max(noise, 0.004) : scissor)) {
 		discard;
 	}
+	if (anomaly_ghosted(v_world - vec3(0.0, 0.3, 0.0), FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 	c.rgb = anomaly_previewed(c.rgb, v_world - vec3(0.0, 0.3, 0.0), 0.0); // the editor's preview, asked where the picture stands
 	ALBEDO = fullbright > 0.0 ? vec3(0.0) : c.rgb;
 	ROUGHNESS = 1.0;

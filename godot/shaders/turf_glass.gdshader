@@ -50,6 +50,7 @@ void fragment() {
         if (v_condition < 0.0 && (UV.x < 0.04 || UV.y < 0.04 || UV.x > 0.96 || UV.y > 0.96)) { albedo = vec3(0.9, 0.4, 0.05); }
 		albedo *= ceiling_dim;
 	}
+	if (anomaly_ghosted(v_world, FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
 	albedo = anomaly_previewed(albedo, v_world, 1.0); // the editor's preview of a turf
 	ALBEDO = albedo;
 	ROUGHNESS = 0.2;

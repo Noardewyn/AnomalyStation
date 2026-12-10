@@ -287,7 +287,9 @@ void fragment() {
 	}
 #endif
 	// the editor's preview: a picture turned to the eye (modes 0, 3, 5) is asked where it stands and a floor decal (4) where it lies, 0.3 m under v_world
-	c.rgb = anomaly_previewed(c.rgb, v_mode < 0.5 || v_mode > 2.5 && v_mode < 5.5 ? v_world - vec3(0.0, 0.3, 0.0) : v_world, 0.0);
+	vec3 previewed_at = v_mode < 0.5 || v_mode > 2.5 && v_mode < 5.5 ? v_world - vec3(0.0, 0.3, 0.0) : v_world;
+	if (anomaly_ghosted(previewed_at, FRAGCOORD.xy)) { discard; } // a shuttle the editor shows at its dock
+	c.rgb = anomaly_previewed(c.rgb, previewed_at, 0.0);
 	ALBEDO = c.rgb;
 	ROUGHNESS = 1.0;
 	vec3 lit = ALBEDO * anomaly_grid_light(v_world) * v_shade;

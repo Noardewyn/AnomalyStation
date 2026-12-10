@@ -274,9 +274,9 @@ for it: a stationary docking port whose `shuttle_id` is `PORT_home`, with the `w
 map's (section 7): a lone map plays with the game's own shuttles.
 
 To see a shuttle at its dock, tick **Show** in its row of the Map panel: the shuttle stands on the map where it docks,
-turned as the dock faces, with a pink line around what it takes. It is not part of the map: nothing of it is saved and
-the tools pass through it. A dock that loads its own shuttle at the round's start (the arrivals shuttle: its
-`roundstart_template` var) has a row too. When the shuttle cannot stand there, a window says why: no dock, no file,
+turned as the dock faces, see-through, with a pink line around what it takes. It is not part of the map: nothing of it
+is saved and the tools pass through it. Untick the box and it is gone; the editor shows no shuttle by itself. A dock
+that loads its own shuttle at the round's start (the arrivals shuttle: its `roundstart_template` var) has a row too. When the shuttle cannot stand there, a window says why: no dock, no file,
 too wide or too long and by how many tiles, tiles past the map's edge. A line in amber says how many of the shuttle's
 tiles stand on walls or things of the map: the shuttle docks all the same and destroys them.
 

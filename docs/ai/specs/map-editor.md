@@ -818,7 +818,9 @@ each slot, and the station's map has a dock for each (a stationary docking port)
   tile of the map; where the shuttle has a turf the map's tile shows the shuttle's and keeps only its own docking ports.
   The tiles are shown through the preview (5.9), so the world makes them as it makes a placed thing and the document
   has none of it: nothing of a shown shuttle is saved, no tool acts on it and no click meets it (a click goes to the
-  map's own tile under it). It is drawn as it is, with none of the preview's blue, and the rectangle it takes has a pink
+  map's own tile under it). The editor's world itself loads no shuttle at a dock of the map (DV1433): one loaded there
+  was no part of the map, so a dock pasted beside it left a second shuttle that neither undo nor a tool could take away.
+  It is drawn as it is, with none of the preview's blue, and the rectangle it takes has a pink
   border (the dock's own is blue). The tiles are made again when the map, the shuttle's file or the slot's choice
   changes; a tile a tool previews on shows the tool's preview while it does.
 - **What is wrong with a shuttle at its dock** is found for every row, shown or not: no dock, no file of it in the maps
@@ -1489,7 +1491,7 @@ step. `MapWear` (engine-free) holds what each kind does, with tg's own types and
   element on a wall); a wall of another kind is left.
 - `Broken floor`, `Burnt floor`: tg's `/obj/effect/mapping_helpers/broken_floor` and `burnt_floor` on a floor
   (`/turf/open/floor/...`); at load they call the floor's `break_tile` or `burn_tile` and go. The helper carries
-  `damage_pick` (DV1308): which of the floor's broken or burnt states shows (1-based, wrapping over the floor's list),
+  `damage_pick` (DV1430): which of the floor's broken or burnt states shows (1-based, wrapping over the floor's list),
   where tg picks one at random on every overlay update; a new one gets a random pick, so the look is stable.
 - `Damaged plating`: a floor that is not plating becomes plating with one of tg's `/obj/structure/broken_flooring`
   pieces (singular, pile, side, corner, plating) facing a random side.
@@ -1527,7 +1529,7 @@ button orbits already).
 Checked in the real client by script: looking north and 55 degrees down the gizmo drew Z up, N away, E right; a click
 on E gave yaw 90 (looking west from the east side, the gizmo then N to the right), a click on Z the top view.
 
-### 5.30 tg's random dirt (done; DV1309)
+### 5.30 tg's random dirt (done; DV1431)
 
 tg's floors roll `MakeDirty` at mapload (floor.dm:31, a third of them, then the area's table in dirtystation.dm), which
 the editor's world ran on every load and again on each square of the map reloaded after an edit: grime came and went

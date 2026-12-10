@@ -122,6 +122,10 @@ public partial class obj_docking_port_stationary : obj_docking_port
     // tg: code/modules/shuttle/stationary_port/stationary_port.dm:90
     public virtual async DmTask load_roundstart()
     {
+        // DEVIATION(DV1433): in a map editor's world a dock of the edited map loads no shuttle. The shuttle is none of the map's (the editor shows
+        // it at its dock on request, through its preview), and a dock pasted, or loaded again after an edit, would load one more that no edit removes.
+        if (MapEditSeam.On && Dm.truthy(is_station_level(z)))
+            return;
         if (Dm.truthy(json_key))
         {
             object sid = SSmapping.current_map.shuttles[json_key];

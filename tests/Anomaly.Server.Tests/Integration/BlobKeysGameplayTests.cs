@@ -68,10 +68,10 @@ public class BlobKeysGameplayTests
         w.World.RuntimeErrorSink = e => { runtimes.Add(e); previous?.Invoke(e); };
         KeyBindings keys = KeyBindings.Defaults();
 
-        // a crewman's Q, 1 and H are his drop, belt bar and stop pulling: no blob button
+        // a crewman's Q, 1 and H are his drop, the default slot keys' suit storage slot and stop pulling: no blob button
         Assert.False(crew.Session.Overmind);
         Assert.Equal<(PlayAction?, long)>((PlayAction.DropItem, 0L), Press(crew, keys, "Q"));
-        Assert.Equal<(PlayAction?, long)>((PlayAction.Hotbar1, 0L), Press(crew, keys, "Key1"));
+        Assert.Equal<(PlayAction?, long)>((PlayAction.SlotSuitStorage, 0L), Press(crew, keys, "Key1"));
         Assert.Equal<(PlayAction?, long)>((PlayAction.StopPulling, 0L), Press(crew, keys, "H"));
 
         // the volunteer becomes the overmind at a blobstart (the "Blob" ruleset, as BlobOvermindGameplayTests)

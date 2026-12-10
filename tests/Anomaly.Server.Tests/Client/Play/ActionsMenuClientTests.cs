@@ -160,6 +160,7 @@ public class ActionsMenuClientTests
     public void ShiftAndADigitUseThatSlotWithTheMenuOpenOrClosed()
     {
         KeyBindings keys = KeyBindings.Defaults();
+        keys.SlotKeysLive = false; // the belt hotbar's server first
         ActionSlots slots = Synced(10, 20);
         slots.Assign(10, 2);
         // the key: Shift+2 is slot 2's (the plain digits are the belt bar's), whatever the menu does; the slot names the button tg's click goes to

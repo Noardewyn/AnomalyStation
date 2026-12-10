@@ -40,9 +40,15 @@ public class BeltHotbarGameplayTests
     }
 
     // Alice in a jumpsuit with nothing else worn, a full toolbelt on unless told otherwise.
+    // the belt hotbar's server (the default is the slot keys)
+    internal static readonly ServerConfig BeltConfig = new()
+    {
+        Seed = 7, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f, InventoryKeys = InventoryKeyMode.BeltHotbar,
+    };
+
     private static Rig Make(ulong seed, bool belt = true)
     {
-        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 });
+        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 }, BeltConfig);
         RealHeadlessWorld.Player alice = w.Join("Alice");
         var body = (mob_living_carbon_human)w.MobOf(alice);
         obj_item worn = null;
@@ -77,10 +83,10 @@ public class BeltHotbarGameplayTests
 
     private static string ActiveHandName(Rig g) => In(g.W, () => Dm.eq(g.Body.active_hand_index, 1)) ? g.Bar.LeftHand : g.Bar.RightHand;
 
-    // ui-overhaul.md section 10: the belt hotbar is the server's default mode (ServerConfig.InventoryKeys); its client sees no slot keys' flag, so its
+    // ui-overhaul.md section 10: a server set to the belt hotbar (ServerConfig.InventoryKeys); its client sees no slot keys' flag, so its
     // number keys are the hotbar's and its bar the ten cells
     [Fact]
-    public void TheDefaultServerRunsTheBeltHotbarAndItsClientSeesNoSlotKeysFlag()
+    public void TheBeltHotbarServerRunsTheBeltHotbarAndItsClientSeesNoSlotKeysFlag()
     {
         using Rig g = Make(6201);
         Assert.Equal(InventoryKeyMode.BeltHotbar, g.W.Config.InventoryKeys);

@@ -13,12 +13,12 @@ public enum InventoryKeyMode : byte
 }
 
 /// <summary>
-/// The world's inventory key mode (<c>ServerConfig.InventoryKeys</c>, the belt hotbar by default and with no setting, as in the core's tests): which
+/// The world's inventory key mode (<c>ServerConfig.InventoryKeys</c>, the slot keys by default and with no setting): which
 /// of the two the server runs and tells its clients (protocol.md section 110).
 /// </summary>
 public sealed class InventoryKeys
 {
-    public InventoryKeyMode Mode { get; set; } = InventoryKeyMode.BeltHotbar;
+    public InventoryKeyMode Mode { get; set; } = InventoryKeyMode.SlotKeys;
 
     public static InventoryKeys Of(World world) => world.GetExtension(static _ => new InventoryKeys());
 

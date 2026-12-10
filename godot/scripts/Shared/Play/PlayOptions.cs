@@ -590,10 +590,10 @@ public sealed class KeyBindings
 
     /// <summary>
     /// ui-overhaul.md section 10: the server runs the slot keys (the Hotbar message's flag, <see cref="HotbarModel.SlotKeys"/>): a press finds the slot keys'
-    /// actions, never the hotbar's; without it (the belt hotbar's server, the default) the other way round (<see cref="MatchPress"/>, <see cref="LiveActionOf"/>).
-    /// Set by the game each frame; not saved.
+    /// actions, never the hotbar's; without it (the belt hotbar's server) the other way round (<see cref="MatchPress"/>, <see cref="LiveActionOf"/>).
+    /// Set by the game each frame; not saved. True until then: the slot keys are the default mode.
     /// </summary>
-    public bool SlotKeysLive { get; set; }
+    public bool SlotKeysLive { get; set; } = true;
 
     // an action a press may find now: not the other mode's inventory keys
     private bool Live(PlayAction action) => SlotKeysLive ? !IsHotbarKey(action) : SlotKeys.CellOf(action) == 0;

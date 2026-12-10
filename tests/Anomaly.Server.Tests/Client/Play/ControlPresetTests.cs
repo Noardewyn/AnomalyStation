@@ -83,7 +83,8 @@ public class ControlPresetTests
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in classic.KeysOf(action))
                 Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice"); // DV918: a blob key may share a body key
-        // a press finds tg's action: Ctrl+1 is the left pocket, not the hotbar's cell 1, and the plain key is still the cell
+        // a press finds tg's action: Ctrl+1 is the left pocket, not the hotbar's cell 1, and the plain key is still the cell (the belt hotbar's server)
+        classic.SlotKeysLive = false;
         Assert.Equal(PlayAction.QuickEquipLeftPocket, classic.ActionOfPress("Key1", shift: false, ctrl: true));
         Assert.Equal(PlayAction.Hotbar1, classic.ActionOfPress("Key1", shift: false));
         Assert.Equal(PlayAction.Examine, classic.ActionOfPress("MouseLeft", shift: true));

@@ -160,6 +160,7 @@ public class BlobKeybindTests
     public void AKeyIsTheBlobsOnlyForTheOvermindAndComesFirstThere()
     {
         KeyBindings keys = KeyBindings.Defaults();
+        keys.SlotKeysLive = false; // the belt hotbar's server first: the digits are its cells
         foreach ((PlayAction action, string key, _, _) in Layout)
         {
             Assert.Equal(action, keys.ActionOf(key, overmind: true));

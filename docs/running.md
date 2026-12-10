@@ -66,8 +66,8 @@ for 1 to 6.
 | Q / Ctrl+Q / R / Z | drop / throw the held item at the crosshair / quick equip / use the held item (tg's activate in hand) |
 | E / Alt+E or Alt+left click / Alt+Z | use what is under the crosshair with an empty hand, even while holding something (a mob only out of combat mode) / alt-click it / alt-click the held item |
 | Shift+B / Shift+E / Shift+G / Shift+H / Shift+F | quick equip into or out of the backpack / belt / left pocket / right pocket / suit storage |
-| 1 to 9, 0 / Shift+1 to 9 | the belt bar (1 to 7 the belt, 8 and 9 the pockets, 0 the ID slot) / the action slots at the top left |
-| 1 to 6 / Shift+1 to 9 | on a server with the slot keys (`inventory_keys=slot_keys`) instead of the belt bar: the bottom slots, as tg lays them out: 1 suit storage, 2 ID, 3 belt, 4 back, 5 left pocket, 6 right pocket / the action slots at the top left |
+| 1 to 9, 0 / Shift+1 to 9 | on a server with `inventory_keys=belt_hotbar`: the belt bar (1 to 7 the belt, 8 and 9 the pockets, 0 the ID slot) / the action slots at the top left |
+| 1 to 6 / Shift+1 to 9 | on the default server (`inventory_keys=slot_keys`) instead of the belt bar: the bottom slots, as tg lays them out: 1 suit storage, 2 ID, 3 belt, 4 back, 5 left pocket, 6 right pocket / the action slots at the top left |
 | 1 to 6 with an item in hand / with an empty hand (the slot keys) | put it into that slot (into the belt or backpack worn there) / take the slot's item; on a belt, backpack or other storage, hold the key: the mouse wheel picks from its items under the crosshair and letting go takes that one, a quick tap opens the inventory there, Esc or right click cancels |
 | as the blob's overmind: 1 to 6 / Q / E / R / H | blobbernaut, resource blob, factory blob, node blob, readapt strain, relocate core (the HUD's bottom row from the left) / jump to core / jump to node / place the core / the blob's information window: each presses that HUD button, in place of the keys above (the "Blob" group in the options) |
 | K | the actions menu: click an action to use it, drag it onto a slot to put it on Shift and that digit, right click a slot to empty it |

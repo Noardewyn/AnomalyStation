@@ -36,6 +36,7 @@ public class CarriedStoragesTests
     private static Rig Build(ulong seed, bool backpack = true, bool belt = true, bool pocketBox = false, bool heldBox = false)
     {
         var r = new AudioRoom(9, 7, seed: seed);
+        InventoryKeys.Of(r.World).Mode = InventoryKeyMode.BeltHotbar; // the belt hotbar's server (the default is the slot keys)
         mob_living_carbon_human alice = r.Join(4, 3, "Alice");
         var chat = new ChatCapture();
         PresentationSinks.Of(r.World).Messages = chat;

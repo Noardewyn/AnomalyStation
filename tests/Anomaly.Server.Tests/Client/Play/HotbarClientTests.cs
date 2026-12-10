@@ -200,6 +200,7 @@ public class HotbarClientTests
         var errors = new List<string>();
         PlayOptions options = PlayOptions.Parse(old, errors);
         Assert.Empty(errors);
+        options.Bindings.SlotKeysLive = false; // the belt hotbar's server: the plain digits are its cells, until the slot keys' part below
         for (int n = 1; n <= 9; n++)
             Assert.Equal(new[] { "Shift_Key" + n }, options.Bindings.KeysOf(PlayAction.ActionButton1 + (byte)(n - 1)));
         for (int n = 1; n <= SlotKeys.Count; n++)
@@ -465,7 +466,7 @@ public class HotbarClientTests
         // the slot keys' server (protocol 106's flag): the held names and the mode, no cells; a message without the flag is the belt hotbar's
         var model = new HotbarModel();
         Assert.False(model.Bar);
-        Assert.False(model.SlotKeys);
+        Assert.True(model.SlotKeys); // before the first message: the slot keys, the default mode
         model.Apply(new HotbarMessage { Bar = true, SlotKeys = true, LeftHand = "wrench" }, 0, 0, 0);
         Assert.True(model.Bar && model.SlotKeys);
         Assert.Equal("wrench", model.LeftHand);
@@ -473,7 +474,9 @@ public class HotbarClientTests
         Assert.All(model.Cells, c => Assert.Equal(HotbarCellState.Empty, c.State));
         model.Apply(null, 0, 0, 0);
         Assert.False(model.Bar);
-        Assert.False(model.SlotKeys);
+        Assert.True(model.SlotKeys);
+        model.Apply(new HotbarMessage { Bar = true, SlotKeys = false }, 0, 0, 0);
+        Assert.False(model.SlotKeys); // a message without the flag is the belt hotbar's
         Assert.Null(model.LeftHand);
     }
 }

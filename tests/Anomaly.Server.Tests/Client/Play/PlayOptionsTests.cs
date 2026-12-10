@@ -97,6 +97,7 @@ public class PlayOptionsTests
     public void ITogglesTheInventoryAndTheNumbersClickTheActionButtons()
     {
         KeyBindings keys = KeyBindings.Defaults();
+        keys.SlotKeysLive = false; // the belt hotbar's server, the digits are its cells (the lines below with the slot keys' server switch it on)
         Assert.Equal(PlayAction.Inventory, keys.ActionOf("I"));
         // ui-overhaul.md section 10: the numbers 1 to 0 are the belt hotbar's cells (the default server), 1 to 6 the bottom slots' with the slot keys'
         // server; Shift and a number tg's action buttons either way

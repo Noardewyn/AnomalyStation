@@ -2079,7 +2079,7 @@ public partial class GameScene
     //   editor delete | editor find TEXT | editor layer under|markers|areas|border|preview on|off
     //   editor level N | editor above on|off | editor lock on|off | editor mode add|replace|attach | editor height N | editor setting KEY [VALUE] | editor ceiling VALUE | editor gas MIX|own|window
     //   editor key FUNCTION KEY|none|default | editor keys | editor do FUNCTION | editor autosave | editor restore [N] | editor state
-    //   editor checks | editor package ZIP | editor panel TITLE
+    //   editor checks | editor package ZIP | editor panel TITLE | editor size WEST EAST SOUTH NORTH BELOW ABOVE
     //   editor view X Y EYE YAW PITCH | editor top on|off | editor focus | editor home | editor look simple|lighting|shadows|dark|bloom on|off
     //   editor play [X Y [Z] | arrival | start] (and, in the round: editor stop)
     private bool EditorCommand(string command)
@@ -2146,6 +2146,12 @@ public partial class GameScene
                     break;
                 }
                 case "rotate": EditorRotate(clockwise: rest != "ccw"); break;
+                case "size":
+                {
+                    int[] p = rest.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(word => int.Parse(word, CultureInfo.InvariantCulture)).ToArray();
+                    EditorResize(p[0], p[1], p[2], p[3], p[4], p[5]);
+                    break;
+                }
                 case "state":
                     // what the editor is at, for a scripted check: the level, the tool, what is selected and what the mouse is on
                     GD.Print(Inv($"[anomaly] editor: state level {_editorLevel} of {map.Levels}, tool {_editorTool}, mode {_editorPlaceMode}, shape {_editorDraw}, lock {(_editorLevelLock ? "on" : "off")}, above {(_editorAbove ? "on" : "off")}, shown to {(EditorHideAbove == 0 ? map.Levels : EditorHideAbove)}, camera {_rig.FreePosition.X:0.##} {_rig.FreePosition.Y:0.##} {_rig.FreePosition.Z:0.##}, arrows {(_editorArrowsOn ? _editorArrowList.Count : -1)}, title '{_editor.Title}', selected {(_editorSelected is { } s ? Inv($"{s.X},{s.Y},{s.Z},{s.Member}") : "none")}, regions {EditorRegions.Count()}, mouse {(_editorOnMap ? Inv($"{_editorHit.Kind} {_editorHit.Surface} at {_editorHit.X},{_editorHit.Y},{_editorHit.Z} cell {_editorCell.X},{_editorCell.Y},{_editorCell.Z}") : "off the map")}"));

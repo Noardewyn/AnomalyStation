@@ -36,7 +36,7 @@ public sealed class MapDocument
 
     private const string MembersSource = "<members>";
 
-    private readonly MapModel[] _tiles;
+    private MapModel[] _tiles;
     private readonly Dictionary<string, MapModel> _models = new(StringComparer.Ordinal);
     private readonly List<Step> _undo = new();
     private readonly List<Step> _redo = new();
@@ -102,13 +102,13 @@ public sealed class MapDocument
     public static MapDocument Parse(string text, string sourceName) => From(MapText.Parse(text, sourceName));
 
     /// <summary>The width (tiles, x).</summary>
-    public int Width { get; }
+    public int Width { get; private set; }
 
     /// <summary>The height (y).</summary>
-    public int Height { get; }
+    public int Height { get; private set; }
 
     /// <summary>The levels (z).</summary>
-    public int Levels { get; }
+    public int Levels { get; private set; }
 
     /// <summary>The <c>source</c> header line's text (informative), or null for a map that has none.</summary>
     public string Source { get; set; }
@@ -291,6 +291,46 @@ public sealed class MapDocument
         bool changed = End();
         Flush();
         return changed;
+    }
+
+    /// <summary>
+    /// Changes the map's size as one step of the history (docs/ai/specs/map-editor.md 5.26): <paramref name="west"/>, <paramref name="east"/>,
+    /// <paramref name="south"/> and <paramref name="north"/> columns or rows are added on that side (a negative count crops them away), and
+    /// <paramref name="below"/> and <paramref name="above"/> levels. What stands on a tile stays on it, at its new place; a new tile is
+    /// <paramref name="fill"/>'s for its level (the new numbering; null: the default tile). <paramref name="undo"/> and <paramref name="redo"/>
+    /// are called with the step's (what is kept beside the tiles: the levels' traits). A size outside the format's throws and changes nothing.
+    /// </summary>
+    /// <remarks>
+    /// The steps before it are taken back only after it is, and those after it only done again after it is, so their tiles' places are
+    /// always read in the size they were made in.
+    /// </remarks>
+    public void Resize(string label, int west, int east, int south, int north, int below, int above, Func<int, MapModel> fill, Action undo = null, Action redo = null)
+    {
+        if (_open != null) throw new InvalidOperationException("a step is open: " + _open.Label);
+        int width = Width + west + east, height = Height + south + north, levels = Levels + below + above;
+        if (width < 1 || width > MaxWidth) throw new ArgumentOutOfRangeException(nameof(west), width, "a map is 1 to " + MaxWidth + " tiles wide");
+        if (height < 1 || height > MaxHeight) throw new ArgumentOutOfRangeException(nameof(south), height, "a map is 1 to " + MaxHeight + " tiles high");
+        if (levels < 1 || levels > MaxLevels) throw new ArgumentOutOfRangeException(nameof(below), levels, "a map has 1 to " + MaxLevels + " levels");
+        var tiles = new MapModel[width * height * levels];
+        var empty = new MapModel[levels + 1];
+        int i = 0;
+        for (int z = 1; z <= levels; z++)
+        {
+            for (int y = 1; y <= height; y++)
+            {
+                for (int x = 1; x <= width; x++, i++)
+                {
+                    (int ox, int oy, int oz) = (x - west, y - south, z - below);
+                    tiles[i] = Contains(ox, oy, oz) ? this[ox, oy, oz] : empty[z] ??= fill?.Invoke(z) is { } made ? Intern(made) : Default;
+                }
+            }
+        }
+        (MapModel[] Tiles, int Width, int Height, int Levels) before = (_tiles, Width, Height, Levels), after = (tiles, width, height, levels);
+        void Apply((MapModel[] Tiles, int Width, int Height, int Levels) size) => (_tiles, Width, Height, Levels) = size;
+        Apply(after);
+        redo?.Invoke();
+        Push(new Step { Id = _nextStepId++, Label = label ?? "Map size", Back = () => { Apply(before); undo?.Invoke(); }, Again = () => { Apply(after); redo?.Invoke(); } });
+        Revision++;
     }
 
     /// <summary>True when there is a step to take back.</summary>

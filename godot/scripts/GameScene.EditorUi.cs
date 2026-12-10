@@ -238,6 +238,7 @@ public partial class GameScene
         KeyedItem(_menuEdit, "edit.turnback", "Turn left");
         _menuEdit.AddSeparator();
         KeyedItem(_menuEdit, "edit.find", "Find on the map...");
+        KeyedItem(_menuEdit, "edit.size", "Map size...");
         _menuEdit.AddSeparator();
         KeyedItem(_menuEdit, "edit.keys", "Hotkeys...");
         _menuView = _shell.AddMenu("View");
@@ -323,6 +324,10 @@ public partial class GameScene
         _shell.Tools.AddChild(_levelDown);
         _shell.Tools.AddChild(_levelCount);
         _shell.Tools.AddChild(_levelUp);
+        Button sizeButton = Keyed(new Button { Text = "Size", FocusMode = Control.FocusModeEnum.None }, "edit.size",
+            () => "The map's size: add levels below or above, or columns and rows on any side; or crop them away.");
+        sizeButton.Pressed += EditorAskSize;
+        _shell.Tools.AddChild(sizeButton);
         _lockButton = Keyed(ViewToggle("Lock", null, on => _editorLevelLock = on), "level.lock",
             () => "Lock the tools to the edited level. Off (the default): a tool works on what is under the mouse on any level that is shown, so a block of a lower level is built on, erased, picked or selected without changing the level; a click on empty space is still the edited level's. On: every tool works on the edited level alone, and its open tiles are clicked, not what is seen through them.");
         _shell.Tools.AddChild(_lockButton);
@@ -454,6 +459,7 @@ public partial class GameScene
                 path => EditorOpen(WithExtension(path), w, h, levels, create: true, shuttle: shuttle), maps == null ? null : Path.Combine(maps, shuttle ? "shuttles" : "map_files"));
         };
         _shell.AddChild(_newDialog);
+        BuildSizeDialog(s);
 
         _askDialog = new ConfirmationDialog { Title = "Changes that are not saved", OkButtonText = "Save", Theme = _shell.UiTheme };
         _askDialog.AddButton("Do not save", false, "discard");
@@ -1149,6 +1155,7 @@ public partial class GameScene
         UpdateTilePanel();
         UpdatePropertiesPanel();
         UpdateNudgeBox();
+        EditorReopenIfResized();
         UpdateMapPanel();
         UpdateSearchPanel(now);
         UpdateChecksPanel(now);

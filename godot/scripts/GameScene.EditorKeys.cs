@@ -56,6 +56,7 @@ public partial class GameScene
         Add("Edit", "edit.turn", "Turn right: what is selected, or what the place tool places", On(Key.R));
         Add("Edit", "edit.turnback", "Turn left", On(Key.R, shift: true));
         Add("Edit", "edit.find", "Find on the map", Cmd(Key.F));
+        Add("Edit", "edit.size", "Map size: tiles and levels added or cropped");
         Add("Edit", "edit.keys", "Hotkeys");
         AddNudgeActions((section, id, title, keys) => Add(section, id, title, keys));
 
@@ -284,6 +285,7 @@ public partial class GameScene
                 _searchField.SelectAll();
                 break;
             case "edit.keys": EditorAskKeys(); break;
+            case "edit.size": EditorAskSize(); break;
             case "mode.next":
                 EditorSetMode((EditorPlaceMode)(((int)_editorPlaceMode + 1) % EditorPlaceModes.Length));
                 break;

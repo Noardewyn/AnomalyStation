@@ -25,8 +25,8 @@ screen: its name, and a bar along the bottom that fills as the world starts, wit
 
 | Part | What it holds |
 |---|---|
-| Menus | File (new map, new shuttle, open, save, import a `.dmm`, export a package), Edit (undo, copy, paste, turn, find, Hotkeys), View (the levels, the layers, the arrows, the panels, the interface's size) |
-| Tool bar | The four tools, the shape, the place tool's mode, the height, the level with its two buttons, Lock, Above, undo and redo, Turn, Play |
+| Menus | File (new map, new shuttle, open, save, import a `.dmm`, export a package), Edit (undo, copy, paste, turn, find, map size, Hotkeys), View (the levels, the layers, the arrows, the panels, the interface's size) |
+| Tool bar | The four tools, the shape, the place tool's mode, the height, the level with its two buttons, Size, Lock, Above, undo and redo, Turn, Play |
 | View bar (over the 3D view) | Focus, Home, Top view, T-ray, Arrows, and the look's switches |
 | Corner box (the view's bottom right) | Facing and Offset: the way the selected thing faces, and its pixel offset |
 | Docks | The panels: Palette, Tile, Map, Properties, Log, Search, Checks. Drag a panel by its title to another dock; drag the borders to size them |
@@ -104,6 +104,12 @@ things fall through and the level below is seen through. A shuttle's map always 
 **Several levels.** `Level` in the tool bar (its two buttons, or + and -) is the level you edit; the levels above it
 are hidden unless `Above` shows them. The camera stays where it is when the level changes. `Height` makes a click or a shape go up through that many levels: a rectangle of
 walls with a height of 3 is three levels of wall.
+
+**The map's size.** `Size` beside the level (or Edit, Map size, or `Map size...` in the Map panel) adds levels below or
+above, and columns or rows on any side; a minus crops them away. What stands on a tile moves with it: docking ports,
+areas and all. A new level above is open space, with that base turf; a new level below is space. The levels' settings
+in the Map panel move with their levels. The window says the new size and how many tiles that hold something a crop
+takes away. The map is shown again at its new size in a few seconds, and Undo gives it back as it was.
 
 The level you edit changes only when you change it. Build on a block's top and the block is on the level above: the
 view then shows that level too, so that you see what you built, and the next click on empty space is still the edited

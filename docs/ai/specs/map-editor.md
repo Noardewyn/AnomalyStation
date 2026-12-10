@@ -1430,6 +1430,33 @@ Checked in the real client by script: a chair on an iron floor, selected; the ri
 with the up arrow `pixel_y = 8`; the north-west button `dir = 9`, the dot took the dir away; the cross took both offsets
 away.
 
+### 5.26 The map's size (E3, done; D440)
+
+`Size` in the tool bar, Edit's `Map size...` and a button in the Map panel's Levels open a window of six numbers: the
+columns added on the west and the east, the rows on the south and the north, the levels below and above; a minus crops
+them away. It says the size they give, refuses one outside the format's (1 to 255 tiles, 1 to 64 levels) and counts
+the tiles that hold something a crop takes away.
+
+- **The document** (`MapDocument.Resize`): a new tile array; what stands on a tile goes to its new place, a new tile
+  is its level's empty tile (a new column or row) or the filler of a new level. One step of the history that swaps
+  the arrays and the size: the steps before it are undone only after it is, and those after it done again only after
+  it is, so their tiles' places (indices into the array) are always read in the size they were made in.
+- **The session** (`EditorSession.Resize`): the map json's `traits` (one a level, from the lowest) move with their
+  levels in the same step: a cropped level's taken away, a new one's put in with its neighbour's linkage; a new level
+  above is open space with that `Baseturf`, as a new map's are, a new level below is space. A json that names no
+  traits gets them only when a station gains an upper level. A shuttle's new tiles are tg's noop tile.
+- **The world**: one that shows the map is made for its size, so a session whose document's size changed (`Stale`: a
+  resize, its undo or its redo) is left for `Reopened`, the same document, history, json and settings in a new
+  session whose world loads the document's text; the feed of the old one lets go of the document.
+- Docking ports, areas and markers are members of tiles and move with them; tg's map json names no tile.
+
+Console: `editor size WEST EAST SOUTH NORTH BELOW ABOVE`. Checked in the real client by script: a chair on a floor at
+1, 1 of an 8 x 8 x 1 map; two columns west and a level above made it 10 x 8 x 2 with the chair at 3, 1 and open space
+on level 2, shown again in 3 s; undo gave 8 x 8 x 1 with the chair at 1, 1.
+
+Tests: `MapDocumentTests` (the resize and its undo among other steps; a size outside the format), `MapSizeTests` (the
+traits of levels added above and below and taken away, the reopened session, a shuttle's noop tiles).
+
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 
 `godot-mono --path godot --resolution 1600x900 -- --fake-server --fake-map --fake-bots=0 --camera=free --view=128,128,110,0,-89 --quality=low`:

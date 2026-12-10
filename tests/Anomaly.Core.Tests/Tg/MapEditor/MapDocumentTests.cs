@@ -276,4 +276,49 @@ public class MapDocumentTests
         Assert.Equal(4, energy);
         Assert.False(document.IsDirty);
     }
+
+    [Fact]
+    public void A_resize_moves_the_tiles_with_their_place_fills_the_new_ones_and_undoes_as_one_step()
+    {
+        MapDocument document = MapDocument.Create(3, 2, 1, Space);
+        MapModel floor = document.Model(Floor);
+        document.Edit("floor", new[] { (1, 1, 1, floor), (3, 2, 1, floor) });
+        MapModel upper = document.Model("/turf/open/space/openspace | /area/space");
+
+        // a column added west, the east one cropped, a row added north, a level added above
+        document.Resize("size", west: 1, east: -1, south: 0, north: 1, below: 0, above: 1, fill: z => z == 2 ? upper : null);
+        Assert.Equal((3, 3, 2), (document.Width, document.Height, document.Levels));
+        Assert.Same(floor, document[2, 1, 1]); // (1, 1) moved east
+        Assert.Same(document.Default, document[1, 1, 1]); // the new column
+        Assert.Same(document.Default, document[3, 3, 1]); // the new row
+        Assert.Same(upper, document[2, 2, 2]); // the new level
+        Assert.True(document.IsDirty);
+
+        // an edit after it, then both taken back: the earlier edit's tiles are read in the size it was made in
+        document.Edit("more", new[] { (3, 3, 2, floor) });
+        Assert.True(document.Undo());
+        Assert.True(document.Undo());
+        Assert.Equal((3, 2, 1), (document.Width, document.Height, document.Levels));
+        Assert.Same(floor, document[3, 2, 1]); // the cropped tile is back
+        Assert.True(document.Undo());
+        Assert.Same(document.Default, document[1, 1, 1]);
+        Assert.False(document.IsDirty);
+
+        Assert.True(document.Redo());
+        Assert.True(document.Redo());
+        Assert.Equal((3, 3, 2), (document.Width, document.Height, document.Levels));
+        Assert.Same(floor, document[2, 1, 1]);
+        Assert.True(document.Redo());
+        Assert.Same(floor, document[3, 3, 2]);
+    }
+
+    [Fact]
+    public void A_resize_outside_the_format_changes_nothing()
+    {
+        MapDocument document = MapDocument.Create(3, 2, 1, Space);
+        Assert.Throws<ArgumentOutOfRangeException>(() => document.Resize("size", -3, 0, 0, 0, 0, 0, null));
+        Assert.Throws<ArgumentOutOfRangeException>(() => document.Resize("size", 0, 0, 0, 0, 0, MapDocument.MaxLevels, null));
+        Assert.Equal((3, 2, 1), (document.Width, document.Height, document.Levels));
+        Assert.False(document.CanUndo);
+    }
 }

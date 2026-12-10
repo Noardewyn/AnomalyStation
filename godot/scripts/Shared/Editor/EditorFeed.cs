@@ -79,14 +79,16 @@ public sealed class EditorFeed : IWorldFeed, IDisposable
         _client.Spawned += e => Spawned?.Invoke(e);
         _client.Despawned += e => Despawned?.Invoke(e);
         _client.ServerTextReceived += text => ServerTextReceived?.Invoke(text);
-        Document.Changed += changes =>
+        Document.Changed += OnChanged;
+    }
+
+    private void OnChanged(IReadOnlyList<MapTileChange> changes)
+    {
+        foreach (MapTileChange change in changes)
         {
-            foreach (MapTileChange change in changes)
-            {
-                _pending.Add((change.X, change.Y, change.Z));
-                DropPreview((change.X, change.Y, change.Z)); // (the tile is another: what was previewed on it is for the tool to say again)
-            }
-        };
+            _pending.Add((change.X, change.Y, change.Z));
+            DropPreview((change.X, change.Y, change.Z)); // (the tile is another: what was previewed on it is for the tool to say again)
+        }
     }
 
     /// <summary>The map the feed shows.</summary>
@@ -376,6 +378,7 @@ public sealed class EditorFeed : IWorldFeed, IDisposable
         if (_disposed)
             return;
         _disposed = true;
+        Document.Changed -= OnChanged; // (the document lives on in a session reopened after a resize)
         try
         {
             _start?.Wait(); // a world that is starting is let finish: its thread holds it

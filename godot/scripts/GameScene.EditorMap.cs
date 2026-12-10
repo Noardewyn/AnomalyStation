@@ -543,6 +543,10 @@ public partial class GameScene
             (settings, mix) => settings with { AirOutside = mix });
 
         Heading("Levels");
+        var resize = new Button { Text = "Map size...", FocusMode = Control.FocusModeEnum.None, SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin,
+            TooltipText = "Add levels below or above, or columns and rows on any side; or crop them away." };
+        resize.Pressed += EditorAskSize;
+        column.AddChild(resize);
         _mapLevels = new VBoxContainer();
         column.AddChild(_mapLevels);
 

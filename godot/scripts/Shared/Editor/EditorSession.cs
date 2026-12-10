@@ -118,7 +118,14 @@ public sealed class EditorSession : IDisposable
         Document.Record(label, () => Restore(before), () => Restore(after), key, Clock?.Invoke() ?? 0);
     }
 
-    private void Restore((MapSettings Settings, string Json) state) => (Settings, _jsonText) = state;
+    // (the history's steps were made by this session: a session reopened from it after a resize is given the state too)
+    private void Restore((MapSettings Settings, string Json) state)
+    {
+        (Settings, _jsonText) = state;
+        _reopened?.Restore(state);
+    }
+
+    private EditorSession _reopened; // the session that took this one's document after a resize (Reopened)
 
     private bool SettingsDirty => Settings != _savedSettings.Settings || _jsonText != _savedSettings.Json;
 
@@ -300,7 +307,7 @@ public sealed class EditorSession : IDisposable
         (MapSettings, string) before = (Settings, _jsonText);
         string json = WithLevels(_jsonText ?? LeastJson(FilePath), levels, below, above, station);
         string label = Invariant($"Map size {Document.Width + west + east} x {Document.Height + south + north} x {levels + below + above}");
-        Document.Resize(label, west, east, south, north, below, above, Fill, () => Restore(before), () => _jsonText = json);
+        Document.Resize(label, west, east, south, north, below, above, Fill, () => Restore(before), () => Restore((before.Item1, json)));
     }
 
     // A map json's text with its levels' traits moved as the levels are: the cropped levels' taken away, the added ones' put in (tg's default
@@ -347,6 +354,7 @@ public sealed class EditorSession : IDisposable
         {
             _jsonText = _jsonText, Settings = Settings, _savedSettings = _savedSettings, JsonPath = JsonPath, JsonUnreadable = JsonUnreadable, Clock = Clock,
         };
+        _reopened = next;
         return next;
     }
 
@@ -385,12 +393,15 @@ public sealed class EditorSession : IDisposable
     /// <summary>
     /// A new map of the given size, all space, that <see cref="Save"/> writes to <paramref name="filePath"/>. A station's levels above the first
     /// are open space (<see cref="NewMapUpperMembers"/>) and get tg's <c>Baseturf</c> trait of it, unless the file's json names traits already.
+    /// A new map has no random dirt (<see cref="MapSettings.RandomDirt"/>): its grime is the mapper's to place; a map that has a json keeps the json's.
     /// </summary>
     public static EditorSession New(string filePath, int width, int height, int levels, string members = NewMapMembers)
     {
         ArgumentException.ThrowIfNullOrEmpty(filePath);
         bool station = members == NewMapMembers;
         var session = new EditorSession(MapDocument.Create(width, height, levels, members, station ? NewMapUpperMembers : null), Placed(filePath), onDisk: false);
+        if (!File.Exists(session.JsonPath))
+            session.Settings = session.Settings with { RandomDirt = false }; // (no step of the history: the map is new with it)
         if (station && !session.JsonUnreadable && MapSettings.ParseObject(session._jsonText ?? LeastJson(session.FilePath))["traits"] == null)
         {
             // (no step of the history: the map is new with them)

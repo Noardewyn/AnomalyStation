@@ -90,7 +90,8 @@ in order.
 **Random dirt.** Each round the game itself puts dirt on about a third of the station's floors, as tg does: oil and dirt
 in engineering and maintenance, vomit in the toilets, old blood in medbay and security, flour and egg in the kitchen.
 The view shows it as the game would, each tile keeping the same roll while you edit. To place all the grime yourself,
-untick `Random dirt each round` in the Map panel: then neither the view nor the game adds any.
+untick `Random dirt each round` in the Map panel: then neither the view nor the game adds any. A new map starts with it
+unticked; a map that came with its own settings keeps theirs (tg's maps have it on).
 
 **Which way it faces.** Under the palette, `Facing` shows the type turned each way: its own way, then the eight ways
 clockwise from north. Click one, or press R to turn it a quarter (a corner stays a corner). Each picture sits on a framed

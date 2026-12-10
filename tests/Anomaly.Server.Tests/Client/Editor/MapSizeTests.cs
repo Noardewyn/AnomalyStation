@@ -22,6 +22,7 @@ public sealed class MapSizeTests : IDisposable
         MapDocument map = session.Document;
         Assert.Equal("\"" + EditorSession.OpenSpace + "\"", session.LevelTrait(2, "Baseturf"));
         Assert.False(session.Stale);
+        Assert.False(session.Settings.RandomDirt); // a new map's grime is the mapper's to place
 
         session.Resize(west: 0, east: 0, south: 0, north: 0, below: 0, above: 1);
         Assert.Equal(3, map.Levels);

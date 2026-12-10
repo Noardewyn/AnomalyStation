@@ -1535,7 +1535,8 @@ while the mapper edited, though none of it is in the map. Two changes:
 
 - A map setting, `MapSettings.RandomDirt` (the map json's `anomaly.random_dirt`, written only as `false`; on by
   default, tg's): off, no floor of the map rolls it, in the game too. The Map panel's `Random dirt each round`
-  checkbox, an undo step as every setting; console `editor setting random_dirt on|off`.
+  checkbox, an undo step as every setting; console `editor setting random_dirt on|off`. A map made new in the editor
+  (no json file beside it) starts with it off, its grime the mapper's to place; one with a json keeps the json's.
 - In an editor's world the floor asks the seam (`MapEditSeam.TakesDirt`) and rolls nothing itself; the seam rolls it
   while the map has it, with the world's numbers drawn from a stream of the tile's own (seeded by its x, y, z; the
   world's state given back after), so a tile's dirt stays the same through the edits; turned off, it deletes what the

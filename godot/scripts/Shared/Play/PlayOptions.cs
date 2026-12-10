@@ -481,8 +481,7 @@ public sealed class KeyBindings
     /// storage, V and Shift+V open the backpack and the belt, F11 is fullscreen, T and . open Say, / also opens the console, and the number row 1 to 9 (not the
     /// keypad, nor 0) uses the ability on that position of the row showing (DEVIATION(DV792): the row is a page of nine); Shift+1 and Shift+2 turn the page back
     /// and on. There is no belt hotbar on the number row. A deliberate difference from SS14: no direct keys for positions 10 to 20, so the numbers stay the same as the pages
-    /// change. F1, U and F10 reach the escape menu's admin ticket, Character entry and the menu itself. Space, for a mob that cannot change level, throws the held
-    /// item at the crosshair on its press (GameScene's level key), not tg's hold throw mode and a click. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
+    /// change. F1, U and F10 reach the escape menu's admin ticket, Character entry and the menu itself. SS14's actions with no counterpart in the game (reverse hand swap, screenshots, orbit) are not here.
     /// </summary>
     public static KeyBindings Ss14()
     {

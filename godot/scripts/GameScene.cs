@@ -1201,8 +1201,6 @@ public partial class GameScene : Node3D
             case PlayAction.MoveDownLevel:
                 // DV422 (version 83): tg's Move Upwards and Move Downwards; the server decides whether the mob can change level (else Space holds throw mode)
                 _session.Keybinding(action == PlayAction.MoveUpLevel ? KeybindingCode.ZLevelUp : KeybindingCode.ZLevelDown);
-                if (action == PlayAction.MoveUpLevel && _options.ControlPreset == ControlPreset.Ss14)
-                    _levelKeyThrowsUntil = Time.GetTicksMsec() + 500; // the throw mode it turns on throws at once (OnScreenEntry); a round trip's wait at most
                 break;
             case PlayAction.Console:
                 _console.Open();

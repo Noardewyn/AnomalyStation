@@ -52,6 +52,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - In cursor mode (Tab, the inventory, an open window) a click on the world clicks what is under the pointer.
 - The wires window names each wire in its own colour, has the Attach button for a signaler and fits its rows without resizing.
 - Machine windows take the interface theme's frame, button and hover colours, as Settings does.
+- In the SS14 faithful keys Space holds the throw mode until a click again, as before 1.24.0.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

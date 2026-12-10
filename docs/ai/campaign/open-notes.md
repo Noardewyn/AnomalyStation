@@ -17,6 +17,12 @@ fixes one removes its line.
 - The lipid extractor (LO30): running, its lamp reads olive under its own red light rather than green, and the smoke overlay
   was not seen in the shot; check both in the real client (spawn it, feed a man to 1000 nutrition, shut him in). It has no 3D
   model yet (required-models.md).
+- The wizard and blob sweep (A1): check in the real client the soul core's MODsuit sanity bar and crafting a core from a soulstone,
+  the midround wizard run from the Dynamic panel, the paper robe's tiny Summon Stickmen button, and the wish granter's avatar
+  window covering the view. The 224x224 reality tear is 14 m tall and the 2 m ceiling hides most of it (DV49). The Stat Panel
+  floats over the chat where tg docks it above (DV1311). The honk staff did not fire at a floor tile five tiles away, only at a mob.
+- The character and round leftovers (A3): the veteran cloak preference's checkbox and tooltip, and the Blood Brother's
+  preference picture, need a real-client look.
 - Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.

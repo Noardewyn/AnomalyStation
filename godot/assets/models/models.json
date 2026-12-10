@@ -4052,6 +4052,7 @@
     },
     {
       "id": "water_tank",
+      "scale": 0.85,
       "family": "chemical_tanks",
       "icons": ["icons/obj/medical/chemical_tanks.dmi"],
       "states": ["water"],
@@ -4136,6 +4137,7 @@
     },
     {
       "id": "chemical_water_stationary",
+      "scale": 0.85,
       "family": "chemical_tanks",
       "icons": ["icons/obj/medical/chemical_tanks.dmi"],
       "states": ["water_stationary"],

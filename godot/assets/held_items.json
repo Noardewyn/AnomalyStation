@@ -357,6 +357,14 @@
     "y": 0.113,
     "z": -0.3
   },
+  "icons/obj/tools.dmi:plumberer2": {
+    "yaw": 26,
+    "pitch": 29,
+    "roll": -11,
+    "scale": 1.4,
+    "y": 0.021,
+    "flip_x": 1
+  },
   "icons/obj/tools.dmi:rpd": {
     "yaw": 8,
     "pitch": -140,

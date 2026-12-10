@@ -172,7 +172,10 @@ public class BarH3Tests
             Waiting.NoSleep(molotov.smash(alice, bob));
             Assert.True(QDELETED(molotov));
             Assert.True(Dm.truthy(alice.on_fire), "Alice did not catch fire");
-            Assert.Contains(Dm.each<object>(bob.held_items), i => i is obj_item_broken_bottle); // smashed by hand, its neck stays in the hand
+            var neck = Dm.each<object>(bob.held_items).OfType<obj_item_broken_bottle>().Single(); // smashed by hand, its neck stays in the hand
+            // the torn outline is cut into the bottle's own sprite (glassbottle.dm:241-247), not the whole bottle drawn again
+            var look = Assert.IsType<Anomaly.Core.DmShim.icon>(neck.icon);
+            Assert.Contains(look.dm_ops, op => op.Function == Anomaly.Core.DmShim.icon.SwapColorFunction);
         });
     }
 

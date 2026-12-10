@@ -1028,6 +1028,7 @@ public partial class GameScene : Node3D
         // slice T5c: the doll's part under the free pointer, so its eyes and mouth show tg's hover pictures
         _hudLayer.DollHover = _hudHover.Kind == TargetKind.Screen ? BodyZoneAim.DollFaceAt(_hudLayer.DollZoneAt(_hudHover.Id, _hudHover.IconX, _hudHover.IconY), _hudHover.IconX, _hudHover.IconY) : AimZone.None;
         _hudLayer.HeldHints = _session.Held; // the hint strip's lines for the held item
+        _hudLayer.HeldBuildTurns = _feed.BuildPreview?.IsSet == true; // only the RPD sends a build ghost, and Shift with the wheel turns it
         using (Dev.FrameProbe.Scope("GameScene/hud.Update"))
             _hudLayer.Update(now);
         _session.HandsNow(_hudLayer.ActiveHand, _hudLayer.HeldItem, _hudLayer.CombatOn); // a new held item or combat mode: fresh hints without a new look

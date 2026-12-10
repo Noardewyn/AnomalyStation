@@ -502,6 +502,9 @@ public class LiveHudTests
         // a flashlight: tg's attack_self without a screentip ("Use"), fits a pocket
         Assert.Equal(new[] { new PromptLine("Z", "Use"), new PromptLine("Q", "Drop"), new PromptLine("R", "Equip") },
             LiveHud.HintLines(bindings, new ContextHintsMessage { HeldUse = "Use", HeldEquips = true }));
+        // the RPD with its build ghost: Shift with the wheel turns the build, first
+        Assert.Equal(new[] { new PromptLine("Shift+Wheel", "Turn"), new PromptLine("Z", "Use"), new PromptLine("Q", "Drop") },
+            LiveHud.HintLines(bindings, new ContextHintsMessage { HeldUse = "Use" }, turns: true));
     }
 
     // 16:9, 16:10, 4:3, 5:4 and 21:9 screens at every HUD scale the options offer in steps of 5 (50 to 300 %)

@@ -145,6 +145,9 @@ void fragment() {
     /// <summary>The server's newest answer carrying the held item's own lines (<c>PlaySession.Held</c>), for the hint strip. Set by the scene each frame.</summary>
     public ContextHintsMessage HeldHints { get; set; }
 
+    /// <summary>The held tool shows its next build as a ghost, which Shift with the wheel turns (DV352): the hint strip says so.</summary>
+    public bool HeldBuildTurns { get; set; }
+
     /// <summary>Slice 4B-2: the storage worn on the back (the quick transfer's backpack), 0 for none.</summary>
     public long BackStorage => Storages?.At(StoragePlace.Back)?.Entity ?? 0;
 
@@ -1442,7 +1445,7 @@ void fragment() {
     // (`name`, null: none) measured at the verbs' size (`named`, 0: none).
     private float HintNatural(float unit, string name, bool selfDrag, out float named)
     {
-        _hintLines = selfDrag ? Shared.SelfDrag.HintLines(_options.Bindings) : KeyChips.WithKeys(LiveHud.HintLines(_options.Bindings, HeldHints), _options.HintKeys); // DV760: the keys can be left out
+        _hintLines = selfDrag ? Shared.SelfDrag.HintLines(_options.Bindings) : KeyChips.WithKeys(LiveHud.HintLines(_options.Bindings, HeldHints, HeldBuildTurns), _options.HintKeys); // DV760: the keys can be left out
         Font font = ThemeDB.FallbackFont;
         float k = unit * UiTokens.HintShare;
         int capSize = Math.Max(1, (int)Math.Round(UiTokens.ChipFont * k)), verbSize = Math.Max(1, (int)Math.Round(UiTokens.PromptFont * k));

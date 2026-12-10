@@ -727,15 +727,18 @@ public static class LiveHud
     /// The hint strip's entries for the held item (ui-overhaul.md section 12, "The hints, improved"), each with the first key bound to it, an unbound one
     /// left out: activate in hand with the server's label for it and tg's alt-click on it where the server's newest answer (<paramref name="held"/>,
     /// null: none yet) names one, drop always, quick equip where the server says it would go somewhere. Swapping hands is the cap on the other hand.
+    /// With <paramref name="turns"/> (the held tool shows its next build as a ghost, DV352) Shift with the wheel, which turns that build, leads.
     /// </summary>
-    public static List<PromptLine> HintLines(KeyBindings bindings, ContextHintsMessage held = null)
+    public static List<PromptLine> HintLines(KeyBindings bindings, ContextHintsMessage held = null, bool turns = false)
     {
-        var lines = new List<PromptLine>(4);
+        var lines = new List<PromptLine>(5);
         void Add(PlayAction action, string text)
         {
             if (!string.IsNullOrEmpty(text) && KeyChips.KeyOf(bindings, action) is string key)
                 lines.Add(new PromptLine(key, text));
         }
+        if (turns) // the wheel is not a rebindable action, so its chip is fixed
+            lines.Add(new PromptLine(I18n.T("Shift+Wheel"), I18n.T("Turn")));
         Add(PlayAction.ActivateInHand, held?.HeldUse);
         Add(PlayAction.AltUseInHand, held?.HeldAlt);
         Add(PlayAction.DropItem, I18n.T("Drop"));

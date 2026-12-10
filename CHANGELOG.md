@@ -38,6 +38,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The station has an outer skin: floors and walls show their underside from below, the top ceilings a roof (the editor's Hull switch).
 - Map editor: a shuttle map opened alone joins its walls (a diagonal corner on the map's edge stopped the smoothing).
 - A duct joined to a plumbing machine runs on under it; holding a plumbing constructor, duct stack or plunger marks free inputs (red) and outputs (blue) with arrows.
+- The held-item hint strip shows Shift+Wheel to turn the RPD's next pipe while its ghost is on the floor.
 
 ### Fixed
 

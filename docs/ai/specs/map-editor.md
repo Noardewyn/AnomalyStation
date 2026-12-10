@@ -998,8 +998,10 @@ is such a text (`MapClip.Parse`), so a copy made in one editor is pasted in anot
 on the clipboard leaves the editor's own last copy in use. A scripted run leaves the system's clipboard alone
 (`editor clipboard on` turns it on).
 
-Not yet: a copy that follows the mouse turned before it is pasted (paste it, then turn it: the pasted tiles are the
-selection); rectangles of several levels in one selection; a docking port's box (`dwidth`, `dheight`) turned with it.
+A copy that follows the mouse turns before it is pasted: the turn's key (R, Shift + R) or the Turn button turns it a
+quarter about its south-west corner, its things turned as a selection's are (`MapTurns.Turn(MapClip)`).
+
+Not yet: rectangles of several levels in one selection; a docking port's box (`dwidth`, `dheight`) turned with it.
 
 Checked in the real client by script: a closet the game shows facing east turned to the south and shown so; a chair
 and two tables turned as tiles; two rectangles selected by Shift and a drag, copied (6 tiles) and pasted with the

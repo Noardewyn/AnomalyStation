@@ -53,7 +53,7 @@ public partial class GameScene
         Add("Edit", "edit.copy", "Copy", Cmd(Key.C));
         Add("Edit", "edit.paste", "Paste", Cmd(Key.V));
         Add("Edit", "edit.delete", "Delete what is selected", On(Key.Delete), On(Key.Backspace));
-        Add("Edit", "edit.turn", "Turn right: what is selected, or what the place tool places", On(Key.R));
+        Add("Edit", "edit.turn", "Turn right: what is selected, a copy being pasted, or what the place tool places", On(Key.R));
         Add("Edit", "edit.turnback", "Turn left", On(Key.R, shift: true));
         Add("Edit", "edit.find", "Find on the map", Cmd(Key.F));
         Add("Edit", "edit.size", "Map size: tiles and levels added or cropped");
@@ -343,10 +343,15 @@ public partial class GameScene
         EditorNotice("Place: " + EditorPlaceModes[(int)mode].Tip, 4);
     }
 
-    // The turn's key: what is selected turns a quarter; with nothing selected, or with another tool than the select one, what the place tool
+    // The turn's key: a copy being pasted turns a quarter; what is selected turns a quarter; with nothing selected, or with another tool than the select one, what the place tool
     // places turns a quarter (the type's own way first gives north; a diagonal stays a diagonal, as a corner decal turns).
     private void EditorTurn(bool clockwise)
     {
+        if (_editorPasting && _editorClip != null)
+        {
+            _editorClip = MapTurns.Turn(_editorClip, clockwise); // the copy that follows the mouse turns before it is pasted
+            return;
+        }
         if (_editorTool == EditorTool.Select && !_editorPasting && (_editorRegion != null || _editorSelected != null))
         {
             EditorRotate(clockwise);

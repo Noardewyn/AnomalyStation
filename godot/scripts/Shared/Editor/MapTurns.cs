@@ -93,6 +93,28 @@ public static class MapTurns
         return MapEdits.WithVar(turned, "dir", Dir(now, clockwise).ToString(CultureInfo.InvariantCulture));
     }
 
+    /// <summary>
+    /// A copy turned a quarter, before it is pasted: its rectangle turns about its south-west corner as a selection's tiles turn (what was at its
+    /// north side is at its east side, clockwise), and every member of its tiles turns as <see cref="Turned"/> turns it. A thing's copy turns the thing.
+    /// </summary>
+    public static MapClip Turn(MapClip clip, bool clockwise)
+    {
+        ArgumentNullException.ThrowIfNull(clip);
+        if (clip.Thing is { } thing)
+            return MapClip.Of(Turned(thing, clockwise));
+        var box = new TurnBox(0, 0, clip.Width, clip.Height, 0, 0, clockwise);
+        var tiles = new string[clip.Tiles.Count];
+        for (int i = 0; i < clip.Tiles.Count; i++)
+        {
+            if (clip.Tiles[i] is not { } text)
+                continue;
+            (int x, int y) = box.Spot(i % clip.Width, i / clip.Width);
+            IReadOnlyList<MapMember> members = MapDocument.Create(1, 1, 1, text).Default.Members;
+            tiles[y * clip.Height + x] = MapDocument.TextOf(members.Select(m => Turned(m, clockwise)).ToList());
+        }
+        return new MapClip(clip.Height, clip.Width, tiles);
+    }
+
     private static int? Pixels(MapMember member, string name)
         => MapEdits.VarOf(member, name) is { } literal && double.TryParse(literal, NumberStyles.Float, CultureInfo.InvariantCulture, out double pixels) ? (int)Math.Round(pixels) : null;
 

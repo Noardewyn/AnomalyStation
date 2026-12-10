@@ -180,7 +180,8 @@ game itself: a closet, a crate or a machine with a 3D model faces away from the 
 its `dir` in the Properties panel, and it stays as you put it.
 
 **Copies.** Copy, cut and paste work on the selected rectangles together and between editors: copy in one window,
-paste in another, into another map.
+paste in another, into another map. While a copy follows the mouse, R (or the Turn button) turns it a quarter before
+you click; Shift + R turns it the other way.
 
 Cables and pipes join what is beside them by themselves. A disposal pipe drawn free or by a line turns along the way
 it is drawn. Ctrl+Z takes a step back.

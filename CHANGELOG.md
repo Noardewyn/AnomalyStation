@@ -28,6 +28,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Map editor: a shuttle shown at its dock (the Show box) is drawn see-through, so it is not taken for part of the map.
 - Map editor: hovering a 3D model outlines the whole thing, not the piece of it under the mouse.
 - Map editor: walls, floors and ceilings of a shuttle's map can be erased again (an erase put the hull wall back).
+- Map editor: R or the Turn button turns a copy before it is pasted.
 - The station has an outer skin: floors and walls show their underside from below, the top ceilings a roof (the editor's Hull switch).
 - Map editor: a shuttle map opened alone joins its walls (a diagonal corner on the map's edge stopped the smoothing).
 

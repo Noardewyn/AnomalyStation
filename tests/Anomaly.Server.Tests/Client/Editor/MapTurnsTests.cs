@@ -166,4 +166,24 @@ public sealed class MapTurnsTests
         Assert.Null(MapClip.Parse("anomaly-clip 1\nsize 2 2\n5,5: /turf/open/space | /area/space\n"));
         Assert.Null(MapClip.Parse("anomaly-clip 1\nsize 2 2\n"));
     }
+
+    [Fact]
+    public void A_copy_turns_before_it_is_pasted()
+    {
+        // 2 wide, 1 high: a chair facing north on the west tile, a hung light on the north wall of the east tile
+        var clip = new MapClip(2, 1, new[]
+        {
+            "/obj/structure/chair{dir = 1} | /turf/open/floor/iron | /area/station/hallway",
+            "/obj/machinery/light/directional/north | /turf/open/floor/iron | /area/station/hallway",
+        });
+        MapClip turned = MapTurns.Turn(clip, clockwise: true);
+        Assert.Equal((1, 2), (turned.Width, turned.Height));
+        // clockwise, the west end goes north: the chair is on the north tile and faces east; the light hangs on the east wall
+        Assert.Equal("/obj/structure/chair{dir = 4} | /turf/open/floor/iron | /area/station/hallway", turned.Tiles[1]);
+        Assert.Equal("/obj/machinery/light/directional/east | /turf/open/floor/iron | /area/station/hallway", turned.Tiles[0]);
+        // four turns give the copy back
+        MapClip back = MapTurns.Turn(MapTurns.Turn(MapTurns.Turn(turned, true), true), true);
+        Assert.Equal(clip.Tiles, back.Tiles);
+        Assert.Equal("/obj/structure/chair{dir = 8}", MapDocument.TextOf(new[] { MapTurns.Turn(MapClip.Of(MapDocument.Create(1, 1, 1, "/obj/structure/chair{dir = 1}").Default.Members[0]), false).Thing.Value }));
+    }
 }

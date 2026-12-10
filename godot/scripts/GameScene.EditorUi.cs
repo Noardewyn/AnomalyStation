@@ -1108,7 +1108,7 @@ public partial class GameScene
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.paste"), _editorClip == null && !_editorClipboard);
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.delete"), _editorRegion == null && _editorSelected is not { Member: >= 0 or EditorCeilingMember });
         // (with nothing selected the turn is the place tool's: what it places turns a quarter)
-        bool turns = selection || _editorTool == EditorTool.Place;
+        bool turns = selection || _editorTool == EditorTool.Place || _editorPasting;
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.turn"), !turns);
         _menuEdit.SetItemDisabled(ItemIndex(_menuEdit, "edit.turnback"), !turns);
         _turnButton.Disabled = !turns;

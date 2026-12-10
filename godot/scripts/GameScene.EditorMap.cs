@@ -54,7 +54,7 @@ public partial class GameScene
     private Control _mapSkyColours, _mapSkyPicture, _mapSunRows, _mapLevels;
     private Label _mapSkyFile;
     private HSlider _mapStars, _mapSunEnergy, _mapSunSize, _mapSunHeight, _mapSunAzimuth;
-    private CheckBox _mapSun, _mapSunFixed;
+    private CheckBox _mapSun, _mapSunFixed, _mapDirt;
     private MapSettings _mapShown; // the settings the controls show
     private (int Levels, string Traits) _mapLevelsShown;
 
@@ -481,6 +481,10 @@ public partial class GameScene
         _mapStars = Slider(0f, 4f, 0.05f, value => EditorSet(_editor.Settings with { Stars = value }));
         Row("Stars", _mapStars, "How bright the stars are (space and the stars alone): 1 is the game's own, 0 none.");
 
+        _mapDirt = Check("Random dirt each round", "tg's random dirt: each round the game puts dirt, oil, old blood, vomit and the like on about a third of the station's floors, by their areas (more in maintenance and engineering). Shown here, each tile keeps the same roll while you edit. Off: the map has only the grime placed on it, in the game too.",
+            on => EditorSet(_editor.Settings with { RandomDirt = on }));
+        column.AddChild(_mapDirt);
+
         Heading("Sun");
         _mapSun = Check("The map has a sun", "Its light on what is open to the sky, its disc and its flare.", on => EditorSet(_editor.Settings with { Sun = on }));
         column.AddChild(_mapSun);
@@ -617,6 +621,7 @@ public partial class GameScene
             _mapStars.SetValueNoSignal(s.Stars);
             _mapStars.Editable = s.Sky is MapSkyKind.Space or MapSkyKind.Stars;
             _mapSun.SetPressedNoSignal(s.Sun);
+            _mapDirt.SetPressedNoSignal(s.RandomDirt);
             _mapSunRows.Visible = s.Sun;
             _mapSunColour.Color = Color.FromHtml(s.SunColour);
             _mapSunEnergy.SetValueNoSignal(s.SunEnergy);
@@ -739,6 +744,7 @@ public partial class GameScene
                 break;
             case "stars": EditorSet(s with { Stars = Math.Clamp(Number(), 0f, 4f) }); break;
             case "sun": EditorSet(s with { Sun = value == "on" }); break;
+            case "random_dirt": EditorSet(s with { RandomDirt = value == "on" }); break;
             case "sun_color": EditorSet(s with { SunColour = MapSettings.Colour(value) ?? s.SunColour }); break;
             case "sun_energy": EditorSet(s with { SunEnergy = Math.Clamp(Number(), 0f, 8f) }); break;
             case "sun_size": EditorSet(s with { SunSize = Math.Clamp(Number(), 0.2f, 30f) }); break;

@@ -117,7 +117,7 @@ public sealed class EditorFeed : IWorldFeed, IDisposable
         set => _markers = value;
     }
 
-    /// <summary>tg's random dirt of the station's floors, which the game rolls anew each round (5.30). Off when a map opens.</summary>
+    /// <summary>tg's random dirt of the station's floors, rolled as the map's settings have it (5.30): the editor sets it from them.</summary>
     public bool RandomDirt
     {
         get => _dirt;

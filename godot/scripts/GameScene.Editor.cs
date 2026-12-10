@@ -2092,11 +2092,11 @@ public partial class GameScene
     //   editor save | editor saveas PATH | editor open PATH | editor new PATH W H Z | editor import DMM [PATH]
     //   editor log [LINES] | editor undo | editor redo | editor place X Y Z MEMBER | editor erase X Y Z INDEX | editor set X Y Z INDEX VAR [LITERAL] | editor select X Y Z [INDEX]
     //   editor tool NAME | editor shape NAME | editor brush MEMBER | editor region X0 Y0 X1 Y1 [Z] | editor copy | editor cut | editor paste X Y [Z] | editor move DX DY
-    //   editor delete | editor find TEXT | editor layer under|markers|dirt|areas|border|preview on|off
+    //   editor delete | editor find TEXT | editor layer under|markers|areas|border|preview on|off
     //   editor level N | editor above on|off | editor lock on|off | editor mode add|replace|attach | editor height N | editor setting KEY [VALUE] | editor ceiling VALUE | editor gas MIX|own|window
     //   editor key FUNCTION KEY|none|default | editor keys | editor do FUNCTION | editor autosave | editor restore [N] | editor state
     //   editor checks | editor package ZIP | editor panel TITLE | editor size WEST EAST SOUTH NORTH BELOW ABOVE
-    //   editor wear rust|broken|burnt|plating|repair PERCENT
+    //   editor wear rust|broken|burnt|plating|repair|clean|nextlook PERCENT [on|off: a new look on a worn tile]
     //   editor view X Y EYE YAW PITCH | editor top on|off | editor focus | editor home | editor look simple|lighting|shadows|dark|bloom on|off
     //   editor play [X Y [Z] | arrival | start] (and, in the round: editor stop)
     private bool EditorCommand(string command)
@@ -2169,6 +2169,8 @@ public partial class GameScene
                     _wearKind = Enum.Parse<WearKind>(p[0], ignoreCase: true);
                     if (p.Length > 1)
                         _wearShare = Math.Clamp(int.Parse(p[1], CultureInfo.InvariantCulture), 1, 100);
+                    if (p.Length > 2)
+                        _wearReroll = p[2] == "on";
                     _wearShareSpin?.SetValueNoSignal(_wearShare);
                     break;
                 }
@@ -2293,8 +2295,6 @@ public partial class GameScene
                         _editor.Feed.UnderFloor = on;
                     else if (p[0] == "markers")
                         _editor.Feed.Markers = on;
-                    else if (p[0] == "dirt")
-                        _editor.Feed.RandomDirt = on;
                     else if (p[0] == "areas")
                         _editorAreas = on;
                     else if (p[0] == "border")

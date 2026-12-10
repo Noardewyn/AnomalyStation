@@ -76,19 +76,21 @@ tiles, then drag a rectangle (or the shape chosen; a click wears one tile): that
 is worn, with tg's own types. `Rust` turns plain and reinforced walls into tg's rusted ones; `Broken floor` and `Burnt
 floor` put tg's helpers on the floors, which break or scorch them when the map loads; `Damaged plating` tears a floor
 up to its plating and leaves a piece of broken tiling there. Wear a worn tile again with the same kind to change its
-look: the next crack or scorch mark, the next piece of tiling or the way it lies. `Repair` takes the wear away (a torn-up
+look: another crack or scorch mark, another piece of tiling or the way it lies, picked by chance. Untick `New look`
+beside the tool to leave worn tiles as they are, so a drag wears only the tiles not worn yet. `Repair` takes the wear away (a torn-up
 floor becomes an iron floor again, a rusted wall a plain one). The share starts at 100%; lower it to wear only some of
 the tiles, picked by chance. Undo takes a whole drag back.
 
 Grime (dirt, oil, old blood, vomit, glass, ash, debris) is placed from the palette's `Cleanables` and `Remains and
 debris` categories. The wear tool's `Clean` takes it away again, and `Next look` changes what a piece of grime looks
 like: tg gives old blood, vomit, gibs and the like a random picture each round, and a click with `Next look` picks the
-next one and keeps it. `Next look` also turns a broken or burnt floor and a piece of broken tiling to their next look.
+next one and keeps it. `Next look` also steps a broken or burnt floor and a piece of broken tiling through their looks
+in order.
 
 **Random dirt.** Each round the game itself puts dirt on about a third of the station's floors, as tg does: oil and dirt
 in engineering and maintenance, vomit in the toilets, old blood in medbay and security, flour and egg in the kitchen.
-It is not part of the map, so the view leaves it out. `Random dirt` on the view bar shows it; each tile keeps the same
-roll while you edit, though the game rolls it anew each round.
+The view shows it as the game would, each tile keeping the same roll while you edit. To place all the grime yourself,
+untick `Random dirt each round` in the Map panel: then neither the view nor the game adds any.
 
 **Which way it faces.** Under the palette, `Facing` shows the type turned each way: its own way, then the eight ways
 clockwise from north. Click one, or press R to turn it a quarter (a corner stays a corner). Each picture sits on a framed

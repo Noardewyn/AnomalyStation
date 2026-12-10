@@ -83,14 +83,17 @@ public static class MapEditSeam
     }
 
     /// <summary>
-    /// DEVIATION(DV1309): tg's random dirt in a map editor's world (floor.dm's <c>MakeDirty</c> at mapload, a new roll every time a square of the map
-    /// is loaded again after an edit). True when the world is an editor's: the floor does not roll it itself. The seam rolls it only while the dirt
-    /// is shown (<see cref="ShowDirt"/>), from a stream of the tile's own, so a tile's dirt stays the same through the edits.
+    /// DEVIATION(DV1309): tg's random dirt (floor.dm's <c>MakeDirty</c> at mapload). True when the floor is not to roll it itself: on a map whose
+    /// settings turn it off (<see cref="MapSettings.RandomDirt"/>), and in a map editor's world, which would roll it anew every time a square of the
+    /// map is loaded again after an edit. The seam rolls it there only while the map has it (<see cref="ShowDirt"/>), from a stream of the tile's
+    /// own, so a tile's dirt stays the same through the edits.
     /// </summary>
     public static bool TakesDirt(turf_open_floor floor)
     {
-        if (World.CurrentOrNull is not World world || !State(world).On)
+        if (World.CurrentOrNull is not World world)
             return false;
+        if (!State(world).On)
+            return !MapSettingsSeam.Current.RandomDirt;
         if (State(world).Dirt)
             RollDirt(floor);
         return true;

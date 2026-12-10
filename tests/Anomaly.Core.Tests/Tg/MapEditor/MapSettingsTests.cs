@@ -16,6 +16,15 @@ public sealed class MapSettingsTests
         """;
 
     [Fact]
+    public void Random_dirt_is_on_unless_the_map_turns_it_off()
+    {
+        Assert.True(MapSettings.Default.RandomDirt);
+        string written = (MapSettings.Default with { RandomDirt = false }).Write(Json);
+        Assert.Contains("\"random_dirt\": false", written);
+        Assert.False(MapSettings.Read(written).RandomDirt);
+    }
+
+    [Fact]
     public void A_json_without_the_key_has_the_games_own_and_keeps_its_text()
     {
         Assert.Equal(MapSettings.Default, MapSettings.Read(Json));

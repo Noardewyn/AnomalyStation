@@ -10,6 +10,8 @@ public partial class GameScene
 {
     private WearKind _wearKind = WearKind.Rust;
     private int _wearShare = 100; // the share of the tiles worn, in percent
+    private bool _wearReroll = true; // a tile worn so already gets another look by chance; off: it is left as it is
+    private CheckBox _wearRerollCheck;
     private OptionButton _wearKindOption;
     private Label _wearShareLabel;
     private SpinBox _wearShareSpin;
@@ -43,12 +45,18 @@ public partial class GameScene
         _wearShareSpin.GetLineEdit().TextSubmitted += _ => _wearShareSpin.GetLineEdit().ReleaseFocus();
         _shell.Tools.AddChild(_wearShareSpin);
         _shell.Tools.AddChild(_wearShareLabel);
+        _wearRerollCheck = new CheckBox { Text = "New look", ButtonPressed = _wearReroll, FocusMode = Control.FocusModeEnum.None,
+            TooltipText = "On: wearing a tile worn so already gives it another look, picked by chance (another crack or scorch mark, another piece of broken tiling or the way it lies). Off: a worn tile is left as it is, so a drag wears only the tiles not worn yet." };
+        _wearRerollCheck.Toggled += on => _wearReroll = on;
+        _shell.Tools.AddChild(_wearRerollCheck);
     }
 
     private void UpdateWearOptions()
     {
         bool shown = _editorTool == EditorTool.Wear;
-        _wearKindOption.Visible = _wearShareSpin.Visible = _wearShareLabel.Visible = shown;
+        _wearKindOption.Visible = _wearShareSpin.Visible = _wearShareLabel.Visible = _wearRerollCheck.Visible = shown;
+        _wearRerollCheck.SetPressedNoSignal(_wearReroll);
+        _wearRerollCheck.Disabled = _wearKind is not (WearKind.Broken or WearKind.Burnt or WearKind.Plating);
         if (_wearKindOption.Selected != (int)_wearKind)
             _wearKindOption.Selected = (int)_wearKind;
     }
@@ -68,7 +76,7 @@ public partial class GameScene
             foreach ((int x, int y) in cells)
                 all.Add((x, y, level));
         }
-        List<(int X, int Y, int Z, MapModel Model)> worn = MapWear.Worn(map, all, _wearKind, _wearShare / 100.0, Random.Shared);
+        List<(int X, int Y, int Z, MapModel Model)> worn = MapWear.Worn(map, all, _wearKind, _wearShare / 100.0, Random.Shared, _wearReroll);
         if (worn.Count == 0)
         {
             EditorNotice(_wearKind switch

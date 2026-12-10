@@ -92,6 +92,12 @@ public sealed record MapSettings
     /// <summary>What the shuttle costs at the communications console, in credits; null: it is not for sale.</summary>
     public float? ShuttleCost { get; init; }
 
+    /// <summary>
+    /// Whether tg's random dirt is rolled on the map's floors at load (floor.dm's <c>MakeDirty</c>; DV1309): off for a map whose grime the
+    /// mapper placed by hand.
+    /// </summary>
+    public bool RandomDirt { get; init; } = true;
+
     /// <summary>The game's own of everything.</summary>
     public static MapSettings Default { get; } = new();
 
@@ -160,6 +166,7 @@ public sealed record MapSettings
             ShuttleName = Text(shuttle?["name"], 64),
             ShuttleDescription = Text(shuttle?["description"], 512),
             ShuttleCost = Number(shuttle?["credit_cost"], 0f, 1e9f),
+            RandomDirt = held["random_dirt"] is not JsonValue dirt || !dirt.TryGetValue(out bool dirty) || dirty,
         };
     }
 
@@ -213,6 +220,8 @@ public sealed record MapSettings
             shuttle["credit_cost"] = Rounded(cost);
         if (shuttle.Count > 0)
             held["shuttle"] = shuttle;
+        if (!RandomDirt)
+            held["random_dirt"] = false;
         return held;
     }
 

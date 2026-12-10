@@ -33,6 +33,19 @@ public enum WearKind
     NextLook,
 }
 
+/// <summary>What wearing a tile worn so already does.</summary>
+public enum WornAgain
+{
+    /// <summary>Another of its looks, picked by chance.</summary>
+    Reroll,
+
+    /// <summary>Its next look, in order.</summary>
+    Next,
+
+    /// <summary>Nothing: it stays as it is.</summary>
+    Keep,
+}
+
 /// <summary>
 /// The wear tool's tiles: each tile of what it is used on is worn by chance, with tg's own worn types and mapping helpers, so a station looks
 /// lived in without a mapper placing every rusted wall and broken tile by hand.
@@ -65,7 +78,7 @@ public static class MapWear
     /// The tiles of <paramref name="cells"/> worn: each is worn with the chance <paramref name="share"/> (0 to 1) when the kind fits it (rust on a
     /// plain or reinforced wall, the rest on a floor; a tile worn so already gets its next look); the others are left out. One rng draw a tile, in order.
     /// </summary>
-    public static List<(int X, int Y, int Z, MapModel Model)> Worn(MapDocument map, IEnumerable<(int X, int Y, int Z)> cells, WearKind kind, double share, Random rng)
+    public static List<(int X, int Y, int Z, MapModel Model)> Worn(MapDocument map, IEnumerable<(int X, int Y, int Z)> cells, WearKind kind, double share, Random rng, bool reroll = true)
     {
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(cells);
@@ -76,7 +89,7 @@ public static class MapWear
             if (!map.Contains(x, y, z) || rng.NextDouble() >= share)
                 continue;
             MapModel tile = map[x, y, z];
-            MapModel after = Wear(map, tile, kind, rng);
+            MapModel after = Wear(map, tile, kind, rng, reroll ? WornAgain.Reroll : WornAgain.Keep);
             if (!ReferenceEquals(after, tile))
                 worn.Add((x, y, z, after));
         }
@@ -87,7 +100,7 @@ public static class MapWear
     /// A tile worn by the kind; the tile itself when the kind does not fit it. A tile worn so already gets the next look: the floor's next
     /// broken or burnt state, the next piece of broken tiling or its next side. <see cref="WearKind.Repair"/> takes the wear away.
     /// </summary>
-    public static MapModel Wear(MapDocument map, MapModel tile, WearKind kind, Random rng)
+    public static MapModel Wear(MapDocument map, MapModel tile, WearKind kind, Random rng, WornAgain again = WornAgain.Reroll)
     {
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(tile);
@@ -117,7 +130,9 @@ public static class MapWear
             string helper = kind == WearKind.Broken ? BrokenHelper : BurntHelper;
             int looks = kind == WearKind.Broken ? BrokenLooks : BurntLooks;
             int had = members.FindIndex(m => m.Path == helper);
-            int pick = had < 0 ? rng.Next(looks) + 1 : (int)PickOf(members[had]) % looks + 1;
+            if (had >= 0 && again == WornAgain.Keep)
+                return tile;
+            int pick = had < 0 ? rng.Next(looks) + 1 : Again(again, (int)PickOf(members[had]) - 1, looks, rng) + 1;
             members.RemoveAll(m => m.Path is BrokenHelper or BurntHelper); // (tg draws the broken state over the burnt one: one of them a tile)
             return MapEdits.Place(map, map.Model(members), Member(map, helper + "{damage_pick = " + pick + "}"));
         }
@@ -126,8 +141,11 @@ public static class MapWear
         int look;
         if (piece >= 0)
         {
-            int was = Array.IndexOf(Pieces, members[piece].Path) * Sides.Length + Array.IndexOf(Sides, (byte)DirOf(members[piece]));
-            look = (Math.Max(was, -1) + 1) % (Pieces.Length * Sides.Length);
+            int kindOf = Array.IndexOf(Pieces, members[piece].Path), side = Array.IndexOf(Sides, (byte)DirOf(members[piece]));
+            int was = kindOf < 0 || side < 0 ? -1 : kindOf * Sides.Length + side;
+            if (again == WornAgain.Keep)
+                return tile;
+            look = Again(again, was, Pieces.Length * Sides.Length, rng);
             members.RemoveAt(piece);
         }
         else if (IsPlating(turf))
@@ -162,11 +180,11 @@ public static class MapWear
     private static MapModel NextLook(MapDocument map, MapModel tile, Random rng)
     {
         if (tile.Members.Any(m => m.Path == BrokenHelper))
-            tile = Wear(map, tile, WearKind.Broken, rng);
+            tile = Wear(map, tile, WearKind.Broken, rng, WornAgain.Next);
         else if (tile.Members.Any(m => m.Path == BurntHelper))
-            tile = Wear(map, tile, WearKind.Burnt, rng);
+            tile = Wear(map, tile, WearKind.Burnt, rng, WornAgain.Next);
         if (tile.Members.Any(m => IsPiece(m.Path)))
-            tile = Wear(map, tile, WearKind.Plating, rng);
+            tile = Wear(map, tile, WearKind.Plating, rng, WornAgain.Next);
         for (int i = 0; i < tile.Members.Count; i++)
         {
             MapMember member = tile.Members[i];
@@ -214,6 +232,15 @@ public static class MapWear
     }
 
     private static bool IsCleanable(string path) => path.StartsWith("/obj/effect/decal/cleanable/", StringComparison.Ordinal);
+
+    // The look after look `now` (0-based, -1: unknown) of `count`: the next in order, or another picked by chance.
+    private static int Again(WornAgain again, int now, int count, Random rng)
+    {
+        if (again == WornAgain.Next || count < 2)
+            return (Math.Max(now, -1) + 1) % count;
+        int other = rng.Next(count - 1);
+        return now >= 0 && other >= now ? other + 1 : other;
+    }
 
     private static bool IsPiece(string path) => path.StartsWith("/obj/structure/broken_flooring/", StringComparison.Ordinal);
 

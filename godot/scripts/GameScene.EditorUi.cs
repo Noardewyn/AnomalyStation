@@ -97,7 +97,7 @@ public partial class GameScene
     private SpinBox _heightSpin;
     private Label _levelCount;
     private Button _levelDown, _levelUp, _lockButton, _aboveButton;
-    private Button _undoButton, _redoButton, _simpleButton, _topButton, _trayButton, _turnButton, _arrowsButton, _dirtButton;
+    private Button _undoButton, _redoButton, _simpleButton, _topButton, _trayButton, _turnButton, _arrowsButton;
     private Button[] _lookButtons;
     private Label _titleLabel;
     private ConfirmationDialog _newDialog, _askDialog;
@@ -257,7 +257,6 @@ public partial class GameScene
         _menuView.AddSeparator();
         KeyedItem(_menuView, "view.under", "T-ray: under the floor (cables, pipes, disposal pipes)", check: true);
         KeyedItem(_menuView, "view.markers", "Markers (landmarks, spawners, mapping helpers)", check: true);
-        KeyedItem(_menuView, "view.dirt", "Random dirt (tg's, new each round)", check: true);
         KeyedItem(_menuView, "view.areas", "Areas (a colour over each area's tiles; always shown on the palette's Areas tab)", check: true);
         KeyedItem(_menuView, "view.border", "Map border (lines around the map's tiles, level by level)", check: true);
         KeyedItem(_menuView, "view.docks", "Shuttle docks (the tiles a docked shuttle takes)", check: true);
@@ -382,10 +381,7 @@ public partial class GameScene
         _shell.ViewBar.AddChild(home);
         _shell.ViewBar.AddChild(_topButton);
         _shell.ViewBar.AddChild(_trayButton);
-        _dirtButton = Keyed(ViewToggle("Random dirt", null, on => _editor.Feed.RandomDirt = on), "view.dirt",
-            () => "tg's random dirt: each round the game puts dirt, oil, old blood, vomit and the like on about a third of the station's floors, by their areas. It is not part of the map; shown here, each tile keeps the same roll through the edits. Off: the map shows only what is placed.");
         _shell.ViewBar.AddChild(_arrowsButton);
-        _shell.ViewBar.AddChild(_dirtButton);
         _shell.ViewBar.AddChild(new VSeparator());
         _simpleButton = Keyed(ViewToggle("Simple look", null, on =>
         {
@@ -536,7 +532,6 @@ public partial class GameScene
         _editorFlySpeed = Mathf.Clamp(_editorSettings.Int("view", "fly_speed", 100) / 100f, EditorMinSpeed, EditorMaxSpeed);
         _editor.Feed.UnderFloor = _editorSettings.Bool("view", "under_floor", false);
         _editor.Feed.Markers = _editorSettings.Bool("view", "markers", true);
-        _editor.Feed.RandomDirt = _editorSettings.Bool("view", "random_dirt", false);
         _editorAreas = _editorSettings.Bool("view", "areas", false);
         _editorBorderOn = _editorSettings.Bool("view", "border", true);
         _editorPreviewOn = _editorSettings.Bool("view", "preview", true);
@@ -568,7 +563,7 @@ public partial class GameScene
         if (now < _editorSettingsNextAt)
             return;
         _editorSettingsNextAt = now + 1;
-        string kept = Inv($"{_shell.LayoutSignature()}|{_editorSimple}|{_favouritesVersion}|{_editor.Feed.UnderFloor}|{_editor.Feed.Markers}|{_editor.Feed.RandomDirt}|{_editorAreas}|{_editorBorderOn}|{_editorPreviewOn}|{_editorDocksOn}|{string.Join(' ', _editorLook)}|{_editorFlySpeed}|{_editorKeysVersion}|{_editorLevelLock}|{_editorArrowsOn}|{_playArrive}|{_playAtStart}");
+        string kept = Inv($"{_shell.LayoutSignature()}|{_editorSimple}|{_favouritesVersion}|{_editor.Feed.UnderFloor}|{_editor.Feed.Markers}|{_editorAreas}|{_editorBorderOn}|{_editorPreviewOn}|{_editorDocksOn}|{string.Join(' ', _editorLook)}|{_editorFlySpeed}|{_editorKeysVersion}|{_editorLevelLock}|{_editorArrowsOn}|{_playArrive}|{_playAtStart}");
         if (kept == _editorSettingsKept)
             return;
         _editorSettingsKept = kept;
@@ -584,7 +579,6 @@ public partial class GameScene
         _editorSettings.Set("view", "fly_speed", Mathf.RoundToInt(_editorFlySpeed * 100f));
         _editorSettings.Set("view", "under_floor", _editor.Feed.UnderFloor);
         _editorSettings.Set("view", "markers", _editor.Feed.Markers);
-        _editorSettings.Set("view", "random_dirt", _editor.Feed.RandomDirt);
         _editorSettings.Set("view", "areas", _editorAreas);
         _editorSettings.Set("view", "border", _editorBorderOn);
         _editorSettings.Set("view", "preview", _editorPreviewOn);
@@ -1070,7 +1064,7 @@ public partial class GameScene
     {
         foreach ((string action, bool on) in new[]
         {
-            ("view.simple", _editorSimple), ("view.top", _editorTop), ("view.under", _editor.Feed.UnderFloor), ("view.markers", _editor.Feed.Markers), ("view.dirt", _editor.Feed.RandomDirt), ("view.areas", _editorAreas),
+            ("view.simple", _editorSimple), ("view.top", _editorTop), ("view.under", _editor.Feed.UnderFloor), ("view.markers", _editor.Feed.Markers), ("view.areas", _editorAreas),
             ("view.border", _editorBorderOn), ("view.docks", _editorDocksOn), ("view.preview", _editorPreviewOn), ("view.arrows", _editorArrowsOn), ("level.above", _editorAbove), ("level.lock", _editorLevelLock),
         })
             _menuView.SetItemChecked(ItemIndex(_menuView, action), on);
@@ -1119,6 +1113,7 @@ public partial class GameScene
         if (_modeOption.Selected != (int)_editorPlaceMode)
             _modeOption.Selected = (int)_editorPlaceMode;
         _modeOption.Disabled = _editorTool != EditorTool.Place;
+        _modeOption.Visible = _editorTool != EditorTool.Wear; // (the wear tool's own options take its room in the bar)
         // (a map of one level has no level to go to and no height to build up through)
         if ((int)_heightSpin.MaxValue != map.Levels)
             _heightSpin.MaxValue = map.Levels;
@@ -1136,7 +1131,7 @@ public partial class GameScene
         _simpleButton.SetPressedNoSignal(_editorSimple);
         _topButton.SetPressedNoSignal(_editorTop);
         _trayButton.SetPressedNoSignal(_editor.Feed.UnderFloor);
-        _dirtButton.SetPressedNoSignal(_editor.Feed.RandomDirt);
+        _editor.Feed.RandomDirt = _editor.Settings.RandomDirt; // (the editor's world rolls the map's random dirt as the game would, or none)
         for (int i = 0; i < _lookButtons.Length; i++)
         {
             _lookButtons[i].SetPressedNoSignal(_editorLook[i]);

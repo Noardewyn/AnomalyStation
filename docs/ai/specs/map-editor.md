@@ -1493,17 +1493,19 @@ step. `MapWear` (engine-free) holds what each kind does, with tg's own types and
   where tg picks one at random on every overlay update; a new one gets a random pick, so the look is stable.
 - `Damaged plating`: a floor that is not plating becomes plating with one of tg's `/obj/structure/broken_flooring`
   pieces (singular, pile, side, corner, plating) facing a random side.
-- A tile worn so already gets its next look: the helper's next pick (5 broken, 2 burnt: iron's and plating's lists),
-  the next piece or side of the broken tiling (20 looks). Broken and burnt replace each other (tg draws one).
+- A tile worn so already gets another look, picked by chance among the others: the helper's pick (5 broken, 2 burnt:
+  iron's and plating's lists), the piece and side of the broken tiling (20 looks). The `New look` checkbox beside the
+  tool (on to start; disabled for the kinds it does not touch) off leaves a worn tile as it is (`WornAgain.Keep`).
+  Broken and burnt replace each other (tg draws one).
 - `Repair`: the helpers and the broken tiling go, a plating that had a piece becomes `/turf/open/floor/iron` (tg's
   crowbar gives an iron tile back for one), a rusted wall becomes the plain one.
 
 - `Clean`: every `/obj/effect/decal/cleanable/...` on the tile goes.
 - `Next look`: a cleanable with `random_icon_states` (read from its class: the constructor, then `dm_init_vars` for
   the list values) gets the next of them as `icon_state` with `random_icon_states = null`, so tg's Initialize keeps it
-  (plain tg map vars, no deviation); a broken or burnt helper and a broken tiling piece get their next look as above.
+  (plain tg map vars, no deviation); a broken or burnt helper and a broken tiling piece get their next look in order.
 
-Console: `editor wear rust|broken|burnt|plating|repair|clean|nextlook PERCENT` sets the kind and the share. Checked in the real client by
+Console: `editor wear rust|broken|burnt|plating|repair|clean|nextlook PERCENT [on|off]` sets the kind, the share and New look. Checked in the real client by
 script: rust at 100% over a row of walls rusted them all, broken floor at 50% put the helper on about half a row of
 iron floors (the world showed them broken), damaged plating tore a row up with a piece on each tile; a second drag
 of broken floor moved each tile to its next pick (4 to 5, 2 to 3) and the world drew the picks, repair gave back the
@@ -1525,19 +1527,23 @@ button orbits already).
 Checked in the real client by script: looking north and 55 degrees down the gizmo drew Z up, N away, E right; a click
 on E gave yaw 90 (looking west from the east side, the gizmo then N to the right), a click on Z the top view.
 
-### 5.30 tg's random dirt in the editor (done; DV1309)
+### 5.30 tg's random dirt (done; DV1309)
 
 tg's floors roll `MakeDirty` at mapload (floor.dm:31, a third of them, then the area's table in dirtystation.dm), which
 the editor's world ran on every load and again on each square of the map reloaded after an edit: grime came and went
-while the mapper edited, though none of it is in the map. In an editor's world the floor asks the seam
-(`MapEditSeam.TakesDirt`) and rolls nothing itself; the seam rolls it only while `Random dirt` is on (the view bar's
-toggle and the View menu, saved as `view/random_dirt`, off by default), with the world's numbers drawn from a stream
-of the tile's own (seeded by its x, y, z; the world's state given back after), so a tile's dirt stays the same through
-the edits. Turning it off deletes what the rolls made. The game's worlds roll it as tg does. Console:
-`editor layer dirt on|off`.
+while the mapper edited, though none of it is in the map. Two changes:
 
-Checked in the real client by script: 36 floors of tg's vacant office area (dirt on a third of them) showed none, then
-about a dozen with the toggle, the same ones after an edit of a tile among them, and none again when turned off.
+- A map setting, `MapSettings.RandomDirt` (the map json's `anomaly.random_dirt`, written only as `false`; on by
+  default, tg's): off, no floor of the map rolls it, in the game too. The Map panel's `Random dirt each round`
+  checkbox, an undo step as every setting; console `editor setting random_dirt on|off`.
+- In an editor's world the floor asks the seam (`MapEditSeam.TakesDirt`) and rolls nothing itself; the seam rolls it
+  while the map has it, with the world's numbers drawn from a stream of the tile's own (seeded by its x, y, z; the
+  world's state given back after), so a tile's dirt stays the same through the edits; turned off, it deletes what the
+  rolls made.
+
+Checked in the real client by script: 36 floors of tg's vacant office area (dirt on a third of them) showed about a
+dozen dirty tiles, the same ones after an edit among them; `random_dirt off` took them away and the saved json held
+`"random_dirt": false`, and the map opened again without dirt.
 
 ## 6. Measurements (ME0, 2026-11-16, the owner's Mac)
 

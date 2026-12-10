@@ -59,9 +59,13 @@ public sealed class MapWearTests
         static double Pick(MapModel tile) => tile.Members.First(m => m.Path == MapWear.BrokenHelper).Overrides.First(o => o.Var == "damage_pick").Value.Number;
         map.Edit("broken", MapWear.Worn(map, Row, WearKind.Broken, 1, new Random(1)));
         double first = Pick(map[4, 1, 1]);
+        Assert.Empty(MapWear.Worn(map, Row, WearKind.Broken, 1, new Random(1), reroll: false)); // a worn tile is left as it is
         map.Edit("again", MapWear.Worn(map, Row, WearKind.Broken, 1, new Random(1)));
-        Assert.Equal(first % 5 + 1, Pick(map[4, 1, 1]));
+        Assert.NotEqual(first, Pick(map[4, 1, 1])); // another look, by chance
         Assert.Single(map[4, 1, 1].Members, m => m.Path == MapWear.BrokenHelper);
+        double second = Pick(map[4, 1, 1]);
+        map.Edit("next", MapWear.Worn(map, Row, WearKind.NextLook, 1, new Random(1)));
+        Assert.Equal(second % 5 + 1, Pick(map[4, 1, 1])); // the next look, in order
 
         map.Edit("rust", MapWear.Worn(map, Row, WearKind.Rust, 1, new Random(1)));
         map.Edit("repair", MapWear.Worn(map, Row, WearKind.Repair, 1, new Random(1)));

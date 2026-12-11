@@ -37,9 +37,13 @@ public class AnatomicalFocusPictureTests
         Assert.NotNull(map);
         Assert.True(compositor.TryCompose(tables, look, SouthDir, 0, out ComposedRaster picture));
         AimZone[] zones = BodyZoneAim.PictureZones(tables, compositor, look, picture, map, out bool[] missing);
-        Assert.Empty(zones.Where((zone, i) => missing[i]).Distinct()); // a whole human: no lost area in the picture
         Assert.NotNull(zones);
         Assert.Equal(picture.Image.Width * picture.Image.Height, zones.Length);
+        // a whole human: no lost area in the picture (the message names the flagged zones and the body's overlays when it fails)
+        string flagged = string.Join(",", zones.Where((zone, i) => missing[i]).Distinct());
+        string overlays = string.Join(", ", (tables.TryGetAppearance(look, out AppearanceEntry body) ? body.Overlays : new List<TableRef>())
+            .Select(o => tables.TryGetAppearance(o, out AppearanceEntry part) ? tables.ResolveString(part.IconState) : "?"));
+        Assert.True(flagged.Length == 0, $"flagged zones [{flagged}]; body overlay states [{overlays}]");
 
         // every body part is drawn somewhere on the picture, and the overlay's zone of each drawn pixel is the one a click there finds
         foreach (AimZone part in new[] { AimZone.Head, AimZone.Chest, AimZone.LeftArm, AimZone.RightArm, AimZone.LeftLeg, AimZone.RightLeg, AimZone.Eyes })

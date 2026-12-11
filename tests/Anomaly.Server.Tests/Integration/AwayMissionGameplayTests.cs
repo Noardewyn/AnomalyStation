@@ -134,6 +134,7 @@ public class AwayMissionGameplayTests(ITestOutputHelper output)
         Assert.Equal(awayZ, In(w, () => aliceMob.z));
         Assert.Same(awayFront, In(w, () => aliceMob.loc));
         Assert.True(sees.TryGet(aliceMob.dm_id, out ReplicaEntity there) && there.State.Z == (int)awayZ, "Alice's client shows her on the away level");
+        Assert.Equal((int)awayZ, alice.Session.Prediction.RenderPosition().Z); // her own capsule, which her camera follows
         output.WriteLine($"Alice arrives at {awayFront.x},{awayFront.y},{awayFront.z} in {In(w, () => get_area(aliceMob).GetType().Name)}");
 
         // and back the same way
@@ -142,6 +143,43 @@ public class AwayMissionGameplayTests(ITestOutputHelper output)
         Assert.Same(homeFront, In(w, () => aliceMob.loc));
         Assert.True(sees.TryGet(aliceMob.dm_id, out ReplicaEntity back) && back.State.Z == (int)stationZ, "Alice's client shows her back on the station");
         Assert.True(runtimes.Count == 0, string.Join("\n----\n", runtimes));
+        Directory.Delete(folder, recursive: true);
+    }
+
+    // The console's teleport onto the museum, whose ztrait injector makes its level secret (tg's ZTRAIT_SECRET): mob/abstract_move keeps
+    // Alice, no admin, on the station and the console says why; Boss, an admin, arrives, and his own client follows him to the away level.
+    [MetaServerFact]
+    public void The_console_teleport_takes_only_an_admin_onto_the_secret_museum_and_his_client_follows()
+    {
+        string folder = MuseumConfigFolder();
+        File.WriteAllText(Path.Combine(folder, "admin_ranks.txt"), "Name = Host\nInclude = EVERYTHING\nExclude =\nEdit = EVERYTHING\n");
+        File.WriteAllText(Path.Combine(folder, "admins.txt"), "Boss = Host\n");
+        var config = new ServerConfig
+        {
+            Seed = 7, Console = false, StatusEveryTicks = 100000, Map = "metastation", MapsFolder = MetaServer.Folder(), MoveSpeedScale = 1f,
+            ConfigFile = Path.Combine(folder, "server.txt"), TgConfig = ["ROUNDSTART_AWAY", "GATEWAY_DELAY 0"],
+        };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 18744, TimeoutSteps = 40000 }, config, strict: false);
+        RealHeadlessWorld.Player alice = w.Join("Alice"), boss = w.Join("Boss");
+        mob aliceMob = w.MobOf(alice), bossMob = w.MobOf(boss);
+        var heard = new List<string>();
+        alice.Client.ServerTextReceived += t => heard.Add(t.Html ?? "");
+        w.Run(Second);
+        float awayZ = In(w, () => Dm.each<obj_machinery_gateway_away>(Dm.world).Single().z);
+        Assert.True(In(w, () => Dm.truthy(is_secret_level(awayZ))), "the museum's level is secret");
+        float stationZ = In(w, () => aliceMob.z);
+
+        alice.Session.DevCommand($"tp me 110 100 {awayZ}");
+        w.Run(Second);
+        Assert.Equal(stationZ, In(w, () => aliceMob.z));
+        Assert.Contains(heard, line => line.Contains("was not moved") && line.Contains("secret level"));
+
+        boss.Session.DevCommand($"tp me 110 100 {awayZ}");
+        w.Run(Second);
+        Assert.Same(In(w, () => locate(110, 100, (int)awayZ)), In(w, () => bossMob.loc));
+        Assert.True(boss.Session.Replica.TryGet(bossMob.dm_id, out ReplicaEntity there) && there.State.Z == (int)awayZ, "Boss's client has him on the away level");
+        (float x, float y, int z) = boss.Session.Prediction.RenderPosition();
+        Assert.Equal(((int)awayZ, 110, 100), (z, (int)MathF.Round(x), (int)MathF.Round(y)));
         Directory.Delete(folder, recursive: true);
     }
 }

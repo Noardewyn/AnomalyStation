@@ -479,9 +479,24 @@ public sealed partial class ServerHost
             return;
         }
         // A verb is its own thread in BYOND: an abstract_move that sleeps finishes later, the console goes on.
-        Waiting.Detach(target.abstract_move(where_we_droppin));
+        if (!TeleportDone(target, who, target.abstract_move(where_we_droppin), where_we_droppin))
+            return;
         log_admin(Dm.text("[] teleported [] to [], [], []", ConsoleActor, key_name(target), x, y, z));
         Say(string.Create(CultureInfo.InvariantCulture, $"teleported {who} to ({x},{y},{z})"));
+    }
+
+    // Lets the teleport's abstract_move run on as its own thread; false (and the reason said) when it finished without the target on its
+    // destination. tg's mob/abstract_move (mob_movement.dm:582) keeps a mob whose client is no admin off a secret level (an away mission
+    // that is one, as the museum's ztrait injector makes its level) and off a secret cordon: the jump does nothing there.
+    private bool TeleportDone(atom_movable target, string who, DmTask<object> move, turf destination)
+    {
+        Waiting.Detach(move);
+        if (!move.IsCompleted || get_turf(target) == destination)
+            return true;
+        bool secret = destination is turf_cordon_secret || Dm.truthy(is_secret_level(destination.z));
+        Say(string.Create(CultureInfo.InvariantCulture, $"teleport: {who} was not moved to ({Dm.str(destination.x)},{Dm.str(destination.y)},{Dm.str(destination.z)})")
+            + (secret && target is mob m && !Dm.truthy(m.client?.holder) ? ": a secret level, which only an admin enters" : ""));
+        return false;
     }
 
     // tg's Jump To Mob and Get Mob (code/modules/admin/verbs/adminjump.dm:28-30, :80-119): the target is moved to the other one's turf.
@@ -498,7 +513,8 @@ public sealed partial class ServerHost
             Say($"teleport: {otherWho} is nowhere");
             return;
         }
-        Waiting.Detach(target.abstract_move(where_we_droppin));
+        if (!TeleportDone(target, who, target.abstract_move(where_we_droppin), where_we_droppin))
+            return;
         log_admin(Dm.text("[] teleported [] to []", ConsoleActor, key_name(target), key_name(other)));
         Say($"teleported {who} to {otherWho}");
     }

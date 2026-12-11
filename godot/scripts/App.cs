@@ -164,6 +164,10 @@ public partial class App : Node
     /// frame and clears it on leaving; null on the other screens, where the version tag takes the screen's own size.</summary>
     public float? HudTextScale { get; set; }
 
+    /// <summary>The game scene's line of where the player stands and looks (its stats corner's), added to a scripted screenshot's log
+    /// line so a run's log tells what each shot shows; null outside a round.</summary>
+    public Func<string> ScreenshotWhere { get; set; }
+
     /// <summary>The bottom edge of the version tag in viewport pixels, 0 before it is laid out: the HUD's top-right text
     /// (<see cref="Hud.StatsCorner"/>) starts below it.</summary>
     public float VersionTagBottom => _versionTag != null && _versionTag.IsInsideTree() ? _versionTag.GetGlobalRect().End.Y : 0;
@@ -544,7 +548,7 @@ public partial class App : Node
             return;
         }
         _screenshotsTaken++;
-        GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] screenshot: {image.GetWidth()}x{image.GetHeight()} saved to {path}"));
+        GD.Print(string.Create(CultureInfo.InvariantCulture, $"[anomaly] screenshot: {image.GetWidth()}x{image.GetHeight()} saved to {path}{(ScreenshotWhere?.Invoke() is string where ? ", " + where : "")}"));
         if (_pending.Count == 0 && _quitWhenScreenshotsDone)
             Quit(ExitCodeOfARun());
     }

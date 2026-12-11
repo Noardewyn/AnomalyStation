@@ -199,6 +199,7 @@ public partial class GameScene : Node3D
     {
         App app = App.Instance;
         _feed = app.Feed;
+        app.ScreenshotWhere = () => WhereLine(CultureInfo.InvariantCulture);
 #if ANOMALY_EDITOR
         Anomaly.Client.Editor.PreviewTint.Clear(); // (the map editor's preview is its scene's: a round played from it starts with none)
 #endif
@@ -565,6 +566,7 @@ public partial class GameScene : Node3D
         App.Instance.VersionTagWidth = 0f;
         App.Instance.VersionTagInset = Vector2.Zero;
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
+        App.Instance.ScreenshotWhere = null;
         _playJoining?.Dispose(); // a round the map editor was starting
         _playStarting?.Dispose();
         TeardownInteraction();

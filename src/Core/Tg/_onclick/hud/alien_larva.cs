@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps X5 (D333): the whole file, the larva's HUD. The floor changer stays out as on the human's HUD (its screen
-// type is inert). The var block is generated (D111).
+// Gaps X5 (D333): the whole file, the larva's HUD. The var block is generated (D111).
 
 // tg: code/_onclick/hud/alien_larva.dm:1
 public partial class datum_hud_larva : datum_hud
@@ -20,7 +19,7 @@ public partial class datum_hud_larva : datum_hud
     {
         await base.initialize_screen_objects();
         await add_screen_object(typeof(atom_movable_screen_combattoggle_flashy), HUD_MOB_INTENTS, HUD_GROUP_INFO, ui_style);
-        Dm.Deferred("code/_onclick/hud/alien_larva.dm:7", "initialize_screen_objects: the floor changer button (multi-z, its screen type inert, as the human's HUD)");
+        await add_screen_object(typeof(atom_movable_screen_floor_changer), HUD_MOB_FLOOR_CHANGER, HUD_GROUP_STATIC, ui_style, ui_alien_floor_change);
         await add_screen_object(typeof(atom_movable_screen_pull), HUD_MOB_PULL, HUD_GROUP_STATIC, ui_style);
         await add_screen_object(typeof(atom_movable_screen_rest), HUD_MOB_REST, HUD_GROUP_HOTKEYS, ui_style);
         await add_screen_object(typeof(atom_movable_screen_sleep), HUD_MOB_SLEEP, HUD_GROUP_HOTKEYS, ui_style, ui_drop_throw);

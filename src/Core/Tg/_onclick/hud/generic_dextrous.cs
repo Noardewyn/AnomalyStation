@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign X2 (D316): the whole file but the floor changer and area creator buttons (multi-z and the blueprints' button,
-// deferred as on the other HUDs). Its HUD serves the dextrous holoparasite; the drone's subtype stays with the drones.
+// The syndicate campaign X2 (D316): the whole file. Its HUD serves the dextrous holoparasite; the drone's subtype stays with the drones.
 
 //Used for normal mobs that have hands.
 // tg: code/_onclick/hud/generic_dextrous.dm:8
@@ -34,9 +33,9 @@ public partial class datum_hud_dextrous : datum_hud
             await add_screen_object(typeof(atom_movable_screen_combattoggle_flashy), HUD_MOB_INTENTS, HUD_GROUP_INFO, ui_style, ui_movi);
         if (Dm.truthy(give_health_doll))
             await add_screen_object(typeof(atom_movable_screen_healthdoll_living), HUD_MOB_HEALTHDOLL, HUD_GROUP_INFO);
-        // floor_changer (:24) and area_creator (:26): multi-z and the area creator button, deferred as on the other HUDs
-        Dm.Deferred("code/_onclick/hud/generic_dextrous.dm:24", "initialize_screen_objects: the floor changer and area creator buttons (multi-z, M10+)");
+        await add_screen_object(typeof(atom_movable_screen_floor_changer), HUD_MOB_FLOOR_CHANGER, HUD_GROUP_STATIC, ui_style, ui_above_movement);
         await add_screen_object(typeof(atom_movable_screen_zone_sel), HUD_MOB_ZONE_SELECTOR, HUD_GROUP_STATIC, ui_style);
+        await add_screen_object(typeof(atom_movable_screen_area_creator), HUD_MOB_AREA_CREATOR, HUD_GROUP_STATIC, ui_style);
         await add_screen_object(typeof(atom_movable_screen_memories), HUD_MOB_MEMORIES, HUD_GROUP_STATIC, ui_style);
 
         if (HAS_TRAIT(mymob, TRAIT_CAN_THROW_ITEMS))

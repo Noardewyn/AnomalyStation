@@ -60,7 +60,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 || **done**, section 7 |
 | B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` stays removed, D432; the client checks for the lead's look at the shots), section 7 |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
-| B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | |
+| B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | in progress (part 1 of 3 done) |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | in progress (part 1 of 3, the blips and the implant) |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
@@ -272,6 +272,9 @@ section 359+n; each package's section repeats them.
 - **Tests.** Gameplay: a cyborg changes floors from its button; a slime player sees its power; a new player gets the
   switch hands tutorial once.
 - **Numbers.** DV1350-DV1354, seeds 19200-19219, not-translated section 370.
+- **Parts.** (1) the floor changers on every HUD, the dextrous HUD's area creator, the living HUD's combat toggle and stamina
+  (done); (2) the ghost HUD's scanner and data HUD boxes, the player slime's HUD and power display, the soulscythe's HUD;
+  (3) the tutorials. The handoff: `.claude/campaign/logs/B11/handoff.md`.
 
 ### B12. The minimap
 
@@ -636,6 +639,13 @@ plays tg's fade in and shine on it, as an image's animation is not replicated (D
 with the AI interaction (`isAdminGhostAI`, B13; not-translated section 369); the dextrous guardian's area creator button stays
 with its floor changer in B11's row. Tests: `NavigationTests` (core, 4), `NavigationShineTests` (client, 4),
 `NavigationGameplayTests` (server: a human and a cyborg navigate, 2).
+
+**B11, other mobs' HUDs and the tutorials (in progress, 3 parts).** Part 1, the floor changers and the living HUD: tg's floor
+changer on the human's, the cyborg's, the ghost's, the larva's, the adult alien's, the guardian's, the dextrous HUD's and the
+living HUD's screens at tg's places (the human's and the ghost's vertical one; the client's Docked changer, DV793, now has the
+server's object behind it), the dextrous HUD's area creator (its screen type made live by B10), and the living HUD's combat
+toggle and stamina display for basic mobs. The changer's click takes any mob as tg's untyped `user` does, so a ghost's changer
+moves it a level. Tests: core `MobHudButtonsTests` (seeds 19200-19202); server `FloorChangerGameplayTests` (seed 19203).
 
 ## Progress
 

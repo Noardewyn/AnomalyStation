@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: the human HUD's screen objects (M2 P3: the walk/run button and the health displays; M4a P2, D126: the hands, swap,
-// drop, the inventory toggle, the zone selector, resist, throw and the combat toggle; pulling, 2026-10-15: the pull button; gaps package G4: the memories button; gaps S1: the hunger display; the navigate and area creator buttons) and the locked slots (M4a P2); the
+// drop, the inventory toggle, the zone selector, resist, throw and the combat toggle; pulling, 2026-10-15: the pull button; gaps package G4: the memories button; gaps S1: the hunger display; the navigate and area creator buttons, the floor changer) and the locked slots (M4a P2); the
 // hotkey verb (toggle_hotkey_verbs). The slot datums of the file are generated (var-only).
 
 // tg: code/_onclick/hud/human.dm:1 (the [DmPath] is on hud.cs, hud.dm:401)
@@ -32,8 +32,7 @@ public partial class datum_hud_human : datum_hud
         await add_screen_object(typeof(atom_movable_screen_navigate), HUD_MOB_NAVIGATE_MENU, HUD_GROUP_STATIC, ui_style, ui_human_navigate);
         await add_screen_object(typeof(atom_movable_screen_area_creator), HUD_MOB_AREA_CREATOR, HUD_GROUP_STATIC, ui_style, ui_human_area);
         await add_screen_object(typeof(atom_movable_screen_combattoggle_flashy), HUD_MOB_INTENTS, HUD_GROUP_INFO, ui_style);
-        // The floor changer (:12): multi-z (after the core version)
-        Dm.Deferred("code/_onclick/hud/human.dm:12", "initialize_screen_objects: the floor changer button (multi-z, after the core version)");
+        await add_screen_object(typeof(atom_movable_screen_floor_changer_vertical), HUD_MOB_FLOOR_CHANGER, HUD_GROUP_STATIC, ui_style, ui_human_floor_changer);
         await add_screen_object(typeof(atom_movable_screen_mov_intent), HUD_MOB_MOVE_INTENT, HUD_GROUP_STATIC, ui_style);
         await add_screen_object(typeof(atom_movable_screen_drop), HUD_MOB_DROP, HUD_GROUP_STATIC, ui_style, ui_swaphand_position(mymob, 1));
         await add_screen_object(typeof(atom_movable_screen_human_toggle), HUD_HUMAN_TOGGLE_INVENTORY, HUD_GROUP_STATIC, ui_style);

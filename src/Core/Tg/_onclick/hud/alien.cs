@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps X5 (D333): the whole file, the adult alien's HUD (screen_alien.dmi: the hands, the plasma display, the queen sense, the
-// hunter's leap toggle). The floor changer stays out as on the human's HUD (its screen type is inert).
+// hunter's leap toggle).
 // The var block is generated (D111).
 
 // tg: code/_onclick/hud/alien.dm:1
@@ -29,7 +29,7 @@ public partial class datum_hud_alien : datum_hud
         @using.icon_state = "swap_2";
 
         await add_screen_object(typeof(atom_movable_screen_combattoggle_flashy), HUD_MOB_INTENTS, HUD_GROUP_INFO, ui_style);
-        Dm.Deferred("code/_onclick/hud/alien.dm:15", "initialize_screen_objects: the floor changer button (multi-z, its screen type inert, as the human's HUD)");
+        await add_screen_object(typeof(atom_movable_screen_floor_changer), HUD_MOB_FLOOR_CHANGER, HUD_GROUP_STATIC, ui_style, ui_alien_floor_change);
         await add_screen_object(typeof(atom_movable_screen_language_menu), HUD_MOB_LANGUAGE_MENU, HUD_GROUP_STATIC, ui_style, ui_alien_language_menu);
         await add_screen_object(typeof(atom_movable_screen_navigate), HUD_MOB_NAVIGATE_MENU, HUD_GROUP_STATIC, ui_style, ui_alien_navigate_menu);
         await add_screen_object(typeof(atom_movable_screen_zone_sel_alien), HUD_MOB_ZONE_SELECTOR);

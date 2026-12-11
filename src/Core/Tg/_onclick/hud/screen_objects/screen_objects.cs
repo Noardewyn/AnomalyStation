@@ -840,7 +840,8 @@ public partial class atom_movable_screen_floor_changer : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/screen_objects.dm:423
     public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
     {
-        var user = get_mob() as mob_living;
+        // tg declares user as /mob/living, but DM does not cast: a ghost's own changer (ghost.dm:15) passes it too.
+        var user = get_mob() as mob;
         if (!Dm.eq(usr, user))
             return null;
 

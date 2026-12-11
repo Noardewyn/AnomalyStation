@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (the ghosts, 2026-10-16, D151). The ghost's HUD has the Re-enter Corpse button and, since M10x slice C (D281),
-// the Orbit and Teleport buttons, since silicons SI6 (D326) the DNR and settings buttons, since gaps S4d (D327) the minigames button, since SI7 the spawners button; tg's other buttons (the language menu, the floor changer
+// the Orbit and Teleport buttons, since silicons SI6 (D326) the DNR and settings buttons, since gaps S4d (D327) the minigames button, since SI7 the spawners button; the floor changer too; tg's other buttons (the language menu
 // and the scanner and HUD boxes) are recorded deferred lines (docs/ai/specs/not-translated.md section 16).
 
 // tg: code/_onclick/hud/ghost.dm:2
@@ -29,8 +29,7 @@ public partial class datum_hud_ghost : datum_hud
         await add_screen_object(typeof(atom_movable_screen_ghost_settings), HUD_GHOST_SETTINGS); // silicons SI6 (D326): the ghost menu
         await add_screen_object(typeof(atom_movable_screen_ghost_minigames_menu), HUD_GHOST_MINIGAMES); // gaps S4d (D327): Mafia
         await add_screen_object(typeof(atom_movable_screen_language_menu), HUD_MOB_LANGUAGE_MENU, HUD_GROUP_STATIC, ui_style, ui_ghost_language_menu); // gaps L2
-        // tg: :15  add_screen_object(/atom/movable/screen/floor_changer/vertical, HUD_MOB_FLOOR_CHANGER, HUD_GROUP_STATIC, ui_style, ui_ghost_floor_changer)
-        Dm.Deferred("code/_onclick/hud/ghost.dm:15", "initialize_screen_objects: the floor changer button (multi-z, after the core version; as the human's HUD)");
+        await add_screen_object(typeof(atom_movable_screen_floor_changer_vertical), HUD_MOB_FLOOR_CHANGER, HUD_GROUP_STATIC, ui_style, ui_ghost_floor_changer);
 
         // tg: :17-19  var/list/hudboxes = valid_subtypesof(/atom/movable/screen/ghost/hudbox); for(var/i in 1 to length(hudboxes))
         //             add_screen_object(hudboxes[i], HUD_KEY_GHOST_HUDBOX(i), ui_loc = position_hudbox(i - 1))

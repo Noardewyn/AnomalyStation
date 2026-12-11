@@ -11,6 +11,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The Navigate key (and HUD button) lists the station's destinations and lays a shining path line to the one picked, as in tg.
 - Nuclear operatives see tg's blips on their minimap: the nuke, the disk, their team, their cyborgs, mechs and turrets, ladders and stairs.
+- Cyborgs, ghosts, aliens, guardians and basic mobs get tg's floor changer button; a basic mob's HUD gets its combat toggle and stamina display.
 - Chat pictures of ID cards, wallets and trading cards show the whole thing, the card's job icon and colours included, as in tg.
 - The round-end report shows each uplink purchase's picture, the loot panel draws a mob's whole look, and a chalk outline is only an outline.
 - A line spoken in a language you don't know shows that language's icon in front of the text over the speaker's head.

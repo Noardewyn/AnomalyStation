@@ -155,6 +155,19 @@ public partial class MapRenderer
         }
     }
 
+    // What stands in or lies on a carried model (a dragged tray's plant, a rolled bed's sheet) moves with it.
+    private void MoveStanding(StaticRecord record, Vector3 by)
+    {
+        if (by == Vector3.Zero)
+            return;
+        if (_standing.TryGetValue(record, out var nodes))
+            foreach (MeshInstance3D node in nodes)
+                node.Position += by;
+        foreach (var laid in _laidSheets.Values)
+            if (laid.Bed == record && GodotObject.IsInstanceValid(laid.Node))
+                laid.Node.Position += by;
+    }
+
     private void ClearStandingOverlays(StaticRecord record)
     {
         _sheetBoxes.Remove(record);

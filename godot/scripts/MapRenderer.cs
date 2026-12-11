@@ -2919,7 +2919,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 z = glide.Z;
             }
             Placed p = record.Placed;
+            Vector3 before = record.CarryOffset;
             record.CarryOffset = new Vector3(TileSpace.WorldX(x) - TileSpace.WorldX(p.X), TileSpace.WorldY(z) - TileSpace.WorldY(p.Z) + rise, TileSpace.WorldZ(y) - TileSpace.WorldZ(p.Y));
+            MoveStanding(record, record.CarryOffset - before); // a tray's plant, a bed's sheet: nodes of their own, placed where the model was
             for (int i = 0; i < record.Instances.Count && i < record.CarryBase.Count; i++)
             {
                 if (record.Hinged.Any(h => ReferenceEquals(h.Instance, record.Instances[i])) || record.Spinning.Any(h => ReferenceEquals(h.Instance, record.Instances[i])))

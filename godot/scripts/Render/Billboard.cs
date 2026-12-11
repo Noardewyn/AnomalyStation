@@ -407,7 +407,7 @@ public partial class Billboard : Node3D
             _zonedTexture = ImageTexture.CreateFromImage(image);
         else
             _zonedTexture.Update(image);
-        // a lost body part's area is see-through in the picture (its stripes and its 14 % fill): such a painted picture is drawn blended, as a
+        // a lost body part's area is see-through in the picture (its faint fill and its dashed outline): such a painted picture is drawn blended, as a
         // see-through picture is, since the opaque pass cuts the alpha below the scissor away
         _zonedMaterial ??= new ShaderMaterial();
         _zonedMaterial.Shader = blended ? GodotPicture.TranslucentShader : _plainMaterial.Shader;

@@ -40,11 +40,14 @@ public static class AnatomicalFocus
     /// <summary>The fill of the zone under the crosshair (section 20: 62 %).</summary>
     public const double HoveredOpacity = 0.62;
 
-    /// <summary>The fill of a lost body part's area between its stripes (section 20: 14 %).</summary>
-    public const double MissingOpacity = 0.14;
+    /// <summary>The fill of a lost body part's area: evenly faint in the zone's colour (section 20: about 35 %).</summary>
+    public const double MissingOpacity = 0.35;
 
-    /// <summary>The stripes of a lost area: a pixel is striped when (x + y) modulo <see cref="StripePeriod"/> is below <see cref="StripeWidth"/>.</summary>
-    public const int StripePeriod = 4, StripeWidth = 2;
+    /// <summary>
+    /// The dashes of a lost area's outline, on its edge pixels: a pixel is on the dash when (x + y) modulo <see cref="DashPeriod"/> is below
+    /// <see cref="DashOn"/>, so the dash is 2 pixels on and 1 off along a row or a column.
+    /// </summary>
+    public const int DashPeriod = 3, DashOn = 2;
 
     /// <summary>How far the focus reaches (section 20: 15 m).</summary>
     public const double ReachMetres = 15;
@@ -99,8 +102,9 @@ public static class AnatomicalFocus
     /// zone under the crosshair (<paramref name="hovered"/>) at <see cref="HoveredOpacity"/>; its pixels on the border with another zone or the
     /// outside are <see cref="Outline"/> instead. A pixel no body part covers, or a clear one, keeps its colour. Returns a new raster.
     /// <paramref name="missing"/> (optional, the same index) marks a lost body part's area: where the picture is see-through there, the pixel is
-    /// drawn in the zone's colour, solid on the stripes and at <see cref="MissingOpacity"/> between them; a lost area's border is outlined when its
-    /// zone is hovered. A pixel the picture draws over a lost area (clothes) gets its zone's ordinary fill.
+    /// drawn in the zone's colour at <see cref="MissingOpacity"/>, and an edge pixel of the area (a neighbour that is outside the picture or not
+    /// lost) is drawn solid on the dashes (<see cref="DashPeriod"/>), the outline, in the zone's colour, or <see cref="Outline"/> when the zone is
+    /// hovered. A pixel the picture draws over a lost area (clothes) gets its zone's ordinary fill.
     /// </summary>
     public static Raster Tint(Raster picture, AimZone[] zones, AimZone hovered, bool[] missing = null)
     {
@@ -120,18 +124,20 @@ public static class AnatomicalFocus
                 if (clear && !lost)
                     continue;
                 bool isHovered = zone == hovered;
-                if (isHovered && OnBorder(zones, width, height, x, y, zone))
-                {
-                    if (lost)
-                        SetPixel(pixels, at, Outline, 255);
-                    else
-                        Blend(pixels, at, Outline, 1);
-                    continue;
-                }
                 if (lost)
                 {
                     if (TryColourOf(zone, out FocusColour lostColour))
-                        SetPixel(pixels, at, lostColour, StripeAt(x, y) ? (byte)255 : (byte)Math.Round(255 * MissingOpacity));
+                    {
+                        if (IsLostEdge(missing, width, height, x, y) && (x + y) % DashPeriod < DashOn)
+                            SetPixel(pixels, at, isHovered ? Outline : lostColour, 255);
+                        else
+                            SetPixel(pixels, at, lostColour, (byte)Math.Round(255 * MissingOpacity));
+                    }
+                    continue;
+                }
+                if (isHovered && OnBorder(zones, width, height, x, y, zone))
+                {
+                    Blend(pixels, at, Outline, 1);
                     continue;
                 }
                 if (TryColourOf(zone, out FocusColour colour))
@@ -275,5 +281,16 @@ public static class AnatomicalFocus
     // A lost area's pixel: the colour and the alpha set outright (the picture has no colour there to blend with).
     private static void SetPixel(byte[] pixels, int at, FocusColour colour, byte alpha) => (pixels[at], pixels[at + 1], pixels[at + 2], pixels[at + 3]) = (colour.R, colour.G, colour.B, alpha);
 
-    private static bool StripeAt(int x, int y) => (x + y) % StripePeriod < StripeWidth;
+    // A lost pixel with a neighbour outside the picture or not lost: the area's edge, where its outline is drawn.
+    private static bool IsLostEdge(bool[] missing, int width, int height, int x, int y)
+    {
+        int[] dx = { -1, 1, 0, 0 }, dy = { 0, 0, -1, 1 };
+        for (int i = 0; i < 4; i++)
+        {
+            int nx = x + dx[i], ny = y + dy[i];
+            if (nx < 0 || ny < 0 || nx >= width || ny >= height || !missing[ny * width + nx])
+                return true;
+        }
+        return false;
+    }
 }

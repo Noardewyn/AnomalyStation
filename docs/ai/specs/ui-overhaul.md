@@ -2474,10 +2474,12 @@ still comes from where the player looks, as before.
   crosshair is filled at 62 % and outlined in cyan `#38D9F5` along its border with other zones and the outside.
   Pixels no body part covers (clothes, hair, held items) get nothing, as they are not hit.
 - **A missing limb:** the area DV1078 gives a lost limb (the body's zone map from the "UI playtest fixes" PR, on main)
-  is drawn where the picture is see-through: diagonal stripes in its zone's colour, solid, over the zone's 14 % fill
-  between them. This build's stripes are 2 pixels of every 4 along the diagonal: a lost limb is only 4 to 6 icon
-  pixels wide, so a longer period shows one stripe at most; the designer's mockup gave no period. Outlined in cyan on its border when it is the zone under the crosshair. Its tag reads the zone's name and
-  "MISSING" ("L ARM MISSING"). Where the picture draws over the area (clothes), the zone's ordinary fill goes over it.
+  is drawn where the picture is see-through: evenly faint (about 35 %) in its zone's colour over the whole area. Its
+  edge pixels (a neighbour outside the picture or not lost) carry a dashed outline in the same colour, dashed 2 pixels
+  on and 1 off, the dash being (x + y) mod 3 below 2. When it is the zone under the crosshair the dashes are cyan
+  instead and the fill stays the zone's. Its tag reads the zone's name and "MISSING" ("L ARM MISSING"). Where the
+  picture draws over the area (clothes), the zone's ordinary fill goes over it. The designer chose this look on
+  2026-12-11 after the playtest: stripes do not read on a 15-pixel arm.
 - **Tags:** one per zone present in the map, a dark pill (`rgba(14,18,22,0.85)`, 1 px border, 12 px semibold
   capitals: HEAD, EYES, MOUTH, CHEST, GROIN, L ARM, R ARM, L LEG, R LEG, left and right being the mob's own) in a
   column left or right of the mob's picture on screen, joined to the zone's centre by a thin line ending in a dot.

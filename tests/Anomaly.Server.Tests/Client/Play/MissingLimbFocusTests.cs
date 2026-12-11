@@ -6,38 +6,59 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>
-/// ui-overhaul.md section 20 ("A missing limb"): the area a lost body part leaves is drawn over the picture where the picture is see-through, with
-/// the zone's colour, solid on diagonal stripes and at 14 % between them; outlined in cyan on its border when its zone is under the crosshair; its
-/// tag reads the zone's name and "MISSING". Tested on the raster the focus paints (AnatomicalFocus.Tint), which is the texture the board shows.
+/// ui-overhaul.md section 20 ("A missing limb"): the area a lost body part leaves is drawn over the picture where the picture is see-through, evenly
+/// faint in the zone's colour (about 35 %); its edge pixels carry a dashed outline (2 on, 1 off) in the same colour, cyan when the zone is under the
+/// crosshair; its tag reads the zone's name and "MISSING". Tested on the raster the focus paints (AnatomicalFocus.Tint), which is the texture the board shows.
 /// </summary>
 public class MissingLimbFocusTests
 {
     private static readonly FocusColour ArmColour = new(0xFF, 0xA6, 0x2B); // the arms' fill (section 20)
     private static readonly FocusColour Cyan = new(0x38, 0xD9, 0xF5); // the outline
-    private const byte Gap = 36; // 14 % of 255, rounded
+    private const byte Faint = 89; // 35 % of 255, rounded
 
     [Fact]
-    public void A_lost_area_is_solid_on_its_diagonal_stripes_and_14_percent_between_them()
+    public void A_lost_area_is_evenly_faint_inside_and_dashed_solid_on_its_own_edge()
     {
         const int size = 6;
         Raster painted = AnatomicalFocus.Tint(Clear(size), Zones(size, AimZone.LeftArm), AimZone.None, Missing(size, lost: true));
-        for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                bool stripe = (x + y) % 4 < 2;
-                AssertPixel(painted, x, y, ArmColour, stripe ? (byte)255 : Gap);
-            }
-        // the stripes run diagonally: (x + y) mod 4 below 2 is solid, so row 0 is solid at columns 0 and 1 and 14 % at columns 2 and 3
-        AssertPixel(painted, 0, 0, ArmColour, 255);
-        AssertPixel(painted, 1, 0, ArmColour, 255);
-        AssertPixel(painted, 2, 0, ArmColour, Gap);
-        AssertPixel(painted, 3, 0, ArmColour, Gap);
-        AssertPixel(painted, 4, 0, ArmColour, 255);
-        AssertPixel(painted, 1, 1, ArmColour, Gap);
+
+        // the inside is faint in the zone's colour, whatever the dashes
+        AssertPixel(painted, 2, 2, ArmColour, Faint);
+        AssertPixel(painted, 3, 3, ArmColour, Faint);
+        AssertPixel(painted, 1, 4, ArmColour, Faint);
+
+        // the edge (the picture's border here): solid on the dashes, (x + y) mod 3 below 2, faint between them
+        AssertPixel(painted, 0, 0, ArmColour, 255); // 0 mod 3: on
+        AssertPixel(painted, 0, 1, ArmColour, 255); // 1 mod 3: on
+        AssertPixel(painted, 0, 2, ArmColour, Faint); // 2 mod 3: off
+        AssertPixel(painted, 5, 0, ArmColour, Faint); // 5 mod 3: off
+        AssertPixel(painted, 5, 1, ArmColour, 255); // 6 mod 3: on
     }
 
     [Fact]
-    public void A_drawn_pixel_of_a_lost_area_takes_its_zone_fill_and_a_see_through_one_takes_the_stripes()
+    public void A_lost_area_next_to_present_pixels_is_dashed_on_the_edge_only()
+    {
+        // a 5 x 5 picture: the lost area is its centre 3 x 3; the ring around it is the body's own chest, see-through and not lost
+        const int size = 5;
+        AimZone[] zones = Zones(size, AimZone.Chest);
+        bool[] missing = new bool[size * size];
+        for (int y = 1; y <= 3; y++)
+            for (int x = 1; x <= 3; x++)
+            {
+                zones[y * size + x] = AimZone.LeftArm;
+                missing[y * size + x] = true;
+            }
+        Raster painted = AnatomicalFocus.Tint(Clear(size), zones, AimZone.None, missing);
+
+        AssertPixel(painted, 2, 2, ArmColour, Faint); // the middle is inside the area: no edge, no dash
+        AssertPixel(painted, 1, 1, ArmColour, Faint); // an edge pixel: (1 + 1) mod 3 is 2, off
+        AssertPixel(painted, 2, 1, ArmColour, 255); // an edge pixel: (2 + 1) mod 3 is 0, on
+        AssertPixel(painted, 3, 2, ArmColour, Faint); // an edge pixel: (3 + 2) mod 3 is 2, off
+        AssertPixel(painted, 0, 0, new FocusColour(0, 0, 0), 0); // the chest's ring is clear and not lost: nothing is drawn outside the area
+    }
+
+    [Fact]
+    public void A_drawn_pixel_of_a_lost_area_takes_its_zone_fill_and_a_see_through_one_takes_the_faint_fill()
     {
         const int size = 6;
         Raster picture = Clear(size);
@@ -45,7 +66,7 @@ public class MissingLimbFocusTests
         Raster painted = AnatomicalFocus.Tint(picture, Zones(size, AimZone.LeftArm), AimZone.None, Missing(size, lost: true));
         // the ordinary zone fill over the drawn colour: 10 + (255 - 10) * 0.38, 20 + (166 - 20) * 0.38, 30 + (43 - 30) * 0.38, alpha kept
         AssertPixel(painted, 1, 1, new FocusColour(103, 75, 35), 255);
-        AssertPixel(painted, 2, 1, ArmColour, (2 + 1) % 4 < 2 ? (byte)255 : Gap);
+        AssertPixel(painted, 2, 2, ArmColour, Faint);
     }
 
     [Fact]
@@ -59,30 +80,26 @@ public class MissingLimbFocusTests
         missing[1] = true;
         Raster painted = AnatomicalFocus.Tint(picture, zones, AimZone.None, missing);
         AssertPixel(painted, 0, 0, new FocusColour(0, 0, 0), 0);
-        AssertPixel(painted, 1, 0, ArmColour, 255);
+        AssertPixel(painted, 1, 0, ArmColour, 255); // an edge pixel: 1 mod 3 is on
     }
 
     [Fact]
-    public void The_zone_under_the_crosshair_outlines_its_lost_area_in_cyan_on_the_border_only()
+    public void The_zone_under_the_crosshair_dashes_its_lost_edge_in_cyan_and_its_inside_stays_zone_coloured()
     {
         const int size = 5;
         AimZone[] zones = Zones(size, AimZone.LeftArm);
         bool[] missing = Missing(size, lost: true);
         Raster hovered = AnatomicalFocus.Tint(Clear(size), zones, AimZone.LeftArm, missing);
-        for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                bool border = x == 0 || y == 0 || x == size - 1 || y == size - 1;
-                if (border)
-                    AssertPixel(hovered, x, y, Cyan, 255);
-                else
-                    AssertPixel(hovered, x, y, ArmColour, (x + y) % 4 < 2 ? (byte)255 : Gap);
-            }
 
-        // not under the crosshair: no outline, the area is the same stripes and gaps as the others
+        AssertPixel(hovered, 0, 0, Cyan, 255); // an edge dash, on
+        AssertPixel(hovered, 1, 0, Cyan, 255); // an edge dash, on
+        AssertPixel(hovered, 0, 2, ArmColour, Faint); // an edge gap, off: the zone's faint fill, not cyan
+        AssertPixel(hovered, 2, 2, ArmColour, Faint); // the inside: the zone's faint fill, not cyan
+
+        // not under the crosshair: the same dashes in the zone's own colour
         Raster other = AnatomicalFocus.Tint(Clear(size), zones, AimZone.None, missing);
         AssertPixel(other, 0, 0, ArmColour, 255);
-        AssertPixel(other, 0, 2, ArmColour, Gap); // (0 + 2) mod 4 is 2: a gap
+        AssertPixel(other, 0, 2, ArmColour, Faint);
     }
 
     [Fact]

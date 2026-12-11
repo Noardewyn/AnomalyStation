@@ -727,3 +727,32 @@ public partial class datum_preference_toggle : datum_preference
         return Dm.eq(value, TRUE) || Dm.eq(value, FALSE) ? TRUE : FALSE;
     }
 }
+
+/// A string-based preference accepting arbitrary string values entered by the user, with a maximum length.
+// tg: code/modules/client/preferences/_preference.dm:574
+public partial class datum_preference_text : datum_preference
+{
+    // tg: code/modules/client/preferences/_preference.dm:584
+    public override object deserialize(object input = null, datum_preferences preferences = null)
+    {
+        return Dm.truthy(should_strip_html) ? STRIP_HTML_SIMPLE(input, maximum_value_length) : copytext(input, 1, maximum_value_length);
+    }
+
+    // tg: code/modules/client/preferences/_preference.dm:587
+    public override object create_default_value()
+    {
+        return "";
+    }
+
+    // tg: code/modules/client/preferences/_preference.dm:590
+    public override object is_valid(object value = null, datum_preferences preferences = null)
+    {
+        return istext(value) && Dm.length(value) < maximum_value_length ? TRUE : FALSE;
+    }
+
+    // tg: code/modules/client/preferences/_preference.dm:593
+    public override object compile_constant_data()
+    {
+        return Dm.list(Dm.kv("maximum_length", maximum_value_length));
+    }
+}

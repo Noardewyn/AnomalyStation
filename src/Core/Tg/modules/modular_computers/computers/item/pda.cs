@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // M9 slice E: the crew's PDA (pda.dm:1-353): its pen slot, its default apps, its overlays, its screentips and the client's ringtone.
 // Syndicate G3d (D316) added the hidden uplink's illiterate unlock, the clown virus disk's upload (pre_attack) and the rigged
-// messages' explosion (explode). Left out with a comment: the client's PDA preferences (update_pda_prefs: the preferences and
-// the achievements' themes, DV47; the job's ringtone is set). Syndicate N1: the nuclear operatives' PDA (its Fission360 radar program is
+// messages' explosion (explode). The client's PDA preferences (update_pda_prefs: the ringtone and the theme of the
+// character page, and the achievements' themes). Syndicate N1: the nuclear operatives' PDA (its Fission360 radar program is
 // installed but generated-only, docs/ai/specs/not-translated.md section 148). The contractor PDA is the antagonists' (generated-only); silicons SI2
 // (D326) added the silicons' built-in tablet (pda.dm:310-440). The var block is generated (D111) but for inserted_item, which holds a type path until Initialize
 // makes the pen (so the type's constructor and its list defaults are here too, the Hand mode).
@@ -337,8 +337,9 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
         if (owner_client == null)
             return;
 
-        // DEVIATION(DV47): the preferences are not translated: the client's ringtone (/datum/preference/text/pda_ringtone) and theme
-        // (/datum/preference/choiced/pda_theme) are their defaults, MESSENGER_RINGTONE_DEFAULT and no theme, so they change nothing
+        object new_ringtone = owner_client.prefs.read_preference(typeof(datum_preference_text_pda_ringtone));
+        if (Dm.truthy(new_ringtone) && !Dm.eq(new_ringtone, MESSENGER_RINGTONE_DEFAULT))
+            update_ringtone(new_ringtone);
 
         datum_computer_file_program_themeify theme_app = Dm.locate<datum_computer_file_program_themeify>(stored_files);
         if (theme_app != null)
@@ -351,6 +352,10 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
                     LAZYOR(ref theme_app.imported_themes, theme_name);
             }
         }
+
+        object new_theme = owner_client.prefs.read_preference(typeof(datum_preference_choiced_pda_theme));
+        if (Dm.truthy(new_theme))
+            device_theme = Dm.str(GLOB.pda_name_to_theme[new_theme]);
     }
 
     /// A simple proc to set the ringtone from a pda.

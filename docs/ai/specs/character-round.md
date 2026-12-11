@@ -99,7 +99,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A4 | Quirks: the system, the page, the neutral and positive quirks (done) | 9 | 1 d |
 | A5 | Quirks: the negative quirks and their preferences (done) | 12 | 1.5 d |
 | A6 | Personalities (done) | 9 | 0.5 d |
-| A7 | The loadout and the character page's last preferences | 1 | 1 d |
+| A7 | The loadout and the character page's last preferences (done) | 1 | 1 d |
 | A8 | Persistence between rounds (done) | 30 | 1.5 d |
 | A9 | The map rotation and the map vote (done) | 4 | 0.5 d |
 | A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
@@ -324,3 +324,19 @@ removed; s184, s188, s224, s280 stale; s154 rewritten to the glowing eyes (DV12)
 (A7). not-translated.md 315: nothing is left. No deviation. Tests: `PersonalityTests` (seeds 18490-18499), and the gameplay test
 `PersonalitiesGameplayTests` (a player clears the random personalities, picks Apathetic on the page, sees Sensitive refused, and
 starts the round with the dulled mood) (seed 18500).
+
+**A7 (done, 2026-12-11).** Ported: `code/modules/loadout/` whole (the item datum with its colour, name, reskin and layer
+buttons and the lipstick's style and colour, the eight categories with their 132 items, `equip_outfit_and_loadout` dressing the
+loadout over the job's outfit with tg's conflicts: an item that takes a slot the outfit fills moves the outfit's item to the bag, a
+species that needs its own outfit keeps it and gets the item in the bag, the clown keeps his shoes; the preference with its
+sanitizing, the menu's middleware), the `/datum/preference_middleware` base (the preferences datum makes the loadout's middleware
+and loops over it, tg's Destroy with it), the pinup poster's `Initialize`, the height and the PDA ringtone and theme preferences
+(the `/datum/preference/text` base; the PDA reads them), and the Loadout page (`loadout/*.tsx`: the search and the tabs, the item
+pictures from the constant data (DV44), the selected items with Clear All, the preview with Job Clothes and its arrows, the modify
+panel with the styles and the buttons, the Recolor button opening the GreyscaleModifyMenu) with the height, PDA theme and ringtone on
+the Character page. The preview's turns and Job Clothes, served by the preferences datum before, are the middleware's now (DV210's
+text updated; the Character page keeps its arrows and Job Clothes). Inventory: the s79 umbrella rewritten to the game preferences
+window (interface B5). not-translated.md 316: the savefile updater `quirk_loadout_migration.dm` and tg's unit-test-build check
+`reskinnable_atom.dm:150-158`, both never. No new deviation. Tests: `LoadoutTests` (seeds 18530-18541), and the gameplay test
+`LoadoutGameplayTests` (a player finds the beanie by the search, selects it on the page, opens its modify panel, and starts the
+round wearing it) (seed 18542).

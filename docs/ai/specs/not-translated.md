@@ -1165,7 +1165,7 @@ Not translated, each recorded at its site:
 |---|---|---|
 | the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
 | the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
-| the loadout and the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315) | after M10 | `_preference.cs`, `preferences.cs`, `loadout_helpers.cs`, `PreferencesMenu.cs` |
+| the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315; the Loadout page, the loadout and the height and PDA preferences with A7, section 316) | interface B5 | `_preference.cs`, `preferences.cs`, `PreferencesMenu.cs` |
 | the title screens of the config (SStitle; the default title is drawn) and the lobby's tracker music (`title1.mod`, not converted) | after M10 | `lobby_menu.cs`, the sound tool |
 
 ## 80. Shuttles (M10 slice G, D272, D273)
@@ -4912,6 +4912,24 @@ revert (`restart_vote.dm:61`), the Status tab's Next Map (`statpanel.dm:35`), th
 | `preferences/preferred_map.dm:3` | the preferred map's control: a game preference, on tg's game preferences page, which the port has not got (section 79); until then every player has the default, so a non-voter's vote goes to maps.txt's default map | the game preferences window | section 79's page | `modules/client/preferences/preferred_map.cs` |
 | `admin/verbs/maprotation.dm:24` | Change Map's custom map (an uploaded `.dmm` and its json): the port loads only converted maps, so the dev command offers the maps folder's maps | an admin's custom map | never (the map format, D108) | `src/Server/ServerHost.Round.cs` |
 | `game/world.dm:439` | the hub status's Next map: BYOND's hub entry, which the port has not got | never (BYOND's hub) | never | (none) |
+
+## 316. The loadout (group 3's A7, D381)
+
+Translated: `code/modules/loadout/` whole (the item datum with its colour, name, reskin and layer buttons, the eight categories and
+their 132 items, the helpers `equip_outfit_and_loadout` and `loadout_list_to_datums`, the preference `loadout_preference.dm` and the
+menu's middleware `loadout_menu.dm`), the `/datum/preference_middleware` base made live (the preferences datum makes the loadout's
+middleware and loops over it for the ui data, the static and constant data and the actions; the preview's turns and Job Clothes,
+served by the preferences datum before, are the middleware's now, DV210), the pinup poster's `Initialize` (a loadout item), the
+character preferences no other package took (the height `height.dm`, the PDA ringtone and theme `pda.dm` with the
+`/datum/preference/text` base, read by the PDA's `update_pda_prefs`), and the client's Loadout page (`loadout/*.tsx`: the search and
+the category tabs, the 96 px item pictures from the constant data (DV44) with their information icons beside the picture where tg
+lays them over its corner, the selected items, the preview with Job Clothes and its arrows, the modify panel with the styles and the
+buttons; the Recolor button opens the GreyscaleModifyMenu window) with the height, PDA theme and ringtone on the Character page. Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `loadout/migrations/quirk_loadout_migration.dm` | the savefile updater that moved the old quirks' items into the loadout: tg's savefile version updaters are not translated (a port savefile has no older version) | loading an old savefile | never (no older savefiles) | `client/preferences_savefile.cs` |
+| `datums/components/reskinnable_atom.dm:150-158` | the `#ifdef UNIT_TESTS` check that a reskinnable greyscale item has its configs (tg's own test build only) | a unit test build | never (tg's test build) | `datums/components/reskinnable_atom.cs` |
 
 ## 319. The creatures: the morph, the mega arachnid and the seedling (group 3's A10, D381)
 

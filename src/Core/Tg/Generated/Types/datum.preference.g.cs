@@ -597,9 +597,9 @@ public partial class datum_preference_choiced_glasses
     }
 }
 
-// tg: code/modules/client/preferences/height.dm:4
-[DmPath("/datum/preference/choiced/mob_height"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_mob_height : datum_preference_choiced
+// tg: code/modules/client/preferences/height.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/mob_height")]
+public partial class datum_preference_choiced_mob_height
 {
     public DmList height_to_actual; // tg: code/modules/client/preferences/height.dm:8
 
@@ -729,9 +729,9 @@ public partial class datum_preference_choiced_paraplegic
     }
 }
 
-// tg: code/modules/client/preferences/pda.dm:25
-[DmPath("/datum/preference/choiced/pda_theme"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_pda_theme : datum_preference_choiced
+// tg: code/modules/client/preferences/pda.dm:25 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/pda_theme")]
+public partial class datum_preference_choiced_pda_theme
 {
     // tg: code/modules/client/preferences/pda.dm:25
     public datum_preference_choiced_pda_theme()
@@ -2396,9 +2396,9 @@ public partial class datum_preference_toggle_typing_indicator : datum_preference
     }
 }
 
-// tg: code/modules/client/preferences/_preference.dm:575
-[DmPath("/datum/preference/text"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_text : datum_preference
+// tg: code/modules/client/preferences/_preference.dm:575 (the var block of a hand-written class)
+[DmPath("/datum/preference/text")]
+public partial class datum_preference_text
 {
     public float maximum_value_length = 256; // tg: code/modules/client/preferences/_preference.dm:578
     public float should_strip_html = 1; // tg: code/modules/client/preferences/_preference.dm:581
@@ -2410,9 +2410,9 @@ public partial class datum_preference_text : datum_preference
     }
 }
 
-// tg: code/modules/client/preferences/pda.dm:7
-[DmPath("/datum/preference/text/pda_ringtone"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_text_pda_ringtone : datum_preference_text
+// tg: code/modules/client/preferences/pda.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/preference/text/pda_ringtone")]
+public partial class datum_preference_text_pda_ringtone
 {
     // tg: code/modules/client/preferences/pda.dm:7
     public datum_preference_text_pda_ringtone()
@@ -2598,9 +2598,9 @@ public partial class datum_preference_name_hacker_alias
     }
 }
 
-// tg: code/modules/loadout/loadout_preference.dm:2
-[DmPath("/datum/preference/loadout"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_loadout : datum_preference
+// tg: code/modules/loadout/loadout_preference.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/loadout")]
+public partial class datum_preference_loadout
 {
     // tg: code/modules/loadout/loadout_preference.dm:2
     public datum_preference_loadout()

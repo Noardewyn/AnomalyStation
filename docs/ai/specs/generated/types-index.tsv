@@ -341,7 +341,7 @@ proc	/	cmp_item_vending_prices	code/__HELPERS/cmp.dm:226	a,b	yes	full	global
 proc	/	cmp_job_display_with_departments_asc	code/__HELPERS/cmp.dm:144	A,B	yes	full	global
 proc	/	cmp_list_len_asc	code/__HELPERS/cmp.dm:27	a,b	yes	full	global
 proc	/	cmp_list_len_dsc	code/__HELPERS/cmp.dm:30	a,b	yes	full	global
-proc	/	cmp_loadout_categories	code/modules/loadout/loadout_items.dm:20	A,B	no	-	global
+proc	/	cmp_loadout_categories	code/modules/loadout/loadout_items.dm:20	A,B	yes	full	global
 proc	/	cmp_mob_health	code/__HELPERS/cmp.dm:199	mob_a,mob_b	yes	full	global
 proc	/	cmp_mob_realname_dsc	code/__HELPERS/cmp.dm:159	A,B	yes	full	global
 proc	/	cmp_name_asc	code/__HELPERS/cmp.dm:33	a,b	yes	full	global
@@ -895,7 +895,7 @@ proc	/	init_keybindings	code/_globalvars/lists/keybindings.dm:2		yes	full	global
 proc	/	init_language_holder_prototypes	code/modules/language/_language_holder.dm:343		yes	full	global
 proc	/	init_language_prototypes	code/_globalvars/lists/languages.dm:14		yes	full	global
 proc	/	init_language_types_by_name	code/_globalvars/lists/languages.dm:26		yes	full	global
-proc	/	init_loadout_categories	code/modules/loadout/loadout_items.dm:12		no	-	global
+proc	/	init_loadout_categories	code/modules/loadout/loadout_items.dm:12		yes	full	global
 proc	/	init_main_girder_wall_recipes	code/_globalvars/lists/girder_wall_recipes.dm:5		yes	full	global
 proc	/	init_material_girder_wall_recipes	code/_globalvars/lists/girder_wall_recipes.dm:77		yes	full	global
 proc	/	init_nullrod_variants	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5		yes	full	global
@@ -1001,7 +1001,7 @@ proc	/	load_picture_from_disk	code/modules/photography/_pictures.dm:120	id	yes	f
 proc	/	load_poll_data	code/modules/admin/poll_management.dm:694		yes	full	global
 proc	/	load_strings_file	code/__HELPERS/_string_lists.dm:36	filepath,directory	yes	full	global
 proc	/	load_whitelist	code/modules/admin/whitelist.dm:5		no	-	global
-proc	/	loadout_list_to_datums	code/modules/loadout/loadout_helpers.dm:66	loadout_list	no	-	global
+proc	/	loadout_list_to_datums	code/modules/loadout/loadout_helpers.dm:66	loadout_list	yes	full	global
 proc	/	loc_name	code/__HELPERS/logging/_logging.dm:253	A	yes	full	global
 proc	/	log_access	code/__HELPERS/logging/game.dm:26	text,data	yes	full	global
 proc	/	log_admin	code/__HELPERS/logging/admin.dm:7	text,data	yes	full	global
@@ -2742,8 +2742,8 @@ proc	/datum/controller/global_vars	InitGloballibrary_table_modified	code/modules
 proc	/datum/controller/global_vars	InitGloballighting_sheets	code/modules/lighting/lighting_source.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstarlight_objects	code/modules/lighting/static_lighting_area.dm:6		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalstarlight_overlays	code/modules/lighting/static_lighting_area.dm:27		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalall_loadout_datums	code/modules/loadout/loadout_items.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalall_loadout_categories	code/modules/loadout/loadout_items.dm:8		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalall_loadout_datums	code/modules/loadout/loadout_items.dm:3		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalall_loadout_categories	code/modules/loadout/loadout_items.dm:8		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballobby_menus	code/modules/lobby_menu/lobby_menu.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballobby_background_transparent	code/modules/lobby_menu/lobby_menu.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballobby_title_asset_registered	code/modules/lobby_menu/lobby_menu.dm:5		yes	full	proc root
@@ -27889,11 +27889,11 @@ proc	/datum/preference/choiced/glasses	init_possible_values	code/modules/client/
 proc	/datum/preference/choiced/glasses	icon_for	code/modules/client/preferences/glasses.dm:13	value	yes	full	proc
 proc	/datum/preference/choiced/glasses	is_accessible	code/modules/client/preferences/glasses.dm:19	preferences	yes	full	proc
 proc	/datum/preference/choiced/glasses	apply_to_human	code/modules/client/preferences/glasses.dm:25	target,value,preferences	yes	full	proc
-type	/datum/preference/choiced/mob_height	/datum/preference/choiced	code/modules/client/preferences/height.dm:4	inert	datum_preference_choiced_mob_height	0	0
-proc	/datum/preference/choiced/mob_height	init_possible_values	code/modules/client/preferences/height.dm:17		no	-	proc
-proc	/datum/preference/choiced/mob_height	apply_to_human	code/modules/client/preferences/height.dm:20	target,value,preferences	no	-	proc
-proc	/datum/preference/choiced/mob_height	is_accessible	code/modules/client/preferences/height.dm:23	preferences	no	-	proc
-proc	/datum/preference/choiced/mob_height	create_default_value	code/modules/client/preferences/height.dm:32	preferences	no	-	proc
+type	/datum/preference/choiced/mob_height	/datum/preference/choiced	code/modules/client/preferences/height.dm:4	live	datum_preference_choiced_mob_height	1	0
+proc	/datum/preference/choiced/mob_height	init_possible_values	code/modules/client/preferences/height.dm:17		yes	full	proc
+proc	/datum/preference/choiced/mob_height	apply_to_human	code/modules/client/preferences/height.dm:20	target,value,preferences	yes	full	proc
+proc	/datum/preference/choiced/mob_height	is_accessible	code/modules/client/preferences/height.dm:23	preferences	yes	full	proc
+proc	/datum/preference/choiced/mob_height	create_default_value	code/modules/client/preferences/height.dm:32	preferences	yes	full	proc
 type	/datum/preference/choiced/hemiplegic	/datum/preference/choiced	code/modules/client/preferences/hemiplegic.dm:2	live	datum_preference_choiced_hemiplegic	1	0
 proc	/datum/preference/choiced/hemiplegic	init_possible_values	code/modules/client/preferences/hemiplegic.dm:7		yes	full	proc
 proc	/datum/preference/choiced/hemiplegic	is_accessible	code/modules/client/preferences/hemiplegic.dm:10	preferences	yes	full	proc
@@ -27932,10 +27932,10 @@ proc	/datum/preference/choiced/paraplegic	init_possible_values	code/modules/clie
 proc	/datum/preference/choiced/paraplegic	create_default_value	code/modules/client/preferences/paraplegic.dm:9		yes	full	proc
 proc	/datum/preference/choiced/paraplegic	is_accessible	code/modules/client/preferences/paraplegic.dm:12	preferences	yes	full	proc
 proc	/datum/preference/choiced/paraplegic	apply_to_human	code/modules/client/preferences/paraplegic.dm:19	target,value,preferences	yes	full	proc
-type	/datum/preference/choiced/pda_theme	/datum/preference/choiced	code/modules/client/preferences/pda.dm:25	inert	datum_preference_choiced_pda_theme	0	0
-proc	/datum/preference/choiced/pda_theme	init_possible_values	code/modules/client/preferences/pda.dm:30		no	-	proc
-proc	/datum/preference/choiced/pda_theme	create_default_value	code/modules/client/preferences/pda.dm:36		no	-	proc
-proc	/datum/preference/choiced/pda_theme	apply_to_human	code/modules/client/preferences/pda.dm:40	target,value,preferences	no	-	proc
+type	/datum/preference/choiced/pda_theme	/datum/preference/choiced	code/modules/client/preferences/pda.dm:25	live	datum_preference_choiced_pda_theme	1	0
+proc	/datum/preference/choiced/pda_theme	init_possible_values	code/modules/client/preferences/pda.dm:30		yes	full	proc
+proc	/datum/preference/choiced/pda_theme	create_default_value	code/modules/client/preferences/pda.dm:36		yes	full	proc
+proc	/datum/preference/choiced/pda_theme	apply_to_human	code/modules/client/preferences/pda.dm:40	target,value,preferences	yes	full	proc
 type	/datum/preference/choiced/phobia	/datum/preference/choiced	code/modules/client/preferences/phobia.dm:2	live	datum_preference_choiced_phobia	1	0
 proc	/datum/preference/choiced/phobia	init_possible_values	code/modules/client/preferences/phobia.dm:7		yes	full	proc
 proc	/datum/preference/choiced/phobia	is_accessible	code/modules/client/preferences/phobia.dm:10	preferences	yes	full	proc
@@ -28289,14 +28289,14 @@ proc	/datum/preference/toggle/cerulean_frills	has_relevant_feature	code/modules/
 proc	/datum/preference/toggle/cerulean_frills	apply_to_human	code/modules/client/preferences/species_features/cerulean.dm:26	target,value,preferences	yes	full	proc
 type	/datum/preference/toggle/typing_indicator	/datum/preference/toggle	code/modules/tgui_input/say_modal/typing.dm:32	inert	datum_preference_toggle_typing_indicator	0	0
 proc	/datum/preference/toggle/typing_indicator	apply_to_client	code/modules/tgui_input/say_modal/typing.dm:36	client,value	no	-	proc
-type	/datum/preference/text	/datum/preference	code/modules/client/preferences/_preference.dm:575	inert	datum_preference_text	0	0
-proc	/datum/preference/text	deserialize	code/modules/client/preferences/_preference.dm:584	input,preferences	no	-	proc
-proc	/datum/preference/text	create_default_value	code/modules/client/preferences/_preference.dm:587		no	-	proc
-proc	/datum/preference/text	is_valid	code/modules/client/preferences/_preference.dm:590	value,preferences	no	-	proc
-proc	/datum/preference/text	compile_constant_data	code/modules/client/preferences/_preference.dm:593		no	-	proc
-type	/datum/preference/text/pda_ringtone	/datum/preference/text	code/modules/client/preferences/pda.dm:7	inert	datum_preference_text_pda_ringtone	0	0
-proc	/datum/preference/text/pda_ringtone	create_default_value	code/modules/client/preferences/pda.dm:14		no	-	proc
-proc	/datum/preference/text/pda_ringtone	apply_to_human	code/modules/client/preferences/pda.dm:18	target,value,preferences	no	-	proc
+type	/datum/preference/text	/datum/preference	code/modules/client/preferences/_preference.dm:575	live	datum_preference_text	1	0
+proc	/datum/preference/text	deserialize	code/modules/client/preferences/_preference.dm:584	input,preferences	yes	full	proc
+proc	/datum/preference/text	create_default_value	code/modules/client/preferences/_preference.dm:587		yes	full	proc
+proc	/datum/preference/text	is_valid	code/modules/client/preferences/_preference.dm:590	value,preferences	yes	full	proc
+proc	/datum/preference/text	compile_constant_data	code/modules/client/preferences/_preference.dm:593		yes	full	proc
+type	/datum/preference/text/pda_ringtone	/datum/preference/text	code/modules/client/preferences/pda.dm:7	live	datum_preference_text_pda_ringtone	1	0
+proc	/datum/preference/text/pda_ringtone	create_default_value	code/modules/client/preferences/pda.dm:14		yes	full	proc
+proc	/datum/preference/text/pda_ringtone	apply_to_human	code/modules/client/preferences/pda.dm:18	target,value,preferences	yes	full	proc
 type	/datum/preference/name	/datum/preference	code/modules/client/preferences/names.dm:3	live	datum_preference_name	1	0
 proc	/datum/preference/name	included_in_randomization_flags	code/modules/client/preferences/middleware/random.dm:80	randomize_flags	yes	full	proc
 proc	/datum/preference/name	apply_to_human	code/modules/client/preferences/names.dm:21	target,value,preferences	yes	full	proc
@@ -28331,12 +28331,12 @@ proc	/datum/preference/name/hacker_alias	create_default_value	code/modules/clien
 proc	/datum/preference/name/hacker_alias	is_valid	code/modules/client/preferences/names.dm:196	value	yes	full	proc
 proc	/datum/preference/name/hacker_alias	deserialize	code/modules/client/preferences/names.dm:200	input,preferences	yes	full	proc
 proc	/datum/preference/name/hacker_alias	serialize	code/modules/client/preferences/names.dm:204	input	yes	full	proc
-type	/datum/preference/loadout	/datum/preference	code/modules/loadout/loadout_preference.dm:2	inert	datum_preference_loadout	0	0
-proc	/datum/preference/loadout	apply_to_human	code/modules/loadout/loadout_preference.dm:14	target,value,preferences	no	-	proc
-proc	/datum/preference/loadout	deserialize	code/modules/loadout/loadout_preference.dm:18	input,preferences	no	-	proc
-proc	/datum/preference/loadout	create_default_value	code/modules/loadout/loadout_preference.dm:22	preferences	no	-	proc
-proc	/datum/preference/loadout	is_valid	code/modules/loadout/loadout_preference.dm:25	value	no	-	proc
-proc	/datum/preference/loadout	sanitize_loadout_list	code/modules/loadout/loadout_preference.dm:34	passed_list,optional_loadout_owner	no	-	proc root
+type	/datum/preference/loadout	/datum/preference	code/modules/loadout/loadout_preference.dm:2	live	datum_preference_loadout	1	0
+proc	/datum/preference/loadout	apply_to_human	code/modules/loadout/loadout_preference.dm:14	target,value,preferences	yes	full	proc
+proc	/datum/preference/loadout	deserialize	code/modules/loadout/loadout_preference.dm:18	input,preferences	yes	full	proc
+proc	/datum/preference/loadout	create_default_value	code/modules/loadout/loadout_preference.dm:22	preferences	yes	full	proc
+proc	/datum/preference/loadout	is_valid	code/modules/loadout/loadout_preference.dm:25	value	yes	full	proc
+proc	/datum/preference/loadout	sanitize_loadout_list	code/modules/loadout/loadout_preference.dm:34	passed_list,optional_loadout_owner	yes	full	proc root
 type	/datum/proximity_monitor	/datum	code/datums/proximity_monitor/proximity_monitor.dm:3	live	datum_proximity_monitor	1	0
 proc	/datum/proximity_monitor	New	code/datums/proximity_monitor/proximity_monitor.dm:17	_host,range,_ignore_if_not_on_turf	yes	full	proc
 proc	/datum/proximity_monitor	set_host	code/datums/proximity_monitor/proximity_monitor.dm:22	new_host,new_receiver	yes	full	proc root
@@ -39932,7 +39932,7 @@ proc	/datum/persistent_client	set_mob	code/modules/client/persistent_client.dm:6
 proc	/datum/persistent_client	get_played_names	code/modules/client/persistent_client.dm:77		yes	full	proc root
 proc	/datum/persistent_client	full_byond_version	code/modules/client/persistent_client.dm:84		yes	full	proc root
 type	/datum/preferences	/datum	code/modules/client/preferences.dm:4	base	datum_preferences	1	0
-proc	/datum/preferences	Destroy	code/modules/client/preferences.dm:101	force	no	-	proc
+proc	/datum/preferences	Destroy	code/modules/client/preferences.dm:101	force	yes	full	proc
 proc	/datum/preferences	New	code/modules/client/preferences.dm:107	parent	yes	full	proc
 proc	/datum/preferences	ui_interact	code/modules/client/preferences.dm:148	user,ui	yes	full	proc
 proc	/datum/preferences	ui_state	code/modules/client/preferences.dm:166	user	yes	full	proc
@@ -40024,17 +40024,17 @@ type	/datum/prisoner_crime/other	/datum/prisoner_crime	code/modules/client/prefe
 type	/datum/prisoner_crime/ai_tampering	/datum/prisoner_crime	code/modules/client/preferences/prisoner_crime.dm:136	live	datum_prisoner_crime_ai_tampering	0	0
 type	/datum/prisoner_crime/tax_evasion	/datum/prisoner_crime	code/modules/client/preferences/prisoner_crime.dm:141	live	datum_prisoner_crime_tax_evasion	0	0
 type	/datum/prisoner_crime/cultist	/datum/prisoner_crime	code/modules/client/preferences/prisoner_crime.dm:146	live	datum_prisoner_crime_cultist	0	0
-type	/datum/preference_middleware	/datum	code/modules/client/preferences/middleware/_middleware.dm:4	inert	datum_preference_middleware	0	0
-proc	/datum/preference_middleware	New	code/modules/client/preferences/middleware/_middleware.dm:15	preferences	no	-	proc
-proc	/datum/preference_middleware	Destroy	code/modules/client/preferences/middleware/_middleware.dm:22		no	-	proc
-proc	/datum/preference_middleware	get_ui_data	code/modules/client/preferences/middleware/_middleware.dm:27	user	no	-	proc root
-proc	/datum/preference_middleware	get_ui_static_data	code/modules/client/preferences/middleware/_middleware.dm:31	user	no	-	proc root
-proc	/datum/preference_middleware	get_ui_assets	code/modules/client/preferences/middleware/_middleware.dm:35		no	-	proc root
-proc	/datum/preference_middleware	get_constant_data	code/modules/client/preferences/middleware/_middleware.dm:39		no	-	proc root
-proc	/datum/preference_middleware	get_character_preferences	code/modules/client/preferences/middleware/_middleware.dm:43	user	no	-	proc root
-proc	/datum/preference_middleware	pre_set_preference	code/modules/client/preferences/middleware/_middleware.dm:47	user,preference,value	no	-	proc root
-proc	/datum/preference_middleware	on_new_character	code/modules/client/preferences/middleware/_middleware.dm:51	user	no	-	proc root
-proc	/datum/preference_middleware	post_set_preference	code/modules/client/preferences/middleware/_middleware.dm:55	user,preference,value	no	-	proc root
+type	/datum/preference_middleware	/datum	code/modules/client/preferences/middleware/_middleware.dm:4	live	datum_preference_middleware	1	0
+proc	/datum/preference_middleware	New	code/modules/client/preferences/middleware/_middleware.dm:15	preferences	yes	full	proc
+proc	/datum/preference_middleware	Destroy	code/modules/client/preferences/middleware/_middleware.dm:22		yes	full	proc
+proc	/datum/preference_middleware	get_ui_data	code/modules/client/preferences/middleware/_middleware.dm:27	user	yes	full	proc root
+proc	/datum/preference_middleware	get_ui_static_data	code/modules/client/preferences/middleware/_middleware.dm:31	user	yes	full	proc root
+proc	/datum/preference_middleware	get_ui_assets	code/modules/client/preferences/middleware/_middleware.dm:35		yes	full	proc root
+proc	/datum/preference_middleware	get_constant_data	code/modules/client/preferences/middleware/_middleware.dm:39		yes	full	proc root
+proc	/datum/preference_middleware	get_character_preferences	code/modules/client/preferences/middleware/_middleware.dm:43	user	yes	full	proc root
+proc	/datum/preference_middleware	pre_set_preference	code/modules/client/preferences/middleware/_middleware.dm:47	user,preference,value	yes	full	proc root
+proc	/datum/preference_middleware	on_new_character	code/modules/client/preferences/middleware/_middleware.dm:51	user	yes	full	proc root
+proc	/datum/preference_middleware	post_set_preference	code/modules/client/preferences/middleware/_middleware.dm:55	user,preference,value	yes	full	proc root
 type	/datum/preference_middleware/antags	/datum/preference_middleware	code/modules/client/preferences/middleware/antags.dm:10	inert	datum_preference_middleware_antags	0	0
 proc	/datum/preference_middleware/antags	get_ui_static_data	code/modules/client/preferences/middleware/antags.dm:14	user	no	-	proc
 proc	/datum/preference_middleware/antags	get_ui_assets	code/modules/client/preferences/middleware/antags.dm:37		no	-	proc
@@ -40092,21 +40092,21 @@ type	/datum/preference_middleware/tts	/datum/preference_middleware	code/modules/
 proc	/datum/preference_middleware/tts	play_voice	code/modules/client/preferences/middleware/tts.dm:12	params,user	no	-	proc root
 proc	/datum/preference_middleware/tts	play_voice_robot	code/modules/client/preferences/middleware/tts.dm:27	params,user	no	-	proc root
 proc	/datum/preference_middleware/tts	play_blips	code/modules/client/preferences/middleware/tts.dm:42	params,user	no	-	proc root
-type	/datum/preference_middleware/loadout	/datum/preference_middleware	code/modules/loadout/loadout_menu.dm:2	inert	datum_preference_middleware_loadout	0	0
-proc	/datum/preference_middleware/loadout	Destroy	code/modules/loadout/loadout_menu.dm:13	force	no	-	proc
-proc	/datum/preference_middleware/loadout	action_select_item	code/modules/loadout/loadout_menu.dm:17	params,user	no	-	proc root
-proc	/datum/preference_middleware/loadout	action_clear_all	code/modules/loadout/loadout_menu.dm:31	params,user	no	-	proc root
-proc	/datum/preference_middleware/loadout	action_toggle_job_outfit	code/modules/loadout/loadout_menu.dm:36	params,user	no	-	proc root
-proc	/datum/preference_middleware/loadout	action_rotate_model_dir	code/modules/loadout/loadout_menu.dm:42	params,user	no	-	proc root
-proc	/datum/preference_middleware/loadout	action_pass_to_loadout_item	code/modules/loadout/loadout_menu.dm:50	params,user	no	-	proc root
-proc	/datum/preference_middleware/loadout	select_item	code/modules/loadout/loadout_menu.dm:65	selected_item	no	-	proc root
-proc	/datum/preference_middleware/loadout	deselect_item	code/modules/loadout/loadout_menu.dm:78	deselected_item	no	-	proc root
-proc	/datum/preference_middleware/loadout	register_greyscale_menu	code/modules/loadout/loadout_menu.dm:83	open_menu	no	-	proc root
-proc	/datum/preference_middleware/loadout	cleanup_greyscale_menu	code/modules/loadout/loadout_menu.dm:87		no	-	proc root
-proc	/datum/preference_middleware/loadout	force_close_greyscale_menu	code/modules/loadout/loadout_menu.dm:91		no	-	proc root
-proc	/datum/preference_middleware/loadout	get_ui_data	code/modules/loadout/loadout_menu.dm:94	user	no	-	proc
-proc	/datum/preference_middleware/loadout	get_ui_static_data	code/modules/loadout/loadout_menu.dm:99	user	no	-	proc
-proc	/datum/preference_middleware/loadout	get_constant_data	code/modules/loadout/loadout_menu.dm:104		no	-	proc
+type	/datum/preference_middleware/loadout	/datum/preference_middleware	code/modules/loadout/loadout_menu.dm:2	live	datum_preference_middleware_loadout	1	0
+proc	/datum/preference_middleware/loadout	Destroy	code/modules/loadout/loadout_menu.dm:13	force	yes	full	proc
+proc	/datum/preference_middleware/loadout	action_select_item	code/modules/loadout/loadout_menu.dm:17	params,user	yes	full	proc root
+proc	/datum/preference_middleware/loadout	action_clear_all	code/modules/loadout/loadout_menu.dm:31	params,user	yes	full	proc root
+proc	/datum/preference_middleware/loadout	action_toggle_job_outfit	code/modules/loadout/loadout_menu.dm:36	params,user	yes	full	proc root
+proc	/datum/preference_middleware/loadout	action_rotate_model_dir	code/modules/loadout/loadout_menu.dm:42	params,user	yes	full	proc root
+proc	/datum/preference_middleware/loadout	action_pass_to_loadout_item	code/modules/loadout/loadout_menu.dm:50	params,user	yes	full	proc root
+proc	/datum/preference_middleware/loadout	select_item	code/modules/loadout/loadout_menu.dm:65	selected_item	yes	full	proc root
+proc	/datum/preference_middleware/loadout	deselect_item	code/modules/loadout/loadout_menu.dm:78	deselected_item	yes	full	proc root
+proc	/datum/preference_middleware/loadout	register_greyscale_menu	code/modules/loadout/loadout_menu.dm:83	open_menu	yes	full	proc root
+proc	/datum/preference_middleware/loadout	cleanup_greyscale_menu	code/modules/loadout/loadout_menu.dm:87		yes	full	proc root
+proc	/datum/preference_middleware/loadout	force_close_greyscale_menu	code/modules/loadout/loadout_menu.dm:91		yes	full	proc root
+proc	/datum/preference_middleware/loadout	get_ui_data	code/modules/loadout/loadout_menu.dm:94	user	yes	full	proc
+proc	/datum/preference_middleware/loadout	get_ui_static_data	code/modules/loadout/loadout_menu.dm:99	user	yes	full	proc
+proc	/datum/preference_middleware/loadout	get_constant_data	code/modules/loadout/loadout_menu.dm:104		yes	full	proc
 type	/datum/mod_theme	/datum	code/modules/mod/mod_theme.dm:17	live	datum_mod_theme	1	0
 proc	/datum/mod_theme	set_up_parts	code/modules/mod/mod_theme.dm:107	mod,skin	yes	full	proc root
 proc	/datum/mod_theme	set_skin	code/modules/mod/mod_theme.dm:145	mod,skin	yes	full	proc root
@@ -43783,197 +43783,197 @@ proc	/datum/light_source	recalc_corner	code/modules/lighting/lighting_source.dm:
 proc	/datum/light_source	refresh_values	code/modules/lighting/lighting_source.dm:381		yes	full	proc root
 proc	/datum/light_source	impacted_corners	code/modules/lighting/lighting_source.dm:465		yes	full	proc root
 proc	/datum/light_source	update_corners	code/modules/lighting/lighting_source.dm:516		yes	full	proc root
-type	/datum/loadout_category	/datum	code/modules/loadout/loadout_categories.dm:8	inert	datum_loadout_category	0	0
-proc	/datum/loadout_category	New	code/modules/loadout/loadout_categories.dm:20		no	-	proc
-proc	/datum/loadout_category	Destroy	code/modules/loadout/loadout_categories.dm:28	force	no	-	proc
-proc	/datum/loadout_category	get_items	code/modules/loadout/loadout_categories.dm:37		no	-	proc root
-proc	/datum/loadout_category	items_to_ui_data	code/modules/loadout/loadout_categories.dm:53		no	-	proc root
-proc	/datum/loadout_category	handle_duplicate_entires	code/modules/loadout/loadout_categories.dm:75	manager,conflicting_item,added_item,all_loadout_items	no	-	proc root
-type	/datum/loadout_category/accessories	/datum/loadout_category	code/modules/loadout/categories/accessories.dm:3	inert	datum_loadout_category_accessories	0	0
-type	/datum/loadout_category/glasses	/datum/loadout_category	code/modules/loadout/categories/glasses.dm:3	inert	datum_loadout_category_glasses	0	0
-type	/datum/loadout_category/head	/datum/loadout_category	code/modules/loadout/categories/heads.dm:3	inert	datum_loadout_category_head	0	0
-type	/datum/loadout_category/inhands	/datum/loadout_category	code/modules/loadout/categories/inhands.dm:3	inert	datum_loadout_category_inhands	0	0
-type	/datum/loadout_category/neck	/datum/loadout_category	code/modules/loadout/categories/neck.dm:3	inert	datum_loadout_category_neck	0	0
-type	/datum/loadout_category/pocket	/datum/loadout_category	code/modules/loadout/categories/pocket.dm:3	inert	datum_loadout_category_pocket	0	0
-proc	/datum/loadout_category/pocket	New	code/modules/loadout/categories/pocket.dm:10		no	-	proc
-proc	/datum/loadout_category/pocket	handle_duplicate_entires	code/modules/loadout/categories/pocket.dm:14	manager,conflicting_item,added_item,all_loadout_items	no	-	proc
-type	/datum/loadout_category/shoes	/datum/loadout_category	code/modules/loadout/categories/shoes.dm:3	inert	datum_loadout_category_shoes	0	0
-type	/datum/loadout_category/suits	/datum/loadout_category	code/modules/loadout/categories/suits.dm:2	inert	datum_loadout_category_suits	0	0
-type	/datum/loadout_item	/datum	code/modules/loadout/loadout_items.dm:34	inert	datum_loadout_item	0	0
-proc	/datum/loadout_item	New	code/modules/loadout/loadout_items.dm:64	category	no	-	proc
-proc	/datum/loadout_item	Destroy	code/modules/loadout/loadout_items.dm:87	force	no	-	proc
-proc	/datum/loadout_item	is_greyscale_item	code/modules/loadout/loadout_items.dm:96		no	-	proc root
-proc	/datum/loadout_item	handle_loadout_action	code/modules/loadout/loadout_items.dm:110	manager,user,action,params	no	-	proc root
-proc	/datum/loadout_item	set_item_color	code/modules/loadout/loadout_items.dm:129	manager,user	no	-	proc root
-proc	/datum/loadout_item	set_slot_greyscale	code/modules/loadout/loadout_items.dm:159	manager,open_menu	no	-	proc root
-proc	/datum/loadout_item	set_name	code/modules/loadout/loadout_items.dm:176	manager,user	no	-	proc root
-proc	/datum/loadout_item	set_skin	code/modules/loadout/loadout_items.dm:201	manager,user,params	no	-	proc root
-proc	/datum/loadout_item	get_job_color	code/modules/loadout/loadout_items.dm:212	base_outfit	no	-	proc root
-proc	/datum/loadout_item	insert_path_into_outfit	code/modules/loadout/loadout_items.dm:241	outfit,equipper,visuals_only	no	-	proc root
-proc	/datum/loadout_item	on_equip_item	code/modules/loadout/loadout_items.dm:259	equipped_item,item_details,equipper,outfit,visuals_only	no	-	proc root
-proc	/datum/loadout_item	to_ui_data	code/modules/loadout/loadout_items.dm:301		no	-	proc root
-proc	/datum/loadout_item	is_disabled	code/modules/loadout/loadout_items.dm:326		no	-	proc root
-proc	/datum/loadout_item	is_equippable	code/modules/loadout/loadout_items.dm:332	equipper,item_details	no	-	proc root
-proc	/datum/loadout_item	get_item_information	code/modules/loadout/loadout_items.dm:339		no	-	proc root
-proc	/datum/loadout_item	get_ui_buttons	code/modules/loadout/loadout_items.dm:368		no	-	proc root
-proc	/datum/loadout_item	get_reskin_options	code/modules/loadout/loadout_items.dm:394		no	-	proc root
-proc	/datum/loadout_item	default_one_color_job_palette	code/modules/loadout/loadout_items.dm:418		no	-	proc root
-type	/datum/loadout_item/accessory	/datum/loadout_item	code/modules/loadout/categories/accessories.dm:9	inert	datum_loadout_item_accessory	0	0
-proc	/datum/loadout_item/accessory	New	code/modules/loadout/categories/accessories.dm:13		no	-	proc
-proc	/datum/loadout_item/accessory	get_ui_buttons	code/modules/loadout/categories/accessories.dm:18		no	-	proc
-proc	/datum/loadout_item/accessory	handle_loadout_action	code/modules/loadout/categories/accessories.dm:32	manager,user,action,params	no	-	proc
-proc	/datum/loadout_item/accessory	set_accessory_layer	code/modules/loadout/categories/accessories.dm:38	manager,user	no	-	proc root
-proc	/datum/loadout_item/accessory	insert_path_into_outfit	code/modules/loadout/categories/accessories.dm:53	outfit,equipper,visuals_only	no	-	proc
-proc	/datum/loadout_item/accessory	on_equip_item	code/modules/loadout/categories/accessories.dm:58	equipped_item,item_details,equipper,outfit,visuals_only	no	-	proc
-type	/datum/loadout_item/accessory/maid_apron	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:67	inert	datum_loadout_item_accessory_maid_apron	0	0
-type	/datum/loadout_item/accessory/waistcoat	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:71	inert	datum_loadout_item_accessory_waistcoat	0	0
-type	/datum/loadout_item/accessory/sweatervest	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:75	inert	datum_loadout_item_accessory_sweatervest	0	0
-type	/datum/loadout_item/accessory/pocket_protector	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:79	inert	datum_loadout_item_accessory_pocket_protector	0	0
-type	/datum/loadout_item/accessory/full_pocket_protector	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:83	inert	datum_loadout_item_accessory_full_pocket_protector	0	0
-type	/datum/loadout_item/accessory/pride	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:87	inert	datum_loadout_item_accessory_pride	0	0
-type	/datum/loadout_item/glasses	/datum/loadout_item	code/modules/loadout/categories/glasses.dm:9	inert	datum_loadout_item_glasses	0	0
-proc	/datum/loadout_item/glasses	insert_path_into_outfit	code/modules/loadout/categories/glasses.dm:11	outfit,equipper,visuals_only	no	-	proc
-type	/datum/loadout_item/glasses/regular	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:17	inert	datum_loadout_item_glasses_regular	0	0
-type	/datum/loadout_item/glasses/circle_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:21	inert	datum_loadout_item_glasses_circle_glasses	0	0
-type	/datum/loadout_item/glasses/hipster_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:25	inert	datum_loadout_item_glasses_hipster_glasses	0	0
-type	/datum/loadout_item/glasses/jamjar_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:29	inert	datum_loadout_item_glasses_jamjar_glasses	0	0
-type	/datum/loadout_item/glasses/black_blindfold	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:33	inert	datum_loadout_item_glasses_black_blindfold	0	0
-type	/datum/loadout_item/glasses/cold_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:37	inert	datum_loadout_item_glasses_cold_glasses	0	0
-type	/datum/loadout_item/glasses/heat_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:41	inert	datum_loadout_item_glasses_heat_glasses	0	0
-type	/datum/loadout_item/glasses/orange_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:45	inert	datum_loadout_item_glasses_orange_glasses	0	0
-type	/datum/loadout_item/glasses/red_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:49	inert	datum_loadout_item_glasses_red_glasses	0	0
-type	/datum/loadout_item/glasses/eyepatch	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:53	inert	datum_loadout_item_glasses_eyepatch	0	0
-type	/datum/loadout_item/glasses/eyepatch/medical	/datum/loadout_item/glasses/eyepatch	code/modules/loadout/categories/glasses.dm:57	inert	datum_loadout_item_glasses_eyepatch_medical	0	0
-type	/datum/loadout_item/glasses/kim	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:61	inert	datum_loadout_item_glasses_kim	0	0
-type	/datum/loadout_item/glasses/monocle	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:65	inert	datum_loadout_item_glasses_monocle	0	0
-type	/datum/loadout_item/head	/datum/loadout_item	code/modules/loadout/categories/heads.dm:9	inert	datum_loadout_item_head	0	0
-proc	/datum/loadout_item/head	insert_path_into_outfit	code/modules/loadout/categories/heads.dm:11	outfit,equipper,visuals_only	no	-	proc
-type	/datum/loadout_item/head/beanie	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:20	inert	datum_loadout_item_head_beanie	0	0
-type	/datum/loadout_item/head/fancy_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:24	inert	datum_loadout_item_head_fancy_cap	0	0
-type	/datum/loadout_item/head/red_beret	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:28	inert	datum_loadout_item_head_red_beret	0	0
-type	/datum/loadout_item/head/black_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:32	inert	datum_loadout_item_head_black_cap	0	0
-type	/datum/loadout_item/head/blue_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:36	inert	datum_loadout_item_head_blue_cap	0	0
-type	/datum/loadout_item/head/delinquent_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:40	inert	datum_loadout_item_head_delinquent_cap	0	0
-type	/datum/loadout_item/head/green_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:44	inert	datum_loadout_item_head_green_cap	0	0
-type	/datum/loadout_item/head/grey_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:48	inert	datum_loadout_item_head_grey_cap	0	0
-type	/datum/loadout_item/head/orange_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:52	inert	datum_loadout_item_head_orange_cap	0	0
-type	/datum/loadout_item/head/purple_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:56	inert	datum_loadout_item_head_purple_cap	0	0
-type	/datum/loadout_item/head/rainbow_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:60	inert	datum_loadout_item_head_rainbow_cap	0	0
-type	/datum/loadout_item/head/red_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:64	inert	datum_loadout_item_head_red_cap	0	0
-type	/datum/loadout_item/head/white_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:68	inert	datum_loadout_item_head_white_cap	0	0
-type	/datum/loadout_item/head/yellow_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:72	inert	datum_loadout_item_head_yellow_cap	0	0
-type	/datum/loadout_item/head/flatcap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:76	inert	datum_loadout_item_head_flatcap	0	0
-type	/datum/loadout_item/head/beige_fedora	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:80	inert	datum_loadout_item_head_beige_fedora	0	0
-type	/datum/loadout_item/head/black_fedora	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:84	inert	datum_loadout_item_head_black_fedora	0	0
-type	/datum/loadout_item/head/white_fedora	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:88	inert	datum_loadout_item_head_white_fedora	0	0
-type	/datum/loadout_item/head/mail_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:92	inert	datum_loadout_item_head_mail_cap	0	0
-type	/datum/loadout_item/head/kitty_ears	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:96	inert	datum_loadout_item_head_kitty_ears	0	0
-type	/datum/loadout_item/head/rabbit_ears	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:100	inert	datum_loadout_item_head_rabbit_ears	0	0
-type	/datum/loadout_item/head/bandana	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:104	inert	datum_loadout_item_head_bandana	0	0
-type	/datum/loadout_item/head/rastafarian	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:108	inert	datum_loadout_item_head_rastafarian	0	0
-type	/datum/loadout_item/head/top_hat	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:112	inert	datum_loadout_item_head_top_hat	0	0
-type	/datum/loadout_item/head/bowler_hat	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:116	inert	datum_loadout_item_head_bowler_hat	0	0
-type	/datum/loadout_item/head/bear_pelt	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:120	inert	datum_loadout_item_head_bear_pelt	0	0
-type	/datum/loadout_item/head/ushanka	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:124	inert	datum_loadout_item_head_ushanka	0	0
-type	/datum/loadout_item/head/plague_doctor	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:128	inert	datum_loadout_item_head_plague_doctor	0	0
-type	/datum/loadout_item/head/rose	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:132	inert	datum_loadout_item_head_rose	0	0
-type	/datum/loadout_item/head/sunflower	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:136	inert	datum_loadout_item_head_sunflower	0	0
-type	/datum/loadout_item/head/poppy	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:140	inert	datum_loadout_item_head_poppy	0	0
-type	/datum/loadout_item/head/lily	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:144	inert	datum_loadout_item_head_lily	0	0
-type	/datum/loadout_item/head/geranium	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:148	inert	datum_loadout_item_head_geranium	0	0
-type	/datum/loadout_item/head/harebell	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:152	inert	datum_loadout_item_head_harebell	0	0
-type	/datum/loadout_item/head/wig	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:156	inert	datum_loadout_item_head_wig	0	0
-type	/datum/loadout_item/head/santa	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:160	inert	datum_loadout_item_head_santa	0	0
-type	/datum/loadout_item/inhand	/datum/loadout_item	code/modules/loadout/categories/inhands.dm:9	inert	datum_loadout_item_inhand	0	0
-proc	/datum/loadout_item/inhand	insert_path_into_outfit	code/modules/loadout/categories/inhands.dm:11	outfit,equipper,visuals_only	no	-	proc
-type	/datum/loadout_item/inhand/cane	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:20	inert	datum_loadout_item_inhand_cane	0	0
-type	/datum/loadout_item/inhand/cane_white	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:24	inert	datum_loadout_item_inhand_cane_white	0	0
-type	/datum/loadout_item/inhand/briefcase	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:28	inert	datum_loadout_item_inhand_briefcase	0	0
-type	/datum/loadout_item/inhand/briefcase_secure	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:32	inert	datum_loadout_item_inhand_briefcase_secure	0	0
-type	/datum/loadout_item/neck	/datum/loadout_item	code/modules/loadout/categories/neck.dm:9	inert	datum_loadout_item_neck	0	0
-proc	/datum/loadout_item/neck	insert_path_into_outfit	code/modules/loadout/categories/neck.dm:11	outfit,equipper,visuals_only	no	-	proc
-type	/datum/loadout_item/neck/scarf_greyscale	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:15	inert	datum_loadout_item_neck_scarf_greyscale	0	0
-type	/datum/loadout_item/neck/greyscale_large	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:19	inert	datum_loadout_item_neck_greyscale_large	0	0
-type	/datum/loadout_item/neck/greyscale_larger	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:23	inert	datum_loadout_item_neck_greyscale_larger	0	0
-type	/datum/loadout_item/neck/necktie	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:27	inert	datum_loadout_item_neck_necktie	0	0
-type	/datum/loadout_item/neck/necktie_disco	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:31	inert	datum_loadout_item_neck_necktie_disco	0	0
-type	/datum/loadout_item/neck/necktie_loose	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:35	inert	datum_loadout_item_neck_necktie_loose	0	0
-type	/datum/loadout_item/neck/bowtie	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:39	inert	datum_loadout_item_neck_bowtie	0	0
-type	/datum/loadout_item/pocket_items	/datum/loadout_item	code/modules/loadout/categories/pocket.dm:31	inert	datum_loadout_item_pocket_items	0	0
-proc	/datum/loadout_item/pocket_items	on_equip_item	code/modules/loadout/categories/pocket.dm:33	equipped_item,item_details,equipper,outfit,visuals_only	no	-	proc
-type	/datum/loadout_item/pocket_items/plush	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:42	inert	datum_loadout_item_pocket_items_plush	0	0
-type	/datum/loadout_item/pocket_items/plush/bee	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:47	inert	datum_loadout_item_pocket_items_plush_bee	0	0
-type	/datum/loadout_item/pocket_items/plush/carp	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:51	inert	datum_loadout_item_pocket_items_plush_carp	0	0
-type	/datum/loadout_item/pocket_items/plush/lizard_greyscale	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:55	inert	datum_loadout_item_pocket_items_plush_lizard_greyscale	0	0
-type	/datum/loadout_item/pocket_items/plush/lizard_random	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:59	inert	datum_loadout_item_pocket_items_plush_lizard_random	0	0
-type	/datum/loadout_item/pocket_items/plush/moth	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:66	inert	datum_loadout_item_pocket_items_plush_moth	0	0
-type	/datum/loadout_item/pocket_items/plush/nukie	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:70	inert	datum_loadout_item_pocket_items_plush_nukie	0	0
-type	/datum/loadout_item/pocket_items/plush/peacekeeper	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:74	inert	datum_loadout_item_pocket_items_plush_peacekeeper	0	0
-type	/datum/loadout_item/pocket_items/plush/plasmaman	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:78	inert	datum_loadout_item_pocket_items_plush_plasmaman	0	0
-type	/datum/loadout_item/pocket_items/plush/human	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:82	inert	datum_loadout_item_pocket_items_plush_human	0	0
-type	/datum/loadout_item/pocket_items/plush/rouny	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:86	inert	datum_loadout_item_pocket_items_plush_rouny	0	0
-type	/datum/loadout_item/pocket_items/plush/snake	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:90	inert	datum_loadout_item_pocket_items_plush_snake	0	0
-type	/datum/loadout_item/pocket_items/plush/horse	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:94	inert	datum_loadout_item_pocket_items_plush_horse	0	0
-type	/datum/loadout_item/pocket_items/dice	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:98	inert	datum_loadout_item_pocket_items_dice	0	0
-type	/datum/loadout_item/pocket_items/dice/dice_bag	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:102	inert	datum_loadout_item_pocket_items_dice_dice_bag	0	0
-type	/datum/loadout_item/pocket_items/dice/d1	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:106	inert	datum_loadout_item_pocket_items_dice_d1	0	0
-type	/datum/loadout_item/pocket_items/dice/d2	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:110	inert	datum_loadout_item_pocket_items_dice_d2	0	0
-type	/datum/loadout_item/pocket_items/dice/d4	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:114	inert	datum_loadout_item_pocket_items_dice_d4	0	0
-type	/datum/loadout_item/pocket_items/dice/d6	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:118	inert	datum_loadout_item_pocket_items_dice_d6	0	0
-type	/datum/loadout_item/pocket_items/dice/d6_ebony	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:122	inert	datum_loadout_item_pocket_items_dice_d6_ebony	0	0
-type	/datum/loadout_item/pocket_items/dice/d6_space	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:126	inert	datum_loadout_item_pocket_items_dice_d6_space	0	0
-type	/datum/loadout_item/pocket_items/dice/d8	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:130	inert	datum_loadout_item_pocket_items_dice_d8	0	0
-type	/datum/loadout_item/pocket_items/dice/d10	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:134	inert	datum_loadout_item_pocket_items_dice_d10	0	0
-type	/datum/loadout_item/pocket_items/dice/d12	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:138	inert	datum_loadout_item_pocket_items_dice_d12	0	0
-type	/datum/loadout_item/pocket_items/dice/d20	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:142	inert	datum_loadout_item_pocket_items_dice_d20	0	0
-type	/datum/loadout_item/pocket_items/dice/d100	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:146	inert	datum_loadout_item_pocket_items_dice_d100	0	0
-type	/datum/loadout_item/pocket_items/dice/d00	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:150	inert	datum_loadout_item_pocket_items_dice_d00	0	0
-type	/datum/loadout_item/pocket_items/card_binder	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:154	inert	datum_loadout_item_pocket_items_card_binder	0	0
-type	/datum/loadout_item/pocket_items/card_deck	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:158	inert	datum_loadout_item_pocket_items_card_deck	0	0
-type	/datum/loadout_item/pocket_items/kotahi_deck	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:162	inert	datum_loadout_item_pocket_items_kotahi_deck	0	0
-type	/datum/loadout_item/pocket_items/wizoff_deck	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:166	inert	datum_loadout_item_pocket_items_wizoff_deck	0	0
-type	/datum/loadout_item/pocket_items/lipstick	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:170	inert	datum_loadout_item_pocket_items_lipstick	0	0
-proc	/datum/loadout_item/pocket_items/lipstick	get_item_information	code/modules/loadout/categories/pocket.dm:173		no	-	proc
-proc	/datum/loadout_item/pocket_items/lipstick	on_equip_item	code/modules/loadout/categories/pocket.dm:177	equipped_item,item_details,equipper,outfit,visuals_only	no	-	proc
-proc	/datum/loadout_item/pocket_items/lipstick	style_to_style	code/modules/loadout/categories/pocket.dm:189	style	no	-	proc root
-proc	/datum/loadout_item/pocket_items/lipstick	get_ui_buttons	code/modules/loadout/categories/pocket.dm:197		no	-	proc
-proc	/datum/loadout_item/pocket_items/lipstick	handle_loadout_action	code/modules/loadout/categories/pocket.dm:214	manager,user,action,params	no	-	proc
-type	/datum/loadout_item/pocket_items/lighter	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:239	inert	datum_loadout_item_pocket_items_lighter	0	0
-type	/datum/loadout_item/pocket_items/flask	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:243	inert	datum_loadout_item_pocket_items_flask	0	0
-type	/datum/loadout_item/pocket_items/clipboard	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:247	inert	datum_loadout_item_pocket_items_clipboard	0	0
-type	/datum/loadout_item/pocket_items/dye	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:251	inert	datum_loadout_item_pocket_items_dye	0	0
-type	/datum/loadout_item/pocket_items/poster	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:255	inert	datum_loadout_item_pocket_items_poster	0	0
-type	/datum/loadout_item/pocket_items/poster_pinup	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:259	inert	datum_loadout_item_pocket_items_poster_pinup	0	0
-type	/datum/loadout_item/pocket_items/holodisk	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:263	inert	datum_loadout_item_pocket_items_holodisk	0	0
-type	/datum/loadout_item/pocket_items/mug_nt	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:267	inert	datum_loadout_item_pocket_items_mug_nt	0	0
-type	/datum/loadout_item/pocket_items/britcup	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:271	inert	datum_loadout_item_pocket_items_britcup	0	0
-type	/datum/loadout_item/pocket_items/wallet	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:276	inert	datum_loadout_item_pocket_items_wallet	0	0
-proc	/datum/loadout_item/pocket_items/wallet	insert_path_into_outfit	code/modules/loadout/categories/pocket.dm:279	outfit,equipper,visuals_only	no	-	proc
-proc	/datum/loadout_item/pocket_items/wallet	on_equip_item	code/modules/loadout/categories/pocket.dm:282	equipped_item,item_details,equipper,outfit,visuals_only	no	-	proc
-proc	/datum/loadout_item/pocket_items/wallet	apply_after_setup	code/modules/loadout/categories/pocket.dm:288	source	no	-	proc root
-proc	/datum/loadout_item/pocket_items/wallet	equip_wallet	code/modules/loadout/categories/pocket.dm:293	equipper	no	-	proc root
-type	/datum/loadout_item/pocket_items/borg_me_dogtag	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:319	inert	datum_loadout_item_pocket_items_borg_me_dogtag	0	0
-proc	/datum/loadout_item/pocket_items/borg_me_dogtag	on_equip_item	code/modules/loadout/categories/pocket.dm:321	equipped_item,item_details,equipper,outfit,visuals_only	no	-	proc
-proc	/datum/loadout_item/pocket_items/borg_me_dogtag	apply_after_setup	code/modules/loadout/categories/pocket.dm:327	source	no	-	proc root
-type	/datum/loadout_item/pocket_items/candles	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:335	inert	datum_loadout_item_pocket_items_candles	0	0
-type	/datum/loadout_item/shoes	/datum/loadout_item	code/modules/loadout/categories/shoes.dm:9	inert	datum_loadout_item_shoes	0	0
-proc	/datum/loadout_item/shoes	insert_path_into_outfit	code/modules/loadout/categories/shoes.dm:11	outfit,equipper,visuals_only	no	-	proc
-type	/datum/loadout_item/shoes/sneakers	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:19	inert	datum_loadout_item_shoes_sneakers	0	0
-type	/datum/loadout_item/shoes/sandals_laced	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:23	inert	datum_loadout_item_shoes_sandals_laced	0	0
-type	/datum/loadout_item/shoes/sandals_laced_black	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:27	inert	datum_loadout_item_shoes_sandals_laced_black	0	0
-type	/datum/loadout_item/shoes/laceup	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:31	inert	datum_loadout_item_shoes_laceup	0	0
-type	/datum/loadout_item/shoes/cowboy_brown	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:35	inert	datum_loadout_item_shoes_cowboy_brown	0	0
-type	/datum/loadout_item/shoes/cowboy_white	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:39	inert	datum_loadout_item_shoes_cowboy_white	0	0
-type	/datum/loadout_item/shoes/cowboy_black	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:43	inert	datum_loadout_item_shoes_cowboy_black	0	0
-type	/datum/loadout_item/shoes/glow_shoes	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:47	inert	datum_loadout_item_shoes_glow_shoes	0	0
-type	/datum/loadout_item/shoes/jackboots	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:51	inert	datum_loadout_item_shoes_jackboots	0	0
-type	/datum/loadout_item/suit	/datum/loadout_item	code/modules/loadout/categories/suits.dm:8	inert	datum_loadout_item_suit	0	0
-proc	/datum/loadout_item/suit	insert_path_into_outfit	code/modules/loadout/categories/suits.dm:10	outfit,equipper,visuals_only	no	-	proc
-type	/datum/loadout_item/suit/overall	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:31	inert	datum_loadout_item_suit_overall	0	0
-type	/datum/loadout_item/suit/hoodie_pullover	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:45	inert	datum_loadout_item_suit_hoodie_pullover	0	0
-type	/datum/loadout_item/suit/hoodie_zipup	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:49	inert	datum_loadout_item_suit_hoodie_zipup	0	0
-type	/datum/loadout_item/suit/wintercoat	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:53	inert	datum_loadout_item_suit_wintercoat	0	0
-proc	/datum/loadout_item/suit/wintercoat	insert_path_into_outfit	code/modules/loadout/categories/suits.dm:56	outfit,equipper,visuals_only	no	-	proc
+type	/datum/loadout_category	/datum	code/modules/loadout/loadout_categories.dm:8	live	datum_loadout_category	1	0
+proc	/datum/loadout_category	New	code/modules/loadout/loadout_categories.dm:20		yes	full	proc
+proc	/datum/loadout_category	Destroy	code/modules/loadout/loadout_categories.dm:28	force	yes	full	proc
+proc	/datum/loadout_category	get_items	code/modules/loadout/loadout_categories.dm:37		yes	full	proc root
+proc	/datum/loadout_category	items_to_ui_data	code/modules/loadout/loadout_categories.dm:53		yes	full	proc root
+proc	/datum/loadout_category	handle_duplicate_entires	code/modules/loadout/loadout_categories.dm:75	manager,conflicting_item,added_item,all_loadout_items	yes	full	proc root
+type	/datum/loadout_category/accessories	/datum/loadout_category	code/modules/loadout/categories/accessories.dm:3	live	datum_loadout_category_accessories	0	0
+type	/datum/loadout_category/glasses	/datum/loadout_category	code/modules/loadout/categories/glasses.dm:3	live	datum_loadout_category_glasses	0	0
+type	/datum/loadout_category/head	/datum/loadout_category	code/modules/loadout/categories/heads.dm:3	live	datum_loadout_category_head	0	0
+type	/datum/loadout_category/inhands	/datum/loadout_category	code/modules/loadout/categories/inhands.dm:3	live	datum_loadout_category_inhands	0	0
+type	/datum/loadout_category/neck	/datum/loadout_category	code/modules/loadout/categories/neck.dm:3	live	datum_loadout_category_neck	0	0
+type	/datum/loadout_category/pocket	/datum/loadout_category	code/modules/loadout/categories/pocket.dm:3	live	datum_loadout_category_pocket	1	0
+proc	/datum/loadout_category/pocket	New	code/modules/loadout/categories/pocket.dm:10		yes	full	proc
+proc	/datum/loadout_category/pocket	handle_duplicate_entires	code/modules/loadout/categories/pocket.dm:14	manager,conflicting_item,added_item,all_loadout_items	yes	full	proc
+type	/datum/loadout_category/shoes	/datum/loadout_category	code/modules/loadout/categories/shoes.dm:3	live	datum_loadout_category_shoes	0	0
+type	/datum/loadout_category/suits	/datum/loadout_category	code/modules/loadout/categories/suits.dm:2	live	datum_loadout_category_suits	0	0
+type	/datum/loadout_item	/datum	code/modules/loadout/loadout_items.dm:34	live	datum_loadout_item	1	0
+proc	/datum/loadout_item	New	code/modules/loadout/loadout_items.dm:64	category	yes	full	proc
+proc	/datum/loadout_item	Destroy	code/modules/loadout/loadout_items.dm:87	force	yes	full	proc
+proc	/datum/loadout_item	is_greyscale_item	code/modules/loadout/loadout_items.dm:96		yes	full	proc root
+proc	/datum/loadout_item	handle_loadout_action	code/modules/loadout/loadout_items.dm:110	manager,user,action,params	yes	full	proc root
+proc	/datum/loadout_item	set_item_color	code/modules/loadout/loadout_items.dm:129	manager,user	yes	full	proc root
+proc	/datum/loadout_item	set_slot_greyscale	code/modules/loadout/loadout_items.dm:159	manager,open_menu	yes	full	proc root
+proc	/datum/loadout_item	set_name	code/modules/loadout/loadout_items.dm:176	manager,user	yes	full	proc root
+proc	/datum/loadout_item	set_skin	code/modules/loadout/loadout_items.dm:201	manager,user,params	yes	full	proc root
+proc	/datum/loadout_item	get_job_color	code/modules/loadout/loadout_items.dm:212	base_outfit	yes	full	proc root
+proc	/datum/loadout_item	insert_path_into_outfit	code/modules/loadout/loadout_items.dm:241	outfit,equipper,visuals_only	yes	full	proc root
+proc	/datum/loadout_item	on_equip_item	code/modules/loadout/loadout_items.dm:259	equipped_item,item_details,equipper,outfit,visuals_only	yes	full	proc root
+proc	/datum/loadout_item	to_ui_data	code/modules/loadout/loadout_items.dm:301		yes	full	proc root
+proc	/datum/loadout_item	is_disabled	code/modules/loadout/loadout_items.dm:326		yes	full	proc root
+proc	/datum/loadout_item	is_equippable	code/modules/loadout/loadout_items.dm:332	equipper,item_details	yes	full	proc root
+proc	/datum/loadout_item	get_item_information	code/modules/loadout/loadout_items.dm:339		yes	full	proc root
+proc	/datum/loadout_item	get_ui_buttons	code/modules/loadout/loadout_items.dm:368		yes	full	proc root
+proc	/datum/loadout_item	get_reskin_options	code/modules/loadout/loadout_items.dm:394		yes	full	proc root
+proc	/datum/loadout_item	default_one_color_job_palette	code/modules/loadout/loadout_items.dm:418		yes	full	proc root
+type	/datum/loadout_item/accessory	/datum/loadout_item	code/modules/loadout/categories/accessories.dm:9	live	datum_loadout_item_accessory	1	0
+proc	/datum/loadout_item/accessory	New	code/modules/loadout/categories/accessories.dm:13		yes	full	proc
+proc	/datum/loadout_item/accessory	get_ui_buttons	code/modules/loadout/categories/accessories.dm:18		yes	full	proc
+proc	/datum/loadout_item/accessory	handle_loadout_action	code/modules/loadout/categories/accessories.dm:32	manager,user,action,params	yes	full	proc
+proc	/datum/loadout_item/accessory	set_accessory_layer	code/modules/loadout/categories/accessories.dm:38	manager,user	yes	full	proc root
+proc	/datum/loadout_item/accessory	insert_path_into_outfit	code/modules/loadout/categories/accessories.dm:53	outfit,equipper,visuals_only	yes	full	proc
+proc	/datum/loadout_item/accessory	on_equip_item	code/modules/loadout/categories/accessories.dm:58	equipped_item,item_details,equipper,outfit,visuals_only	yes	full	proc
+type	/datum/loadout_item/accessory/maid_apron	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:67	live	datum_loadout_item_accessory_maid_apron	0	0
+type	/datum/loadout_item/accessory/waistcoat	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:71	live	datum_loadout_item_accessory_waistcoat	0	0
+type	/datum/loadout_item/accessory/sweatervest	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:75	live	datum_loadout_item_accessory_sweatervest	0	0
+type	/datum/loadout_item/accessory/pocket_protector	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:79	live	datum_loadout_item_accessory_pocket_protector	0	0
+type	/datum/loadout_item/accessory/full_pocket_protector	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:83	live	datum_loadout_item_accessory_full_pocket_protector	0	0
+type	/datum/loadout_item/accessory/pride	/datum/loadout_item/accessory	code/modules/loadout/categories/accessories.dm:87	live	datum_loadout_item_accessory_pride	0	0
+type	/datum/loadout_item/glasses	/datum/loadout_item	code/modules/loadout/categories/glasses.dm:9	live	datum_loadout_item_glasses	1	0
+proc	/datum/loadout_item/glasses	insert_path_into_outfit	code/modules/loadout/categories/glasses.dm:11	outfit,equipper,visuals_only	yes	full	proc
+type	/datum/loadout_item/glasses/regular	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:17	live	datum_loadout_item_glasses_regular	0	0
+type	/datum/loadout_item/glasses/circle_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:21	live	datum_loadout_item_glasses_circle_glasses	0	0
+type	/datum/loadout_item/glasses/hipster_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:25	live	datum_loadout_item_glasses_hipster_glasses	0	0
+type	/datum/loadout_item/glasses/jamjar_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:29	live	datum_loadout_item_glasses_jamjar_glasses	0	0
+type	/datum/loadout_item/glasses/black_blindfold	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:33	live	datum_loadout_item_glasses_black_blindfold	0	0
+type	/datum/loadout_item/glasses/cold_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:37	live	datum_loadout_item_glasses_cold_glasses	0	0
+type	/datum/loadout_item/glasses/heat_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:41	live	datum_loadout_item_glasses_heat_glasses	0	0
+type	/datum/loadout_item/glasses/orange_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:45	live	datum_loadout_item_glasses_orange_glasses	0	0
+type	/datum/loadout_item/glasses/red_glasses	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:49	live	datum_loadout_item_glasses_red_glasses	0	0
+type	/datum/loadout_item/glasses/eyepatch	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:53	live	datum_loadout_item_glasses_eyepatch	0	0
+type	/datum/loadout_item/glasses/eyepatch/medical	/datum/loadout_item/glasses/eyepatch	code/modules/loadout/categories/glasses.dm:57	live	datum_loadout_item_glasses_eyepatch_medical	0	0
+type	/datum/loadout_item/glasses/kim	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:61	live	datum_loadout_item_glasses_kim	0	0
+type	/datum/loadout_item/glasses/monocle	/datum/loadout_item/glasses	code/modules/loadout/categories/glasses.dm:65	live	datum_loadout_item_glasses_monocle	0	0
+type	/datum/loadout_item/head	/datum/loadout_item	code/modules/loadout/categories/heads.dm:9	live	datum_loadout_item_head	1	0
+proc	/datum/loadout_item/head	insert_path_into_outfit	code/modules/loadout/categories/heads.dm:11	outfit,equipper,visuals_only	yes	full	proc
+type	/datum/loadout_item/head/beanie	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:20	live	datum_loadout_item_head_beanie	0	0
+type	/datum/loadout_item/head/fancy_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:24	live	datum_loadout_item_head_fancy_cap	0	0
+type	/datum/loadout_item/head/red_beret	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:28	live	datum_loadout_item_head_red_beret	0	0
+type	/datum/loadout_item/head/black_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:32	live	datum_loadout_item_head_black_cap	0	0
+type	/datum/loadout_item/head/blue_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:36	live	datum_loadout_item_head_blue_cap	0	0
+type	/datum/loadout_item/head/delinquent_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:40	live	datum_loadout_item_head_delinquent_cap	0	0
+type	/datum/loadout_item/head/green_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:44	live	datum_loadout_item_head_green_cap	0	0
+type	/datum/loadout_item/head/grey_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:48	live	datum_loadout_item_head_grey_cap	0	0
+type	/datum/loadout_item/head/orange_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:52	live	datum_loadout_item_head_orange_cap	0	0
+type	/datum/loadout_item/head/purple_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:56	live	datum_loadout_item_head_purple_cap	0	0
+type	/datum/loadout_item/head/rainbow_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:60	live	datum_loadout_item_head_rainbow_cap	0	0
+type	/datum/loadout_item/head/red_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:64	live	datum_loadout_item_head_red_cap	0	0
+type	/datum/loadout_item/head/white_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:68	live	datum_loadout_item_head_white_cap	0	0
+type	/datum/loadout_item/head/yellow_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:72	live	datum_loadout_item_head_yellow_cap	0	0
+type	/datum/loadout_item/head/flatcap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:76	live	datum_loadout_item_head_flatcap	0	0
+type	/datum/loadout_item/head/beige_fedora	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:80	live	datum_loadout_item_head_beige_fedora	0	0
+type	/datum/loadout_item/head/black_fedora	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:84	live	datum_loadout_item_head_black_fedora	0	0
+type	/datum/loadout_item/head/white_fedora	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:88	live	datum_loadout_item_head_white_fedora	0	0
+type	/datum/loadout_item/head/mail_cap	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:92	live	datum_loadout_item_head_mail_cap	0	0
+type	/datum/loadout_item/head/kitty_ears	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:96	live	datum_loadout_item_head_kitty_ears	0	0
+type	/datum/loadout_item/head/rabbit_ears	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:100	live	datum_loadout_item_head_rabbit_ears	0	0
+type	/datum/loadout_item/head/bandana	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:104	live	datum_loadout_item_head_bandana	0	0
+type	/datum/loadout_item/head/rastafarian	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:108	live	datum_loadout_item_head_rastafarian	0	0
+type	/datum/loadout_item/head/top_hat	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:112	live	datum_loadout_item_head_top_hat	0	0
+type	/datum/loadout_item/head/bowler_hat	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:116	live	datum_loadout_item_head_bowler_hat	0	0
+type	/datum/loadout_item/head/bear_pelt	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:120	live	datum_loadout_item_head_bear_pelt	0	0
+type	/datum/loadout_item/head/ushanka	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:124	live	datum_loadout_item_head_ushanka	0	0
+type	/datum/loadout_item/head/plague_doctor	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:128	live	datum_loadout_item_head_plague_doctor	0	0
+type	/datum/loadout_item/head/rose	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:132	live	datum_loadout_item_head_rose	0	0
+type	/datum/loadout_item/head/sunflower	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:136	live	datum_loadout_item_head_sunflower	0	0
+type	/datum/loadout_item/head/poppy	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:140	live	datum_loadout_item_head_poppy	0	0
+type	/datum/loadout_item/head/lily	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:144	live	datum_loadout_item_head_lily	0	0
+type	/datum/loadout_item/head/geranium	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:148	live	datum_loadout_item_head_geranium	0	0
+type	/datum/loadout_item/head/harebell	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:152	live	datum_loadout_item_head_harebell	0	0
+type	/datum/loadout_item/head/wig	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:156	live	datum_loadout_item_head_wig	0	0
+type	/datum/loadout_item/head/santa	/datum/loadout_item/head	code/modules/loadout/categories/heads.dm:160	live	datum_loadout_item_head_santa	0	0
+type	/datum/loadout_item/inhand	/datum/loadout_item	code/modules/loadout/categories/inhands.dm:9	live	datum_loadout_item_inhand	1	0
+proc	/datum/loadout_item/inhand	insert_path_into_outfit	code/modules/loadout/categories/inhands.dm:11	outfit,equipper,visuals_only	yes	full	proc
+type	/datum/loadout_item/inhand/cane	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:20	live	datum_loadout_item_inhand_cane	0	0
+type	/datum/loadout_item/inhand/cane_white	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:24	live	datum_loadout_item_inhand_cane_white	0	0
+type	/datum/loadout_item/inhand/briefcase	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:28	live	datum_loadout_item_inhand_briefcase	0	0
+type	/datum/loadout_item/inhand/briefcase_secure	/datum/loadout_item/inhand	code/modules/loadout/categories/inhands.dm:32	live	datum_loadout_item_inhand_briefcase_secure	0	0
+type	/datum/loadout_item/neck	/datum/loadout_item	code/modules/loadout/categories/neck.dm:9	live	datum_loadout_item_neck	1	0
+proc	/datum/loadout_item/neck	insert_path_into_outfit	code/modules/loadout/categories/neck.dm:11	outfit,equipper,visuals_only	yes	full	proc
+type	/datum/loadout_item/neck/scarf_greyscale	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:15	live	datum_loadout_item_neck_scarf_greyscale	0	0
+type	/datum/loadout_item/neck/greyscale_large	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:19	live	datum_loadout_item_neck_greyscale_large	0	0
+type	/datum/loadout_item/neck/greyscale_larger	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:23	live	datum_loadout_item_neck_greyscale_larger	0	0
+type	/datum/loadout_item/neck/necktie	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:27	live	datum_loadout_item_neck_necktie	0	0
+type	/datum/loadout_item/neck/necktie_disco	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:31	live	datum_loadout_item_neck_necktie_disco	0	0
+type	/datum/loadout_item/neck/necktie_loose	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:35	live	datum_loadout_item_neck_necktie_loose	0	0
+type	/datum/loadout_item/neck/bowtie	/datum/loadout_item/neck	code/modules/loadout/categories/neck.dm:39	live	datum_loadout_item_neck_bowtie	0	0
+type	/datum/loadout_item/pocket_items	/datum/loadout_item	code/modules/loadout/categories/pocket.dm:31	live	datum_loadout_item_pocket_items	1	0
+proc	/datum/loadout_item/pocket_items	on_equip_item	code/modules/loadout/categories/pocket.dm:33	equipped_item,item_details,equipper,outfit,visuals_only	yes	full	proc
+type	/datum/loadout_item/pocket_items/plush	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:42	live	datum_loadout_item_pocket_items_plush	0	0
+type	/datum/loadout_item/pocket_items/plush/bee	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:47	live	datum_loadout_item_pocket_items_plush_bee	0	0
+type	/datum/loadout_item/pocket_items/plush/carp	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:51	live	datum_loadout_item_pocket_items_plush_carp	0	0
+type	/datum/loadout_item/pocket_items/plush/lizard_greyscale	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:55	live	datum_loadout_item_pocket_items_plush_lizard_greyscale	0	0
+type	/datum/loadout_item/pocket_items/plush/lizard_random	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:59	live	datum_loadout_item_pocket_items_plush_lizard_random	0	0
+type	/datum/loadout_item/pocket_items/plush/moth	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:66	live	datum_loadout_item_pocket_items_plush_moth	0	0
+type	/datum/loadout_item/pocket_items/plush/nukie	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:70	live	datum_loadout_item_pocket_items_plush_nukie	0	0
+type	/datum/loadout_item/pocket_items/plush/peacekeeper	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:74	live	datum_loadout_item_pocket_items_plush_peacekeeper	0	0
+type	/datum/loadout_item/pocket_items/plush/plasmaman	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:78	live	datum_loadout_item_pocket_items_plush_plasmaman	0	0
+type	/datum/loadout_item/pocket_items/plush/human	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:82	live	datum_loadout_item_pocket_items_plush_human	0	0
+type	/datum/loadout_item/pocket_items/plush/rouny	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:86	live	datum_loadout_item_pocket_items_plush_rouny	0	0
+type	/datum/loadout_item/pocket_items/plush/snake	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:90	live	datum_loadout_item_pocket_items_plush_snake	0	0
+type	/datum/loadout_item/pocket_items/plush/horse	/datum/loadout_item/pocket_items/plush	code/modules/loadout/categories/pocket.dm:94	live	datum_loadout_item_pocket_items_plush_horse	0	0
+type	/datum/loadout_item/pocket_items/dice	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:98	live	datum_loadout_item_pocket_items_dice	0	0
+type	/datum/loadout_item/pocket_items/dice/dice_bag	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:102	live	datum_loadout_item_pocket_items_dice_dice_bag	0	0
+type	/datum/loadout_item/pocket_items/dice/d1	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:106	live	datum_loadout_item_pocket_items_dice_d1	0	0
+type	/datum/loadout_item/pocket_items/dice/d2	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:110	live	datum_loadout_item_pocket_items_dice_d2	0	0
+type	/datum/loadout_item/pocket_items/dice/d4	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:114	live	datum_loadout_item_pocket_items_dice_d4	0	0
+type	/datum/loadout_item/pocket_items/dice/d6	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:118	live	datum_loadout_item_pocket_items_dice_d6	0	0
+type	/datum/loadout_item/pocket_items/dice/d6_ebony	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:122	live	datum_loadout_item_pocket_items_dice_d6_ebony	0	0
+type	/datum/loadout_item/pocket_items/dice/d6_space	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:126	live	datum_loadout_item_pocket_items_dice_d6_space	0	0
+type	/datum/loadout_item/pocket_items/dice/d8	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:130	live	datum_loadout_item_pocket_items_dice_d8	0	0
+type	/datum/loadout_item/pocket_items/dice/d10	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:134	live	datum_loadout_item_pocket_items_dice_d10	0	0
+type	/datum/loadout_item/pocket_items/dice/d12	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:138	live	datum_loadout_item_pocket_items_dice_d12	0	0
+type	/datum/loadout_item/pocket_items/dice/d20	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:142	live	datum_loadout_item_pocket_items_dice_d20	0	0
+type	/datum/loadout_item/pocket_items/dice/d100	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:146	live	datum_loadout_item_pocket_items_dice_d100	0	0
+type	/datum/loadout_item/pocket_items/dice/d00	/datum/loadout_item/pocket_items/dice	code/modules/loadout/categories/pocket.dm:150	live	datum_loadout_item_pocket_items_dice_d00	0	0
+type	/datum/loadout_item/pocket_items/card_binder	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:154	live	datum_loadout_item_pocket_items_card_binder	0	0
+type	/datum/loadout_item/pocket_items/card_deck	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:158	live	datum_loadout_item_pocket_items_card_deck	0	0
+type	/datum/loadout_item/pocket_items/kotahi_deck	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:162	live	datum_loadout_item_pocket_items_kotahi_deck	0	0
+type	/datum/loadout_item/pocket_items/wizoff_deck	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:166	live	datum_loadout_item_pocket_items_wizoff_deck	0	0
+type	/datum/loadout_item/pocket_items/lipstick	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:170	live	datum_loadout_item_pocket_items_lipstick	1	0
+proc	/datum/loadout_item/pocket_items/lipstick	get_item_information	code/modules/loadout/categories/pocket.dm:173		yes	full	proc
+proc	/datum/loadout_item/pocket_items/lipstick	on_equip_item	code/modules/loadout/categories/pocket.dm:177	equipped_item,item_details,equipper,outfit,visuals_only	yes	full	proc
+proc	/datum/loadout_item/pocket_items/lipstick	style_to_style	code/modules/loadout/categories/pocket.dm:189	style	yes	full	proc root
+proc	/datum/loadout_item/pocket_items/lipstick	get_ui_buttons	code/modules/loadout/categories/pocket.dm:197		yes	full	proc
+proc	/datum/loadout_item/pocket_items/lipstick	handle_loadout_action	code/modules/loadout/categories/pocket.dm:214	manager,user,action,params	yes	full	proc
+type	/datum/loadout_item/pocket_items/lighter	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:239	live	datum_loadout_item_pocket_items_lighter	0	0
+type	/datum/loadout_item/pocket_items/flask	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:243	live	datum_loadout_item_pocket_items_flask	0	0
+type	/datum/loadout_item/pocket_items/clipboard	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:247	live	datum_loadout_item_pocket_items_clipboard	0	0
+type	/datum/loadout_item/pocket_items/dye	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:251	live	datum_loadout_item_pocket_items_dye	0	0
+type	/datum/loadout_item/pocket_items/poster	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:255	live	datum_loadout_item_pocket_items_poster	0	0
+type	/datum/loadout_item/pocket_items/poster_pinup	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:259	live	datum_loadout_item_pocket_items_poster_pinup	0	0
+type	/datum/loadout_item/pocket_items/holodisk	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:263	live	datum_loadout_item_pocket_items_holodisk	0	0
+type	/datum/loadout_item/pocket_items/mug_nt	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:267	live	datum_loadout_item_pocket_items_mug_nt	0	0
+type	/datum/loadout_item/pocket_items/britcup	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:271	live	datum_loadout_item_pocket_items_britcup	0	0
+type	/datum/loadout_item/pocket_items/wallet	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:276	live	datum_loadout_item_pocket_items_wallet	1	0
+proc	/datum/loadout_item/pocket_items/wallet	insert_path_into_outfit	code/modules/loadout/categories/pocket.dm:279	outfit,equipper,visuals_only	yes	full	proc
+proc	/datum/loadout_item/pocket_items/wallet	on_equip_item	code/modules/loadout/categories/pocket.dm:282	equipped_item,item_details,equipper,outfit,visuals_only	yes	full	proc
+proc	/datum/loadout_item/pocket_items/wallet	apply_after_setup	code/modules/loadout/categories/pocket.dm:288	source	yes	full	proc root
+proc	/datum/loadout_item/pocket_items/wallet	equip_wallet	code/modules/loadout/categories/pocket.dm:293	equipper	yes	full	proc root
+type	/datum/loadout_item/pocket_items/borg_me_dogtag	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:319	live	datum_loadout_item_pocket_items_borg_me_dogtag	1	0
+proc	/datum/loadout_item/pocket_items/borg_me_dogtag	on_equip_item	code/modules/loadout/categories/pocket.dm:321	equipped_item,item_details,equipper,outfit,visuals_only	yes	full	proc
+proc	/datum/loadout_item/pocket_items/borg_me_dogtag	apply_after_setup	code/modules/loadout/categories/pocket.dm:327	source	yes	full	proc root
+type	/datum/loadout_item/pocket_items/candles	/datum/loadout_item/pocket_items	code/modules/loadout/categories/pocket.dm:335	live	datum_loadout_item_pocket_items_candles	0	0
+type	/datum/loadout_item/shoes	/datum/loadout_item	code/modules/loadout/categories/shoes.dm:9	live	datum_loadout_item_shoes	1	0
+proc	/datum/loadout_item/shoes	insert_path_into_outfit	code/modules/loadout/categories/shoes.dm:11	outfit,equipper,visuals_only	yes	full	proc
+type	/datum/loadout_item/shoes/sneakers	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:19	live	datum_loadout_item_shoes_sneakers	0	0
+type	/datum/loadout_item/shoes/sandals_laced	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:23	live	datum_loadout_item_shoes_sandals_laced	0	0
+type	/datum/loadout_item/shoes/sandals_laced_black	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:27	live	datum_loadout_item_shoes_sandals_laced_black	0	0
+type	/datum/loadout_item/shoes/laceup	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:31	live	datum_loadout_item_shoes_laceup	0	0
+type	/datum/loadout_item/shoes/cowboy_brown	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:35	live	datum_loadout_item_shoes_cowboy_brown	0	0
+type	/datum/loadout_item/shoes/cowboy_white	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:39	live	datum_loadout_item_shoes_cowboy_white	0	0
+type	/datum/loadout_item/shoes/cowboy_black	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:43	live	datum_loadout_item_shoes_cowboy_black	0	0
+type	/datum/loadout_item/shoes/glow_shoes	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:47	live	datum_loadout_item_shoes_glow_shoes	0	0
+type	/datum/loadout_item/shoes/jackboots	/datum/loadout_item/shoes	code/modules/loadout/categories/shoes.dm:51	live	datum_loadout_item_shoes_jackboots	0	0
+type	/datum/loadout_item/suit	/datum/loadout_item	code/modules/loadout/categories/suits.dm:8	live	datum_loadout_item_suit	1	0
+proc	/datum/loadout_item/suit	insert_path_into_outfit	code/modules/loadout/categories/suits.dm:10	outfit,equipper,visuals_only	yes	full	proc
+type	/datum/loadout_item/suit/overall	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:31	live	datum_loadout_item_suit_overall	0	0
+type	/datum/loadout_item/suit/hoodie_pullover	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:45	live	datum_loadout_item_suit_hoodie_pullover	0	0
+type	/datum/loadout_item/suit/hoodie_zipup	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:49	live	datum_loadout_item_suit_hoodie_zipup	0	0
+type	/datum/loadout_item/suit/wintercoat	/datum/loadout_item/suit	code/modules/loadout/categories/suits.dm:53	live	datum_loadout_item_suit_wintercoat	1	0
+proc	/datum/loadout_item/suit/wintercoat	insert_path_into_outfit	code/modules/loadout/categories/suits.dm:56	outfit,equipper,visuals_only	yes	full	proc
 type	/datum/lobby_menu	/datum	code/modules/lobby_menu/lobby_menu.dm:33	inert	datum_lobby_menu	1	0
 proc	/datum/lobby_menu	New	code/modules/lobby_menu/lobby_menu.dm:38	client	yes	full	proc
 proc	/datum/lobby_menu	create_browser	code/modules/lobby_menu/lobby_menu.dm:63	transparent	yes	full	proc root
@@ -74832,8 +74832,8 @@ proc	/obj/item/poster/wanted	Initialize	code/game/objects/effects/wanted_poster.
 type	/obj/item/poster/wanted/missing	/obj/item/poster/wanted	code/game/objects/effects/wanted_poster.dm:19	live	obj_item_poster_wanted_missing	0	0
 type	/obj/item/poster/random_contraband	/obj/item/poster	code/game/objects/effects/posters/contraband.dm:3	live	obj_item_poster_random_contraband	1	1
 proc	/obj/item/poster/random_contraband	Initialize	code/game/objects/effects/posters/contraband.dm:7	mapload,new_poster_structure	yes	full	proc
-type	/obj/item/poster/random_contraband/pinup	/obj/item/poster/random_contraband	code/game/objects/effects/posters/contraband.dm:13	inert	obj_item_poster_random_contraband_pinup	0	0
-proc	/obj/item/poster/random_contraband/pinup	Initialize	code/game/objects/effects/posters/contraband.dm:26	mapload,new_poster_structure	no	-	proc
+type	/obj/item/poster/random_contraband/pinup	/obj/item/poster/random_contraband	code/game/objects/effects/posters/contraband.dm:13	live	obj_item_poster_random_contraband_pinup	1	0
+proc	/obj/item/poster/random_contraband/pinup	Initialize	code/game/objects/effects/posters/contraband.dm:26	mapload,new_poster_structure	yes	full	proc
 type	/obj/item/poster/contraband	/obj/item/poster	(implied by a subtype's path)	live	obj_item_poster_contraband	0	0
 type	/obj/item/poster/contraband/dream	/obj/item/poster/contraband	code/game/objects/effects/posters/contraband.dm:697	live	obj_item_poster_contraband_dream	0	0
 type	/obj/item/poster/contraband/beekind	/obj/item/poster/contraband	code/game/objects/effects/posters/contraband.dm:709	live	obj_item_poster_contraband_beekind	0	0

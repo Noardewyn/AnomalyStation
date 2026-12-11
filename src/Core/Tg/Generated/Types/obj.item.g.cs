@@ -7814,9 +7814,9 @@ public partial class obj_item_poster_random_contraband
     }
 }
 
-// tg: code/game/objects/effects/posters/contraband.dm:13
-[DmPath("/obj/item/poster/random_contraband/pinup"), DmGeneratedOnly, DmInert]
-public partial class obj_item_poster_random_contraband_pinup : obj_item_poster_random_contraband
+// tg: code/game/objects/effects/posters/contraband.dm:13 (the var block of a hand-written class)
+[DmPath("/obj/item/poster/random_contraband/pinup")]
+public partial class obj_item_poster_random_contraband_pinup
 {
     // tg: code/game/objects/effects/posters/contraband.dm:13
     public obj_item_poster_random_contraband_pinup()

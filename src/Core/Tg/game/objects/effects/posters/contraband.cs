@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the random contraband poster's Initialize and the browse-more blurbs of the Blood Geometer, DONK CO., Mothic ration chart and
-// Tea Over Tizira posters; the other contraband posters are data (their var blocks are generated), and the pinup poster's pick is not on
-// MetaStation.
+// PARTIAL: the random contraband poster's Initialize, the pinup poster's pick (a loadout item) and the browse-more blurbs of the Blood
+// Geometer, DONK CO., Mothic ration chart and Tea Over Tizira posters; the other contraband posters are data (their var blocks are
+// generated).
 
 // These icon_states may be overridden, but are for mapper's convinence
 // tg: code/game/objects/effects/posters/contraband.dm:2
@@ -25,6 +25,36 @@ public partial class obj_item_poster_random_contraband : obj_item_poster
         ADD_TRAIT(this, TRAIT_CONTRABAND, INNATE_TRAIT);
         return dot;
     }
+}
+
+/// Creates a random poster designed for a certain audience
+// tg: code/game/objects/effects/posters/contraband.dm:11
+public partial class obj_item_poster_random_contraband_pinup : obj_item_poster_random_contraband
+{
+    /// List of posters which make you feel a certain type of way
+    // tg: code/game/objects/effects/posters/contraband.dm:15 (static)
+    internal static DmList pinup_posters => TgState.Current.obj_item_poster_random_contraband_pinup__pinup_posters ??= Dm.list(
+        typeof(obj_structure_sign_poster_contraband_lizard),
+        typeof(obj_structure_sign_poster_contraband_lusty_xenomorph),
+        typeof(obj_structure_sign_poster_contraband_double_rainbow),
+        typeof(obj_structure_sign_poster_contraband_double_gunshow),
+        typeof(obj_structure_sign_poster_contraband_rabbit_hole),
+        typeof(obj_structure_sign_poster_contraband_bridge_bunny),
+        typeof(obj_structure_sign_poster_contraband_rabbit_swole));
+
+    // tg: code/game/objects/effects/posters/contraband.dm:25
+    [DmParams("mapload", "new_poster_structure")]
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        poster_type = pick(pinup_posters) as Type;
+        return base.Initialize(mapload, __extra);
+    }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/game/objects/effects/posters/contraband.dm:15  the pinup poster's static pinup_posters
+    internal DmList obj_item_poster_random_contraband_pinup__pinup_posters;
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:629 (Poster sprite art by MetalClone, original art by SpessMenArt.)

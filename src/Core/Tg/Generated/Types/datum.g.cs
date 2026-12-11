@@ -37406,12 +37406,11 @@ public partial class datum_prisoner_crime_cultist : datum_prisoner_crime
     }
 }
 
-// tg: code/modules/client/preferences/middleware/_middleware.dm:4
-[DmPath("/datum/preference_middleware"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_middleware : datum
+// tg: code/modules/client/preferences/middleware/_middleware.dm:4 (the vars the hand-written class does not declare)
+[DmPath("/datum/preference_middleware")]
+public partial class datum_preference_middleware
 {
     public datum_preferences preferences; // tg: code/modules/client/preferences/middleware/_middleware.dm:4
-    public Type key; // tg: code/modules/client/preferences/middleware/_middleware.dm:8
     public DmList action_delegations; // tg: code/modules/client/preferences/middleware/_middleware.dm:13
 
     // tg: code/modules/client/preferences/middleware/_middleware.dm:13
@@ -37543,9 +37542,9 @@ public partial class datum_preference_middleware_tts : datum_preference_middlewa
     }
 }
 
-// tg: code/modules/loadout/loadout_menu.dm:2
-[DmPath("/datum/preference_middleware/loadout"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_middleware_loadout : datum_preference_middleware
+// tg: code/modules/loadout/loadout_menu.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference_middleware/loadout")]
+public partial class datum_preference_middleware_loadout
 {
     public datum_greyscale_modify_menu menu; // tg: code/modules/loadout/loadout_menu.dm:11
 
@@ -46938,9 +46937,9 @@ public partial class datum_light_source
     public float needs_update = 0; // tg: code/modules/lighting/lighting_source.dm:53
 }
 
-// tg: code/modules/loadout/loadout_categories.dm:8
-[DmPath("/datum/loadout_category"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_category : datum
+// tg: code/modules/loadout/loadout_categories.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/loadout_category")]
+public partial class datum_loadout_category
 {
     public object category_name; // tg: code/modules/loadout/loadout_categories.dm:8
     public object category_ui_icon; // tg: code/modules/loadout/loadout_categories.dm:10
@@ -46951,7 +46950,7 @@ public partial class datum_loadout_category : datum
 }
 
 // tg: code/modules/loadout/categories/accessories.dm:3
-[DmPath("/datum/loadout_category/accessories"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_category/accessories"), DmGeneratedOnly]
 public partial class datum_loadout_category_accessories : datum_loadout_category
 {
     // tg: code/modules/loadout/categories/accessories.dm:3
@@ -46965,7 +46964,7 @@ public partial class datum_loadout_category_accessories : datum_loadout_category
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:3
-[DmPath("/datum/loadout_category/glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_category/glasses"), DmGeneratedOnly]
 public partial class datum_loadout_category_glasses : datum_loadout_category
 {
     // tg: code/modules/loadout/categories/glasses.dm:3
@@ -46979,7 +46978,7 @@ public partial class datum_loadout_category_glasses : datum_loadout_category
 }
 
 // tg: code/modules/loadout/categories/heads.dm:3
-[DmPath("/datum/loadout_category/head"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_category/head"), DmGeneratedOnly]
 public partial class datum_loadout_category_head : datum_loadout_category
 {
     // tg: code/modules/loadout/categories/heads.dm:3
@@ -46993,7 +46992,7 @@ public partial class datum_loadout_category_head : datum_loadout_category
 }
 
 // tg: code/modules/loadout/categories/inhands.dm:3
-[DmPath("/datum/loadout_category/inhands"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_category/inhands"), DmGeneratedOnly]
 public partial class datum_loadout_category_inhands : datum_loadout_category
 {
     // tg: code/modules/loadout/categories/inhands.dm:3
@@ -47007,7 +47006,7 @@ public partial class datum_loadout_category_inhands : datum_loadout_category
 }
 
 // tg: code/modules/loadout/categories/neck.dm:3
-[DmPath("/datum/loadout_category/neck"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_category/neck"), DmGeneratedOnly]
 public partial class datum_loadout_category_neck : datum_loadout_category
 {
     // tg: code/modules/loadout/categories/neck.dm:3
@@ -47020,9 +47019,9 @@ public partial class datum_loadout_category_neck : datum_loadout_category
     }
 }
 
-// tg: code/modules/loadout/categories/pocket.dm:3
-[DmPath("/datum/loadout_category/pocket"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_category_pocket : datum_loadout_category
+// tg: code/modules/loadout/categories/pocket.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/loadout_category/pocket")]
+public partial class datum_loadout_category_pocket
 {
     public float max_allowed = 2; // tg: code/modules/loadout/categories/pocket.dm:8
 
@@ -47037,7 +47036,7 @@ public partial class datum_loadout_category_pocket : datum_loadout_category
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:3
-[DmPath("/datum/loadout_category/shoes"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_category/shoes"), DmGeneratedOnly]
 public partial class datum_loadout_category_shoes : datum_loadout_category
 {
     // tg: code/modules/loadout/categories/shoes.dm:3
@@ -47051,7 +47050,7 @@ public partial class datum_loadout_category_shoes : datum_loadout_category
 }
 
 // tg: code/modules/loadout/categories/suits.dm:2
-[DmPath("/datum/loadout_category/suits"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_category/suits"), DmGeneratedOnly]
 public partial class datum_loadout_category_suits : datum_loadout_category
 {
     // tg: code/modules/loadout/categories/suits.dm:2

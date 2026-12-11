@@ -9,11 +9,10 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/modules/loadout/loadout_items.dm:34
-[DmPath("/datum/loadout_item"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item : datum
+// tg: code/modules/loadout/loadout_items.dm:34 (the vars the hand-written class does not declare)
+[DmPath("/datum/loadout_item")]
+public partial class datum_loadout_item
 {
-    public Type category; // tg: code/modules/loadout/loadout_items.dm:36
     public object name; // tg: code/modules/loadout/loadout_items.dm:39
     public object group; // tg: code/modules/loadout/loadout_items.dm:42
     public float loadout_flags = 0; // tg: code/modules/loadout/loadout_items.dm:44
@@ -23,17 +22,11 @@ public partial class datum_loadout_item : datum
     public object ui_icon_state; // tg: code/modules/loadout/loadout_items.dm:54
     public Type reskin_datum; // tg: code/modules/loadout/loadout_items.dm:57
     public DmList job_greyscale_palettes; // tg: code/modules/loadout/loadout_items.dm:62
-
-    // tg: code/modules/loadout/loadout_items.dm:34
-    public datum_loadout_item()
-    {
-        abstract_type = typeof(datum_loadout_item);
-    }
 }
 
-// tg: code/modules/loadout/categories/accessories.dm:9
-[DmPath("/datum/loadout_item/accessory"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_accessory : datum_loadout_item
+// tg: code/modules/loadout/categories/accessories.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/accessory")]
+public partial class datum_loadout_item_accessory
 {
     public float can_be_layer_adjusted = 0; // tg: code/modules/loadout/categories/accessories.dm:11
 
@@ -45,7 +38,7 @@ public partial class datum_loadout_item_accessory : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/accessories.dm:67
-[DmPath("/datum/loadout_item/accessory/maid_apron"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/accessory/maid_apron"), DmGeneratedOnly]
 public partial class datum_loadout_item_accessory_maid_apron : datum_loadout_item_accessory
 {
     // tg: code/modules/loadout/categories/accessories.dm:67
@@ -57,7 +50,7 @@ public partial class datum_loadout_item_accessory_maid_apron : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/accessories.dm:71
-[DmPath("/datum/loadout_item/accessory/waistcoat"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/accessory/waistcoat"), DmGeneratedOnly]
 public partial class datum_loadout_item_accessory_waistcoat : datum_loadout_item_accessory
 {
     // tg: code/modules/loadout/categories/accessories.dm:71
@@ -69,7 +62,7 @@ public partial class datum_loadout_item_accessory_waistcoat : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/accessories.dm:75
-[DmPath("/datum/loadout_item/accessory/sweatervest"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/accessory/sweatervest"), DmGeneratedOnly]
 public partial class datum_loadout_item_accessory_sweatervest : datum_loadout_item_accessory
 {
     // tg: code/modules/loadout/categories/accessories.dm:75
@@ -81,7 +74,7 @@ public partial class datum_loadout_item_accessory_sweatervest : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/accessories.dm:79
-[DmPath("/datum/loadout_item/accessory/pocket_protector"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/accessory/pocket_protector"), DmGeneratedOnly]
 public partial class datum_loadout_item_accessory_pocket_protector : datum_loadout_item_accessory
 {
     // tg: code/modules/loadout/categories/accessories.dm:79
@@ -93,7 +86,7 @@ public partial class datum_loadout_item_accessory_pocket_protector : datum_loado
 }
 
 // tg: code/modules/loadout/categories/accessories.dm:83
-[DmPath("/datum/loadout_item/accessory/full_pocket_protector"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/accessory/full_pocket_protector"), DmGeneratedOnly]
 public partial class datum_loadout_item_accessory_full_pocket_protector : datum_loadout_item_accessory
 {
     // tg: code/modules/loadout/categories/accessories.dm:83
@@ -105,7 +98,7 @@ public partial class datum_loadout_item_accessory_full_pocket_protector : datum_
 }
 
 // tg: code/modules/loadout/categories/accessories.dm:87
-[DmPath("/datum/loadout_item/accessory/pride"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/accessory/pride"), DmGeneratedOnly]
 public partial class datum_loadout_item_accessory_pride : datum_loadout_item_accessory
 {
     // tg: code/modules/loadout/categories/accessories.dm:87
@@ -117,9 +110,9 @@ public partial class datum_loadout_item_accessory_pride : datum_loadout_item_acc
     }
 }
 
-// tg: code/modules/loadout/categories/glasses.dm:9
-[DmPath("/datum/loadout_item/glasses"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_glasses : datum_loadout_item
+// tg: code/modules/loadout/categories/glasses.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/glasses")]
+public partial class datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:9
     public datum_loadout_item_glasses()
@@ -129,7 +122,7 @@ public partial class datum_loadout_item_glasses : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:17
-[DmPath("/datum/loadout_item/glasses/regular"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/regular"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_regular : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:17
@@ -141,7 +134,7 @@ public partial class datum_loadout_item_glasses_regular : datum_loadout_item_gla
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:21
-[DmPath("/datum/loadout_item/glasses/circle_glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/circle_glasses"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_circle_glasses : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:21
@@ -153,7 +146,7 @@ public partial class datum_loadout_item_glasses_circle_glasses : datum_loadout_i
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:25
-[DmPath("/datum/loadout_item/glasses/hipster_glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/hipster_glasses"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_hipster_glasses : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:25
@@ -165,7 +158,7 @@ public partial class datum_loadout_item_glasses_hipster_glasses : datum_loadout_
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:29
-[DmPath("/datum/loadout_item/glasses/jamjar_glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/jamjar_glasses"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_jamjar_glasses : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:29
@@ -177,7 +170,7 @@ public partial class datum_loadout_item_glasses_jamjar_glasses : datum_loadout_i
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:33
-[DmPath("/datum/loadout_item/glasses/black_blindfold"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/black_blindfold"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_black_blindfold : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:33
@@ -189,7 +182,7 @@ public partial class datum_loadout_item_glasses_black_blindfold : datum_loadout_
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:37
-[DmPath("/datum/loadout_item/glasses/cold_glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/cold_glasses"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_cold_glasses : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:37
@@ -201,7 +194,7 @@ public partial class datum_loadout_item_glasses_cold_glasses : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:41
-[DmPath("/datum/loadout_item/glasses/heat_glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/heat_glasses"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_heat_glasses : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:41
@@ -213,7 +206,7 @@ public partial class datum_loadout_item_glasses_heat_glasses : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:45
-[DmPath("/datum/loadout_item/glasses/orange_glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/orange_glasses"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_orange_glasses : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:45
@@ -225,7 +218,7 @@ public partial class datum_loadout_item_glasses_orange_glasses : datum_loadout_i
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:49
-[DmPath("/datum/loadout_item/glasses/red_glasses"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/red_glasses"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_red_glasses : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:49
@@ -237,7 +230,7 @@ public partial class datum_loadout_item_glasses_red_glasses : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:53
-[DmPath("/datum/loadout_item/glasses/eyepatch"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/eyepatch"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_eyepatch : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:53
@@ -249,7 +242,7 @@ public partial class datum_loadout_item_glasses_eyepatch : datum_loadout_item_gl
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:57
-[DmPath("/datum/loadout_item/glasses/eyepatch/medical"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/eyepatch/medical"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_eyepatch_medical : datum_loadout_item_glasses_eyepatch
 {
     // tg: code/modules/loadout/categories/glasses.dm:57
@@ -261,7 +254,7 @@ public partial class datum_loadout_item_glasses_eyepatch_medical : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:61
-[DmPath("/datum/loadout_item/glasses/kim"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/kim"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_kim : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:61
@@ -273,7 +266,7 @@ public partial class datum_loadout_item_glasses_kim : datum_loadout_item_glasses
 }
 
 // tg: code/modules/loadout/categories/glasses.dm:65
-[DmPath("/datum/loadout_item/glasses/monocle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/glasses/monocle"), DmGeneratedOnly]
 public partial class datum_loadout_item_glasses_monocle : datum_loadout_item_glasses
 {
     // tg: code/modules/loadout/categories/glasses.dm:65
@@ -284,9 +277,9 @@ public partial class datum_loadout_item_glasses_monocle : datum_loadout_item_gla
     }
 }
 
-// tg: code/modules/loadout/categories/heads.dm:9
-[DmPath("/datum/loadout_item/head"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_head : datum_loadout_item
+// tg: code/modules/loadout/categories/heads.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/head")]
+public partial class datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:9
     public datum_loadout_item_head()
@@ -296,7 +289,7 @@ public partial class datum_loadout_item_head : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/heads.dm:20
-[DmPath("/datum/loadout_item/head/beanie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/beanie"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_beanie : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:20
@@ -308,7 +301,7 @@ public partial class datum_loadout_item_head_beanie : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:24
-[DmPath("/datum/loadout_item/head/fancy_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/fancy_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_fancy_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:24
@@ -320,7 +313,7 @@ public partial class datum_loadout_item_head_fancy_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:28
-[DmPath("/datum/loadout_item/head/red_beret"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/red_beret"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_red_beret : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:28
@@ -332,7 +325,7 @@ public partial class datum_loadout_item_head_red_beret : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:32
-[DmPath("/datum/loadout_item/head/black_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/black_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_black_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:32
@@ -344,7 +337,7 @@ public partial class datum_loadout_item_head_black_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:36
-[DmPath("/datum/loadout_item/head/blue_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/blue_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_blue_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:36
@@ -356,7 +349,7 @@ public partial class datum_loadout_item_head_blue_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:40
-[DmPath("/datum/loadout_item/head/delinquent_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/delinquent_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_delinquent_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:40
@@ -368,7 +361,7 @@ public partial class datum_loadout_item_head_delinquent_cap : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/heads.dm:44
-[DmPath("/datum/loadout_item/head/green_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/green_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_green_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:44
@@ -380,7 +373,7 @@ public partial class datum_loadout_item_head_green_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:48
-[DmPath("/datum/loadout_item/head/grey_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/grey_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_grey_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:48
@@ -392,7 +385,7 @@ public partial class datum_loadout_item_head_grey_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:52
-[DmPath("/datum/loadout_item/head/orange_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/orange_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_orange_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:52
@@ -404,7 +397,7 @@ public partial class datum_loadout_item_head_orange_cap : datum_loadout_item_hea
 }
 
 // tg: code/modules/loadout/categories/heads.dm:56
-[DmPath("/datum/loadout_item/head/purple_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/purple_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_purple_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:56
@@ -416,7 +409,7 @@ public partial class datum_loadout_item_head_purple_cap : datum_loadout_item_hea
 }
 
 // tg: code/modules/loadout/categories/heads.dm:60
-[DmPath("/datum/loadout_item/head/rainbow_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/rainbow_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_rainbow_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:60
@@ -428,7 +421,7 @@ public partial class datum_loadout_item_head_rainbow_cap : datum_loadout_item_he
 }
 
 // tg: code/modules/loadout/categories/heads.dm:64
-[DmPath("/datum/loadout_item/head/red_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/red_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_red_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:64
@@ -440,7 +433,7 @@ public partial class datum_loadout_item_head_red_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:68
-[DmPath("/datum/loadout_item/head/white_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/white_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_white_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:68
@@ -452,7 +445,7 @@ public partial class datum_loadout_item_head_white_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:72
-[DmPath("/datum/loadout_item/head/yellow_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/yellow_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_yellow_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:72
@@ -464,7 +457,7 @@ public partial class datum_loadout_item_head_yellow_cap : datum_loadout_item_hea
 }
 
 // tg: code/modules/loadout/categories/heads.dm:76
-[DmPath("/datum/loadout_item/head/flatcap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/flatcap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_flatcap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:76
@@ -476,7 +469,7 @@ public partial class datum_loadout_item_head_flatcap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:80
-[DmPath("/datum/loadout_item/head/beige_fedora"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/beige_fedora"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_beige_fedora : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:80
@@ -488,7 +481,7 @@ public partial class datum_loadout_item_head_beige_fedora : datum_loadout_item_h
 }
 
 // tg: code/modules/loadout/categories/heads.dm:84
-[DmPath("/datum/loadout_item/head/black_fedora"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/black_fedora"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_black_fedora : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:84
@@ -500,7 +493,7 @@ public partial class datum_loadout_item_head_black_fedora : datum_loadout_item_h
 }
 
 // tg: code/modules/loadout/categories/heads.dm:88
-[DmPath("/datum/loadout_item/head/white_fedora"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/white_fedora"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_white_fedora : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:88
@@ -512,7 +505,7 @@ public partial class datum_loadout_item_head_white_fedora : datum_loadout_item_h
 }
 
 // tg: code/modules/loadout/categories/heads.dm:92
-[DmPath("/datum/loadout_item/head/mail_cap"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/mail_cap"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_mail_cap : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:92
@@ -524,7 +517,7 @@ public partial class datum_loadout_item_head_mail_cap : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:96
-[DmPath("/datum/loadout_item/head/kitty_ears"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/kitty_ears"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_kitty_ears : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:96
@@ -536,7 +529,7 @@ public partial class datum_loadout_item_head_kitty_ears : datum_loadout_item_hea
 }
 
 // tg: code/modules/loadout/categories/heads.dm:100
-[DmPath("/datum/loadout_item/head/rabbit_ears"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/rabbit_ears"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_rabbit_ears : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:100
@@ -548,7 +541,7 @@ public partial class datum_loadout_item_head_rabbit_ears : datum_loadout_item_he
 }
 
 // tg: code/modules/loadout/categories/heads.dm:104
-[DmPath("/datum/loadout_item/head/bandana"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/bandana"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_bandana : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:104
@@ -560,7 +553,7 @@ public partial class datum_loadout_item_head_bandana : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:108
-[DmPath("/datum/loadout_item/head/rastafarian"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/rastafarian"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_rastafarian : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:108
@@ -572,7 +565,7 @@ public partial class datum_loadout_item_head_rastafarian : datum_loadout_item_he
 }
 
 // tg: code/modules/loadout/categories/heads.dm:112
-[DmPath("/datum/loadout_item/head/top_hat"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/top_hat"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_top_hat : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:112
@@ -584,7 +577,7 @@ public partial class datum_loadout_item_head_top_hat : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:116
-[DmPath("/datum/loadout_item/head/bowler_hat"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/bowler_hat"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_bowler_hat : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:116
@@ -596,7 +589,7 @@ public partial class datum_loadout_item_head_bowler_hat : datum_loadout_item_hea
 }
 
 // tg: code/modules/loadout/categories/heads.dm:120
-[DmPath("/datum/loadout_item/head/bear_pelt"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/bear_pelt"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_bear_pelt : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:120
@@ -608,7 +601,7 @@ public partial class datum_loadout_item_head_bear_pelt : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:124
-[DmPath("/datum/loadout_item/head/ushanka"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/ushanka"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_ushanka : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:124
@@ -620,7 +613,7 @@ public partial class datum_loadout_item_head_ushanka : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:128
-[DmPath("/datum/loadout_item/head/plague_doctor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/plague_doctor"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_plague_doctor : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:128
@@ -632,7 +625,7 @@ public partial class datum_loadout_item_head_plague_doctor : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/heads.dm:132
-[DmPath("/datum/loadout_item/head/rose"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/rose"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_rose : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:132
@@ -644,7 +637,7 @@ public partial class datum_loadout_item_head_rose : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:136
-[DmPath("/datum/loadout_item/head/sunflower"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/sunflower"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_sunflower : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:136
@@ -656,7 +649,7 @@ public partial class datum_loadout_item_head_sunflower : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:140
-[DmPath("/datum/loadout_item/head/poppy"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/poppy"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_poppy : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:140
@@ -668,7 +661,7 @@ public partial class datum_loadout_item_head_poppy : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:144
-[DmPath("/datum/loadout_item/head/lily"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/lily"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_lily : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:144
@@ -680,7 +673,7 @@ public partial class datum_loadout_item_head_lily : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:148
-[DmPath("/datum/loadout_item/head/geranium"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/geranium"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_geranium : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:148
@@ -692,7 +685,7 @@ public partial class datum_loadout_item_head_geranium : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:152
-[DmPath("/datum/loadout_item/head/harebell"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/harebell"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_harebell : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:152
@@ -704,7 +697,7 @@ public partial class datum_loadout_item_head_harebell : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:156
-[DmPath("/datum/loadout_item/head/wig"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/wig"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_wig : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:156
@@ -716,7 +709,7 @@ public partial class datum_loadout_item_head_wig : datum_loadout_item_head
 }
 
 // tg: code/modules/loadout/categories/heads.dm:160
-[DmPath("/datum/loadout_item/head/santa"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/head/santa"), DmGeneratedOnly]
 public partial class datum_loadout_item_head_santa : datum_loadout_item_head
 {
     // tg: code/modules/loadout/categories/heads.dm:160
@@ -728,9 +721,9 @@ public partial class datum_loadout_item_head_santa : datum_loadout_item_head
     }
 }
 
-// tg: code/modules/loadout/categories/inhands.dm:9
-[DmPath("/datum/loadout_item/inhand"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_inhand : datum_loadout_item
+// tg: code/modules/loadout/categories/inhands.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/inhand")]
+public partial class datum_loadout_item_inhand
 {
     // tg: code/modules/loadout/categories/inhands.dm:9
     public datum_loadout_item_inhand()
@@ -740,7 +733,7 @@ public partial class datum_loadout_item_inhand : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/inhands.dm:20
-[DmPath("/datum/loadout_item/inhand/cane"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/inhand/cane"), DmGeneratedOnly]
 public partial class datum_loadout_item_inhand_cane : datum_loadout_item_inhand
 {
     // tg: code/modules/loadout/categories/inhands.dm:20
@@ -752,7 +745,7 @@ public partial class datum_loadout_item_inhand_cane : datum_loadout_item_inhand
 }
 
 // tg: code/modules/loadout/categories/inhands.dm:24
-[DmPath("/datum/loadout_item/inhand/cane_white"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/inhand/cane_white"), DmGeneratedOnly]
 public partial class datum_loadout_item_inhand_cane_white : datum_loadout_item_inhand
 {
     // tg: code/modules/loadout/categories/inhands.dm:24
@@ -764,7 +757,7 @@ public partial class datum_loadout_item_inhand_cane_white : datum_loadout_item_i
 }
 
 // tg: code/modules/loadout/categories/inhands.dm:28
-[DmPath("/datum/loadout_item/inhand/briefcase"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/inhand/briefcase"), DmGeneratedOnly]
 public partial class datum_loadout_item_inhand_briefcase : datum_loadout_item_inhand
 {
     // tg: code/modules/loadout/categories/inhands.dm:28
@@ -776,7 +769,7 @@ public partial class datum_loadout_item_inhand_briefcase : datum_loadout_item_in
 }
 
 // tg: code/modules/loadout/categories/inhands.dm:32
-[DmPath("/datum/loadout_item/inhand/briefcase_secure"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/inhand/briefcase_secure"), DmGeneratedOnly]
 public partial class datum_loadout_item_inhand_briefcase_secure : datum_loadout_item_inhand
 {
     // tg: code/modules/loadout/categories/inhands.dm:32
@@ -787,9 +780,9 @@ public partial class datum_loadout_item_inhand_briefcase_secure : datum_loadout_
     }
 }
 
-// tg: code/modules/loadout/categories/neck.dm:9
-[DmPath("/datum/loadout_item/neck"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_neck : datum_loadout_item
+// tg: code/modules/loadout/categories/neck.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/neck")]
+public partial class datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:9
     public datum_loadout_item_neck()
@@ -799,7 +792,7 @@ public partial class datum_loadout_item_neck : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/neck.dm:15
-[DmPath("/datum/loadout_item/neck/scarf_greyscale"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/neck/scarf_greyscale"), DmGeneratedOnly]
 public partial class datum_loadout_item_neck_scarf_greyscale : datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:15
@@ -811,7 +804,7 @@ public partial class datum_loadout_item_neck_scarf_greyscale : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/neck.dm:19
-[DmPath("/datum/loadout_item/neck/greyscale_large"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/neck/greyscale_large"), DmGeneratedOnly]
 public partial class datum_loadout_item_neck_greyscale_large : datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:19
@@ -823,7 +816,7 @@ public partial class datum_loadout_item_neck_greyscale_large : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/neck.dm:23
-[DmPath("/datum/loadout_item/neck/greyscale_larger"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/neck/greyscale_larger"), DmGeneratedOnly]
 public partial class datum_loadout_item_neck_greyscale_larger : datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:23
@@ -835,7 +828,7 @@ public partial class datum_loadout_item_neck_greyscale_larger : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/neck.dm:27
-[DmPath("/datum/loadout_item/neck/necktie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/neck/necktie"), DmGeneratedOnly]
 public partial class datum_loadout_item_neck_necktie : datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:27
@@ -847,7 +840,7 @@ public partial class datum_loadout_item_neck_necktie : datum_loadout_item_neck
 }
 
 // tg: code/modules/loadout/categories/neck.dm:31
-[DmPath("/datum/loadout_item/neck/necktie_disco"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/neck/necktie_disco"), DmGeneratedOnly]
 public partial class datum_loadout_item_neck_necktie_disco : datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:31
@@ -859,7 +852,7 @@ public partial class datum_loadout_item_neck_necktie_disco : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/neck.dm:35
-[DmPath("/datum/loadout_item/neck/necktie_loose"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/neck/necktie_loose"), DmGeneratedOnly]
 public partial class datum_loadout_item_neck_necktie_loose : datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:35
@@ -871,7 +864,7 @@ public partial class datum_loadout_item_neck_necktie_loose : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/neck.dm:39
-[DmPath("/datum/loadout_item/neck/bowtie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/neck/bowtie"), DmGeneratedOnly]
 public partial class datum_loadout_item_neck_bowtie : datum_loadout_item_neck
 {
     // tg: code/modules/loadout/categories/neck.dm:39
@@ -882,9 +875,9 @@ public partial class datum_loadout_item_neck_bowtie : datum_loadout_item_neck
     }
 }
 
-// tg: code/modules/loadout/categories/pocket.dm:31
-[DmPath("/datum/loadout_item/pocket_items"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_pocket_items : datum_loadout_item
+// tg: code/modules/loadout/categories/pocket.dm:31 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/pocket_items")]
+public partial class datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:31
     public datum_loadout_item_pocket_items()
@@ -894,7 +887,7 @@ public partial class datum_loadout_item_pocket_items : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:42
-[DmPath("/datum/loadout_item/pocket_items/plush"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:42
@@ -907,7 +900,7 @@ public partial class datum_loadout_item_pocket_items_plush : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:47
-[DmPath("/datum/loadout_item/pocket_items/plush/bee"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/bee"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_bee : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:47
@@ -919,7 +912,7 @@ public partial class datum_loadout_item_pocket_items_plush_bee : datum_loadout_i
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:51
-[DmPath("/datum/loadout_item/pocket_items/plush/carp"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/carp"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_carp : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:51
@@ -931,7 +924,7 @@ public partial class datum_loadout_item_pocket_items_plush_carp : datum_loadout_
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:55
-[DmPath("/datum/loadout_item/pocket_items/plush/lizard_greyscale"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/lizard_greyscale"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_lizard_greyscale : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:55
@@ -943,7 +936,7 @@ public partial class datum_loadout_item_pocket_items_plush_lizard_greyscale : da
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:59
-[DmPath("/datum/loadout_item/pocket_items/plush/lizard_random"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/lizard_random"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_lizard_random : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:59
@@ -958,7 +951,7 @@ public partial class datum_loadout_item_pocket_items_plush_lizard_random : datum
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:66
-[DmPath("/datum/loadout_item/pocket_items/plush/moth"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/moth"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_moth : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:66
@@ -970,7 +963,7 @@ public partial class datum_loadout_item_pocket_items_plush_moth : datum_loadout_
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:70
-[DmPath("/datum/loadout_item/pocket_items/plush/nukie"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/nukie"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_nukie : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:70
@@ -982,7 +975,7 @@ public partial class datum_loadout_item_pocket_items_plush_nukie : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:74
-[DmPath("/datum/loadout_item/pocket_items/plush/peacekeeper"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/peacekeeper"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_peacekeeper : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:74
@@ -994,7 +987,7 @@ public partial class datum_loadout_item_pocket_items_plush_peacekeeper : datum_l
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:78
-[DmPath("/datum/loadout_item/pocket_items/plush/plasmaman"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/plasmaman"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_plasmaman : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:78
@@ -1006,7 +999,7 @@ public partial class datum_loadout_item_pocket_items_plush_plasmaman : datum_loa
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:82
-[DmPath("/datum/loadout_item/pocket_items/plush/human"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/human"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_human : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:82
@@ -1018,7 +1011,7 @@ public partial class datum_loadout_item_pocket_items_plush_human : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:86
-[DmPath("/datum/loadout_item/pocket_items/plush/rouny"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/rouny"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_rouny : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:86
@@ -1030,7 +1023,7 @@ public partial class datum_loadout_item_pocket_items_plush_rouny : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:90
-[DmPath("/datum/loadout_item/pocket_items/plush/snake"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/snake"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_snake : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:90
@@ -1042,7 +1035,7 @@ public partial class datum_loadout_item_pocket_items_plush_snake : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:94
-[DmPath("/datum/loadout_item/pocket_items/plush/horse"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/plush/horse"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_plush_horse : datum_loadout_item_pocket_items_plush
 {
     // tg: code/modules/loadout/categories/pocket.dm:94
@@ -1054,7 +1047,7 @@ public partial class datum_loadout_item_pocket_items_plush_horse : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:98
-[DmPath("/datum/loadout_item/pocket_items/dice"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:98
@@ -1066,7 +1059,7 @@ public partial class datum_loadout_item_pocket_items_dice : datum_loadout_item_p
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:102
-[DmPath("/datum/loadout_item/pocket_items/dice/dice_bag"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/dice_bag"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_dice_bag : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:102
@@ -1078,7 +1071,7 @@ public partial class datum_loadout_item_pocket_items_dice_dice_bag : datum_loado
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:106
-[DmPath("/datum/loadout_item/pocket_items/dice/d1"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d1"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d1 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:106
@@ -1090,7 +1083,7 @@ public partial class datum_loadout_item_pocket_items_dice_d1 : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:110
-[DmPath("/datum/loadout_item/pocket_items/dice/d2"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d2"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d2 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:110
@@ -1102,7 +1095,7 @@ public partial class datum_loadout_item_pocket_items_dice_d2 : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:114
-[DmPath("/datum/loadout_item/pocket_items/dice/d4"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d4"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d4 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:114
@@ -1114,7 +1107,7 @@ public partial class datum_loadout_item_pocket_items_dice_d4 : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:118
-[DmPath("/datum/loadout_item/pocket_items/dice/d6"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d6"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d6 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:118
@@ -1126,7 +1119,7 @@ public partial class datum_loadout_item_pocket_items_dice_d6 : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:122
-[DmPath("/datum/loadout_item/pocket_items/dice/d6_ebony"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d6_ebony"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d6_ebony : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:122
@@ -1138,7 +1131,7 @@ public partial class datum_loadout_item_pocket_items_dice_d6_ebony : datum_loado
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:126
-[DmPath("/datum/loadout_item/pocket_items/dice/d6_space"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d6_space"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d6_space : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:126
@@ -1150,7 +1143,7 @@ public partial class datum_loadout_item_pocket_items_dice_d6_space : datum_loado
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:130
-[DmPath("/datum/loadout_item/pocket_items/dice/d8"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d8"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d8 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:130
@@ -1162,7 +1155,7 @@ public partial class datum_loadout_item_pocket_items_dice_d8 : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:134
-[DmPath("/datum/loadout_item/pocket_items/dice/d10"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d10"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d10 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:134
@@ -1174,7 +1167,7 @@ public partial class datum_loadout_item_pocket_items_dice_d10 : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:138
-[DmPath("/datum/loadout_item/pocket_items/dice/d12"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d12"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d12 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:138
@@ -1186,7 +1179,7 @@ public partial class datum_loadout_item_pocket_items_dice_d12 : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:142
-[DmPath("/datum/loadout_item/pocket_items/dice/d20"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d20"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d20 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:142
@@ -1198,7 +1191,7 @@ public partial class datum_loadout_item_pocket_items_dice_d20 : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:146
-[DmPath("/datum/loadout_item/pocket_items/dice/d100"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d100"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d100 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:146
@@ -1210,7 +1203,7 @@ public partial class datum_loadout_item_pocket_items_dice_d100 : datum_loadout_i
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:150
-[DmPath("/datum/loadout_item/pocket_items/dice/d00"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dice/d00"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dice_d00 : datum_loadout_item_pocket_items_dice
 {
     // tg: code/modules/loadout/categories/pocket.dm:150
@@ -1222,7 +1215,7 @@ public partial class datum_loadout_item_pocket_items_dice_d00 : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:154
-[DmPath("/datum/loadout_item/pocket_items/card_binder"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/card_binder"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_card_binder : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:154
@@ -1234,7 +1227,7 @@ public partial class datum_loadout_item_pocket_items_card_binder : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:158
-[DmPath("/datum/loadout_item/pocket_items/card_deck"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/card_deck"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_card_deck : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:158
@@ -1246,7 +1239,7 @@ public partial class datum_loadout_item_pocket_items_card_deck : datum_loadout_i
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:162
-[DmPath("/datum/loadout_item/pocket_items/kotahi_deck"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/kotahi_deck"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_kotahi_deck : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:162
@@ -1258,7 +1251,7 @@ public partial class datum_loadout_item_pocket_items_kotahi_deck : datum_loadout
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:166
-[DmPath("/datum/loadout_item/pocket_items/wizoff_deck"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/wizoff_deck"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_wizoff_deck : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:166
@@ -1269,9 +1262,9 @@ public partial class datum_loadout_item_pocket_items_wizoff_deck : datum_loadout
     }
 }
 
-// tg: code/modules/loadout/categories/pocket.dm:170
-[DmPath("/datum/loadout_item/pocket_items/lipstick"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_pocket_items_lipstick : datum_loadout_item_pocket_items
+// tg: code/modules/loadout/categories/pocket.dm:170 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/pocket_items/lipstick")]
+public partial class datum_loadout_item_pocket_items_lipstick
 {
     // tg: code/modules/loadout/categories/pocket.dm:170
     public datum_loadout_item_pocket_items_lipstick()
@@ -1282,7 +1275,7 @@ public partial class datum_loadout_item_pocket_items_lipstick : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:239
-[DmPath("/datum/loadout_item/pocket_items/lighter"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/lighter"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_lighter : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:239
@@ -1294,7 +1287,7 @@ public partial class datum_loadout_item_pocket_items_lighter : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:243
-[DmPath("/datum/loadout_item/pocket_items/flask"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/flask"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_flask : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:243
@@ -1306,7 +1299,7 @@ public partial class datum_loadout_item_pocket_items_flask : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:247
-[DmPath("/datum/loadout_item/pocket_items/clipboard"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/clipboard"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_clipboard : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:247
@@ -1318,7 +1311,7 @@ public partial class datum_loadout_item_pocket_items_clipboard : datum_loadout_i
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:251
-[DmPath("/datum/loadout_item/pocket_items/dye"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/dye"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_dye : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:251
@@ -1330,7 +1323,7 @@ public partial class datum_loadout_item_pocket_items_dye : datum_loadout_item_po
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:255
-[DmPath("/datum/loadout_item/pocket_items/poster"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/poster"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_poster : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:255
@@ -1342,7 +1335,7 @@ public partial class datum_loadout_item_pocket_items_poster : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:259
-[DmPath("/datum/loadout_item/pocket_items/poster_pinup"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/poster_pinup"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_poster_pinup : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:259
@@ -1354,7 +1347,7 @@ public partial class datum_loadout_item_pocket_items_poster_pinup : datum_loadou
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:263
-[DmPath("/datum/loadout_item/pocket_items/holodisk"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/holodisk"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_holodisk : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:263
@@ -1366,7 +1359,7 @@ public partial class datum_loadout_item_pocket_items_holodisk : datum_loadout_it
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:267
-[DmPath("/datum/loadout_item/pocket_items/mug_nt"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/mug_nt"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_mug_nt : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:267
@@ -1378,7 +1371,7 @@ public partial class datum_loadout_item_pocket_items_mug_nt : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:271
-[DmPath("/datum/loadout_item/pocket_items/britcup"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/britcup"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_britcup : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:271
@@ -1389,9 +1382,9 @@ public partial class datum_loadout_item_pocket_items_britcup : datum_loadout_ite
     }
 }
 
-// tg: code/modules/loadout/categories/pocket.dm:276
-[DmPath("/datum/loadout_item/pocket_items/wallet"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_pocket_items_wallet : datum_loadout_item_pocket_items
+// tg: code/modules/loadout/categories/pocket.dm:276 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/pocket_items/wallet")]
+public partial class datum_loadout_item_pocket_items_wallet
 {
     // tg: code/modules/loadout/categories/pocket.dm:276
     public datum_loadout_item_pocket_items_wallet()
@@ -1401,9 +1394,9 @@ public partial class datum_loadout_item_pocket_items_wallet : datum_loadout_item
     }
 }
 
-// tg: code/modules/loadout/categories/pocket.dm:319
-[DmPath("/datum/loadout_item/pocket_items/borg_me_dogtag"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_pocket_items_borg_me_dogtag : datum_loadout_item_pocket_items
+// tg: code/modules/loadout/categories/pocket.dm:319 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/pocket_items/borg_me_dogtag")]
+public partial class datum_loadout_item_pocket_items_borg_me_dogtag
 {
     // tg: code/modules/loadout/categories/pocket.dm:319
     public datum_loadout_item_pocket_items_borg_me_dogtag()
@@ -1413,7 +1406,7 @@ public partial class datum_loadout_item_pocket_items_borg_me_dogtag : datum_load
 }
 
 // tg: code/modules/loadout/categories/pocket.dm:335
-[DmPath("/datum/loadout_item/pocket_items/candles"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/pocket_items/candles"), DmGeneratedOnly]
 public partial class datum_loadout_item_pocket_items_candles : datum_loadout_item_pocket_items
 {
     // tg: code/modules/loadout/categories/pocket.dm:335
@@ -1424,9 +1417,9 @@ public partial class datum_loadout_item_pocket_items_candles : datum_loadout_ite
     }
 }
 
-// tg: code/modules/loadout/categories/shoes.dm:9
-[DmPath("/datum/loadout_item/shoes"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_shoes : datum_loadout_item
+// tg: code/modules/loadout/categories/shoes.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/shoes")]
+public partial class datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:9
     public datum_loadout_item_shoes()
@@ -1436,7 +1429,7 @@ public partial class datum_loadout_item_shoes : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:19
-[DmPath("/datum/loadout_item/shoes/sneakers"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/sneakers"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_sneakers : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:19
@@ -1448,7 +1441,7 @@ public partial class datum_loadout_item_shoes_sneakers : datum_loadout_item_shoe
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:23
-[DmPath("/datum/loadout_item/shoes/sandals_laced"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/sandals_laced"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_sandals_laced : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:23
@@ -1460,7 +1453,7 @@ public partial class datum_loadout_item_shoes_sandals_laced : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:27
-[DmPath("/datum/loadout_item/shoes/sandals_laced_black"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/sandals_laced_black"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_sandals_laced_black : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:27
@@ -1472,7 +1465,7 @@ public partial class datum_loadout_item_shoes_sandals_laced_black : datum_loadou
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:31
-[DmPath("/datum/loadout_item/shoes/laceup"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/laceup"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_laceup : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:31
@@ -1484,7 +1477,7 @@ public partial class datum_loadout_item_shoes_laceup : datum_loadout_item_shoes
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:35
-[DmPath("/datum/loadout_item/shoes/cowboy_brown"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/cowboy_brown"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_cowboy_brown : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:35
@@ -1496,7 +1489,7 @@ public partial class datum_loadout_item_shoes_cowboy_brown : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:39
-[DmPath("/datum/loadout_item/shoes/cowboy_white"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/cowboy_white"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_cowboy_white : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:39
@@ -1508,7 +1501,7 @@ public partial class datum_loadout_item_shoes_cowboy_white : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:43
-[DmPath("/datum/loadout_item/shoes/cowboy_black"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/cowboy_black"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_cowboy_black : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:43
@@ -1520,7 +1513,7 @@ public partial class datum_loadout_item_shoes_cowboy_black : datum_loadout_item_
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:47
-[DmPath("/datum/loadout_item/shoes/glow_shoes"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/glow_shoes"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_glow_shoes : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:47
@@ -1532,7 +1525,7 @@ public partial class datum_loadout_item_shoes_glow_shoes : datum_loadout_item_sh
 }
 
 // tg: code/modules/loadout/categories/shoes.dm:51
-[DmPath("/datum/loadout_item/shoes/jackboots"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/shoes/jackboots"), DmGeneratedOnly]
 public partial class datum_loadout_item_shoes_jackboots : datum_loadout_item_shoes
 {
     // tg: code/modules/loadout/categories/shoes.dm:51
@@ -1543,9 +1536,9 @@ public partial class datum_loadout_item_shoes_jackboots : datum_loadout_item_sho
     }
 }
 
-// tg: code/modules/loadout/categories/suits.dm:8
-[DmPath("/datum/loadout_item/suit"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_suit : datum_loadout_item
+// tg: code/modules/loadout/categories/suits.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/suit")]
+public partial class datum_loadout_item_suit
 {
     // tg: code/modules/loadout/categories/suits.dm:8
     public datum_loadout_item_suit()
@@ -1555,7 +1548,7 @@ public partial class datum_loadout_item_suit : datum_loadout_item
 }
 
 // tg: code/modules/loadout/categories/suits.dm:31
-[DmPath("/datum/loadout_item/suit/overall"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/suit/overall"), DmGeneratedOnly]
 public partial class datum_loadout_item_suit_overall : datum_loadout_item_suit
 {
     // tg: code/modules/loadout/categories/suits.dm:31
@@ -1575,7 +1568,7 @@ public partial class datum_loadout_item_suit_overall : datum_loadout_item_suit
 }
 
 // tg: code/modules/loadout/categories/suits.dm:45
-[DmPath("/datum/loadout_item/suit/hoodie_pullover"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/suit/hoodie_pullover"), DmGeneratedOnly]
 public partial class datum_loadout_item_suit_hoodie_pullover : datum_loadout_item_suit
 {
     // tg: code/modules/loadout/categories/suits.dm:45
@@ -1587,7 +1580,7 @@ public partial class datum_loadout_item_suit_hoodie_pullover : datum_loadout_ite
 }
 
 // tg: code/modules/loadout/categories/suits.dm:49
-[DmPath("/datum/loadout_item/suit/hoodie_zipup"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/loadout_item/suit/hoodie_zipup"), DmGeneratedOnly]
 public partial class datum_loadout_item_suit_hoodie_zipup : datum_loadout_item_suit
 {
     // tg: code/modules/loadout/categories/suits.dm:49
@@ -1598,9 +1591,9 @@ public partial class datum_loadout_item_suit_hoodie_zipup : datum_loadout_item_s
     }
 }
 
-// tg: code/modules/loadout/categories/suits.dm:53
-[DmPath("/datum/loadout_item/suit/wintercoat"), DmGeneratedOnly, DmInert]
-public partial class datum_loadout_item_suit_wintercoat : datum_loadout_item_suit
+// tg: code/modules/loadout/categories/suits.dm:53 (the var block of a hand-written class)
+[DmPath("/datum/loadout_item/suit/wintercoat")]
+public partial class datum_loadout_item_suit_wintercoat
 {
     // tg: code/modules/loadout/categories/suits.dm:53
     public datum_loadout_item_suit_wintercoat()

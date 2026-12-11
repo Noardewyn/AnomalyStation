@@ -1668,6 +1668,7 @@
 /datum/persistent_client	achievements	decl	code/modules/client/persistent_client.dm:37	{"K":"null","N":0}
 /datum/persistent_client	time_of_death	decl	code/modules/client/persistent_client.dm:40	{"K":"num","N":0}
 /datum/preferences	path	decl	code/modules/client/preferences.dm:6	{"K":"null","N":0}
+/datum/preference_middleware	key	decl	code/modules/client/preferences/middleware/_middleware.dm:8	{"K":"null","N":0}
 /datum/deathmatch_modifier	name	decl	code/modules/deathmatch/deathmatch_modifier.dm:4	{"K":"str","N":0,"S":"Unnamed Modifier"}
 /datum/adventure_node	id	decl	code/modules/explorer_drone/adventure.dm:286	{"K":"null","N":0}
 /datum/fishing_challenge	reward_path	decl	code/modules/fishing/fishing_minigame.dm:51	{"K":"str","N":0,"S":"dud"}
@@ -1757,6 +1758,8 @@
 /datum/book_history_entry	action	decl	code/modules/library/admin_only.dm:288	{"K":"null","N":0}
 /datum/admin_book_viewer	id	decl	code/modules/library/admin_only.dm:310	{"K":"null","N":0}
 /datum/admin_book_viewer	category	decl	code/modules/library/admin_only.dm:318	{"K":"null","N":0}
+/datum/loadout_item	category	decl	code/modules/loadout/loadout_items.dm:36	{"K":"null","N":0}
+/datum/loadout_item	abstract_type	override	code/modules/loadout/loadout_items.dm:34	{"K":"type","N":0,"S":"/datum/loadout_item"}
 /datum/log_category	category	decl	code/modules/logging/log_category.dm:4	{"K":"null","N":0}
 /datum/log_category	schema_version	decl	code/modules/logging/log_category.dm:8	{"K":"str","N":0,"S":"0.0.1"}
 /datum/log_category	master_category	decl	code/modules/logging/log_category.dm:11	{"K":"null","N":0}

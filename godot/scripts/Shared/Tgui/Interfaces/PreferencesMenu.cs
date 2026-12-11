@@ -27,7 +27,10 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // The Quirks half of the Quirks and Personality page (CharacterPreferences/QuirksPage.tsx: the positive quirks' count, the balance, the
 // available and current quirk lists with their search, and the customization popups of the quirks' own preferences); its Personality
 // half (CharacterPreferences/PersonalityPage.tsx: the selected personalities, their maximum, the search and the cards).
-// Not translated (not-translated.md 79): the loadout page and the game preferences window.
+// The Loadout page (CharacterPreferences/loadout: the category tabs and the search, the item pictures from the constant data (DV44),
+// the selected items, the preview with Job Clothes and its arrows, and the modify panel of an item's styles and buttons) and the
+// Character page's height, PDA theme and PDA ringtone (character_preferences/height.tsx, pda.tsx).
+// Not translated (not-translated.md 79): the game preferences window.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class PreferencesMenu
@@ -67,13 +70,14 @@ public static class PreferencesMenu
             new UiNode(UiKind.StackItem) { Key = "profiles" }.With(CharacterProfiles(c)),
             new UiNode(UiKind.Divider) { Key = "profilesDivider" },
             new UiNode(UiKind.StackItem) { Key = "pages" }.With(new UiNode(UiKind.Stack) { Fill = true }.With(
-                Page("Character", true), Page("Loadout", false), Page("Occupations", true), Page("Antagonists", true), Page("Quirks and Personality", true))),
+                Page("Character", true), Page("Loadout", true), Page("Occupations", true), Page("Antagonists", true), Page("Quirks and Personality", true))),
             new UiNode(UiKind.Divider) { Key = "divider" },
             new UiNode(UiKind.StackItem) { Key = "content", Grow = 1 }.With(current switch
             {
                 "Occupations" => JobsPage(c),
                 "Antagonists" => AntagsPage(c),
                 "Species" => SpeciesPage(c),
+                "Loadout" => LoadoutPage(c),
                 "Quirks and Personality" => QuirkPersonalityPage(c),
                 _ => MainPage(c),
             }));
@@ -86,13 +90,13 @@ public static class PreferencesMenu
     }
 
     // DEVIATION(DV215): in the round the character is only looked at (D286): every input is disabled but the page buttons and the
-    // preview's turns (Rotate and the arrows) and Job Clothes (the clothes worn now); the server refuses the edits too. Syndicate A3: the
-    // Antagonists page stays open, as tg's (its choices are not the character's).
+    // preview's turns (Rotate and the arrows), Job Clothes (the clothes worn now) and the Loadout page's search; the server refuses the
+    // edits too. Syndicate A3: the Antagonists page stays open, as tg's (its choices are not the character's).
     private static void ReadOnly(UiNode window)
     {
         HashSet<UiNode> pages = window.Walk().Where(n => n.Key?.StartsWith("page:", StringComparison.Ordinal) == true || n.Key == "antags").SelectMany(n => n.Walk()).ToHashSet();
         foreach (UiNode n in window.Walk())
-            if (n.Kind is UiKind.Button or UiKind.Dropdown or UiKind.Input or UiKind.NumberInput && !pages.Contains(n)
+            if (n.Kind is UiKind.Button or UiKind.ImageButton or UiKind.Dropdown or UiKind.Input or UiKind.NumberInput && !pages.Contains(n) && n.Key != "loadoutSearch"
                 && n.Icon is not ("chevron-left" or "chevron-right") && n.Tooltip != "Rotate" && n.Text != "Job Clothes")
                 n.Disabled = true;
     }
@@ -609,6 +613,9 @@ public static class PreferencesMenu
         ["scarred_eye"] = "Scarred Eye",
         ["smoker"] = "Favorite Brand",
         ["spacer_height"] = "Character Height",
+        ["character_height"] = "Character Height", // height.tsx, FeatureDropdownInput
+        ["pda_theme"] = "PDA Theme", // pda.tsx, FeatureDropdownInput
+        ["pda_ringtone"] = "PDA Ringtone", // pda.tsx, FeatureShortTextInput
         ["trans_prosthetic"] = "Augment",
         ["facial_hair_color"] = "Facial hair color",
         ["facial_hair_gradient"] = "Facial hair gradient",
@@ -835,6 +842,12 @@ public static class PreferencesMenu
             case "language_speakable":
             case "rds_limit":
                 return new UiNode(UiKind.Button) { Key = key, Checkbox = value.Truthy, OnClick = () => Set(value.Truthy ? 0 : 1) };
+            case "pda_ringtone": // FeatureShortTextInput: the text, its maximum length from the constant data, set when it loses focus
+                return new UiNode(UiKind.Input)
+                {
+                    Key = key, Fluid = true, TextValue = value?.Text ?? "", MaxLength = (int)(serverData?.Num("maximum_length", 0) ?? 0),
+                    Disabled = serverData == null, OnCommit = v => Set(v), ShowsServerAfterCommit = true,
+                };
             case "random_name": // randomization.tsx random_name: the RandomizationButton
                 return RandomizationButton(key, (int)value.Number, v => Set(v));
             case "random_species": // randomization.tsx random_species: the species' randomization
@@ -876,6 +889,278 @@ public static class PreferencesMenu
             Disabled = serverData == null,
             OnSelected = text => Set(choices.FirstOrDefault(v => Display(v) == text) ?? text),
         };
+    }
+
+    // ---- loadout/index.tsx, ItemDisplay.tsx, ModifyPanel.tsx ----
+
+    // the loadout preference's value: each selected item's path to its info (character_preferences.misc.loadout_list)
+    private static UiValue LoadoutList(TguiContext c) => c.Data.Get("character_preferences")?.Get("misc")?.Get("loadout_list");
+
+    // LoadoutPage: the search over the category tabs, the preview and the selected items on the left, the catalog of the tab (or the
+    // search's results) on the right; an item's cogs open the modify panel over the page (LoadoutModifyDimmer)
+    private static UiNode LoadoutPage(TguiContext c)
+    {
+        UiValue serverData = c.Data.Get("constant_data")?.Get("loadout");
+        if (serverData == null)
+            return new UiNode(UiKind.NoticeBox) { Text = "Loading..." };
+        IReadOnlyList<UiValue> tabs = serverData.Arr("loadout_tabs");
+        string search = c.UseState("loadoutSearch", "");
+        string selectedTab = c.UseState("loadoutTab", tabs.Count > 0 ? tabs[0].Str("name") : "");
+        string modifyPath = c.UseState<string>("loadoutModify", null);
+
+        var tabRow = new UiNode(UiKind.Tabs) { Key = "loadoutTabs", Wrap = true };
+        foreach (UiValue tab in tabs)
+        {
+            string name = tab.Str("name");
+            tabRow.With(new UiNode(UiKind.Tab)
+            {
+                Key = "tab:" + name, Text = name, Icon = tab.Str("category_icon", null), Selected = search.Length <= 1 && name == selectedTab,
+                OnClick = () =>
+                {
+                    c.SetState("loadoutTab", name);
+                    c.SetState("loadoutSearch", "");
+                },
+            });
+        }
+        var head = new UiNode(UiKind.Section)
+        {
+            Key = "loadoutHead", Title = " ",
+            Buttons = new UiNode(UiKind.Input)
+            {
+                Key = "loadoutSearch", Width = "200px", Tooltip = "Search for an item...", TextValue = search, OnInput = v => c.SetState("loadoutSearch", v),
+            },
+        }.With(tabRow);
+
+        var page = new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "loadoutHead" }.With(head),
+            new UiNode(UiKind.StackItem) { Key = "loadoutTabs", Grow = 1 }.With(LoadoutTabs(c, tabs, selectedTab, search)));
+        UiValue modifyItem = modifyPath == null ? null : LoadoutItemOf(modifyPath, tabs);
+        return modifyItem == null ? page : new UiNode(UiKind.Dimmer) { Key = "loadoutModify", Fill = true }.With(page, LoadoutModifyPanel(c, modifyItem));
+    }
+
+    // LoadoutTabs: the preview (60 % of the left column) over the selected items, and the catalog or the search's results
+    private static UiNode LoadoutTabs(TguiContext c, IReadOnlyList<UiValue> tabs, string currentTab, string search)
+    {
+        UiValue activeCategory = tabs.FirstOrDefault(t => t.Str("name") == currentTab);
+        bool searching = search.Length > 1;
+        UiNode catalog;
+        if (searching || activeCategory?.Get("contents") != null)
+        {
+            string info = activeCategory?.Str("category_info", null);
+            catalog = new UiNode(UiKind.Section)
+            {
+                Key = "catalog", Title = searching ? "Search results" : "Catalog", Fill = true, Scrollable = true,
+                Buttons = string.IsNullOrEmpty(info) ? null : new UiNode(UiKind.Box) { Text = info, Color = "label" },
+            }.With(searching ? LoadoutSearchDisplay(c, tabs, search) : LoadoutItemList(c, activeCategory.Arr("contents")));
+        }
+        else
+            catalog = new UiNode(UiKind.Section) { Key = "catalog", Fill = true }.With(new UiNode(UiKind.Box) { Text = "No contents for selected tab." });
+        return new UiNode(UiKind.Stack) { Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "left", Width = "250px", Align = "center", Height = "100%" }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+                new UiNode(UiKind.StackItem) { Key = "preview", Height = "60%" }.With(LoadoutPreviewSection(c)),
+                new UiNode(UiKind.StackItem) { Key = "selected", Grow = 1 }.With(LoadoutSelectedSection(c, tabs)))),
+            new UiNode(UiKind.StackItem) { Key = "catalog", Grow = 1 }.With(catalog));
+    }
+
+    // typepathToLoadoutItem: the item of a path, from any tab
+    private static UiValue LoadoutItemOf(string path, IReadOnlyList<UiValue> tabs)
+        => tabs.SelectMany(t => t.Arr("contents")).FirstOrDefault(i => i.Str("path") == path);
+
+    // ItemIcon: the item's picture (32 px times scale), a red question mark for an item without one
+    private static UiNode LoadoutItemIcon(UiValue item, double scale)
+    {
+        string icon = item.Str("icon", null), state = item.Str("icon_state", null);
+        if (string.IsNullOrEmpty(icon) || string.IsNullOrEmpty(state))
+            return new UiNode(UiKind.Icon) { Key = "icon", Icon = "question", Color = "red", FontSize = $"{Math.Round(scale * 2.5) * 12}px" };
+        return new UiNode(UiKind.Box) { Key = "icon", DmIcon = icon, DmIconState = state, Size = scale };
+    }
+
+    // LoadoutSelectedSection: the selected items, each with its picture, its name, the cogs that open its modify panel (if it has
+    // buttons) and the cross that deselects it; Clear All asks to confirm
+    private static UiNode LoadoutSelectedSection(TguiContext c, IReadOnlyList<UiValue> tabs)
+    {
+        IReadOnlyList<KeyValuePair<string, UiValue>> loadout = LoadoutList(c)?.Fields ?? [];
+        var section = new UiNode(UiKind.Section)
+        {
+            Key = "selectedItems", Title = "Selected Items", Scrollable = true, Fill = true,
+            Buttons = c.ButtonConfirm("clear_all_items", new UiNode(UiKind.Button)
+            {
+                Icon = "times", Color = "red", Text = "Clear All", Disabled = loadout.Count == 0, Tooltip = "Clears ALL selected items from all categories.",
+                OnClick = () => c.Act("clear_all_items"),
+            }),
+        };
+        foreach (KeyValuePair<string, UiValue> entry in loadout)
+        {
+            string path = entry.Key;
+            UiValue item = LoadoutItemOf(path, tabs);
+            if (item == null)
+                continue;
+            section.With(new UiNode(UiKind.Stack) { Key = "selected:" + path, Align = "center" }.With(
+                new UiNode(UiKind.StackItem) { Key = "icon" }.With(LoadoutItemIcon(item, 1)),
+                new UiNode(UiKind.StackItem) { Key = "name", Width = "55%" }.With(new UiNode(UiKind.Box) { Text = item.Str("name") }),
+                item.Arr("buttons").Count > 0
+                    ? new UiNode(UiKind.StackItem) { Key = "modify" }.With(new UiNode(UiKind.Button)
+                    {
+                        Key = "cogs", Color = "transparent", Width = "32px", OnClick = () => c.SetState("loadoutModify", path),
+                    }.With(new UiNode(UiKind.Icon) { Icon = "cogs", Color = "grey", FontSize = "22px" }))
+                    : new UiNode(UiKind.StackItem) { Key = "modify", Width = "32px" },
+                new UiNode(UiKind.StackItem) { Key = "deselect" }.With(new UiNode(UiKind.Button)
+                {
+                    Key = "deselect", Color = "transparent", Width = "32px", OnClick = () => c.Act("select_item", ("path", path), ("deselect", true)),
+                }.With(new UiNode(UiKind.Icon) { Icon = "times", Color = "red", FontSize = "29px" }))),
+                new UiNode(UiKind.Divider) { Key = "divider:" + path });
+        }
+        return section;
+    }
+
+    // LoadoutPreviewSection: the character preview (the char_preview screen object drawn as one 2D picture, DV210) with Job Clothes in
+    // its title and the two arrows that turn it under it
+    private static UiNode LoadoutPreviewSection(TguiContext c)
+    {
+        string mapRef = c.Data.Str("character_preview_view", null);
+        return new UiNode(UiKind.Section)
+        {
+            Key = "loadoutPreview", Title = "Preview", Fill = true,
+            Buttons = new UiNode(UiKind.Button) { Text = "Job Clothes", Checkbox = c.Data.Truthy("job_clothes"), OnClick = () => c.Act("toggle_job_clothes") },
+        }.With(new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "map", Grow = 1, Align = "center" }.With(string.IsNullOrEmpty(mapRef) ? null : new UiNode(UiKind.ByondUi)
+            {
+                Key = "map:" + mapRef, MapRef = mapRef, MapPicture = true, Width = "100%", Height = "100%",
+            }),
+            new UiNode(UiKind.Divider) { Key = "divider" },
+            new UiNode(UiKind.StackItem) { Key = "arrows", Align = "center" }.With(new UiNode(UiKind.Stack).With(
+                new UiNode(UiKind.StackItem) { Key = "left" }.With(new UiNode(UiKind.Button) { Icon = "chevron-left", OnClick = () => c.Act("rotate_dummy", ("dir", "left")) }),
+                new UiNode(UiKind.StackItem) { Key = "right" }.With(new UiNode(UiKind.Button) { Icon = "chevron-right", OnClick = () => c.Act("rotate_dummy", ("dir", "right")) })))));
+    }
+
+    // ItemListDisplay: the items by their group (a heading per group when there is more than one), each an ItemDisplay: a 96 px
+    // picture button, green while selected, that selects or deselects it, with its information icons and their tooltips beside it
+    // (tg lays them over the picture's top right corner)
+    private static UiNode LoadoutItemList(TguiContext c, IEnumerable<UiValue> items)
+    {
+        UiValue loadout = LoadoutList(c);
+        var groups = new List<(string Title, List<UiValue> Items)>();
+        foreach (UiValue item in items)
+        {
+            string group = item.Str("group");
+            int index = groups.FindIndex(g => g.Title == group);
+            if (index < 0)
+            {
+                groups.Add((group, new List<UiValue>()));
+                index = groups.Count - 1;
+            }
+            groups[index].Items.Add(item);
+        }
+        var list = new UiNode(UiKind.Stack) { Key = "itemGroups", Vertical = true };
+        foreach ((string title, List<UiValue> groupItems) in groups)
+        {
+            var grid = new UiNode(UiKind.Stack) { Key = "grid", Wrap = true };
+            foreach (UiValue item in groupItems)
+            {
+                string path = item.Str("path");
+                bool active = loadout?.Get(path) != null;
+                IReadOnlyList<UiValue> information = item.Arr("information");
+                grid.With(new UiNode(UiKind.StackItem) { Key = "item:" + item.Str("name") }.With(new UiNode(UiKind.ImageButton)
+                {
+                    Key = "itemButton", DmIcon = item.Str("icon", null), DmIconState = item.Str("icon_state", null), Size = 3, Selected = active,
+                    Tooltip = item.Str("name"),
+                    OnClick = () => c.Act("select_item", ("path", path), ("deselect", active)),
+                    Buttons = information.Count == 0 ? null : new UiNode(UiKind.Stack) { Key = "information", Vertical = true }.With(information.Select(info =>
+                        new UiNode(UiKind.StackItem) { Key = "info:" + info.Str("icon") }.With(new UiNode(UiKind.Icon)
+                        {
+                            Icon = info.Str("icon"), Color = "label", FontSize = "14px", Tooltip = info.Str("tooltip"),
+                        }))),
+                }));
+            }
+            var group = new UiNode(UiKind.Stack) { Vertical = true };
+            if (groups.Count > 1)
+                group.With(
+                    new UiNode(UiKind.StackItem) { Key = "title" }.With(new UiNode(UiKind.Box) { Text = title, Bold = true, FontSize = "14px", Color = "grey" }),
+                    new UiNode(UiKind.Divider) { Key = "divider" });
+            group.With(new UiNode(UiKind.StackItem) { Key = "items" }.With(grid));
+            list.With(new UiNode(UiKind.StackItem) { Key = "group:" + title }.With(group));
+        }
+        return list;
+    }
+
+    // SearchDisplay: every tab's items whose name holds the search (createSearch), sorted by name
+    private static UiNode LoadoutSearchDisplay(TguiContext c, IReadOnlyList<UiValue> tabs, string search)
+    {
+        string prepared = search.Trim().ToLowerInvariant();
+        List<UiValue> found = tabs.SelectMany(t => t.Arr("contents"))
+            .Where(i => prepared.Length == 0 || i.Str("name").ToLowerInvariant().Contains(prepared, StringComparison.Ordinal))
+            .OrderBy(i => i.Str("name"), StringComparer.Ordinal).ToList();
+        return found.Count == 0 ? new UiNode(UiKind.NoticeBox) { Text = "No items found!" } : LoadoutItemList(c, found);
+    }
+
+    // LoadoutModifyDimmer: the item's panel over the page: its name and picture, its styles (the reskins, green when worn) and its
+    // buttons (LoadoutModifyButton: a checkbox for an on/off button, otherwise a button, green while its active key is set); the cross
+    // and Done close it and the greyscale menu a colour button opened
+    private static UiNode LoadoutModifyPanel(TguiContext c, UiValue item)
+    {
+        string path = item.Str("path");
+        UiValue info = LoadoutList(c)?.Get(path);
+        void Close()
+        {
+            c.SetState<string>("loadoutModify", null);
+            c.Act("close_greyscale_menu");
+        }
+        var buttons = new UiNode(UiKind.LabeledList) { Key = "modifyButtons" };
+        IReadOnlyList<UiValue> reskins = item.Arr("reskins");
+        if (item.Get("reskins") is { Kind: UiValueKind.Array })
+        {
+            var styles = new UiNode(UiKind.Stack) { Key = "styles", Wrap = true };
+            foreach (UiValue reskin in reskins)
+            {
+                // isActive: an item with no info yet wears the skin whose state is its own picture's
+                bool active = info is { Kind: UiValueKind.Object }
+                    ? info.Get("reskin") != null && info.Str("reskin") == reskin.Str("name")
+                    : item.Str("icon_state", null) == reskin.Str("skin_icon_state", null);
+                string icon = reskin.Str("skin_icon", null) is { Length: > 0 } skinIcon ? skinIcon : item.Str("icon", null);
+                var button = new UiNode(UiKind.Button)
+                {
+                    Key = "skin:" + reskin.Str("name"), Tooltip = reskin.Str("tooltip"), Color = active ? "green" : null,
+                    OnClick = () => c.Act("pass_to_loadout_item", ("subaction", "set_skin"), ("path", path), ("skin", reskin.Str("name"))),
+                };
+                button.With(string.IsNullOrEmpty(item.Str("icon", null))
+                    ? new UiNode(UiKind.Box) { Text = reskin.Str("name") }
+                    : new UiNode(UiKind.Box) { Key = "skinIcon", DmIcon = icon, DmIconState = reskin.Str("skin_icon_state"), Size = 2 });
+                styles.With(new UiNode(UiKind.StackItem) { Key = "skin:" + reskin.Str("tooltip") }.With(button));
+            }
+            buttons.With(new UiNode(UiKind.LabeledItem) { Key = "styles", Label = "Styles" }.With(styles));
+        }
+        foreach (UiValue button in item.Arr("buttons"))
+        {
+            string actKey = button.Str("act_key", null);
+            string activeKey = button.Str("active_key", null);
+            bool isActive = activeKey != null && info.Truthy(activeKey);
+            void Pass() => c.Act("pass_to_loadout_item", ("subaction", actKey), ("path", path));
+            string activeText = button.Str("active_text", null), inactiveText = button.Str("inactive_text", null);
+            UiNode control = !string.IsNullOrEmpty(activeText) && !string.IsNullOrEmpty(inactiveText)
+                ? new UiNode(UiKind.Button)
+                {
+                    Tooltip = button.Str("tooltip_text", null), Checkbox = isActive, Color = isActive ? "green" : null,
+                    Text = isActive ? activeText : inactiveText, OnClick = Pass,
+                }
+                : new UiNode(UiKind.Button)
+                {
+                    Icon = button.Str("button_icon", null), Tooltip = button.Str("tooltip_text", null), Disabled = string.IsNullOrEmpty(actKey),
+                    Color = isActive ? "green" : null, Text = button.Str("button_text", null), OnClick = Pass,
+                };
+            buttons.With(new UiNode(UiKind.LabeledItem) { Key = "button:" + button.Str("label"), Label = button.Str("label") }.With(control));
+        }
+
+        return new UiNode(UiKind.Box) { Key = "modifyPanel", Width = "400px", Background = "#101010" }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(
+            new UiNode(UiKind.StackItem) { Key = "close" }.With(new UiNode(UiKind.Stack) { Justify = "flex-end" }.With(
+                new UiNode(UiKind.StackItem) { Key = "x" }.With(new UiNode(UiKind.Button) { Icon = "times", Color = "red", OnClick = Close }))),
+            new UiNode(UiKind.StackItem) { Key = "body" }.With(new UiNode(UiKind.Stack).With(
+                new UiNode(UiKind.StackItem) { Key = "item" }.With(new UiNode(UiKind.Section) { Key = "itemDisplay", Width = "90px", Height = "160px" }.With(
+                    new UiNode(UiKind.Stack) { Vertical = true, Justify = "center" }.With(
+                        new UiNode(UiKind.StackItem) { Key = "name" }.With(new UiNode(UiKind.Box) { Text = item.Str("name"), Bold = true, Width = "80px", TextAlign = "center" }),
+                        new UiNode(UiKind.StackItem) { Key = "picture" }.With(LoadoutItemIcon(item, 3))))),
+                new UiNode(UiKind.StackItem) { Key = "buttons", Width = "310px" }.With(new UiNode(UiKind.Section) { Key = "modifySection", Fill = true }.With(buttons)))),
+            new UiNode(UiKind.StackItem) { Key = "done" }.With(new UiNode(UiKind.Stack) { Justify = "center" }.With(
+                new UiNode(UiKind.StackItem) { Key = "doneButton" }.With(new UiNode(UiKind.Button) { Text = "Done", OnClick = Close })))));
     }
 
     // ---- QuirksPage.tsx ----

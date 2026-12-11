@@ -107,7 +107,7 @@ public partial class GameScene : Node3D
         int x = FovMask.Cell(p.X / TileSpace.TileSize + 0.5f), y = FovMask.Cell(-p.Z / TileSpace.TileSize + 0.5f), z = _ownZ;
         float floor = TileSpace.WorldY(z);
         if (OrbitFar) // the far camera: the own level's walls alone stop it, from the floor to the wall's top
-            return p.Y >= floor && p.Y <= floor + WorldScale.WallHeight + 0.15f && _feed.Replica.IsOpaque(x, y, z);
+            return p.Y >= floor && p.Y <= floor + WorldScale.WallHeight + 0.15f && _feed.Replica.IsOpaque(x, y, z) && _feed.Replica.IsSolid(x, y, z);
         while (p.Y >= floor + TileSpace.LevelHeight)
         {
             if (_map.HasCeilingAt(x, y, z))

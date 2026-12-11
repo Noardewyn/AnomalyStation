@@ -49,6 +49,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The third-person camera passes through vines and curtains instead of stopping at them like a wall.
 - The stat panel no longer opens at join for players whose older save had it on; F7 or its button opens it.
 - Aiming at a machine no longer picks the pipe, cable or blood pool on the floor under it.
 - Alien resin floor that grows during a round no longer covers the items on it or shifts with the view direction.

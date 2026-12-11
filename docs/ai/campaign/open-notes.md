@@ -42,6 +42,12 @@ fixes one removes its line.
   clashing personalities (Compassionate and Misanthropic): tg's inverted `is_incompatible` test, kept on purpose.
 - Persistence (A8): the photo clicked into a picture frame draws as a black square in the frame, not the photographed scene.
   Needs a look: the picture's PNG, or the frame's overlay.
+- The map vote (A9): checked in the real client: at the shuttle's departure the map vote starts ("Map vote started by Map
+  Rotation"), Tramstation wins 6-5 over NorthStar, the stat panel shows "Next Map: Tramstation" and the reboot loads Tram. Not
+  seen in a shot: the vote window itself (tg's "<3?" kindness question popped over it at the same moment) and Tram's look
+  (the round-two client spawned on a dark shuttle). Tram's load hits two runtimes: `rustg_read_toml_file` finds no file for
+  its modular map pieces (modular_map_loader load_map: the pieces' .toml are not in the assets), and `set_pipenet` goes out
+  of bounds (index 0) in a loaded piece's `setup_template_machinery`.
 - Earlier: the disco floor draws one colour; the meateor eyeball is a flat disc; floor items drawn inconsistently; the WT-550's
   bayonet overlay on the floor; FPS with binoculars (2.5x reach); the open sleeper's model; a not-translated runtime in the curse of
   polymorph.

@@ -2782,6 +2782,12 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 }
             }
         }
+        HandOver(moved);
+    }
+
+    // Pictures of the batch that move are handed to the entity layer, which draws them by their poses.
+    private void HandOver(List<StaticRecord> moved)
+    {
         if (moved == null)
             return;
         foreach (StaticRecord record in moved)
@@ -2908,6 +2914,26 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private void StepCarried(double renderTick)
     {
+        // DV535: what the own body presses on and will push is drawn by its pose from that first press, not from its first tile step: it stood
+        // still while the body walked into it, then jumped ahead of the body
+        (int, int, int)? pushed = Poses?.PushedCell;
+        if (pushed is { } pressed && _byCell.TryGetValue(pressed, out List<StaticRecord> there))
+        {
+            List<StaticRecord> pictures = null;
+            foreach (StaticRecord record in there.ToArray())
+            {
+                if (record.Placed.Kind == PlacedKind.Piece || (record.Entity.ServerState.Flags & EntityFlags.Pushable) == 0)
+                    continue;
+                if (record.Model != null)
+                {
+                    if (!_carried.Contains(record))
+                        Carry(record, record.Entity.State);
+                }
+                else if (!_awaitingIcons.Contains(record))
+                    (pictures ??= new List<StaticRecord>()).Add(record);
+            }
+            HandOver(pictures);
+        }
         if (_carried.Count == 0)
             return;
         List<StaticRecord> rested = null;
@@ -2948,7 +2974,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 record.Batch.SetModelTransform(instance, HingeTransform(record, pivot, axis, degrees, move, flick, flickMove, openScale));
             foreach ((PropInstance instance, Vector3 pivot, Vector3 axis, float speed) in record.Spinning)
                 record.Batch.SetModelTransform(instance, SpinTransform(record, pivot, axis, speed));
-            if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0) // (a pulled one moves again with its puller's next step)
+            if (x == s.X && y == s.Y && z == s.Z && rise == 0f && s.Ride.IsNone && s.Flight.IsNone && s.Mount == 0 // (a pulled one moves again with its puller's next step,
+                && !(pushed is { } now && now == record.Cell)) // a pressed one with the own body's)
                 (rested ??= new List<StaticRecord>()).Add(record);
         }
         if (rested == null)

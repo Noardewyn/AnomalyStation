@@ -67,6 +67,9 @@ public sealed class PoseSource : IPoseSource
 
     private long _pushedOff;
 
+    /// <summary>DV535: the cell of the thing the own body's drawn step presses on and is taken to push (<see cref="OwnPrediction.PushingAhead"/>).</summary>
+    public (int X, int Y, int Z)? PushedCell => _own?.PushingAhead is var (x, y, z, _, _) ? (x, y, z) : null;
+
     /// <summary>DV533: how far behind its puller a pulled thing is drawn, along the puller's own way (tiles): tg's pulled thing stands in the next tile.</summary>
     public const float Rope = 1f;
 

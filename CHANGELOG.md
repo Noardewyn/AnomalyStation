@@ -51,6 +51,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The stat panel no longer opens at join for players whose older save had it on; F7 or its button opens it.
 - Aiming at a machine no longer picks the pipe, cable or blood pool on the floor under it.
+- Alien resin floor that grows during a round no longer covers the items on it or shifts with the view direction.
 - Two puddles or stains on the same floor tile no longer flicker through each other.
 - Smashed bottles and glasses now look broken instead of keeping the whole bottle's sprite.
 - Rolling a rollie and adding ingredients to custom food (sandwiches, bowls, pizzas and the rest) did nothing.

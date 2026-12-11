@@ -957,7 +957,12 @@ public partial class EntityLayer : Node3D
         // D329: an item lies at its own point on the tile (put down anywhere, landed from a throw): its depth is its own, not its tile centre's
         // (pushed back along the eye's ray to the centre's depth, an item nearer than the centre sank into the floor or the table)
         bool looseItem = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath);
-        e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
+        // A flat thing is ordered by its height over the floor (flatLift), as the batch's floor decals are: the rank's pull toward the eye would lift
+        // it over the items and mobs on its tile (a floor-plane layer such as the alien weeds' ranks highest of all), by an amount that changes with the view
+        if (liesFlat)
+            e.Billboard.SetDepthRank(0f, false);
+        else
+            e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
         // the owner (2026-11-20): a lying body faces the eye as an item does, tilted back about its lowest pixels; a standing one turns about the vertical
         e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;

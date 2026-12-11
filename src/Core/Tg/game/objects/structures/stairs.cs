@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// D325 (multi-z): the whole file. The station map's blips are not ported (the minimap, as the mechs' blips): the blip procs
-// keep tg's control flow around the missing calls.
+// D325 (multi-z): the whole file, with its minimap blips.
 
 // dir determines the direction of travel to go upwards
 // stairs require /turf/open/openspace as the tile above them to work, unless your stairs have 'force_open_above' set to TRUE
@@ -125,7 +124,8 @@ public partial class obj_structure_stairs : obj_structure
     {
         if (!islist(minimap_blip_targets))
             return;
-        // remove_minimap_blip(MINIMAP_STAIR_BLIP, target) for each target: the minimap is not ported
+        foreach (atom target in Dm.each_cast<atom>(minimap_blip_targets))
+            remove_minimap_blip(MINIMAP_STAIR_BLIP, target);
         LAZYCLEARLIST(minimap_blip_targets);
     }
 
@@ -137,8 +137,12 @@ public partial class obj_structure_stairs : obj_structure
         if (!Dm.truthy(should_place_minimap_blip(target)))
             return;
 
-        // get_minimap_blip(MINIMAP_STAIR_BLIP, target), add_minimap_blip(target, MINIMAP_STAIR_BLIP, state): the minimap is not
-        // ported, so no blip is made and the target list stays empty
+        atom_movable_screen_minimap_element_blip blip = get_minimap_blip(MINIMAP_STAIR_BLIP, target);
+        if (blip != null)
+            blip.icon_state = state as string;
+        else
+            add_minimap_blip(target, MINIMAP_STAIR_BLIP, state);
+        LAZYADD(ref minimap_blip_targets, target);
     }
 
     // tg: code/game/objects/structures/stairs.dm:158
@@ -147,8 +151,8 @@ public partial class obj_structure_stairs : obj_structure
         turf target_turf = get_turf(target);
         if (target_turf == null)
             return FALSE;
-        // length(get_minimap_blips_in_area(MINIMAP_STAIR_BLIP, target_turf, STAIR_BLIP_MIN_DISTANCE)): the minimap is not ported,
-        // and the minimap would never hold a blip
+        if (Dm.truthy(length(get_minimap_blips_in_area(MINIMAP_STAIR_BLIP, target_turf, STAIR_BLIP_MIN_DISTANCE))))
+            return FALSE;
         return TRUE;
     }
 

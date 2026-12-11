@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// D325 (multi-z): the whole file. The station map's blips are not ported (the minimap, as the mechs' blips); the athletics skill
-// came with gaps SL1 (D333). The ladder hole's filters and render target are tg's picture of the
+// D325 (multi-z): the whole file, with its minimap blip; the athletics skill came with gaps SL1 (D333). The ladder hole's filters and render target are tg's picture of the
 // hole in the floor above; the 3D client draws the hole from the turf's transparency.
 
 // tg: code/game/objects/structures/ladders.dm:2
@@ -155,8 +154,9 @@ public partial class obj_structure_ladder : obj_structure
     // tg: code/game/objects/structures/ladders.dm:200
     public virtual void update_minimap_blip()
     {
-        // remove_minimap_blip(MINIMAP_LADDER_BLIP, src); if(up || down) add_minimap_blip(src, MINIMAP_LADDER_BLIP, "ladder"):
-        // the station map's blip, the minimap is not ported
+        remove_minimap_blip(MINIMAP_LADDER_BLIP, this);
+        if (up != null || down != null)
+            add_minimap_blip(this, MINIMAP_LADDER_BLIP, "ladder");
     }
 
     // tg: code/game/objects/structures/ladders.dm:205

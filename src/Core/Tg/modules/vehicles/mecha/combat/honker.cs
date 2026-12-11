@@ -36,7 +36,7 @@ public partial class obj_vehicle_sealed_mecha_honker_dark : obj_vehicle_sealed_m
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // add_minimap_blip(src, MINIMAP_SYNDICATE_MECH_BLIP, "syndiemech"): the station map's blip, the minimap is not ported
+        add_minimap_blip(this, MINIMAP_SYNDICATE_MECH_BLIP, "syndiemech");
         return dot;
     }
 }

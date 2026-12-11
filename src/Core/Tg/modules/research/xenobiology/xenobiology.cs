@@ -457,9 +457,11 @@ public partial class obj_item_slimepotion_sentience_nuclear : obj_item_slimepoti
         obj_item_implant_radio_syndicate imp = Dm.@new<obj_item_implant_radio_syndicate>(this);
         await imp.implant(smart_mob, user);
         await smart_mob.AddComponent(typeof(datum_component_simple_access), Dm.list(ACCESS_SYNDICATE, ACCESS_MAINT_TUNNELS));
-        // var/obj/item/implant/implanter = SSwardrobe.provide_type(/obj/item/implant/tacmap/nuclear/cayenne, src);
-        // implanter.implant(src, null, TRUE): the nuclear operatives' tactical map implant (N1); tg implants it into the potion itself
-        Dm.Deferred("code/modules/research/xenobiology/xenobiology.dm:826", "after_success: the tactical map implant /obj/item/implant/tacmap/nuclear/cayenne (the nuclear operatives' minimap, N1)");
+        obj_item_implant implanter = await SSwardrobe.provide_type(typeof(obj_item_implant_tacmap_nuclear_cayenne), this) as obj_item_implant;
+        // implanter.implant(src, null, TRUE): tg passes the potion, not the mob, and the call stops with a runtime at the potion's
+        // missing implants list (_implants.dm), so the implant stays in the potion and the mob never gets it. Kept as tg has it; the
+        // runtime itself is not raised
+        _ = implanter;
     }
 }
 

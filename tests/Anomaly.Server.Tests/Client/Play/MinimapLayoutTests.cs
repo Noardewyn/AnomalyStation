@@ -78,6 +78,19 @@ public class MinimapLayoutTests
     }
 
     [Fact]
+    public void TgsBlipHoverNamesTheNearestBlipWithinItsRange()
+    {
+        var blips = new MinimapBlipsMessage { Z = 1 };
+        blips.Blips.Add(new MinimapBlip(10, 10, "icons/ui_icons/minimap/map_blips.dmi", "syndicate", false, "Operative"));
+        blips.Blips.Add(new MinimapBlip(20, 20, "icons/ui_icons/minimap/map_blips_large.dmi", "nuke_off", true, "nuke"));
+        Assert.Equal("Operative", MinimapLayout.BlipAt(blips, 11, 9));
+        Assert.Null(MinimapLayout.BlipAt(blips, 12, 10)); // a small blip answers a tile away
+        Assert.Equal("nuke", MinimapLayout.BlipAt(blips, 22, 18)); // a large one two
+        Assert.Null(MinimapLayout.BlipAt(blips, 23, 20));
+        Assert.Null(MinimapLayout.BlipAt(null, 10, 10));
+    }
+
+    [Fact]
     public void MaintenanceHasNoLabel()
     {
         MinimapMessage map = Map();

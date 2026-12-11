@@ -125,6 +125,17 @@ public sealed class MidRoundLevelGameplayTests(ITestOutputHelper output) : IDisp
         w.Run(2 * Second);
         Assert.Same(awayFront, In(w, () => bossMob.loc));
         Assert.True(boss.Session.Replica.TryGet(away.dm_id, out ReplicaEntity gateway) && gateway.State.Z == awayZ, "the museum's gateway reaches Boss");
+
+        // the minimap learns of the new level: Boss's client gets its picture, tg's load_z of the museum. tg's away mission areas skip the
+        // minimap (/area/awaymission, away_content.dm:14), so only the cordon around the museum is drawn and its rooms are left blank
+        MinimapMessage museum = boss.Client.MinimapOf(awayZ);
+        Assert.NotNull(museum);
+        int[] cells = museum.ExpandPixels();
+        int arrival = (fy - museum.MinY) * museum.Width + (fx - museum.MinX);
+        Assert.True(arrival < 0 || arrival >= cells.Length || cells[arrival] == 0, "the museum's arrival tile is drawn");
+        Assert.Contains(cells, c => c != 0);
+        output.WriteLine($"the museum's minimap: {museum.Width} x {museum.Height} from ({museum.MinX}, {museum.MinY}), {cells.Count(c => c != 0)} of {cells.Length} cells drawn, areas: {string.Join(", ", museum.AreaNames)}");
+
         In(w, () => Waiting.NoSleep(locate(fx + 2, fy, awayZ).ChangeTurf(typeof(turf_closed_wall))));
         w.Run(Second);
         Assert.Equal("/turf/closed/wall", alice.Session.Replica.TurfTypeAt(fx + 2, fy, awayZ));

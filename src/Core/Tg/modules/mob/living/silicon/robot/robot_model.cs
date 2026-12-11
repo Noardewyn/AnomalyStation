@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (silicons SI2, D326): the cyborg models and their module lists, the janitor's auto-wash, the meson and thermal vision
 // actions and the energy storages behind the cyborgs' stacks; the syndicate models' rebuild_modules came with the syndicate cyborgs
-// (SI9; their tactical map blip and action are DV266's client minimap). The var blocks are generated (D111).
+// (SI9) with their tactical map blip and action. The var blocks are generated (D111).
 
 /**
  * # robot_model
@@ -915,8 +915,9 @@ public partial class obj_item_robot_model_syndicate : obj_item_robot_model
         await base.rebuild_modules();
         var cyborg = (mob_living_silicon_robot)loc;
         cyborg.remove_faction(FACTION_SILICON); //ai turrets
-        // add_minimap_blip(cyborg, MINIMAP_NUKEOP_BORG_BLIP, "combatborg") and the nuclear tactical map action (Grant): every player has
-        // the client's minimap instead (DV266, D315)
+        add_minimap_blip(cyborg, MINIMAP_NUKEOP_BORG_BLIP, "combatborg");
+        var tacmap_action = Dm.@new<datum_action_minimap_nuclear>();
+        await tacmap_action.Grant(cyborg);
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:943
@@ -931,11 +932,14 @@ public partial class obj_item_robot_model_syndicate : obj_item_robot_model
 // tg: code/modules/mob/living/silicon/robot/robot_model.dm:981
 public partial class obj_item_robot_model_saboteur : obj_item_robot_model
 {
-    // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1012  (silicons SI9): add_minimap_blip(cyborg, MINIMAP_NUKEOP_BORG_BLIP,
-    // "engiborg") and the nuclear tactical map action: every player has the client's minimap instead (DV266, D315)
+    // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1012  (silicons SI9)
     public override async DmTask rebuild_modules()
     {
         await base.rebuild_modules();
+        var cyborg = (mob_living_silicon_robot)loc;
+        add_minimap_blip(cyborg, MINIMAP_NUKEOP_BORG_BLIP, "engiborg");
+        var tacmap_action = Dm.@new<datum_action_minimap_nuclear>();
+        await tacmap_action.Grant(cyborg);
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:1042
@@ -1111,10 +1115,13 @@ public sealed partial class TgState
 // tg: code/modules/mob/living/silicon/robot/robot_model.dm:948  (silicons SI9)
 public partial class obj_item_robot_model_syndicate_medical : obj_item_robot_model
 {
-    // tg: code/modules/mob/living/silicon/robot/robot_model.dm:974: add_minimap_blip(cyborg, MINIMAP_NUKEOP_BORG_BLIP, "mediborg") and the
-    // nuclear tactical map action: every player has the client's minimap instead (DV266, D315)
+    // tg: code/modules/mob/living/silicon/robot/robot_model.dm:974
     public override async DmTask rebuild_modules()
     {
         await base.rebuild_modules();
+        var cyborg = (mob_living_silicon_robot)loc;
+        add_minimap_blip(cyborg, MINIMAP_NUKEOP_BORG_BLIP, "mediborg");
+        var tacmap_action = Dm.@new<datum_action_minimap_nuclear>();
+        await tacmap_action.Grant(cyborg);
     }
 }

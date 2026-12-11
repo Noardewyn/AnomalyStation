@@ -257,6 +257,9 @@ public sealed class Session
     /// <summary>Version 84 (gaps E2a): what the last WeatherMessage to this join's client said (its level and layers), null before the first.</summary>
     public string WeatherKey { get; set; }
 
+    /// <summary>Version 112 (D430): the last MinimapBlips message this join's client got, null before the first.</summary>
+    public byte[] MinimapBlipsSent { get; set; }
+
     /// <summary>Version 67 (D315): the levels whose minimap this join's client has.</summary>
     public HashSet<int> MinimapLevels { get; } = new();
 

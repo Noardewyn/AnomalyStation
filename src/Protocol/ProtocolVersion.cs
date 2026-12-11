@@ -259,7 +259,9 @@ public static class ProtocolVersion
     /// Version 111 (docs/ai/specs/protocol.md section 115; MessagesV111.cs): the PointerIcon message (id 42), tg's <c>client.mouse_pointer_icon</c>,
     /// which the first-person crosshair shows while one is set; and a screen entry's vis_contents child carries its last <c>flick</c> (the look's
     /// bit 6, <see cref="ScreenChild.Flick"/>: a held analyzer's scan in the hand slot and on the view model).
-    public const ushort Current = 111;
+    /// Version 112 (D430 question 2; docs/ai/specs/protocol.md section 116; MessagesV112.cs): the MinimapBlips message (id 43), tg's minimap blips
+    /// of the session's level that its mob's minimap displays show, drawn on the client's minimap.
+    public const ushort Current = 112;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

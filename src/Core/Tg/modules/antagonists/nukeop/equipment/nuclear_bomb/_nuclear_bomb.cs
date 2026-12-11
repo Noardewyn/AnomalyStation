@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign N1a (D316): the whole file but the leaves below (the minimap blip: the minimap, not ported; the lag switch:
-// not declared). station_was_nuked is declared in game_modes.cs (M10 slice H).
+// The syndicate campaign N1a (D316): the whole file but the lag switch (not declared). station_was_nuked is declared in game_modes.cs (M10 slice H).
 // The var block is generated (D111).
 
 public partial class datum_controller_global_vars
@@ -791,8 +790,9 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
     {
         if (!Dm.truthy(is_on_minimap))
             return;
-        // add_minimap_blip(src, MINIMAP_BOMB_BLIP, "nuke_[timing ? "on" : "off"]", 'icons/ui_icons/minimap/map_blips_large.dmi', TRUE): the
-        // minimap (modules/minimap) is not ported
+        object blip_icon = Dm.resource("icons/ui_icons/minimap/map_blips_large.dmi");
+        // tg adds a blip at every call and never removes the last one, so an armed and disarmed bomb has several, the newest drawn last
+        add_minimap_blip(this, MINIMAP_BOMB_BLIP, Dm.text("nuke_[]", Dm.truthy(timing) ? "on" : "off"), blip_icon, TRUE);
     }
 
     /// If the nuke is active, gets how much time is left until it detonates, in seconds.

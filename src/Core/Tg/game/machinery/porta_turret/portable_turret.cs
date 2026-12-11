@@ -10,9 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (syndicate G4d, D316: the toolbox sentry gun with the portable turrets; in_faction and the guns'
-// get_turret_properties were the gaps package C1's; the blob branch of process came with the blob B1). Left out:
-// the syndicate turret's shuttle navigation icon (shuttles, M10) and its station map blip (the minimap is
-// not ported). The var blocks are generated (D111).
+// get_turret_properties were the gaps package C1's; the blob branch of process came with the blob B1). The var blocks are generated (D111).
 
 // tg: code/game/machinery/porta_turret/portable_turret.dm:27
 public partial class obj_machinery_porta_turret : obj_machinery
@@ -941,14 +939,17 @@ public partial class obj_machinery_porta_turret_syndicate : obj_machinery_porta_
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_empprotection), Dm.bitor(EMP_PROTECT_SELF, EMP_PROTECT_WIRES)));
         Waiting.NoSleep(AddElement(typeof(datum_element_nav_computer_icon), Dm.resource("icons/effects/nav_computer_indicators.dmi"), "turret", FALSE));
-        // add_minimap_blip(src, MINIMAP_SYNDIE_TURRET_BLIP, "sentry_passive"): the minimap is not ported, so no blip is made
+        add_minimap_blip(this, MINIMAP_SYNDIE_TURRET_BLIP, "sentry_passive");
         return dot;
     }
 
     // tg: code/game/machinery/porta_turret/portable_turret.dm:791
     public virtual void update_turret_minimap_icon(object new_icon_state = null)
     {
-        // get_minimap_blip(MINIMAP_SYNDIE_TURRET_BLIP, src): the minimap is not ported, so the turret has no blip (isnull(blip))
+        atom_movable_screen_minimap_element_blip blip = get_minimap_blip(MINIMAP_SYNDIE_TURRET_BLIP, this);
+        if (blip == null)
+            return;
+        blip.icon_state = new_icon_state as string;
     }
 
     // tg: code/game/machinery/porta_turret/portable_turret.dm:797

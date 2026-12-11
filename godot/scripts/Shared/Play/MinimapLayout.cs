@@ -131,6 +131,25 @@ public sealed class MinimapLayout
         return closest;
     }
 
+    /// <summary>
+    /// tg's hover text of a blip (minimap_display.dm <c>get_hover_text</c>): the name of the nearest of tg's blips within a tile both ways of
+    /// (x, y), two for a large blip, by the sum of the two distances, the first of equals; null for none.
+    /// </summary>
+    public static string BlipAt(MinimapBlipsMessage blips, int x, int y)
+    {
+        string closest = null;
+        int best = int.MaxValue;
+        foreach (MinimapBlip blip in blips?.Blips ?? new List<MinimapBlip>())
+        {
+            int range = blip.Large ? 2 : 1, dx = Math.Abs(blip.X - x), dy = Math.Abs(blip.Y - y);
+            if (string.IsNullOrEmpty(blip.Name) || dx > range || dy > range)
+                continue;
+            if (dx + dy < best)
+                (best, closest) = (dx + dy, blip.Name);
+        }
+        return closest;
+    }
+
     /// <summary>The zoom step after <paramref name="percent"/> toward <paramref name="direction"/> (+1 in, -1 out), kept in the steps.</summary>
     public static int Zoom(int percent, int direction)
     {

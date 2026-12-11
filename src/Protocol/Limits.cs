@@ -657,6 +657,18 @@ public static class Limits
     /// <summary>Version 68: the most UTF-8 bytes of a mob's name in a <see cref="MinimapMobsMessage"/> (the server cuts a longer one).</summary>
     public const int MaxMinimapMobNameBytes = 128;
 
+    /// <summary>Version 112: the blips of a <see cref="MinimapBlipsMessage"/> (tg makes one per ladder and stair end, operative, turret, mech, bomb and disk).</summary>
+    public const int MaxMinimapBlips = 1024;
+
+    /// <summary>Version 112: the most UTF-8 bytes of a blip's icon file in a <see cref="MinimapBlipsMessage"/>.</summary>
+    public const int MaxMinimapBlipIconBytes = 256;
+
+    /// <summary>Version 112: the most UTF-8 bytes of a blip's icon state in a <see cref="MinimapBlipsMessage"/>.</summary>
+    public const int MaxMinimapBlipStateBytes = 128;
+
+    /// <summary>Version 112: the most UTF-8 bytes of a blip's name in a <see cref="MinimapBlipsMessage"/> (the server cuts a longer one).</summary>
+    public const int MaxMinimapBlipNameBytes = 128;
+
     /// <summary>Version 70: the most UTF-8 bytes of a <see cref="BuildPreviewMessage"/>'s icon file and of its icon state.</summary>
     public const int MaxBuildPreviewTextBytes = 256;
 

@@ -64,6 +64,33 @@ public sealed partial class ServerHost
         Send(s, Channel.State, Codec.Encode(message));
     }
 
+    // Version 112 (D430 question 2): tg's minimap blips (code/modules/minimap/_minimap.dm) of the tags the session's mob is shown (its
+    // minimap actions' displays), on its own level, drawn on the client's minimap. Read twice a second as the trackers; sent when they changed,
+    // and once empty when the mob is shown none any more.
+    private const int MinimapBlipsEveryTicks = 10;
+
+    private void SendMinimapBlips(Session s, long tick)
+    {
+        if (tick % MinimapBlipsEveryTicks != 0)
+            return;
+        mob own = s.Client?.mob;
+        int z = TurfOf(own) is turf t ? (int)t.z : 0;
+        List<string> tags = MinimapSeam.BlipTagsOf(World, own);
+        if (z is < 1 or > Limits.MaxMapLevels)
+            return;
+        var message = new MinimapBlipsMessage { Z = z };
+        if (tags.Count > 0)
+            foreach (MinimapBlipView blip in MinimapSeam.BlipsOn(World, tags, z, Limits.MaxMinimapBlips))
+                message.Blips.Add(new MinimapBlip(blip.X, blip.Y, blip.Icon, blip.State, blip.Large, blip.Name.Length > 32 ? blip.Name[..32] : blip.Name)); // 32 chars fit the name cap's bytes
+        else if (s.MinimapBlipsSent == null)
+            return; // never shown any: nothing to clear
+        byte[] bytes = Codec.Encode(message);
+        if (s.MinimapBlipsSent is byte[] previous && previous.AsSpan().SequenceEqual(bytes))
+            return;
+        s.MinimapBlipsSent = bytes;
+        Send(s, Channel.State, bytes);
+    }
+
     private byte[] MakeMinimap(int z)
     {
         try

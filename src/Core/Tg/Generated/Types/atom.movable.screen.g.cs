@@ -6862,9 +6862,9 @@ public partial class atom_movable_screen_minimap_display_nuclear : atom_movable_
     }
 }
 
-// tg: code/modules/minimap/hud/minimap_element.dm:2
-[DmPath("/atom/movable/screen/minimap_element"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_minimap_element : atom_movable_screen
+// tg: code/modules/minimap/hud/minimap_element.dm:2 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/minimap_element")]
+public partial class atom_movable_screen_minimap_element
 {
     public string blip_tag = ""; // tg: code/modules/minimap/hud/minimap_element.dm:7
 
@@ -6890,7 +6890,7 @@ public partial class atom_movable_screen_minimap_element_drawing : atom_movable_
 }
 
 // tg: code/modules/minimap/hud/minimap_label.dm:3
-[DmPath("/atom/movable/screen/minimap_element/label"), DmGeneratedOnly, DmInert]
+[DmPath("/atom/movable/screen/minimap_element/label"), DmGeneratedOnly]
 public partial class atom_movable_screen_minimap_element_label : atom_movable_screen_minimap_element
 {
     // tg: code/modules/minimap/hud/minimap_label.dm:3
@@ -6903,9 +6903,9 @@ public partial class atom_movable_screen_minimap_element_label : atom_movable_sc
     }
 }
 
-// tg: code/modules/minimap/hud/minimap_tracking_blip.dm:2
-[DmPath("/atom/movable/screen/minimap_element/blip"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_minimap_element_blip : atom_movable_screen_minimap_element
+// tg: code/modules/minimap/hud/minimap_tracking_blip.dm:2 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/minimap_element/blip")]
+public partial class atom_movable_screen_minimap_element_blip
 {
     public float large = 0; // tg: code/modules/minimap/hud/minimap_tracking_blip.dm:4
     public datum_minimap minimap; // tg: code/modules/minimap/hud/minimap_tracking_blip.dm:6

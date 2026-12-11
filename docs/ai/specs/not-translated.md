@@ -1573,7 +1573,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/mob/living/basic/bots/medbot/medbot.dm:478` | the nukie medbot's tactical map (the research upgrades since silicons SI3) | nuke ops | the nuke ops | `medbot/medbot.cs` |
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
 | `medbot.dm:220`, `:223` | the medbot's emissive overlays (DV12) | a medbot | none | `medbot/medbot.cs` |
 | `modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and ghost control's logs | admin logs | | M10+ | the mirror files |
@@ -1590,7 +1589,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
-| `space_fauna/carp/carp.dm:232`, `magicarp.dm`, `projectiles/projectile/magic*` | Cayenne's tacmap implant (she carries the disk since leftovers LO15, her disk achievement since interface B2); the magic bolts are inert objects (a magicarp fires them, they only fly and hit) | the nuke team, a wizard | those antagonists | `space_fauna/carp/carp.cs` |
+| `magicarp.dm`, `projectiles/projectile/magic*` | the magic bolts are inert objects (a magicarp fires them, they only fly and hit) | a wizard | that antagonist | `space_fauna/carp/carp.cs` |
 
 ## 111. The monkeys and Pun Pun (C5, D298)
 
@@ -1917,7 +1916,6 @@ blood-red sneaksuit of `under/syndicate.dm`. Stage G3d: `modules/cards` whole (t
 | `stealth_box.dm:58` | the suicide log of a suicide in the agent's box (`suicide_log`, the suicide verb; `Dm.Deferred`) | a suicide in the box | the suicide verb | `stealth_box.cs` |
 | `cosmetics.dm:26` | the lipstick's `vv_edit_var` (a live-partial row) and the razors (`/obj/item/razor`, the barber's tools) | an admin's var edit; shaving | M10+; the barber's tools | `cosmetics.cs` |
 | `cardboard_cutouts.dm:40`, `:120` | DV372: a cutout whose outfit or species is inert (the wizard, nightmare, ash walker, deathsquad, pirate, ninja and abductor ones; the nuclear operative's since N1b is live) is not in the crayon's menu, and a cutout that starts as one stays blank (`Dm.Deferred`); the picture is the dressed dummy's look itself, not `getFlatIcon`'s 2D flattening | a crayon on a cutout | those outfits' and species' packages | `cardboard_cutouts.cs` |
-| `xenobiology.dm:826` | the syndicate potion's tactical map implant (`/obj/item/implant/tacmap/nuclear/cayenne`; `Dm.Deferred`; tg implants it into the potion itself) | a raised syndicate pony | the minimap (the operatives') | `xenobiology.cs` |
 | `edit_complainer.dm:19` | the awakened plushie listens for `COMSIG_GLOB_VAR_EDIT`, which only the admins' variable editor sends (not ported): it says nothing yet | an admin's var edit | the admin tools (M10+) | `edit_complainer.cs` |
 
 ## 121. The cybernetic implants (P6, D298)
@@ -1981,7 +1979,6 @@ chassis built from its limbs and step by step, leftovers LO17). The walk is DV35
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `modules_ninja.dm:464-480` | the ninja's drain | a ninja | the ninja (M10+) | (generated stubs) |
-| `gygax.dm:78`, `honker.dm:61`, `marauder.dm:196` (`add_minimap_blip`) | the syndicate mechs' blip on the station map | a syndicate mech | the minimap's blips | the chassis files |
 | `marauder.dm:131` (`view_size.setTo(4.5)`) | the zoom's view size: a tile view has no first-person counterpart (DV358) | the Marauder's zoom | never as such | `combat/marauder.cs` |
 
 ## 141. Status displays (gaps W1, D298)
@@ -2023,7 +2020,6 @@ flight and walkers climb it smoothly (DV370).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/objects/structures/stairs.dm:126-164`, `ladders.dm:200` | the station map's stair and ladder blips (`add_minimap_blip`, `remove_minimap_blip`, `get_minimap_blips_in_area`) | every stair and ladder made or relinked | the minimap (later) | `game/objects/structures/stairs.cs`, `ladders.cs` |
 
 ## 145. Multi-z: elevators (the owner, 2026-11-09, D325)
 
@@ -2111,7 +2107,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | live-partial rows of section "Syndicate G4b" | the magic gun's `vv_edit_var` (the variable editor, D275; the magic guns' fantasy bonuses are translated, leftovers LO25); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `transfer_valve.dm:276` | a heretic's cosmic field that keeps the valve shut (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`, as the grenade's) | opening the valve near one | the heretics (antagonists) | `transfer_valve.cs` |
 | `supplypod.dm:385` | the gondola style's pod mob (`/mob/living/basic/pet/gondola/gondolapod` is inert; only the admins' pod launcher picks the style; `Dm.NotTranslated`) | an admin's gondola pod | the admin pod launcher (M10+) | `supplypod.cs` |
-| `portable_turret.dm:788`, `:789`, `:791` | the syndicate turret's shuttle navigation icon (`nav_computer_icon`; `Dm.Deferred`, as the airlock's) and its station map blip (`add_minimap_blip`, `get_minimap_blip`: the minimap is not ported; comments) | a syndicate turret's creation and shots | M10 (shuttles); the minimap | `portable_turret.cs` |
 
 ## 134. The stealth gear and the emag (syndicate G1, D316)
 
@@ -2248,8 +2243,6 @@ are hidden shuttles), `get_overlap`, `ISINRANGE_EX`, `get_linked_z_levels_in_ran
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `_nuclear_bomb.dm:600-604`; `nuclear_authentication_disk.dm:30` | the minimap blips of the nuke and the disk (`add_minimap_blip`) | a nuke, a disk | the minimap | `_nuclear_bomb.cs`, `nuclear_authentication_disk.cs` |
-| `outfits.dm:19`, `:44`, `:101`; `implants/implant_tacmap.dm` | the operatives' tactical map implant and its minimap blips (the operatives, the disk, the nuke): tg's minimap HUD (`modules/minimap/`) is not ported; the port's minimap is D315's own; the implant is inert in the operatives' bodies | an operative's outfit | the owner's decision (D315's minimap) | (generated) |
 | `_event.dm:167` | an admin-forced event's options (`/datum/event_admin_setup`: the admin's prompts) | an admin forcing an event | the admin tools | `_event.cs` |
 | `camera_advanced.dm:150`; `construction_console.dm` | the abductor's and the base construction consoles (their own types, inert; the human AI's came with gaps JB1) | Meta's aux base console | their departments | (generated) |
 
@@ -2307,7 +2300,6 @@ lighter test harnesses; the server, ToyScenario and TgTestWorld mount them) gets
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `implant_tacmap.dm` | the operatives' tacmap implant stays inert (the minimap against D315: the owner's question) | the outfits | the owner | (inert) |
 | `effects.dm:123`, `:133`, `:140`, `:146` | the panic attack's tunnel vision (`add_fov_trait`, `remove_fov_trait`: the 2D field of view cone, living_fov.dm; the 3D view is the client's) | a panicking mob | never as such (presentation) | `effects.cs` |
 | `_sources.dm:43-209` | the nyctophobia, claustrophobia, clausophobia, monophobia and pyrophobia sources and the quirks that add them are live; the nightmare's spell that adds one is not | the nightmare | the nightmare | `_sources.cs` |
 
@@ -2385,7 +2377,7 @@ of stacks, the reagents the cyborgs synthesize; `notify_ghosts`, `on_saboteur`'s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `robot/robot_model.dm:935`, `:974`, `:1012`, `admin/verbs/highlander_datum.dm:99` | the syndicate models' tactical map blip and the admins' highlander (`live-partial.txt`) | syndicate cyborgs, admins | SI9 | (generated stubs) |
+| `admin/verbs/highlander_datum.dm:99` | the admins' highlander (`live-partial.txt`) | admins | SI9 | (generated stubs) |
 | `modules_ninja.dm:494`, `:502` | the space ninja draining a cyborg (`live-partial.txt`) | the ninja | M10+ | (generated stubs) |
 | `_onclick/hud/robot.dm:27` | the HUD's floor changer button (as the human's HUD; the language button: gaps L2; the navigate button: section 369) | the HUD | M10+ | `_onclick/hud/robot.cs` |
 | `robot.dm` (`GLOB.current_anonymous_theme`), `robot/death.dm` (`SSblackbox.ReportDeath`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the round statistics, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
@@ -2470,8 +2462,8 @@ the SpawnersMenu window), the drone HUD (`_onclick/hud/drones.dm`, generated).
 
 ## 161. Syndicate cyborgs (silicons SI9, D326)
 
-Translated: the syndicate cyborgs' procs (`robot_defines.dm`), the syndicate models' `rebuild_modules` (their tactical map blip and
-action are DV266's client minimap), the cyborg beacons' `spawn_antag`, the chameleon projector, the cyborg pinpointer, the cyborg LMG.
+Translated: the syndicate cyborgs' procs (`robot_defines.dm`), the syndicate models' `rebuild_modules` (with their tactical map blip and
+action), the cyborg beacons' `spawn_antag`, the chameleon projector, the cyborg pinpointer, the cyborg LMG.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
@@ -3379,7 +3371,6 @@ the jammer's screentip. Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `implants/implant_tacmap.dm` | the tactical map implant and its nuclear operative, leader and off-base kinds: the minimap HUD action and its icons (`/datum/minimap`, the minimap system is not ported) and the operatives' base door denial | the tactical map implant case, the nuclear operatives' implants | the antagonists (D333), with the minimap system | (generated, inert) |
 | `implants/implant_abductor.dm` | the abductors' recall implant (the crab-17 phone with its checkout machine is live: `crab17.cs`; the syndicate intelliCard and its AI upgrade disk: `aicard_evil.cs`) | the abductors | the antagonists after the xenomorphs (D333) | (generated, inert) |
 | `devices/battle_royale.dm`, `implants/implant_battle_royale.dm` | the battle royale: its controller, the royale implanter and remote, the implant that kills its holder outside the zone | an admin event | the admin tooling (M10+) | (generated, inert) |
 | `pressureplates.dm:41` | the pressure plate's "pp_overlay" picture on the floor tile that hides it (DV529: an `/image` has no `ref()` in the port, and the undertile element is keyed by its arguments' refs) | a plate under a floor tile | an image ref in the shim (object-model.md section 3) | `game/objects/items/devices/pressureplates.cs` |
@@ -3711,7 +3702,7 @@ the binary's), the ethereal heart's examine with no line between 300 and 600 sec
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `demon_items.dm:3`, the abductor glands (`abductor/equipment/glands/`), `heretic/items/corrupted_organs.dm` | the antagonists' organs, the only organs still inert (24: the slaughter demon's heart, 16 abductor glands, 7 heretic corrupted organs); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
-| `implants/implant_abductor.dm`, `implant_tacmap.dm`, `implant_battle_royale.dm` | the abductors' recall implant, the tactical map implants (no minimap), the battle royale's | the abductors, the nuclear operatives' map, an admin event | section 216's rows | (generated) |
+| `implants/implant_abductor.dm`, `implant_battle_royale.dm` | the abductors' recall implant, the battle royale's | the abductors, an admin event | section 216's rows | (generated) |
 | `surgery/organs/internal/eyes/_eyes.dm:130`, `:146` | the native field of view (`add_fov_trait`, `Dm.Deferred` when the config's `native_fov` is on) | eyes with a native FOV | the 2D field of view (not in first person) | `eyes/_eyes.cs` |
 ## 230. Bitrunning (gaps BR1-2, D333, D339, D341)
 Gaps BR1 translated bitrunning's machinery whole: `modules/bitrunning/server/` (the quantum server: the domain lazily loaded into a
@@ -4998,6 +4989,23 @@ flat on its tiles and plays tg's shine on it (DV1345).
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `screen_objects.dm:159` | `isAdminGhostAI(usr)`: an admin observer with the AI interaction on may use the area creator; no observer passes it until the admin ghost's AI interaction is ported | an admin ghost's click on the button (no observer HUD has it) | interface B13 | `screen_objects/screen_objects.cs` |
+
+## 371. The minimap (interface.md B12, D430)
+
+D430 question 2: D315's minimap stays, and tg's blips are drawn on it for those tg shows them to: the blip tags of the displays a
+mob's minimap actions open (protocol 112, DV1355). Translated: `_minimap.dm` (the blips by tag, `get_minimap_blips_in_area`),
+`hud/minimap_element.dm`'s `Destroy`, `hud/minimap_tracking_blip.dm`, `minimap.dm`'s `get_minimap_for_z` and the world's cache, the
+tactical map implant (`implant_tacmap.dm`, its nuclear, Cayenne, leader and off-base kinds; the operatives' outfits implant it) and
+every blip site (the dark mechs, the stairs and ladders, the syndicate turret, the nuke and the disk, the syndicate cyborg models,
+the nukie medbot, Cayenne). tg's syndicate potion implants Cayenne's tacmap into the potion itself, which fails (`xenobiology.dm:826`):
+kept, the mob gets none. The minimap's blank picture on an away mission is tg's: `/area/awaymission` skips the minimap
+(`away_content.dm:14`), so only the cordon is drawn.
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `modules/minimap/minimap_action.dm` (`Trigger`, `add_huds`, `remove_huds`, the z changes; the action stays inert) | the minimap action's click: tg's minimap display opens as a window (D430) | the tacmap implant, the syndicate cyborgs, the nukie medbot | B12 part 2 | (generated, inert) |
+| `modules/minimap/hud/minimap_display.dm`, `minimal_z_level.dm`, `minimap_dimmer.dm`, `minimap_label.dm`, `minimap_toolbar.dm`, `minimap_drawing.dm` | tg's larger minimap display with its toolbar, drawing and labels shared by tag, its floor buttons and dimmer | the minimap action | B12 part 2 | (generated, inert) |
+| `modules/minimap/minimap_table.dm` | the reconnaissance platform (the operatives' holotable): its animation, light, viewers and drawing for TRAIT_MINIMAP_TABLE_DRAW | the nuclear base | B12 part 3 | (generated, inert) |
 
 ## 320. The away missions (group 3's A11, D381)
 

@@ -65,6 +65,7 @@ public sealed class GameClient : IWorldFeed, IDisposable
         _replica = new ReplicaWorld();
         _minimaps.Clear(); // D306: the next round's levels send their own
         MinimapMobs = null;
+        MinimapBlips = null;
         Weather = null;
         BuildPreview = BuildPreviewMessage.None; // version 70: the next join sends its own
         GunSight = GunSightMessage.None; // version 92: and its own gun sight, whose hits are not new ones
@@ -161,6 +162,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
 
     /// <inheritdoc/>
     public MinimapMobsMessage MinimapMobs { get; private set; }
+
+    /// <inheritdoc/>
+    public MinimapBlipsMessage MinimapBlips { get; private set; }
 
     /// <summary>Version 84 (gaps E2a): the weather of the own mob's level (<see cref="MessageId.Weather"/>), null before the first.</summary>
     public WeatherMessage Weather { get; private set; }
@@ -530,6 +534,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
                     MinimapMobs = mobs;
                 else
                     Fail($"protocol error: bad MinimapMobs ({error})");
+                break;
+
+            case MessageId.MinimapBlips:
+                if (Codec.TryDecode(message, out MinimapBlipsMessage blips, out error))
+                    MinimapBlips = blips;
+                else
+                    Fail($"protocol error: bad MinimapBlips ({error})");
                 break;
 
             case MessageId.RuntimeResource: // version 79 (silicons SI4d): an image the world made, before the messages that name it

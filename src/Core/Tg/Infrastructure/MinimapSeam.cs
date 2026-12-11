@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
@@ -9,6 +11,9 @@ namespace Anomaly.Core.Tg;
 // tg's load_z (minimap.dm) for one z-level on a datum that is never registered (no id, no New, so the world's state is untouched) and
 // reads the picture tg's icon would hold: its DrawBox calls and its Crop. With it, each drawn cell's area (the name tg's hover reads,
 // map_position_to_name) and the area's department, the code of its tacmap_color (DEVIATION(DV266)).
+
+/// <summary>One of tg's minimap blips as the client draws it: its atom's tile, its sprite, tg's <c>large</c> and its name.</summary>
+public readonly record struct MinimapBlipView(int X, int Y, string Icon, string State, bool Large, string Name);
 
 /// <summary>A z-level's minimap, tg's <c>/datum/minimap</c> picture as plain values.</summary>
 /// <param name="Z">The z-level.</param>
@@ -66,6 +71,82 @@ public static class MinimapSeam
             }
             return new MinimapPicture(z, x1, y1, width, height, pixels, areas, names, codes);
         }
+    }
+
+    /// <summary>
+    /// The blip tags <paramref name="viewer"/> is shown (D430 question 2: tg's blips on the client's minimap for those tg shows them to):
+    /// those of the displays its minimap actions open, each the action's own <c>minimap_blip_tags</c> when it has any, else its display
+    /// type's <c>valid_minimap_blip_tags</c> (minimap_display.dm:59-60). Read raw, outside the step.
+    /// </summary>
+    // DEVIATION(DV1355): tg shows these only in an open display; the client's minimap shows them whenever the mob has such an action
+    public static List<string> BlipTagsOf(World world, mob viewer)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        var tags = new List<string>();
+        if (viewer?.actions == null)
+            return tags;
+        foreach (datum_action_minimap action in Dm.each<datum_action_minimap>(viewer.actions))
+        {
+            IEnumerable<string> own = action.minimap_blip_tags is { Count: > 0 } listed ? Dm.each<string>(listed)
+                : action.huds?["tac_minimap"] is Type display ? DisplayTags(world, display) : [];
+            foreach (string tag in own)
+                if (!tags.Contains(tag))
+                    tags.Add(tag);
+        }
+        return tags;
+    }
+
+    private static readonly ConcurrentDictionary<Type, string[]> _displayTags = new();
+
+    // A display type's initial valid_minimap_blip_tags (a list var, which Dm.initial does not read): an instance that is never created in
+    // the world (no id, no New), only its var defaults set
+    private static string[] DisplayTags(World world, Type display) => _displayTags.GetOrAdd(display, type =>
+    {
+        if (!typeof(atom_movable_screen_minimap_display).IsAssignableFrom(type))
+            return [];
+        using (world.Enter())
+        {
+            var instance = (atom_movable_screen_minimap_display)Activator.CreateInstance(type);
+            instance.dm_init_vars();
+            return instance.valid_minimap_blip_tags == null ? [] : Dm.each<string>(instance.valid_minimap_blip_tags).ToArray();
+        }
+    });
+
+    /// <summary>
+    /// The blips of <paramref name="tags"/> whose atom is on level <paramref name="z"/>, in tg's order (tag by tag, each tag's oldest first),
+    /// at most <paramref name="max"/>; read raw, outside the step. A blip's name is its atom's (tg's tracking blip renames itself to it on
+    /// every move, minimap_tracking_blip.dm:88).
+    /// </summary>
+    public static List<MinimapBlipView> BlipsOn(World world, IReadOnlyList<string> tags, int z, int max)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        var blips = new List<MinimapBlipView>();
+        DmList all = TgState.Of(world).GLOB?.minimap_blip_tags;
+        if (all == null)
+            return blips;
+        foreach (string tag in tags)
+        {
+            if (all[tag] is not DmList tagged)
+                continue;
+            foreach (atom_movable_screen_minimap_element_blip blip in Dm.each<atom_movable_screen_minimap_element_blip>(tagged))
+            {
+                if (blips.Count >= max)
+                    return blips;
+                if (blip.track_target is not atom target || TurfOf(target) is not turf at || (int)at.z != z)
+                    continue;
+                string icon = blip.icon is DmResource resource ? resource.Path : blip.icon as string;
+                blips.Add(new MinimapBlipView((int)at.x, (int)at.y, icon ?? "", blip.icon_state ?? "", Dm.truthy(blip.large), target.name ?? ""));
+            }
+        }
+        return blips;
+    }
+
+    // tg's get_turf, read raw outside the world
+    private static turf TurfOf(object thing)
+    {
+        while (thing is atom_movable movable)
+            thing = movable.loc;
+        return thing as turf;
     }
 
     // The department of a tg area colour (minimap.dm's TACMAP_AREA_*, which tg's station areas set as their tacmap_color).

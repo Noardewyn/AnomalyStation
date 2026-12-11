@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate N1a, D316: the Captain's disk on Meta; N1c: its weight on the lone operative event) but the minimap blip, the
-// minimap's (tg's minimap HUD, not ported). The var block is generated (D111).
+// The whole file (syndicate N1a, D316: the Captain's disk on Meta; N1c: its weight on the lone operative event). The var block is
+// generated (D111).
 
 // DAT FUKKEN DISK.
 // tg: code/modules/antagonists/nukeop/equipment/nuclear_authentication_disk.dm:2
@@ -27,8 +27,7 @@ public partial class obj_item_disk_nuclear : obj_item_disk
             Waiting.NoSleep(AddComponent(typeof(datum_component_stationloving), Dm.num(!Dm.truthy(fake))));
             Waiting.NoSleep(AddComponent(typeof(datum_component_keep_me_secure), Dm.@new<datum_callback>(this, nameof(secured_process)), Dm.@new<datum_callback>(this, nameof(unsecured_process)), 10));
             Waiting.NoSleep(SSpoints_of_interest.make_point_of_interest(this));
-            // add_minimap_blip(src, MINIMAP_NUKEDISK_BLIP, "green_disk_off", 'icons/ui_icons/minimap/map_blips_large.dmi', TRUE): the minimap
-            // (modules/minimap) is not ported
+            add_minimap_blip(this, MINIMAP_NUKEDISK_BLIP, "green_disk_off", Dm.resource("icons/ui_icons/minimap/map_blips_large.dmi"), TRUE);
         }
         else
         {

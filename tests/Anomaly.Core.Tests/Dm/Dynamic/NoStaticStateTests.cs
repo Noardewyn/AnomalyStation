@@ -37,6 +37,8 @@ public class NoStaticStateTests
         (typeof(VerbPaths), "s_declared"),
         // DV723: whether an item type has an interface of its own for the use in hand, computed from the types alone
         (typeof(ClientSeam), "OwnInterfaces"),
+        // a minimap display type's initial blip tags, read from its var defaults
+        (typeof(MinimapSeam), "_displayTags"),
     };
 
     [Fact]

@@ -147,4 +147,7 @@ public enum MessageId : byte
 
     /// <summary>Version 111: <see cref="Anomaly.Protocol.PointerIconMessage"/>: server to client, State channel (the own client's mouse pointer icon, after the tick's Delta, when it changes).</summary>
     PointerIcon = 42,
+    /// <summary>Version 112: <see cref="Anomaly.Protocol.MinimapBlipsMessage"/>: server to client, State channel (tg's minimap blips the session's mob
+    /// is shown, after the tick's Delta, D430).</summary>
+    MinimapBlips = 43,
 }

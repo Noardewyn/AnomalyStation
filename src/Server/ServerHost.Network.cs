@@ -820,6 +820,7 @@ public sealed partial class ServerHost
             SendRadioChannels(s);
             SendMinimap(s); // version 67
             SendMinimapMobs(s, frame.Tick); // version 68
+            SendMinimapBlips(s, frame.Tick); // version 112
             SendBuildPreview(s); // version 70
             SendGunSight(s); // version 92
             SendPointerIcon(s); // version 111
@@ -1034,6 +1035,7 @@ public sealed partial class ServerHost
         SendActions(s); // version 100 also (DV698): the action buttons at the join, after the Snapshot that has their screen entries
         SendPlayerInfo(s); // version 105 (chat.md 7.3): tg sends it when the panel is ready (tgui_panel.dm:89); the join's Login recorded it
         s.MinimapLevels.Clear(); // version 67: a join's client has no minimap yet
+        s.MinimapBlipsSent = null; // version 112: nor its blips
         s.BuildPreview = BuildPreviewMessage.None; // version 70: nor a build preview
         s.GunSight = GunSightMessage.None; // version 92: nor a gun sight
         s.PointerIcon = PointerIconMessage.None; // version 111: nor a pointer icon

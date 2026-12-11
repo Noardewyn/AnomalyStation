@@ -61,7 +61,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` waits for the owner, the client checks for the lead's look at the shots), section 7 |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | |
-| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | |
+| B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | in progress (part 1 of 3, the blips and the implant) |
 | B13 | The ghosts' and the admin ghost's leftovers: the admin AI interaction, hotkeys, drags; the doom list | 14 | 4 | |
 | B14 | The admin side of speech and of the client's login and logout: asay and dsay in say, mutes, bans, messages, interviews | 15 | 5 | |
 | B15 | The admin panels on the database: permissions, the ban and unban panels, the known alts' ban, the shuttle name | 8 | 7 | |
@@ -281,7 +281,12 @@ section 359+n; each package's section repeats them.
   (`portable_turret.dm:788-791`), the nuke and the disk (`_nuclear_bomb.dm:600-604`, `nuclear_authentication_disk.dm:30`),
   the syndicate cyborg models (`robot_model.dm:935`, `:974`, `:1012`; the highlander's part is B21's); the tacmap implant
   (`implant_tacmap.dm`, the nuclear outfits `outfits.dm:19`, `:44`, `:101`, Cayenne's `carp.dm:232`).
-- **The form** waits for the owner (question 2).
+- **The form** is D430's answer to question 2: D315's minimap draws tg's blips for those tg shows them to; tg's display opens as a
+  window from the minimap action and the table.
+- **Parts.** (1) The blips (`_minimap.dm`, the tracking blip, `get_minimap_for_z`), every blip site and the tacmap implant, drawn on
+  D315's minimap (protocol 112, DV1355): done. (2) tg's minimap display as a window (`minimap_display.dm`, the toolbar, drawing, labels,
+  the floor buttons and dimmer) opened by the minimap action's `Trigger`. (3) The minimap table (`minimap_table.dm`) and its drawing for
+  its users. What is left is not-translated section 371.
 - **Tests.** Gameplay: a nuclear operative with the implant sees the nuke's blip; the table's drawing reaches its users.
 - **Numbers.** DV1355-DV1359, seeds 19220-19239, not-translated section 371.
 

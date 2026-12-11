@@ -85,7 +85,6 @@ Dm.Deferred	229	code/_onclick/hud/screen_objects/screen_objects.dm:829	C	logs, s
 Dm.Deferred	230	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is not translated (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:174	
 Dm.Deferred	231	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg code is not translated, so its Initialize, which " + proc + " needs, did not run (D112, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:192	
 Dm.Deferred	232	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the type's own tg " + proc + " is a live-partial stub (D132, DV27)	src/Core/Tg/Infrastructure/InertSeam.cs:283	
-Dm.Deferred	233	code/modules/research/xenobiology/xenobiology.dm:826	B	4: antag: nuclear operatives' minimap (tacmap)		after_success: the tactical map implant /obj/item/implant/tacmap/nuclear/cayenne (the nuclear operatives' minimap, N1)	src/Core/Tg/modules/research/xenobiology/xenobiology.cs:457	
 Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4: antag: blood worms		Trigger: invader.leave_host(), the blood worm leaving its host (the blood worms are not ported)	src/Core/Tg/modules/antagonists/changeling/powers/expel_worm.cs:43	
 Dm.Deferred	236	code/modules/antagonists/changeling/powers/spiders.dm:22	B	4: antag: spider ghost roles		sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not	src/Core/Tg/modules/antagonists/changeling/powers/spiders.cs:38	
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
@@ -162,8 +161,6 @@ Dm.Deferred	464	code/modules/mob/living/carbon/alien/adult/queen.dm:25	C	DV460: 
 Dm.Deferred	465	code/modules/mob/living/carbon/human/human_update_icons.dm:980	C	D104: .dmi metadata is the client's		update_body_parts: the overlays' icon dimensions (get_icon_dimensions needs .dmi metadata; runechat and atom HUD heights, M10+)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:831	
 Dm.Deferred	466	code/modules/mob/living/carbon/human/human_update_icons.dm:441	C	DV-F1a: the client composes the female cut		wear_female_version: the female cut of a uniform (a server-side icon Blend; DV-F1a, the client composes icons)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:858	
 Dm.Deferred	467	code/modules/mob/living/carbon/human/death.dm:33	C	logs, statistics and profiling (rules 13)		death: the blackbox entry and the death logs (admins, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:78	
-Dm.Deferred	482	code/modules/mob/living/basic/bots/medbot/medbot.dm:478	B	4: antag: nuclear operatives' minimap		Initialize: the nuclear operatives' tactical map action and the minimap blip (nuke ops)	src/Core/Tg/modules/mob/living/basic/bots/medbot/medbot.cs:515	
-Dm.Deferred	483	code/modules/mob/living/basic/space_fauna/carp/carp.dm:232	B	2: minimap (tacmap implant; owner question vs D315); the bomb operator component is live since leftovers LO15		Initialize: Cayenne's tacmap implant (the nuclear operatives' minimap)	src/Core/Tg/modules/mob/living/basic/space_fauna/carp/carp.cs:214	B12
 Dm.Deferred	487	code/modules/mob/living/basic/lavaland/watcher/watcher.dm:72	C	DV12: emissives are the client's lighting (D24)		update_overlays: the watcher's emissive_appearance overlays, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/watcher/watcher.cs:49	
 Dm.Deferred	489	code/modules/mob/living/basic/lavaland/goldgrub/goldgrub.dm:151	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_state]_e\", src), the goldgrub's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/goldgrub/goldgrub.cs:153	
 Dm.Deferred	490	code/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.dm:70	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the lobstrosity's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/lobstrosity/lobstrosity.cs:57	
@@ -409,7 +406,6 @@ not-translated s1	line 113	code/_onclick/hud/hud.dm:261	SITE	the register row of
 not-translated s1	line 114	code/_onclick/hud/hud.dm:307	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 115	code/_onclick/hud/hud.dm:308	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 116	code/_onclick/hud/hud.dm:620	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 118	code/_onclick/hud/human.dm:9`, `:12	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 119	code/_onclick/hud/human.dm:12	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 120	code/_onclick/hud/living.dm:4	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 121	code/_onclick/hud/living.dm:6	SITE	the register row of a current Dm.Deferred site				
@@ -581,14 +577,12 @@ not-translated s107		`code/modules/photography/camera/other.dm:12`	SITE	camera/o
 not-translated s107		live-partial rows of section "Gaps J3"	B	2: admin: map export (the photo's get_save_vars); the picture's log_to_file (class C) and (de)serialization (group 3's persistence) are live-partial rows 207-209; the key's manual_suicide, the balloon's vv_edit_var and the picture's Copy are live				B18
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	D	stale: done on main (corgi.cs examine: icon2html of the pinned card); the .sav branches stay section 108's				B7
-not-translated s109		`modules/mob/living/basic/bots/medbot/medbot.dm:478`	SITE	medbot.dm:478 site (nukie tactical map)				
 not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/	SITE	bot_announcement.dm:197 site (action maptext)				
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
 not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: antag: ninja drain (mop fantasy is A elsewhere)				B16
 not-translated s110		`space_fauna/` `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: revenant, space dragon, demons, meteor heart (Araneus live)				
 not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				B11
-not-translated s110		`space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/proj	SITE	carp.dm:232, :244, :250 sites (Cayenne)				
 not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
@@ -639,7 +633,6 @@ not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult
 not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card texts strings/cas_black	C	D343: Cards Against Spess taken out (license)				
 not-translated s136		stealth_box.dm:58	SITE					
 not-translated s136		cosmetics.dm:26	B	2: admin VV (lipstick vv_edit_var); /obj/item/razor is live				B16
-not-translated s136		xenobiology.dm:826	SITE					
 not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)				B16
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	D	stale: done on main (recipes/cat2_medicines.cs, medicine.cs, others.cs: icon2html of the container)				B7
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
@@ -649,11 +642,9 @@ not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is t
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				
 not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)				
 not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja				
-not-translated s140		gygax.dm:78, honker.dm:61, marauder.dm:196 (add_minimap_blip)	B	2: minimap (blips)				B12
 not-translated s140		marauder.dm:131 (view_size.setTo(4.5))	C	DV358: tile view size has no first-person counterpart				
 not-translated s143		code/datums/elements/turf_transparency.dm:201, :228	SITE					
 not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentation: z pillars (3D client draws every level)				
-not-translated s144		code/game/objects/structures/stairs.dm:126-164, ladders.dm:200	B	2: minimap (blips)				B12
 not-translated s145		code/modules/transport/transport_module.dm:731	B	2: admin ghost AI (isAdminGhostAI)				B13
 not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
 not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164, elev_panel.dm:392	SITE					
@@ -661,28 +652,22 @@ not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syn
 not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				B16
 not-translated s137		transfer_valve.dm:276	SITE					
 not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				B21
-not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				B12
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
 not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (abductor ships, heretic room, voidwalker; the nukie base and the wizard den are converted)				
 not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion belt)	C	D80: Goon-derived (wrestling)				
-not-translated s148		_nuclear_bomb.dm:600-604; nuclear_authentication_disk.dm:30	B	2: minimap (blips)				B12
-not-translated s148		outfits.dm:19, :44, :101; implants/implant_tacmap.dm	B	2: minimap (tg's tacmap vs D315's own minimap: owner question)				B12
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
-not-translated s150		implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				B12
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
 not-translated s150		_sources.dm:43-209	B	4: antag: nightmare (its terrify)				
 not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				B16
-not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highlander_datum.dm:99	B	2: minimap (syndicate models' blip), admin highlander				B12
+not-translated s154		admin/verbs/highlander_datum.dm:99	B	2: admin highlander (the syndicate models' blip and action: B12, done)				B21
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
-not-translated s154		_onclick/hud/robot.dm:9, :27	SITE					
 not-translated s154		art/statues.dm:79, :94	C	DV12: the drake's and dragonman's glowing eyes are emissive overlays, not created (the sculptors' moods, :416-419, are live with the personalities)				
 not-translated s157		sprite_editing/workspace.dm:271	C	D104: the server renders no icons (workspace to_icon)				
 not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				B21
 not-translated s158		pai/card.dm:92	B	2: admin VV				B16
-not-translated s158		_onclick/hud/pai.dm:9	SITE					
 not-translated s159		songs/_song.dm:403	B	2: admin VV				B16
 not-translated s160		basic/drone/_drone.dm:213	SITE					
 not-translated s161		robot/robot.dm make_scottish, claymore.dm (the highlander robot claymore)	B	2: admin verbs (highlander)				B21
@@ -768,7 +753,6 @@ not-translated s215		guns/special/hand_of_midas.dm	B	4: antags: pirates, heretic
 not-translated s215		guns/ballistic/shotgun.dm:121-190	B	4: antag: spy (spy_unique uplink), fugitive hunters				
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
 not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/cold_stuff.dm:28-33, heretic/ite	B	2: minigames: CTF; 4: heretic, cult, abductor guns; the away missions' guns live (A11)				B24
-not-translated s216		implants/implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				B12
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
 not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm	B	2: admin tooling (battle royale)				B22
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
@@ -1068,3 +1052,7 @@ not-translated s320		`antagonists/cult/runes.dm:200`, `:1086`, `stacks/sheets/ru
 not-translated s320		`antagonists/abductor/equipment/gland.dm:2`, `abductor/equipment/gear/abductor_p	B	4: antag: heretic		new since the plan: the heretic mission's abductor gland and the abductors' posters	their generated types	
 not-translated s368		`grapple_gun.dm:121-123`	B	a seam, BYOND-only or never: the 3D client has no rule yet for which mob transforms are directions (B9)		new since the plan: the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the 	`godot/scripts/Shared/Icons/AppearanceCompositor.cs`	
 not-translated s368		`sound/music/lobby_music/title1.mod`	B	an owner decision (B9): D344 removed the unlicensed track, D430 question 5 asked for its render		new since the plan: the lobby's tracker track (Flip-Flap by AceMan) is not played: D430 question 5 asks for an Ogg render made once at conve	`tools/Anomaly.Tools.Sounds`, `SoundLicences.cs`	
+not-translated s369		`screen_objects.dm:159`	B	2: admin ghost (isAdminGhostAI)		new since the plan: `isAdminGhostAI(usr)`: an admin observer with the AI interaction on may use the area creator; no observer passes it unti	`screen_objects/screen_objects.cs`	B13
+not-translated s371		`modules/minimap/minimap_action.dm` (`Trigger`, `add_huds`, `remove_huds`, the z	B	2: the minimap's display and table		new since the plan: the minimap action's click: tg's minimap display opens as a window (D430)	(generated, inert)	B12
+not-translated s371		`modules/minimap/hud/minimap_display.dm`, `minimal_z_level.dm`, `minimap_dimmer.	B	2: the minimap's display and table		new since the plan: tg's larger minimap display with its toolbar, drawing and labels shared by tag, its floor buttons and dimmer	(generated, inert)	B12
+not-translated s371		`modules/minimap/minimap_table.dm`	B	2: the minimap's display and table		new since the plan: the reconnaissance platform (the operatives' holotable): its animation, light, viewers and drawing for TRAIT_MINIMAP_TAB	(generated, inert)	B12

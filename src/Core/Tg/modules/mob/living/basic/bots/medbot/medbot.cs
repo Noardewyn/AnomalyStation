@@ -512,7 +512,9 @@ public partial class mob_living_basic_bot_medbot_nukie : mob_living_basic_bot_me
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/mob/living/basic/bots/medbot/medbot.dm:478", "Initialize: the nuclear operatives' tactical map action and the minimap blip (nuke ops)");
+        var tacmap_action = Dm.@new<datum_action_minimap_nuclear>();
+        Waiting.NoSleep(tacmap_action.Grant(this));
+        add_minimap_blip(this, MINIMAP_NUKEOP_BLIP, "mediborg");
         RegisterSignal(SSdcs, COMSIG_GLOB_NUKE_DEVICE_DISARMED, nameof(nuke_disarm));
         RegisterSignal(SSdcs, COMSIG_GLOB_NUKE_DEVICE_ARMED, nameof(nuke_arm));
         RegisterSignal(SSdcs, COMSIG_GLOB_NUKE_DEVICE_DETONATING, nameof(nuke_detonate));

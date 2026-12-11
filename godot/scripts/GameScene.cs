@@ -300,6 +300,8 @@ public partial class GameScene : Node3D
         Starfield.AddFlare(this);
         AddChild(_buildGhost = new BuildGhost { Name = "BuildGhost" }); // D320: the held tool's next build on the aimed tile
         _ghostIcons = textures.Library;
+        if (_minimap != null)
+            _minimap.Icons = textures.Library; // tg's minimap blips
         AddChild(_shuttleFx = new ShuttleFx { Name = "ShuttleFx", OwnZ = () => _session?.Prediction is { } own ? own.RenderPosition().Item3 : 0 });
         _feed.Spawned += _shuttleFx.OnSpawned;
         Quality.Environment = GetNode<WorldEnvironment>("WorldEnvironment").Environment; // the preset sets its fog (DV62)
@@ -452,6 +454,7 @@ public partial class GameScene : Node3D
         ui.AddChild(_minimap);
         var minimapChrome = new WindowChrome(_minimap, "minimap", _options, SaveOptions);
         _minimap.Bind(_options, minimapChrome, SaveOptions);
+        _minimap.Icons = _ghostIcons; // tg's minimap blips (null until the icons are loaded, which set it then)
         // under the HUD's top left button (a HUD tile from the top, which grows with the screen and the HUD scale) until the player drags it;
         // its place keeps its share of the screen, the panel sizes and scales itself
         Vector2 screen = GetViewport().GetVisibleRect().Size;

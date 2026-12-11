@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but Cayenne's tacmap implant (the nuclear operatives' minimap, a row).
+// The whole file.
 
 /**
  * # Space Carp
@@ -214,7 +214,8 @@ public partial class mob_living_basic_carp_pet_cayenne : mob_living_basic_carp_p
         var got_disk = Dm.@new<datum_callback>(this, nameof(this.got_disk));
         var display_disk = Dm.@new<datum_callback>(this, nameof(this.display_disk));
         Waiting.NoSleep(AddComponent(typeof(datum_component_nuclear_bomb_operator), got_disk, display_disk));
-        Dm.Deferred("code/modules/mob/living/basic/space_fauna/carp/carp.dm:232", "Initialize: Cayenne's tacmap implant (the nuclear operatives' minimap)");
+        obj_item_implant implanter = Waiting.NoSleep(SSwardrobe.provide_type(typeof(obj_item_implant_tacmap_nuclear_cayenne), this)) as obj_item_implant;
+        Waiting.NoSleep(implanter.implant(this, null, TRUE));
         return dot;
     }
 

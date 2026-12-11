@@ -182,7 +182,7 @@ proc	/	add_leading	code/__HELPERS/text.dm:324	text,count,char	yes	full	global
 proc	/	add_lua_editor_variants	code/__HELPERS/_lists.dm:1236	values,variants,visited,path	yes	full	global
 proc	/	add_lua_return_value_variants	code/__HELPERS/_lists.dm:1286	values,variants	yes	full	global
 proc	/	add_messenger	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:9	messenger	yes	full	global
-proc	/	add_minimap_blip	code/modules/minimap/_minimap.dm:6	object,tag,icon_state,icon,large,layer	no	-	global
+proc	/	add_minimap_blip	code/modules/minimap/_minimap.dm:6	object,tag,icon_state,icon,large,layer	yes	full	global
 proc	/	add_personality_mood_to_viewers	code/__HELPERS/mobs.dm:727	source,mood_key,personality_to_mood,range	yes	full	global
 proc	/	add_radio	code/game/communications.dm:68	radio,freq	yes	full	global
 proc	/	add_to_nebula_shielding	code/datums/station_traits/negative_traits.dm:542	shielder,nebula_type,shielding_proc	yes	full	global
@@ -752,9 +752,9 @@ proc	/	get_malf_modules	code/modules/antagonists/malf_ai/malf_ai_module_picker.d
 proc	/	get_matching_bitflags	code/_globalvars/bitfields.dm:31	var_name,value	yes	full	global
 proc	/	get_message_output	code/modules/admin/sql_message_system.dm:645	type,target_ckey,show_secret,after_timestamp	yes	full	global
 proc	/	get_messenger_name	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:42	messenger	yes	full	global
-proc	/	get_minimap_blip	code/modules/minimap/_minimap.dm:14	tag,object	no	-	global
-proc	/	get_minimap_blips_in_area	code/modules/minimap/_minimap.dm:30	tag,target_turf,distance	no	-	global
-proc	/	get_minimap_for_z	code/modules/minimap/minimap.dm:72	z	no	-	global
+proc	/	get_minimap_blip	code/modules/minimap/_minimap.dm:14	tag,object	yes	full	global
+proc	/	get_minimap_blips_in_area	code/modules/minimap/_minimap.dm:30	tag,target_turf,distance	yes	full	global
+proc	/	get_minimap_for_z	code/modules/minimap/minimap.dm:72	z	yes	full	global
 proc	/	get_mixed_mutation	code/datums/mutations/_combined.dm:6	mutation1,mutation2	yes	full	global
 proc	/	get_mob_admin_traits	code/modules/admin/verbs/adminfun.dm:254		yes	full	global
 proc	/	get_mob_by_ckey	code/__HELPERS/mobs.dm:483	key	yes	full	global
@@ -1276,7 +1276,7 @@ proc	/	remove_diagonals	code/__HELPERS/paths/path.dm:182	path,pass_info,simulate
 proc	/	remove_image_from_client	code/__HELPERS/game.dm:92	image_to_remove,remove_from	yes	full	global
 proc	/	remove_image_from_clients	code/__HELPERS/game.dm:96	image_to_remove,hide_from	yes	full	global
 proc	/	remove_messenger	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:28	messenger	yes	full	global
-proc	/	remove_minimap_blip	code/modules/minimap/_minimap.dm:21	tag,object	no	-	global
+proc	/	remove_minimap_blip	code/modules/minimap/_minimap.dm:21	tag,object	yes	full	global
 proc	/	remove_non_dm_variants	code/__HELPERS/_lists.dm:1341	return_values,variants,visited	yes	full	global
 proc	/	remove_radio	code/game/communications.dm:78	radio,freq	yes	full	global
 proc	/	remove_radio_all	code/game/communications.dm:86	radio	yes	full	global
@@ -2774,10 +2774,10 @@ proc	/datum/controller/global_vars	InitGlobalmeteors_dust	code/modules/meteors/m
 proc	/datum/controller/global_vars	InitGlobalmeteors_stray	code/modules/meteors/meteor_waves.dm:22		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmeteors_sandstorm	code/modules/meteors/meteor_waves.dm:27		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmeteorsSPOOKY	code/modules/meteors/meteor_waves.dm:29		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalminimap_blip_tags	code/modules/minimap/_minimap.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalminimap_annotations	code/modules/minimap/_minimap.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalminimap_annotation_viewers	code/modules/minimap/_minimap.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalminimaps	code/modules/minimap/minimap.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalminimap_blip_tags	code/modules/minimap/_minimap.dm:1		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalminimap_annotations	code/modules/minimap/_minimap.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalminimap_annotation_viewers	code/modules/minimap/_minimap.dm:3		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalminimaps	code/modules/minimap/minimap.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmarker_beacon_colors	code/modules/mining/equipment/marker_beacons.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltotal_extraction_beacons	code/modules/mining/fulton.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsand_recipes	code/modules/mining/ores_coins.dm:136		yes	full	proc root
@@ -50953,23 +50953,23 @@ proc	/atom/movable/screen/minimap_display	hide_minimap_elements	code/modules/min
 proc	/atom/movable/screen/minimap_display	hide_visible_elements_by_type	code/modules/minimap/hud/minimap_display.dm:568	element_type	no	-	proc root
 proc	/atom/movable/screen/minimap_display	clear_tagged_blips	code/modules/minimap/hud/minimap_display.dm:575		no	-	proc root
 type	/atom/movable/screen/minimap_display/nuclear	/atom/movable/screen/minimap_display	code/modules/minimap/hud/minimap_display.dm:582	inert	atom_movable_screen_minimap_display_nuclear	0	0
-type	/atom/movable/screen/minimap_element	/atom/movable/screen	code/modules/minimap/hud/minimap_element.dm:2	inert	atom_movable_screen_minimap_element	0	0
-proc	/atom/movable/screen/minimap_element	Destroy	code/modules/minimap/hud/minimap_element.dm:9		no	-	proc
+type	/atom/movable/screen/minimap_element	/atom/movable/screen	code/modules/minimap/hud/minimap_element.dm:2	live	atom_movable_screen_minimap_element	1	0
+proc	/atom/movable/screen/minimap_element	Destroy	code/modules/minimap/hud/minimap_element.dm:9		yes	full	proc
 type	/atom/movable/screen/minimap_element/drawing	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_drawing.dm:3	inert	atom_movable_screen_minimap_element_drawing	0	0
 proc	/atom/movable/screen/minimap_element/drawing	clear_canvas	code/modules/minimap/hud/minimap_drawing.dm:5	base_map	no	-	proc root
 proc	/atom/movable/screen/minimap_element/drawing	draw_box	code/modules/minimap/hud/minimap_drawing.dm:11	box_color,start_x,start_y,end_x,end_y,erase_pixel_range,erase_padding_multiplier	no	-	proc root
 proc	/atom/movable/screen/minimap_element/drawing	draw_line	code/modules/minimap/hud/minimap_drawing.dm:21	line_color,x0,y0,x1,y1,erase_pixel_range,erase_padding_multiplier	no	-	proc root
-type	/atom/movable/screen/minimap_element/label	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_label.dm:3	inert	atom_movable_screen_minimap_element_label	0	0
-type	/atom/movable/screen/minimap_element/blip	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_tracking_blip.dm:2	inert	atom_movable_screen_minimap_element_blip	0	0
-proc	/atom/movable/screen/minimap_element/blip	Initialize	code/modules/minimap/hud/minimap_tracking_blip.dm:14	mapload,hud_owner,track_target,icon_state,icon,large,blip_tag	no	-	proc
-proc	/atom/movable/screen/minimap_element/blip	Destroy	code/modules/minimap/hud/minimap_tracking_blip.dm:25		no	-	proc
-proc	/atom/movable/screen/minimap_element/blip	register_target	code/modules/minimap/hud/minimap_tracking_blip.dm:29	target	no	-	proc root
-proc	/atom/movable/screen/minimap_element/blip	clear_tracking_signals	code/modules/minimap/hud/minimap_tracking_blip.dm:38		no	-	proc root
-proc	/atom/movable/screen/minimap_element/blip	start_tracking_target	code/modules/minimap/hud/minimap_tracking_blip.dm:46		no	-	proc root
-proc	/atom/movable/screen/minimap_element/blip	update_minimap	code/modules/minimap/hud/minimap_tracking_blip.dm:62		no	-	proc root
-proc	/atom/movable/screen/minimap_element/blip	on_target_z_changed	code/modules/minimap/hud/minimap_tracking_blip.dm:67	source,old_turf,new_turf,same_z_layer	no	-	proc root
-proc	/atom/movable/screen/minimap_element/blip	on_tracked_or_container_moved	code/modules/minimap/hud/minimap_tracking_blip.dm:77	source,old_loc	no	-	proc root
-proc	/atom/movable/screen/minimap_element/blip	update_blip	code/modules/minimap/hud/minimap_tracking_blip.dm:81		no	-	proc root
+type	/atom/movable/screen/minimap_element/label	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_label.dm:3	live	atom_movable_screen_minimap_element_label	0	0
+type	/atom/movable/screen/minimap_element/blip	/atom/movable/screen/minimap_element	code/modules/minimap/hud/minimap_tracking_blip.dm:2	live	atom_movable_screen_minimap_element_blip	1	0
+proc	/atom/movable/screen/minimap_element/blip	Initialize	code/modules/minimap/hud/minimap_tracking_blip.dm:14	mapload,hud_owner,track_target,icon_state,icon,large,blip_tag	yes	full	proc
+proc	/atom/movable/screen/minimap_element/blip	Destroy	code/modules/minimap/hud/minimap_tracking_blip.dm:25		yes	full	proc
+proc	/atom/movable/screen/minimap_element/blip	register_target	code/modules/minimap/hud/minimap_tracking_blip.dm:29	target	yes	full	proc root
+proc	/atom/movable/screen/minimap_element/blip	clear_tracking_signals	code/modules/minimap/hud/minimap_tracking_blip.dm:38		yes	full	proc root
+proc	/atom/movable/screen/minimap_element/blip	start_tracking_target	code/modules/minimap/hud/minimap_tracking_blip.dm:46		yes	full	proc root
+proc	/atom/movable/screen/minimap_element/blip	update_minimap	code/modules/minimap/hud/minimap_tracking_blip.dm:62		yes	full	proc root
+proc	/atom/movable/screen/minimap_element/blip	on_target_z_changed	code/modules/minimap/hud/minimap_tracking_blip.dm:67	source,old_turf,new_turf,same_z_layer	yes	full	proc root
+proc	/atom/movable/screen/minimap_element/blip	on_tracked_or_container_moved	code/modules/minimap/hud/minimap_tracking_blip.dm:77	source,old_loc	yes	full	proc root
+proc	/atom/movable/screen/minimap_element/blip	update_blip	code/modules/minimap/hud/minimap_tracking_blip.dm:81		yes	full	proc root
 type	/atom/movable/screen/minimap_toolbar_button	/atom/movable/screen	code/modules/minimap/hud/minimap_toolbar.dm:4	inert	atom_movable_screen_minimap_toolbar_button	0	0
 proc	/atom/movable/screen/minimap_toolbar_button	Initialize	code/modules/minimap/hud/minimap_toolbar.dm:21	mapload,hud_owner,minimap_display	no	-	proc
 proc	/atom/movable/screen/minimap_toolbar_button	Destroy	code/modules/minimap/hud/minimap_toolbar.dm:25		no	-	proc
@@ -66014,26 +66014,26 @@ type	/obj/item/implant/storage	/obj/item/implant	code/game/objects/items/implant
 proc	/obj/item/implant/storage	activate	code/game/objects/items/implants/implant_storage.dm:8		yes	full	proc
 proc	/obj/item/implant/storage	removed	code/game/objects/items/implants/implant_storage.dm:12	source,silent,special	yes	full	proc
 proc	/obj/item/implant/storage	implant	code/game/objects/items/implants/implant_storage.dm:25	target,user,silent,force	yes	full	proc
-type	/obj/item/implant/tacmap	/obj/item/implant	code/game/objects/items/implants/implant_tacmap.dm:2	inert	obj_item_implant_tacmap	0	0
-proc	/obj/item/implant/tacmap	implant	code/game/objects/items/implants/implant_tacmap.dm:16	target,user,silent,force	no	-	proc
-proc	/obj/item/implant/tacmap	removed	code/game/objects/items/implants/implant_tacmap.dm:23	source,silent,special	no	-	proc
-proc	/obj/item/implant/tacmap	remove_minimap	code/game/objects/items/implants/implant_tacmap.dm:29	user	no	-	proc root
-proc	/obj/item/implant/tacmap	refresh_minimap_icon	code/game/objects/items/implants/implant_tacmap.dm:32		no	-	proc root
-proc	/obj/item/implant/tacmap	resolve_fixed_minimap_z_level	code/game/objects/items/implants/implant_tacmap.dm:37		no	-	proc root
-proc	/obj/item/implant/tacmap	configure_minimap_action	code/game/objects/items/implants/implant_tacmap.dm:44		no	-	proc root
-proc	/obj/item/implant/tacmap	get_minimap_icon_state	code/game/objects/items/implants/implant_tacmap.dm:51	wearer	no	-	proc root
-proc	/obj/item/implant/tacmap	update_minimap_icon	code/game/objects/items/implants/implant_tacmap.dm:55	wearer	no	-	proc root
-type	/obj/item/implant/tacmap/nuclear	/obj/item/implant/tacmap	code/game/objects/items/implants/implant_tacmap.dm:61	inert	obj_item_implant_tacmap_nuclear	0	0
-proc	/obj/item/implant/tacmap/nuclear	implant	code/game/objects/items/implants/implant_tacmap.dm:64	target,user,silent,force	no	-	proc
-proc	/obj/item/implant/tacmap/nuclear	get_minimap_icon_state	code/game/objects/items/implants/implant_tacmap.dm:69	wearer	no	-	proc
-proc	/obj/item/implant/tacmap/nuclear	removed	code/game/objects/items/implants/implant_tacmap.dm:74	source,silent,special	no	-	proc
-proc	/obj/item/implant/tacmap/nuclear	deny_nukie_base_open	code/game/objects/items/implants/implant_tacmap.dm:78	user	no	-	proc root
-type	/obj/item/implant/tacmap/nuclear/cayenne	/obj/item/implant/tacmap/nuclear	code/game/objects/items/implants/implant_tacmap.dm:85	inert	obj_item_implant_tacmap_nuclear_cayenne	0	0
-type	/obj/item/implant/tacmap/nuclear/leader	/obj/item/implant/tacmap/nuclear	code/game/objects/items/implants/implant_tacmap.dm:88	inert	obj_item_implant_tacmap_nuclear_leader	0	0
-proc	/obj/item/implant/tacmap/nuclear/leader	implant	code/game/objects/items/implants/implant_tacmap.dm:92	target,user,silent,force	no	-	proc
-proc	/obj/item/implant/tacmap/nuclear/leader	removed	code/game/objects/items/implants/implant_tacmap.dm:97	source,silent,special	no	-	proc
-type	/obj/item/implant/tacmap/nuclear/offbase	/obj/item/implant/tacmap/nuclear	code/game/objects/items/implants/implant_tacmap.dm:103	inert	obj_item_implant_tacmap_nuclear_offbase	0	0
-proc	/obj/item/implant/tacmap/nuclear/offbase	deny_nukie_base_open	code/game/objects/items/implants/implant_tacmap.dm:106	user	no	-	proc
+type	/obj/item/implant/tacmap	/obj/item/implant	code/game/objects/items/implants/implant_tacmap.dm:2	live	obj_item_implant_tacmap	1	0
+proc	/obj/item/implant/tacmap	implant	code/game/objects/items/implants/implant_tacmap.dm:16	target,user,silent,force	yes	full	proc
+proc	/obj/item/implant/tacmap	removed	code/game/objects/items/implants/implant_tacmap.dm:23	source,silent,special	yes	full	proc
+proc	/obj/item/implant/tacmap	remove_minimap	code/game/objects/items/implants/implant_tacmap.dm:29	user	yes	full	proc root
+proc	/obj/item/implant/tacmap	refresh_minimap_icon	code/game/objects/items/implants/implant_tacmap.dm:32		yes	full	proc root
+proc	/obj/item/implant/tacmap	resolve_fixed_minimap_z_level	code/game/objects/items/implants/implant_tacmap.dm:37		yes	full	proc root
+proc	/obj/item/implant/tacmap	configure_minimap_action	code/game/objects/items/implants/implant_tacmap.dm:44		yes	full	proc root
+proc	/obj/item/implant/tacmap	get_minimap_icon_state	code/game/objects/items/implants/implant_tacmap.dm:51	wearer	yes	full	proc root
+proc	/obj/item/implant/tacmap	update_minimap_icon	code/game/objects/items/implants/implant_tacmap.dm:55	wearer	yes	full	proc root
+type	/obj/item/implant/tacmap/nuclear	/obj/item/implant/tacmap	code/game/objects/items/implants/implant_tacmap.dm:61	live	obj_item_implant_tacmap_nuclear	1	0
+proc	/obj/item/implant/tacmap/nuclear	implant	code/game/objects/items/implants/implant_tacmap.dm:64	target,user,silent,force	yes	full	proc
+proc	/obj/item/implant/tacmap/nuclear	get_minimap_icon_state	code/game/objects/items/implants/implant_tacmap.dm:69	wearer	yes	full	proc
+proc	/obj/item/implant/tacmap/nuclear	removed	code/game/objects/items/implants/implant_tacmap.dm:74	source,silent,special	yes	full	proc
+proc	/obj/item/implant/tacmap/nuclear	deny_nukie_base_open	code/game/objects/items/implants/implant_tacmap.dm:78	user	yes	full	proc root
+type	/obj/item/implant/tacmap/nuclear/cayenne	/obj/item/implant/tacmap/nuclear	code/game/objects/items/implants/implant_tacmap.dm:85	live	obj_item_implant_tacmap_nuclear_cayenne	0	0
+type	/obj/item/implant/tacmap/nuclear/leader	/obj/item/implant/tacmap/nuclear	code/game/objects/items/implants/implant_tacmap.dm:88	live	obj_item_implant_tacmap_nuclear_leader	1	0
+proc	/obj/item/implant/tacmap/nuclear/leader	implant	code/game/objects/items/implants/implant_tacmap.dm:92	target,user,silent,force	yes	full	proc
+proc	/obj/item/implant/tacmap/nuclear/leader	removed	code/game/objects/items/implants/implant_tacmap.dm:97	source,silent,special	yes	full	proc
+type	/obj/item/implant/tacmap/nuclear/offbase	/obj/item/implant/tacmap/nuclear	code/game/objects/items/implants/implant_tacmap.dm:103	live	obj_item_implant_tacmap_nuclear_offbase	1	0
+proc	/obj/item/implant/tacmap/nuclear/offbase	deny_nukie_base_open	code/game/objects/items/implants/implant_tacmap.dm:106	user	yes	full	proc
 type	/obj/item/implant/uplink	/obj/item/implant	code/game/objects/items/implants/implantuplink.dm:2	live	obj_item_implant_uplink	1	0
 proc	/obj/item/implant/uplink	Initialize	code/game/objects/items/implants/implantuplink.dm:14	mapload,uplink_handler	yes	full	proc
 proc	/obj/item/implant/uplink	implant	code/game/objects/items/implants/implantuplink.dm:21	target,user,silent,force	yes	full	proc

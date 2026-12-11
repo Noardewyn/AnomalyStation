@@ -3822,3 +3822,22 @@ of that holder; a pending flick marks the holder's look changed. The client play
 hand slot and the bar's cells (`HudLayer.Pictures`) and on the first-person view model (`HeldHands` reads the hand's child's flick,
 `ViewModel.Refresh` draws it every frame and the own picture after it), its length found as a screen object's flick's (`ChildFlicks`).
 Covered by `ScreenChildFlickCodecTests` and `HeldFlickGameplayTests`.
+
+## 116. Version 112 (D430 question 2: tg's minimap blips on the client's minimap)
+
+tg's minimap blips (`code/modules/minimap/_minimap.dm`: a screen object per tracked atom, grouped by tag in `GLOB.minimap_blip_tags`) are shown on the
+client's D315 minimap to a mob whose minimap actions' displays list their tags (the operatives' tactical map implant, the syndicate cyborgs, the
+nukie medbot: the nuke, the disk, the operatives, the syndicate cyborgs, mechs and turrets, the ladders and stairs), DV1355.
+
+**MinimapBlips** (id 43, server to client, State channel, after the tick's Delta): `[varuint z] [count] ([varuint x] [varuint y]
+[string icon] [string state] [u8 large 0|1] [string name])...`, at most `Limits.MaxMinimapBlips` blips, each on the map (1 to
+`Limits.MaxMapSize`), the icon a file of tg's `icons/ui_icons/minimap` (`map_blips.dmi`, `map_blips_large.dmi`) and the state one of its icon
+states, `large` tg's large blip (a wider hover range, two tiles), the name the tracked atom's (at most 32 characters). The blips are the
+session's mob's level's, tag by tag in the order of the displays' tag lists, each tag's oldest first, so the newest of a tag is drawn last.
+
+The server (`ServerHost.SendMinimapBlips`, `MinimapSeam.BlipTagsOf`, `BlipsOn`) reads them twice a second outside the step and sends the
+message when it differs from the last one sent to that join; a mob that loses its last minimap action gets one empty message. The client
+(`GameClient.MinimapBlips`, `MinimapPanel`) keeps the last message and draws each blip's sprite centred on its tile at tg's scale to the map
+(a tile is two of the sprite's pixels, never under one screen pixel per sprite pixel); the hover text names the nearest blip in range first
+(`MinimapLayout.BlipAt`, tg's `get_hover_text`), then a dev tracker, then the area.
+

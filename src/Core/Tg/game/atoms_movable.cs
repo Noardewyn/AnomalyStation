@@ -802,6 +802,13 @@ public partial class atom_movable : atom
             return FALSE; //null signals there was a change, be sure to return FALSE if none happened here.
         dot = pulledby;
         pulledby = new_pulledby as mob;
+        // the replication hint: the clients draw a pulled thing following its puller, and what a pulled mob is buckled to with it
+        if (dm_id != 0 && World.CurrentOrNull is { } hinted && PresentationSinks.Of(hinted).Replication is { } replication)
+        {
+            replication.Moved(this);
+            if (this is mob_living { buckled: { } host })
+                replication.Moved(host);
+        }
         return dot;
     }
 

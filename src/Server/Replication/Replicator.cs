@@ -886,13 +886,19 @@ public sealed partial class Replicator : IReplicator
                 s.Posture = posture;
                 mask |= NetField.Posture;
             }
-            // version 103 (DV890): the mob it is buckled to, polled with the posture that says it is buckled
-            long mount = ReplicatedFields.WireMount(living);
-            if (mount != s.Mount)
+        }
+        // version 103 (DV890), 111: what carries it (what it is buckled to, else its puller). What a mob is buckled to names that mob's
+        // puller as its own, so it is read again when the mob's carrier changes.
+        long mount = ReplicatedFields.WireMount(movable);
+        if (mount != s.Mount)
+        {
+            if (movable is mob_living)
             {
-                s.Mount = mount;
-                mask |= NetField.Mount;
+                if (s.Mount != 0 && _index.ContainsKey(s.Mount)) _pending.Add(new Candidate(s.Mount, FromHint));
+                if (mount != 0 && _index.ContainsKey(mount)) _pending.Add(new Candidate(mount, FromHint));
             }
+            s.Mount = mount;
+            mask |= NetField.Mount;
         }
 
         // A capsule mob's continuous position and yaw. Once an entity has been a capsule it keeps sending Pos (the tile centre
@@ -1232,10 +1238,8 @@ public sealed partial class Replicator : IReplicator
         s.PosX = s.X * MotionMath.SubunitsPerTile;
         s.PosY = s.Y * MotionMath.SubunitsPerTile;
         if (movable is mob_living living)
-        {
             s.Posture = ReplicatedFields.WirePosture(living);
-            s.Mount = ReplicatedFields.WireMount(living); // version 103 (DV890)
-        }
+        s.Mount = ReplicatedFields.WireMount(movable); // version 103 (DV890), 111
         if (s.IsMob)
         {
             if (_locomotion.TryGetCapsule(_world, id, out MotionState state))

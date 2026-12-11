@@ -3774,3 +3774,16 @@ view's turn, not all zero. `stagger` is `MotionParams.Stagger`, which the server
 capsule's wish (`MotionStep.Staggered`, by the input frame's number); `sway` and `tremor` move the own first-person view only (`CameraLayer`).
 
 Tests: `Integration/DrugTripGameplayTests`, `Integration/ImpairedViewGameplayTests`, `Integration/MedicineGameplayTests`.
+
+## 115. Version 111 (DV533, DV573: what carries an entity)
+
+No new bytes: the entity's mount (section 107, `NetField.Mount`) is now read for every movable and names what carries it. For a mob whose
+posture byte has the buckled bit it is what the mob is buckled to: a mob as before, or an object (a chair, a bed, a vehicle). For anything
+else it is the mob that pulls it (tg's `pulledby`); a thing whose buckled mob is pulled names that puller, since tg's `living/Move` hands a
+buckled mob's move to what it is buckled to. 0 for nothing. `set_pulledby` hints the pulled thing and what it is buckled to; a mob's changed
+mount re-reads the old and the new one.
+
+The client draws a buckled mob where it draws its mount, the own mob too (`PoseSource.MountOf`), and a pulled thing following its puller's
+drawn body (`PoseSource.Follow`). Only a mob buckled to a mob is left out of the capsule obstacles (`GatherCapsules`).
+
+Tests: `Integration/DragGroupTests`, `Integration/WheelchairGameplayTests`, `Integration/PullSmoothnessTests`.

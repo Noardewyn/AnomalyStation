@@ -147,7 +147,9 @@ public enum NetField : uint
     /// <summary>
     /// Version 103 (DV890): the world id of the mob this mob is buckled to (tg's <c>buckled</c> when it is a mob: a body carried over the
     /// shoulders, a piggyback rider, a rider on a borg or a creature), 0 for none (<see cref="EntityState.Mount"/>). The client draws the rider
-    /// on that mob, and the rider's own eye rides with it.
+    /// on that mob, and the rider's own eye rides with it. Version 111: what carries the entity, read for every movable: the object a mob is
+    /// buckled to as well (its posture's buckled bit says it is buckled: the mob is drawn where that object is), else the mob that pulls it
+    /// (tg's <c>pulledby</c>: it is drawn following that mob).
     /// </summary>
     Mount = 1 << 25,
 

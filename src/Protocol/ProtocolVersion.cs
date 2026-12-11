@@ -256,7 +256,10 @@ public static class ProtocolVersion
     /// Version 110 (docs/ai/specs/protocol.md section 114; MessagesV29.cs): the game plane's filter chains
     /// (<see cref="OwnBlock.GamePlaneAnimation"/>), so tg's <c>animate()</c> of a view filter plays in the client: a drug's hue turns
     /// and its wave moves.
-    public const ushort Current = 110;
+    /// Version 111 (docs/ai/specs/protocol.md section 115; no new bytes): an entity's mount (<see cref="NetField.Mount"/>) names what carries
+    /// it: the object a mob is buckled to as well as a mob (the posture's <see cref="PostureBits.Buckled"/> says it is buckled), else the mob
+    /// that pulls it. The clients draw a rider where its seat is drawn and a pulled thing following its puller.
+    public const ushort Current = 111;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

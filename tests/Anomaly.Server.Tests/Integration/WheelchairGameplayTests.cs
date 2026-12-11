@@ -73,10 +73,20 @@ public class WheelchairGameplayTests(ITestOutputHelper output)
         var heard = new List<SoundEvent>();
         p.Session.Replica.SoundsReceived += events => heard.AddRange(events);
         p.Yaw = -Math.PI / 2; // Godot's yaw: 0 faces north, +90 degrees west
+        // his own view rides with the chair: he is drawn where it is drawn, every frame
+        float off = 0;
+        w.AfterFrame = () =>
+        {
+            if (p.Session.Replica.TryGet(chair.dm_id, out ReplicaEntity seat) && p.Session.Poses.TryGetPose(seat, out RenderPose seatPose)
+                && p.Session.Replica.TryGet(me.dm_id, out ReplicaEntity self) && p.Session.Poses.TryGetPose(self, out RenderPose selfPose))
+                off = Math.Max(off, Math.Max(Math.Abs(seatPose.X - selfPose.X), Math.Abs(seatPose.Y - selfPose.Y)));
+        };
         p.Keys = MoveKeys.Forward;
         w.Run(Second);
         p.Keys = MoveKeys.None;
         w.Run(Second / 2);
+        w.AfterFrame = null;
+        Assert.True(off < 0.001f, $"the rider was drawn {off:0.00} tiles off his chair");
         float chairX = In(w, () => chair.x);
         output.WriteLine($"start {startX}, chair {chairX}, rider {In(w, () => me.x)}");
         Assert.True(chairX >= startX + 2, $"the chair did not roll east: {startX} -> {chairX}\n" + w.Err);

@@ -236,7 +236,7 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
 
     // ---- protocol version 103 ----
 
-    /// <summary><see cref="NetField.Mount"/>: the world id of the mob this mob rides (is buckled to), 0 for none (DV890).</summary>
+    /// <summary><see cref="NetField.Mount"/>: the world id of what carries it, 0 for none: what a buckled mob is buckled to (DV890, DV573), else its puller (DV533).</summary>
     public long Mount { get; init; }
 }
 
@@ -337,7 +337,7 @@ public struct EntityChange
 
     // ---- protocol version 103 ----
 
-    /// <summary><see cref="NetField.Mount"/>: the mob it rides now, 0 when it rides none (DV890).</summary>
+    /// <summary><see cref="NetField.Mount"/>: what carries it now (what it is buckled to, else its puller), 0 for nothing.</summary>
     public long Mount;
 }
 

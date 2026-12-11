@@ -92,7 +92,9 @@ public class PullSmoothnessTests
     {
         ReplicaWorld replica = p.Session.Replica;
         (float X, float Y) last = (float.NaN, float.NaN);
+        (float X, float Y) lastOwn = (float.NaN, float.NaN);
         var speeds = new List<float>();
+        var walk = new List<float>(); // the own body's drawn speed
         var gaps = new List<float>();
         w.AfterFrame = () =>
         {
@@ -102,12 +104,18 @@ public class PullSmoothnessTests
                 speeds.Add(MathF.Sqrt((pose.X - last.X) * (pose.X - last.X) + (pose.Y - last.Y) * (pose.Y - last.Y)) * Fps);
             last = (pose.X, pose.Y);
             if (replica.TryGet(replica.OwnEntity, out ReplicaEntity ownEntity) && p.Session.Poses.TryGetPose(ownEntity, out RenderPose own))
+            {
                 gaps.Add(MathF.Sqrt((pose.X - own.X) * (pose.X - own.X) + (pose.Y - own.Y) * (pose.Y - own.Y)));
+                if (!float.IsNaN(lastOwn.X))
+                    walk.Add(MathF.Sqrt((own.X - lastOwn.X) * (own.X - lastOwn.X) + (own.Y - lastOwn.Y) * (own.Y - lastOwn.Y)) * Fps);
+                lastOwn = (own.X, own.Y);
+            }
         };
         Walk(w, p, to);
         w.AfterFrame = null;
-        // the steady walk: from half a second after it starts moving to a third of a second before it stops
-        int first = speeds.FindIndex(v => v > 1f), lastMoving = speeds.FindLastIndex(v => v > 1f);
+        // the steady walk: from half a second after the own body starts moving to a third of a second before it stops (the pulled thing
+        // glides onto its tile a moment after that)
+        int first = walk.FindIndex(v => v > 1f), lastMoving = walk.FindLastIndex(v => v > 1f);
         List<float> steady = speeds.GetRange(first, lastMoving - first + 1).Skip(Fps / 2).SkipLast(Fps / 3).ToList();
         List<float> near = gaps.Skip(first + Fps / 2).Take(steady.Count).ToList();
         float mean = steady.Average();

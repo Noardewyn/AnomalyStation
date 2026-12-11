@@ -49,6 +49,9 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Pulled things follow their puller's own path a tile behind, for every viewer, and settle on their tile when he stops.
+- The click that moves a pulled thing now glides it onto the tile instead of leaving it short or jumping.
+- A rider and his seat (wheelchair, chair, roller bed) move as one, in his own view too.
 - A hydroponics tray's plant and a bed's sheet move with the tray or bed when it is dragged.
 - Wind no longer shows crates and lockers blown into each other: they move by whole tiles.
 - Speech shows over speakers again, vending machine slogans included, sized as in tg and in tg's own fonts.

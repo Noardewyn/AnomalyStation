@@ -50,6 +50,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- On multi-level maps the stars no longer light rooms under a roof: MetaStation Tall's maintenance is dark again.
 - Pulled things follow their puller's own path a tile behind, for every viewer, and settle on their tile when he stops.
 - A thing pushed and then pulled no longer crawls far behind or rides ahead of its puller; it settles on its tile after a second, smoothly.
 - The click that moves a pulled thing now glides it onto the tile instead of leaving it short or jumping.

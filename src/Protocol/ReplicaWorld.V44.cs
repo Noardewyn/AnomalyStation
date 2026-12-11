@@ -122,10 +122,21 @@ public sealed partial class ReplicaWorld
         => path != null && path.StartsWith(root, StringComparison.Ordinal) && (path.Length == root.Length || path[root.Length] == '/');
 
     public bool ReceivesExteriorLight(int x, int y, int z)
-        => !IsOpaque(x, y, z) && CeilingAt(x, y, z).TransmitsLight
-            && (IsStarlit(x, y, z) || TurfTypeAt(x, y, z) is string type
+    {
+        if (IsOpaque(x, y, z) || !CeilingAt(x, y, z).TransmitsLight
+            || !(IsStarlit(x, y, z) || TurfTypeAt(x, y, z) is string type
                 && !type.StartsWith("/turf/open/space", StringComparison.Ordinal)
-                && !type.StartsWith("/turf/open/openspace", StringComparison.Ordinal));
+                && !type.StartsWith("/turf/open/openspace", StringComparison.Ordinal)))
+            return false;
+        // D325: under a level of its stack the cell has no ceiling of its own; the stars reach it only through space or open space all the way up
+        for (int up = z + 1; IsLinkedBelow(up); up++)
+        {
+            if (IsOpaque(x, y, up) || !CeilingAt(x, y, up).TransmitsLight || TurfTypeAt(x, y, up) is not string above
+                || !above.StartsWith("/turf/open/space", StringComparison.Ordinal) && !above.StartsWith("/turf/open/openspace", StringComparison.Ordinal))
+                return false;
+        }
+        return true;
+    }
 
     private void TakeCeilings(MapGrid grid)
     {

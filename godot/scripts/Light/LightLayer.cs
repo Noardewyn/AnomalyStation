@@ -763,6 +763,16 @@ public partial class LightLayer : Node3D
                 _cellsDirty = true;
             }
             level.Grid.CellBaseLightChanged(x, y);
+            // D325: what lets the stars in from above also lights the cells under it on the stack (ReceivesExteriorLight)
+            for (int below = z - 1; _replica.IsLinkedBelow(below + 1); below--)
+            {
+                if (!_byZ.TryGetValue(below, out Level under))
+                    continue;
+                byte flags = ExteriorFlags(x, y, below);
+                if (((flags ^ under.Seen[y * w + x]) & CellFlags.Starlight) != 0)
+                    under.Grid.SetSource(StarKey(x, y, w), x, y, (flags & CellFlags.Starlight) != 0 ? _replica.Starlight : LightState.None);
+                under.Seen[y * w + x] = flags;
+            }
             TallMaskCell(x, y, z);
             TallMaskCell(x, y, z + 1); // (its ceiling is the cell above's floor)
             // a door, a wall or a ceiling changed what is open to the sky (D288); D325: on a stack it changes its column on every level under it

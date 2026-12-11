@@ -94,4 +94,20 @@ public class CeilingProtocolTests
         Assert.True(replica.ReceivesExteriorLight(2, 2, 1));
         Assert.False(replica.IsOpaque(2, 2, 1));
     }
+
+    [Fact]
+    public void UnderALevelAboveOnlyOpenSpaceAllTheWayUpPassesExteriorLight()
+    {
+        foreach ((string above, bool lit) in new[] { ("/turf/open/floor/plating", false), ("/turf/open/openspace", true) })
+        {
+            var map = new Anomaly.Protocol.MapGrid { Width = 3, Height = 3, Levels = 2 };
+            map.TurfTypes.Add("/turf/open/floor/plating");
+            map.TurfTypes.Add(above);
+            map.Runs.Add(new Anomaly.Protocol.TurfRun(9, 0));
+            map.Runs.Add(new Anomaly.Protocol.TurfRun(9, 1));
+            map.LinkedBelowLevels.Add(2);
+            var replica = new Anomaly.Protocol.ReplicaWorld(); replica.Apply(map);
+            Assert.Equal(lit, replica.ReceivesExteriorLight(2, 2, 1));
+        }
+    }
 }

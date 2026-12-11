@@ -117,7 +117,10 @@ public class LootPanelTests
         data = LastUpdate(Take(bob), out _).GetProperty("data");
         Assert.Equal(0, data.GetProperty("searching").GetInt32());
         mob = Contents(data).EnumerateArray().Single(i => i.GetProperty("name").GetString() == r.In(() => (string)dummy.name));
-        Assert.Equal(JsonValueKind.String, mob.GetProperty("icon").ValueKind);
+        // costly_icon2html: the source of the mob's flat picture, the recipe of its layers, with no state of its own (tg's Image src)
+        Assert.StartsWith("iconops:icons/blanks/32x32.dmi|nothing|", mob.GetProperty("icon").GetString(), StringComparison.Ordinal);
+        Assert.Contains("i,icons", Uri.UnescapeDataString(mob.GetProperty("icon").GetString()), StringComparison.Ordinal);
+        Assert.Equal(JsonValueKind.Null, mob.GetProperty("icon_state").ValueKind);
         r.In(() => Assert.Equal(0f, bob.client.loot_panel.to_image.len));
         r.AssertNoRuntimes();
     }

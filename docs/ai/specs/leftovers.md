@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 82 | 221 | 0 | 0 | 5 | 308 |
+| `Dm.Deferred` sites | 0 | 74 | 221 | 0 | 0 | 5 | 300 |
 | `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
-| `not-translated.md` rows | 2 | 258 | 220 | 0 | 191 | 0 | 671 |
+| `not-translated.md` rows | 2 | 255 | 220 | 2 | 185 | 0 | 664 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 430 | 470 | 0 | 191 | 5 | 1098 |
+| All | 2 | 419 | 470 | 2 | 185 | 5 | 1083 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -569,7 +569,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (211 items)
+### Group 2: the interface and the admin tools (200 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -593,7 +593,6 @@ D359); the achievements (D332's, allowed by D359).
 | admin: the admin campaign's leftovers | 15 | code/modules/admin/known_alts.dm:78; code/modules/client/client_procs.dm:289; `code/modules/admin/topic.dm:75`; `code/modules/admin/topic.dm:1218` ... |
 | admin verbs | 15 | pai/debug.dm:1; robot/robot.dm make_scottish, claymore.d; code/modules/transport/admin.dm; events/market_crash.dm, admin_verbs new_ ... |
 | admin: map export | 14 | /obj/machinery/door/airlock get_save_var; /obj/machinery/door/poddoor get_save_var; /obj/machinery/atmospherics get_save_var; /obj/machinery/atmospherics/components g ... |
-| interface: chat icons | 11 | code/game/objects/items/tcg/tcg.dm:69; code/game/objects/items/storage/wallets.; code/game/objects/effects/decals/crayon.; code/modules/antagonists/changeling/powe ... |
 | admin: the path debugger's path maps | 9 | /datum/can_pass_info compare_against; /datum/controller/subsystem/pathfinder s; /datum/controller/subsystem/pathfinder p; /datum/controller/subsystem/pathfinder b ... |
 | minimap | 9 | code/modules/mob/living/basic/space_faun; gygax.dm:78, honker.dm:61, marauder.dm:1; code/game/objects/structures/stairs.dm:1; portable_turret.dm:788, :789, :791 ... |
 | admin: view variables | 7 | code/modules/power/singularity/narsie.dm; code/modules/wiremod/core/admin_panel.dm; code/controllers/subsystem/dynamic/dynam; /datum/component/deadchat_control handle ... |

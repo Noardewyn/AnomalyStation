@@ -12,7 +12,8 @@ namespace Anomaly.Client.Hud;
 /// <see cref="RunechatModel"/> (tg's finish_image_generation), and drawn on the screen over the speaker's picture: the line's box is 112 map pixels
 /// wide, centred on the speaker, its bottom <c>pixel_z</c> over the picture's top. A map pixel is <see cref="MapPixelMetres"/> at the speaker, so the
 /// lines shrink with distance, but never under <see cref="MinScale"/> screen pixels (nor over <see cref="MaxScale"/>) times the HUD's text scale, so they stay readable. The radio
-/// and emote icons tg prefixes (chat_icons.dmi) are drawn in front of the first line.
+/// and emote icons tg prefixes (chat_icons.dmi) are drawn in front of the first line, then the line's own pictures (the language icon of
+/// <c>chatmessage.dm:177</c>, <see cref="RunechatModel.PicturesOf"/>), each <see cref="RunechatModel.IconSize"/> map pixels square.
 /// </summary>
 public sealed partial class RunechatView : Control
 {
@@ -24,6 +25,7 @@ public sealed partial class RunechatView : Control
 
     private readonly RunechatModel _model = new();
     private readonly Dictionary<string, (List<PlacedText> Texts, float Height)> _layouts = new();
+    private readonly Dictionary<string, List<string>> _pictures = new();
     private readonly List<Rid> _canvases = new();
     private readonly Dictionary<string, Texture2D> _icons = new();
     private MaptextRenderer _renderer;
@@ -65,8 +67,12 @@ public sealed partial class RunechatView : Control
         MaptextLayoutResult layout = MaptextLayout.Place(doc, _renderer.Fonts, RunechatModel.Width, 4096);
         var result = (layout.Items, Math.Max(1f, layout.Height));
         if (_layouts.Count > 512)
+        {
             _layouts.Clear();
+            _pictures.Clear();
+        }
         _layouts[maptext] = result;
+        _pictures[maptext] = RunechatModel.PicturesOf(maptext);
         return result;
     }
 
@@ -122,13 +128,30 @@ public sealed partial class RunechatView : Control
         RenderingServer.CanvasItemSetDrawIndex(canvas, (int)(line.Order & 0x7FFFFFFF));
         foreach (PlacedText placed in texts)
             _renderer.DrawText(canvas, placed, scale);
-        if (texts.Count > 0 && Icon(RunechatModel.IconStateOf(line.Maptext)) is Texture2D icon)
+        if (texts.Count == 0)
+            return;
+        // tg's prefixes in order (the radio or emote icon, then the language icon), drawn right to left from the first line's start
+        PlacedText first = texts[0];
+        float size = RunechatModel.IconSize * scale;
+        float right = first.X * scale - scale;
+        if (_pictures.TryGetValue(line.Maptext, out List<string> pictures))
         {
-            PlacedText first = texts[0];
-            float size = RunechatModel.IconSize * scale;
-            var at = new Vector2(first.X * scale - size - scale, first.Baseline * scale - size);
-            RenderingServer.CanvasItemAddTextureRect(canvas, new Rect2(at, new Vector2(size, size)), icon.GetRid());
+            for (int i = pictures.Count - 1; i >= 0; i--)
+            {
+                if (ChatText.Pictures?.Invoke(pictures[i]) is not Texture2D picture)
+                    continue;
+                right = DrawIcon(canvas, picture, right, first.Baseline * scale, size, scale);
+            }
         }
+        if (Icon(RunechatModel.IconStateOf(line.Maptext)) is Texture2D icon)
+            DrawIcon(canvas, icon, right, first.Baseline * scale, size, scale);
+    }
+
+    // An icon square of size, its right edge at right and its bottom on the baseline; the right edge of the next icon (a map pixel apart).
+    private static float DrawIcon(Rid canvas, Texture2D icon, float right, float baseline, float size, float scale)
+    {
+        RenderingServer.CanvasItemAddTextureRect(canvas, new Rect2(new Vector2(right - size, baseline - size), new Vector2(size, size)), icon.GetRid());
+        return right - size - scale;
     }
 
     private Texture2D Icon(string state)

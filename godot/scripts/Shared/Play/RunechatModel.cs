@@ -244,5 +244,31 @@ public sealed class RunechatModel
         return null;
     }
 
+    /// <summary>
+    /// The sources of the pictures generate_image put in front of a line's text (its <c>&lt;img class='icon' src='...'&gt;</c> prefixes:
+    /// the language icon of <c>chatmessage.dm:177</c>, an icon recipe), in their order; empty for none. They are drawn before the first line,
+    /// after the radio or emote icon of <see cref="IconStateOf"/>.
+    /// </summary>
+    public static List<string> PicturesOf(string maptext)
+    {
+        var sources = new List<string>();
+        if (string.IsNullOrEmpty(maptext))
+            return sources;
+        System.Text.RegularExpressions.Match span = ClassesRegex.Match(maptext);
+        if (!span.Success)
+            return sources;
+        int at = span.Index + span.Length;
+        System.Text.RegularExpressions.Match img;
+        while ((img = PrefixRegex.Match(maptext, at)).Success && img.Index == at)
+        {
+            if (HtmlImages.InLine(img.Value) && SourceRegex.Match(img.Value) is { Success: true } src && HtmlImages.Drawn(src.Groups[2].Value))
+                sources.Add(src.Groups[2].Value);
+            at = img.Index + img.Length;
+        }
+        return sources;
+    }
+
     private static readonly System.Text.RegularExpressions.Regex ClassesRegex = new("<span class='center([^']*)'>", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+    private static readonly System.Text.RegularExpressions.Regex PrefixRegex = new("<img\\b[^>]*>(?:&nbsp;)?", System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    private static readonly System.Text.RegularExpressions.Regex SourceRegex = new("\\bsrc\\s*=\\s*(['\"])([^'\"]*)\\1", System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 }

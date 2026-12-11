@@ -1000,8 +1000,6 @@ and forced speech the earlier milestones had left as leaves (their rows in the s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `datums/chatmessage.dm:177` | a language's icon over the speaker's head (the chat line's, say.dm:178, is translated: DV937) (`Dm.Deferred` since C5: the line goes out without it; the other language leaves of this row were translated in gaps L2, section 173) | a line in any language | runechat's inline pictures (the maptext draws no icons) | `datums/chatmessage.cs` |
-| `code/modules/emoji/emoji_parse.dm` | the chat emojis (`:ai:` as tg's chat spritesheet icon): the text is kept as typed | an OOC line with an emoji | after the core version | `modules/client/verbs/ooc.cs` |
 | `code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/admin/verbs/pray.dm:12`, `:19-49`, `tgui_input/say_modal/speech.dm:46`, `observer_say.dm:42`, `client_procs.dm:210`, `:225`, `:1052`, `living.dm:2821` | the admin side of speech: asay and dsay, an admin's OOC line and colours, the mutes and bans, the OOC and say logs, a prayer's type, signal, requests and the admins' boxed message, the automatic spam mute, the admin say macro and the speech impediment verb (`Dm.Deferred`, comments) | an admin; a prayer (the player's own line is shown) | M10 (the admin tools, D73) | `modules/client/verbs/ooc.cs`, `modules/admin/verbs/pray.cs` and the others named |
 | `modules/client/preferences.dm:477` (DV161) | the say window's light mode (`tgui_say_light_mode`, an inert preference type: it reads its default); the speech preferences themselves (the heart, the ignore list and the Ignore and Unignore verbs, the runechat and chat toggles, the max chat length, the typing indicator) are read from the player's preferences | the say window | with the client preferences | `modules/client/preferences.cs` |
 | `code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78` | the tgui window of the say modal (its skin element, scripts, winset placement and the ui scale): the client's own window (D250, `Hud/SayWindow.cs`) | the say keys | never (rules 13) | `modules/tgui_input/say_modal/modal.cs` |
@@ -1433,7 +1431,6 @@ at M8 slice C; it needed only its window. The safe's and loot panel's examines a
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/lootpanel/search_object.dm:72` | `generate_icon`: `costly_icon2html(item, owner, sourceonly = TRUE)`, the whole appearance of a mob or of a thing with more than two overlays as an inline picture (`Dm.Deferred`): the port has no `icon2html` (the chat icons, row in section 76), so SSlooting gives such an entry its base icon file and state (the same pair the cheap path sends), or "n/a" (tgui's dumpster fire) when it has no icon file; a mob in the list shows the base picture of its icon file | a mob or a many-overlay thing on a looted tile | the chat icons (later, by the owner) | `modules/lootpanel/search_object.cs` |
 | `code/modules/lootpanel/misc.dm:9` | the notice to a BYOND client older than 515.1635 (`byond_build`) is not translated: the 3D client is no BYOND client and always draws the icons itself | none | none | `modules/lootpanel/misc.cs` |
 | `code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:182` | the revenant's `client.loot_panel.open(...)` stays with its host (the revenant is not ported; the AI's came with silicons SI4) | a revenant's alt click | the revenant | (not ported) |
 | `code/modules/mob/dead/observer/observer.dm:926` | the ghost's `AltClickOn` opens the panel and is translated, but tg's own observer `ClickOn` (`_onclick/observer.dm:37`) sends an alt-click to `base_click_alt`, which a ghost does not override, so nothing in tg's click code reaches it: a ghost's alt-click does not open the panel, as in tg | a ghost's alt-click | none (tg's own gap) | `modules/mob/dead/observer/observer.cs` |
@@ -1560,7 +1557,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/game/objects/items/crayons.dm:867`, `:925`, `:1022` | the sprayed face's overlay (`face_decal`), restyling a robotic limb (a radial menu) | a spray can on a face or a robotic limb | M10+; the limb with J5 and P1 | `game/objects/items/crayons.cs` |
-| `code/game/objects/effects/decals/crayon.dm:60`, `:64` | the chalk outline's alpha mask (`getFlatIcon` of a mob, the chat icons gap, section 76): the outline shows the whole body in chalk's colour | an outline around a corpse | M10+ | `game/objects/effects/decals/crayon.cs` |
 | `code/game/objects/items/charter.dm:60` | the admins' message with the REJECT link and its gong (admin tooling): a non-standard name is approved by its timer | proposing a free-form name | M10+ (admin tooling) | `game/objects/items/charter.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/photography/camera/other.dm:12` | the camera obscura's revenant statuses | a revenant on a photo | M10+ (antagonists) | `modules/photography/camera/other.cs` |
@@ -1575,7 +1571,7 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult/` | `cultist_pet`: the pets a cult sacrifices into its own (inert: `AddElement` does nothing); the cult's commands and runes | a cult | the cult | the pets' files |
-| `corgi.dm`, `poly.dm`, `runtime.dm` | the chat icon of the corgi's pinned card (section 76); the legacy `.sav` branches of Ian, Poly and Runtime (no such file here) | a meal | none | the mirror files |
+| `corgi.dm`, `poly.dm`, `runtime.dm` | the legacy `.sav` branches of Ian, Poly and Runtime (no such file here) | a meal | none | the mirror files |
 
 ## 109. The bots (C3, D298)
 
@@ -1812,7 +1808,6 @@ emergency console's hijack stages and its hijack examine. DV343: an uplink entry
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `uplink_purchase_log.dm:88` | the purchase's picture in the round-end report (`icon2base64html`; the traitor's badass icon is translated): the report shows the entries' names, costs and descriptions | the round's end | the chat icons (M10+) | `uplink_purchase_log.cs` |
 | `uplink_items.dm:188-218` | `spawn_item_for_generic_use` and `replace_pin` are translated; their callers (the syndicate research nodes, the surplus crate's pack fill, `general.dm:224`, section 168, the spy's bounties) are not | research, cargo, the spy | research, the packs' own fills, the spy (no package) | `uplink_items.cs` |
 
 ## 132. Dynamic, the round's mode (syndicate A3, D316)
@@ -2688,7 +2683,6 @@ station machine and an EMP'd one keep Galactic Common, as in a tg round with no 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/language/_language.dm:97` | `vv_edit_var`: the view variables' edit of a language's vars (admin tooling) | an admin's view variables | M10+ (rules 13) | `modules/language/_language.cs` |
-| `datums/chatmessage.dm:177` | a language's icon over the speaker's head (the chat line's, say.dm:178, is translated: DV937) (section 70) | a line in any language | runechat's inline pictures (the maptext draws no icons) | `datums/chatmessage.cs` |
 
 ## 174. The random events: the anomalies, the vent clogs, the machinery and command events (gaps E1a and E1b, D327)
 
@@ -2950,7 +2944,6 @@ is an untrained mind's: the skills are not ported (D243; they came with gaps SL1
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `helper_datums/icon_snapshot.dm:14`, `powers/transform.dm:161` | `getFlatIcon` of the profile snapshot (the flesh ID's chat picture is its own icon, DV937) | examining a changeling's flesh ID, `makeImg` | the chat icons (not-translated.md 76) | `icon_snapshot.cs`, `transform.cs` |
 | `powers/spiders.dm:22` | Spread Infestation's bloody spider egg cluster (the spider ghost roles, egg clusters and flesh spider are inert): the power spends its chemicals and lays nothing | the power | the spiders (giant spider antagonist) | `spiders.cs` |
 | `powers/expel_worm.dm:28` | the blood worm's expulsion (`leave_host`; the blood worms are not ported): `IsAvailable` never passes | a changeling hosting a blood worm | the blood worm antagonist | `expel_worm.cs` |
 
@@ -4992,6 +4985,20 @@ and what is left:
 | `code/datums/keybinding/mob.dm:159` | the target keys' `log_manual_zone_selected_update` (the game log), as `set_selected_zone`'s (section 1) | a target key | M10 (the game logs) | `datums/keybinding/mob.cs` |
 | `code/datums/keybinding/client.dm:21` | the screenshot keys (BYOND's `.screenshot`): the client has no screenshot key, so they are not on its Controls page | never (the client's own feature) | none | `datums/keybinding/client.cs` |
 | `code/datums/keybinding/robot.dm`, `living.dm` (combat mode) | the robot's module keys and tg's combat mode keys have no key in Classic TG: tg shares 1 to 3 between them and a cyborg's modules, the client gives a key one action and keeps the number row the belt bar's (DV1321); a mob-aware share, as the blob overmind's keys have (DV918), would give them back | the Controls page | owner's choice | `godot/scripts/Shared/Play/TgKeybindings.cs` |
+
+## 366. The chat icons (interface.md B7, D359, D360)
+
+A chat line's picture is the icon's recipe (`icon2html`, DV937), drawn by the client from its own copy of tg's icons. `getFlatIcon`
+(`__HELPERS/icons.dm:393`) is the universal icon's flattening (`get_flat_uni_icon`, DV1330): the recipe of the atom's layers, which
+the client draws stacked. With it the ID card's, the trading card's, the wallet's and the flesh ID's `get_cached_flat_icon` and
+their pictures in chat (the examine title, the ID strings, the TCG card's name chaser, the bank card's message), and the icon
+snapshot's `makeImg`; the loot panel's flat picture of a mob or a many-overlay thing (`costly_icon2html`), an uplink purchase's
+picture in the round-end report (`icon2base64html`, DV1331, drawn in its line) and the chalk outline's mask of the body
+(`crayon.dm:64`). Found done on main before: the emoji (`emoji/emoji_parse.dm`), the ion law's picture (`ion.dm:51`), the corgi's
+pinned card (`corgi.dm:90`) and the reactions' impure and overheated lines' pictures (`recipes/cat2_medicines.dm`, `medicine.dm`,
+`others.dm`). The language's icon over a speaker in runechat (`chatmessage.dm:177`: the icon's picture tag in front of the line's
+text, drawn by the client's runechat before the first line; the rows of sections 70 and 173 closed).
+Nothing is left: the section is closed.
 
 ## 320. The away missions (group 3's A11, D381)
 

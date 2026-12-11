@@ -508,6 +508,19 @@ public static partial class GlobalProcs
 
 public static partial class GlobalProcs
 {
+    /// Create a single [/icon] from a given [/atom] or [/image].
+    ///
+    /// Very low-performance. Should usually only be used for HTML, where BYOND's
+    /// appearance system (overlays/underlays, etc.) is not available.
+    ///
+    /// Only the first argument is required.
+    // tg: code/__HELPERS/icons.dm:393
+    // DEVIATION(DV1330): the flat icon is the universal icon's flattening (get_flat_uni_icon, universal_icon.dm:402, the same walk of
+    // the underlays and overlays by layer): the server draws no pictures, so the icon is the recipe of its layers, each blended at its
+    // offset, which the client draws stacked. no_anim's first frame is the recipe's frame (the chat draws the first one).
+    public static icon getFlatIcon(object appearance = null, object defdir = null, object deficon = null, object defstate = null, object defblend = null, float? start = null, float? no_anim = null, object parentcolor = null)
+        => get_flat_uni_icon(appearance, defdir, deficon, defstate, defblend, start ?? TRUE, parentcolor) as icon;
+
     /// <summary>
     /// Generate a html img tag for the icon of <paramref name="thing"/> (an atom, image, mutable appearance, icon or icon file), the
     /// picture of a chat line. DEVIATION(DV937): tg registers the PNG with the asset cache and sends it to the targets; here the picture's
@@ -582,5 +595,42 @@ public static partial class GlobalProcs
         if (truthy(sourceonly))
             return key;
         return text("<img class='[] icon icon-[]' src='[]'>", extra_classes, icon_state, key);
+    }
+
+    /// <summary>
+    /// The html img tag of <paramref name="target"/>'s picture for a page (the round-end report). DEVIATION(DV1331): tg embeds the PNG
+    /// as base64 data; here the source is the icon's recipe (as icon2html's, DV937), which the client draws from its copy of tg's icons.
+    /// tg's cache of the encoded pictures is not kept: a recipe costs no more to make than to look up.
+    /// </summary>
+    // tg: code/__HELPERS/icons.dm:1035
+    public static string icon2base64html(object target = null)
+    {
+        if (!truthy(target))
+            return null;
+        if (isicon(target))
+            return text("<img class='icon icon-misc' src='[]'>", ((icon)target).dm_resource());
+
+        // Either an atom or somebody fucked up and is gonna get a runtime, which I'm fine with.
+        atom target_atom = (atom)target;
+        // ishuman(target): tg's BYOND workaround re-inserts the south frame alone, which the south pick already is
+        string key = icon(target_atom.icon, target_atom.icon_state, SOUTH, 1f).dm_resource();
+        return text("<img class='icon icon-[]' src='[]'>", target_atom.icon_state, key);
+    }
+
+    /// <summary>The html img tag (or with <paramref name="sourceonly"/> its source) of <paramref name="thing"/>'s whole look, flattened.</summary>
+    // tg: code/__HELPERS/icons.dm:1069
+    public static string costly_icon2html(object thing = null, object target = null, object sourceonly = null)
+    {
+        sourceonly ??= FALSE;
+        if (!truthy(thing))
+            return null;
+        if (lag_switch_measure(DISABLE_USR_ICON2HTML) && usr != null && !HAS_TRAIT(usr, TRAIT_BYPASS_MEASURES))
+            return null;
+
+        if (isicon(thing))
+            return icon2html(thing, target);
+
+        icon flat_icon = getFlatIcon(thing);
+        return icon2html(flat_icon, target, sourceonly: sourceonly);
     }
 }

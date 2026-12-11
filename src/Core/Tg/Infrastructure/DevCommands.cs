@@ -807,6 +807,27 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>buy WHO TYPE</c> is the uplink window's buy button (components/uplink.dm, "buy") pressed for WHO's traitor uplink: the uplink item of
+    /// that type bought through tg's <c>purchase_item</c> (its checks, its cost in telecrystals, its item in WHO's hands, its line in the
+    /// purchase log the round-end report shows).
+    /// </summary>
+    public static string Buy(mob_living target, string typePath)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        Type type = DmTypes.FromPath(typePath);
+        if (type == null || !typeof(datum_uplink_item).IsAssignableFrom(type))
+            return Inv($"buy: {typePath} is no /datum/uplink_item type of tg's");
+        datum_uplink_handler handler = (target.mind?.has_antag_datum(typeof(datum_antagonist_traitor)) as datum_antagonist_traitor)?.uplink_handler;
+        if (handler == null)
+            return Inv($"buy: {Label(target)} has no traitor uplink");
+        if (SStraitor.uplink_items_by_type[type] is not datum_uplink_item item)
+            return Inv($"buy: {typePath} is not sold in the uplink");
+        float before = handler.telecrystals;
+        Waiting.Detach(handler.purchase_item(target, item, target));
+        return Inv($"{Label(target)}: {typePath} {(handler.telecrystals < before ? "bought" : "refused by tg")}, {handler.telecrystals} TC left");
+    }
+
+    /// <summary>
     /// Silicons SI2 (D326): <c>robotize WHO</c> is tg's admin "Make Cyborg" (admin/verbs/debug.dm:16): a silicon is refused ("They are already a
     /// cyborg."), anyone else is turned into a cyborg by <c>Robotize</c> (INVOKE_ASYNC), who then picks a model with the module button.
     /// </summary>

@@ -92,4 +92,22 @@ public class HtmlPageTests
         Assert.Equal("bold plain", part);
         Assert.Equal((0, 4, true), (partSpans[0].Start, partSpans[0].Length, partSpans[0].Style.Bold));
     }
+
+    [Fact]
+    public void An_icon_picture_stays_in_its_line_and_a_page_picture_is_a_block()
+    {
+        // the round-end report's purchase (icon2base64html): "[" picture "(key)]" on one line, as in the chat
+        const string recipe = "iconops:icons/obj/storage/toolbox.dmi|toolbox|1|106,1,1,d,2";
+        string html = "<span>[<img class='icon icon-toolbox' src='" + recipe + "'>(bob)]</span><img src='" + recipe + "'>";
+        List<HtmlPiece> pieces = HtmlImages.Split(html);
+        Assert.Equal(2, pieces.Count); // the icon stays in the text; the classless picture is a block of its own
+        Assert.Contains("icon-toolbox", pieces[0].Html, StringComparison.Ordinal);
+        Assert.Equal(recipe, pieces[1].Source);
+
+        var (text, spans, _) = Page(pieces[0].Html);
+        Assert.Equal("[\uFFFC(bob)]", text);
+        Assert.Equal(recipe, Assert.Single(spans, s => s.Style.Image != null).Style.Image);
+        Assert.False(HtmlImages.InLine("<img class='emojis' src='x'>"));
+        Assert.True(HtmlImages.InLine("<IMG CLASS=\"emoji icon\" src='x'>"));
+    }
 }

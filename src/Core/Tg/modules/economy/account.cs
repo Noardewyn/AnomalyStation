@@ -322,8 +322,12 @@ public partial class datum_bank_account : datum
             return;
         foreach (obj card in Dm.each<obj>(bank_cards.Copy()))
         {
-            // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
             object icon_source = card;
+            if (isidcard(card))
+            {
+                var id_card = card as obj_item_card_id;
+                icon_source = id_card.get_cached_flat_icon();
+            }
             var card_holder = recursive_loc_check(card, typeof(mob)) as mob;
             if (ismob(card_holder)) //If on a mob
             {

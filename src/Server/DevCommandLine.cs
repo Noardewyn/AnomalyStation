@@ -323,6 +323,10 @@ public enum DevVerb : byte
     /// <summary><c>quirk [WHO] TYPE</c> is tg's admin "Add/Remove Quirks" (human.dm:774) with one <c>/datum/quirk</c> type picked: WHO loses
     /// the quirk if it has it and gains it otherwise (WHO defaults to <c>me</c>).</summary>
     Quirk,
+
+    /// <summary><c>buy [WHO] TYPE</c> is the uplink window's buy button (components/uplink.dm, "buy") pressed for WHO's traitor uplink with one
+    /// <c>/datum/uplink_item</c> type picked: tg's purchase_item, its cost, its item in WHO's hands and its line in the purchase log.</summary>
+    Buy,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -465,6 +469,7 @@ public static class DevCommandLine
         + "  drop WHO SLOT                            drops what WHO wears in SLOT (back, suit, head, mask, ...) to the floor (tg's dropItemToGround)\n"
         + "  outfit [WHO] TYPE                        tg's admin Select equipment: equipOutfit of a /datum/outfit type (/datum/outfit/job/security)\n"
         + "  antag [WHO] TYPE                         tg's traitor panel: makes WHO's mind an antagonist of TYPE (/datum/antagonist/traitor)\n"
+        + "  buy [WHO] TYPE                           the uplink's buy button: WHO's traitor uplink buys TYPE (/datum/uplink_item/...)\n"
         + "  robotize WHO                             tg's admin Make Cyborg: WHO becomes a cyborg (Robotize)\n"
         + "  aiize WHO [here]                         tg's admin Make AI: WHO becomes an AI at an AI spawn (here: where WHO stands)\n"
         + "  paiize WHO                               tg's admin Make pAI: a pAI card at WHO's feet and WHO's player the pAI in it\n"
@@ -919,6 +924,13 @@ public static class DevCommandLine
             {
                 if (w.Length != 2 && w.Length != 3) return Fail("usage: quirk [WHO] TYPE", out error);
                 if (!IsTypePath(w[^1], "/datum/quirk")) return Fail($"'{w[^1]}' is not a type path (/datum/quirk/...)", out error);
+                command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
+                return true;
+            }
+            case DevVerb.Buy:
+            {
+                if (w.Length != 2 && w.Length != 3) return Fail("usage: buy [WHO] TYPE", out error);
+                if (!IsTypePath(w[^1], "/datum/uplink_item")) return Fail($"'{w[^1]}' is not a type path (/datum/uplink_item/...)", out error);
                 command = new DevCommand(verb, w.Length == 3 ? w[1] : "me", TypePath: w[^1]);
                 return true;
             }
@@ -1416,6 +1428,7 @@ public static class DevCommandLine
             case "antag": verb = DevVerb.Antag; return true;
             case "trauma": verb = DevVerb.Trauma; return true;
             case "quirk": verb = DevVerb.Quirk; return true;
+            case "buy": verb = DevVerb.Buy; return true;
             case "robotize": verb = DevVerb.Robotize; return true;
             case "aiize": verb = DevVerb.Aiize; return true;
             case "paiize": verb = DevVerb.Paiize; return true;

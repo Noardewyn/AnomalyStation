@@ -422,7 +422,7 @@ public static class HtmlText
         }
         else
         {
-            if (name == "img" && !page && AttrOf(raw, "src") is string source && HtmlImages.Drawn(source))
+            if (name == "img" && (!page || HtmlImages.InLine(raw)) && AttrOf(raw, "src") is string source && HtmlImages.Drawn(source))
             {
                 // a picture in the line (icon2html's chat icons): one object character in its own style, its source the style's
                 int picture = StyleIndex(styles, ElementStyle(styles[before], name, raw, page) with { Image = source });

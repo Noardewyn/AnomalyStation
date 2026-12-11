@@ -20,6 +20,7 @@ public readonly record struct HtmlPiece(string Html, string Source, int Width, i
 public static class HtmlImages
 {
     private static readonly Regex Img = new("<img\\b[^>]*>", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex ClassAttribute = new("\\bclass\\s*=\\s*(['\"])([^'\"]*)\\1", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex Attribute = new("\\b(src|width|height)\\s*=\\s*(['\"])([^'\"]*)\\2", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// <summary>The pieces of <paramref name="html"/> in order; a page with no picture is one text piece.</summary>
@@ -42,7 +43,7 @@ public static class HtmlImages
                     case "height": height = Pixels(value); break;
                 }
             }
-            if (!Drawn(source))
+            if (!Drawn(source) || InLine(tag.Value))
                 continue;
             if (tag.Index > at)
                 pieces.Add(new HtmlPiece(html.Substring(at, tag.Index - at), null, 0, 0));
@@ -53,6 +54,14 @@ public static class HtmlImages
             pieces.Add(new HtmlPiece(html.Substring(at), null, 0, 0));
         return pieces;
     }
+
+    /// <summary>
+    /// Whether the <c>&lt;img&gt;</c> tag <paramref name="tag"/> is an icon picture of the text (its class names <c>icon</c>: tg's
+    /// icon2html and icon2base64html, the round-end report's purchases): it stays in its text piece and is drawn in the line, as in the chat.
+    /// </summary>
+    public static bool InLine(string tag)
+        => tag != null && ClassAttribute.Match(tag) is { Success: true } c
+            && Array.Exists(c.Groups[2].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries), n => n.Equals("icon", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Whether the client draws a picture of <paramref name="source"/>: a runtime image, an icon recipe or a plain icon PNG.</summary>
     public static bool Drawn(string source)

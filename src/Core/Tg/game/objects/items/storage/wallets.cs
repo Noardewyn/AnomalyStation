@@ -111,16 +111,15 @@ public partial class obj_item_storage_wallet : obj_item_storage
     // tg: code/game/objects/items/storage/wallets.dm:77
     public virtual object get_cached_flat_icon()
     {
-        // getFlatIcon(src): the wallet's flattened picture for the chat (the 3D client's chat is text: the chat icons, as the ID card's)
-        Dm.Deferred("code/game/objects/items/storage/wallets.dm:79", "get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)");
+        if (!Dm.truthy(cached_flat_icon))
+            cached_flat_icon = getFlatIcon(this);
         return cached_flat_icon;
     }
 
     // tg: code/game/objects/items/storage/wallets.dm:82
     public override object get_examine_icon(mob user = null)
     {
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        return icon2html(this, user);
+        return icon2html(get_cached_flat_icon(), user);
     }
 
     // tg: code/game/objects/items/storage/wallets.dm:85

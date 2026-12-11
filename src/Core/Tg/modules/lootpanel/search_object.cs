@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // Gaps package G1 (D291): the whole file. The icon of an item is its own icon file and icon state, sent as they are (the 3D client
 // draws them from its copy of tg's .dmi files: DV150's way, as the strip menu's items); tg's three conditions for the cheap icon keep
 // their order, and the version condition (BYOND older than 515.1635) cannot arise. A mob or an item with more than two overlays is
-// queued for generate_icon as in tg, whose costly_icon2html (the item's whole appearance as an inline picture) the port has not: it
-// gives the same icon file and state, so the window shows the base picture (docs/ai/specs/not-translated.md section 98).
+// queued for generate_icon as in tg, whose costly_icon2html makes the source of its flat picture: the recipe of its layers, which the
+// window draws stacked (it keeps no icon_state, as tg's).
 
 /**
  * ## Search Object
@@ -78,11 +78,7 @@ public partial class datum_search_object : datum
     // tg: code/modules/lootpanel/search_object.dm:70
     public virtual void generate_icon(client owner = null)
     {
-        // icon = costly_icon2html(item, owner, sourceonly = TRUE): the item's whole appearance as an inline picture is the chat icons'
-        // gap (section 76); the window draws the item's icon file and state, "n/a" (tgui's dumpster fire) when it has none
-        Dm.Deferred("code/modules/lootpanel/search_object.dm:72", "generate_icon: costly_icon2html, the item's whole appearance as an inline picture (the chat icons; the window draws the base icon file and state)");
-        icon = isfile(item.icon) ? Dm.text("[]", item.icon) : "n/a";
-        icon_state = item.icon_state;
+        icon = costly_icon2html(item, owner, sourceonly: TRUE);
     }
 
     /// Parent item has been altered, search object no longer valid

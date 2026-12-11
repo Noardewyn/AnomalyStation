@@ -246,8 +246,8 @@ public partial class obj_item_changeling_id : obj_item_changeling
     {
         if (cached_flat_icon == null)
         {
-            // cached_flat_icon = getFlatIcon(src); cached_flat_icon.Crop(ID_ICON_BORDERS)
-            Dm.Deferred("code/modules/antagonists/changeling/powers/transform.dm:161", "get_cached_flat_icon: getFlatIcon of the flesh ID, its picture in chat (chat icons, the presentation's)");
+            cached_flat_icon = getFlatIcon(this);
+            cached_flat_icon.Crop(1, 9, 32, 24); // ID_ICON_BORDERS (__DEFINES/id_cards.dm:50)
         }
         return cached_flat_icon;
     }
@@ -256,16 +256,14 @@ public partial class obj_item_changeling_id : obj_item_changeling
     public override object get_id_examine_strings(mob user = null)
     {
         object dot = base.get_id_examine_strings(user);
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
+        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(get_cached_flat_icon(), user, extra_classes: "hugeicon"))));
         return dot;
     }
 
     // tg: code/modules/antagonists/changeling/powers/transform.dm:169
     public override object get_examine_icon(mob user = null)
     {
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        return icon2html(this, user);
+        return icon2html(get_cached_flat_icon(), user);
     }
 }
 

@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Syndicate package A2 (D316): the whole file. The purchase entry's picture (icon2base64html, a base64 image the server renders) is a
-// deferred leaf with the chat icons (not-translated.md section 131); the report shows the entries' names and costs. The var blocks
-// are generated.
+// Syndicate package A2 (D316): the whole file. The purchase entry's picture (icon2base64html) is the item's icon recipe, which the
+// round-end report draws in its line. The var blocks are generated.
 
 public partial class datum_controller_global_vars
 {
@@ -148,9 +147,6 @@ public partial class datum_uplink_purchase_entry : datum
     public virtual void set_item(atom to_set = null) // tg types it /obj/item, but DM does not hold it to that: the surplus crate is logged here
     {
         path = to_set.type;
-        // icon_b64 = "[icon2base64html(to_set)]": the item's picture rendered to a base64 image (__HELPERS/icons.dm, not declared); the
-        // server renders no pictures (D104) and the 3D client's chat is text: the chat icons
-        Dm.Deferred("code/modules/uplink/uplink_purchase_log.dm:88", "set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)");
-        icon_b64 = "";
+        icon_b64 = Dm.text("[]", icon2base64html(to_set));
     }
 }

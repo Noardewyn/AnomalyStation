@@ -57,4 +57,14 @@ public class RunechatModelTests
         Assert.Equal("emote", RunechatModel.IconStateOf("<span class='center emote italics'>waves</span>"));
         Assert.Null(RunechatModel.IconStateOf("<span class='center yell'>I emote virtual-speaker!!</span>"));
     }
+
+    [Fact]
+    public void TheLanguageIconIsThePictureInFrontOfTheText()
+    {
+        const string recipe = "iconops:icons/ui/chat/language.dmi|lizard|1|103,1,1,s,9,9";
+        Assert.Equal(new[] { recipe }, RunechatModel.PicturesOf($"<span class='maptext'><span style='color: #fff'><span class='center virtual-speaker'><img class='icon' src='{recipe}'>Hss</span></span></span>"));
+        Assert.Empty(RunechatModel.PicturesOf("<span class='center '>hello</span>"));
+        Assert.Empty(RunechatModel.PicturesOf("<span class='center '>a <img class='icon' src='iconops:x.dmi|y'> later</span>")); // only the prefixes
+        Assert.Empty(RunechatModel.PicturesOf("<span class='center '><img src='http://example.com/a.png'>x</span>")); // not an icon the client draws
+    }
 }

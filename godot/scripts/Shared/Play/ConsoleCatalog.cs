@@ -89,6 +89,7 @@ public static class ConsoleCatalog
         new("autorespawn", ConsoleRoute.Dev, "autorespawn on|off [SECONDS]", "every dead player respawns after SECONDS (default 10) as a new crew member at a spawn point"),
         new("speed", ConsoleRoute.Dev, "speed WHO F", "one player's movement speed times F, over speedscale (up to 4)"),
         new("godmode", ConsoleRoute.Dev, "godmode WHO", "toggle taking no damage, stuns, stagger, fire or slowdowns"),
+        new("buy", ConsoleRoute.Dev, "buy [WHO] UPLINKITEM", "press a traitor uplink's buy button for one uplink item type: its cost, the item in hand and its purchase log line"),
         new("pilot", ConsoleRoute.Dev, "pilot WHO", "climb into the mech next to you at once, or out of the one you are in"),
         new("fly", ConsoleRoute.Dev, "fly WHO", "toggle flying (no gravity, no wind push, no slowdowns)"),
         new("noclip", ConsoleRoute.Dev, "noclip WHO", "toggle moving through walls"),

@@ -65,6 +65,7 @@ public class ChatTranslationTests
     [InlineData("<span class='maptext'><span style='color: #fff'><span class='center yell'>Help!!</span></span></span>", "Help!!")]
     [InlineData("<span class='maptext'><span style='color: #fff'><span class='center emote italics'>waves.</span></span></span>", null)]
     [InlineData("<span class='maptext'>hi</span>", null)]
+    [InlineData("<span class='maptext'><span style='color: #fff'><span class='center '><img class='icon' src='iconops:icons/ui/chat/language.dmi|lizard|1|103,1,1,s,9,9'>Hss</span></span></span>", "Hss")]
     public void TheWordsOverTheHeadAreFound(string maptext, string words)
     {
         bool found = ChatTranslation.TryMaptextWords(maptext, out int start, out int length);

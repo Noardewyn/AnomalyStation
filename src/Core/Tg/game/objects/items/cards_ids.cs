@@ -42,8 +42,12 @@ public partial class obj_item_card : obj_item
     // tg: code/game/objects/items/cards_ids.dm:51
     public virtual object get_cached_flat_icon()
     {
-        Dm.NotTranslated("code/game/objects/items/cards_ids.dm:51", "get_cached_flat_icon: getFlatIcon, the card's picture in chat (chat icons, M10+)");
-        return default;
+        if (cached_flat_icon == null)
+        {
+            cached_flat_icon = getFlatIcon(this);
+            cached_flat_icon.Crop(1, 9, 32, 24); // ID_ICON_BORDERS (__DEFINES/id_cards.dm:50)
+        }
+        return cached_flat_icon;
     }
 }
 
@@ -299,16 +303,14 @@ public partial class obj_item_card_id : obj_item_card
     public override object get_id_examine_strings(mob user = null)
     {
         object dot = base.get_id_examine_strings(user);
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
+        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(get_cached_flat_icon(), user, extra_classes: "hugeicon"))));
         return dot;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:273
     public override object get_examine_icon(mob user = null)
     {
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        return icon2html(this, user);
+        return icon2html(get_cached_flat_icon(), user);
     }
 
     /**
@@ -2298,16 +2300,14 @@ public partial class obj_item_card_cardboard : obj_item_card
     public override object get_id_examine_strings(mob user = null)
     {
         object dot = base.get_id_examine_strings(user);
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
+        Dm.append(ref dot, Dm.list(Dm.text("[]", icon2html(get_cached_flat_icon(), user, extra_classes: "hugeicon"))));
         return dot;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:2195
     public override object get_examine_icon(mob user = null)
     {
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        return icon2html(this, user);
+        return icon2html(get_cached_flat_icon(), user);
     }
 
     // tg: code/game/objects/items/cards_ids.dm:2198

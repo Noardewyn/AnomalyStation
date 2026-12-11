@@ -15,14 +15,19 @@ namespace Anomaly.Core.Tg;
 // the finished text (the cleanup, the clip at max_chat_length, the classes, the speaker's colour) and hands the line, its spot and its
 // lifespan to the presentation seam (Runechat, protocol version 38); the client measures it with its fonts and does
 // finish_image_generation's stacking, decay and fades (godot/scripts/Hud/Runechat). The radio and emote icons tg prefixes with \icon are
-// drawn by the client from the line's classes (virtual-speaker, emote); the language icon is never shown for Galactic Common (the only
-// language spoken in the port). The datum ends once it has handed the line over.
+// drawn by the client from the line's classes (virtual-speaker, emote); the language icon (:177) goes in front of the text as an
+// <img class='icon'> whose source is the icon's recipe (as icon2html's, DV937), which the client draws before the first line. The datum
+// ends once it has handed the line over.
 
 public partial class datum_chatmessage : datum
 {
     /// How long the chat message will exist prior to any exponential decay
     // tg: code/datums/chatmessage.dm:4  #define CHAT_MESSAGE_LIFESPAN (5 SECONDS) (file-local)
     public const float CHAT_MESSAGE_LIFESPAN = 5 * SECONDS;
+
+    /// The dimensions of the chat message icons
+    // tg: code/datums/chatmessage.dm:18  #define CHAT_MESSAGE_ICON_SIZE 9 (file-local)
+    public const int CHAT_MESSAGE_ICON_SIZE = 9;
 
     /**
      * Constructs a chat message overlay
@@ -129,23 +134,44 @@ public partial class datum_chatmessage : datum
         // Append language icon if the language uses one
         datum_language language_instance = GLOB.language_datum_instances[language] as datum_language;
         object language_icon_type = (language_instance?.display_icon_type(owner, message_mods) is var or__1 && Dm.truthy(or__1) ? or__1 : DISPLAY_LANGUAGE_ICON_NONE);
+        string prefixes = null;
         if (!Dm.eq(language_icon_type, DISPLAY_LANGUAGE_ICON_NONE))
         {
-            // tg: :177-187  the language's icon (languages other than Galactic Common are the alpha's, not-translated.md section 70)
-            Dm.Deferred("code/datums/chatmessage.dm:177", "generate_image: the language's icon over the speaker's head (the chat spritesheet, section 76)");
+            string language_icon_key = Dm.text("[][]", language, Dm.eq(language_icon_type, DISPLAY_LANGUAGE_ICON_PARTIAL) ? "-partial" : "");
+            DmList language_icons = TgState.Current.datum_chatmessage__language_icons ??= Dm.list();
+            DmShim.icon language_icon = LAZYACCESS(language_icons, language_icon_key) as DmShim.icon;
+            if (language_icon == null)
+            {
+                language_icon = Dm.icon(language_instance.icon, language_instance.icon_state);
+                if (Dm.eq(language_icon_type, DISPLAY_LANGUAGE_ICON_PARTIAL))
+                    language_icon.Blend(Dm.icon("icons/ui/chat/language.dmi", "unknown"), ICON_OVERLAY);
+                language_icon.Scale(CHAT_MESSAGE_ICON_SIZE, CHAT_MESSAGE_ICON_SIZE);
+                language_icons[language_icon_key] = language_icon;
+            }
+            // tg: :186  LAZYADD(prefixes, "\icon[language_icon]"): BYOND's \icon is the picture's <img class='icon'> tag
+            prefixes = Dm.text("<img class='icon' src='[]'>", language_icon.dm_resource());
         }
 
         // We dim italicized text to make it more distinguishable from regular text
         object tgt_color = Dm.truthy(extra_classes.Find("italics")) ? target.chat_color_darkened : target.chat_color;
 
         // Approximate text height
-        string complete_text = Dm.text("<span style='color: []'><span class='center []'>[]</span></span>", tgt_color, Dm.jointext(extra_classes, " "), apply_message_emphasis(text));
+        // tg: :188  text = "[prefixes?.Join("&nbsp;")][text]" before apply_message_emphasis: the picture's tag goes in after it, so the
+        // recipe's '|' separators are not taken for the italics' |...| (BYOND's \icon tag has none); the radio and emote prefixes are the
+        // client's (DV160), so the language icon is the only prefix here
+        string complete_text = Dm.text("<span style='color: []'><span class='center []'>[][]</span></span>", tgt_color, Dm.jointext(extra_classes, " "), prefixes, apply_message_emphasis(text));
 
         // tg: :195-203  MeasureText and finish_image_generation: the client's (DV160)
         message_loc = isturf(target) ? target : get_atom_on_turf(target as atom_movable) as atom;
         DmWorldState.Current.Sinks.Messages.Runechat(owned_by, message_loc, MAPTEXT(complete_text), lifespan);
         qdel(this);
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/datums/chatmessage.dm:116  var/static/list/language_icons, the languages' runechat icons by "[language][-partial]"
+    internal DmList datum_chatmessage__language_icons;
 }
 
 public partial class mob : atom_movable

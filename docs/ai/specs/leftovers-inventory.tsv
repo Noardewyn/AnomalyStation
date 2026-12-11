@@ -40,8 +40,6 @@ Dm.Deferred	66	code/game/objects/structures/beds_chairs/chair.dm:105	C	DV12: emi
 Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's REJECT link and admin message		attack_self: the message to the admins with the REJECT link and the adminhelp sound (admin tooling; the name is approved by its timer)	src/Core/Tg/game/objects/items/charter.cs:77	B14
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
-Dm.Deferred	105	code/game/objects/items/tcg/tcg.dm:69	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:92	B7
-Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:117	B7
 Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
 Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
 Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
@@ -50,7 +48,6 @@ Dm.Deferred	158	code/game/objects/effects/decals/decal.dm:16	C	logs, statistics 
 Dm.Deferred	159	code/game/objects/effects/decals/cleanable/blood.dm:122	C	DV12: emissives are the client's lighting (D24)		update_overlays: blood_emissive, the glow of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:147	
 Dm.Deferred	160	code/game/objects/effects/decals/cleanable/blood.dm:743	C	DV12: emissives are the client's lighting (D24)		update_overlays: the emissive footprint of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:685	
 Dm.Deferred	161	code/game/objects/effects/decals/cleanable/blood.dm:758	C	DV12: emissives are the client's lighting (D24)		update_overlays: the emissive footprint of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:703	
-Dm.Deferred	164	code/game/objects/effects/decals/crayon.dm:64	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		create_outline: the alpha mask of the flat icon (getFlatIcon of a whole mob, the chat icons gap, section 76): the chalk outline shows the body in the chalk's colour	src/Core/Tg/game/objects/effects/decals/crayon.cs:111	B7
 Dm.Deferred	166	code/game/gamemodes/objective.dm:665	B	2: admin: the type picker (pick_closest_path)		admin_edit: a custom steal target by type search (pick_closest_path, the admin type picker, D275)	src/Core/Tg/game/gamemodes/objective.cs:890	B17
 Dm.Deferred	168	code/game/machinery/lightswitch.dm:71	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the switch's glow (DEVIATION DV12)	src/Core/Tg/game/machinery/lightswitch.cs:94	
 Dm.Deferred	180	code/game/machinery/buttons.dm:118	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the button's light mask (DEVIATION DV12)	src/Core/Tg/game/machinery/buttons.cs:149	
@@ -96,7 +93,6 @@ Dm.Deferred	232	code/inert guard: " + path + " " + proc	X	the inert guard's dyna
 Dm.Deferred	233	code/modules/research/xenobiology/xenobiology.dm:826	B	4: antag: nuclear operatives' minimap (tacmap)		after_success: the tactical map implant /obj/item/implant/tacmap/nuclear/cayenne (the nuclear operatives' minimap, N1)	src/Core/Tg/modules/research/xenobiology/xenobiology.cs:457	
 Dm.Deferred	235	code/modules/antagonists/changeling/powers/expel_worm.dm:28	B	4: antag: blood worms		Trigger: invader.leave_host(), the blood worm leaving its host (the blood worms are not ported)	src/Core/Tg/modules/antagonists/changeling/powers/expel_worm.cs:43	
 Dm.Deferred	236	code/modules/antagonists/changeling/powers/spiders.dm:22	B	4: antag: spider ghost roles		sting_action: new /obj/effect/mob_spawn/ghost_role/spider/bloody(user.loc), the flesh spider's egg cluster (the spider ghost roles, egg clusters and flesh spiders are not	src/Core/Tg/modules/antagonists/changeling/powers/spiders.cs:38	
-Dm.Deferred	238	code/modules/antagonists/changeling/powers/transform.dm:161	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon of the flesh ID, its picture in chat (chat icons, the presentation's)	src/Core/Tg/modules/antagonists/changeling/powers/transform.cs:251	B7
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
 Dm.Deferred	250	code/modules/power/apc/apc_appearance.dm:50	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:91	
 Dm.Deferred	251	code/modules/power/apc/apc_appearance.dm:52	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the charge light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:94	
@@ -116,7 +112,6 @@ Dm.Deferred	276	code/modules/transport/elevator/elev_panel.dm:392	C	DV12: emissi
 Dm.Deferred	277	code/modules/transport/elevator/elev_indicator.dm:156	C	DV12: emissives are the client's lighting (D24)		update_overlays: the display's emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_indicator.cs:173	
 Dm.Deferred	281	code/modules/keybindings/setup.dm:14	C	the BYOND skin and hub (rules 13)		erase_all_macros: winget and winset of the skin's macros (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:53	
 Dm.Deferred	282	code/modules/keybindings/setup.dm:34	C	the BYOND skin and hub (rules 13)		set_macros: winset of one skin macro (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:75	
-Dm.Deferred	284	code/modules/lootpanel/search_object.dm:72	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_icon: costly_icon2html, the item's whole appearance as an inline picture (the chat icons; the window draws the base icon file and state)	src/Core/Tg/modules/lootpanel/search_object.cs:83	B7
 Dm.Deferred	285	code/modules/security_levels/keycard_authentication.dm:178	C	logs, statistics and profiling (rules 13)		make_maint_all_access: the blackbox tally (statistics, M10+)	src/Core/Tg/modules/security_levels/keycard_authentication.cs:295	
 Dm.Deferred	286	code/modules/security_levels/keycard_authentication.dm:190	C	logs, statistics and profiling (rules 13)		revoke_maint_all_access: the blackbox tally (statistics, M10+)	src/Core/Tg/modules/security_levels/keycard_authentication.cs:318	
 Dm.Deferred	288	code/modules/clothing/clothing.dm:669	C	DV12: emissives are the client's lighting (D24)		get_blood_overlay: the emissive overlay of glowing blood (emissives, D24)	src/Core/Tg/modules/clothing/clothing.cs:851	
@@ -214,7 +209,6 @@ Dm.Deferred	561	code/modules/client/client_procs.dm:647	C	SSmouse_entered and SS
 Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_eye: the parallax of the default map follows the eye (/atom/movable/screen/parallax_home; parallax is 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/client/client_procs.cs:594	
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
-Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	B7
 Dm.Deferred	585	code/controllers/subsystem/polling.dm:98	C	the BYOND skin and hub (rules 13)		poll_candidates: window_flash(client), the game window's taskbar flash (the client window)	src/Core/Tg/controllers/subsystem/polling.cs:123	
 Dm.Deferred	587	code/controllers/subsystem/air.dm:217	B	2: admin: the atmos control panel		fire: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10+)	src/Core/Tg/controllers/subsystem/air.cs:266	B23
 Dm.Deferred	588	code/controllers/subsystem/air.dm:456	C	logs, statistics and profiling (rules 13)		expand_pipeline: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)	src/Core/Tg/controllers/subsystem/air.cs:613	
@@ -233,10 +227,8 @@ Dm.Deferred	605	code/datums/cogbar.dm:24	C	DV13: the client draws the busy cog		
 Dm.Deferred	612	code/datums/minigames_menu.dm:52	B	2: minigames: CTF		ctf: the capture the flag panel (CTF, not ported)	src/Core/Tg/datums/minigames_menu.cs:94	B24
 Dm.Deferred	613	code/datums/minigames_menu.dm:58	B	2: minigames: basketball		basketball: the basketball minigame's panel (basketball, not ported)	src/Core/Tg/datums/minigames_menu.cs:101	B25
 Dm.Deferred	614	code/datums/minigames_menu.dm:64	B	2: minigames: deathmatch		deathmatch: the deathmatch lobby (deathmatch, not ported)	src/Core/Tg/datums/minigames_menu.cs:108	B26
-Dm.Deferred	617	code/datums/chatmessage.dm:177	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_image: the language's icon over the speaker's head (the chat spritesheet, section 76)	src/Core/Tg/datums/chatmessage.cs:135	B7
 Dm.Deferred	618	code/datums/martial/_martial.dm:46	B	2: admin: datum serialization		serialize_list: the datum serialization (datum.cs) (M10+)	src/Core/Tg/datums/martial/_martial.cs:24	B23
 Dm.Deferred	623	code/datums/materials/_material.dm:265	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		setup_glow: the starlight of a transparent material turf over space (starlight, as space's own, D24 lighting pass)	src/Core/Tg/datums/materials/_material.cs:310	
-Dm.Deferred	624	code/datums/helper_datums/icon_snapshot.dm:14	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		makeImg: getFlatIcon of the snapshot (the flattened 2D picture is the presentation's, chat icons; the 3D client draws the snapshot's icon and overlays itself)	src/Core/Tg/datums/helper_datums/icon_snapshot.cs:29	B7
 Dm.Deferred	625	code/datums/brain_damage/imaginary_friend.dm:234	B	2: admin: asay		send_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/datums/brain_damage/imaginary_friend.cs:305	B14
 Dm.Deferred	626	code/datums/brain_damage/imaginary_friend.dm:238	B	2: admin: dsay		send_speech: the admins' dead chat (dsay; the admin tools, M10+)	src/Core/Tg/datums/brain_damage/imaginary_friend.cs:312	B14
 Dm.Deferred	627	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the storage type's own tg " + proc + " is not translated (D132, DV27)	src/Core/Tg/datums/storage/storage.cs:1385	
@@ -540,8 +532,6 @@ not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit a
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	B9
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
-not-translated s70		`code/game/say.dm:178`, `datums/chatmessage.dm:177`	SITE	say.dm:178, chatmessage.dm:177 sites (language icon)				
-not-translated s70		`code/modules/emoji/emoji_parse.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
 not-translated s70		`code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/adm	B	2: admin speech tools (asay, dsay, mutes, bans, prayers); its sites listed separately				B14
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	B6
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
@@ -579,7 +569,6 @@ not-translated s92		`tgui/packages/tgui/interfaces/Hypertorus/index.tsx:146`, `T
 not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable_decals.dm:39`, `:54	C	DV44: decal painter sprite sheet assets (the server sends no assets)				
 not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`,	SITE	_manufacturing.dm:76, gravity.dm:109, mining_weather_monitor.dm:24 sites (emissive DV12)				
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
-not-translated s98		`code/modules/lootpanel/search_object.dm:72`	SITE	search_object.dm:72 site (costly_icon2html)				
 not-translated s98		`code/modules/lootpanel/misc.dm:9`	C	BYOND client version notice: the 3D client is no BYOND client				
 not-translated s98		`code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:182`	B	4: antag: revenant (loot panel on its alt click)				
 not-translated s98		`code/modules/mob/dead/observer/observer.dm:926`	C	tg's own gap (observer ClickOn sends alt-click to base_click_alt)				
@@ -603,7 +592,7 @@ not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.
 not-translated s107		`code/modules/photography/camera/other.dm:12`	SITE	camera/other.dm:12 site (revenant)				
 not-translated s107		live-partial rows of section "Gaps J3"	B	2: admin: map export (the photo's get_save_vars); the picture's log_to_file (class C) and (de)serialization (group 3's persistence) are live-partial rows 207-209; the key's manual_suicide, the balloon's vv_edit_var and the picture's Copy are live				B18
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
-not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
+not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	D	stale: done on main (corgi.cs examine: icon2html of the pinned card); the .sav branches stay section 108's				B7
 not-translated s109		`modules/mob/living/basic/bots/medbot/medbot.dm:478`	SITE	medbot.dm:478 site (nukie tactical map)				
 not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/	SITE	bot_announcement.dm:197 site (action maptext)				
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
@@ -643,7 +632,6 @@ not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and log
 not-translated s130		antag_datum.dm:308	C	DV194: role bans are SQL bans, not ported				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
-not-translated s131		uplink_purchase_log.dm:88, datum_traitor.dm:277	SITE					
 not-translated s131		uplink_items.dm:188-218	B	4: antag: spy (the only caller left is spy_uplink.dm:161)				
 not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, cult, ninja, spies, nations, pirates, spiders...); the blob infection with blob plan B7 (the wizard's and the blob's rulesets are live)				
 not-translated s132		dynamic_admin.dm:137	SITE					
@@ -666,7 +654,7 @@ not-translated s136		stealth_box.dm:58	SITE
 not-translated s136		cosmetics.dm:26	B	2: admin VV (lipstick vv_edit_var); /obj/item/razor is live				B16
 not-translated s136		xenobiology.dm:826	SITE					
 not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)				B16
-not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				B7
+not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	D	stale: done on main (recipes/cat2_medicines.cs, medicine.cs, others.cs: icon2html of the container)				B7
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
 not-translated s120		chem_master.dm:127, chem_separator.dm:144	C	DV12: emissives				
 not-translated s120		_globalvars/lists/reagents.dm:50 (GLOB.chemical_reagents_list)	C	DV309: lazy chemical_reagents_list, deliberate deviation				
@@ -736,7 +724,6 @@ not-translated s171		betting.dm:182-193, admin_newscaster.dm, world_topic.dm:296
 not-translated s172		leanable.dm:110, :135	C	FOV cone (2D presentation)				
 not-translated s172		tables_racks.dm:175	C	models: required-models.md (flipped table)				
 not-translated s173		code/modules/language/_language.dm:97	B	2: admin VV				B16
-not-translated s173		code/game/say.dm:178, datums/chatmessage.dm:177	SITE					
 not-translated s174		processor_overload.dm:38	C	logs: the explosion's cause				
 not-translated s176		mob/living/login.dm:21	SITE					
 not-translated s176		weather.dm overlay_cache	C	D32: the client draws the weather				
@@ -752,12 +739,10 @@ not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*
 not-translated s181		vine_controller.dm:49, :54	B	2: admin VV (vv_get_dropdown)				B16
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
-not-translated s184		wallets.dm:79, :83	SITE					
 not-translated s185		brain_damage/imaginary_friend.dm:234, :238	SITE					
 not-translated s185		brain_damage/imaginary_friend.dm:274, :366-373	B	2: admin tools (lag switch, mutes); the ban checks are SQL (DV194)				B14
 not-translated s185		antagonists/voidwalker/voidwalker_traumas.dm	B	4: antag: voidwalker				
 not-translated s185		the heretic, wizard and abductor gear, the hypnochair, the medical kiosk, the ex	B	4: heretic, wizard, abductors (their trauma calls)				
-not-translated s187		helper_datums/icon_snapshot.dm:14, powers/transform.dm:161, :167, :170	SITE					
 not-translated s187		powers/spiders.dm:22	SITE					
 not-translated s187		powers/expel_worm.dm:28	SITE					
 not-translated s189		alien/adult/queen.dm:25	SITE					

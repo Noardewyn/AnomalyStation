@@ -298,4 +298,26 @@ public class TraitorUplinkTests
         });
         r.AssertNoRuntimes();
     }
+
+    [Fact]
+    public void The_dev_buy_command_buys_through_the_traitors_uplink_and_logs_the_purchase_with_its_picture()
+    {
+        var (r, _, bob, alice, _) = Room(19127);
+        Assert.Contains("has no traitor uplink", r.In(() => DevCommands.Buy(alice, "/datum/uplink_item/dangerous/sword")), StringComparison.Ordinal);
+        datum_antagonist_traitor traitor = MakeTraitor(r, bob);
+        Assert.Contains("no /datum/uplink_item type", r.In(() => DevCommands.Buy(bob, "/obj/item/toy/crayon/white")), StringComparison.Ordinal);
+        string said = r.In(() => DevCommands.Buy(bob, "/datum/uplink_item/dangerous/sword"));
+        r.Step(2);
+        Assert.Contains("bought", said, StringComparison.Ordinal);
+        r.In(() =>
+        {
+            Assert.Equal(TELECRYSTALS_DEFAULT - 6, traitor.uplink_handler.telecrystals); // the energy sword's cost
+            Assert.True(bob.is_holding_item_of_type(typeof(obj_item_melee_energy_sword_saber)) != null);
+            DmList log = traitor.uplink_handler.purchase_log.purchase_log;
+            Assert.Equal(1, log.len);
+            var entry = (datum_uplink_purchase_entry)log[log[1]];
+            Assert.StartsWith("<img class='icon icon-", Dm.str(entry.icon_b64), StringComparison.Ordinal); // its picture in the round-end report
+        });
+        r.AssertNoRuntimes();
+    }
 }

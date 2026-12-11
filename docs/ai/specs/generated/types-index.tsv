@@ -411,7 +411,7 @@ proc	/	convert_ph_to_readable_color	code/__HELPERS/reagents.dm:92	pH	yes	full	gl
 proc	/	coords2turf	code/__HELPERS/_lists.dm:1227	coords	yes	skeleton	global
 proc	/	copy_appearance_filter_overlays	code/__HELPERS/icons.dm:1368	appearance_to_copy	no	-	global
 proc	/	cosmic_trail_based_on_passive	code/datums/elements/effect_trail.dm:32	source	no	-	global
-proc	/	costly_icon2html	code/__HELPERS/icons.dm:1069	thing,target,sourceonly	no	-	global
+proc	/	costly_icon2html	code/__HELPERS/icons.dm:1069	thing,target,sourceonly	yes	full	global
 proc	/	count_atoms	code/modules/admin/verbs/debug.dm:1043		yes	full	global
 proc	/	count_by_type	code/__HELPERS/_lists.dm:762	inserted_list,type	yes	full	global
 proc	/	count_datums	code/modules/admin/verbs/debug.dm:1047		yes	full	global
@@ -648,7 +648,7 @@ proc	/	generate_wound_series_collection	code/__DEFINES/wounds.dm:151		yes	full	g
 proc	/	generate_wound_static_data	code/__DEFINES/wounds.dm:119		yes	full	global
 proc	/	get	code/__HELPERS/atoms.dm:312	loc,type	yes	full	global
 proc	/	getBlankIcon	code/__HELPERS/icons.dm:686	A,safety	no	-	global
-proc	/	getFlatIcon	code/__HELPERS/icons.dm:393	appearance,defdir,deficon,defstate,defblend,start,no_anim,parentcolor	no	-	global
+proc	/	getFlatIcon	code/__HELPERS/icons.dm:393	appearance,defdir,deficon,defstate,defblend,start,no_anim,parentcolor	yes	full	global
 proc	/	getHologramIcon	code/__HELPERS/icons.dm:666	A,safety,opacity	no	-	global
 proc	/	getIconMask	code/__HELPERS/icons.dm:590	atom_to_mask	no	-	global
 proc	/	getLetterImage	code/__HELPERS/icons.dm:697	A,letter,uppercase	no	-	global
@@ -855,7 +855,7 @@ proc	/	hsv2rgb	code/__HELPERS/icons.dm:283	hsv	yes	full	global
 proc	/	htmlrendertext	code/__HELPERS/text.dm:67	t	yes	full	global
 proc	/	icon2appearance	code/controllers/subsystem/overlays.dm:35	icon	yes	full	global
 proc	/	icon2base64	code/__HELPERS/icons.dm:874	icon	no	-	global
-proc	/	icon2base64html	code/__HELPERS/icons.dm:1035	target	no	-	global
+proc	/	icon2base64html	code/__HELPERS/icons.dm:1035	target	yes	full	global
 proc	/	icon2html	code/__HELPERS/icons.dm:957	thing,target,icon_state,dir,frame,moving,sourceonly,extra_classes	yes	full	global
 proc	/	icon_exists	code/__HELPERS/icons.dm:1214	file,state	yes	full	global
 proc	/	icon_exists_or_scream	code/__HELPERS/icons.dm:1248	file,state	no	-	global
@@ -65789,7 +65789,7 @@ proc	/obj/item/storage/wallet	Exited	code/game/objects/items/storage/wallets.dm:
 proc	/obj/item/storage/wallet	refreshID	code/game/objects/items/storage/wallets.dm:29		yes	full	proc root
 proc	/obj/item/storage/wallet	Entered	code/game/objects/items/storage/wallets.dm:64	arrived,old_loc,old_locs	yes	full	proc
 proc	/obj/item/storage/wallet	update_overlays	code/game/objects/items/storage/wallets.dm:69		yes	full	proc
-proc	/obj/item/storage/wallet	get_cached_flat_icon	code/game/objects/items/storage/wallets.dm:78		yes	deferred	proc root
+proc	/obj/item/storage/wallet	get_cached_flat_icon	code/game/objects/items/storage/wallets.dm:78		yes	full	proc root
 proc	/obj/item/storage/wallet	get_examine_icon	code/game/objects/items/storage/wallets.dm:83	user	yes	full	proc
 proc	/obj/item/storage/wallet	update_label	code/game/objects/items/storage/wallets.dm:86		yes	full	proc root
 proc	/obj/item/storage/wallet	examine	code/game/objects/items/storage/wallets.dm:92		yes	full	proc
@@ -66556,7 +66556,7 @@ type	/obj/item/card	/obj/item	code/game/objects/items/cards_ids.dm:22	base	obj_i
 proc	/obj/item/card	suicide_act	code/game/objects/items/cards_ids.dm:38	user	yes	full	proc
 proc	/obj/item/card	update_overlays	code/game/objects/items/cards_ids.dm:42		yes	full	proc
 proc	/obj/item/card	get_displayed_name	code/game/objects/items/cards_ids.dm:47	honorifics	yes	full	proc root
-proc	/obj/item/card	get_cached_flat_icon	code/game/objects/items/cards_ids.dm:51		yes	skeleton	proc root
+proc	/obj/item/card	get_cached_flat_icon	code/game/objects/items/cards_ids.dm:51		yes	full	proc root
 type	/obj/item/card/id	/obj/item/card	code/game/objects/items/cards_ids.dm:63	base	obj_item_card_id	1	1
 proc	/obj/item/card/id	apply_fantasy_bonuses	code/game/objects/items/cards_ids.dm:134	bonus	yes	full	proc
 proc	/obj/item/card/id	Initialize	code/game/objects/items/cards_ids.dm:143	mapload	yes	full	proc
@@ -78903,7 +78903,7 @@ type	/obj/item/tcgcard	/obj/item	code/game/objects/items/tcg/tcg.dm:5	live	obj_i
 proc	/obj/item/tcgcard	Initialize	code/game/objects/items/tcg/tcg.dm:21	mapload,datum_series,datum_id	yes	full	proc
 proc	/obj/item/tcgcard	extract_datum	code/game/objects/items/tcg/tcg.dm:47		yes	full	proc root
 proc	/obj/item/tcgcard	get_name_chaser	code/game/objects/items/tcg/tcg.dm:55	user,name_chaser	yes	full	proc
-proc	/obj/item/tcgcard	get_cached_flat_icon	code/game/objects/items/tcg/tcg.dm:70		yes	deferred	proc root
+proc	/obj/item/tcgcard	get_cached_flat_icon	code/game/objects/items/tcg/tcg.dm:70		yes	full	proc root
 proc	/obj/item/tcgcard	attack_hand	code/game/objects/items/tcg/tcg.dm:77	user,modifiers	yes	full	proc
 proc	/obj/item/tcgcard	attack_self	code/game/objects/items/tcg/tcg.dm:100	user	yes	full	proc
 proc	/obj/item/tcgcard	update_name	code/game/objects/items/tcg/tcg.dm:104	updates	yes	full	proc
@@ -79747,7 +79747,7 @@ proc	/obj/item/changeling	attack_hand	code/modules/antagonists/changeling/powers
 proc	/obj/item/changeling	attack_paw	code/modules/antagonists/changeling/powers/transform.dm:138	user,modifiers	yes	full	proc
 type	/obj/item/changeling/id	/obj/item/changeling	code/modules/antagonists/changeling/powers/transform.dm:142	live	obj_item_changeling_id	1	0
 proc	/obj/item/changeling/id	equipped	code/modules/antagonists/changeling/powers/transform.dm:150	user,slot,initial	yes	full	proc
-proc	/obj/item/changeling/id	get_cached_flat_icon	code/modules/antagonists/changeling/powers/transform.dm:159		yes	deferred	proc root
+proc	/obj/item/changeling/id	get_cached_flat_icon	code/modules/antagonists/changeling/powers/transform.dm:159		yes	full	proc root
 proc	/obj/item/changeling/id	get_id_examine_strings	code/modules/antagonists/changeling/powers/transform.dm:165	user	yes	full	proc
 proc	/obj/item/changeling/id	get_examine_icon	code/modules/antagonists/changeling/powers/transform.dm:169	user	yes	full	proc
 type	/obj/item/seeds	/obj/item	code/modules/hydroponics/seeds.dm:6	live	obj_item_seeds	1	1

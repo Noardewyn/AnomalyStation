@@ -107,7 +107,9 @@ public partial class obj_effect_decal_cleanable_crayon : obj_effect_decal_cleana
         transform = outlined_atom.transform;
         dir = outlined_atom.dir;
         add_filter("batong_outline", 1, outline_filter(color_strength, paint_colour) as DmList);
-        // add_filter("alpha_mask", 2, alpha_mask_filter(icon = getFlatIcon(outlined_atom.appearance, ...), flags = MASK_INVERSE)): the mask cuts the body out so only the outline stays
-        Dm.Deferred("code/game/objects/effects/decals/crayon.dm:64", "create_outline: the alpha mask of the flat icon (getFlatIcon of a whole mob, the chat icons gap, section 76): the chalk outline shows the body in the chalk's colour");
+        add_filter("alpha_mask", 2, alpha_mask_filter(
+            icon: getFlatIcon(outlined_atom.appearance, defdir: outlined_atom.dir, no_anim: TRUE),
+            flags: MASK_INVERSE
+        ) as DmList);
     }
 }

@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps K1 (D327): the whole file (the changeling profile's picture of its source: name, icon, icon state and overlays, which the
-// changeling's disguise menu draws). makeImg's flattened icon is getFlatIcon, the presentation's (not-translated.md 187). The var
-// block is generated (D111).
+// changeling's disguise menu draws). The var block is generated (D111).
 
 // tg: code/datums/helper_datums/icon_snapshot.dm:1
 public partial class datum_icon_snapshot : datum
@@ -25,8 +24,7 @@ public partial class datum_icon_snapshot : datum
         temp.icon = icon;
         temp.icon_state = icon_state as string;
         temp.overlays = overlays.Copy();
-        // var/icon/tempicon = getFlatIcon(temp) // TODO Actually write something less heavy-handed for this
-        Dm.Deferred("code/datums/helper_datums/icon_snapshot.dm:14", "makeImg: getFlatIcon of the snapshot (the flattened 2D picture is the presentation's, chat icons; the 3D client draws the snapshot's icon and overlays itself)");
-        return null;
+        icon tempicon = getFlatIcon(temp); // TODO Actually write something less heavy-handed for this
+        return tempicon;
     }
 }

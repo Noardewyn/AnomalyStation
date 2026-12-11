@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M9 slice A (docs/ai/specs/social.md): the OOC verb, called by the say window's OOC channel (tgui_say's delegate_speech) as the speech
 // verbs are (mob_say.cs). The admin side (holder, fakekeys, admin OOC colours, mutes, bans, the admin and access logs) is the admin
 // tools (M10, D73): the admin mutes are read; nobody is banned yet. The OOC word filters read config/word_filter.toml (chat_filter.cs).
-// Chat emojis (emoji_parse) need tg's chat spritesheet (not-translated.md section 70).
+// Chat emojis (emoji_parse) are pictures of the emoji set (emoji_parse.cs).
 // The sender's and the receivers' preferences are their own (the heart, the ignore list, the OOC chat toggle); no player of the
 // port has a BYOND membership, so the member badge and the member's OOC colour never show.
 

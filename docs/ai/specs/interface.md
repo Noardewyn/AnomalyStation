@@ -56,7 +56,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | **done**, section 7 |
 | B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | **done**, section 7 |
 | B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 || **done**, section 7 |
-| B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | |
+| B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | done (3 parts), section 7 |
 | B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 || **done**, section 7 |
 | B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | |
@@ -206,6 +206,10 @@ section 359+n; each package's section repeats them.
 - **Tests.** Core: a message carries its layers; client: a composite icon draws stacked in a line; gameplay: an emoji
   and a card picture in chat.
 - **Numbers.** DV1330-DV1334, seeds 19120-19139, not-translated section 366.
+- **Parts.** (1) `getFlatIcon` and the cached flat icons with their chat pictures (the ID card, the trading card, the wallet, the
+  flesh ID, the bank card's message), the icon snapshot; the rows found done closed. (2) The other flattened sites: the loot
+  panel's search object, the uplink purchase log's pictures, the crayon outline's alpha mask. (3) The language icon over a speaker
+  in runechat (`chatmessage.dm:177`), the emoji and card gameplay check, the shots script.
 
 ### B8. The tgui kit's leftovers
 
@@ -552,6 +556,26 @@ lobby music and the message of the day (B9, B6), the game preferences window (se
 
 **B8, the tgui kit's leftovers (DV1335, DV1336).** NumberInput drags by its step and stepPixelSize past tgui-core's threshold and sends on release (DV1335: tickWhileDragging's mid-drag sends are left out, a data update rebuilds the field); the loading screens' toolbox, the greyscale menu's cog and the Spectre-Meter's ghosts spin (a progress bar draws its children); Font Awesome's regular face draws the outline "-o" icons and tg's icon font drawings the "tg-" icons (the icon converter copies both, with their attributions); a node's fontFamily carries to its children (the forbidden lore's copperplate, the Spectre-Meter's Comic Sans, the Exodrone's monospace and its Nanotrasen logo); Pet Day's pet designer whole (`pet_designer.dm`, the PetBuilder window, the pet in its carrier at the join; DV1336: the carriers' pictures are their GAGS icon). Closed as stale: the markdown viewer and section 77's row of undrawn machine windows. Left: tgui-core's fuzzy search (its source is not in the snapshot; the operating computer, the ore silo and the atmos handbook keep a substring search) and the greyscale menu's spinning file button. Tests: server `TguiKitLeftoversTests`, `NtosDeviceAppsWindowsTests`; core `PetDesignerTests` (seed 19140).
 
+**B7, the chat icons (DV1330, DV1331; done in 3 parts).** `getFlatIcon` is the universal icon's flattening (`get_flat_uni_icon`, DV1330): the
+recipe of an atom's underlays and overlays sorted by layer, each blended at its offset, which the client draws stacked from its own
+icons. The ID card's, the trading card's, the wallet's and the flesh ID's `get_cached_flat_icon` (the cards cropped to tg's
+`ID_ICON_BORDERS`) are their pictures in chat again, as tg has them: the examine title, the ID strings, the TCG card's and the card
+binder's name chaser, the bank card's messages (DV937 narrowed); the icon snapshot's `makeImg` flattens. Found done on main and
+closed: the emoji (`emoji_parse.cs`), the ion law's picture, the corgi's pinned card, the reactions' impure and overheated lines'
+pictures. Tests: core `ChatPicturesTests`; server `ChatIconsGameplayTests` (a wallet's examine picture reaches the client, which
+draws the card over the wallet). Part 2: `costly_icon2html` makes the loot panel's picture of a mob or a many-overlay thing (the
+flat icon's recipe, drawn by the window as tg's `Image`); `icon2base64html` (DV1331: the icon's recipe in place of base64 PNG data)
+gives an uplink purchase its picture in the round-end report, which a page now draws in its line when the `<img>` is an icon
+(`class='icon'`, as in the chat) and as a block otherwise; the chalk outline masks out the flat icon of the body
+(`crayon.dm:64`), so only the outline stays. Tests: core `ChatPicturesTests` (seeds 19123, 19124), `LootPanelTests`; client
+`HtmlPageTests`. Part 3: the language icon over a speaker (`chatmessage.dm:177`): the server builds the language's icon as tg does
+(the "unknown" mark over it for a partly understood language, scaled to 9 pixels, cached by language) and puts its picture tag in
+front of the runechat text, after the emphasis so the recipe's separators stay intact; the client's runechat draws the line's
+pictures before its first line, after the radio or emote icon, and the over-the-head translation keeps them in front. A dev command
+`buy [WHO] TYPE` presses the uplink's buy button for a traitor (for the round-end report's shot). Tests: core `ChatPicturesTests`
+(seed 19125); client `RunechatModelTests`, `ChatTranslationTests`; server `ChatIconsGameplayTests` (seed 19126: an OOC emoji reaches
+the hearer's chat as the set's picture, a Draconic line's runechat carries the 9-pixel lizard icon). Section 366 closed.
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B8.
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B7, B8.

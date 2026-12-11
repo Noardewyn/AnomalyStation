@@ -222,8 +222,7 @@ public partial class obj_structure_trading_card_summon : obj_structure
         Dm.append(ref name_chaser, I18n.T("Power/Resolve: []/[]", summon_power, summon_resolve));
         if (Dm.truthy(template.rules)) //This can sometimes be empty
             Dm.append(ref name_chaser, I18n.T("Ruleset: []", template.rules));
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(card_ref, user, extra_classes: "hugeicon"))));
+        Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(card_ref.get_cached_flat_icon(), user, extra_classes: "hugeicon"))));
         return name_chaser;
     }
 

@@ -78,8 +78,7 @@ public partial class obj_item_tcgcard : obj_item
         Dm.append(ref name_chaser, I18n.T("Power/Resolve: []/[]", data_holder.power, data_holder.resolve));
         if (Dm.truthy(data_holder.rules)) //This can sometimes be empty
             Dm.append(ref name_chaser, I18n.T("Ruleset: []", data_holder.rules));
-        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
-        Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
+        Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(get_cached_flat_icon(), user, extra_classes: "hugeicon"))));
 
         return name_chaser;
     }
@@ -87,8 +86,8 @@ public partial class obj_item_tcgcard : obj_item
     // tg: code/game/objects/items/tcg/tcg.dm:69
     public virtual object get_cached_flat_icon()
     {
-        // if(!cached_flat_icon) cached_flat_icon = getFlatIcon(src): the flattened picture is only drawn in the chat (chat icons)
-        Dm.Deferred("code/game/objects/items/tcg/tcg.dm:69", "get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)");
+        if (cached_flat_icon == null)
+            cached_flat_icon = getFlatIcon(this);
         return cached_flat_icon;
     }
 

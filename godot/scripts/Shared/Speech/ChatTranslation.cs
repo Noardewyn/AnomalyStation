@@ -150,7 +150,8 @@ public static class ChatTranslation
 
     /// <summary>
     /// The words in a runechat's maptext (tg's chatmessage: <c>&lt;span style='color: …'&gt;&lt;span class='center …'&gt;words&lt;/span&gt;&lt;/span&gt;</c>,
-    /// the words HTML with tg's emphasis tags in them); an emote's is not taken.
+    /// the words HTML with tg's emphasis tags in them); an emote's is not taken. The pictures in front of the words (the language icon,
+    /// <see cref="RunechatModel.PicturesOf"/>) are not words: they stay in front of the translation.
     /// </summary>
     public static bool TryMaptextWords(string maptext, out int start, out int length)
     {
@@ -160,6 +161,10 @@ public static class ChatTranslation
         if (open < 0 || maptext.AsSpan(classes, open - classes).Contains("emote", StringComparison.Ordinal))
             return false;
         int close = maptext.IndexOf("</span>", open, StringComparison.Ordinal);
+        if (close <= open + 1)
+            return false;
+        while (open + 1 < close && maptext.AsSpan(open + 1).StartsWith("<img", StringComparison.OrdinalIgnoreCase) && maptext.IndexOf('>', open + 1) is int end and > 0 && end < close)
+            open = end;
         if (close <= open + 1)
             return false;
         (start, length) = (open + 1, close - open - 1);

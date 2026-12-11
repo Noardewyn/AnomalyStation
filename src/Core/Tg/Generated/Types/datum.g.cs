@@ -49292,9 +49292,9 @@ public partial class datum_raptor_inheritance
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/pet_designer.dm:35
-[DmPath("/datum/pet_customization"), DmGeneratedOnly, DmInert]
-public partial class datum_pet_customization : datum
+// tg: code/modules/mob/living/basic/pets/pet_designer.dm:35 (the var block of a hand-written class)
+[DmPath("/datum/pet_customization")]
+public partial class datum_pet_customization
 {
     public Type selected_path = typeof(mob_living_basic_pet_dog_corgi); // tg: code/modules/mob/living/basic/pets/pet_designer.dm:35
     public string pet_specie = "Dog"; // tg: code/modules/mob/living/basic/pets/pet_designer.dm:37

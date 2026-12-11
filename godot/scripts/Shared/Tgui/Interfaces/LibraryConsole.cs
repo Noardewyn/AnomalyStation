@@ -400,17 +400,17 @@ public static class LibraryConsole
         return table;
     }
 
-    // tg: LibraryConsole/screens/Forbidden.tsx:4  (the rot13 text tg draws under the modal, in its cult font)
+    // tg: LibraryConsole/screens/Forbidden.tsx:4  (the rot13 text tg draws under the modal; LibraryComputer.scss's copperplate cult font)
     private const string ForbiddenDescription =
         "Abf vqrnz cebprffhf pbzchgngvbanyvf fghqrer vapvcvrzhf\nCebprffhf pbzchgngvbanyrf fhag erf nofgenpgnr dhnr pbzchgngberf vapbyhag\nHg ribyihag, cebprffhf nyvn nofgenpgn dhnr qngn znavchyner qvphaghe\nRibyhgvbavf cebprffhf qvevtvghe cre rkrzcyhz erthynr cebtenzzngvf ibpngv\nUbzvarf cebtenzzngn nq cebprffhf erpgbf rssvpvhag\nEriren fcvevghf pbzchgngbevv phz vapnagnzragvf pbavhatvzhf\nCebprffhf pbzchgngvbanyvf rfg zhyghz fvzvyvf vqrnr irarsvpnr fcvevghf\nivqrev nhg gnatv aba cbgrfg\nAba rfg rk zngrevn pbzcbfvgn\nFrq vq cynpreng vcfhz\nAba cbgrfg bcrenev bchf vagryyrpghnyr\nErfcbaqrev cbgrfg\nZhaqhz nssvprer cbgrfg rebtnaqb crphavnz nq evcnz iry cre oenppuvhz \nebobgv snoevpnaqb zbqrenaqb\nPbafvyvvf hgvzhe cebprffvohf nhthenaqv fhag fvphg vapnagnzragn irarsvpvv";
 
     // tg: LibraryConsole/screens/Forbidden.tsx:7
     private static UiNode Forbidden(TguiContext c) =>
-        new UiNode(UiKind.Box) { Key = "forbidden", Color = "#e00", Wrap = true, Text = ForbiddenDescription }.With(
+        new UiNode(UiKind.Box) { Key = "forbidden", Color = "#e00", Wrap = true, FontFamily = "copperplate", FontSize = "28px", Text = ForbiddenDescription }.With(
             new UiNode(UiKind.Modal) { Key = "forbidden-modal" }.With(
                 new UiNode(UiKind.Box) { Key = "vault", Color = "#e00", FontSize = "28px", Text = "Accessing Forbidden Lore Vault v 1.3:" },
-                new UiNode(UiKind.Box) { Key = "sure", Color = "#e00", Text = "Are you absolutely sure you want to proceed?" },
-                new UiNode(UiKind.Box) { Key = "responsibility", Color = "#e00", Bold = true, Text = "EldritchRelics Inc. will take no responsibility for this choice" },
+                new UiNode(UiKind.Box) { Key = "sure", Color = "#e00", FontSize = "20px", Text = "Are you absolutely sure you want to proceed?" },
+                new UiNode(UiKind.Box) { Key = "responsibility", Color = "#e00", Bold = true, FontSize = "20px", Text = "EldritchRelics Inc. will take no responsibility for this choice" },
                 new UiNode(UiKind.Stack) { Key = "choice", Justify = "center", Align = "center" }.With(
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button)
                     {

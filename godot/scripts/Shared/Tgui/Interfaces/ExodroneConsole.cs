@@ -9,7 +9,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // console: the drones to take control of, the drone's master controls, equipment and cargo, its tools, the travel destinations with
 // their bands, the travel and busy screens, the site's exploration with its events, an event's screen and an adventure's screen with
 // their pictures, the drone's log, and the lost signal. tgui's Dimmer is a box centred in its section; the lost signal's modal shows
-// a warning icon where tgui-core's Nanotrasen logo stands. The pictures are tg's icons/ui/adventure/ PNGs (tg's asset/simple/adventure),
+// the Nanotrasen logo of tg's icon font for tgui-core's. The pictures are tg's icons/ui/adventure/ PNGs (tg's asset/simple/adventure),
 // which the icon converter copies, and an adventure node's own base64 PNG. Engine-free.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
@@ -40,7 +40,7 @@ public static class ExodroneConsole
 
     // tg: ExodroneConsole.tsx:191
     private static UiNode SignalLostModal(TguiContext c) => new UiNode(UiKind.Modal) { Key = "signal_lost", Background = "#ff0000", TextAlign = "center", Width = "30em" }.With(
-        new UiNode(UiKind.Icon) { Key = "logo", Icon = "exclamation-triangle", Size = 4 },
+        new UiNode(UiKind.Icon) { Key = "logo", Icon = "tg-nanotrasen-logo", Size = 4.5 }, // tgui-core's bg-nanotrasen.svg, 64 px: tg's icon font's logo
         new UiNode(UiKind.Box) { Key = "lost", Background = "#000000", Color = "red", FontSize = 2, Text = "CONNECTION LOST" },
         new UiNode(UiKind.Box)
         {
@@ -61,9 +61,9 @@ public static class ExodroneConsole
             string reference = drone.Str("ref");
             stack.With(
                 new UiNode(UiKind.StackItem) { Key = "drone:" + reference }.With(new UiNode(UiKind.Stack) { Key = "row", Fill = true }.With(
-                    new UiNode(UiKind.StackItem) { Key = "name", Width = "10em", FontSize = "18px", Text = drone.Str("name") },
+                    new UiNode(UiKind.StackItem) { Key = "name", Width = "10em", FontFamily = "monospace", FontSize = "18px", Text = drone.Str("name") },
                     new UiNode(UiKind.Divider) { Key = "divider1" },
-                    new UiNode(UiKind.StackItem) { Key = "description", Text = drone.Str("description") },
+                    new UiNode(UiKind.StackItem) { Key = "description", FontFamily = "monospace", Text = drone.Str("description") },
                     new UiNode(UiKind.StackItem) { Key = "grow", Grow = 1 },
                     new UiNode(UiKind.Divider) { Key = "divider2" },
                     new UiNode(UiKind.StackItem) { Key = "control" }.With(drone.Truthy("controlled")

@@ -261,8 +261,6 @@ Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynam
 Dm.Deferred	672	code/datums/actions/items/stealth_box.dm:58	C	logs, statistics and profiling (rules 13)		suicide_act: suicide_log (the suicide verb's logs, not ported)	src/Core/Tg/datums/actions/items/stealth_box.cs:77	
 Dm.Deferred	679	code/datums/status_effects/debuffs/fire_stacks.dm:299	C	DV12: emissives are the client's lighting (D24)		add_fire_overlay: make_fire_emissive (the emissive plane, D24)	src/Core/Tg/datums/status_effects/debuffs/fire_stacks.cs:452	
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
-Dm.Deferred	690	code/datums/station_traits/neutral_traits.dm:558	B	2: interface: the pet customization window		pet_day on_lobby_button_click: the pet customization window (not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:592	B8
-Dm.Deferred	691	code/datums/station_traits/neutral_traits.dm:566	B	2: interface: the pet customization		pet_day on_job_after_spawn: the customized pet (the pet customization is not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:601	B8
 live-partial	1	/datum/parsed_map check_for_errors	B	2: admin: the map loader's verification report		the map verification report of the admin map loader (code/modules/mapping/verify.dm)	src/Core/Tg/Generated/LivePartial	B23
 live-partial	3	/obj/machinery/door/airlock get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	B18
 live-partial	6	/obj/machinery/door/airlock narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -494,7 +492,6 @@ not-translated s25		`code/_onclick/item_attack.dm:452`	B	4: antag: revolution (d
 not-translated s25		(client)	C	DV15 client prediction of a confused step, none planned				
 not-translated s27		`code/modules/power/apc/apc_appearance.dm:50`, `:52`, `:57`, `:59`, `:61`	SITE	apc_appearance.dm:50-61 sites (emissive DV12)				
 not-translated s28		the panels of plasma glass, titanium glass and plastitanium glass (`solar.dm:310	C	models: required-models.md (alloy glass solar panels)				
-not-translated s28		tgui-core's `NumberInput` dragging (`step`, `stepPixelSize`, `tickWhileDragging`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui-core NumberInput; godot/scripts/Hud/Tgui/TguiRender.cs	B8
 not-translated s30		`code/modules/atmospherics/machinery/other/meter.dm:153`	SITE	meter.dm:153 site (emissive DV12)				
 not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				B22
 not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: heretic beams; /datum/beam/held and ebeam/reacting live				
@@ -516,7 +513,6 @@ not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	deb
 not-translated s42		`code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/li	C	DV85, D24: the client draws the light; lighting object replaced by the turf's mark				
 not-translated s43		`code/game/gamemodes/objective_items.dm:703`	B	4: antag: traitor stealing objectives (stub's caller)				
 not-translated s44		`code/game/machinery/computer/_computer.dm:84`	SITE	_computer.dm:84 site (emissive DV12)				
-not-translated s44		`tgui/packages/tgui/interfaces/common/LoadingScreen.tsx:25`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui LoadingScreen.tsx:25; godot/scripts/Shared/Tgui/Interfaces/PowerMonitor.cs	B8
 not-translated s45		`code/modules/projectiles/projectile.dm:623` (`can_hit_target`)	C	models: non-carbon mob hit boxes wait for their 3D models (required-models.md)				
 not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor work (mouse_pointer_icon of press/release)				B9
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
@@ -549,12 +545,10 @@ not-translated s70		`code/modules/emoji/emoji_parse.dm`	B	2: interface: chat ico
 not-translated s70		`code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/adm	B	2: admin speech tools (asay, dsay, mutes, bans, prayers); its sites listed separately				B14
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	B6
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
-not-translated s72		tgui-core `Icon` (outline names, `-o`: Font Awesome's regular face; tg's `tg-` i	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui-core Icon; godot/scripts/Hud/Tgui/TguiTheme.cs	B8
 not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBroadcast)				
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
-not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				B8
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				B9
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
@@ -628,7 +622,6 @@ not-translated s113		`obj/item/ectoplasm/revenant`	B	4: antag: revenant ectoplas
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
-not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui MarkdownViewer.tsx; godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs	B8
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
 not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: beacons' and radio's emissive glow				
@@ -758,7 +751,6 @@ not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucinati
 not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				B20
 not-translated s181		vine_controller.dm:49, :54	B	2: admin VV (vv_get_dropdown)				B16
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
-not-translated s184		neutral_traits.dm:558, :566, basic/pets/pet_designer.dm	SITE					
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				B21
 not-translated s184		wallets.dm:79, :83	SITE					
 not-translated s185		brain_damage/imaginary_friend.dm:234, :238	SITE					
@@ -908,7 +900,6 @@ not-translated s243		the 3D models	C	models: required-models.md (crossbreeds)
 not-translated s245		controllers/subsystem/dbcore.dm:266-301, :363, :371	C	rust-g / SQL (rules 13)				
 not-translated s245		lib_machines.dm:584	B	4: antag: cult				
 not-translated s245		Meta's library	B	4: antag: cult				
-not-translated s245		tgui/.../LibraryConsole/screens/Forbidden.tsx	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			LibraryConsole/screens/Forbidden.tsx; godot/scripts/Shared/Tgui/Interfaces/LibraryConsole	B8
 not-translated s245		the 3D models	C	models: required-models.md (library scanner)				
 not-translated s240		cult/runes.dm, cult/cult_items.dm, cult/cult_structure_pylon.dm	B	4: antag: cult				
 not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
@@ -920,7 +911,6 @@ not-translated s247		tcgsetup.dm:154-185	C	rules 10.7: no vars list
 not-translated s247		holodeck/items.dm:135, slotmachine.dm, roulette_machine.dm	C	DV12: emissives				
 not-translated s247		the client	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			holodeck, arcade, slots, roulette; client	B9
 not-translated s247		the 3D models	C	models: required-models.md (recreation)				
-not-translated s249		tgui/.../ExodroneConsole.tsx	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ExodroneConsole.tsx; godot/scripts/Shared/Tgui/Interfaces/ExodroneConsole	B8
 not-translated s249		the 3D models	C	models: required-models.md (exploration drone)				
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
 not-translated s250		types/air_space.dm, types/rift.dm:71	C	DV12: emissives				

@@ -55,9 +55,9 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B3 | tg's stat panel: the Status, MC, Tickets, SDQL2 and spell tabs | 19 | 6 | **done**, section 7 |
 | B4 | Verbs: the object verbs, the Pull verb, the round-end report verbs and window | 19 | 5 | **done**, section 7 |
 | B5 | tg's keybinding datums and the preferences still read as defaults | 12 | 5 | **done**, section 7 |
-| B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 | |
+| B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 || **done**, section 7 |
 | B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | |
-| B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 | |
+| B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 || **done**, section 7 |
 | B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | |
@@ -550,6 +550,8 @@ lobby music and the message of the day (B9, B6), the game preferences window (se
 
 **B6, the chat (DV1325-DV1327).** tg's word filter whole: `config/word_filter.toml` (shipped as tg's), the IC, OOC and PDA filters with their reasons, `is_ic_filtered`, `is_soft_ic_filtered`, `is_ooc_filtered` and the PDA filters at their call sites (say, emote, OOC, the dead chat, the PDA messenger, the signboards, the newscaster, the AI law modules), and the message of the day in the lobby and by the MOTD verb. The speech procs read each player's own preferences (`safe_read_pref`, `get_chat_toggles`, the typing indicator's); an inert toggle preference reads its default (DV161 narrowed). OOC skips a receiver who ignores the sender, with tg's Ignore and Unignore verbs. The chat window gets tg's page settings (add, rename, reorder, mute, types, remove), the saved log (pages and 1000 lines, tg's reconnected line) and the HTML export, the lines' tooltips and the linkified web addresses (opened in the browser, never sent to the server); the login's chat panel markers are closed (the client's chat window stands for tg's browser panel). DV1325 (a filter without word-bound words keeps tg's groups), DV1326 (the soft filter's log), DV1327 (the chat window's own look; the ping and connection notices elsewhere). Left: tg's command bar and the Now Playing widget (not-translated section 72), the highlight sound and the stat panel's text settings. Tests: core `ChatFilterTests`, `ConfigurationTests`; server `ChatFilterGameplayTests` (seeds 19110-19112), `ChatLogTests`, `ChatStylesTests`.
 
+**B8, the tgui kit's leftovers (DV1335, DV1336).** NumberInput drags by its step and stepPixelSize past tgui-core's threshold and sends on release (DV1335: tickWhileDragging's mid-drag sends are left out, a data update rebuilds the field); the loading screens' toolbox, the greyscale menu's cog and the Spectre-Meter's ghosts spin (a progress bar draws its children); Font Awesome's regular face draws the outline "-o" icons and tg's icon font drawings the "tg-" icons (the icon converter copies both, with their attributions); a node's fontFamily carries to its children (the forbidden lore's copperplate, the Spectre-Meter's Comic Sans, the Exodrone's monospace and its Nanotrasen logo); Pet Day's pet designer whole (`pet_designer.dm`, the PetBuilder window, the pet in its carrier at the join; DV1336: the carriers' pictures are their GAGS icon). Closed as stale: the markdown viewer and section 77's row of undrawn machine windows. Left: tgui-core's fuzzy search (its source is not in the snapshot; the operating computer, the ore silo and the atmos handbook keep a substring search) and the greyscale menu's spinning file button. Tests: server `TguiKitLeftoversTests`, `NtosDeviceAppsWindowsTests`; core `PetDesignerTests` (seed 19140).
+
 ## Progress
 
-Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6.
+Planned 2026-12-09: B1 to B26. Done: B1, B2, B3, B4, B5, B6, B8.

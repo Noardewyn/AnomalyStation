@@ -14,6 +14,24 @@ namespace Anomaly.Client.Hud.Tgui;
 public static class FontAwesomeFont
 {
     private static Dictionary<string, string> _names;
+
+    /// <summary>Font Awesome's regular face (tgui's outline "-o" icons), or null when it is not there; its glyphs share the solid face's code points.</summary>
+    public static Font Regular { get; private set; }
+
+    /// <summary>A tg icon font drawing ("tg-air-tank": fonts/tgfont/air-tank.svg) as a texture <paramref name="pixels"/> high, or null.</summary>
+    public static Texture2D TgIcon(string name, int pixels)
+    {
+        string path = Path.Combine(IconPaths.Root, "fonts", "tgfont", name["tg-".Length..] + ".svg");
+        if (!File.Exists(path))
+            return null;
+        var image = new Image();
+        string svg = File.ReadAllText(path);
+        if (image.LoadSvgFromString(svg, 1f) != Error.Ok || image.GetHeight() <= 0)
+            return null;
+        if (image.LoadSvgFromString(svg, pixels / (float)image.GetHeight()) != Error.Ok)
+            return null;
+        return ImageTexture.CreateFromImage(image);
+    }
     private static bool _tried;
 
     /// <summary>The character of a Font Awesome icon name, or null (unknown, or the font is not there).</summary>
@@ -47,6 +65,9 @@ public static class FontAwesomeFont
             fallbacks.Add(face);
             main.Fallbacks = fallbacks;
             _names = FontAwesomeNames.Parse(File.ReadAllText(css));
+            string regular = Path.Combine(root, "fa-regular-400.ttf");
+            if (File.Exists(regular)) // the outline icons' face: its own font, the default font behind it for the text beside the icon
+                Regular = new FontFile { Data = File.ReadAllBytes(regular), Antialiasing = TextServer.FontAntialiasing.Gray, Fallbacks = new Godot.Collections.Array<Font> { main } };
         }
         catch (Exception e)
         {

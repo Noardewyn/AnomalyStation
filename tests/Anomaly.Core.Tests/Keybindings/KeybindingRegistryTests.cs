@@ -176,4 +176,27 @@ public class KeybindingRegistryTests
         });
         r.Step();
     }
+
+    [Fact]
+    public void A_new_player_gets_no_conflict_for_a_keybinding_without_default_keys()
+    {
+        var r = new AudioRoom(5, 5, seed: 19142);
+        var chat = new Anomaly.Core.Tests.M7.BalloonChat();
+        PresentationSinks.Of(r.World).Messages = chat;
+        var bob = r.Join(2, 2, "Bob");
+        r.In(() =>
+        {
+            // a new player's bindings are tg's default_hotkeys, which leave out the bindings with no default keys
+            datum_preferences prefs = bob.client.prefs;
+            prefs.key_bindings = Dm.list();
+            foreach (object name in Dm.each(GLOB.default_hotkeys))
+                prefs.key_bindings[name] = (GLOB.default_hotkeys[name] as DmList).Copy();
+            Assert.False(Dm.@in("stop_interactions", prefs.key_bindings));
+            prefs.check_keybindings();
+            Assert.True(Dm.@in("stop_interactions", prefs.key_bindings));
+            Assert.Equal(0, Dm.length(prefs.key_bindings["stop_interactions"])); // DV1337: added unbound
+        });
+        r.Step(10 * Second); // past announce_conflict's 5 seconds
+        Assert.DoesNotContain(chat.Html, h => h.Contains("Keybinding Conflict", StringComparison.Ordinal));
+    }
 }

@@ -10,6 +10,13 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - The gateway control console's window shows its destination: the tiles round the far gateway, seen from above, even on another level.
+- tgui windows: number fields drag up and down by their steps, loading icons spin, and outline and tg's own icons draw as in tg.
+- tgui windows take tg's fonts: the forbidden lore's cult font, the Spectre-Meter's Comic Sans, the Exodrone's monospace and its Nanotrasen logo.
+- Pet Day: the lobby button opens tg's pet designer, and you start the round holding your named pet in its carrier.
+- The message of the day shows in the lobby and with the MOTD verb, and tg's word filter (config/word_filter.toml) blocks filtered words in chat.
+- The Ignore and Unignore verbs hide a player's OOC, and the chat, runechat and typing indicator follow each player's own preferences.
+- Chat tabs can be added, renamed, reordered, muted and filtered (the cog), the chat log is kept between sessions and can be saved as HTML.
+- Chat lines show tg's hover tooltips (a voice's hint), and web addresses in OOC and similar messages are links that open in the browser.
 - The map vote: when the shuttle leaves, players vote for the next round's station in the vote window; tallies carry over between rounds.
 - Loadout: the Character Setup's Loadout page picks hats, glasses, pocket items and more to wear over your job's clothes; also height and PDA prefs.
 - Rounds keep things for the next: piggy bank money, framed photos, trophies, bottled messages, engravings, chem recipes and your scars.
@@ -35,10 +42,6 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Window buttons that tg puts on the right or in the middle, such as a panel's close cross or its Done button, now sit there.
 - The dev console's teleport no longer reports a jump to a secret level, such as the museum, that only an admin may make: it says why.
-- The message of the day shows in the lobby and with the MOTD verb, and tg's word filter (config/word_filter.toml) blocks filtered words in chat.
-- The Ignore and Unignore verbs hide a player's OOC, and the chat, runechat and typing indicator follow each player's own preferences.
-- Chat tabs can be added, renamed, reordered, muted and filtered (the cog), the chat log is kept between sessions and can be saved as HTML.
-- Chat lines show tg's hover tooltips (a voice's hint), and web addresses in OOC and similar messages are links that open in the browser.
 
 ## [1.24.0-pre-alpha] - 2026-12-09
 

@@ -3,7 +3,7 @@ using Anomaly.Protocol;
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/NtosSpectreMeter.jsx (gaps S4c, D327): the Spectre-Meter,
-// its automatic or manual scan and the spookiness bar (the ghost icons do not spin here). Engine-free.
+// its automatic or manual scan and the spookiness bar. Engine-free.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class NtosSpectreMeter
@@ -48,7 +48,9 @@ public static class NtosSpectreMeter
                 Value = spook,
                 MaxValue = 100,
                 Ranges = SpookRanges,
-                Text = " Spookiness: " + TguiFormat.JsNumber(spook) + "% ",
-            }));
+            }.With( // tg: NtosSpectreMeter.jsx:48
+                new UiNode(UiKind.Icon) { Key = "ghost1", Icon = "ghost", Spin = true },
+                new UiNode(UiKind.Box) { Key = "spookiness", FontFamily = "Comic Sans MS", Text = " Spookiness: " + TguiFormat.JsNumber(spook) + "% " },
+                new UiNode(UiKind.Icon) { Key = "ghost2", Icon = "ghost", Spin = true })));
     }
 }

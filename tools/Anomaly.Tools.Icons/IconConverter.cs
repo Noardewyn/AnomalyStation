@@ -34,7 +34,9 @@ public static class IconConverter
             + "\nFonts: copied unchanged to fonts/ from tgstation interface/fonts (the map's maptext fonts: Grand9K Pixel, Pixellari, TinyUnicode,\n"
             + "Spess Font, VCR OSD Mono; their licences are in fonts/license.txt). The client draws HUD maptext with them.\n"
             + "\nFont Awesome: copied unchanged to fonts/font-awesome/ from tgstation html/font-awesome (Font Awesome Free 6.7.2 by Fonticons, Inc.:\n"
-            + "fonts SIL OFL 1.1, icons CC BY 4.0, code MIT; https://fontawesome.com/license/free). tgui's icons; the client draws them with it.\n";
+            + "fonts SIL OFL 1.1, icons CC BY 4.0, code MIT; https://fontawesome.com/license/free). tgui's icons; the client draws them with it.\n"
+            + "\ntg's icon font: its drawings copied unchanged to fonts/tgfont/ from tgstation tgui/packages/tgfont/icons, with its\n"
+            + "ATTRIBUTIONS.md (some drawings are from the Noun Project, CC BY 3.0). tgui's \"tg-\" icons; the client draws them.\n";
         // tools/Anomaly.Tools.Sounds appends its own paragraph to this file (M4b): keep it.
         string sourcePath = Path.Combine(options.OutputDirectory, "SOURCE.txt");
         if (File.Exists(sourcePath))
@@ -54,13 +56,22 @@ public static class IconConverter
                 WriteIfChanged(Path.Combine(options.OutputDirectory, "fonts", Path.GetFileName(font)), File.ReadAllBytes(font));
         }
 
-        // M9 slice C: tgui's icon font (tg's html/font-awesome: the solid face and the stylesheet naming its icons), read by
-        // godot/scripts/Hud/Tgui/FontAwesomeFont.cs from fonts/font-awesome/.
+        // M9 slice C: tgui's icon font (tg's html/font-awesome: the solid face, the regular face of the outline "-o" icons and the
+        // stylesheet naming its icons), read by godot/scripts/Hud/Tgui/FontAwesomeFont.cs from fonts/font-awesome/.
         string awesomeRoot = Path.Combine(options.TgRoot, "html", "font-awesome");
-        foreach (string file in new[] { Path.Combine("webfonts", "fa-solid-900.ttf"), Path.Combine("css", "all.min.css") })
+        foreach (string file in new[] { Path.Combine("webfonts", "fa-solid-900.ttf"), Path.Combine("webfonts", "fa-regular-400.ttf"), Path.Combine("css", "all.min.css") })
         {
             if (File.Exists(Path.Combine(awesomeRoot, file)))
                 WriteIfChanged(Path.Combine(options.OutputDirectory, "fonts", "font-awesome", Path.GetFileName(file)), File.ReadAllBytes(Path.Combine(awesomeRoot, file)));
+        }
+
+        // tg's own icon font (tgui/packages/tgfont, the "tg-" icons, built from these drawings by svgtofont): the drawings, copied
+        // unchanged to fonts/tgfont/ and drawn by the tgui kit's Icon
+        string tgfontRoot = Path.Combine(options.TgRoot, "tgui", "packages", "tgfont", "icons");
+        if (Directory.Exists(tgfontRoot))
+        {
+            foreach (string svg in Directory.GetFiles(tgfontRoot, "*.svg").Append(Path.Combine(tgfontRoot, "ATTRIBUTIONS.md")).Where(File.Exists))
+                WriteIfChanged(Path.Combine(options.OutputDirectory, "fonts", "tgfont", Path.GetFileName(svg)), File.ReadAllBytes(svg));
         }
 
         // M8z slice B (D236): the strip menu's slot pictures (tg's asset/simple/inventory, code/modules/asset_cache/assets/inventory.dm) are

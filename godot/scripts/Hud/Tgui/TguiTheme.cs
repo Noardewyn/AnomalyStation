@@ -208,17 +208,18 @@ public static class TguiTheme
 
     /// <summary>
     /// tgui's icon: Font Awesome's glyph of the name (<see cref="FontAwesomeFont"/>, drawn by the default font's fallback). tgui's outline
-    /// names ("-o": Font Awesome's regular face, which the client does not load) keep their outline symbol where there is one (an empty
-    /// checkbox must not look ticked), else take the solid glyph of the name without "-o" (NtOS's minimize and close). tg's own icon font
-    /// ("tg-") and a missing Font Awesome fall back to a symbol.
+    /// names ("-o") are the regular face's glyph of the name without "-o", drawn in that face (<see cref="IconFace"/>); without the regular
+    /// face they keep their outline symbol where there is one (an empty checkbox must not look ticked), else take the solid glyph. tg's own
+    /// icon font ("tg-": the kit's Icon draws its drawing) and a missing Font Awesome fall back to a symbol.
     /// </summary>
-    // shortcut: "-o" icons are drawn solid; load fa-regular-400.ttf as a face of its own when an outline look matters.
     public static string Glyph(string name)
     {
         if (string.IsNullOrEmpty(name))
             return "";
         if (name.StartsWith("tg-", StringComparison.Ordinal))
             return Symbol(name);
+        if (Outline(name))
+            return FontAwesomeFont.Glyph(name[..^2]);
         if (name.EndsWith("-o", StringComparison.Ordinal))
         {
             string symbol = Symbol(name);
@@ -228,6 +229,16 @@ public static class TguiTheme
     }
 
     private const string NoSymbol = "•";
+
+    // tgui-core's Icon: a name ending in "-o" is the regular (outline) face's icon of the name without it
+    private static bool Outline(string name) => name != null && name.EndsWith("-o", StringComparison.Ordinal) && FontAwesomeFont.Regular != null && FontAwesomeFont.Glyph(name[..^2]) != null;
+
+    /// <summary>Draws <paramref name="control"/>'s text in Font Awesome's regular face when its icon is an outline one (its other text falls back to the default font).</summary>
+    public static void IconFace(Control control, string icon)
+    {
+        if (Outline(icon))
+            control.AddThemeFontOverride("font", FontAwesomeFont.Regular);
+    }
 
     // The symbols that stood in for tgui's icons before Font Awesome.
     private static string Symbol(string name) => name switch

@@ -107,9 +107,9 @@ public static class PowerMonitor
         FillColor = fill,
     };
 
-    // tg: common/LoadingScreen.tsx:25  (the toolbox does not spin here)
+    // tg: common/LoadingScreen.tsx:25
     private static UiNode LoadingScreen() => new UiNode(UiKind.Stack) { Key = "loading", Align = "center", Fill = true, Justify = "center", Vertical = true }.With(
-        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Color = "blue", Icon = "toolbox", Size = 4 }),
+        new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Icon) { Color = "blue", Icon = "toolbox", Size = 4, Spin = true }),
         new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = "Please wait..." }));
 
     // tg: PowerMonitor.tsx:149

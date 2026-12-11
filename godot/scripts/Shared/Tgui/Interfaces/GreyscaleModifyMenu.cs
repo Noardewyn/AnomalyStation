@@ -6,8 +6,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/GreyscaleModifyMenu.tsx (the GAGS colour menu: a
 // canister's recolour, a vending machine's colourable product). DV686: the preview is the GAGS icon the server names
 // (sprites.finished, "gags:<type>|<colours>") in its icon state (sprites.finished_icon_state), drawn by the kit's icon box; it shows the
-// sprite's south view (the kit's icons have no direction), and the full preview's steps are never sent. The loading cog is a plain
-// cog (the kit does not spin icons). Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
+// sprite's south view (the kit's icons have no direction), and the full preview's steps are never sent. Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class GreyscaleModifyMenu
 {
@@ -73,7 +72,7 @@ public static class GreyscaleModifyMenu
                         OnClick = () => c.Act("toggle_full_preview"),
                     })),
             PreviewDisplay(c),
-            data.Truthy("refreshing") ? new UiNode(UiKind.Box) { Key = "loading", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Key = "cog", Icon = "cog", Size = 5 }) : null);
+            data.Truthy("refreshing") ? new UiNode(UiKind.Box) { Key = "loading", TextAlign = "center" }.With(new UiNode(UiKind.Icon) { Key = "cog", Icon = "cog", Size = 5, Spin = true }) : null);
         // tg: GreyscaleModifyMenu.tsx:297  <Window title="Color Configuration" width={325} height={800}>
         return c.Window(325, 800, "Color Configuration", content);
     }

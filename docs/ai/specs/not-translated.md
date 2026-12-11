@@ -469,7 +469,6 @@ networks nobody uses; the engineers lay the cable (tg's map, the port keeps it; 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | the panels of plasma glass, titanium glass and plastitanium glass (`solar.dm:310`, tiers 2 to 4) | their 3D look: the art covers the ordinary glass panel, so these show its model (their sprite states, `solar_panel_plasmaglass` and the others, are in the overlays) | a panel built with alloy glass | art (models) | `godot/assets/models/models.json` |
-| tgui-core's `NumberInput` dragging (`step`, `stepPixelSize`, `tickWhileDragging`) in SolarControl's azimuth and rate fields | the kit's number field is typed, committed on Enter or when it loses the focus; its `unit`, `width` and `format` props are drawn | the solar control window | after the core version (kit) | `godot/scripts/Hud/Tgui/TguiRender.cs` |
 
 ## 29. Radiation left for later (M7 radiation slice, D163)
 
@@ -700,7 +699,6 @@ sort, the supply and demand bars, the two history lines and the channel boxes. L
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/game/machinery/computer/_computer.dm:84` | `update_overlays`: `emissive_appearance(icon, icon_screen, src)`, the screen's glow on the emissive plane (`Dm.Deferred`, DV12; the client lights the screen with the console's light) | every powered computer | D24 (emissives) | `game/machinery/computer/_computer.cs` |
-| `tgui/packages/tgui/interfaces/common/LoadingScreen.tsx:25` | the client's `LoadingScreen` toolbox does not spin (tgui's `Icon spin`; the kit has no animated icon) | a console with an empty history (not yet recorded, or no network) | with the animated icons of the kit | `godot/scripts/Shared/Tgui/Interfaces/PowerMonitor.cs` |
 
 ## 45. Aimed shots left for later (M7x slice A, D177)
 
@@ -1033,7 +1031,6 @@ status eye (`tgui/layouts/TitleBar.tsx`). Left out:
 |---|---|---|---|---|
 | `tgui-panel/settings` (the highlights' sound: `playSound`, `soundFile`, `soundVolume`; the stat panel's font size and link) | tg's highlight sound and stat panel text settings; the font, size, line height and theme follow DV1327 | the settings | after M9 | `godot/scripts/Hud/ChatWindow.cs` |
 | `tgui-panel/verbs/CommandBar.tsx`, `audio` (Now Playing) | tg's command bar (a verb typed with its arguments, with suggestions) and the music widget (the internet sound's title, its stop and volume); the stat panel's verb tabs run the verbs, and the ping and the connection notices are the stats corner's chip and the connect screen (DV1327) | the panel | after the campaign | `godot/scripts/Hud/ChatWindow.cs` |
-| tgui-core `Icon` (outline names, `-o`: Font Awesome's regular face; tg's `tg-` icon font) | the client loads the solid face only: those icons keep the symbols that stood in for them | a tgui window's icon | after M9 | `godot/scripts/Hud/Tgui/TguiTheme.cs` |
 
 ## 73. Radio, telecomms and the announcements (M9 slice D, D260)
 
@@ -1102,7 +1099,6 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
 | sprite accessories (hair, facial hair, underwear, socks), species worn offsets, bodypart overlays and textures, eye colours, colour matrices (the markings, the digitigrade clothing and underwear and the lizard's and felinid's parts came with gaps SP1, section 223) | 61 | M10+ (the character setup and the 3D pass, C2) | `_species.cs`, `human_update_icons.cs`, `head_hair_and_lips.cs`, `dummy.cs` |
-| tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel (the key-combo input is live since interface B5); the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
 | client preferences, key bindings, the savefile, the lobby music, the changelog notice | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
 | what is left of the client preferences, key bindings, the savefile, the lobby music, the changelog notice and the message of the day: the lobby music (interface B9); the game preferences window that would set the preferences (section 79) and the tgui inputs' size, button order, lock and scale preferences (`tgui_input_large`, `tgui_input_swapped`, `tgui_lock`, `ui_scale`: their defaults, DV161). The preferences and the savefile, the key bindings (loaded, checked and sanitized; tg's keybinding datums, section 364) and the changelog notice are live (interface B5), the message of the day too (interface B6) | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
 | verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, spray bottle and chamber verbs): the stat panel lists a mob's own command verbs since silicons SI4 (SSverbs, the Commands window); an object's verbs (`set src in view`) and a verb's arguments (the `VERB_ARG` registrations) are not there | 17 | M10 / M10+ | `living.cs`, `client_procs.cs`, the items' files |
@@ -1648,7 +1644,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/paperwork/stamps.dm:22` | `get_writing_implement_details`: the stamp's sheet class is the icon state; the PaperSheet window draws it from bureaucracy.dmi's `paper_<state>` impression, not tg's large stamp PNGs (DV44, DV300 proposed) | stamping a paper | DV300 | `modules/paperwork/stamps.cs` |
-| `tgui/.../MarkdownViewer.tsx` | the book's window draws its markdown as source text (the kit has no html node) | reading a book | the kit | `godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs` |
 
 ## 114. Gaps J5: the job gear of medical, science and engineering (D298)
 
@@ -2901,7 +2896,6 @@ reboot.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `negative_traits.dm:477`, `station.dm:29` | the nebulas' parallax layer and its green starlight (`SSparallax`) | the nebula traits | the 3D space view (no parallax) | `negative_traits.cs` |
-| `neutral_traits.dm:558`, `:566`, `basic/pets/pet_designer.dm` | the pet day's customization window and pets (`/datum/pet_customization` is inert): the trait waits out of the pool | a round with the trait | the pet designer | `neutral_traits.cs` |
 | `job_traits.dm:180` | `GLOB.triple_ai_controller`: the AI triumvirate's admin verb (`admin/verbs/ai_triumvirate.dm`) is not ported, so the human AI keeps one position | the human AI trait | the admin tools | `job_traits.cs` |
 ## 186. The round end's commendations and credits (gaps R5, D327)
 
@@ -4145,7 +4139,6 @@ news post without a news network says so and goes on into it; the check-out's pe
 | `lib_machines.dm:584` | the forbidden lore's cult dagger (`/obj/item/melee/cultblade/dagger`) is inert | an emagged console's lore | the cult (antagonists, D333) | (generated) |
 | Meta's library | the cult's archives in the library (`structures/destructible/cult/item_dispenser/archives/library`) are inert | always | the cult (antagonists, D333) | (generated) |
 | `tgui/.../DSMBook.tsx`, `IDCBook.tsx` | a blank page's DeForest logo (an SVG mask in tg's stylesheet) is its name in text | an empty page | the kit | `godot/scripts/Shared/Tgui/Interfaces/PaginatedBook.cs` |
-| `tgui/.../LibraryConsole/screens/Forbidden.tsx` | the forbidden lore's cult font (tg's `LibraryComputer__CultText` styles) is red text | an emagged console | the kit | `godot/scripts/Shared/Tgui/Interfaces/LibraryConsole.cs` |
 | the 3D models | the scanner's open panel (`bigscanner2`) has no hatch on its model; the visitor and admin consoles share the old computer's model | always | the models | `godot/assets/models/models.json` |
 
 ## 240. Lavaland's ruins and the ash walkers (gaps LV6, D339, D353, D355)
@@ -4270,7 +4263,6 @@ window updates on the next tick; the dish's `on_set_panel_open` does not call it
 which since tg's deconstruction refactor no longer deletes it (`obj_defense.dm:183`): the explosion and sparks go off where the drone is
 (nowhere at a site) and the drone flies on. Left:
 | `manager.dm:80`, `control_console.dm:180` | `/datum/asset/simple/adventure` stays inert: `ui_assets` sends nothing (DV44); the client draws tg's pictures from its own copy | the consoles' windows | (the client) | `modules/explorer_drone/manager.cs`, `control_console.cs` |
-| `tgui/.../ExodroneConsole.tsx` | the lost signal's Nanotrasen logo (tgui-core's SVG) is a warning icon; the adventure screen's monospace font is the kit's | a lost drone, an adventure | the kit | `godot/scripts/Shared/Tgui/Interfaces/ExodroneConsole.cs` |
 | the 3D models | the drone, the fuel pellets and the loot are tg's sprites (`required-models.md`) | always | the models | `godot/assets/models/models.json` |
 
 ## 253. The veteran advisor, the human AI and the deployable turrets (gaps JB1, D339)

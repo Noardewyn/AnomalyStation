@@ -73,7 +73,7 @@ public static class TguiRender
             UiKind.Modal => Modal(node, env),
             UiKind.Dimmer => Dimmer(node, env),
             UiKind.Icon => Icon(node),
-            UiKind.ProgressBar => ProgressBar(node),
+            UiKind.ProgressBar => ProgressBar(node, env),
             UiKind.RoundGauge => new TguiRoundGauge { Node = node },
             UiKind.Knob => new TguiKnob { Node = node },
             UiKind.Slider => new TguiSlider { Node = node },
@@ -100,6 +100,8 @@ public static class TguiRender
         ApplySize(built, node);
         if (node.OnDragStart != null || node.OnDrop != null)
             DragAndDrop(built, node);
+        if (node.FontFamily != null) // CSS font-family: the node's text and its children's, as a theme's default font carries down the tree
+            built.Theme = new Theme { DefaultFont = Family(node.FontFamily) };
         return built;
     }
 
@@ -676,6 +678,7 @@ public static class TguiRender
     private static Control Tab(UiNode node, TguiRenderEnv env)
     {
         var button = new Button { Text = node.Children.Count > 0 ? "" : Label(node.Icon, node.Text), Alignment = HorizontalAlignment.Left, FocusMode = Control.FocusModeEnum.None };
+        TguiTheme.IconFace(button, node.Icon);
         // M5 slice 8: a tab with its own content (PersonalCrafting's category and material tabs) draws it inside the tab
         if (node.Children.Count > 0)
         {
@@ -759,6 +762,7 @@ public static class TguiRender
             ClipText = UiSize.Of(node.Width) is UiSize { Pixels: > 0 }, // a sized button cuts its text (tgui's overflow hidden); others fit it
             Alignment = node.TextAlign switch { "center" => HorizontalAlignment.Center, "right" => HorizontalAlignment.Right, _ => node.Fluid ? HorizontalAlignment.Left : HorizontalAlignment.Center },
         };
+        TguiTheme.IconFace(button, icon);
         // tgui-core's Button.Checkbox is a button whose icon is the square and whose selected is its checked.
         bool selected = node.Selected || node.Checkbox == true;
         Color[] gradient = node.Disabled ? null : TguiTheme.LinearGradient(node.Background); // drawn behind a clear box (gaps package G4)
@@ -822,6 +826,7 @@ public static class TguiRender
         {
             button.Text = "";
             Label glyph = Text(TguiTheme.Glyph(icon), node.Color, false, FontPx(node.FontSize), "center");
+            TguiTheme.IconFace(glyph, icon);
             glyph.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
             button.AddChild(glyph);
         }
@@ -1084,7 +1089,17 @@ public static class TguiRender
 
     private static Control Icon(UiNode node)
     {
-        Label label = Text(TguiTheme.Glyph(node.Icon), node.Color, false, (int)Math.Round(FontSize * Math.Max(1, node.Size) * 1.2), "center");
+        int pixels = (int)Math.Round(FontSize * Math.Max(1, node.Size) * 1.2);
+        if (node.Icon != null && node.Icon.StartsWith("tg-", StringComparison.Ordinal) && FontAwesomeFont.TgIcon(node.Icon, pixels) is Texture2D drawing)
+        {
+            // tg's icon font: its drawing, tinted by the icon's colour
+            var picture = new TextureRect { Texture = drawing, StretchMode = TextureRect.StretchModeEnum.KeepCentered, MouseFilter = Control.MouseFilterEnum.Pass };
+            if (TguiTheme.Named(node.Color) is Color tint)
+                picture.Modulate = tint;
+            return picture;
+        }
+        Label label = Text(TguiTheme.Glyph(node.Icon), node.Color, false, pixels, "center");
+        TguiTheme.IconFace(label, node.Icon);
         label.MouseFilter = Control.MouseFilterEnum.Pass;
         if (node.OnClick != null) // the bot window's settings and toggles are bare icons (SimpleBot.tsx)
         {
@@ -1196,7 +1211,7 @@ public static class TguiRender
         return stack;
     }
 
-    private static Control ProgressBar(UiNode node)
+    private static Control ProgressBar(UiNode node, TguiRenderEnv env)
     {
         // tgui-core's ProgressBar: the fill is the value scaled to its range; the colour is the first range that holds the value (from
         // inclusive, to exclusive: inRange) unless given; without children the bar says its percentage.
@@ -1217,6 +1232,16 @@ public static class TguiRender
         bar.AddThemeStyleboxOverride("fill", Flat(fill, 2));
         bar.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         double scaled = (node.Value - node.MinValue) / Math.Max(1e-9, node.MaxValue - node.MinValue);
+        if (node.Children.Count > 0)
+        {
+            // its children in the middle of the bar (the Spectre-Meter's spinning ghosts around its text)
+            var inside = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
+            inside.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+            foreach (UiNode child in node.Children)
+                inside.AddChild(Build(child, env, true));
+            bar.AddChild(inside);
+            return bar;
+        }
         Label says = Text(node.Text ?? TguiFormat.ToFixed(scaled * 100) + "%", null, false, FontPx(node.FontSize), "center");
         says.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         says.HorizontalAlignment = HorizontalAlignment.Center;
@@ -1263,7 +1288,9 @@ public static class TguiRender
         {
             var row = new HBoxContainer();
             row.AddThemeConstantOverride("separation", 4);
-            row.AddChild(Text(TguiTheme.Glyph(node.Icon), "label", false, FontSize, null));
+            Label glyph = Text(TguiTheme.Glyph(node.Icon), "label", false, FontSize, null);
+            TguiTheme.IconFace(glyph, node.Icon);
+            row.AddChild(glyph);
             field.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             row.AddChild(field);
             return row;
@@ -1433,6 +1460,7 @@ public static class TguiRender
     private static Control IconDropdown(UiNode node)
     {
         var button = new MenuButton { Text = TguiTheme.Glyph(node.Icon), FocusMode = Control.FocusModeEnum.None, Disabled = node.Disabled, TooltipText = node.Tooltip ?? "", Flat = false };
+        TguiTheme.IconFace(button, node.Icon);
         DropdownLook(button, node, 4);
         IReadOnlyList<string> options = node.Options ?? Array.Empty<string>();
         PopupMenu menu = button.GetPopup();
@@ -1446,6 +1474,48 @@ public static class TguiRender
         button.CustomMinimumSize = new Vector2(20, 20);
         button.AddThemeFontSizeOverride("font_size", FontSize);
         return button;
+    }
+
+    // tgui-core's NumberInput drag: a press moved up or down past the drag threshold changes the value a step per StepPixelSize pixels
+    // (clamped to its range) and sends it on release, as the kit's Slider and Knob do (DEVIATION(DV1335): tickWhileDragging's sends while
+    // dragging are left out, a data update rebuilds the field); a press without a drag edits the text
+    private static void DragToStep(LineEdit field, UiNode node)
+    {
+        float? origin = null;
+        double start = 0, value = 0;
+        bool dragging = false;
+        field.GuiInput += e =>
+        {
+            switch (e)
+            {
+                case InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } press:
+                    origin = press.Position.Y;
+                    start = value = node.Value;
+                    dragging = false;
+                    break;
+                case InputEventMouseButton { ButtonIndex: MouseButton.Left }:
+                    if (dragging)
+                    {
+                        field.AcceptEvent();
+                        if (value != node.Value)
+                            node.OnChange?.Invoke(value);
+                    }
+                    origin = null;
+                    dragging = false;
+                    break;
+                case InputEventMouseMotion motion when origin is float y:
+                    double next = TguiFormat.DraggedValue(node, start, y - motion.Position.Y, ref dragging);
+                    if (!dragging)
+                        break;
+                    field.AcceptEvent();
+                    if (next != value)
+                    {
+                        value = next;
+                        field.Text = node.Format?.Invoke(value) ?? TguiFormat.JsNumber(value);
+                    }
+                    break;
+            }
+        };
     }
 
     private static Control NumberInput(UiNode node, TguiRenderEnv env)
@@ -1495,6 +1565,8 @@ public static class TguiRender
             };
             field.TextSubmitted += _ => node.OnEnter?.Invoke();
         }
+        if (!node.Disabled)
+            DragToStep(field, node);
         env.Fields[key] = field;
         if (!string.IsNullOrEmpty(node.Unit))
         {
@@ -1510,6 +1582,22 @@ public static class TguiRender
     }
 
     // ---- helpers ----
+
+    private static readonly Dictionary<string, Font> Families = new(StringComparer.OrdinalIgnoreCase);
+
+    // a CSS font list as the browser of BYOND's tgui reads it: the first installed of its fonts, the generic names as Godot's, the default font behind
+    private static Font Family(string css)
+    {
+        if (Families.TryGetValue(css, out Font font))
+            return font;
+        string[] names = css.Split(',').Select(n => n.Trim().Trim('"', '\'')).Select(n => n.ToLowerInvariant() switch
+        {
+            "copperplate" => "Copperplate Gothic Light", // the Windows face of the name
+            _ => n,
+        }).ToArray();
+        font = Families[css] = new SystemFont { FontNames = names, Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont } };
+        return font;
+    }
 
     public static Label Text(string text, string color, bool bold, int fontSize, string align)
     {

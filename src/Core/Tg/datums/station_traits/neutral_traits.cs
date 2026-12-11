@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps R2 (D327): the whole file: the neutral station traits, the birthday invitation and the party hats. Deferred leaves
-// (not-translated.md section 183): Ian's extra lives (the multiple lives component is not ported) and the pet day's pets (the pet
-// customization): SSstation keeps the traits whose whole effect waits out of the pool (DV432). The scryers' MODlink scryer came with
+// (not-translated.md section 183): Ian's extra lives (the multiple lives component is not ported):
+// SSstation keeps the traits whose whole effect waits out of the pool (DV432). The scryers' MODlink scryer came with
 // gaps MO1, the closet anomaly's links (the eigenstate controller) with gaps RG3. The var blocks are generated (D111).
 
 ///This station traits gives 5 bananium sheets to the clown (and every dead clown out there in deep space or lavaland).
@@ -582,21 +582,22 @@ public partial class datum_station_trait_pet_day : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:554
     public override async DmTask<object> on_lobby_button_click(mob_dead_new_player player = null)
     {
-        await DmTask.CompletedTask;
         client player_client = player.client;
         if (player_client == null)
             return null;
-        // GLOB.customized_pets[REF(player_client)] || new /datum/pet_customization(player_client), INVOKE_ASYNC(customization,
-        // TYPE_PROC_REF(/datum, ui_interact), player): the pet customization and its window are not ported (inert)
-        Dm.Deferred("code/datums/station_traits/neutral_traits.dm:558", "pet_day on_lobby_button_click: the pet customization window (not ported)");
+        var customization = GLOB.customized_pets[REF(player_client)] as datum_pet_customization;
+        if (customization == null)
+            customization = await Dm.new_async(typeof(datum_pet_customization), player_client) as datum_pet_customization;
+        Waiting.Detach(customization.ui_interact(player)); // INVOKE_ASYNC
         return null;
     }
 
     // tg: code/datums/station_traits/neutral_traits.dm:563  SIGNAL_HANDLER
     public virtual void on_job_after_spawn(datum source = null, datum_job job = null, mob_living spawned = null, client player_client = null)
     {
-        // GLOB.customized_pets[REF(player_client)] and INVOKE_ASYNC(customization, create_pet, spawned, player_client): the pet
-        // customization is not ported (inert), so nobody has customized a pet
-        Dm.Deferred("code/datums/station_traits/neutral_traits.dm:566", "pet_day on_job_after_spawn: the customized pet (the pet customization is not ported)");
+        var customization = GLOB.customized_pets[REF(player_client)] as datum_pet_customization;
+        if (customization == null)
+            return;
+        Waiting.Detach(customization.create_pet(spawned, player_client)); // INVOKE_ASYNC
     }
 }

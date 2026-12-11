@@ -38,6 +38,8 @@ internal sealed class AppearanceRig
             {
                 Human.client = Dm.@new<client_test_m1_client>();
                 Human.client.view = "15x15"; // tg's world.view, what a connected client has
+                Human.client.ckey = "appearancerig";
+                Human.client.prefs = Dm.@new<datum_preferences>(Human.client); // as client/New makes them: the runechat checks read them
                 Assert.True(Dm.eq(TRUE, Waiting.NoSleep(Human.create_mob_hud())));
             });
         }

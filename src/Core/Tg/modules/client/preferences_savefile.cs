@@ -151,11 +151,13 @@ public partial class datum_preferences : datum
             if (Dm.@in(kb.name, key_bindings))
                 continue; // key is unbound and or bound to something
 
-            bool addedbind = false;
+            DmList defaults = Dm.truthy(parent.hotkeys) ? kb.hotkey_keys : kb.classic_keys;
+            // DEVIATION(DV1337): a keybinding with no default keys (Cancel Interactions) has nothing to conflict with: it is added unbound
+            bool addedbind = Dm.length(defaults) == 0;
             DmList bound = Dm.list();
             key_bindings[kb.name] = bound;
 
-            foreach (object keytobind in Dm.each(Dm.truthy(parent.hotkeys) ? kb.hotkey_keys : kb.classic_keys))
+            foreach (object keytobind in Dm.each(defaults))
             {
                 if (Dm.eq(keytobind, UNBOUND_KEY))
                     addedbind = true;

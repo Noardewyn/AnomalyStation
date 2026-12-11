@@ -264,7 +264,7 @@ proc	/	can_hear_radio_tts	code/controllers/subsystem/tts.dm:668	hearer,radio_fre
 proc	/	can_pass_check_vars	code/__HELPERS/paths/path.dm:359		no	-	global
 proc	/	can_see	code/__HELPERS/atoms.dm:61	source,target,length	yes	full	global
 proc	/	capitalize	code/__HELPERS/text.dm:374	t	yes	full	global
-proc	/	censor_ic_filter_for_pdas	code/__HELPERS/chat_filter.dm:89	message	yes	partial	global
+proc	/	censor_ic_filter_for_pdas	code/__HELPERS/chat_filter.dm:89	message	yes	full	global
 proc	/	center_image	code/__HELPERS/icons.dm:1144	image_to_center,x_dimension,y_dimension	yes	full	global
 proc	/	change_command_name	code/__HELPERS/names.dm:81	name	yes	full	global
 proc	/	chatter	code/modules/chatter/chatter.dm:1	message,phomeme,speaker	yes	full	global
@@ -834,7 +834,7 @@ proc	/	give_guns	code/modules/spells/spell_types/right_and_wrong.dm:145	to_equip
 proc	/	give_madness	code/modules/spells/spell_types/madness_curse.dm:24	to_curse,message	yes	full	global
 proc	/	give_magic	code/modules/spells/spell_types/right_and_wrong.dm:170	to_equip	yes	full	global
 proc	/	goonchem_vortex	code/modules/reagents/chemistry/recipes.dm:228	T,setting_type,range	yes	full	global
-proc	/	grawlix	code/__HELPERS/text.dm:1246	text	no	-	global
+proc	/	grawlix	code/__HELPERS/text.dm:1246	text	yes	full	global
 proc	/	greatest_common_factor	code/__HELPERS/_lists.dm:625	values	yes	full	global
 proc	/	hallucination_pulse	code/__HELPERS/hallucinations.dm:112	center,radius,hallucination_duration,hallucination_max_duration,optional_messages	yes	full	global
 proc	/	has_blood_flag	code/modules/mob/living/blood.dm:601	blood_DNA,blood_flags	yes	full	global
@@ -939,19 +939,19 @@ proc	/	is_ctf_target	code/modules/capture_the_flag/ctf_game.dm:544	target	no	-	g
 proc	/	is_file_type	code/__HELPERS/files.dm:166	file,file_type	yes	full	global
 proc	/	is_file_type_in_list	code/__HELPERS/files.dm:149	file,file_types	yes	full	global
 proc	/	is_guest_key	code/__HELPERS/clients.dm:2	key	yes	full	global
-proc	/	is_ic_filtered	code/__HELPERS/chat_filter.dm:7	message	yes	partial	global
-proc	/	is_ic_filtered_for_pdas	code/__HELPERS/chat_filter.dm:66	message	yes	partial	global
+proc	/	is_ic_filtered	code/__HELPERS/chat_filter.dm:7	message	yes	full	global
+proc	/	is_ic_filtered_for_pdas	code/__HELPERS/chat_filter.dm:66	message	yes	full	global
 proc	/	is_in_sight	code/__HELPERS/spatial_info.dm:292	first_atom,second_atom	yes	full	global
 proc	/	is_infiltrator_docked_at_syndiebase	code/modules/antagonists/nukeop/datums/operative_team.dm:300		yes	full	global
 proc	/	is_matching_bait	code/game/objects/items.dm:2173	bait,identifier	yes	full	global
 proc	/	is_mononym	code/__HELPERS/names.dm:391	given_name	no	-	global
 proc	/	is_on_a_planet	code/__HELPERS/levels.dm:35	what	yes	full	global
-proc	/	is_ooc_filtered	code/__HELPERS/chat_filter.dm:31	message	no	-	global
+proc	/	is_ooc_filtered	code/__HELPERS/chat_filter.dm:31	message	yes	full	global
 proc	/	is_path_in_list	code/__HELPERS/_lists.dm:314	path_to_check,list_to_check,zebra	yes	full	global
 proc	/	is_safe_turf	code/datums/helper_datums/teleport.dm:174	random_location,extended_safety_checks,dense_atoms,no_teleport	yes	partial	global
-proc	/	is_soft_ic_filtered	code/__HELPERS/chat_filter.dm:19	message	yes	partial	global
-proc	/	is_soft_ic_filtered_for_pdas	code/__HELPERS/chat_filter.dm:78	message	yes	partial	global
-proc	/	is_soft_ooc_filtered	code/__HELPERS/chat_filter.dm:40	message	yes	partial	global
+proc	/	is_soft_ic_filtered	code/__HELPERS/chat_filter.dm:19	message	yes	full	global
+proc	/	is_soft_ic_filtered_for_pdas	code/__HELPERS/chat_filter.dm:78	message	yes	full	global
+proc	/	is_soft_ooc_filtered	code/__HELPERS/chat_filter.dm:40	message	yes	full	global
 proc	/	is_source_facing_target	code/__HELPERS/atoms.dm:147	source,target	yes	full	global
 proc	/	is_species	code/__HELPERS/mobs.dm:187	A,species_datum	yes	full	global
 proc	/	is_type_in_list	code/__HELPERS/_lists.dm:285	type_to_check,list_to_check,zebra,return_first_match	yes	full	global
@@ -1023,7 +1023,7 @@ proc	/	log_dsay	code/__HELPERS/logging/admin.dm:31	text,data	yes	full	global
 proc	/	log_dynamic	code/__HELPERS/logging/dynamic.dm:2	text,data	yes	full	global
 proc	/	log_econ	code/__HELPERS/logging/economy.dm:1	text,data	yes	full	global
 proc	/	log_emote	code/__HELPERS/logging/game.dm:6	text,data	yes	full	global
-proc	/	log_filter	code/__HELPERS/chat_filter.dm:97	scope,message,filter_result	no	-	global
+proc	/	log_filter	code/__HELPERS/chat_filter.dm:97	scope,message,filter_result	yes	full	global
 proc	/	log_filter_raw	code/__HELPERS/logging/debug.dm:11	text,data	yes	full	global
 proc	/	log_fish	code/__HELPERS/logging/fishing.dm:2	text,data	yes	full	global
 proc	/	log_game	code/__HELPERS/logging/game.dm:2	text,data	yes	full	global
@@ -1810,7 +1810,7 @@ proc	/datum/controller/global_vars	InitGlobalai_employers	code/__DEFINES/antagon
 proc	/datum/controller/global_vars	InitGlobalhuman_invader_antagonists	code/__DEFINES/antagonists.dm:338		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalnonoverlaying_gases	code/__DEFINES/atmospherics/atmos_helpers.dm:56		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalgutlunch_count	code/__DEFINES/basic_mobs.dm:41		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalcustomized_pets	code/__DEFINES/basic_mobs.dm:44		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalcustomized_pets	code/__DEFINES/basic_mobs.dm:44		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalblend_names	code/__DEFINES/blend_modes.dm:29		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalcable_colors	code/__DEFINES/colors.dm:510		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalheretic_path_to_color	code/__DEFINES/colors.dm:522		yes	full	proc root
@@ -2802,7 +2802,7 @@ proc	/datum/controller/global_vars	InitGlobalraptor_colors	code/modules/mob/livi
 proc	/datum/controller/global_vars	InitGlobaltendrils	code/modules/mob/living/basic/lavaland/tendril/tendril.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstrippable_corgi_items	code/modules/mob/living/basic/pets/dog/strippable_items.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstrippable_parrot_items	code/modules/mob/living/basic/pets/parrot/_parrot.dm:3		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalpet_options	code/modules/mob/living/basic/pets/pet_designer.dm:7		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalpet_options	code/modules/mob/living/basic/pets/pet_designer.dm:7		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcargo_sloth	code/modules/mob/living/basic/pets/sloth.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalanimatable_blacklist	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmagicarp_spell_types	code/modules/mob/living/basic/space_fauna/carp/magicarp.dm:2		yes	full	proc root
@@ -4356,14 +4356,14 @@ proc	/datum/controller/configuration	vv_edit_var	code/controllers/configuration/
 proc	/datum/controller/configuration	stat_entry	code/controllers/configuration/configuration.dm:297	msg	yes	full	proc
 proc	/datum/controller/configuration	Get	code/controllers/configuration/configuration.dm:301	entry_type	yes	full	proc root
 proc	/datum/controller/configuration	Set	code/controllers/configuration/configuration.dm:314	entry_type,new_val	yes	full	proc root
-proc	/datum/controller/configuration	LoadMOTD	code/controllers/configuration/configuration.dm:327		yes	deferred	proc root
+proc	/datum/controller/configuration	LoadMOTD	code/controllers/configuration/configuration.dm:327		yes	full	proc root
 proc	/datum/controller/configuration	LoadPolicy	code/controllers/configuration/configuration.dm:366		yes	full	proc root
 proc	/datum/controller/configuration	loadmaplist	code/controllers/configuration/configuration.dm:378	filename	yes	full	proc root
-proc	/datum/controller/configuration	LoadChatFilter	code/controllers/configuration/configuration.dm:443		yes	deferred	proc root
-proc	/datum/controller/configuration	load_legacy_chat_filter	code/controllers/configuration/configuration.dm:466		yes	skeleton	proc root
-proc	/datum/controller/configuration	update_chat_filter_regexes	code/controllers/configuration/configuration.dm:490		yes	skeleton	proc root
-proc	/datum/controller/configuration	try_extract_from_word_filter	code/controllers/configuration/configuration.dm:498	word_filter,key	yes	skeleton	proc root
-proc	/datum/controller/configuration	compile_filter_regex	code/controllers/configuration/configuration.dm:515	banned_words	yes	skeleton	proc root
+proc	/datum/controller/configuration	LoadChatFilter	code/controllers/configuration/configuration.dm:443		yes	full	proc root
+proc	/datum/controller/configuration	load_legacy_chat_filter	code/controllers/configuration/configuration.dm:466		yes	full	proc root
+proc	/datum/controller/configuration	update_chat_filter_regexes	code/controllers/configuration/configuration.dm:490		yes	full	proc root
+proc	/datum/controller/configuration	try_extract_from_word_filter	code/controllers/configuration/configuration.dm:498	word_filter,key	yes	full	proc root
+proc	/datum/controller/configuration	compile_filter_regex	code/controllers/configuration/configuration.dm:515	banned_words	yes	full	proc root
 proc	/datum/controller/configuration	validate_job_config	code/controllers/configuration/configuration.dm:539		yes	full	proc root
 proc	/datum/controller/configuration	DelayedMessageAdmins	code/controllers/configuration/configuration.dm:564	text	yes	full	proc root
 type	/datum/bitfield	/datum	code/_globalvars/bitfields.dm:6	live	datum_bitfield	0	0
@@ -28287,8 +28287,8 @@ type	/datum/preference/toggle/window_flashing	/datum/preference/toggle	code/modu
 type	/datum/preference/toggle/cerulean_frills	/datum/preference/toggle	code/modules/client/preferences/species_features/cerulean.dm:16	live	datum_preference_toggle_cerulean_frills	1	0
 proc	/datum/preference/toggle/cerulean_frills	has_relevant_feature	code/modules/client/preferences/species_features/cerulean.dm:23	preferences	yes	full	proc
 proc	/datum/preference/toggle/cerulean_frills	apply_to_human	code/modules/client/preferences/species_features/cerulean.dm:26	target,value,preferences	yes	full	proc
-type	/datum/preference/toggle/typing_indicator	/datum/preference/toggle	code/modules/tgui_input/say_modal/typing.dm:32	inert	datum_preference_toggle_typing_indicator	0	0
-proc	/datum/preference/toggle/typing_indicator	apply_to_client	code/modules/tgui_input/say_modal/typing.dm:36	client,value	no	-	proc
+type	/datum/preference/toggle/typing_indicator	/datum/preference/toggle	code/modules/tgui_input/say_modal/typing.dm:32	live	datum_preference_toggle_typing_indicator	1	0
+proc	/datum/preference/toggle/typing_indicator	apply_to_client	code/modules/tgui_input/say_modal/typing.dm:36	client,value	yes	full	proc
 type	/datum/preference/text	/datum/preference	code/modules/client/preferences/_preference.dm:575	live	datum_preference_text	1	0
 proc	/datum/preference/text	deserialize	code/modules/client/preferences/_preference.dm:584	input,preferences	yes	full	proc
 proc	/datum/preference/text	create_default_value	code/modules/client/preferences/_preference.dm:587		yes	full	proc
@@ -30517,8 +30517,8 @@ proc	/datum/station_trait/pet_day	get_lobby_description	code/datums/station_trai
 proc	/datum/station_trait/pet_day	get_lobby_overlay_states	code/datums/station_traits/neutral_traits.dm:545	player	yes	full	proc
 proc	/datum/station_trait/pet_day	can_display_lobby_button	code/datums/station_traits/neutral_traits.dm:548	player	yes	full	proc
 proc	/datum/station_trait/pet_day	on_round_start	code/datums/station_traits/neutral_traits.dm:551		yes	full	proc
-proc	/datum/station_trait/pet_day	on_lobby_button_click	code/datums/station_traits/neutral_traits.dm:554	player	yes	deferred	proc
-proc	/datum/station_trait/pet_day	on_job_after_spawn	code/datums/station_traits/neutral_traits.dm:563	source,job,spawned,player_client	yes	deferred	proc root
+proc	/datum/station_trait/pet_day	on_lobby_button_click	code/datums/station_traits/neutral_traits.dm:554	player	yes	full	proc
+proc	/datum/station_trait/pet_day	on_job_after_spawn	code/datums/station_traits/neutral_traits.dm:563	source,job,spawned,player_client	yes	full	proc root
 type	/datum/station_trait/gmm_spotlight	/datum/station_trait	code/datums/station_traits/neutral_traits.dm:573	live	datum_station_trait_gmm_spotlight	0	0
 type	/datum/station_trait/lucky_winner	/datum/station_trait	code/datums/station_traits/positive_traits.dm:5	live	datum_station_trait_lucky_winner	1	0
 proc	/datum/station_trait/lucky_winner	on_round_start	code/datums/station_traits/positive_traits.dm:13		yes	full	proc
@@ -45848,15 +45848,15 @@ proc	/datum/raptor_color/black	setup_adult	code/modules/mob/living/basic/lavalan
 type	/datum/raptor_inheritance	/datum	code/modules/mob/living/basic/lavaland/raptor/raptor_inheritance.dm:3	live	datum_raptor_inheritance	1	0
 proc	/datum/raptor_inheritance	New	code/modules/mob/living/basic/lavaland/raptor/raptor_inheritance.dm:23	owner	yes	full	proc
 proc	/datum/raptor_inheritance	set_parents	code/modules/mob/living/basic/lavaland/raptor/raptor_inheritance.dm:34	mother,father	yes	full	proc root
-type	/datum/pet_customization	/datum	code/modules/mob/living/basic/pets/pet_designer.dm:35	inert	datum_pet_customization	0	0
-proc	/datum/pet_customization	New	code/modules/mob/living/basic/pets/pet_designer.dm:68	player_client	no	-	proc
-proc	/datum/pet_customization	setup_pet_carriers	code/modules/mob/living/basic/pets/pet_designer.dm:75		no	-	proc root
-proc	/datum/pet_customization	ui_interact	code/modules/mob/living/basic/pets/pet_designer.dm:88	user,ui	no	-	proc
-proc	/datum/pet_customization	ui_data	code/modules/mob/living/basic/pets/pet_designer.dm:94	user	no	-	proc
-proc	/datum/pet_customization	ui_state	code/modules/mob/living/basic/pets/pet_designer.dm:121	user	no	-	proc
-proc	/datum/pet_customization	retrieve_pet_options	code/modules/mob/living/basic/pets/pet_designer.dm:124	pet_specie,input_list	no	-	proc root
-proc	/datum/pet_customization	ui_act	code/modules/mob/living/basic/pets/pet_designer.dm:136	action,params,ui	no	-	proc
-proc	/datum/pet_customization	create_pet	code/modules/mob/living/basic/pets/pet_designer.dm:182	spawned,player_client	no	-	proc root
+type	/datum/pet_customization	/datum	code/modules/mob/living/basic/pets/pet_designer.dm:35	live	datum_pet_customization	1	0
+proc	/datum/pet_customization	New	code/modules/mob/living/basic/pets/pet_designer.dm:68	player_client	yes	full	proc
+proc	/datum/pet_customization	setup_pet_carriers	code/modules/mob/living/basic/pets/pet_designer.dm:75		yes	full	proc root
+proc	/datum/pet_customization	ui_interact	code/modules/mob/living/basic/pets/pet_designer.dm:88	user,ui	yes	full	proc
+proc	/datum/pet_customization	ui_data	code/modules/mob/living/basic/pets/pet_designer.dm:94	user	yes	full	proc
+proc	/datum/pet_customization	ui_state	code/modules/mob/living/basic/pets/pet_designer.dm:121	user	yes	full	proc
+proc	/datum/pet_customization	retrieve_pet_options	code/modules/mob/living/basic/pets/pet_designer.dm:124	pet_specie,input_list	yes	full	proc root
+proc	/datum/pet_customization	ui_act	code/modules/mob/living/basic/pets/pet_designer.dm:136	action,params,ui	yes	full	proc
+proc	/datum/pet_customization	create_pet	code/modules/mob/living/basic/pets/pet_designer.dm:182	spawned,player_client	yes	full	proc root
 type	/datum/slime_type	/datum	code/modules/mob/living/basic/slime/slime_type.dm:3	live	datum_slime_type	1	0
 proc	/datum/slime_type	Destroy	code/modules/mob/living/basic/slime/slime_type.dm:13	force	yes	full	proc
 type	/datum/slime_type/grey	/datum/slime_type	code/modules/mob/living/basic/slime/slime_type.dm:22	live	datum_slime_type_grey	0	0
@@ -111445,16 +111445,16 @@ proc	/client	__avd_set_ooc_color	code/modules/client/verbs/ooc.dm:150		no	-	proc
 proc	/client	__avd_reset_ooc_color	code/modules/client/verbs/ooc.dm:159		no	-	proc root
 proc	/client	admin_notice	code/modules/client/verbs/ooc.dm:167		no	-	verb root
 proc	/client	__gvb_admin_notice	code/modules/client/verbs/ooc.dm:167	structured_args	no	-	proc root
-proc	/client	motd	code/modules/client/verbs/ooc.dm:173		no	-	verb root
-proc	/client	__gvb_motd	code/modules/client/verbs/ooc.dm:173	structured_args	no	-	proc root
+proc	/client	motd	code/modules/client/verbs/ooc.dm:173		yes	full	verb root
+proc	/client	__gvb_motd	code/modules/client/verbs/ooc.dm:173	structured_args	yes	full	proc root
 proc	/client	__gvb_self_notes	code/modules/client/verbs/ooc.dm:180	structured_args	yes	full	proc root
 proc	/client	self_notes	code/modules/client/verbs/ooc.dm:180		yes	full	proc root
 proc	/client	self_playtime	code/modules/client/verbs/ooc.dm:188		yes	full	proc root
 proc	/client	__gvb_self_playtime	code/modules/client/verbs/ooc.dm:188	structured_args	yes	full	proc root
-proc	/client	select_ignore	code/modules/client/verbs/ooc.dm:197		no	-	verb root
-proc	/client	__gvb_select_ignore	code/modules/client/verbs/ooc.dm:197	structured_args	no	-	proc root
-proc	/client	select_unignore	code/modules/client/verbs/ooc.dm:275		no	-	verb root
-proc	/client	__gvb_select_unignore	code/modules/client/verbs/ooc.dm:275	structured_args	no	-	proc root
+proc	/client	select_ignore	code/modules/client/verbs/ooc.dm:197		yes	full	verb root
+proc	/client	__gvb_select_ignore	code/modules/client/verbs/ooc.dm:197	structured_args	yes	full	proc root
+proc	/client	select_unignore	code/modules/client/verbs/ooc.dm:275		yes	full	verb root
+proc	/client	__gvb_select_unignore	code/modules/client/verbs/ooc.dm:275	structured_args	yes	full	proc root
 proc	/client	show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308		yes	full	proc root
 proc	/client	__gvb_show_previous_roundend_report	code/modules/client/verbs/ooc.dm:308	structured_args	yes	full	proc root
 proc	/client	__gvb_show_servers_last_roundend_report	code/modules/client/verbs/ooc.dm:312	structured_args	yes	full	proc root

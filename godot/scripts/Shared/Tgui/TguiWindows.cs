@@ -182,6 +182,7 @@ public static class TguiInterfaces
         ["NtosArcade"] = NtosArcade.Render, // gaps S4c
         ["NtosSpectreMeter"] = NtosSpectreMeter.Render, // gaps S4c
         ["NtosVirtualPet"] = NtosVirtualPet.Render, // gaps S4d
+        ["PetBuilder"] = PetBuilder.Render,
         ["NtosMafiaPanel"] = NtosMafiaPanel.Render, // gaps S4d
         ["MafiaPanel"] = MafiaPanel.Render, // gaps S4d
         ["DnaConsole"] = DnaConsole.Render, // gaps P3

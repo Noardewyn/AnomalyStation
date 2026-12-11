@@ -80,6 +80,17 @@ public static class TguiFormat
     /// <summary>tgui-core's <c>clamp01</c>.</summary>
     public static double Clamp01(double value) => Clamp(value, 0, 1);
 
+    /// <summary>The value a NumberInput's drag of <paramref name="offset"/> pixels up from where it began reaches (a step per StepPixelSize
+    /// pixels, clamped); the drag starts past tgui-core's 4 pixel threshold.</summary>
+    public static double DraggedValue(UiNode node, double start, float offset, ref bool dragging)
+    {
+        if (!dragging && Math.Abs(offset) <= 4)
+            return start;
+        dragging = true;
+        double steps = Math.Truncate(offset / Math.Max(0.5, node.StepPixelSize));
+        return TguiFormat.Clamp(start + steps * node.Step, node.MinValue, node.MaxValue);
+    }
+
     private static readonly string[] LowerCaseWords = { "A", "An", "And", "As", "At", "But", "By", "For", "From", "In", "Into", "Near", "Nor", "Of", "On", "Onto", "Or", "The", "To", "With" };
     private static readonly string[] UpperCaseWords = { "Id", "Tv" };
     private static readonly Regex WordRegex = new(@"([^\W_]+[^\s-]*) *", RegexOptions.CultureInvariant);

@@ -65,7 +65,8 @@ public class NtosDeviceAppsWindowsTests
         var (meter, meterActs) = Context("NtosSpectreMeter", "{" + Header + ",\"spook_value\":42,\"auto_mode\":0,\"on_cooldown\":1}");
         UiNode meterTree = NtosSpectreMeter.Render(meter);
         Assert.True(meterTree.Walk().Single(n => n.Key == "scan").Disabled); // cooling down
-        Assert.Equal(" Spookiness: 42% ", meterTree.Walk().Single(n => n.Key == "spook").Text);
+        Assert.Equal(" Spookiness: 42% ", meterTree.Walk().Single(n => n.Key == "spookiness").Text);
+        Assert.All(meterTree.Walk().Where(n => n.Icon == "ghost"), n => Assert.True(n.Spin)); // tg's two spinning ghosts
         meterTree.Walk().Single(n => n.Key == "toggle_mode").OnClick();
         Assert.Equal(("toggle_mode", (string)null), meterActs.Single());
     }

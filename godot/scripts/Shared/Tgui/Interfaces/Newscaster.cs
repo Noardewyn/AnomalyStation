@@ -364,10 +364,10 @@ public static class Newscaster
         return section;
     }
 
-    // tg: common/LoadingScreen.tsx  (the toolbox does not spin here)
+    // tg: common/LoadingScreen.tsx
     private static UiNode LoadingScreen(string label) => new UiNode(UiKind.Modal) { Key = "loading", TextAlign = "center" }.With(
         new UiNode(UiKind.Stack) { Key = "loadingStack", Align = "center", Fill = true, Justify = "center", Vertical = true }.With(
-            new UiNode(UiKind.StackItem) { Key = "iconItem" }.With(new UiNode(UiKind.Icon) { Key = "icon", Color = "blue", Icon = "toolbox", Size = 4 }),
+            new UiNode(UiKind.StackItem) { Key = "iconItem" }.With(new UiNode(UiKind.Icon) { Key = "icon", Color = "blue", Icon = "toolbox", Size = 4, Spin = true }),
             new UiNode(UiKind.StackItem) { Key = "label", Text = label }));
 }
 

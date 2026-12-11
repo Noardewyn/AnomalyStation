@@ -133,9 +133,11 @@ public partial class StatPanelWindow : PanelContainer
         bool split = data.Get("split_admin_tabs")?.Truthy == true;
         var tabs = new List<string> { StatusTab };
         tabs.AddRange(Items(data.Get("verbs")).Select(v => TabOf(Text(Item(v, 0)), split)).Where(c => c.Length > 0).Distinct().OrderBy(c => c, StringComparer.Ordinal));
-        if (Items(data.Get("mc")).Any())
+        // add_admin_tabs makes MC and Tickets permanent tabs; the MC rows come only while MC is the open tab
+        bool admin = data.Get("admin")?.Truthy == true;
+        if (admin || Items(data.Get("mc")).Any())
             tabs.Add(McTab);
-        if (data.Get("admin")?.Truthy == true || Items(data.Get("tickets")).Any())
+        if (admin || Items(data.Get("tickets")).Any())
             tabs.Add(TicketsTab);
         if (Items(data.Get("sdql2")).Any())
             tabs.Add(Sdql2Tab);

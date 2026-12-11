@@ -253,6 +253,9 @@ public sealed class UiNode
     /// <summary>The font size: a number in rem (tgui's <c>fontSize={0.75}</c>), a string with its unit.</summary>
     public object FontSize { get; set; }
 
+    /// <summary>tgui's <c>fontFamily</c> (a CSS font list: "copperplate", "Comic Sans MS", "monospace"): a box's text in that installed font, or null.</summary>
+    public string FontFamily { get; set; }
+
     /// <summary><c>"left"</c>, <c>"center"</c>, <c>"right"</c>.</summary>
     public string TextAlign { get; set; }
 

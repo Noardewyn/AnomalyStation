@@ -66,7 +66,9 @@ tools/publish-server.sh vX.Y.Z
 tools/publish-clients.sh vX.Y.Z
 ```
 
-The first builds the server from the tag's commit and makes the release `vX.Y.Z` with `AnomalyStation-server-linux-x64.zip` and `install-server.sh`.
+The first builds the server for Linux and Windows from the tag's commit and makes the release `vX.Y.Z` with `AnomalyStation-server-linux-x64.zip`,
+`AnomalyStation-server-win-x64.zip`, their manifest `server-build.json` (signed as servers with `ANOMALY_SIGNING_KEY`; the launcher's Versions tab
+downloads the server from it) and `install-server.sh`.
 The second exports the Windows, Linux and macOS clients (Godot 4.7.2 mono and its export templates) and adds their zips and the client manifest
 `client-build.json` to the same release; set `ANOMALY_SIGNING_KEY` first to sign them as official builds. The launcher downloads the clients
 from the release, and a player can download them from the release page by hand. A server installed from the release (cloud-init below) or

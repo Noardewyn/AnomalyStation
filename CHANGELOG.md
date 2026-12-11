@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Each release carries a Windows server beside the Linux one, with a signed manifest from which the launcher downloads the server for your system.
 - Drug trips move: the mushroom's colours turn and shimmer, the waves drift; cannabis, the plain high and stimulants each get their own look.
 - Being drunk or concussed doubles the picture in a turning circle, poisoning tints the view a pulsing sick green.
 - Dizziness sways the first-person view (and the aim with it); a drunk or confused walk weaves and drags instead of snapping sideways.

@@ -397,9 +397,6 @@ not-translated s1	line 113	code/_onclick/hud/hud.dm:261	SITE	the register row of
 not-translated s1	line 114	code/_onclick/hud/hud.dm:307	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 115	code/_onclick/hud/hud.dm:308	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 116	code/_onclick/hud/hud.dm:620	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 119	code/_onclick/hud/human.dm:12	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 120	code/_onclick/hud/living.dm:4	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 121	code/_onclick/hud/living.dm:6	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 122	code/_onclick/hud/screen_objects/screen_objects.dm:829	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 123	code/_onclick/item_attack.dm:79	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 136	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
@@ -447,7 +444,6 @@ not-translated s14		`code/game/objects/items/grenades/_grenade.dm:183`	SITE	_gre
 not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (cult runes, the heretic's final lock, CTF; the blob core's and the others are live)				
 not-translated s16		`_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `li	B	2: admin ghost clicks and AI interaction (admin tooling)				B13
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:497-512`, `:667-676`	C	DV390: the view range verbs (no client view size); the ghost-see, darkness and manifest verbs and _pointed translated by LO1	ghost toggles		observer.dm:497-536,:753; modules/mob/dead/observer/observer.cs	
-not-translated s16		`_onclick/hud/ghost.dm:15`, `:17`	SITE	_onclick/hud/ghost.dm:15, :17 sites				
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:848`	B	2: admin ghost (isAdminGhostAI)				B13
 not-translated s16		`code/modules/mob/dead/dead.dm:24`, `:36-77`	C	cross-server Server Hop: one server, no cross-server config (rules 13)				
 not-translated s16		`code/datums/mind/_mind.dm`, `antag.dm` (the rest)	B	2: admin antag panel; 4: antagonists (sites _mind.dm:256, :561 separate)				B17
@@ -615,7 +611,6 @@ not-translated s139		polling.dm:98	SITE
 not-translated s139		polling.dm:298-300 the role bans	C	DV194: role bans (SQL) not ported				
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
 not-translated s139		leash.dm:182	SITE					
-not-translated s139		guardian.dm:4, generic_dextrous.dm:24	SITE					
 not-translated s139		ranged_mob_full_auto.dm:118, :160	C	2D click catcher; the first-person client sends the thing under the crosshair				
 not-translated s139		mob_movement.dm:190-252	B	4: antag: revenant (the jaunt kind; tg sets the shadow kind nowhere, and the wizard's jaunt is its own phased mob, live)				
 not-translated s139		leash.dm:189	B	2: debug tooling (debug spawner)				B22
@@ -708,7 +703,6 @@ not-translated s187		powers/spiders.dm:22	SITE
 not-translated s187		powers/expel_worm.dm:28	SITE					
 not-translated s189		alien/adult/queen.dm:25	SITE					
 not-translated s189		alien/adult/adult_update_icons.dm:68, :87, :97	SITE					
-not-translated s189		_onclick/hud/alien.dm:15, :17, alien_larva.dm:7, :12	SITE					
 not-translated s190		mirror.dm:68	SITE					
 not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
 not-translated s191		components/ingredients_holder.dm:143	SITE					
@@ -1046,3 +1040,4 @@ not-translated s369		`screen_objects.dm:159`	B	2: admin ghost (isAdminGhostAI)		
 not-translated s371		`modules/minimap/minimap_action.dm` (`Trigger`, `add_huds`, `remove_huds`, the z	B	2: the minimap's display and table		new since the plan: the minimap action's click: tg's minimap display opens as a window (D430)	(generated, inert)	B12
 not-translated s371		`modules/minimap/hud/minimap_display.dm`, `minimal_z_level.dm`, `minimap_dimmer.	B	2: the minimap's display and table		new since the plan: tg's larger minimap display with its toolbar, drawing and labels shared by tag, its floor buttons and dimmer	(generated, inert)	B12
 not-translated s371		`modules/minimap/minimap_table.dm`	B	2: the minimap's display and table		new since the plan: the reconnaissance platform (the operatives' holotable): its animation, light, viewers and drawing for TRAIT_MINIMAP_TAB	(generated, inert)	B12
+not-translated s368		`aquarium_content.dm:87`	B	a seam, BYOND-only or never: a held visual's animation inside its holder's picture needs a protocol change (B9)		new since the plan: a held aquarium's fish swims in the hand slot's picture: the picture draws the fish still at its random start (`pixel_z`	`godot/scripts/Hud`, the held visuals	

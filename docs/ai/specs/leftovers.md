@@ -39,11 +39,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 0 | 65 | 222 | 0 | 0 | 5 | 292 |
+| `Dm.Deferred` sites | 0 | 56 | 222 | 0 | 0 | 5 | 283 |
 | `live-partial.txt` rows | 0 | 85 | 28 | 0 | 0 | 0 | 113 |
-| `not-translated.md` rows | 2 | 238 | 221 | 2 | 179 | 0 | 642 |
+| `not-translated.md` rows | 2 | 239 | 221 | 2 | 173 | 0 | 637 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 5 | 1 | 0 | 0 | 0 | 6 |
-| All | 2 | 393 | 472 | 2 | 179 | 5 | 1053 |
+| All | 2 | 385 | 472 | 2 | 173 | 5 | 1039 |
 
 | `Dm.Deferred` sites | 0 | 126 | 220 | 0 | 0 | 5 | 351 |
 | `live-partial.txt` rows | 0 | 93 | 29 | 0 | 0 | 0 | 122 |
@@ -569,7 +569,7 @@ group 4 are the blob plan's B5 and B7, the other antagonists' parts of shared ro
 pieces the sweep registered (section 311: the team's and the slaughter demon's round-end reports, the minion's objectives, the
 teleport rod's flux particles, the roman outfit; D380); the admin campaign's own leftovers are group 2's "admin: the admin campaign's leftovers".
 
-### Group 2: the interface and the admin tools (175 items)
+### Group 2: the interface and the admin tools (166 items)
 
 ### Group 2: the interface and the admin tools (347 items)
 
@@ -596,9 +596,7 @@ D359); the achievements (D332's, allowed by D359).
 | admin: view variables | 7 | code/modules/power/singularity/narsie.dm; code/modules/wiremod/core/admin_panel.dm; code/controllers/subsystem/dynamic/dynam; /datum/component/deadchat_control handle ... |
 | admin ghost AI | 7 | code/modules/transport/transport_module.; budgetordering.dm:48; market_telepad.dm:275; _production.dm:458, autolathe.dm:448 ... |
 | interface: achievements | 6 | code/modules/antagonists/wizard/equipmen; code/modules/antagonists/wizard/grand_ri; `antagonists/cult/cult_items.dm:668`, `c; `antagonists/heretic/heretic_knowledge.d ... |
-| interface: the floor changer HUD button | 6 | code/_onclick/hud/human.dm:12; code/_onclick/hud/robot.dm:27; code/_onclick/hud/ghost.dm:15; code/_onclick/hud/alien_larva.dm:7 ... |
 | admin: asay | 4 | code/modules/tgui_input/say_modal/speech; code/modules/mob/dead/observer/observer_; code/modules/mob/living/living_say.dm:12; code/datums/brain_damage/imaginary_frien |
-| interface: other mobs' HUDs | 3 | code/_onclick/hud/living.dm:4; code/_onclick/hud/living.dm:6; _onclick/hud/soulscythe.dm |
 | the minimap's display and table | 3 | `modules/minimap/minimap_action.dm` (`Tr; `modules/minimap/hud/minimap_display.dm`; `modules/minimap/minimap_table.dm` |
 | interface: the tgui kit and the client's presentation | 2 | `tgui/packages/tgui/interfaces/Hypertoru; `OperatingComputer.tsx` (the operations' |
 | admin tools | 2 | brain_damage/imaginary_friend.dm:274, :3; clothing/outfits/ (standard.dm, ert.dm,  |
@@ -611,7 +609,7 @@ D359); the achievements (D332's, allowed by D359).
 | interface: the client checks | 2 | the client |
 | admin ghost | 2 | `code/modules/mob/dead/observer/observer; `screen_objects.dm:159` |
 | admin: one item each | 27 | code/game/objects/items/charter.dm:60; code/game/gamemodes/objective.dm:665; code/modules/mob/living/basic/drone/_dro; code/modules/client/client_procs.dm:569 ... |
-| interface: one item each | 4 | code/_onclick/hud/ghost.dm:17; code/_onclick/hud/generic_dextrous.dm:24; `code/modules/client/verbs/ooc.dm:77-93`; `code/modules/antagonists/blob/overmind. |
+| interface: one item each | 4 | code/_onclick/hud/ghost.dm:17; `code/modules/client/verbs/ooc.dm:77-93`; _onclick/hud/soulscythe.dm; `code/modules/antagonists/blob/overmind. |
 | debug: one item each | 4 | `code/game/objects/items/devices/multito; leash.dm:189; procedural_mapping/mapGenerator.dm:139-2; `stat_entry` of SSaugury, SSipintel, SSp |
 | one item each | 8 | the game preferences window (every speci; the inert types' own `attack_ghost`: the; `modules/mob/living/basic/slime/`; code/datums/minigames_menu.dm:52 ... |
 

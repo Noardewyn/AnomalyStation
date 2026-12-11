@@ -5055,4 +5055,5 @@ their rows now wait for the lead's look at the shots and the hand checks they na
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
+| `aquarium_content.dm:87` | a held aquarium's fish swims in the hand slot's picture: the picture draws the fish still at its random start (`pixel_z` -8 to +7), so a start of +2 or more leaves it behind the tank's lid; BYOND animates a vis_contents child in the inventory too | a tank in the hand | a protocol change: a held visual's animation inside its holder's picture | `godot/scripts/Hud`, the held visuals |
 | `grapple_gun.dm:121-123` | the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the north side, where east is on the viewer's left, his head points back along the line; turning it by the viewer's side would need a rule for which of a mob's transforms are directions (the owner's question) | a zipline seen from its far side | the owner's answer | `godot/scripts/Shared/Icons/AppearanceCompositor.cs` |

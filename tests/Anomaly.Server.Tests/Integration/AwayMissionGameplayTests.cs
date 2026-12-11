@@ -21,7 +21,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// The away missions through the real server on MetaStation with a headless client: the round start loads the museum (the host's
 /// ROUNDSTART_AWAY with a config folder that enables it) on a new away level; Alice at the station's gateway control console picks its
 /// gateway in tg's Gateway window and activates it; the window shows the map of the destination, whose turfs become her second eye, so
-/// the museum's gateway reaches her client while she is still on the station; she walks into the station's gateway, arrives in front
+/// the museum's gateway reaches her client while she is still on the station, and the map's 3 by 3 tiles are its view area; she walks into the station's gateway, arrives in front
 /// of the museum's gateway, and walks back into it to the station.
 /// </summary>
 public class AwayMissionGameplayTests(ITestOutputHelper output)
@@ -124,6 +124,12 @@ public class AwayMissionGameplayTests(ITestOutputHelper output)
         Assert.Contains(tree.Walk(), n => n.Kind == UiKind.ByondUi && n.MapRef == mapKey);
         Assert.Equal(8, In(w, () => home.portal_visuals.vis_contents.len));
         Assert.True(sees.TryGet(away.dm_id, out _), "the museum's gateway reaches Alice through the console's view");
+        // the map's tiles reach her client as its view area, on the museum's level around the arrival turf: the window draws them from
+        // above there, though that level is no part of her own stack (D383)
+        ViewArea area = Assert.Single(sees.ViewAreas, a => a.Map == mapKey);
+        Assert.Equal(0, area.ScreenId);
+        Assert.Equal((int)awayZ, area.Z);
+        Assert.Equal(((int)awayFront.x - 1, (int)awayFront.y - 1, (int)awayFront.x + 1, (int)awayFront.y + 1), (area.X1, area.Y1, area.X2, area.Y2));
         alice.Session.UiClose(state.Window);
         w.Run(Second);
 

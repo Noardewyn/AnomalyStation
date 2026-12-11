@@ -4,7 +4,8 @@ using Anomaly.Protocol;
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/Gateway.jsx (the gateway control console). The ByondUi
-// map is the client's second 3D view (UiKind.ByondUi); the server names no atom to draw it from, so it shows the static.
+// map is the client's second 3D view (UiKind.ByondUi): the server names no atom to draw it from, so it draws the map's turfs (the
+// destination's 3 by 3 tiles, the server's view area of the map) from above, on their own level (D383).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class Gateway

@@ -447,6 +447,15 @@ public partial class EntityLayer : Node3D
             bool ownShadow = own && hideOwn && shownAsPicture; // its shadow, and its reflection in a mirror (Billboard.ShadowOnly)
             // DV374: a mob the own SEE_MOBS shows is drawn whatever the third-person sight hides
             e.Node.Visible = own ? !hideOwn || ownShadow : throughWalls || InSight == null || InSight(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            // D383: a thing the own sight hides on another level a map view's eye sees is drawn on the map views' layer alone
+            bool viewOnly = !e.Node.Visible && InMapView != null && InMapView(pose.X, pose.Y, (int)MathF.Round(pose.Z));
+            if (viewOnly || e.ViewOnly)
+            {
+                e.ViewOnly = viewOnly;
+                MapViewSight.Apply(e.Node, viewOnly); // every frame while drawn so: its picture's own code may add or restyle a part
+                if (viewOnly)
+                    e.Node.Visible = true;
+            }
             if (e.Label != null)
             {
                 bool label = showNames && !(own && hideOwn);
@@ -2489,6 +2498,12 @@ public partial class EntityLayer : Node3D
     /// </summary>
     public Func<float, float, int, bool> InSight { get; set; }
 
+    /// <summary>
+    /// D383: whether a point the own sight hides is on another level within a map view's eye (Render/MapViewSight.cs): a thing there is drawn
+    /// for the map views' cameras alone. Null while no map view looks at another level.
+    /// </summary>
+    public Func<float, float, int, bool> InMapView { get; set; }
+
     /// <summary>DV374: the own mob sees the other mobs through the walls (its SEE_MOBS: <see cref="ObserverVision.SeesMobs"/>).</summary>
     public bool SeeMobs { get; set; }
 
@@ -2573,6 +2588,7 @@ public partial class EntityLayer : Node3D
 
         public ReplicaEntity Entity;
         public Node3D Node;
+        public bool ViewOnly; // D383: drawn now for the map views alone (InMapView)
         public Node3D Placeholder;
         public Billboard Billboard;
         public ParticleGroup Particles; // DV687: the picture's BYOND particles

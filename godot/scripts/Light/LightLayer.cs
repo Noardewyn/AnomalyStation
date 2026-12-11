@@ -1,5 +1,6 @@
 using System.Linq;
 using Godot;
+using Anomaly.Client.Render;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Light;
 using Anomaly.Client.Shared.Play;
@@ -48,6 +49,13 @@ public partial class LightLayer : Node3D
     /// own mirrored facing) is seen there, never both at once.
     /// </summary>
     public const uint MirrorHiddenLayer = 1u << 18;
+
+    /// <summary>
+    /// D383: the render layer of another level's chunks, things and lamps that a map view draws (Render/MapViewSight.cs): only the map
+    /// views' cameras hold it; the main camera, the mirrors' and the photos' cull it, and the own stack's lamps, beams and sun neither light
+    /// it nor take its shadows.
+    /// </summary>
+    public const uint MapViewLayer = 1u << 19;
 
     /// <summary>The dim ambient every lit material gets (<c>anomaly_light_ambient</c>).</summary>
     public static readonly Vector3 DefaultAmbient = new(0.035f, 0.035f, 0.045f);
@@ -111,6 +119,7 @@ public partial class LightLayer : Node3D
         public byte FadeTicks;       // DV688: a spark's light fading out over these deciseconds (0: none), since FadeStart
         public double FadeStart;
         public bool Small;   // range below SmallRange: drawn only within SmallLightTiles
+        public bool View;    // D383: a lamp of another level a map view draws, on MapViewLayer, lighting that layer alone
     }
 
     private sealed class Level
@@ -1049,7 +1058,7 @@ public partial class LightLayer : Node3D
             Slot free = _slots.FirstOrDefault(s => s.Key == long.MinValue);
             if (free == null && _slots.Count < _budget)
             {
-                var omni = new OmniLight3D { ShadowEnabled = true, ShadowBias = LampShadowBias, ShadowNormalBias = LampShadowNormalBias, ShadowCasterMask = ~BeamBlockLayer, LightSpecular = 0f, OmniAttenuation = 1.4f, LightVolumetricFogEnergy = LampFogEnergy, Visible = false };
+                var omni = new OmniLight3D { ShadowEnabled = true, ShadowBias = LampShadowBias, ShadowNormalBias = LampShadowNormalBias, ShadowCasterMask = ~(BeamBlockLayer | MapViewLayer), LightCullMask = ~MapViewLayer, LightSpecular = 0f, OmniAttenuation = 1.4f, LightVolumetricFogEnergy = LampFogEnergy, Visible = false };
                 AddChild(omni);
                 free = new Slot { Light = omni };
                 _slots.Add(free);
@@ -1179,6 +1188,8 @@ public partial class LightLayer : Node3D
             // the owner's play test (2026-10-29): a light without a shadow crosses walls and shut doors, a small one too (maintenance's dim lamps,
             // 2.4 tiles, lit the tunnel behind a shut door), so it is drawn only while the camera sees its tile
             bool shown = shadowed || ShadowedLightSelector.HasLineOfSight(_cells, z, camX, camY, at.X, at.Y);
+            if (_lamps.TryGetValue(id, out Lamp wasView) && wasView.View)
+                RemoveLamp(id); // a map view's lamp whose level is the own stack's now: made anew with the own lamps' masks
             if (!_lamps.TryGetValue(id, out Lamp lamp))
             {
                 if (!shown)
@@ -1204,7 +1215,64 @@ public partial class LightLayer : Node3D
         for (int i = 0; i < _thingOrder.Count; i++)
             HoldThings(_lamps[_thingOrder[i].Id], i < _objectShadowLamps);
         _effectShadows = effects;
+        SelectViewLamps();
         _instant.Clear();
+    }
+
+    /// <summary>
+    /// D383: the eyes of the map views on another level than the camera's stack (Render/MapViewSight.cs, filtered by the game scene); empty
+    /// for none. Their levels' lamps near them are drawn for the map views alone (<see cref="SelectViewLamps"/>).
+    /// </summary>
+    public IReadOnlyList<MapViewSight.Eye> OtherEyes
+    {
+        get => _otherEyes;
+        set
+        {
+            value ??= Array.Empty<MapViewSight.Eye>();
+            if ((value.Count > 0) != (_otherEyes.Count > 0))
+                RenderingServer.GlobalShaderParameterSet(LightGridUniforms.StackOnly, value.Count > 0 ? 1f : 0f);
+            if (!ReferenceEquals(value, _otherEyes))
+                _selectIn = 0; // brought forward: a view opened on another level is lit at once
+            _otherEyes = value;
+        }
+    }
+
+    private IReadOnlyList<MapViewSight.Eye> _otherEyes = Array.Empty<MapViewSight.Eye>();
+    private readonly List<(float Distance, long Id)> _viewOrder = new();
+    private const int MaxViewLamps = 12;
+
+    // D383: the lit sources of a map view's other level near its eye, nearest first, become unshadowed lamps on MapViewLayer that light only
+    // that layer, so the map view's camera sees the level lit by its own lamps and the main view never sees them. The own stack's light grid
+    // and sky do not reach that level while such a view is open (light_grid.gdshaderinc's anomaly_on_stack).
+    private void SelectViewLamps()
+    {
+        if (_otherEyes.Count == 0)
+            return;
+        _viewOrder.Clear();
+        foreach ((long id, var at) in _lit)
+        {
+            if (InStack(at.Z) || at.CornerOnly || FlashlightBeam.IsBeam(at.S))
+                continue;
+            float best = float.MaxValue;
+            foreach (MapViewSight.Eye eye in _otherEyes)
+                if (eye.Sees(at.X, at.Y, at.Z, Math.Max(at.S.Range, 1f)))
+                    best = Math.Min(best, Math.Abs(at.X - eye.X) + Math.Abs(at.Y - eye.Y));
+            if (best < float.MaxValue)
+                _viewOrder.Add((best, id));
+        }
+        _viewOrder.Sort();
+        for (int i = 0; i < _viewOrder.Count && i < MaxViewLamps; i++)
+        {
+            long id = _viewOrder[i].Id;
+            if (_lamps.TryGetValue(id, out Lamp lamp) && !lamp.View)
+            {
+                RemoveLamp(id); // an own lamp whose level left the stack: made anew for the map views
+                lamp = null;
+            }
+            lamp ??= NewLamp(id, true, view: true);
+            lamp.Target = 1f;
+            lamp.ShadowTarget = 0f;
+        }
     }
 
     // a turf lamp standing in for its group's other lit tiles (SelectLamps) is boosted as a burning room's is (D302); 1 for any other lamp.
@@ -1246,7 +1314,7 @@ public partial class LightLayer : Node3D
 
     private void HoldThings(Lamp lamp, bool things)
     {
-        uint casters = (!things ? ~(ThingLayer | CharacterLayer | OwnBodyLayer) : _objectShadows > 0 ? uint.MaxValue : ~ThingLayer) & ~BeamBlockLayer;
+        uint casters = (!things ? ~(ThingLayer | CharacterLayer | OwnBodyLayer) : _objectShadows > 0 ? uint.MaxValue : ~ThingLayer) & ~(BeamBlockLayer | MapViewLayer);
         if (lamp.Light.ShadowCasterMask != casters)
         {
             lamp.Light.ShadowCasterMask = casters;
@@ -1254,7 +1322,7 @@ public partial class LightLayer : Node3D
         }
         // the own body's shadow-only picture (first person) moves with every step, and Godot draws again the shadow of every lamp it is
         // paired with, whatever the caster mask: it is paired only with the lamps that cast it (it is never drawn lit, so no light misses it)
-        uint cull = (casters & OwnBodyLayer) != 0 ? uint.MaxValue : ~OwnBodyLayer;
+        uint cull = ((casters & OwnBodyLayer) != 0 ? uint.MaxValue : ~OwnBodyLayer) & ~MapViewLayer;
         if (lamp.Light.LightCullMask != cull)
             lamp.Light.LightCullMask = cull;
     }
@@ -1316,11 +1384,12 @@ public partial class LightLayer : Node3D
         _selectIn = 0;
     }
 
-    private Lamp NewLamp(long id, bool instant)
+    private Lamp NewLamp(long id, bool instant, bool view = false)
     {
-        var omni = new OmniLight3D { ShadowBias = LampShadowBias, ShadowNormalBias = LampShadowNormalBias, LightSpecular = 0f, OmniAttenuation = LampAttenuation, LightVolumetricFogEnergy = LampFogEnergy, DistanceFadeEnabled = true, ShadowEnabled = false, ShadowCasterMask = ~(ThingLayer | CharacterLayer | OwnBodyLayer | BeamBlockLayer), LightCullMask = ~OwnBodyLayer };
+        var omni = view ? new OmniLight3D { LightSpecular = 0f, OmniAttenuation = LampAttenuation, LightVolumetricFogEnergy = 0f, DistanceFadeEnabled = true, ShadowEnabled = false, Layers = MapViewLayer, LightCullMask = MapViewLayer }
+            : new OmniLight3D { ShadowBias = LampShadowBias, ShadowNormalBias = LampShadowNormalBias, LightSpecular = 0f, OmniAttenuation = LampAttenuation, LightVolumetricFogEnergy = LampFogEnergy, DistanceFadeEnabled = true, ShadowEnabled = false, ShadowCasterMask = ~(ThingLayer | CharacterLayer | OwnBodyLayer | BeamBlockLayer | MapViewLayer), LightCullMask = ~(OwnBodyLayer | MapViewLayer) };
         AddChild(omni);
-        var lamp = new Lamp { Light = omni, Fade = instant ? 1f : 0f };
+        var lamp = new Lamp { Light = omni, Fade = instant ? 1f : 0f, View = view };
         _lamps[id] = lamp;
         StyleLamp(id, lamp);
         return lamp;
@@ -1416,7 +1485,7 @@ public partial class LightLayer : Node3D
         if (_sun != null && IsInstanceValid(_sun))
             return;
         // (it lights the map and is no part of a sky: the sky draws its own sun)
-        _sun = new DirectionalLight3D { Name = "Sun", LightColor = _sunTint, LightSpecular = 0f, LightVolumetricFogEnergy = 0f, Visible = false, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
+        _sun = new DirectionalLight3D { Name = "Sun", LightColor = _sunTint, LightCullMask = ~MapViewLayer, LightSpecular = 0f, LightVolumetricFogEnergy = 0f, Visible = false, SkyMode = DirectionalLight3D.SkyModeEnum.LightOnly };
         AddChild(_sun);
         ApplySunPreset();
         ApplySky();
@@ -1429,7 +1498,7 @@ public partial class LightLayer : Node3D
         _sun.ShadowEnabled = _sunPlan.Splits > 0;
         _sun.DirectionalShadowMode = _sunPlan.Splits >= 4 ? DirectionalLight3D.ShadowMode.Parallel4Splits : DirectionalLight3D.ShadowMode.Parallel2Splits;
         _sun.DirectionalShadowMaxDistance = Math.Max(1f, _sunPlan.Distance);
-        _sun.ShadowCasterMask = (_objectShadows >= 2 ? uint.MaxValue : ~ThingLayer) & ~(BlockLayer | BeamBlockLayer);
+        _sun.ShadowCasterMask = (_objectShadows >= 2 ? uint.MaxValue : ~ThingLayer) & ~(BlockLayer | BeamBlockLayer | MapViewLayer);
         // the shadow fades out from 0.8 of its distance (Godot's default): the materials hand the sun to the open sky before that.
         // With the levels above hidden (third person) they cast no shadow, so the sun goes only where the grid's open sky lets it.
         RenderingServer.GlobalShaderParameterSet(LightGridUniforms.SunReach, _levelsAboveHidden ? 0f : _sunPlan.Distance * 0.75f);
@@ -1599,7 +1668,7 @@ public partial class LightLayer : Node3D
     };
 
     public static SpotLight3D NewBeamSpot() =>
-        new() { SpotAngle = FlashlightBeam.Angle, SpotAngleAttenuation = BeamAngleAttenuation, SpotAttenuation = 0.8f, LightSpecular = 0f, LightVolumetricFogEnergy = 0f, ShadowCasterMask = ~BlockLayer };
+        new() { SpotAngle = FlashlightBeam.Angle, SpotAngleAttenuation = BeamAngleAttenuation, SpotAttenuation = 0.8f, LightSpecular = 0f, LightVolumetricFogEnergy = 0f, ShadowCasterMask = ~(BlockLayer | MapViewLayer), LightCullMask = ~MapViewLayer };
 
     /// <summary>Gives <paramref name="spot"/> the colour, range and energy of the flashlight light <paramref name="light"/>.</summary>
     public static void Style(SpotLight3D spot, in LightState light)
@@ -1790,8 +1859,8 @@ public partial class LightLayer : Node3D
                 SpotAttenuation = 0.8f,
                 LightEnergy = DevSpotEnergy,
                 ShadowEnabled = true,
-                ShadowCasterMask = ~(OwnBodyLayer | BlockLayer), // the owner (2026-10-29): shone down, it drew the own body's shadow before it
-                LightCullMask = ~HeldLayer,
+                ShadowCasterMask = ~(OwnBodyLayer | BlockLayer | MapViewLayer), // the owner (2026-10-29): shone down, it drew the own body's shadow before it
+                LightCullMask = ~(HeldLayer | MapViewLayer),
                 LightSpecular = 0f,
                 LightVolumetricFogEnergy = 0f,
                 Visible = _flashlightOn || _ownFlashlight,

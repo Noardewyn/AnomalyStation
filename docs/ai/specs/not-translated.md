@@ -1131,14 +1131,16 @@ hooks, `calculate_active_power`, `isXRay`, `isEmpProof`, `isMotion`; the securit
 tg's `view` or `range`, `ui_close`); the map view (`generate_view`, `set_display`, `display_to`, `display_to_client`, `hide_from`) and
 the camera's map view (`show_camera`, `show_camera_static`, its background); the client's map registry (`register_map_obj`, `clear_map`,
 `clear_all_maps`, `set_position`, `fill_rect`); `get_bbox_of_atoms`. The client draws tg's CameraConsole window and its ByondUi map as a
-second 3D view from the active camera (`TguiMapView`).
+second 3D view from the active camera (`TguiMapView`). The other consoles that show a map view are live too: the NtOS camera app, the
+advanced camera console (through a camera eye, since syndicate N1c, section 148), the telescreens (since gaps TL1), the pod launcher's
+bay and the gateway control console's picture of its destination (D383, section 320). A map view draws its turfs on any level: one on
+another level than the viewer's stack is drawn for the map views' cameras alone (`LightLayer.MapViewLayer`, DV1193).
 
 Not translated, each recorded at its site:
 
 | What | Milestone | Where |
 |---|---|---|
 | the map view's popup plane master groups and the map's parallax | 2D presentation, not drawn by the 3D client | `map_view.cs` (Dm.Deferred) |
-| the other consoles that show a map view (the gateway, NtOS camera app; the advanced camera console, which looks through a camera eye, since syndicate N1c, section 148; the telescreens since gaps TL1): all live but the gateway control console's picture. Its preview is live on the server (tg's `gateway_port`: the `TURF_NEIGHBORS` of the arrival turf are the client's second eye, so what stands there reaches it), but the 3D client draws no level outside its own stack and a gateway's destination is always another level, so the window's ByondUi box stays empty (an owner decision, section 320) | a renderer feature (section 320) | `modules/awaymissions/gateway.cs` |
 
 ## 79. The lobby, the preferences and the round start (M10 slice F, D267, D270)
 
@@ -5023,12 +5025,14 @@ academy's wizards (`basic/ruin_defender/wizard`) and Mr Corporate with the trade
 `components/trader/trader.dm`, `elements/ai_swap_combat_mode.dm`), `museum.dm` (with `elements/mirage_border.dm` and
 `maxviewdist`, DV1192), the step triggers' thrower and teleporters, the maps' mapping helpers (the level trait injector, the mob
 buckler, the blessing), the plasma airlock and the EisT and fake bombable posters. The icon smoothing skips an atom off the map
-(DV1191). A player steps through the station's gateway to the round start's mission and back (`AwayMissionGameplayTests`). Left:
+(DV1191). The gateway control console's picture of its destination (tg's `gateway_port`, `gateway.dm:405-460`, D383): the server
+sends the map's 3 by 3 tiles as its view area and the client draws them from above on the destination's level, for the window's
+camera alone, under tg's blue scanline (DV1193). A player steps through the station's gateway to the round start's mission and back
+(`AwayMissionGameplayTests`). Left:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/admin/verbs/mapping.dm` (Load Away Mission), `controllers/subsystem/mapping.dm` (`add_new_zlevel` mid-round) | a level added after the players joined: the replicator rebuilds its tables (`Replicator.MapSizeChanged`) but sends the joined clients no new MapGrid, so the first cell change on the new level closes every client ("out of sync with the server: a cell change at x,y,z is outside the map"). An admin's Load Away Mission mid-round disconnects everyone; the round start's away mission (`ROUNDSTART_AWAY`) is loaded before anyone joins and works. The same holds for any level tg adds mid-round (a reservation's new transit level) | an admin loading an away mission mid-round | the replication (an owner decision: send the grown map to the joined clients) | `src/Server/Replication/Replicator.cs` |
-| `code/modules/awaymissions/gateway.dm:405-460` | the gateway control console's picture of its destination (tg's `gateway_port` map view: a 3 by 3 top-down view of the arrival turf's neighbours under a blue scanline): the server side is live and its turfs are the client's second eye, but the 3D client hides every level outside its own stack (`MapRenderer.SetSight`, the entity layer's `InSight`, the lamps' `ViewLevel`, the gas layer), so a second 3D view on the away level has nothing to draw and the box stays empty. An owner decision: a renderer feature that draws another level's chunks, things and lamps for a map view's camera only (on a render layer the main camera culls; the same holds for the pod launcher's CentCom bay and a camera console's cameras on other levels), a 2D picture of the 3 by 3 tiles as tg draws it, or the empty box as a deviation | the gateway control console | an owner decision (D29) | `modules/awaymissions/gateway.cs`, `godot/scripts/Hud/Tgui/TguiMapView.cs` |
 | `code/modules/awaymissions/zlevel.dm:3` | the config folder's `away_missions/` (tg's own `.dmm` files a host drops there, `CONFIG_GATEWAY_CHANCE`): the server mounts no such folder, so the list stays empty (DV1190) | a host's own away map | a seam (the port loads converted maps only) | `modules/awaymissions/zlevel.cs` |
 | `basic/cult/constructs/artificer.dm:74`, `harvester.dm:2`, `:134`, `juggernaut.dm:56`, `wraith.dm:2` | the constructs on the Academy and heretic maps (the non-cult artificer, the harvesters, the angelic juggernaut, the wraith) | the Academy and heretic away missions | the cult and the heretics (D333) | their generated types |
 | `basic/heretic/ash_spirit.dm:5`, `fire_shark.dm:2`, `:39`, `maid_in_the_mirror.dm:3`, `raw_prophet.dm:7`, `flesh_stalker.dm:3` | the heretic summons on the Academy and heretic maps | the Academy and heretic away missions | the heretics (D333) | their generated types |

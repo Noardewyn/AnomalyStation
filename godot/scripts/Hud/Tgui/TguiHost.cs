@@ -556,12 +556,12 @@ public partial class TguiHost : Control
         string key = node.MapRef ?? "";
         if (!frame.MapViews.TryGetValue(key, out Control view))
         {
-            view = node.MapPicture ? new TguiMapPicture(() => _replica, _textures) { MapRef = key } : new TguiMapView(() => _replica);
+            view = node.MapPicture ? new TguiMapPicture(() => _replica, _textures) { MapRef = key } : new TguiMapView(() => _replica, _textures);
             frame.MapViews[key] = view;
         }
         used.Add(key);
         if (view is TguiMapView map)
-            map.From = node.MapFrom;
+            (map.From, map.MapRef) = (node.MapFrom, key);
         return view;
     }
 }

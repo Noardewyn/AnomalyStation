@@ -1980,11 +1980,27 @@ public sealed partial class Replicator : IReplicator
                     if (screen[(float)i] is atom_movable_screen_movable_pic_in_pic pip && pip.dm_id != 0
                         && AreaOf(pip.vis_contents, out int x1, out int y1, out int x2, out int y2, out int z))
                         _areasNow.Add(new ViewArea(pip.dm_id, null, x1, y1, x2, y2, z));
+                // D383: a window's ByondUi map (a map view on the screen, its assigned_map the map's id): the turfs in its vis_contents, so
+                // the client draws a map that names no atom to draw it from (the gateway control console's destination) from above, on
+                // whatever level they are
+                for (int i = 1; i <= screen.Count && _areasNow.Count < Limits.MaxViewAreas; i++)
+                    if (screen[(float)i] is atom_movable_screen_map_view view && view.assigned_map is string map && map.Length > 0
+                        && System.Text.Encoding.UTF8.GetByteCount(map) <= Limits.MaxPopupNameBytes + 4 && !HasArea(map)
+                        && AreaOf(view.vis_contents, out int x1, out int y1, out int x2, out int y2, out int z))
+                        _areasNow.Add(new ViewArea(0, map, x1, y1, x2, y2, z));
             }
             if (!full && _areasNow.SequenceEqual(_areasSent))
                 return;
             block.ViewAreas = new List<ViewArea>(_areasNow);
             _areasSent = new List<ViewArea>(_areasNow);
+        }
+
+        private bool HasArea(string map)
+        {
+            foreach (ViewArea area in _areasNow)
+                if (area.Map == map)
+                    return true;
+            return false;
         }
 
         // The bounding rectangle of the turfs in a list, or of the turfs in the vis_contents of the screen objects in it, on the first

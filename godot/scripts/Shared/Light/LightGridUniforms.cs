@@ -65,6 +65,10 @@ public static class LightGridUniforms
     /// (the shader picks a point's block by its height above <see cref="GridOrigin"/>); 1 off multi-z maps.</summary>
     public const string Levels = "anomaly_light_grid_levels";
 
+    /// <summary>D383: 1 while a map view draws another level than the camera's stack (Render/MapViewSight.cs): a point off the stack gets none
+    /// of the grid's light nor the sky's (its own lamps light it); 0 otherwise, when nothing off the stack is drawn lit by these textures.</summary>
+    public const string StackOnly = "anomaly_light_stack_only";
+
     /// <summary>Every global uniform name, in the order above (a test checks that <c>project.godot</c> declares each).</summary>
-    public static readonly string[] All = { Grid, GridSize, GridOrigin, TileMetres, Ambient, Strength, Cap, Floor, Cells, Exterior, SkyUp, SkySide, SkyDown, SunReach, LevelHeight, Levels };
+    public static readonly string[] All = { Grid, GridSize, GridOrigin, TileMetres, Ambient, Strength, Cap, Floor, Cells, Exterior, SkyUp, SkySide, SkyDown, SunReach, LevelHeight, Levels, StackOnly };
 }

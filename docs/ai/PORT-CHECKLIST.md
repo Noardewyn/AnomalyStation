@@ -334,7 +334,7 @@ access, the crew manifest, the heads' outfits and captaincy, the automated annou
 - [x] Holopads and holocalls (silicons SI4; Meta 89; win: Holopad)
 - [x] Faxes (gaps S3; faxing CentCom stays with the admin tools; Meta 16; win: Fax, NtosFaxBond) and photocopiers (Meta 13; win: Photocopier)
 - [x] The teleporter: hub, station and console (Meta 2 each; win: Teleporter), the hand teleporter (Meta 2), quantum pads and launchpads (win: LaunchpadConsole, LaunchpadRemote; the briefcase launchpad and its remote: syndicate G2; the hub, station, console and hand teleporter: done, gaps TP1; the quantum pads with their keycards and the launchpad console: done, gaps OR2)
-- [x] The gateway's station side (Meta 1 and its console; win: Gateway; gaps MT2; the console lists the away missions' gateways since A11, and a player steps through and back); away missions are in section 12
+- [x] The gateway's station side (Meta 1 and its console; win: Gateway; gaps MT2; the console lists the away missions' gateways since A11, and a player steps through and back; its window's picture of the destination, the 3 by 3 tiles from above on the away level under tg's scanline: D383, DV1193); away missions are in section 12
 - [x] The PDA painter and its five department subtypes (Meta 6; win: PaintingMachine) (gaps MT2)
 - [x] The communications console's leftovers: buying shuttles, messages to CentCom and the Syndicate, the status display messages (gaps CM1: the shuttle catalogue with tg's purchasable emergency shuttles converted, DV188, the nuke codes' request, the spare ID safe code's drop pod, the console hacks, the syndicate console; left: the cross-sector messages to other servers, the battlecruiser card, the ninja's drain, the Scrapheap Challenge and Arena shuttles, not-translated.md 200)
 - [x] The captain's chain of command (Meta 1; `/obj/item/melee/chainofcommand` 3/3) and the station charter (`/obj/item/station_charter` 3/3)
@@ -487,7 +487,7 @@ A MetaStation round can still meet them (built from boards, ordered or found in 
 
 ### 12.3 Away missions, ruins, admin and debug content
 
-- Away missions behind the gateway (`modules/awaymissions` 135/136, `_maps/RandomZLevels`): the away maps and their content (done, A11: the eight maps, loaded at the round start or by an admin, and every type on them live but the antagonists'; the gateway control console's picture of its destination waits for an owner decision, not-translated.md 320). Meta's gateway itself is in the main list (5.7).
+- Away missions behind the gateway (`modules/awaymissions` 135/136, `_maps/RandomZLevels`): the away maps and their content (done, A11: the eight maps, loaded at the round start or by an admin, and every type on them live but the antagonists'; the gateway control console's picture of its destination is drawn since D383, DV1193). Meta's gateway itself is in the main list (5.7).
 - Ruin-only content (`modules/mapfluff` 220/268): the ruins' own machines, mobs, puzzles and loot (the vault controller, win: VaultController; the lore terminals, win: Terminal; the wish granter; the abstract puzzle gizmos; the anomalous crystals); Lavaland's ruins' code is done (gaps LV6, section 10).
 - Admin-only and one-off: the highlander, the greentext, the admin's CentCom rooms; the pirates' data siphon comes with the pirates (section 3).
 - Debug tools: the debug chemical synthesizer and recipe debugger (win: ChemDebugSynthesizer, ChemRecipeDebug), the debug component printer, the cyborg boot debug (win: CyborgBootDebug), `modules/debugging`.

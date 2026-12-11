@@ -19,6 +19,7 @@ global uniform vec3 anomaly_sky_down;
 global uniform float anomaly_sun_reach;
 global uniform float anomaly_level_height;
 global uniform float anomaly_light_grid_levels; // D325: the levels of the camera's multi-z stack in the textures, a block of rows each, lowest first
+global uniform float anomaly_light_stack_only; // D383: 1 while a map view draws another level (anomaly_on_stack)
 
 // The map editor's preview (docs/ai/specs/map-editor.md 5.9): what a tool is about to place is drawn in the highlight's light blue. The previewed
 // things' boxes (world metres) are the texels of anomaly_preview_boxes: (i, 0) a box's least corner and (i, 1) its greatest; the first's alpha is 1
@@ -53,6 +54,16 @@ int anomaly_stack_block(vec3 world_pos) {
 	return int(clamp(floor((world_pos.y - anomaly_light_grid_origin.y) / max(anomaly_level_height, 0.01)), 0.0, n - 1.0));
 }
 
+// D383: 1 for a point on the camera's stack; 0 for one off it while a map view draws another level, which the stack's grid and sky do
+// not light (the clamped block would lend it the light of the stack's tiles under or over it): its own lamps light it.
+float anomaly_on_stack(vec3 world_pos) {
+	if (anomaly_light_stack_only <= 0.0) {
+		return 1.0;
+	}
+	float rel = (world_pos.y - anomaly_light_grid_origin.y) / max(anomaly_level_height, 0.01);
+	return rel >= -0.05 && rel <= max(anomaly_light_grid_levels, 1.0) + 0.05 ? 1.0 : 0.0;
+}
+
 // How open to the sky the cell a surface faces is (0 to 1): the cell half a tile along its normal, so a hull's outer face reads the space
 // before it and its inner face the room; blended between the four tile centres around that point.
 float anomaly_open_sky(vec3 world_pos, vec3 world_normal) {
@@ -74,7 +85,7 @@ float anomaly_open_sky(vec3 world_pos, vec3 world_normal) {
 
 // The light of space a surface gets (add ALBEDO times it to EMISSION): the stars and the planet as an ambient cube by the world normal, where the sky is open.
 vec3 anomaly_sky_light(vec3 world_pos, vec3 world_normal) {
-	float open = anomaly_open_sky(world_pos, world_normal);
+	float open = anomaly_open_sky(world_pos, world_normal) * anomaly_on_stack(world_pos);
 	vec3 n2 = world_normal * world_normal;
 	return open * (n2.y * (world_normal.y > 0.0 ? anomaly_sky_up : anomaly_sky_down) + (n2.x + n2.z) * anomaly_sky_side);
 }
@@ -131,5 +142,5 @@ vec3 anomaly_grid_light(vec3 world_pos) {
 	if (anomaly_light_cap > 0.0) {
 		light = min(light, vec3(anomaly_light_cap));
 	}
-	return light + anomaly_light_ambient;
+	return light * anomaly_on_stack(world_pos) + anomaly_light_ambient;
 }

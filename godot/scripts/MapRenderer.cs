@@ -324,9 +324,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// not see the reserved level's shuttles and transit above it, nor a shuttle's passengers the station below.
     /// <paramref name="hideAbove"/> (the third-person view, the owner 2026-11-13): the levels of the stack above it are not drawn, so they do not cover the own level; 0 draws them.
     /// </summary>
-    public void SetSight(FovMask mask, int level = 0, int hideAbove = 0)
+    /// <remarks>
+    /// D383: <paramref name="otherEyes"/>, the eyes of the map views on another level than the own stack (Render/MapViewSight.cs), with
+    /// <paramref name="otherEyesKey"/> changing whenever they do: the chunks of those levels near an eye are drawn for the map views' cameras
+    /// alone (<see cref="Light.LightLayer.MapViewLayer"/>).
+    /// </remarks>
+    public void SetSight(FovMask mask, int level = 0, int hideAbove = 0, IReadOnlyList<MapViewSight.Eye> otherEyes = null, int otherEyesKey = 0)
     {
         (_particleLevel, _particleHideAbove) = (mask?.Z ?? level, hideAbove); // the particles follow the same sight (ScanParticles)
+        _otherEyes = otherEyes ?? Array.Empty<MapViewSight.Eye>();
         if (mask == null)
         {
             _sightVersion = -1;
@@ -334,16 +340,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 bool show = (level == 0 || (_replica == null ? kv.Key.Z == level : _replica.SameStack(kv.Key.Z, level))) // D325: the own stack
                             && (hideAbove == 0 || kv.Key.Z <= hideAbove);
-                if (kv.Value.Root.Visible != show)
-                    kv.Value.Root.Visible = show;
+                ShowChunk(kv.Key, kv.Value, show);
             }
             SyncMaptextSight();
             return;
         }
-        if (mask.Version == _sightVersion && hideAbove == _sightHideAbove)
+        if (mask.Version == _sightVersion && hideAbove == _sightHideAbove && otherEyesKey == _sightEyesKey)
             return;
         _sightVersion = mask.Version;
         _sightHideAbove = hideAbove;
+        _sightEyesKey = otherEyesKey;
         _chunksInSight.Clear();
         for (int j = 0; j < mask.Side; j++)
         {
@@ -365,10 +371,75 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         show = _chunksInSight.Contains((kv.Key.X + dx, kv.Key.Y + dy));
                 }
             }
-            if (kv.Value.Root.Visible != show)
-                kv.Value.Root.Visible = show;
+            ShowChunk(kv.Key, kv.Value, show);
         }
         SyncMaptextSight();
+    }
+
+    // ---- D383: another level's chunks for the map views alone ----
+
+    private IReadOnlyList<MapViewSight.Eye> _otherEyes = Array.Empty<MapViewSight.Eye>();
+    private int _sightEyesKey;
+    private readonly HashSet<Node> _viewOnlyRoots = new();
+    private bool _watchingAdds;
+
+    /// <summary>The chunks drawn now for the map views alone (a test's count).</summary>
+    public int ViewOnlyChunkCount => _viewOnlyRoots.Count;
+
+    // A chunk the own sight shows is drawn as before; one it hides but a map view's eye on another level sees is drawn on the map views'
+    // layer alone; the rest are hidden.
+    private void ShowChunk((int X, int Y, int Z) key, ChunkBatch batch, bool show)
+    {
+        bool viewOnly = !show && SeenByOtherEye(key);
+        if (viewOnly != (_viewOnlyRoots.Count > 0 && _viewOnlyRoots.Contains(batch.Root)))
+        {
+            if (viewOnly)
+                _viewOnlyRoots.Add(batch.Root);
+            else
+                _viewOnlyRoots.Remove(batch.Root);
+            MapViewSight.Apply(batch.Root, viewOnly);
+            WatchAdds(_viewOnlyRoots.Count > 0);
+        }
+        bool visible = show || viewOnly;
+        if (batch.Root.Visible != visible)
+            batch.Root.Visible = visible;
+    }
+
+    private bool SeenByOtherEye((int X, int Y, int Z) key)
+    {
+        if (_otherEyes.Count == 0)
+            return false;
+        int x1 = 1 + key.X * ChunkPlanner.ChunkSize, y1 = 1 + key.Y * ChunkPlanner.ChunkSize;
+        foreach (MapViewSight.Eye eye in _otherEyes)
+            if (eye.Sees(x1, y1, x1 + ChunkPlanner.ChunkSize - 1, y1 + ChunkPlanner.ChunkSize - 1, key.Z))
+                return true;
+        return false;
+    }
+
+    // A chunk drawn for the map views alone may be rebuilt (a turf changed, a thing placed): what is added to it goes on their layer too.
+    private void WatchAdds(bool on)
+    {
+        if (on == _watchingAdds || !IsInsideTree())
+            return;
+        _watchingAdds = on;
+        if (on)
+            GetTree().NodeAdded += OnNodeAdded;
+        else
+            GetTree().NodeAdded -= OnNodeAdded;
+    }
+
+    private void OnNodeAdded(Node node)
+    {
+        if (node is not VisualInstance3D visual)
+            return;
+        for (Node up = visual.GetParent(); up != null && up != this; up = up.GetParent())
+        {
+            if (_viewOnlyRoots.Contains(up))
+            {
+                MapViewSight.ApplyOne(visual, true);
+                return;
+            }
+        }
     }
 
     // ---- turfs that change after the join ----
@@ -407,6 +478,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         if (_replica != null)
             _replica.CellsChanged -= OnCellsChanged;
+        if (_watchingAdds)
+            GetTree().NodeAdded -= OnNodeAdded;
+        _watchingAdds = false;
         _atlas?.Release();
     }
 

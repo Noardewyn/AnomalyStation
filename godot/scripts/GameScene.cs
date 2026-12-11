@@ -44,6 +44,32 @@ public partial class GameScene : Node3D
     private int _hideAbove; // the own level in the third person: the levels above it are not drawn (0: all are)
     private Func<float, float, int, bool> _inView; // the entities' sight (the own stack, _hideAbove, the third person's field of view), made once
     private int _viewLevel; // the own mob's level, 0 without one
+
+    // D383: the eyes of the open map views on another level than the own stack (Render/MapViewSight.cs), drawn for the map views alone;
+    // rebuilt when the views' eyes or the own level change. Empty with no own level (the free camera and the map editor draw every level).
+    private IReadOnlyList<MapViewSight.Eye> _otherEyes = Array.Empty<MapViewSight.Eye>();
+    private int _otherEyesKey, _otherEyesVersion = -1, _otherEyesLevel = -1;
+    private Func<float, float, int, bool> _inOtherEye;
+
+    private void UpdateOtherEyes(int level)
+    {
+        if (MapViewSight.Version == _otherEyesVersion && level == _otherEyesLevel)
+            return;
+        _otherEyesVersion = MapViewSight.Version;
+        _otherEyesLevel = level;
+        ReplicaWorld replica = _feed?.Replica;
+        var others = new List<MapViewSight.Eye>();
+        if (level != 0 && replica != null)
+            foreach (MapViewSight.Eye eye in MapViewSight.Eyes)
+                if (!replica.SameStack(eye.Z, level))
+                    others.Add(eye);
+        if (others.Count == 0 && _otherEyes.Count == 0)
+            return;
+        _otherEyes = others.Count == 0 ? Array.Empty<MapViewSight.Eye>() : others;
+        _otherEyesKey++;
+        GD.Print(others.Count == 0 ? "[anomaly] map views: none on another level"
+            : $"[anomaly] map views on another level: {string.Join("; ", others.Select(e => $"{e.X},{e.Y},{e.Z} reach {e.Reach}"))}");
+    }
     private readonly FovMask _fov = new();
     private FovShadow _fovShadow;
     private bool _fovOn;
@@ -850,7 +876,10 @@ public partial class GameScene : Node3D
         // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera
         // (the map editor: the levels above the edited one, unless it shows them, and the levels that are no part of its stack)
         _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !OrbitFar && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
-        _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove);
+        UpdateOtherEyes(EditorOn ? 0 : hasOwn ? (int)pose.Z : 0);
+        _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove, _otherEyes, _otherEyesKey);
+        if (_light != null)
+            _light.OtherEyes = _otherEyes;
         if (_light != null)
             _light.LevelsAboveHidden = _hideAbove != 0;
         // the things of the own level's stack only, as the map draws them: a server without interest sends every level's (Lavaland's mobs hung over the station)
@@ -859,6 +888,13 @@ public partial class GameScene : Node3D
         _entities.InSight = EditorOn ? _editorInSight ??= (_, _, z) => EditorLevelShown(z) : _viewLevel != 0 || _hideAbove != 0 || _fovOn ? _inView ??= (x, y, z) =>
             (_viewLevel == 0 || (_feed?.Replica?.SameStack(z, _viewLevel) ?? true)) && (_hideAbove == 0 || z <= _hideAbove) && (!_fovOn || _fov.PointVisible(x, y, z))
             : null;
+        _entities.InMapView = _otherEyes.Count == 0 ? null : _inOtherEye ??= (x, y, z) =>
+        {
+            foreach (MapViewSight.Eye eye in _otherEyes)
+                if (eye.Sees(x, y, z))
+                    return true;
+            return false;
+        };
         _entities.SeeMobs = hasOwn && !observing && ObserverVision.SeesMobs(_feed.Replica?.OwnVision ?? VisionState.Normal, ghost,
             _feed.Replica.TryGet(own, out ReplicaEntity seer) ? seer.State.Posture : (byte)0);
         _entities.PlayerNames = _options.PlayerNames && !_interfaceHiddenNow; // the hidden interface hides the names over heads too

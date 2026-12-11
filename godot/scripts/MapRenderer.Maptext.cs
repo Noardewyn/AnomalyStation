@@ -33,7 +33,8 @@ public partial class MapRenderer
     {
         foreach ((StaticRecord record, List<WorldTextQuad> quads) in _texts)
         {
-            bool show = record.Batch?.Root.Visible ?? true;
+            // D383: a chunk drawn for the map views alone keeps its texts hidden (they are the renderer's own, on the main camera's layers)
+            bool show = record.Batch is not ChunkBatch batch || batch.Root.Visible && !_viewOnlyRoots.Contains(batch.Root);
             foreach (WorldTextQuad q in quads)
                 if (q.Node.Visible != show)
                     q.Node.Visible = show;
@@ -82,7 +83,7 @@ public partial class MapRenderer
         }
         foreach (WorldTextQuad q in quads)
         {
-            q.Node.Visible = record.Batch?.Root.Visible ?? true; // its chunk's sight (SyncMaptextSight)
+            q.Node.Visible = record.Batch is not ChunkBatch batch || batch.Root.Visible && !_viewOnlyRoots.Contains(batch.Root); // its chunk's sight (SyncMaptextSight)
             AddChild(q.Node);
         }
         _texts[record] = quads;

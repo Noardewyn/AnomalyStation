@@ -103,7 +103,7 @@ moon. This file is the plan; each package adds its result paragraph to section 6
 | A8 | Persistence between rounds (done) | 30 | 1.5 d |
 | A9 | The map rotation and the map vote (done) | 4 | 0.5 d |
 | A10 | The creatures: the morph, the mega arachnid, the seedling (done) | 2 | 0.5 d |
-| A11 | The away missions (done; the gateway console's picture waits for an owner decision) | 7 | 1.5 d |
+| A11 | The away missions (done; the gateway console's picture with D383) | 7 | 1.5 d |
 | A12 | IceBox and the ice moon (only if Q4 says now) | 1 | 2 d |
 
 About 8.5 days, 10.5 with A12. A4-A6 share the Quirks and Personality page and `status_procs`: in this order, not in parallel.
@@ -353,11 +353,11 @@ academy's wizards (`basic/ruin_defender/wizard`), Mr Corporate with the trader w
 config folder's `away_missions/` is not mounted), DV1191 (the icon smoothing skips an atom off the map, a runtime in tg too),
 DV1192 (the museum's mirage strips are not drawn: the client draws no world `vis_contents`). Inventory: the `mapping.dm:155` row,
 the s190, s240 (two) and s253 rows removed; s117 and s215 rewritten without the away missions' papers and guns; s294's
-`mapping.dm:614` keeps only Custom. Left (not-translated.md 320): the antagonists' types on the maps (D333), the config folder's
-own maps, and the gateway control console's picture of its destination: the server side works (the arrival turf's neighbours
-are the client's second eye), but the 3D client draws no level outside its own stack, so the ByondUi box stays empty. Open
-(owner): a renderer feature for a map view of another level (also the pod launcher's CentCom bay), tg's 2D 3 by 3 picture, or
-the empty box as a deviation; and the mid-round level below. Tests: `AwayMissionMapTests` (seeds 18720-18732), `AwayMissionPropTests` (18733-18742), server
+`mapping.dm:614` keeps only Custom. Left (not-translated.md 320): the antagonists' types on the maps (D333) and the config folder's
+own maps. The gateway control console's picture of its destination: done, D383 (the owner chose the renderer feature): the server
+sends the map's 3 by 3 tiles as its view area, and the client draws a map view's level wherever it is, another level than the own
+stack on a render layer only the map views' cameras hold (`LightLayer.MapViewLayer`, DV1193; the pod launcher's CentCom bay and a
+camera console's cameras on other levels with it). Open (owner): the mid-round level below. Tests: `AwayMissionMapTests` (seeds 18720-18732), `AwayMissionPropTests` (18733-18742), server
 `AwayMissionGameplayTests` (18743: a player activates the gateway at its console, steps through to the round start's museum and
 back). Found (owner): a level added after the players joined disconnects every client (the replicator sends no grown map), so an
 admin's Load Away Mission mid-round kicks everyone; the round start's away mission works.

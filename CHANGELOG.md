@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The gateway control console's window shows its destination: the tiles round the far gateway, seen from above, even on another level.
 - The map vote: when the shuttle leaves, players vote for the next round's station in the vote window; tallies carry over between rounds.
 - Loadout: the Character Setup's Loadout page picks hats, glasses, pocket items and more to wear over your job's clothes; also height and PDA prefs.
 - Rounds keep things for the next: piggy bank money, framed photos, trophies, bottled messages, engravings, chem recipes and your scars.

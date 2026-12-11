@@ -55,6 +55,7 @@ public partial class AreaView : SubViewportContainer
         {
             _blank.Visible = true;
             _viewport.RenderTargetUpdateMode = SubViewport.UpdateMode.Disabled;
+            Render.MapViewSight.Close(this);
             return;
         }
         _blank.Visible = false;
@@ -69,6 +70,18 @@ public partial class AreaView : SubViewportContainer
         float aspect = Size.Y > 0 ? Size.X / Size.Y : 1f;
         // the rectangle fits the view whichever side is the longer
         _camera.Size = Math.Max(tilesHigh, tilesWide / Math.Max(aspect, 0.01f)) * TileSpace.TileSize;
+        // D383: its tiles may be on another level than the own stack (an AI's camera there): drawn for this view alone
+        float tall = Math.Max(tilesHigh, tilesWide / Math.Max(aspect, 0.01f));
+        Render.MapViewSight.Look(this, new Render.MapViewSight.Eye((area.X1 + area.X2) / 2, (area.Y1 + area.Y2) / 2, area.Z,
+            (int)MathF.Ceiling(Math.Max(tall, tall * aspect) / 2f) + 1));
+    }
+
+    // freed, not merely taken out of the tree: a window's rebuild takes its map views out and puts them back in the same frame, and an eye
+    // dropped for that frame would put the other level's chunks back on their own layers and off again
+    public override void _Notification(int what)
+    {
+        if (what == NotificationPredelete)
+            Render.MapViewSight.Close(this);
     }
 }
 

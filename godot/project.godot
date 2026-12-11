@@ -150,6 +150,10 @@ anomaly_light_grid_levels={
 "type": "float",
 "value": 1.0
 }
+anomaly_light_stack_only={
+"type": "float",
+"value": 0.0
+}
 anomaly_preview_boxes={
 "type": "sampler2D",
 "value": ""

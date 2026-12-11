@@ -30,6 +30,10 @@ driver/enable_input=true
 
 App="*res://scripts/App.cs"
 
+[debug]
+
+file_logging/max_log_files=30
+
 [display]
 
 window/size/viewport_width=1920

@@ -574,14 +574,15 @@ public partial class EntityLayer : Node3D
 
     /// <summary>
     /// M9 (DV160): the point over an entity's drawn picture where its runechat lines start (tg's maptext_height over the atom), and whether the
-    /// entity is drawn this frame; false for an entity the layer does not have.
+    /// entity is drawn this frame; a static thing the map draws (an anchored machine: a vending machine's slogans) is asked of the map; false for
+    /// an entity neither has.
     /// </summary>
     public bool TryGetChatPoint(long id, out Vector3 world, out bool shown)
     {
         world = default;
         shown = false;
         if (!_entries.TryGetValue(id, out Entry e) || e.Node == null || !e.Node.IsInsideTree())
-            return false;
+            return shown = MapHost?.TryChatPoint(id, out world) == true;
         float up = e.Entity.IsMob() ? TileSpace.EyeHeight + 0.45f : 0.85f;
         if (e.Billboard != null && e.Billboard.Visible && e.Billboard.Raster != null)
             up = e.Billboard.Position.Y + (float)e.Billboard.Rect.Top + 0.1f;

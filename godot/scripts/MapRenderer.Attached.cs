@@ -281,6 +281,20 @@ public partial class MapRenderer
         return true;
     }
 
+    /// <summary>The point just over the top of the static thing <paramref name="entityId"/> as drawn, where its runechat lines start
+    /// (<see cref="EntityLayer.TryGetChatPoint"/>); false when the map does not draw it.</summary>
+    public bool TryChatPoint(long entityId, out Vector3 world)
+    {
+        world = default;
+        if (!_records.TryGetValue(entityId, out StaticRecord record))
+            return false;
+        Placed p = record.Placed;
+        world = BoundsOf(record) is Aabb box
+            ? new Vector3(box.GetCenter().X, box.End.Y + 0.1f, box.GetCenter().Z)
+            : TileCenter(p.X, p.Y, p.Z) + new Vector3(p.OffsetX, 0.85f, -p.OffsetY); // a billboard: EntityLayer's height for a thing that is not a mob
+        return true;
+    }
+
     // A thing's attach points in the world: its model's own (the catalog's, its file's Attach_* nodes) where the model stands, else the faces and top of its
     // bounds.
     private AttachPoint[] AttachPointsOf(StaticRecord record)

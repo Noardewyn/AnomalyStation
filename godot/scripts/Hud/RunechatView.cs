@@ -11,7 +11,8 @@ namespace Anomaly.Client.Hud;
 /// Runechat: tg's finished maptext) is measured at tg's <c>CHAT_MESSAGE_WIDTH</c> with the maptext fonts, stacked and faded by
 /// <see cref="RunechatModel"/> (tg's finish_image_generation), and drawn on the screen over the speaker's picture: the line's box is 112 map pixels
 /// wide, centred on the speaker, its bottom <c>pixel_z</c> over the picture's top. A map pixel is <see cref="MapPixelMetres"/> at the speaker, so the
-/// lines shrink with distance, but never under <see cref="MinScale"/> screen pixels (nor over <see cref="MaxScale"/>) times the HUD's text scale, so they stay readable. The radio
+/// lines shrink with distance, but never under <see cref="MinScale"/> screen pixels (nor over <see cref="MaxScale"/>, tg's map at its usual 2x zoom) on a
+/// 1080-pixel-high screen, scaled with the screen's height and the HUD's text scale, so they stay readable and no bigger than in tg. The radio
 /// and emote icons tg prefixes (chat_icons.dmi) are drawn in front of the first line.
 /// </summary>
 public sealed partial class RunechatView : Control
@@ -19,8 +20,8 @@ public sealed partial class RunechatView : Control
     /// <summary>The size of a map pixel at the speaker, metres (a line box 112 pixels wide is 1.1 m).</summary>
     public const float MapPixelMetres = 0.01f;
 
-    /// <summary>The smallest and largest screen pixels per map pixel, before the HUD's text scale (the chat lines' own).</summary>
-    public const float MinScale = 1.5f, MaxScale = 3f;
+    /// <summary>The smallest and largest screen pixels per map pixel on a 1080-pixel-high screen, before the HUD's text scale (the chat lines' own).</summary>
+    public const float MinScale = 1f, MaxScale = 2f;
 
     private readonly RunechatModel _model = new();
     private readonly Dictionary<string, (List<PlacedText> Texts, float Height)> _layouts = new();
@@ -62,8 +63,10 @@ public sealed partial class RunechatView : Control
         if (_layouts.TryGetValue(maptext, out var cached))
             return cached;
         MaptextDocument doc = MaptextMarkup.Parse(maptext);
-        MaptextLayoutResult layout = MaptextLayout.Place(doc, _renderer.Fonts, RunechatModel.Width, 4096);
-        var result = (layout.Items, Math.Max(1f, layout.Height));
+        float height = Math.Max(1f, MaptextLayout.Place(doc, _renderer.Fonts, RunechatModel.Width, 4096).Height);
+        // tg's maptext_height = mheight * 1.25, the text at its bottom (BYOND's valign): laid out in the tall measuring box it would sit 4 k pixels down
+        MaptextLayoutResult layout = MaptextLayout.Place(doc, _renderer.Fonts, RunechatModel.Width, height * 1.25f);
+        var result = (layout.Items, height);
         if (_layouts.Count > 512)
             _layouts.Clear();
         _layouts[maptext] = result;
@@ -83,7 +86,8 @@ public sealed partial class RunechatView : Control
                     continue;
                 Vector2 anchor = camera.UnprojectPosition(point);
                 float pixelsPerMetre = camera.UnprojectPosition(point + camera.GlobalBasis.Y).DistanceTo(anchor);
-                float scale = Math.Clamp(pixelsPerMetre * MapPixelMetres, MinScale, MaxScale) * HudScale;
+                float screen = Size.Y / 1080f;
+                float scale = Math.Clamp(pixelsPerMetre * MapPixelMetres, MinScale * screen, MaxScale * screen) * HudScale;
                 foreach (RunechatLine line in lines)
                 {
                     float alpha = line.Alpha(now);
@@ -113,7 +117,7 @@ public sealed partial class RunechatView : Control
         RenderingServer.CanvasItemClear(canvas);
         (List<PlacedText> texts, float height) = Layout(line.Maptext);
         // The image's maptext box: 112 wide, centred on the speaker; maptext_height = mheight * 1.25 with its bottom pixel_z over the
-        // speaker's bottom, which is StartingHeight under the picture's top (the anchor); the text hangs from the box's top.
+        // speaker's bottom, which is StartingHeight under the picture's top (the anchor); the text sits at the box's bottom (Layout).
         float boxHeight = height * 1.25f;
         float bottom = anchor.Y - (line.PixelZ(now) - RunechatModel.StartingHeight) * scale;
         var topLeft = new Vector2(Mathf.Round(anchor.X - RunechatModel.Width / 2f * scale), Mathf.Round(bottom - boxHeight * scale));

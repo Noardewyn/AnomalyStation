@@ -73,7 +73,8 @@ public static partial class ClientSeam
             return OwnUseInHand(item, storage, typeof(obj_item)) ? HeldUse.InHand : HeldUse.Open;
         }
         obj_item_reagent_containers_cup cup = item as obj_item_reagent_containers_cup;
-        bool consumed = IS_EDIBLE(item) || cup != null && DrinksFrom(cup);
+        // food with nothing in it is not eaten (edible.dm IsFoodGone): a strange plant that rolled no chemicals
+        bool consumed = IS_EDIBLE(item) && item.reagents is datum_reagents food && Dm.truthy(food.total_volume) || cup != null && DrinksFrom(cup);
         Type floor = cup == null ? typeof(obj_item) : ActsOpen(cup) ? typeof(obj_item_reagent_containers_cup) : null;
         if (consumed && !OwnUseInHand(item, null, floor) && !OwnInterface(item.GetType()))
             return HeldUse.OnSelf;

@@ -20,6 +20,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Looking where a lost arm, leg or head would be now aims at that limb, so a surgeon can attach a new one.
+- Aiming at a xenomorph's face hits its eyes and mouth at the face, not at the crest above it; a queen's crest counts as its head.
 - An item lying on a table takes the click before the table, from any side and angle.
 - The game window now opens inside the usable screen area, clear of the taskbar.
 

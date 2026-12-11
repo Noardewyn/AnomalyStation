@@ -216,7 +216,7 @@ public class ZoneMapsFileTests
         var frame = new AuthoredZoneMap("icons/mob/nonhuman-player/alienleap.dmi", "alienh_leap", 4, 48, 32, 0, false, cells);
         BodyZoneMap map = BodyZoneMap.FromAuthored(frame);
         Assert.Equal((48, 32), (map.Width, map.Height));
-        Assert.Equal(AimZone.Head, map.At(48, 32));
+        Assert.Equal(AimZone.Mouth, map.At(48, 32)); // a one-pixel head: its lowest row is the face's chin row (the face hangs from the head's lower edge)
         Assert.Equal(AimZone.None, map.At(33, 32)); // inside the square and clear
         Assert.Equal(AimZone.None, map.At(49, 32)); // one column past the square
     }
@@ -256,6 +256,32 @@ public class ZoneMapsFileTests
                 if (painted.At(x, y) == AimZone.Mouth)
                     derivedMouth++;
         Assert.Equal(0, derivedMouth);
+    }
+
+    [Fact]
+    public void A_queen_face_hangs_from_the_lower_edge_of_its_head_so_the_crest_above_it_is_not_eyes()
+    {
+        // a 64-row south frame as painted: the head (crest included) on top-down rows 0 to 31, the chest under it from row 32; nothing painted for the face
+        var cells = new byte[64 * 64];
+        for (int row = 0; row < 64; row++)
+            for (int col = 0; col < 64; col++)
+                if (row < 32 && col >= 16 && col < 48)
+                    cells[row * 64 + col] = 1;
+                else if (row >= 32 && col >= 8 && col < 56)
+                    cells[row * 64 + col] = 2;
+        BodyZoneMap map = BodyZoneMap.FromAuthored(new AuthoredZoneMap(Queen, "alienq", 2, 64, 64, 0, false, cells));
+        // tg's coordinates: row r from the top is y = 64 - r, and the head's lowest row is y 33 (row 31); the face is the lower four head rows
+        Assert.Equal(AimZone.Mouth, map.At(32, 33)); // row 31: the mouth on the chin's row
+        Assert.Equal(AimZone.Mouth, map.At(32, 34)); // row 30
+        Assert.Equal(AimZone.Eyes, map.At(32, 35)); // row 29: the eyes start two rows above the chin
+        Assert.Equal(AimZone.Eyes, map.At(32, 36)); // row 28, the eye line: the middle column is the face's, the eyes sit on its two sides
+        Assert.Equal(AimZone.Eyes, map.At(30, 36));
+        Assert.Equal(AimZone.Eyes, map.At(34, 36));
+        Assert.Equal(AimZone.Eyes, map.At(32, 37)); // row 27
+        Assert.Equal(AimZone.Head, map.At(32, 38)); // row 26: above the eyes is head, not face
+        // the crest's rows (0 to 3) are head, not eyes: the derivation no longer starts from the crest tip
+        for (int y = 61; y <= 64; y++)
+            Assert.Equal(AimZone.Head, map.At(32, y));
     }
 
     [Fact]

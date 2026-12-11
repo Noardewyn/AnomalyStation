@@ -71,6 +71,17 @@ public class ShotGeometryAuthoredZoneTests(ITestOutputHelper output)
         return new AuthoredZoneMap(icon, state, dir, 32, 32, 0, false, cells);
     }
 
+    // A 64-row queen's south frame with the head (its crest included) on rows 0 to 31 and the chest under it from row 32, the limbs and no face: the
+    // client derives the eyes, the mouth and the groin from it, and each must land on the server's head or chest
+    private static AuthoredZoneMap QueenLimbsOnly(string icon, string state)
+    {
+        var cells = new byte[64 * 64];
+        for (int row = 0; row < 64; row++)
+            for (int col = 0; col < 64; col++)
+                cells[row * 64 + col] = (byte)(row < 32 && col >= 16 && col < 48 ? 1 : row >= 32 && col >= 8 && col < 56 ? 2 : row >= 24 && row < 32 && col < 8 ? 3 : 0);
+        return new AuthoredZoneMap(icon, state, 2, 64, 64, 0, false, cells);
+    }
+
     [Fact]
     public void The_server_zone_of_every_pixel_of_every_authored_frame_is_the_client_zone()
     {
@@ -82,6 +93,7 @@ public class ShotGeometryAuthoredZoneTests(ITestOutputHelper output)
             Patterned(queen, "alienq", 8, 64, 64, 1),
             Patterned("icons/mob/nonhuman-player/alienleap.dmi", "alienh_leap", 1, 48, 32, 2),
             LimbsOnly(alien, "larva0", 2),
+            QueenLimbsOnly(queen, "alienq"),
         };
         int compared = 0;
         foreach (AuthoredZoneMap frame in frames)
@@ -95,7 +107,7 @@ public class ShotGeometryAuthoredZoneTests(ITestOutputHelper output)
                     compared++;
                 }
         }
-        Assert.Equal(32 * 32 * 3 + 64 * 64 + 48 * 32, compared);
+        Assert.Equal(32 * 32 * 3 + 64 * 64 * 2 + 48 * 32, compared);
     }
 
     [Fact]

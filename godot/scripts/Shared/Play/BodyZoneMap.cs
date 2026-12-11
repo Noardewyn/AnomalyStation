@@ -53,7 +53,7 @@ public sealed class BodyZoneMap
 
     private int Index(int x, int y) => x - 1 + (y - 1) * Width;
 
-    /// <summary><see cref="Build(AimZone[], int, int, byte, AimZone[])"/> for a human body picture (32 by 32).</summary>
+    /// <summary><see cref="Build(AimZone[], int, int, byte, AimZone[], bool)"/> for a human body picture (32 by 32).</summary>
     public static BodyZoneMap Build(AimZone[] onTop, byte dir, AimZone[] absentParts = null) => Build(onTop, Side, Side, dir, absentParts);
 
     /// <summary>
@@ -63,22 +63,28 @@ public sealed class BodyZoneMap
     /// groin on the chest's lowest rows, and each applies only where that part is on top. <paramref name="absentParts"/> (same index; None where none)
     /// gives the area of the body parts the body lacks: it is added after those refinements, so a missing head gets no eyes and no mouth, and only where no
     /// present part is drawn.
+    /// <paramref name="faceAtBottom"/>: the face's rows hang from the head's lower edge (the chin end: the mouth on its two lowest rows, the eyes on the
+    /// three above them) instead of from its top edge (tg's doll, where the hair is the top). A body whose head has a crest above its face (a xenomorph
+    /// queen's) needs this, or the eyes land on the crest. A 7-row human head gives the same rows either way.
     /// </summary>
-    public static BodyZoneMap Build(AimZone[] onTop, int width, int height, byte dir, AimZone[] absentParts = null)
+    public static BodyZoneMap Build(AimZone[] onTop, int width, int height, byte dir, AimZone[] absentParts = null, bool faceAtBottom = false)
     {
         var zones = (AimZone[])onTop.Clone();
-        if (Bounds(onTop, width, height, AimZone.Head, out int left, out int right, out _, out int top))
+        if (Bounds(onTop, width, height, AimZone.Head, out int left, out int right, out int bottom, out int top))
         {
-            for (int y = top - MouthBottom; y <= top - EyesTop; y++)
+            (int first, int last, int eyesFrom, int eyeLine) = faceAtBottom
+                ? (bottom, bottom + 4, bottom + 2, bottom + 3)
+                : (top - MouthBottom, top - EyesTop, top - EyesBottom, top - EyeLine);
+            for (int y = first; y <= last; y++)
             {
-                AimZone zone = y >= top - EyesBottom ? AimZone.Eyes : AimZone.Mouth;
+                AimZone zone = y >= eyesFrom ? AimZone.Eyes : AimZone.Mouth;
                 switch (dir)
                 {
                     case 2: // SOUTH: the face, as on tg's doll
                         int c = (left + right) / 2;
                         for (int x = c - 1; x <= c + 1; x++)
                             Paint(x, y, zone);
-                        if (y == top - EyeLine)
+                        if (y == eyeLine)
                         {
                             Paint(c - 2, y, zone);
                             Paint(c + 2, y, zone);
@@ -101,8 +107,8 @@ public sealed class BodyZoneMap
                 }
             }
         }
-        if (Bounds(onTop, width, height, AimZone.Chest, out _, out _, out int bottom, out _))
-            for (int y = bottom; y < bottom + GroinRows && y <= height; y++)
+        if (Bounds(onTop, width, height, AimZone.Chest, out _, out _, out int chestBottom, out _))
+            for (int y = chestBottom; y < chestBottom + GroinRows && y <= height; y++)
                 for (int x = 1; x <= width; x++)
                     if (onTop[(x - 1) + (y - 1) * width] == AimZone.Chest)
                         zones[(x - 1) + (y - 1) * width] = AimZone.Groin;
@@ -125,7 +131,7 @@ public sealed class BodyZoneMap
 
     /// <summary>
     /// Package 6b: the map of an authored frame (<see cref="AuthoredZoneMaps"/>): its painted zones as they are. A frame with no eyes, mouth or groin
-    /// painted gets those derived from its head and chest by the human rule (<see cref="Build(AimZone[], int, int, byte, AimZone[])"/>).
+    /// painted gets those derived from its head and chest, the face hanging from the head's lower edge (<see cref="Build(AimZone[], int, int, byte, AimZone[], bool)"/>).
     /// </summary>
     public static BodyZoneMap FromAuthored(AuthoredZoneMap frame)
     {
@@ -135,7 +141,7 @@ public sealed class BodyZoneMap
             for (int x = 1; x <= width; x++)
                 onTop[(x - 1) + (y - 1) * width] = (AimZone)frame.Zone(x - 1, y - 1);
         bool refined = Array.Exists(onTop, z => z is AimZone.Eyes or AimZone.Mouth or AimZone.Groin);
-        return refined ? new BodyZoneMap(onTop, width, height, null) : Build(onTop, width, height, frame.Dir);
+        return refined ? new BodyZoneMap(onTop, width, height, null) : Build(onTop, width, height, frame.Dir, faceAtBottom: true);
     }
 
     // The bounds of the pixels where part is on top; false when there are none.

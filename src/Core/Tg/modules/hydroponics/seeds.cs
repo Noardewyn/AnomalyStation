@@ -258,7 +258,8 @@ public partial class obj_item_seeds : obj_item
 
         while (t_amount < product_count)
         {
-            obj_item_food_grown t_prod;
+            // DM's var type is not checked: non-food crops (tower cap logs, /obj/item/grown) land here too
+            obj_item t_prod;
             if (instability >= 30 && Dm.truthy(Dm.bitand(seed_flags, MUTATE_EARLY)) && Dm.truthy(LAZYLEN(mutatelist)) && prob(instability / 3))
             {
                 Type mutated_seed_type = pick(mutatelist) as Type;
@@ -271,13 +272,13 @@ public partial class obj_item_seeds : obj_item
                     if (Dm.truthy(Dm.bitand(trait.mutability_flags, PLANT_GENE_MUTATABLE)) && Dm.truthy(trait.can_add(mutated_seed)))
                         Dm.append(ref mutated_seed.genes, trait.Copy());
                 }
-                t_prod = Dm.@new(t_prod_type, output_loc, Dm.named("new_seed", mutated_seed)) as obj_item_food_grown;
+                t_prod = Dm.@new(t_prod_type, output_loc, Dm.named("new_seed", mutated_seed)) as obj_item;
                 t_prod.transform = Dm.initial(t_prod, "transform");
-                t_prod.transform = Dm.mul(t_prod.transform, Dm.num(Dm.pow(Dm.sin((90 * Dm.num(((obj_item_seeds)t_prod.seed).potency)) / 100), 2)) + 0.5f); // TRANSFORM_USING_VARIABLE(t_prod.seed.potency, 100) + 0.5
+                t_prod.transform = Dm.mul(t_prod.transform, Dm.num(Dm.pow(Dm.sin((90 * Dm.num(((obj_item_seeds)t_prod.get_plant_seed()).potency)) / 100), 2)) + 0.5f); // TRANSFORM_USING_VARIABLE(t_prod.seed.potency, 100) + 0.5
                 ADD_TRAIT(t_prod, TRAIT_PLANT_WILDMUTATE, INNATE_TRAIT);
                 t_amount++;
-                if (t_prod.seed != null)
-                    ((obj_item_seeds)t_prod.seed).set_instability(Dm.round(instability * 0.5f));
+                if (t_prod.get_plant_seed() != null)
+                    ((obj_item_seeds)t_prod.get_plant_seed()).set_instability(Dm.round(instability * 0.5f));
                 continue;
             }
             else
@@ -288,13 +289,13 @@ public partial class obj_item_seeds : obj_item
                 if (!Dm.truthy(Dm.bitand(parent.tray_flags, SOIL)) && get_gene(typeof(datum_plant_gene_trait_soil_lover)) != null)
                     descendent_seed.set_potency(Dm.round(Dm.num(potency) * RANDOM_DECIMAL(SOIL_LOVER_HYDRO_POTENCY_MIN, SOIL_LOVER_HYDRO_POTENCY_MAX)));
 
-                t_prod = Dm.@new(product, output_loc, Dm.named("new_seed", descendent_seed)) as obj_item_food_grown;
+                t_prod = Dm.@new(product, output_loc, Dm.named("new_seed", descendent_seed)) as obj_item;
             }
             if (parent.myseed.plantname != Dm.initial(parent.myseed, (obj_item_seeds s) => s.plantname))
                 t_prod.name = LOWER_TEXT(parent.myseed.plantname);
             if (Dm.truthy(productdesc))
                 t_prod.desc = productdesc as string;
-            obj_item_seeds prod_seed = t_prod.seed as obj_item_seeds;
+            obj_item_seeds prod_seed = t_prod.get_plant_seed() as obj_item_seeds;
             prod_seed.name = parent.myseed.name;
             prod_seed.desc = parent.myseed.desc;
             prod_seed.plantname = parent.myseed.plantname;

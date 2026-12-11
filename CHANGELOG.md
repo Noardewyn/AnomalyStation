@@ -50,6 +50,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Ripe tower caps are harvested into logs again; the click did nothing before.
 - The plant analyzer shows mushrooms (tower caps and other fungi) grown instead of an ERROR icon.
 - Z with the eat-in-hand setting eats an apple again; only an apple with a worm in it pulls the worm out.
 - On multi-level maps the stars no longer light rooms under a roof: MetaStation Tall's maintenance is dark again.

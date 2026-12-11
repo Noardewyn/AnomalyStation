@@ -69,9 +69,11 @@ public class HydroponicsTests
         return tray;
     }
 
-    private static obj_item_seeds Seed<T>(AudioRoom r, mob_living_carbon_human bob) where T : obj_item_seeds
+    private static obj_item_seeds Seed<T>(AudioRoom r, mob_living_carbon_human bob) where T : obj_item_seeds => Seed(r, bob, typeof(T));
+
+    private static obj_item_seeds Seed(AudioRoom r, mob_living_carbon_human bob, Type type)
     {
-        var seed = r.In(() => Dm.@new<T>(bob.loc));
+        var seed = r.In(() => Dm.@new(type, bob.loc) as obj_item_seeds);
         r.In(() =>
         {
             seed.maturation = 3;
@@ -125,6 +127,28 @@ public class HydroponicsTests
         Assert.Equal(HYDROTRAY_NO_PLANT, r.In(() => tray.plant_status));
         Assert.True(feed.Any("You harvest " + expected + " items from the Wheat Stalks."));
         r.AssertNoRuntimes();
+    }
+
+    [Theory]
+    [InlineData(typeof(obj_item_seeds_tower), typeof(obj_item_grown_log))]
+    [InlineData(typeof(obj_item_seeds_bamboo), typeof(obj_item_grown_log_bamboo))]
+    [InlineData(typeof(obj_item_seeds_cotton), typeof(obj_item_grown_cotton))]
+    public void RipeNonFoodCropsAreHarvested(Type seedType, Type cropType)
+    {
+        // the crop is an /obj/item/grown, not food: harvest's t_prod is typed food/grown in tg but never checked
+        var (r, bob) = Room(9210);
+        var tray = Tray(r);
+        var seed = Seed(r, bob, seedType);
+        Hold(r, bob, seed);
+        Use(r, bob, tray);
+        Cycle(r, tray, 6);
+        Assert.Equal(HYDROTRAY_PLANT_HARVESTABLE, r.In(() => tray.plant_status));
+        float expected = r.In(() => Dm.num(tray.myseed.getYield()));
+        Hold(r, bob, null);
+        Use(r, bob, tray);
+        r.Step(Second * 3);
+        r.AssertNoRuntimes();
+        Assert.Equal(expected, r.In(() => Dm.each<obj_item>().Count(i => cropType.IsInstanceOfType(i))));
     }
 
     /// <summary>A wheat plant grown ripe in a fresh tray with a yield of <paramref name="yield"/>.</summary>

@@ -50,6 +50,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Smart fridge: clicking an item takes one, a right click takes them all, in both the list and the grid.
 - Food with nothing in it, such as a strange plant that rolled no chemicals, no longer shows the Z Eat hint.
 - Ripe tower caps are harvested into logs again; the click did nothing before.
 - The plant analyzer shows mushrooms (tower caps and other fungi) grown instead of an ERROR icon.

@@ -857,17 +857,7 @@ public static class TguiRender
         if (node.Fluid) button.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
-        if (node.OnClickWith != null && !node.Disabled)
-        {
-            // gaps package G1 (the loot panel): the click reads the keys held, a right click is its own
-            Action<UiClick> clicked = node.OnClickWith;
-            button.Pressed += () => clicked(new UiClick(Godot.Input.IsPhysicalKeyPressed(Key.Alt), Godot.Input.IsPhysicalKeyPressed(Key.Ctrl), Godot.Input.IsPhysicalKeyPressed(Key.Shift), false));
-            button.GuiInput += e =>
-            {
-                if (e is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true })
-                    clicked(new UiClick(false, false, false, true));
-            };
-        }
+        WireClickWith(button, node);
         if (node.OnDoubleClick != null && !node.Disabled)
         {
             Action twice = node.OnDoubleClick;
@@ -920,6 +910,20 @@ public static class TguiRender
         return area;
     }
 
+    // The click that reads the keys held (the loot panel, the smart fridge's rows); a right click is its own
+    private static void WireClickWith(Button button, UiNode node)
+    {
+        if (node.OnClickWith == null || node.Disabled)
+            return;
+        Action<UiClick> clicked = node.OnClickWith;
+        button.Pressed += () => clicked(new UiClick(Godot.Input.IsPhysicalKeyPressed(Key.Alt), Godot.Input.IsPhysicalKeyPressed(Key.Ctrl), Godot.Input.IsPhysicalKeyPressed(Key.Shift), false));
+        button.GuiInput += e =>
+        {
+            if (e is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true })
+                clicked(new UiClick(false, false, false, true));
+        };
+    }
+
     private static Control ImageButton(UiNode node, TguiRenderEnv env)
     {
         if (node.ButtonsAlt != null && !node.Fluid)
@@ -960,6 +964,7 @@ public static class TguiRender
         button.AddChild(inside);
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
+        WireClickWith(button, node);
         row.AddChild(button);
         if (node.Buttons != null)
         {
@@ -1015,6 +1020,7 @@ public static class TguiRender
         button.AddChild(column);
         if (node.OnClick != null && !node.Disabled)
             button.Pressed += node.OnClick;
+        WireClickWith(button, node);
         if (node.Buttons != null)
         {
             Control sideButtons = Build(node.Buttons, env, false);

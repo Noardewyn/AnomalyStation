@@ -77,18 +77,25 @@ public static class BodyZoneAim
     /// ui-overhaul.md section 20 (anatomical focus): the zone of each pixel of <paramref name="picture"/> (the composed picture of
     /// <paramref name="root"/>, row-major from the top, the same pixels as its raster), the body part and region drawn there with the root's
     /// placement undone as <see cref="BodyMask"/> does; None where no body part is drawn or the pixel lies outside the icon square. Null when
-    /// <paramref name="map"/> is null (no body parts). The caller keeps it per picture and frame.
+    /// <paramref name="map"/> is null (no body parts). <paramref name="missing"/> marks the pixels of a lost body part's area (the map's IsAbsent),
+    /// null with the zones. The caller keeps both per picture and frame.
     /// </summary>
-    public static AimZone[] PictureZones(IAppearanceSource tables, AppearanceCompositor compositor, TableRef root, ComposedRaster picture, BodyZoneMap map)
+    public static AimZone[] PictureZones(IAppearanceSource tables, AppearanceCompositor compositor, TableRef root, ComposedRaster picture, BodyZoneMap map, out bool[] missing)
     {
+        missing = null;
         if (map == null || tables == null || compositor == null || picture?.Image == null || !TryBack(tables, compositor, root, out Affine back))
             return null;
         Raster image = picture.Image;
         var zones = new AimZone[image.Width * image.Height];
+        missing = new bool[zones.Length]; // the area of a lost body part (BodyZoneMap.IsAbsent), by pixel as zones
         for (int fromBottom = 0; fromBottom < image.Height; fromBottom++)
             for (int col = 0; col < image.Width; col++)
                 if (TrySource(back, col - picture.OriginX + 1, fromBottom - picture.OriginY + 1, out int sx, out int sy))
-                    zones[(image.Height - 1 - fromBottom) * image.Width + col] = map.At(sx, sy);
+                {
+                    int index = (image.Height - 1 - fromBottom) * image.Width + col;
+                    zones[index] = map.At(sx, sy);
+                    missing[index] = map.IsAbsent(sx, sy);
+                }
         return zones;
     }
 

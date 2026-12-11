@@ -36,7 +36,8 @@ public class AnatomicalFocusPictureTests
         BodyZoneMap map = BodyZoneAim.ZoneMap(tables, compositor, look, SouthDir);
         Assert.NotNull(map);
         Assert.True(compositor.TryCompose(tables, look, SouthDir, 0, out ComposedRaster picture));
-        AimZone[] zones = BodyZoneAim.PictureZones(tables, compositor, look, picture, map);
+        AimZone[] zones = BodyZoneAim.PictureZones(tables, compositor, look, picture, map, out bool[] missing);
+        Assert.Empty(zones.Where((zone, i) => missing[i]).Distinct()); // a whole human: no lost area in the picture
         Assert.NotNull(zones);
         Assert.Equal(picture.Image.Width * picture.Image.Height, zones.Length);
 

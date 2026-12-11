@@ -19,6 +19,7 @@ public partial class GameScene
     // The boards painted now and the centres of the painted picture's zones (for the tags)
     private readonly FocusPaint<Billboard, ComposedRaster> _focusPaint = new();
     private Dictionary<AimZone, (double X, double Y)> _focusAnchors;
+    private HashSet<AimZone> _focusMissing = new(); // the zones whose area is lost (their tags read MISSING)
 
     // Runs each frame from UpdateInteraction. aiming: the crosshair picks in view (not cursor mode); hit: what it picks.
     private void UpdateAnatomicalFocus(Camera3D camera, bool aiming, PickHit hit)
@@ -40,10 +41,13 @@ public partial class GameScene
                 FocusStep<Billboard> step = _focusPaint.ShowZones(picture.Board, picture.Picture, hovered);
                 RestoreFocusBoard(step);
                 if (step.Moved)
+                {
                     _focusAnchors = AnatomicalFocus.Anchors(picture.Zones, picture.Picture.Image.Width, picture.Picture.Image.Height);
+                    _focusMissing = AnatomicalFocus.MissingZones(picture.Zones, picture.Missing);
+                }
                 if (step.Paint != null)
-                    step.Paint.ShowZones(AnatomicalFocus.Tint(picture.Picture.Image, picture.Zones, hovered), picture.Picture);
-                _focusView.ShowZones(camera, _focusPaint.Board, _focusAnchors, picture.Picture.Image.Width, picture.Picture.Image.Height, hovered);
+                    step.Paint.ShowZones(AnatomicalFocus.Tint(picture.Picture.Image, picture.Zones, hovered, picture.Missing), picture.Picture, blended: _focusMissing.Count > 0);
+                _focusView.ShowZones(camera, _focusPaint.Board, _focusAnchors, picture.Picture.Image.Width, picture.Picture.Image.Height, hovered, _focusMissing);
                 break;
             case FocusKind.WholeBody:
                 _focusView.ShowWholeBody(camera, picture.Board);

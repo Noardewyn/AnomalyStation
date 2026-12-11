@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Holding V (anatomical focus) shows the body zones of the person you look at, each coloured and named, with the one you aim at outlined; animals and cyborgs show one "whole body" tag.
+- Holding V shows a lost limb as diagonal stripes in its zone's colour, its tag reading "MISSING".
 
 ### Changed
 

@@ -390,7 +390,7 @@ public partial class Billboard : Node3D
     /// body zones painted over them (Shared/Play/AnatomicalFocus.Tint); null puts the picture back. It is the picture's own billboard material with
     /// another texture, so the placement, the sway and the light are the picture's.
     /// </summary>
-    public void ShowZones(Raster painted, ComposedRaster source)
+    public void ShowZones(Raster painted, ComposedRaster source, bool blended = false)
     {
         if (_instance == null)
             _Ready();
@@ -407,7 +407,10 @@ public partial class Billboard : Node3D
             _zonedTexture = ImageTexture.CreateFromImage(image);
         else
             _zonedTexture.Update(image);
-        _zonedMaterial ??= new ShaderMaterial { Shader = _plainMaterial.Shader };
+        // a lost body part's area is see-through in the picture (its stripes and its 14 % fill): such a painted picture is drawn blended, as a
+        // see-through picture is, since the opaque pass cuts the alpha below the scissor away
+        _zonedMaterial ??= new ShaderMaterial();
+        _zonedMaterial.Shader = blended ? GodotPicture.TranslucentShader : _plainMaterial.Shader;
         _zonedMaterial.SetShaderParameter("picture", _zonedTexture);
         _zonedFor = source;
         ShowPictureTexture();

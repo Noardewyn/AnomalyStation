@@ -59,9 +59,10 @@ public sealed partial class AnatomicalFocusView : Control
     /// <summary>
     /// Lays out the focus on the picture of <paramref name="board"/> for this frame. <paramref name="zones"/> is each zone's centre in the picture's
     /// pixels (<see cref="AnatomicalFocus.Anchors"/>), <paramref name="width"/> and <paramref name="height"/> the picture's size in pixels,
-    /// <paramref name="hovered"/> the zone under the crosshair (None for none). Nothing is laid out while the picture is partly behind the eye.
+    /// <paramref name="hovered"/> the zone under the crosshair (None for none), <paramref name="missing"/> the zones whose area is lost (their tags read
+    /// "MISSING"). Nothing is laid out while the picture is partly behind the eye.
     /// </summary>
-    public void ShowZones(Camera3D camera, Billboard board, IReadOnlyDictionary<AimZone, (double X, double Y)> zones, int width, int height, AimZone hovered)
+    public void ShowZones(Camera3D camera, Billboard board, IReadOnlyDictionary<AimZone, (double X, double Y)> zones, int width, int height, AimZone hovered, IReadOnlySet<AimZone> missing = null)
     {
         _tags.Clear();
         _outline.Clear();
@@ -87,7 +88,7 @@ public sealed partial class AnatomicalFocusView : Control
             {
                 (AimZone zone, Vector2 dot, _, _) = column[i];
                 float centreY = (float)tops[i] + TagHeight / 2f;
-                _tags.Add(TagAt(AnatomicalFocus.LabelOf(zone), null, dot, LineColour(zone), zone == hovered, side, minX, maxX, centreY, TagHeight));
+                _tags.Add(TagAt(AnatomicalFocus.TagOf(zone, missing != null && missing.Contains(zone)), null, dot, LineColour(zone), zone == hovered, side, minX, maxX, centreY, TagHeight));
             }
         }
         QueueRedraw();

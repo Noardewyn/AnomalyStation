@@ -40,6 +40,12 @@ public static class AnatomicalFocus
     /// <summary>The fill of the zone under the crosshair (section 20: 62 %).</summary>
     public const double HoveredOpacity = 0.62;
 
+    /// <summary>The fill of a lost body part's area between its stripes (section 20: 14 %).</summary>
+    public const double MissingOpacity = 0.14;
+
+    /// <summary>The stripes of a lost area: a pixel is striped when (x + y) modulo <see cref="StripePeriod"/> is below <see cref="StripeWidth"/>.</summary>
+    public const int StripePeriod = 6, StripeWidth = 3;
+
     /// <summary>How far the focus reaches (section 20: 15 m).</summary>
     public const double ReachMetres = 15;
 
@@ -92,11 +98,14 @@ public static class AnatomicalFocus
     /// <paramref name="picture"/> (row-major from the top). A pixel of a zone is blended with the zone's colour at <see cref="FillOpacity"/>, the
     /// zone under the crosshair (<paramref name="hovered"/>) at <see cref="HoveredOpacity"/>; its pixels on the border with another zone or the
     /// outside are <see cref="Outline"/> instead. A pixel no body part covers, or a clear one, keeps its colour. Returns a new raster.
+    /// <paramref name="missing"/> (optional, the same index) marks a lost body part's area: where the picture is see-through there, the pixel is
+    /// drawn in the zone's colour, solid on the stripes and at <see cref="MissingOpacity"/> between them; a lost area's border is outlined when its
+    /// zone is hovered. A pixel the picture draws over a lost area (clothes) gets its zone's ordinary fill.
     /// </summary>
-    public static Raster Tint(Raster picture, AimZone[] zones, AimZone hovered)
+    public static Raster Tint(Raster picture, AimZone[] zones, AimZone hovered, bool[] missing = null)
     {
         int width = picture.Width, height = picture.Height;
-        if (zones == null || zones.Length != width * height)
+        if (zones == null || zones.Length != width * height || (missing != null && missing.Length != zones.Length))
             throw new ArgumentException("the zones do not match the picture", nameof(zones));
         byte[] pixels = (byte[])picture.Pixels.Clone();
         for (int y = 0; y < height; y++)
@@ -104,12 +113,25 @@ public static class AnatomicalFocus
             {
                 int index = y * width + x, at = index * 4;
                 AimZone zone = zones[index];
-                if (zone == AimZone.None || picture.Pixels[at + 3] == 0)
+                if (zone == AimZone.None)
+                    continue;
+                bool clear = picture.Pixels[at + 3] == 0;
+                bool lost = clear && missing != null && missing[index];
+                if (clear && !lost)
                     continue;
                 bool isHovered = zone == hovered;
                 if (isHovered && OnBorder(zones, width, height, x, y, zone))
                 {
-                    Blend(pixels, at, Outline, 1);
+                    if (lost)
+                        SetPixel(pixels, at, Outline, 255);
+                    else
+                        Blend(pixels, at, Outline, 1);
+                    continue;
+                }
+                if (lost)
+                {
+                    if (TryColourOf(zone, out FocusColour lostColour))
+                        SetPixel(pixels, at, lostColour, StripeAt(x, y) ? (byte)255 : (byte)Math.Round(255 * MissingOpacity));
                     continue;
                 }
                 if (TryColourOf(zone, out FocusColour colour))
@@ -117,6 +139,20 @@ public static class AnatomicalFocus
             }
         return new Raster(width, height, pixels);
     }
+
+    /// <summary>The zones whose area is lost (the zones of the pixels in <paramref name="missing"/>): their tags say so (section 20).</summary>
+    public static HashSet<AimZone> MissingZones(AimZone[] zones, bool[] missing)
+    {
+        var lost = new HashSet<AimZone>();
+        if (zones != null && missing != null)
+            for (int i = 0; i < zones.Length && i < missing.Length; i++)
+                if (missing[i] && zones[i] != AimZone.None)
+                    lost.Add(zones[i]);
+        return lost;
+    }
+
+    /// <summary>A zone's tag words: its name, and "MISSING" after it when its area is lost (section 20).</summary>
+    public static string TagOf(AimZone zone, bool missing) => missing ? LabelOf(zone) + " MISSING" : LabelOf(zone);
 
     /// <summary>
     /// Where each zone's tag line ends: the centre of the zone's pixels, in picture pixels from the top left (x and y of a pixel's centre are its
@@ -235,4 +271,9 @@ public static class AnatomicalFocus
     }
 
     private static byte Mix(byte source, byte colour, double opacity) => (byte)Math.Round(source + (colour - source) * opacity);
+
+    // A lost area's pixel: the colour and the alpha set outright (the picture has no colour there to blend with).
+    private static void SetPixel(byte[] pixels, int at, FocusColour colour, byte alpha) => (pixels[at], pixels[at + 1], pixels[at + 2], pixels[at + 3]) = (colour.R, colour.G, colour.B, alpha);
+
+    private static bool StripeAt(int x, int y) => (x + y) % StripePeriod < StripeWidth;
 }

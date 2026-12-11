@@ -299,6 +299,7 @@ public sealed class WorldPicker : IWorldPicker
         // as BYOND gives it to the top layer, unless a thing of another tile stands between. A piece (a windoor shut before the rack, a window) keeps it.
         // A model's box (PickShape.Yields) gives it to any other thing of its tile the ray meets, but a piece: that door or window is behind it, or it would be the nearest hit.
         // A yielding table gives it to a model's box too (what stands on its top: an item drawn from its model, a microwave); two model boxes keep the nearest.
+        // Nothing yields to a thing on the floor's layers (a pipe, a blood pool under a machine): BYOND draws it under the object.
         if (best != null && !best.OnTop && (best.Surface != PickSurface.Piece || best.Yields))
         {
             PickShape top = null;
@@ -307,7 +308,7 @@ public sealed class WorldPicker : IWorldPicker
             int topPx = 0, topPy = 0;
             foreach (PickShape shape in _shapes)
             {
-                if (!(shape.OnTop || best.Yields && (!shape.Yields || best.Surface == PickSurface.Piece) && shape.Surface != PickSurface.Piece && shape.EntityId != best.EntityId) || Skipped(shape, exclude, skip) || !SameTile(shape, best))
+                if (!(shape.OnTop || best.Yields && !shape.OnFloor && (!shape.Yields || best.Surface == PickSurface.Piece) && shape.Surface != PickSurface.Piece && shape.EntityId != best.EntityId) || Skipped(shape, exclude, skip) || !SameTile(shape, best))
                     continue;
                 if (shape.TryHit(ray, topT, out double t, out double e, out double n, out double u, out byte ix, out byte iy, out int px, out int py) && t <= topT)
                     (top, topT, topE, topN, topU, topIx, topIy, topPx, topPy) = (shape, t, e, n, u, ix, iy, px, py);

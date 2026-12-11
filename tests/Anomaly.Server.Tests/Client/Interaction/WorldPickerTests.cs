@@ -222,6 +222,25 @@ public class WorldPickerTests
     }
 
     [Fact]
+    public void AModelsBoxKeepsTheClickFromAFloorDecalUnderIt()
+    {
+        // A blood pool or a pipe under a machine: the ray goes through the machine's box to the decal on the floor, which is drawn under the machine.
+        double east = PickFixture.CentreOf(6), north = PickFixture.CentreOf(3);
+        PickShape machine = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east - 0.8, north - 0.8, 0, east + 0.8, north + 0.8, 1.0, 2.0);
+        machine.Yields = true;
+        PickShape blood = PickShape.FlatPicture(31, PickSurface.StaticProp, 6, 3, 1, east, north, 0.004, SpriteRect.OfFlat(32, 32, 0, 0), Raster.Solid(32, 32, 0xFFFFFFFF), 0, 0);
+        blood.OnFloor = true;
+        var world = new PickFixture();
+        world.AddStatic(machine);
+        world.AddStatic(blood);
+        PickRay atMachine = PickFixture.RayTo(4, 3, east, north, 0.2); // meets the floor at the machine's far side, on the decal
+        blood.OnFloor = false;
+        Assert.Equal(31, new WorldPicker(world).Pick(atMachine, exclude: 1).Id); // the ray does reach the decal
+        blood.OnFloor = true;
+        Assert.Equal(30, new WorldPicker(world).Pick(atMachine, exclude: 1).Id);
+    }
+
+    [Fact]
     public void TheOwnSeatGivesTheClickToTheThingBesideIt()
     {
         // MetaStation's theatre: seated in the wing chair east of the piano, the chair's west wing stood across the look at the piano.

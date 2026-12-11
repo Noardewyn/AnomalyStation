@@ -49,6 +49,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Aiming at a machine no longer picks the pipe, cable or blood pool on the floor under it.
 - Two puddles or stains on the same floor tile no longer flicker through each other.
 - Smashed bottles and glasses now look broken instead of keeping the whole bottle's sprite.
 - Rolling a rollie and adding ingredients to custom food (sandwiches, bowls, pizzas and the rest) did nothing.

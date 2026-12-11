@@ -100,6 +100,9 @@ public sealed class PickShape
     /// </summary>
     public bool Yields;
 
+    /// <summary>A thing lying on the floor's layers (a pipe, a cable, a blood pool): drawn under the tile's objects, so a model's box never yields to it.</summary>
+    public bool OnFloor;
+
     /// <summary>The height of the level's walls (a box's vertical icon pixels are its share of it).</summary>
     public double WallHeight = 2.0;
 
@@ -121,6 +124,7 @@ public sealed class PickShape
         SpriteRect rect = SpriteRect.OfFlat(flat.Image.Width, flat.Image.Height, flat.OriginX, flat.OriginY).Times(p.Scale);
         var shape = FlatPicture(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, centreEast + p.OffsetX, centreNorth + p.OffsetY,
             p.Height + 0.004, rect, flat.Image, flat.OriginX, flat.OriginY);
+        shape.OnFloor = true;
         if (appearance != null)
         {
             shape.CoversFloor = typePath == "/obj/effect/decal/cleanable/powder_pile" && (appearance.AppearanceFlags & (ushort)Anomaly.Core.DmShim.Dm.TILE_BOUND) != 0;

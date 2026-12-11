@@ -1146,7 +1146,6 @@ Not translated, each recorded at its site:
 | the antag roles of the manifest log (SSdynamic's rulesets and the forced and prevented occupations: syndicate A3, section 132) | the alpha | `logging/manifest.cs` |
 | the interview (observing from the lobby: M10x slice B; the changelog panel: M10x slice H) | after M10 | `new_player.cs`, `login.cs`, `lobby_menu.cs` |
 | the game preferences window (every species feature preference is live: the hair, facial hair, underwear and eyes, the character preview and the randomization buttons with M10x slices D and E, the species page and the species' features with gaps SP1, section 223; the Quirks half of the Quirks and Personality page with its middleware with group 3's A4, section 313, its Personality half with A6, section 315; the Loadout page, the loadout and the height and PDA preferences with A7, section 316) | interface B5 | `_preference.cs`, `preferences.cs`, `PreferencesMenu.cs` |
-| the lobby's tracker music (`title1.mod`, not converted; the title screens came with B9, section 368) | an owner question (section 368) | the sound tool |
 
 ## 80. Shuttles (M10 slice G, D272, D273)
 
@@ -5057,9 +5056,8 @@ analyzer's `health-scan`, health_analyzer.dm:73) rides its hand box's child (pro
 (section 51's row closed); the chameleon EMP's "flash of nothing" was a new look whose icon sheet still loaded in the background: a floor
 item drew nothing until its next look, a moving one blinked out; both now keep the old picture until the new one is in (section 134's row
 closed). The crossbreeds' and the recreation machines' looks (sections 243, 247) were checked in the code and are shot by the B9 script;
-their rows now wait for the lead's look at the shots and the hand checks they name.
+their rows now wait for the lead's look at the shots and the hand checks they name. The lobby's tracker track `title1.mod` stays removed (D432, D344).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `grapple_gun.dm:121-123` | the zipliner's turn is tg's turn of the picture in the screen's plane (east turns the head to the right): seen from the north side, where east is on the viewer's left, his head points back along the line; turning it by the viewer's side would need a rule for which of a mob's transforms are directions (the owner's question) | a zipline seen from its far side | the owner's answer | `godot/scripts/Shared/Icons/AppearanceCompositor.cs` |
-| `sound/music/lobby_music/title1.mod` | the lobby's tracker track (Flip-Flap by AceMan) is not played: D430 question 5 asks for an Ogg render made once at conversion, but D344 removed the track for having no licence (tg's `license.txt` names its author and aminet.net, no licence; DV240 retired, `SoundLicences.Unlicensed`), and the render needs a tracker tool that is not installed here (FFmpeg built with libopenmpt, or `openmpt123` with an Ogg encoder; MeltySynth renders only MIDI) | the lobby's music (`SSticker.login_music`) | an owner question: keep D344's removal, or take D430 over it (then install the tool and render) | `tools/Anomaly.Tools.Sounds`, `SoundLicences.cs` |

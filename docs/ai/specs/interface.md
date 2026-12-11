@@ -58,7 +58,7 @@ minigames last (each a whole system). Items are inventory rows; a package matche
 | B6 | The chat window's leftovers, the MOTD and the word filter | 10 | 7 || **done**, section 7 |
 | B7 | The chat icons: flattened pictures, emoji, the language icon | 12 | 5 | done (3 parts), section 7 |
 | B8 | The tgui kit's leftovers and the pet customization window | 11 | 5 || **done**, section 7 |
-| B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` waits for the owner, the client checks for the lead's look at the shots), section 7 |
+| B9 | The client's presentation of the world: held flicks, offsets, maptext, hover text, autoclick, title screens | 17 | 6 | done (4 parts; `title1.mod` stays removed, D432; the client checks for the lead's look at the shots), section 7 |
 | B10 | Navigate: the verb, its path line and the HUD buttons; the area creator button | 6 | 5 | **done**, section 7 |
 | B11 | Other mobs' HUDs: the floor changer, combat toggle, stamina, the ghost's toggles, the slime and soulscythe HUDs; the tutorials | 13 | 7 | |
 | B12 | The minimap's blips, the tacmap implant, tg's minimap display and table | 9 | 8 | in progress (part 1 of 3, the blips and the implant) |
@@ -243,7 +243,7 @@ section 359+n; each package's section repeats them.
   2. Bodies: the stools' sitter offsets, the zipline's tilted body, the ghost's lighting cutoff, the drag gestures' limits and the
      radial's grab upgrade. **Done.**
   3. The HUD, the pointer and the lobby: the action buttons' and the screentip's view bounds, the mouse pointer icons (question 7), the
-     title screens and the lobby's tracker music (question 5). **Done** (`title1.mod` waits for the owner).
+     title screens and the lobby's tracker music (question 5). **Done** (`title1.mod` stays removed, D432).
   4. The held item's `flick` in the hand slot and the view model (moved from part 2: a protocol bump, the vis child's flick), and the
      real-client checks: the chameleon EMP flash of nothing (reproduce first), the slime crossbreeds' and the rainbow, prism and blood gun
      visuals, the holodeck, arcade, slots, roulette and summons visuals; each in shots, fixed where wrong. **Done.**
@@ -500,7 +500,7 @@ Answered: the owner accepted every proposed answer on 2026-12-09 (D430).
    datums the client has no key for get one in the Classic TG preset (tg's default key) and none in the SS14 preset.
 5. **The title screens and the lobby music (B9).** Proposed: the lobby keeps its layout; tg's config title screens
    (SStitle) are its background picture, chosen per round as tg does; the tracker `title1.mod` is rendered to Ogg once at
-   conversion (as the MIDI samples were, D360), with a free tool.
+   conversion (as the MIDI samples were, D360), with a free tool. Withdrawn by D432: the track stays removed (D344).
 6. **tg's deathmatch beside the port's arena (B26).** Proposed: tg's deathmatch minigame is ported whole (D358 names it):
    ghosts join its lobby from the minigames menu, its maps loaded as templates; the port's arena map (DV583-585) stays a
    round map as it is.
@@ -613,8 +613,8 @@ DV1341). SStitle is translated whole: the round's title is one of the server's `
 or `blank.png`, a map's own on its map, `rare+` at 1 %) or tg's default; a PNG one reaches the clients as a runtime image; the lobby draws it
 as its background, the splash screens of the round's start and the splash turf show it, and the port's own lobby picture stands in for tg's
 default title (question 5, DV1342). The action buttons' view bounds and the screentip's width are never (the view has no tile size, D361;
-the screentip is the client's, DV28). `title1.mod` waits on the owner: D344 removed it for having no licence, and no tracker tool is
-installed to render it (section 368). Tests: protocol `ProtocolV111PointerIconTests`; client `PointerIconsTests`, `TitleScreensTests`;
+the screentip is the client's, DV28). `title1.mod` stays removed (D432: D344 removed it for having no licence; the lobby shows the owner's
+picture). Tests: protocol `ProtocolV111PointerIconTests`; client `PointerIconsTests`, `TitleScreensTests`;
 server `PointerIconGameplayTests` (seeds 19167, 19168); core `TitleScreenTests` (seeds 19169-19172). Part 4, the held flick and the
 real-client checks: a held or worn item's `flick` (the analyzer's `health-scan` when it scans, health_analyzer.dm:73) rides its hand box's
 vis_contents child in protocol 111 (the look's bit 6) and plays once over the item's picture in the hand slot and on the first-person view

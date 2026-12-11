@@ -49,6 +49,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Speech shows over speakers again, vending machine slogans included, sized as in tg and in tg's own fonts.
 - The third-person camera passes through vines and curtains instead of stopping at them like a wall.
 - The stat panel no longer opens at join for players whose older save had it on; F7 or its button opens it.
 - Aiming at a machine no longer picks the pipe, cable or blood pool on the floor under it.
@@ -59,6 +60,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Names no longer float over other characters' heads, as in tg; admins can turn them on in the dev menu.
 - The stat panel starts closed; open it with F7 and it stays as you left it.
 - In cursor mode (Tab, the inventory, an open window) a click on the world clicks what is under the pointer.
 - The wires window names each wire in its own colour, has the Attach button for a signaler and fits its rows without resizing.

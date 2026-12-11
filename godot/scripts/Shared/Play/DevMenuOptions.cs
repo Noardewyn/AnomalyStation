@@ -41,6 +41,7 @@ public sealed class DevMenuOptions
     public bool MinimapMobs { get; set; } // D315: the minimap's trackers
     public bool PlayerMarkers { get; set; } // the markers over the players in the world (the same trackers)
     public bool NamesOverlay { get; set; }
+    public bool NamesOverHeads { get; set; } // D443: the other mobs' names over their heads, an admin's view (tg draws none)
 
     public bool SpawnMapping { get; set; }
     public bool SpawnAbstract { get; set; }
@@ -108,6 +109,7 @@ public sealed class DevMenuOptions
         Line("minimap_mobs", B(MinimapMobs));
         Line("player_markers", B(PlayerMarkers));
         Line("names_overlay", B(NamesOverlay));
+        Line("names_over_heads", B(NamesOverHeads));
         Line("spawn_mapping", B(SpawnMapping));
         Line("spawn_abstract", B(SpawnAbstract));
         Line("spawn_amount", SpawnAmount.ToString(c));
@@ -174,6 +176,7 @@ public sealed class DevMenuOptions
             case "minimap_mobs": return Bool(value, v => MinimapMobs = v, out problem);
             case "player_markers": return Bool(value, v => PlayerMarkers = v, out problem);
             case "names_overlay": return Bool(value, v => NamesOverlay = v, out problem);
+            case "names_over_heads": return Bool(value, v => NamesOverHeads = v, out problem);
             case "spawn_mapping": return Bool(value, v => SpawnMapping = v, out problem);
             case "spawn_abstract": return Bool(value, v => SpawnAbstract = v, out problem);
             case "spawn_amount": return Int(value, 1, 100, v => SpawnAmount = v, out problem);

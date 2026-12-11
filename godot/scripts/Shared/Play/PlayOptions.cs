@@ -991,9 +991,6 @@ public sealed class PlayOptions
     /// <summary>The camera bobs while walking (D70: off switch).</summary>
     public bool HeadBob { get; set; } = true;
 
-    /// <summary>The other mobs' names over their heads (the owner, 2026-10-09; tg has no such tags: a 3D view shows no name on hover over a crowd).</summary>
-    public bool PlayerNames { get; set; } = true;
-
     /// <summary>D315: the minimap of the own level (tg's minimap picture), on by default; Settings > View turns it off.</summary>
     public bool Minimap { get; set; } = true;
 
@@ -1729,7 +1726,6 @@ public sealed class PlayOptions
         if (_interactToSitByHand)
             sb.Append("interact_to_sit=").Append(_interactToSit ? "true" : "false").Append('\n');
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
-        sb.Append("player_names=").Append(PlayerNames ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
         sb.Append("minimap=").Append(Minimap ? "true" : "false").Append('\n');
         sb.Append("minimap_zoom=").Append(MinimapZoomPercent.ToString(c)).Append('\n');
@@ -1897,7 +1893,7 @@ public sealed class PlayOptions
             case "head_bob":
                 return TryBool(value, v => HeadBob = v, out problem);
             case "player_names":
-                return TryBool(value, v => PlayerNames = v, out problem);
+                return true; // retired: tg draws no names over heads; the dev menu's admin toggle took its place (D443)
             case "show_stats":
                 return TryBool(value, v => ShowStats = v, out problem);
             case "minimap":

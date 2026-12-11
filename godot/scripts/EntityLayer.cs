@@ -2565,8 +2565,8 @@ public partial class EntityLayer : Node3D
         e.Node.AddChild(e.Label);
     }
 
-    /// <summary>The other mobs' names over their heads (the options' "Names over other players' heads"; the owner, 2026-10-09).</summary>
-    public bool PlayerNames { get; set; } = true;
+    /// <summary>D443: the other mobs' names over their heads, the dev menu's admin view (tg draws no names over heads).</summary>
+    public bool PlayerNames { get; set; }
 
     /// <summary>
     /// The third-person view's line of sight (FovMask; null in the other views): a thing whose tile (x, y, z) is out of the own mob's

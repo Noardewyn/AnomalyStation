@@ -81,7 +81,6 @@ public partial class OptionsPanel : PanelContainer
         views.AddChild(Check("Third person: shade what your character cannot see", options.ThirdPersonFov, v => options.ThirdPersonFov = v));
         views.AddChild(Slider("Third person free look: face the aim after a shot", 0, PlayOptions.MaxAimFacingSeconds, 0.1, options.AimFacingSeconds, v => options.AimFacingSeconds = (float)v, " s"));
         VBoxContainer highlights = Group(gameplay, "gameplay.highlights", I18n.T("Highlights"), true);
-        highlights.AddChild(Check("Names over other players' heads", options.PlayerNames, v => options.PlayerNames = v));
         highlights.AddChild(Check("Outline the floor tile under the crosshair", options.HighlightTile, v => options.HighlightTile = v));
         highlights.AddChild(Check("Outline the thing under the crosshair", options.HighlightThing, v => options.HighlightThing = v));
         // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models

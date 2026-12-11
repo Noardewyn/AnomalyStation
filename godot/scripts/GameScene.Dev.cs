@@ -139,6 +139,7 @@ public partial class GameScene
         if (dev.MinimapMobs || dev.PlayerMarkers)
             SendMobsFeed(); // saved on: asked again at each join
         _names |= dev.NamesOverlay;
+        _namesOverHeads = dev.NamesOverHeads;
         _spawnMapping = dev.SpawnMapping;
         _spawnAbstract = dev.SpawnAbstract;
         _spawnAmount = dev.SpawnAmount;
@@ -181,6 +182,7 @@ public partial class GameScene
         dev.MinimapMobs = _minimapMobs;
         dev.PlayerMarkers = _playerMarkersOn;
         dev.NamesOverlay = _names;
+        dev.NamesOverHeads = _namesOverHeads;
         dev.SpawnMapping = _spawnMapping;
         dev.SpawnAbstract = _spawnAbstract;
         dev.SpawnAmount = _spawnAmount;
@@ -517,6 +519,7 @@ public partial class GameScene
         if (ImGui.Checkbox("Markers over every player of the level (through walls)", ref markers))
             SetPlayerMarkers(markers);
         ImGui.Checkbox("Names overlay (" + KeyLabel(PlayAction.Names) + ")", ref _names);
+        ImGui.Checkbox("Names over other mobs' heads", ref _namesOverHeads);
         if (_light != null)
         {
             // D288: the Godot lights or, for comparison, the old light grid
@@ -569,14 +572,12 @@ public partial class GameScene
         if (ImGui.Checkbox("Fullscreen (" + KeyLabel(PlayAction.Fullscreen) + ")", ref full))
             ToggleFullscreen();
         bool changed = false;
-        bool playerNames = _options.PlayerNames, tile = _options.HighlightTile, thing = _options.HighlightThing, fov = _options.ThirdPersonFov;
-        changed |= ImGui.Checkbox("Names over players", ref playerNames);
+        bool tile = _options.HighlightTile, thing = _options.HighlightThing, fov = _options.ThirdPersonFov;
         changed |= ImGui.Checkbox("Third person: shade what the mob cannot see", ref fov);
         changed |= ImGui.Checkbox("Outline the tile under the crosshair", ref tile);
         changed |= ImGui.Checkbox("Outline the thing under the crosshair", ref thing);
         if (changed)
         {
-            _options.PlayerNames = playerNames;
             _options.HighlightTile = tile;
             _options.HighlightThing = thing;
             _options.ThirdPersonFov = fov;

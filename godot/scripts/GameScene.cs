@@ -179,6 +179,7 @@ public partial class GameScene : Node3D
     private bool _playerMarkersOn; // the dev menu's markers over the players in the world (the same feed)
     private Dev.PlayerMarkers _playerMarkers;
     private bool _names;
+    private bool _namesOverHeads; // D443: the dev menu's names over heads; tg draws none, so only an admin's view shows them
     private StatsCorner _statsCorner;
     private bool _ownSeen;
     private string _lastServerText = string.Empty;
@@ -865,7 +866,7 @@ public partial class GameScene : Node3D
             : null;
         _entities.SeeMobs = hasOwn && !observing && ObserverVision.SeesMobs(_feed.Replica?.OwnVision ?? VisionState.Normal, ghost,
             _feed.Replica.TryGet(own, out ReplicaEntity seer) ? seer.State.Posture : (byte)0);
-        _entities.PlayerNames = _options.PlayerNames && !_interfaceHiddenNow; // the hidden interface hides the names over heads too
+        _entities.PlayerNames = _namesOverHeads && DevAccessAllowed && !_interfaceHiddenNow; // the hidden interface hides the names over heads too
         _entities.MirrorViewer = _mirrors.Update(_rig.Camera, _map, delta); // the camera's place is last frame's: a frame late, unseen
         // T5a: looking down far enough, the own body is drawn for its own eye (its pose's posture: lying and limp, as the entity layer draws it)
         ReplicaEntity body = null;
@@ -875,7 +876,7 @@ public partial class GameScene : Node3D
         _ownBodyShowable = LookDown.CanShowOwnBody(_rig.Mode == CameraMode.FirstPerson, onTurf, ghost, observing, PostureBits.IsLying(pose.Posture),
             PostureBits.IsLimp(pose.Posture), onTurf && body.IsExosuit(), _scopeZoom >= 1.01f); // DV695: a held drag of oneself ends when the body cannot be shown
         using (Dev.FrameProbe.Scope("GameScene/entities.Update"))
-            _entities.Update(_session.RenderTick, now, observing ? eye : own, observing || (_rig.Mode == CameraMode.FirstPerson && !ghost), _names);
+            _entities.Update(_session.RenderTick, now, observing ? eye : own, observing || (_rig.Mode == CameraMode.FirstPerson && !ghost), _names && DevAccessAllowed);
 
         // M7x slice D, DV98: tg's scope narrows the first-person field of view by its range modifier (and slows the mouse by as much)
         _scopeZoom = ScopeZoom.Approach(_scopeZoom, _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.Of(_feed.Replica) : 1f, (float)delta);

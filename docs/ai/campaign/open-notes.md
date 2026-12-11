@@ -42,6 +42,16 @@ fixes one removes its line.
   clashing personalities (Compassionate and Misanthropic): tg's inverted `is_incompatible` test, kept on purpose.
 - Persistence (A8): the photo clicked into a picture frame draws as a black square in the frame, not the photographed scene.
   Needs a look: the picture's PNG, or the frame's overlay.
+- The away missions (A11): checked in the real client on MetaStation with the museum loaded at round start: its gateway
+  (a low dark frame with cyan lights in the hedge garden), the catwalk over the chasm hall and the balloon nuke exhibit, the
+  academy wizard, Mr Corporate's Buy/Sell/Talk radial menu, the lumbermill, the pit grate, the plasma airlock and the museum
+  toilet. The museum's level is secret (its ztrait injector), so tg lets only an admin jump there: the console's `tp` now says
+  so. The museum's mirage strips (DV1192) are not noticeable: plain black beside the chasms. The rune ladder stands upright
+  where tg lays it on the floor. An admin's stat panel does not hide with the Toggle Stat Panel key (F6 pressed after the join,
+  the panel stays open) and its Status tab still reads "Map: MetaStation" on the museum level (tg's is the station's name too:
+  check). Spawning the plasma airlock and the museum toilet raised a `_SendSignal` runtime: a listener whose signal procs were
+  cleared (a deleted datum that did not unregister). Open (owner): the gateway console's picture of its destination, and a level
+  added after players joined (an admin's Load Away Mission) disconnects every client.
 - The loadout (A7): checked in the real client: the Loadout page (the tabs, the Preview with Job Clothes, the Head catalog in
   tg's sprites), the search, selecting the beanie (listed, worn in the preview) and its modify panel with Recolor. The panel's
   close cross and Done sat on the left: the tgui renderer ignored a row's justify flex-end and center (fixed, every window).

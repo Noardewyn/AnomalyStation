@@ -233,4 +233,35 @@ public class FlightTests
         Assert.True(late.Max() <= 4.5 - FlightSeam.WallMargin + 0.01, "short of the grille: " + late.Max());
         r.AssertNoRuntimes();
     }
+
+    // Crates the air blew against each other were drawn inside one another: a thing that fills its tile moves by tg's tile steps
+    [Fact]
+    public void ABigThingTheAirPushesStepsByTilesAndNeverIntoAnother()
+    {
+        var r = new T2Room(4406);
+        var blown = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(4, 8, 1)));
+        var other = r.In(() => Dm.@new<obj_structure_closet_crate>(locate(5, 8, 1)));
+        for (int pass = 0; pass < 6; pass++)
+        {
+            r.In(() => blown.experience_pressure_difference(200f, EAST));
+            for (int i = 0; i < 4; i++)
+            {
+                r.In(() => Assert.True(blown.dm_flight.IsNone, "it slides off its tile's middle"));
+                r.Step();
+            }
+        }
+        r.In(() => Assert.Same(locate(4, 8, 1), blown.loc));
+        r.In(() => qdel(other));
+        for (int pass = 0; pass < 3; pass++)
+        {
+            r.In(() => blown.experience_pressure_difference(200f, EAST));
+            for (int i = 0; i < 4; i++)
+            {
+                r.In(() => Assert.True(blown.dm_flight.IsNone, "it slides off its tile's middle"));
+                r.Step();
+            }
+        }
+        r.In(() => Assert.True(Dm.num(blown.x) > 4, "the way is free and it was not blown on"));
+        r.AssertNoRuntimes();
+    }
 }

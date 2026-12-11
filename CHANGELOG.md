@@ -49,6 +49,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Wind no longer shows crates and lockers blown into each other: they move by whole tiles.
 - Speech shows over speakers again, vending machine slogans included, sized as in tg and in tg's own fonts.
 - The third-person camera passes through vines and curtains instead of stopping at them like a wall.
 - The stat panel no longer opens at join for players whose older save had it on; F7 or its button opens it.

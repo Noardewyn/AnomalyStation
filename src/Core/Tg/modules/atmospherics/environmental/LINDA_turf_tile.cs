@@ -649,8 +649,10 @@ public partial class atom_movable : atom
         // DEVIATION(DV357): a walking capsule mob is carried by the wind at tg's mean pace (no roll) instead of a step
         bool carried = this is mob_living && move_prob > PROBABILITY_OFFSET && (move_resist != INFINITY) && !Dm.truthy(anchored) && (max_force >= (move_resist * MOVE_FORCE_PUSH_RATIO))
             && LocomotionSeam.Blow(this, Dm.num(direction), Dm.num(pressure_difference), move_prob);
-        // DEVIATION(DV416): a thing that is no mob slides along the floor at the step's mean pace (no roll); friction stops it
-        if (!carried && this is not mob && move_prob > PROBABILITY_OFFSET && (move_resist != INFINITY) && !Dm.truthy(anchored) && (max_force >= (move_resist * MOVE_FORCE_PUSH_RATIO)))
+        // DEVIATION(DV416): an item slides along the floor at the step's mean pace (no roll); friction stops it. A thing that fills its
+        // tile (a crate, a locker, a machine) takes tg's step below: its slide reached the tile's edge before tg's Move said the next tile
+        // was taken, so it was drawn inside the crate or the wall it was blown against
+        if (!carried && this is obj_item && move_prob > PROBABILITY_OFFSET && (move_resist != INFINITY) && !Dm.truthy(anchored) && (max_force >= (move_resist * MOVE_FORCE_PUSH_RATIO)))
             carried = FlightSeam.Push(this, Dm.num(direction), move_prob);
         if (carried)
         {

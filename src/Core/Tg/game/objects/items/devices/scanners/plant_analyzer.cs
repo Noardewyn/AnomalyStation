@@ -363,7 +363,8 @@ public partial class obj_item_plant_analyzer : obj_item
         DmList seed_data = Dm.list(
             Dm.kv("name", seed.plantname),
             Dm.kv("icon", seed.growing_icon),
-            Dm.kv("icon_state", seed.icon_harvest),
+            // Fungal seeds have no icon_harvest (tg sends null, drawn as ERROR); use the tray's own fallback, seeds.dm get_plant_overlay.
+            Dm.kv("icon_state", Dm.truthy(seed.icon_harvest) ? seed.icon_harvest : Dm.text("[][]", seed.icon_grow, seed.growthstages)),
             Dm.kv("product", product == null ? null : Dm.initial(product, (atom a) => a.name)),
             Dm.kv("product_icon", product == null ? null : Dm.initial(product, (atom a) => a.icon)),
             Dm.kv("product_icon_state", product == null ? null : Dm.initial(product, (atom a) => a.icon_state)),

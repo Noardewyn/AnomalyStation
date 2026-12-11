@@ -50,6 +50,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The plant analyzer shows mushrooms (tower caps and other fungi) grown instead of an ERROR icon.
 - Z with the eat-in-hand setting eats an apple again; only an apple with a worm in it pulls the worm out.
 - On multi-level maps the stars no longer light rooms under a roof: MetaStation Tall's maintenance is dark again.
 - Pulled things follow their puller's own path a tile behind, for every viewer, and settle on their tile when he stops.

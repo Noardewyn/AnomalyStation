@@ -122,8 +122,8 @@ public sealed class AuthoredZoneMap
 }
 
 /// <summary>
-/// The authored zone maps of every frame that has one, read from and written to godot/assets/zone_maps.json. The client's copy is
-/// <see cref="Current"/> (replaced at start, edited live by the zone painter); the server reads the copy embedded at build time.
+/// The authored zone maps of every frame that has one, read from godot/assets/zone_maps.json. <see cref="Current"/> is the copy the server reads
+/// (the one embedded at build time); the client keeps its own, edited copy (godot's PaintedZoneMaps). No process-wide state is mutable here.
 /// </summary>
 public sealed class AuthoredZoneMaps
 {
@@ -136,56 +136,39 @@ public sealed class AuthoredZoneMaps
     /// <summary>The embedded copy's resource name (src/Core/Tg, the file linked from godot/assets).</summary>
     public const string EmbeddedName = "Anomaly.Core.Tg.zone_maps.json";
 
-    private static readonly byte[] Dirs = { 1, 2, 4, 8 };
+    // The four directions a map is made for (the BYOND dirs North, South, East, West).
+    private static ReadOnlySpan<byte> Dirs => [1, 2, 4, 8];
 
-    // A change of any map bumps this: the client's caches of a picture's zones are made again (EntityLayer).
-    private static long _revision;
     private static readonly AsyncLocal<AuthoredZoneMaps> Scoped = new();
-    private static AuthoredZoneMaps _global;
+    private static readonly Lazy<AuthoredZoneMaps> Embedded = new(LoadEmbedded);
 
     private readonly List<AuthoredZoneMap> _maps = new();
     private readonly Dictionary<(string Icon, string State, byte Dir), AuthoredZoneMap> _index = new();
 
-    /// <summary>Changes of any <see cref="AuthoredZoneMaps"/> (a set, a removal, a replaced copy); equal values mean nothing changed.</summary>
-    public static long Revision => Interlocked.Read(ref _revision);
-
     /// <summary>
-    /// The maps the game reads: a scope's (<see cref="Scope"/>), else the copy set for the process (the embedded one until the client replaces it
-    /// with the file). Setting it replaces the process copy.
+    /// The maps the game reads: a scope's (<see cref="Scope"/>), else the copy embedded in this assembly. Read-only: a change is made to a copy of
+    /// the maps (the client's painted copy), never to this one.
     /// </summary>
-    public static AuthoredZoneMaps Current
-    {
-        get => Scoped.Value ?? (_global ??= LoadEmbedded());
-        set
-        {
-            _global = value;
-            Bump();
-        }
-    }
+    public static AuthoredZoneMaps Current => Scoped.Value ?? Embedded.Value;
 
     /// <summary>Makes <paramref name="maps"/> the <see cref="Current"/> maps of this flow until the returned scope is disposed (tests, a fixture).</summary>
     public static IDisposable Scope(AuthoredZoneMaps maps)
     {
         AuthoredZoneMaps before = Scoped.Value;
         Scoped.Value = maps;
-        Bump();
         return new Restore(before);
     }
 
     private sealed class Restore(AuthoredZoneMaps before) : IDisposable
     {
-        public void Dispose()
-        {
-            Scoped.Value = before;
-            Bump();
-        }
+        public void Dispose() => Scoped.Value = before;
     }
 
     /// <summary>The maps in the order they were set (the file's order).</summary>
     public IReadOnlyList<AuthoredZoneMap> Maps => _maps;
 
     /// <summary>Whether <paramref name="dir"/> is one of the four directions a map is made for.</summary>
-    public static bool IsDir(byte dir) => Array.IndexOf(Dirs, dir) >= 0;
+    public static bool IsDir(byte dir) => dir is 1 or 2 or 4 or 8;
 
     /// <summary>Whether <paramref name="count"/> is a direction count a xenomorph state has (1 or 4).</summary>
     public static bool IsDirCount(int count) => count is 1 or 4;
@@ -225,7 +208,6 @@ public sealed class AuthoredZoneMaps
         else
             _maps.Add(map);
         _index[key] = map;
-        Bump();
     }
 
     /// <summary>Removes a frame's map; false when it had none.</summary>
@@ -236,7 +218,6 @@ public sealed class AuthoredZoneMaps
             return false;
         _index.Remove(key);
         _maps.Remove(old);
-        Bump();
         return true;
     }
 
@@ -412,5 +393,4 @@ public sealed class AuthoredZoneMaps
         return number;
     }
 
-    private static void Bump() => Interlocked.Increment(ref _revision);
 }

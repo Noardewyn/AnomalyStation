@@ -280,7 +280,7 @@ public class ZoneMapsFileTests
     }
 
     [Fact]
-    public void Lookups_find_a_frame_by_its_icon_state_and_direction_and_a_change_is_seen_by_the_revision()
+    public void Lookups_find_a_frame_by_its_icon_state_and_direction_and_a_set_or_removal_is_what_the_lookups_see()
     {
         var maps = new AuthoredZoneMaps();
         maps.Set(Small());
@@ -290,14 +290,12 @@ public class ZoneMapsFileTests
         Assert.Null(maps.Find(null, "alienh", 2));
         Assert.True(maps.HasState(Alien, "alienh"));
         Assert.False(maps.HasState(Alien, "aliend"));
-        long before = AuthoredZoneMaps.Revision;
         maps.Set(Small(isChecked: true));
-        Assert.True(AuthoredZoneMaps.Revision > before);
         Assert.Single(maps.Maps); // replaced in place, not added
-        before = AuthoredZoneMaps.Revision;
+        Assert.True(maps.Find(Alien, "alienh", 2).Checked);
         Assert.True(maps.Remove(Alien, "alienh", 2));
         Assert.False(maps.Remove(Alien, "alienh", 2));
-        Assert.True(AuthoredZoneMaps.Revision > before);
+        Assert.Null(maps.Find(Alien, "alienh", 2));
     }
 
     [Fact]

@@ -2256,7 +2256,7 @@ public partial class EntityLayer : Node3D
             return new FocusPicture(e.Billboard, raster, null);
         TableRef look = e.Entity.State.Appearance;
         // package 6b: a zone painted or saved on the authored maps makes the picture's zones again (Revision)
-        long revision = Anomaly.Core.Tg.AuthoredZoneMaps.Revision;
+        long revision = PaintedZoneMaps.Revision;
         if (!ReferenceEquals(raster, e.FocusRaster) || look != e.FocusLook || e.DrawnDir != e.FocusDir || revision != e.FocusRevision)
         {
             e.FocusZones = BodyZoneAim.PictureZones(_tables, Textures.Compositor, look, raster, e.ZoneMap);
@@ -2274,7 +2274,7 @@ public partial class EntityLayer : Node3D
         ComposedRaster raster = e.Billboard?.Raster;
         TableRef look = e.Entity.State.Appearance;
         // package 6b: a zone painted or saved on the authored maps makes the frame's map and hit mask again (Revision)
-        long revision = Anomaly.Core.Tg.AuthoredZoneMaps.Revision;
+        long revision = PaintedZoneMaps.Revision;
         if (!ReferenceEquals(raster, e.MaskRaster) || look != e.MaskLook || e.DrawnDir != e.MaskDir || revision != e.MaskRevision)
         {
             e.ZoneMap = BodyZoneAim.ZoneMap(_tables, Textures.Compositor, look, e.DrawnDir);
@@ -2625,12 +2625,12 @@ public partial class EntityLayer : Node3D
         public ComposedRaster MaskRaster;
         public TableRef MaskLook;
         public byte MaskDir;
-        public long MaskRevision; // AuthoredZoneMaps.Revision the map was made at
+        public long MaskRevision; // PaintedZoneMaps.Revision the map was made at
         public AimZone[] FocusZones; // FocusOf's cache: the zone of each pixel of FocusRaster, made for FocusLook in FocusDir
         public ComposedRaster FocusRaster;
         public TableRef FocusLook;
         public byte FocusDir;
-        public long FocusRevision; // AuthoredZoneMaps.Revision the zones were made at
+        public long FocusRevision; // PaintedZoneMaps.Revision the zones were made at
         public bool HitSeen;
         public double HitStart = double.NegativeInfinity;
         public WalkSway Walk;

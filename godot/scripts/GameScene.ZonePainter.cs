@@ -90,13 +90,13 @@ public partial class GameScene
         string text = Godot.FileAccess.FileExists(ZoneMapsPath) ? Godot.FileAccess.GetFileAsString(ZoneMapsPath) : null;
         try
         {
-            Anomaly.Core.Tg.AuthoredZoneMaps.Current = Anomaly.Core.Tg.AuthoredZoneMaps.Parse(text);
+            PaintedZoneMaps.Replace(Anomaly.Core.Tg.AuthoredZoneMaps.Parse(text));
             _zoneLoadError = null;
         }
         catch (FormatException error)
         {
             GD.PushError(error.Message);
-            Anomaly.Core.Tg.AuthoredZoneMaps.Current = new Anomaly.Core.Tg.AuthoredZoneMaps();
+            PaintedZoneMaps.Replace(new Anomaly.Core.Tg.AuthoredZoneMaps());
             _zoneLoadError = error.Message;
         }
     }
@@ -154,7 +154,7 @@ public partial class GameScene
 
     private void DrawZonePainterBody()
     {
-        var authored = Anomaly.Core.Tg.AuthoredZoneMaps.Current;
+        var authored = PaintedZoneMaps.Current;
         int checkedFrames = _zoneRows.Count(r => MarkOf(r) == ZoneMark.Checked);
         ImGui.Text($"{checkedFrames} of {_zoneRows.Count} frames checked so far");
         ImGui.SameLine();
@@ -470,13 +470,14 @@ public partial class GameScene
     // checked is taken out of the set again, so the file lists only what is painted or checked.
     private void CommitZone(string icon, string state, byte dir)
     {
-        var authored = Anomaly.Core.Tg.AuthoredZoneMaps.Current;
+        var authored = PaintedZoneMaps.Current;
         try
         {
             if (_zoneWorking.IsPainted || _zoneWorking.Checked)
                 authored.Set(_zoneWorking);
             else
                 authored.Remove(icon, state, dir);
+            PaintedZoneMaps.Changed();
             _zoneDirty = true;
         }
         catch (ArgumentException error) // a map the set refuses (its state's count differs): shown, never thrown out of the frame
@@ -499,8 +500,8 @@ public partial class GameScene
         }
         _zoneOpaque = ZonePainting.OpaqueOf(_zoneRaster);
         int dirs = ZoneDirsOf(row);
-        Anomaly.Core.Tg.AuthoredZoneMap stored = Anomaly.Core.Tg.AuthoredZoneMaps.Current.Find(row.Icon, row.State, row.Dir);
-        if (ZoneFileGuard.SelectRefusal(Anomaly.Core.Tg.AuthoredZoneMaps.Current, row.Icon, row.State, dirs) is string refusal)
+        Anomaly.Core.Tg.AuthoredZoneMap stored = PaintedZoneMaps.Current.Find(row.Icon, row.State, row.Dir);
+        if (ZoneFileGuard.SelectRefusal(PaintedZoneMaps.Current, row.Icon, row.State, dirs) is string refusal)
         {
             // a frame the sheet and the file disagree on is not edited here: the file is fixed by hand
             _zoneSelected = null;
@@ -515,7 +516,7 @@ public partial class GameScene
 
     private ZoneMark MarkOf(ZoneRow row)
     {
-        Anomaly.Core.Tg.AuthoredZoneMap map = Anomaly.Core.Tg.AuthoredZoneMaps.Current.Find(row.Icon, row.State, row.Dir);
+        Anomaly.Core.Tg.AuthoredZoneMap map = PaintedZoneMaps.Current.Find(row.Icon, row.State, row.Dir);
         if (map == null)
             return ZoneMark.Empty;
         if (map.Checked)

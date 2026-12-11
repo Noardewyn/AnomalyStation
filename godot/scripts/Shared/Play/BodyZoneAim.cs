@@ -169,7 +169,7 @@ public static class BodyZoneAim
         // appearance's largest count only picks the billboard's dir, which can be diagonal when an overlay has eight directions.
         int own = compositor.StateDirections(icon, state);
         byte frame = own == 0 ? dir : ByondDir.FromIndex(ByondDir.Index(dir, own));
-        AuthoredZoneMap map = AuthoredZoneMaps.Current.Find(icon, state, frame);
+        AuthoredZoneMap map = PaintedZoneMaps.Current.Find(icon, state, frame);
         return map != null && map.IsPainted ? BodyZoneMap.FromAuthored(map) : null;
     }
 

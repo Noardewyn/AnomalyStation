@@ -24,15 +24,16 @@ public class MissingLimbFocusTests
         for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
-                bool stripe = (x + y) % 6 < 3;
+                bool stripe = (x + y) % 4 < 2;
                 AssertPixel(painted, x, y, ArmColour, stripe ? (byte)255 : Gap);
             }
-        // the stripes run diagonally: (x + y) mod 6 below 3 is solid, so row 0 is solid at columns 0 to 2 and 14 % at columns 3 to 5
+        // the stripes run diagonally: (x + y) mod 4 below 2 is solid, so row 0 is solid at columns 0 and 1 and 14 % at columns 2 and 3
         AssertPixel(painted, 0, 0, ArmColour, 255);
-        AssertPixel(painted, 2, 0, ArmColour, 255);
+        AssertPixel(painted, 1, 0, ArmColour, 255);
+        AssertPixel(painted, 2, 0, ArmColour, Gap);
         AssertPixel(painted, 3, 0, ArmColour, Gap);
-        AssertPixel(painted, 4, 0, ArmColour, Gap);
-        AssertPixel(painted, 1, 1, ArmColour, 255);
+        AssertPixel(painted, 4, 0, ArmColour, 255);
+        AssertPixel(painted, 1, 1, ArmColour, Gap);
     }
 
     [Fact]
@@ -44,7 +45,7 @@ public class MissingLimbFocusTests
         Raster painted = AnatomicalFocus.Tint(picture, Zones(size, AimZone.LeftArm), AimZone.None, Missing(size, lost: true));
         // the ordinary zone fill over the drawn colour: 10 + (255 - 10) * 0.38, 20 + (166 - 20) * 0.38, 30 + (43 - 30) * 0.38, alpha kept
         AssertPixel(painted, 1, 1, new FocusColour(103, 75, 35), 255);
-        AssertPixel(painted, 2, 1, ArmColour, (2 + 1) % 6 < 3 ? (byte)255 : Gap);
+        AssertPixel(painted, 2, 1, ArmColour, (2 + 1) % 4 < 2 ? (byte)255 : Gap);
     }
 
     [Fact]
@@ -75,13 +76,13 @@ public class MissingLimbFocusTests
                 if (border)
                     AssertPixel(hovered, x, y, Cyan, 255);
                 else
-                    AssertPixel(hovered, x, y, ArmColour, (x + y) % 6 < 3 ? (byte)255 : Gap);
+                    AssertPixel(hovered, x, y, ArmColour, (x + y) % 4 < 2 ? (byte)255 : Gap);
             }
 
         // not under the crosshair: no outline, the area is the same stripes and gaps as the others
         Raster other = AnatomicalFocus.Tint(Clear(size), zones, AimZone.None, missing);
         AssertPixel(other, 0, 0, ArmColour, 255);
-        AssertPixel(other, 0, 4, ArmColour, Gap);
+        AssertPixel(other, 0, 2, ArmColour, Gap); // (0 + 2) mod 4 is 2: a gap
     }
 
     [Fact]

@@ -2475,8 +2475,8 @@ still comes from where the player looks, as before.
   Pixels no body part covers (clothes, hair, held items) get nothing, as they are not hit.
 - **A missing limb:** the area DV1078 gives a lost limb (the body's zone map from the "UI playtest fixes" PR, on main)
   is drawn where the picture is see-through: diagonal stripes in its zone's colour, solid, over the zone's 14 % fill
-  between them. This build's stripes are 3 pixels of every 6 along the diagonal; the designer's mockup gave no
-  period. Outlined in cyan on its border when it is the zone under the crosshair. Its tag reads the zone's name and
+  between them. This build's stripes are 2 pixels of every 4 along the diagonal: a lost limb is only 4 to 6 icon
+  pixels wide, so a longer period shows one stripe at most; the designer's mockup gave no period. Outlined in cyan on its border when it is the zone under the crosshair. Its tag reads the zone's name and
   "MISSING" ("L ARM MISSING"). Where the picture draws over the area (clothes), the zone's ordinary fill goes over it.
 - **Tags:** one per zone present in the map, a dark pill (`rgba(14,18,22,0.85)`, 1 px border, 12 px semibold
   capitals: HEAD, EYES, MOUTH, CHEST, GROIN, L ARM, R ARM, L LEG, R LEG, left and right being the mob's own) in a

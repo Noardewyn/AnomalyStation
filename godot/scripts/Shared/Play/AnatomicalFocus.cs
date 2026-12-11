@@ -44,7 +44,7 @@ public static class AnatomicalFocus
     public const double MissingOpacity = 0.14;
 
     /// <summary>The stripes of a lost area: a pixel is striped when (x + y) modulo <see cref="StripePeriod"/> is below <see cref="StripeWidth"/>.</summary>
-    public const int StripePeriod = 6, StripeWidth = 3;
+    public const int StripePeriod = 4, StripeWidth = 2;
 
     /// <summary>How far the focus reaches (section 20: 15 m).</summary>
     public const double ReachMetres = 15;

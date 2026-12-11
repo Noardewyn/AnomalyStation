@@ -226,6 +226,7 @@ public partial class GameScene : Node3D
         // D152 (block windows): windows, grilles and girders as blocks (the planner, the renderer and the pick boxes read it when the world is built).
         WorldScale.SetBlockPieces(_options.BlockWindows);
         WorldLooks.Active = WorldLooks.Parse(FileAccess.FileExists(WorldLooksPath) ? FileAccess.GetFileAsString(WorldLooksPath) : null); // (before the map is planned)
+        LoadZoneMaps(); // package 6b: the authored zones of the xenomorph frames, before any mob is drawn
         _map = GetNode<MapRenderer>("Map");
         _entities = GetNode<EntityLayer>("Entities");
         _rig = GetNode<CameraRig>("Rig");

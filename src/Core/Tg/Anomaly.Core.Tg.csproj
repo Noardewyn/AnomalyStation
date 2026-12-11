@@ -22,6 +22,8 @@
     <!-- M7x slice A (D177, D179): the body-part mask table, made by tools/Anomaly.Tools.Icons with its masks option (ShotGeometry.cs). -->
     <EmbeddedResource Include="Generated/BodyMasks.bin" LogicalName="Anomaly.Core.Tg.BodyMasks.bin" />
     <EmbeddedResource Include="Generated/IconStates.bin" LogicalName="Anomaly.Core.Tg.IconStates.bin" />
+    <!-- Package 6b (ui-overhaul.md section 21): the authored zone maps of the xenomorph frames, the one file the client reads and the painter writes. -->
+    <EmbeddedResource Include="..\..\..\godot\assets\zone_maps.json" LogicalName="Anomaly.Core.Tg.zone_maps.json" />
     <!-- Gaps C1 (DV251): tg's compiled behaviour trees (tools/build-behavior-trees.sh), named by BT_COMPILED_PATH (BehaviorTreeFiles). -->
     <EmbeddedResource Include="BehaviorTrees/**/*.json" LogicalName="build/behavior_trees/$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)%(Extension)" />
   </ItemGroup>

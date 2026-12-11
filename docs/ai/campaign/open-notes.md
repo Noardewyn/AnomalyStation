@@ -33,9 +33,9 @@ fixes one removes its line.
 - The negative quirks (A5): the shots show them working (the wheelchair, the eyepatch, the glasses, the quirk items, the
   heirloom in the opened backpack, the junkie's craving). In the wheelchair shot the backrest overlay clips the sitter's name
   label. The quirk-picking page with the 13 new preferences still needs a real-client look.
-- Persistence (A8): round one's shots need tg's photo customization dialog answered (a camera click asks first). Round two's
-  shots need the round to end before the reboot: the showroom has no escape shuttle, and there is no dev command for tg's End
-  Round admin verb yet (the persistence gameplay test sets force_ending itself).
+- Persistence (A8): checked across a real round end (the `endround` dev command, then `reboot now`): round 2's museum piggy
+  bank rattles with round 1's money and the bar fish mount shows round 1's fish. A camera click asks tg's photo customization
+  question first. The round-end report reads "The the restaurant/bar served..." (a doubled "the"): check it against tg's text.
 - The personalities (A6): the Personality tab works in the real client (the random picks, the count, the trash button, a
   click on a card). The Character Setup window's background is see-through there (the lobby's buttons show behind the "You
   are..." line) and the "N / max" count is faint grey text with no visible box. A new character's random picks can hold two
